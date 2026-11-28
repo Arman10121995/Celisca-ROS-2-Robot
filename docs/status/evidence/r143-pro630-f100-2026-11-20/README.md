@@ -24,8 +24,7 @@ With a 0.05 N·m external wrench on the left follower, the hold command
 changed by 0.0462 N·m at the single shaft. Peak shaft command was 0.182 N·m,
 peak measured angular speed was 0.284 rad/s, and all five follower angles
 tracked within 0.000001 rad. The receipt records raw artifacts and the
-installed model hash. Bilateral contact, a free payload and the mounted
-Gazebo GUI workflow remain open.
+installed model hash.
 [Fixture receipt](gazebo-harmonic-linkage-fixture-2026-11-28.json) · [Gazebo wrench interface](https://gazebosim.org/api/sim/8/classgz_1_1sim_1_1systems_1_1ApplyLinkWrench.html).
 
 ## Gazebo Harmonic bilateral contact (Claude, November 28)
@@ -55,6 +54,50 @@ The isolated Humble `gz_ros2_control` build now links to Harmonic
 `libgz-sim8`. Run `scripts/provision_harmonic_ros2_control.sh` from the
 workspace to reproduce the pinned build and check the library.
 [Upstream build instructions](https://control.ros.org/humble/doc/gz_ros2_control/doc/index.html#building-from-source).
+
+## Mounted Harmonic test
+
+The first complete mounted screen used ROS effort commands for the arm and
+velocity commands for the wheels. All three controllers activated and
+independent body odometry measured 142 mm of forward travel. The jaw rate
+peaked at 28.4 rad/s and the arm oscillated. The effort screen failed.
+[Effort screen](gazebo-harmonic-mounted-effort-screen-2026-11-28.json).
+
+The `native` candidate runs the seven force-limited position controllers
+at the Gazebo physics step. The four wheels keep ROS 2 velocity controls.
+The five gripper followers keep native SDF mimic constraints and report
+their observed state. Six scoped topics provide distal finger-link contact
+data for loaded trials. The mounted qualifier uses independent Gazebo
+body odometry to time an unloaded open, close, forward, strafe and stop
+sequence. It saves the observed joint positions, velocities and chassis
+trajectory on the SSD.
+[Harmonic position controller](https://gazebosim.org/api/sim/8/classgz_1_1sim_1_1systems_1_1JointPositionController.html).
+
+In the direct run, the mounted jaw settled at 0.550 rad open and within
+0.000034 rad of closed. Peak jaw speed was 0.192 rad/s and the largest
+follower error was 0.0000063 rad. The chassis travelled 451 mm forward and
+111 mm laterally, with 0.61 mm post-stop drift. The strafe was short of the
+150 mm gate, so the full mounted screen remains open.
+[Direct mounted receipt](gazebo-harmonic-mounted-native-screen-2026-11-28.json).
+
+On a sourced development checkout with the Harmonic overlay provisioned,
+set `asset_dir` to the installed F100 integration directory and run:
+
+```bash
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+source scripts/ssd_env.sh
+run=$(mktemp -d "$ROBOT_LAB_RUNTIME_ROOT/gazebo_harmonic/mounted-f100-XXXXXX")
+python3 scripts/prepare_f100_harmonic.py --urdf "$asset_dir/drive.urdf" \
+  --arm-control native --output "$run/model"
+flock -w 600 "$ROBOT_LAB_RUNTIME_ROOT/physics-qualification.lock" \
+  python3 -s scripts/qualify_f100_harmonic_mounted.py --model "$run/model" \
+  --asset-receipt "$asset_dir/integration.json" --output "$run/mounted" \
+  --ros-domain 152
+```
+
+Use a new SSD output directory and add `--via-ros` to exercise the shared
+ROS drive and articulation topics through the experimental Harmonic adapter.
 
 ## Live flange planning and CAD pads
 

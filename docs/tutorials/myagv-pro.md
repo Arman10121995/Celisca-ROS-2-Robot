@@ -186,6 +186,16 @@ resolved GUI command and profiles in `launch-profile.json`, observed stage
 changes in `task-stages.jsonl` and the terminal measured result in
 `report.json`.
 
+#### Gazebo Harmonic development run
+
+The mounted F100 development run uses Gazebo Harmonic with Bullet
+Featherstone. The direct-control test measured stable jaw opening and
+closing and physical forward travel. It fell short of the lateral travel
+target. Use the command-line qualifier to reproduce the unloaded test.
+Add `--via-ros` to exercise the shared drive and arm topics. A loaded
+mounted grasp and the regular Gazebo GUI fetch still need qualification.
+[Setup and measured results](../status/evidence/r143-pro630-f100-2026-11-20/README.md#mounted-harmonic-test).
+
 ## How control and sensing connect
 
 ```mermaid

@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""Measure the unloaded mounted F100 in Gazebo Harmonic under gravity."""
+import argparse
+from hashlib import sha256
+import json
+import math
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+import uuid
+import xml.etree.ElementTree as ET
+
+import rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import Twist
+from sensor_msgs.msg import JointState
+from std_msgs.msg import Empty, Float64MultiArray, String
+import yaml
+
+from robot_lab_utils.drive_kinematics import drive_from_config
+
+
+def make_world(path, model_path):
+    world = ET.fromstring('''<sdf version="1.11"><world name="f100_mounted">
+      <gravity>0 0 -9.81</gravity>
+      <physics name="bench" type="ignored"><max_step_size>.001</max_step_size><real_time_factor>1</real_time_factor></physics>
+      <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+      <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+      <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact"/>
+      <model name="floor"><static>true</static><link name="floor">
+        <collision name="box"><pose>0 0 -.05 0 0 0</pose><geometry><box><size>8 8 .1</size></box></geometry></collision>
+        <sensor name="ground_contacts" type="contact"><always_on>true</always_on><update_rate>50</update_rate>
+          <contact><collision>box</collision></contact></sensor>
+      </link></model>
+    </world></sdf>''')
+    model = ET.parse(model_path).find('model')
+    ET.SubElement(model, 'pose').text = '0 0 .012 0 0 0'
+    world.find('world').append(model)
+    ET.ElementTree(world).write(path, encoding='utf-8', xml_declaration=True)
+    return model.get('name')
+
+
+class Pilot(Node):
+    def __init__(self, asset, model, via_ros=False):
+        super().__init__('mounted_f100_probe')
+        from gz.msgs10.contacts_pb2 import Contacts
+        from gz.msgs10.double_pb2 import Double
+        from gz.msgs10.odometry_pb2 import Odometry
+        from gz.transport13 import Node as GazeboNode
+
+        articulation = asset['articulation']
+        self.leader, = articulation['grip_joints']
+        self.arm = list(articulation['joints'])
+        self.followers = list(articulation['couplings'])
+        self.drive = drive_from_config(asset['drive'])
+        self.required = set(self.arm + self.followers + self.drive.wheel_joints)
+        self.create_subscription(JointState, '/joint_states', self.joints, 10)
+        self.gz = GazeboNode()
+        if not self.gz.subscribe(Odometry, f'/model/{model}/odometry_truth', self.odometry):
+            raise RuntimeError('Cannot subscribe to Gazebo body truth')
+        self.ground = None
+        if not self.gz.subscribe(Contacts, '/world/f100_mounted/model/floor/link/floor/sensor/ground_contacts/contact',
+                                 self.ground_contacts):
+            raise RuntimeError('Cannot subscribe to the Gazebo floor contacts')
+        self.via_ros = via_ros
+        self.articulation_state, self.grip_request = None, None
+        if via_ros:
+            self.drive_request = self.create_publisher(Twist, '/robot_lab_controller/cmd_vel_unstamped', 1)
+            self.lease = self.create_publisher(Empty, '/molar/articulation/heartbeat', 1)
+            self.grip_command = self.create_publisher(String, '/molar/articulation/command', 1)
+            self.create_subscription(String, '/molar/articulation/state', self.state, 10)
+        else:
+            self.wheels = self.create_publisher(Float64MultiArray, '/mecanum_wheel_controller/commands', 1)
+            self.double = Double
+            self.gripper = self.gz.advertise(f'/model/{model}/joint/{self.leader}/0/cmd_pos', Double)
+        self.actual = {}
+        self.body = None
+        self.joint_at = -math.inf
+        self.start_sim = self.last_sim = None
+        self.reference = 0.
+        self.trace = []
+
+    def joints(self, message):
+        if (len(message.name) != len(set(message.name))
+                or not len(message.name) == len(message.position) == len(message.velocity)):
+            self.joint_at = -math.inf
+            return
+        readings = {name: (position, speed) for name, position, speed in
+                    zip(message.name, message.position, message.velocity)}
+        if not self.required <= readings.keys() or any(
+                not all(map(math.isfinite, readings[name])) for name in self.required):
+            self.joint_at = -math.inf
+            return
+        self.joint_at, self.actual = time.monotonic(), readings
+
+    def odometry(self, message):
+        p, q = message.pose.position, message.pose.orientation
+        pose = [p.x, p.y, p.z, q.x, q.y, q.z, q.w]
+        stamp = message.header.stamp.sec + message.header.stamp.nsec * 1e-9
+        if all(map(math.isfinite, pose)) and math.isfinite(stamp):
+            self.body = stamp, pose, time.monotonic()
+
+    def ground_contacts(self, message):
+        stamp = message.header.stamp.sec + message.header.stamp.nsec * 1e-9
+        collisions = sorted({name for contact in message.contact for name in
+                             (contact.collision1.name, contact.collision2.name) if not name.startswith('floor::')})
+        self.ground = stamp, collisions
+
+    def neutral(self):
+        self.drive.reset()
+        if self.via_ros:
+            self.drive_request.publish(Twist())
+        else:
+            self.wheels.publish(Float64MultiArray(data=[0.] * len(self.drive.wheel_joints)))
+
+    def state(self, message):
+        state = json.loads(message.data)
+        self.articulation_state = state if state['initialized'] and not state['fault'] else None
+
+    def send(self, angle, forward, lateral, dt):
+        if self.via_ros:
+            self.lease.publish(Empty())
+            state = self.articulation_state
+            if state:
+                request = (state['plant_id'], angle)
+                if request != self.grip_request:
+                    self.grip_command.publish(String(data=json.dumps({
+                        'plant_id': request[0], 'targets': {self.leader: angle}})))
+                    self.grip_request = request
+            if forward or lateral:
+                command = Twist()
+                command.linear.x, command.linear.y = forward, lateral
+                self.drive_request.publish(command)
+        else:
+            self.gripper.publish(self.double(data=self.reference))
+            targets = self.drive.targets(forward, 0., dt=dt, vy=lateral).velocity
+            self.wheels.publish(Float64MultiArray(data=[targets[name] for name in self.drive.wheel_joints]))
+
+    def tick(self):
+        body = self.body
+        now = time.monotonic()
+        if body is None or now - self.joint_at > .35 or now - body[2] > .5:
+            self.neutral()
+            return
+        sim, pose, _ = body
+        if self.last_sim is not None:
+            if sim < self.last_sim:
+                raise RuntimeError('Gazebo simulation clock reset during qualification')
+            if sim == self.last_sim:
+                return
+        if self.start_sim is None:
+            self.start_sim = sim
+        elapsed = sim - self.start_sim
+        dt = min(.08, sim - self.last_sim) if self.last_sim is not None else .01
+        self.last_sim = sim
+        target = .55 if 3. <= elapsed < 8. else 0.
+        self.reference += max(-.24 * dt, min(.24 * dt, target - self.reference))
+        forward = .10 if 13. <= elapsed < 17. else 0.
+        lateral = .10 if 18. <= elapsed < 22. else 0.
+        self.send(target, forward, lateral, dt)
+        if not self.trace or elapsed - self.trace[-1]['sim_s'] >= .05:
+            ground = self.ground
+            self.trace.append(dict(sim_s=elapsed, body=pose, grip_target_rad=self.reference,
+                                   joints={name: self.actual[name] for name in self.arm + self.followers},
+                                   wheels={name: self.actual[name] for name in self.drive.wheel_joints},
+                                   floor_collisions=ground[1] if ground and abs(sim - ground[0]) < .075 else None))
+
+    def result(self):
+        if not self.trace or self.trace[-1]['sim_s'] < 25.:
+            raise RuntimeError('Mounted feedback window did not complete')
+
+        def pose_at(moment):
+            return min(self.trace, key=lambda row: abs(row['sim_s'] - moment))['body']
+
+        def shaft_limits(start, stop):
+            positions = [row['joints'][self.leader][0] for row in self.trace if start <= row['sim_s'] <= stop]
+            return [min(positions), max(positions)]
+
+        open_range = shaft_limits(7., 7.8)
+        closed_range = shaft_limits(11.5, 12.5)
+        skew = max(abs(row['joints'][follower][0] - row['joints'][self.leader][0])
+                   for row in self.trace for follower in self.followers)
+        speed = max(abs(row['joints'][self.leader][1]) for row in self.trace)
+        home_error = max(abs(row['joints'][name][0]) for row in self.trace for name in self.arm if name != self.leader)
+        start, strafe, stop = (pose_at(moment) for moment in (13., 18., 23.))
+        final = self.trace[-1]['body']
+        forward, lateral = strafe[0] - start[0], stop[1] - strafe[1]
+        drift = math.dist(final[:2], stop[:2])
+        passed = (.50 < open_range[0] <= open_range[1] < .60 and max(map(abs, closed_range)) < .04
+                  and speed <= .5 and skew < .03 and home_error < .15
+                  and forward > .20 and lateral > .15 and drift < .04)
+        return dict(passed=passed, open_shaft_rad=open_range, closed_shaft_rad=closed_range,
+                    max_follower_error_rad=skew, max_arm_home_error_rad=home_error, peak_shaft_rate_rad_s=speed,
+                    forward_x_m=forward, lateral_y_m=lateral, halt_drift_m=drift,
+                    forward_start_pose=start, strafe_start_pose=strafe, stop_pose=stop,
+                    final_pose=final, samples=len(self.trace))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--model', required=True, type=Path, help='prepared native-control directory')
+    parser.add_argument('--asset-receipt', required=True, type=Path, help='installed F100 integration.json')
+    parser.add_argument('--output', required=True, type=Path, help='new SSD directory')
+    parser.add_argument('--ros-domain', required=True, type=int)
+    parser.add_argument('--via-ros', action='store_true', help='use the shared drive and arm ROS endpoints')
+    args = parser.parse_args()
+    root = Path(os.environ['ROBOT_LAB_RUNTIME_ROOT'])
+    model, asset_path, output = (path.resolve() for path in (args.model, args.asset_receipt, args.output))
+    if output.parent.stat().st_dev == Path('/').stat().st_dev or not 0 <= args.ros_domain < 233:
+        parser.error('Use an SSD output directory and a ROS domain in 0–232.')
+    asset = json.loads(asset_path.read_text())
+    adaptations = json.loads((model / 'adaptations.json').read_text())
+    if adaptations['arm_control'] != 'native' or adaptations['source_sha256'] != asset['description_sha256']:
+        parser.error('Use a native position-control model generated from this exact asset.')
+    overlay = root / 'gazebo_harmonic/gz_ros2_control-0.7.21/install/gz_ros2_control'
+    if not (overlay / 'lib/libgz_ros2_control-system.so').is_file():
+        parser.error('Provision the Harmonic ros2_control overlay in the runtime root.')
+    output.mkdir()
+    for name in ('ros', 'tmp'):
+        (output / name).mkdir()
+    os.environ.update(ROS_DOMAIN_ID=str(args.ros_domain), GZ_PARTITION='robot_lab_f100_' + uuid.uuid4().hex,
+                      GZ_DISCOVERY_MSG_PORT='10427', GZ_DISCOVERY_SRV_PORT='10428',
+                      ROS_LOG_DIR=str(output / 'ros'), TMPDIR=str(output / 'tmp'))
+    for key, directory in (('GZ_SIM_SYSTEM_PLUGIN_PATH', overlay / 'lib'),
+                           ('LD_LIBRARY_PATH', overlay / 'lib'), ('AMENT_PREFIX_PATH', overlay)):
+        os.environ[key] = os.pathsep.join(filter(None, (str(directory), os.environ.get(key))))
+    world = output / 'world.sdf'
+    name = make_world(world, model / 'robot.sdf')
+    parameters = output / 'robot-state-publisher.yaml'
+    parameters.write_text(yaml.safe_dump({'robot_state_publisher': {'ros__parameters': {
+        'robot_description': (model / 'robot.urdf').read_text()}}}))
+    processes = []
+    controls = 'shared ROS drive and arm endpoints' if args.via_ros else 'direct ROS and Gazebo controls'
+    result = dict(passed=False, scope=f'mounted unloaded F100 and mecanum motion, {controls}',
+                  source_sha256=asset['description_sha256'],
+                  model_sha256=sha256((model / 'robot.sdf').read_bytes()).hexdigest())
+
+    def start(name, command):
+        with (output / (name + '.log')).open('w') as log:
+            process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+        processes.append(process)
+        return process
+
+    def stop(process):
+        for sig, seconds in ((signal.SIGINT, 8.), (signal.SIGTERM, 3.), (signal.SIGKILL, 2.)):
+            if process.poll() is not None:
+                return
+            try:
+                os.killpg(process.pid, sig)
+                process.wait(timeout=seconds)
+            except ProcessLookupError:
+                return
+            except subprocess.TimeoutExpired:
+                continue
+
+    pilot = None
+    rclpy.init()
+    try:
+        start('robot-state-publisher', ['ros2', 'run', 'robot_state_publisher', 'robot_state_publisher',
+                                       '--ros-args', '--params-file', str(parameters)])
+        gazebo = start('gazebo', ['gz', 'sim', '-s', '-r', '-v', '3',
+                                  '--physics-engine', 'gz-physics-bullet-featherstone-plugin', str(world)])
+        controllers = start('controllers', ['ros2', 'run', 'controller_manager', 'spawner',
+                                            'joint_state_broadcaster', 'mecanum_wheel_controller',
+                                            '--controller-manager-timeout', '50', '--switch-timeout', '30'])
+        adapter = None
+        if args.via_ros:
+            source = Path(__file__).resolve().parents[1] / 'src/robot_lab_adapter/robot_lab_adapter/gz_f100_control.py'
+            adapter = start('adapter', [sys.executable, '-s', str(source), '--model', name,
+                                        '--asset-receipt', str(asset_path)])
+        pilot = Pilot(asset, name, args.via_ros)
+        deadline = time.monotonic() + 165.
+        while time.monotonic() < deadline:
+            if (gazebo.poll() is not None or controllers.poll() not in (None, 0)
+                    or (adapter is not None and adapter.poll() is not None)):
+                raise RuntimeError('Gazebo or controller bringup stopped')
+            rclpy.spin_once(pilot, timeout_sec=.01)
+            pilot.tick()
+            if pilot.trace and pilot.trace[-1]['sim_s'] >= 25.:
+                break
+        result.update(pilot.result())
+    except (OSError, RuntimeError, ValueError) as error:
+        result['error'] = str(error)
+    finally:
+        if pilot is not None:
+            pilot.neutral()
+            (output / 'trace.json').write_text(json.dumps(pilot.trace, indent=2) + '\n')
+            pilot.destroy_node()
+        rclpy.try_shutdown()
+        for process in reversed(processes):
+            stop(process)
+        (output / 'report.json').write_text(json.dumps(result, indent=2) + '\n')
+    print(json.dumps(result))
+    return 0 if result['passed'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

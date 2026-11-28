@@ -23,17 +23,18 @@ backend and execution path.
   a known external wrench to the single shaft. Reuse its mounted gripper
   geometry, effective shaft inertia and effort cap. Bilateral contact on the
   short block is measured (2026-11-28): judge contact per finger link, use the
-  scoped sensor topics, and keep the block clear of the `left3` bar. Next,
-  integrate the complete mobile base,
-  articulation and contact feedback into the GUI. Keep existing Fortress
-  projects on their current engine during this work. Run
+  scoped sensor topics, and keep the block clear of the `left3` bar. Run
   `scripts/provision_harmonic_ros2_control.sh` for the isolated, pinned
   Harmonic build. Its printed prefix links to `libgz-sim8`. Apply the
   prefix only to the Harmonic launch. The system Humble package stays
-  available for Fortress. Run `scripts/prepare_f100_harmonic.py --urdf <installed-drive.urdf> --output <SSD-directory>`
-  to build the mounted robot SDF, ROS description and controller profile.
-  The generator checks the source receipt, makes the followers state-only
-  in ros2_control and authors their native SDF mimic constraints.
+  available for Fortress. Prepare with `scripts/prepare_f100_harmonic.py`
+  and `--arm-control native`. This setup keeps ROS 2 wheel commands and
+  moves the bounded arm position control into the physics update. Run the
+  [mounted qualifier](status/evidence/r143-pro630-f100-2026-11-20/README.md#mounted-harmonic-test)
+  on the prepared variant for unloaded shaft, follower and chassis feedback.
+  Then transfer the block fixture to the mounted plant and measure contact
+  under gravity through release. The regular GUI fetch still needs a
+  Harmonic control adapter and a loaded mission.
   [Measured fixture](status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-linkage-fixture-2026-11-28.json) ·
   [Humble build instructions](https://control.ros.org/humble/doc/gz_ros2_control/doc/index.html#building-from-source) · [Gazebo Physics 7 mimic feature](https://gazebosim.org/api/physics/7/classgz_1_1physics_1_1SetMimicConstraintFeature.html).
 - **Stretch loaded transport.** Reuse the tested original Stretch camera

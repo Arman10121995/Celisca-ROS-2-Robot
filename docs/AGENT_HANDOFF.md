@@ -4,20 +4,25 @@ November 28 manipulation: preserve the measured loaded PyBullet F100
 opt-in profile, including the single shaft effort, both pads, measured
 release and final clearance. The Isaac profile uses actual-pose gravity compensation within the same
 effort budgets. It completed the normal GUI fetch and final back-away.
-Preserve the measured 1.25 mm alignment gate while adding repeats and
-completing the Gazebo linkage.
+Preserve the measured 1.25 mm alignment gate while adding repeats. On
+Harmonic, reuse the calibrated single-shaft fixture and the native mounted
+position drive. The fixed flange held the 40 g short block. With the complete
+robot under gravity, the direct-control screen passed jaw and forward
+motion and fell short of the lateral target. The next checks are lateral
+traction, contact on the mounted robot and the normal GUI fetch.
+[Harmonic reproduction](status/evidence/r143-pro630-f100-2026-11-20/README.md#mounted-harmonic-test).
 [PyBullet receipt](status/evidence/r143-pro630-f100-2026-11-20/bullet-gui-full-fetch-2026-11-27.json) · [Isaac receipt](status/evidence/r143-pro630-f100-2026-11-20/isaac-gui-full-fetch-2026-11-28.json).
 
 The original Stretch passed the camera-guided local cylinder pick and
 Pickup bench release. Preserve matched scene and source IDs, the stopped
 base gate, supported-release checks and the captured motor reference.
-The original Stretch also passed the 1.13 m loaded Nav2 leg with both
-costmap acknowledgements after correcting its odometry frame. Replay
-placement at a near-side Delivery bench offset with telescope alignment.
-Measure the held cylinder through the complete supported release. The Panda stepped-part
-placement in MuJoCo also passed. Preserve its full compound projection
-and measured upright, settled release.
-[Stretch receipt](status/evidence/r59-stretch-camera-2026-11-27/gui-camera-pick-supported-release-2026-11-28.json) · [Stepped part receipt](status/evidence/r57-urdf-arm-pick-place-2026-11-17/mujoco-gui-stepped-part-place-2026-11-28.json).
+The original Stretch completed the loaded MuJoCo GUI delivery in three
+replays, including two costmap acknowledgements and supported release.
+Preserve the near-side offset, telescope alignment and source lift axis.
+Continue other maps, payloads and backends from the measured scope.
+The Panda stepped-part placement in MuJoCo also passed. Preserve its
+full compound projection and measured upright, settled release.
+[Stretch delivery receipt](status/evidence/r59-stretch-camera-2026-11-27/gui-loaded-delivery-run1-2026-11-28.json) · [Stepped part receipt](status/evidence/r57-urdf-arm-pick-place-2026-11-17/mujoco-gui-stepped-part-place-2026-11-28.json).
 
 November 22 F100 loaded pickup: PyBullet's fixed-base replay with added
 transmission inertia, 100 solver iterations, four non-contact iterations

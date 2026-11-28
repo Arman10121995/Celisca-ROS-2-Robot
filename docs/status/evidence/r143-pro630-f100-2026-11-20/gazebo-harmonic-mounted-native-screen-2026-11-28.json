@@ -1,0 +1,92 @@
+{
+  "passed": false,
+  "scope": "mounted unloaded F100 and mecanum motion, direct ROS and Gazebo controls",
+  "source_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+  "model_sha256": "4709b56aab232f9310feab7b668cb9468a612beefbd385fcfc9151b31ffd296b",
+  "open_shaft_rad": [
+    0.5499539971351624,
+    0.5500922203063965
+  ],
+  "closed_shaft_rad": [
+    3.4953609429067e-07,
+    3.365687734913081e-05
+  ],
+  "max_follower_error_rad": 6.2575563788414e-06,
+  "max_arm_home_error_rad": 0.04019331559538841,
+  "peak_shaft_rate_rad_s": 0.19217383861541748,
+  "forward_x_m": 0.45094511906006735,
+  "lateral_y_m": 0.11103229337881051,
+  "halt_drift_m": 0.0006051497509368723,
+  "forward_start_pose": [
+    0.0044649400244878065,
+    0.00213446727837717,
+    0.007050750879964068,
+    -0.0015449460842095592,
+    -0.0005754818018204431,
+    0.0027594274144725206,
+    0.9999948304376194
+  ],
+  "strafe_start_pose": [
+    0.4554100590845552,
+    -0.003544054824068135,
+    0.007101099621635729,
+    -0.0009624464864813469,
+    -0.00213120661303724,
+    -0.0007233281132428348,
+    0.9999970059661746
+  ],
+  "stop_pose": [
+    0.4523057313544864,
+    0.10748823855474238,
+    0.00721979797882169,
+    -0.0009769553531140127,
+    -0.00035960747156349714,
+    0.0021432072568335673,
+    0.9999971685176539
+  ],
+  "final_pose": [
+    0.45278550651789423,
+    0.10785705017825216,
+    0.007204567578728616,
+    -0.0006855319912257192,
+    -0.0002839391915620998,
+    0.0021195520236451802,
+    0.9999974887867963
+  ],
+  "samples": 418,
+  "date": "2026-11-28",
+  "backend": "Gazebo Harmonic 8.15.0 / Bullet Featherstone",
+  "base_revision": "9f7d5784",
+  "robot": "asset_elephant_myagv_pro_pro630_f100",
+  "gravity_m_s2": -9.81,
+  "payload": false,
+  "gui": false,
+  "acceptance_gates": {
+    "open_shaft_rad": [
+      0.5,
+      0.6
+    ],
+    "closed_abs_shaft_rad": 0.04,
+    "peak_shaft_rate_rad_s": 0.5,
+    "max_follower_error_rad": 0.03,
+    "max_arm_home_error_rad": 0.15,
+    "forward_x_m": 0.2,
+    "lateral_y_m": 0.15,
+    "halt_drift_m": 0.04
+  },
+  "failed_gates": [
+    "lateral_y_m"
+  ],
+  "source_authoring": "scripts/prepare_f100_harmonic.py --arm-control native",
+  "raw_sources": {
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-simclock-l0bYsu/mounted/report.json": "d194eb37bf01a0783af556cd95c774f78e4407c5df40b606636acf97e5d0c701",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-simclock-l0bYsu/mounted/trace.json": "c28f5ec77f7f123f3f07cdcef560fbf0956e2116cf12da160cce59eda3933dee",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-simclock-l0bYsu/mounted/world.sdf": "7d94eb9a09c806c71daeb2c6e14eebcd202b97be58a515f77493a07ff09e6c36",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-simclock-l0bYsu/mounted/controllers.log": "d2a4277c209655f9a8f536cd7d00bf62c9d0a065a7a5891f9fc844ac6a5688cd",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-simclock-l0bYsu/mounted/gazebo.log": "e98846526cbebe7754759f2eff255433282cb21af26ee5b03cca17aa4813e584",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-simclock-l0bYsu/mounted/robot-state-publisher.log": "a712c048b3f63d0a9faac3581d83115acc508feb6f7334a00e7a65d119c81f6a",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-native-sensors-ivJylq/model/robot.sdf": "4709b56aab232f9310feab7b668cb9468a612beefbd385fcfc9151b31ffd296b",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-native-sensors-ivJylq/model/adaptations.json": "001d91c16e20d318710b1c9052e7974b50356991c2461aea15fe421fc7be9c31",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-native-sensors-ivJylq/model/controllers.yaml": "5a4f27b39738e019da840f6cf7ab33052a6b75363d2024e0386a7c434bfc276e"
+  }
+}

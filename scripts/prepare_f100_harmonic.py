@@ -11,6 +11,17 @@ import numpy as np
 import yaml
 
 
+NATIVE_ARM_GAINS = {
+    'pro630_joint1_to_base': (25., .5),
+    'pro630_joint2_to_joint1': (70., 1.2),
+    'pro630_joint3_to_joint2': (40., .45),
+    'pro630_joint4_to_joint3': (8., .06),
+    'pro630_joint5_to_joint4': (5., .035),
+    'pro630_joint6_to_joint5': (2., .025),
+    'pro630_gripper_controller': (6., .10),
+}
+
+
 def element(parent, tag, text):
     child = ET.SubElement(parent, tag)
     child.text = str(text)
@@ -44,7 +55,43 @@ def enforce_physical_inertia(urdf):
     return changes
 
 
-def prepare(source_urdf, output):
+def add_native_arm_controllers(model, articulation):
+    joints = articulation['joints']
+    if joints.keys() != NATIVE_ARM_GAINS.keys():
+        raise ValueError('The Harmonic position gains require the reviewed F100 arm joints.')
+    for name, contract in joints.items():
+        kp, kd = NATIVE_ARM_GAINS[name]
+        controller = ET.SubElement(model, 'plugin', filename='gz-sim-joint-position-controller-system',
+                                   name='gz::sim::systems::JointPositionController')
+        parameters = dict(joint_name=name, p_gain=kp, d_gain=kd, i_gain=0.,
+                          cmd_min=-contract['effort'], cmd_max=contract['effort'],
+                          position_cmd_min=contract['lower'], position_cmd_max=contract['upper'],
+                          initial_position=articulation['home'][name], use_velocity_commands='false')
+        for key, value in parameters.items():
+            element(controller, key, value)
+
+
+def add_finger_contact_sensors(model):
+    """Publish scoped contact data even when Featherstone credits a neighboring collider."""
+    topics = {}
+    for side in ('left', 'right'):
+        link_name = f'pro630_gripper_{side}1'
+        link = model.find(f"link[@name='{link_name}']")
+        shapes = [collision.get('name') for collision in link.findall('collision')]
+        if len(shapes) != 3 or sum('_pad_contact_' in name for name in shapes) != 1:
+            raise ValueError(f'Expected the source mount, finger and pad collisions on {link_name}.')
+        topics[side] = []
+        for index, collision in enumerate(shapes, start=1):
+            sensor_name = f'f100_{side}_contact_{index}'
+            sensor = ET.SubElement(link, 'sensor', name=sensor_name, type='contact')
+            element(sensor, 'always_on', 'true')
+            element(sensor, 'update_rate', 100)
+            element(ET.SubElement(sensor, 'contact'), 'collision', collision)
+            topics[side].append(f'model/{model.get("name")}/link/{link_name}/sensor/{sensor_name}/contact')
+    return topics
+
+
+def prepare(source_urdf, output, arm_control='effort'):
     source_urdf = source_urdf.resolve(strict=True)
     source = source_urdf.read_bytes()
     asset = json.loads(source_urdf.with_name('integration.json').read_text())
@@ -66,19 +113,20 @@ def prepare(source_urdf, output):
         joint = ET.SubElement(system, 'joint', name=joint_name)
         for state in ('position', 'velocity', 'effort'):
             ET.SubElement(joint, 'state_interface', name=state)
-        if joint_name in powered:
+        if joint_name in powered and arm_control == 'effort':
             channel = ET.SubElement(joint, 'command_interface', name='effort')
             cap = powered[joint_name]['effort']
             for name, value in (('min', -cap), ('max', cap)):
                 ET.SubElement(channel, 'param', name=name).text = str(value)
-        else:
+        if joint_name in links:
             source_joint = urdf.find(f"joint[@name='{joint_name}']")
             source_joint.remove(source_joint.find('mimic'))
 
     config = yaml.safe_load(source_urdf.with_name('controllers.yaml').read_text())
-    manager = config['controller_manager']['ros__parameters']
-    manager['f100_arm_effort_controller'] = {'type': 'effort_controllers/JointGroupEffortController'}
-    config['f100_arm_effort_controller'] = {'ros__parameters': {'use_sim_time': True, 'joints': list(powered)}}
+    if arm_control == 'effort':
+        manager = config['controller_manager']['ros__parameters']
+        manager['f100_arm_effort_controller'] = {'type': 'effort_controllers/JointGroupEffortController'}
+        config['f100_arm_effort_controller'] = {'ros__parameters': {'use_sim_time': True, 'joints': list(powered)}}
     controllers = output / 'controllers.yaml'
     controllers.write_text(yaml.safe_dump(config, sort_keys=False))
     plugin = urdf.find("gazebo/plugin[@name='ign_ros2_control::IgnitionROS2ControlPlugin']")
@@ -98,6 +146,10 @@ def prepare(source_urdf, output):
     sdf = ET.fromstring(result.stdout)
     sdf.set('version', '1.11')
     model = sdf.find('model')
+    contact_topics = {}
+    if arm_control == 'native':
+        add_native_arm_controllers(model, articulation)
+        contact_topics = add_finger_contact_sensors(model)
     for follower, spec in links.items():
         axis = model.find(f"joint[@name='{follower}']/axis")
         mimic = ET.SubElement(axis, 'mimic', joint=leader, axis='axis')
@@ -120,8 +172,8 @@ def prepare(source_urdf, output):
     subprocess.run(['gz', 'sdf', '-k', str(target)], check=True, timeout=45)
     (output / 'adaptations.json').write_text(json.dumps(dict(
         source_sha256=asset['description_sha256'], adjusted_wheel_inertia=restored_inertia,
-        reflected_shaft_inertia_kg_m2=reflected, powered_arm_joints=list(powered),
-        passive_followers=list(links)), indent=2) + '\n')
+        reflected_shaft_inertia_kg_m2=reflected, arm_control=arm_control, powered_arm_joints=list(powered),
+        passive_followers=list(links), finger_contact_topic_suffixes=contact_topics), indent=2) + '\n')
     return target
 
 
@@ -129,12 +181,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--urdf', required=True, type=Path, help='pinned installed F100 drive.urdf')
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--arm-control', choices=('effort', 'native'), default='effort',
+                        help='ROS effort interface or simulation-rate force-limited position control')
     args = parser.parse_args()
     output = args.output.resolve()
     if output.parent.stat().st_dev == Path('/').stat().st_dev:
         parser.error('Place the output directory on the mounted SSD.')
     output.mkdir()
-    print(prepare(args.urdf, output))
+    print(prepare(args.urdf, output, args.arm_control))
 
 
 if __name__ == '__main__':
