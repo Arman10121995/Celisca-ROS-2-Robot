@@ -4506,6 +4506,7 @@ tasks:
     title: Robot-class qualification
   R6:
     validation_20261122: 'Claude V9: Bumperbot MuJoCo nav_obstacle mission clean vs seeded scan noise 0.05 m + 20 percent dropout and a 20-50 s half-scan occlusion, seeds 1-3, 9/9 passed; no failure, so recovery time not yet measured. docs/status/evidence/v9-sensor-faults-2026-11-22/README.md'
+    validation_20261128: 'Claude V9: harder scan faults on the MuJoCo Bumperbot mission force recoveries: 1 s scan delay 3/3 (recoveries cost 8-9 s), 10 percent near outliers 2/3, ranges 0.6 m short for 30 s 0/3 with goals aborting during the fault, clean 3/3. docs/status/evidence/v9-harder-faults-2026-11-28/README.md'
     validation_20261128: 'Claude V2: Bumperbot mission on nav_warehouse 4/4, small_house 3/4 (Gazebo goal B final turn did not settle) and simple_office 3/4 after two fixes (PyBullet/Isaac world planes now a 0.1 m slab under the surface, the old 1 cm centred slab clamped the 5 mm caster at 9.5 kN; simple_office regenerated as a 0.04 m + 0.3 m two-slice grid that includes a 5.6 cm floor board). Gazebo simple_office AMCL drift in the wall-less room remains. docs/status/evidence/v2-more-maps-2026-11-28/README.md'
     owner: cline-agent
     state: partial

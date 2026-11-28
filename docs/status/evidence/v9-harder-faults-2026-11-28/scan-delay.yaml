@@ -1,0 +1,8 @@
+# V9 harder stratum: every scan is delivered 1.0 s late from 20 s to 60 s of simulation time.
+seed: 7
+relays:
+- input: /scan_clean
+  output: /scan
+  type: LaserScan
+  faults:
+  - {kind: delay, seconds: 1.0, start_s: 20, end_s: 60}

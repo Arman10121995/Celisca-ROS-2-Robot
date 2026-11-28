@@ -28,6 +28,15 @@ November 28 Claude: **V5 PX4 manual flight in 12 more worlds: 11 passed.** The X
 
 November 28 Claude: **V11 Isaac in the concurrent coordinator: 5 of 5.** The Bumperbot Nav2 workload passed on Isaac alone (0.031 / 0.017 m) and twice beside MuJoCo (MuJoCo kept real-time factor 0.96; Isaac 0.77). The first pass with the 800 % CPU budget stopped every Isaac job (its tree uses about 1000 %), which left MuJoCo passing beside it; Isaac now needs `max_cpu_percent: 1200`. [Round](evidence/v11-isaac-concurrency-2026-11-28/README.md)
 
+November 28 Claude: **V9 harder scan faults force recoveries (implemented, experimental).** On the MuJoCo Bumperbot mission, three seeds each:
+
+- A 1 s scan delay passed 3/3. Two runs needed recoveries, which cost 8–9 s at resume A.
+- 10 % near-range outliers passed 2/3. Seed 3 aborted after 28 collision stops.
+- Ranges 0.6 m short for 30 s passed 0/3. Every resume A aborted during the fault (start in lethal space, collision stops). Goal B then passed twice after the fault ended.
+- Clean runs passed 3/3.
+
+[Round](evidence/v9-harder-faults-2026-11-28/README.md)
+
 November 28 Claude: **V7 flocking travels (implemented, experimental).** A `migrate` swarm option steers flocking members toward a shared heading, using their measured world heading, but only in the straight-on states where a member sees its peers. Three Bumperbots in Gazebo `nav_empty` moved 6.19 and 6.38 m in 120 s, with all pairs within sensing range 85 and 100 % of the time; before, they moved under 1 m. Migrating while searching for lost peers too scattered the group (33–53 %) and was reverted. [Round](evidence/v7-swarm-flocking-2026-11-28/README.md#migration)
 
 November 28 Claude: **V1 vacuum 15 of 15 after two oomwoo contact fixes (implemented, experimental).** A contact dump located the MuJoCo office rooms freeze. The casters reached the wheels' contact plane, so MuJoCo carried the 9.75 kg robot on them (~96 N) while the drive wheels had 0-9 N. Along the kitchen window wall, the full-friction rim pressed in at 25-30 N and lifted a drive wheel, which is why every freeze happened at x = 9.13. The casters now stop 2 mm above the wheel plane, and the body and bumper slide at mu 0.2. All three jobs then passed on Gazebo, MuJoCo (twice), PyBullet and Isaac, docked within 0.064 m and 4.3°. [Round](evidence/v1-vacuum-caster-shell-2026-11-28/README.md)

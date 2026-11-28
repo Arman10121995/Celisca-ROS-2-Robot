@@ -1,0 +1,8 @@
+# V9 harder stratum: 10 % of ranges read at 30 % of their length (phantom near returns) from 20 s to 60 s.
+seed: 7
+relays:
+- input: /scan_clean
+  output: /scan
+  type: LaserScan
+  faults:
+  - {kind: outlier, probability: 0.1, scale: 0.3, start_s: 20, end_s: 60}
