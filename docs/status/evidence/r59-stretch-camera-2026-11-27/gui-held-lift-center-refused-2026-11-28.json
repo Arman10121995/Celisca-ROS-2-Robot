@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-28",
+  "revision": "7b943af4 with GUI bench offsets, DWB footprint critic and original native AMCL tuning, before the lift-axis change",
+  "scope": "Normal GUI original Stretch RGB-D cylinder pickup and attempted loaded delivery on mobile_manipulation_lab_cylinder in MuJoCo.",
+  "passed": false,
+  "robot": "menagerie_hello_robot_stretch",
+  "map": "mobile_manipulation_lab_cylinder",
+  "simulator": "mujoco",
+  "source_sha256": "4f33408242b90acbe4ca0f4b544ca5efae4f423c92ef71358f0977ec0b03a316",
+  "scene_id": "6b6c35e2c614f911f04dcc8d7599b0abcfb234c4bc149218e66576b3c69f81f0",
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=menagerie_hello_robot_stretch simulator:=mujoco use_sim_time:=true map_name:=mobile_manipulation_lab_cylinder world_package:=robot_lab_maps world_name:=mobile_manipulation_lab_cylinder world_path:=/workspace/molar/robot_lab_runtime/external_assets/worlds/mobile_manipulation_lab_cylinder/a021c7de3b429c0d5d0679457b0b162a1e950ed64a88da47dfa50be051784623/worlds/mobile_manipulation_lab_cylinder.world map_yaml:=/workspace/molar/robot_lab_runtime/external_assets/worlds/mobile_manipulation_lab_cylinder/a021c7de3b429c0d5d0679457b0b162a1e950ed64a88da47dfa50be051784623/maps/map.yaml mode:=display gui:=false perception:=none enable_native_mobile:=true native_task:=nav",
+  "steps_completed": 4,
+  "measured_close": {
+    "stamp": 34.979999999996785,
+    "relative": [
+      0.001174594590991361,
+      -0.0011381356433446815,
+      0.03437851027087178
+    ],
+    "left_force": 1.844989600282877,
+    "right_force": 1.8631250517152138,
+    "supported": false,
+    "speed": 0.0003133458513410938
+  },
+  "terminal_reason": "ValueError: No collision-free source IK candidate within the bounded search: Object/target is outside this stopped-base reach; reposition the base",
+  "terminal_position_xy_yaw": [
+    -0.0001642987510296869,
+    0.0003891334355035021,
+    -0.00888144605068611
+  ],
+  "raw_sources": {
+    "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/stretch-loaded-bench-offset-20261128-SLzEf7/gui/report.json": "78b7f7ad8ee719e5690e2d6a62686b532652a890aec9ebe29247837ec0a4c3fc",
+    "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/stretch-loaded-bench-offset-20261128-SLzEf7/runtime/mobile-tasks/20261128-153224-36d880da18dd457db0111051b75b77c3.jsonl": "4def322157711b6542bed845f0abc83957577fd8e76407facdc23ab0cab6e82a"
+  }
+}

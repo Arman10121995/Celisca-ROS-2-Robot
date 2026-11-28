@@ -188,6 +188,22 @@ class NativeMobileTasks:
         local = (corners-data.geom_xpos[support]) @ data.geom_xmat[support].reshape(3, 3)
         return bool(np.all(np.abs(local[:, :2]) <= model.geom_size[support, :2]+.001))
 
+    def _held_lift_target(self, step):
+        model, data, mj = self.node.model, self.node.data, self.node.mujoco
+        obj, _ = self.object_bodies(step)
+        keys = ('left_body', 'right_body')
+        if (self.gripped_body != obj or self.gripped_step is None
+                or any(step[key] != self.gripped_step[key] for key in keys)):
+            raise ValueError('Held lift requires the same payload and pads as the measured close')
+        contact = self.measure_object(self.gripped_step)
+        if min(contact['left_force'], contact['right_force']) < .1:
+            raise ValueError('Held lift requires measured opposing pad contact')
+        lift = mj.mj_name2id(model, mj.mjtObj.mjOBJ_JOINT, 'joint_lift')
+        if lift < 0 or data.xaxis[lift, 2] < .95:
+            raise ValueError('Held lift requires the reviewed upward lift axis and a level base')
+        pads = [mj.mj_name2id(model, mj.mjtObj.mjOBJ_BODY, step[key]) for key in keys]
+        return pad_midpoint(model, data, pads) + data.xaxis[lift] * step['offset'][2]
+
     def _support_target(self, step):
         """Solve for a pad midpoint using the actual grasp and support surface."""
         model, data, mj = self.node.model, self.node.data, self.node.mujoco
@@ -396,7 +412,9 @@ class NativeMobileTasks:
 
     def begin_reach(self, step):
         source=step.get('pose_source','native_truth')
-        if 'support_geom' in step:
+        if step.get('lift_held'):
+            step = dict(step, target_xyz=self._held_lift_target(step).tolist(), keep_orientation=True)
+        elif 'support_geom' in step:
             target = self._support_target(step)
             step = dict(step, target_xyz=target.tolist(), keep_orientation=True)
             self.record(support_geometry=step['support_geom'], pad_target_m=step['target_xyz'])

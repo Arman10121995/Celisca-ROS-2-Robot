@@ -100,6 +100,12 @@ def validate_task(document, source_sha256, scene_id, channels, allow_navigation)
                 if 'align_to_reach' in step and (
                         step['align_to_reach'] is not True or 'support_geom' not in step or step.get('support_retreat')):
                     raise ValueError('Telescope alignment requires a named placement support.')
+                if 'lift_held' in step:
+                    if (step['lift_held'] is not True or 'support_geom' in step or 'target_xyz' in step
+                            or 'orientation_wxyz' in step or step.get('pose_source', 'native_truth') != 'native_truth'
+                            or offset[:2] != [0., 0.] or not .03 <= offset[2] <= .25):
+                        raise ValueError('Held lift requires a 3–25 cm lift-axis offset from the measured pads.')
+                    step['keep_orientation'] = True
                 if not isinstance(step.get('keep_orientation',False),bool):
                     raise ValueError('Keep-orientation must be a boolean')
                 if 'orientation_wxyz' in step:

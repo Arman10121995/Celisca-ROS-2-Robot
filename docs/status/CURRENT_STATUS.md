@@ -36,6 +36,13 @@ arrival found collision-inspected approach and descent routes. The physical
 release remains pending.
 [Odometry frame diagnosis](evidence/r59-stretch-camera-2026-11-27/gui-loaded-nav-frame-diagnosis-2026-11-28.json) · [Loaded transit](evidence/r59-stretch-camera-2026-11-27/gui-loaded-nav-baseframe-2026-11-28.json) · [Bench planning replay](evidence/r59-stretch-camera-2026-11-27/delivery-bench-planning-replay-2026-11-28.json).
 
+A later replay closed on the cylinder with 1.84 and 1.86 N on the pads
+and stopped when the lift's world XYZ target was unreachable. The pickup
+recipe now lifts from the measured pad midpoint along the source lift axis
+and keeps the grasp orientation. The task still checks opposing contact
+before lift and physical custody before base motion.
+[Lift diagnosis](evidence/r59-stretch-camera-2026-11-27/gui-held-lift-center-refused-2026-11-28.json).
+
 November 28 Codex: a fixed-flange F100 component on Gazebo Harmonic tracked
 all five passive followers from one effort-controlled shaft. The shaft
 responded to a 0.05 N·m external wrench on a follower. The prior run

@@ -5,7 +5,7 @@ import pytest
 
 mj=pytest.importorskip('mujoco')
 from robot_lab_utils.native_actuation import position_channels
-from robot_lab_utils.native_control_kinematics import ControlKinematics
+from robot_lab_utils.native_control_kinematics import ControlKinematics, pad_midpoint
 
 
 XML='''<mujoco><compiler autolimits="true"/><worldbody>
@@ -199,6 +199,9 @@ def test_native_placement_uses_pad_offset_and_requires_contact_on_the_named_supp
     task.gripped_step.pop('support_geom')
     measure = task.measure_object
     task.measure_object = lambda step: dict(supported=False, left_force=.2, right_force=.3)
+    lift = dict(step, offset=[0., 0., .1])
+    midpoint = pad_midpoint(model, data, [model.body('left').id, model.body('right').id])
+    np.testing.assert_allclose(task._held_lift_target(lift), midpoint + [0., 0., .1], atol=1e-7)
     np.testing.assert_allclose(task._support_target(step), [.34, 0., .12], atol=1e-7)
     np.testing.assert_allclose(task._support_target(dict(step, align_to_reach=True, offset=[.03, .02, 0.])),
                                [.37, 0., .12], atol=1e-7)

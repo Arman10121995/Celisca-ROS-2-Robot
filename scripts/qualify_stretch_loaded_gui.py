@@ -25,6 +25,20 @@ def main():
     app = SimulationLauncherGui()
     articulation = app.arm_tab.articulation
     panel = articulation.mobile_tasks
+    carry_trace = []
+
+    def task_finished():
+        state = panel.state
+        if not panel.task_id or state.get('task_id') != panel.task_id:
+            return False
+        observation = state.get('object_measurement', {})
+        stamp = observation.get('stamp', 0.)
+        if (state.get('state') in ('navigating', 'navigation_settle')
+                and state.get('payload_confirmed') and observation
+                and (not carry_trace or stamp > carry_trace[-1]['stamp'])):
+            carry_trace.append(dict(observation, physical_pose=state['physical_pose'],
+                                    footprint_consumers=state['costmap_footprint_consumers']))
+        return not state.get('active')
 
     def wait(check, seconds, stage):
         deadline = time.monotonic() + seconds
@@ -107,13 +121,13 @@ def main():
             raise RuntimeError(panel.status.get())
 
         press(panel.buttons['run'], panel.editable, 15., 'run task')
-        wait(lambda: bool(panel.task_id and panel.state.get('task_id') == panel.task_id
-                          and not panel.state.get('active')), 700., 'terminal measurement')
+        wait(task_finished, 700., 'terminal measurement')
         result = panel.state
         journal = [json.loads(line) for line in Path(result['journal']).read_text().splitlines()]
         report['passed'] = (
             report['panel_selected'] and result['state'] == 'measured_steps_reached'
             and result['object_outcome'] == 'released' and result['step'] == 14
+            and bool(carry_trace)
             and any(set(row.get('navigation_footprint', {}).get('receipts', {})) == {'local', 'global'}
                     for row in journal)
             and any(row.get('nav2_result') == GoalStatus.STATUS_SUCCEEDED for row in journal)
@@ -134,6 +148,7 @@ def main():
         report['launch_returncode'] = app.process.poll() if app.process else None
         report['passed'] = report['passed'] and report['launch_returncode'] == 0
         report['wall_s'] = round(time.monotonic() - started, 3)
+        (args.output / 'loaded-carry.json').write_text(json.dumps(carry_trace, indent=2) + '\n')
         (args.output / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
         (args.output / 'gui-output.log').write_text(app.output.get('1.0', 'end'))
         app._on_close()

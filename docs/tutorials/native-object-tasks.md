@@ -55,7 +55,8 @@ translation, not a source-gripper orientation. Use the pad orientation options
 below to align the physical fingers. A source wrist may not reach every pose.
 
 **Add local pick recipe** adds: open, approach from the selected direction, reach
-its collision-geometry centre, close until both pads have contact, lift 10 cm,
+its collision-geometry centre, close until both pads have contact, lift 10 cm
+from the measured pad midpoint along the lift axis,
 confirm sustained measured grasp, and collision-check telescope retraction.
 It adds steps only; **Run task** executes them. You can reorder/remove steps,
 insert a different object-relative reach offset, or use taught configurations.

@@ -179,7 +179,9 @@ class MobileTaskControls(ttk.LabelFrame):
             self.status.set(str(exc))
 
     def object_step(self, kind, **values):
-        if kind=='reach_object' and 'support_geom' not in values:
+        if kind == 'reach_object' and values.get('lift_held'):
+            values['keep_orientation'] = True
+        elif kind=='reach_object' and 'support_geom' not in values:
             if 'target_xyz' not in values and 'pose_source' not in values:
                 source=getattr(self,'pose_source',None)
                 values['pose_source']=POSE_SOURCES.get(
@@ -260,7 +262,7 @@ class MobileTaskControls(ttk.LabelFrame):
                 approach,
                 descent,
                 self.object_step('grip',operation='close'),
-                self.object_step('reach_object',offset=[0.,0.,.10],pose_source='native_truth'),
+                self.object_step('reach_object', offset=[0., 0., .10], pose_source='native_truth', lift_held=True),
                 self.object_step('object_check',condition='grasped'),
                 self.object_step('stow_arm')])
         except (ValueError,tk.TclError) as exc:self.status.set(str(exc))
