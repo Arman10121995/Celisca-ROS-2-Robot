@@ -21,8 +21,10 @@ backend and execution path.
   newer physics-7 mimic constraint are different contracts. The Harmonic
   Bullet Featherstone fixture now tracks all five followers and transmits
   a known external wrench to the single shaft. Reuse its mounted gripper
-  geometry, effective shaft inertia and effort cap. Next measure bilateral
-  pad contact on the short block, then integrate the complete mobile base,
+  geometry, effective shaft inertia and effort cap. Bilateral contact on the
+  short block is measured (2026-11-28): judge contact per finger link, use the
+  scoped sensor topics, and keep the block clear of the `left3` bar. Next,
+  integrate the complete mobile base,
   articulation and contact feedback into the GUI. Keep existing Fortress
   projects on their current engine during this work. Run
   `scripts/provision_harmonic_ros2_control.sh` for the isolated, pinned

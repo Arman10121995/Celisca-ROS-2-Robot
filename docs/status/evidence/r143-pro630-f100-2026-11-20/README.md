@@ -28,6 +28,29 @@ installed model hash. Bilateral contact, a free payload and the mounted
 Gazebo GUI workflow remain open.
 [Fixture receipt](gazebo-harmonic-linkage-fixture-2026-11-28.json) · [Gazebo wrench interface](https://gazebosim.org/api/sim/8/classgz_1_1sim_1_1systems_1_1ApplyLinkWrench.html).
 
+## Gazebo Harmonic bilateral contact (Claude, November 28)
+
+**Status: implemented, experimental.** In the same fixture, both fingers now hold the real short block. This is a component fixture, not a mounted or mobile fetch.
+
+Three problems were found:
+
+- **No contact messages.** The earlier contact stage heard nothing because the pad sensors publish on the scoped default topics (`/world/<w>/model/<m>/link/<l>/sensor/<s>/contact`). The custom `<topic>` is ignored.
+- **Wrong collision names.** Bullet Featherstone credits contacts to the mount or finger collision even where only the pad can reach. Contact is therefore judged per finger link.
+- **Linkage bar in the way.** The `left3` bar stopped the 40 mm test cube, both at its old pose and when squared to the pads.
+
+Results with the 40 × 40 × 90 mm short block, long axis along the fingers and squared to the pad faces:
+
+| Case | Result |
+|---|---|
+| Static block, centre x 0.177 m, 2 runs | Both fingers 2.4–3.5 N, no load on the linkage bar, shaft 0.49 rad |
+| Free 40 g block, centre x 0.187 m | Held at 3.03 N on each finger, drift below 1 mm over 10 s |
+| Pull-out along the fingers, 0.39 N (1× weight) | Slip 0.15 mm |
+| Pull-out, 1.57 N (4× weight) | Slip 0.47 mm |
+| Free block, centre x 0.177 m | Pushed out of the jaws at spawn, never gripped |
+
+The mounted F100 in Harmonic (base, arm, gravity) and its GUI fetch remain open.
+[Bilateral contact receipt](gazebo-harmonic-bilateral-contact-2026-11-28.json).
+
 The isolated Humble `gz_ros2_control` build now links to Harmonic
 `libgz-sim8`. Run `scripts/provision_harmonic_ros2_control.sh` from the
 workspace to reproduce the pinned build and check the library.

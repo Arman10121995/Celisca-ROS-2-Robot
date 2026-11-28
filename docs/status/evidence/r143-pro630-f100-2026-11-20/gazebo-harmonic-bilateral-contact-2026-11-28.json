@@ -1,0 +1,268 @@
+{
+  "date": "2026-11-28",
+  "author": "Claude (continuing the Codex Harmonic fixture)",
+  "simulator": "Gazebo Harmonic 8.15.0 / gz-physics 7.9.0 Bullet Featherstone, zero gravity, world-fixed flange",
+  "fixture": "Codex gazebo-f100-contact fixture (installed F100 flange/gripper subset, five native SDF mimic followers, reflected shaft inertia 0.003 kg m2, shaft effort cap 0.35 N m)",
+  "source_model_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+  "qualification": "implemented, experimental; component fixture only, not a mounted or mobile Gazebo fetch",
+  "findings": [
+    "The contact sensors publish on the scoped default topics (/world/<w>/model/<m>/link/<l>/sensor/<s>/contact); the custom <topic> was ignored, so the earlier contact stage heard nothing.",
+    "Bullet Featherstone attributes a link's contacts to its mount/finger collisions even at block positions only the pad can reach, and the pad sensor never fired; contact is judged per finger link.",
+    "Codex's 40 mm cube at the pad midpoint (x 0.144 m) was stopped by the left3 linkage bar; squared to the pads at x 0.142 it intersected that bar.",
+    "The real short block (40 x 40 x 90 mm, long axis along the fingers) clears the bar with its palm face at about 0.142 m (centre x 0.187 m); at 0.177 m a free block was pushed out at spawn."
+  ],
+  "block": {
+    "size_m": [
+      0.04,
+      0.09,
+      0.04
+    ],
+    "mass_kg": 0.04,
+    "pose_world": [
+      0.187,
+      0.0001,
+      0.00022,
+      3.14043,
+      -0.377635,
+      1.574318
+    ],
+    "orientation_rule": "x across the pad faces, y along the finger axis (from link poses captured at the stop)"
+  },
+  "results": {
+    "static_block_x0.177": {
+      "runs": 2,
+      "final_shaft_rad": [
+        0.4899,
+        0.4888
+      ],
+      "finger_force_N_last_2s": {
+        "left1": [
+          3.51,
+          3.02
+        ],
+        "right1": [
+          2.41,
+          2.86
+        ]
+      },
+      "linkage_bar_force_N": 0.0
+    },
+    "free_block_x0.187": {
+      "final_shaft_rad": 0.502,
+      "finger_force_N": {
+        "left1": 3.03,
+        "right1": 3.03
+      },
+      "block_drift_mm_over_10s": 0.6
+    },
+    "free_block_pull_out_1x_weight": {
+      "force_N": 0.3924,
+      "slip_mm": 0.15,
+      "finger_force_N": [
+        1.51,
+        1.51
+      ]
+    },
+    "free_block_pull_out_4x_weight": {
+      "force_N": 1.5696,
+      "slip_mm": 0.47,
+      "finger_force_N": [
+        1.53,
+        1.54
+      ]
+    },
+    "free_block_x0.177": {
+      "outcome": "pushed out of the jaws at spawn (about 0.1 m/s along the finger axis), never contacted"
+    },
+    "bilateral_contact_measured": true,
+    "mobile_fetch_measured": false
+  },
+  "remaining": "Mounted F100 in Harmonic with base, arm and gravity, then the GUI fetch with contact feedback.",
+  "raw_root": "robot_lab_runtime/pro630-gripper-20261120",
+  "raw_sha256": {
+    "contact-20261128-QeUjEw": {
+      "block.sdf": "b9e0f15070b3a7630e0992b5808c5613af1a31a3cc3f344f21cffc10c46e2a16",
+      "controller.log": "cc55387f6ed81bcae19e71227131198d26df11e249203df15a0153acae6b9cc5",
+      "coupling.json": "3c7db58fa2253ede4fd729b040fcaed12fd5ae7c3e25faa907864e3206ecd46e",
+      "fixture.sdf": "d7929202907d120e60e280bb0f2640d3a1ce409f8ac568b37b83c5f75e096553",
+      "run.py": "762f86dc28beed0eddc1d0d4b83df9b7520a5b0798e3dad93d7496f7a2b0803f",
+      "sim.log": "458e602640bbf5f217c7527d4544ccd85d7ad26b6039f7798ea6d0bd53a507d9",
+      "trace.json": "5c4b7363c867cd285abe451da0533088dde4e7628da8418312323c862e353ecf"
+    },
+    "contact-claude-diag1": {
+      "block.sdf": "b9e0f15070b3a7630e0992b5808c5613af1a31a3cc3f344f21cffc10c46e2a16",
+      "controller.log": "6c76dc31f6f7cee907359f3d7e25eb76c48c3f2736d6df252fafa13dbf644162",
+      "coupling.json": "3c7db58fa2253ede4fd729b040fcaed12fd5ae7c3e25faa907864e3206ecd46e",
+      "drive.py": "955f84b9e461fdeed1a3aa0d63f21942e8d90af7be52aa4a26cf4d6d40879a44",
+      "fixture.sdf": "d7929202907d120e60e280bb0f2640d3a1ce409f8ac568b37b83c5f75e096553",
+      "run.py": "86e6f9b307f9f4aecc1d168153951822332d9dd9b3f78c8988d529f4e5368629",
+      "sim.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "topics.txt": "078619f7929fc908837a038e6273f976f8495d25867c22f35bf30823ce6496bd",
+      "trace.json": "20c3d6a5b7b647ae1e93b9328d7d2846a9e1ffd90fc62889174ce84e016d26d9"
+    },
+    "contact-claude-diag3": {
+      "block.sdf": "b9e0f15070b3a7630e0992b5808c5613af1a31a3cc3f344f21cffc10c46e2a16",
+      "controller.log": "c3fc7c60f9efa605172660e5a03fe347b3d7ff4a157822b558f3815078c358be",
+      "coupling.json": "3c7db58fa2253ede4fd729b040fcaed12fd5ae7c3e25faa907864e3206ecd46e",
+      "drive.py": "955f84b9e461fdeed1a3aa0d63f21942e8d90af7be52aa4a26cf4d6d40879a44",
+      "fixture.sdf": "167831371a49b6bc44c06b6043dcb6141d041d146ad23ce5ccb267eb77669dfc",
+      "run.py": "f2d49641ff8d64cfdac022d9a9747ace6f71aba64b7a740f7f26780fffd449e5",
+      "sim.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "topics.txt": "5fa79caf5b0523735c66e81b8fd4685fd5e6a82b2acc86138fabf45d0ec6b879",
+      "trace.json": "ee0ae8849c4e5ba3788b60556b9a72c5512d4df2ff092f66f9a1f1c98c7f6e70"
+    },
+    "contact-claude-x0.155": {
+      "block.sdf": "3157ed01a21bbd3aa8ad67369d0023e6173f0dae84e79dd452bb81fe51d48288",
+      "controller.log": "83c0de8969674219d334ab149e91fd4be6b2a5c8559930416d9fe9e1632e5680",
+      "coupling.json": "3c7db58fa2253ede4fd729b040fcaed12fd5ae7c3e25faa907864e3206ecd46e",
+      "drive.py": "955f84b9e461fdeed1a3aa0d63f21942e8d90af7be52aa4a26cf4d6d40879a44",
+      "fixture.sdf": "167831371a49b6bc44c06b6043dcb6141d041d146ad23ce5ccb267eb77669dfc",
+      "run.py": "f2d49641ff8d64cfdac022d9a9747ace6f71aba64b7a740f7f26780fffd449e5",
+      "sim.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "topics.txt": "5fa79caf5b0523735c66e81b8fd4685fd5e6a82b2acc86138fabf45d0ec6b879",
+      "trace.json": "6c3d41beb2049635e1b099d2642f82378ba1c6d9fb0d0fbda90a621fc0735a49"
+    },
+    "contact-claude-x0.165": {
+      "block.sdf": "49820772c4a95c01acb41b38144b888ccd27e9f70988a4649042706a70df09ca",
+      "controller.log": "265c8da0b9eb913610db21b43febdd8aef864f42ea4518995d080d53f05435da",
+      "coupling.json": "3c7db58fa2253ede4fd729b040fcaed12fd5ae7c3e25faa907864e3206ecd46e",
+      "drive.py": "955f84b9e461fdeed1a3aa0d63f21942e8d90af7be52aa4a26cf4d6d40879a44",
+      "fixture.sdf": "167831371a49b6bc44c06b6043dcb6141d041d146ad23ce5ccb267eb77669dfc",
+      "run.py": "f2d49641ff8d64cfdac022d9a9747ace6f71aba64b7a740f7f26780fffd449e5",
+      "sim.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "topics.txt": "5fa79caf5b0523735c66e81b8fd4685fd5e6a82b2acc86138fabf45d0ec6b879",
+      "trace.json": "276e0620d9c833f7b2f4f9733f6fe8b9d57bc67c0387b664a6b6e44c8c3a64d6"
+    },
+    "contact-claude-x0.175": {
+      "block.sdf": "6371ed0466c5e06c817605c4e31e0679058f4cfe1203a9428191ee2422810c5a",
+      "controller.log": "48b5ccda90e8098662ebce7040a66194f076a9a477bbfe8eb5d6cb1b2c60170b",
+      "coupling.json": "3c7db58fa2253ede4fd729b040fcaed12fd5ae7c3e25faa907864e3206ecd46e",
+      "drive.py": "955f84b9e461fdeed1a3aa0d63f21942e8d90af7be52aa4a26cf4d6d40879a44",
+      "fixture.sdf": "167831371a49b6bc44c06b6043dcb6141d041d146ad23ce5ccb267eb77669dfc",
+      "run.py": "f2d49641ff8d64cfdac022d9a9747ace6f71aba64b7a740f7f26780fffd449e5",
+      "sim.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "topics.txt": "5fa79caf5b0523735c66e81b8fd4685fd5e6a82b2acc86138fabf45d0ec6b879",
+      "trace.json": "9340a3859fc9a84d2bca3d8ff96caf1522af8e4058674682dc662124a5dd14e4"
+    },
+    "contact-claude-aligned-x0.142": {
+      "block.sdf": "1770c127fe7d6714558e4f2a874aeb2e94e109e9a31bd8cdac8ec9129e5cf30c",
+      "controller.log": "d6ab04a19201bc9a7ab3aa00d94232bda690eca6cd07a1194658120c35ae3d4f",
+      "coupling.json": "3c7db58fa2253ede4fd729b040fcaed12fd5ae7c3e25faa907864e3206ecd46e",
+      "drive.py": "c265c968173883ac9af76601259b7b2892af209b884d22b05f3b4f6e96bb0419",
+      "fixture.sdf": "99aebaf8e828e877b6951494faf5729302432052ad44f12e2cc147e214edfc35",
+      "poses.txt": "b15b3a92d9b23d6921b7e5e7f21922c81ec093b933b49dddc4dacb429a1aa892",
+      "run.py": "f2d49641ff8d64cfdac022d9a9747ace6f71aba64b7a740f7f26780fffd449e5",
+      "sim.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "topics.txt": "0fe0ce85c3290f4939d12fc5a070d7822f648d7432c70313b3de67d06f62f3a0",
+      "trace.json": "20b19633e310d2628e641cf58a822e86b6886517a850cd0adbe0b869e01db0e6"
+    },
+    "contact-claude-aligned-x0.150": {
+      "block.sdf": "23cdc372f41f38f0fc67c485fbd0e0ffb6d51edf38766974ae545ab67d8ec446",
+      "controller.log": "2b0f8d9b6da325de124bb7720e4146c96598af8542f7aa1f871900e604ffade4",
+      "coupling.json": "3c7db58fa2253ede4fd729b040fcaed12fd5ae7c3e25faa907864e3206ecd46e",
+      "drive.py": "c265c968173883ac9af76601259b7b2892af209b884d22b05f3b4f6e96bb0419",
+      "fixture.sdf": "99aebaf8e828e877b6951494faf5729302432052ad44f12e2cc147e214edfc35",
+      "poses.txt": "c96609b67865a804f54d7e5f6f2a9c3475e015557e2630a91ea602f72304c014",
+      "run.py": "f2d49641ff8d64cfdac022d9a9747ace6f71aba64b7a740f7f26780fffd449e5",
+      "sim.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "topics.txt": "0fe0ce85c3290f4939d12fc5a070d7822f648d7432c70313b3de67d06f62f3a0",
+      "trace.json": "f649965672bc1d5a91355a51c09d35b3d045cbb15c6ebcc8bbc65b8c3c87387c"
+    },
+    "contact-claude-short-x0.172": {
+      "block.sdf": "c41a3dc8376472f8a651776dc4e7be5e3e30e4cbff9368c85aec5bfa74fd022f",
+      "controller.log": "50812b269e4bc8f753491a264ae6c909ccdf8d0be2be2404802996325477a752",
+      "coupling.json": "3c7db58fa2253ede4fd729b040fcaed12fd5ae7c3e25faa907864e3206ecd46e",
+      "drive.py": "c265c968173883ac9af76601259b7b2892af209b884d22b05f3b4f6e96bb0419",
+      "fixture.sdf": "99aebaf8e828e877b6951494faf5729302432052ad44f12e2cc147e214edfc35",
+      "poses.txt": "ccce0242f1b8a1539452ad8beb5a7d705a828543226eb7f9106d19a823c798f0",
+      "run.py": "f2d49641ff8d64cfdac022d9a9747ace6f71aba64b7a740f7f26780fffd449e5",
+      "sim.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "topics.txt": "0fe0ce85c3290f4939d12fc5a070d7822f648d7432c70313b3de67d06f62f3a0",
+      "trace.json": "c9c13679cadac65752e8460d54e8640a98b0cc0a36a8194e3dbd0c57db5b1584"
+    },
+    "contact-claude-short-x0.177": {
+      "block.sdf": "bb84fd67e5c403d2149f6eb61098e4a7722dfb83c341252f3d1b74afb113f21d",
+      "controller.log": "6ff6eb52e7726124778721d07979cb638fe1b26a5c34faebd9952239ccd8abb8",
+      "coupling.json": "3c7db58fa2253ede4fd729b040fcaed12fd5ae7c3e25faa907864e3206ecd46e",
+      "drive.py": "c265c968173883ac9af76601259b7b2892af209b884d22b05f3b4f6e96bb0419",
+      "fixture.sdf": "99aebaf8e828e877b6951494faf5729302432052ad44f12e2cc147e214edfc35",
+      "poses.txt": "574736a15a057f6d7a40adbb318aecc91e74b7ed2bfa2053d818eed707a9c774",
+      "run.py": "f2d49641ff8d64cfdac022d9a9747ace6f71aba64b7a740f7f26780fffd449e5",
+      "sim.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "topics.txt": "0fe0ce85c3290f4939d12fc5a070d7822f648d7432c70313b3de67d06f62f3a0",
+      "trace.json": "112b3aaad210c3539a69c24650f979ac16994401a2786ebd3f3d716530583b3f"
+    },
+    "contact-claude-static2": {
+      "block.sdf": "7f1573dd24eeff4946e460ae43e7da99eb6654e1467da4796ea09232b11b83f9",
+      "controller.log": "052c6e5b5ef7de572514d78e9784a358923988fa6cb58d23e6499b096686bbe6",
+      "coupling.json": "3c7db58fa2253ede4fd729b040fcaed12fd5ae7c3e25faa907864e3206ecd46e",
+      "drive.py": "0ec8afb8f33e96c208ca2a9d461fec5328533b3244763853230b583df84eea52",
+      "fixture.sdf": "99aebaf8e828e877b6951494faf5729302432052ad44f12e2cc147e214edfc35",
+      "poses.txt": "63437506d4277692fa6de2fc982620a69e0fe60aeae9c5e9b6bb95a8a3a50dc1",
+      "run.py": "67d5f00c59dc49f964410ed3a8074c09e7258fee6e8d0ad992d330b8f6b3875a",
+      "sim.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "topics.txt": "4bd25ba3772e2792c714c86a96db4212d9c745893904d278e84395579b402259",
+      "trace.json": "c965be0d564e7017c76db218c4c248a3383c1162365fa27bca0b4f034b2507bd"
+    },
+    "contact-claude-free2": {
+      "block.sdf": "ec53995c315bb44ad095d15af6f42f2ce7a16011aa55fafe3d60546f6676963d",
+      "controller.log": "f2bcaddcb7d3b150edb36f3f44d4e4289a119c4081f0f1797367019d8a0a8d10",
+      "coupling.json": "3c7db58fa2253ede4fd729b040fcaed12fd5ae7c3e25faa907864e3206ecd46e",
+      "drive.py": "0ec8afb8f33e96c208ca2a9d461fec5328533b3244763853230b583df84eea52",
+      "fixture.sdf": "99aebaf8e828e877b6951494faf5729302432052ad44f12e2cc147e214edfc35",
+      "poses.txt": "c497ca5ef06239b75c065a70bc3f2b23ebee841f500edd8698a7be4f24f06ed9",
+      "run.py": "67d5f00c59dc49f964410ed3a8074c09e7258fee6e8d0ad992d330b8f6b3875a",
+      "sim.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "topics.txt": "4bd25ba3772e2792c714c86a96db4212d9c745893904d278e84395579b402259",
+      "trace.json": "43a124ef6ddf92c8b7972e22af9f751d7c6f8a6f3d95724c346c0f2bffd3beb1"
+    },
+    "contact-claude-free-x0.182": {
+      "block.sdf": "04dce60fc68d44080ce3f1644d185ecdc161af1895ca1fb9b4b55de4f3f73433",
+      "controller.log": "a8f036fecc3adf18eaabc6a41b27137d333768c786e14bd84eec492803b022b9",
+      "coupling.json": "3c7db58fa2253ede4fd729b040fcaed12fd5ae7c3e25faa907864e3206ecd46e",
+      "drive.py": "0ec8afb8f33e96c208ca2a9d461fec5328533b3244763853230b583df84eea52",
+      "fixture.sdf": "99aebaf8e828e877b6951494faf5729302432052ad44f12e2cc147e214edfc35",
+      "poses.txt": "3f6efb749fcb3deceb4ad20ce6e16ab3a2ea38276709a886256b659ef29eaf9e",
+      "run.py": "67d5f00c59dc49f964410ed3a8074c09e7258fee6e8d0ad992d330b8f6b3875a",
+      "sim.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "topics.txt": "4bd25ba3772e2792c714c86a96db4212d9c745893904d278e84395579b402259",
+      "trace.json": "de6d7a3b3467e77dad0242f3c4ba7c885d18a309bd94fff433726fb5d6772f7a"
+    },
+    "contact-claude-free-x0.187": {
+      "block.sdf": "cc58d5fe031db5ef7ceef523fb20a5c50d424b6dd8f19ddeda95b5422c4b5727",
+      "controller.log": "a48061c61dd559d4b78d64142a5c368f54d1439cb637a38941a17c67432a2413",
+      "coupling.json": "3c7db58fa2253ede4fd729b040fcaed12fd5ae7c3e25faa907864e3206ecd46e",
+      "drive.py": "0ec8afb8f33e96c208ca2a9d461fec5328533b3244763853230b583df84eea52",
+      "fixture.sdf": "99aebaf8e828e877b6951494faf5729302432052ad44f12e2cc147e214edfc35",
+      "poses.txt": "893e4aca54030faa8baf07f53716131ee60b443a264043fb7135f14874bb0c1e",
+      "run.py": "67d5f00c59dc49f964410ed3a8074c09e7258fee6e8d0ad992d330b8f6b3875a",
+      "sim.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "topics.txt": "4bd25ba3772e2792c714c86a96db4212d9c745893904d278e84395579b402259",
+      "trace.json": "66b0dbebe8ed98a7c8f69dd0b88698fa4b63913abad84c30a786cdc696b7ecbf"
+    },
+    "contact-claude-load-0.3924": {
+      "block.sdf": "cc58d5fe031db5ef7ceef523fb20a5c50d424b6dd8f19ddeda95b5422c4b5727",
+      "controller.log": "799fca22af6728c4704d842ca696ad7528df8a54aff59144bedc03a3e64a895f",
+      "coupling.json": "3c7db58fa2253ede4fd729b040fcaed12fd5ae7c3e25faa907864e3206ecd46e",
+      "drive.py": "0ec8afb8f33e96c208ca2a9d461fec5328533b3244763853230b583df84eea52",
+      "fixture.sdf": "99aebaf8e828e877b6951494faf5729302432052ad44f12e2cc147e214edfc35",
+      "poses.txt": "cc79434795fda9f2b422614069dd4c246e9b78ec95d4d217c1ece0dcee3ddc43",
+      "run.py": "be3feb2e004b935e39df3b2589b1bb112173cd1dec5bc0d2d86e875c371014f3",
+      "sim.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "topics.txt": "4bd25ba3772e2792c714c86a96db4212d9c745893904d278e84395579b402259",
+      "trace.json": "12cd2d9fdbb626178029031c6ba1127b5aaf9aeb2efeae523757203c1702ae8f"
+    },
+    "contact-claude-load-1.5696": {
+      "block.sdf": "cc58d5fe031db5ef7ceef523fb20a5c50d424b6dd8f19ddeda95b5422c4b5727",
+      "controller.log": "1b47dc016f7cb00bc3bfcc7c7fda2622576818bf5537f977492b8ee4787a2c5e",
+      "coupling.json": "3c7db58fa2253ede4fd729b040fcaed12fd5ae7c3e25faa907864e3206ecd46e",
+      "drive.py": "0ec8afb8f33e96c208ca2a9d461fec5328533b3244763853230b583df84eea52",
+      "fixture.sdf": "99aebaf8e828e877b6951494faf5729302432052ad44f12e2cc147e214edfc35",
+      "poses.txt": "95e10ab953e7ef108f3dcad1ce165d92100c9a09fe4024f14e32e4ad96f92e67",
+      "run.py": "e3262a55a4adec14b660a756ec6041462b7409919c4d40c3f4308fa8ea86278b",
+      "sim.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "topics.txt": "4bd25ba3772e2792c714c86a96db4212d9c745893904d278e84395579b402259",
+      "trace.json": "8555fa2360e8fd8c59e1a3efde504bd56faf7e9696c3be6bab1f7c43d1f0f5ab"
+    }
+  }
+}
