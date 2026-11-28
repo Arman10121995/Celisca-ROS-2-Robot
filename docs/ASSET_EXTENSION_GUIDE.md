@@ -236,6 +236,13 @@ sliced by the same plane. A single-height static slice is not a multilevel
 floor map or aerial planner; a terrain sample at or above the slice height is
 marked solid, so one slice cannot represent a multilevel floor.
 
+Low obstacles need a low slice. `--height` accepts several heights, and the
+grid is the union of their slices. `simple_office` uses `--height 0.04 0.3`.
+Its 5.6 cm floor board is below the 0.3 m slice and below the lidar. A single
+low slice would drop table tops. `scripts/review_occupancy_maps.py` reads the
+heights from the generation sidecar (`slice_heights_m`) and checks each
+slice.
+
 ### Loose bodies with several colliders
 
 Declare a top-level SDF model with `<static>false</static>`, one link, a

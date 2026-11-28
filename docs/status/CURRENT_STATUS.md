@@ -7,7 +7,7 @@ to the maps, robots and simulator versions in their receipts.
 
 | Area | Measured | Remaining |
 |---|---|---|
-| Ground mobility | Bumperbot and Labbot 16/16 on the four-backend navigation repeat. Four-wheel steering and mecanum 20/20. Car matrix 11/12 in the original round, with the Isaac Ackermann case passing the November 28 rerun. | More maps and seeds, actor maps, and SLAM and 3D SLAM repeats. |
+| Ground mobility | Bumperbot and Labbot 16/16 on the four-backend navigation repeat. Bumperbot 10/12 on three more maps (November 28). Four-wheel steering and mecanum 20/20. Car matrix 11/12 in the original round, with the Isaac Ackermann case passing the November 28 rerun. | More maps and seeds, actor maps, and SLAM and 3D SLAM repeats. |
 | Legged | A1 and the recovered G1 policy passed 6/6 apiece on the November navigation course. Go2 on MuJoCo and Isaac and one B2 case passed the November 28 tight-goal reruns. | Gazebo Go2 still aborted near goal B. Two other B2 cases missed the 0.30 m end tolerance. Stairs, BHL balance and walking, and unqualified backends remain open. |
 | Aerial | X500 manual GUI flight passed in eight earlier Gazebo worlds and 11 of 12 additional worlds. The moving-walker screen passed 3/3. | X500 takeoff in `small_warehouse`, remaining installed worlds, additional flight backends and larger formations. |
 | Manipulation | Panda cube 4/4, can 3/3, and stepped part on MuJoCo. Shadow Hand 2/2 and TIAGo RGB-D fetch 2/2. The F100 completed MuJoCo Display and Navigation and PyBullet and Isaac Display fetches. Stretch completed a local camera pick and release, and separately a loaded Nav2 transit in MuJoCo. | Complete Stretch delivery replay, bilateral F100 Gazebo contact and mounted fetch, more maps and modes, arbitrary mesh payloads, and additional camera-guided backends. |
@@ -15,6 +15,8 @@ to the maps, robots and simulator versions in their receipts.
 | Release | Scoped runtime receipts and the current CI results are available. | Complete matrix, clean-host reproduction, comparison tutorials and optional hardware trials. |
 
 [Detailed implementation and validation queues](../../ROADMAP.md).
+
+November 28 Claude: **V2 three more maps, 10 of 12 (implemented, experimental).** Bumperbot's mission passed nav_warehouse 4/4, small_house 3/4 and simple_office 3/4. simple_office first exposed two faults. PyBullet and Isaac built a world plane as a 1 cm slab centred on the floor; Bumperbot's 5 mm caster touched both faces and was held down at 9.5 kN, so the robot only pivoted. The plane is now a 0.1 m slab whose top face is the floor. The placeholder grid had no free cell; the occupancy generator and reviewer now take several slice heights, and the 0.04 m + 0.3 m grid includes a 5.6 cm floor board that stopped MuJoCo. Gazebo still loses AMCL in the wall-less office, and its small_house final turn did not settle. [Round](evidence/v2-more-maps-2026-11-28/README.md)
 
 November 28 Claude: **Goal B heading for robots whose heading is not scored (implemented, experimental).** The mission aimed goal B along the bearing from the robot, often into the obstacle beside it, where a car or forward-arc footprint does not fit; it now arrives parallel to the obstacle edge when heading is not scored. Rerun of the seven cells that had failed on tight goals: every goal B now plans, and the Isaac Ackermann car, Go2 (MuJoCo, Isaac) and one B2 cell pass; two B2 ends are 0.346 m (limit 0.30) and one Gazebo Go2 goal aborted 0.30 m short. [Round](evidence/v4-tight-goal-heading-2026-11-28/README.md)
 

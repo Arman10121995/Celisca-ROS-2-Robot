@@ -1,0 +1,147 @@
+{
+  "tool": "review_occupancy_maps.py",
+  "version": 1,
+  "generated_at": "2026-11-28T15:08:45+0100",
+  "map_yaml": "robot_lab_runtime/simple-office-occupancy-20261128/grid2/simple_office-20261128-150841-24b069/simple_office.yaml",
+  "map_image": "robot_lab_runtime/simple-office-occupancy-20261128/grid2/simple_office-20261128-150841-24b069/simple_office.pgm",
+  "world": "/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab_maps/maps/simple_office/worlds/simple_office.world",
+  "slice_height_m": 0.04,
+  "slice_heights_m": [
+    0.04,
+    0.3
+  ],
+  "declared_limits": {
+    "extent_tolerance_cells": 2,
+    "decorative_tolerance_cells": 1.5,
+    "disconnected_free_regions": "reported, not failed; the export is a seed-connected preview until navigation registration proves otherwise",
+    "scope": "artifact review only; no robot, simulator or mission is run"
+  },
+  "checks": {
+    "metadata": {
+      "status": "pass",
+      "problems": []
+    },
+    "image_integrity": {
+      "status": "pass",
+      "problems": [],
+      "free_cells": 6163,
+      "occupied_cells": 113,
+      "unknown_cells": 108,
+      "histogram": {
+        "0": 113,
+        "205": 108,
+        "254": 6163
+      }
+    },
+    "cell_alignment": {
+      "status": "pass",
+      "origin_in_cells": [
+        -37.99999999999999,
+        -42.0
+      ],
+      "problems": []
+    },
+    "freshness": {
+      "status": "pass",
+      "problems": [],
+      "warnings": [],
+      "recorded_source_sha256": "911eed13dbc74fcacd698c00e5a1db37e6bc5f5f3e4b0169e6d054000417c463"
+    },
+    "seed_free": {
+      "status": "pass",
+      "problems": [],
+      "seed_xy": [
+        0.0,
+        0.0
+      ],
+      "cell": [
+        41,
+        37
+      ],
+      "cell_center_xy": [
+        -0.04999999999999982,
+        0.04999999999999982
+      ],
+      "pixel_value": 254
+    },
+    "free_regions": {
+      "status": "pass",
+      "problems": [],
+      "warnings": [],
+      "region_count": 1,
+      "seed_region_cells": 6163,
+      "largest_region_cells": 6163,
+      "disconnected_regions": [],
+      "regions_reported": 1
+    },
+    "extent_agreement": {
+      "status": "pass",
+      "problems": [],
+      "warnings": [],
+      "expected_cells": [
+        76,
+        84
+      ],
+      "actual_cells": [
+        76,
+        84
+      ],
+      "cell_delta": [
+        0,
+        0
+      ],
+      "world_bounds_xy": {
+        "min": [
+          -1.5682927170048702,
+          -2.1573125311916623
+        ],
+        "max": [
+          1.7990663980202892,
+          1.1251545026525136
+        ]
+      },
+      "coverage_margins": {
+        "left": 2.2317072829951297,
+        "right": 2.0009336019797113,
+        "bottom": 2.042687468808338,
+        "top": 3.0748454973474866
+      }
+    },
+    "geometry_agreement": {
+      "status": "pass",
+      "problems": [],
+      "primitive_shapes": 0,
+      "mesh_shapes": 4,
+      "heightmap_shapes": 0,
+      "shapes_at_slice": 2,
+      "rotated_shapes_at_slice": 2,
+      "primitive_cells_checked": 0,
+      "primitive_cells_shown_free": 0,
+      "mesh_samples_checked": 163,
+      "mesh_samples_shown_free": 0,
+      "heightmap_samples_checked": 0,
+      "heightmap_samples_shown_free": 0,
+      "examples_shown_free": [],
+      "rotated_examples_shown_free": [],
+      "slice_height_m": 0.3
+    },
+    "rotated_geometry": {
+      "status": "pass",
+      "problems": [],
+      "rotated_shapes_at_slice": 2
+    },
+    "decorative_occupied": {
+      "status": "pass",
+      "problems": [],
+      "sampled_occupied_cells": 113,
+      "unmatched_fraction": 0.0,
+      "unmatched_examples_cells": []
+    }
+  },
+  "world_static_shapes": 5,
+  "world_skipped_notes": [],
+  "dynamic_actor_notes_skipped": [],
+  "failed_checks": [],
+  "warned_checks": [],
+  "passed": true
+}
