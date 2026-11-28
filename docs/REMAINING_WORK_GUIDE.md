@@ -46,6 +46,8 @@ backend and execution path.
   endpoint error. The center of the bench exceeded the arm's reach after
   that arrival. The qualifier now uses the near-side support offset and
   telescope alignment. Preserve the geometry gate during renewal.
+  2026-11-28: the full delivery passed 3/3 with this qualifier (Claude).
+  Next: the same delivery on other backends and maps.
   [Camera setup](tutorials/rgbd-object-targets.md) · [Native task controls](tutorials/native-object-tasks.md).
 - **Panda workcell.** Use the authored `workcell_rgbd_pose` and RGB-D target
   binding for the cube. Record camera error before planning and actual

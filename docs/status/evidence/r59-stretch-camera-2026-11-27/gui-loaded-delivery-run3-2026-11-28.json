@@ -1,0 +1,257 @@
+{
+  "robot": "menagerie_hello_robot_stretch",
+  "map": "mobile_manipulation_lab_cylinder",
+  "simulator": "mujoco",
+  "passed": true,
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=menagerie_hello_robot_stretch simulator:=mujoco use_sim_time:=true map_name:=mobile_manipulation_lab_cylinder world_package:=robot_lab_maps world_name:=mobile_manipulation_lab_cylinder world_path:=robot_lab_runtime/external_assets/worlds/mobile_manipulation_lab_cylinder/a021c7de3b429c0d5d0679457b0b162a1e950ed64a88da47dfa50be051784623/worlds/mobile_manipulation_lab_cylinder.world map_yaml:=robot_lab_runtime/external_assets/worlds/mobile_manipulation_lab_cylinder/a021c7de3b429c0d5d0679457b0b162a1e950ed64a88da47dfa50be051784623/maps/map.yaml mode:=display gui:=false perception:=none enable_native_mobile:=true native_task:=nav",
+  "source_sha256": "4f33408242b90acbe4ca0f4b544ca5efae4f423c92ef71358f0977ec0b03a316",
+  "scene_id": "6b6c35e2c614f911f04dcc8d7599b0abcfb234c4bc149218e66576b3c69f81f0",
+  "panel_selected": true,
+  "steps": [
+    {
+      "kind": "grip",
+      "name": "grip",
+      "object": "environment_pickup_cylinder",
+      "left_body": "rubber_tip_left",
+      "right_body": "rubber_tip_right",
+      "operation": "open"
+    },
+    {
+      "kind": "reach_object",
+      "name": "Approach Above +Z",
+      "object": "environment_pickup_cylinder",
+      "left_body": "rubber_tip_left",
+      "right_body": "rubber_tip_right",
+      "offset": [
+        0.001,
+        -0.016,
+        0.07200000000000001
+      ],
+      "pose_source": "rgbd_primitive_top"
+    },
+    {
+      "kind": "reach_object",
+      "name": "reach object",
+      "object": "environment_pickup_cylinder",
+      "left_body": "rubber_tip_left",
+      "right_body": "rubber_tip_right",
+      "offset": [
+        0.001,
+        -0.016,
+        -0.008
+      ],
+      "pose_source": "rgbd_primitive_top",
+      "reuse_camera_on_occlusion": true
+    },
+    {
+      "kind": "grip",
+      "name": "grip",
+      "object": "environment_pickup_cylinder",
+      "left_body": "rubber_tip_left",
+      "right_body": "rubber_tip_right",
+      "operation": "close"
+    },
+    {
+      "kind": "reach_object",
+      "name": "reach object",
+      "object": "environment_pickup_cylinder",
+      "left_body": "rubber_tip_left",
+      "right_body": "rubber_tip_right",
+      "offset": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "pose_source": "native_truth",
+      "lift_held": true,
+      "keep_orientation": true
+    },
+    {
+      "kind": "object_check",
+      "name": "object check",
+      "object": "environment_pickup_cylinder",
+      "left_body": "rubber_tip_left",
+      "right_body": "rubber_tip_right",
+      "condition": "grasped"
+    },
+    {
+      "kind": "stow_arm",
+      "name": "stow arm",
+      "object": "environment_pickup_cylinder",
+      "left_body": "rubber_tip_left",
+      "right_body": "rubber_tip_right"
+    },
+    {
+      "kind": "navigate",
+      "name": "Navigate 1.20, 0.00 / 0.0\u00b0",
+      "pose": [
+        1.2,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "kind": "reach_object",
+      "name": "Approach Delivery bench",
+      "object": "environment_pickup_cylinder",
+      "left_body": "rubber_tip_left",
+      "right_body": "rubber_tip_right",
+      "support_geom": "environment_delivery_bench_collision",
+      "offset": [
+        -0.065,
+        0.1,
+        0.08
+      ],
+      "align_to_reach": true
+    },
+    {
+      "kind": "reach_object",
+      "name": "Lower to Delivery bench",
+      "object": "environment_pickup_cylinder",
+      "left_body": "rubber_tip_left",
+      "right_body": "rubber_tip_right",
+      "support_geom": "environment_delivery_bench_collision",
+      "offset": [
+        -0.065,
+        0.1,
+        0.0
+      ],
+      "align_to_reach": true
+    },
+    {
+      "kind": "grip",
+      "name": "grip",
+      "object": "environment_pickup_cylinder",
+      "left_body": "rubber_tip_left",
+      "right_body": "rubber_tip_right",
+      "operation": "open"
+    },
+    {
+      "kind": "object_check",
+      "name": "object check",
+      "object": "environment_pickup_cylinder",
+      "left_body": "rubber_tip_left",
+      "right_body": "rubber_tip_right",
+      "condition": "released",
+      "support_geom": "environment_delivery_bench_collision"
+    },
+    {
+      "kind": "reach_object",
+      "name": "Retreat from Delivery bench",
+      "object": "environment_pickup_cylinder",
+      "left_body": "rubber_tip_left",
+      "right_body": "rubber_tip_right",
+      "support_geom": "environment_delivery_bench_collision",
+      "support_retreat": true,
+      "offset": [
+        0.0,
+        0.0,
+        0.1
+      ]
+    },
+    {
+      "kind": "stow_arm",
+      "name": "stow arm",
+      "object": "environment_pickup_cylinder",
+      "left_body": "rubber_tip_left",
+      "right_body": "rubber_tip_right"
+    }
+  ],
+  "result": {
+    "state": "measured_steps_reached",
+    "reason": "Measured steps reached; object outcome: released",
+    "task_id": "292d241460384695bea7dd8791a4a0c8",
+    "step": 14,
+    "total": 14,
+    "plant_id": "45a4e665484449bfb50656868638c086",
+    "source_sha256": "4f33408242b90acbe4ca0f4b544ca5efae4f423c92ef71358f0977ec0b03a316",
+    "scene_id": "6b6c35e2c614f911f04dcc8d7599b0abcfb234c4bc149218e66576b3c69f81f0",
+    "physical_pose": [
+      1.1655062858410166,
+      0.08301973960676699,
+      0.028042336648853694
+    ],
+    "active": false,
+    "nav_cancel_pending": false,
+    "navigation_available": true,
+    "object_candidates": [
+      "environment_pickup_cylinder"
+    ],
+    "finger_candidates": [
+      "link_mast",
+      "link_head",
+      "link_aruco_right_base",
+      "link_aruco_left_base",
+      "laser",
+      "link_right_wheel",
+      "link_left_wheel",
+      "link_lift",
+      "link_arm_l4",
+      "link_arm_l3",
+      "link_arm_l2",
+      "link_arm_l1",
+      "link_arm_l0",
+      "link_aruco_top_wrist",
+      "link_aruco_inner_wrist",
+      "link_wrist_yaw",
+      "link_gripper_finger_left",
+      "rubber_tip_left",
+      "link_gripper_finger_right",
+      "rubber_tip_right",
+      "link_aruco_shoulder",
+      "link_head_pan",
+      "link_head_tilt"
+    ],
+    "support_candidates": [
+      "environment_delivery_bench_collision",
+      "environment_pickup_bench_collision"
+    ],
+    "perception_objects": [],
+    "perception_error": "",
+    "perception_errors": {
+      "aruco_pnp": "No observation received; check map bindings and camera",
+      "rgbd_box_top": "No observation received; check map bindings and camera",
+      "rgbd_primitive_top": ""
+    },
+    "perception_sources": {
+      "rgbd_primitive_top": [
+        "environment_pickup_cylinder"
+      ]
+    },
+    "payload_name": "",
+    "costmap_footprint_consumers": [
+      "local"
+    ],
+    "payload_body": null,
+    "payload_confirmed": false,
+    "payload_footprint_ready": true,
+    "journal": "robot_lab_runtime/mobile-tasks/20261128-164012-6beeb10524c24e42b534a7a4f09fa65f.jsonl",
+    "object_outcome": "released",
+    "object_measurement": {
+      "stamp": 136.2599999999225,
+      "relative": [
+        -0.04282071746576413,
+        -0.008428366011401215,
+        0.08022911237433986
+      ],
+      "left_force": 0.0,
+      "right_force": 0.0,
+      "supported": true,
+      "speed": 2.0709337820890197e-05
+    },
+    "gripper_feedback": {
+      "requested": 0.04,
+      "target": 0.04,
+      "command": 0.04,
+      "measured": 0.04,
+      "rate": 1.0842132223542259e-05,
+      "articulation_status": "mobile task gripper operation",
+      "operation": "open",
+      "source_limit": 0.04,
+      "capture_load_n": 0.0
+    },
+    "qualification": "implemented candidate; physical task validation pending"
+  },
+  "launch_returncode": 0,
+  "wall_s": 187.796
+}

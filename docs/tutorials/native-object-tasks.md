@@ -81,8 +81,11 @@ point sideways onto the measured arm's reach plane within 15 cm. This is
 useful after a Nav2 arrival leaves the base slightly off center. The arm
 still plans a collision-checked approach and descent. The original
 Stretch cylinder replay selects the Delivery bench, X offset `-0.065` m,
-Y offset `0.10` m, and telescope alignment.
-[Measured loaded transit](../status/evidence/r59-stretch-camera-2026-11-27/gui-loaded-nav-baseframe-2026-11-28.json).
+Y offset `0.10` m, and telescope alignment. With these settings, the full
+pickup, loaded transit and bench release passed 3/3 in MuJoCo on
+November 28, ending supported on the Delivery bench.
+[Measured loaded transit](../status/evidence/r59-stretch-camera-2026-11-27/gui-loaded-nav-baseframe-2026-11-28.json) ·
+[Measured delivery](../status/evidence/r59-stretch-camera-2026-11-27/gui-loaded-delivery-run1-2026-11-28.json).
 
 For manual placement, choose **World XYZ** and enter the gripper-pad
 midpoint in `native_world` metres. The manual recipe uses the selected
