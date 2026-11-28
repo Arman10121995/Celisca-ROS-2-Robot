@@ -93,6 +93,15 @@ outline. The review passes with no warnings
     map→odom corrections under 0.016 rad. Slow TF does not explain it.
   - The controller's internal heading target was not recorded. That is
     the next diagnostic.
+  - **A rerun with plans and commands bagged failed differently**
+    (`small-house-diag/`). Goal B aborted after 22.9 s, 1.88 m short at
+    (2.29, −1.09). RPP logged "collision ahead" 15 times, then
+    "Controller patience exceeded".
+  - Gazebo small_house goal B is 0/2, with two different failures. The
+    other three backends pass this cell.
+  - The next run should bag the local and global costmaps. That shows
+    whether Gazebo's lidar marks something on the route that the map
+    lacks.
 
 ## Reproduce
 
