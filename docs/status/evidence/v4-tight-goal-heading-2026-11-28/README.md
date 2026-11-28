@@ -32,6 +32,24 @@ arguments:
 No cell failed on "no valid path" any more. The remaining failures are B2
 end accuracy just over the limit and one Gazebo Go2 abort near the goal.
 
+## B2 goal tolerance 0.15 m: measured and reverted
+
+In the two B2 failures, Nav2 accepted the goal at 0.24–0.25 m by the
+estimate, at its 0.25 m tolerance. About 0.1 m of localization error then
+put the robot 0.346 m off by truth. With `xy_goal_tolerance: 0.15`, the
+three cells were re-run with their original arguments (`b2-tolerance-015/`):
+
+| Seed | Result |
+|---|---|
+| 1 | Resume A aborted 1.25 m short: start in lethal space and "collision ahead" |
+| 2 | **Passed** (0.160 / 0.206 m) |
+| 3 | Goal B aborted 0.72 m short: 17 "collision ahead" and controller patience |
+
+That is 1/3, as before, with two aborts instead of two accuracy misses.
+The change was reverted. The aborts are footprint-clearance failures near
+obstacles, not goal settling. B2 end accuracy stays open, together with
+its clearance near obstacles.
+
 ## Reproduce
 
 ```bash
