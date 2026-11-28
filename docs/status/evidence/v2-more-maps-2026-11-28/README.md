@@ -97,11 +97,12 @@ outline. The review passes with no warnings
     (`small-house-diag/`). Goal B aborted after 22.9 s, 1.88 m short at
     (2.29, −1.09). RPP logged "collision ahead" 15 times, then
     "Controller patience exceeded".
-  - Gazebo small_house goal B is 0/2, with two different failures. The
-    other three backends pass this cell.
-  - The next run should bag the local and global costmaps. That shows
-    whether Gazebo's lidar marks something on the route that the map
-    lacks.
+  - A third run, with the costmaps, scan and plans bagged, passed
+    (0.032 / 0.063 m; goal B took 111 s;
+    `small-house-diag/gazebo_bumperbot_small_house-costmaps.json`).
+  - Gazebo small_house is 1/3 with two different failure modes. That is a
+    reliability problem, not one fixed fault. The passing bag is the
+    reference for comparing the next failure.
 
 ## Reproduce
 
