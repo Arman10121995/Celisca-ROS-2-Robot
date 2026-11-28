@@ -179,6 +179,11 @@ def test_forward_arc_navigation_plans_curves_and_never_spins():
     assert follow['FollowPath.allow_reversing'] is False
 
 
+    # A turn-in-place base keeps the forward search but with a tight radius.
+    diff = navigation._motion_model_overrides('planner_server', 'diff', planner)[0]
+    assert diff['GridBased.minimum_turning_radius'] == navigation.DIFF_HYBRID_TURNING_RADIUS < 0.4
+    assert not navigation._motion_model_overrides('planner_server', 'diff', 'nav2_smac_planner/SmacPlanner2D')
+
 
 def test_parallel_steering_samples_backward_translation():
     """Crab/in_phase wheels translate in any direction: DWB must sample

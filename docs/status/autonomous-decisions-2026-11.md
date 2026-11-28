@@ -264,3 +264,5 @@ choices.
 | 11-28 | V1 | Raised the oomwoo casters 2 mm above the wheel plane | The lab-authored description put casters and wheels level; MuJoCo then carried ~96 N on the casters and 0-3 N on the wheels, as no sprung-wheel vacuum would |
 | 11-28 | V1 | Gave the oomwoo body and bumper mu 0.2 | With the default mu 1 the wall-following turn pressed the rim into the window wall at 25-30 N, lifted a drive wheel and wedged the robot; a plastic bumper slides along walls |
 | 11-28 | V1 | Re-ran all twelve vacuum cells on four backends after the description change | The change touches every backend's robot, so the earlier passes no longer cover it |
+| 11-28 | V10 | Gave diff-drive bases a 0.15 m Hybrid-A* radius (forward-only DUBIN kept) and re-ran it as a labelled later revision | The 0.4 m car search was a misfit for a turn-in-place base; REEDS_SHEPP was not used because RPP here does not reverse |
+| 11-28 | V10 | Deferred the State Lattice near-goal fallback | The natural fix (keep a still-valid path when a replan fails) changes the shared behaviour tree of every diff robot, and IsPathValid's empty-path result in Humble is unverified |

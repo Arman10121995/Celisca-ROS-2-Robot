@@ -1,0 +1,74 @@
+{
+ "planners": {
+  "hybrid_a_star_planner": {
+   "seeds": [
+    11,
+    23,
+    37,
+    41,
+    53
+   ],
+   "trial_errors": [],
+   "goals": 15,
+   "succeeded": 15,
+   "success_rate": 1.0,
+   "outcomes": {
+    "succeeded": 15
+   },
+   "duration_sim_s": {
+    "n": 15,
+    "median": 33.52,
+    "mean": 36.531,
+    "std": 11.875,
+    "min": 18.16,
+    "max": 66.06
+   },
+   "path_length_m": {
+    "n": 15,
+    "median": 6.763,
+    "mean": 6.746,
+    "std": 1.963,
+    "min": 3.125,
+    "max": 10.008
+   },
+   "mean_speed_mps": {
+    "n": 15,
+    "median": 0.192,
+    "mean": 0.189,
+    "std": 0.039,
+    "min": 0.122,
+    "max": 0.242
+   },
+   "final_error_truth_m": {
+    "n": 15,
+    "median": 0.089,
+    "mean": 0.083,
+    "std": 0.032,
+    "min": 0.014,
+    "max": 0.136
+   },
+   "min_footprint_clearance_m": {
+    "n": 15,
+    "median": 0.271,
+    "mean": 0.233,
+    "std": 0.149,
+    "min": 0.021,
+    "max": 0.53
+   }
+  }
+ },
+ "paired": {},
+ "manifest": {
+  "simulator": "gazebo",
+  "robot": "bumperbot",
+  "map": "nav_maze",
+  "category": "global_planning",
+  "planners": "hybrid_a_star_planner",
+  "seeds": "53",
+  "launch_args": "local_planning:=pure_pursuit",
+  "goals_per_seed": "3",
+  "sequence_start": "-7.0 -7.0",
+  "revision": "8a8874c989b937cab29ae2a62ea46c1aa7bab4aa",
+  "started": "2026-11-28T20:56:30+01:00"
+ }
+}

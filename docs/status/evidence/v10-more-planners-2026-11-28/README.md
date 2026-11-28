@@ -62,10 +62,24 @@ Below 1 means A* took less time or a shorter path. Full ratios are in
   - Its paths were 1.7× A*'s, and one came within one cell of a wall
     (−0.02 m).
 
+## Hybrid-A* with a turn-in-place radius ([hybrid-diff-radius/report.md](hybrid-diff-radius/report.md))
+
+After the round, `navigation.launch.py` gives a differential-drive base a
+0.15 m Hybrid-A* turning radius (`DIFF_HYBRID_TURNING_RADIUS`). The search
+stays forward-only DUBIN, because RPP here does not reverse. On a diff base,
+RPP's rotate-to-heading takes the tight bends. The same five seeds were then
+re-run:
+
+| Hybrid-A* | Goals reached | Sim time median | Path median | Worst clearance |
+|---|---|---|---|---|
+| Car search, 0.4 m (round above) | 8/15 | 42.1 s | 8.81 m | 0.030 m |
+| Turn-in-place, 0.15 m | **15/15** | 33.5 s | 6.76 m | 0.021 m |
+
+This run is a later revision than the round above, with only the radius
+changed. Its paths still come within one cell of a wall.
+
 ## Remaining
 
-- Hybrid-A* with a motion model suited to a turn-in-place base
-  (REEDS_SHEPP with a small radius), measured as a labelled variant.
 - A lattice near-goal fallback: keep the last valid path when a replan
   near the goal fails.
 - Live replays of recorded inputs.

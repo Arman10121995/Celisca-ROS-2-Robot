@@ -254,12 +254,22 @@ def _lattice_file(motion_model):
                         "0.5m_turning_radius", variant, "output.json")
 
 
+# A base that turns on the spot gets Hybrid-A* curves it can follow by
+# rotating in place: forward-only, 0.15 m radius.  With the car search above
+# (0.4 m) Bumperbot looped in nav_maze until 7 of 15 goals timed out after
+# 55-70 m of driving (V10, 2026-11-28).
+DIFF_HYBRID_TURNING_RADIUS = 0.15
+
+
 def _motion_model_overrides(exec_name, motion_model, global_planner_plugin, turning_radius=0.4):
     """Parameters the robot's motion model sets on top of the plugin choice."""
     overrides = {}
     if exec_name in _PLANNER_SERVERS \
             and global_planner_plugin == "nav2_smac_planner/SmacPlannerLattice":
         overrides["GridBased.lattice_filepath"] = _lattice_file(motion_model)
+    if motion_model == "diff" and exec_name in _PLANNER_SERVERS \
+            and global_planner_plugin == "nav2_smac_planner/SmacPlannerHybrid":
+        overrides["GridBased.minimum_turning_radius"] = DIFF_HYBRID_TURNING_RADIUS
     if motion_model == "ackermann":
         overrides.update(CAR_PARAMS.get(exec_name, {}))
     elif motion_model == "forward_arc":
