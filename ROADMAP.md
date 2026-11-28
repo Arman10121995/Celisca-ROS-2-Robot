@@ -124,7 +124,7 @@ Work top to bottom. Each line links to its task.
 | Order | Task | Remaining implementation (short) | State |
 |---|---|---|---|
 | I0 | [R14.2](#r142--elephant-robotics-myagv-pro) myAGV Pro | Done: Gazebo source variant plus portable roller variant driving in MuJoCo, PyBullet and Isaac; Nav2 measured in Gazebo and PyBullet | implemented |
-| I0a | [R14.3](#r143--elephant-myagv-pro-mobile-manipulator) Elephant mobile manipulator | F100 completed MuJoCo Display and Navigation and PyBullet and Isaac Display GUI fetches on the short-block map. The Gazebo Harmonic fixture held the free 40 g short block between both fingers at 3.03 N each. The full unloaded Harmonic model now opens, closes and drives under gravity. Its 111 mm strafe fell short of the 150 mm target. Loaded contact on the mounted robot, the normal Gazebo GUI fetch, and additional maps and modes remain ([results](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#mounted-harmonic-test)) | partial |
+| I0a | [R14.3](#r143--elephant-myagv-pro-mobile-manipulator) Elephant mobile manipulator | F100 completed MuJoCo Display and Navigation and PyBullet and Isaac Display GUI fetches on the short-block map. The Harmonic mounted fixture held the unsupported 40 g short block and drove 271 mm with both finger links loaded. Its unloaded 111 mm strafe fell short of the 150 mm target. Mounted supported release, the normal Gazebo GUI fetch, and additional maps and modes remain ([results](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#mounted-harmonic-test)) | partial |
 | I0b | [R14.4](#r144--contributor-integration-course) Integration guide chapters | Done 2026-11-13: beginner course part 2 (chapters 9–12) in docs/learn and the GUI docs library; clean-host walkthrough remains | implemented |
 | I1 | [R13.2](#r132--vacuum-carpets-and-mopping) Vacuum carpets and mopping | Done 2026-11-10 (Gazebo mop + rug run passes) | implemented |
 | I2 | [R13.3](#r133--vacuum-camera-obstacle-recognition) Vacuum camera obstacles | Done-when met (ideal and learned). 11-17 retrain 3 installed (fewer pet/cable false positives, pet recall 54 → 60 %); learned zone job passes again (0 contacts, 0.286 m). Sock false positives remain; repeats/held-out room are V1 | implemented |
@@ -1933,8 +1933,16 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   latter missed the 150 mm gate. The experimental ROS adapter exposes the
   shared drive and manual arm controls for further qualification.
   [Reproduction and receipts](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#mounted-harmonic-test).
+- **2026-11-28 Harmonic loaded hold and carry:** after an aligned cradle
+  was removed under gravity, the mounted F100 held the 40 g block and
+  drove 271 mm. The observed finger-link loads stayed above 2.47 and
+  2.59 N and the block drifted at most 3.3 mm relative to the flange.
+  This run stopped before placement. The updated fixture measures custody
+  relative to the moving flange and requires contact with the delivery
+  support after release.
+  [Mounted carry receipt](docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-mounted-unsupported-carry-2026-11-28.json).
 - **Remaining implementation:** improve lateral traction on Harmonic,
-  measure contact and sustained grip on the mounted robot, and integrate
+  measure mounted supported release and integrate
   the Harmonic runtime and measured contact feedback with the normal GUI.
   Repeat the scoped Isaac and PyBullet screens with their declared settings
   before expanding supported maps, objects and navigation modes.

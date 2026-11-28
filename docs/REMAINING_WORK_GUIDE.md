@@ -32,8 +32,9 @@ backend and execution path.
   moves the bounded arm position control into the physics update. Run the
   [mounted qualifier](status/evidence/r143-pro630-f100-2026-11-20/README.md#mounted-harmonic-test)
   on the prepared variant for unloaded shaft, follower and chassis feedback.
-  Then transfer the block fixture to the mounted plant and measure contact
-  under gravity through release. The regular GUI fetch still needs a
+  The mounted block fixture now measures unsupported hold and loaded travel
+  under gravity. Continue it through contact with the delivery support and
+  settled release. The regular GUI fetch still needs a
   Harmonic control adapter and a loaded mission.
   [Measured fixture](status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-linkage-fixture-2026-11-28.json) ·
   [Humble build instructions](https://control.ros.org/humble/doc/gz_ros2_control/doc/index.html#building-from-source) · [Gazebo Physics 7 mimic feature](https://gazebosim.org/api/physics/7/classgz_1_1physics_1_1SetMimicConstraintFeature.html).

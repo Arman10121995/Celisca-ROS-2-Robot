@@ -11,14 +11,38 @@ PICKUP = 'f100_pickup_cradle'
 DELIVERY = 'f100_delivery_support'
 FLANGE = 'pro630_link6'
 WORLD = 'f100_mounted'
+BLOCK_POSE = '/robot_lab/f100_fixture/block_odometry'
 
 
-def pose_publisher(model, links=False):
-    plugin = ET.SubElement(model, 'plugin', filename='gz-sim-pose-publisher-system',
-                           name='gz::sim::systems::PosePublisher')
-    for name, value in (('publish_link_pose', str(links).lower()), ('publish_model_pose', 'true'),
-                        ('use_pose_vector_msg', 'true'), ('update_frequency', '50')):
-        ET.SubElement(plugin, name).text = value
+class FlangeOffset:
+    """Source flange transform from the observed mounted arm joints."""
+
+    def __init__(self, description):
+        joints = {joint.find('child').get('link'): joint for joint in ET.parse(description).findall('joint')}
+        link, chain = FLANGE, []
+        while link != 'base_footprint':
+            joint = joints[link]
+            origin = joint.find('origin')
+            xyz = np.fromstring(origin.get('xyz', '0 0 0'), sep=' ')
+            rotation = Rotation.from_euler('xyz', np.fromstring(origin.get('rpy', '0 0 0'), sep=' '))
+            axis = None
+            if joint.get('type') == 'revolute':
+                axis = np.fromstring(joint.find('axis').get('xyz'), sep=' ')
+                axis /= np.linalg.norm(axis)
+            elif joint.get('type') != 'fixed':
+                raise ValueError('Unexpected joint on the source F100 flange chain')
+            chain.append((joint.get('name'), xyz, rotation, axis))
+            link = joint.find('parent').get('link')
+        self.chain = tuple(reversed(chain))
+
+    def resolve(self, body, measured):
+        position, rotation = np.asarray(body[:3]), Rotation.from_quat(body[3:])
+        for name, xyz, origin, axis in self.chain:
+            position = position + rotation.apply(xyz)
+            rotation *= origin
+            if axis is not None:
+                rotation *= Rotation.from_rotvec(axis * measured[name][0])
+        return position, rotation
 
 
 def box(name, center, orientation, dimensions, mass=None):
@@ -43,7 +67,10 @@ def box(name, center, orientation, dimensions, mass=None):
         x, y, z = dimensions
         for axis, bounds in (('ixx', (y, z)), ('iyy', (x, z)), ('izz', (x, y))):
             ET.SubElement(inertia, axis).text = str(mass * sum(v * v for v in bounds) / 12)
-        pose_publisher(model)
+        plugin = ET.SubElement(model, 'plugin', filename='gz-sim-odometry-publisher-system',
+                               name='gz::sim::systems::OdometryPublisher')
+        for key, value in (('odom_topic', BLOCK_POSE), ('odom_publish_frequency', '50'), ('dimensions', '3')):
+            ET.SubElement(plugin, key).text = value
     return ET.tostring(sdf, encoding='unicode')
 
 
@@ -71,44 +98,32 @@ def contact_force(message, accepts_pair):
 
 
 class MountedGraspFixture:
-    def __init__(self, node, model, contact_suffixes, shaft, body_pose):
+    def __init__(self, node, model, contact_suffixes, shaft, body_pose, description):
         from gz.msgs10.boolean_pb2 import Boolean
         from gz.msgs10.contacts_pb2 import Contacts
         from gz.msgs10.entity_pb2 import Entity
         from gz.msgs10.entity_factory_v_pb2 import EntityFactory_V
-        from gz.msgs10.pose_v_pb2 import Pose_V
+        from gz.msgs10.odometry_pb2 import Odometry
 
         self.node, self.model, self.shaft = node, model, shaft
-        self.robot = self.flange = self.block = self.delivery_contact = None
+        self.flange = FlangeOffset(description)
+        self.block = self.delivery_contact = None
         self.forces = {}
         self.checkpoints = {}
         self.body_pose = body_pose
         self.boolean, self.entity, self.factory_v = Boolean, Entity, EntityFactory_V
         for topic, kind, callback in (
-                (f'/model/{model}/pose', Pose_V, self.robot_pose),
-                (f'/model/{BLOCK}/pose', Pose_V, self.block_pose),
+                (BLOCK_POSE, Odometry, self.block_pose),
                 (f'/world/{WORLD}/model/{DELIVERY}/link/link/sensor/support/contact', Contacts, self.delivery_force),
                 *((f'/world/{WORLD}/{suffix}', Contacts, self.reader(side, suffix))
                   for side, topics in contact_suffixes.items() for suffix in topics)):
             if not node.subscribe(kind, topic, callback):
                 raise RuntimeError('Unable to subscribe to ' + topic)
 
-    def robot_pose(self, message):
-        for item in message.pose:
-            if item.name not in (self.model, self.model + '::' + FLANGE):
-                continue
-            current = pose(item)
-            if current is not None:
-                if item.name == self.model:
-                    self.robot = stamp(item), current
-                else:
-                    self.flange = stamp(item), current
-
     def block_pose(self, message):
-        for item in message.pose:
-            current = pose(item) if item.name == BLOCK else None
-            if current is not None:
-                self.block = stamp(item), current
+        current = pose(message.pose)
+        if current is not None:
+            self.block = stamp(message), current
 
     def reader(self, side, suffix):
         finger = f'{self.model}::pro630_gripper_{side}1::'
@@ -126,16 +141,21 @@ class MountedGraspFixture:
         expected = {f'{BLOCK}::link::box', f'{DELIVERY}::link::box'}
         self.delivery_contact = stamp(message), contact_force(message, lambda pair: set(pair) == expected)
 
-    def observation(self, sim):
+    def observation(self, sim, measured):
         current = self.block
         position = current[1][0].tolist() if current is not None and abs(current[0]-sim) < .12 else None
+        offset = None
+        if position is not None:
+            flange_p, flange_r = self.flange.resolve(self.body_pose(), measured)
+            offset = flange_r.inv().apply(np.asarray(position) - flange_p).tolist()
         by_side = dict(left=0., right=0.)
         for (side, _), (when, force) in self.forces.copy().items():
             if abs(when-sim) < .075:
                 by_side[side] += force
         support = self.delivery_contact
         support_force = support[1] if support is not None and abs(support[0]-sim) < .075 else 0.
-        return dict(position=position, finger_link_force_n=by_side, support_force_n=support_force)
+        return dict(position=position, offset_from_flange=offset, finger_link_force_n=by_side,
+                    support_force_n=support_force)
 
     def create(self, *models):
         message = self.factory_v()
@@ -153,16 +173,12 @@ class MountedGraspFixture:
             raise RuntimeError('Gazebo failed to remove the pickup cradle')
 
     def commands(self, elapsed, sim, measured):
-        data = self.observation(sim)
+        data = self.observation(sim, measured)
         if elapsed >= 4.5 and 'placed' not in self.checkpoints:
-            if self.robot is None or self.flange is None or min(self.robot[0], self.flange[0]) < sim-.12:
-                raise RuntimeError('The mounted flange pose is missing or stale')
             if measured[self.shaft][0] < .55:
                 raise RuntimeError('The shaft did not settle open before block insertion')
-            p, root = self.robot[1]
-            flange_p, flange_r = self.flange[1]
-            rotation = root * flange_r
-            center = p + root.apply(flange_p) + rotation.apply([.187, .0001, .00022])
+            p, rotation = self.flange.resolve(self.body_pose(), measured)
+            center = p + rotation.apply([.187, .0001, .00022])
             alignment = rotation * Rotation.from_euler('xyz', [3.14043, -.377635, 1.574318])
             cradle = center + alignment.apply([0., .026, -.0305])
             self.create(box(PICKUP, cradle, alignment, (.018, .025, .020)),
@@ -183,22 +199,24 @@ class MountedGraspFixture:
             if data['position'] is None or min(data['finger_link_force_n'].values()) < .20:
                 raise RuntimeError('The block lost physical finger contact during the loaded drive')
             initial = self.checkpoints['held']
-            movement = np.asarray(self.body_pose()[:3]) - initial['body']
-            object_movement = np.asarray(data['position']) - initial['position']
-            if np.linalg.norm(movement[:2]) < .12 or np.linalg.norm(object_movement-movement) > .02:
+            travel = math.dist(self.body_pose()[:2], initial['body'][:2])
+            drift = math.dist(data['offset_from_flange'], initial['offset_from_flange'])
+            if travel < .12 or drift > .02:
                 raise RuntimeError('The independent body and payload did not move together under load')
             center, rotation = self.block[1]
             corners = [[x, y, z] for x in (-.02, .02) for y in (-.045, .045) for z in (-.02, .02)]
             z = center[2] + rotation.apply(corners)[:, 2].min()
             self.create(box(DELIVERY, [*center[:2], z-.025], Rotation.identity(), (.13, .15, .04)))
-            self.checkpoints['delivered'] = dict(data, body=self.body_pose()[:3], support_top_m=z-.005)
+            self.checkpoints['delivered'] = dict(data, body=self.body_pose()[:3], support_top_m=z-.005,
+                                                drive_travel_m=travel, flange_relative_drift_m=drift)
         return (.58 if elapsed < 6. or elapsed >= 19. else .45,
                 .06 if 12. <= elapsed < 16. else 0., 0.)
 
     def result(self, trace):
         carried = [row['payload'] for row in trace if 12.5 <= row['sim_s'] <= 16.]
+        held = self.checkpoints['held']['offset_from_flange']
         if len(carried) < 30 or any(row['position'] is None or min(row['finger_link_force_n'].values()) < .20
-                                   for row in carried):
+                                   or math.dist(held, row['offset_from_flange']) > .02 for row in carried):
             return dict(passed=False, stages=self.checkpoints, samples=len(trace),
                         error='Sustained bilateral contact was not observed throughout the loaded drive')
         release = [row['payload'] for row in trace if 23. <= row['sim_s'] <= 25. and row['payload']['position'] is not None]
@@ -214,6 +232,7 @@ class MountedGraspFixture:
                 return dict(passed=True, stages=self.checkpoints, release_drift_m=drift, release_position=reference,
                             samples=len(trace), latest_finger_link_force_n=fingertips,
                             minimum_release_support_force_n=support_force,
+                            maximum_carry_flange_drift_m=max(math.dist(held, row['offset_from_flange']) for row in carried),
                             minimum_carry_finger_link_force_n=min(min(row['finger_link_force_n'].values())
                                                                  for row in carried))
         return dict(passed=False, stages=self.checkpoints, samples=len(trace),

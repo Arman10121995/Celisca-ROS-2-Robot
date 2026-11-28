@@ -1,0 +1,82 @@
+{
+  "passed": false,
+  "scope": "mounted F100 short-block fixture, direct ROS and Gazebo controls",
+  "source_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+  "model_sha256": "4709b56aab232f9310feab7b668cb9468a612beefbd385fcfc9151b31ffd296b",
+  "physics_engine": "gz-physics-bullet-featherstone-plugin",
+  "error": "The independent body and payload did not move together under load",
+  "stages": {
+    "placed": {
+      "position": [
+        -0.0009859166885765654,
+        0.3336201576161135,
+        1.080451862613167
+      ],
+      "orientation": [
+        0.0026129097475614954,
+        -0.18978424450058895,
+        -0.00046887976609981283,
+        -0.9818222310549689
+      ]
+    },
+    "unsupported": {
+      "position": [
+        0.005593387875705957,
+        0.3289012312889099,
+        1.0764830112457275
+      ],
+      "finger_link_force_n": {
+        "left": 2.6440188147264645,
+        "right": 2.895377893020929
+      },
+      "support_force_n": 0.0
+    },
+    "held": {
+      "position": [
+        0.006058498285710812,
+        0.32935473322868347,
+        1.0764909982681274
+      ],
+      "finger_link_force_n": {
+        "left": 2.7170076586714846,
+        "right": 2.7788637136687138
+      },
+      "support_force_n": 0.0,
+      "body": [
+        0.0027817519648479557,
+        0.0014070502586394358,
+        0.007040832840123773
+      ]
+    }
+  },
+  "date": "2026-11-28",
+  "backend": "Gazebo Harmonic 8.15.0 / Bullet Featherstone",
+  "base_revision": "eaeb2ed7",
+  "robot": "asset_elephant_myagv_pro_pro630_f100",
+  "payload_mass_kg": 0.04,
+  "gravity_m_s2": -9.81,
+  "gui": false,
+  "evaluated_carry_window_sim_s": [
+    12.5,
+    16.0
+  ],
+  "minimum_carry_finger_link_force_n": {
+    "left": 2.4730527339588284,
+    "right": 2.596800631073681
+  },
+  "maximum_carry_flange_relative_drift_m": 0.003256479382365428,
+  "body_travel_m": 0.27079045755117864,
+  "payload_world_travel_m": 0.24446777243423576,
+  "supported_release_observed": false,
+  "details": "Assisted initial cradle by measured joint/ground-truth alignment, removed under bilateral contact. The trial stopped before release at a translation-only predicate. Transforms were recomputed from the measured body and observed arm encoder trace.",
+  "raw_sources": {
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-payload-fk-ykckXK/mounted/report.json": "d09976997a486422ea30c471c65ae1bfd6f4e976f9f0fb2bf6ad9ed7105bd09f",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-payload-fk-ykckXK/mounted/trace.json": "2b9eb38ba8f3c3e1144785fba3c7df76ef1888e7e9078348fc0520ce72c85efd",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-payload-fk-ykckXK/mounted/world.sdf": "a049bab171c268c4716848c1473c812f0212602155d70623cb1fccecb256978e",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-payload-fk-ykckXK/mounted/controllers.log": "deb923c85cd6828ac62ea62de63f4cd4ba8feff7c39bdb5da52113c022671c7f",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-payload-fk-ykckXK/mounted/gazebo.log": "6022a84b3dde5611981eb3d3d790b6afb47de38d6d2a39637fed79385051511d",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-payload-fk-ykckXK/fixture-source.py": "0012a9f4e5517eadc0eac40dab1cadd91ea04c58c9e94084ddb0090a8a9fc040",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-payload-fk-ykckXK/qualifier-source.py": "15181702b95919110e98ef6edb8858536c4e627b7e7faf44d982da64cc9a115e",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-native-sensors-ivJylq/model/robot.urdf": "adfa611881d20f2c3408e7b4e92dff4a606d705e7b9135538fcd6bd5d6c36f0c"
+  }
+}

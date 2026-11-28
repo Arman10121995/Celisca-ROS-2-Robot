@@ -24,7 +24,7 @@ import yaml
 from robot_lab_utils.drive_kinematics import drive_from_config
 
 
-def make_world(path, model_path, loaded=False):
+def make_world(path, model_path):
     world = ET.fromstring('''<sdf version="1.11"><world name="f100_mounted">
       <gravity>0 0 -9.81</gravity>
       <physics name="bench" type="ignored"><max_step_size>.001</max_step_size><real_time_factor>1</real_time_factor></physics>
@@ -39,16 +39,13 @@ def make_world(path, model_path, loaded=False):
     </world></sdf>''')
     model = ET.parse(model_path).find('model')
     ET.SubElement(model, 'pose').text = '0 0 .012 0 0 0'
-    if loaded:
-        from f100_harmonic_grasp_fixture import pose_publisher
-        pose_publisher(model, links=True)
     world.find('world').append(model)
     ET.ElementTree(world).write(path, encoding='utf-8', xml_declaration=True)
     return model.get('name')
 
 
 class Pilot(Node):
-    def __init__(self, asset, model, via_ros=False, contact_suffixes=None):
+    def __init__(self, asset, model, via_ros=False, contact_suffixes=None, description=None):
         super().__init__('mounted_f100_probe')
         from gz.msgs10.contacts_pb2 import Contacts
         from gz.msgs10.double_pb2 import Double
@@ -71,6 +68,7 @@ class Pilot(Node):
             raise RuntimeError('Cannot subscribe to the Gazebo floor contacts')
         self.via_ros = via_ros
         self.articulation_state, self.grip_request = None, None
+        self.grip_request_at = -math.inf
         if via_ros:
             self.drive_request = self.create_publisher(Twist, '/robot_lab_controller/cmd_vel_unstamped', 1)
             self.lease = self.create_publisher(Empty, '/molar/articulation/heartbeat', 1)
@@ -90,7 +88,7 @@ class Pilot(Node):
         if contact_suffixes is not None:
             from f100_harmonic_grasp_fixture import MountedGraspFixture
             self.payload = MountedGraspFixture(self.gz, model, contact_suffixes, self.leader,
-                                               lambda: self.body[1])
+                                               lambda: self.body[1], description)
 
     def joints(self, message):
         if (len(message.name) != len(set(message.name))
@@ -135,10 +133,13 @@ class Pilot(Node):
             state = self.articulation_state
             if state:
                 request = (state['plant_id'], angle)
-                if request != self.grip_request:
+                now = time.monotonic()
+                acknowledged = any(joint['name'] == self.leader and joint['target'] == angle
+                                   for joint in state['channels'])
+                if request != self.grip_request or (not acknowledged and now-self.grip_request_at >= .25):
                     self.grip_command.publish(String(data=json.dumps({
                         'plant_id': request[0], 'targets': {self.leader: angle}})))
-                    self.grip_request = request
+                    self.grip_request, self.grip_request_at = request, now
             if forward or lateral:
                 command = Twist()
                 command.linear.x, command.linear.y = forward, lateral
@@ -161,6 +162,10 @@ class Pilot(Node):
             if sim == self.last_sim:
                 return
         if self.start_sim is None:
+            if self.via_ros and (self.articulation_state is None or not all(
+                    publisher.get_subscription_count() for publisher in (self.lease, self.grip_command, self.drive_request))):
+                self.neutral()
+                return
             self.start_sim = sim
         elapsed = sim - self.start_sim
         dt = min(.08, sim - self.last_sim) if self.last_sim is not None else .01
@@ -180,10 +185,10 @@ class Pilot(Node):
                                    wheels={name: self.actual[name] for name in self.drive.wheel_joints},
                                    floor_collisions=ground[1] if ground and abs(sim - ground[0]) < .075 else None))
             if self.payload is not None:
-                self.trace[-1]['payload'] = self.payload.observation(sim)
+                self.trace[-1]['payload'] = self.payload.observation(sim, self.actual)
             if self.via_ros and self.articulation_state is not None:
                 self.trace[-1]['ros_arm'] = {key: self.articulation_state[key] for key in
-                                             ('base_inhibited', 'active', 'holding', 'status')}
+                                             ('base_inhibited', 'active', 'holding', 'status', 'state_monotonic')}
 
     def result(self):
         if not self.trace or self.trace[-1]['sim_s'] < 25.:
@@ -260,7 +265,7 @@ def main():
                            ('LD_LIBRARY_PATH', overlay / 'lib'), ('AMENT_PREFIX_PATH', overlay)):
         os.environ[key] = os.pathsep.join(filter(None, (str(directory), os.environ.get(key))))
     world = output / 'world.sdf'
-    name = make_world(world, model / 'robot.sdf', args.grasp_fixture)
+    name = make_world(world, model / 'robot.sdf')
     parameters = output / 'robot-state-publisher.yaml'
     parameters.write_text(yaml.safe_dump({'robot_state_publisher': {'ros__parameters': {
         'robot_description': (model / 'robot.urdf').read_text(), 'use_sim_time': args.via_ros}}}))
@@ -309,7 +314,7 @@ def main():
             adapter = start('adapter', [sys.executable, '-s', '-m', 'robot_lab_adapter.gz_f100_control',
                                         '--model', name, '--asset-receipt', str(asset_path)],
                             env=dict(os.environ, PYTHONPATH=pythonpath))
-        pilot = Pilot(asset, name, args.via_ros, contacts)
+        pilot = Pilot(asset, name, args.via_ros, contacts, model / 'robot.urdf')
         deadline = time.monotonic() + 165.
         while time.monotonic() < deadline:
             if (gazebo.poll() is not None or controllers.poll() not in (None, 0)

@@ -118,6 +118,33 @@ checks for unsupported hold, loaded straight motion and settled release
 onto a second support. This fixture starts with assisted block placement.
 The normal GUI fetch remains a separate acceptance case.
 
+The first shared-ROS physical run stayed in neutral, and the first mounted
+block fixture stopped at flange-pose acquisition. The adapter now relays
+Gazebo observations from its ROS executor, and the qualifier waits for
+acknowledgement of gripper targets. A physical retry received five fresh
+articulation states before repeatedly losing feedback. The next revision
+uses the lower-rate body stamp as the ROS clock, services ROS callbacks
+between explicit control updates and logs the age of each feedback stream.
+The runtime warning identified body feedback while measured joints remained
+fresh. Planar velocity now comes from successive finite body poses, so
+the controls can use valid poses even when a native twist field is invalid.
+The block fixture now places the cradle
+using source flange kinematics, measured arm joint positions and independent
+chassis pose. It observes the block through its own Gazebo odometry. A
+separate live ROS/Gazebo transport check with supplied joint and body messages exercised
+the jaw reference and four wheel commands. The physical retries are pending.
+[First shared-ROS and grasp attempts](gazebo-harmonic-mounted-ros-and-grasp-attempts-2026-11-28.json).
+
+With source-kinematic alignment, the 40 g block stayed in the mounted jaw
+after its support was removed. The chassis drove 271 mm under gravity. In
+the sampled carry window the left and right finger links stayed above 2.47
+and 2.59 N. Recomputing the block position in the observed flange frame gave
+3.3 mm maximum drift. The previous world-translation comparison stopped
+this run before release. The qualifier now uses the flange-relative
+measurement throughout the carry and still requires actual contact with
+the named delivery support after opening.
+[Mounted unsupported hold and carry](gazebo-harmonic-mounted-unsupported-carry-2026-11-28.json).
+
 ## Live flange planning and CAD pads
 
 Both variants completed one **Plan pose → Execute plan** move in the normal
