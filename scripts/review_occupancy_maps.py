@@ -198,6 +198,11 @@ def _world_shapes(world):
         share = Path(get_package_share_directory('robot_lab_maps'))
         dirs = [str(p) for p in share.glob('maps/*/models')]
         package_share = get_package_share_directory
+        try:
+            # The shared repo model set, as the generator and world loaders search it.
+            dirs.append(str(Path(get_package_share_directory('robot_lab_models')) / 'models'))
+        except Exception:
+            pass
     except Exception:
         dirs, package_share = [], None
     dirs += [str(world.parent), str(world.parent.parent / 'models')]
@@ -553,7 +558,10 @@ def review(map_yaml, world=None, seed=None, height=None, title=None):
     metadata, image, image_path = load_map(map_yaml)
     generation = _generation_sidecar(map_yaml)
     if height is None:
-        height = float((generation or {}).get('slice_height_m', 0.3))
+        height = (generation or {}).get('slice_heights_m') or float(
+            (generation or {}).get('slice_height_m', 0.3))
+    # Several heights: a map generated as the union of their slices.
+    heights = [float(v) for v in height] if isinstance(height, (list, tuple)) else [float(height)]
     if seed is None and generation and generation.get('seed_xy'):
         seed = generation['seed_xy']
     free, occupied, unknown = classify(metadata, image)
@@ -565,7 +573,8 @@ def review(map_yaml, world=None, seed=None, height=None, title=None):
         'map_yaml': str(map_yaml),
         'map_image': str(image_path),
         'world': str(Path(world).resolve()) if world else None,
-        'slice_height_m': float(height),
+        'slice_height_m': heights[0],
+        **({'slice_heights_m': heights} if len(heights) > 1 else {}),
         'declared_limits': {
             'extent_tolerance_cells': EXTENT_TOLERANCE_CELLS,
             'decorative_tolerance_cells': DECORATIVE_TOLERANCE_CELLS,
@@ -605,10 +614,18 @@ def review(map_yaml, world=None, seed=None, height=None, title=None):
         else:
             report['checks']['extent_agreement'] = check_extent(metadata, image, shapes,
                                                                 generation)
-            geometry, rotated, stats, footprint = check_geometry(
-                metadata, image, free, occupied, shapes, float(height))
-            report['checks']['geometry_agreement'] = dict(geometry, **stats)
-            report['checks']['rotated_geometry'] = rotated
+            footprint = []
+            for level in heights:
+                geometry, rotated, stats, points = check_geometry(
+                    metadata, image, free, occupied, shapes, level)
+                footprint.extend(points)
+                if len(heights) > 1:
+                    stats = dict(stats, slice_height_m=level)
+                # Report the first failing slice, else the last one checked.
+                if report['checks'].get('geometry_agreement', {}).get('status') != 'fail':
+                    report['checks']['geometry_agreement'] = dict(geometry, **stats)
+                if report['checks'].get('rotated_geometry', {}).get('status') != 'fail':
+                    report['checks']['rotated_geometry'] = rotated
             report['checks']['decorative_occupied'] = check_decorative(
                 metadata, image, occupied, footprint)
         report['dynamic_actor_notes_skipped'] = [n for n in skipped if n.startswith('actor ')]
@@ -630,8 +647,8 @@ def main():
                         help='source SDF world for geometry agreement checks')
     parser.add_argument('--seed', type=float, nargs=2, default=None, metavar=('X', 'Y'),
                         help='free-space seed (defaults to the generation sidecar)')
-    parser.add_argument('--height', type=float, default=None,
-                        help='slice height in metres (defaults to the sidecar, else 0.3)')
+    parser.add_argument('--height', type=float, nargs='+', default=None,
+                        help='slice height(s) in metres (defaults to the sidecar, else 0.3)')
     parser.add_argument('--title', default=None, help='label recorded in the report')
     parser.add_argument('--out', type=Path, default=None, help='write the JSON report here')
     args = parser.parse_args()

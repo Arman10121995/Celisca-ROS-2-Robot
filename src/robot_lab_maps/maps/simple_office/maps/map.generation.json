@@ -1,0 +1,58 @@
+{
+  "source_world": "/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab_maps/maps/simple_office/worlds/simple_office.world",
+  "source_sha256": "911eed13dbc74fcacd698c00e5a1db37e6bc5f5f3e4b0169e6d054000417c463",
+  "mesh_sha256": {
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_models/share/robot_lab_models/models/aws_robomaker_residential_DeskPortraitA_01/meshes/aws_DeskPortraitA_01_collision.DAE": "15623c054ecfc72a78bae6d2c219bcb196908e1671916472f6ec872348b42894",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_models/share/robot_lab_models/models/aws_robomaker_residential_ChairA_01/meshes/aws_ChairA_01_collision.DAE": "2763098ea4411dc89256ecde2b2df4646520b0b9a5f89a9101750648e09dcba4",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_models/share/robot_lab_models/models/aws_robomaker_residential_Board_01/meshes/aws_Board_01_collision.DAE": "2e1d2bbfe35207b6aa59772f3bc5744c175bba4d1f6e29bfbab6ef073839312b",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_models/share/robot_lab_models/models/aws_robomaker_residential_CoffeeTable_01/meshes/aws_CoffeeTable_01_collision.DAE": "96d855fbd04032b9eb55f38ad66cf4d8e989fccc9d889eaa43943a75b6f62385"
+  },
+  "mesh_slice_paths": 134,
+  "model_search_dirs": [
+    "/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab_maps/maps/simple_office/worlds",
+    "/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab_maps/maps/simple_office/models",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_models/share/robot_lab_models/models",
+    "robot_lab_runtime/external_assets/extracted/gazebo_world_dataset/9d26e1f41cd7979bbee66ed852e7ef316e22b19f/bookstore/models",
+    "robot_lab_runtime/external_assets/extracted/gazebo_world_dataset/9d26e1f41cd7979bbee66ed852e7ef316e22b19f/office/models",
+    "robot_lab_runtime/external_assets/extracted/gazebo_world_dataset/9d26e1f41cd7979bbee66ed852e7ef316e22b19f/small_house/models"
+  ],
+  "mesh_mask_cells": 209,
+  "collision_count": 0,
+  "projection_recipe": "complete-static-height-slice-v4",
+  "terrain_slice_polygons": 0,
+  "heightfield_count": 0,
+  "resolution_m": 0.1,
+  "slice_height_m": 0.04,
+  "slice_heights_m": [
+    0.04,
+    0.3
+  ],
+  "seed_xy": [
+    0.0,
+    0.0
+  ],
+  "skipped_dynamic_actors": [],
+  "engine": "robotics-upo Fortress 317a17d4dc8004e14299d767278f0ecbcb857819 + Robot Lab mesh collision mask",
+  "limits": "Static height slice, conservative AABB checks; heightmap cells are solid at or above the slice, so a multilevel terrain is not fully represented; preview is not navigation qualification",
+  "output_yaml": "robot_lab_runtime/simple-office-occupancy-20261128/grid2/simple_office-20261128-150841-24b069/simple_office.yaml",
+  "free_cells": 6163,
+  "occupied_cells": 113,
+  "unknown_cells": 108,
+  "shape": [
+    84,
+    76
+  ],
+  "origin": [
+    -3.8,
+    -4.2,
+    0.0
+  ],
+  "regions_mode": "seed",
+  "regions": 1,
+  "enclosed_regions": 0,
+  "seed_region": 1,
+  "artifact_sha256": {
+    ".yaml": "d2fdb2bdb3158f6d85ea8b2a4b9601533fde1b4e2cd4a3107675c753337b6937",
+    ".pgm": "14d99c872ca7afaf63925c9ae5f238bc2c85302fee6098d15fa589cb4c3f09ce"
+  }
+}

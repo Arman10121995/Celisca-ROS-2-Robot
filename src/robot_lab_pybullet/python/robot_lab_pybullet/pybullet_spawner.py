@@ -255,6 +255,21 @@ def _xyzw(orientation_wxyz):
     return [x, y, z, w]
 
 
+# A world <plane> collides as a slab this thick whose top face is the plane.
+# The former 1 cm slab centred on the plane raised the floor 5 mm, and
+# Bumperbot's 5 mm caster touched both faces: the far face held it down at
+# 9.5 kN and the robot only pivoted in simple_office (2026-11-28).
+PLANE_SLAB_THICKNESS_M = 0.1
+
+
+def plane_slab_centre(position, orientation_wxyz, thickness=PLANE_SLAB_THICKNESS_M):
+    """Centre of a plane's collision slab: half its thickness below the
+    surface, along the plane's normal (local +z)."""
+    w, x, y, z = (float(v) for v in list(orientation_wxyz)[:4])
+    normal = (2 * (x * z + w * y), 2 * (y * z - w * x), 1 - 2 * (x * x + y * y))
+    return [float(p) - n * thickness / 2.0 for p, n in zip(list(position)[:3], normal)]
+
+
 def _strip_gazebo_tags(urdf_text):
     """Remove XML tags that PyBullet cannot parse."""
     for tag in ("ros2_control", "transmission", "gazebo"):
@@ -729,14 +744,16 @@ class PyBulletSpawner(Node):
         size = [float(v) for v in (shape.get("size") or [])]
         # SDF material colour where given (visual shapes of the mirror).
         colour = list(shape.get("rgba") or [0.55, 0.57, 0.6, 1.0])
+        position = [float(v) for v in shape.get("position", [0, 0, 0])]
         try:
             if kind in ("box", "plane"):
                 if kind == "box":
                     half = [max(v, 1e-6) / 2.0 for v in (size + [1.0] * 3)[:3]]
-                else:  # a thin box keeps the plane's own pose and extent
+                else:  # a slab keeps the plane's own pose and extent
                     full = (size + [100.0, 100.0])[:2]
                     half = [max(full[0], 1e-6) / 2.0,
-                            max(full[1], 1e-6) / 2.0, 0.005]
+                            max(full[1], 1e-6) / 2.0, PLANE_SLAB_THICKNESS_M / 2.0]
+                    position = plane_slab_centre(position, shape.get("orientation", [1, 0, 0, 0]))
                 collision = p.createCollisionShape(
                     p.GEOM_BOX, halfExtents=half, physicsClientId=client)
                 visual = p.createVisualShape(
@@ -790,7 +807,7 @@ class PyBulletSpawner(Node):
             baseMass=0,
             baseCollisionShapeIndex=collision,
             baseVisualShapeIndex=-1 if hidden else visual,
-            basePosition=[float(v) for v in shape.get("position", [0, 0, 0])],
+            basePosition=position,
             baseOrientation=_xyzw(shape.get("orientation", [1, 0, 0, 0])),
             physicsClientId=client,
         )

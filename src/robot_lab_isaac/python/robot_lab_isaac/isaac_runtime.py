@@ -1284,6 +1284,13 @@ def _textured_mesh_prim(stage, path, shape):
     return mesh
 
 
+# A world <plane> collides as a slab this thick whose top face is the plane.
+# The former 1 cm slab centred on the plane raised the floor 5 mm, and
+# Bumperbot sank and did not drive in simple_office (as in PyBullet, where its
+# 5 mm caster touched both faces; 2026-11-28).
+PLANE_SLAB_THICKNESS_M = 0.1
+
+
 def _off_ground_plane(verts, tris, shape, tolerance=0.005):
     """Drop a world mesh's horizontal triangles lying on the z = 0 ground plane.
 
@@ -1495,9 +1502,9 @@ def _add_world_shapes(stage, shapes):
             scale = Gf.Vec3f(*[max(v, 1e-6) for v in (size + [1.0] * 3)[:3]])
         elif kind == "plane":
             prim = UsdGeom.Cube.Define(stage, path)
-            prim.CreateSizeAttr(1.0)  # thin box keeps the plane's pose/extent
+            prim.CreateSizeAttr(1.0)  # a slab keeps the plane's pose/extent
             full = (size + [100.0, 100.0])[:2]
-            scale = Gf.Vec3f(max(full[0], 1e-6), max(full[1], 1e-6), 0.01)
+            scale = Gf.Vec3f(max(full[0], 1e-6), max(full[1], 1e-6), PLANE_SLAB_THICKNESS_M)
         elif kind == "sphere":
             prim = UsdGeom.Sphere.Define(stage, path)
             prim.CreateRadiusAttr((size + [0.5])[0])
@@ -1535,6 +1542,11 @@ def _add_world_shapes(stage, shapes):
         position = [float(v) for v in (shape.get("position") or [0, 0, 0])[:3]]
         w, x, y, z = [float(v) for v in
                       (shape.get("orientation") or [1, 0, 0, 0])[:4]]
+        if kind == "plane":
+            # The slab's top face is the plane: half its thickness below the
+            # surface along the normal (local +z).
+            normal = (2 * (x * z + w * y), 2 * (y * z - w * x), 1 - 2 * (x * x + y * y))
+            position = [p - n * PLANE_SLAB_THICKNESS_M / 2.0 for p, n in zip(position, normal)]
         prim.AddTranslateOp().Set(Gf.Vec3d(*position))
         prim.AddOrientOp().Set(Gf.Quatf(w, Gf.Vec3f(x, y, z)))
         prim.AddScaleOp().Set(scale)

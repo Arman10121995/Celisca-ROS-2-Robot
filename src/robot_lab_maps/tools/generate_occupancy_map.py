@@ -74,8 +74,19 @@ def slice_mesh(shape,height,resolution):
 
 
 def prepare_mapping_world(source,destination,output,resolution,height,seed):
+    # Several heights union their slices: a 5.6 cm floor board lies below the
+    # 0.3 m slice and table tops above a low one (simple_office, 2026-11-28).
+    heights=[float(v) for v in height] if isinstance(height,(list,tuple)) else [float(height)]
+    height=heights[0]
     maps=Path(get_package_share_directory('robot_lab_maps'))
     dirs=[str(p) for p in maps.glob('maps/*/models')]+[str(source.parent),str(source.parent.parent/'models')]
+    # The shared repo model set (AWS RoboMaker residential/warehouse furniture), as the
+    # PyBullet, Isaac and PX4 world loaders search it: simple_office's desk, chair, board
+    # and coffee table were unresolved, so its grid showed an empty room (2026-11-28).
+    try:
+        dirs.append(str(Path(get_package_share_directory('robot_lab_models'))/'models'))
+    except Exception:
+        pass
     # Installed external world datasets keep their model sets on the SSD (e.g. the
     # AWS RoboMaker residential furniture that the repo small_house world includes
     # by model://; R6.5, 2026-11-20). They are searched after the world's own.
@@ -91,8 +102,9 @@ def prepare_mapping_world(source,destination,output,resolution,height,seed):
         if kind=='plane':
             continue
         if kind=='mesh':
-            paths,box=slice_mesh(shape,height,resolution)
-            mesh_paths.extend(paths);bounds.extend(box)
+            for level in heights:
+                paths,box=slice_mesh(shape,level,resolution)
+                mesh_paths.extend(paths);bounds.extend(box)
             path=Path(shape['mesh']);mesh_files[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
         elif kind=='heightmap':
             # Terrain is a heightfield, so the 2D slice is decided directly by
@@ -107,8 +119,9 @@ def prepare_mapping_world(source,destination,output,resolution,height,seed):
             bounds.extend(section.bounds)
             path=Path(shape['heightmap']);mesh_files[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
             from robot_lab_utils.occupancy_slice import terrain_slice_polygons
-            terrain_polygons.extend(terrain_slice_polygons(
-                section.vertices, section.faces, height-_HEIGHT_EPS))
+            for level in heights:
+                terrain_polygons.extend(terrain_slice_polygons(
+                    section.vertices, section.faces, level-_HEIGHT_EPS))
         else:
             projected.append(shape)
             size=shape['size']
@@ -133,11 +146,12 @@ def prepare_mapping_world(source,destination,output,resolution,height,seed):
     # Gazebo ECM for every shape at every flood-fill cell in a large world.
     from robot_lab_utils.occupancy_slice import primitive_slice_cells
     for shape in projected:
-        cells=primitive_slice_cells(shape,sizes,resolution,height)
-        if cells is None:continue
-        x0,y0,x1,y1=cells
-        x0,y0=max(x0,0),max(y0,0);x1,y1=min(x1,width-1),min(y1,height_cells-1)
-        if x0<=x1 and y0<=y1:draw.rectangle((int(x0),int(y0),int(x1),int(y1)),fill=255)
+        for level in heights:
+            cells=primitive_slice_cells(shape,sizes,resolution,level)
+            if cells is None:continue
+            x0,y0,x1,y1=cells
+            x0,y0=max(x0,0),max(y0,0);x1,y1=min(x1,width-1),min(y1,height_cells-1)
+            if x0<=x1 and y0<=y1:draw.rectangle((int(x0),int(y0),int(x1),int(y1)),fill=255)
     mask_path=destination.with_suffix('.collision-mask')
     mask_path.write_bytes(f'{width} {height_cells}\n'.encode()+mask.tobytes())
     root=ET.Element('sdf',version='1.7');world=ET.SubElement(root,'world',name='robot_lab_map_generation')
@@ -169,7 +183,8 @@ def prepare_mapping_world(source,destination,output,resolution,height,seed):
             'projection_recipe':'complete-static-height-slice-v4',
             'terrain_slice_polygons':len(terrain_polygons),
             'heightfield_count':sum(1 for s in shapes if s['type']=='heightmap'),
-            'resolution_m':resolution,'slice_height_m':height,'seed_xy':seed,'skipped_dynamic_actors':skipped,
+            'resolution_m':resolution,'slice_height_m':height,
+            **({'slice_heights_m':heights} if len(heights)>1 else {}),'seed_xy':seed,'skipped_dynamic_actors':skipped,
             'engine':'robotics-upo Fortress 317a17d4dc8004e14299d767278f0ecbcb857819 + Robot Lab mesh collision mask',
             'limits':'Static height slice, conservative AABB checks; heightmap cells are solid at or above the slice, so a multilevel terrain is not fully represented; preview is not navigation qualification'}
 
@@ -208,7 +223,8 @@ def main():
     parser.add_argument('--world',type=Path,required=True)
     parser.add_argument('--output-dir',type=Path,required=True)
     parser.add_argument('--resolution',type=float,default=.1)
-    parser.add_argument('--height',type=float,default=.3)
+    parser.add_argument('--height',type=float,nargs='+',default=[.3],
+                        help='slice height(s) in metres; several heights union their slices')
     parser.add_argument('--seed-x',type=float,default=0)
     parser.add_argument('--seed-y',type=float,default=0)
     parser.add_argument('--timeout',type=float,default=180)
@@ -216,8 +232,8 @@ def main():
                         help='seed: only the region connected to the seed is free (plugin default); all: every '
                              'enclosed free region too, each listed in <name>.regions.json')
     args=parser.parse_args()
-    if not all(math.isfinite(v) for v in [args.resolution,args.height,args.seed_x,args.seed_y,args.timeout]) or args.resolution<=0 or args.timeout<=0:
-        parser.error('Resolution/timeout must be positive and all coordinates finite')
+    if not all(math.isfinite(v) for v in [args.resolution,*args.height,args.seed_x,args.seed_y,args.timeout]) or args.resolution<=0 or args.timeout<=0 or min(args.height)<=0:
+        parser.error('Resolution/timeout/heights must be positive and all coordinates finite')
     source=args.world.resolve(strict=True)
     args.output_dir.mkdir(parents=True,exist_ok=True)
     destination=args.output_dir.resolve()
