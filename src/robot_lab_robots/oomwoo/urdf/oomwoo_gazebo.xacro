@@ -28,6 +28,19 @@
   <xacro:slide link="front_caster_link"/>
   <xacro:slide link="rear_caster_link"/>
 
+  <!-- Plastic body and bumper slide along walls (mu 0.2).  With the
+       default mu 1, MuJoCo's wall-following turn pressed the rim into the
+       kitchen window wall at 25-30 N, lifted one drive wheel and wedged the
+       robot at x = 9.13 in four of five rooms runs (V1, 2026-11-28). -->
+  <xacro:macro name="shell" params="link">
+    <gazebo reference="${link}">
+      <mu1>0.2</mu1>
+      <mu2>0.2</mu2>
+    </gazebo>
+  </xacro:macro>
+  <xacro:shell link="base_link"/>
+  <xacro:shell link="bumper_link"/>
+
   <!-- Keep the bumper a link of its own so its contact sensor sees it. -->
   <gazebo reference="bumper_joint">
     <preserveFixedJoint>true</preserveFixedJoint>

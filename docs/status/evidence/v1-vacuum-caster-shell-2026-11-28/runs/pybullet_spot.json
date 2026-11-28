@@ -1,0 +1,9146 @@
+{
+ "area_m2": 3.24,
+ "battery_end": 95.2,
+ "battery_start": 100.0,
+ "bin_empties": 0,
+ "carpet_m2": 0.0,
+ "clean_mode": "vacuum",
+ "coverage_pct": 96.6,
+ "distance_m": 52.0,
+ "dock": [
+  0.0024239956864028837,
+  4.174494326820909e-05,
+  -0.0004202896469226032
+ ],
+ "duration_s": 531.8,
+ "edge": true,
+ "ended": 1795889316.516823,
+ "estimate_s": 205.2,
+ "events": 1,
+ "events_log": [
+  {
+   "level": "info",
+   "seq": 1,
+   "t": 1795888784.597193,
+   "text": "Dock set at the start position"
+  },
+  {
+   "level": "info",
+   "seq": 2,
+   "t": 1795888784.7000012,
+   "text": "Started spot cleaning: 10 paths, about 3 min"
+  },
+  {
+   "level": "info",
+   "seq": 3,
+   "t": 1795889304.023708,
+   "text": "Obstacle at (2.16, 2.27); going around"
+  },
+  {
+   "level": "info",
+   "seq": 4,
+   "t": 1795889316.5253942,
+   "text": "Job 20261128-185944-5000: completed, 3.2 m2 cleaned, 97% of the target"
+  },
+  {
+   "level": "info",
+   "seq": 5,
+   "t": 1795889316.527656,
+   "text": "Returning to the dock (job complete)"
+  },
+  {
+   "level": "warn",
+   "seq": 6,
+   "t": 1795889354.1677806,
+   "text": "Missed the dock by 0.16 m; backing off to align again (1/3)"
+  },
+  {
+   "level": "info",
+   "seq": 7,
+   "t": 1795889367.5784688,
+   "text": "Docked"
+  }
+ ],
+ "final_pose": [
+  -0.031890092475708766,
+  0.002248035861998822,
+  -0.05652472845064565
+ ],
+ "final_state": "charging",
+ "final_truth": [
+  -0.009650497697293758,
+  0.047321297228336334,
+  -0.058778012714072764
+ ],
+ "final_truth_age_s": 5.684341886080802e-14,
+ "id": "20261128-185944-5000",
+ "layout": {
+  "carpets": [],
+  "no_go": [],
+  "walls": [],
+  "zones": []
+ },
+ "map": "small_house",
+ "mode": "spot",
+ "mopped_m2": 0.0,
+ "object_detector": "",
+ "objects_avoided": [],
+ "passes": 1,
+ "recharges": 0,
+ "refills": 0,
+ "request": {
+  "cmd": "start",
+  "mode": "spot",
+  "point": [
+   2.0,
+   2.0
+  ]
+ },
+ "result": "completed",
+ "robot_model": "oomwoo",
+ "robot_radius": 0.165,
+ "room_names": [],
+ "rooms": {},
+ "sensors": {
+  "bumper_contacts": 0,
+  "bumper_messages": 0,
+  "cliff": {},
+  "scan_age_s": 0.01,
+  "stall_events": 0,
+  "stall_tests": 307,
+  "stall_tf_fallbacks": 9
+ },
+ "signature": "500x500@0.050:-12.500,-12.500",
+ "skipped": 0,
+ "source": "auto",
+ "started": 1795888784.6998494,
+ "suction": "standard",
+ "trail": [
+  {
+   "pose": [
+    0.002,
+    0.0,
+    -0.0
+   ],
+   "state": "cleaning",
+   "t": 5.19,
+   "task": "transit",
+   "truth": [
+    0.003,
+    0.0,
+    -0.0
+   ],
+   "truth_age_s": 0.0625
+  },
+  {
+   "pose": [
+    0.014,
+    -0.001,
+    0.097
+   ],
+   "state": "cleaning",
+   "t": 6.06,
+   "task": "transit",
+   "truth": [
+    0.013,
+    -0.001,
+    0.094
+   ],
+   "truth_age_s": 0.041666667000000324
+  },
+  {
+   "pose": [
+    0.028,
+    -0.005,
+    0.443
+   ],
+   "state": "cleaning",
+   "t": 6.92,
+   "task": "transit",
+   "truth": [
+    0.03,
+    -0.005,
+    0.449
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    0.132,
+    0.031,
+    0.857
+   ],
+   "state": "cleaning",
+   "t": 7.75,
+   "task": "transit",
+   "truth": [
+    0.099,
+    0.054,
+    0.848
+   ],
+   "truth_age_s": 8.881784197001252e-16
+  },
+  {
+   "pose": [
+    0.251,
+    0.218,
+    1.151
+   ],
+   "state": "cleaning",
+   "t": 8.56,
+   "task": "transit",
+   "truth": [
+    0.225,
+    0.243,
+    1.143
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    0.321,
+    0.391,
+    1.209
+   ],
+   "state": "cleaning",
+   "t": 9.42,
+   "task": "transit",
+   "truth": [
+    0.303,
+    0.404,
+    1.19
+   ],
+   "truth_age_s": 1.7763568394002505e-15
+  },
+  {
+   "pose": [
+    0.385,
+    0.524,
+    1.009
+   ],
+   "state": "cleaning",
+   "t": 10.25,
+   "task": "transit",
+   "truth": [
+    0.378,
+    0.538,
+    0.988
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    0.515,
+    0.677,
+    0.614
+   ],
+   "state": "cleaning",
+   "t": 11.08,
+   "task": "transit",
+   "truth": [
+    0.512,
+    0.679,
+    0.601
+   ],
+   "truth_age_s": 0.0625
+  },
+  {
+   "pose": [
+    0.762,
+    0.767,
+    0.214
+   ],
+   "state": "cleaning",
+   "t": 11.92,
+   "task": "transit",
+   "truth": [
+    0.774,
+    0.782,
+    0.201
+   ],
+   "truth_age_s": 1.7763568394002505e-15
+  },
+  {
+   "pose": [
+    0.937,
+    0.789,
+    0.096
+   ],
+   "state": "cleaning",
+   "t": 12.75,
+   "task": "transit",
+   "truth": [
+    0.966,
+    0.803,
+    0.084
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    0.97,
+    0.775,
+    0.237
+   ],
+   "state": "cleaning",
+   "t": 13.6,
+   "task": "transit",
+   "truth": [
+    1.002,
+    0.801,
+    0.234
+   ],
+   "truth_age_s": 1.7763568394002505e-15
+  },
+  {
+   "pose": [
+    0.982,
+    0.766,
+    0.624
+   ],
+   "state": "cleaning",
+   "t": 14.46,
+   "task": "transit",
+   "truth": [
+    1.026,
+    0.796,
+    0.627
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    0.998,
+    0.761,
+    1.181
+   ],
+   "state": "cleaning",
+   "t": 15.31,
+   "task": "transit",
+   "truth": [
+    1.037,
+    0.798,
+    1.17
+   ],
+   "truth_age_s": 1.7763568394002505e-15
+  },
+  {
+   "pose": [
+    1.017,
+    1.002,
+    1.593
+   ],
+   "state": "cleaning",
+   "t": 16.17,
+   "task": "transit",
+   "truth": [
+    1.084,
+    1.012,
+    1.577
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.0,
+    1.118,
+    1.689
+   ],
+   "state": "cleaning",
+   "t": 17.0,
+   "task": "transit",
+   "truth": [
+    1.081,
+    1.116,
+    1.675
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.002,
+    1.157,
+    1.55
+   ],
+   "state": "cleaning",
+   "t": 17.81,
+   "task": "transit",
+   "truth": [
+    1.08,
+    1.158,
+    1.52
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.012,
+    1.178,
+    1.114
+   ],
+   "state": "cleaning",
+   "t": 18.67,
+   "task": "transit",
+   "truth": [
+    1.08,
+    1.18,
+    1.091
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.028,
+    1.184,
+    0.542
+   ],
+   "state": "cleaning",
+   "t": 19.5,
+   "task": "transit",
+   "truth": [
+    1.083,
+    1.188,
+    0.502
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.239,
+    1.232,
+    0.029
+   ],
+   "state": "cleaning",
+   "t": 20.35,
+   "task": "transit",
+   "truth": [
+    1.282,
+    1.241,
+    0.016
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.317,
+    1.228,
+    -0.184
+   ],
+   "state": "cleaning",
+   "t": 21.17,
+   "task": "transit",
+   "truth": [
+    1.35,
+    1.242,
+    -0.186
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.312,
+    1.217,
+    -0.176
+   ],
+   "state": "cleaning",
+   "t": 22.0,
+   "task": "transit",
+   "truth": [
+    1.349,
+    1.243,
+    -0.173
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.317,
+    1.217,
+    0.063
+   ],
+   "state": "cleaning",
+   "t": 22.85,
+   "task": "transit",
+   "truth": [
+    1.352,
+    1.241,
+    0.079
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.31,
+    1.216,
+    0.516
+   ],
+   "state": "cleaning",
+   "t": 23.67,
+   "task": "transit",
+   "truth": [
+    1.349,
+    1.24,
+    0.533
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.379,
+    1.291,
+    1.036
+   ],
+   "state": "cleaning",
+   "t": 24.5,
+   "task": "transit",
+   "truth": [
+    1.416,
+    1.32,
+    1.042
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.469,
+    1.526,
+    1.322
+   ],
+   "state": "cleaning",
+   "t": 25.31,
+   "task": "transit",
+   "truth": [
+    1.508,
+    1.55,
+    1.312
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.481,
+    1.662,
+    1.338
+   ],
+   "state": "cleaning",
+   "t": 26.17,
+   "task": "transit",
+   "truth": [
+    1.528,
+    1.688,
+    1.319
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.488,
+    1.693,
+    1.1
+   ],
+   "state": "cleaning",
+   "t": 27.0,
+   "task": "transit",
+   "truth": [
+    1.536,
+    1.733,
+    1.08
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.484,
+    1.697,
+    0.653
+   ],
+   "state": "cleaning",
+   "t": 27.85,
+   "task": "transit",
+   "truth": [
+    1.526,
+    1.744,
+    0.623
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.665,
+    1.796,
+    0.223
+   ],
+   "state": "cleaning",
+   "t": 28.71,
+   "task": "transit",
+   "truth": [
+    1.695,
+    1.816,
+    0.19
+   ],
+   "truth_age_s": 3.552713678800501e-15
+  },
+  {
+   "pose": [
+    1.81,
+    1.834,
+    0.022
+   ],
+   "state": "cleaning",
+   "t": 29.56,
+   "task": "transit",
+   "truth": [
+    1.835,
+    1.833,
+    0.011
+   ],
+   "truth_age_s": 3.552713678800501e-15
+  },
+  {
+   "pose": [
+    1.839,
+    1.834,
+    0.138
+   ],
+   "state": "cleaning",
+   "t": 30.42,
+   "task": "transit",
+   "truth": [
+    1.856,
+    1.833,
+    0.132
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.825,
+    1.824,
+    0.49
+   ],
+   "state": "cleaning",
+   "t": 31.25,
+   "task": "transit",
+   "truth": [
+    1.843,
+    1.824,
+    0.486
+   ],
+   "truth_age_s": 3.552713678800501e-15
+  },
+  {
+   "pose": [
+    1.886,
+    1.877,
+    0.839
+   ],
+   "state": "cleaning",
+   "t": 32.06,
+   "task": "transit",
+   "truth": [
+    1.898,
+    1.868,
+    0.825
+   ],
+   "truth_age_s": 0.04166666700000121
+  },
+  {
+   "pose": [
+    1.954,
+    1.984,
+    1.055
+   ],
+   "state": "cleaning",
+   "t": 32.92,
+   "task": "spot",
+   "truth": [
+    1.972,
+    1.974,
+    1.041
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    1.951,
+    2.035,
+    1.002
+   ],
+   "state": "cleaning",
+   "t": 33.71,
+   "task": "spot",
+   "truth": [
+    1.988,
+    2.025,
+    0.975
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.964,
+    2.061,
+    0.66
+   ],
+   "state": "cleaning",
+   "t": 34.56,
+   "task": "spot",
+   "truth": [
+    2.007,
+    2.056,
+    0.627
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.977,
+    2.079,
+    0.048
+   ],
+   "state": "cleaning",
+   "t": 35.42,
+   "task": "spot",
+   "truth": [
+    2.023,
+    2.069,
+    0.024
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    1.998,
+    2.064,
+    -0.536
+   ],
+   "state": "cleaning",
+   "t": 36.21,
+   "task": "spot",
+   "truth": [
+    2.053,
+    2.058,
+    -0.585
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.06,
+    2.036,
+    -1.023
+   ],
+   "state": "cleaning",
+   "t": 37.06,
+   "task": "transit",
+   "truth": [
+    2.09,
+    2.037,
+    -1.022
+   ],
+   "truth_age_s": 0.04166666700000121
+  },
+  {
+   "pose": [
+    2.05,
+    2.084,
+    -1.167
+   ],
+   "state": "cleaning",
+   "t": 37.92,
+   "task": "transit",
+   "truth": [
+    2.069,
+    2.095,
+    -1.165
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    2.038,
+    2.104,
+    -1.007
+   ],
+   "state": "cleaning",
+   "t": 38.75,
+   "task": "transit",
+   "truth": [
+    2.053,
+    2.13,
+    -1.013
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.033,
+    2.103,
+    -0.641
+   ],
+   "state": "cleaning",
+   "t": 39.56,
+   "task": "transit",
+   "truth": [
+    2.047,
+    2.129,
+    -0.631
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.012,
+    2.111,
+    -0.007
+   ],
+   "state": "cleaning",
+   "t": 40.42,
+   "task": "transit",
+   "truth": [
+    2.024,
+    2.132,
+    -0.002
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    2.039,
+    2.094,
+    0.73
+   ],
+   "state": "cleaning",
+   "t": 41.25,
+   "task": "transit",
+   "truth": [
+    2.025,
+    2.129,
+    0.733
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.075,
+    2.151,
+    1.302
+   ],
+   "state": "cleaning",
+   "t": 42.06,
+   "task": "spot",
+   "truth": [
+    2.064,
+    2.19,
+    1.297
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.064,
+    2.155,
+    1.792
+   ],
+   "state": "cleaning",
+   "t": 42.92,
+   "task": "spot",
+   "truth": [
+    2.069,
+    2.185,
+    1.819
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    2.078,
+    2.173,
+    2.445
+   ],
+   "state": "cleaning",
+   "t": 43.75,
+   "task": "spot",
+   "truth": [
+    2.082,
+    2.183,
+    2.485
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.969,
+    2.214,
+    3.119
+   ],
+   "state": "cleaning",
+   "t": 44.56,
+   "task": "spot",
+   "truth": [
+    1.984,
+    2.206,
+    3.138
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.766,
+    2.164,
+    -2.747
+   ],
+   "state": "cleaning",
+   "t": 45.35,
+   "task": "spot",
+   "truth": [
+    1.784,
+    2.177,
+    -2.74
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    1.789,
+    2.159,
+    -2.316
+   ],
+   "state": "cleaning",
+   "t": 46.17,
+   "task": "spot",
+   "truth": [
+    1.793,
+    2.187,
+    -2.324
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    1.765,
+    2.14,
+    -1.745
+   ],
+   "state": "cleaning",
+   "t": 47.0,
+   "task": "spot",
+   "truth": [
+    1.787,
+    2.181,
+    -1.742
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.771,
+    1.937,
+    -1.296
+   ],
+   "state": "cleaning",
+   "t": 47.81,
+   "task": "spot",
+   "truth": [
+    1.8,
+    1.988,
+    -1.291
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.84,
+    1.789,
+    -0.862
+   ],
+   "state": "cleaning",
+   "t": 48.67,
+   "task": "spot",
+   "truth": [
+    1.866,
+    1.846,
+    -0.858
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    1.939,
+    1.721,
+    -0.227
+   ],
+   "state": "cleaning",
+   "t": 49.5,
+   "task": "spot",
+   "truth": [
+    1.977,
+    1.768,
+    -0.212
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.11,
+    1.749,
+    0.469
+   ],
+   "state": "cleaning",
+   "t": 50.31,
+   "task": "spot",
+   "truth": [
+    2.161,
+    1.793,
+    0.498
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.259,
+    1.869,
+    0.982
+   ],
+   "state": "cleaning",
+   "t": 51.17,
+   "task": "spot",
+   "truth": [
+    2.285,
+    1.89,
+    0.958
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    2.31,
+    1.917,
+    1.095
+   ],
+   "state": "cleaning",
+   "t": 51.96,
+   "task": "spot",
+   "truth": [
+    2.319,
+    1.933,
+    1.07
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    2.316,
+    1.912,
+    0.907
+   ],
+   "state": "cleaning",
+   "t": 52.81,
+   "task": "spot",
+   "truth": [
+    2.323,
+    1.932,
+    0.871
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.318,
+    1.913,
+    0.378
+   ],
+   "state": "cleaning",
+   "t": 53.67,
+   "task": "spot",
+   "truth": [
+    2.321,
+    1.931,
+    0.356
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    2.32,
+    1.917,
+    -0.299
+   ],
+   "state": "cleaning",
+   "t": 54.5,
+   "task": "spot",
+   "truth": [
+    2.318,
+    1.933,
+    -0.337
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.365,
+    1.869,
+    -0.991
+   ],
+   "state": "cleaning",
+   "t": 55.31,
+   "task": "spot",
+   "truth": [
+    2.366,
+    1.886,
+    -0.989
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.399,
+    1.809,
+    -1.38
+   ],
+   "state": "cleaning",
+   "t": 56.17,
+   "task": "spot",
+   "truth": [
+    2.4,
+    1.83,
+    -1.374
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    2.408,
+    1.844,
+    -1.471
+   ],
+   "state": "cleaning",
+   "t": 57.0,
+   "task": "spot",
+   "truth": [
+    2.401,
+    1.871,
+    -1.477
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.415,
+    1.835,
+    -1.347
+   ],
+   "state": "cleaning",
+   "t": 57.81,
+   "task": "spot",
+   "truth": [
+    2.401,
+    1.872,
+    -1.347
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    2.414,
+    1.833,
+    -1.047
+   ],
+   "state": "cleaning",
+   "t": 58.67,
+   "task": "spot",
+   "truth": [
+    2.4,
+    1.868,
+    -1.037
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    2.431,
+    1.792,
+    -0.739
+   ],
+   "state": "cleaning",
+   "t": 59.5,
+   "task": "transit",
+   "truth": [
+    2.424,
+    1.83,
+    -0.737
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    2.476,
+    1.76,
+    -0.697
+   ],
+   "state": "cleaning",
+   "t": 60.31,
+   "task": "transit",
+   "truth": [
+    2.47,
+    1.792,
+    -0.712
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    2.49,
+    1.759,
+    -0.981
+   ],
+   "state": "cleaning",
+   "t": 61.17,
+   "task": "transit",
+   "truth": [
+    2.488,
+    1.784,
+    -0.993
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    2.5,
+    1.746,
+    -1.492
+   ],
+   "state": "cleaning",
+   "t": 62.0,
+   "task": "transit",
+   "truth": [
+    2.496,
+    1.766,
+    -1.52
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    2.508,
+    1.744,
+    -2.18
+   ],
+   "state": "cleaning",
+   "t": 62.81,
+   "task": "transit",
+   "truth": [
+    2.509,
+    1.752,
+    -2.206
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    2.493,
+    1.738,
+    -3.014
+   ],
+   "state": "cleaning",
+   "t": 63.67,
+   "task": "transit",
+   "truth": [
+    2.508,
+    1.741,
+    -3.068
+   ],
+   "truth_age_s": 7.105427357601002e-15
+  },
+  {
+   "pose": [
+    2.388,
+    1.791,
+    2.539
+   ],
+   "state": "cleaning",
+   "t": 64.5,
+   "task": "transit",
+   "truth": [
+    2.417,
+    1.788,
+    2.489
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.34,
+    1.847,
+    2.103
+   ],
+   "state": "cleaning",
+   "t": 65.31,
+   "task": "transit",
+   "truth": [
+    2.368,
+    1.827,
+    2.1
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.378,
+    1.784,
+    2.041
+   ],
+   "state": "cleaning",
+   "t": 66.17,
+   "task": "transit",
+   "truth": [
+    2.394,
+    1.767,
+    2.029
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.389,
+    1.79,
+    2.243
+   ],
+   "state": "cleaning",
+   "t": 67.0,
+   "task": "transit",
+   "truth": [
+    2.404,
+    1.754,
+    2.236
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.409,
+    1.777,
+    2.656
+   ],
+   "state": "cleaning",
+   "t": 67.81,
+   "task": "transit",
+   "truth": [
+    2.423,
+    1.742,
+    2.678
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.321,
+    1.793,
+    -3.112
+   ],
+   "state": "cleaning",
+   "t": 68.67,
+   "task": "transit",
+   "truth": [
+    2.314,
+    1.759,
+    -3.12
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.065,
+    1.736,
+    -2.863
+   ],
+   "state": "cleaning",
+   "t": 69.5,
+   "task": "transit",
+   "truth": [
+    2.057,
+    1.719,
+    -2.872
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.977,
+    1.722,
+    -2.831
+   ],
+   "state": "cleaning",
+   "t": 70.31,
+   "task": "transit",
+   "truth": [
+    1.965,
+    1.704,
+    -2.845
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.926,
+    1.713,
+    -3.039
+   ],
+   "state": "cleaning",
+   "t": 71.17,
+   "task": "transit",
+   "truth": [
+    1.909,
+    1.698,
+    -3.057
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.898,
+    1.703,
+    2.812
+   ],
+   "state": "cleaning",
+   "t": 72.0,
+   "task": "transit",
+   "truth": [
+    1.892,
+    1.696,
+    2.8
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.872,
+    1.703,
+    2.199
+   ],
+   "state": "cleaning",
+   "t": 72.81,
+   "task": "transit",
+   "truth": [
+    1.873,
+    1.699,
+    2.176
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.867,
+    1.748,
+    1.463
+   ],
+   "state": "cleaning",
+   "t": 73.67,
+   "task": "transit",
+   "truth": [
+    1.869,
+    1.746,
+    1.434
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.913,
+    1.875,
+    0.959
+   ],
+   "state": "cleaning",
+   "t": 74.5,
+   "task": "transit",
+   "truth": [
+    1.906,
+    1.859,
+    0.943
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.899,
+    1.867,
+    0.776
+   ],
+   "state": "cleaning",
+   "t": 75.31,
+   "task": "transit",
+   "truth": [
+    1.899,
+    1.851,
+    0.781
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.875,
+    1.827,
+    0.941
+   ],
+   "state": "cleaning",
+   "t": 76.17,
+   "task": "transit",
+   "truth": [
+    1.869,
+    1.813,
+    0.945
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    1.874,
+    1.814,
+    1.329
+   ],
+   "state": "cleaning",
+   "t": 77.0,
+   "task": "transit",
+   "truth": [
+    1.867,
+    1.799,
+    1.345
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.877,
+    1.973,
+    1.702
+   ],
+   "state": "cleaning",
+   "t": 77.81,
+   "task": "transit",
+   "truth": [
+    1.867,
+    1.982,
+    1.727
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.794,
+    2.232,
+    1.923
+   ],
+   "state": "cleaning",
+   "t": 78.67,
+   "task": "transit",
+   "truth": [
+    1.801,
+    2.236,
+    1.916
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    1.77,
+    2.309,
+    1.887
+   ],
+   "state": "cleaning",
+   "t": 79.5,
+   "task": "transit",
+   "truth": [
+    1.784,
+    2.319,
+    1.865
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.762,
+    2.358,
+    1.639
+   ],
+   "state": "cleaning",
+   "t": 80.31,
+   "task": "transit",
+   "truth": [
+    1.78,
+    2.368,
+    1.597
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.758,
+    2.393,
+    1.122
+   ],
+   "state": "cleaning",
+   "t": 81.17,
+   "task": "transit",
+   "truth": [
+    1.781,
+    2.402,
+    1.09
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    1.753,
+    2.408,
+    0.509
+   ],
+   "state": "cleaning",
+   "t": 81.96,
+   "task": "transit",
+   "truth": [
+    1.78,
+    2.412,
+    0.474
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.908,
+    2.452,
+    0.006
+   ],
+   "state": "cleaning",
+   "t": 82.75,
+   "task": "transit",
+   "truth": [
+    1.937,
+    2.458,
+    -0.023
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.947,
+    2.432,
+    -0.288
+   ],
+   "state": "cleaning",
+   "t": 83.6,
+   "task": "transit",
+   "truth": [
+    1.998,
+    2.443,
+    -0.288
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    1.874,
+    2.439,
+    -0.282
+   ],
+   "state": "cleaning",
+   "t": 84.46,
+   "task": "transit",
+   "truth": [
+    1.93,
+    2.452,
+    -0.263
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.868,
+    2.434,
+    -0.042
+   ],
+   "state": "cleaning",
+   "t": 85.25,
+   "task": "transit",
+   "truth": [
+    1.923,
+    2.449,
+    -0.025
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.94,
+    2.447,
+    0.274
+   ],
+   "state": "cleaning",
+   "t": 86.06,
+   "task": "transit",
+   "truth": [
+    1.988,
+    2.46,
+    0.271
+   ],
+   "truth_age_s": 0.04166666700000121
+  },
+  {
+   "pose": [
+    2.173,
+    2.553,
+    0.514
+   ],
+   "state": "cleaning",
+   "t": 86.92,
+   "task": "transit",
+   "truth": [
+    2.224,
+    2.561,
+    0.511
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.323,
+    2.618,
+    0.486
+   ],
+   "state": "cleaning",
+   "t": 87.71,
+   "task": "transit",
+   "truth": [
+    2.334,
+    2.616,
+    0.481
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.362,
+    2.636,
+    0.2
+   ],
+   "state": "cleaning",
+   "t": 88.56,
+   "task": "transit",
+   "truth": [
+    2.38,
+    2.639,
+    0.182
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.361,
+    2.644,
+    -0.315
+   ],
+   "state": "cleaning",
+   "t": 89.42,
+   "task": "transit",
+   "truth": [
+    2.388,
+    2.642,
+    -0.341
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.387,
+    2.609,
+    -0.948
+   ],
+   "state": "cleaning",
+   "t": 90.25,
+   "task": "transit",
+   "truth": [
+    2.407,
+    2.629,
+    -0.954
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.431,
+    2.543,
+    -1.362
+   ],
+   "state": "cleaning",
+   "t": 91.08,
+   "task": "spot",
+   "truth": [
+    2.44,
+    2.567,
+    -1.35
+   ],
+   "truth_age_s": 0.0625
+  },
+  {
+   "pose": [
+    2.454,
+    2.542,
+    -1.813
+   ],
+   "state": "cleaning",
+   "t": 91.92,
+   "task": "spot",
+   "truth": [
+    2.447,
+    2.565,
+    -1.808
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.448,
+    2.532,
+    -2.412
+   ],
+   "state": "cleaning",
+   "t": 92.75,
+   "task": "spot",
+   "truth": [
+    2.455,
+    2.561,
+    -2.421
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.375,
+    2.515,
+    -3.071
+   ],
+   "state": "cleaning",
+   "t": 93.6,
+   "task": "spot",
+   "truth": [
+    2.389,
+    2.543,
+    -3.085
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.241,
+    2.517,
+    2.807
+   ],
+   "state": "cleaning",
+   "t": 94.42,
+   "task": "spot",
+   "truth": [
+    2.281,
+    2.558,
+    2.795
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.265,
+    2.53,
+    2.634
+   ],
+   "state": "cleaning",
+   "t": 95.21,
+   "task": "spot",
+   "truth": [
+    2.304,
+    2.549,
+    2.647
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.313,
+    2.523,
+    2.773
+   ],
+   "state": "cleaning",
+   "t": 96.06,
+   "task": "spot",
+   "truth": [
+    2.35,
+    2.53,
+    2.78
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.31,
+    2.527,
+    3.105
+   ],
+   "state": "cleaning",
+   "t": 96.92,
+   "task": "spot",
+   "truth": [
+    2.345,
+    2.535,
+    3.107
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.126,
+    2.503,
+    -2.876
+   ],
+   "state": "cleaning",
+   "t": 97.75,
+   "task": "spot",
+   "truth": [
+    2.155,
+    2.511,
+    -2.873
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.924,
+    2.438,
+    -2.777
+   ],
+   "state": "cleaning",
+   "t": 98.56,
+   "task": "spot",
+   "truth": [
+    1.947,
+    2.437,
+    -2.778
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.775,
+    2.393,
+    -2.91
+   ],
+   "state": "cleaning",
+   "t": 99.42,
+   "task": "spot",
+   "truth": [
+    1.798,
+    2.396,
+    -2.928
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    1.722,
+    2.383,
+    3.056
+   ],
+   "state": "cleaning",
+   "t": 100.25,
+   "task": "spot",
+   "truth": [
+    1.729,
+    2.395,
+    3.007
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.69,
+    2.383,
+    2.767
+   ],
+   "state": "cleaning",
+   "t": 101.06,
+   "task": "spot",
+   "truth": [
+    1.71,
+    2.394,
+    2.764
+   ],
+   "truth_age_s": 0.04166666700000121
+  },
+  {
+   "pose": [
+    1.784,
+    2.347,
+    2.776
+   ],
+   "state": "cleaning",
+   "t": 101.92,
+   "task": "spot",
+   "truth": [
+    1.801,
+    2.366,
+    2.777
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    1.824,
+    2.335,
+    3.017
+   ],
+   "state": "cleaning",
+   "t": 102.75,
+   "task": "spot",
+   "truth": [
+    1.847,
+    2.358,
+    3.055
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.839,
+    2.353,
+    -2.796
+   ],
+   "state": "cleaning",
+   "t": 103.6,
+   "task": "spot",
+   "truth": [
+    1.846,
+    2.361,
+    -2.767
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    1.679,
+    2.247,
+    -2.41
+   ],
+   "state": "cleaning",
+   "t": 104.42,
+   "task": "spot",
+   "truth": [
+    1.706,
+    2.267,
+    -2.405
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    1.552,
+    2.114,
+    -2.154
+   ],
+   "state": "cleaning",
+   "t": 105.25,
+   "task": "spot",
+   "truth": [
+    1.581,
+    2.129,
+    -2.158
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.508,
+    1.987,
+    -1.76
+   ],
+   "state": "cleaning",
+   "t": 106.06,
+   "task": "spot",
+   "truth": [
+    1.521,
+    2.007,
+    -1.78
+   ],
+   "truth_age_s": 0.04166666700000121
+  },
+  {
+   "pose": [
+    1.523,
+    1.794,
+    -1.313
+   ],
+   "state": "cleaning",
+   "t": 106.85,
+   "task": "spot",
+   "truth": [
+    1.528,
+    1.793,
+    -1.318
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    1.58,
+    1.569,
+    -1.093
+   ],
+   "state": "cleaning",
+   "t": 107.67,
+   "task": "spot",
+   "truth": [
+    1.602,
+    1.585,
+    -1.091
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    1.566,
+    1.577,
+    -0.765
+   ],
+   "state": "cleaning",
+   "t": 108.5,
+   "task": "spot",
+   "truth": [
+    1.594,
+    1.58,
+    -0.75
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.591,
+    1.553,
+    -0.245
+   ],
+   "state": "cleaning",
+   "t": 109.35,
+   "task": "spot",
+   "truth": [
+    1.619,
+    1.566,
+    -0.237
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    1.79,
+    1.536,
+    0.149
+   ],
+   "state": "cleaning",
+   "t": 110.21,
+   "task": "spot",
+   "truth": [
+    1.832,
+    1.561,
+    0.152
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.088,
+    1.607,
+    0.278
+   ],
+   "state": "cleaning",
+   "t": 111.08,
+   "task": "spot",
+   "truth": [
+    2.094,
+    1.616,
+    0.263
+   ],
+   "truth_age_s": 0.06250000000001421
+  },
+  {
+   "pose": [
+    2.175,
+    1.64,
+    0.193
+   ],
+   "state": "cleaning",
+   "t": 111.92,
+   "task": "spot",
+   "truth": [
+    2.197,
+    1.63,
+    0.161
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.207,
+    1.64,
+    -0.127
+   ],
+   "state": "cleaning",
+   "t": 112.75,
+   "task": "spot",
+   "truth": [
+    2.216,
+    1.634,
+    -0.176
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.319,
+    1.583,
+    -0.545
+   ],
+   "state": "cleaning",
+   "t": 113.56,
+   "task": "spot",
+   "truth": [
+    2.34,
+    1.576,
+    -0.569
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.402,
+    1.518,
+    -0.694
+   ],
+   "state": "cleaning",
+   "t": 114.42,
+   "task": "spot",
+   "truth": [
+    2.415,
+    1.517,
+    -0.703
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.396,
+    1.518,
+    -0.546
+   ],
+   "state": "cleaning",
+   "t": 115.25,
+   "task": "spot",
+   "truth": [
+    2.396,
+    1.522,
+    -0.522
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.385,
+    1.52,
+    -0.192
+   ],
+   "state": "cleaning",
+   "t": 116.0,
+   "task": "spot",
+   "truth": [
+    2.388,
+    1.523,
+    -0.173
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.55,
+    1.516,
+    0.163
+   ],
+   "state": "cleaning",
+   "t": 116.81,
+   "task": "spot",
+   "truth": [
+    2.559,
+    1.523,
+    0.177
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.693,
+    1.548,
+    0.437
+   ],
+   "state": "cleaning",
+   "t": 117.67,
+   "task": "spot",
+   "truth": [
+    2.693,
+    1.556,
+    0.422
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.68,
+    1.539,
+    0.853
+   ],
+   "state": "cleaning",
+   "t": 118.5,
+   "task": "spot",
+   "truth": [
+    2.686,
+    1.55,
+    0.833
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.698,
+    1.555,
+    1.363
+   ],
+   "state": "cleaning",
+   "t": 119.31,
+   "task": "spot",
+   "truth": [
+    2.701,
+    1.578,
+    1.368
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.698,
+    1.693,
+    1.819
+   ],
+   "state": "cleaning",
+   "t": 120.17,
+   "task": "spot",
+   "truth": [
+    2.704,
+    1.694,
+    1.791
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.673,
+    1.772,
+    1.957
+   ],
+   "state": "cleaning",
+   "t": 121.0,
+   "task": "transit",
+   "truth": [
+    2.69,
+    1.783,
+    1.939
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.664,
+    1.812,
+    1.861
+   ],
+   "state": "cleaning",
+   "t": 121.85,
+   "task": "transit",
+   "truth": [
+    2.683,
+    1.829,
+    1.827
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.658,
+    1.828,
+    1.533
+   ],
+   "state": "cleaning",
+   "t": 122.67,
+   "task": "transit",
+   "truth": [
+    2.677,
+    1.845,
+    1.5
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.661,
+    1.841,
+    0.983
+   ],
+   "state": "cleaning",
+   "t": 123.5,
+   "task": "transit",
+   "truth": [
+    2.673,
+    1.854,
+    0.953
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.677,
+    1.868,
+    0.284
+   ],
+   "state": "cleaning",
+   "t": 124.31,
+   "task": "transit",
+   "truth": [
+    2.679,
+    1.865,
+    0.221
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.808,
+    1.839,
+    -0.444
+   ],
+   "state": "cleaning",
+   "t": 125.17,
+   "task": "transit",
+   "truth": [
+    2.817,
+    1.833,
+    -0.455
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.838,
+    1.805,
+    -0.789
+   ],
+   "state": "cleaning",
+   "t": 126.0,
+   "task": "transit",
+   "truth": [
+    2.851,
+    1.815,
+    -0.806
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.803,
+    1.835,
+    -0.799
+   ],
+   "state": "cleaning",
+   "t": 126.85,
+   "task": "transit",
+   "truth": [
+    2.821,
+    1.85,
+    -0.812
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.771,
+    1.852,
+    -0.489
+   ],
+   "state": "cleaning",
+   "t": 127.71,
+   "task": "transit",
+   "truth": [
+    2.793,
+    1.868,
+    -0.501
+   ],
+   "truth_age_s": 1.4210854715202004e-14
+  },
+  {
+   "pose": [
+    2.806,
+    1.857,
+    -0.052
+   ],
+   "state": "cleaning",
+   "t": 128.56,
+   "task": "transit",
+   "truth": [
+    2.825,
+    1.858,
+    -0.028
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.049,
+    1.874,
+    0.347
+   ],
+   "state": "cleaning",
+   "t": 129.42,
+   "task": "transit",
+   "truth": [
+    3.056,
+    1.895,
+    0.361
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.074,
+    1.864,
+    0.866
+   ],
+   "state": "cleaning",
+   "t": 130.25,
+   "task": "transit",
+   "truth": [
+    3.066,
+    1.89,
+    0.862
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.11,
+    1.944,
+    1.412
+   ],
+   "state": "cleaning",
+   "t": 131.08,
+   "task": "transit",
+   "truth": [
+    3.091,
+    1.959,
+    1.415
+   ],
+   "truth_age_s": 0.0625
+  },
+  {
+   "pose": [
+    3.079,
+    2.234,
+    1.87
+   ],
+   "state": "cleaning",
+   "t": 131.92,
+   "task": "transit",
+   "truth": [
+    3.07,
+    2.224,
+    1.843
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.988,
+    2.405,
+    2.156
+   ],
+   "state": "cleaning",
+   "t": 132.75,
+   "task": "transit",
+   "truth": [
+    2.991,
+    2.406,
+    2.129
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.901,
+    2.48,
+    2.611
+   ],
+   "state": "cleaning",
+   "t": 133.56,
+   "task": "transit",
+   "truth": [
+    2.907,
+    2.499,
+    2.614
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.816,
+    2.507,
+    -3.109
+   ],
+   "state": "cleaning",
+   "t": 134.42,
+   "task": "",
+   "truth": [
+    2.814,
+    2.53,
+    -3.103
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.798,
+    2.496,
+    -2.682
+   ],
+   "state": "cleaning",
+   "t": 135.31,
+   "task": "spot",
+   "truth": [
+    2.79,
+    2.532,
+    -2.677
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.774,
+    2.496,
+    -2.573
+   ],
+   "state": "cleaning",
+   "t": 136.1,
+   "task": "spot",
+   "truth": [
+    2.774,
+    2.528,
+    -2.587
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.723,
+    2.476,
+    -2.758
+   ],
+   "state": "cleaning",
+   "t": 136.92,
+   "task": "spot",
+   "truth": [
+    2.741,
+    2.51,
+    -2.764
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.712,
+    2.469,
+    3.135
+   ],
+   "state": "cleaning",
+   "t": 137.75,
+   "task": "spot",
+   "truth": [
+    2.73,
+    2.503,
+    3.1
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.715,
+    2.465,
+    2.531
+   ],
+   "state": "cleaning",
+   "t": 138.56,
+   "task": "spot",
+   "truth": [
+    2.727,
+    2.498,
+    2.498
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.65,
+    2.56,
+    1.901
+   ],
+   "state": "cleaning",
+   "t": 139.42,
+   "task": "spot",
+   "truth": [
+    2.674,
+    2.589,
+    1.861
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.634,
+    2.622,
+    1.521
+   ],
+   "state": "cleaning",
+   "t": 140.25,
+   "task": "spot",
+   "truth": [
+    2.65,
+    2.639,
+    1.514
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.647,
+    2.531,
+    1.499
+   ],
+   "state": "cleaning",
+   "t": 141.08,
+   "task": "spot",
+   "truth": [
+    2.649,
+    2.568,
+    1.48
+   ],
+   "truth_age_s": 0.0625
+  },
+  {
+   "pose": [
+    2.653,
+    2.502,
+    1.72
+   ],
+   "state": "cleaning",
+   "t": 141.92,
+   "task": "spot",
+   "truth": [
+    2.654,
+    2.533,
+    1.727
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.654,
+    2.501,
+    2.194
+   ],
+   "state": "cleaning",
+   "t": 142.75,
+   "task": "spot",
+   "truth": [
+    2.658,
+    2.531,
+    2.168
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.534,
+    2.608,
+    2.57
+   ],
+   "state": "cleaning",
+   "t": 143.56,
+   "task": "spot",
+   "truth": [
+    2.54,
+    2.64,
+    2.561
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.379,
+    2.702,
+    2.794
+   ],
+   "state": "cleaning",
+   "t": 144.35,
+   "task": "spot",
+   "truth": [
+    2.371,
+    2.727,
+    2.796
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.179,
+    2.735,
+    -3.134
+   ],
+   "state": "cleaning",
+   "t": 145.17,
+   "task": "spot",
+   "truth": [
+    2.182,
+    2.765,
+    -3.13
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.987,
+    2.705,
+    -2.841
+   ],
+   "state": "cleaning",
+   "t": 145.96,
+   "task": "spot",
+   "truth": [
+    1.978,
+    2.729,
+    -2.831
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.79,
+    2.622,
+    -2.762
+   ],
+   "state": "cleaning",
+   "t": 146.75,
+   "task": "spot",
+   "truth": [
+    1.777,
+    2.668,
+    -2.77
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.714,
+    2.617,
+    -2.906
+   ],
+   "state": "cleaning",
+   "t": 147.56,
+   "task": "spot",
+   "truth": [
+    1.72,
+    2.654,
+    -2.916
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.678,
+    2.612,
+    2.997
+   ],
+   "state": "cleaning",
+   "t": 148.42,
+   "task": "spot",
+   "truth": [
+    1.685,
+    2.649,
+    2.992
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.526,
+    2.67,
+    2.631
+   ],
+   "state": "cleaning",
+   "t": 149.25,
+   "task": "spot",
+   "truth": [
+    1.527,
+    2.713,
+    2.607
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.499,
+    2.69,
+    2.509
+   ],
+   "state": "cleaning",
+   "t": 150.08,
+   "task": "spot",
+   "truth": [
+    1.504,
+    2.725,
+    2.503
+   ],
+   "truth_age_s": 0.0625
+  },
+  {
+   "pose": [
+    1.526,
+    2.678,
+    2.704
+   ],
+   "state": "cleaning",
+   "t": 150.92,
+   "task": "spot",
+   "truth": [
+    1.553,
+    2.706,
+    2.716
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.556,
+    2.68,
+    3.139
+   ],
+   "state": "cleaning",
+   "t": 151.75,
+   "task": "spot",
+   "truth": [
+    1.574,
+    2.705,
+    -3.114
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.405,
+    2.647,
+    -2.647
+   ],
+   "state": "cleaning",
+   "t": 152.56,
+   "task": "spot",
+   "truth": [
+    1.463,
+    2.67,
+    -2.644
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.258,
+    2.517,
+    -2.093
+   ],
+   "state": "cleaning",
+   "t": 153.42,
+   "task": "spot",
+   "truth": [
+    1.329,
+    2.556,
+    -2.091
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.246,
+    2.376,
+    -1.382
+   ],
+   "state": "cleaning",
+   "t": 154.25,
+   "task": "spot",
+   "truth": [
+    1.303,
+    2.405,
+    -1.38
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.342,
+    2.181,
+    -0.834
+   ],
+   "state": "cleaning",
+   "t": 155.08,
+   "task": "spot",
+   "truth": [
+    1.396,
+    2.203,
+    -0.853
+   ],
+   "truth_age_s": 0.0625
+  },
+  {
+   "pose": [
+    1.428,
+    2.101,
+    -0.599
+   ],
+   "state": "cleaning",
+   "t": 155.92,
+   "task": "spot",
+   "truth": [
+    1.487,
+    2.125,
+    -0.597
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.474,
+    2.088,
+    -0.668
+   ],
+   "state": "cleaning",
+   "t": 156.75,
+   "task": "spot",
+   "truth": [
+    1.54,
+    2.097,
+    -0.692
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.507,
+    2.074,
+    -1.034
+   ],
+   "state": "cleaning",
+   "t": 157.56,
+   "task": "spot",
+   "truth": [
+    1.562,
+    2.082,
+    -1.063
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.53,
+    2.047,
+    -1.659
+   ],
+   "state": "cleaning",
+   "t": 158.42,
+   "task": "spot",
+   "truth": [
+    1.571,
+    2.068,
+    -1.667
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.536,
+    2.044,
+    -2.338
+   ],
+   "state": "cleaning",
+   "t": 159.25,
+   "task": "spot",
+   "truth": [
+    1.573,
+    2.062,
+    -2.391
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.448,
+    2.007,
+    -2.962
+   ],
+   "state": "cleaning",
+   "t": 160.06,
+   "task": "spot",
+   "truth": [
+    1.489,
+    2.017,
+    -2.958
+   ],
+   "truth_age_s": 0.041666666999987
+  },
+  {
+   "pose": [
+    1.443,
+    1.999,
+    2.975
+   ],
+   "state": "cleaning",
+   "t": 160.92,
+   "task": "spot",
+   "truth": [
+    1.505,
+    2.004,
+    2.967
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.53,
+    2.005,
+    2.909
+   ],
+   "state": "cleaning",
+   "t": 161.71,
+   "task": "spot",
+   "truth": [
+    1.582,
+    2.004,
+    2.91
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.579,
+    1.994,
+    3.107
+   ],
+   "state": "cleaning",
+   "t": 162.56,
+   "task": "spot",
+   "truth": [
+    1.63,
+    2.005,
+    3.124
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.585,
+    1.993,
+    -2.734
+   ],
+   "state": "cleaning",
+   "t": 163.42,
+   "task": "spot",
+   "truth": [
+    1.637,
+    2.008,
+    -2.701
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.514,
+    1.897,
+    -2.277
+   ],
+   "state": "cleaning",
+   "t": 164.25,
+   "task": "spot",
+   "truth": [
+    1.526,
+    1.911,
+    -2.266
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.406,
+    1.704,
+    -2.109
+   ],
+   "state": "cleaning",
+   "t": 165.06,
+   "task": "spot",
+   "truth": [
+    1.399,
+    1.732,
+    -2.117
+   ],
+   "truth_age_s": 0.041666666999987
+  },
+  {
+   "pose": [
+    1.304,
+    1.536,
+    -2.12
+   ],
+   "state": "cleaning",
+   "t": 165.92,
+   "task": "spot",
+   "truth": [
+    1.289,
+    1.558,
+    -2.13
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.269,
+    1.476,
+    -1.919
+   ],
+   "state": "cleaning",
+   "t": 166.75,
+   "task": "spot",
+   "truth": [
+    1.252,
+    1.508,
+    -1.916
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.254,
+    1.507,
+    -1.458
+   ],
+   "state": "cleaning",
+   "t": 167.6,
+   "task": "spot",
+   "truth": [
+    1.25,
+    1.539,
+    -1.449
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.227,
+    1.48,
+    -0.907
+   ],
+   "state": "cleaning",
+   "t": 168.42,
+   "task": "spot",
+   "truth": [
+    1.256,
+    1.521,
+    -0.902
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.377,
+    1.343,
+    -0.48
+   ],
+   "state": "cleaning",
+   "t": 169.25,
+   "task": "spot",
+   "truth": [
+    1.408,
+    1.393,
+    -0.486
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.577,
+    1.322,
+    -0.229
+   ],
+   "state": "cleaning",
+   "t": 170.06,
+   "task": "spot",
+   "truth": [
+    1.582,
+    1.325,
+    -0.238
+   ],
+   "truth_age_s": 0.041666666999987
+  },
+  {
+   "pose": [
+    1.817,
+    1.28,
+    -0.035
+   ],
+   "state": "cleaning",
+   "t": 170.92,
+   "task": "spot",
+   "truth": [
+    1.801,
+    1.293,
+    -0.045
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.004,
+    1.298,
+    0.124
+   ],
+   "state": "cleaning",
+   "t": 171.75,
+   "task": "spot",
+   "truth": [
+    2.003,
+    1.299,
+    0.099
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.228,
+    1.327,
+    0.053
+   ],
+   "state": "cleaning",
+   "t": 172.6,
+   "task": "spot",
+   "truth": [
+    2.216,
+    1.32,
+    0.024
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.431,
+    1.316,
+    -0.231
+   ],
+   "state": "cleaning",
+   "t": 173.42,
+   "task": "spot",
+   "truth": [
+    2.399,
+    1.302,
+    -0.272
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.586,
+    1.252,
+    -0.496
+   ],
+   "state": "cleaning",
+   "t": 174.25,
+   "task": "spot",
+   "truth": [
+    2.569,
+    1.225,
+    -0.513
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.636,
+    1.221,
+    -0.498
+   ],
+   "state": "cleaning",
+   "t": 175.06,
+   "task": "spot",
+   "truth": [
+    2.617,
+    1.202,
+    -0.491
+   ],
+   "truth_age_s": 0.041666666999987
+  },
+  {
+   "pose": [
+    2.614,
+    1.225,
+    -0.231
+   ],
+   "state": "cleaning",
+   "t": 175.92,
+   "task": "spot",
+   "truth": [
+    2.597,
+    1.206,
+    -0.196
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.585,
+    1.213,
+    0.267
+   ],
+   "state": "cleaning",
+   "t": 176.75,
+   "task": "spot",
+   "truth": [
+    2.581,
+    1.203,
+    0.315
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.645,
+    1.254,
+    0.919
+   ],
+   "state": "cleaning",
+   "t": 177.6,
+   "task": "spot",
+   "truth": [
+    2.623,
+    1.24,
+    0.92
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.725,
+    1.406,
+    1.297
+   ],
+   "state": "cleaning",
+   "t": 178.42,
+   "task": "spot",
+   "truth": [
+    2.708,
+    1.395,
+    1.298
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.746,
+    1.61,
+    1.447
+   ],
+   "state": "cleaning",
+   "t": 179.25,
+   "task": "spot",
+   "truth": [
+    2.75,
+    1.594,
+    1.422
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.768,
+    1.698,
+    1.362
+   ],
+   "state": "cleaning",
+   "t": 180.06,
+   "task": "spot",
+   "truth": [
+    2.774,
+    1.727,
+    1.36
+   ],
+   "truth_age_s": 0.041666666999987
+  },
+  {
+   "pose": [
+    2.775,
+    1.789,
+    1.345
+   ],
+   "state": "cleaning",
+   "t": 180.92,
+   "task": "spot",
+   "truth": [
+    2.798,
+    1.827,
+    1.319
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.799,
+    1.876,
+    1.297
+   ],
+   "state": "cleaning",
+   "t": 181.75,
+   "task": "transit",
+   "truth": [
+    2.803,
+    1.846,
+    1.263
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.799,
+    1.898,
+    1.045
+   ],
+   "state": "cleaning",
+   "t": 182.56,
+   "task": "transit",
+   "truth": [
+    2.804,
+    1.867,
+    1.006
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.827,
+    1.867,
+    0.66
+   ],
+   "state": "cleaning",
+   "t": 183.35,
+   "task": "transit",
+   "truth": [
+    2.846,
+    1.909,
+    0.63
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.016,
+    1.977,
+    0.413
+   ],
+   "state": "cleaning",
+   "t": 184.17,
+   "task": "transit",
+   "truth": [
+    3.027,
+    2.011,
+    0.388
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.005,
+    1.988,
+    0.459
+   ],
+   "state": "cleaning",
+   "t": 185.0,
+   "task": "transit",
+   "truth": [
+    3.011,
+    2.008,
+    0.431
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.968,
+    1.964,
+    0.75
+   ],
+   "state": "cleaning",
+   "t": 185.81,
+   "task": "transit",
+   "truth": [
+    2.977,
+    1.986,
+    0.743
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.988,
+    1.974,
+    1.238
+   ],
+   "state": "cleaning",
+   "t": 186.56,
+   "task": "transit",
+   "truth": [
+    2.975,
+    1.974,
+    1.234
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.001,
+    2.011,
+    1.845
+   ],
+   "state": "cleaning",
+   "t": 187.42,
+   "task": "transit",
+   "truth": [
+    2.978,
+    1.994,
+    1.861
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.903,
+    2.176,
+    2.308
+   ],
+   "state": "cleaning",
+   "t": 188.25,
+   "task": "transit",
+   "truth": [
+    2.889,
+    2.156,
+    2.312
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.853,
+    2.255,
+    2.494
+   ],
+   "state": "cleaning",
+   "t": 189.06,
+   "task": "transit",
+   "truth": [
+    2.842,
+    2.223,
+    2.485
+   ],
+   "truth_age_s": 0.041666666999987
+  },
+  {
+   "pose": [
+    2.833,
+    2.304,
+    2.542
+   ],
+   "state": "cleaning",
+   "t": 189.92,
+   "task": "",
+   "truth": [
+    2.824,
+    2.269,
+    2.521
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    2.823,
+    2.323,
+    2.416
+   ],
+   "state": "cleaning",
+   "t": 190.75,
+   "task": "spot",
+   "truth": [
+    2.825,
+    2.271,
+    2.391
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.814,
+    2.335,
+    2.068
+   ],
+   "state": "cleaning",
+   "t": 191.56,
+   "task": "spot",
+   "truth": [
+    2.816,
+    2.283,
+    2.029
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.795,
+    2.331,
+    1.62
+   ],
+   "state": "cleaning",
+   "t": 192.35,
+   "task": "spot",
+   "truth": [
+    2.807,
+    2.35,
+    1.599
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    2.801,
+    2.501,
+    1.288
+   ],
+   "state": "cleaning",
+   "t": 193.17,
+   "task": "spot",
+   "truth": [
+    2.83,
+    2.515,
+    1.284
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    2.846,
+    2.591,
+    1.208
+   ],
+   "state": "cleaning",
+   "t": 194.0,
+   "task": "spot",
+   "truth": [
+    2.881,
+    2.604,
+    1.205
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.859,
+    2.572,
+    1.369
+   ],
+   "state": "cleaning",
+   "t": 194.81,
+   "task": "spot",
+   "truth": [
+    2.887,
+    2.591,
+    1.375
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.867,
+    2.567,
+    1.761
+   ],
+   "state": "cleaning",
+   "t": 195.67,
+   "task": "spot",
+   "truth": [
+    2.893,
+    2.585,
+    1.762
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    2.865,
+    2.588,
+    2.238
+   ],
+   "state": "cleaning",
+   "t": 196.46,
+   "task": "spot",
+   "truth": [
+    2.889,
+    2.602,
+    2.245
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.691,
+    2.714,
+    2.632
+   ],
+   "state": "cleaning",
+   "t": 197.31,
+   "task": "spot",
+   "truth": [
+    2.735,
+    2.733,
+    2.625
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.493,
+    2.803,
+    2.814
+   ],
+   "state": "cleaning",
+   "t": 198.17,
+   "task": "spot",
+   "truth": [
+    2.55,
+    2.823,
+    2.817
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    2.297,
+    2.838,
+    -3.093
+   ],
+   "state": "cleaning",
+   "t": 199.0,
+   "task": "spot",
+   "truth": [
+    2.361,
+    2.856,
+    -3.093
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.121,
+    2.783,
+    -2.709
+   ],
+   "state": "cleaning",
+   "t": 199.81,
+   "task": "spot",
+   "truth": [
+    2.167,
+    2.805,
+    -2.709
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.014,
+    2.704,
+    -2.567
+   ],
+   "state": "cleaning",
+   "t": 200.67,
+   "task": "spot",
+   "truth": [
+    2.042,
+    2.743,
+    -2.588
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.949,
+    2.664,
+    -2.724
+   ],
+   "state": "cleaning",
+   "t": 201.5,
+   "task": "spot",
+   "truth": [
+    1.979,
+    2.711,
+    -2.754
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.927,
+    2.659,
+    -3.122
+   ],
+   "state": "cleaning",
+   "t": 202.35,
+   "task": "spot",
+   "truth": [
+    1.956,
+    2.706,
+    3.124
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.87,
+    2.692,
+    2.674
+   ],
+   "state": "cleaning",
+   "t": 203.21,
+   "task": "spot",
+   "truth": [
+    1.875,
+    2.736,
+    2.647
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.768,
+    2.773,
+    2.407
+   ],
+   "state": "cleaning",
+   "t": 204.08,
+   "task": "spot",
+   "truth": [
+    1.771,
+    2.809,
+    2.412
+   ],
+   "truth_age_s": 0.0625
+  },
+  {
+   "pose": [
+    1.711,
+    2.817,
+    2.47
+   ],
+   "state": "cleaning",
+   "t": 204.92,
+   "task": "spot",
+   "truth": [
+    1.731,
+    2.85,
+    2.486
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.737,
+    2.804,
+    2.808
+   ],
+   "state": "cleaning",
+   "t": 205.75,
+   "task": "spot",
+   "truth": [
+    1.758,
+    2.838,
+    2.836
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.619,
+    2.809,
+    -3.023
+   ],
+   "state": "cleaning",
+   "t": 206.6,
+   "task": "spot",
+   "truth": [
+    1.632,
+    2.843,
+    -3.027
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.385,
+    2.77,
+    -2.8
+   ],
+   "state": "cleaning",
+   "t": 207.42,
+   "task": "spot",
+   "truth": [
+    1.399,
+    2.784,
+    -2.803
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.24,
+    2.725,
+    -2.732
+   ],
+   "state": "cleaning",
+   "t": 208.25,
+   "task": "spot",
+   "truth": [
+    1.277,
+    2.742,
+    -2.723
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.264,
+    2.733,
+    -2.442
+   ],
+   "state": "cleaning",
+   "t": 209.06,
+   "task": "spot",
+   "truth": [
+    1.296,
+    2.75,
+    -2.434
+   ],
+   "truth_age_s": 0.041666666999987
+  },
+  {
+   "pose": [
+    1.251,
+    2.733,
+    -1.914
+   ],
+   "state": "cleaning",
+   "t": 209.92,
+   "task": "spot",
+   "truth": [
+    1.289,
+    2.75,
+    -1.919
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.226,
+    2.538,
+    -1.526
+   ],
+   "state": "cleaning",
+   "t": 210.75,
+   "task": "spot",
+   "truth": [
+    1.258,
+    2.558,
+    -1.522
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.255,
+    2.267,
+    -1.382
+   ],
+   "state": "cleaning",
+   "t": 211.56,
+   "task": "spot",
+   "truth": [
+    1.29,
+    2.31,
+    -1.388
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.282,
+    2.044,
+    -1.502
+   ],
+   "state": "cleaning",
+   "t": 212.42,
+   "task": "spot",
+   "truth": [
+    1.32,
+    2.063,
+    -1.516
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.274,
+    1.836,
+    -1.861
+   ],
+   "state": "cleaning",
+   "t": 213.25,
+   "task": "spot",
+   "truth": [
+    1.302,
+    1.865,
+    -1.877
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.209,
+    1.725,
+    -2.215
+   ],
+   "state": "cleaning",
+   "t": 214.06,
+   "task": "spot",
+   "truth": [
+    1.239,
+    1.739,
+    -2.214
+   ],
+   "truth_age_s": 0.041666666999987
+  },
+  {
+   "pose": [
+    1.215,
+    1.721,
+    -2.261
+   ],
+   "state": "cleaning",
+   "t": 214.92,
+   "task": "spot",
+   "truth": [
+    1.239,
+    1.742,
+    -2.27
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.228,
+    1.741,
+    -2.012
+   ],
+   "state": "cleaning",
+   "t": 215.75,
+   "task": "spot",
+   "truth": [
+    1.249,
+    1.762,
+    -2.015
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.208,
+    1.651,
+    -1.668
+   ],
+   "state": "cleaning",
+   "t": 216.6,
+   "task": "spot",
+   "truth": [
+    1.225,
+    1.661,
+    -1.671
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.211,
+    1.454,
+    -1.432
+   ],
+   "state": "cleaning",
+   "t": 217.42,
+   "task": "spot",
+   "truth": [
+    1.23,
+    1.474,
+    -1.438
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.236,
+    1.33,
+    -1.4
+   ],
+   "state": "cleaning",
+   "t": 218.25,
+   "task": "spot",
+   "truth": [
+    1.252,
+    1.341,
+    -1.418
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.246,
+    1.26,
+    -1.542
+   ],
+   "state": "cleaning",
+   "t": 219.08,
+   "task": "spot",
+   "truth": [
+    1.259,
+    1.271,
+    -1.557
+   ],
+   "truth_age_s": 0.0625
+  },
+  {
+   "pose": [
+    1.245,
+    1.239,
+    -1.921
+   ],
+   "state": "cleaning",
+   "t": 219.92,
+   "task": "spot",
+   "truth": [
+    1.259,
+    1.255,
+    -1.938
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.252,
+    1.241,
+    -2.439
+   ],
+   "state": "cleaning",
+   "t": 220.75,
+   "task": "spot",
+   "truth": [
+    1.268,
+    1.256,
+    -2.478
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.24,
+    1.222,
+    -3.137
+   ],
+   "state": "cleaning",
+   "t": 221.56,
+   "task": "spot",
+   "truth": [
+    1.267,
+    1.253,
+    3.121
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.212,
+    1.214,
+    2.266
+   ],
+   "state": "cleaning",
+   "t": 222.42,
+   "task": "spot",
+   "truth": [
+    1.259,
+    1.253,
+    2.249
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.207,
+    1.275,
+    1.389
+   ],
+   "state": "cleaning",
+   "t": 223.25,
+   "task": "spot",
+   "truth": [
+    1.261,
+    1.304,
+    1.384
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.228,
+    1.334,
+    0.802
+   ],
+   "state": "cleaning",
+   "t": 224.1,
+   "task": "spot",
+   "truth": [
+    1.274,
+    1.36,
+    0.806
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.227,
+    1.335,
+    0.609
+   ],
+   "state": "cleaning",
+   "t": 224.92,
+   "task": "spot",
+   "truth": [
+    1.264,
+    1.358,
+    0.605
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.229,
+    1.341,
+    0.703
+   ],
+   "state": "cleaning",
+   "t": 225.75,
+   "task": "spot",
+   "truth": [
+    1.256,
+    1.35,
+    0.713
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.229,
+    1.33,
+    1.092
+   ],
+   "state": "cleaning",
+   "t": 226.6,
+   "task": "spot",
+   "truth": [
+    1.261,
+    1.343,
+    1.094
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.245,
+    1.348,
+    1.583
+   ],
+   "state": "cleaning",
+   "t": 227.42,
+   "task": "spot",
+   "truth": [
+    1.266,
+    1.359,
+    1.615
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.191,
+    1.555,
+    2.026
+   ],
+   "state": "cleaning",
+   "t": 228.25,
+   "task": "spot",
+   "truth": [
+    1.205,
+    1.571,
+    2.03
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.097,
+    1.701,
+    2.176
+   ],
+   "state": "cleaning",
+   "t": 229.08,
+   "task": "spot",
+   "truth": [
+    1.125,
+    1.726,
+    2.166
+   ],
+   "truth_age_s": 0.0625
+  },
+  {
+   "pose": [
+    1.064,
+    1.743,
+    2.047
+   ],
+   "state": "cleaning",
+   "t": 229.92,
+   "task": "spot",
+   "truth": [
+    1.095,
+    1.772,
+    2.025
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.05,
+    1.76,
+    1.668
+   ],
+   "state": "cleaning",
+   "t": 230.75,
+   "task": "spot",
+   "truth": [
+    1.08,
+    1.791,
+    1.643
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.064,
+    1.765,
+    1.145
+   ],
+   "state": "cleaning",
+   "t": 231.56,
+   "task": "spot",
+   "truth": [
+    1.077,
+    1.797,
+    1.102
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.14,
+    1.867,
+    0.642
+   ],
+   "state": "cleaning",
+   "t": 232.42,
+   "task": "spot",
+   "truth": [
+    1.165,
+    1.899,
+    0.627
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.133,
+    1.862,
+    0.496
+   ],
+   "state": "cleaning",
+   "t": 233.25,
+   "task": "spot",
+   "truth": [
+    1.152,
+    1.899,
+    0.49
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.1,
+    1.845,
+    0.652
+   ],
+   "state": "cleaning",
+   "t": 234.08,
+   "task": "spot",
+   "truth": [
+    1.12,
+    1.878,
+    0.639
+   ],
+   "truth_age_s": 0.0625
+  },
+  {
+   "pose": [
+    1.107,
+    1.843,
+    1.003
+   ],
+   "state": "cleaning",
+   "t": 234.92,
+   "task": "spot",
+   "truth": [
+    1.126,
+    1.876,
+    0.998
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.168,
+    1.992,
+    1.316
+   ],
+   "state": "cleaning",
+   "t": 235.75,
+   "task": "spot",
+   "truth": [
+    1.192,
+    2.025,
+    1.325
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.202,
+    2.199,
+    1.577
+   ],
+   "state": "cleaning",
+   "t": 236.56,
+   "task": "spot",
+   "truth": [
+    1.217,
+    2.22,
+    1.573
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.188,
+    2.413,
+    1.727
+   ],
+   "state": "cleaning",
+   "t": 237.42,
+   "task": "spot",
+   "truth": [
+    1.199,
+    2.429,
+    1.715
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.168,
+    2.632,
+    1.61
+   ],
+   "state": "cleaning",
+   "t": 238.25,
+   "task": "spot",
+   "truth": [
+    1.178,
+    2.644,
+    1.603
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.155,
+    2.74,
+    1.27
+   ],
+   "state": "cleaning",
+   "t": 239.06,
+   "task": "spot",
+   "truth": [
+    1.18,
+    2.745,
+    1.247
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.157,
+    2.763,
+    0.64
+   ],
+   "state": "cleaning",
+   "t": 239.92,
+   "task": "spot",
+   "truth": [
+    1.184,
+    2.766,
+    0.636
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.231,
+    2.772,
+    0.021
+   ],
+   "state": "cleaning",
+   "t": 240.75,
+   "task": "spot",
+   "truth": [
+    1.257,
+    2.781,
+    -0.002
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.331,
+    2.74,
+    -0.373
+   ],
+   "state": "cleaning",
+   "t": 241.56,
+   "task": "spot",
+   "truth": [
+    1.355,
+    2.75,
+    -0.372
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.33,
+    2.731,
+    -0.477
+   ],
+   "state": "cleaning",
+   "t": 242.42,
+   "task": "spot",
+   "truth": [
+    1.347,
+    2.753,
+    -0.474
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.275,
+    2.75,
+    -0.305
+   ],
+   "state": "cleaning",
+   "t": 243.25,
+   "task": "spot",
+   "truth": [
+    1.298,
+    2.771,
+    -0.295
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.282,
+    2.746,
+    0.021
+   ],
+   "state": "cleaning",
+   "t": 244.08,
+   "task": "spot",
+   "truth": [
+    1.301,
+    2.767,
+    0.009
+   ],
+   "truth_age_s": 0.0625
+  },
+  {
+   "pose": [
+    1.483,
+    2.782,
+    0.331
+   ],
+   "state": "cleaning",
+   "t": 244.92,
+   "task": "spot",
+   "truth": [
+    1.51,
+    2.805,
+    0.322
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.708,
+    2.872,
+    0.381
+   ],
+   "state": "cleaning",
+   "t": 245.75,
+   "task": "spot",
+   "truth": [
+    1.748,
+    2.893,
+    0.361
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.765,
+    2.893,
+    0.196
+   ],
+   "state": "cleaning",
+   "t": 246.56,
+   "task": "spot",
+   "truth": [
+    1.798,
+    2.907,
+    0.177
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.782,
+    2.902,
+    -0.17
+   ],
+   "state": "cleaning",
+   "t": 247.35,
+   "task": "spot",
+   "truth": [
+    1.814,
+    2.914,
+    -0.192
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.844,
+    2.861,
+    -0.603
+   ],
+   "state": "cleaning",
+   "t": 248.17,
+   "task": "spot",
+   "truth": [
+    1.886,
+    2.877,
+    -0.622
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.941,
+    2.816,
+    -0.844
+   ],
+   "state": "cleaning",
+   "t": 249.0,
+   "task": "spot",
+   "truth": [
+    1.947,
+    2.828,
+    -0.847
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.909,
+    2.846,
+    -0.743
+   ],
+   "state": "cleaning",
+   "t": 249.85,
+   "task": "spot",
+   "truth": [
+    1.915,
+    2.861,
+    -0.735
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    1.901,
+    2.846,
+    -0.41
+   ],
+   "state": "cleaning",
+   "t": 250.67,
+   "task": "spot",
+   "truth": [
+    1.908,
+    2.861,
+    -0.407
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    2.076,
+    2.801,
+    -0.046
+   ],
+   "state": "cleaning",
+   "t": 251.5,
+   "task": "spot",
+   "truth": [
+    2.089,
+    2.817,
+    -0.041
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    2.294,
+    2.817,
+    0.207
+   ],
+   "state": "cleaning",
+   "t": 252.31,
+   "task": "spot",
+   "truth": [
+    2.296,
+    2.836,
+    0.205
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    2.487,
+    2.867,
+    0.219
+   ],
+   "state": "cleaning",
+   "t": 253.17,
+   "task": "spot",
+   "truth": [
+    2.504,
+    2.884,
+    0.206
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    2.588,
+    2.883,
+    0.031
+   ],
+   "state": "cleaning",
+   "t": 254.0,
+   "task": "spot",
+   "truth": [
+    2.608,
+    2.895,
+    0.002
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    2.587,
+    2.884,
+    -0.357
+   ],
+   "state": "cleaning",
+   "t": 254.81,
+   "task": "spot",
+   "truth": [
+    2.614,
+    2.899,
+    -0.372
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    2.685,
+    2.825,
+    -0.799
+   ],
+   "state": "cleaning",
+   "t": 255.67,
+   "task": "spot",
+   "truth": [
+    2.694,
+    2.838,
+    -0.813
+   ],
+   "truth_age_s": 2.842170943040401e-14
+  },
+  {
+   "pose": [
+    2.806,
+    2.676,
+    -1.152
+   ],
+   "state": "cleaning",
+   "t": 256.5,
+   "task": "spot",
+   "truth": [
+    2.808,
+    2.677,
+    -1.174
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.844,
+    2.52,
+    -1.654
+   ],
+   "state": "cleaning",
+   "t": 257.31,
+   "task": "spot",
+   "truth": [
+    2.84,
+    2.531,
+    -1.669
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.831,
+    2.436,
+    -2.148
+   ],
+   "state": "cleaning",
+   "t": 258.17,
+   "task": "transit",
+   "truth": [
+    2.813,
+    2.448,
+    -2.151
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.826,
+    2.421,
+    -2.367
+   ],
+   "state": "cleaning",
+   "t": 259.0,
+   "task": "transit",
+   "truth": [
+    2.82,
+    2.444,
+    -2.369
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.835,
+    2.442,
+    -2.252
+   ],
+   "state": "cleaning",
+   "t": 259.85,
+   "task": "transit",
+   "truth": [
+    2.845,
+    2.475,
+    -2.247
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.848,
+    2.478,
+    -1.851
+   ],
+   "state": "cleaning",
+   "t": 260.67,
+   "task": "transit",
+   "truth": [
+    2.857,
+    2.509,
+    -1.849
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.836,
+    2.482,
+    -1.247
+   ],
+   "state": "cleaning",
+   "t": 261.5,
+   "task": "transit",
+   "truth": [
+    2.852,
+    2.524,
+    -1.257
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.918,
+    2.343,
+    -0.75
+   ],
+   "state": "cleaning",
+   "t": 262.31,
+   "task": "transit",
+   "truth": [
+    2.951,
+    2.396,
+    -0.736
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.157,
+    2.195,
+    -0.482
+   ],
+   "state": "cleaning",
+   "t": 263.17,
+   "task": "transit",
+   "truth": [
+    3.172,
+    2.246,
+    -0.493
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.234,
+    2.18,
+    -0.51
+   ],
+   "state": "cleaning",
+   "t": 264.0,
+   "task": "transit",
+   "truth": [
+    3.248,
+    2.218,
+    -0.537
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.278,
+    2.159,
+    -0.804
+   ],
+   "state": "cleaning",
+   "t": 264.81,
+   "task": "transit",
+   "truth": [
+    3.292,
+    2.194,
+    -0.853
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.302,
+    2.165,
+    -1.397
+   ],
+   "state": "cleaning",
+   "t": 265.67,
+   "task": "transit",
+   "truth": [
+    3.309,
+    2.171,
+    -1.445
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.316,
+    2.135,
+    -2.141
+   ],
+   "state": "cleaning",
+   "t": 266.5,
+   "task": "transit",
+   "truth": [
+    3.315,
+    2.171,
+    -2.185
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.233,
+    2.103,
+    -2.837
+   ],
+   "state": "cleaning",
+   "t": 267.35,
+   "task": "transit",
+   "truth": [
+    3.248,
+    2.127,
+    -2.885
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.126,
+    2.099,
+    3.0
+   ],
+   "state": "cleaning",
+   "t": 268.21,
+   "task": "transit",
+   "truth": [
+    3.145,
+    2.112,
+    2.984
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    3.172,
+    2.099,
+    2.899
+   ],
+   "state": "cleaning",
+   "t": 269.08,
+   "task": "transit",
+   "truth": [
+    3.193,
+    2.118,
+    2.891
+   ],
+   "truth_age_s": 0.06250000000005684
+  },
+  {
+   "pose": [
+    3.214,
+    2.093,
+    3.076
+   ],
+   "state": "cleaning",
+   "t": 269.92,
+   "task": "transit",
+   "truth": [
+    3.229,
+    2.116,
+    3.09
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.211,
+    2.099,
+    -2.838
+   ],
+   "state": "cleaning",
+   "t": 270.75,
+   "task": "transit",
+   "truth": [
+    3.229,
+    2.121,
+    -2.838
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.035,
+    2.025,
+    -2.543
+   ],
+   "state": "cleaning",
+   "t": 271.56,
+   "task": "transit",
+   "truth": [
+    3.055,
+    2.036,
+    -2.545
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.93,
+    1.923,
+    -2.399
+   ],
+   "state": "cleaning",
+   "t": 272.42,
+   "task": "transit",
+   "truth": [
+    2.945,
+    1.95,
+    -2.42
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.854,
+    1.858,
+    -2.51
+   ],
+   "state": "cleaning",
+   "t": 273.25,
+   "task": "spot",
+   "truth": [
+    2.867,
+    1.882,
+    -2.532
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.791,
+    1.818,
+    -2.608
+   ],
+   "state": "cleaning",
+   "t": 274.08,
+   "task": "spot",
+   "truth": [
+    2.805,
+    1.844,
+    -2.625
+   ],
+   "truth_age_s": 0.06250000000005684
+  },
+  {
+   "pose": [
+    2.803,
+    1.833,
+    -2.408
+   ],
+   "state": "cleaning",
+   "t": 274.92,
+   "task": "spot",
+   "truth": [
+    2.823,
+    1.861,
+    -2.407
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.805,
+    1.848,
+    -1.934
+   ],
+   "state": "cleaning",
+   "t": 275.75,
+   "task": "spot",
+   "truth": [
+    2.824,
+    1.872,
+    -1.94
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.794,
+    1.741,
+    -1.455
+   ],
+   "state": "cleaning",
+   "t": 276.56,
+   "task": "spot",
+   "truth": [
+    2.817,
+    1.771,
+    -1.463
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.864,
+    1.515,
+    -1.177
+   ],
+   "state": "cleaning",
+   "t": 277.42,
+   "task": "spot",
+   "truth": [
+    2.868,
+    1.541,
+    -1.184
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.883,
+    1.423,
+    -1.161
+   ],
+   "state": "cleaning",
+   "t": 278.25,
+   "task": "spot",
+   "truth": [
+    2.885,
+    1.453,
+    -1.178
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.893,
+    1.369,
+    -1.387
+   ],
+   "state": "cleaning",
+   "t": 279.06,
+   "task": "spot",
+   "truth": [
+    2.896,
+    1.404,
+    -1.392
+   ],
+   "truth_age_s": 0.04166666700001542
+  },
+  {
+   "pose": [
+    2.904,
+    1.354,
+    -1.836
+   ],
+   "state": "cleaning",
+   "t": 279.92,
+   "task": "spot",
+   "truth": [
+    2.898,
+    1.389,
+    -1.877
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.927,
+    1.339,
+    -2.465
+   ],
+   "state": "cleaning",
+   "t": 280.75,
+   "task": "spot",
+   "truth": [
+    2.905,
+    1.387,
+    -2.508
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.865,
+    1.309,
+    -3.073
+   ],
+   "state": "cleaning",
+   "t": 281.56,
+   "task": "spot",
+   "truth": [
+    2.845,
+    1.37,
+    -3.115
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.692,
+    1.352,
+    2.774
+   ],
+   "state": "cleaning",
+   "t": 282.42,
+   "task": "spot",
+   "truth": [
+    2.677,
+    1.4,
+    2.751
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.699,
+    1.342,
+    2.632
+   ],
+   "state": "cleaning",
+   "t": 283.25,
+   "task": "spot",
+   "truth": [
+    2.7,
+    1.381,
+    2.64
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.745,
+    1.327,
+    2.801
+   ],
+   "state": "cleaning",
+   "t": 284.06,
+   "task": "spot",
+   "truth": [
+    2.739,
+    1.369,
+    2.801
+   ],
+   "truth_age_s": 0.04166666700001542
+  },
+  {
+   "pose": [
+    2.741,
+    1.332,
+    -3.132
+   ],
+   "state": "cleaning",
+   "t": 284.92,
+   "task": "spot",
+   "truth": [
+    2.732,
+    1.374,
+    -3.105
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.563,
+    1.278,
+    -2.81
+   ],
+   "state": "cleaning",
+   "t": 285.75,
+   "task": "spot",
+   "truth": [
+    2.545,
+    1.335,
+    -2.801
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.443,
+    1.225,
+    -2.719
+   ],
+   "state": "cleaning",
+   "t": 286.56,
+   "task": "spot",
+   "truth": [
+    2.425,
+    1.278,
+    -2.735
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.399,
+    1.21,
+    -2.881
+   ],
+   "state": "cleaning",
+   "t": 287.42,
+   "task": "spot",
+   "truth": [
+    2.388,
+    1.272,
+    -2.911
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.376,
+    1.223,
+    3.044
+   ],
+   "state": "cleaning",
+   "t": 288.25,
+   "task": "spot",
+   "truth": [
+    2.356,
+    1.274,
+    3.028
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.151,
+    1.289,
+    2.715
+   ],
+   "state": "cleaning",
+   "t": 289.1,
+   "task": "spot",
+   "truth": [
+    2.16,
+    1.33,
+    2.713
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.074,
+    1.339,
+    2.651
+   ],
+   "state": "cleaning",
+   "t": 289.96,
+   "task": "spot",
+   "truth": [
+    2.081,
+    1.377,
+    2.658
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    2.074,
+    1.337,
+    2.875
+   ],
+   "state": "cleaning",
+   "t": 290.81,
+   "task": "spot",
+   "truth": [
+    2.094,
+    1.376,
+    2.894
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.051,
+    1.344,
+    -3.009
+   ],
+   "state": "cleaning",
+   "t": 291.67,
+   "task": "spot",
+   "truth": [
+    2.058,
+    1.374,
+    -3.007
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.853,
+    1.294,
+    -2.716
+   ],
+   "state": "cleaning",
+   "t": 292.5,
+   "task": "spot",
+   "truth": [
+    1.868,
+    1.316,
+    -2.71
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.687,
+    1.208,
+    -2.677
+   ],
+   "state": "cleaning",
+   "t": 293.35,
+   "task": "spot",
+   "truth": [
+    1.701,
+    1.227,
+    -2.669
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.674,
+    1.187,
+    -2.862
+   ],
+   "state": "cleaning",
+   "t": 294.21,
+   "task": "spot",
+   "truth": [
+    1.671,
+    1.212,
+    -2.874
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    1.659,
+    1.186,
+    3.016
+   ],
+   "state": "cleaning",
+   "t": 295.06,
+   "task": "spot",
+   "truth": [
+    1.656,
+    1.209,
+    3.011
+   ],
+   "truth_age_s": 0.04166666700001542
+  },
+  {
+   "pose": [
+    1.549,
+    1.232,
+    2.567
+   ],
+   "state": "cleaning",
+   "t": 295.92,
+   "task": "spot",
+   "truth": [
+    1.537,
+    1.269,
+    2.524
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.446,
+    1.319,
+    2.319
+   ],
+   "state": "cleaning",
+   "t": 296.75,
+   "task": "spot",
+   "truth": [
+    1.435,
+    1.359,
+    2.319
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.369,
+    1.422,
+    2.408
+   ],
+   "state": "cleaning",
+   "t": 297.6,
+   "task": "spot",
+   "truth": [
+    1.351,
+    1.445,
+    2.419
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.265,
+    1.498,
+    2.633
+   ],
+   "state": "cleaning",
+   "t": 298.42,
+   "task": "spot",
+   "truth": [
+    1.248,
+    1.519,
+    2.641
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.189,
+    1.527,
+    2.636
+   ],
+   "state": "cleaning",
+   "t": 299.25,
+   "task": "spot",
+   "truth": [
+    1.192,
+    1.544,
+    2.618
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.16,
+    1.532,
+    2.367
+   ],
+   "state": "cleaning",
+   "t": 300.06,
+   "task": "spot",
+   "truth": [
+    1.162,
+    1.553,
+    2.344
+   ],
+   "truth_age_s": 0.04166666700001542
+  },
+  {
+   "pose": [
+    1.125,
+    1.551,
+    1.801
+   ],
+   "state": "cleaning",
+   "t": 300.92,
+   "task": "spot",
+   "truth": [
+    1.148,
+    1.569,
+    1.747
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.126,
+    1.565,
+    1.113
+   ],
+   "state": "cleaning",
+   "t": 301.75,
+   "task": "spot",
+   "truth": [
+    1.153,
+    1.587,
+    1.086
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.23,
+    1.672,
+    0.679
+   ],
+   "state": "cleaning",
+   "t": 302.56,
+   "task": "spot",
+   "truth": [
+    1.234,
+    1.694,
+    0.662
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.222,
+    1.661,
+    0.562
+   ],
+   "state": "cleaning",
+   "t": 303.42,
+   "task": "spot",
+   "truth": [
+    1.212,
+    1.685,
+    0.56
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.196,
+    1.661,
+    0.744
+   ],
+   "state": "cleaning",
+   "t": 304.25,
+   "task": "spot",
+   "truth": [
+    1.192,
+    1.669,
+    0.738
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.21,
+    1.667,
+    1.037
+   ],
+   "state": "cleaning",
+   "t": 305.06,
+   "task": "spot",
+   "truth": [
+    1.204,
+    1.672,
+    1.024
+   ],
+   "truth_age_s": 0.04166666700001542
+  },
+  {
+   "pose": [
+    1.281,
+    1.85,
+    1.391
+   ],
+   "state": "cleaning",
+   "t": 305.92,
+   "task": "spot",
+   "truth": [
+    1.284,
+    1.859,
+    1.403
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.282,
+    2.053,
+    1.776
+   ],
+   "state": "cleaning",
+   "t": 306.75,
+   "task": "spot",
+   "truth": [
+    1.284,
+    2.053,
+    1.776
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.204,
+    2.288,
+    1.933
+   ],
+   "state": "cleaning",
+   "t": 307.6,
+   "task": "spot",
+   "truth": [
+    1.214,
+    2.295,
+    1.924
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.184,
+    2.359,
+    1.846
+   ],
+   "state": "cleaning",
+   "t": 308.42,
+   "task": "spot",
+   "truth": [
+    1.2,
+    2.373,
+    1.836
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.18,
+    2.385,
+    1.525
+   ],
+   "state": "cleaning",
+   "t": 309.25,
+   "task": "spot",
+   "truth": [
+    1.196,
+    2.404,
+    1.519
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.191,
+    2.42,
+    1.122
+   ],
+   "state": "cleaning",
+   "t": 310.06,
+   "task": "spot",
+   "truth": [
+    1.214,
+    2.451,
+    1.117
+   ],
+   "truth_age_s": 0.04166666700001542
+  },
+  {
+   "pose": [
+    1.311,
+    2.555,
+    0.821
+   ],
+   "state": "cleaning",
+   "t": 310.92,
+   "task": "spot",
+   "truth": [
+    1.317,
+    2.599,
+    0.826
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.386,
+    2.627,
+    0.861
+   ],
+   "state": "cleaning",
+   "t": 311.75,
+   "task": "spot",
+   "truth": [
+    1.393,
+    2.679,
+    0.868
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.467,
+    2.74,
+    0.99
+   ],
+   "state": "cleaning",
+   "t": 312.56,
+   "task": "spot",
+   "truth": [
+    1.469,
+    2.789,
+    0.987
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.49,
+    2.786,
+    0.845
+   ],
+   "state": "cleaning",
+   "t": 313.42,
+   "task": "spot",
+   "truth": [
+    1.498,
+    2.839,
+    0.813
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.517,
+    2.816,
+    0.402
+   ],
+   "state": "cleaning",
+   "t": 314.25,
+   "task": "spot",
+   "truth": [
+    1.523,
+    2.863,
+    0.363
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.531,
+    2.837,
+    -0.262
+   ],
+   "state": "cleaning",
+   "t": 315.1,
+   "task": "spot",
+   "truth": [
+    1.538,
+    2.874,
+    -0.292
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.575,
+    2.815,
+    -0.858
+   ],
+   "state": "cleaning",
+   "t": 315.92,
+   "task": "spot",
+   "truth": [
+    1.595,
+    2.828,
+    -0.891
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.6,
+    2.779,
+    -1.22
+   ],
+   "state": "cleaning",
+   "t": 316.75,
+   "task": "spot",
+   "truth": [
+    1.619,
+    2.818,
+    -1.208
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.567,
+    2.868,
+    -1.233
+   ],
+   "state": "cleaning",
+   "t": 317.56,
+   "task": "spot",
+   "truth": [
+    1.604,
+    2.876,
+    -1.216
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.554,
+    2.896,
+    -0.986
+   ],
+   "state": "cleaning",
+   "t": 318.42,
+   "task": "spot",
+   "truth": [
+    1.59,
+    2.907,
+    -0.955
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.582,
+    2.865,
+    -0.595
+   ],
+   "state": "cleaning",
+   "t": 319.25,
+   "task": "spot",
+   "truth": [
+    1.621,
+    2.877,
+    -0.588
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.771,
+    2.763,
+    -0.341
+   ],
+   "state": "cleaning",
+   "t": 320.08,
+   "task": "spot",
+   "truth": [
+    1.787,
+    2.792,
+    -0.335
+   ],
+   "truth_age_s": 0.06250000000005684
+  },
+  {
+   "pose": [
+    1.958,
+    2.728,
+    -0.154
+   ],
+   "state": "cleaning",
+   "t": 320.92,
+   "task": "spot",
+   "truth": [
+    2.001,
+    2.737,
+    -0.144
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.131,
+    2.719,
+    0.014
+   ],
+   "state": "cleaning",
+   "t": 321.75,
+   "task": "spot",
+   "truth": [
+    2.203,
+    2.725,
+    0.027
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.337,
+    2.723,
+    0.089
+   ],
+   "state": "cleaning",
+   "t": 322.56,
+   "task": "spot",
+   "truth": [
+    2.399,
+    2.74,
+    0.097
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.541,
+    2.74,
+    -0.025
+   ],
+   "state": "cleaning",
+   "t": 323.42,
+   "task": "spot",
+   "truth": [
+    2.605,
+    2.754,
+    -0.025
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.68,
+    2.734,
+    -0.393
+   ],
+   "state": "cleaning",
+   "t": 324.25,
+   "task": "spot",
+   "truth": [
+    2.724,
+    2.742,
+    -0.404
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.698,
+    2.72,
+    -0.983
+   ],
+   "state": "cleaning",
+   "t": 325.08,
+   "task": "spot",
+   "truth": [
+    2.729,
+    2.75,
+    -0.942
+   ],
+   "truth_age_s": 0.06250000000005684
+  },
+  {
+   "pose": [
+    2.745,
+    2.665,
+    -1.627
+   ],
+   "state": "cleaning",
+   "t": 325.92,
+   "task": "spot",
+   "truth": [
+    2.736,
+    2.711,
+    -1.639
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.696,
+    2.561,
+    -2.09
+   ],
+   "state": "cleaning",
+   "t": 326.75,
+   "task": "spot",
+   "truth": [
+    2.711,
+    2.617,
+    -2.09
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.702,
+    2.561,
+    -2.249
+   ],
+   "state": "cleaning",
+   "t": 327.56,
+   "task": "spot",
+   "truth": [
+    2.718,
+    2.618,
+    -2.235
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.729,
+    2.614,
+    -2.069
+   ],
+   "state": "cleaning",
+   "t": 328.42,
+   "task": "spot",
+   "truth": [
+    2.733,
+    2.649,
+    -2.06
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.72,
+    2.591,
+    -1.749
+   ],
+   "state": "cleaning",
+   "t": 329.25,
+   "task": "spot",
+   "truth": [
+    2.724,
+    2.627,
+    -1.741
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.707,
+    2.518,
+    -1.472
+   ],
+   "state": "cleaning",
+   "t": 330.06,
+   "task": "transit",
+   "truth": [
+    2.717,
+    2.571,
+    -1.46
+   ],
+   "truth_age_s": 0.020833333999974002
+  },
+  {
+   "pose": [
+    2.702,
+    2.517,
+    -1.133
+   ],
+   "state": "cleaning",
+   "t": 330.92,
+   "task": "transit",
+   "truth": [
+    2.709,
+    2.569,
+    -1.088
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.711,
+    2.492,
+    -0.562
+   ],
+   "state": "cleaning",
+   "t": 331.75,
+   "task": "transit",
+   "truth": [
+    2.703,
+    2.559,
+    -0.56
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.885,
+    2.416,
+    -0.083
+   ],
+   "state": "cleaning",
+   "t": 332.6,
+   "task": "transit",
+   "truth": [
+    2.891,
+    2.5,
+    -0.08
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.091,
+    2.43,
+    0.139
+   ],
+   "state": "cleaning",
+   "t": 333.46,
+   "task": "transit",
+   "truth": [
+    3.089,
+    2.5,
+    0.127
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    3.115,
+    2.426,
+    0.104
+   ],
+   "state": "cleaning",
+   "t": 334.31,
+   "task": "transit",
+   "truth": [
+    3.113,
+    2.499,
+    0.079
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.116,
+    2.422,
+    -0.211
+   ],
+   "state": "cleaning",
+   "t": 335.17,
+   "task": "transit",
+   "truth": [
+    3.119,
+    2.503,
+    -0.225
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.118,
+    2.435,
+    -0.701
+   ],
+   "state": "cleaning",
+   "t": 336.0,
+   "task": "transit",
+   "truth": [
+    3.113,
+    2.514,
+    -0.743
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.123,
+    2.43,
+    -1.344
+   ],
+   "state": "cleaning",
+   "t": 336.81,
+   "task": "transit",
+   "truth": [
+    3.125,
+    2.499,
+    -1.383
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.105,
+    2.238,
+    -1.881
+   ],
+   "state": "cleaning",
+   "t": 337.67,
+   "task": "transit",
+   "truth": [
+    3.108,
+    2.3,
+    -1.897
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.074,
+    2.225,
+    -2.126
+   ],
+   "state": "cleaning",
+   "t": 338.5,
+   "task": "transit",
+   "truth": [
+    3.086,
+    2.252,
+    -2.12
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.102,
+    2.29,
+    -2.042
+   ],
+   "state": "cleaning",
+   "t": 339.31,
+   "task": "transit",
+   "truth": [
+    3.114,
+    2.315,
+    -2.035
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.105,
+    2.309,
+    -1.714
+   ],
+   "state": "cleaning",
+   "t": 340.17,
+   "task": "transit",
+   "truth": [
+    3.112,
+    2.334,
+    -1.692
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.124,
+    2.151,
+    -1.339
+   ],
+   "state": "cleaning",
+   "t": 341.0,
+   "task": "transit",
+   "truth": [
+    3.128,
+    2.193,
+    -1.34
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.193,
+    1.968,
+    -1.153
+   ],
+   "state": "cleaning",
+   "t": 341.81,
+   "task": "transit",
+   "truth": [
+    3.187,
+    1.989,
+    -1.175
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.224,
+    1.889,
+    -1.207
+   ],
+   "state": "cleaning",
+   "t": 342.67,
+   "task": "transit",
+   "truth": [
+    3.214,
+    1.91,
+    -1.24
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.231,
+    1.845,
+    -1.5
+   ],
+   "state": "cleaning",
+   "t": 343.5,
+   "task": "transit",
+   "truth": [
+    3.216,
+    1.862,
+    -1.536
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.215,
+    1.816,
+    -1.991
+   ],
+   "state": "cleaning",
+   "t": 344.35,
+   "task": "transit",
+   "truth": [
+    3.213,
+    1.835,
+    -2.044
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.214,
+    1.816,
+    -2.695
+   ],
+   "state": "cleaning",
+   "t": 345.21,
+   "task": "transit",
+   "truth": [
+    3.223,
+    1.83,
+    -2.721
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    3.104,
+    1.82,
+    2.948
+   ],
+   "state": "cleaning",
+   "t": 346.08,
+   "task": "transit",
+   "truth": [
+    3.121,
+    1.832,
+    2.937
+   ],
+   "truth_age_s": 0.06250000000005684
+  },
+  {
+   "pose": [
+    3.019,
+    1.88,
+    2.564
+   ],
+   "state": "cleaning",
+   "t": 346.92,
+   "task": "transit",
+   "truth": [
+    3.031,
+    1.87,
+    2.534
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.076,
+    1.845,
+    2.528
+   ],
+   "state": "cleaning",
+   "t": 347.75,
+   "task": "transit",
+   "truth": [
+    3.092,
+    1.832,
+    2.514
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.119,
+    1.821,
+    2.778
+   ],
+   "state": "cleaning",
+   "t": 348.56,
+   "task": "transit",
+   "truth": [
+    3.133,
+    1.814,
+    2.783
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    3.078,
+    1.824,
+    -3.085
+   ],
+   "state": "cleaning",
+   "t": 349.42,
+   "task": "transit",
+   "truth": [
+    3.094,
+    1.819,
+    -3.077
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.903,
+    1.763,
+    -2.753
+   ],
+   "state": "cleaning",
+   "t": 350.25,
+   "task": "transit",
+   "truth": [
+    2.925,
+    1.781,
+    -2.774
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.815,
+    1.733,
+    -2.715
+   ],
+   "state": "cleaning",
+   "t": 351.08,
+   "task": "",
+   "truth": [
+    2.826,
+    1.744,
+    -2.725
+   ],
+   "truth_age_s": 0.06250000000005684
+  },
+  {
+   "pose": [
+    2.764,
+    1.715,
+    -2.845
+   ],
+   "state": "cleaning",
+   "t": 351.92,
+   "task": "spot",
+   "truth": [
+    2.77,
+    1.721,
+    -2.858
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.81,
+    1.728,
+    -2.752
+   ],
+   "state": "cleaning",
+   "t": 352.75,
+   "task": "spot",
+   "truth": [
+    2.801,
+    1.725,
+    -2.764
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.824,
+    1.74,
+    -2.438
+   ],
+   "state": "cleaning",
+   "t": 353.56,
+   "task": "spot",
+   "truth": [
+    2.815,
+    1.739,
+    -2.436
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.781,
+    1.663,
+    -1.979
+   ],
+   "state": "cleaning",
+   "t": 354.42,
+   "task": "spot",
+   "truth": [
+    2.764,
+    1.658,
+    -1.985
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.754,
+    1.483,
+    -1.725
+   ],
+   "state": "cleaning",
+   "t": 355.25,
+   "task": "spot",
+   "truth": [
+    2.722,
+    1.49,
+    -1.739
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.747,
+    1.431,
+    -1.74
+   ],
+   "state": "cleaning",
+   "t": 356.1,
+   "task": "spot",
+   "truth": [
+    2.719,
+    1.432,
+    -1.755
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.744,
+    1.411,
+    -2.006
+   ],
+   "state": "cleaning",
+   "t": 356.92,
+   "task": "spot",
+   "truth": [
+    2.716,
+    1.412,
+    -2.026
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.723,
+    1.352,
+    -2.51
+   ],
+   "state": "cleaning",
+   "t": 357.75,
+   "task": "spot",
+   "truth": [
+    2.711,
+    1.396,
+    -2.535
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.731,
+    1.375,
+    3.053
+   ],
+   "state": "cleaning",
+   "t": 358.6,
+   "task": "spot",
+   "truth": [
+    2.708,
+    1.384,
+    3.022
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.65,
+    1.391,
+    2.337
+   ],
+   "state": "cleaning",
+   "t": 359.42,
+   "task": "spot",
+   "truth": [
+    2.646,
+    1.425,
+    2.297
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.623,
+    1.47,
+    1.837
+   ],
+   "state": "cleaning",
+   "t": 360.25,
+   "task": "spot",
+   "truth": [
+    2.604,
+    1.46,
+    1.83
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.624,
+    1.41,
+    1.681
+   ],
+   "state": "cleaning",
+   "t": 361.08,
+   "task": "spot",
+   "truth": [
+    2.601,
+    1.42,
+    1.677
+   ],
+   "truth_age_s": 0.06250000000005684
+  },
+  {
+   "pose": [
+    2.621,
+    1.412,
+    1.799
+   ],
+   "state": "cleaning",
+   "t": 361.92,
+   "task": "spot",
+   "truth": [
+    2.603,
+    1.392,
+    1.796
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.622,
+    1.407,
+    2.136
+   ],
+   "state": "cleaning",
+   "t": 362.75,
+   "task": "spot",
+   "truth": [
+    2.605,
+    1.388,
+    2.149
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.524,
+    1.419,
+    2.578
+   ],
+   "state": "cleaning",
+   "t": 363.56,
+   "task": "spot",
+   "truth": [
+    2.539,
+    1.444,
+    2.595
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.355,
+    1.518,
+    2.994
+   ],
+   "state": "cleaning",
+   "t": 364.42,
+   "task": "spot",
+   "truth": [
+    2.348,
+    1.52,
+    2.973
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.164,
+    1.511,
+    -2.993
+   ],
+   "state": "cleaning",
+   "t": 365.25,
+   "task": "spot",
+   "truth": [
+    2.142,
+    1.52,
+    -3.009
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.925,
+    1.459,
+    -2.935
+   ],
+   "state": "cleaning",
+   "t": 366.06,
+   "task": "spot",
+   "truth": [
+    1.919,
+    1.482,
+    -2.98
+   ],
+   "truth_age_s": 0.04166666700001542
+  },
+  {
+   "pose": [
+    1.746,
+    1.456,
+    3.094
+   ],
+   "state": "cleaning",
+   "t": 366.92,
+   "task": "spot",
+   "truth": [
+    1.746,
+    1.471,
+    3.051
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.571,
+    1.511,
+    2.642
+   ],
+   "state": "cleaning",
+   "t": 367.75,
+   "task": "spot",
+   "truth": [
+    1.578,
+    1.522,
+    2.573
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.545,
+    1.536,
+    1.922
+   ],
+   "state": "cleaning",
+   "t": 368.6,
+   "task": "spot",
+   "truth": [
+    1.55,
+    1.533,
+    1.901
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.534,
+    1.685,
+    1.336
+   ],
+   "state": "cleaning",
+   "t": 369.46,
+   "task": "spot",
+   "truth": [
+    1.552,
+    1.678,
+    1.32
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    1.559,
+    1.753,
+    1.036
+   ],
+   "state": "cleaning",
+   "t": 370.31,
+   "task": "spot",
+   "truth": [
+    1.595,
+    1.739,
+    1.036
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.542,
+    1.704,
+    1.071
+   ],
+   "state": "cleaning",
+   "t": 371.17,
+   "task": "spot",
+   "truth": [
+    1.582,
+    1.705,
+    1.082
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.543,
+    1.683,
+    1.357
+   ],
+   "state": "cleaning",
+   "t": 372.0,
+   "task": "spot",
+   "truth": [
+    1.58,
+    1.69,
+    1.378
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.547,
+    1.788,
+    1.687
+   ],
+   "state": "cleaning",
+   "t": 372.81,
+   "task": "spot",
+   "truth": [
+    1.579,
+    1.806,
+    1.704
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.48,
+    2.053,
+    1.916
+   ],
+   "state": "cleaning",
+   "t": 373.67,
+   "task": "spot",
+   "truth": [
+    1.515,
+    2.044,
+    1.915
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.423,
+    2.204,
+    1.91
+   ],
+   "state": "cleaning",
+   "t": 374.5,
+   "task": "spot",
+   "truth": [
+    1.458,
+    2.211,
+    1.883
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.41,
+    2.249,
+    1.658
+   ],
+   "state": "cleaning",
+   "t": 375.35,
+   "task": "spot",
+   "truth": [
+    1.454,
+    2.252,
+    1.623
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.417,
+    2.278,
+    1.182
+   ],
+   "state": "cleaning",
+   "t": 376.17,
+   "task": "spot",
+   "truth": [
+    1.452,
+    2.27,
+    1.157
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.47,
+    2.34,
+    0.644
+   ],
+   "state": "cleaning",
+   "t": 377.0,
+   "task": "spot",
+   "truth": [
+    1.512,
+    2.331,
+    0.631
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.596,
+    2.381,
+    0.353
+   ],
+   "state": "cleaning",
+   "t": 377.81,
+   "task": "spot",
+   "truth": [
+    1.604,
+    2.393,
+    0.355
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.792,
+    2.461,
+    0.288
+   ],
+   "state": "cleaning",
+   "t": 378.67,
+   "task": "spot",
+   "truth": [
+    1.795,
+    2.459,
+    0.277
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.029,
+    2.524,
+    0.108
+   ],
+   "state": "cleaning",
+   "t": 379.5,
+   "task": "spot",
+   "truth": [
+    2.012,
+    2.507,
+    0.078
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.208,
+    2.495,
+    -0.282
+   ],
+   "state": "cleaning",
+   "t": 380.31,
+   "task": "spot",
+   "truth": [
+    2.206,
+    2.493,
+    -0.286
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.268,
+    2.475,
+    -0.493
+   ],
+   "state": "cleaning",
+   "t": 381.17,
+   "task": "spot",
+   "truth": [
+    2.269,
+    2.465,
+    -0.488
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.303,
+    2.462,
+    -0.427
+   ],
+   "state": "cleaning",
+   "t": 382.0,
+   "task": "spot",
+   "truth": [
+    2.291,
+    2.447,
+    -0.408
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.363,
+    2.437,
+    -0.132
+   ],
+   "state": "cleaning",
+   "t": 382.81,
+   "task": "spot",
+   "truth": [
+    2.351,
+    2.423,
+    -0.115
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.43,
+    2.437,
+    0.35
+   ],
+   "state": "cleaning",
+   "t": 383.67,
+   "task": "transit",
+   "truth": [
+    2.413,
+    2.425,
+    0.36
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.4,
+    2.399,
+    0.925
+   ],
+   "state": "cleaning",
+   "t": 384.5,
+   "task": "transit",
+   "truth": [
+    2.409,
+    2.411,
+    0.949
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.414,
+    2.394,
+    1.714
+   ],
+   "state": "cleaning",
+   "t": 385.35,
+   "task": "transit",
+   "truth": [
+    2.412,
+    2.409,
+    1.747
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.405,
+    2.39,
+    2.595
+   ],
+   "state": "cleaning",
+   "t": 386.17,
+   "task": "transit",
+   "truth": [
+    2.419,
+    2.412,
+    2.607
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.315,
+    2.383,
+    -2.852
+   ],
+   "state": "cleaning",
+   "t": 387.0,
+   "task": "transit",
+   "truth": [
+    2.336,
+    2.408,
+    -2.825
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.111,
+    2.259,
+    -2.311
+   ],
+   "state": "cleaning",
+   "t": 387.81,
+   "task": "transit",
+   "truth": [
+    2.134,
+    2.294,
+    -2.3
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.073,
+    2.17,
+    -2.069
+   ],
+   "state": "cleaning",
+   "t": 388.67,
+   "task": "transit",
+   "truth": [
+    2.082,
+    2.219,
+    -2.087
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.981,
+    1.997,
+    -2.028
+   ],
+   "state": "cleaning",
+   "t": 389.5,
+   "task": "transit",
+   "truth": [
+    1.98,
+    2.04,
+    -2.04
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.961,
+    1.98,
+    -1.743
+   ],
+   "state": "cleaning",
+   "t": 390.35,
+   "task": "transit",
+   "truth": [
+    1.952,
+    2.02,
+    -1.749
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.949,
+    2.0,
+    -1.232
+   ],
+   "state": "cleaning",
+   "t": 391.21,
+   "task": "transit",
+   "truth": [
+    1.946,
+    2.029,
+    -1.213
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    1.984,
+    1.918,
+    -0.645
+   ],
+   "state": "cleaning",
+   "t": 392.06,
+   "task": "transit",
+   "truth": [
+    2.007,
+    1.966,
+    -0.641
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.188,
+    1.821,
+    -0.333
+   ],
+   "state": "cleaning",
+   "t": 392.92,
+   "task": "transit",
+   "truth": [
+    2.212,
+    1.855,
+    -0.341
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.317,
+    1.786,
+    -0.247
+   ],
+   "state": "cleaning",
+   "t": 393.75,
+   "task": "transit",
+   "truth": [
+    2.353,
+    1.809,
+    -0.254
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.391,
+    1.78,
+    -0.132
+   ],
+   "state": "cleaning",
+   "t": 394.6,
+   "task": "spot",
+   "truth": [
+    2.425,
+    1.792,
+    -0.143
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.454,
+    1.769,
+    -0.202
+   ],
+   "state": "cleaning",
+   "t": 395.46,
+   "task": "spot",
+   "truth": [
+    2.474,
+    1.79,
+    -0.222
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    2.468,
+    1.775,
+    -0.529
+   ],
+   "state": "cleaning",
+   "t": 396.31,
+   "task": "spot",
+   "truth": [
+    2.489,
+    1.793,
+    -0.57
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.487,
+    1.763,
+    -1.153
+   ],
+   "state": "cleaning",
+   "t": 397.17,
+   "task": "spot",
+   "truth": [
+    2.504,
+    1.783,
+    -1.173
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.49,
+    1.763,
+    -1.907
+   ],
+   "state": "cleaning",
+   "t": 398.0,
+   "task": "spot",
+   "truth": [
+    2.509,
+    1.78,
+    -1.944
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.486,
+    1.759,
+    -2.741
+   ],
+   "state": "cleaning",
+   "t": 398.81,
+   "task": "spot",
+   "truth": [
+    2.515,
+    1.775,
+    -2.809
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.397,
+    1.764,
+    2.691
+   ],
+   "state": "cleaning",
+   "t": 399.67,
+   "task": "spot",
+   "truth": [
+    2.431,
+    1.792,
+    2.665
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.39,
+    1.791,
+    2.212
+   ],
+   "state": "cleaning",
+   "t": 400.5,
+   "task": "spot",
+   "truth": [
+    2.407,
+    1.798,
+    2.208
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.412,
+    1.725,
+    2.11
+   ],
+   "state": "cleaning",
+   "t": 401.35,
+   "task": "spot",
+   "truth": [
+    2.442,
+    1.725,
+    2.106
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.434,
+    1.688,
+    2.28
+   ],
+   "state": "cleaning",
+   "t": 402.17,
+   "task": "spot",
+   "truth": [
+    2.471,
+    1.68,
+    2.305
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.441,
+    1.694,
+    2.698
+   ],
+   "state": "cleaning",
+   "t": 403.0,
+   "task": "spot",
+   "truth": [
+    2.479,
+    1.683,
+    2.72
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.295,
+    1.718,
+    3.078
+   ],
+   "state": "cleaning",
+   "t": 403.81,
+   "task": "spot",
+   "truth": [
+    2.312,
+    1.722,
+    3.087
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.047,
+    1.706,
+    -3.072
+   ],
+   "state": "cleaning",
+   "t": 404.67,
+   "task": "spot",
+   "truth": [
+    2.077,
+    1.718,
+    -3.08
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.897,
+    1.696,
+    3.06
+   ],
+   "state": "cleaning",
+   "t": 405.5,
+   "task": "spot",
+   "truth": [
+    1.927,
+    1.713,
+    3.037
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.869,
+    1.698,
+    2.644
+   ],
+   "state": "cleaning",
+   "t": 406.35,
+   "task": "spot",
+   "truth": [
+    1.896,
+    1.712,
+    2.609
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.86,
+    1.703,
+    2.051
+   ],
+   "state": "cleaning",
+   "t": 407.21,
+   "task": "spot",
+   "truth": [
+    1.882,
+    1.716,
+    2.002
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    1.839,
+    1.875,
+    1.568
+   ],
+   "state": "cleaning",
+   "t": 408.06,
+   "task": "spot",
+   "truth": [
+    1.847,
+    1.866,
+    1.555
+   ],
+   "truth_age_s": 0.04166666700001542
+  },
+  {
+   "pose": [
+    1.867,
+    1.954,
+    1.391
+   ],
+   "state": "cleaning",
+   "t": 408.92,
+   "task": "spot",
+   "truth": [
+    1.867,
+    1.94,
+    1.365
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.878,
+    2.034,
+    1.426
+   ],
+   "state": "cleaning",
+   "t": 409.75,
+   "task": "spot",
+   "truth": [
+    1.895,
+    2.009,
+    1.418
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.882,
+    2.008,
+    1.714
+   ],
+   "state": "cleaning",
+   "t": 410.56,
+   "task": "spot",
+   "truth": [
+    1.899,
+    1.99,
+    1.715
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.84,
+    2.087,
+    2.132
+   ],
+   "state": "cleaning",
+   "t": 411.42,
+   "task": "spot",
+   "truth": [
+    1.862,
+    2.065,
+    2.129
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.726,
+    2.196,
+    2.351
+   ],
+   "state": "cleaning",
+   "t": 412.25,
+   "task": "spot",
+   "truth": [
+    1.764,
+    2.196,
+    2.351
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.685,
+    2.225,
+    2.281
+   ],
+   "state": "cleaning",
+   "t": 413.08,
+   "task": "spot",
+   "truth": [
+    1.725,
+    2.233,
+    2.285
+   ],
+   "truth_age_s": 0.06250000000005684
+  },
+  {
+   "pose": [
+    1.654,
+    2.274,
+    1.939
+   ],
+   "state": "cleaning",
+   "t": 413.92,
+   "task": "spot",
+   "truth": [
+    1.699,
+    2.278,
+    1.908
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.65,
+    2.299,
+    1.346
+   ],
+   "state": "cleaning",
+   "t": 414.81,
+   "task": "spot",
+   "truth": [
+    1.694,
+    2.299,
+    1.291
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.659,
+    2.314,
+    0.543
+   ],
+   "state": "cleaning",
+   "t": 415.67,
+   "task": "spot",
+   "truth": [
+    1.696,
+    2.312,
+    0.525
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.681,
+    2.301,
+    -0.275
+   ],
+   "state": "cleaning",
+   "t": 416.5,
+   "task": "spot",
+   "truth": [
+    1.717,
+    2.31,
+    -0.305
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.78,
+    2.236,
+    -0.89
+   ],
+   "state": "cleaning",
+   "t": 417.35,
+   "task": "spot",
+   "truth": [
+    1.803,
+    2.257,
+    -0.893
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.733,
+    2.333,
+    -1.11
+   ],
+   "state": "cleaning",
+   "t": 418.21,
+   "task": "spot",
+   "truth": [
+    1.751,
+    2.352,
+    -1.107
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    1.721,
+    2.382,
+    -1.036
+   ],
+   "state": "cleaning",
+   "t": 419.06,
+   "task": "spot",
+   "truth": [
+    1.733,
+    2.404,
+    -1.014
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.722,
+    2.382,
+    -0.698
+   ],
+   "state": "cleaning",
+   "t": 419.92,
+   "task": "spot",
+   "truth": [
+    1.735,
+    2.4,
+    -0.66
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.799,
+    2.352,
+    -0.331
+   ],
+   "state": "cleaning",
+   "t": 420.75,
+   "task": "spot",
+   "truth": [
+    1.821,
+    2.356,
+    -0.298
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.969,
+    2.324,
+    -0.12
+   ],
+   "state": "cleaning",
+   "t": 421.56,
+   "task": "spot",
+   "truth": [
+    1.988,
+    2.321,
+    -0.12
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.101,
+    2.299,
+    -0.167
+   ],
+   "state": "cleaning",
+   "t": 422.42,
+   "task": "spot",
+   "truth": [
+    2.11,
+    2.306,
+    -0.183
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.141,
+    2.296,
+    -0.45
+   ],
+   "state": "cleaning",
+   "t": 423.25,
+   "task": "transit",
+   "truth": [
+    2.141,
+    2.306,
+    -0.481
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.165,
+    2.275,
+    -0.998
+   ],
+   "state": "cleaning",
+   "t": 424.06,
+   "task": "transit",
+   "truth": [
+    2.163,
+    2.297,
+    -0.979
+   ],
+   "truth_age_s": 0.04166666700001542
+  },
+  {
+   "pose": [
+    2.147,
+    2.319,
+    -1.679
+   ],
+   "state": "cleaning",
+   "t": 424.92,
+   "task": "",
+   "truth": [
+    2.16,
+    2.342,
+    -1.69
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.124,
+    2.26,
+    -2.125
+   ],
+   "state": "cleaning",
+   "t": 425.75,
+   "task": "transit",
+   "truth": [
+    2.123,
+    2.281,
+    -2.144
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.102,
+    2.224,
+    -2.308
+   ],
+   "state": "cleaning",
+   "t": 426.56,
+   "task": "transit",
+   "truth": [
+    2.111,
+    2.256,
+    -2.298
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.13,
+    2.263,
+    -2.136
+   ],
+   "state": "cleaning",
+   "t": 427.42,
+   "task": "transit",
+   "truth": [
+    2.133,
+    2.291,
+    -2.125
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.128,
+    2.265,
+    -1.781
+   ],
+   "state": "cleaning",
+   "t": 428.25,
+   "task": "transit",
+   "truth": [
+    2.13,
+    2.292,
+    -1.75
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.12,
+    2.124,
+    -1.435
+   ],
+   "state": "cleaning",
+   "t": 429.08,
+   "task": "transit",
+   "truth": [
+    2.125,
+    2.171,
+    -1.435
+   ],
+   "truth_age_s": 0.06250000000005684
+  },
+  {
+   "pose": [
+    2.137,
+    2.053,
+    -1.242
+   ],
+   "state": "cleaning",
+   "t": 429.92,
+   "task": "spot",
+   "truth": [
+    2.137,
+    2.101,
+    -1.248
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.137,
+    2.027,
+    -1.304
+   ],
+   "state": "cleaning",
+   "t": 430.75,
+   "task": "spot",
+   "truth": [
+    2.14,
+    2.064,
+    -1.314
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.143,
+    2.006,
+    -1.57
+   ],
+   "state": "cleaning",
+   "t": 431.56,
+   "task": "spot",
+   "truth": [
+    2.146,
+    2.041,
+    -1.592
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.142,
+    2.006,
+    -2.057
+   ],
+   "state": "cleaning",
+   "t": 432.42,
+   "task": "spot",
+   "truth": [
+    2.149,
+    2.037,
+    -2.092
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.138,
+    1.99,
+    -2.761
+   ],
+   "state": "cleaning",
+   "t": 433.25,
+   "task": "spot",
+   "truth": [
+    2.148,
+    2.024,
+    -2.765
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.084,
+    1.989,
+    2.87
+   ],
+   "state": "cleaning",
+   "t": 434.06,
+   "task": "spot",
+   "truth": [
+    2.109,
+    2.023,
+    2.878
+   ],
+   "truth_age_s": 0.04166666700001542
+  },
+  {
+   "pose": [
+    2.056,
+    1.999,
+    2.406
+   ],
+   "state": "returning",
+   "t": 434.92,
+   "task": "dock",
+   "truth": [
+    2.093,
+    2.02,
+    2.411
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.057,
+    1.987,
+    2.309
+   ],
+   "state": "returning",
+   "t": 435.75,
+   "task": "dock",
+   "truth": [
+    2.101,
+    2.007,
+    2.314
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.074,
+    1.996,
+    2.527
+   ],
+   "state": "returning",
+   "t": 436.6,
+   "task": "dock",
+   "truth": [
+    2.117,
+    2.001,
+    2.533
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.091,
+    1.993,
+    2.975
+   ],
+   "state": "returning",
+   "t": 437.42,
+   "task": "dock",
+   "truth": [
+    2.133,
+    1.997,
+    2.996
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    2.076,
+    2.0,
+    -2.641
+   ],
+   "state": "returning",
+   "t": 438.25,
+   "task": "dock",
+   "truth": [
+    2.124,
+    2.0,
+    -2.659
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.942,
+    1.841,
+    -2.155
+   ],
+   "state": "returning",
+   "t": 439.06,
+   "task": "dock",
+   "truth": [
+    1.977,
+    1.862,
+    -2.18
+   ],
+   "truth_age_s": 0.04166666700001542
+  },
+  {
+   "pose": [
+    1.88,
+    1.657,
+    -1.955
+   ],
+   "state": "returning",
+   "t": 439.92,
+   "task": "dock",
+   "truth": [
+    1.884,
+    1.661,
+    -1.97
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.883,
+    1.633,
+    -2.029
+   ],
+   "state": "returning",
+   "t": 440.75,
+   "task": "dock",
+   "truth": [
+    1.89,
+    1.634,
+    -2.061
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.874,
+    1.594,
+    -2.391
+   ],
+   "state": "returning",
+   "t": 441.56,
+   "task": "dock",
+   "truth": [
+    1.879,
+    1.602,
+    -2.424
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.828,
+    1.566,
+    -2.929
+   ],
+   "state": "returning",
+   "t": 442.42,
+   "task": "dock",
+   "truth": [
+    1.844,
+    1.587,
+    -2.954
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.624,
+    1.551,
+    2.991
+   ],
+   "state": "returning",
+   "t": 443.25,
+   "task": "dock",
+   "truth": [
+    1.636,
+    1.587,
+    2.979
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.6,
+    1.568,
+    2.914
+   ],
+   "state": "returning",
+   "t": 444.1,
+   "task": "dock",
+   "truth": [
+    1.618,
+    1.602,
+    2.906
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.651,
+    1.567,
+    3.098
+   ],
+   "state": "returning",
+   "t": 444.92,
+   "task": "dock",
+   "truth": [
+    1.664,
+    1.602,
+    3.085
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.649,
+    1.572,
+    -2.832
+   ],
+   "state": "returning",
+   "t": 445.75,
+   "task": "dock",
+   "truth": [
+    1.667,
+    1.606,
+    -2.824
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.457,
+    1.467,
+    -2.469
+   ],
+   "state": "returning",
+   "t": 446.6,
+   "task": "dock",
+   "truth": [
+    1.497,
+    1.505,
+    -2.48
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.297,
+    1.305,
+    -2.369
+   ],
+   "state": "returning",
+   "t": 447.42,
+   "task": "dock",
+   "truth": [
+    1.317,
+    1.345,
+    -2.384
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    1.131,
+    1.151,
+    -2.498
+   ],
+   "state": "returning",
+   "t": 448.21,
+   "task": "dock",
+   "truth": [
+    1.143,
+    1.195,
+    -2.529
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    0.892,
+    1.016,
+    -2.7
+   ],
+   "state": "returning",
+   "t": 449.08,
+   "task": "dock",
+   "truth": [
+    0.931,
+    1.075,
+    -2.718
+   ],
+   "truth_age_s": 0.06250000000005684
+  },
+  {
+   "pose": [
+    0.691,
+    0.918,
+    -2.656
+   ],
+   "state": "returning",
+   "t": 449.92,
+   "task": "dock",
+   "truth": [
+    0.703,
+    0.97,
+    -2.683
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    0.48,
+    0.793,
+    -2.416
+   ],
+   "state": "returning",
+   "t": 450.75,
+   "task": "dock",
+   "truth": [
+    0.507,
+    0.842,
+    -2.424
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    0.328,
+    0.599,
+    -2.139
+   ],
+   "state": "returning",
+   "t": 451.56,
+   "task": "dock",
+   "truth": [
+    0.348,
+    0.659,
+    -2.156
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    0.184,
+    0.361,
+    -2.128
+   ],
+   "state": "returning",
+   "t": 452.42,
+   "task": "dock",
+   "truth": [
+    0.199,
+    0.422,
+    -2.158
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    0.043,
+    0.19,
+    -2.408
+   ],
+   "state": "returning",
+   "t": 453.25,
+   "task": "dock",
+   "truth": [
+    0.039,
+    0.231,
+    -2.458
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    -0.125,
+    0.08,
+    -2.844
+   ],
+   "state": "returning",
+   "t": 454.06,
+   "task": "dock",
+   "truth": [
+    -0.106,
+    0.147,
+    -2.857
+   ],
+   "truth_age_s": 0.04166666700001542
+  },
+  {
+   "pose": [
+    -0.221,
+    0.082,
+    -3.133
+   ],
+   "state": "returning",
+   "t": 454.92,
+   "task": "dock",
+   "truth": [
+    -0.227,
+    0.13,
+    3.124
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    -0.237,
+    0.086,
+    3.121
+   ],
+   "state": "returning",
+   "t": 455.75,
+   "task": "dock",
+   "truth": [
+    -0.229,
+    0.13,
+    3.108
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    -0.234,
+    0.089,
+    -2.92
+   ],
+   "state": "returning",
+   "t": 456.6,
+   "task": "dock",
+   "truth": [
+    -0.232,
+    0.132,
+    -2.93
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    -0.264,
+    0.084,
+    -2.597
+   ],
+   "state": "returning",
+   "t": 457.42,
+   "task": "dock",
+   "truth": [
+    -0.254,
+    0.127,
+    -2.613
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    -0.288,
+    0.072,
+    -2.304
+   ],
+   "state": "docking",
+   "t": 458.25,
+   "task": "",
+   "truth": [
+    -0.281,
+    0.114,
+    -2.294
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    -0.283,
+    0.084,
+    -1.868
+   ],
+   "state": "docking",
+   "t": 459.06,
+   "task": "",
+   "truth": [
+    -0.282,
+    0.122,
+    -1.889
+   ],
+   "truth_age_s": 0.041666667000072266
+  },
+  {
+   "pose": [
+    -0.31,
+    0.067,
+    -1.363
+   ],
+   "state": "docking",
+   "t": 459.92,
+   "task": "",
+   "truth": [
+    -0.286,
+    0.124,
+    -1.341
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    -0.322,
+    0.057,
+    -0.817
+   ],
+   "state": "docking",
+   "t": 460.75,
+   "task": "",
+   "truth": [
+    -0.291,
+    0.123,
+    -0.795
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    -0.327,
+    0.056,
+    -0.225
+   ],
+   "state": "docking",
+   "t": 461.6,
+   "task": "",
+   "truth": [
+    -0.295,
+    0.116,
+    -0.232
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    -0.272,
+    0.059,
+    0.176
+   ],
+   "state": "docking",
+   "t": 462.42,
+   "task": "",
+   "truth": [
+    -0.248,
+    0.115,
+    0.164
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    -0.196,
+    0.086,
+    0.377
+   ],
+   "state": "docking",
+   "t": 463.25,
+   "task": "",
+   "truth": [
+    -0.173,
+    0.135,
+    0.361
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    -0.146,
+    0.108,
+    0.385
+   ],
+   "state": "docking",
+   "t": 464.06,
+   "task": "",
+   "truth": [
+    -0.129,
+    0.151,
+    0.365
+   ],
+   "truth_age_s": 0.041666667000072266
+  },
+  {
+   "pose": [
+    -0.088,
+    0.131,
+    0.263
+   ],
+   "state": "docking",
+   "t": 464.92,
+   "task": "",
+   "truth": [
+    -0.071,
+    0.173,
+    0.239
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    -0.135,
+    0.131,
+    0.141
+   ],
+   "state": "docking",
+   "t": 465.71,
+   "task": "",
+   "truth": [
+    -0.121,
+    0.165,
+    0.123
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    -0.184,
+    0.124,
+    0.049
+   ],
+   "state": "docking",
+   "t": 466.56,
+   "task": "",
+   "truth": [
+    -0.179,
+    0.161,
+    0.037
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    -0.244,
+    0.129,
+    -0.023
+   ],
+   "state": "docking",
+   "t": 467.42,
+   "task": "",
+   "truth": [
+    -0.234,
+    0.161,
+    -0.031
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    -0.248,
+    0.131,
+    -0.13
+   ],
+   "state": "docking",
+   "t": 468.25,
+   "task": "",
+   "truth": [
+    -0.237,
+    0.164,
+    -0.145
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    -0.261,
+    0.129,
+    -0.311
+   ],
+   "state": "docking",
+   "t": 469.0,
+   "task": "",
+   "truth": [
+    -0.236,
+    0.168,
+    -0.314
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    -0.253,
+    0.133,
+    -0.472
+   ],
+   "state": "docking",
+   "t": 469.85,
+   "task": "",
+   "truth": [
+    -0.232,
+    0.173,
+    -0.475
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    -0.199,
+    0.101,
+    -0.53
+   ],
+   "state": "docking",
+   "t": 470.67,
+   "task": "",
+   "truth": [
+    -0.189,
+    0.149,
+    -0.531
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    -0.153,
+    0.073,
+    -0.525
+   ],
+   "state": "docking",
+   "t": 471.5,
+   "task": "",
+   "truth": [
+    -0.141,
+    0.119,
+    -0.525
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    -0.106,
+    0.045,
+    -0.474
+   ],
+   "state": "docking",
+   "t": 472.31,
+   "task": "",
+   "truth": [
+    -0.092,
+    0.09,
+    -0.471
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    -0.065,
+    0.017,
+    -0.39
+   ],
+   "state": "docking",
+   "t": 473.17,
+   "task": "",
+   "truth": [
+    -0.048,
+    0.067,
+    -0.394
+   ],
+   "truth_age_s": 0.0
+  },
+  {
+   "pose": [
+    -0.038,
+    0.004,
+    -0.285
+   ],
+   "state": "docking",
+   "t": 474.0,
+   "task": "",
+   "truth": [
+    -0.021,
+    0.054,
+    -0.289
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  },
+  {
+   "pose": [
+    -0.025,
+    0.004,
+    -0.179
+   ],
+   "state": "docking",
+   "t": 474.81,
+   "task": "",
+   "truth": [
+    -0.009,
+    0.05,
+    -0.184
+   ],
+   "truth_age_s": 5.684341886080802e-14
+  }
+ ],
+ "water_flow": null,
+ "water_used_ml": 0.0
+}
