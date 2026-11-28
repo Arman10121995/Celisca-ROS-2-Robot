@@ -50,6 +50,14 @@ import numpy as np
 BEHAVIOURS = ('local_dispersion', 'local_attraction', 'local_aggregation', 'local_flocking')
 FLOCKING_BACK_OUT_S = 1.5     # s of reversing out of a corner (see the module notes)
 FLOCKING_SEARCH_FORWARD_S = 3.  # s of driving on after a full search turn found no peer
+# Migration: where a flocking member sees its peers and would drive straight
+# on, it steers toward the shared heading at this gain, capped at this share
+# of its turn rate.  Separation, avoidance, cohesion turns and the peer search
+# are unchanged.  Without a migration term the group stayed together but its
+# centre moved < 1 m in 120 s; migrating while searching too scattered it
+# (V7, 2026-11-28).
+FLOCKING_MIGRATION_GAIN = 1.
+FLOCKING_MIGRATION_MAX_TURN = .3
 
 # ROS2swarm config/burger/movement_pattern/basic/*.yaml
 BURGER = dict(
@@ -176,6 +184,8 @@ class LocalBehaviour:
     backing_until: float = 0.     # flocking: backing out of a corner until then
     search_since: float = -1.     # flocking: when the current peer-search turn began (-1: not searching)
     search_forward_until: float = 0.  # flocking: driving on after a fruitless search turn until then
+    migration: float = None       # flocking: shared world heading (rad) to travel along; None keeps station
+    yaw: float = None             # flocking: this member's measured world heading for migration
     rng: random.Random = field(default_factory=lambda: random.Random(0))
 
     def __post_init__(self):
@@ -184,7 +194,8 @@ class LocalBehaviour:
         if self.params is None:
             self.params = dict(BURGER[self.kind.split('_', 1)[1]])
 
-    def step(self, ranges, angle_min, angle_increment, now, range_min=0., range_max=math.inf):
+    def step(self, ranges, angle_min, angle_increment, now, range_min=0., range_max=math.inf, yaw=None):
+        self.yaw = yaw
         rays = scan_rays(ranges, angle_min, angle_increment, range_min, range_max)
         if self.kind == 'local_dispersion':
             linear, angular, alone = _field(rays, self.params, self.max_linear, self.max_angular, True)
@@ -333,7 +344,7 @@ class LocalBehaviour:
         left, right = robot('left', p['zone3'], p['max_range']), robot('right', p['zone3'], p['max_range'])
         if left or right:
             self.state = 'cohesion'
-            return move if left == right else (turn_left if left > right else turn_right)
+            return self._migrate(move) if left == right else (turn_left if left > right else turn_right)
         if robot('behind', p['zone4'], p['max_range']):
             self.state = 'cohesion_behind'
             behind = zones['behind']
@@ -357,4 +368,11 @@ class LocalBehaviour:
             return move
         self.search_since = -1.
         self.state = 'forward'
-        return move
+        return self._migrate(move)
+
+    def _migrate(self, move):
+        if self.migration is None or self.yaw is None:
+            return move
+        error = math.atan2(math.sin(self.migration - self.yaw), math.cos(self.migration - self.yaw))
+        cap = FLOCKING_MIGRATION_MAX_TURN * self.max_angular
+        return move[0], max(-cap, min(cap, FLOCKING_MIGRATION_GAIN * error))

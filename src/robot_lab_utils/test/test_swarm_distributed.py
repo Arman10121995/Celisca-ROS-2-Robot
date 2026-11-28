@@ -290,3 +290,28 @@ def test_flocking_searches_for_lost_peers_before_driving_on():
     linear, angular, info = behaviour.step(empty, -math.pi, increment, turn + .1)
     assert info['state'] == 'search_forward' and linear > 0. and angular == 0.
     assert behaviour.step(empty, -math.pi, increment, turn + 3.2)[2]['state'] == 'search'
+
+
+def test_flocking_migration_steers_only_while_peers_are_seen():
+    """A shared heading bends the straight-on 'forward' state toward it, capped.
+    A member searching for lost peers does not migrate: with migration while
+    searching, two Gazebo runs kept all pairs in range only 33 and 53 % of the
+    time; without it 85 and 100 % while the group travelled 6.2-6.4 m (2026-11-28)."""
+    increment = 2 * math.pi / 360
+    ahead = [math.inf] * 360
+    for i in range(176, 185):          # a 0.3 m peer 2 m straight ahead
+        ahead[i] = 2.
+    still = LocalBehaviour('local_flocking', .2, 1.)
+    migrating = LocalBehaviour('local_flocking', .2, 1., migration=math.pi / 2)
+    assert still.step(ahead, -math.pi, increment, 0., yaw=0.)[:2] == (.2, 0.)
+    linear, angular, info = migrating.step(ahead, -math.pi, increment, 0., yaw=0.)
+    assert info['state'] == 'forward' and linear == .2
+    assert angular == pytest.approx(.3)                          # capped share of the turn rate
+    assert migrating.step(ahead, -math.pi, increment, .1, yaw=math.pi / 2)[1] == 0.
+    assert migrating.step(ahead, -math.pi, increment, .2)[1] == 0.   # no measured yaw: no steering
+    empty = [math.inf] * 360
+    turn = 2 * math.pi / abs(migrating.params['left'])
+    lost = LocalBehaviour('local_flocking', .2, 1., migration=math.pi / 2)
+    lost.step(empty, -math.pi, increment, 0., yaw=0.)
+    linear, angular, info = lost.step(empty, -math.pi, increment, turn + .1, yaw=0.)
+    assert info['state'] == 'search_forward' and angular == 0.

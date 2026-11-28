@@ -66,7 +66,8 @@ while time.monotonic() - start < 240:
 result['ready_s'] = time.monotonic() - start
 phases = [(p.split(':')[0], float(p.split(':')[1])) for p in os.environ.get('CASE_PHASES', 'local_dispersion:35,local_aggregation:70').split(',')]
 for behaviour, seconds in phases:
-    send(op='swarm', targets=list(names), controller=behaviour, loss_policy='stop')
+    # CASE_SWARM_EXTRA: optional JSON merged into the swarm command (V7 flocking migration, 2026-11-28).
+    send(op='swarm', targets=list(names), controller=behaviour, loss_policy='stop', **json.loads(os.environ.get('CASE_SWARM_EXTRA', '{}')))
     rows = spin(seconds, behaviour)
     send(op='stop', targets=list(names))
     spin(3., 'stop')

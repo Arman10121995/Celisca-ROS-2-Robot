@@ -1310,7 +1310,10 @@ class FleetController(Node):
         local = None
         if mode in BEHAVIOURS:
             # Each member decides from its own scan only (ROS2swarm port).
-            local = {m.name: LocalBehaviour(mode, m.config['max_linear'], m.config['max_angular'], radius=m.config['radius'])
+            # Optional migration: flocking members travel along 'heading'.
+            migration = heading if mode == 'local_flocking' and data.get('migrate') else None
+            local = {m.name: LocalBehaviour(mode, m.config['max_linear'], m.config['max_angular'], radius=m.config['radius'],
+                                            migration=migration)
                      for m in targets}
         else:
             swarm_velocities(mode, neighbors, .25, .6, spacing, anchor, heading)  # Validate before ownership changes.
@@ -1492,9 +1495,10 @@ class FleetController(Node):
             elif self.swarm['local']:
                 for name in ids:
                     scan = self.members[name].scan
+                    pose = self._neighbor(self.members[name])
                     linear, angular, info = self.swarm['local'][name].step(
                         scan.ranges, scan.angle_min + scan_yaw(self.members[name]), scan.angle_increment, now,
-                        scan.range_min, scan.range_max)
+                        scan.range_min, scan.range_max, yaw=pose.yaw if pose else None)
                     swarm_commands[name] = (linear, angular)
                     self.members[name].swarm_info = dict(info, linear=round(linear, 3), angular=round(angular, 3))
             else:
