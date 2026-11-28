@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-28",
+  "revision": "20b3863a with link-frame twist, native IMU and DWB footprint profile before GUI named-support offset",
+  "scope": "Normal Robot Lab GUI, original Stretch, MuJoCo, RGB-D pickup, owned loaded Navigation on mobile_manipulation_lab_cylinder and attempted center-bench release.",
+  "passed": false,
+  "loaded_transit_passed": true,
+  "robot": "menagerie_hello_robot_stretch",
+  "map": "mobile_manipulation_lab_cylinder",
+  "simulator": "mujoco",
+  "source_sha256": "4f33408242b90acbe4ca0f4b544ca5efae4f423c92ef71358f0977ec0b03a316",
+  "scene_id": "6b6c35e2c614f911f04dcc8d7599b0abcfb234c4bc149218e66576b3c69f81f0",
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=menagerie_hello_robot_stretch simulator:=mujoco use_sim_time:=true map_name:=mobile_manipulation_lab_cylinder world_package:=robot_lab_maps world_name:=mobile_manipulation_lab_cylinder world_path:=/workspace/molar/robot_lab_runtime/external_assets/worlds/mobile_manipulation_lab_cylinder/a021c7de3b429c0d5d0679457b0b162a1e950ed64a88da47dfa50be051784623/worlds/mobile_manipulation_lab_cylinder.world map_yaml:=/workspace/molar/robot_lab_runtime/external_assets/worlds/mobile_manipulation_lab_cylinder/a021c7de3b429c0d5d0679457b0b162a1e950ed64a88da47dfa50be051784623/maps/map.yaml mode:=display gui:=false perception:=none enable_native_mobile:=true native_task:=nav",
+  "launch_returncode": 0,
+  "steps_completed": 8,
+  "steps_planned": 14,
+  "terminal_reason": "ValueError: No collision-free source IK candidate within the bounded search: Object/target is outside this stopped-base reach; reposition the base",
+  "nav2_action_status": 4,
+  "physical_start_xy_yaw": [
+    0.0017752571538634,
+    0.00037388189034289295,
+    -0.012111463551247698
+  ],
+  "physical_settled_xy_yaw": [
+    1.1327683185586297,
+    0.0716080560119648,
+    0.028749135938679653
+  ],
+  "target_xy_yaw": [
+    1.2,
+    0.0,
+    0.0
+  ],
+  "nav2_planar_error_m": 0.09822327970113082,
+  "nav2_heading_error_rad": 0.02874913593867965,
+  "nav2_net_travel_m": 1.1332341384323519,
+  "dispatch_receipts": {
+    "local": 60.06,
+    "global": 59.32
+  },
+  "receipt_pause_durations_s": [
+    0.4200000000005133
+  ],
+  "first_unsupported_grasp": {
+    "stamp": 46.600000000010986,
+    "relative": [
+      0.0011072548081844347,
+      -0.0016937789727912238,
+      0.034473110501514526
+    ],
+    "left_force": 0.7627670202227388,
+    "right_force": 0.7622634951026028,
+    "supported": false,
+    "speed": 8.367153139814834e-05
+  },
+  "final_carry_samples": 115,
+  "min_final_carry_left_N": 0.7235285948444686,
+  "min_final_carry_right_N": 0.7391417880482504,
+  "terminal_ekf_odom_xy_zq_wq": [
+    1.1340389114336478,
+    0.06683336348964121,
+    0.012351356605702114,
+    0.9999237190856104
+  ],
+  "raw_sources": {
+    "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/stretch-loaded-baseframe-20261128-ig7bRE/gui/report.json": "a0deed403f131fcd84989c14cd9a89c9633bcffa6c621bebbd3fa73b9fd18307",
+    "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/stretch-loaded-baseframe-20261128-ig7bRE/runtime/mobile-tasks/20261128-151743-cf02964d6cf848dea963ceea28ed50c6.jsonl": "b8e4bedc62e5166b18a06a3d84f617b8dceb133b26517bb6475786b11fdec4e6",
+    "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/stretch-loaded-baseframe-20261128-ig7bRE/loaded-feedback.jsonl": "9133654635a2f0fc81d2e2fbdac3df4b8ad9f37d6073cea424039e5efebfc883",
+    "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/stretch-loaded-baseframe-20261128-ig7bRE/runtime/ros/log/controller_server_1014224_1795875457124.log": "a31764e34fc78e1b6a41dfbb428243833322953b2674e37d4a87e4d0357d5543"
+  }
+}

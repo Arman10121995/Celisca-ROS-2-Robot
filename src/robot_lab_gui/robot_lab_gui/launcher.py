@@ -21,6 +21,7 @@ from .drive_control import LinuxJoystick, RampDrive, limits_from_drive
 from robot_lab_utils.installed_assets import merge_installed_profiles
 from robot_lab_utils.asset_support import experimental_asset_profile
 from robot_lab_utils.asset_groups import AssetGroups
+from robot_lab_utils.mobile_task import NATIVE_DWB_WORKCELL
 from robot_lab_utils.robot_taxonomy import RobotTaxonomy, ALL_CATEGORIES, ALL_TYPES, CATEGORIES
 
 try:
@@ -2708,6 +2709,8 @@ class SimulationLauncherGui(tk.Tk):
             'loc': 'AMCL + robot_localization EKF', 'slam': 'slam_toolbox + robot_localization EKF',
             '3d_slam': 'RTAB-Map RGB-D + robot_localization EKF',
             'nav': 'AMCL + EKF + Smac2D + Regulated Pure Pursuit'}
+        if (self.robot_var.get(), self.map_var.get()) == NATIVE_DWB_WORKCELL:
+            algorithms['nav'] = 'AMCL + EKF + Smac2D + DWB (arm and payload footprint)'
         self.native_algorithms_var.set('Native workflow algorithms: '+algorithms.get(self.native_task_var.get(), '')
             if self._native_mobile_selectable() and self.native_mobile_var.get() else '')
         px4 = self._px4_sensing_selectable()

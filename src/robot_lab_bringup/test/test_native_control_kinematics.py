@@ -173,6 +173,11 @@ def test_native_placement_uses_pad_offset_and_requires_contact_on_the_named_supp
 
     scene = XML.replace('<body name="object"', '''
       <body name="spare_pad"><geom type="sphere" size=".01"/></body>
+      <body pos="10 0 0">
+        <joint name="joint_lift" type="slide" axis="0 0 1"/>
+        <joint name="joint_arm_l0" type="slide" axis="1 0 0"/>
+        <geom type="sphere" size=".01"/>
+      </body>
       <body name="object"''').replace('</worldbody>', '''
       <geom name="delivery" type="box" size=".2 .1 .25" pos=".55 0 .25"/>
       <geom name="other" type="box" size=".2 .1 .25" pos="1.2 0 .25"/>
@@ -195,6 +200,10 @@ def test_native_placement_uses_pad_offset_and_requires_contact_on_the_named_supp
     measure = task.measure_object
     task.measure_object = lambda step: dict(supported=False, left_force=.2, right_force=.3)
     np.testing.assert_allclose(task._support_target(step), [.34, 0., .12], atol=1e-7)
+    np.testing.assert_allclose(task._support_target(dict(step, align_to_reach=True, offset=[.03, .02, 0.])),
+                               [.37, 0., .12], atol=1e-7)
+    with pytest.raises(ValueError, match='within 15 cm'):
+        task._support_target(dict(step, align_to_reach=True, offset=[0., .2, 0.]))
     with pytest.raises(ValueError, match='pads that grasped'):
         task._support_target(dict(step, left_body='spare_pad'))
     with pytest.raises(ValueError, match='does not fit'):

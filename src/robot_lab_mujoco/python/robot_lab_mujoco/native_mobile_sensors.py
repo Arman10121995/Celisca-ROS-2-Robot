@@ -93,8 +93,7 @@ class NativeMobileSensors:
 
     def publish(self, stamp):
         self.static_mounts(stamp)
-        velocity = np.zeros(6)
-        self.mj.mj_objectVelocity(self.model, self.data, self.mj.mjtObj.mjOBJ_BODY, self.base, velocity, 1)
+        velocity = self.node.mobile.measured_twist()
         odometry = Odometry()
         odometry.header.stamp, odometry.header.frame_id, odometry.child_frame_id = stamp, 'odom', self.frame
         p, q = odometry.pose.pose.position, odometry.pose.pose.orientation
@@ -145,7 +144,19 @@ class NativeMobileSensors:
         scan.angle_min, scan.angle_increment = -math.pi, 2*math.pi/360
         scan.angle_max = scan.angle_min+359*scan.angle_increment
         scan.range_min, scan.range_max, scan.scan_time = .08, 15., .2
-        scan.ranges = [float(v) if .08 <= v <= 15 else math.inf for v in distances]
+        hit_rays = np.flatnonzero(hits >= 0)
+        hit_bodies = self.model.geom_bodyid[hits[hit_rays]]
+        occluded = (hit_bodies > 0) & (hit_bodies < self.node.robot_bodies)
+        tasks = self.node.mobile_tasks
+        if tasks and tasks.payload_confirmed and tasks.payload_body is not None:
+            occluded |= self.model.body_rootid[hit_bodies] == tasks.payload_body
+        self.scan_robot_returns = int(np.count_nonzero(occluded))
+        ranges = np.where((distances >= scan.range_min) & (distances < scan.range_max),
+                          distances, math.inf)
+        # Self hits are blocked beams. Nav2 must not mark them as obstacles
+        # or treat the space behind them as clear. AMCL also skips short hits.
+        ranges[hit_rays[occluded | (distances[hit_rays] < scan.range_min)]] = -math.inf
+        scan.ranges = ranges.tolist()
         self.scan_pub.publish(scan)
         self.scan_count += 1
 
@@ -169,20 +180,24 @@ class NativeMobileSensors:
         self.camera_count += 1
 
     def footprint(self):
-        from robot_lab_utils.native_footprint import collision_footprint
+        from robot_lab_utils.native_footprint import collision_footprint, loaded_navigation_footprint
         tasks = self.node.mobile_tasks
         payload = tasks.payload_body if tasks else None
         try:
             points = collision_footprint(self.model, self.data, self.base,
                                          self.node.robot_bodies, payload)
+            mobile = self.node.mobile
+            if payload is not None:
+                previous = mobile.footprint_points if mobile.footprint_payload == payload else []
+                points = loaded_navigation_footprint(points, previous)
             self.footprint_receipts.expect(points,float(self.data.time),payload)
             polygon = Polygon(points=[Point32(x=x, y=y, z=0.) for x, y in points])
             for publisher in self.footprints:
                 publisher.publish(polygon)
-            self.node.mobile.footprint_time = float(self.data.time)
-            self.node.mobile.footprint_payload = payload
-            self.node.mobile.footprint_points = points
-            self.node.mobile.footprint_error = ''
+            mobile.footprint_time = float(self.data.time)
+            mobile.footprint_payload = payload
+            mobile.footprint_points = points
+            mobile.footprint_error = ''
         except (ValueError, TypeError, IndexError) as exc:
             self.node.mobile.footprint_error = str(exc)
             self.node.get_logger().error('Native payload footprint unavailable: '+str(exc), throttle_duration_sec=5.)

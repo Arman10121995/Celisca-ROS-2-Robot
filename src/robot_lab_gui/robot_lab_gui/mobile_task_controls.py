@@ -83,6 +83,8 @@ class MobileTaskControls(ttk.LabelFrame):
 
         self.reach_offset = [tk.DoubleVar(value=0.) for _ in range(3)]
         self.place_target = [tk.DoubleVar(value=v) for v in (0.,0.,.5)]
+        self.support_offset = [tk.DoubleVar(value=0.) for _ in range(2)]
+        self.align_support = tk.BooleanVar(value=False)
         self.place_support = tk.StringVar(value=MANUAL_PLACE)
         self.support_labels = {MANUAL_PLACE: None}
         self.place_entries = []
@@ -97,13 +99,26 @@ class MobileTaskControls(ttk.LabelFrame):
                 self.support_selector = ttk.Combobox(selector, textvariable=self.place_support,
                                                      values=(MANUAL_PLACE,), state='readonly', width=18)
                 self.support_selector.pack(side='left', expand=True, fill='x')
-            ttk.Label(line,text=label).pack(anchor='w')
-            fields = ttk.Frame(line);fields.pack(fill='x')
+            fields = ttk.Frame(line)
+            fields.pack(fill='x')
+            ttk.Label(fields, text=label).pack(anchor='w')
+            entries = ttk.Frame(fields)
+            entries.pack(fill='x')
             for variable in values:
-                entry = ttk.Entry(fields,textvariable=variable,width=8)
+                entry = ttk.Entry(entries,textvariable=variable,width=8)
                 entry.pack(side='left',expand=True,fill='x')
                 if values is self.place_target:
                     self.place_entries.append(entry)
+            if values is self.place_target:
+                self.place_fields = fields
+                self.support_fields = ttk.Frame(line)
+                ttk.Label(self.support_fields, text='Offset from support center · world X / Y (m)').pack(anchor='w')
+                offsets = ttk.Frame(self.support_fields)
+                offsets.pack(fill='x')
+                for variable in self.support_offset:
+                    ttk.Entry(offsets, textvariable=variable, width=8).pack(side='left', expand=True, fill='x')
+                ttk.Checkbutton(self.support_fields, text='Align with the telescope',
+                                variable=self.align_support).pack(anchor='w')
             if values is self.reach_offset:
                 self.pick_preset_button = ttk.Button(line, text='Use tested pinch offset', command=self.apply_pick_preset)
         self.place_support.trace_add('write', self.update_place_entries)
@@ -260,8 +275,12 @@ class MobileTaskControls(ttk.LabelFrame):
                 distance = float(self.approach_distance.get())
                 if not .03 <= distance <= .25:
                     raise ValueError('Choose a support approach height between 3 and 25 cm')
-                approach = self.object_step('reach_object', support_geom=support, offset=[0., 0., distance])
-                lower = self.object_step('reach_object', support_geom=support)
+                offset = [float(value.get()) for value in self.support_offset]
+                if not all(map(math.isfinite, offset)) or max(map(abs, offset)) > .5:
+                    raise ValueError('Choose finite support offsets within 0.5 m of its center')
+                align = {'align_to_reach': True} if self.align_support.get() else {}
+                approach = self.object_step('reach_object', support_geom=support, offset=[*offset, distance], **align)
+                lower = self.object_step('reach_object', support_geom=support, offset=[*offset, 0.], **align)
                 retreat = self.object_step('reach_object', support_geom=support, support_retreat=True,
                                            offset=[0., 0., max(.1, distance)])
                 approach['name'], lower['name'], retreat['name'] = (
@@ -290,6 +309,9 @@ class MobileTaskControls(ttk.LabelFrame):
 
     def update_place_entries(self, *_):
         manual = self.place_support.get() == MANUAL_PLACE
+        active, inactive = (self.place_fields, self.support_fields) if manual else (self.support_fields, self.place_fields)
+        inactive.pack_forget()
+        active.pack(fill='x')
         for entry in self.place_entries:
             entry.state(['!disabled'] if manual else ['disabled'])
 

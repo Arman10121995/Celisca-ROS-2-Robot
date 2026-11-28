@@ -9,6 +9,7 @@ from launch.events import Shutdown
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from robot_lab_utils.mobile_task import NATIVE_DWB_WORKCELL
 
 
 def setup(context):
@@ -36,7 +37,10 @@ def setup(context):
             dict(use_sim_time='true', frame_id='native_body_1', robot_name=robot,
                  map_name=value('map_name'), start_rtabmap_viz='false', start_visual_odometry='false')))
     if task == 'nav':
-        actions.append(include('robot_lab_navigation', 'navigation.launch.py', common))
+        nav = dict(common)
+        if (robot, value('map_name')) == NATIVE_DWB_WORKCELL:
+            nav['local_planner_plugin'] = 'dwb_core::DWBLocalPlanner'
+        actions.append(include('robot_lab_navigation', 'navigation.launch.py', nav))
     gate = Node(package='robot_lab_bringup', executable='wait_native_sensors.py', output='screen')
     def after_ready(event, _context):
         return actions if event.returncode == 0 else [EmitEvent(event=Shutdown(reason='Native sensor readiness failed'))]

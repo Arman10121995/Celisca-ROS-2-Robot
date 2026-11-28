@@ -4,10 +4,23 @@ Geometry stays in the engine. This projects its authored local AABB corners
 through current geometry/base poses; no object or robot state is changed.
 """
 import numpy as np
-from shapely.geometry import MultiPoint
+from shapely.geometry import MultiPoint, Polygon
 
 
 CORNERS = np.array([[x, y, z] for x in (-1., 1.) for y in (-1., 1.) for z in (-1., 1.)])
+
+
+def loaded_navigation_footprint(points, previous=()):
+    """Keep a containing envelope within the measured hull's settling margin."""
+    measured = Polygon(points)
+    if previous:
+        envelope = Polygon(previous)
+        # Keep millimetre-scale settling inside the existing receipt. Replace
+        # the envelope after a real extension or retraction, including stow.
+        if envelope.covers(measured) and envelope.hausdorff_distance(measured) <= .035:
+            return previous
+    enlarged = measured.buffer(.015, 2)
+    return [[float(x), float(y)] for x, y in list(enlarged.exterior.coords)[:-1]]
 
 
 def geometry_corners(model, data, geom):

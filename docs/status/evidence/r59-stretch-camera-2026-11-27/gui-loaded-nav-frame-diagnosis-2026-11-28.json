@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-28",
+  "revision": "cb0fe476 with footprint renewal and explicit DWB footprint critic, before link-frame velocity fix",
+  "passed": false,
+  "robot": "menagerie_hello_robot_stretch",
+  "map": "mobile_manipulation_lab_cylinder",
+  "simulator": "mujoco",
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=menagerie_hello_robot_stretch simulator:=mujoco use_sim_time:=true map_name:=mobile_manipulation_lab_cylinder world_package:=robot_lab_maps world_name:=mobile_manipulation_lab_cylinder world_path:=/workspace/molar/robot_lab_runtime/external_assets/worlds/mobile_manipulation_lab_cylinder/a021c7de3b429c0d5d0679457b0b162a1e950ed64a88da47dfa50be051784623/worlds/mobile_manipulation_lab_cylinder.world map_yaml:=/workspace/molar/robot_lab_runtime/external_assets/worlds/mobile_manipulation_lab_cylinder/a021c7de3b429c0d5d0679457b0b162a1e950ed64a88da47dfa50be051784623/maps/map.yaml mode:=display gui:=false perception:=none enable_native_mobile:=true native_task:=nav",
+  "source_sha256": "4f33408242b90acbe4ca0f4b544ca5efae4f423c92ef71358f0977ec0b03a316",
+  "scene_id": "6b6c35e2c614f911f04dcc8d7599b0abcfb234c4bc149218e66576b3c69f81f0",
+  "terminal_state": "Nav2 task ended with status 6",
+  "terminal_physical_pose_xy_yaw": [
+    1.5832468949247331,
+    0.44560972319332554,
+    0.8031834052180158
+  ],
+  "measured_navigation_reports": 906,
+  "measured_last_footprint_consumers": [
+    "global",
+    "local"
+  ],
+  "minimum_left_pad_force_N": 0.9137473483348328,
+  "minimum_right_pad_force_N": 0.9246771830328253,
+  "observed_odom_to_base_xy_zq_wq_sample": [
+    -0.033561415968875866,
+    -1.647029867067151,
+    2.0016028864140613e-05,
+    0.9999999997996792
+  ],
+  "offline_source_model_frame_probe": {
+    "applied_free_joint_qvel_mps_radps": [
+      0.08,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2
+    ],
+    "center_of_mass_local_twist_angular_then_linear": [
+      0.19994347,
+      -0.00475493,
+      1.775e-05,
+      -0.0018944,
+      -0.07957765,
+      0.02181066
+    ],
+    "named_base_link_local_twist_angular_then_linear": [
+      0.0,
+      0.0,
+      0.2,
+      0.08,
+      0.0,
+      0.0
+    ]
+  },
+  "raw_sources": {
+    "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/stretch-loaded-dwb-footprint-20261128-3ONJGK/gui/report.json": "4ab5d45d76da2bcd87917bb454d1d610450d1824ff6e98c2e66cfd63683d0e1f",
+    "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/stretch-loaded-dwb-footprint-20261128-3ONJGK/loaded-feedback.jsonl": "517c6be310f829ff7bff00f4953e46acca2209180db92d9dd6765129c6582fdc",
+    "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/stretch-loaded-dwb-footprint-20261128-3ONJGK/pose-diagnosis.jsonl": "e8f6dc327e9a8594d3ca204d839002ad702b599eecff36e411014589583cb4b9",
+    "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/stretch-loaded-dwb-footprint-20261128-3ONJGK/runtime/mobile-tasks/20261128-150607-465d89d52cc5400cbf8c6e392a984003.jsonl": "0e2acf8f7c30776e2978cca0f7aaf6b3409e9e88deec02890a8a7800fe2bda76",
+    "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/stretch-loaded-dwb-footprint-20261128-3ONJGK/runtime/ros/log/controller_server_1001023_1795874761145.log": "60ed0a233723c8766bffffaffab045404f6064e2a73676c463fe8dc582b2b4b3"
+  }
+}

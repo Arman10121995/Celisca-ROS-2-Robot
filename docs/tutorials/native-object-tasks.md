@@ -73,6 +73,16 @@ vertically. The recipe checks for stable contact on the selected bench, then
 retreats vertically and retracts. Select another named level box from the
 running scene if that is the desired destination.
 
+To place near an edge, enter a horizontal **Offset from support center**.
+The X and Y fields are in scene axes. The whole payload must fit at the
+shifted location. **Align with the telescope** moves the selected drop
+point sideways onto the measured arm's reach plane within 15 cm. This is
+useful after a Nav2 arrival leaves the base slightly off center. The arm
+still plans a collision-checked approach and descent. The original
+Stretch cylinder replay selects the Delivery bench, X offset `-0.065` m,
+Y offset `0.10` m, and telescope alignment.
+[Measured loaded transit](../status/evidence/r59-stretch-camera-2026-11-27/gui-loaded-nav-baseframe-2026-11-28.json).
+
 For manual placement, choose **World XYZ** and enter the gripper-pad
 midpoint in `native_world` metres. The manual recipe uses the selected
 approach direction and wrist orientation. Both forms still require a reachable
@@ -175,12 +185,22 @@ seconds or 3 wall seconds; source geometry publication still has its existing
 0.75 simulated-second freshness bound. Native Stretch's 1 cm Nav2 padding is
 explicit. Editing that padding requires updating the receipt contract.
 
-This is implemented consumer verification, not a completed loaded-navigation
-certificate. Contact calibration, perception-based object estimates, other
-grasp strategies, additional mobile-manipulator adapters
-and full map/backend missions remain in ROADMAP R5.9/R5.7. Object pose input
-here is explicitly simulator truth. Stop, manual intervention and GUI/task
-heartbeat loss interrupt execution and retain conservative payload bounds.
+While loaded, a 15 mm settling allowance surrounds the measured hull. The
+publisher keeps the outline only while it contains the current hull and stays
+within 35 mm of it. Extending beyond the outline or retracting far enough to
+stow the arm starts a fresh geometry epoch. Both costmaps must acknowledge
+that outline before the wheels can drive. A laser beam blocked by the robot
+or its confirmed payload is omitted from obstacle marking and clearing.
+If an updated outline needs acknowledgement during an owned Nav2 goal,
+the base ramps to a stop and can resume on a fresh pair of receipts. Missing
+physical geometry or custody still stops the task immediately. Receipt
+renewal is bounded by 2.5 simulated seconds and 3 wall seconds.
+
+The GUI can use the camera for the initial object pose. The plant measures
+physical grasp, slip, release and support. Stop, manual intervention and
+GUI/task heartbeat loss interrupt execution and retain conservative payload
+bounds. Additional grasp strategies, general recognition and other
+mobile-manipulator adapters remain in ROADMAP R5.9/R5.7.
 
 [Implementation receipt](../status/mobile-custody-2026-11-13.md) ·
 [Native controls](native-controls.md) · [Roadmap](../../ROADMAP.md#r59--mobile-manipulators).

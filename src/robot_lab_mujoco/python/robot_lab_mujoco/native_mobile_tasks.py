@@ -73,6 +73,7 @@ class NativeMobileTasks:
         self.payload_body, self.gripped_body, self.payload_confirmed = None, None, False
         self.custody, self.object_outcome, self.object_measurement = None, 'unassessed', {}
         self.released_support = None
+        self.footprint_wait_since = None
         self.nav_guard_until, self.last_heartbeat = 0., -math.inf
         self.index, self.generation, self.task_id = 0, 0, ''
         self.events, self.event_path = [], None
@@ -213,6 +214,19 @@ class NativeMobileTasks:
         center = (corners.min(axis=0)+corners.max(axis=0))/2
         translation = surface - [center[0], center[1], corners[:, 2].min()] + offset
         translation[2] += .01  # Leave room for the reach endpoint tolerance before the measured release.
+        if step.get('align_to_reach'):
+            lift, telescope = [mj.mj_name2id(model, mj.mjtObj.mjOBJ_JOINT, name)
+                               for name in ('joint_lift', 'joint_arm_l0')]
+            if min(lift, telescope) < 0:
+                raise ValueError('This source model has no reviewed telescope alignment axes')
+            normal = np.cross(data.xaxis[lift], data.xaxis[telescope])
+            horizontal = normal[:2]
+            if float(horizontal @ horizontal) < .5:
+                raise ValueError('Park on level ground before aligning with the telescope')
+            lateral = horizontal * (float(normal @ translation) / float(horizontal @ horizontal))
+            if np.linalg.norm(lateral) > .15:
+                raise ValueError('The telescope cannot align within 15 cm of the requested place point')
+            translation[:2] -= lateral
         if not self._fits_support(support, corners + translation):
             raise ValueError('Observed payload does not fit on the selected support at this offset')
         return midpoint + translation
@@ -498,6 +512,20 @@ class NativeMobileTasks:
                 self.arm.target[self.grip_index] = self.grip_requested
                 self.grip_since = None
 
+    def record_navigation_footprint(self):
+        sensors = self.node.sensors
+        gate = sensors.footprint_receipts
+        self.record(navigation_footprint=dict(
+            geometry_time=self.mobile.footprint_time if math.isfinite(self.mobile.footprint_time) else None,
+            generation=gate.generation if math.isfinite(gate.generation) else None,
+            payload=self.mobile.footprint_payload,
+            points=self.mobile.footprint_points,
+            receipts={name: stamp for name, (stamp, _) in gate.received.items()},
+            rejected=dict(gate.rejected),
+            geometry_error=self.mobile.footprint_error,
+            scan_robot_returns=getattr(sensors, 'scan_robot_returns', None),
+        ))
+
     def begin_navigation(self, step):
         if self.payload_body is not None and not self.payload_confirmed:
             self.cancel('A measured grasp checkpoint is required before transport.',failed=True)
@@ -517,13 +545,36 @@ class NativeMobileTasks:
         goal.pose.pose.orientation.z, goal.pose.pose.orientation.w = math.sin(yaw/2), math.cos(yaw/2)
         generation = self.generation
         self.pending = True
+        self.footprint_wait_since = None
         self.enter('navigating', 'Nav2 goal requested; arm held and retracted')
+        if self.payload_body is not None:
+            self.record_navigation_footprint()
         try:
             future = self.client.send_goal_async(goal)
             future.add_done_callback(lambda future: self.accepted(future, generation))
         except Exception as exc:
             self.pending = False
             self.cancel('Nav2 goal request failed: '+str(exc), failed=True)
+
+    def waiting_for_navigation_footprint(self, now):
+        if self.mobile.payload_footprint_ready():
+            if self.footprint_wait_since is not None:
+                self.footprint_wait_since = None
+                self.state['reason'] = 'Both costmaps acknowledged the current payload outline'
+                self.record_navigation_footprint()
+            return False
+
+        self.halt_base()
+        sim_time = float(self.node.data.time)
+        if self.footprint_wait_since is None:
+            self.footprint_wait_since = (sim_time, now)
+            self.state['reason'] = 'Base paused while both costmaps acknowledge the current payload outline'
+            self.record_navigation_footprint()
+        sim_start, wall_start = self.footprint_wait_since
+        if not self.mobile.payload_geometry_ready() or sim_time - sim_start >= 2.5 or now - wall_start >= 3.:
+            self.record_navigation_footprint()
+            self.cancel('Measured payload footprint unavailable/stale', failed=True)
+        return True
 
     def accepted(self, future, generation):
         self.pending = False
@@ -582,13 +633,14 @@ class NativeMobileTasks:
             now = time.monotonic()
             if now-self.last_heartbeat > .8:
                 self.cancel('Task operator heartbeat lost')
-            elif (self.state['state'] in ('navigating', 'navigation_settle')
-                    and not self.mobile.payload_footprint_ready()):
-                self.cancel('Measured payload footprint unavailable/stale', failed=True)
             elif self.arm.fault or self.mobile.fault or not np.all(np.isfinite(self.node.data.qpos)):
                 self.cancel('Native plant fault/non-finite state', failed=True)
             elif now-self.started > 1800 or now-self.phase_started > (600 if self.state['state'] in ('navigating', 'articulating') else 60):
                 self.cancel('Task/step wall-clock deadline exceeded', failed=True)
+            elif self.state['state'] == 'navigating':
+                self.waiting_for_navigation_footprint(now)  # Nav2 owns motion for this phase
+            elif self.state['state'] == 'navigation_settle' and self.waiting_for_navigation_footprint(now):
+                self.settled_since = None
             else:
                 step = self.steps[self.index]
                 phase = self.state['state']

@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-28",
+  "revision": "cb0fe476 with conservative payload envelope, stow shrink, bounded renewal and a 0.025 m local grid",
+  "passed": false,
+  "robot": "menagerie_hello_robot_stretch",
+  "map": "mobile_manipulation_lab_cylinder",
+  "simulator": "mujoco",
+  "controller": "Regulated Pure Pursuit",
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=menagerie_hello_robot_stretch simulator:=mujoco use_sim_time:=true map_name:=mobile_manipulation_lab_cylinder world_package:=robot_lab_maps world_name:=mobile_manipulation_lab_cylinder world_path:=/workspace/molar/robot_lab_runtime/external_assets/worlds/mobile_manipulation_lab_cylinder/a021c7de3b429c0d5d0679457b0b162a1e950ed64a88da47dfa50be051784623/worlds/mobile_manipulation_lab_cylinder.world map_yaml:=/workspace/molar/robot_lab_runtime/external_assets/worlds/mobile_manipulation_lab_cylinder/a021c7de3b429c0d5d0679457b0b162a1e950ed64a88da47dfa50be051784623/maps/map.yaml mode:=display gui:=false perception:=none enable_native_mobile:=true native_task:=nav",
+  "source_sha256": "4f33408242b90acbe4ca0f4b544ca5efae4f423c92ef71358f0977ec0b03a316",
+  "scene_id": "6b6c35e2c614f911f04dcc8d7599b0abcfb234c4bc149218e66576b3c69f81f0",
+  "steps_completed": 7,
+  "steps_planned": 14,
+  "terminal_reason": "Nav2 task ended with status 6",
+  "nav2_action_status": 6,
+  "footprint_receipts_at_dispatch_s": {
+    "local": 60.06,
+    "global": 59.74
+  },
+  "footprint_receipts_at_pause_s": {},
+  "footprint_receipts_at_resume_s": {
+    "local": 61.7,
+    "global": 61.74
+  },
+  "renewal_pause_sim_s": 0.30000000000036664,
+  "physical_base_start_xy_yaw": [
+    0.0017820334028716277,
+    0.00037473122667886925,
+    -0.012244147472848525
+  ],
+  "physical_base_terminal_xy_yaw": [
+    0.13663856884297057,
+    0.0037357549636781117,
+    0.7111057953093771
+  ],
+  "base_displacement_m": 0.1348984122644419,
+  "confirmed_payload_at_terminal": true,
+  "terminal_object_measurement": {
+    "stamp": 75.62000000000516,
+    "relative": [
+      0.0011230301847824215,
+      -0.0018424700709874576,
+      0.03443493577323107
+    ],
+    "left_force": 0.9771881228482193,
+    "right_force": 0.9743931863381944,
+    "supported": false,
+    "speed": 0.02365053865641012
+  },
+  "raw_sources": {
+    "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/stretch-loaded-renewal-20261128-ZAXf8P/gui/report.json": "8d6c30bf02dfb8bda88f83a8b0883dfa7a6bb6e79f5f3f2d9ead8d49d5c31d24",
+    "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/stretch-loaded-renewal-20261128-ZAXf8P/runtime/mobile-tasks/20261128-145752-b7729af4dc754ddb93ea7d3385af01a5.jsonl": "7efbf20ba56779ee5e783dc650ee6bbe7cdc451fd756d85fa2d954e0fc1d4254",
+    "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/stretch-loaded-renewal-20261128-ZAXf8P/runtime/ros/log/controller_server_992442_1795874266163.log": "81183d6f77f50ea3f8f3debc8b3e06616df2299e65ac9b06dcb99eca13852a54",
+    "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/stretch-loaded-renewal-20261128-ZAXf8P/runtime/ros/log/behavior_server_992454_1795874266181.log": "7500d07291a63c8d51eece5a049ba0636dcfbc31bd1d9f9a97f566d00db6ba1d"
+  }
+}

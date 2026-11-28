@@ -32,6 +32,7 @@ class FootprintReceipts:
         self.padding=padding
         self.expected=None;self.payload=None;self.generation=-math.inf
         self.received={}
+        self.rejected={}
 
     def expect(self,points,stamp,payload):
         points=np.asarray(points,dtype=float)
@@ -44,14 +45,25 @@ class FootprintReceipts:
         changed=(not same_local or self.payload!=payload or stamp<self.generation)
         if changed:
             self.expected=padded.copy();self.generation=stamp;self.payload=payload;self.received={}
+            self.rejected.clear()
 
     def observe(self,consumer,frame,stamp,points,now,wall=None):
         frames={'local':'odom','global':'map'}
-        if (self.expected is None or frames.get(consumer)!=frame or not math.isfinite(stamp)
-                or not self.generation<=stamp<=now+.02 or now-stamp>2.5
-                or not matching_shape(self.expected,points)):
+        reason = None
+        if self.expected is None:
+            reason = 'No expected footprint'
+        elif frames.get(consumer)!=frame:
+            reason = 'Wrong costmap frame'
+        elif not math.isfinite(stamp) or not self.generation<=stamp<=now+.02 or now-stamp>2.5:
+            reason = 'Stamp outside current footprint interval'
+        elif not matching_shape(self.expected,points):
+            reason = 'Costmap polygon does not match the padded footprint'
+        if reason:
             self.received.pop(consumer,None)
+            self.rejected[consumer] = dict(reason=reason, stamp=stamp if math.isfinite(stamp) else None,
+                                           frame=frame, vertices=len(points))
             return False
+        self.rejected.pop(consumer,None)
         self.received[consumer]=(stamp,time.monotonic() if wall is None else wall)
         return True
 

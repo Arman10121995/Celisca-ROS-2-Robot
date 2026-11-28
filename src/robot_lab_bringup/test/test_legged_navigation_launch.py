@@ -208,10 +208,29 @@ def test_holonomic_payload_overlay_provides_explicit_dwb_limits():
     navigation = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(navigation)
     overlay = package / 'config/robots/asset_elephant_myagv_pro_pro630_f100.yaml'
-    limits = dict(parameter.evaluate(LaunchContext()) for parameter in navigation._holonomic_dwb_limits(overlay))
+    limits = dict(parameter.evaluate(LaunchContext()) for parameter in navigation._dwb_profile_parameters(overlay))
     assert limits['FollowPath.max_vel_x'] == limits['FollowPath.max_speed_xy'] == .15
     assert limits['FollowPath.max_vel_y'] == .10
     assert limits['FollowPath.acc_lim_y'] == .20
+
+
+def test_stretch_dwb_overlay_can_override_footprint_critic_and_speed():
+    import importlib.util
+    from pathlib import Path
+    from launch import LaunchContext
+
+    package = Path(__file__).resolve().parents[2] / 'robot_lab_navigation'
+    spec = importlib.util.spec_from_file_location('robot_lab_navigation_launch_stretch',
+                                                  package / 'launch/navigation.launch.py')
+    navigation = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(navigation)
+    overlay = package / 'config/robots/native_stretch.yaml'
+    parameters = navigation._dwb_profile_parameters(overlay, ('critics', 'ObstacleFootprint.scale'))
+    explicit = dict(parameter.evaluate(LaunchContext()) for parameter in parameters)
+    assert 'ObstacleFootprint' in explicit['FollowPath.critics']
+    assert 'BaseObstacle' not in explicit['FollowPath.critics']
+    assert explicit['FollowPath.ObstacleFootprint.scale'] > 0
+    assert explicit['FollowPath.max_speed_xy'] == .09
 
 
 def test_mppi_on_a_differential_base_gets_the_arrival_controller():

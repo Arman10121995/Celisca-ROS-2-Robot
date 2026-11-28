@@ -84,9 +84,14 @@ def test_real_widget_builds_source_bound_recipe_without_dispatch():
         panel.ready=lambda:True
         panel.update_support_selector()
         panel.place_support.set('Delivery bench')
+        panel.support_offset[0].set(-.065)
+        panel.support_offset[1].set(.10)
+        panel.align_support.set(True)
         panel.add_place()
         assert len(panel.steps) == 13 and panel.place_entries[0].instate(['disabled'])
-        assert panel.steps[7]['offset'] == [0., 0., .08]
+        assert panel.steps[7]['offset'] == [-.065, .10, .08]
+        assert panel.steps[8]['offset'] == [-.065, .10, 0.]
+        assert panel.steps[7]['align_to_reach'] and panel.steps[8]['align_to_reach']
         for index in (7, 8, 10, 11):
             assert panel.steps[index]['support_geom'] == 'environment_delivery_bench_collision'
             assert 'target_xyz' not in panel.steps[index]

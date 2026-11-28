@@ -64,9 +64,15 @@ class NativeStretchControl:
         self.publisher = node.create_publisher(String, '/robot_lab/mobile/state', 10)
         node.create_subscription(Twist, '/robot_lab_controller/cmd_vel_unstamped', self.receive, 1)
 
-    def moving(self):
+    def measured_twist(self):
         velocity = np.zeros(6)
-        self.mj.mj_objectVelocity(self.model, self.data, self.mj.mjtObj.mjOBJ_BODY, self.base, velocity, 1)
+        # XBODY supplies the named link frame used by ROS. BODY supplies the
+        # center of mass in its principal-inertia axes, which differ on Stretch.
+        self.mj.mj_objectVelocity(self.model, self.data, self.mj.mjtObj.mjOBJ_XBODY, self.base, velocity, 1)
+        return velocity
+
+    def moving(self):
+        velocity = self.measured_twist()
         return bool(np.linalg.norm(velocity[3:5]) > .025 or abs(velocity[2]) > .05 or np.any(abs(self.ramped) > .005))
 
     def manipulator_busy(self):
@@ -80,15 +86,21 @@ class NativeStretchControl:
         extend = self.mj.mj_name2id(self.model, self.mj.mjtObj.mjOBJ_TENDON, 'extend')
         return extend >= 0 and self.data.ten_length[extend] <= self.limits['max_drive_extension_m']
 
-    def payload_footprint_ready(self):
+    def payload_geometry_ready(self):
         tasks = self.node.mobile_tasks
         payload = tasks.payload_body if tasks else None
-        if payload is None:
+        return payload is None or (
+            getattr(tasks, 'payload_confirmed', True) and not self.footprint_error
+            and self.footprint_payload == payload and 0 <= float(self.data.time)-self.footprint_time <= .75)
+
+    def payload_footprint_ready(self):
+        tasks = self.node.mobile_tasks
+        if not tasks or tasks.payload_body is None:
             return True
-        ack = (not getattr(self,'footprint_ack_required',False)
-               or self.node.sensors.footprint_receipts.ready(float(self.data.time)))
-        return payload is None or (getattr(tasks,'payload_confirmed',True) and ack and not self.footprint_error and self.footprint_payload == payload
-            and 0 <= float(self.data.time)-self.footprint_time <= .75)
+        if not self.payload_geometry_ready():
+            return False
+        return (not getattr(self, 'footprint_ack_required', False)
+                or self.node.sensors.footprint_receipts.ready(float(self.data.time)))
 
     def receive(self, message, task_command=False):
         tasks = self.node.mobile_tasks

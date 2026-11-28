@@ -381,7 +381,7 @@ def _with_base_frame(path, base_frame):
                          convert_types=True) if base_frame else path
 
 
-def _holonomic_dwb_limits(overlay):
+def _dwb_profile_parameters(overlay, additional=()):
     """Explicit robot limits take precedence over generated ROS parameter files."""
     with open(overlay, encoding='utf-8') as stream:
         data = yaml.safe_load(stream) or {}
@@ -389,7 +389,7 @@ def _holonomic_dwb_limits(overlay):
     names = ('min_vel_x', 'max_vel_x', 'min_vel_y', 'max_vel_y', 'max_vel_theta',
              'min_speed_xy', 'max_speed_xy', 'min_speed_theta',
              'acc_lim_x', 'acc_lim_y', 'acc_lim_theta', 'decel_lim_x', 'decel_lim_y', 'decel_lim_theta',
-             'vx_samples', 'vy_samples', 'vtheta_samples')
+             'vx_samples', 'vy_samples', 'vtheta_samples') + additional
     return [Parameter(f'FollowPath.{name}', follow[name]) for name in names if name in follow]
 
 
@@ -421,8 +421,14 @@ def _setup(context, *args, **kwargs):
 
     overlay = os.path.join(pkg, "config", "robots", f"{robot_model}.yaml")
     overlay_params = [_with_base_frame(overlay, base_frame)] if os.path.exists(overlay) else []
-    dwb_limits = (_holonomic_dwb_limits(overlay) if overlay_params and motion_model == 'omni'
-                  and local_planner_plugin == 'dwb_core::DWBLocalPlanner' else [])
+    dwb_params = []
+    if overlay_params and local_planner_plugin == 'dwb_core::DWBLocalPlanner':
+        if robot_model == 'native_stretch':
+            dwb_params = _dwb_profile_parameters(overlay, (
+                'critics', 'ObstacleFootprint.scale', 'xy_goal_tolerance',
+                'trans_stopped_velocity', 'linear_granularity'))
+        elif motion_model == 'omni':
+            dwb_params = _dwb_profile_parameters(overlay)
     arrival = _uses_arrival_controller(
         local_planner_plugin, motion_model, follow_path_server,
         LaunchConfiguration("arrival_controller").perform(context).strip().lower())
@@ -437,7 +443,7 @@ def _setup(context, *args, **kwargs):
         parameters.append({"use_sim_time": use_sim_time})
         parameters.extend(_motion_model_overrides(exec_name, motion_model, global_planner_plugin, turning_radius))
         if exec_name in _CONTROLLER_SERVERS:
-            parameters.extend(dwb_limits)
+            parameters.extend(dwb_params)
         if exec_name == 'planner_server' and car_search_model != 'auto':
             parameters.append({'GridBased.motion_model_for_search': car_search_model})
         if exec_name in _CONTROLLER_SERVERS and arrival:

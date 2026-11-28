@@ -6,6 +6,7 @@ from robot_lab_utils.object_estimates import CAMERA_POSE_SOURCES
 
 
 SCHEMA = 'robot_lab.native_mobile_task.v1'
+NATIVE_DWB_WORKCELL = ('menagerie_hello_robot_stretch', 'mobile_manipulation_lab_cylinder')
 
 
 def validate_task(document, source_sha256, scene_id, channels, allow_navigation):
@@ -96,6 +97,9 @@ def validate_task(document, source_sha256, scene_id, channels, allow_navigation)
                     step['keep_orientation'] = True
                 if 'support_retreat' in step and (type(step['support_retreat']) is not bool or 'support_geom' not in step):
                     raise ValueError('A support retreat needs a named support and a boolean retreat flag.')
+                if 'align_to_reach' in step and (
+                        step['align_to_reach'] is not True or 'support_geom' not in step or step.get('support_retreat')):
+                    raise ValueError('Telescope alignment requires a named placement support.')
                 if not isinstance(step.get('keep_orientation',False),bool):
                     raise ValueError('Keep-orientation must be a boolean')
                 if 'orientation_wxyz' in step:

@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-28",
+  "revision": "d91e9465",
+  "scope": "Original Stretch, normal GUI native Navigation under Display, RGB-D upright-cylinder pickup, loaded Nav2 to the Delivery bench in MuJoCo.",
+  "passed": false,
+  "robot": "menagerie_hello_robot_stretch",
+  "map": "mobile_manipulation_lab_cylinder",
+  "simulator": "mujoco",
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=menagerie_hello_robot_stretch simulator:=mujoco use_sim_time:=true map_name:=mobile_manipulation_lab_cylinder world_package:=robot_lab_maps world_name:=mobile_manipulation_lab_cylinder world_path:=/workspace/molar/robot_lab_runtime/external_assets/worlds/mobile_manipulation_lab_cylinder/a021c7de3b429c0d5d0679457b0b162a1e950ed64a88da47dfa50be051784623/worlds/mobile_manipulation_lab_cylinder.world map_yaml:=/workspace/molar/robot_lab_runtime/external_assets/worlds/mobile_manipulation_lab_cylinder/a021c7de3b429c0d5d0679457b0b162a1e950ed64a88da47dfa50be051784623/maps/map.yaml mode:=display gui:=false perception:=none enable_native_mobile:=true native_task:=nav",
+  "source_sha256": "4f33408242b90acbe4ca0f4b544ca5efae4f423c92ef71358f0977ec0b03a316",
+  "scene_id": "6b6c35e2c614f911f04dcc8d7599b0abcfb234c4bc149218e66576b3c69f81f0",
+  "launch_returncode": 0,
+  "steps_planned": 14,
+  "steps_completed": 7,
+  "terminal_reason": "Measured payload footprint unavailable/stale",
+  "physical_base_start_xy_yaw": [
+    0.0017765847057033797,
+    0.0003806375859111128,
+    -0.01248026215573744
+  ],
+  "physical_base_stop_xy_yaw": [
+    0.01082602642725286,
+    0.00030944870734206907,
+    -0.0046579544884975295
+  ],
+  "base_travel_m": 0.009049721726558909,
+  "sim_elapsed_since_goal_s": 0.5000000000006111,
+  "nav2_target_xy_yaw": [
+    1.2,
+    0.0,
+    0.0
+  ],
+  "payload_confirmed_at_stop": true,
+  "object_outcome": "grasped",
+  "costmap_footprint_consumers_at_stop": [],
+  "raw_sources": {
+    "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/stretch-loaded-camera-nav-optical-20261128-9sI07b/gui/report.json": "9a8d27d89943fbc6592bd7e28c8bf10da20fa445195ecbc4a27fc37cbdc4b71e",
+    "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/stretch-loaded-camera-nav-optical-20261128-9sI07b/runtime/mobile-tasks/20261128-092126-42db84897e314e639f817becec593f28.jsonl": "d9cb2053eb471b9bee647b95292602699e7c26afc2ec3bb09c47b28d1c793a2c"
+  }
+}

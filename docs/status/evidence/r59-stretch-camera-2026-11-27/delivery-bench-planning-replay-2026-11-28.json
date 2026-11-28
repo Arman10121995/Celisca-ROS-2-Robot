@@ -1,0 +1,75 @@
+{
+  "base_pose": [
+    1.1327683185586297,
+    0.0716080560119648,
+    0.028749135938679653
+  ],
+  "results": [
+    {
+      "height": 0.08,
+      "target": [
+        1.1516300745025256,
+        -0.5183393944082929,
+        0.6224681950465256
+      ],
+      "waypoints": 10,
+      "planner": {
+        "algorithm": "direct",
+        "seed": 0,
+        "nodes": 2,
+        "collision_edges": 1,
+        "collision_samples": 501,
+        "inspected_motor_edges": 1,
+        "ik_attempts": [
+          {
+            "index": 0,
+            "seed_kind": "measured",
+            "result": "goal_available"
+          }
+        ],
+        "valid_ik_goals": 1,
+        "selected_ik_attempt": 0
+      }
+    },
+    {
+      "height": 0.0,
+      "target": [
+        1.1516300745025263,
+        -0.5183393944082929,
+        0.5424681950465257
+      ],
+      "waypoints": 7,
+      "planner": {
+        "algorithm": "direct",
+        "seed": 0,
+        "nodes": 2,
+        "collision_edges": 1,
+        "collision_samples": 337,
+        "inspected_motor_edges": 1,
+        "ik_attempts": [
+          {
+            "index": 0,
+            "seed_kind": "measured",
+            "result": "goal_available"
+          }
+        ],
+        "valid_ik_goals": 1,
+        "selected_ik_attempt": 0
+      }
+    }
+  ],
+  "date": "2026-11-28",
+  "scope": "Private compiled planning replay at the independently observed Nav2 arrival; kinematic reconstruction from measured base and journaled source actuator targets.",
+  "robot": "menagerie_hello_robot_stretch",
+  "simulator": "mujoco",
+  "map": "mobile_manipulation_lab_cylinder",
+  "support": "environment_delivery_bench_collision",
+  "offset_xy_m": [
+    -0.065,
+    0.1
+  ],
+  "plant_placement_measured": false,
+  "input_transit_receipt": "gui-loaded-nav-baseframe-2026-11-28.json",
+  "raw_source": "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/stretch-loaded-baseframe-20261128-ig7bRE/bench-pose-kinematic-replay.json",
+  "raw_source_sha256": "65cb72b64ad5c039810b49e09368e54914eba6262628ca25446976ed6034cb99"
+}
