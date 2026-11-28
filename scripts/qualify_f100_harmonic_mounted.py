@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure the unloaded mounted F100 in Gazebo Harmonic under gravity."""
+"""Measure mounted F100 drive or supported payload handling in Gazebo Harmonic."""
 import argparse
 from hashlib import sha256
 import json
@@ -14,6 +14,7 @@ import uuid
 import xml.etree.ElementTree as ET
 
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
 from sensor_msgs.msg import JointState
@@ -23,7 +24,7 @@ import yaml
 from robot_lab_utils.drive_kinematics import drive_from_config
 
 
-def make_world(path, model_path):
+def make_world(path, model_path, loaded=False):
     world = ET.fromstring('''<sdf version="1.11"><world name="f100_mounted">
       <gravity>0 0 -9.81</gravity>
       <physics name="bench" type="ignored"><max_step_size>.001</max_step_size><real_time_factor>1</real_time_factor></physics>
@@ -38,13 +39,16 @@ def make_world(path, model_path):
     </world></sdf>''')
     model = ET.parse(model_path).find('model')
     ET.SubElement(model, 'pose').text = '0 0 .012 0 0 0'
+    if loaded:
+        from f100_harmonic_grasp_fixture import pose_publisher
+        pose_publisher(model, links=True)
     world.find('world').append(model)
     ET.ElementTree(world).write(path, encoding='utf-8', xml_declaration=True)
     return model.get('name')
 
 
 class Pilot(Node):
-    def __init__(self, asset, model, via_ros=False):
+    def __init__(self, asset, model, via_ros=False, contact_suffixes=None):
         super().__init__('mounted_f100_probe')
         from gz.msgs10.contacts_pb2 import Contacts
         from gz.msgs10.double_pb2 import Double
@@ -82,6 +86,11 @@ class Pilot(Node):
         self.start_sim = self.last_sim = None
         self.reference = 0.
         self.trace = []
+        self.payload = None
+        if contact_suffixes is not None:
+            from f100_harmonic_grasp_fixture import MountedGraspFixture
+            self.payload = MountedGraspFixture(self.gz, model, contact_suffixes, self.leader,
+                                               lambda: self.body[1])
 
     def joints(self, message):
         if (len(message.name) != len(set(message.name))
@@ -156,10 +165,13 @@ class Pilot(Node):
         elapsed = sim - self.start_sim
         dt = min(.08, sim - self.last_sim) if self.last_sim is not None else .01
         self.last_sim = sim
-        target = .55 if 3. <= elapsed < 8. else 0.
+        if self.payload is not None:
+            target, forward, lateral = self.payload.commands(elapsed, sim, self.actual)
+        else:
+            target = .55 if 3. <= elapsed < 8. else 0.
+            forward = .10 if 13. <= elapsed < 17. else 0.
+            lateral = .10 if 18. <= elapsed < 22. else 0.
         self.reference += max(-.24 * dt, min(.24 * dt, target - self.reference))
-        forward = .10 if 13. <= elapsed < 17. else 0.
-        lateral = .10 if 18. <= elapsed < 22. else 0.
         self.send(target, forward, lateral, dt)
         if not self.trace or elapsed - self.trace[-1]['sim_s'] >= .05:
             ground = self.ground
@@ -167,10 +179,17 @@ class Pilot(Node):
                                    joints={name: self.actual[name] for name in self.arm + self.followers},
                                    wheels={name: self.actual[name] for name in self.drive.wheel_joints},
                                    floor_collisions=ground[1] if ground and abs(sim - ground[0]) < .075 else None))
+            if self.payload is not None:
+                self.trace[-1]['payload'] = self.payload.observation(sim)
+            if self.via_ros and self.articulation_state is not None:
+                self.trace[-1]['ros_arm'] = {key: self.articulation_state[key] for key in
+                                             ('base_inhibited', 'active', 'holding', 'status')}
 
     def result(self):
         if not self.trace or self.trace[-1]['sim_s'] < 25.:
             raise RuntimeError('Mounted feedback window did not complete')
+        if self.payload is not None:
+            return self.payload.result(self.trace)
 
         def pose_at(moment):
             return min(self.trace, key=lambda row: abs(row['sim_s'] - moment))['body']
@@ -206,18 +225,31 @@ def main():
     parser.add_argument('--output', required=True, type=Path, help='new SSD directory')
     parser.add_argument('--ros-domain', required=True, type=int)
     parser.add_argument('--via-ros', action='store_true', help='use the shared drive and arm ROS endpoints')
+    parser.add_argument('--physics-engine', type=Path, help='optional absolute path to a private Harmonic engine')
+    parser.add_argument('--grasp-fixture', action='store_true', help='run the short-block grasp and support fixture')
     args = parser.parse_args()
     root = Path(os.environ['ROBOT_LAB_RUNTIME_ROOT'])
     model, asset_path, output = (path.resolve() for path in (args.model, args.asset_receipt, args.output))
     if output.parent.stat().st_dev == Path('/').stat().st_dev or not 0 <= args.ros_domain < 233:
         parser.error('Use an SSD output directory and a ROS domain in 0–232.')
+    if args.grasp_fixture and args.via_ros:
+        parser.error('The mounted grasp fixture uses the direct control path.')
     asset = json.loads(asset_path.read_text())
     adaptations = json.loads((model / 'adaptations.json').read_text())
     if adaptations['arm_control'] != 'native' or adaptations['source_sha256'] != asset['description_sha256']:
         parser.error('Use a native position-control model generated from this exact asset.')
+    contacts = adaptations['finger_contact_topic_suffixes'] if args.grasp_fixture else None
+    if contacts is not None and set(contacts) != {'left', 'right'}:
+        parser.error('The grasp fixture requires both distal finger contact topics.')
     overlay = root / 'gazebo_harmonic/gz_ros2_control-0.7.21/install/gz_ros2_control'
     if not (overlay / 'lib/libgz_ros2_control-system.so').is_file():
         parser.error('Provision the Harmonic ros2_control overlay in the runtime root.')
+    engine = 'gz-physics-bullet-featherstone-plugin'
+    if args.physics_engine is not None:
+        private_engine = args.physics_engine
+        if not private_engine.is_absolute() or not private_engine.is_file():
+            parser.error('The private Harmonic engine must be an existing absolute file path.')
+        engine = str(private_engine.resolve())
     output.mkdir()
     for name in ('ros', 'tmp'):
         (output / name).mkdir()
@@ -228,19 +260,23 @@ def main():
                            ('LD_LIBRARY_PATH', overlay / 'lib'), ('AMENT_PREFIX_PATH', overlay)):
         os.environ[key] = os.pathsep.join(filter(None, (str(directory), os.environ.get(key))))
     world = output / 'world.sdf'
-    name = make_world(world, model / 'robot.sdf')
+    name = make_world(world, model / 'robot.sdf', args.grasp_fixture)
     parameters = output / 'robot-state-publisher.yaml'
     parameters.write_text(yaml.safe_dump({'robot_state_publisher': {'ros__parameters': {
-        'robot_description': (model / 'robot.urdf').read_text()}}}))
+        'robot_description': (model / 'robot.urdf').read_text(), 'use_sim_time': args.via_ros}}}))
     processes = []
     controls = 'shared ROS drive and arm endpoints' if args.via_ros else 'direct ROS and Gazebo controls'
-    result = dict(passed=False, scope=f'mounted unloaded F100 and mecanum motion, {controls}',
+    work = 'mounted F100 short-block fixture' if args.grasp_fixture else 'mounted unloaded F100 and mecanum motion'
+    result = dict(passed=False, scope=f'{work}, {controls}',
                   source_sha256=asset['description_sha256'],
-                  model_sha256=sha256((model / 'robot.sdf').read_bytes()).hexdigest())
+                  model_sha256=sha256((model / 'robot.sdf').read_bytes()).hexdigest(), physics_engine=engine)
+    if args.physics_engine is not None:
+        result['physics_engine_sha256'] = sha256(Path(engine).read_bytes()).hexdigest()
 
-    def start(name, command):
+    def start(name, command, env=None):
         with (output / (name + '.log')).open('w') as log:
-            process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+            process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT,
+                                       start_new_session=True, env=env)
         processes.append(process)
         return process
 
@@ -262,16 +298,18 @@ def main():
         start('robot-state-publisher', ['ros2', 'run', 'robot_state_publisher', 'robot_state_publisher',
                                        '--ros-args', '--params-file', str(parameters)])
         gazebo = start('gazebo', ['gz', 'sim', '-s', '-r', '-v', '3',
-                                  '--physics-engine', 'gz-physics-bullet-featherstone-plugin', str(world)])
+                                  '--physics-engine', engine, str(world)])
         controllers = start('controllers', ['ros2', 'run', 'controller_manager', 'spawner',
                                             'joint_state_broadcaster', 'mecanum_wheel_controller',
                                             '--controller-manager-timeout', '50', '--switch-timeout', '30'])
         adapter = None
         if args.via_ros:
-            source = Path(__file__).resolve().parents[1] / 'src/robot_lab_adapter/robot_lab_adapter/gz_f100_control.py'
-            adapter = start('adapter', [sys.executable, '-s', str(source), '--model', name,
-                                        '--asset-receipt', str(asset_path)])
-        pilot = Pilot(asset, name, args.via_ros)
+            package = Path(__file__).resolve().parents[1] / 'src/robot_lab_adapter'
+            pythonpath = os.pathsep.join(filter(None, (str(package), os.environ.get('PYTHONPATH'))))
+            adapter = start('adapter', [sys.executable, '-s', '-m', 'robot_lab_adapter.gz_f100_control',
+                                        '--model', name, '--asset-receipt', str(asset_path)],
+                            env=dict(os.environ, PYTHONPATH=pythonpath))
+        pilot = Pilot(asset, name, args.via_ros, contacts)
         deadline = time.monotonic() + 165.
         while time.monotonic() < deadline:
             if (gazebo.poll() is not None or controllers.poll() not in (None, 0)
@@ -282,16 +320,22 @@ def main():
             if pilot.trace and pilot.trace[-1]['sim_s'] >= 25.:
                 break
         result.update(pilot.result())
+    except (ExternalShutdownException, KeyboardInterrupt):
+        result['error'] = 'Qualification interrupted before a terminal result'
     except (OSError, RuntimeError, ValueError) as error:
         result['error'] = str(error)
     finally:
         if pilot is not None:
-            pilot.neutral()
-            (output / 'trace.json').write_text(json.dumps(pilot.trace, indent=2) + '\n')
+            if rclpy.ok():
+                pilot.neutral()
+            if pilot.payload is not None:
+                result.setdefault('stages', pilot.payload.checkpoints)
             pilot.destroy_node()
         rclpy.try_shutdown()
         for process in reversed(processes):
             stop(process)
+        if pilot is not None:
+            (output / 'trace.json').write_text(json.dumps(pilot.trace, indent=2) + '\n')
         (output / 'report.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps(result))
     return 0 if result['passed'] else 1

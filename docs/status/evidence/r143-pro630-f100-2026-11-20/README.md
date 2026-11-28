@@ -80,6 +80,15 @@ follower error was 0.0000063 rad. The chassis travelled 451 mm forward and
 150 mm gate, so the full mounted screen remains open.
 [Direct mounted receipt](gazebo-harmonic-mounted-native-screen-2026-11-28.json).
 
+Changing all 60 passive roller triangles to convex hulls kept the same
+CAD shape. Gazebo reported only roller links touching the floor in the
+observed driving phases. Lateral travel fell to 25 mm, so the candidate
+retains the original roller collision representation. A second comparison
+with two friction directions in a private Featherstone build reached 117 mm
+of lateral travel with the original geometry, still short of the gate.
+[Convex roller comparison](gazebo-harmonic-mounted-convex-roller-screen-2026-11-28.json) · [Gazebo 7.9 mesh contact source](https://github.com/gazebosim/gz-physics/blob/gz-physics7_7.9.0/bullet-featherstone/src/SDFFeatures.cc#L1036-L1168).
+[Private solver comparison](gazebo-harmonic-mounted-two-friction-screen-2026-11-28.json).
+
 On a sourced development checkout with the Harmonic overlay provisioned,
 set `asset_dir` to the installed F100 integration directory and run:
 
@@ -98,6 +107,16 @@ flock -w 600 "$ROBOT_LAB_RUNTIME_ROOT/physics-qualification.lock" \
 
 Use a new SSD output directory and add `--via-ros` to exercise the shared
 ROS drive and articulation topics through the experimental Harmonic adapter.
+In that mode the adapter also supplies `/clock`, `/odom/ground_truth` and
+`/robot_lab/control_reset`. An optional `--physics-engine` selects a private
+Harmonic engine by absolute path and records its SHA-256 in the report.
+
+Use `--grasp-fixture` with direct controls for a separate development test.
+It places the real 40 g short block on a cradle aligned to the measured
+flange, removes the cradle after observing both finger-link contacts, then
+checks for unsupported hold, loaded straight motion and settled release
+onto a second support. This fixture starts with assisted block placement.
+The normal GUI fetch remains a separate acceptance case.
 
 ## Live flange planning and CAD pads
 

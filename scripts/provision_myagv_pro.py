@@ -341,7 +341,8 @@ def provision(store, download=False, variant='fortress'):
             'Compound finger collisions and a nominal grasp frame are derived from the source CAD. '
             'The joint effort, rate and damping are declared simulation estimates. The experimental short-block fetch '
             'completed pickup, straight carry, supported release and clearance in one MuJoCo Display GUI run. '
-            + nav_note + bullet_note + isaac_note + 'Loaded PyBullet and Isaac fetch remain unqualified.')
+            + nav_note + bullet_note + isaac_note + 'Enable experimental workflows to use the separate PyBullet and '
+            'Isaac loaded profiles. The GUI lists their measured short-block screens when the installed model matches.')
         changes.extend(('vendor F100 mount and linkage', 'bounded F100 servo and MuJoCo transmission inertia',
                         'source CAD finger hulls, separate pad contacts, and nominal grasp frame'))
         proof = Path('docs/status/evidence/r143-pro630-f100-2026-11-20/gui-fetch-custody-2026-11-21.json')

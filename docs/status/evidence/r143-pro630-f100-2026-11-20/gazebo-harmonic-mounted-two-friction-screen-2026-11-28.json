@@ -1,0 +1,102 @@
+{
+  "passed": false,
+  "scope": "mounted unloaded F100 and mecanum motion, direct ROS and Gazebo controls",
+  "source_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+  "model_sha256": "4709b56aab232f9310feab7b668cb9468a612beefbd385fcfc9151b31ffd296b",
+  "physics_engine": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/physics7-two-friction-directions/build/lib/libgz-physics7-bullet-featherstone-plugin.so.7.9.0",
+  "physics_engine_sha256": "14b71dfd4b1841f6b8853d5cbfedefc854639babfa6bf203858dbae616c88bf3",
+  "open_shaft_rad": [
+    0.5499324798583984,
+    0.5500955581665039
+  ],
+  "closed_shaft_rad": [
+    -9.393113487021765e-08,
+    0.00010458734323037788
+  ],
+  "max_follower_error_rad": 6.216112524271011e-06,
+  "max_arm_home_error_rad": 0.0397331565618515,
+  "peak_shaft_rate_rad_s": 0.19056439399719238,
+  "forward_x_m": 0.4511204226606149,
+  "lateral_y_m": 0.11702707578730237,
+  "halt_drift_m": 0.0037884867896403407,
+  "forward_start_pose": [
+    0.003887527044992468,
+    0.0006668350016333769,
+    0.006980579104528636,
+    -0.001201107124562156,
+    -0.0006341099941394991,
+    0.012784890020123224,
+    0.9999173568527198
+  ],
+  "strafe_start_pose": [
+    0.4550079497056074,
+    0.006530479942632373,
+    0.007049425775733767,
+    -0.002017263419941293,
+    -0.0024911122787207476,
+    -0.0009230862279278525,
+    0.9999944281938428
+  ],
+  "stop_pose": [
+    0.4521729524746192,
+    0.12355755572993474,
+    0.007344599712217098,
+    -0.0005973034096316138,
+    -0.00027492384386868104,
+    -0.011646414339118501,
+    0.9999319676421937
+  ],
+  "final_pose": [
+    0.45488316342570884,
+    0.12620470301633063,
+    0.00723103928193973,
+    -0.0007028731026841339,
+    -0.00025024690643621626,
+    -0.011774176770474626,
+    0.9999304050030883
+  ],
+  "samples": 418,
+  "date": "2026-11-28",
+  "backend": "Gazebo Harmonic 8.15.0 / private Bullet Featherstone",
+  "base_revision": "7415812b",
+  "gz_physics_source_revision": "9f5b0f5b51c5ad3e8bf9d5081411365a3f983943",
+  "robot": "asset_elephant_myagv_pro_pro630_f100",
+  "gravity_m_s2": -9.81,
+  "payload": false,
+  "gui": false,
+  "engine_delta": "Enable SOLVER_USE_2_FRICTION_DIRECTIONS with the original 50 solver iterations.",
+  "failed_gates": [
+    "lateral_y_m"
+  ],
+  "floor_contacts": {
+    "stationary": {
+      "samples": 50,
+      "instrumented": 50,
+      "distinct_roller_links": 8,
+      "other_links": {}
+    },
+    "forward": {
+      "samples": 67,
+      "instrumented": 67,
+      "distinct_roller_links": 56,
+      "other_links": {}
+    },
+    "strafe": {
+      "samples": 67,
+      "instrumented": 67,
+      "distinct_roller_links": 54,
+      "other_links": {}
+    }
+  },
+  "raw_sources": {
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-two-directions-5O4SHL/mounted/report.json": "35ead74af70ce5d2a8e277ec0bc5653ddb57329701df5460a4b18eb9ba64309c",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-two-directions-5O4SHL/mounted/trace.json": "62a9f318a9136dc23fdc6fc5d35fdd2a80c025611db34fdeacf0ca459872bc42",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-two-directions-5O4SHL/mounted/world.sdf": "a049bab171c268c4716848c1473c812f0212602155d70623cb1fccecb256978e",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-two-directions-5O4SHL/mounted/controllers.log": "32a32a68b3fc85b7fa512cd5632640b10eefe1bfa23c14425e05c5fc23298ba7",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-two-directions-5O4SHL/mounted/gazebo.log": "a4fd0925790b305e657a3bd8505afd72ed9b819b843677ea0966f4c9a6843819",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-two-directions-5O4SHL/mounted/robot-state-publisher.log": "e416e2df8d97a002d4dc4abca1a6b5b5524be75a1806d0c2f61b5f97fa161f09",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-two-directions-5O4SHL/qualifier-source.py": "448898fe179df1f3e4501c1a93989cece0b0d983a951ae3f390ec69e15b20fa3",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/physics7-two-friction-directions/two-friction-directions.patch": "8e60cff935b758c90c7711ac77746bdd2b0a505f501c2dfa619f337547093937",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/physics7-two-friction-directions/build/lib/libgz-physics7-bullet-featherstone-plugin.so.7.9.0": "14b71dfd4b1841f6b8853d5cbfedefc854639babfa6bf203858dbae616c88bf3"
+  }
+}

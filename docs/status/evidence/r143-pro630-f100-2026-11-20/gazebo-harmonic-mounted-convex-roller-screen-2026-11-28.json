@@ -1,0 +1,99 @@
+{
+  "passed": false,
+  "scope": "mounted unloaded F100 and mecanum motion, direct ROS and Gazebo controls",
+  "source_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+  "model_sha256": "ac30a4362925330d0c685c7dec663691abe9c330de2c8e67dfe9b96bb143362e",
+  "open_shaft_rad": [
+    0.5499204397201538,
+    0.5500942468643188
+  ],
+  "closed_shaft_rad": [
+    -1.4373607193363114e-08,
+    4.296715269447304e-05
+  ],
+  "max_follower_error_rad": 1.0330950317438692e-05,
+  "max_arm_home_error_rad": 0.03119664452970028,
+  "peak_shaft_rate_rad_s": 0.2156921774148941,
+  "forward_x_m": 0.4070793393928207,
+  "lateral_y_m": 0.025160511274203858,
+  "halt_drift_m": 0.0006056859620976323,
+  "forward_start_pose": [
+    0.006529278412953213,
+    0.0020297919085165398,
+    -0.0013918685709315842,
+    -0.0011567074434508425,
+    -0.0007042007221223169,
+    0.0086951740511165,
+    0.9999612861099376
+  ],
+  "strafe_start_pose": [
+    0.4136086178057739,
+    0.005990991647061077,
+    -0.0013859528315633002,
+    -0.0016236009110540842,
+    -0.0023931945466631973,
+    0.004379992876508111,
+    0.999986234567156
+  ],
+  "stop_pose": [
+    0.4090850034688017,
+    0.031151502921264933,
+    -0.0011208097550942236,
+    -0.001270491068399657,
+    -0.0011467178232809864,
+    0.021970487499980484,
+    0.999757166136964
+  ],
+  "final_pose": [
+    0.4084887422271225,
+    0.03125793607565439,
+    -0.0011455307871859055,
+    -0.0006965148216219168,
+    -0.001251185280736605,
+    0.024242742676841896,
+    0.9997050763432744
+  ],
+  "samples": 418,
+  "date": "2026-11-28",
+  "backend": "Gazebo Harmonic 8.15.0 / Bullet Featherstone",
+  "base_revision": "7415812b",
+  "robot": "asset_elephant_myagv_pro_pro630_f100",
+  "gravity_m_s2": -9.81,
+  "payload": false,
+  "gui": false,
+  "change": "Use native convex hull handling for the same 60 independently convex FUJI passive roller meshes.",
+  "mesh_hull_volume_ratio": 1.0000000000000002,
+  "failed_gates": [
+    "lateral_y_m"
+  ],
+  "floor_contacts": {
+    "stationary": {
+      "samples": 50,
+      "instrumented": 49,
+      "distinct_roller_links": 8,
+      "other_links": {}
+    },
+    "forward": {
+      "samples": 67,
+      "instrumented": 67,
+      "distinct_roller_links": 54,
+      "other_links": {}
+    },
+    "strafe": {
+      "samples": 67,
+      "instrumented": 67,
+      "distinct_roller_links": 33,
+      "other_links": {}
+    }
+  },
+  "raw_sources": {
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-convex-Ifo5j1/mounted/report.json": "ef430eec6e8ba0e8b4d3de220a09e8ac50c8216532480157e5fc9696c7372472",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-convex-Ifo5j1/mounted/trace.json": "33a255d54de941cedd44ed17d9b23f11cd24c04f94decd80dc61e2cba4be3161",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-convex-Ifo5j1/mounted/world.sdf": "61030b222a4a97cec62f2c1029c8079243bb06c93bb48800572cd3bee49325fd",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-convex-Ifo5j1/mounted/controllers.log": "4cad0f06ac70ac8357a85e48a7bed9aa64671930d037b7accaf9505e8975355f",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-convex-Ifo5j1/mounted/gazebo.log": "7043636e2a21dd8470342d9312af4f3b933f69209c066f420559b0b545902e5e",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-convex-Ifo5j1/mounted/robot-state-publisher.log": "f62f0cb99370999efe8ff840fd5d25a97226a7cc9e91e1d9d5b1fe80c8c3f260",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-convex-Ifo5j1/model/robot.sdf": "ac30a4362925330d0c685c7dec663691abe9c330de2c8e67dfe9b96bb143362e",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-convex-Ifo5j1/qualifier-source.py": "66c92c5962f78dab1e482fed127792dd57ad8567ef69afc118480616087c1f2a"
+  }
+}
