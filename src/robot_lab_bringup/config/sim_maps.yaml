@@ -678,6 +678,13 @@ maps:
       y: '0.0'
       yaw: '0.0'
       z: '1.0'
+    # The GroundB floor collision is a box whose top is at z = 0.034 m. The
+    # X500 spawned at z = 0 with its gear under that face, and never lifted
+    # (V5, 2026-11-28).  It now starts on the floor surface.
+    flight_spawn:
+      x: 0.0
+      y: 0.0
+      z: 0.04
   terrain_heightfield:
     gazebo:
       world_name: terrain_heightfield

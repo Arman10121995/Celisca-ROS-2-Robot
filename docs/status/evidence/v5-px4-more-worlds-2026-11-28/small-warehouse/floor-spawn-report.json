@@ -1,0 +1,105 @@
+{
+  "robot": "px4_x500",
+  "backend": "gazebo",
+  "map": "small_warehouse",
+  "mode": "flight",
+  "passed": true,
+  "scope": "Normal owned Tk Run/Takeoff/seven direction buttons/altitude/release/Stop/publisher loss/Land. Native X500/PX4 and independent Gazebo body; one open static map, no obstacle planner.",
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=px4_x500 simulator:=gazebo use_sim_time:=false map_name:=small_warehouse world_package:=robot_lab_maps world_name:=small_warehouse world_path:=maps/small_warehouse/worlds/small_warehouse.world map_yaml:=maps/small_warehouse/maps/map.yaml mode:=flight gui:=false aerial_obstacles:=none",
+  "owned_pid": 1279315,
+  "neutral": {
+    "commands": 0,
+    "displacement_m": 0.0,
+    "armed": false
+  },
+  "takeoff_check_replies": [
+    ""
+  ],
+  "takeoff_check": {
+    "state": "clear",
+    "rise_m": 3.0,
+    "ceiling_limited": false,
+    "error": ""
+  },
+  "takeoff_height_m": 3.001082629750543,
+  "directions": {
+    "Turn Left": {
+      "yaw_rad": 0.6353536769108754,
+      "net_xy_m": 0.010625084191802433,
+      "command_max_yaw_rad_s": 0.3,
+      "stop": {
+        "drift_m": 0.012054573582055736,
+        "yaw_drift_rad": 0.0029179250800823726
+      }
+    },
+    "Turn Right": {
+      "yaw_rad": -0.6025959202515114,
+      "net_xy_m": 0.03129360982718776,
+      "command_max_yaw_rad_s": 0.3,
+      "stop": {
+        "drift_m": 0.048793779277988315,
+        "yaw_drift_rad": 0.0005639663255064976
+      }
+    },
+    "Forward": {
+      "body_frame_travel_m": [
+        0.5926325507791886,
+        -0.09670288862327388
+      ],
+      "stop": {
+        "drift_m": 0.1326939808073345,
+        "yaw_drift_rad": 0.00037302718646103645
+      }
+    },
+    "Reverse": {
+      "body_frame_travel_m": [
+        -0.6656319605501476,
+        0.04363874092807006
+      ],
+      "stop": {
+        "drift_m": 0.19399259238750105,
+        "yaw_drift_rad": 0.0007260532191715227
+      }
+    },
+    "Strafe L": {
+      "body_frame_travel_m": [
+        0.06579709537550545,
+        0.601323890903547
+      ],
+      "stop": {
+        "drift_m": 0.08706513604225863,
+        "yaw_drift_rad": 8.821694763754342e-05
+      }
+    },
+    "Strafe R": {
+      "body_frame_travel_m": [
+        -0.039178551501077095,
+        -0.6804459070294699
+      ],
+      "stop": {
+        "drift_m": 0.04051398259017246,
+        "yaw_drift_rad": 0.0004384746025831443
+      }
+    }
+  },
+  "altitude": {
+    "up": {
+      "height_change_m": 0.8041475604037824,
+      "stop": {
+        "drift_m": 0.04048675642727539,
+        "yaw_drift_rad": 0.0009030638730399069
+      }
+    },
+    "down": {
+      "height_change_m": -0.454855738514405,
+      "stop": {
+        "drift_m": 0.015695389768418107,
+        "yaw_drift_rad": 0.00016370938750538688
+      }
+    }
+  },
+  "publisher_loss_drift_m": 0.030399487544112463,
+  "landing_height_error_m": 1.9175366461343657e-07,
+  "rotor_max_rad_s": 88.55962864110789,
+  "launch_returncode": 0
+}

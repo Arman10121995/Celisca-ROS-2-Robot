@@ -152,3 +152,24 @@ def test_orientation_steps_are_explicit_normalized_and_mutually_exclusive():
                     dict(orientation_wxyz=[1.,0.,0.,0.],keep_orientation=True),dict(keep_orientation='yes')]:
         with pytest.raises(ValueError):
             validate_task(_task(dict(values,**invalid)),'src','scene',CHANNELS,allow_navigation=False)
+
+
+def test_small_warehouse_flight_spawn_stands_on_the_raised_floor():
+    """GroundB's collision box tops out 34 mm above z = 0; the X500 spawned
+    at z = 0 with its gear under that face and never lifted (2026-11-28)."""
+    pytest.importorskip("rclpy")
+    import numpy as np
+    import yaml
+    from robot_lab_utils.aerial_planning import StaticScene
+
+    profiles = Path(_HERE).parent / "config" / "sim_maps.yaml"
+    profile = yaml.safe_load(profiles.read_text())["maps"]["small_warehouse"]
+    world = profiles.parents[2] / "robot_lab_maps" / profile["gazebo"]["world_path"]
+    site = profile["flight_spawn"]
+    floor = next(shape for shape in StaticScene(world).shapes
+                 if "GroundB" in str(shape.get("model", "")))
+    surface, rotation = floor["surface"], floor["rotation"]
+    origin = (np.array([site["x"], site["y"], 1.0]) - floor["position"]) @ rotation
+    hits, _, _ = surface.ray.intersects_location([origin], [np.array([0., 0., -1.]) @ rotation])
+    top = max(float((hit @ rotation.T + floor["position"])[2]) for hit in hits)
+    assert 0.03 < top <= float(site["z"]) < top + 0.02

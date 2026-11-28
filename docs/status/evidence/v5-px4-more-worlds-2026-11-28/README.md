@@ -59,6 +59,30 @@ warehouse (14 × 21 × 9 m). How PX4's Gazebo Harmonic handles that shell is
 the leading suspect and is not yet tested. `bigger_warehouse` and
 `warehouse_demo`, with other shells, fly.
 
+## small_warehouse: the gear was under the floor (later, November 28)
+
+**Fixed; 13 of 13 worlds now pass.** The `GroundB_01` floor collision is a
+12-triangle box from z 0 to 0.124 m, posed 0.090 m down. Its top face is
+therefore at **+0.034 m**. The X500 spawned at z = 0, with its gear below
+that face, and a triangle mesh holds it from above. The takeoff check
+passed because it deliberately ignores the lowest 5 cm of the envelope.
+That allowance exists so estimator and contact sink do not reject the
+floor; a test covers it.
+
+- **Shell ruled out.** Dropping the WallB shell from the prepared world (a
+  diagnostic in the installed copy only, then restored) changed nothing
+  (`small-warehouse/no-wallb-report.json`).
+- **Fix.** An X500 `flight_spawn` at (0, 0, **0.04**) starts on the floor
+  surface. The ground robots already spawn at z 1.0 there.
+- **Result** (`small-warehouse/floor-spawn-report.json`): passed. The
+  check found 3.0 m clear, takeoff reached 3.00 m, and publisher-loss
+  drift was 0.03 m.
+- **Test.** `test_small_warehouse_flight_spawn_stands_on_the_raised_floor`
+  ray-casts the real floor mesh under the spawn.
+
+Remaining: a generic spawn-height probe for every world. Today each
+raised floor needs its own `flight_spawn`.
+
 ## Reproduce
 
 ```bash
