@@ -1,0 +1,148 @@
+{
+  "date": "2026-11-28",
+  "fixture": "Installed source F100 flange/gripper subset on a world-fixed flange with zero gravity.",
+  "simulator": "Gazebo Harmonic 8.15.0 / gz-physics 7.9.0 Bullet Featherstone",
+  "engine_command": "gz sim -s -r --physics-engine gz-physics-bullet-featherstone-plugin fixture.sdf",
+  "scope": "Fixed-flange single-shaft tracking on installed F100 geometry, including a 0.05 N m world-frame wrench on one passive link. Controller command is a measured operating response. The stage did not measure bilateral contact or a mobile fetch.",
+  "mobile_fetch_measured": false,
+  "follower_contact_measured": false,
+  "source_model": "/workspace/molar/robot_lab_runtime/external_assets/models/asset_elephant_myagv_pro_pro630_f100/4706a8649b7b92c65d761375c2b1875fad44259e2d4e8eefccff7a313c009067/drive.urdf",
+  "source_model_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+  "driver": "pro630_gripper_controller",
+  "followers": [
+    "pro630_gripper_base_to_gripper_left2",
+    "pro630_gripper_base_to_gripper_right2",
+    "pro630_gripper_base_to_gripper_right3",
+    "pro630_gripper_left3_to_gripper_left1",
+    "pro630_gripper_right3_to_gripper_right1"
+  ],
+  "maximum_permitted_shaft_effort_Nm": 0.8,
+  "maximum_permitted_shaft_speed_rad_s": 0.5,
+  "reflected_inertia_fixture_delta_kg_m2": [
+    0.0015,
+    0.0015,
+    0.003
+  ],
+  "results": {
+    "source_link_inertia": {
+      "max_follower_deviation_rad": 1.4901161193847656e-08,
+      "hold_shaft_rad": [
+        0.0028696474619209766,
+        0.21369290351867676
+      ],
+      "mean_hold_shaft_command_Nm": -0.1824561403508772,
+      "max_command_Nm": 0.8,
+      "last_shaft_rad": 0.1382235288619995,
+      "sample_count": 816,
+      "passed": false,
+      "max_measured_shaft_speed_rad_s": 100.0,
+      "raw_sources": {
+        "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/gazebo-f100-linkage-20261128-5nzF7s/report.json": "45b4d27fad5821319cf4a0c777f0fb17640f40e51b56862b9abe5d4b86120447",
+        "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/gazebo-f100-linkage-20261128-5nzF7s/trace.json": "e26421a3a7ded72d02bd69ac9f554fdb7104423b078f6406f5177e36a4a74b3e",
+        "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/gazebo-f100-linkage-20261128-5nzF7s/fixture.sdf": "f60fee7b1c993cde504f8dcca4d44c4667d0045277a97baabe645ba3f491a34c",
+        "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/gazebo-f100-linkage-20261128-5nzF7s/run.py": "f30c8470e24e899959a82069b85f6e2add7d114d0985750e9680269cf2b0090a",
+        "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/gazebo-f100-linkage-20261128-5nzF7s/sim.log": "d8360f22b10fa7a97b376e366bbd9241c556c0143138d5c449af5b8029e50ed2",
+        "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/gazebo-f100-linkage-20261128-5nzF7s/coupling.json": "3c7db58fa2253ede4fd729b040fcaed12fd5ae7c3e25faa907864e3206ecd46e"
+      }
+    },
+    "reflected_shaft_inertia": {
+      "max_follower_deviation_rad": 5.960464477539063e-08,
+      "hold_shaft_rad": [
+        0.5499944090843201,
+        0.5499951243400574
+      ],
+      "mean_hold_shaft_command_Nm": 1.3632587180241538e-05,
+      "max_command_Nm": 0.13617595367500357,
+      "last_shaft_rad": 5.515389389643133e-08,
+      "sample_count": 818,
+      "passed": true,
+      "max_measured_shaft_speed_rad_s": 0.2836962342262268,
+      "raw_sources": {
+        "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/gazebo-f100-inertia-20261128-Gof3vs/report.json": "071090149f6dd2cc75d50c58db677695e7a7514a13826ef7f1cff284e50a360c",
+        "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/gazebo-f100-inertia-20261128-Gof3vs/trace.json": "01884953f02c9980d77d7e3d3f3c7a241af5d5f4de341807637d7f7fcb026fc3",
+        "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/gazebo-f100-inertia-20261128-Gof3vs/fixture.sdf": "4befb4307b7c8a7123efe8a160e16764163e0cea624ae4288feec03e8098ca0c",
+        "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/gazebo-f100-inertia-20261128-Gof3vs/run.py": "f30c8470e24e899959a82069b85f6e2add7d114d0985750e9680269cf2b0090a",
+        "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/gazebo-f100-inertia-20261128-Gof3vs/sim.log": "d2fb4d1ff8a9e9d2bb1dd827d492ba201a6e82776f75b139c8443c60d920e587",
+        "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/gazebo-f100-inertia-20261128-Gof3vs/coupling.json": "3c7db58fa2253ede4fd729b040fcaed12fd5ae7c3e25faa907864e3206ecd46e"
+      }
+    },
+    "reflected_inertia_with_follower_wrench": {
+      "max_follower_deviation_rad": 5.960464477539063e-08,
+      "hold_shaft_rad": [
+        0.5576928853988647,
+        0.557694137096405
+      ],
+      "mean_hold_shaft_command_Nm": -0.04618031109506558,
+      "max_command_Nm": 0.18237021343004878,
+      "last_shaft_rad": 0.007699045818299055,
+      "sample_count": 817,
+      "passed": true,
+      "external_wrench_norm_Nm": 0.05,
+      "external_wrench_link": "f100_fixture::pro630_gripper_left2",
+      "external_wrench_world_torque_Nm": [
+        -4.26605084351e-06,
+        -0.0191343372044,
+        0.0461939078402
+      ],
+      "hold_shaft_command_delta_Nm": -0.046193943682245824,
+      "max_measured_shaft_speed_rad_s": 0.28369638323783875,
+      "raw_sources": {
+        "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/gazebo-f100-wrench-20261128-vPVm81/report.json": "2c1f02479be080b2f97fa426fc19fcf559b9f87b9f5edc4dc9fe3bdd3921ca27",
+        "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/gazebo-f100-wrench-20261128-vPVm81/trace.json": "7ffb08dd5f3929e5db43585e29e254f1e89393cc6364d6e034c4bf73f6cf09fc",
+        "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/gazebo-f100-wrench-20261128-vPVm81/fixture.sdf": "ed41556607fbcee9516e651101c89e1068a3c00f52e53cb9e6c823a4f6dd4add",
+        "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/gazebo-f100-wrench-20261128-vPVm81/run.py": "f30c8470e24e899959a82069b85f6e2add7d114d0985750e9680269cf2b0090a",
+        "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/gazebo-f100-wrench-20261128-vPVm81/sim.log": "e81adaecdfa2eea6f2d46ac4ca68954c61a6ed3f078d4c5786481d0a26acdf7b",
+        "/workspace/molar/robot_lab_runtime/pro630-gripper-20261120/gazebo-f100-wrench-20261128-vPVm81/coupling.json": "3c7db58fa2253ede4fd729b040fcaed12fd5ae7c3e25faa907864e3206ecd46e"
+      }
+    }
+  },
+  "harmonic_model_preparation": {
+    "qualified_scope": "SDF 1.11 validation of the mounted model and isolated native Harmonic controller plugin linkage",
+    "sdf_check_exit_code": 0,
+    "source_pin_for_control_plugin": "3f341cd49ed579cfb17422582eb14920c203f269",
+    "gazebo_library": "libgz-sim8.so.8",
+    "model_adaptations": {
+      "source_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+      "adjusted_wheel_inertia": {
+        "right_rear_wheel_link": {
+          "original_kg_m2": [
+            0.0004255370362818146,
+            0.0004260455529951324,
+            0.0008593557136654223
+          ],
+          "corrected_kg_m2": [
+            0.0004274807451135092,
+            0.00042798926182682697,
+            0.0008554682960020332
+          ]
+        }
+      },
+      "reflected_shaft_inertia_kg_m2": 0.003,
+      "powered_arm_joints": [
+        "pro630_joint1_to_base",
+        "pro630_joint2_to_joint1",
+        "pro630_joint3_to_joint2",
+        "pro630_joint4_to_joint3",
+        "pro630_joint5_to_joint4",
+        "pro630_joint6_to_joint5",
+        "pro630_gripper_controller"
+      ],
+      "passive_followers": [
+        "pro630_gripper_base_to_gripper_left2",
+        "pro630_gripper_left3_to_gripper_left1",
+        "pro630_gripper_base_to_gripper_right3",
+        "pro630_gripper_base_to_gripper_right2",
+        "pro630_gripper_right3_to_gripper_right1"
+      ]
+    },
+    "raw_sources": {
+      "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-model-7LiCAR/model/robot.sdf": "c72d3184957b32d65d93755986161d44c4bc2ccedd86a0f5b44774d7dc591f9e",
+      "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-model-7LiCAR/model/robot.urdf": "db0c0075f4bdda67ba8018440fe8cd18e8d7c5251aa139e74d5416f837c97741",
+      "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-model-7LiCAR/model/controllers.yaml": "716f6867771251b7d182eaff2609011bfb9d03adf2d5f9782b88d9abb133710e",
+      "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-model-7LiCAR/model/conversion.log": "5072bc8b3d1f7f218726de156c361b0978a75d0d3eed9bcaaef88a48e2cdf9c1",
+      "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-model-7LiCAR/model/adaptations.json": "38d248fed913c2edd7e2491b04e2f02d3ca8d7519d5bc43ade81b1ffcec31543",
+      "/workspace/molar/robot_lab_runtime/gazebo_harmonic/gz_ros2_control-0.7.21/install/gz_ros2_control/lib/libgz_ros2_control-system.so": "9174c64a2b3138a565c8917369b750fae0e09df4114b24254e5931ece0d165c3",
+      "/workspace/molar/robot_lab_runtime/gazebo_harmonic/gz_ros2_control-0.7.21/build.log": "ddbf6f519eca98e1a4d43503e3219d1e0509be72472753cc4d3f5af4c38812b4"
+    }
+  }
+}

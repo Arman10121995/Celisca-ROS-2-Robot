@@ -11,8 +11,10 @@ completing the Gazebo linkage.
 The original Stretch passed the camera-guided local cylinder pick and
 Pickup bench release. Preserve matched scene and source IDs, the stopped
 base gate, supported-release checks and the captured motor reference.
-The next Stretch workflow is loaded base transport with fresh custody and
-both navigation footprint acknowledgements. The Panda stepped-part
+The original Stretch also passed the 1.13 m loaded Nav2 leg with both
+costmap acknowledgements after correcting its odometry frame. Replay
+placement at a near-side Delivery bench offset with telescope alignment.
+Measure the held cylinder through the complete supported release. The Panda stepped-part
 placement in MuJoCo also passed. Preserve its full compound projection
 and measured upright, settled release.
 [Stretch receipt](status/evidence/r59-stretch-camera-2026-11-27/gui-camera-pick-supported-release-2026-11-28.json) · [Stepped part receipt](status/evidence/r57-urdf-arm-pick-place-2026-11-17/mujoco-gui-stepped-part-place-2026-11-28.json).

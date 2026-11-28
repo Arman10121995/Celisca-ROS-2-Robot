@@ -18,18 +18,35 @@ backend and execution path.
   thresholds. Archive the resolved profile, stage log and terminal report.
   [GUI procedure and qualifier](tutorials/myagv-pro.md#experimental-fetch-with-the-f100).
 - **F100 on Gazebo.** The installed Fortress physics-5 interface and the
-  newer physics-7 mimic constraint are different contracts. Begin with a
-  one-shaft, five-follower component fixture under load and measure follower
-  error, drive effort, and bilateral contact. Use those results when wiring
-  the combined model's base and shared articulation into the GUI. Keep the
-  validated Fortress projects on their existing engine during this work.
-  [Fortress collection versions](https://github.com/gazebosim/docs/blob/master/fortress/install.md) · [Gazebo Physics 7 mimic feature](https://gazebosim.org/api/physics/7/classgz_1_1physics_1_1SetMimicConstraintFeature.html).
+  newer physics-7 mimic constraint are different contracts. The Harmonic
+  Bullet Featherstone fixture now tracks all five followers and transmits
+  a known external wrench to the single shaft. Reuse its mounted gripper
+  geometry, effective shaft inertia and effort cap. Next measure bilateral
+  pad contact on the short block, then integrate the complete mobile base,
+  articulation and contact feedback into the GUI. Keep existing Fortress
+  projects on their current engine during this work. Run
+  `scripts/provision_harmonic_ros2_control.sh` for the isolated, pinned
+  Harmonic build. Its printed prefix links to `libgz-sim8`. Apply the
+  prefix only to the Harmonic launch. The system Humble package stays
+  available for Fortress. Run `scripts/prepare_f100_harmonic.py --urdf <installed-drive.urdf> --output <SSD-directory>`
+  to build the mounted robot SDF, ROS description and controller profile.
+  The generator checks the source receipt, makes the followers state-only
+  in ros2_control and authors their native SDF mimic constraints.
+  [Measured fixture](status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-linkage-fixture-2026-11-28.json) ·
+  [Humble build instructions](https://control.ros.org/humble/doc/gz_ros2_control/doc/index.html#building-from-source) · [Gazebo Physics 7 mimic feature](https://gazebosim.org/api/physics/7/classgz_1_1physics_1_1SetMimicConstraintFeature.html).
 - **Stretch loaded transport.** Reuse the tested original Stretch camera
   pickup on `mobile_manipulation_lab_cylinder`. The native Navigation
   workflow adds a destination and a named delivery support after the stow
   checkpoint. Record both costmap acknowledgements, the owned Nav2 action,
   independent base position, contact on both pads while carrying and the
-  supported release. [Camera setup](tutorials/rgbd-object-targets.md) · [Native task controls](tutorials/native-object-tasks.md).
+  supported release. Use `scripts/qualify_stretch_loaded_gui.py --output <SSD-directory>`
+  under Xvfb with the checkout sourced and the physics lock held. The
+  qualifier uses the normal Run and Arm controls and the matching tested
+  pinch offset. The link-frame repair passed loaded transit with a 98 mm
+  endpoint error. The center of the bench exceeded the arm's reach after
+  that arrival. The qualifier now uses the near-side support offset and
+  telescope alignment. Preserve the geometry gate during renewal.
+  [Camera setup](tutorials/rgbd-object-targets.md) · [Native task controls](tutorials/native-object-tasks.md).
 - **Panda workcell.** Use the authored `workcell_rgbd_pose` and RGB-D target
   binding for the cube. Record camera error before planning and actual
   object motion at lift and release. For the stepped part, the grasp is on

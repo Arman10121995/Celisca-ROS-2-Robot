@@ -12,6 +12,27 @@ in [the GUI report](gui-gripper-result.json). [Runtime hashes](runtime-sha256.tx
 | Open | 1.000 rad | 0.999997 rad | 0.0000068 rad | 2.21 s |
 | Close | 0.000 rad | 0.000003 rad | 0.0000071 rad | 2.23 s |
 
+## Gazebo Harmonic linkage fixture
+
+A fixed-flange fixture used the installed F100 geometry, Gazebo Harmonic
+8.15.0 and Bullet Featherstone. Native SDF mimic constraints connect all
+five passive followers to the one effort-controlled shaft. Using the
+original link inertia alone, the shaft oscillated and missed its target.
+An added shaft inertia of 0.003 kg·m² stabilized the fixture.
+
+With a 0.05 N·m external wrench on the left follower, the hold command
+changed by 0.0462 N·m at the single shaft. Peak shaft command was 0.182 N·m,
+peak measured angular speed was 0.284 rad/s, and all five follower angles
+tracked within 0.000001 rad. The receipt records raw artifacts and the
+installed model hash. Bilateral contact, a free payload and the mounted
+Gazebo GUI workflow remain open.
+[Fixture receipt](gazebo-harmonic-linkage-fixture-2026-11-28.json) · [Gazebo wrench interface](https://gazebosim.org/api/sim/8/classgz_1_1sim_1_1systems_1_1ApplyLinkWrench.html).
+
+The isolated Humble `gz_ros2_control` build now links to Harmonic
+`libgz-sim8`. Run `scripts/provision_harmonic_ros2_control.sh` from the
+workspace to reproduce the pinned build and check the library.
+[Upstream build instructions](https://control.ros.org/humble/doc/gz_ros2_control/doc/index.html#building-from-source).
+
 ## Live flange planning and CAD pads
 
 Both variants completed one **Plan pose → Execute plan** move in the normal

@@ -7,11 +7,11 @@ to the maps, robots and simulator versions in their receipts.
 
 | Area | Measured | Remaining |
 |---|---|---|
-| Ground mobility | Bumperbot and Labbot 16/16 on the four-backend navigation repeat. Four-wheel steering and mecanum 20/20. Car matrix 11/12. | More maps and seeds, actor maps, SLAM and 3D SLAM repeats, and the Isaac Ackermann goal abort. |
-| Legged | A1 and the recovered G1 policy passed 6/6 apiece on the November navigation course. | Go2 forward-arc clearance and stairs, B2 mission reliability, BHL balance and walking, and unqualified backends. |
-| Aerial | The X500 passed the manual GUI screen in all eight sampled Gazebo worlds after the Terrain Heightfield rerun. The moving-walker screen passed 3/3. | Remaining installed worlds, additional flight backends and larger formations. |
-| Manipulation | Panda cube 4/4, can 3/3, and the stepped part on MuJoCo. Shadow Hand 2/2 and TIAGo RGB-D fetch 2/2. The F100 completed MuJoCo Display and Navigation and PyBullet and Isaac Display fetches. Stretch completed a camera-guided local cylinder pickup and supported release in MuJoCo. | F100 Gazebo linkage and more maps and modes, loaded Stretch transport, arbitrary mesh payloads and additional camera-guided backends. |
-| Fleet, swarm and marine | Fleet Ward 3/3 and fleet-lift transports 3/3. Gazebo, MuJoCo and PyBullet concurrent Nav2 jobs 6/6. USV, AUV and ROV each passed the four-backend 8/8 round. | Open-RMF conflict/lift repeats, Isaac concurrency, swarm flocking and larger aerial formations, and broader marine and multi-leg missions. |
+| Ground mobility | Bumperbot and Labbot 16/16 on the four-backend navigation repeat. Four-wheel steering and mecanum 20/20. Car matrix 11/12 in the original round, with the Isaac Ackermann case passing the November 28 rerun. | More maps and seeds, actor maps, and SLAM and 3D SLAM repeats. |
+| Legged | A1 and the recovered G1 policy passed 6/6 apiece on the November navigation course. Go2 on MuJoCo and Isaac and one B2 case passed the November 28 tight-goal reruns. | Gazebo Go2 still aborted near goal B. Two other B2 cases missed the 0.30 m end tolerance. Stairs, BHL balance and walking, and unqualified backends remain open. |
+| Aerial | X500 manual GUI flight passed in eight earlier Gazebo worlds and 11 of 12 additional worlds. The moving-walker screen passed 3/3. | X500 takeoff in `small_warehouse`, remaining installed worlds, additional flight backends and larger formations. |
+| Manipulation | Panda cube 4/4, can 3/3, and stepped part on MuJoCo. Shadow Hand 2/2 and TIAGo RGB-D fetch 2/2. The F100 completed MuJoCo Display and Navigation and PyBullet and Isaac Display fetches. Stretch completed a local camera pick and release, and separately a loaded Nav2 transit in MuJoCo. | Complete Stretch delivery replay, bilateral F100 Gazebo contact and mounted fetch, more maps and modes, arbitrary mesh payloads, and additional camera-guided backends. |
+| Fleet, swarm and marine | Fleet Ward 3/3 and fleet-lift transports 3/3. Gazebo, MuJoCo and PyBullet concurrent Nav2 jobs 6/6. The Isaac coordinator round passed 5/5 jobs with a 1200% CPU budget. USV, AUV and ROV each passed the four-backend 8/8 round. | Open-RMF conflict and lift repeats, sustained swarm flocking travel, larger aerial formations, and broader marine and multi-leg missions. |
 | Release | Scoped runtime receipts and the current CI results are available. | Complete matrix, clean-host reproduction, comparison tutorials and optional hardware trials. |
 
 [Detailed implementation and validation queues](../../ROADMAP.md).
@@ -25,6 +25,24 @@ November 28 Claude: **V7 swarm flocking keeps the group together (implemented, e
 November 28 Claude: **V5 PX4 manual flight in 12 more worlds: 11 passed.** The X500 GUI screen flew the nav, office, warehouse, CELISCA floor 2, residential and stairs worlds (takeoff 2.91–3.10 m, publisher-loss drift ≤ 0.13 m). The takeoff check correctly refused two ground spawns (inside the residential table; beside a stair platform), and those worlds now carry X500 `flight_spawn`s that fly. small_warehouse arms but never lifts from two interior spots; a PX4 physics-step substitution had no effect and was reverted, and the building shell is the open suspect. [Round](evidence/v5-px4-more-worlds-2026-11-28/README.md)
 
 November 28 Claude: **V11 Isaac in the concurrent coordinator: 5 of 5.** The Bumperbot Nav2 workload passed on Isaac alone (0.031 / 0.017 m) and twice beside MuJoCo (MuJoCo kept real-time factor 0.96; Isaac 0.77). The first pass with the 800 % CPU budget stopped every Isaac job (its tree uses about 1000 %), which left MuJoCo passing beside it; Isaac now needs `max_cpu_percent: 1200`. [Round](evidence/v11-isaac-concurrency-2026-11-28/README.md)
+
+November 28 Codex: the original Stretch carried the camera-picked cylinder
+1.13 m through the normal MuJoCo GUI. Both costmaps acknowledged the loaded
+outline. The measured base settled 98 mm and 0.029 rad from the goal with
+opposing pad contact. The center-bench reach then exceeded the stopped
+arm's workspace. The GUI now lets an operator offset a named support
+target and align it to the telescope. A planning replay at the measured
+arrival found collision-inspected approach and descent routes. The physical
+release remains pending.
+[Odometry frame diagnosis](evidence/r59-stretch-camera-2026-11-27/gui-loaded-nav-frame-diagnosis-2026-11-28.json) · [Loaded transit](evidence/r59-stretch-camera-2026-11-27/gui-loaded-nav-baseframe-2026-11-28.json) · [Bench planning replay](evidence/r59-stretch-camera-2026-11-27/delivery-bench-planning-replay-2026-11-28.json).
+
+November 28 Codex: a fixed-flange F100 component on Gazebo Harmonic tracked
+all five passive followers from one effort-controlled shaft. The shaft
+responded to a 0.05 N·m external wrench on a follower. The prior run
+oscillated with the original link inertias. Bilateral contact and the full
+mobile Gazebo workflow remain open. The mounted model now passes SDF 1.11
+validation and the isolated Humble controller plug-in links to Harmonic.
+[Fixture and model evidence](evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-linkage-fixture-2026-11-28.json).
 
 November 28 Codex: Isaac completed the normal F100 GUI short-block fetch
 with bounded native gravity compensation. Residual alignment was 0.96 mm,
