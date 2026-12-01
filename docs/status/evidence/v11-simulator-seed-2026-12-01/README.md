@@ -21,7 +21,7 @@ seed application "needs its explicit contract".
 
 The job's `run.json` carries the record as `simulator_seed`. The Nav2
 workload's mission result now fills `simulator_seed_applied` from it; it
-was always `null` before. Tests: `test_simulator_seed.py`.
+was always `null` before. Tests: `test_coordinator_seed_and_reset.py`.
 
 ## Live check
 
