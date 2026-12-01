@@ -268,7 +268,7 @@ def check_extent(metadata, image, shapes, generation):
                 'warnings': ['world contributes no non-plane bounds']}
     bounds = np.asarray(bounds, dtype=float)
     reach = np.max(np.abs(bounds), axis=0) + 2.0
-    expected_sizes = np.ceil(2 * reach / res) * res
+    expected_sizes = np.ceil(reach / res) * 2 * res      # the generator's even cell count
     expected_cells = np.round(expected_sizes / res).astype(int)
     actual_cells = np.array([width, height])
     delta = np.abs(actual_cells - expected_cells)

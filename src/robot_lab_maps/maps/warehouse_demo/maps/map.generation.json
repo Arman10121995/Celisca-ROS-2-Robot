@@ -1,0 +1,57 @@
+{
+  "source_world": "/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab_maps/maps/warehouse_demo/worlds/warehouse_demo.world",
+  "source_sha256": "3d5bd0c187b9713ac8fb0307e27be7bcbc68df9a6dbef27a165fa761f414eece",
+  "mesh_sha256": {
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_models/share/robot_lab_models/models/aws_robomaker_warehouse_ShelfD_01/meshes/aws_robomaker_warehouse_ShelfD_01_collision.DAE": "1ecb3254a361230311251886165dab5150ba006088e5f1ad94284ae5c2fc6364",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_models/share/robot_lab_models/models/aws_robomaker_warehouse_ShelfE_01/meshes/aws_robomaker_warehouse_ShelfE_01_collision.DAE": "ae1d25d5770ab46af26d27f60e36a5cab3fd506401a3e07b73b44eb0b4cdf920",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_models/share/robot_lab_models/models/aws_robomaker_warehouse_Bucket_01/meshes/aws_robomaker_warehouse_Bucket_01_collision.DAE": "c619575cdd23ec8f42fb583317f619ff8b74f287dc7a46ebb5b9837e76d3c28b"
+  },
+  "mesh_slice_paths": 112,
+  "model_search_dirs": [
+    "/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab_maps/maps/warehouse_demo/worlds",
+    "/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab_maps/maps/warehouse_demo/models",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_models/share/robot_lab_models/models",
+    "robot_lab_runtime/external_assets/extracted/gazebo_world_dataset/9d26e1f41cd7979bbee66ed852e7ef316e22b19f/bookstore/models",
+    "robot_lab_runtime/external_assets/extracted/gazebo_world_dataset/9d26e1f41cd7979bbee66ed852e7ef316e22b19f/office/models",
+    "robot_lab_runtime/external_assets/extracted/gazebo_world_dataset/9d26e1f41cd7979bbee66ed852e7ef316e22b19f/small_house/models"
+  ],
+  "mesh_mask_cells": 647,
+  "collision_count": 0,
+  "projection_recipe": "complete-static-height-slice-v4",
+  "terrain_slice_polygons": 0,
+  "heightfield_count": 0,
+  "resolution_m": 0.05,
+  "slice_height_m": 0.04,
+  "slice_heights_m": [
+    0.04,
+    0.3
+  ],
+  "seed_xy": [
+    0.0,
+    0.0
+  ],
+  "skipped_dynamic_actors": [],
+  "engine": "robotics-upo Fortress 317a17d4dc8004e14299d767278f0ecbcb857819 + Robot Lab mesh collision mask",
+  "limits": "Static height slice, conservative AABB checks; heightmap cells are solid at or above the slice, so a multilevel terrain is not fully represented; preview is not navigation qualification",
+  "output_yaml": "robot_lab_runtime/v2-placeholder-grids-20261201/warehouse_demo-even/warehouse_demo-20261201-140900-fba1e6/warehouse_demo.yaml",
+  "free_cells": 51074,
+  "occupied_cells": 336,
+  "unknown_cells": 670,
+  "shape": [
+    186,
+    280
+  ],
+  "origin": [
+    -7,
+    -4.65,
+    0.0
+  ],
+  "regions_mode": "seed",
+  "regions": 2,
+  "enclosed_regions": 1,
+  "seed_region": 1,
+  "artifact_sha256": {
+    ".yaml": "7171e7e933ee5f7e8b6a0302418ecb1c8c34efa0bff6f7c9452c9dec39bfa5cd",
+    ".pgm": "06956c48fc201ba97e26837d14ad8c9e5fbb31d8249eb65e70c844c34ca113d5"
+  }
+}

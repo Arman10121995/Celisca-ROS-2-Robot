@@ -148,7 +148,9 @@ maps:
       x: '0.0'
       y: '0.0'
       yaw: '0.0'
-      z: '0.5'
+      # 0.1 m as in the nav worlds: from 0.5 m Bumperbot landed in Gazebo's
+      # floor and spun its wheels (simple_office, V2 2026-12-01).
+      z: '0.1'
   celisca_f1_actor:
     gazebo:
       world_name: celisca_f1_actor
@@ -859,7 +861,9 @@ maps:
       x: '0.0'
       y: '0.0'
       yaw: '0.0'
-      z: '0.5'
+      # 0.1 m as in the nav worlds: from 0.5 m Bumperbot landed in Gazebo's
+      # floor and spun its wheels (simple_office, V2 2026-12-01).
+      z: '0.1'
   mobile_fetch_lab:
     gazebo:
       world_name: mobile_fetch_lab

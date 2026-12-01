@@ -130,7 +130,9 @@ def prepare_mapping_world(source,destination,output,resolution,height,seed):
             for signs in itertools.product((-1,1),repeat=3):
                 bounds.append(np.array(shape['position'])+_rotate(extent*np.array(signs),shape['orientation']))
     reach=np.max(np.abs(np.asarray(bounds)[:,:2]),axis=0)+2 if bounds else np.array([10.,10.])
-    sizes=np.ceil(2*reach/resolution)*resolution
+    # An even cell count keeps the centred origin on a cell boundary; an odd
+    # one put warehouse_demo's origin half a cell off (V2, 2026-12-01).
+    sizes=np.ceil(reach/resolution)*2*resolution
     if np.prod(sizes/resolution)>4_000_000:
         raise ValueError('More than 4 million grid cells; choose a coarser resolution')
     width,height_cells=(int(v/resolution) for v in sizes)
