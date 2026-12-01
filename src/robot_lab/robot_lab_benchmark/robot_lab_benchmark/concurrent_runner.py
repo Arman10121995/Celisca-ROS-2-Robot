@@ -32,6 +32,9 @@ class RunSpec:
     seed: int = 42
     record_bag: bool = False
     readiness_topic: str = '/clock'
+    # How long the readiness stream may pause before the job is stopped.  A
+    # shared world loading many members can hold Gazebo's clock longer.
+    readiness_stall_s: float = 10.
     workload: dict = field(default_factory=dict)
 
     def validate(self):
@@ -65,7 +68,7 @@ class RunSpec:
                 raise ValueError('The built-in Nav2 workload requires the actual navigation launch workflow.')
         if self.readiness_topic not in ('/clock', '/px4/odometry', '/aerial_swarm/state'):
             raise ValueError('Readiness uses actual /clock or PX4 FCU /px4/odometry messages')
-        for name in ('duration_s', 'startup_timeout_s', 'max_rss_mb', 'max_cpu_percent', 'max_log_mb'):
+        for name in ('duration_s', 'startup_timeout_s', 'max_rss_mb', 'max_cpu_percent', 'max_log_mb', 'readiness_stall_s'):
             value = float(getattr(self, name))
             if not math.isfinite(value) or value <= 0:
                 raise ValueError(name+' must be positive and finite')
@@ -258,7 +261,7 @@ class ConcurrentRunner:
             command=command, task_command=specification.task_command,
             workload=specification.workload or None,
             selection=specification.selection, seed_requested=specification.seed,
-            readiness_topic=specification.readiness_topic,
+            readiness_topic=specification.readiness_topic, readiness_stall_s=specification.readiness_stall_s,
             source=self.provenance, requested_budgets=dict(duration_s=specification.duration_s,
                 startup_timeout_s=specification.startup_timeout_s, max_rss_mb=specification.max_rss_mb,
                 max_cpu_percent=specification.max_cpu_percent, max_artifact_mb=specification.max_log_mb),
@@ -377,7 +380,7 @@ class ConcurrentRunner:
                     result['state'] = 'task_process_completed'
                     result['task_returncode'] = task.returncode
                     break
-                if ready_at is not None and now-summary.get('last_topic_monotonic', {}).get(specification.readiness_topic, now) > 10:
+                if ready_at is not None and now-summary.get('last_topic_monotonic', {}).get(specification.readiness_topic, now) > specification.readiness_stall_s:
                     result['state'] = 'readiness_stream_stalled'
                     break
                 time.sleep(.25)

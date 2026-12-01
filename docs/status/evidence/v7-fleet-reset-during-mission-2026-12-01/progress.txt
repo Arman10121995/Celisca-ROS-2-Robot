@@ -17,3 +17,19 @@ ALLDONE
 fleet4_mid1 exit=0 {"reset_rc": 0, "ack": true, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "task_process_completed", "mission": null, "cleanup": true}
 fleet4_mid2 exit=0 {"reset_rc": 0, "ack": true, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "task_process_completed", "mission": null, "cleanup": true}
 ALLDONE
+--- six- and eight-member cases added
+fleet6_mid1 exit=0 {"reset_rc": 0, "ack": true, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "task_process_completed", "mission": null, "cleanup": true}
+fleet6_mid2 exit=0 {"reset_rc": 0, "ack": true, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "task_process_completed", "mission": null, "cleanup": true}
+fleet8_mid1 exit=0 {"reset_rc": null, "ack": false, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "readiness_stream_stalled", "mission": null, "cleanup": true}
+ALLDONE
+--- eight members again with readiness_stall_s 120 (fleet8s)
+fleet8s_mid1 exit=0 {"reset_rc": null, "ack": false, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "process_exited", "mission": null, "cleanup": true}
+ALLDONE
+--- spawner switch/service timeouts 60 s; eight members again (fleet8s_mid2)
+fleet8s_mid2 exit=0 {"reset_rc": null, "ack": false, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "task_process_completed", "mission": {"schema": "robot_lab.measured_fleet_result.v1", 
+ALLDONE
+--- fleet workload startup_s 240 for eight members; reset at 150 s (fleet8s_r150_1)
+fleet8s_r150_1 exit=0 {"reset_rc": 0, "ack": true, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "task_process_completed", "mission": null, "cleanup": true}
+ALLDONE
+fleet8s_r150_2 exit=0 {"reset_rc": null, "ack": false, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "task_process_completed", "mission": {"schema": "robot_lab.measured_fleet_result.v1", 
+ALLDONE

@@ -96,7 +96,11 @@ def _setup(context):
         controller_spawners.append(Node(package='controller_manager', executable='spawner',
             name='controllers_' + name, namespace=name,
             arguments=['joint_state_broadcaster', 'robot_lab_controller', '--controller-manager', '/' + name + '/controller_manager',
-                       '--controller-manager-timeout', '60', '--param-file', member['controller_file']],
+                       '--controller-manager-timeout', '60', '--param-file', member['controller_file'],
+                       # The 5 s default switch timeout is wall time; while Gazebo
+                       # loads eight members, alpha's switch timed out and the
+                       # session shut down (V7, 2026-12-01).
+                       '--switch-timeout', '60', '--service-call-timeout', '60'],
             parameters=[{'use_sim_time': True}], output='screen'))
         cargo = member.get('cargo_config')
         if cargo:

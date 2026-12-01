@@ -54,3 +54,12 @@ def test_reset_is_refused_once_the_run_has_finished():
         with pytest.raises(ValueError, match='finished'):
             _runner_with(job).reset('job')
         assert not job.get('workload_invalidated')
+
+
+def test_readiness_stall_window_defaults_to_ten_seconds_and_must_be_positive():
+    from robot_lab_benchmark.concurrent_runner import RunSpec
+    spec = RunSpec(command=LAUNCH)
+    spec.validate()
+    assert spec.readiness_stall_s == 10.
+    with pytest.raises(ValueError, match='readiness_stall_s'):
+        RunSpec(command=LAUNCH, readiness_stall_s=0).validate()

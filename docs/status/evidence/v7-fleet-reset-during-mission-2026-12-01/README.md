@@ -1,9 +1,11 @@
 # V7: fleet reset during a running fleet mission (December 1, 2026)
 
-**Status: 8 of 8 fleet resets of a running mission passed by truth (two
-members ×3, four members ×5), and each result was invalidated, not scored.
-A ninth reset, requested after the mission had already finished, exposed a
-coordinator race, now fixed.** The session is `fleet_demo`: alpha is a Bumperbot and beta a
+**Status: every reset that reached a running mission passed by truth, 11 of
+11: two members ×3, four ×5, six ×2 and eight ×1. Each result was
+invalidated, not scored. A reset requested after a mission had finished
+exposed a coordinator race, now fixed. Eight members needed three startup
+fixes, and one of their two missions stopped itself under load before its
+reset.** The session is `fleet_demo`: alpha is a Bumperbot and beta a
 labbot, in one Gazebo `nav_empty` world with Nav2 per member. The workload
 is the coordinator's fleet Nav2 workload from the October 27 GUI
 measurement: alpha to (0.3, −0.5) and beta to (0.3, −1.5). The runs used
@@ -77,6 +79,37 @@ workload has exited: "The run has finished; its result stands". `execute`
 marks the job finished before it starts cleanup. Test:
 `test_reset_is_refused_once_the_run_has_finished`.
 
+## Six and eight Bumperbots (`session-6.yaml`, `session-8.yaml`)
+
+The layout is the four-member one, with members 1 m apart in y from −2.5
+to 2.5 m (six) or −3.5 to 3.5 m (eight). Traffic is serial.
+
+| Case | Reset after | Outcome |
+|---|---|---|
+| fleet6_mid1 | 50 s | **reset passed**: alpha 1.74 m out, the rest queued; all six back and settled in 1.02 s sim (3.59 s wall) |
+| fleet6_mid2 | 50 s | **reset passed**: alpha 1.78 m out; all six settled in 1.01 s sim (3.67 s wall) |
+| fleet8_mid1 | 50 s | no session: Gazebo's `/clock` paused while eight members loaded, and the coordinator stopped the job after 10 s without readiness |
+| fleet8s_mid1 | 50 s | no session: with a 120 s readiness window, alpha's controller switch timed out (spawner default 5 s wall) and the shared world shut down |
+| fleet8s_mid2 | 50 s | session ran; the fleet workload's 45 s startup deadline for the operator lease expired first. The reset was refused, as the run had finished |
+| fleet8s_r150_1 | 150 s | **reset passed**: alpha 1.87 m and beta 1.89 m at their goals, delta 0.84 m under way; all eight back and settled in 1.06 s sim (5.92 s wall), clock continuous |
+| fleet8s_r150_2 | 150 s | the mission stopped itself at 39 s sim when zeta's feedback went stale ("Physical peer feedback lost"), so the reset was refused |
+
+Peak usage: six members about 5.1 GB and 990 % CPU; eight about 6.9 GB
+and 1040 % of the 12-core host.
+
+Three changes made eight members start:
+- **Shared-world controller spawners** take `--switch-timeout 60` and
+  `--service-call-timeout 60`. These match their existing 60 s
+  controller-manager timeout.
+- **The coordinator's readiness stall window** is a `RunSpec` field,
+  `readiness_stall_s`. The default stays 10 s; `fleet8s.json` uses 120 s.
+- **The fleet workload's startup deadline** is a validated field,
+  `startup_s`: default 45 s, range 10–600 s. `fleet8s.json` uses 240 s.
+
+At eight members, one of the two runs lost a member's feedback under load,
+and the fleet's own safety stop ended it. Eight members on this host are at
+its limit.
+
 ## Notes
 
 - **The probe's printed `ack` was false for case 1.** It only parsed a
@@ -86,8 +119,8 @@ marks the job finished before it starts cleanup. Test:
 - **The single-robot truth listener has nothing to read here.** The fleet
   publishes namespaced truth, so the per-member truth comes from
   `fleet_reset.py`'s trace in each report.
-- **Fleets of five to eight members were not run.** R10.1 asks for 3–8
-  members; these runs had two and four.
+- **Five- and seven-member fleets were not run**, and eight members passed
+  one reset in two attempts. R10.1 asks for 3–8 members.
 
 ## Reproduce
 

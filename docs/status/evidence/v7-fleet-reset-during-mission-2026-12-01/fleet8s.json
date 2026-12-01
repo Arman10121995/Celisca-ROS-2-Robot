@@ -1,0 +1,87 @@
+[
+ {
+  "command": [
+   "ros2",
+   "launch",
+   "robot_lab_bringup",
+   "shared_world.launch.py",
+   "session:=/workspace/molar/ros_ws/bumperbot_ws/docs/status/evidence/v7-fleet-reset-during-mission-2026-12-01/session-8.yaml",
+   "map_name:=nav_empty",
+   "navigation:=true",
+   "gui:=false",
+   "rviz:=false"
+  ],
+  "duration_s": 900,
+  "startup_timeout_s": 600,
+  "max_rss_mb": 24576,
+  "max_cpu_percent": 1200,
+  "max_log_mb": 256,
+  "readiness_topic": "/clock",
+  "selection": {
+   "robot": "8_bumperbots",
+   "map": "nav_empty",
+   "backend": "gazebo",
+   "mode": "fleet"
+  },
+  "seed": 42,
+  "record_bag": false,
+  "task_command": [],
+  "workload": {
+   "schema": "robot_lab.fleet_workload.v1",
+   "fleet_goals": [
+    {
+     "id": "alpha",
+     "x": 1.0,
+     "y": -3.5,
+     "yaw": 0.0
+    },
+    {
+     "id": "beta",
+     "x": 1.0,
+     "y": -2.5,
+     "yaw": 0.0
+    },
+    {
+     "id": "gamma",
+     "x": 1.0,
+     "y": -1.5,
+     "yaw": 0.0
+    },
+    {
+     "id": "delta",
+     "x": 1.0,
+     "y": -0.5,
+     "yaw": 0.0
+    },
+    {
+     "id": "epsilon",
+     "x": 1.0,
+     "y": 0.5,
+     "yaw": 0.0
+    },
+    {
+     "id": "zeta",
+     "x": 1.0,
+     "y": 1.5,
+     "yaw": 0.0
+    },
+    {
+     "id": "eta",
+     "x": 1.0,
+     "y": 2.5,
+     "yaw": 0.0
+    },
+    {
+     "id": "theta",
+     "x": 1.0,
+     "y": 3.5,
+     "yaw": 0.0
+    }
+   ],
+   "truth_coordinates": "selected_world",
+   "timeout_s": 360.0,
+   "startup_s": 240.0
+  },
+  "readiness_stall_s": 120.0
+ }
+]

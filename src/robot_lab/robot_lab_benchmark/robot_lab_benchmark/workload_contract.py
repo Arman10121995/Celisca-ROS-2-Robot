@@ -74,7 +74,12 @@ def validate_workload(document):
             raise ValueError('Fleet timeout must be 30–900 seconds.')
         if 'fleet_id' in document and (not isinstance(document['fleet_id'],str) or not 1 <= len(document['fleet_id']) <= 80):
             raise ValueError('Expected fleet session identity must be a bounded string.')
-        return dict(document, fleet_goals=validated, timeout_s=timeout)
+        # How long the session may take to publish state and grant the
+        # operator lease; a larger shared world starts its members in turn.
+        startup = float(document.get('startup_s', 45.))
+        if not math.isfinite(startup) or not 10 <= startup <= 600:
+            raise ValueError('Fleet startup deadline must be 10–600 seconds.')
+        return dict(document, fleet_goals=validated, timeout_s=timeout, startup_s=startup)
     elif schema == 'robot_lab.extension_workload.v1':
         from .extension_contract import validate
         return validate(document)

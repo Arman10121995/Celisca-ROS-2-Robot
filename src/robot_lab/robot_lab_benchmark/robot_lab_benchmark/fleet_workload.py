@@ -123,13 +123,13 @@ class FleetWorkload(Node):
         if self.complete:return
         if now-self.started>self.specification.get('timeout_s',360.):self.fail('Measured fleet workload timed out');return
         if self.runtime is None:
-            if now-self.started>45.:self.fail('No actual fleet feedback within startup deadline')
+            if now-self.started>self.specification.get('startup_s',45.):self.fail('No actual fleet feedback within startup deadline')
             return
         if now-self.state_at>1. or now-self.clock_at>1.:self.fail('Actual fleet feedback or clock lost');return
         if now-self.hb_at>.2:
             self.hb_at=now;self.heartbeat.publish(String(data=json.dumps(dict(session_id=self.session_id,operator_id=self.operator))))
         if self.runtime['operator_id']!=self.operator:
-            if self.owned or now-self.started>45.:self.fail('Live fleet operator lease unavailable/lost')
+            if self.owned or now-self.started>self.specification.get('startup_s',45.):self.fail('Live fleet operator lease unavailable/lost')
             return
         self.owned=True;members={m['id']:m for m in self.runtime['members']}
         selected={g['id'] for g in self.specification['fleet_goals']}

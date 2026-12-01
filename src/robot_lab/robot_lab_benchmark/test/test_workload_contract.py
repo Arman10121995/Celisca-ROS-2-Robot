@@ -130,6 +130,17 @@ def test_fleet_requires_named_real_members_finite_goals_and_selected_world():
                 truth_coordinates='selected_world',fleet_goals=goals))
 
 
+def test_fleet_startup_deadline_defaults_to_45_s_and_is_bounded():
+    """V7: an eight-member session needs longer than 45 s to grant the lease (2026-12-01)."""
+    base = dict(schema=contract.FLEET_WORKLOAD_SCHEMA, truth_coordinates='selected_world',
+                fleet_goals=[dict(id='alpha', x=0, y=0, yaw=0)])
+    assert contract.validate_workload(dict(base))['startup_s'] == 45.
+    assert contract.validate_workload(dict(base, startup_s=240))['startup_s'] == 240.
+    for value in (5, 900, float('nan')):
+        with pytest.raises(ValueError, match='startup'):
+            contract.validate_workload(dict(base, startup_s=value))
+
+
 def test_fleet_result_rejects_old_simulated_and_unbound_completion(tmp_path):
     _write_fleet(tmp_path,producer_sha256=None,trace_sha256=None)
     result,error=contract.read_result(tmp_path,'run',7,_fleet_spec())
