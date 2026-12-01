@@ -70,9 +70,14 @@ and is off by default.
 
 `localization_health:=true` starts a monitor that publishes the scan-to-map
 agreement at the localization estimate on `/localization/health`; the
-mission checker records it with every goal result. A score below 0.6 flags a
-likely wrong estimate (or a faulted scan) without using truth
+mission checker records it with every goal result, and the GUI's Live Monitor
+shows it in a Localization health card (OK / DEGRADED with the score). A score
+below 0.6 flags a likely wrong estimate (or a faulted scan) without using truth
 ([round](../status/evidence/v9-localization-health-2026-12-01/README.md)).
+In walled worlds it flagged 9 of 11 goals Nav2 reported reached while truth
+disagreed; in open rooms (simple_office, the warehouses) its Gazebo scores were
+low even when well localized, so do not rely on it there
+([Gazebo/Isaac round](../status/evidence/v9-gazebo-isaac-faults-2026-12-01/README.md)).
 
 ## Faults
 

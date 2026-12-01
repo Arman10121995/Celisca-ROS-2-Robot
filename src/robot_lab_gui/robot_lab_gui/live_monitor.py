@@ -13,6 +13,7 @@ try:
     from sensor_msgs.msg import LaserScan, Imu
     from nav_msgs.msg import Odometry
     from rosgraph_msgs.msg import Clock
+    from std_msgs.msg import String
     ROS_AVAILABLE = True
 except ImportError:
     ROS_AVAILABLE = False
@@ -114,6 +115,9 @@ class LiveMonitorTab(ttk.Frame):
 
         imu_card = self._make_card(left, "IMU", 1)
         self._build_imu(imu_card)
+
+        health_card = self._make_card(left, "Localization health", 2)
+        self._build_health(health_card)
 
         scan_card = self._make_card(right, "Laser Scan", 0)
         self._build_scan(scan_card)
@@ -220,6 +224,8 @@ class LiveMonitorTab(ttk.Frame):
                 self._node.create_subscription(Imu, "/imu/out", self._on_imu, qos))
             self._subscriptions.append(
                 self._node.create_subscription(Clock, "/clock", self._on_clock, 10))
+            self._subscriptions.append(
+                self._node.create_subscription(String, "/localization/health", self._on_health, 10))
             while self._running:
                 executor.spin_once(timeout_sec=.1)
         except Exception as exc:
@@ -266,6 +272,13 @@ class LiveMonitorTab(ttk.Frame):
             "wx": g.x, "wy": g.y, "wz": g.z,
         })
 
+    def _on_health(self, msg):
+        import json
+        try:
+            self._health = json.loads(msg.data)
+        except ValueError:
+            pass
+
     def _on_clock(self, msg):
         self._clock_buf.append(float(msg.clock.sec) + float(msg.clock.nanosec) * 1e-9)
 
@@ -303,6 +316,11 @@ class LiveMonitorTab(ttk.Frame):
                     sc["n"], sc["valid"], sc["min"], sc["max"],
                     sc["angle_min"], sc["angle_max"]))
             self.scan_text.configure(state="disabled")
+        health = self._health
+        if health and health.get('score') is not None:
+            self.health_var.set('%s  score %.2f (threshold %.2f)' % (
+                'OK' if health.get('healthy') else 'DEGRADED', health['score'], health.get('threshold', 0.)))
+            self.health_label.configure(fg=ACCENT_GREEN if health.get('healthy') else ACCENT_RED)
         self.sample_var.set("odom %d | scan %d | imu %d" % (
             len(self._odom_buf), len(self._scan_buf), len(self._imu_buf)))
         if self._clock_buf:
@@ -320,6 +338,16 @@ class LiveMonitorTab(ttk.Frame):
         self.scan_text.grid(row=0, column=0, sticky="nsew")
         self.scan_text.insert("1.0", "Waiting for /scan messages...")
         self.scan_text.configure(state="disabled")
+
+    def _build_health(self, parent):
+        # Scan-to-map agreement at the localization estimate, published when
+        # the session runs localization_health:=true (V9). It warns; the scan
+        # itself may be the faulty side.
+        self._health = None
+        self.health_var = tk.StringVar(value='No /localization/health (launch with localization_health:=true)')
+        self.health_label = tk.Label(parent, textvariable=self.health_var, bg=BG_CARD, fg=FG_MUTED,
+                                     font=self.app.fonts.get("mono_small", ("Courier", 9)))
+        self.health_label.grid(row=0, column=0, sticky="w")
 
     def _build_clock(self, parent):
         self.sample_var = tk.StringVar(value="odom 0 | scan 0 | imu 0")

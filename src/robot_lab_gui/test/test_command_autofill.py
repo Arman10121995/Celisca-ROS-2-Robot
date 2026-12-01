@@ -1221,3 +1221,18 @@ def test_walking_robots_get_their_policy_for_mapping_and_navigation(app):
     assert "legged_policy:=go2_himloco" in displayed_command(app)
     app.mode_buttons["slam"].invoke()
     assert "legged_policy:=go2_himloco" in displayed_command(app)
+
+
+def test_live_monitor_shows_localization_health(app):
+    """V9: the scan-to-map health of /localization/health is shown with its verdict."""
+    import json
+    from std_msgs.msg import String
+    from robot_lab_gui.live_monitor import LiveMonitorTab
+    monitor = LiveMonitorTab(app.notebook, app)
+    assert 'localization_health:=true' in monitor.health_var.get()
+    monitor._on_health(String(data=json.dumps(dict(score=.31, healthy=False, threshold=.6))))
+    monitor._refresh_labels()
+    assert monitor.health_var.get().startswith('DEGRADED') and '0.31' in monitor.health_var.get()
+    monitor._on_health(String(data=json.dumps(dict(score=.98, healthy=True, threshold=.6))))
+    monitor._refresh_labels()
+    assert monitor.health_var.get().startswith('OK')
