@@ -1,0 +1,654 @@
+{
+ "trials": {
+  "backstepping_controller_seed11": {
+   "october": {
+    "crosstrack_rms_cm": 4.79568916981275,
+    "amcl_error_rms_cm": 7.224331298089673,
+    "plan_turn_rad_per_m": 0.3916542022711111,
+    "cmd_per_sim_s": 16.979166666666664,
+    "truth_per_sim_s": 50.01157407407407,
+    "plans": 75
+   },
+   "november": {
+    "crosstrack_rms_cm": 5.03992695529642,
+    "amcl_error_rms_cm": 6.898054713135987,
+    "plan_turn_rad_per_m": 0.4083538623496137,
+    "cmd_per_sim_s": 16.912972085385878,
+    "truth_per_sim_s": 50.01172882946282,
+    "plans": 73
+   }
+  },
+  "backstepping_controller_seed23": {
+   "october": {
+    "crosstrack_rms_cm": 6.321324377949638,
+    "amcl_error_rms_cm": 8.343084005085027,
+    "plan_turn_rad_per_m": 0.3978560645731794,
+    "cmd_per_sim_s": 16.96344892221181,
+    "truth_per_sim_s": 50.011715089034674,
+    "plans": 74
+   },
+   "november": {
+    "crosstrack_rms_cm": 5.816376326065357,
+    "amcl_error_rms_cm": 7.837333247549351,
+    "plan_turn_rad_per_m": 0.39758316809562494,
+    "cmd_per_sim_s": 16.902905740609498,
+    "truth_per_sim_s": 50.01181195369714,
+    "plans": 73
+   }
+  },
+  "backstepping_controller_seed37": {
+   "october": {
+    "crosstrack_rms_cm": 5.448767430771536,
+    "amcl_error_rms_cm": 6.36051548896773,
+    "plan_turn_rad_per_m": 0.29839530285105637,
+    "cmd_per_sim_s": 16.67525109451455,
+    "truth_per_sim_s": 50.012876641771825,
+    "plans": 66
+   },
+   "november": {
+    "crosstrack_rms_cm": 6.493101595666059,
+    "amcl_error_rms_cm": 7.865410447045091,
+    "plan_turn_rad_per_m": 0.3264149327342536,
+    "cmd_per_sim_s": 16.670964414646726,
+    "truth_per_sim_s": 50.01289324394018,
+    "plans": 66
+   }
+  },
+  "backstepping_controller_seed41": {
+   "october": {
+    "crosstrack_rms_cm": 4.129252843963968,
+    "amcl_error_rms_cm": 7.928133949662068,
+    "plan_turn_rad_per_m": 0.39864201908375835,
+    "cmd_per_sim_s": 16.582041688936396,
+    "truth_per_sim_s": 50.013361838588985,
+    "plans": 64
+   },
+   "november": {
+    "crosstrack_rms_cm": 4.329501670102598,
+    "amcl_error_rms_cm": 9.355377313650221,
+    "plan_turn_rad_per_m": 0.3910375980966361,
+    "cmd_per_sim_s": 16.60058154903516,
+    "truth_per_sim_s": 50.0132170235263,
+    "plans": 64
+   }
+  },
+  "backstepping_controller_seed53": {
+   "october": {
+    "crosstrack_rms_cm": 5.221408822870179,
+    "amcl_error_rms_cm": 7.2249986143707385,
+    "plan_turn_rad_per_m": 0.37329418365871847,
+    "cmd_per_sim_s": 17.359365938526967,
+    "truth_per_sim_s": 50.00966557123526,
+    "plans": 91
+   },
+   "november": {
+    "crosstrack_rms_cm": 7.150516534202045,
+    "amcl_error_rms_cm": 7.972073951529676,
+    "plan_turn_rad_per_m": 0.3758363136576755,
+    "cmd_per_sim_s": 17.348119575699133,
+    "truth_per_sim_s": 50.009643201542914,
+    "plans": 92
+   }
+  },
+  "feedback_linearization_seed11": {
+   "october": {
+    "crosstrack_rms_cm": 5.198580920233282,
+    "amcl_error_rms_cm": 6.647774273792023,
+    "plan_turn_rad_per_m": 0.39453450889615965,
+    "cmd_per_sim_s": 16.96220251983201,
+    "truth_per_sim_s": 50.01166588894074,
+    "plans": 74
+   },
+   "november": {
+    "crosstrack_rms_cm": 5.474275278911694,
+    "amcl_error_rms_cm": 7.083232738745707,
+    "plan_turn_rad_per_m": 0.3961332466297788,
+    "cmd_per_sim_s": 16.93250115580213,
+    "truth_per_sim_s": 50.01155802126676,
+    "plans": 75
+   }
+  },
+  "feedback_linearization_seed23": {
+   "october": {
+    "crosstrack_rms_cm": 7.002057418083893,
+    "amcl_error_rms_cm": 9.977484327293118,
+    "plan_turn_rad_per_m": 0.4078353567890842,
+    "cmd_per_sim_s": 16.94175901909927,
+    "truth_per_sim_s": 50.01178967224712,
+    "plans": 73
+   },
+   "november": {
+    "crosstrack_rms_cm": 6.804508661338056,
+    "amcl_error_rms_cm": 8.945624035053472,
+    "plan_turn_rad_per_m": 0.38888641103869714,
+    "cmd_per_sim_s": 16.8834239772996,
+    "truth_per_sim_s": 50.01182312603452,
+    "plans": 73
+   }
+  },
+  "feedback_linearization_seed37": {
+   "october": {
+    "crosstrack_rms_cm": 5.980738201244915,
+    "amcl_error_rms_cm": 8.995262828796843,
+    "plan_turn_rad_per_m": 0.328138287549762,
+    "cmd_per_sim_s": 16.696820883949343,
+    "truth_per_sim_s": 50.01292323597829,
+    "plans": 66
+   },
+   "november": {
+    "crosstrack_rms_cm": 7.509529480725008,
+    "amcl_error_rms_cm": 8.444694039030082,
+    "plan_turn_rad_per_m": 0.3031543062569293,
+    "cmd_per_sim_s": 16.67942827973456,
+    "truth_per_sim_s": 50.012761613067894,
+    "plans": 68
+   }
+  },
+  "feedback_linearization_seed41": {
+   "october": {
+    "crosstrack_rms_cm": 4.780974366322675,
+    "amcl_error_rms_cm": 8.242750061081079,
+    "plan_turn_rad_per_m": 0.41515494267017394,
+    "cmd_per_sim_s": 16.600371254309202,
+    "truth_per_sim_s": 50.01325908247149,
+    "plans": 64
+   },
+   "november": {
+    "crosstrack_rms_cm": 4.790195002841228,
+    "amcl_error_rms_cm": 7.149347482592453,
+    "plan_turn_rad_per_m": 0.3915178564349105,
+    "cmd_per_sim_s": 16.54343807763401,
+    "truth_per_sim_s": 50.013203063110645,
+    "plans": 64
+   }
+  },
+  "feedback_linearization_seed53": {
+   "october": {
+    "crosstrack_rms_cm": 6.841461365987933,
+    "amcl_error_rms_cm": 8.540487085740999,
+    "plan_turn_rad_per_m": 0.36559915537131377,
+    "cmd_per_sim_s": 17.340816721501838,
+    "truth_per_sim_s": 50.00967679504548,
+    "plans": 91
+   },
+   "november": {
+    "crosstrack_rms_cm": 7.0498802161061445,
+    "amcl_error_rms_cm": 7.007459059714812,
+    "plan_turn_rad_per_m": 0.373627000220639,
+    "cmd_per_sim_s": 17.287285355971445,
+    "truth_per_sim_s": 50.00964692263168,
+    "plans": 92
+   }
+  },
+  "lqr_controller_seed11": {
+   "october": {
+    "crosstrack_rms_cm": 5.062837832256287,
+    "amcl_error_rms_cm": 7.667860536194401,
+    "plan_turn_rad_per_m": 0.39325080338241736,
+    "cmd_per_sim_s": 16.970255937283838,
+    "truth_per_sim_s": 50.01152870647913,
+    "plans": 75
+   },
+   "november": {
+    "crosstrack_rms_cm": 5.320351388838099,
+    "amcl_error_rms_cm": 6.776897700051005,
+    "plan_turn_rad_per_m": 0.3982491704899536,
+    "cmd_per_sim_s": 16.883872469164533,
+    "truth_per_sim_s": 50.01163602513382,
+    "plans": 74
+   }
+  },
+  "lqr_controller_seed23": {
+   "october": {
+    "crosstrack_rms_cm": 5.625932694307349,
+    "amcl_error_rms_cm": 8.468464705485589,
+    "plan_turn_rad_per_m": 0.39829501515875126,
+    "cmd_per_sim_s": 16.936429744311518,
+    "truth_per_sim_s": 50.01172882946282,
+    "plans": 74
+   },
+   "november": {
+    "crosstrack_rms_cm": 6.464195915780343,
+    "amcl_error_rms_cm": 8.750901992710011,
+    "plan_turn_rad_per_m": 0.3922889318212158,
+    "cmd_per_sim_s": 16.80691912108462,
+    "truth_per_sim_s": 50.01168770453483,
+    "plans": 74
+   }
+  },
+  "lqr_controller_seed37": {
+   "october": {
+    "crosstrack_rms_cm": 6.049995637615758,
+    "amcl_error_rms_cm": 8.832319976735096,
+    "plan_turn_rad_per_m": 0.3031543062569293,
+    "cmd_per_sim_s": 16.69647419519673,
+    "truth_per_sim_s": 50.012774655084314,
+    "plans": 67
+   },
+   "november": {
+    "crosstrack_rms_cm": 6.377025194665789,
+    "amcl_error_rms_cm": 8.297900427460405,
+    "plan_turn_rad_per_m": 0.3031543062569293,
+    "cmd_per_sim_s": 16.549570647931304,
+    "truth_per_sim_s": 50.01301066874837,
+    "plans": 65
+   }
+  },
+  "lqr_controller_seed41": {
+   "october": {
+    "crosstrack_rms_cm": 4.125913310315543,
+    "amcl_error_rms_cm": 7.62305725477542,
+    "plan_turn_rad_per_m": 0.3936918374455439,
+    "cmd_per_sim_s": 16.60432807908095,
+    "truth_per_sim_s": 50.01335826876837,
+    "plans": 64
+   },
+   "november": {
+    "crosstrack_rms_cm": 4.232316454128651,
+    "amcl_error_rms_cm": 9.625967444544536,
+    "plan_turn_rad_per_m": 0.3520533438814128,
+    "cmd_per_sim_s": 16.541956173169428,
+    "truth_per_sim_s": 50.013361838588985,
+    "plans": 64
+   }
+  },
+  "lqr_controller_seed53": {
+   "october": {
+    "crosstrack_rms_cm": 6.4295829015428225,
+    "amcl_error_rms_cm": 7.740878699032851,
+    "plan_turn_rad_per_m": 0.3675721859384803,
+    "cmd_per_sim_s": 17.351288509978687,
+    "truth_per_sim_s": 50.009688044952526,
+    "plans": 91
+   },
+   "november": {
+    "crosstrack_rms_cm": 7.252584290900482,
+    "amcl_error_rms_cm": 8.237057420981388,
+    "plan_turn_rad_per_m": 0.36148909464500834,
+    "cmd_per_sim_s": 17.249710088906067,
+    "truth_per_sim_s": 50.00966370313104,
+    "plans": 92
+   }
+  },
+  "mpc_controller_seed11": {
+   "october": {
+    "crosstrack_rms_cm": 4.382092724706601,
+    "amcl_error_rms_cm": 6.1386104125933745,
+    "plan_turn_rad_per_m": 0.38813485069408227,
+    "cmd_per_sim_s": 16.194237918215613,
+    "truth_per_sim_s": 50.01161710037175,
+    "plans": 74
+   },
+   "november": {
+    "crosstrack_rms_cm": 5.230911251488971,
+    "amcl_error_rms_cm": 6.280603876121628,
+    "plan_turn_rad_per_m": 0.39852917719794667,
+    "cmd_per_sim_s": 15.49965221423603,
+    "truth_per_sim_s": 50.01159285879898,
+    "plans": 75
+   }
+  },
+  "mpc_controller_seed23": {
+   "october": {
+    "crosstrack_rms_cm": 5.414349840623046,
+    "amcl_error_rms_cm": 8.206675731143482,
+    "plan_turn_rad_per_m": 0.3978560645731794,
+    "cmd_per_sim_s": 16.242338519566243,
+    "truth_per_sim_s": 50.01178689297501,
+    "plans": 73
+   },
+   "november": {
+    "crosstrack_rms_cm": 7.064682393433766,
+    "amcl_error_rms_cm": 9.490966767402002,
+    "plan_turn_rad_per_m": 0.35948959613431825,
+    "cmd_per_sim_s": 15.561284274666042,
+    "truth_per_sim_s": 50.01171783454417,
+    "plans": 74
+   }
+  },
+  "mpc_controller_seed37": {
+   "october": {
+    "crosstrack_rms_cm": 6.504621579474568,
+    "amcl_error_rms_cm": 8.873667716720327,
+    "plan_turn_rad_per_m": 0.30471950353520055,
+    "cmd_per_sim_s": 15.977926078028746,
+    "truth_per_sim_s": 50.01283367556468,
+    "plans": 66
+   },
+   "november": {
+    "crosstrack_rms_cm": 6.711643402865876,
+    "amcl_error_rms_cm": 7.59370226003618,
+    "plan_turn_rad_per_m": 0.3264149327342536,
+    "cmd_per_sim_s": 15.284907597535934,
+    "truth_per_sim_s": 50.01283367556468,
+    "plans": 66
+   }
+  },
+  "mpc_controller_seed41": {
+   "october": {
+    "crosstrack_rms_cm": 4.90642231757491,
+    "amcl_error_rms_cm": 7.314786623431632,
+    "plan_turn_rad_per_m": 0.37602906390693747,
+    "cmd_per_sim_s": 15.851714057932499,
+    "truth_per_sim_s": 50.01328727079458,
+    "plans": 64
+   },
+   "november": {
+    "crosstrack_rms_cm": 3.9612619234514312,
+    "amcl_error_rms_cm": 9.046935630987004,
+    "plan_turn_rad_per_m": 0.3780046069195706,
+    "cmd_per_sim_s": 15.126498002663118,
+    "truth_per_sim_s": 50.0133155792277,
+    "plans": 64
+   }
+  },
+  "mpc_controller_seed53": {
+   "october": {
+    "crosstrack_rms_cm": 6.723151288804265,
+    "amcl_error_rms_cm": 8.977545607064638,
+    "plan_turn_rad_per_m": 0.3575175964360757,
+    "cmd_per_sim_s": 16.611873912202668,
+    "truth_per_sim_s": 50.00966930961129,
+    "plans": 91
+   },
+   "november": {
+    "crosstrack_rms_cm": 7.930011021340273,
+    "amcl_error_rms_cm": 8.71091162787225,
+    "plan_turn_rad_per_m": 0.35515281102660823,
+    "cmd_per_sim_s": 15.928004644861621,
+    "truth_per_sim_s": 50.00967679504548,
+    "plans": 91
+   }
+  },
+  "nonlinear_mpc_seed11": {
+   "october": {
+    "crosstrack_rms_cm": 6.128097977147268,
+    "amcl_error_rms_cm": 6.912491143814635,
+    "plan_turn_rad_per_m": 0.39621121720972996,
+    "cmd_per_sim_s": 14.318975552968567,
+    "truth_per_sim_s": 50.011641443539,
+    "plans": 74
+   },
+   "november": {
+    "crosstrack_rms_cm": 5.463383074456401,
+    "amcl_error_rms_cm": 6.785886840778748,
+    "plan_turn_rad_per_m": 0.39910465780661747,
+    "cmd_per_sim_s": 13.408144377602962,
+    "truth_per_sim_s": 50.01156871818603,
+    "plans": 75
+   }
+  },
+  "nonlinear_mpc_seed23": {
+   "october": {
+    "crosstrack_rms_cm": 5.908548867370108,
+    "amcl_error_rms_cm": 8.593060403051462,
+    "plan_turn_rad_per_m": 0.4353118316523828,
+    "cmd_per_sim_s": 14.532831254412802,
+    "truth_per_sim_s": 50.01176747469993,
+    "plans": 73
+   },
+   "november": {
+    "crosstrack_rms_cm": 7.656950676854063,
+    "amcl_error_rms_cm": 9.462903709021656,
+    "plan_turn_rad_per_m": 0.38652141984578664,
+    "cmd_per_sim_s": 13.619227144203583,
+    "truth_per_sim_s": 50.01178133836004,
+    "plans": 74
+   }
+  },
+  "nonlinear_mpc_seed37": {
+   "october": {
+    "crosstrack_rms_cm": 7.260219667928346,
+    "amcl_error_rms_cm": 8.985154978121217,
+    "plan_turn_rad_per_m": 0.31004099286535675,
+    "cmd_per_sim_s": 14.37210499227998,
+    "truth_per_sim_s": 50.01286670097787,
+    "plans": 66
+   },
+   "november": {
+    "crosstrack_rms_cm": 7.167009290968022,
+    "amcl_error_rms_cm": 8.421955972635601,
+    "plan_turn_rad_per_m": 0.3264149327342536,
+    "cmd_per_sim_s": 13.313456053927924,
+    "truth_per_sim_s": 50.012963443090484,
+    "plans": 66
+   }
+  },
+  "nonlinear_mpc_seed41": {
+   "october": {
+    "crosstrack_rms_cm": 4.334511526122081,
+    "amcl_error_rms_cm": 8.778758482209417,
+    "plan_turn_rad_per_m": 0.3760606666844334,
+    "cmd_per_sim_s": 13.959660297239916,
+    "truth_per_sim_s": 50.01326963906582,
+    "plans": 64
+   },
+   "november": {
+    "crosstrack_rms_cm": 3.9295679253247187,
+    "amcl_error_rms_cm": 7.599341458651657,
+    "plan_turn_rad_per_m": 0.38903769300909624,
+    "cmd_per_sim_s": 12.907500662602704,
+    "truth_per_sim_s": 50.01325205406838,
+    "plans": 65
+   }
+  },
+  "nonlinear_mpc_seed53": {
+   "october": {
+    "crosstrack_rms_cm": 7.040423105266166,
+    "amcl_error_rms_cm": 8.597549544924531,
+    "plan_turn_rad_per_m": 0.37181793927249057,
+    "cmd_per_sim_s": 14.867205542725173,
+    "truth_per_sim_s": 50.009622786759046,
+    "plans": 92
+   },
+   "november": {
+    "crosstrack_rms_cm": 8.143893506136767,
+    "amcl_error_rms_cm": 8.963739519743383,
+    "plan_turn_rad_per_m": 0.36201271861971074,
+    "cmd_per_sim_s": 13.448940269749519,
+    "truth_per_sim_s": 50.00963391136802,
+    "plans": 91
+   }
+  },
+  "pid_controller_seed11": {
+   "october": {
+    "crosstrack_rms_cm": 5.012485856177887,
+    "amcl_error_rms_cm": 7.554930875247008,
+    "plan_turn_rad_per_m": 0.39909109804449283,
+    "cmd_per_sim_s": 16.934919524142757,
+    "truth_per_sim_s": 50.01166316771636,
+    "plans": 74
+   },
+   "november": {
+    "crosstrack_rms_cm": 5.364002539049904,
+    "amcl_error_rms_cm": 7.1834614234909555,
+    "plan_turn_rad_per_m": 0.3993461142203786,
+    "cmd_per_sim_s": 16.94736842105263,
+    "truth_per_sim_s": 50.01169590643275,
+    "plans": 73
+   }
+  },
+  "pid_controller_seed23": {
+   "october": {
+    "crosstrack_rms_cm": 6.8351326597676465,
+    "amcl_error_rms_cm": 8.90880165478488,
+    "plan_turn_rad_per_m": 0.36946573359802193,
+    "cmd_per_sim_s": 16.908269961977187,
+    "truth_per_sim_s": 50.011882129277566,
+    "plans": 72
+   },
+   "november": {
+    "crosstrack_rms_cm": 7.580146180706383,
+    "amcl_error_rms_cm": 9.244272604714773,
+    "plan_turn_rad_per_m": 0.4163751755620567,
+    "cmd_per_sim_s": 16.847186249117023,
+    "truth_per_sim_s": 50.011773016246764,
+    "plans": 73
+   }
+  },
+  "pid_controller_seed37": {
+   "october": {
+    "crosstrack_rms_cm": 7.163237376858346,
+    "amcl_error_rms_cm": 9.099671870021615,
+    "plan_turn_rad_per_m": 0.317192145436841,
+    "cmd_per_sim_s": 16.73062164236378,
+    "truth_per_sim_s": 50.012790995139426,
+    "plans": 67
+   },
+   "november": {
+    "crosstrack_rms_cm": 6.669763396564296,
+    "amcl_error_rms_cm": 9.139344869228516,
+    "plan_turn_rad_per_m": 0.33976083579278243,
+    "cmd_per_sim_s": 16.649577031530377,
+    "truth_per_sim_s": 50.01281722635222,
+    "plans": 67
+   }
+  },
+  "pid_controller_seed41": {
+   "october": {
+    "crosstrack_rms_cm": 4.070667783026304,
+    "amcl_error_rms_cm": 7.433370915236884,
+    "plan_turn_rad_per_m": 0.3727709645355865,
+    "cmd_per_sim_s": 16.62258661729701,
+    "truth_per_sim_s": 50.013224014810895,
+    "plans": 64
+   },
+   "november": {
+    "crosstrack_rms_cm": 4.911738499590756,
+    "amcl_error_rms_cm": 8.349288141585125,
+    "plan_turn_rad_per_m": 0.37143157273141814,
+    "cmd_per_sim_s": 16.492776886035312,
+    "truth_per_sim_s": 50.01337613697164,
+    "plans": 64
+   }
+  },
+  "pid_controller_seed53": {
+   "october": {
+    "crosstrack_rms_cm": 7.182557785242722,
+    "amcl_error_rms_cm": 8.338441968472159,
+    "plan_turn_rad_per_m": 0.373627000220639,
+    "cmd_per_sim_s": 17.36590038314176,
+    "truth_per_sim_s": 50.0095785440613,
+    "plans": 92
+   },
+   "november": {
+    "crosstrack_rms_cm": 7.163272404266559,
+    "amcl_error_rms_cm": 7.925373517621899,
+    "plan_turn_rad_per_m": 0.3609879092394502,
+    "cmd_per_sim_s": 17.248738843616607,
+    "truth_per_sim_s": 50.00970120294917,
+    "plans": 91
+   }
+  }
+ },
+ "medians": {
+  "backstepping_controller": {
+   "october": {
+    "crosstrack_rms_cm": 5.221408822870179,
+    "amcl_error_rms_cm": 7.2249986143707385,
+    "plan_turn_rad_per_m": 0.3916542022711111,
+    "cmd_per_sim_s": 16.96344892221181,
+    "truth_per_sim_s": 50.011715089034674,
+    "plans": 74.0
+   },
+   "november": {
+    "crosstrack_rms_cm": 5.816376326065357,
+    "amcl_error_rms_cm": 7.865410447045091,
+    "plan_turn_rad_per_m": 0.3910375980966361,
+    "cmd_per_sim_s": 16.902905740609498,
+    "truth_per_sim_s": 50.01181195369714,
+    "plans": 73.0
+   }
+  },
+  "feedback_linearization": {
+   "october": {
+    "crosstrack_rms_cm": 5.980738201244915,
+    "amcl_error_rms_cm": 8.540487085740999,
+    "plan_turn_rad_per_m": 0.39453450889615965,
+    "cmd_per_sim_s": 16.94175901909927,
+    "truth_per_sim_s": 50.01178967224712,
+    "plans": 73.0
+   },
+   "november": {
+    "crosstrack_rms_cm": 6.804508661338056,
+    "amcl_error_rms_cm": 7.149347482592453,
+    "plan_turn_rad_per_m": 0.38888641103869714,
+    "cmd_per_sim_s": 16.8834239772996,
+    "truth_per_sim_s": 50.01182312603452,
+    "plans": 73.0
+   }
+  },
+  "lqr_controller": {
+   "october": {
+    "crosstrack_rms_cm": 5.625932694307349,
+    "amcl_error_rms_cm": 7.740878699032851,
+    "plan_turn_rad_per_m": 0.39325080338241736,
+    "cmd_per_sim_s": 16.936429744311518,
+    "truth_per_sim_s": 50.01172882946282,
+    "plans": 74.0
+   },
+   "november": {
+    "crosstrack_rms_cm": 6.377025194665789,
+    "amcl_error_rms_cm": 8.297900427460405,
+    "plan_turn_rad_per_m": 0.36148909464500834,
+    "cmd_per_sim_s": 16.80691912108462,
+    "truth_per_sim_s": 50.01168770453483,
+    "plans": 74.0
+   }
+  },
+  "mpc_controller": {
+   "october": {
+    "crosstrack_rms_cm": 5.414349840623046,
+    "amcl_error_rms_cm": 8.206675731143482,
+    "plan_turn_rad_per_m": 0.37602906390693747,
+    "cmd_per_sim_s": 16.194237918215613,
+    "truth_per_sim_s": 50.01178689297501,
+    "plans": 73.0
+   },
+   "november": {
+    "crosstrack_rms_cm": 6.711643402865876,
+    "amcl_error_rms_cm": 8.71091162787225,
+    "plan_turn_rad_per_m": 0.35948959613431825,
+    "cmd_per_sim_s": 15.49965221423603,
+    "truth_per_sim_s": 50.01171783454417,
+    "plans": 74.0
+   }
+  },
+  "nonlinear_mpc": {
+   "october": {
+    "crosstrack_rms_cm": 6.128097977147268,
+    "amcl_error_rms_cm": 8.597549544924531,
+    "plan_turn_rad_per_m": 0.3760606666844334,
+    "cmd_per_sim_s": 14.37210499227998,
+    "truth_per_sim_s": 50.01176747469993,
+    "plans": 73.0
+   },
+   "november": {
+    "crosstrack_rms_cm": 7.167009290968022,
+    "amcl_error_rms_cm": 8.421955972635601,
+    "plan_turn_rad_per_m": 0.38652141984578664,
+    "cmd_per_sim_s": 13.408144377602962,
+    "truth_per_sim_s": 50.01178133836004,
+    "plans": 74.0
+   }
+  },
+  "pid_controller": {
+   "october": {
+    "crosstrack_rms_cm": 6.8351326597676465,
+    "amcl_error_rms_cm": 8.338441968472159,
+    "plan_turn_rad_per_m": 0.3727709645355865,
+    "cmd_per_sim_s": 16.908269961977187,
+    "truth_per_sim_s": 50.011882129277566,
+    "plans": 72.0
+   },
+   "november": {
+    "crosstrack_rms_cm": 6.669763396564296,
+    "amcl_error_rms_cm": 8.349288141585125,
+    "plan_turn_rad_per_m": 0.37143157273141814,
+    "cmd_per_sim_s": 16.847186249117023,
+    "truth_per_sim_s": 50.011773016246764,
+    "plans": 73.0
+   }
+  }
+ }
+}
