@@ -296,3 +296,4 @@ choices.
 | 12-01 | V10 | Read 'live replays' as repeating the October R7.3 replays of recorded simulator scans at the current revision | That is how the 11-22 offline round treated the other R7 benchmarks; a new recording would change the inputs and break the comparison |
 | 12-01 | V9 | Built the localization health check as a reporting monitor (opt-in) rather than a Nav2 behaviour change | A low score cannot say whether the estimate or the scan is wrong; acting on it needs its own design and validation |
 | 12-01 | V9 | Set the health threshold to 0.6 from the R7.3 bag calibration | It flagged no truth-pose scan and most poses 0.5 m or 20 degrees off; 0.7 started flagging 0.2 m offsets |
+| 12-01 | V2 | Re-ran the two failing Gazebo cells with the health monitor instead of tuning AMCL for the open room | The monitor needed a second world to test against, and AMCL tuning for one wall-less scene would not transfer; the drift stays an open localization item |
