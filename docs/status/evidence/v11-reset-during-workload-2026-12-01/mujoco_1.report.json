@@ -1,0 +1,156 @@
+{
+ "spec": "/workspace/molar/ros_ws/bumperbot_ws/docs/status/evidence/v11-reset-during-workload-2026-12-01/mujoco.json",
+ "workload_run_s": 20.0,
+ "watch_after_s": 15.0,
+ "reset_requested_monotonic": 349068.97206062,
+ "reset_response": {
+  "returncode": 0,
+  "stdout": "requester: making request: std_srvs.srv.Trigger_Request()\n\nresponse:\nstd_srvs.srv.Trigger_Response(success=True, message='Simulation reset successfully')\n\n",
+  "stderr": "",
+  "scope": "Real domain-scoped service response; caller must inspect success acknowledgement"
+ },
+ "reset_returned_monotonic": 349070.349813306,
+ "job_ended_after_reset_s": 2.41,
+ "truth_samples": 1029,
+ "spawn_truth": [
+  -7.0,
+  -7.0,
+  -0.0
+ ],
+ "workload_start_from_spawn_m": null,
+ "reset_request_from_spawn_m": 2.3085,
+ "after_reset_from_spawn_m": {
+  "first": 0.0,
+  "final": 0.0,
+  "max": 0.0
+ },
+ "after_reset_yaw_change_rad": 0.0,
+ "events": [
+  {
+   "t": 349048.862263779,
+   "state": "capturing",
+   "id": "ea889281c5574188862051a26c714bf9"
+  },
+  {
+   "t": 349072.754341734,
+   "state": "task_process_completed",
+   "id": "ea889281c5574188862051a26c714bf9"
+  }
+ ],
+ "result": {
+  "id": "ea889281c5574188862051a26c714bf9",
+  "state": "task_process_completed",
+  "ros_domain_id": 20,
+  "partition": "robot_lab_ea889281c5574188862051a26c714bf9",
+  "command": [
+   "ros2",
+   "launch",
+   "robot_lab_bringup",
+   "simulated_robot.launch.py",
+   "robot_model:=bumperbot",
+   "simulator:=mujoco",
+   "mode:=nav",
+   "map_name:=nav_obstacle",
+   "gui:=false",
+   "start_rviz:=false",
+   "enable_joystick:=false",
+   "odometry_source:=wheels"
+  ],
+  "task_command": [],
+  "workload": {
+   "schema": "robot_lab.nav2_workload.v1",
+   "truth_coordinates": "selected_world",
+   "goals": [
+    [
+     -3.8,
+     -3.3,
+     0.0
+    ],
+    [
+     -5.5,
+     -7.0,
+     3.14159
+    ]
+   ]
+  },
+  "selection": {
+   "robot": "bumperbot",
+   "map": "nav_obstacle",
+   "backend": "mujoco",
+   "mode": "nav"
+  },
+  "seed_requested": 42,
+  "readiness_topic": "/clock",
+  "source": {
+   "module_sha256": {
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/concurrent_runner.py": "e7494bf68bc6926a289a60df2402c96ecc21daa310162c13d50735b31056d8c8",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/telemetry_recorder.py": "1afde2bca730610a0f16c99e1895c65c6bf7cb81399c65d91b188db0824351b4",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/nav2_workload.py": "f9ca5415d6c475aab1e7c57fdcf56a7a55ddadef3ee75ab33f958d550e23de80",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/fleet_workload.py": "5d0f97d6f9e04a08242dc3d1f94154c34d5002a8d629a65a13bda30d35af1d92",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/fleet_reset.py": "af15788fbcfbbd800707c794278fa8ca09718377e8daa3a294970ee6ed40144a",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/extension_workload.py": "db69c937ce47b992e41e7b31aaa6aa77532c9b01baafc31ca4f25534c83c0b4f",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/extension_contract.py": "2c09bc0200301481ebb8982fdae7512a34330d0370299a2a6bba1eef4284cdeb",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/extension_result.py": "67a821fe3906324c78ee63044dc219c87ec3f85ce41633ff8b00e78ada548433",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/workload_contract.py": "6117ea42781da0663c87e64d0a18f91e1116369ea5cda02ba566eb1212dd1493"
+   },
+   "scope": "Coordinator, recorder, scoped reset and actual Nav2/fleet/native-extension workloads; external task sources remain separate",
+   "repository": "/workspace/molar/ros_ws/bumperbot_ws",
+   "base_revision": "e70ba0dfd85518136706ec361df0c20e0de09890",
+   "working_tree_status": " M README.md\n M docs/REMAINING_WORK_GUIDE.md\n M docs/status/evidence/r143-pro630-f100-2026-11-20/README.md\n?? docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-mounted-supported-release-2026-11-28.json\n?? docs/status/evidence/v11-reset-during-workload-2026-12-01/\n",
+   "tracked_diff_sha256": "7cdd1199371073433613bfb51230f359b43a9a307e462a92f2f1330442381c97"
+  },
+  "requested_budgets": {
+   "duration_s": 600.0,
+   "startup_timeout_s": 300.0,
+   "max_rss_mb": 4096.0,
+   "max_cpu_percent": 800.0,
+   "max_artifact_mb": 256.0
+  },
+  "seed_scope": "Recorded and exposed to workload; simulator seed application needs its explicit contract",
+  "mission_result": null,
+  "output": "robot_lab_runtime/v11-reset-during-workload-20261201/mujoco_1/ea889281c5574188862051a26c714bf9",
+  "qualification": "implementation; validation pending",
+  "workload_producer_sha256": "f9ca5415d6c475aab1e7c57fdcf56a7a55ddadef3ee75ab33f958d550e23de80",
+  "executed_task_command": [
+   "/home/molar1/bumperbot_ws/.venv/bin/python3",
+   "-m",
+   "robot_lab_benchmark.nav2_workload",
+   "--spec",
+   "robot_lab_runtime/v11-reset-during-workload-20261201/mujoco_1/ea889281c5574188862051a26c714bf9/workload.json"
+  ],
+  "task_returncode": 1,
+  "process_returncodes": [
+   0,
+   0,
+   1
+  ],
+  "wall_duration_s": 29.811448613996617,
+  "telemetry": {
+   "topic_counts": {
+    "/joint_states": 1065,
+    "/clock": 1065,
+    "/odom/ground_truth": 1065,
+    "/scan": 107
+   },
+   "last_clock_monotonic": 349070.40634959,
+   "last_topic_monotonic": {
+    "/joint_states": 349070.403266566,
+    "/clock": 349070.406362549,
+    "/odom/ground_truth": 349070.405025528,
+    "/scan": 349070.292973351
+   },
+   "real_time_factor": 0.9428067453201174,
+   "truth_distance_3d_m": 4.945968252254061,
+   "topic_trace_distance_3d_m": {
+    "/odom/ground_truth": 4.945968252254061
+   },
+   "contact_events": null,
+   "footprint_clearance_m": null,
+   "mission_result": null,
+   "scope": "Actual topic capture only; scan range is not footprint clearance; no inferred mission success"
+  },
+  "observed_surviving_pids": [],
+  "cleanup_complete": true,
+  "mission_result_error": "A reset was requested during this workload; its result is invalidated."
+ }
+}

@@ -48,7 +48,11 @@ not physical success.
 
 **Cancel owned runs** signals only tracked owned processes/groups. **Reset
 selected run** calls its actual domain-scoped `/robot_lab/reset` and saves the
-response; unsupported reset fails explicitly. Closing the GUI cancels its
+response; unsupported reset fails explicitly. The job then ends with its
+workload result invalidated; on December 1 a reset 20 s into a Nav2 workload
+returned Bumperbot to spawn on MuJoCo, PyBullet, Gazebo and Isaac
+([round](../status/evidence/v11-reset-during-workload-2026-12-01/README.md)).
+Closing the GUI cancels its
 coordinator. The implementation retains PID birth identities, bounded signal
 escalation and a surviving-process/cleanup result. This still needs an actual
 simultaneous-plant campaign.
