@@ -1,8 +1,9 @@
-# V2: two warehouse maps made navigable, and the lower spawn checked (December 1, 2026)
+# V2: three placeholder-grid worlds made navigable, and the lower spawn checked (December 1, 2026)
 
 **Status: implemented, experimental. Bumperbot's mission passed on
-warehouse_demo and bigger_warehouse on all four backends (8/8), and
-simple_office's 0.1 m spawn passed on MuJoCo, PyBullet and Isaac (3/3).**
+warehouse_demo, bigger_warehouse and residential_demo on all four backends
+(12/12), and simple_office's 0.1 m spawn passed on MuJoCo, PyBullet and
+Isaac (3/3).**
 The runs used revision 59a9b01e plus the changes below, goal seed 1, judged
 by truth.
 
@@ -68,17 +69,37 @@ drop was not separately measured in these two worlds.
   - Isaac warehouse_demo published no score.
   - The monitor's threshold holds only where it was calibrated.
 
-## residential_demo
+## residential_demo (`residential/`)
 
-It has no registered nav map (`has_2d_map: false`), and generating one from
-its spawn failed: the seed lies inside geometry
-(`grids/residential_demo-generation-refused.txt`). It is left as it was.
+The world had no registered nav map, and its spawn at (0, 0) lies inside
+the living-room coffee table, so seeding the generator there failed
+(`grids/residential_demo-generation-refused.txt`).
+
+The fix:
+- **Grid.** The generator was seeded at (0, −1.2), in front of the table.
+  The 0.05 m two-slice grid is 170 × 210 cells with origin (−5.25, −4.25)
+  and 33 679 free cells, and it passes every review check
+  (`grids/residential_demo-review.json`).
+- **Ground spawn.** The spawn and initial pose are now (0, −1.2) at
+  z = 0.1, and the profile registers the grid (`has_2d_map: true`).
+- **Registry.** The default spawn zone moved off the table.
+- **X500.** It keeps its own `flight_spawn` at (−1.5, −1.5).
+- **Test.** `test_sim_profiles.py` no longer lists the world among those
+  without a grid.
+
+| Backend | Resume A | Goal B | Mission |
+|---|---|---|---|
+| Gazebo | 0.191 m | 0.138 m | **pass** |
+| MuJoCo | 0.177 m | 0.099 m | **pass** |
+| PyBullet | 0.063 m | 0.101 m | **pass** |
+| Isaac | 0.200 m | 0.163 m | **pass** |
 
 ## Reproduce
 
 ```bash
 docs/status/evidence/v2-spawn-height-2026-12-01/run_round.sh        # other backends + placeholder-grid attempts
 docs/status/evidence/v2-spawn-height-2026-12-01/run_warehouses.sh   # the eight warehouse cells
+docs/status/evidence/v2-spawn-height-2026-12-01/run_residential.sh  # residential_demo, four backends
 ```
 
 Logs, bags and the generated grids are on SSD under
