@@ -1,0 +1,48 @@
+[
+ {
+  "command": [
+   "ros2",
+   "launch",
+   "robot_lab_bringup",
+   "shared_world.launch.py",
+   "map_name:=nav_empty",
+   "navigation:=true",
+   "gui:=false",
+   "rviz:=false"
+  ],
+  "duration_s": 900,
+  "startup_timeout_s": 600,
+  "max_rss_mb": 8192,
+  "max_cpu_percent": 1200,
+  "max_log_mb": 256,
+  "readiness_topic": "/clock",
+  "selection": {
+   "robot": "fleet_demo",
+   "map": "nav_empty",
+   "backend": "gazebo",
+   "mode": "fleet"
+  },
+  "seed": 42,
+  "record_bag": false,
+  "task_command": [],
+  "workload": {
+   "schema": "robot_lab.fleet_workload.v1",
+   "fleet_goals": [
+    {
+     "id": "alpha",
+     "x": 0.3,
+     "y": -0.5,
+     "yaw": 0.0
+    },
+    {
+     "id": "beta",
+     "x": 0.3,
+     "y": -1.5,
+     "yaw": 0.0
+    }
+   ],
+   "truth_coordinates": "selected_world",
+   "timeout_s": 360.0
+  }
+ }
+]

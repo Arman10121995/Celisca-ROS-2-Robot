@@ -1,0 +1,6 @@
+fleet_1 exit=0 {"reset_rc": 0, "ack": false, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "task_process_completed", "mission": null, "cleanup": true}
+ALLDONE
+--- probe ack flag fixed after fleet_1 (fleet_1 ack was a false negative; its physical_reset succeeded)
+fleet_2 exit=0 {"reset_rc": 0, "ack": true, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "task_process_completed", "mission": null, "cleanup": true}
+fleet_3 exit=0 {"reset_rc": 0, "ack": true, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "task_process_completed", "mission": null, "cleanup": true}
+ALLDONE
