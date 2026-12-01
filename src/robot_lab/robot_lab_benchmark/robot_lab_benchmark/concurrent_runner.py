@@ -163,6 +163,11 @@ class ConcurrentRunner:
             job = self.jobs.get(job_id)
             if not job or not job.get('ready') or job['cancel'].is_set():
                 raise ValueError('Reset requires a ready owned run')
+            # A finished workload's result stands: resetting a run that is
+            # already cleaning up would invalidate a measured outcome and
+            # address a plant that is shutting down (V7, 2026-12-01).
+            if job.get('finished') or (job.get('task') is not None and job['task'].poll() is not None):
+                raise ValueError('The run has finished; its result stands and there is nothing to reset')
             if job.get('workload_schema')=='robot_lab.extension_workload.v1':
                 raise ValueError('Cancel and relaunch native extension sessions; a physical teleport would invalidate their FCU/contact/map estimators.')
             fleet_reset=job.get('reset_kind')=='fleet' or job.get('workload_schema')=='robot_lab.fleet_workload.v1'
@@ -379,6 +384,8 @@ class ConcurrentRunner:
         except Exception as exc:
             result['state'], result['error'] = 'failed', str(exc)
         finally:
+            with self.lock:
+                job['finished'] = True
             def surviving():
                 alive = []
                 for (pid, birth), process in observed.items():

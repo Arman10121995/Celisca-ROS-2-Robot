@@ -2,7 +2,7 @@
 
 The October 27 native continuation adds **Marine route**, **Marine map acquisition**, **Gait navigation**, **Gait map acquisition**, **Aerial swarm formation** and **Aerial swarm operator loss**. Marine goals are world XYZ; gait goals are world XY/heading degrees. Acquisition takes a requested physical travel distance. Choose the corresponding native Marine/Gait launch; aerial/fleet jobs snapshot their editor. Actual controllers, acquired artifacts and independently settled endpoints drive the results. AUV acquisition still uses its explicit forward-route/SLAM/native Save workflow; automatic AUV acquisition remains open. [Measured cases](../status/native-workflows-2026-10-27.md).
 
-Fleet Reset stops and invalidates the owned task, then measures actual fleet reset/localization/settling and world-clock continuity. Occupied destinations are refused. Measured 3/3 for a two-member session on December 1 ([round](../status/evidence/v7-fleet-reset-during-mission-2026-12-01/README.md)). Native FCU/contact/map sessions use cancel/relaunch to preserve estimator consistency.
+Fleet Reset stops and invalidates the owned task, then measures actual fleet reset/localization/settling and world-clock continuity. Occupied destinations are refused. Measured 8/8 for two- and four-member sessions on December 1 ([round](../status/evidence/v7-fleet-reset-during-mission-2026-12-01/README.md)). A run that has finished refuses Reset: its result stands. Native FCU/contact/map sessions use cancel/relaunch to preserve estimator consistency.
 
 October 9 adds an implemented subprocess coordinator. Physical concurrency,
 overload and mission qualification follow the initial feature implementation.

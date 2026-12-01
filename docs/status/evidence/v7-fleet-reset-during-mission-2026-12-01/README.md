@@ -1,7 +1,9 @@
 # V7: fleet reset during a running fleet mission (December 1, 2026)
 
-**Status: 3 of 3 fleet resets passed by truth; each result was invalidated,
-not scored.** The session is `fleet_demo`: alpha is a Bumperbot and beta a
+**Status: 8 of 8 fleet resets of a running mission passed by truth (two
+members ×3, four members ×5), and each result was invalidated, not scored.
+A ninth reset, requested after the mission had already finished, exposed a
+coordinator race, now fixed.** The session is `fleet_demo`: alpha is a Bumperbot and beta a
 labbot, in one Gazebo `nav_empty` world with Nav2 per member. The workload
 is the coordinator's fleet Nav2 workload from the October 27 GUI
 measurement: alpha to (0.3, −0.5) and beta to (0.3, −1.5). The runs used
@@ -34,6 +36,47 @@ In every case both members ended at their reset poses, (−0.5, −0.5) and
 "A reset was requested during this fleet workload; its result is
 invalidated".
 
+## Four Bumperbots (`session-four.yaml`, `fleet4.json`)
+
+Four Bumperbots start at x = −1.0 m, spaced 1 m apart in y. Each has one
+goal 2 m ahead, at x = 1.0 m. With four Nav2 stacks, Gazebo ran at about
+0.3× real time.
+
+The fleet controller reserves one autonomous route at a time (serial
+traffic, its default). The members therefore drive one after another, and
+the whole mission takes about 89 s.
+
+| Case | Reset after | Off the reset pose at the request (α / β / γ / δ) | Settled | Reset wall time | Result |
+|---|---|---|---|---|---|
+| fleet4_1 | 20 s | 0.780 / 0 / 0 / 0 m | 1.10 s sim | 2.78 s | invalidated |
+| fleet4_2 | 20 s | 1.360 / 0 / 0 / 0 m | 1.01 s sim | 2.81 s | invalidated |
+| fleet4_3 | 20 s | 1.465 / 0 / 0 / 0 m | 1.14 s sim | 2.91 s | invalidated |
+| fleet4_mid1 | 50 s | 1.916 / 1.899 / 0 / 0.350 m | 1.07 s sim | 2.85 s | invalidated |
+| fleet4_mid2 | 50 s | 1.888 / 1.921 / 0 / 0 m | 1.04 s sim | 2.66 s | invalidated |
+
+- At 20 s, alpha was driving and the other three held queued routes. The
+  reset cleared the queues as well.
+- At 50 s, alpha and beta had reached their goals, and in mid1 delta was
+  under way.
+- In all five cases every member ended at its spawn pose, settled, with
+  the world clock advancing and no regression.
+- The mid-mission cases ran on the coordinator fix below.
+
+### A late reset found a coordinator race (`fleet4_late1`, kept)
+
+A reset requested 90 s in arrived after the mission had **succeeded**:
+all four routes reached their measured endpoints in 88.7 s. The job was
+already cleaning up.
+- The coordinator still accepted the reset.
+- `fleet_reset.py` saw no fleet state from the stopping plant and timed out
+  after 35 s.
+- The result was then marked invalidated, overwriting a measured success.
+
+`ConcurrentRunner.reset` now refuses a run that has finished, or whose
+workload has exited: "The run has finished; its result stands". `execute`
+marks the job finished before it starts cleanup. Test:
+`test_reset_is_refused_once_the_run_has_finished`.
+
 ## Notes
 
 - **The probe's printed `ack` was false for case 1.** It only parsed a
@@ -43,8 +86,8 @@ invalidated".
 - **The single-robot truth listener has nothing to read here.** The fleet
   publishes namespaced truth, so the per-member truth comes from
   `fleet_reset.py`'s trace in each report.
-- **Larger fleets were not run.** R10.1 asks for 3–8 members, and these
-  runs had two.
+- **Fleets of five to eight members were not run.** R10.1 asks for 3–8
+  members; these runs had two and four.
 
 ## Reproduce
 

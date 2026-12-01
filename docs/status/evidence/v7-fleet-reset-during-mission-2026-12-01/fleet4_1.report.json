@@ -1,0 +1,3960 @@
+{
+ "spec": "/workspace/molar/ros_ws/bumperbot_ws/docs/status/evidence/v7-fleet-reset-during-mission-2026-12-01/fleet4.json",
+ "workload_run_s": 20.0,
+ "watch_after_s": 15.0,
+ "reset_requested_monotonic": 349911.600100514,
+ "reset_response": {
+  "returncode": 0,
+  "stdout": "{\"success\": true, \"reason\": \"Every native member physically reset, localized and settled\", \"session_id\": \"session-q5ytz_7h\", \"sim_time\": 16.3, \"settled_sim_s\": 1.1000000000000014, \"schema\": \"robot_lab.measured_fleet_reset.v1\", \"world_clock_reset\": false, \"clock_before\": 14.59, \"clock_after\": 16.3, \"clock_samples\": 11, \"clock_regressions\": [], \"wall_duration_s\": 2.7757652860018425}\n",
+  "stderr": "",
+  "scope": "Real domain-scoped service response; caller must inspect success acknowledgement",
+  "physical_reset": {
+   "success": true,
+   "reason": "Every native member physically reset, localized and settled",
+   "session_id": "session-q5ytz_7h",
+   "sim_time": 16.3,
+   "settled_sim_s": 1.1000000000000014,
+   "schema": "robot_lab.measured_fleet_reset.v1",
+   "world_clock_reset": false,
+   "clock_before": 14.59,
+   "clock_after": 16.3,
+   "clock_samples": 11,
+   "clock_regressions": [],
+   "trace": [
+    {
+     "sim_time": 14.778,
+     "phase": "waiting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.22034064591648203,
+        "y": -1.518738608070518,
+        "z": 1.8147562258030964e-06,
+        "yaw": -0.02367589317204629,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Operator stop",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Operator stop",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Operator stop",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Operator stop",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 14.778,
+     "phase": "stopping",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.22034064591648203,
+        "y": -1.518738608070518,
+        "z": 1.8147562258030964e-06,
+        "yaw": -0.02367589317204629,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Operator stop",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Operator stop",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Operator stop",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Operator stop",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 14.778,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.22034064591648203,
+        "y": -1.518738608070518,
+        "z": 1.8147562258030964e-06,
+        "yaw": -0.02367589317204629,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Operator stop",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Operator stop",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Operator stop",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Operator stop",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 14.778,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.22034064591648203,
+        "y": -1.518738608070518,
+        "z": 1.8147562258030964e-06,
+        "yaw": -0.02367589317204629,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Operator stop",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Operator stop",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Operator stop",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Operator stop",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 14.932,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.22034064591648203,
+        "y": -1.518738608070518,
+        "z": 1.8147562258030964e-06,
+        "yaw": -0.02367589317204629,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 14.932,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.22034064591648203,
+        "y": -1.518738608070518,
+        "z": 1.8147562258030964e-06,
+        "yaw": -0.02367589317204629,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 14.932,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.22034064591648203,
+        "y": -1.518738608070518,
+        "z": 1.8147562258030964e-06,
+        "yaw": -0.02367589317204629,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 14.932,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.22034064591648203,
+        "y": -1.518738608070518,
+        "z": 1.8147562258030964e-06,
+        "yaw": -0.02367589317204629,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 14.932,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.22034064591648203,
+        "y": -1.518738608070518,
+        "z": 1.8147562258030964e-06,
+        "yaw": -0.02367589317204629,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Scoped reset: waiting for physical stop and Nav2 cancellation",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.088,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.22034064591648203,
+        "y": -1.518738608070518,
+        "z": 1.8147562258030964e-06,
+        "yaw": -0.02367589317204629,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.088,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.22034064591648203,
+        "y": -1.518738608070518,
+        "z": 1.8147562258030964e-06,
+        "yaw": -0.02367589317204629,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.088,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.22034064591648203,
+        "y": -1.518738608070518,
+        "z": 1.8147562258030964e-06,
+        "yaw": -0.02367589317204629,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.088,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.22034064591648203,
+        "y": -1.518738608070518,
+        "z": 1.8147562258030964e-06,
+        "yaw": -0.02367589317204629,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.088,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.22034064591648203,
+        "y": -1.518738608070518,
+        "z": 1.8147562258030964e-06,
+        "yaw": -0.02367589317204629,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "resetting",
+       "reason": "Setting this entity pose; peers and world clock unchanged",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.2,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.2,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.2,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.2,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.2,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.398,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.398,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.398,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.398,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.398,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.596,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.596,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.596,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.596,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.596,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.8,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.8,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.8,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.8,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.8,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.996,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.996,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.996,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 15.996,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 16.138,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 16.138,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 16.138,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 16.138,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 16.138,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    },
+    {
+     "sim_time": 16.3,
+     "phase": "resetting",
+     "members": [
+      {
+       "id": "alpha",
+       "truth": {
+        "x": -0.9998991502294574,
+        "y": -1.4999991444464185,
+        "z": 1.6859048661626639e-06,
+        "yaw": -5.331601309915408e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "beta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": -0.4999991444464273,
+        "z": 1.684630268318128e-06,
+        "yaw": -5.3315951892414426e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "gamma",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 0.500000855553573,
+        "z": 1.6846302683180086e-06,
+        "yaw": -5.331595189241348e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      },
+      {
+       "id": "delta",
+       "truth": {
+        "x": -0.9998991502294678,
+        "y": 1.5000008555535742,
+        "z": 1.684630268318164e-06,
+        "yaw": -5.331595189241405e-05,
+        "linear": 0.0,
+        "angular": 0.0,
+        "velocity_source": "finite difference of measured stamped Gazebo poses",
+        "source_reported_twist": {
+         "linear": 0.0,
+         "angular": 0.0
+        }
+       },
+       "mode": "idle",
+       "reason": "Scoped entity pose reset acknowledged; commands neutral",
+       "nav2_pending": false,
+       "cancel_pending": false
+      }
+     ]
+    }
+   ],
+   "wall_duration_s": 2.7757652860018425
+  }
+ },
+ "reset_returned_monotonic": 349915.929820265,
+ "job_ended_after_reset_s": 3.39,
+ "truth_samples": 0,
+ "spawn_truth": null,
+ "workload_start_from_spawn_m": null,
+ "reset_request_from_spawn_m": null,
+ "after_reset_from_spawn_m": {
+  "first": null,
+  "final": null,
+  "max": null
+ },
+ "after_reset_yaw_change_rad": null,
+ "events": [
+  {
+   "t": 349891.525655219,
+   "state": "capturing",
+   "id": "b5e723c70a7f42afaae4d4f7811ca5de"
+  },
+  {
+   "t": 349919.316608561,
+   "state": "task_process_completed",
+   "id": "b5e723c70a7f42afaae4d4f7811ca5de"
+  }
+ ],
+ "result": {
+  "id": "b5e723c70a7f42afaae4d4f7811ca5de",
+  "state": "task_process_completed",
+  "ros_domain_id": 20,
+  "partition": "robot_lab_b5e723c70a7f42afaae4d4f7811ca5de",
+  "command": [
+   "ros2",
+   "launch",
+   "robot_lab_bringup",
+   "shared_world.launch.py",
+   "session:=/workspace/molar/ros_ws/bumperbot_ws/docs/status/evidence/v7-fleet-reset-during-mission-2026-12-01/session-four.yaml",
+   "map_name:=nav_empty",
+   "navigation:=true",
+   "gui:=false",
+   "rviz:=false"
+  ],
+  "task_command": [],
+  "workload": {
+   "schema": "robot_lab.fleet_workload.v1",
+   "fleet_goals": [
+    {
+     "id": "alpha",
+     "x": 1.0,
+     "y": -1.5,
+     "yaw": 0.0
+    },
+    {
+     "id": "beta",
+     "x": 1.0,
+     "y": -0.5,
+     "yaw": 0.0
+    },
+    {
+     "id": "gamma",
+     "x": 1.0,
+     "y": 0.5,
+     "yaw": 0.0
+    },
+    {
+     "id": "delta",
+     "x": 1.0,
+     "y": 1.5,
+     "yaw": 0.0
+    }
+   ],
+   "truth_coordinates": "selected_world",
+   "timeout_s": 360.0
+  },
+  "selection": {
+   "robot": "four_bumperbots",
+   "map": "nav_empty",
+   "backend": "gazebo",
+   "mode": "fleet"
+  },
+  "seed_requested": 42,
+  "readiness_topic": "/clock",
+  "source": {
+   "module_sha256": {
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/concurrent_runner.py": "28773f7b66e1abcec7d43420779755a6e79ac704760f400dff39868aeafad422",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/telemetry_recorder.py": "1afde2bca730610a0f16c99e1895c65c6bf7cb81399c65d91b188db0824351b4",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/nav2_workload.py": "105552954297fb017cf08168a303435224f6e5c80ceaf614a248ce5c8e12d0d3",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/fleet_workload.py": "5d0f97d6f9e04a08242dc3d1f94154c34d5002a8d629a65a13bda30d35af1d92",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/fleet_reset.py": "af15788fbcfbbd800707c794278fa8ca09718377e8daa3a294970ee6ed40144a",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/extension_workload.py": "db69c937ce47b992e41e7b31aaa6aa77532c9b01baafc31ca4f25534c83c0b4f",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/extension_contract.py": "2c09bc0200301481ebb8982fdae7512a34330d0370299a2a6bba1eef4284cdeb",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/extension_result.py": "67a821fe3906324c78ee63044dc219c87ec3f85ce41633ff8b00e78ada548433",
+    "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/workload_contract.py": "6117ea42781da0663c87e64d0a18f91e1116369ea5cda02ba566eb1212dd1493"
+   },
+   "scope": "Coordinator, recorder, scoped reset and actual Nav2/fleet/native-extension workloads; external task sources remain separate",
+   "repository": "/workspace/molar/ros_ws/bumperbot_ws",
+   "base_revision": "80c15e0fbc93d3b7380d6a6fbf7582eab6cb8af2",
+   "working_tree_status": " M README.md\n M docs/REMAINING_WORK_GUIDE.md\n M docs/status/evidence/r143-pro630-f100-2026-11-20/README.md\n M docs/status/evidence/v7-fleet-reset-during-mission-2026-12-01/progress.txt\n M docs/status/evidence/v7-fleet-reset-during-mission-2026-12-01/run_round.sh\n?? docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-mounted-supported-release-2026-11-28.json\n?? docs/status/evidence/v7-fleet-reset-during-mission-2026-12-01/fleet4.json\n?? docs/status/evidence/v7-fleet-reset-during-mission-2026-12-01/session-four.yaml\n",
+   "tracked_diff_sha256": "00b92343cf3349bfe2c7cb4ddd2b4f5640f39fafd39dfd01c5faf104537deb80"
+  },
+  "requested_budgets": {
+   "duration_s": 900.0,
+   "startup_timeout_s": 600.0,
+   "max_rss_mb": 16384.0,
+   "max_cpu_percent": 1200.0,
+   "max_artifact_mb": 256.0
+  },
+  "simulator_seed": {
+   "applied": false,
+   "reason": "launch has no simulator seed contract"
+  },
+  "seed_scope": "Recorded and exposed to workload; applied to the plant where simulator_seed.applied",
+  "mission_result": null,
+  "output": "robot_lab_runtime/v7-fleet-reset-during-mission-20261201/fleet4_1/b5e723c70a7f42afaae4d4f7811ca5de",
+  "qualification": "implementation; validation pending",
+  "workload_producer_sha256": "5d0f97d6f9e04a08242dc3d1f94154c34d5002a8d629a65a13bda30d35af1d92",
+  "executed_task_command": [
+   "/home/molar1/bumperbot_ws/.venv/bin/python3",
+   "-m",
+   "robot_lab_benchmark.fleet_workload",
+   "--spec",
+   "robot_lab_runtime/v7-fleet-reset-during-mission-20261201/fleet4_1/b5e723c70a7f42afaae4d4f7811ca5de/workload.json"
+  ],
+  "task_returncode": 1,
+  "process_returncodes": [
+   0,
+   0,
+   1
+  ],
+  "wall_duration_s": 37.425044832983986,
+  "telemetry": {
+   "topic_counts": {
+    "/clock": 8300
+   },
+   "last_clock_monotonic": 349916.129908427,
+   "last_topic_monotonic": {
+    "/clock": 349916.129925387
+   },
+   "real_time_factor": 0.5989030523440431,
+   "truth_distance_3d_m": null,
+   "topic_trace_distance_3d_m": {},
+   "contact_events": null,
+   "footprint_clearance_m": null,
+   "mission_result": null,
+   "scope": "Actual topic capture only; scan range is not footprint clearance; no inferred mission success"
+  },
+  "observed_surviving_pids": [],
+  "cleanup_complete": true,
+  "mission_result_error": "A reset was requested during this fleet workload; its result is invalidated."
+ }
+}

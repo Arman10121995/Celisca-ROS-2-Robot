@@ -10,6 +10,7 @@ coordinator ends the job (at most 15 s).
 import argparse
 import json
 import math
+import os
 import threading
 import time
 from pathlib import Path
@@ -20,7 +21,7 @@ from rclpy.qos import qos_profile_sensor_data
 
 from robot_lab_benchmark.concurrent_runner import ConcurrentRunner, RunSpec
 
-WORKLOAD_RUN_S = 20.
+WORKLOAD_RUN_S = float(os.environ.get('RESET_AFTER_S', '20'))
 WATCH_AFTER_S = 15.
 
 

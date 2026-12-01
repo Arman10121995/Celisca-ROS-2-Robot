@@ -4,3 +4,16 @@ ALLDONE
 fleet_2 exit=0 {"reset_rc": 0, "ack": true, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "task_process_completed", "mission": null, "cleanup": true}
 fleet_3 exit=0 {"reset_rc": 0, "ack": true, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "task_process_completed", "mission": null, "cleanup": true}
 ALLDONE
+--- four-member cases added
+fleet4_1 exit=0 {"reset_rc": 0, "ack": true, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "task_process_completed", "mission": null, "cleanup": true}
+ALLDONE
+fleet4_2 exit=0 {"reset_rc": 0, "ack": true, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "task_process_completed", "mission": null, "cleanup": true}
+fleet4_3 exit=0 {"reset_rc": 0, "ack": true, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "task_process_completed", "mission": null, "cleanup": true}
+ALLDONE
+--- late reset (90 s) case added
+fleet4_late1 exit=0 {"reset_rc": 1, "ack": false, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "task_process_completed", "mission": null, "cleanup": true}
+ALLDONE
+--- coordinator refuses resets of finished runs; mid-mission (50 s) cases added
+fleet4_mid1 exit=0 {"reset_rc": 0, "ack": true, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "task_process_completed", "mission": null, "cleanup": true}
+fleet4_mid2 exit=0 {"reset_rc": 0, "ack": true, "at_reset": null, "after": {"first": null, "final": null, "max": null}, "state": "task_process_completed", "mission": null, "cleanup": true}
+ALLDONE

@@ -1,4 +1,4 @@
-"""V11: the coordinator applies its job seed to plants that have a seed contract."""
+"""V7/V11: the coordinator applies its job seed to the simulator and refuses resets of finished runs."""
 import pytest
 
 from robot_lab_benchmark.concurrent_runner import apply_simulator_seed
@@ -31,3 +31,26 @@ def test_exact_sensor_backends_record_why_no_seed_applies(simulator):
 def test_other_launches_are_unchanged():
     command = ['ros2', 'launch', 'robot_lab_bringup', 'shared_world.launch.py']
     assert apply_simulator_seed(command, 1) == (command, dict(applied=False, reason='launch has no simulator seed contract'))
+
+
+def _runner_with(job):
+    import threading
+    from robot_lab_benchmark.concurrent_runner import ConcurrentRunner
+    runner = ConcurrentRunner.__new__(ConcurrentRunner)
+    runner.jobs, runner.lock = {'job': job}, threading.Lock()
+    return runner
+
+
+class _Finished:
+    def poll(self):
+        return 0
+
+
+def test_reset_is_refused_once_the_run_has_finished():
+    """V7: a reset during cleanup invalidated a measured fleet success (2026-12-01)."""
+    import threading
+    base = dict(ready=True, cancel=threading.Event(), environment={}, directory=None)
+    for job in (dict(base, finished=True), dict(base, task=_Finished())):
+        with pytest.raises(ValueError, match='finished'):
+            _runner_with(job).reset('job')
+        assert not job.get('workload_invalidated')
