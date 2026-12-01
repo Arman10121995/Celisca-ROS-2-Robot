@@ -1,0 +1,75 @@
+{
+ "planners": {
+  "state_lattice_planner": {
+   "seeds": [
+    11,
+    23,
+    37,
+    41,
+    53
+   ],
+   "trial_errors": [],
+   "goals": 15,
+   "succeeded": 14,
+   "success_rate": 0.933,
+   "outcomes": {
+    "succeeded": 14,
+    "aborted": 1
+   },
+   "duration_sim_s": {
+    "n": 14,
+    "median": 55.81,
+    "mean": 83.379,
+    "std": 70.366,
+    "min": 16.7,
+    "max": 238.56
+   },
+   "path_length_m": {
+    "n": 14,
+    "median": 11.237,
+    "mean": 16.542,
+    "std": 13.938,
+    "min": 3.049,
+    "max": 46.569
+   },
+   "mean_speed_mps": {
+    "n": 14,
+    "median": 0.198,
+    "mean": 0.197,
+    "std": 0.018,
+    "min": 0.144,
+    "max": 0.228
+   },
+   "final_error_truth_m": {
+    "n": 14,
+    "median": 0.071,
+    "mean": 0.085,
+    "std": 0.039,
+    "min": 0.025,
+    "max": 0.162
+   },
+   "min_footprint_clearance_m": {
+    "n": 15,
+    "median": 0.234,
+    "mean": 0.211,
+    "std": 0.127,
+    "min": -0.008,
+    "max": 0.395
+   }
+  }
+ },
+ "paired": {},
+ "manifest": {
+  "simulator": "gazebo",
+  "robot": "bumperbot",
+  "map": "nav_maze",
+  "category": "global_planning",
+  "planners": "state_lattice_planner",
+  "seeds": "53",
+  "launch_args": "local_planning:=pure_pursuit",
+  "goals_per_seed": "3",
+  "sequence_start": "-7.0 -7.0",
+  "revision": "870230665cef53330718cc4b4bf0da29a76c56d3",
+  "started": "2026-12-01T10:28:00+01:00"
+ }
+}

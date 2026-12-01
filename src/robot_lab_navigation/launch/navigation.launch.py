@@ -116,6 +116,13 @@ GLOBAL_PLANNER_EXTRA_PARAMS = {
         "GridBased.lookup_table_size": 20.0,
         "GridBased.cache_obstacle_heuristic": False,
         "GridBased.allow_reverse_expansion": False,
+        # The lattice tree's near-goal fallback (see
+        # lattice_navigation_w_replanning_and_recovery.xml).
+        "planner_plugins": ["GridBased", "NearGoal"],
+        "NearGoal.plugin": "nav2_smac_planner/SmacPlanner2D",
+        "NearGoal.tolerance": 0.125,
+        "NearGoal.allow_unknown": True,
+        "NearGoal.max_planning_time": 2.0,
     },
 }
 
@@ -477,6 +484,8 @@ def _setup(context, *args, **kwargs):
                          if motion_model == "ackermann" or not spin_recovery else
                          "arrival_navigation_w_replanning_and_recovery.xml"
                          if arrival else
+                         "lattice_navigation_w_replanning_and_recovery.xml"
+                         if global_planner_plugin == "nav2_smac_planner/SmacPlannerLattice" else
                          "simple_navigation_w_replanning_and_recovery.xml")
             bt_xml = os.path.join(
                 pkg, "behavior_tree", tree_name)

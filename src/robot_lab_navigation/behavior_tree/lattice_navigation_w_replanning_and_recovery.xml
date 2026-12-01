@@ -1,0 +1,31 @@
+<root main_tree_to_execute="MainTree">
+    <BehaviorTree ID="MainTree">
+        <RecoveryNode number_of_retries="1" name="NavigateRecovery">
+            <PipelineSequence name="NavigateWithReplanning">
+                <RateController hz="1.0">
+                    <!-- The diff-drive lattice primitives (5 cm, 0.5 m radius)
+                         cannot form a short path into the goal heading: in
+                         V10 three nav_maze goals aborted 0.08-0.14 m from the
+                         goal when the 1 Hz replan found "no valid path"
+                         (2026-11-28).  Within GoalReached's distance (Nav2's
+                         goal_reached_tol, 0.25 m) a failed lattice replan
+                         falls back to the 2D planner; RPP turns to the goal
+                         heading in place. -->
+                    <Fallback name="LatticeOrNearGoal2D">
+                        <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+                        <Sequence>
+                            <GoalReached goal="{goal}"/>
+                            <ComputePathToPose goal="{goal}" path="{path}" planner_id="NearGoal"/>
+                        </Sequence>
+                    </Fallback>
+                </RateController>
+                <FollowPath path="{path}" controller_id="FollowPath"/>
+            </PipelineSequence>
+            <Sequence>
+                <Spin spin_dist="1.57"/>
+                <Wait wait_duration="5.0"/>
+                <BackUp backup_dist="0.30" backup_speed="0.15"/>
+            </Sequence>
+        </RecoveryNode>
+    </BehaviorTree>
+</root>

@@ -86,3 +86,11 @@ def test_imu_and_depth_image_faults():
 ])
 def test_ambiguous_duplicate_and_feedback_topic_routes_are_refused(relays):
     with pytest.raises(ValueError):validate(dict(relays=copy.deepcopy(relays)))
+
+
+def test_scenario_remappings_move_wheel_odometry_to_the_relay_input(tmp_path):
+    from robot_lab_utils.sensor_fault_relay import scenario_remappings
+    path = tmp_path / 'odom.yaml'
+    path.write_text('relays:\n- {input: /robot_lab_controller/odom_clean, output: /robot_lab_controller/odom,'
+                    ' type: Odometry, faults: [{kind: bias, value: 0.1}]}\n')
+    assert scenario_remappings(path) == [('/robot_lab_controller/odom', '/robot_lab_controller/odom_clean')]

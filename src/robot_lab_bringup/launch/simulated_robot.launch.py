@@ -1847,10 +1847,16 @@ def _build_simulation_actions(context):
     # with odometry_source:=wheels, for the EKF.
     if (_sim != "gazebo" and not legged_active and drive_config
             and _section_enabled(mode_config.get("local_localization"))):
+        # A fault scenario that relays /robot_lab_controller/odom moves this
+        # publisher to the relay's input, as the simulators' own sensors are.
+        _faults = _launch_value(context, "sensor_faults").strip()
+        if _faults:
+            from robot_lab_utils.sensor_fault_relay import scenario_remappings
         gated_actions.append(Node(
             package="robot_lab_algorithms",
             executable="wheel_odometry",
             output="screen",
+            remappings=scenario_remappings(_faults) if _faults else [],
             parameters=[{
                 "use_sim_time": _as_bool(use_sim_time, True),
                 "drive_config": drive_args["drive_config"],

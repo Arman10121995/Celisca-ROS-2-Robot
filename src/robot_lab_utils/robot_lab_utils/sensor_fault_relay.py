@@ -236,6 +236,13 @@ class Relay:
         return out
 
 
+def scenario_remappings(scenario_path):
+    """(original, relay input) for each relayed topic of a scenario file."""
+    import yaml
+    scenario = validate(yaml.safe_load(Path(scenario_path).read_text()))
+    return [(relay['output'], relay['input']) for relay in scenario['relays']]
+
+
 def launch_actions(scenario_path, robot_name, use_sim_time=True):
     """(remappings, relay Node) for simulators whose own nodes publish the sensors.
 
@@ -243,10 +250,8 @@ def launch_actions(scenario_path, robot_name, use_sim_time=True):
     its relay input); the relay then publishes the original name.
     """
     import os
-    import yaml
     from launch_ros.actions import Node
-    scenario = validate(yaml.safe_load(Path(scenario_path).read_text()))
-    remappings = [(relay['output'], relay['input']) for relay in scenario['relays']]
+    remappings = scenario_remappings(scenario_path)
     name=re.sub(r'[^A-Za-z0-9_.-]','_',str(robot_name))[:80] or 'robot'
     trace = os.path.join(os.environ.get('ROBOT_LAB_RUNTIME_ROOT', '/workspace/molar/robot_lab_runtime'),
                          'sensor_faults', '%s-%d-%s.jsonl' % (name,os.getpid(),uuid.uuid4().hex))

@@ -40,6 +40,12 @@ sensor publishers. Every consumer then sees the faulted data without any
 change to its configuration. `simulator:=mujoco` (or `pybullet`, `isaac`)
 takes the same argument.
 
+Wheel odometry follows the same rule. On MuJoCo, PyBullet and Isaac the EKF
+reads the simulator's exact `/odom/ground_truth` by default, and the relay
+refuses truth topics. To fault wheel odometry, add `odometry_source:=wheels`
+and relay `/robot_lab_controller/odom`; the launch then moves the
+`wheel_odometry` node's publisher to the relay input.
+
 MuJoCo, PyBullet and Isaac publish exact sensors, so this relay is their
 seeded disturbance source in this adapter. Gazebo adds its own noise models.
 `sim_seed:=<n>` seeds its shared random generator before world sensor systems

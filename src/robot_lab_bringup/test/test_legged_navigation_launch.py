@@ -185,6 +185,34 @@ def test_forward_arc_navigation_plans_curves_and_never_spins():
     assert not navigation._motion_model_overrides('planner_server', 'diff', 'nav2_smac_planner/SmacPlanner2D')
 
 
+def test_lattice_planner_falls_back_to_2d_near_the_goal():
+    """V10: lattice replans failed 0.08-0.14 m from three goals (2026-11-28)."""
+    import importlib.util
+    import xml.etree.ElementTree as ET
+    root = os.path.join(_BRINGUP, '..', 'robot_lab_navigation')
+    spec = importlib.util.spec_from_file_location('robot_lab_navigation_launch_lattice', os.path.join(
+        root, 'launch', 'navigation.launch.py'))
+    navigation = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(navigation)
+    except Exception as exc:  # pragma: no cover - workspace not installed
+        pytest.skip('navigation launch needs ROS: %s' % exc)
+    lattice = navigation._planner_parameter_overrides(
+        'planner_server', 'nav2_smac_planner/SmacPlannerLattice', 'auto')[0]
+    assert lattice['planner_plugins'] == ['GridBased', 'NearGoal']
+    assert lattice['NearGoal.plugin'] == 'nav2_smac_planner/SmacPlanner2D'
+    plain = navigation._planner_parameter_overrides(
+        'planner_server', 'nav2_smac_planner/SmacPlanner2D', 'auto')[0]
+    assert 'planner_plugins' not in plain
+    tree = ET.parse(os.path.join(root, 'behavior_tree',
+                                 'lattice_navigation_w_replanning_and_recovery.xml'))
+    fallback = tree.find('.//Fallback')
+    first, near = list(fallback)
+    assert first.get('planner_id') == 'GridBased'
+    assert [node.tag for node in near] == ['GoalReached', 'ComputePathToPose']
+    assert near[1].get('planner_id') == 'NearGoal'
+
+
 def test_parallel_steering_samples_backward_translation():
     """Crab/in_phase wheels translate in any direction: DWB must sample
     backwards too, or a goal behind the base deadlocks (2026-10-15)."""

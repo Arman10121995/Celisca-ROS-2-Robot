@@ -105,6 +105,14 @@ below).
 
   Prefer them for the car-like robots, where the lab already selects
   them.
+
+  Two later changes apply to a differential base (both experimental):
+  - Hybrid-A\* now searches with a 0.15 m turning radius and reached 15/15
+    ([November 28](../status/evidence/v10-more-planners-2026-11-28/README.md)).
+  - The lattice gets its own tree: a lattice replan that fails within
+    0.25 m of the goal is finished by a Smac 2D `NearGoal` planner. The
+    lattice then reached 14/15
+    ([December 1](../status/evidence/v10-lattice-fallback-2026-12-01/README.md)).
 - **Plain RRT and RRT\* struggle in a maze.** Even without the frozen
   goals (2 of RRT's 7 failures, 3 of RRT\*'s 6), they fail the most:
   - Within the time budget they sometimes find no path.
