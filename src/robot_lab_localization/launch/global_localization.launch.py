@@ -6,6 +6,14 @@ from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, PythonExpression
 
 
+# Nav2's suggested values for AMCL's augmented-MCL recovery.
+AMCL_RECOVERY_ALPHAS = {"recovery_alpha_slow": 0.001, "recovery_alpha_fast": 0.1}
+
+
+def amcl_recovery_enabled(value):
+    return str(value).strip().lower() in ("true", "1", "yes")
+
+
 def generate_launch_description():
     map_name = LaunchConfiguration("map_name")
     map_yaml = LaunchConfiguration("map_yaml")
@@ -124,6 +132,12 @@ def generate_launch_description():
         amcl_parameters.append({"robot_model_type": (
             "nav2_amcl::OmniMotionModel" if model.startswith("omni") else
             "nav2_amcl::DifferentialMotionModel")})
+        # Opt-in kidnap recovery: AMCL injects random particles when the
+        # short-term scan likelihood falls below the long-term one.  Off by
+        # default (Nav2's 0.0); a 0.1 rad/s gyro bias left one V9 run 86 deg
+        # off in yaw without it (2026-12-01).
+        if amcl_recovery_enabled(LaunchConfiguration("amcl_recovery").perform(context)):
+            amcl_parameters.append(AMCL_RECOVERY_ALPHAS)
         return [
             Node(
                 package="nav2_amcl",
@@ -165,6 +179,9 @@ def generate_launch_description():
             description="Robot base frame for AMCL; empty keeps the overlay/default",
         ),
         DeclareLaunchArgument("motion_model", default_value="diff"),
+        DeclareLaunchArgument("amcl_recovery", default_value="false",
+                              description="Inject random particles when the scan likelihood drops "
+                                          "(recovery_alpha_slow/fast 0.001/0.1)"),
         initial_pose_x_arg,
         initial_pose_y_arg,
         initial_pose_yaw_arg,

@@ -213,6 +213,24 @@ def test_lattice_planner_falls_back_to_2d_near_the_goal():
     assert near[1].get('planner_id') == 'NearGoal'
 
 
+def test_amcl_recovery_is_opt_in():
+    """V9: AMCL's random-particle recovery stays off unless requested."""
+    import importlib.util
+    from launch.actions import DeclareLaunchArgument
+    spec = importlib.util.spec_from_file_location('robot_lab_global_localization_launch', os.path.join(
+        _BRINGUP, '..', 'robot_lab_localization', 'launch', 'global_localization.launch.py'))
+    localization = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(localization)
+    except Exception as exc:  # pragma: no cover - workspace not installed
+        pytest.skip('localization launch needs ROS: %s' % exc)
+    arguments = {action.name: action for action in localization.generate_launch_description().entities
+                 if isinstance(action, DeclareLaunchArgument)}
+    assert arguments['amcl_recovery'].default_value[0].text == 'false'
+    assert localization.amcl_recovery_enabled('true') and not localization.amcl_recovery_enabled('false')
+    assert localization.AMCL_RECOVERY_ALPHAS == {'recovery_alpha_slow': 0.001, 'recovery_alpha_fast': 0.1}
+
+
 def test_parallel_steering_samples_backward_translation():
     """Crab/in_phase wheels translate in any direction: DWB must sample
     backwards too, or a goal behind the base deadlocks (2026-10-15)."""

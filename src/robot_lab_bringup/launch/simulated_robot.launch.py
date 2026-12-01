@@ -1831,6 +1831,7 @@ def _build_simulation_actions(context):
                     "initial_pose_y": initial_pose_y,
                     "initial_pose_yaw": initial_pose_yaw,
                     "motion_model": motion_model,
+                    "amcl_recovery": _launch_value(context, "amcl_recovery"),
                 }.items(),
             )
         )
@@ -2243,6 +2244,8 @@ def generate_launch_description():
                               description="R7: seed the simulator's own random generator (Gazebo sensor noise)"),
         DeclareLaunchArgument("actor_collisions", default_value="false",
                               description="R6.2: Gazebo actors get moving collision bodies (robots can touch people/traffic)"),
+        DeclareLaunchArgument("amcl_recovery", default_value="false",
+                              description="AMCL random-particle recovery when the scan likelihood drops"),
         DeclareLaunchArgument("sensor_faults", default_value="",
                               description="R6.2 scenario YAML: seeded faults relayed onto live sensor topics"),
         DeclareLaunchArgument("display_hold", default_value="auto",

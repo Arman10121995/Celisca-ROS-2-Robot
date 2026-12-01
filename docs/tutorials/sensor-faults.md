@@ -64,6 +64,10 @@ ROS input/output names. Duplicate routes, input/output intersections (including
 feedback chains), malformed names and truth-topic routes are refused before
 launch. The backend publisher moves to `input`; consumers keep `output`.
 
+`amcl_recovery:=true` turns on AMCL's random-particle recovery. It did not
+help under a gyro bias ([round](../status/evidence/v9-amcl-recovery-2026-12-01/README.md))
+and is off by default.
+
 ## Faults
 
 | Kind | Parameters | Effect |
