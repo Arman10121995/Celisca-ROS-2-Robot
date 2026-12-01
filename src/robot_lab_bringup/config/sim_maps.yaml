@@ -641,7 +641,10 @@ maps:
       x: '0.0'
       y: '0.0'
       yaw: '0.0'
-      z: '0.5'
+      # Dropped from 0.5 m, Bumperbot landed 16 mm into Gazebo's floor and
+      # spun its wheels for 6 s; wheel odometry gained 1.3 m and 40-45 deg
+      # that never happened (V2, 2026-12-01).
+      z: '0.1'
   small_house:
     gazebo:
       world_name: small_house
