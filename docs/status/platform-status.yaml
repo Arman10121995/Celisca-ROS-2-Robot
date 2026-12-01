@@ -5412,6 +5412,7 @@ tasks:
   R8:
     validation_isaac_20261128: 'Claude V11: Isaac alone and Isaac + MuJoCo Nav2 jobs 5/5 under the coordinator with an Isaac CPU budget of 1200 percent; at 800 percent every Isaac job stopped on its budget while MuJoCo passed. docs/status/evidence/v11-isaac-concurrency-2026-11-28/README.md'
     validation_reset_20261201: 'Claude V11: coordinator reset 20 s into a running Nav2 workload 6/6 (MuJoCo x2, PyBullet x2, Gazebo, Isaac); reset acknowledged in 1.4-2.8 s, truth back at spawn within 0.6 mm, mission result invalidated, cleanup complete; the job ends about 2 s after the reset. docs/status/evidence/v11-reset-during-workload-2026-12-01/README.md'
+    validation_seed_20261201: 'Claude V11: the coordinator applies the job seed to Gazebo as sim_seed, refuses a conflicting command seed and records why exact-sensor backends take none; two seeded Gazebo Nav2 jobs passed with simulation seed 42 logged; trajectories still differ. Implemented, experimental. docs/status/evidence/v11-simulator-seed-2026-12-01/README.md'
     owner: cline-agent
     state: partial
     tasks:

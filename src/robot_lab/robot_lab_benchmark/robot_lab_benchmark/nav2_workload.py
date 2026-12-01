@@ -217,7 +217,8 @@ class Nav2Workload(Node):
             nav2_terminal=not self.pending and self.goal_handle is None, wall_duration_s=time.monotonic()-self.started,
             contacts=None, swept_footprint_clearance_m=None,
             scope='Actual Nav2 terminal statuses and selected-world independent body endpoints/settling only; full mission/contact qualification separate',
-            seed_requested=os.environ.get('ROBOT_LAB_EXPERIMENT_SEED'), simulator_seed_applied=None,
+            seed_requested=os.environ.get('ROBOT_LAB_EXPERIMENT_SEED'),
+            simulator_seed_applied=json.loads(os.environ.get('ROBOT_LAB_SIMULATOR_SEED_APPLIED', 'null')),
             producer_sha256=self.producer_sha256,
             workload_sha256=self.workload_sha256,
             trace_sha256=hashlib.sha256((self.directory/'mission-trace.jsonl').read_bytes()).hexdigest())

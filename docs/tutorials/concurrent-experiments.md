@@ -46,6 +46,11 @@ messages, or FCU `/px4/odometry` for PX4. No task command means a stationary
 capture, not an implied robot mission. Task exit zero means process completion,
 not physical success.
 
+The job seed is applied to Gazebo as `sim_seed:=<seed>` (a command with a
+different `sim_seed` is refused). MuJoCo, PyBullet and Isaac publish exact
+sensors and take no simulator seed; `run.json` records which case applied
+([round](../status/evidence/v11-simulator-seed-2026-12-01/README.md)).
+
 **Cancel owned runs** signals only tracked owned processes/groups. **Reset
 selected run** calls its actual domain-scoped `/robot_lab/reset` and saves the
 response; unsupported reset fails explicitly. The job then ends with its

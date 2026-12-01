@@ -99,6 +99,37 @@ def source_provenance():
     return record
 
 
+# Backends whose robot_lab adapters publish exact sensors: nothing in the
+# simulator draws random numbers, so there is no seed to apply.  Seeded
+# disturbances there come from the sensor-fault relay's scenario seed.
+EXACT_SENSOR_SIMULATORS = ('mujoco', 'pybullet', 'isaac')
+
+
+def apply_simulator_seed(command, seed):
+    """(command, record) with the job seed applied where the plant has a seed contract.
+
+    Gazebo takes ``sim_seed:=<seed>`` (world_with_seed seeds its shared
+    random generator before the sensor systems load).  A command that already
+    names a different sim_seed is refused, so a run never records one seed
+    while simulating with another.
+    """
+    if 'simulated_robot.launch.py' not in command:
+        return command, dict(applied=False, reason='launch has no simulator seed contract')
+    simulators = [part.split(':=', 1)[1] for part in command if part.startswith('simulator:=')]
+    simulator = simulators[-1] if simulators else 'gazebo'
+    if simulator in EXACT_SENSOR_SIMULATORS:
+        return command, dict(applied=False, simulator=simulator,
+                             reason='exact sensors, no simulator random source; fault relays carry their scenario seed')
+    if simulator != 'gazebo':
+        return command, dict(applied=False, simulator=simulator, reason='no seed contract for this simulator')
+    given = [part.split(':=', 1)[1] for part in command if part.startswith('sim_seed:=')]
+    if given and any(value != str(seed) for value in given):
+        raise ValueError('sim_seed:=%s in the command conflicts with the job seed %d' % (given[-1], seed))
+    if not given:
+        command = command + ['sim_seed:=%d' % seed]
+    return command, dict(applied=True, simulator='gazebo', argument='sim_seed', value=seed)
+
+
 class ConcurrentRunner:
     def __init__(self, output, max_concurrent=2, notify=None):
         self.output = Path(output).resolve()
@@ -203,20 +234,31 @@ class ConcurrentRunner:
             write_json(directory/'run.json', result)
             self.notify(dict(result))
             return result
+        try:
+            command, seed_record = apply_simulator_seed(specification.command, specification.seed)
+        except ValueError as exc:
+            result = dict(id=identifier, state='failed', error=str(exc), output=str(directory),
+                mission_result=None, command=specification.command, source=self.provenance)
+            write_json(directory/'run.json', result)
+            self.notify(dict(result))
+            lease.close()
+            return result
         partition = 'robot_lab_'+identifier
         environment = dict(os.environ, ROS_DOMAIN_ID=str(domain), IGN_PARTITION=partition,
             GZ_PARTITION=partition, ROS_LOG_DIR=str(directory/'ros_logs'),
             ROBOT_LAB_EXPERIMENT_ID=identifier, ROBOT_LAB_EXPERIMENT_SEED=str(specification.seed),
+            ROBOT_LAB_SIMULATOR_SEED_APPLIED=json.dumps(seed_record),
             ROBOT_LAB_EXPERIMENT_OUTPUT=str(directory))
         result = dict(id=identifier, state='starting', ros_domain_id=domain, partition=partition,
-            command=specification.command, task_command=specification.task_command,
+            command=command, task_command=specification.task_command,
             workload=specification.workload or None,
             selection=specification.selection, seed_requested=specification.seed,
             readiness_topic=specification.readiness_topic,
             source=self.provenance, requested_budgets=dict(duration_s=specification.duration_s,
                 startup_timeout_s=specification.startup_timeout_s, max_rss_mb=specification.max_rss_mb,
                 max_cpu_percent=specification.max_cpu_percent, max_artifact_mb=specification.max_log_mb),
-            seed_scope='Recorded and exposed to workload; simulator seed application needs its explicit contract',
+            simulator_seed=seed_record,
+            seed_scope='Recorded and exposed to workload; applied to the plant where simulator_seed.applied',
             mission_result=None, output=str(directory), qualification='implementation; validation pending')
         job = dict(cancel=cancel, environment=environment, directory=directory, ready=False,
                    workload_schema=specification.workload.get('schema'),
@@ -253,12 +295,12 @@ class ConcurrentRunner:
                 (directory/'workload-producer.py').write_bytes(producer_source)
                 result['workload_producer_sha256'] = producer_hash
                 write_json(directory/'workload.json', dict(specification.workload,
-                    selection=specification.selection, launch_command=specification.command,
+                    selection=specification.selection, launch_command=command,
                     expected_producer_sha256=producer_hash))
             if self.cancel_all.is_set():
                 result['state'] = 'canceled'
                 return result
-            plant = launch(specification.command, 'launch')
+            plant = launch(command, 'launch')
             recorder = launch([sys.executable, '-m', 'robot_lab_benchmark.telemetry_recorder',
                 '--output', str(directory)], 'recorder')
             if specification.record_bag:

@@ -1,0 +1,201 @@
+{
+  "id": "ff4b4632f8114c3796cee7a151999b30",
+  "state": "task_process_completed",
+  "ros_domain_id": 20,
+  "partition": "robot_lab_ff4b4632f8114c3796cee7a151999b30",
+  "command": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=bumperbot",
+    "simulator:=gazebo",
+    "mode:=nav",
+    "map_name:=nav_obstacle",
+    "gui:=false",
+    "start_rviz:=false",
+    "enable_joystick:=false",
+    "odometry_source:=wheels",
+    "sim_seed:=42"
+  ],
+  "task_command": [],
+  "workload": {
+    "schema": "robot_lab.nav2_workload.v1",
+    "truth_coordinates": "selected_world",
+    "goals": [
+      [
+        -3.8,
+        -3.3,
+        0.0
+      ],
+      [
+        -5.5,
+        -7.0,
+        3.14159
+      ]
+    ]
+  },
+  "selection": {
+    "robot": "bumperbot",
+    "map": "nav_obstacle",
+    "backend": "gazebo",
+    "mode": "nav"
+  },
+  "seed_requested": 42,
+  "readiness_topic": "/clock",
+  "source": {
+    "module_sha256": {
+      "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/concurrent_runner.py": "28773f7b66e1abcec7d43420779755a6e79ac704760f400dff39868aeafad422",
+      "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/telemetry_recorder.py": "1afde2bca730610a0f16c99e1895c65c6bf7cb81399c65d91b188db0824351b4",
+      "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/nav2_workload.py": "105552954297fb017cf08168a303435224f6e5c80ceaf614a248ce5c8e12d0d3",
+      "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/fleet_workload.py": "5d0f97d6f9e04a08242dc3d1f94154c34d5002a8d629a65a13bda30d35af1d92",
+      "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/fleet_reset.py": "af15788fbcfbbd800707c794278fa8ca09718377e8daa3a294970ee6ed40144a",
+      "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/extension_workload.py": "db69c937ce47b992e41e7b31aaa6aa77532c9b01baafc31ca4f25534c83c0b4f",
+      "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/extension_contract.py": "2c09bc0200301481ebb8982fdae7512a34330d0370299a2a6bba1eef4284cdeb",
+      "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/extension_result.py": "67a821fe3906324c78ee63044dc219c87ec3f85ce41633ff8b00e78ada548433",
+      "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_benchmark/lib/python3.10/site-packages/robot_lab_benchmark/workload_contract.py": "6117ea42781da0663c87e64d0a18f91e1116369ea5cda02ba566eb1212dd1493"
+    },
+    "scope": "Coordinator, recorder, scoped reset and actual Nav2/fleet/native-extension workloads; external task sources remain separate",
+    "repository": "/workspace/molar/ros_ws/bumperbot_ws",
+    "base_revision": "84be2d1a8529c8be73cb278d782e87519885d1f4",
+    "working_tree_status": " M README.md\n M docs/REMAINING_WORK_GUIDE.md\n M docs/status/evidence/r143-pro630-f100-2026-11-20/README.md\n M src/robot_lab/robot_lab_benchmark/robot_lab_benchmark/concurrent_runner.py\n M src/robot_lab/robot_lab_benchmark/robot_lab_benchmark/nav2_workload.py\n?? docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-mounted-supported-release-2026-11-28.json\n?? docs/status/evidence/v11-simulator-seed-2026-12-01/\n?? src/robot_lab/robot_lab_benchmark/test/test_simulator_seed.py\n",
+    "tracked_diff_sha256": "67c7f3718195c47e3d38ee35fd26f7caf50d859be72aaaeaee15743a009a951f"
+  },
+  "requested_budgets": {
+    "duration_s": 600.0,
+    "startup_timeout_s": 300.0,
+    "max_rss_mb": 6144.0,
+    "max_cpu_percent": 800.0,
+    "max_artifact_mb": 256.0
+  },
+  "simulator_seed": {
+    "applied": true,
+    "simulator": "gazebo",
+    "argument": "sim_seed",
+    "value": 42
+  },
+  "seed_scope": "Recorded and exposed to workload; applied to the plant where simulator_seed.applied",
+  "mission_result": {
+    "schema": "robot_lab.measured_nav2_result.v1",
+    "run_id": "ff4b4632f8114c3796cee7a151999b30",
+    "ros_domain_id": 20,
+    "state": "measured_goals_reached",
+    "reason": "",
+    "success": true,
+    "goals": [
+      {
+        "requested": [
+          -3.8,
+          -3.3,
+          0.0
+        ],
+        "physical_pose": [
+          -3.8611242006811035,
+          -3.2437003299901166,
+          0.008843271211408878
+        ],
+        "position_error_m": 0.08310126805365597,
+        "heading_error_rad": 0.008843271211408878,
+        "settled_sim_s": 1.0,
+        "nav2_status": 4,
+        "truth_samples": 2099,
+        "sim_time": 42.81
+      },
+      {
+        "requested": [
+          -5.5,
+          -7.0,
+          3.14159
+        ],
+        "physical_pose": [
+          -5.440010024173212,
+          -6.973318590955251,
+          -3.1138715223071585
+        ],
+        "position_error_m": 0.06565588159724796,
+        "heading_error_rad": 0.02772378487242857,
+        "settled_sim_s": 1.0,
+        "nav2_status": 4,
+        "truth_samples": 3545,
+        "sim_time": 71.73
+      }
+    ],
+    "goal_contract": {
+      "position_m": 0.15,
+      "heading_rad": 0.08726646259971647,
+      "settle_sim_s": 1.0
+    },
+    "physical_path_length_m": 11.374234329258112,
+    "truth_samples": 3545,
+    "clock_samples": 7089,
+    "goal_rejections_before_nav2_active": 1,
+    "nav2_terminal": true,
+    "wall_duration_s": 70.88793017301941,
+    "contacts": null,
+    "swept_footprint_clearance_m": null,
+    "scope": "Actual Nav2 terminal statuses and selected-world independent body endpoints/settling only; full mission/contact qualification separate",
+    "seed_requested": "42",
+    "simulator_seed_applied": {
+      "applied": true,
+      "simulator": "gazebo",
+      "argument": "sim_seed",
+      "value": 42
+    },
+    "producer_sha256": "105552954297fb017cf08168a303435224f6e5c80ceaf614a248ce5c8e12d0d3",
+    "workload_sha256": "367d111b3012845ab0b205cce38a14c155191b9babfa1666b80d35d990830f48",
+    "trace_sha256": "881782be96f67b9b21f9d467a9f781143306f6bba6f7e7f1ab8aa34aa83a6ab8",
+    "_evidence": {
+      "revisions": {},
+      "seeds": {},
+      "member_count": 0,
+      "fleet_id": null,
+      "communication_loss": null,
+      "resource_budget": null,
+      "owned_cleanup": false
+    }
+  },
+  "output": "robot_lab_runtime/v11-simulator-seed-20261201/gazebo_1/ff4b4632f8114c3796cee7a151999b30",
+  "qualification": "implementation; validation pending",
+  "workload_producer_sha256": "105552954297fb017cf08168a303435224f6e5c80ceaf614a248ce5c8e12d0d3",
+  "executed_task_command": [
+    "/usr/bin/python3",
+    "-m",
+    "robot_lab_benchmark.nav2_workload",
+    "--spec",
+    "robot_lab_runtime/v11-simulator-seed-20261201/gazebo_1/ff4b4632f8114c3796cee7a151999b30/workload.json"
+  ],
+  "task_returncode": 0,
+  "process_returncodes": [
+    0,
+    1,
+    0
+  ],
+  "wall_duration_s": 83.25940483500017,
+  "telemetry": {
+    "topic_counts": {
+      "/clock": 7220,
+      "/odom/ground_truth": 3609,
+      "/joint_states": 7217,
+      "/scan": 361
+    },
+    "last_clock_monotonic": 349511.025130161,
+    "last_topic_monotonic": {
+      "/clock": 349511.025152688,
+      "/odom/ground_truth": 349511.011626988,
+      "/joint_states": 349511.017450153,
+      "/scan": 349510.83475094
+    },
+    "real_time_factor": 0.9856088881539019,
+    "truth_distance_3d_m": 11.474037715462948,
+    "topic_trace_distance_3d_m": {
+      "/odom/ground_truth": 11.474037715462948
+    },
+    "contact_events": null,
+    "footprint_clearance_m": null,
+    "mission_result": null,
+    "scope": "Actual topic capture only; scan range is not footprint clearance; no inferred mission success"
+  },
+  "observed_surviving_pids": [],
+  "cleanup_complete": true,
+  "mission_result_error": null
+}
