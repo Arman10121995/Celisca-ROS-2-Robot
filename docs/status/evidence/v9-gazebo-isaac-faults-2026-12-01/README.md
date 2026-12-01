@@ -49,10 +49,55 @@ the failing runs:
     reported successes in walled worlds. In the open simple_office and
     warehouse worlds its scores were not usable on Gazebo.
 
+## Gyro bias on Gazebo and Isaac (`run_gyro.sh`)
+
+This is the December 1 IMU stratum: +0.1 rad/s on the IMU's angular
+velocity, 20–60 s. Gazebo's EKF uses its wheel controller's odometry by
+default. Isaac ran with `odometry_source:=wheels` and a clean baseline on
+the same setting.
+
+| Backend | gyro-bias | clean, wheel odometry |
+|---|---|---|
+| Gazebo | 0/3 | (3/3 above, default) |
+| Isaac | 1/3 | **3/3** |
+| MuJoCo (12-01) | 1/3 | 3/3 |
+| PyBullet (12-01) | 1/3 | 3/3 |
+
+A 0.1 rad/s gyro bias defeats the stack on every backend.
+
+| Goal Nav2 reported reached | Truth | Estimate vs truth | Health | Flag |
+|---|---|---|---|---|
+| Gazebo seed 1, A | **21.8° off** | 0.16 m, 20° | 0.470 | degraded |
+| Gazebo seed 1, B | pass | 0.02 m | 1.0 | healthy |
+| Gazebo seed 2, B | **8.65 m off** | 8.62 m, 88° | 0.510 | degraded |
+| Gazebo seed 3, A | **100.8° off** | 0.11 m, 101° | 0.365 | degraded |
+| Gazebo seed 3, B | **6.90 m off** | 6.86 m, 86° | 0.709 | **missed** |
+| Isaac seed 1, A | **38.4° off** | 0.12 m, 40° | 0.719 | **missed** |
+| Isaac seed 1, B | pass | 0.11 m, 2° | 0.240 | **false alarm** |
+| Isaac seed 2, A | **42.6° off** | 0.09 m, 46° | 0.383 | degraded |
+| Isaac seed 3, A and B | pass | ≤ 0.12 m | 0.953 | healthy |
+
+Bold marks truth failures and monitor errors.
+
+The monitor flagged 4 of the 6 truth-failed reported successes here.
+- **Gazebo seed 3 goal B scored 0.709 while 6.86 m and 86° from truth.**
+  The scan matched the map at a wrong pose: nav_obstacle repeats the same
+  wall-and-corner structure.
+- **Isaac seed 1 resume A scored 0.719 with its heading 40° off.** The
+  2 s window probably still held samples from before the heading went
+  wrong.
+- **Isaac seed 1 goal B was flagged (0.240) although the robot was 0.084 m
+  from the goal and its estimate 0.11 m from truth.**
+
+Across all V9 rounds in walled worlds, the monitor flagged 9 of 11
+truth-failed reported successes, and flagged 2 goals that passed. It is a
+useful warning, not a guarantee.
+
 ## Reproduce
 
 ```bash
 docs/status/evidence/v9-gazebo-isaac-faults-2026-12-01/run_round.sh
+docs/status/evidence/v9-gazebo-isaac-faults-2026-12-01/run_gyro.sh
 ```
 
 Reports are here. Launch logs, TF bags and traces are on SSD under
