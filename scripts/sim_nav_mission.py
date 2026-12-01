@@ -141,6 +141,15 @@ def choose_goals(grid, start, robot_radius, rng):
 
 
 class Mission(Check):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        from std_msgs.msg import String
+        # Scan-to-map agreement at the estimate, when the launch runs
+        # localization_health:=true (V9); recorded, never used to judge.
+        self.health = None
+        self.create_subscription(String, '/localization/health',
+                                 lambda msg: setattr(self, 'health', json.loads(msg.data)), 10)
+
     def truth_speed(self):
         if self.truth is None:
             return None
@@ -188,6 +197,8 @@ def run_goal(node, goal, yaw, timeout, base):
     status = result.result().status if result.done() else None
     report = dict(outcome=STATUS.get(status, 'timeout' if status is None else str(status)),
                   wall_s=round(time.monotonic()-sent, 1))
+    if node.health is not None:
+        report['localization_health_at_result'] = node.health
     report.update(node.measured(goal, yaw, base))
     return report
 

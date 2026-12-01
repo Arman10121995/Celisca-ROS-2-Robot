@@ -138,7 +138,7 @@ def generate_launch_description():
         # off in yaw without it (2026-12-01).
         if amcl_recovery_enabled(LaunchConfiguration("amcl_recovery").perform(context)):
             amcl_parameters.append(AMCL_RECOVERY_ALPHAS)
-        return [
+        nodes = [
             Node(
                 package="nav2_amcl",
                 executable="amcl",
@@ -148,6 +148,15 @@ def generate_launch_description():
                 parameters=amcl_parameters,
             )
         ]
+        # Opt-in monitor: scan-to-map agreement at AMCL's estimate on
+        # /localization/health.  It reports only (V9, 2026-12-01).
+        if amcl_recovery_enabled(LaunchConfiguration("localization_health").perform(context)):
+            nodes.append(Node(
+                package="robot_lab_algorithms", executable="localization_health",
+                name="localization_health", output="screen",
+                parameters=[{"use_sim_time": use_sim_time,
+                             "base_frame": base_frame or "base_footprint"}]))
+        return nodes
 
     nav2_amcl = OpaqueFunction(function=create_amcl)
 
@@ -179,6 +188,8 @@ def generate_launch_description():
             description="Robot base frame for AMCL; empty keeps the overlay/default",
         ),
         DeclareLaunchArgument("motion_model", default_value="diff"),
+        DeclareLaunchArgument("localization_health", default_value="false",
+                              description="Publish scan-to-map agreement at the estimate on /localization/health"),
         DeclareLaunchArgument("amcl_recovery", default_value="false",
                               description="Inject random particles when the scan likelihood drops "
                                           "(recovery_alpha_slow/fast 0.001/0.1)"),

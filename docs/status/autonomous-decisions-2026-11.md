@@ -294,3 +294,5 @@ choices.
 | 12-01 | V5 | Judged only worlds whose registry entry lists aerial robots in the spawn probe | Water and workcell worlds are not offered to the X500; failing them would flag a configuration nobody can select |
 | 12-01 | V5 | Modelled the runtime takeoff pad and a solid heightfield in the probe after its first version misread terrain_heightfield | The probe must see the world the X500 actually launches into, not only the installed file |
 | 12-01 | V10 | Read 'live replays' as repeating the October R7.3 replays of recorded simulator scans at the current revision | That is how the 11-22 offline round treated the other R7 benchmarks; a new recording would change the inputs and break the comparison |
+| 12-01 | V9 | Built the localization health check as a reporting monitor (opt-in) rather than a Nav2 behaviour change | A low score cannot say whether the estimate or the scan is wrong; acting on it needs its own design and validation |
+| 12-01 | V9 | Set the health threshold to 0.6 from the R7.3 bag calibration | It flagged no truth-pose scan and most poses 0.5 m or 20 degrees off; 0.7 started flagging 0.2 m offsets |

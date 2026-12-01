@@ -59,6 +59,7 @@ setup(
             'nav2_bicycle = robot_lab_algorithms.nav2_bicycle:main',
             'leg_odometry = robot_lab_algorithms.leg_odometry:main',
             'wheel_odometry = robot_lab_algorithms.wheel_odometry:main',
+            'localization_health = robot_lab_algorithms.localization_health:main',
             'rrt_planner = robot_lab_algorithms.global_planning:rrt_planner_main',
             'voronoi_planner = robot_lab_algorithms.global_planning:voronoi_planner_main',
             'dijkstra_planner = robot_lab_algorithms.global_planning:dijkstra_planner_main',

@@ -68,6 +68,12 @@ launch. The backend publisher moves to `input`; consumers keep `output`.
 help under a gyro bias ([round](../status/evidence/v9-amcl-recovery-2026-12-01/README.md))
 and is off by default.
 
+`localization_health:=true` starts a monitor that publishes the scan-to-map
+agreement at the localization estimate on `/localization/health`; the
+mission checker records it with every goal result. A score below 0.6 flags a
+likely wrong estimate (or a faulted scan) without using truth
+([round](../status/evidence/v9-localization-health-2026-12-01/README.md)).
+
 ## Faults
 
 | Kind | Parameters | Effect |
