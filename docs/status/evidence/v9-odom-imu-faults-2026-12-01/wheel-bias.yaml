@@ -1,0 +1,8 @@
+# V9 odometry/IMU stratum: wheel odometry's linear velocity reads 0.1 m/s high on every axis (a slipping or mis-scaled wheel) from 20 s to 60 s.
+seed: 7
+relays:
+- input: /robot_lab_controller/odom_clean
+  output: /robot_lab_controller/odom
+  type: Odometry
+  faults:
+  - {kind: bias, value: 0.1, start_s: 20, end_s: 60}

@@ -292,7 +292,9 @@ def main(args=None):
     node.create_subscription(Clock, '/clock', on_clock, qos_profile_sensor_data)
     for index, spec in enumerate(scenario['relays']):
         relay = Relay(spec, scenario.get('seed', 0), index)
-        publisher = node.create_publisher(types[spec['type']], spec['output'], qos_profile_sensor_data)
+        # Reliable output reaches both kinds of subscriber; a best-effort
+        # one starved the EKF's reliable IMU subscription (V9, 2026-12-01).
+        publisher = node.create_publisher(types[spec['type']], spec['output'], 10)
         def receive(msg, relay=relay, spec=spec):
             row = relay.receive(msg, scenario_time())
             if trace:

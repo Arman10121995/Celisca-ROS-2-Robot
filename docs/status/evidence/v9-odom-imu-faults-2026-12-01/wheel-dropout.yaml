@@ -1,0 +1,8 @@
+# V9 odometry/IMU stratum: 90 % of wheel-odometry messages are dropped from 20 s to 60 s.
+seed: 7
+relays:
+- input: /robot_lab_controller/odom_clean
+  output: /robot_lab_controller/odom
+  type: Odometry
+  faults:
+  - {kind: dropout, probability: 0.9, start_s: 20, end_s: 60}

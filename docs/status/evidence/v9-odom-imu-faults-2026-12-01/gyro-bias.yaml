@@ -1,0 +1,8 @@
+# V9 odometry/IMU stratum: the IMU's angular velocity reads 0.1 rad/s high on every axis from 20 s to 60 s of simulation time.
+seed: 7
+relays:
+- input: /imu/out_clean
+  output: /imu/out
+  type: Imu
+  faults:
+  - {kind: bias, value: 0.1, start_s: 20, end_s: 60}

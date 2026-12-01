@@ -46,6 +46,11 @@ refuses truth topics. To fault wheel odometry, add `odometry_source:=wheels`
 and relay `/robot_lab_controller/odom`; the launch then moves the
 `wheel_odometry` node's publisher to the relay input.
 
+The relay subscribes best-effort and publishes reliable, so both best-effort
+consumers (AMCL, costmaps) and reliable ones (the IMU republisher that feeds
+the EKF) receive the faulted stream. Before December 1 it published
+best-effort, and reliable consumers received nothing.
+
 MuJoCo, PyBullet and Isaac publish exact sensors, so this relay is their
 seeded disturbance source in this adapter. Gazebo adds its own noise models.
 `sim_seed:=<n>` seeds its shared random generator before world sensor systems

@@ -1,0 +1,16 @@
+clean seed1 exit=0
+gyro-bias seed1 exit=0
+--- restarted after the relay QoS fix (gyro-bias seed1 and the partial wheel-bias seed1 moved to before-qos-fix/)
+clean seed1 exit=0
+gyro-bias seed1 exit=0
+wheel-bias seed1 exit=0
+wheel-dropout seed1 exit=0
+clean seed2 exit=0
+gyro-bias seed2 exit=1
+wheel-bias seed2 exit=0
+wheel-dropout seed2 exit=0
+clean seed3 exit=0
+gyro-bias seed3 exit=1
+wheel-bias seed3 exit=0
+wheel-dropout seed3 exit=0
+ALLDONE 
