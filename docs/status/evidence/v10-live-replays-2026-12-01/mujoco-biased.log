@@ -1,0 +1,15 @@
+a_star_planner_seed23.bag {"dead_reckoning": 0.2593, "icp_point_to_point": 0.0341, "icp_point_to_line": 0.0457, "ndt": 0.0477, "correlative": 0.0608}
+a_star_planner_seed37.bag {"dead_reckoning": 0.2646, "icp_point_to_point": 0.0341, "icp_point_to_line": 0.042, "ndt": 0.0434, "correlative": 0.0572}
+a_star_planner_seed53.bag {"dead_reckoning": 0.4593, "icp_point_to_point": 0.0409, "icp_point_to_line": 0.0487, "ndt": 0.048, "correlative": 0.0435}
+# R7.3 replay of simulator scans
+
+Revision `61a04ea`; map nav_maze; 3 runs; 5 scans/s replayed; localizers start at truth; odometry with the benchmark bias model (seed 1).
+
+| Localizer | Position RMSE (m) | p95 (m) | Max (m) | Heading RMSE (deg) | Lost (>0.5 m) | Compute p50 / max p99 (ms) |
+|---|---|---|---|---|---|---|
+| dead_reckoning | 0.328 | 0.504 | 0.517 | 2.88 | 10.0% | 0.01 / 0.03 |
+| icp_point_to_point | 0.036 | 0.060 | 0.063 | 0.61 | 0.0% | 2.40 / 8.34 |
+| icp_point_to_line | 0.045 | 0.079 | 0.082 | 0.82 | 0.0% | 2.65 / 6.87 |
+| ndt | 0.046 | 0.085 | 0.092 | 0.88 | 0.0% | 4.67 / 12.62 |
+| correlative | 0.054 | 0.081 | 0.093 | 1.15 | 0.0% | 7.00 / 8.19 |
+

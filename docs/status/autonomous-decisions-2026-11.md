@@ -293,3 +293,4 @@ choices.
 | 12-01 | V9 | Ran both MuJoCo fault protocols unchanged on PyBullet before building a localization health check | A second backend shows whether the false successes are a stack property or a MuJoCo artefact; they recurred, so the check is justified |
 | 12-01 | V5 | Judged only worlds whose registry entry lists aerial robots in the spawn probe | Water and workcell worlds are not offered to the X500; failing them would flag a configuration nobody can select |
 | 12-01 | V5 | Modelled the runtime takeoff pad and a solid heightfield in the probe after its first version misread terrain_heightfield | The probe must see the world the X500 actually launches into, not only the installed file |
+| 12-01 | V10 | Read 'live replays' as repeating the October R7.3 replays of recorded simulator scans at the current revision | That is how the 11-22 offline round treated the other R7 benchmarks; a new recording would change the inputs and break the comparison |
