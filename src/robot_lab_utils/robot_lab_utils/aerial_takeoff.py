@@ -231,3 +231,98 @@ def check_takeoff(scene, start, envelope, desired_rise=3., minimum_rise=.8,
         envelope={key: value for key, value in envelope.items() if key != 'resources'},
         unchecked_support_band_m=support_band,
         geometry_scope='Static selected-world vertical envelope; support, actors and flight tracking require physical validation')
+
+
+def _vertical_intervals(shape, x, y, top=1000.):
+    """(low, high) world heights where the vertical line at (x, y) is inside or on ``shape``."""
+    rotation, position = shape['rotation'], np.asarray(shape['position'], dtype=float)
+    origin = (np.array([x, y, top])-position) @ rotation
+    direction = np.array([0., 0., -1.]) @ rotation
+    kind = shape['type']
+
+    def heights(ts):
+        return sorted(float(top-t) for t in ts)
+
+    if kind in ('box', 'plane'):
+        half = np.asarray(shape['size'], dtype=float)/2
+        if kind == 'plane':
+            half = np.array([half[0], half[1], 0.])
+        near, far = -math.inf, math.inf
+        for axis in range(3):
+            if abs(direction[axis]) < 1e-12:
+                if abs(origin[axis]) > half[axis]+1e-9:
+                    return []
+                continue
+            a, b = (-half[axis]-origin[axis])/direction[axis], (half[axis]-origin[axis])/direction[axis]
+            near, far = max(near, min(a, b)), min(far, max(a, b))
+        return [tuple(heights((near, far)))] if near <= far+1e-9 and far >= 0 else []
+    if kind == 'sphere':
+        radius = float(shape['size'][0])
+        b, c = float(origin @ direction), float(origin @ origin)-radius**2
+        disc = b*b-c
+        return [tuple(heights((-b-math.sqrt(disc), -b+math.sqrt(disc))))] if disc >= 0 else []
+    if kind == 'cylinder':
+        radius, length = float(shape['size'][0]), float(shape['size'][1])
+        near, far = -math.inf, math.inf
+        if abs(direction[2]) > 1e-12:
+            a, b = (-length/2-origin[2])/direction[2], (length/2-origin[2])/direction[2]
+            near, far = min(a, b), max(a, b)
+        elif abs(origin[2]) > length/2:
+            return []
+        qa = float(direction[:2] @ direction[:2])
+        qb, qc = float(origin[:2] @ direction[:2]), float(origin[:2] @ origin[:2])-radius**2
+        if qa < 1e-12:
+            if qc > 0:
+                return []
+        else:
+            disc = qb*qb-qa*qc
+            if disc < 0:
+                return []
+            near = max(near, (-qb-math.sqrt(disc))/qa)
+            far = min(far, (-qb+math.sqrt(disc))/qa)
+        return [tuple(heights((near, far)))] if near <= far+1e-9 else []
+    hits, _, _ = shape['surface'].ray.intersects_location([origin], [direction])
+    zs = sorted(float(((hit @ rotation.T)+position)[2]) for hit in hits)
+    if kind == 'heightmap':
+        return [(-math.inf, max(zs))] if zs else []    # terrain is solid below its surface
+    if shape.get('solid') and len(zs) >= 2 and len(zs) % 2 == 0:
+        return [(zs[i], zs[i+1]) for i in range(0, len(zs), 2)]
+    return [(z, z) for z in zs]          # open meshes (floors, shells): a sheet each
+
+
+# Where the X500's four feet stand relative to base_link (upstream x500 gear
+# spans about 0.24 m square); the probe also checks the centre.
+GEAR_POINTS = ((0., 0.), (.12, .12), (.12, -.12), (-.12, .12), (-.12, -.12))
+
+
+def spawn_support(scene, x, y, z, points=GEAR_POINTS, support_band=SUPPORT_BAND_M, touch=.002):
+    """What the landing gear stands on at a spawn (x, y, z = feet height).
+
+    ``embedded`` marks geometry inside the support band above the feet: the
+    small_warehouse X500 spawned 34 mm under its floor's top face and never
+    lifted (V5, 2026-11-28).  ``gap_m`` is the drop from the feet to the
+    highest support beneath them; more than the band means the vehicle
+    starts in the air, which the takeoff check's unswept band assumes it
+    does not.
+    """
+    rows = []
+    for dx, dy in points:
+        px, py = x+dx, y+dy
+        below, inside = -math.inf, []
+        for shape in scene.shapes:
+            for low, high in _vertical_intervals(shape, px, py):
+                if high <= z+touch:
+                    below = max(below, float(high))
+                elif low < z+support_band:
+                    inside.append(dict(model=str(shape.get('model', '')), name=str(shape.get('name', '')),
+                                       top_m=round(high, 4),
+                                       bottom_m=None if low == -math.inf else round(low, 4)))
+        rows.append(dict(offset=[dx, dy], support_m=None if below == -math.inf else round(below, 4),
+                         gap_m=None if below == -math.inf else round(z-below, 4), embedded=inside))
+    gaps = [row['gap_m'] for row in rows if row['gap_m'] is not None]
+    return dict(spawn=[float(x), float(y), float(z)], points=rows,
+                embedded=any(bool(row['embedded']) for row in rows),
+                unsupported=len(gaps) < len(rows),
+                max_gap_m=max(gaps) if gaps else None,
+                floating=bool(gaps) and bool(min(gaps) > support_band),
+                support_band_m=support_band)

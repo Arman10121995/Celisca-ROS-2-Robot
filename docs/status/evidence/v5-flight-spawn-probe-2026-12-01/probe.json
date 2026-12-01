@@ -1,0 +1,3548 @@
+{
+ "schema": "robot_lab.flight_spawn_probe.v1",
+ "feet_above_spawn_m": 0.013,
+ "scope": "Static selected-world collision geometry under the X500 feet; flights qualify takeoff",
+ "summary": {
+  "pass": [
+   "aerial_course",
+   "aerial_indoor",
+   "aerial_moving",
+   "bigger_warehouse",
+   "car_course",
+   "celisca_f1_actor",
+   "celisca_f2_actor",
+   "celisca_floor_1",
+   "celisca_floor_1_detailed",
+   "celisca_floor_1_furniture",
+   "celisca_floor_2",
+   "celisca_floor_2_detailed",
+   "celisca_floor_2_furniture",
+   "empty",
+   "mobile_fetch_lab_can",
+   "mobile_fetch_lab_f100",
+   "nav_dynamic",
+   "nav_empty",
+   "nav_maze",
+   "nav_narrow_passage",
+   "nav_obstacle",
+   "nav_sensor_degraded",
+   "nav_warehouse",
+   "outdoor_terrain",
+   "residential_demo",
+   "simple_box",
+   "small_house",
+   "small_warehouse",
+   "terrain_heightfield",
+   "terrain_stairs",
+   "terrain_stairs_low",
+   "terrain_stepping_stones",
+   "warehouse_demo"
+  ],
+  "fail": [],
+  "error": [],
+  "not_aerial": [
+   "amphibious_shore",
+   "arm_pick_place_can",
+   "arm_pick_place_can_side",
+   "arm_pick_place_compound",
+   "arm_pick_place_lab",
+   "fleet_facility",
+   "fleet_ward",
+   "gait_low_relief",
+   "gait_slip_patch",
+   "marine_cave",
+   "marine_harbor",
+   "marine_open_water",
+   "marine_reef",
+   "marine_tank",
+   "marine_tank_textured",
+   "marine_wreck",
+   "mobile_fetch_lab",
+   "simple_office",
+   "surface_harbor",
+   "swarm_arena",
+   "terrain_stairs_flight",
+   "terrain_stairs_over",
+   "terrain_step_wide"
+  ]
+ },
+ "maps": {
+  "aerial_course": {
+   "spawn": [
+    -40.0,
+    -40.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "aerial_indoor": {
+   "spawn": [
+    -18.0,
+    -18.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "aerial_moving": {
+   "spawn": [
+    -10.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "amphibious_shore": {
+   "spawn": [
+    8.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": -1.5,
+     "gap_m": 1.513,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": -1.5,
+     "gap_m": 1.513,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": -1.5,
+     "gap_m": 1.513,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": -1.5,
+     "gap_m": 1.513,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": -1.5,
+     "gap_m": 1.513,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 1.513,
+   "floating": true,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "arm_pick_place_can": {
+   "spawn": [
+    0.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "arm_pick_place_can_side": {
+   "spawn": [
+    0.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "arm_pick_place_compound": {
+   "spawn": [
+    0.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "arm_pick_place_lab": {
+   "spawn": [
+    0.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "bigger_warehouse": {
+   "spawn": [
+    0.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "car_course": {
+   "spawn": [
+    -0.5,
+    -0.5,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "celisca_f1_actor": {
+   "spawn": [
+    0.0,
+    1.32,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "celisca_f2_actor": {
+   "spawn": [
+    0.0,
+    1.32,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "celisca_floor_1": {
+   "spawn": [
+    0.0,
+    1.32,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "celisca_floor_1_detailed": {
+   "spawn": [
+    0.9749999999999979,
+    0.4250000000000007,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "celisca_floor_1_furniture": {
+   "spawn": [
+    0.35,
+    1.17,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "celisca_floor_2": {
+   "spawn": [
+    0.0,
+    1.32,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "celisca_floor_2_detailed": {
+   "spawn": [
+    2.1750000000000043,
+    1.674999999999999,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "celisca_floor_2_furniture": {
+   "spawn": [
+    0.0,
+    1.32,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "empty": {
+   "spawn": [
+    0.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "fleet_facility": {
+   "spawn": [
+    -4.0,
+    -2.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "fleet_ward": {
+   "spawn": [
+    -3.5,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "gait_low_relief": {
+   "spawn": [
+    -0.75,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0051,
+     "gap_m": 0.0079,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0071,
+     "gap_m": 0.0059,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0071,
+     "gap_m": 0.0059,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0019,
+     "gap_m": 0.0111,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0019,
+     "gap_m": 0.0111,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.0111,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "gait_slip_patch": {
+   "spawn": [
+    -0.75,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0051,
+     "gap_m": 0.0079,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0071,
+     "gap_m": 0.0059,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0071,
+     "gap_m": 0.0059,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0019,
+     "gap_m": 0.0111,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0019,
+     "gap_m": 0.0111,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.0111,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "marine_cave": {
+   "spawn": [
+    -3.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 6.013,
+   "floating": true,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "marine_harbor": {
+   "spawn": [
+    -2.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 6.013,
+   "floating": true,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "marine_open_water": {
+   "spawn": [
+    0.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 6.013,
+   "floating": true,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "marine_reef": {
+   "spawn": [
+    0.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 6.013,
+   "floating": true,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "marine_tank": {
+   "spawn": [
+    0.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 6.013,
+   "floating": true,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "marine_tank_textured": {
+   "spawn": [
+    0.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 6.013,
+   "floating": true,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "marine_wreck": {
+   "spawn": [
+    -3.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 6.013,
+   "floating": true,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "mobile_fetch_lab": {
+   "spawn": [
+    0.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "mobile_fetch_lab_can": {
+   "spawn": [
+    0.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "mobile_fetch_lab_f100": {
+   "spawn": [
+    0.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "nav_dynamic": {
+   "spawn": [
+    -7.0,
+    -7.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "nav_empty": {
+   "spawn": [
+    -0.5,
+    -0.5,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "nav_maze": {
+   "spawn": [
+    -7.0,
+    -7.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "nav_narrow_passage": {
+   "spawn": [
+    -6.0,
+    -6.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "nav_obstacle": {
+   "spawn": [
+    -7.0,
+    -7.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "nav_sensor_degraded": {
+   "spawn": [
+    -7.0,
+    -7.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "nav_warehouse": {
+   "spawn": [
+    -8.0,
+    -8.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "outdoor_terrain": {
+   "spawn": [
+    -9.0,
+    -9.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "residential_demo": {
+   "spawn": [
+    -1.5,
+    -1.5,
+    0.013
+   ],
+   "flight_spawn": true,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "simple_box": {
+   "spawn": [
+    0.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "simple_office": {
+   "spawn": [
+    0.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "small_house": {
+   "spawn": [
+    0.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "small_warehouse": {
+   "spawn": [
+    0.0,
+    0.0,
+    0.053
+   ],
+   "flight_spawn": true,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0342,
+     "gap_m": 0.0188,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0342,
+     "gap_m": 0.0188,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0342,
+     "gap_m": 0.0188,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0342,
+     "gap_m": 0.0188,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0342,
+     "gap_m": 0.0188,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.0188,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "surface_harbor": {
+   "spawn": [
+    -3.0,
+    -2.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": -6.0,
+     "gap_m": 6.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 6.013,
+   "floating": true,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "swarm_arena": {
+   "spawn": [
+    0.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "terrain_heightfield": {
+   "spawn": [
+    -6.0,
+    -6.0,
+    1.7329999999999999
+   ],
+   "flight_spawn": true,
+   "takeoff_pad": {
+    "top_m": 1.72,
+    "base_m": 1.2,
+    "width_m": 1.6
+   },
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 1.72,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 1.72,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 1.72,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 1.72,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 1.72,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "terrain_stairs": {
+   "spawn": [
+    -7.0,
+    -5.6,
+    0.013
+   ],
+   "flight_spawn": true,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "terrain_stairs_flight": {
+   "spawn": [
+    -7.3,
+    -4.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "terrain_stairs_low": {
+   "spawn": [
+    -7.0,
+    -5.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "terrain_stairs_over": {
+   "spawn": [
+    -7.3,
+    -4.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "terrain_step_wide": {
+   "spawn": [
+    -3.0,
+    -4.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": false,
+   "verdict": "not_aerial"
+  },
+  "terrain_stepping_stones": {
+   "spawn": [
+    -8.0,
+    -6.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  },
+  "warehouse_demo": {
+   "spawn": [
+    0.0,
+    0.0,
+    0.013
+   ],
+   "flight_spawn": false,
+   "points": [
+    {
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    },
+    {
+     "offset": [
+      -0.12,
+      -0.12
+     ],
+     "support_m": 0.0,
+     "gap_m": 0.013,
+     "embedded": []
+    }
+   ],
+   "embedded": false,
+   "unsupported": false,
+   "max_gap_m": 0.013,
+   "floating": false,
+   "support_band_m": 0.05,
+   "aerial": true,
+   "verdict": "pass"
+  }
+ }
+}
