@@ -1,0 +1,78 @@
+{
+  "robot": "asset_elephant_myagv_pro_pro630_f100",
+  "simulator": "gazebo",
+  "mode": "display",
+  "map": "mobile_fetch_lab_f100",
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=display map_name:=mobile_fetch_lab_f100 robot_model:=asset_elephant_myagv_pro_pro630_f100 simulator:=gazebo gui:=false perception:=none allow_experimental_assets:=true",
+  "model_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+  "page_selected": true,
+  "launch_returncode": 0,
+  "passed": true,
+  "gripper": {
+    "open": {
+      "target": 1.0,
+      "leader": 0.9974429607391357,
+      "followers": {
+        "pro630_gripper_base_to_gripper_left2": 0.9974429607391357,
+        "pro630_gripper_left3_to_gripper_left1": 0.9974429607391357,
+        "pro630_gripper_base_to_gripper_right3": 0.9974429607391357,
+        "pro630_gripper_base_to_gripper_right2": 0.997442901134491,
+        "pro630_gripper_right3_to_gripper_right1": 0.9974429607391357
+      },
+      "max_skew_rad": 5.960464477539063e-08
+    },
+    "close": {
+      "target": 0.0,
+      "leader": 0.002618057420477271,
+      "followers": {
+        "pro630_gripper_base_to_gripper_left2": 0.002618058118969202,
+        "pro630_gripper_left3_to_gripper_left1": 0.002618083031848073,
+        "pro630_gripper_base_to_gripper_right3": 0.0026181922294199467,
+        "pro630_gripper_base_to_gripper_right2": 0.002618089085444808,
+        "pro630_gripper_right3_to_gripper_right1": 0.0026181722059845924
+      },
+      "max_skew_rad": 1.3480894267559052e-07
+    }
+  },
+  "calibrated_opening": {
+    "command_mm": 54,
+    "estimated_mm": 53.682467409408815,
+    "feedback": "Estimated opening 53.7 mm",
+    "shaft_target_rad": 0.4627363460521461,
+    "measured_shaft_rad": 0.46002721786499023
+  },
+  "date": "2026-12-03",
+  "base_revision": "c6976b8a",
+  "backend": "Gazebo Harmonic 8.15.0 / Bullet Featherstone",
+  "scope": "Normal GUI Run, Mobile arm Open, Close, calibrated opening and End session on the registered F100 workcell",
+  "staged_world": {
+    "source_world": "/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab_maps/maps/mobile_fetch_lab_f100/worlds/mobile_fetch_lab_f100.world",
+    "source_world_sha256": "79a169bd5c0dc05f8ec1a7d2f744df8b05cd4b24f5642d3af77cd4bb4448e7f9",
+    "staged_world_sha256": "e9b24cf12bb3159069ba5d7aa63c2c355c4ec785abe8f1b96b2b0f1e1141c19d",
+    "source_description_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+    "prepared_model_sha256": "a240e17175ee4e1facd5feeb2a5423ab50b1df28f60546aea4bc20f846a9d115",
+    "spawn": [
+      0.0,
+      0.0,
+      0.006,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "object_topics": {
+      "fetch_block": "/model/fetch_block/odometry_truth"
+    }
+  },
+  "raw_sources": {
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-workcell-gui-AaW0Pa/gui/report.json": "6eeb2714d08e45fda729de3eebbe4c0055d8cc6e9298e33cf526dd9eef791524",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-workcell-gui-AaW0Pa/gui/launch-profile.json": "263aba1d48f83fee3dcd7a757fdda22fd433d0d9d2875926df3227c9f6e0d4b0",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-workcell-gui-AaW0Pa/gui/gui-output.log": "d1d84f3c49b87f6dbe3946f25d5df5bf08d5d608996dafe0ec03af978c3e0c77",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-workcell-gui-AaW0Pa/gui/open.png": "cf052bf4bfd3c2481616000bcf9cfbbf74265edb2dffb4d1224d1c0f68a619ee",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-workcell-gui-AaW0Pa/gui/close.png": "b964564a3af827fee87195f3c5df54dac21d7ddcce007b2adfa5b7b8981bcabb",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-workcell-gui-AaW0Pa/gui/opening.png": "b726a7b410252e3fe74491707f15f9a86313335158ab3dafb35e78dc104e3677",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-b3lzij7b/session.json": "54c7f19ce5906a416df8104885d2ea3ead2dfc2b744072ccb734653224364e23",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-b3lzij7b/robot.sdf": "a240e17175ee4e1facd5feeb2a5423ab50b1df28f60546aea4bc20f846a9d115",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-b3lzij7b/world.sdf": "e9b24cf12bb3159069ba5d7aa63c2c355c4ec785abe8f1b96b2b0f1e1141c19d",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-b3lzij7b/adaptations.json": "001d91c16e20d318710b1c9052e7974b50356991c2461aea15fe421fc7be9c31"
+  }
+}

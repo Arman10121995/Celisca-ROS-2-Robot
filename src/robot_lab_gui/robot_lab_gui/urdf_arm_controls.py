@@ -499,7 +499,7 @@ class UrdfArmControls(MolarControls):
         super().selection_changed()
         self.tool_plant = None
         self.plan_request = ''
-        self.pick_lift.set(self.app._robot_config().get('pick_place', {}).get('default_lift', .10))
+        self.pick_lift.set((self.app._robot_config().get('pick_place') or {}).get('default_lift', .10))
         self.rebuild()
 
     def validate(self, state):

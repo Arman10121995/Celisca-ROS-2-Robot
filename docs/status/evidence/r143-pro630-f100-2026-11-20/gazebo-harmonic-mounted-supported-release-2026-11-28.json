@@ -1,0 +1,119 @@
+{
+  "passed": true,
+  "scope": "mounted F100 short-block fixture, direct ROS and Gazebo controls",
+  "source_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+  "model_sha256": "4709b56aab232f9310feab7b668cb9468a612beefbd385fcfc9151b31ffd296b",
+  "physics_engine": "gz-physics-bullet-featherstone-plugin",
+  "stages": {
+    "placed": {
+      "position": [
+        -0.0012372276231837928,
+        0.33188390117561617,
+        1.0809110933648745
+      ],
+      "orientation": [
+        0.0026299943871985754,
+        -0.19181287206352882,
+        -0.003826150524102231,
+        -0.9814205346396777
+      ]
+    },
+    "unsupported": {
+      "position": [
+        0.0047934153117239475,
+        0.3309951722621918,
+        1.0765573978424072
+      ],
+      "offset_from_flange": [
+        0.18422008774781212,
+        -0.0023140623542975214,
+        0.004473818436828361
+      ],
+      "finger_link_force_n": {
+        "left": 2.5944017665085797,
+        "right": 2.7033847245045726
+      },
+      "support_force_n": 0.0
+    },
+    "held": {
+      "position": [
+        0.006963413208723068,
+        0.3308432400226593,
+        1.076717734336853
+      ],
+      "offset_from_flange": [
+        0.18413669976210265,
+        -0.002259819482997693,
+        0.004500500894298089
+      ],
+      "finger_link_force_n": {
+        "left": 2.7842387787602654,
+        "right": 2.7234224255346535
+      },
+      "support_force_n": 0.0,
+      "body": [
+        0.0034016353766648,
+        0.0031444190734297873,
+        0.006989395143169486
+      ]
+    },
+    "delivered": {
+      "position": [
+        0.2499023973941803,
+        0.3226805329322815,
+        1.0767561197280884
+      ],
+      "offset_from_flange": [
+        0.1838455773921816,
+        -0.003028548219050324,
+        0.004343679088007194
+      ],
+      "finger_link_force_n": {
+        "left": 2.87742555907476,
+        "right": 2.7690119903766823
+      },
+      "support_force_n": 0.0,
+      "body": [
+        0.27393253022923203,
+        -0.003871689971262032,
+        0.006993074035452004
+      ],
+      "support_top_m": 1.0366737248650648,
+      "drive_travel_m": 0.2706218595307071,
+      "flange_relative_drift_m": 0.0008368328284847931
+    }
+  },
+  "release_drift_m": 0.0,
+  "release_position": [
+    0.2509756088256836,
+    0.33149123191833496,
+    1.0566736459732056
+  ],
+  "samples": 418,
+  "latest_finger_link_force_n": 0.0,
+  "minimum_release_support_force_n": 0.39239993202500045,
+  "maximum_carry_flange_drift_m": 0.0034233166243250795,
+  "minimum_carry_finger_link_force_n": 2.4709103856745576,
+  "date": "2026-11-28",
+  "revision": "8a8874c9",
+  "backend": "Gazebo Harmonic 8.15.0 / Bullet Featherstone",
+  "robot": "asset_elephant_myagv_pro_pro630_f100",
+  "payload_mass_kg": 0.04,
+  "gravity_m_s2": -9.81,
+  "gui": false,
+  "initial_support": "f100_pickup_cradle",
+  "delivery_support": "f100_delivery_support",
+  "qualification_scope": "Assisted placement on a cradle, actual unsupported hold under gravity, direct straight carry and settled release on an inserted delivery support.",
+  "raw_sources": {
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-payload-custody-Sk1CEl/mounted/report.json": "087928f379aae47646c112dc56ddbbd78dda96cece1d094b64a6ea7b67aa9563",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-payload-custody-Sk1CEl/mounted/trace.json": "5468daf438c6d976f71038b7b0199e50b7f1caed5720a10c47d31d2830126d71",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-payload-custody-Sk1CEl/mounted/world.sdf": "a049bab171c268c4716848c1473c812f0212602155d70623cb1fccecb256978e",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-payload-custody-Sk1CEl/mounted/controllers.log": "abbea8d75cd385d5264f0616c5a0e226d78ca6193776ad008600b98a89125b84",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-payload-custody-Sk1CEl/mounted/gazebo.log": "eece31d45f2ceb3af97002b3c1acadd780d61619b2e020872d30da920a468d55",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-payload-custody-Sk1CEl/mounted/robot-state-publisher.log": "ca272ece43035e1321c230f3d3332501bd530793ee28523c55835681c3b407ee",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-payload-custody-Sk1CEl/fixture-source.py": "9d5d1d64aeca9290ee5a6b772b9f728103f2362f6f47e742df7b6dffe5fe5c25",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-payload-custody-Sk1CEl/qualifier-source.py": "36208791a57b89251bd66abc07fde0c8db16b739a3e04ba5579a63a815da2463",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-native-sensors-ivJylq/model/robot.urdf": "adfa611881d20f2c3408e7b4e92dff4a606d705e7b9135538fcd6bd5d6c36f0c",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-native-sensors-ivJylq/model/robot.sdf": "4709b56aab232f9310feab7b668cb9468a612beefbd385fcfc9151b31ffd296b"
+  }
+}

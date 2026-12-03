@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-03",
+  "base_revision": "c6976b8a",
+  "robot": "asset_elephant_myagv_pro_pro630_f100",
+  "backend": "Gazebo Harmonic 8.15.0 / Bullet Featherstone",
+  "scope": "unloaded mounted qualification slab, shared ROS controls, 4 simulated seconds per direction",
+  "results": [
+    {
+      "passed": false,
+      "scope": "mounted unloaded F100 and mecanum motion, shared ROS drive and arm endpoints",
+      "source_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+      "model_sha256": "4709b56aab232f9310feab7b668cb9468a612beefbd385fcfc9151b31ffd296b",
+      "physics_engine": "gz-physics-bullet-featherstone-plugin",
+      "open_shaft_rad": [
+        0.5499540567398071,
+        0.5500600934028625
+      ],
+      "closed_shaft_rad": [
+        -3.2250542858491826e-07,
+        0.00010541314259171486
+      ],
+      "max_follower_error_rad": 1.4388861018233001e-06,
+      "max_arm_home_error_rad": 0.017515866085886955,
+      "peak_shaft_rate_rad_s": 0.2121669054031372,
+      "forward_x_m": 0.012810101842559712,
+      "lateral_y_m": 0.006656727127674342,
+      "halt_drift_m": 0.0012804000926632268,
+      "forward_start_pose": [
+        0.004188353094405279,
+        0.00015240262487490507,
+        0.0069326640618841695,
+        -0.00189519262207807,
+        -9.48724878211607e-05,
+        0.011780617318056706,
+        0.9999288101980771
+      ],
+      "strafe_start_pose": [
+        0.01699845493696499,
+        -0.0001900926745354506,
+        0.007140134250709737,
+        -0.001548984565637585,
+        -0.00017455727017855435,
+        0.007360797346966116,
+        0.9999716887064642
+      ],
+      "stop_pose": [
+        0.017080246682550284,
+        0.006466634453138892,
+        0.007017791177103633,
+        -0.0012146789339165691,
+        -0.0015632276750847363,
+        0.010053991522951777,
+        0.9999474981160765
+      ],
+      "final_pose": [
+        0.015812809158001113,
+        0.006648366449927209,
+        0.007020726460644847,
+        -0.0011592323246796198,
+        -0.0015072515925303898,
+        0.009912305123599481,
+        0.9999490556882504
+      ],
+      "samples": 418,
+      "change": "track requested joints separately",
+      "raw_sources": {
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-partial-target-BIWJ4H/mounted/report.json": "5285872794deda9a56757568cd73e26ff14e4e4aacc72ed997f95acf0a08686e",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-partial-target-BIWJ4H/mounted/trace.json": "b3a27c90702d50fe6bb7fac704ac48f879be135ed140d3becc2c85cbfe0e9ac4",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-partial-target-BIWJ4H/mounted/world.sdf": "a049bab171c268c4716848c1473c812f0212602155d70623cb1fccecb256978e",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-partial-target-BIWJ4H/mounted/gazebo.log": "fce6278252e13599b85f5df6591a44631c5bdd3eebee9f6c25a4e6025e36bf9a",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-partial-target-BIWJ4H/mounted/controllers.log": "9bae9e2f2cd5aa9009c5b8aa6cb7e9ff5c44f53d88920d78847d7a6a198fe754",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-partial-target-BIWJ4H/mounted/adapter.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-partial-target-BIWJ4H/articulation-source.py": "14402e6503ad1eed5900fad07f73e6bebacf45e588019288ad50c3db72052396",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-partial-target-BIWJ4H/adapter-source.py": "3579bd0f6040689ddb3fc7517ac8f9c6d96f754b530f697733d4031c288b7d59",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-partial-target-BIWJ4H/qualifier-source.py": "36208791a57b89251bd66abc07fde0c8db16b739a3e04ba5579a63a815da2463"
+      }
+    },
+    {
+      "passed": false,
+      "scope": "mounted unloaded F100 and mecanum motion, shared ROS drive and arm endpoints",
+      "source_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+      "model_sha256": "4709b56aab232f9310feab7b668cb9468a612beefbd385fcfc9151b31ffd296b",
+      "physics_engine": "gz-physics-bullet-featherstone-plugin",
+      "open_shaft_rad": [
+        0.549972653388977,
+        0.5500301122665405
+      ],
+      "closed_shaft_rad": [
+        1.049207457981538e-05,
+        1.876489659480285e-05
+      ],
+      "max_follower_error_rad": 3.456000604273868e-05,
+      "max_arm_home_error_rad": 0.045656561851501465,
+      "peak_shaft_rate_rad_s": 0.211710125207901,
+      "forward_x_m": 0.44324954269819006,
+      "lateral_y_m": 0.054890924829045507,
+      "halt_drift_m": 0.00046848461721032817,
+      "forward_start_pose": [
+        0.004039646441758136,
+        0.004348599347544672,
+        0.006993553315443296,
+        -0.0012384422225963304,
+        -4.07824868612971e-05,
+        -0.01054155022940169,
+        0.9999436646202168
+      ],
+      "strafe_start_pose": [
+        0.4472891891399482,
+        -0.010682511888994191,
+        0.007155369206691048,
+        -0.0012943445819681028,
+        -0.0009514442063286957,
+        -0.007881235611528663,
+        0.9999676541770879
+      ],
+      "stop_pose": [
+        0.4173806270083179,
+        0.04420841294005132,
+        0.007116924776222708,
+        -0.0012469669038544103,
+        -0.0004650196066230993,
+        0.018118793519644648,
+        0.9998349574882569
+      ],
+      "final_pose": [
+        0.416912880566444,
+        0.0442347017718435,
+        0.0071441508623175665,
+        -0.0011159133816584458,
+        -0.00043134356477850396,
+        0.024841289366494174,
+        0.9996906878806501
+      ],
+      "samples": 418,
+      "change": "retain bounded measured arm hold during drive ownership",
+      "raw_sources": {
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-hold-hWmXq4/mounted/report.json": "9278124fb84f1d6d0d68676d0f772a5de72f5e471905dfa2da345b270ef861d4",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-hold-hWmXq4/mounted/trace.json": "e0ce00f2fcbfc320002ced95f3f664c2e78e9c048f854f5b943de89afc15fa0f",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-hold-hWmXq4/mounted/world.sdf": "a049bab171c268c4716848c1473c812f0212602155d70623cb1fccecb256978e",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-hold-hWmXq4/mounted/gazebo.log": "31ab298d9e5615580d185cfec5100f6fa22209d6144875c2127e6675cb0ad932",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-hold-hWmXq4/mounted/controllers.log": "ea8b6f898fb341153969fc5c467726f2f0c24b71e065629bac5f54448d7c1693",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-hold-hWmXq4/mounted/adapter.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-hold-hWmXq4/articulation-source.py": "e6547e13b8fe96755003c130644590c74a5ae60c4d95fc3843236cdc17b1231e",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-hold-hWmXq4/adapter-source.py": "1db76045d7b680bbce1b34914bdf53f6dbef47e6a97fd275c4510a285eaeb0b3",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-hold-hWmXq4/qualifier-source.py": "8b33463669b4bbe0902fbacb520f228bd3e5bb1e4eb42f53c67f864341150fad"
+      }
+    }
+  ]
+}

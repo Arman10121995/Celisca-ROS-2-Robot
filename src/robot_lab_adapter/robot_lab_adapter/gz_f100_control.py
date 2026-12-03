@@ -15,15 +15,19 @@ from rclpy.node import Node
 from rclpy.qos import QoSProfile, ReliabilityPolicy
 from rosgraph_msgs.msg import Clock as RosClock
 from sensor_msgs.msg import JointState
-from std_msgs.msg import Float64MultiArray
+from std_msgs.msg import Float64MultiArray, String
 from std_srvs.srv import Trigger
 
 from robot_lab_utils.drive_kinematics import drive_from_config
-from robot_lab_utils.urdf_articulation import ArticulationROS
+from robot_lab_utils.urdf_articulation import ArticulationROS, DEFAULT_BASE_MOTION_LIMITS
+
+
+ARM_DRIVE_DEFLECTION_RAD = .05
+GRIP_DRIVE_DEFLECTION_RAD = .008
 
 
 class F100Control(Node):
-    def __init__(self, model, description, profile):
+    def __init__(self, model, description, profile, body_topics=None):
         super().__init__('harmonic_f100_control')
         from gz.msgs10.double_pb2 import Double
         from gz.msgs10.odometry_pb2 import Odometry
@@ -40,10 +44,14 @@ class F100Control(Node):
         clock_qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.BEST_EFFORT)
         self.clock_pub = self.create_publisher(RosClock, '/clock', clock_qos)
         self.truth_pub = self.create_publisher(RosOdometry, '/odom/ground_truth', 10)
+        self.payload_topics = body_topics or {}
+        self.payload_samples = {}
+        self.payloads_pub = self.create_publisher(String, '/simulation/free_bodies', 10) if self.payload_topics else None
         self.joint_sample = self.body_sample = self.last_sim = None
         self.body_history = deque()
         self.sent_truth = None
         self.drive_cmd = None
+        self.drive_hold = None
         self.stale = True
         self.double = Double
         self.gz = GazeboNode()
@@ -52,6 +60,9 @@ class F100Control(Node):
         self.gz_topic = f'/model/{model}/odometry_truth'
         if not self.gz.subscribe(Odometry, self.gz_topic, self.body):
             raise RuntimeError('Cannot subscribe to Gazebo body and simulation-clock feedback')
+        for name, topic in self.payload_topics.items():
+            if not self.gz.subscribe(Odometry, topic, self.payload_reader(name)):
+                raise RuntimeError(f'Cannot subscribe to Gazebo pose for {name}')
         self.create_subscription(JointState, '/joint_states', self.joints, 10)
         self.create_subscription(Twist, '/robot_lab_controller/cmd_vel_unstamped', self.drive, 1)
         self.create_service(Trigger, '/robot_lab/control_reset', self.reset_control)
@@ -96,6 +107,17 @@ class F100Control(Node):
             velocity = ((c*dx+s*dy)/dt, (c*dy-s*dx)/dt, math.atan2(math.sin(angle), math.cos(angle))/dt)
         self.body_sample = time.monotonic(), stamp, velocity, message
 
+    def payload_reader(self, name):
+        def receive(message):
+            p, q = message.pose.position, message.pose.orientation
+            sample = [p.x, p.y, p.z, q.w, q.x, q.y, q.z]
+            stamp = message.header.stamp
+            if all(map(math.isfinite, sample)) and .99 <= math.hypot(*sample[3:]) <= 1.01:
+                self.payload_samples[name] = (time.monotonic(), stamp.sec + stamp.nsec * 1e-9, sample)
+            else:
+                self.payload_samples.pop(name, None)
+        return receive
+
     def publish_observations(self, body):
         # Gazebo callbacks run on transport threads. Let the ROS executor
         # publish their latest snapshots from one thread at a bounded rate.
@@ -115,6 +137,11 @@ class F100Control(Node):
             truth.twist.twist.linear.x, truth.twist.twist.linear.y, truth.twist.twist.angular.z = body[2]
             self.truth_pub.publish(truth)
             self.sent_truth = body[1]
+            if self.payloads_pub is not None:
+                now = time.monotonic()
+                payloads = {name: pose for name, (received, sim, pose) in self.payload_samples.copy().items()
+                            if now - received < .35 and abs(sim - body[1]) < .12}
+                self.payloads_pub.publish(String(data=json.dumps(payloads, allow_nan=False)))
 
     def reset_control(self, _request, response):
         self.reset_plant('Control reset; drive and arm ownership revoked')
@@ -138,6 +165,7 @@ class F100Control(Node):
 
     def hold(self, reason):
         self.stop_wheels()
+        self.drive_hold = None
         self.articulation.contract.stop(reason)
         self.send_arm(self.articulation.contract.references)
 
@@ -172,17 +200,29 @@ class F100Control(Node):
         dt = min(.05, sim - self.last_sim) if self.last_sim is not None else 0.
         self.last_sim = sim
         self.stale = False
+        command = self.drive_cmd
+        requested = command is not None and now - command[0] <= .35 and any(command[1])
+        stopped_linear, stopped_yaw = DEFAULT_BASE_MOTION_LIMITS
+        stopped = math.hypot(*velocity[:2]) <= stopped_linear and abs(velocity[2]) <= stopped_yaw
+        if not requested and stopped and not self.articulation.contract.active:
+            self.drive_hold = None
+        if requested and self.drive_hold is None and not self.articulation.base_inhibited and stopped:
+            contract = self.articulation.contract
+            # A settled arm holds a measured envelope during chassis motion.
+            # Keep the gripper and passive followers in a tighter envelope.
+            self.drive_hold = {
+                name: (joints[1][name], GRIP_DRIVE_DEFLECTION_RAD if name in contract.grip or name in contract.couplings
+                       else ARM_DRIVE_DEFLECTION_RAD) for name in contract.joints}
         max_linear, max_yaw = self.articulation.base_limits
-        moving = math.hypot(*velocity[:2]) > max_linear or abs(velocity[2]) > max_yaw
+        moving = self.drive_hold is not None or math.hypot(*velocity[:2]) > max_linear or abs(velocity[2]) > max_yaw
         if advance:
-            targets = self.articulation.step(*joints[1:], dt, base_moving=moving)
+            targets = self.articulation.step(*joints[1:], dt, base_moving=moving, base_hold=self.drive_hold)
             self.send_arm(targets['position'])
 
-        cmd = self.drive_cmd
-        if self.articulation.base_inhibited or cmd is None or now - cmd[0] > .35:
+        if self.articulation.base_inhibited or self.drive_hold is None or not requested:
             self.stop_wheels()
         elif advance:
-            vx, vy, wz = cmd[1]
+            vx, vy, wz = command[1]
             if vy:
                 # Featherstone permits lateral slip of the physical rollers.
                 # Use measured body-frame velocity within the existing speed,
@@ -198,6 +238,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model', required=True, help='Harmonic model name in the scoped world')
     parser.add_argument('--asset-receipt', required=True, type=Path)
+    parser.add_argument('--body-topics', default='{}', type=json.loads,
+                        help='JSON map of workcell object names to Gazebo odometry topics')
     args, ros_args = parser.parse_known_args()
     asset = json.loads(args.asset_receipt.read_text())
     description = args.asset_receipt.resolve().with_name('drive.urdf')
@@ -208,7 +250,7 @@ def main():
     rclpy.init(args=ros_args)
     node = None
     try:
-        node = F100Control(args.model, description, asset)
+        node = F100Control(args.model, description, asset, args.body_topics)
         next_tick = time.monotonic()
         while rclpy.ok():
             rclpy.spin_once(node, timeout_sec=max(0., next_tick - time.monotonic()))
@@ -222,6 +264,8 @@ def main():
             if rclpy.ok():
                 node.hold('Control adapter exiting')
             node.gz.unsubscribe(node.gz_topic)
+            for topic in node.payload_topics.values():
+                node.gz.unsubscribe(topic)
             node.destroy_node()
         rclpy.try_shutdown()
 

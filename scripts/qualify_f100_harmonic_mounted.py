@@ -127,11 +127,11 @@ class Pilot(Node):
         state = json.loads(message.data)
         self.articulation_state = state if state['initialized'] and not state['fault'] else None
 
-    def send(self, angle, forward, lateral, dt):
+    def send(self, angle, forward, lateral, dt, command_arm=True):
         if self.via_ros:
             self.lease.publish(Empty())
             state = self.articulation_state
-            if state:
+            if state and command_arm:
                 request = (state['plant_id'], angle)
                 now = time.monotonic()
                 acknowledged = any(joint['name'] == self.leader and joint['target'] == angle
@@ -177,7 +177,7 @@ class Pilot(Node):
             forward = .10 if 13. <= elapsed < 17. else 0.
             lateral = .10 if 18. <= elapsed < 22. else 0.
         self.reference += max(-.24 * dt, min(.24 * dt, target - self.reference))
-        self.send(target, forward, lateral, dt)
+        self.send(target, forward, lateral, dt, command_arm=elapsed < 13.)
         if not self.trace or elapsed - self.trace[-1]['sim_s'] >= .05:
             ground = self.ground
             self.trace.append(dict(sim_s=elapsed, body=pose, grip_target_rad=self.reference,

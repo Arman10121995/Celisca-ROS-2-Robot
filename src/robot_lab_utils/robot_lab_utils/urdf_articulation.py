@@ -212,6 +212,7 @@ class URDFArticulation:
         with self.lock:
             self.plant_id = uuid.uuid4().hex
             self.measured, self.velocities, self.targets, self.references = {}, {}, {}, {}
+            self.commanded_joints = set()
             self.heartbeat_at = -math.inf
             self.initialized, self.active = False, False
             self.holding = True
@@ -231,6 +232,7 @@ class URDFArticulation:
             # The operator must observe this generation and re-arm heartbeat.
             self.plant_id = uuid.uuid4().hex
             self.heartbeat_at = -math.inf
+            self.commanded_joints.clear()
             if self.initialized:
                 for name, spec in self.joints.items():
                     # Physics joint limits permit tiny penetration. Retain
@@ -257,6 +259,7 @@ class URDFArticulation:
                 value = max(spec['lower'], min(spec['upper'], self.measured[name])) if spec['mode'] == 'position' else 0.
                 self.targets[name] = self.references[name] = value
             self.status, self.holding = reason, True
+            self.commanded_joints.clear()
 
     def command(self, message, now=None, base_moving=False):
         with self.lock:
@@ -279,6 +282,7 @@ class URDFArticulation:
                             raise ValueError('The linked fingers require one common target')
                         targets = dict(targets, **dict.fromkeys(self.symmetric_grip, pair_targets[0]))
                 self.targets.update({name: float(value) for name, value in targets.items()})
+                self.commanded_joints.update(targets)
                 self.holding = False
                 self.status = 'executing bounded articulation targets'
                 return True
@@ -286,7 +290,7 @@ class URDFArticulation:
                 self.stop('rejected: '+str(exc))
                 return False
 
-    def step(self, positions, velocities, dt, now=None, base_moving=False, position_rates=None):
+    def step(self, positions, velocities, dt, now=None, base_moving=False, position_rates=None, base_hold=None):
         with self.lock:
             position_rates = {} if position_rates is None else position_rates
             if not isinstance(position_rates, dict) or any(
@@ -350,9 +354,22 @@ class URDFArticulation:
                     delta = max(-spec['max_velocity']*dt, min(spec['max_velocity']*dt, reference-previous))
                     self.references[name] = max(spec['lower'], min(spec['upper'], previous+delta))
                 result['position'][name] = self.references[name]
-            self.active = any((not self.holding and name not in self.grip and abs(self.targets[name]-self.measured[name]) > .002) or abs(self._rate(name)) > .01 if spec['mode'] == 'position' else abs(self.references[name]) > .001 or abs(self._rate(name)) > .05 for name, spec in self.joints.items())
+            pending_position = any(
+                self.joints[name]['mode'] == 'position' and name not in self.grip
+                and abs(self.targets[name] - self.measured[name]) > .002
+                for name in self.commanded_joints)
+            self.active = pending_position or any(
+                abs(self._rate(name)) > .01 if spec['mode'] == 'position'
+                else abs(self.references[name]) > .001 or abs(self._rate(name)) > .05
+                for name, spec in self.joints.items())
             coupling_errors = self._coupling_errors()
-            self.base_inhibited = bool(self.fault or self.active
+            holding_inside_envelope = (
+                base_moving and self.holding and base_hold is not None
+                and base_hold.keys() == self.joints.keys()
+                and all(abs(self.measured[name] - center) <= radius
+                        for name, (center, radius) in base_hold.items()))
+            measured_motion_blocks_base = self.active if base_hold is None else not holding_inside_envelope
+            self.base_inhibited = bool(self.fault or measured_motion_blocks_base
                                        or any(self.measured.get(name, 0.) > .005 for name in ('telescope_stage1_joint', 'telescope_stage2_joint'))
                                        or any(abs(error) > .01+1e-9 for error in coupling_errors.values()))
             return result
@@ -455,13 +472,14 @@ class ArticulationROS:
             self.motion_planner.cancel('Plant reset; plan revoked')
         self.contract.reset()
 
-    def step(self, positions, velocities, dt, base_moving=False):
+    def step(self, positions, velocities, dt, base_moving=False, base_hold=None):
         self.base_moving = bool(base_moving)
         if self.motion_planner is not None:
             self.motion_planner.tick(positions, velocities, dt, base_moving=self.base_moving)
         rates = (self.motion_planner.rates if self.motion_planner is not None
                  and self.motion_planner.phase == 'executing' else None)
-        targets = self.contract.step(positions, velocities, dt, base_moving=self.base_moving, position_rates=rates)
+        targets = self.contract.step(positions, velocities, dt, base_moving=self.base_moving,
+                                     position_rates=rates, base_hold=base_hold)
         now = time.monotonic()
         if now-self.last_publish >= .1:
             state = self.contract.state()

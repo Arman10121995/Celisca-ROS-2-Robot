@@ -188,12 +188,19 @@ changes in `task-stages.jsonl` and the terminal measured result in
 
 #### Gazebo Harmonic development run
 
-The mounted F100 development run uses Gazebo Harmonic with Bullet
-Featherstone. The direct-control test measured stable jaw opening and
-closing and physical forward travel. It fell short of the lateral travel
-target. Use the command-line qualifier to reproduce the unloaded test.
-Add `--via-ros` to exercise the shared drive and arm topics. A loaded
-mounted grasp and the regular Gazebo GUI fetch still need qualification.
+The F100 Gazebo Display option uses Harmonic with Bullet Featherstone.
+Provision the isolated overlay with `scripts/provision_harmonic_ros2_control.sh`
+and source the workspace and `scripts/ssd_env.sh`. In the Launch tab,
+enable **Experimental robot workflows**, select **Pro630 with vendor F100
+gripper**, **Gazebo**, **Display**, and **Mobile fetch lab → Short block
+for F100**. The same option accepts the empty navigation arena and no map.
+Use the **Drive** and **Mobile arm** panels for manual control. The
+registered short-block world also publishes independent object pose feedback.
+
+The mounted fixture carried and released the 40 g short block with
+assisted initial placement. The normal GUI Fetch workflow still requires
+workcell contact qualification. The development qualifier can exercise the
+shared ROS drive and arm topics with `--via-ros`.
 [Setup and measured results](../status/evidence/r143-pro630-f100-2026-11-20/README.md#mounted-harmonic-test).
 
 ## How control and sensing connect

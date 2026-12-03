@@ -32,10 +32,12 @@ backend and execution path.
   moves the bounded arm position control into the physics update. Run the
   [mounted qualifier](status/evidence/r143-pro630-f100-2026-11-20/README.md#mounted-harmonic-test)
   on the prepared variant for unloaded shaft, follower and chassis feedback.
-  The mounted block fixture now measures unsupported hold and loaded travel
-  under gravity. Continue it through contact with the delivery support and
-  settled release. The regular GUI fetch still needs a
-  Harmonic control adapter and a loaded mission.
+  The mounted block fixture measured unsupported hold, loaded travel and
+  supported release under gravity. Reuse flange-relative custody and the
+  named support load. The experimental Harmonic Display route stages the
+  selected workcell through the normal Launch tab. Qualify per-pad contact
+  in that world and integrate the loaded Fetch workflow using the existing
+  pick/place state machine and its independent object pose and release gates.
   [Measured fixture](status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-linkage-fixture-2026-11-28.json) ·
   [Humble build instructions](https://control.ros.org/humble/doc/gz_ros2_control/doc/index.html#building-from-source) · [Gazebo Physics 7 mimic feature](https://gazebosim.org/api/physics/7/classgz_1_1physics_1_1SetMimicConstraintFeature.html).
 - **Stretch loaded transport.** Reuse the tested original Stretch camera

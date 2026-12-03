@@ -1,5 +1,13 @@
 # Current Robot Lab status
 
+December 3 Codex: **R14.3 experimental Gazebo Harmonic Display.** The
+normal GUI opened the installed F100 in the short-block workcell. Open and
+Close measured 0.9974 and 0.0026 rad, the 54 mm request measured 53.68 mm,
+and the owned session exited cleanly. The independent assisted fixture also
+completed loaded carry and supported release. Workcell pad feedback and the
+normal GUI Fetch remain open.
+[GUI gripper](evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-gui-workcell-gripper-2026-12-03.json) · [Mounted fixture](evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-mounted-supported-release-2026-11-28.json).
+
 ## November 28 checkpoint
 
 Robot Lab remains partial against the full roadmap. The results below refer

@@ -74,7 +74,20 @@ robots:
   asset_elephant_myagv_pro_pro630_f100:
     # Loaded fetch candidates, activated only by the experimental workflow.
     # The measured Display presets and MuJoCo fetch keep their own profiles.
+    experimental_modes_by_simulator:
+      gazebo: [display]
     experimental_backend_options:
+      gazebo:
+        supported_simulators: [mujoco, pybullet, isaac, gazebo]
+        harmonic_f100_worlds: ['none', nav_empty, mobile_fetch_lab_f100]
+        pick_place: null
+        runtime_screens:
+          - backend: gazebo
+            mode: display
+            maps: [mobile_fetch_lab_f100]
+            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-gui-workcell-gripper-2026-12-03.json]
+            model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
+            task: F100 manual Open, Close and calibrated opening
       pybullet:
         runtime_screens:
           - backend: pybullet

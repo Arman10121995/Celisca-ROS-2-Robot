@@ -145,6 +145,25 @@ measurement throughout the carry and still requires actual contact with
 the named delivery support after opening.
 [Mounted unsupported hold and carry](gazebo-harmonic-mounted-unsupported-carry-2026-11-28.json).
 
+The repeat completed supported release. The 40 g block stayed within 3.4 mm
+of its starting flange offset through 271 mm of straight base travel. The
+finger-link force stayed above 2.47 N in the carry window. During the final
+two simulated seconds the placed block remained stationary, the fingers
+registered zero load and the delivery support registered 0.392 N. Initial
+placement used the cradle and delivery used the inserted support.
+[Completed mounted fixture](gazebo-harmonic-mounted-supported-release-2026-11-28.json).
+
+## Normal GUI workcell Display (December 3)
+
+The normal **Launch → Run** path started the registered short-block world
+with the installed F100 on Gazebo Harmonic. **Mobile arm** measured
+0.9974 rad at Open, 0.0026 rad at Close and 53.68 mm for the calibrated
+54 mm request. End session exited cleanly. This qualifies the manual jaw
+screen in the experimental Display setup on `mobile_fetch_lab_f100`.
+The workcell stages an independent block pose publisher. The regular Fetch
+sequence still requires pad-level contact qualification and a complete run.
+[Normal GUI workcell receipt](gazebo-harmonic-gui-workcell-gripper-2026-12-03.json).
+
 ## Live flange planning and CAD pads
 
 Both variants completed one **Plan pose → Execute plan** move in the normal

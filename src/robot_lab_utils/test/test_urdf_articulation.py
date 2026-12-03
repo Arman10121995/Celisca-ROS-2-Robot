@@ -67,6 +67,44 @@ def test_coupled_stage_is_bounded_and_not_independent(controller):
     assert all('caster' not in name for name in controller.joints)
 
 
+def test_partial_commands_ignore_static_sag_but_still_gate_pending_targets_and_motion(controller):
+    position, velocity = measurement(controller)
+    controller.step(position, velocity, .04, now=1.)
+    controller.heartbeat(1.)
+    request = {'plant_id': controller.plant_id, 'targets': {'transfer_roller_joint': 0.}}
+    assert controller.command(request, now=1.)
+    position['conveyor_lift_joint'] = .192
+    velocity['conveyor_lift_joint'] = -.1
+    controller.step(position, velocity, .04, now=1.)
+    assert controller.base_inhibited
+    velocity['conveyor_lift_joint'] = 0.
+    for _ in range(10):
+        controller.step(position, velocity, .04, now=1.)
+    assert not controller.base_inhibited
+    assert controller.references['conveyor_lift_joint'] == .2
+    assert controller.command(dict(request, targets={'conveyor_lift_joint': .4}), now=1.)
+    assert controller.command(request, now=1.)
+    controller.step(position, velocity, .04, now=1.)
+    assert controller.base_inhibited
+
+
+def test_owned_base_motion_requires_all_held_channels_inside_the_envelope(controller):
+    position, velocity = measurement(controller)
+    controller.step(position, velocity, .04, now=1.)
+    envelope = {name: (value, .01) for name, value in position.items()}
+    position['conveyor_lift_joint'] = .203
+    velocity['conveyor_lift_joint'] = .1
+    controller.step(position, velocity, .04, now=1., base_moving=True, base_hold=envelope)
+    assert controller.active and not controller.base_inhibited
+    position['conveyor_lift_joint'] = .22
+    controller.step(position, velocity, .04, now=1., base_moving=True, base_hold=envelope)
+    assert controller.base_inhibited
+    velocity['conveyor_lift_joint'] = 0.
+    for _ in range(10):
+        controller.step(position, velocity, .04, now=1., base_moving=True, base_hold=envelope)
+    assert not controller.active and controller.base_inhibited
+
+
 def test_watchdog_and_stop_capture_measurement_once_and_zero_roller(controller):
     position, velocity = measurement(controller)
     controller.step(position, velocity, .01, now=1.)

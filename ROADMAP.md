@@ -124,7 +124,7 @@ Work top to bottom. Each line links to its task.
 | Order | Task | Remaining implementation (short) | State |
 |---|---|---|---|
 | I0 | [R14.2](#r142--elephant-robotics-myagv-pro) myAGV Pro | Done: Gazebo source variant plus portable roller variant driving in MuJoCo, PyBullet and Isaac; Nav2 measured in Gazebo and PyBullet | implemented |
-| I0a | [R14.3](#r143--elephant-myagv-pro-mobile-manipulator) Elephant mobile manipulator | F100 completed MuJoCo Display and Navigation and PyBullet and Isaac Display GUI fetches on the short-block map. The mounted Harmonic fixture held the 40 g short block after assisted placement, drove 271 mm, and released it onto a measured support. Its direct unloaded 111 mm strafe fell short of the 150 mm target. The normal Gazebo GUI fetch, and additional maps and modes remain ([results](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#mounted-harmonic-test)) | partial |
+| I0a | [R14.3](#r143--elephant-myagv-pro-mobile-manipulator) Elephant mobile manipulator | F100 completed MuJoCo Display and Navigation and PyBullet and Isaac Display GUI fetches on the short-block map. The mounted Harmonic fixture completed assisted carry and release. On 2026-12-03 the experimental Gazebo workcell passed Open, Close and calibrated opening through the normal GUI. Workcell contact qualification, the normal Gazebo GUI Fetch and additional maps and modes remain ([results](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#mounted-harmonic-test)) | partial |
 | I0b | [R14.4](#r144--contributor-integration-course) Integration guide chapters | Done 2026-11-13: beginner course part 2 (chapters 9–12) in docs/learn and the GUI docs library; clean-host walkthrough remains | implemented |
 | I1 | [R13.2](#r132--vacuum-carpets-and-mopping) Vacuum carpets and mopping | Done 2026-11-10 (Gazebo mop + rug run passes) | implemented |
 | I2 | [R13.3](#r133--vacuum-camera-obstacle-recognition) Vacuum camera obstacles | Done-when met (ideal and learned). 11-17 retrain 3 installed (fewer pet/cable false positives, pet recall 54 → 60 %); learned zone job passes again (0 contacts, 0.286 m). Sock false positives remain; repeats/held-out room are V1 | implemented |
@@ -1947,9 +1947,15 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   support sustained 0.392 N as the finger-link load dropped to zero. This
   is an assisted fixture run through direct controls.
   [Mounted supported release](docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-mounted-supported-release-2026-11-28.json).
-- **Remaining implementation:** improve lateral traction on Harmonic,
-  integrate the Harmonic runtime and measured contact feedback with the
-  normal GUI, and run the named workcell fetch from the normal Launch tab.
+- **2026-12-03 Harmonic Display:** the standard Launch tab now starts the
+  isolated Harmonic runtime with the selected short-block workcell. With
+  experimental workflows enabled, Open and Close measured 0.9974 and
+  0.0026 rad, the 54 mm request measured 53.68 mm, and End session exited
+  cleanly. The loose block has its own Gazebo pose publisher.
+  [GUI workcell receipt](docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-gui-workcell-gripper-2026-12-03.json).
+- **Remaining implementation:** complete the lateral travel screen, qualify
+  pad-level contact feedback and run the named workcell fetch from the
+  normal Launch tab.
   Repeat the scoped Isaac and PyBullet screens with their declared settings
   before expanding supported maps, objects and navigation modes.
 - **How to do it:** preserve the vendor flange and follower transforms, one

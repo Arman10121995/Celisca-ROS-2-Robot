@@ -1490,10 +1490,10 @@ class SimulationLauncherGui(tk.Tk):
                                                 or profile.get('experimental_asset_options')
                                                 or profile.get('experimental_backend_options')))
 
-    def _robot_config(self):
+    def _robot_config(self, simulator=None):
         option = getattr(self, 'experimental_assets_var', None)
         return experimental_asset_profile(self.robot_profiles.get(self.robot_var.get(), {}),
-                                           bool(option and option.get()), self.simulator_var.get())
+                                           bool(option and option.get()), simulator or self.simulator_var.get())
 
     def _mode_config(self):
         return self.mode_profiles.get(self.mode_var.get(), {})
@@ -1544,8 +1544,11 @@ class SimulationLauncherGui(tk.Tk):
         """
         if self._robot_free():
             return True
-        return not missing_robot_features(
-            self._robot_config(), mode, simulator, self.mode_profiles.get(mode))
+        profile = self._robot_config(simulator)
+        worlds = profile.get('harmonic_f100_worlds')
+        if worlds and ('none' if self._map_free() else self.map_var.get()) not in worlds:
+            return False
+        return not missing_robot_features(profile, mode, simulator, self.mode_profiles.get(mode))
 
     def _robot_free(self):
         return is_none_selection(self.robot_var.get())
@@ -1575,6 +1578,10 @@ class SimulationLauncherGui(tk.Tk):
                 continue
             if mode == 'display' and robot_config.get('marine_model') and not robot_config.get('amphibious_model') and not map_free and not self._map_config().get('marine'):
                 reasons[mode] = 'ROV Display needs a marine water world, or choose no map for the default tank'
+                continue
+            harmonic_worlds = robot_config.get('harmonic_f100_worlds')
+            if mode == 'display' and harmonic_worlds and not map_free and self.map_var.get() not in harmonic_worlds:
+                reasons[mode] = 'Harmonic F100 Display supports no map, Navigation Empty and Mobile fetch lab Short block for F100'
                 continue
             # Robot-free / map-free runs only make sense for visualization.
             if (robot_free or map_free) and mode != "display":
@@ -1648,9 +1655,7 @@ class SimulationLauncherGui(tk.Tk):
 
     def _robot_runs_somewhere(self, mode):
         """Whether some simulator gives the robot everything *mode* needs."""
-        return any(not missing_robot_features(
-            self._robot_config(), mode, simulator, self.mode_profiles.get(mode))
-            for simulator in SIMULATOR_ORDER)
+        return any(self._robot_can_run(mode, simulator) for simulator in SIMULATOR_ORDER)
 
     def _resolve_compatibility(self):
         """Fix-point cascade correcting mode <-> simulator compatibility.
@@ -1728,8 +1733,9 @@ class SimulationLauncherGui(tk.Tk):
         (including the map-free sentinel); the map-dependent modes accept
         only environments with a real 2D occupancy map on disk.
         """
+        worlds = self._robot_config().get('harmonic_f100_worlds')
         maps = [map_id for map_id in sorted(self.map_profiles)
-                if self._map_ok_for_mode(map_id)]
+                if (not worlds or map_id in worlds) and self._map_ok_for_mode(map_id)]
         if self.mode_var.get() == "display" and not self._robot_free():
             return [NONE_LABEL] + maps
         return maps
