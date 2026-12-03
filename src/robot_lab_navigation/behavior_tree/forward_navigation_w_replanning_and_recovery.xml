@@ -1,6 +1,6 @@
 <root main_tree_to_execute="MainTree">
     <BehaviorTree ID="MainTree">
-        <RecoveryNode number_of_retries="1" name="NavigateRecovery">
+        <RecoveryNode number_of_retries="2" name="NavigateRecovery">
             <PipelineSequence name="NavigateWithReplanning">
                 <RateController hz="1.0">
                     <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
@@ -8,10 +8,22 @@
                 <FollowPath path="{path}" controller_id="FollowPath"/>
             </PipelineSequence>
             <!-- A robot that turns only while walking forward (motion_model
-                 forward_arc) can neither spin nor back up slowly: clear the
-                 local costmap, wait, and replan from where it stands. -->
+                 forward_arc) cannot spin: clear the local costmap, step clear
+                 and replan from where it stands.
+                 2026-12-03 (V4): after a cancel the Gazebo Go2 stood beside a
+                 wall facing it, inside the global costmap's lethal zone, so
+                 every replan failed ("Starting point in lethal space"); with
+                 only a forward step the recovery walked into the wall
+                 ("Collision Ahead") and both goals aborted. Back away first
+                 (Go2 walks backwards at 0.25 m/s), else walk forward, else
+                 just wait; both moves are collision-checked. -->
             <Sequence>
                 <ClearEntireCostmap name="ClearLocalCostmap" service_name="local_costmap/clear_entirely_local_costmap"/>
+                <Fallback>
+                    <BackUp backup_dist="0.30" backup_speed="0.25"/>
+                    <DriveOnHeading dist_to_travel="0.30" speed="0.25" time_allowance="6"/>
+                    <AlwaysSuccess/>
+                </Fallback>
                 <Wait wait_duration="2.0"/>
             </Sequence>
         </RecoveryNode>

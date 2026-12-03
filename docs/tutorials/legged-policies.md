@@ -140,10 +140,14 @@ too long to turn beside walls (B2 in MuJoCo), its profile selects
 - Hybrid-A* plans forward-only curves (0.4 m radius for Go2, 0.5 m for
   B2) and checks the robot's footprint along them;
 - the follower never spins or reverses;
-- recovery clears the local costmap and replans instead of spinning or
-  backing up.
+- recovery clears the local costmap, then backs away 0.3 m at 0.25 m/s
+  (else steps forward 0.3 m, both collision-checked), waits and replans;
+  it never spins.
 
-This fixed the aborts beside the block at the nav_obstacle start.
+This fixed the aborts beside the block at the nav_obstacle start. Until
+December 3 the recovery did not back up, and a Go2 stopped facing a wall
+after a cancel could never replan; with the back-up Go2 passed 12/12 on
+Gazebo, MuJoCo and Isaac ([round](../status/evidence/v4-escape-recovery-2026-12-03/README.md)).
 
 **Measured** on the nav_obstacle mission (detour, cancel, resume, second
 goal; [evidence](../status/evidence/p7-legged-navigation-2026-10-13/README.md)):

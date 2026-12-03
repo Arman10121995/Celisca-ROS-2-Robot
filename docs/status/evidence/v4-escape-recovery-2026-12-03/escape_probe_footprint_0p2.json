@@ -1,0 +1,65 @@
+{
+ "spawn": {
+  "x": -7.0,
+  "y": -8.375,
+  "yaw": -1.5707963267948966
+ },
+ "wall_surface_y": -8.5,
+ "calls": [
+  {
+   "behavior": "escape",
+   "distance_m": 0.3,
+   "speed": 0.25,
+   "status": 6,
+   "succeeded": false,
+   "truth_before": {
+    "y": -8.37499254502756,
+    "x": -6.999999586649005,
+    "yaw": -1.570796383579478
+   },
+   "truth_after": {
+    "y": -8.37499254502756,
+    "x": -6.999999586649005,
+    "yaw": -1.5707963835767413
+   },
+   "moved_m": 0.0
+  },
+  {
+   "behavior": "backup",
+   "distance_m": 0.3,
+   "speed": 0.15,
+   "status": 4,
+   "succeeded": true,
+   "truth_before": {
+    "y": -8.37499254502756,
+    "x": -6.999999586649005,
+    "yaw": -1.5707963835767413
+   },
+   "truth_after": {
+    "y": -8.053807264295132,
+    "x": -6.999965234104853,
+    "yaw": -1.5708848680635707
+   },
+   "moved_m": 0.3212
+  },
+  {
+   "behavior": "escape",
+   "distance_m": -0.3,
+   "speed": -0.25,
+   "status": 4,
+   "succeeded": true,
+   "truth_before": {
+    "y": -8.053807264295132,
+    "x": -6.999965234104853,
+    "yaw": -1.5708848680635707
+   },
+   "truth_after": {
+    "y": -7.712662033279189,
+    "x": -6.999821599379982,
+    "yaw": -1.5710343749849593
+   },
+   "moved_m": 0.3411
+  }
+ ],
+ "footprint_radius_set": "Set parameter successful"
+}
