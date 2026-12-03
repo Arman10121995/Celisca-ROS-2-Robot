@@ -49,6 +49,14 @@ The wheel strata now ran on all backends except Isaac, whose wheel
 odometry comes from the same `wheel_odometry` node as on MuJoCo and
 PyBullet.
 
+## Limit
+
+The host may not have been quiet. Another agent's Gazebo Harmonic F100 work
+wrote `robot_lab_runtime/gazebo_harmonic` at 07:05–07:11, while runs 2–5
+were in progress (06:57–07:14), and it committed three F100 changes at
+07:08–07:14. Whether it held the physics lock is not recorded. All six runs
+passed, so any overlap made the conditions harder, not easier.
+
 ## Reproduce
 
 ```bash
