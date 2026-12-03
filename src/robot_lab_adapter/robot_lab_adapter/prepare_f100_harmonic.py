@@ -239,12 +239,18 @@ def stage_display_world(source_world, robot_sdf, output, spawn):
         ET.SubElement(world, 'plugin', filename=f'gz-sim-{stem}-system', name=f'gz::sim::systems::{system}')
 
     body_topics = {}
+    payload_collisions = {}
     for body in world.findall('model'):
         if body.findtext('static', 'false').strip().lower() in ('true', '1'):
             continue
         body_name = body.get('name')
         if body_name != 'fetch_block' or len(body.findall('link')) != 1:
             raise ValueError(f'Unsupported loose body in the Harmonic F100 workcell: {body_name}')
+        link, = body.findall('link')
+        collision, = link.findall('collision')
+        if collision.find('geometry/box') is None or not link.get('name') or not collision.get('name'):
+            raise ValueError('Harmonic F100 Fetch requires the named source block collider.')
+        payload_collisions[body_name] = f'{body_name}::{link.get("name")}::{collision.get("name")}'
         topic = f'/model/{body_name}/odometry_truth'
         odom = ET.SubElement(body, 'plugin', filename='gz-sim-odometry-publisher-system',
                              name='gz::sim::systems::OdometryPublisher')
@@ -261,7 +267,7 @@ def stage_display_world(source_world, robot_sdf, output, spawn):
     ET.indent(root)
     tree.write(output, encoding='utf-8', xml_declaration=True)
     subprocess.run(['gz', 'sdf', '-k', str(output)], check=True, timeout=45)
-    return robot_name, body_topics
+    return name, robot_name, body_topics, payload_collisions
 
 
 def main():

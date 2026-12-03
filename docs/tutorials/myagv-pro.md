@@ -197,10 +197,12 @@ for F100**. The same option accepts the empty navigation arena and no map.
 Use the **Drive** and **Mobile arm** panels for manual control. The
 registered short-block world also publishes independent object pose feedback.
 
-The mounted fixture carried and released the 40 g short block with
-assisted initial placement. The normal GUI Fetch workflow still requires
-workcell contact qualification. The development qualifier can exercise the
-shared ROS drive and arm topics with `--via-ros`.
+For **Mobile fetch lab → Short block for F100**, **Mobile arm** also offers
+experimental **Run fetch** with `fetch_block` and `drop_table`. The mounted
+assisted test measured at least 2.682 N on each dedicated pad through
+carry, then 0.392 N on the delivery support after release. The shared ROS
+test observed both pad loads and stopped the loaded drive on follower
+deviation. The full GUI mission still needs qualification.
 [Setup and measured results](../status/evidence/r143-pro630-f100-2026-11-20/README.md#mounted-harmonic-test).
 
 ## How control and sensing connect

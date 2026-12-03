@@ -15,7 +15,7 @@ from launch_ros.parameter_descriptions import ParameterValue
 from .prepare_f100_harmonic import prepare, stage_display_world
 
 
-def display_actions(source, world, spawn, gui, use_sim_time, environment):
+def display_actions(source, world, spawn, gui, use_sim_time, environment, profile):
     root = Path(environment.get('ROBOT_LAB_RUNTIME_ROOT', '/workspace/molar/robot_lab_runtime')).resolve(strict=True)
     if root.stat().st_dev == Path('/').stat().st_dev:
         raise ValueError('Harmonic F100 sessions require the Robot Lab runtime on the mounted SSD.')
@@ -28,15 +28,24 @@ def display_actions(source, world, spawn, gui, use_sim_time, environment):
     (output / 'tmp').mkdir()
     (output / 'ros').mkdir()
     source = Path(source).resolve(strict=True)
-    prepared = prepare(source, output, arm_control='native')
+    world = Path(world).resolve(strict=True)
+    pick_place = profile.get('pick_place') if world.stem in profile.get('pick_place_maps', ()) else None
+    prepared = prepare(source, output, arm_control='native', split_pads=bool(pick_place))
     stage = output / 'world.sdf'
-    model, topics = stage_display_world(world, prepared, stage, spawn)
+    world_name, model, topics, collisions = stage_display_world(world, prepared, stage, spawn)
+    control = [sys.executable, '-s', '-m', 'robot_lab_adapter.gz_f100_control', '--model', model,
+               '--asset-receipt', str(source.with_name('integration.json')), '--body-topics', json.dumps(topics, sort_keys=True)]
+    pad_config = None
+    if pick_place:
+        pads = json.loads((output / 'adaptations.json').read_text())['dedicated_pad_sensors']
+        pad_config = dict(world=world_name, pads=pads, payloads=collisions)
+        control += ['--pad-config', json.dumps(pad_config, sort_keys=True)]
     (output / 'session.json').write_text(json.dumps({
         'source_world': str(Path(world).resolve()), 'source_world_sha256': sha256(Path(world).read_bytes()).hexdigest(),
         'staged_world_sha256': sha256(stage.read_bytes()).hexdigest(),
         'source_description_sha256': sha256(source.read_bytes()).hexdigest(),
         'prepared_model_sha256': sha256(prepared.read_bytes()).hexdigest(),
-        'spawn': spawn, 'object_topics': topics,
+        'spawn': spawn, 'object_topics': topics, 'pad_contacts': pad_config,
     }, indent=2) + '\n')
     scoped = dict(GZ_PARTITION='robot_lab_f100_' + uuid.uuid4().hex,
                   GZ_DISCOVERY_MSG_PORT='10427', GZ_DISCOVERY_SRV_PORT='10428',
@@ -57,11 +66,17 @@ def display_actions(source, world, spawn, gui, use_sim_time, environment):
         Node(package='controller_manager', executable='spawner', output='screen',
              arguments=['joint_state_broadcaster', 'mecanum_wheel_controller',
                         '--controller-manager-timeout', '50', '--switch-timeout', '30'], additional_env=scoped),
-        ExecuteProcess(cmd=[sys.executable, '-s', '-m', 'robot_lab_adapter.gz_f100_control',
-                            '--model', model, '--asset-receipt', str(source.with_name('integration.json')),
-                            '--body-topics', json.dumps(topics, sort_keys=True)], output='screen',
+        ExecuteProcess(cmd=control, output='screen',
                        additional_env=scoped, on_exit=[EmitEvent(event=Shutdown(reason='Harmonic control exited'))]),
     ]
+    if pick_place:
+        actions.append(Node(package='robot_lab_bringup', executable='urdf_pick_place.py', output='screen',
+                            additional_env=scoped, parameters=[{
+                                'use_sim_time': use_sim_time, 'model_path': str(source), 'world_path': str(world),
+                                'articulation_config': json.dumps(profile['articulation'], sort_keys=True),
+                                'pick_place_config': json.dumps(pick_place, sort_keys=True),
+                                'base_x': spawn[0], 'base_y': spawn[1], 'base_z': spawn[2], 'base_yaw': spawn[5],
+                            }]))
     if gui:
         actions.append(ExecuteProcess(cmd=['gz', 'sim', '-g', '-v', '3'], output='screen', additional_env=scoped))
     return actions

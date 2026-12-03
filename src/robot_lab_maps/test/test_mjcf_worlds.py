@@ -78,6 +78,33 @@ def test_compound_has_one_free_joint_and_keeps_all_collision_frames(tmp_path):
     assert geoms[0].get("friction") == "0.6 0.005 0.0001"
 
 
+def test_mesh_payload_keeps_declared_inertia_and_one_free_body(tmp_path):
+    mujoco = pytest.importorskip('mujoco')
+    (tmp_path / 'foot.obj').write_text('v 0 0 0\nv 1 0 0\nv 0 1 0\nv 0 0 1\nf 1 3 2\nf 1 2 4\nf 1 4 3\nf 2 3 4\n')
+    source = tmp_path / 'mesh_payload.world'
+    source.write_text('''<sdf version="1.7"><world name="bench">
+      <model name="payload"><static>false</static><pose>0 0 0.5 0 0 0</pose><link name="body">
+        <inertial><mass>0.06</mass><inertia><ixx>4.2e-05</ixx><iyy>4.5e-05</iyy><izz>3.1e-05</izz></inertia></inertial>
+        <collision name="foot"><geometry><mesh><uri>foot.obj</uri><scale>0.06 0.06 0.02</scale></mesh></geometry></collision>
+        <collision name="post"><pose>0.015 0.015 0.03 0 0 0</pose><geometry><cylinder>
+          <radius>0.02</radius><length>0.04</length></cylinder></geometry></collision>
+      </link></model></world></sdf>''')
+    generated, skipped = gen_mjcf_worlds.convert_world(source)
+    assert not skipped
+    model = mujoco.MjModel.from_xml_string(generated)
+    payload = model.body('payload')
+    assert model.njnt == 1 and model.joint('payload_free').type[0] == mujoco.mjtJoint.mjJNT_FREE
+    assert payload.mass[0] == pytest.approx(.06)
+    assert payload.inertia == pytest.approx([4.2e-05, 4.5e-05, 3.1e-05])
+    assert payload.geomnum[0] == 2 and model.nmesh == 1
+    mesh_geoms = [gid for gid in range(model.ngeom) if model.geom_type[gid] == mujoco.mjtGeom.mjGEOM_MESH]
+    assert [model.geom_bodyid[gid] for gid in mesh_geoms] == [payload.id]
+    data = mujoco.MjData(model)
+    for _ in range(50):
+        mujoco.mj_step(model, data)
+    assert data.qpos[2] < .46
+
+
 class MjcfWorldTests(unittest.TestCase):
 
     @classmethod

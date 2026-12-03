@@ -339,8 +339,8 @@ def _walk_model(model, frame, base_dir, resolve, shapes, skipped,
                     model_name, depth + 1, collision_only, prefer_visual)
 
 
-def _dynamic_body(model):
-    """A loose single-link body with positive mass and primitive colliders."""
+def _dynamic_body(model, base_dir='', resolve_mesh=None):
+    """A loose single-link body with positive mass and supported colliders."""
     if _text(model, "static").strip().lower() not in ("false", "0"):
         return None
     links = _children(model, "link")
@@ -355,14 +355,17 @@ def _dynamic_body(model):
     name = model.get("name", "model")
     link_frame = frame_of(link)
     shapes = []
+    supported = ('box', 'sphere', 'cylinder', 'mesh') if resolve_mesh else ('box', 'sphere', 'cylinder')
     for collision in collisions:
         geometry = _child(collision, "geometry")
         if geometry is None:
             return None
         shape = _shape(geometry, compose(link_frame, frame_of(collision)),
-                       "", lambda uri, base: "", name, [])
-        if (not isinstance(shape, dict) or shape["type"] not in ("box", "sphere", "cylinder")
-                or not all(math.isfinite(v) and v > 0.0 for v in shape["size"])):
+                       base_dir, resolve_mesh or (lambda uri, base: ""), name, [])
+        if not isinstance(shape, dict) or shape['type'] not in supported:
+            return None
+        dimensions = shape['scale'] if shape['type'] == 'mesh' else shape['size']
+        if not all(math.isfinite(v) and v > 0.0 for v in dimensions):
             return None
         if len(collisions) > 1:
             shape['collision_name'] = collision.get('name', '')
@@ -376,20 +379,26 @@ def _dynamic_body(model):
     diagonal = [_floats(_text(inertia, key), 1, 0.0)[0] for key in ("ixx", "iyy", "izz")]
     if not all(math.isfinite(v) and v > 0 for v in diagonal):
         diagonal = None
-    elif len(shapes) > 1:
+    elif len(shapes) > 1 or shapes[0]['type'] == 'mesh':
         # These adapters share a diagonal in model coordinates. A general
         # tensor or offset COM requires a separate inertial frame.
         products = [_floats(_text(inertia, key), 1, 0.0)[0] for key in ("ixy", "ixz", "iyz")]
         if any(products) or compose(link_frame, frame_of(inertial)) != _IDENTITY:
             diagonal = None
+    # Do not infer the mass distribution of an unreviewed mesh hull.
+    if any(shape['type'] == 'mesh' for shape in shapes):
+        frames = (model, link, inertial, *collisions)
+        if diagonal is None or any(_child(frame, 'pose') is not None and _child(frame, 'pose').get('relative_to')
+                                   for frame in frames):
+            return None
     position, orientation = frame_of(model)
     return dict(name=name, position=list(position), orientation=list(orientation), shapes=shapes,
                 shape=shapes[0] if len(shapes) == 1 else None, mass=mass, inertia=diagonal,
                 mu=min((shape["mu"] for shape in shapes if "mu" in shape), default=None))
 
 
-def extract_dynamic_bodies(world_path):
-    """Loose primitive objects of a world (see _dynamic_body), in model order.
+def extract_dynamic_bodies(world_path, *, resolve_mesh=None):
+    """Loose objects of a world (see _dynamic_body), in model order.
 
     Each has a model pose, a mass, and a list of collision shapes in the
     model frame. `shape` aliases the sole collider for single primitives.
@@ -397,20 +406,26 @@ def extract_dynamic_bodies(world_path):
     coefficient, for backends with one material per body. `inertia` is a
     model-frame diagonal when available. Importers building free bodies call
     extract_static_shapes(..., exclude_dynamic=True) for everything else.
+    Pass the world URI resolver to accept mesh parts with explicit inertia.
     """
     root = ET.parse(world_path).getroot()
     world = _child(root, "world")
     if world is None:
         world = root
-    return [body for body in (_dynamic_body(model) for model in _children(world, "model")) if body]
+    base_dir = os.path.dirname(os.path.abspath(world_path))
+    return [body for body in (_dynamic_body(model, base_dir, resolve_mesh)
+                              for model in _children(world, "model")) if body]
 
 
-def extract_static_shapes(world_path, resolve, collision_only=False, prefer_visual=False, exclude_dynamic=False):
+def extract_static_shapes(world_path, resolve, collision_only=False, prefer_visual=False, exclude_dynamic=False,
+                          *, exclude_dynamic_meshes=False):
     """Return (shapes, skipped_notes) for every static shape in a world.
 
     ``exclude_dynamic`` leaves out the loose objects extract_dynamic_bodies
     returns (an importer that builds them as free bodies); by default every
     model is flattened to static geometry, as before.
+    Set ``exclude_dynamic_meshes`` when the same resolver is passed to the
+    free-body importer.
 
     Scripted ``<actor>`` elements are not static geometry and are reported in
     *skipped_notes* rather than dropped silently.
@@ -427,7 +442,7 @@ def extract_static_shapes(world_path, resolve, collision_only=False, prefer_visu
     base_dir = os.path.dirname(os.path.abspath(world_path))
     shapes, skipped = [], []
     for model in _children(world, "model"):
-        if exclude_dynamic and _dynamic_body(model) is not None:
+        if exclude_dynamic and _dynamic_body(model, base_dir, resolve if exclude_dynamic_meshes else None) is not None:
             continue
         _walk_model(model, _IDENTITY, base_dir, resolve, shapes, skipped,
                     model.get("name", "model"), collision_only=collision_only, prefer_visual=prefer_visual)

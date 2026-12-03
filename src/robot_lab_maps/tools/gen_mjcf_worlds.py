@@ -187,13 +187,13 @@ def convert_world(world_path, name=None, asset_dir=None, *, asset_reference_dir=
     name = name or os.path.splitext(os.path.basename(world_path))[0]
     if asset_dir is None:
         asset_dir = os.path.dirname(world_path)
-    shapes, skipped = extract_static_shapes(world_path, _resolve_uri, exclude_dynamic=True)
-    # Loose primitive objects (explicit <static>false</static> with a mass) are
-    # free bodies, not scenery: a pickable cube must stay pickable.
-    bodies = extract_dynamic_bodies(world_path)
+    shapes, skipped = extract_static_shapes(world_path, _resolve_uri, exclude_dynamic=True,
+                                            exclude_dynamic_meshes=True)
+    bodies = extract_dynamic_bodies(world_path, resolve_mesh=_resolve_uri)
     meshes = {}
     hfields = {}
     geoms = [_geom(shape, meshes, hfields, asset_dir) for shape in shapes]
+    body_geoms = [[_geom(shape, meshes, hfields, asset_dir) for shape in body['shapes']] for body in bodies]
 
     def png_reference(path):
         return os.path.relpath(path, asset_reference_dir) if asset_reference_dir else os.path.abspath(path)
@@ -265,7 +265,7 @@ def convert_world(world_path, name=None, asset_dir=None, *, asset_reference_dir=
                        "rgba": "0.35 0.37 0.4 1"})
     for geom in geoms:
         ET.SubElement(worldbody, "geom", geom)
-    for body in bodies:
+    for body, colliders in zip(bodies, body_geoms):
         element = ET.SubElement(worldbody, "body", {
             "name": body["name"], "pos": "%.6g %.6g %.6g" % tuple(body["position"]),
             "quat": "%.6g %.6g %.6g %.6g" % tuple(body["orientation"])})
@@ -274,15 +274,15 @@ def convert_world(world_path, name=None, asset_dir=None, *, asset_reference_dir=
             ET.SubElement(element, "inertial", {
                 "pos": "0 0 0", "mass": "%.6g" % body["mass"],
                 "diaginertia": " ".join("%.6g" % v for v in body["inertia"])})
-        volumes = [_primitive_volume(shape) for shape in body["shapes"]]
-        total_volume = sum(volumes)
-        for shape, volume in zip(body["shapes"], volumes):
-            geom = _geom(shape, meshes, hfields, asset_dir)
-            geom["rgba"] = "0.85 0.2 0.15 1"
-            if not body["inertia"]:
+        else:
+            volumes = [_primitive_volume(shape) for shape in body['shapes']]
+            total_volume = sum(volumes)
+            for geom, volume in zip(colliders, volumes):
                 # With no explicit inertial element, the compiler infers
                 # the COM and inertia from geoms with a uniform density.
-                geom["mass"] = "%.12g" % (body["mass"] * volume / total_volume)
+                geom['mass'] = '%.12g' % (body['mass'] * volume / total_volume)
+        for shape, geom in zip(body['shapes'], colliders):
+            geom["rgba"] = "0.85 0.2 0.15 1"
             if "mu" in shape:
                 geom["friction"] = "%.6g 0.005 0.0001" % shape["mu"]
             ET.SubElement(element, "geom", geom)

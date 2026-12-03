@@ -1,6 +1,7 @@
 """Top-down pick-and-place planning on the installed URDF Panda (R5.7, arm_pick_place.py)."""
 import math
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 import numpy as np
 import pytest
@@ -58,15 +59,28 @@ def test_plan_from_home_reaches_grasp_and_place_without_collision(panda):
     assert plan['grasp_width_m'] == pytest.approx(0.04)
 
 
-def test_compound_grasp_uses_the_post_and_places_the_whole_stepped_part(panda):
-    from robot_lab_mujoco.arm_pick_place import CompoundPayload
-    from robot_lab_utils.sdf_world import extract_dynamic_bodies
+@pytest.mark.parametrize('mesh_foot', [False, True])
+def test_compound_grasp_uses_the_post_and_places_the_whole_stepped_part(panda, tmp_path, mesh_foot):
+    from robot_lab_mujoco.arm_pick_place import CompoundPayload, MeshObstacle
+    from robot_lab_utils.sdf_world import extract_dynamic_bodies, uri_resolver
 
     world = WORLD.parents[2] / 'arm_pick_place_compound/worlds/arm_pick_place_compound.world'
-    body, = extract_dynamic_bodies(world)
+    if mesh_foot:
+        trimesh = pytest.importorskip('trimesh')
+        mesh = tmp_path / 'foot.obj'
+        trimesh.creation.box().export(mesh)
+        source = ET.parse(world)
+        geometry = source.find(".//collision[@name='foot']/geometry")
+        geometry.clear()
+        geometry.append(ET.fromstring('<mesh><uri>foot.obj</uri><scale>.068 .061 .020</scale></mesh>'))
+        world = tmp_path / 'compound_mesh.world'
+        source.write(world)
+    body, = extract_dynamic_bodies(world, resolve_mesh=uri_resolver())
     identity = (1., 0., 0., 0.)
-    parts = tuple(Box(shape['collision_name'], shape['position'], shape['orientation'], size, shape['type'])
-                  for shape, size in zip(body['shapes'], ((.068, .061, .020), (.04, .04, .068))))
+    foot, post = body['shapes']
+    foot_part = (MeshObstacle.from_sdf('foot', foot) if mesh_foot else
+                 Box('foot', foot['position'], foot['orientation'], foot['size']))
+    parts = (foot_part, Box('pinch_post', post['position'], post['orientation'], (.04, .04, .068), 'cylinder'))
     obj = CompoundPayload(body['name'], body['position'], identity, (.068, .061, .087), 'compound',
                           parts=parts, grasp_index=1)
     scene, spec, obstacles, _, profile = scene_for(panda, obj)

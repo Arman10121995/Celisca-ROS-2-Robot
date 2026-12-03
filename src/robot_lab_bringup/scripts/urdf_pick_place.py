@@ -81,6 +81,7 @@ or, for the grasp of a mobile fetch, from the robot's RGB-D camera
   task with Stop.
 - Each task writes a JSON receipt under ``$ROBOT_LAB_RUNTIME_ROOT/pick-place/``.
 """
+from dataclasses import replace
 import json
 import math
 import os
@@ -181,7 +182,8 @@ def _drive_footprint(obstacle):
 
     yaw = yaw_of(obstacle.quaternion)
     c, s = math.cos(yaw), math.sin(yaw)
-    footprint = [2 * obstacle.half_extent(axis) for axis in ((c, s, 0.), (-s, c, 0.))]
+    axes = np.array(((c, s, 0.), (-s, c, 0.)))
+    footprint = [2 * max(obstacle.half_extent(axis), obstacle.half_extent(-axis)) for axis in axes]
     return Box(obstacle.name, obstacle.position, (math.cos(yaw/2), 0., 0., math.sin(yaw/2)),
                (*footprint, obstacle.size[2]))
 
@@ -319,20 +321,34 @@ class PickPlace(Node):
         sizes = {}
         config = getattr(self, 'config', {})
         payloads = {} if config.get('mobile') else config.get('compound_payloads', {})
-        for body in extract_dynamic_bodies(path):
+        try:
+            model_dirs = (str(Path(get_package_share_directory('robot_lab_maps')) / 'models'),)
+        except PackageNotFoundError:
+            model_dirs = ()
+        resolve = uri_resolver(model_dirs=model_dirs, package_share=get_package_share_directory)
+        for body in extract_dynamic_bodies(path, resolve_mesh=resolve):
             shape = body['shape']
             name = body['name']
-            if shape is None:
-                self.compound_shapes[name] = body['shapes']
+            if shape is None or shape['type'] == 'mesh':
+                parts = []
+                try:
+                    for part in body['shapes']:
+                        part_name = part.get('collision_name', name)
+                        if part['type'] == 'mesh':
+                            parts.append(MeshObstacle.from_sdf(part_name, part))
+                        else:
+                            parts.append(Box(part_name, part['position'], part['orientation'],
+                                             _primitive_collision_size(part), part['type']))
+                except (OSError, ValueError, RuntimeError) as exc:
+                    self.scene_error = f'Could not build collision hull for {name}: {str(exc).splitlines()[0]}'
+                    continue
+                self.compound_shapes[name] = parts
                 if name in payloads:
-                    parts = tuple(Box(part['collision_name'], part['position'], part['orientation'],
-                                      _primitive_collision_size(part), part['type'])
-                                  for part in body['shapes'])
                     matches = [index for index, part in enumerate(parts) if part.name == payloads[name]]
                     if len(matches) != 1 or parts[matches[0]].shape not in ('box', 'cylinder'):
                         raise ValueError(f'{name!r} needs a unique box or cylinder grasp collider')
                     payload = CompoundPayload(name, (0., 0., 0.), (1., 0., 0., 0.), (), 'compound',
-                                              parts=parts, grasp_index=matches[0])
+                                              parts=tuple(parts), grasp_index=matches[0])
                     payload.size = [payload.half_extent(axis) + payload.half_extent(-axis) for axis in np.eye(3)]
                     self.compound_payloads[name] = payload
                     sizes[name] = payload.size
@@ -348,14 +364,10 @@ class PickPlace(Node):
             else:
                 continue
             self.object_collision_frames[name] = (shape['position'], shape['orientation'])
-        try:
-            model_dirs = (str(Path(get_package_share_directory('robot_lab_maps')) / 'models'),)
-        except PackageNotFoundError:
-            model_dirs = ()
-        resolve = uri_resolver(model_dirs=model_dirs, package_share=get_package_share_directory)
-        shapes, skipped = extract_static_shapes(path, resolve, collision_only=True, exclude_dynamic=True)
+        shapes, skipped = extract_static_shapes(path, resolve, collision_only=True, exclude_dynamic=True,
+                                                exclude_dynamic_meshes=True)
         collision_errors = ('unresolved mesh ', 'unresolved heightmap ') if config.get('mobile') else ('unresolved mesh ',)
-        self.scene_error = next((note for note in skipped if note.startswith(collision_errors)), '')
+        self.scene_error = self.scene_error or next((note for note in skipped if note.startswith(collision_errors)), '')
         boxes = {}
         for index, shape in enumerate(shapes):
             kind = shape['type']
@@ -454,20 +466,18 @@ class PickPlace(Node):
 
     def _snapshot_compounds(self, task):
         """Freeze measured collision geometry for planning this mission."""
-        from robot_lab_mujoco.arm_pick_place import Box
         from robot_lab_utils.sdf_world import compose
 
         obstacles, reference = [], {}
-        for name, shapes in self.compound_shapes.items():
+        for name, parts in self.compound_shapes.items():
             if name == task.get('object'):
                 continue
             pose = self.compound_poses[name]
             radius = 0.
-            for index, shape in enumerate(shapes):
-                position, quat = compose((pose[:3], pose[3:]), (shape['position'], shape['orientation']))
-                size = _primitive_collision_size(shape)
-                obstacles.append(Box(f'compound/{name}/{index}', position, quat, size, shape['type']))
-                radius = max(radius, np.linalg.norm(shape['position']) + .5 * np.linalg.norm(size))
+            for index, part in enumerate(parts):
+                position, quat = compose((pose[:3], pose[3:]), (part.position, part.quaternion))
+                obstacles.append(replace(part, name=f'compound/{name}/{index}', position=position, quaternion=quat))
+                radius = max(radius, np.linalg.norm(part.position) + .5 * np.linalg.norm(part.size))
             reference[name] = (pose, radius)
         task['compound_reference'] = reference
         task['arm_obstacles'] = [*self.arm_obstacles, *obstacles]
@@ -588,7 +598,14 @@ class PickPlace(Node):
             return
         try:
             request = json.loads(message.data)
-            self.task = self._plan(request)
+            task = self._plan(request)
+            if self.mobile and self.mobile.get('hold_arm_on_fetch_start'):
+                # Claim the settled arm at its measured pose before the
+                # first drive. A manual Home target may retain static sag.
+                if not self.stop_client.service_is_ready():
+                    raise ValueError('Waiting for the measured arm hold service')
+                task['initial_arm_hold'] = self.stop_client.call_async(Trigger.Request())
+            self.task = task
         except Exception as exc:  # noqa: BLE001 - reported to the operator
             self.task = None
             self.message = 'Not started: %s' % exc
@@ -1301,6 +1318,17 @@ class PickPlace(Node):
                 _now() - phase['started'] > DRIVE_WALL_BACKSTOP * DRIVE_TIMEOUT or \
                 (phase.get('started_sim', 0.) <= 0. and _now() - phase['started'] > DRIVE_TIMEOUT):
             return self._finish('failed', 'drive %s timed out' % phase['name'])
+        hold = task.get('initial_arm_hold')
+        if hold is not None:
+            if not hold.done():
+                self.message = 'Waiting for the measured arm hold before driving.'
+                return self._twist(0., 0.)
+            if hold.exception() or not hold.result().success:
+                return self._finish('failed', 'Arm hold was rejected before driving')
+            if not self.state.get('holding'):
+                self.message = 'Waiting for articulation feedback to confirm the hold.'
+                return self._twist(0., 0.)
+            task.pop('initial_arm_hold')
         interlock = task['interlock']
         interlock['drive_ticks'] += 1
         phase_label = phase['name'].replace('_', ' ').capitalize()

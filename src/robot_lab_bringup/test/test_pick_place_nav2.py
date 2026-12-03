@@ -397,6 +397,37 @@ def test_direct_mobile_legs_check_primitive_obstacles_and_keep_nav2_transit(pick
         node._start_phase(dict(phases=[dict(kind='drive', name='clear')], phase_index=0))
 
 
+def test_fetch_waits_for_the_initial_measured_arm_hold(pick_place, monkeypatch):
+    from concurrent.futures import Future
+
+    monkeypatch.setattr(pick_place, '_now', lambda: 10.)
+    node = object.__new__(pick_place.PickPlace)
+    node.mobile = {'hold_arm_on_fetch_start': True}
+    node.stopping_nav = node.task = node.carried_footprint = None
+    hold = Future()
+    node.stop_client = SimpleNamespace(service_is_ready=lambda: True, call_async=lambda request: hold)
+    node._plan = lambda request: {}
+    node._on_request(SimpleNamespace(data='{}'))
+    assert node.task['initial_arm_hold'] is hold
+    node.base_pose, node.base_at = (0., 0., 0., 0.), 10.
+    node._drive_clock = lambda: 0.
+    node._twist = lambda linear, angular: (linear, angular)
+    node._finish = lambda outcome, reason: (outcome, reason)
+    phase = {'started': 10., 'name': 'to_object'}
+    assert node._drive(node.task, phase) == (0., 0.)
+    hold.set_result(SimpleNamespace(success=True))
+    node.state = {'holding': False}
+    assert node._drive(node.task, phase) == (0., 0.)
+    assert 'initial_arm_hold' in node.task
+    node._plan = lambda request: {}
+    node.task = None
+    failed_hold = Future()
+    failed_hold.set_result(SimpleNamespace(success=False))
+    node.stop_client.call_async = lambda request: failed_hold
+    node._on_request(SimpleNamespace(data='{}'))
+    assert node._drive(node.task, phase)[0] == 'failed'
+
+
 def test_mobile_fetch_rejects_terrain_grade_on_direct_docking_and_retreat(pick_place, tmp_path):
     image = tmp_path / 'riser.pgm'
     row = ' '.join(['1'] * 10 + ['10'] * 6)

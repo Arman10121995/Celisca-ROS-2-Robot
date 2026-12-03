@@ -320,7 +320,10 @@ class UrdfArmControls(MolarControls):
             row=5, column=0, columnspan=2, sticky='ew')
 
     def pick_supported(self):
-        return bool(self.arm() and self.app._robot_config().get('pick_place'))
+        profile = self.app._robot_config()
+        maps = profile.get('pick_place_maps')
+        return bool(self.arm() and profile.get('pick_place') and
+                    (maps is None or self.app.map_var.get() in maps))
 
     def connect(self):
         connected = super().connect()

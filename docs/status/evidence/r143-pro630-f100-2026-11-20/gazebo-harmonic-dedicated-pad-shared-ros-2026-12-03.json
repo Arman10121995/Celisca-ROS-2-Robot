@@ -1,0 +1,92 @@
+{
+  "passed": false,
+  "scope": "mounted F100 short-block fixture, shared ROS drive and arm endpoints",
+  "source_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+  "model_sha256": "a78504819c7fa1f37eddf655989c913a1ea0b074747e2e09801b23379b171238",
+  "physics_engine": "gz-physics-bullet-featherstone-plugin",
+  "dedicated_pad_sensors": {
+    "left": {
+      "topic_suffix": "model/asset_elephant_myagv_pro_pro630_f100/link/pro630_gripper_left1_pad/sensor/f100_left_contact_3/contact",
+      "collision": "asset_elephant_myagv_pro_pro630_f100::pro630_gripper_left1_pad::pro630_gripper_left1_pad_contact_collision_2"
+    },
+    "right": {
+      "topic_suffix": "model/asset_elephant_myagv_pro_pro630_f100/link/pro630_gripper_right1_pad/sensor/f100_right_contact_3/contact",
+      "collision": "asset_elephant_myagv_pro_pro630_f100::pro630_gripper_right1_pad::pro630_gripper_right1_pad_contact_collision_2"
+    }
+  },
+  "error": "The independent body and payload did not move together under load",
+  "stages": {
+    "placed": {
+      "position": [
+        0.0017201921535795269,
+        0.33264066824532945,
+        1.0808468106816826
+      ],
+      "orientation": [
+        0.001684405408415579,
+        -0.19149341779781193,
+        0.0013765155774759538,
+        -0.981491486933737
+      ]
+    },
+    "unsupported": {
+      "position": [
+        0.006951721850782633,
+        0.33108600974082947,
+        1.0772193670272827
+      ],
+      "offset_from_flange": [
+        0.183731270808993,
+        -0.002004970438319759,
+        0.003604164855214216
+      ],
+      "finger_link_force_n": {
+        "left": 2.7162470453213,
+        "right": 2.893448314311639
+      },
+      "support_force_n": 0.0,
+      "pad_normal_force_n": {
+        "left": 2.7162470453213,
+        "right": 2.893448314311639
+      }
+    },
+    "held": {
+      "position": [
+        0.005180002190172672,
+        0.32981371879577637,
+        1.0780123472213745
+      ],
+      "offset_from_flange": [
+        0.18360466576418613,
+        -0.0022383000638859186,
+        0.003324644349029858
+      ],
+      "finger_link_force_n": {
+        "left": 2.6267223626245504,
+        "right": 2.914914541734253
+      },
+      "support_force_n": 0.0,
+      "pad_normal_force_n": {
+        "left": 2.6267223626245504,
+        "right": 2.914914541734253
+      },
+      "body": [
+        0.0035446484564531228,
+        0.0030321108883119385,
+        0.0069828063774422106
+      ]
+    }
+  },
+  "peak_observed_pad_normal_force_n": {
+    "left": 2.75319907481659,
+    "right": 2.9475221634169086
+  },
+  "gazebo_sim_version": "8.15.0",
+  "code_revision": "3f491376feb1490adcf33443d898effdd877c133",
+  "artifact_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/pad-feedback-AlrSfI/shared-ros",
+  "trace_sha256": "da2733f9d3916ec146f6b00fd17d221bfd9ce7a12999a871cd9e2537140a6f2f",
+  "drive_ruling": "executing bounded articulation targets; coupling deviation inhibits base",
+  "shared_drive_travel_m": 0.0010879165751368355,
+  "minimum_ros_pad_normal_force_in_requested_carry_n": 2.566733942037953,
+  "final_max_passive_follower_error_rad": 0.012298732995986938
+}

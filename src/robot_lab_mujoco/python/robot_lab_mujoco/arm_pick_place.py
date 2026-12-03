@@ -195,7 +195,7 @@ class MeshObstacle(Box):
                    vertices=local_vertices, planes=tuple(map(tuple, planes)))
 
     def half_extent(self, direction):
-        return float(np.max(np.abs(np.asarray(self.vertices) @ (self.rotation().T @ direction))))
+        return float(np.max(np.asarray(self.vertices) @ (self.rotation().T @ direction)))
 
     def contained_depth(self, point):
         local = self.rotation().T @ (point - self.position)
@@ -250,20 +250,20 @@ class ArmScene:
                 world.remove(child)
                 wrapper.append(child)
             world.append(wrapper)
+        def geometry(part, mesh_name):
+            if not isinstance(part, MeshObstacle):
+                return part.mjcf_geometry()
+            asset = root.find('asset')
+            if asset is None:
+                asset = ET.SubElement(root, 'asset')
+            ET.SubElement(asset, 'mesh', name=mesh_name,
+                          vertex=' '.join('%.10g' % value for vertex in part.vertices for value in vertex))
+            return dict(type='mesh', mesh=mesh_name)
+
         for index, box in enumerate(obstacles):
-            if isinstance(box, MeshObstacle):
-                asset = root.find('asset')
-                if asset is None:
-                    asset = ET.SubElement(root, 'asset')
-                mesh_name = 'pick_place_obstacle_mesh_%d' % index
-                ET.SubElement(asset, 'mesh', name=mesh_name,
-                              vertex=' '.join('%.10g' % value for vertex in box.vertices for value in vertex))
-                attributes = dict(type='mesh', mesh=mesh_name)
-            else:
-                attributes = box.mjcf_geometry()
             ET.SubElement(world, 'geom', name='obstacle_' + box.name,
                           pos='%g %g %g' % tuple(box.position), quat='%g %g %g %g' % tuple(box.quaternion),
-                          **attributes)
+                          **geometry(box, f'pick_place_obstacle_mesh_{index}'))
         holder = ET.SubElement(world, 'body', name='pick_place_object', mocap='true',
                                pos='%g %g %g' % tuple(obj.position), quat='%g %g %g %g' % tuple(obj.quaternion))
         # Retain every collider in the object's frame. Only the declared
@@ -275,7 +275,7 @@ class ArmScene:
             local = dict(pos='%g %g %g' % tuple(part.position),
                          quat='%g %g %g %g' % tuple(part.quaternion)) if compound else {}
             ET.SubElement(holder, 'geom', name=name, contype='1', conaffinity='1',
-                          margin='%g' % OBJECT_CLEARANCE_M, **local, **part.mjcf_geometry())
+                          margin='%g' % OBJECT_CLEARANCE_M, **local, **geometry(part, f'pick_place_{name}_mesh'))
         option = root.find('option')
         if option is None:
             option = ET.SubElement(root, 'option')
@@ -286,6 +286,8 @@ class ArmScene:
         self.site = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_SITE, 'pick_place_tcp')
         object_ids = [mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, name) for name in names]
         self.object_geom = object_ids[obj.grasp_index if compound else 0]
+        self.payload_parts = dict(zip(object_ids, parts))
+        self.compound = compound
         self.payload_radii = {geom: min(part.size) / 2 for geom, part in zip(object_ids, parts)}
         self.object_mocap = m.body_mocapid[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, 'pick_place_object')]
         self.obstacles = {box.name: box for box in obstacles}
@@ -402,6 +404,21 @@ class ArmScene:
         self.held_jaw_depths.clear()
 
     # --- collision -------------------------------------------------------------
+    def _mesh_overlap_bound(self, part, obstacle):
+        """Bound a convex distance query with the original hull projections."""
+        center = self.data.mocap_pos[self.object_mocap]
+        q = self.data.mocap_quat[self.object_mocap]
+        rotation = Rotation.from_quat(q[[1, 2, 3, 0]]).as_matrix()
+        if self.compound:
+            center = center + rotation @ part.position
+        else:
+            part = part.at_pose((0., 0., 0.), (1., 0., 0., 0.))
+        delta = center - obstacle.position
+        # Include the support's axes so a flat resting contact stays at zero.
+        axes = np.vstack((np.eye(3), obstacle.rotation().T))
+        return max(float(delta @ axis) - part.half_extent(-rotation.T @ axis) - obstacle.half_extent(axis)
+                   for axis in (*axes, *(-axes)))
+
     def collisions(self, allow_fingers=False, allow_supports=(), object_clearance=True):
         """Contacts deeper than the margin, excluding allowed pairs: [(geom name, geom name, depth)].
 
@@ -418,7 +435,11 @@ class ArmScene:
             obstacle = self.obstacles[name]
             for part, radius in self.payload_radii.items():
                 distance = self.mj.mj_geomDistance(m, d, part, geom, CONTACT_MARGIN_M, None)
-                if isinstance(obstacle, MeshObstacle) and distance >= 0.:
+                part_shape = self.payload_parts[part]
+                if distance <= 0. and isinstance(part_shape, MeshObstacle):
+                    bound = self._mesh_overlap_bound(part_shape, obstacle)
+                    distance = bound if distance == 0. else max(bound, distance)
+                elif isinstance(obstacle, MeshObstacle) and distance >= 0.:
                     # Check complete containment independently of surface contact.
                     distance = obstacle.contained_depth(d.geom_xpos[part])
                 elif distance == 0.:

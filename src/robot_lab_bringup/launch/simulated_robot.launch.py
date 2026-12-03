@@ -1098,7 +1098,7 @@ def _build_simulation_actions(context):
                 from robot_lab_adapter.gz_f100_display import display_actions
                 return actions + display_actions(
                     model_path, world_path, tuple(map(float, (spawn_x, spawn_y, spawn_z, spawn_roll, spawn_pitch, spawn_yaw))),
-                    _as_bool(gui_value), _as_bool(use_sim_time, True), context.environment)
+                    _as_bool(gui_value), _as_bool(use_sim_time, True), context.environment, robot_config)
             gazebo_args = {
                 "world_name": world_name,
                 "world_package": world_package,

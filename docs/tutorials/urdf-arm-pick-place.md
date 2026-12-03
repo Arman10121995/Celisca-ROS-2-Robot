@@ -85,6 +85,15 @@ sets the pinch geometry. Placement and collision checks still use all
 colliders. This workflow currently covers fixed arms using measured
 simulator poses.
 
+For a MuJoCo workcell, the same payload can combine a convex OBJ or STL
+collision mesh with the named box or cylinder pinch surface. Give the SDF
+body a positive mass and a diagonal inertia in the model frame. Use a
+relative mesh URI and scale, and express collider poses in the normal SDF
+link frame. The MJCF converter keeps the mesh and the pinch surface on
+one free body. The planner uses their full extent for collision checks and
+supported placement. The mesh variant has compiled planning coverage, and
+its physical GUI grasp still needs a measured run.
+
 ## What it does
 
 `urdf_pick_place.py` plans with `robot_lab_mujoco/arm_pick_place.py`, using a

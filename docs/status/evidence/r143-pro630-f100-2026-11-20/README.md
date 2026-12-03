@@ -180,8 +180,19 @@ flock -w 120 "$ROBOT_LAB_RUNTIME_ROOT/physics-qualification.lock" \
 The qualifier records both named pad forces, pose relative to the flange,
 delivery support load and release stability. Repeat with `--via-ros` and a
 fresh output directory to check the pad values on the shared articulation
-state during carry. Normal GUI Fetch still requires its own live workcell
-mission.
+state during carry.
+
+On December 3 the mounted direct-control fixture carried the 40 g block
+270 mm with at least 2.682 N on each dedicated pad. Maximum flange-relative
+drift was 3.60 mm. At final release the pads unloaded, and the delivery
+support bore 0.392 N. [Mounted pad trial](gazebo-harmonic-dedicated-pad-fixture-2026-12-03.json).
+
+The shared ROS repeat observed at least 2.567 N on each pad during the
+requested carry. The base moved only 1.09 mm because the 0.0123 rad follower
+error exceeded the 0.010 rad coupling limit. The limit remains in effect.
+The experimental GUI candidate selects Fetch on `mobile_fetch_lab_f100`.
+Completion requires the normal GUI workcell mission.
+[Shared ROS attempt](gazebo-harmonic-dedicated-pad-shared-ros-2026-12-03.json).
 
 ## Normal GUI workcell Display (December 3)
 

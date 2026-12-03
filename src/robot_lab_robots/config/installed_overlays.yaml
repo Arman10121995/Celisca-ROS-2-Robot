@@ -80,14 +80,16 @@ robots:
       gazebo:
         supported_simulators: [mujoco, pybullet, isaac, gazebo]
         harmonic_f100_worlds: ['none', nav_empty, mobile_fetch_lab_f100]
-        pick_place: null
-        runtime_screens:
-          - backend: gazebo
-            mode: display
-            maps: [mobile_fetch_lab_f100]
-            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-gui-workcell-gripper-2026-12-03.json]
-            model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
-            task: F100 manual Open, Close and calibrated opening
+        pick_place_maps: [mobile_fetch_lab_f100]
+        pick_place:
+          retry_shifted_grasp: true
+          mobile:
+            hold_arm_on_fetch_start: true
+            holonomic_docking: true
+            reanchor_before_descent: true
+            carry_drive_speed_scale: 0.5
+            carry_drive_ramp_seconds: 2.0
+            dock_linear_speed_floor_mps: 0.014
       pybullet:
         runtime_screens:
           - backend: pybullet

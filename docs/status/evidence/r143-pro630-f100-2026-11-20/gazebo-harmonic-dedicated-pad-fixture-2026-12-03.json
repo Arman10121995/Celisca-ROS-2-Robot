@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "scope": "mounted F100 short-block fixture, direct ROS and Gazebo controls",
+  "source_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+  "model_sha256": "a78504819c7fa1f37eddf655989c913a1ea0b074747e2e09801b23379b171238",
+  "physics_engine": "gz-physics-bullet-featherstone-plugin",
+  "dedicated_pad_sensors": {
+    "left": {
+      "topic_suffix": "model/asset_elephant_myagv_pro_pro630_f100/link/pro630_gripper_left1_pad/sensor/f100_left_contact_3/contact",
+      "collision": "asset_elephant_myagv_pro_pro630_f100::pro630_gripper_left1_pad::pro630_gripper_left1_pad_contact_collision_2"
+    },
+    "right": {
+      "topic_suffix": "model/asset_elephant_myagv_pro_pro630_f100/link/pro630_gripper_right1_pad/sensor/f100_right_contact_3/contact",
+      "collision": "asset_elephant_myagv_pro_pro630_f100::pro630_gripper_right1_pad::pro630_gripper_right1_pad_contact_collision_2"
+    }
+  },
+  "stages": {
+    "placed": {
+      "position": [
+        -0.003990293178089386,
+        0.3316457619196326,
+        1.080947607543039
+      ],
+      "orientation": [
+        0.0032242083648190275,
+        -0.1907749969557545,
+        -0.006990412765875113,
+        -0.9816036059155013
+      ]
+    },
+    "unsupported": {
+      "position": [
+        -0.004096586722880602,
+        0.32800838351249695,
+        1.077203392982483
+      ],
+      "offset_from_flange": [
+        0.1847757697777348,
+        -0.002654906207404413,
+        0.004214816992079506
+      ],
+      "finger_link_force_n": {
+        "left": 2.950224033782123,
+        "right": 2.781453587720381
+      },
+      "support_force_n": 0.0,
+      "pad_normal_force_n": {
+        "left": 2.950224033782123,
+        "right": 2.781453587720381
+      }
+    },
+    "held": {
+      "position": [
+        -0.003278222633525729,
+        0.32981449365615845,
+        1.0765796899795532
+      ],
+      "offset_from_flange": [
+        0.1843924343948094,
+        -0.00322920302619999,
+        0.004211490645896443
+      ],
+      "finger_link_force_n": {
+        "left": 2.6893061013374813,
+        "right": 3.1090692704303065
+      },
+      "support_force_n": 0.0,
+      "pad_normal_force_n": {
+        "left": 2.6893061013374813,
+        "right": 3.1090692704303065
+      },
+      "body": [
+        0.003246510094486451,
+        0.0005832403414529203,
+        0.006960741514994609
+      ]
+    },
+    "delivered": {
+      "position": [
+        0.234829381108284,
+        0.3246919810771942,
+        1.0768295526504517
+      ],
+      "offset_from_flange": [
+        0.18415598041909542,
+        -0.005160750702484977,
+        0.004203334803044036
+      ],
+      "finger_link_force_n": {
+        "left": 2.796527769247533,
+        "right": 2.9333970915746947
+      },
+      "support_force_n": 0.0,
+      "pad_normal_force_n": {
+        "left": 2.796527769247533,
+        "right": 2.9333970915746947
+      },
+      "body": [
+        0.27320674073891676,
+        -0.0012092188923055148,
+        0.007106358608775606
+      ],
+      "support_top_m": 1.0367169271454373,
+      "drive_travel_m": 0.2699661812888768,
+      "flange_relative_drift_m": 0.0019459839223810438
+    }
+  },
+  "release_drift_m": 0.0,
+  "release_position": [
+    0.2353144884109497,
+    0.328716903924942,
+    1.0567140579223633
+  ],
+  "samples": 418,
+  "latest_finger_link_force_n": 0.0,
+  "minimum_release_support_force_n": 0.3924004049622454,
+  "maximum_carry_flange_drift_m": 0.0036013826042564276,
+  "minimum_carry_finger_link_force_n": 2.6820498256043974,
+  "minimum_carry_pad_normal_force_n": 2.6820498256043974,
+  "peak_observed_pad_normal_force_n": {
+    "left": 3.140436846131758,
+    "right": 3.278248982001107
+  },
+  "gazebo_sim_version": "8.15.0",
+  "code_revision": "3f491376feb1490adcf33443d898effdd877c133",
+  "artifact_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/pad-feedback-AlrSfI/mounted",
+  "trace_sha256": "e9f096aada8d397612da3b0ebfadfaf2c714c15eea293c0c929221fb72c9947a"
+}
