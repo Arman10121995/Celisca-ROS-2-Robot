@@ -93,8 +93,10 @@ scan fits the map best (about 0.17 s). It sends that pose to AMCL on
   score was last healthy. A faulted scan makes the score collapse without
   travel, so its "better" poses are refused.
 
-On PyBullet and MuJoCo it turned the gyro-bias cells from 1/3 to 3/3 and
-left clean runs untouched. Under a scan fault it waits until the scan is
+Over the four backends it turned the gyro-bias cells from 3/12 to 10/12
+and left clean runs untouched ([Gazebo/Isaac round](../status/evidence/v9-relocalization-gazebo-isaac-2026-12-03/README.md)).
+It acts only once the score is below 0.6, which a drifting heading reaches
+at about 12–15°. Under a scan fault it waits until the scan is
 clean again. The health message's `relocalization` field lists attempts and
 accepted corrections ([round](../status/evidence/v9-relocalization-2026-12-03/README.md)).
 

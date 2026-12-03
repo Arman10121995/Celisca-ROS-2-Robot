@@ -28,6 +28,7 @@ DEFAULT_WINDOW_S = 2.
 # 90 % at 20 degrees off.
 DEFAULT_THRESHOLD = .6
 MIN_BEAMS = 20
+PENDING_SCANS = 30
 
 
 def match_fraction(occupancy, pose, points, tolerance=DEFAULT_TOLERANCE_M):
@@ -161,6 +162,7 @@ def main(args=None):
             # Estimate travel since the last healthy score (the shift gate).
             self.previous_base, self.travelled = None, 0.
             self.occupancy, self.last, self.offsets = None, -math.inf, {}
+            self.skipped, self.pending = {}, deque(maxlen=PENDING_SCANS)
             self.buffer = Buffer()
             self.listener = TransformListener(self.buffer, self)
             latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
@@ -173,17 +175,37 @@ def main(args=None):
             self.occupancy = OccupancyMap.from_msg(msg)
 
         def on_scan(self, msg):
-            t = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
-            if self.occupancy is None or t - self.last < self.period:
-                return
+            # The estimate at a scan's time can arrive after the scan: on Isaac under
+            # the gyro fault, odom -> base trailed every scan by 33-50 ms and no scan
+            # was judged (2026-12-03). Keep the last scans and judge the newest one
+            # whose estimate is already known.
+            self.pending.append(msg)
             from rclpy.time import Time
+            for scan in reversed(self.pending):
+                t = scan.header.stamp.sec + scan.header.stamp.nanosec * 1e-9
+                if t - self.last < self.period:
+                    return
+                if self.occupancy is None:
+                    self.skip('no map', t)
+                    return
+                if self.buffer.can_transform(self.global_frame, self.base_frame, Time.from_msg(scan.header.stamp)):
+                    break
+            else:
+                # Usually the newest scan waits one callback for its estimate; say so
+                # only when none of the kept scans has one.
+                if len(self.pending) == self.pending.maxlen:
+                    self.skip('no estimate at any of the last %d scans' % len(self.pending), t)
+                return
+            msg = scan
+            self.pending.clear()
             try:
-                stamp = Time.from_msg(msg.header.stamp)
-                base = planar(self.buffer.lookup_transform(self.global_frame, self.base_frame, stamp).transform)
+                base = planar(self.buffer.lookup_transform(self.global_frame, self.base_frame,
+                                                           Time.from_msg(msg.header.stamp)).transform)
                 if msg.header.frame_id not in self.offsets:
                     self.offsets[msg.header.frame_id] = planar(self.buffer.lookup_transform(
                         self.base_frame, msg.header.frame_id, Time()).transform)
-            except Exception:
+            except Exception as exc:
+                self.skip('%s: %s' % (type(exc).__name__, exc), t)
                 return          # no estimate at this scan time: nothing to judge
             self.last = t
             offset = self.offsets[msg.header.frame_id]
@@ -207,6 +229,13 @@ def main(args=None):
                 state.update(relocalization=dict(attempts=self.attempts, accepted=self.accepted,
                                                  last=self.last_report, corrections=self.corrections))
             self.pub.publish(String(data=json.dumps(state)))
+
+        def skip(self, reason, t):
+            """Count scans that could not be judged; say why at most every 10 s."""
+            key = reason.split(':')[0]
+            self.skipped[key] = self.skipped.get(key, 0) + 1
+            self.get_logger().warn('Scans not judged %s; last at %.2f s: %s' % (self.skipped, t, reason[:200]),
+                                   throttle_duration_sec=10.)
 
         def try_relocalize(self, msg, base, offset, t):
             self.last_attempt, self.attempts = t, self.attempts + 1
