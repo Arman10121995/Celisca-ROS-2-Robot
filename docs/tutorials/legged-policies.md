@@ -159,6 +159,11 @@ goal; [evidence](../status/evidence/p7-legged-navigation-2026-10-13/README.md)):
 | B2 | 2/3 (forward_arc; the miss is 4 mm over the 0.30 m test) | not run (drifts) | not available |
 | G1 | **3/3** | **3/3** (wider inflation, 2026-10-16; 2/3 before) | not available |
 
+December 3, 2026, with the backing-away recovery: Go2 3/3 on each backend.
+B2 on MuJoCo 3/3 after its goal tolerance went from 0.25 to 0.15 m; at
+0.25 m it stopped on entering the circle and two goals ended 0.32 and
+0.42 m off ([B2 round](../status/evidence/v4-b2-goal-tolerance-2026-12-03/README.md)).
+
 Three goal seeds per cell. Passing goals end 0.01-0.23 m from truth. B2 and G1
 needed minimum speeds of 0.4 and 0.3 m/s: below those their gaits stand
 still (the G1's leg odometry then crept on in Isaac, so Nav2 declared

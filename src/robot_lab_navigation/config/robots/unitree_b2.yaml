@@ -21,7 +21,10 @@ controller_server:
       required_movement_radius: 0.2
       movement_time_allowance: 20.0
     general_goal_checker:
-      xy_goal_tolerance: 0.25
+      # 0.15 (V4, 2026-12-03): at 0.25 the goal checker fired as B2 entered
+      # the circle, and with its 0.08-0.17 m leg-odometry/AMCL error two of
+      # six goals ended 0.32 and 0.42 m off in truth.
+      xy_goal_tolerance: 0.15
       yaw_goal_tolerance: 0.35
     FollowPath:
       # b2_robot_lab stands still at 0.3 m/s and walks 0.24 m/s at 0.4
