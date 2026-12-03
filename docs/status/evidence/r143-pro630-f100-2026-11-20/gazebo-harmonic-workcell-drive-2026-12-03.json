@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-03",
+  "revision": "4afe3681",
+  "robot": "asset_elephant_myagv_pro_pro630_f100",
+  "backend": "Gazebo Harmonic 8.15.0 / Bullet Featherstone",
+  "mode": "display",
+  "map": "mobile_fetch_lab_f100",
+  "scope": "normal Display launch, keyboard topic through mux, independent chassis and short-block odometry",
+  "command": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "mode:=display",
+    "map_name:=mobile_fetch_lab_f100",
+    "robot_model:=asset_elephant_myagv_pro_pro630_f100",
+    "simulator:=gazebo",
+    "gui:=false",
+    "start_rviz:=false",
+    "perception:=none",
+    "allow_experimental_assets:=true"
+  ],
+  "passed": false,
+  "failed_gate": "150 mm lateral target",
+  "launch_returncode": 0,
+  "results_recorded": 217,
+  "forward_x_m": 0.43198063106991913,
+  "lateral_y_m": 0.10988362802963644,
+  "strafe_x_drift_m": -0.029938346631943724,
+  "halt_drift_m": 3.914287264474428e-05,
+  "block_displacement_m": 0.0,
+  "sample_times_sim_s": [
+    1.98,
+    7.0200000000000005,
+    12.0,
+    12.96
+  ],
+  "block_initial": [
+    1.3600000143051147,
+    3.985667048136965e-13,
+    0.5450000166893005,
+    1.0,
+    -5.085849710123602e-12,
+    7.225118940634712e-13,
+    -5.634954308719742e-13
+  ],
+  "staged_world": {
+    "source_world": "/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab_maps/maps/mobile_fetch_lab_f100/worlds/mobile_fetch_lab_f100.world",
+    "source_world_sha256": "79a169bd5c0dc05f8ec1a7d2f744df8b05cd4b24f5642d3af77cd4bb4448e7f9",
+    "staged_world_sha256": "82096919d18b5b6b3ca9318d478d8b56bf00a3ef1c38283454b609a2d4e90ed9",
+    "source_description_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+    "prepared_model_sha256": "f8f69a80f51321c1d38dac6438c26cc8938cb9c267f8971d51a881982f7dad42",
+    "spawn": [
+      0.0,
+      0.0,
+      0.006,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "object_topics": {
+      "fetch_block": "/model/fetch_block/odometry_truth"
+    }
+  },
+  "note": "The probe received the 13 s endpoint but its decimated trace stopped at 12.96 s and raised the stricter logging gate. These motion and object results are derived from the retained samples. The lateral target was missed.",
+  "raw_sources": {
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-workcell-drive-DIacVJ/probe.py": "42de95087e3a1a111b3185e5c3b2044bc1fab812a043debef493cfac75b8ab2f",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-workcell-drive-DIacVJ/report.json": "ebfca86985302c105229a95b31c9f5f083eb5e97cf7168eae35a3755c464852a",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-workcell-drive-DIacVJ/trace.json": "ed60fd7f168895f62c9ab701baa6cbba44e376f2c015bbe2b00ef0aafc73aff6",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-workcell-drive-DIacVJ/launch.log": "cef12a0b7a53af1c43d4239828998ca89f8654929f8438f655f830f7acf855fc",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-8h8g_5vp/session.json": "0883243b5284aca8fcf3732a25bf9e70476f484ca9d3f5211075231cae775cbd",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-8h8g_5vp/robot.sdf": "f8f69a80f51321c1d38dac6438c26cc8938cb9c267f8971d51a881982f7dad42",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-8h8g_5vp/world.sdf": "82096919d18b5b6b3ca9318d478d8b56bf00a3ef1c38283454b609a2d4e90ed9",
+    "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-8h8g_5vp/adaptations.json": "001d91c16e20d318710b1c9052e7974b50356991c2461aea15fe421fc7be9c31"
+  }
+}

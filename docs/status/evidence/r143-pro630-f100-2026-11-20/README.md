@@ -171,6 +171,13 @@ bounded mecanum inverse without that feedback term. The lateral travel
 target remains 150 mm in four simulated seconds.
 [Shared-drive comparisons](gazebo-harmonic-shared-drive-retries-2026-12-03.json).
 
+A run through the normal workcell launch and keyboard velocity mux then
+measured 432 mm forward, 110 mm laterally and 30 mm of cross-axis drift
+during the sideways command. Independent object odometry held the named
+block at its original pickup pose, and the base remained within 0.1 mm of
+its stop over the final sampled second. The strafe missed the 150 mm gate.
+[Normal workcell drive receipt](gazebo-harmonic-workcell-drive-2026-12-03.json).
+
 ## Live flange planning and CAD pads
 
 Both variants completed one **Plan pose → Execute plan** move in the normal

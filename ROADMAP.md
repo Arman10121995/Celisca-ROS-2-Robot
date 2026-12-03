@@ -1951,8 +1951,11 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   isolated Harmonic runtime with the selected short-block workcell. With
   experimental workflows enabled, Open and Close measured 0.9974 and
   0.0026 rad, the 54 mm request measured 53.68 mm, and End session exited
-  cleanly. The loose block has its own Gazebo pose publisher.
+  cleanly. On the same registered workcell, the normal keyboard velocity
+  mux drove 432 mm forward and 110 mm laterally. The 150 mm strafe target
+  remains open. Independent odometry observed the block at its pickup pose.
   [GUI workcell receipt](docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-gui-workcell-gripper-2026-12-03.json).
+  [Workcell drive receipt](docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-workcell-drive-2026-12-03.json).
 - **Remaining implementation:** complete the lateral travel screen, qualify
   pad-level contact feedback and run the named workcell fetch from the
   normal Launch tab.
