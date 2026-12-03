@@ -1841,6 +1841,7 @@ def _build_simulation_actions(context):
                     "motion_model": motion_model,
                     "amcl_recovery": _launch_value(context, "amcl_recovery"),
                     "localization_health": _launch_value(context, "localization_health"),
+                    "localization_relocalize": _launch_value(context, "localization_relocalize"),
                 }.items(),
             )
         )
@@ -2253,6 +2254,8 @@ def generate_launch_description():
                               description="R7: seed the simulator's own random generator (Gazebo sensor noise)"),
         DeclareLaunchArgument("actor_collisions", default_value="false",
                               description="R6.2: Gazebo actors get moving collision bodies (robots can touch people/traffic)"),
+        DeclareLaunchArgument("localization_relocalize", default_value="false",
+                              description="V9: the localization health monitor relocalizes AMCL when its score stays degraded"),
         DeclareLaunchArgument("amcl_recovery", default_value="false",
                               description="AMCL random-particle recovery when the scan likelihood drops"),
         DeclareLaunchArgument("localization_health", default_value="false",

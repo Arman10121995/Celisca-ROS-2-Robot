@@ -6,6 +6,8 @@ import os
 import sys
 
 for path in sorted(glob.glob(os.path.join(sys.argv[1] if len(sys.argv) > 1 else '.', '*_seed[0-9].json'))):
+    if not os.path.getsize(path):
+        continue
     report, cells = json.load(open(path)), []
     for name in ('resume_a', 'near_obstacle_b'):
         step = (report.get('steps') or {}).get(name) or {}

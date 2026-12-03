@@ -1,0 +1,83 @@
+{
+ "bags": [
+  "a_star_planner_seed23.bag",
+  "a_star_planner_seed37.bag",
+  "a_star_planner_seed53.bag",
+  "a_star_planner_seed23.bag",
+  "a_star_planner_seed37.bag",
+  "a_star_planner_seed53.bag"
+ ],
+ "map": "nav_maze",
+ "rate": 1.0,
+ "correct_within": {
+  "m": 0.15,
+  "deg": 5.0
+ },
+ "results": {
+  "truth": {
+   "n": 791,
+   "accepted": 0,
+   "correct": 0,
+   "wrong": 0,
+   "search_s_p50": 0.167,
+   "search_s_max": 0.237
+  },
+  "0.3 m": {
+   "n": 791,
+   "accepted": 503,
+   "correct": 503,
+   "wrong": 0,
+   "search_s_p50": 0.167,
+   "search_s_max": 0.233
+  },
+  "0.6 m": {
+   "n": 791,
+   "accepted": 769,
+   "correct": 769,
+   "wrong": 0,
+   "search_s_p50": 0.167,
+   "search_s_max": 0.228
+  },
+  "1.0 m": {
+   "n": 791,
+   "accepted": 783,
+   "correct": 783,
+   "wrong": 0,
+   "search_s_p50": 0.167,
+   "search_s_max": 0.24
+  },
+  "20 deg": {
+   "n": 791,
+   "accepted": 791,
+   "correct": 791,
+   "wrong": 0,
+   "search_s_p50": 0.167,
+   "search_s_max": 0.223
+  },
+  "45 deg": {
+   "n": 791,
+   "accepted": 791,
+   "correct": 791,
+   "wrong": 0,
+   "search_s_p50": 0.167,
+   "search_s_max": 0.224
+  },
+  "90 deg": {
+   "n": 791,
+   "accepted": 791,
+   "correct": 791,
+   "wrong": 0,
+   "search_s_p50": 0.167,
+   "search_s_max": 0.229
+  },
+  "0.5 m 45 deg": {
+   "n": 791,
+   "accepted": 791,
+   "correct": 791,
+   "wrong": 0,
+   "search_s_p50": 0.167,
+   "search_s_max": 0.228
+  }
+ },
+ "scope": "Recorded scans at known wrong poses; \"truth\" rows count moves of a correct estimate"
+}

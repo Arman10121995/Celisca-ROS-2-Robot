@@ -42,3 +42,18 @@ def test_too_few_beams_give_no_verdict_and_the_window_averages():
     assert state['samples'] == 2 and state['score'] == pytest.approx(.15) and state['healthy'] is False
     with pytest.raises(ValueError):
         LocalizationHealth(threshold=1.5)
+
+
+def test_relocalize_recovers_a_wrong_estimate_and_keeps_a_good_one():
+    from robot_lab_algorithms.localization_health import relocalize
+    occupancy, truth = room(), np.array([2.0, 2.5, .4])
+    points = wall_points_seen_from(truth)
+    for wrong in (truth + [.6, -.4, 0.], truth + [.2, .1, math.radians(80)]):
+        found, report = relocalize(occupancy, wrong, points)
+        assert found is not None, report
+        assert np.hypot(*(found[:2] - truth[:2])) < .1 and abs(math.remainder(found[2] - truth[2], 2*math.pi)) < .05
+    found, report = relocalize(occupancy, truth, points)
+    assert found is None and report['current'] == pytest.approx(1.)
+    # A shift larger than the travel since the last healthy score explains is refused.
+    found, report = relocalize(occupancy, truth + [.6, -.4, 0.], points, max_shift=.4)
+    assert found is None and report['shift_m'] > .4 and 'travel' in report['reason']

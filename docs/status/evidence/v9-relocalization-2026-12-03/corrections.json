@@ -1,0 +1,633 @@
+{
+ "scope": "Steps of map->odom (> 0.2 m or 5 deg) judged by the truth trace",
+ "runs": {
+  "mujoco_clean-wheels_seed1.json": [],
+  "mujoco_clean-wheels_seed2.json": [],
+  "mujoco_clean-wheels_seed3.json": [],
+  "mujoco_gyro-bias_seed1.json": [
+   {
+    "stamp_s": 38.4,
+    "shift_m": 1.017,
+    "turn_deg": 13.4,
+    "error_before_m_deg": [
+     0.068,
+     14.6
+    ],
+    "error_after_m_deg": [
+     0.022,
+     1.2
+    ]
+   },
+   {
+    "stamp_s": 45.6,
+    "shift_m": 1.343,
+    "turn_deg": 18.4,
+    "error_before_m_deg": [
+     0.045,
+     17.7
+    ],
+    "error_after_m_deg": [
+     0.024,
+     -0.8
+    ]
+   },
+   {
+    "stamp_s": 61.2,
+    "shift_m": 0.279,
+    "turn_deg": 10.6,
+    "error_before_m_deg": [
+     0.062,
+     9.9
+    ],
+    "error_after_m_deg": [
+     0.059,
+     -0.7
+    ]
+   }
+  ],
+  "mujoco_gyro-bias_seed2.json": [
+   {
+    "stamp_s": 35.0,
+    "shift_m": 1.146,
+    "turn_deg": 13.7,
+    "error_before_m_deg": [
+     0.13,
+     15.1
+    ],
+    "error_after_m_deg": [
+     0.069,
+     1.4
+    ]
+   },
+   {
+    "stamp_s": 43.4,
+    "shift_m": 1.153,
+    "turn_deg": 13.0,
+    "error_before_m_deg": [
+     0.099,
+     18.4
+    ],
+    "error_after_m_deg": [
+     0.049,
+     5.4
+    ]
+   },
+   {
+    "stamp_s": 45.6,
+    "shift_m": 0.604,
+    "turn_deg": 7.1,
+    "error_before_m_deg": [
+     0.05,
+     11.2
+    ],
+    "error_after_m_deg": [
+     0.047,
+     4.1
+    ]
+   },
+   {
+    "stamp_s": 51.2,
+    "shift_m": 1.004,
+    "turn_deg": 12.2,
+    "error_before_m_deg": [
+     0.044,
+     17.8
+    ],
+    "error_after_m_deg": [
+     0.065,
+     5.7
+    ]
+   },
+   {
+    "stamp_s": 53.2,
+    "shift_m": 0.684,
+    "turn_deg": 8.1,
+    "error_before_m_deg": [
+     0.065,
+     11.2
+    ],
+    "error_after_m_deg": [
+     0.066,
+     3.1
+    ]
+   },
+   {
+    "stamp_s": 59.2,
+    "shift_m": 1.069,
+    "turn_deg": 12.5,
+    "error_before_m_deg": [
+     0.059,
+     15.1
+    ],
+    "error_after_m_deg": [
+     0.04,
+     2.6
+    ]
+   }
+  ],
+  "mujoco_gyro-bias_seed3.json": [
+   {
+    "stamp_s": 34.2,
+    "shift_m": 0.206,
+    "turn_deg": 2.6,
+    "error_before_m_deg": [
+     0.06,
+     14.2
+    ],
+    "error_after_m_deg": [
+     0.065,
+     11.6
+    ]
+   },
+   {
+    "stamp_s": 34.4,
+    "shift_m": 0.965,
+    "turn_deg": 11.1,
+    "error_before_m_deg": [
+     0.066,
+     11.7
+    ],
+    "error_after_m_deg": [
+     0.072,
+     0.6
+    ]
+   },
+   {
+    "stamp_s": 41.2,
+    "shift_m": 1.049,
+    "turn_deg": 11.4,
+    "error_before_m_deg": [
+     0.066,
+     17.1
+    ],
+    "error_after_m_deg": [
+     0.008,
+     5.6
+    ]
+   },
+   {
+    "stamp_s": 43.2,
+    "shift_m": 0.395,
+    "turn_deg": 5.1,
+    "error_before_m_deg": [
+     0.009,
+     10.8
+    ],
+    "error_after_m_deg": [
+     0.063,
+     5.6
+    ]
+   },
+   {
+    "stamp_s": 48.2,
+    "shift_m": 1.244,
+    "turn_deg": 14.3,
+    "error_before_m_deg": [
+     0.062,
+     18.6
+    ],
+    "error_after_m_deg": [
+     0.063,
+     4.2
+    ]
+   },
+   {
+    "stamp_s": 53.6,
+    "shift_m": 1.032,
+    "turn_deg": 11.9,
+    "error_before_m_deg": [
+     0.061,
+     17.5
+    ],
+    "error_after_m_deg": [
+     0.063,
+     5.6
+    ]
+   },
+   {
+    "stamp_s": 55.6,
+    "shift_m": 0.476,
+    "turn_deg": 5.5,
+    "error_before_m_deg": [
+     0.051,
+     11.2
+    ],
+    "error_after_m_deg": [
+     0.059,
+     5.7
+    ]
+   },
+   {
+    "stamp_s": 60.4,
+    "shift_m": 0.208,
+    "turn_deg": 2.0,
+    "error_before_m_deg": [
+     0.113,
+     7.5
+    ],
+    "error_after_m_deg": [
+     0.093,
+     5.5
+    ]
+   }
+  ],
+  "mujoco_phantom-near_seed1.json": [
+   {
+    "stamp_s": 51.6,
+    "shift_m": 0.939,
+    "turn_deg": 0.9,
+    "error_before_m_deg": [
+     0.948,
+     -2.2
+    ],
+    "error_after_m_deg": [
+     0.015,
+     -1.3
+    ]
+   }
+  ],
+  "mujoco_phantom-near_seed2.json": [
+   {
+    "stamp_s": 31.4,
+    "shift_m": 0.491,
+    "turn_deg": 7.5,
+    "error_before_m_deg": [
+     1.065,
+     7.8
+    ],
+    "error_after_m_deg": [
+     0.911,
+     0.3
+    ]
+   },
+   {
+    "stamp_s": 51.6,
+    "shift_m": 0.96,
+    "turn_deg": 0.2,
+    "error_before_m_deg": [
+     1.0,
+     0.1
+    ],
+    "error_after_m_deg": [
+     0.037,
+     0.3
+    ]
+   }
+  ],
+  "mujoco_phantom-near_seed3.json": [
+   {
+    "stamp_s": 35.2,
+    "shift_m": 0.084,
+    "turn_deg": 15.5,
+    "error_before_m_deg": [
+     0.305,
+     -24.3
+    ],
+    "error_after_m_deg": [
+     0.699,
+     -39.8
+    ]
+   },
+   {
+    "stamp_s": 36.0,
+    "shift_m": 0.084,
+    "turn_deg": 17.0,
+    "error_before_m_deg": [
+     0.694,
+     -40.3
+    ],
+    "error_after_m_deg": [
+     0.235,
+     -23.3
+    ]
+   },
+   {
+    "stamp_s": 36.6,
+    "shift_m": 0.073,
+    "turn_deg": 17.5,
+    "error_before_m_deg": [
+     0.235,
+     -23.2
+    ],
+    "error_after_m_deg": [
+     0.717,
+     -40.7
+    ]
+   }
+  ],
+  "pybullet_clean-wheels_seed1.json": [],
+  "pybullet_clean-wheels_seed2.json": [],
+  "pybullet_clean-wheels_seed3.json": [],
+  "pybullet_gyro-bias_seed1.json": [
+   {
+    "stamp_s": 40.59,
+    "shift_m": 0.939,
+    "turn_deg": 11.7,
+    "error_before_m_deg": [
+     0.104,
+     17.1
+    ],
+    "error_after_m_deg": [
+     0.02,
+     5.4
+    ]
+   },
+   {
+    "stamp_s": 43.03,
+    "shift_m": 0.634,
+    "turn_deg": 8.9,
+    "error_before_m_deg": [
+     0.02,
+     12.0
+    ],
+    "error_after_m_deg": [
+     0.028,
+     3.0
+    ]
+   },
+   {
+    "stamp_s": 51.97,
+    "shift_m": 1.303,
+    "turn_deg": 18.0,
+    "error_before_m_deg": [
+     0.189,
+     18.5
+    ],
+    "error_after_m_deg": [
+     0.052,
+     0.5
+    ]
+   }
+  ],
+  "pybullet_gyro-bias_seed2.json": [
+   {
+    "stamp_s": 32.26,
+    "shift_m": 0.204,
+    "turn_deg": 2.5,
+    "error_before_m_deg": [
+     0.148,
+     11.9
+    ],
+    "error_after_m_deg": [
+     0.136,
+     9.4
+    ]
+   },
+   {
+    "stamp_s": 34.9,
+    "shift_m": 1.098,
+    "turn_deg": 13.3,
+    "error_before_m_deg": [
+     0.133,
+     15.7
+    ],
+    "error_after_m_deg": [
+     0.08,
+     2.4
+    ]
+   },
+   {
+    "stamp_s": 41.4,
+    "shift_m": 1.143,
+    "turn_deg": 13.5,
+    "error_before_m_deg": [
+     0.085,
+     19.5
+    ],
+    "error_after_m_deg": [
+     0.072,
+     6.0
+    ]
+   },
+   {
+    "stamp_s": 43.64,
+    "shift_m": 0.868,
+    "turn_deg": 10.0,
+    "error_before_m_deg": [
+     0.073,
+     14.3
+    ],
+    "error_after_m_deg": [
+     0.038,
+     4.3
+    ]
+   },
+   {
+    "stamp_s": 50.34,
+    "shift_m": 2.192,
+    "turn_deg": 27.4,
+    "error_before_m_deg": [
+     0.063,
+     22.1
+    ],
+    "error_after_m_deg": [
+     0.062,
+     -5.3
+    ]
+   },
+   {
+    "stamp_s": 58.27,
+    "shift_m": 1.647,
+    "turn_deg": 19.6,
+    "error_before_m_deg": [
+     0.058,
+     17.6
+    ],
+    "error_after_m_deg": [
+     0.013,
+     -2.0
+    ]
+   },
+   {
+    "stamp_s": 78.58,
+    "shift_m": 0.635,
+    "turn_deg": 7.6,
+    "error_before_m_deg": [
+     0.043,
+     -7.9
+    ],
+    "error_after_m_deg": [
+     0.033,
+     -0.3
+    ]
+   }
+  ],
+  "pybullet_gyro-bias_seed3.json": [
+   {
+    "stamp_s": 36.12,
+    "shift_m": 0.257,
+    "turn_deg": 3.3,
+    "error_before_m_deg": [
+     0.122,
+     18.3
+    ],
+    "error_after_m_deg": [
+     0.12,
+     15.0
+    ]
+   },
+   {
+    "stamp_s": 37.14,
+    "shift_m": 1.152,
+    "turn_deg": 12.6,
+    "error_before_m_deg": [
+     0.124,
+     18.1
+    ],
+    "error_after_m_deg": [
+     0.019,
+     5.5
+    ]
+   },
+   {
+    "stamp_s": 39.78,
+    "shift_m": 0.862,
+    "turn_deg": 10.4,
+    "error_before_m_deg": [
+     0.029,
+     9.6
+    ],
+    "error_after_m_deg": [
+     0.043,
+     -0.8
+    ]
+   },
+   {
+    "stamp_s": 50.14,
+    "shift_m": 1.126,
+    "turn_deg": 13.2,
+    "error_before_m_deg": [
+     0.048,
+     17.8
+    ],
+    "error_after_m_deg": [
+     0.02,
+     4.6
+    ]
+   },
+   {
+    "stamp_s": 54.4,
+    "shift_m": 1.091,
+    "turn_deg": 13.1,
+    "error_before_m_deg": [
+     0.029,
+     23.3
+    ],
+    "error_after_m_deg": [
+     0.022,
+     10.1
+    ]
+   },
+   {
+    "stamp_s": 56.64,
+    "shift_m": 1.057,
+    "turn_deg": 12.7,
+    "error_before_m_deg": [
+     0.022,
+     12.9
+    ],
+    "error_after_m_deg": [
+     0.009,
+     0.1
+    ]
+   },
+   {
+    "stamp_s": 124.28,
+    "shift_m": 0.236,
+    "turn_deg": 1.5,
+    "error_before_m_deg": [
+     0.069,
+     -0.1
+    ],
+    "error_after_m_deg": [
+     0.079,
+     1.5
+    ]
+   }
+  ],
+  "pybullet_phantom-near_seed1.json": [
+   {
+    "stamp_s": 30.64,
+    "shift_m": 0.285,
+    "turn_deg": 13.2,
+    "error_before_m_deg": [
+     0.01,
+     -5.9
+    ],
+    "error_after_m_deg": [
+     0.676,
+     7.4
+    ]
+   },
+   {
+    "stamp_s": 51.36,
+    "shift_m": 0.687,
+    "turn_deg": 1.8,
+    "error_before_m_deg": [
+     0.584,
+     -0.7
+    ],
+    "error_after_m_deg": [
+     0.078,
+     1.1
+    ]
+   }
+  ],
+  "pybullet_phantom-near_seed2.json": [
+   {
+    "stamp_s": 34.7,
+    "shift_m": 0.702,
+    "turn_deg": 10.8,
+    "error_before_m_deg": [
+     1.244,
+     11.4
+    ],
+    "error_after_m_deg": [
+     0.918,
+     0.6
+    ]
+   },
+   {
+    "stamp_s": 42.62,
+    "shift_m": 0.246,
+    "turn_deg": 2.3,
+    "error_before_m_deg": [
+     1.015,
+     1.3
+    ],
+    "error_after_m_deg": [
+     1.027,
+     -0.9
+    ]
+   },
+   {
+    "stamp_s": 51.56,
+    "shift_m": 1.096,
+    "turn_deg": 2.2,
+    "error_before_m_deg": [
+     1.07,
+     1.8
+    ],
+    "error_after_m_deg": [
+     0.047,
+     -0.4
+    ]
+   }
+  ],
+  "pybullet_phantom-near_seed3.json": [
+   {
+    "stamp_s": 51.56,
+    "shift_m": 1.023,
+    "turn_deg": 4.0,
+    "error_before_m_deg": [
+     1.134,
+     -4.4
+    ],
+    "error_after_m_deg": [
+     0.024,
+     -0.4
+    ]
+   }
+  ]
+ }
+}

@@ -227,6 +227,7 @@ def test_amcl_recovery_is_opt_in():
     arguments = {action.name: action for action in localization.generate_launch_description().entities
                  if isinstance(action, DeclareLaunchArgument)}
     assert arguments['amcl_recovery'].default_value[0].text == 'false'
+    assert arguments['localization_relocalize'].default_value[0].text == 'false'
     assert localization.amcl_recovery_enabled('true') and not localization.amcl_recovery_enabled('false')
     assert localization.AMCL_RECOVERY_ALPHAS == {'recovery_alpha_slow': 0.001, 'recovery_alpha_fast': 0.1}
 

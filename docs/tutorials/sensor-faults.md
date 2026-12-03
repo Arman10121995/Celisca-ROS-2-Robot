@@ -83,6 +83,21 @@ disagreed; in open rooms (simple_office, the warehouses) its Gazebo scores were
 low even when well localized, so do not rely on it there
 ([Gazebo/Isaac round](../status/evidence/v9-gazebo-isaac-faults-2026-12-01/README.md)).
 
+`localization_relocalize:=true` (opt-in; it implies `localization_health`)
+lets the monitor correct AMCL. After the score has been degraded for 1 s, it
+searches 1 m around the estimate at every heading for the pose where the
+scan fits the map best (about 0.17 s). It sends that pose to AMCL on
+`/initialpose` only if:
+- the fit reaches 0.8 and beats the estimate's by 0.25;
+- the move is at most 0.3 m plus 0.3 × the distance travelled since the
+  score was last healthy. A faulted scan makes the score collapse without
+  travel, so its "better" poses are refused.
+
+On PyBullet and MuJoCo it turned the gyro-bias cells from 1/3 to 3/3 and
+left clean runs untouched. Under a scan fault it waits until the scan is
+clean again. The health message's `relocalization` field lists attempts and
+accepted corrections ([round](../status/evidence/v9-relocalization-2026-12-03/README.md)).
+
 ## Faults
 
 | Kind | Parameters | Effect |
