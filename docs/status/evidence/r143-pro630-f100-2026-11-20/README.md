@@ -164,6 +164,13 @@ The workcell stages an independent block pose publisher. The regular Fetch
 sequence still requires pad-level contact qualification and a complete run.
 [Normal GUI workcell receipt](gazebo-harmonic-gui-workcell-gripper-2026-12-03.json).
 
+On the unloaded qualification slab, the shared ROS controls drove 443 mm
+forward and 99 mm laterally. The lateral feedback experiment also drifted
+116 mm backwards during strafe. The Display adapter therefore uses the
+bounded mecanum inverse without that feedback term. The lateral travel
+target remains 150 mm in four simulated seconds.
+[Shared-drive comparisons](gazebo-harmonic-shared-drive-retries-2026-12-03.json).
+
 ## Live flange planning and CAD pads
 
 Both variants completed one **Plan pose → Execute plan** move in the normal

@@ -223,13 +223,6 @@ class F100Control(Node):
             self.stop_wheels()
         elif advance:
             vx, vy, wz = command[1]
-            if vy:
-                # Featherstone permits lateral slip of the physical rollers.
-                # Use measured body-frame velocity within the existing speed,
-                # acceleration and wheel limits. Zero request stays neutral.
-                correction = 2. * (vy - velocity[1])
-                bound = 2. * abs(vy)
-                vy += max(-bound, min(bound, correction))
             targets = self.mecanum.targets(vx, wz, dt=dt, vy=vy).velocity
             self.wheels.publish(Float64MultiArray(data=[targets[name] for name in self.mecanum.wheel_joints]))
 

@@ -144,6 +144,77 @@
         "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-hold-hWmXq4/adapter-source.py": "1db76045d7b680bbce1b34914bdf53f6dbef47e6a97fd275c4510a285eaeb0b3",
         "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-hold-hWmXq4/qualifier-source.py": "8b33463669b4bbe0902fbacb520f228bd3e5bb1e4eb42f53c67f864341150fad"
       }
+    },
+    {
+      "passed": false,
+      "scope": "mounted unloaded F100 and mecanum motion, shared ROS drive and arm endpoints",
+      "source_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+      "model_sha256": "4709b56aab232f9310feab7b668cb9468a612beefbd385fcfc9151b31ffd296b",
+      "physics_engine": "gz-physics-bullet-featherstone-plugin",
+      "open_shaft_rad": [
+        0.5499710440635681,
+        0.5500368475914001
+      ],
+      "closed_shaft_rad": [
+        1.231478421459542e-07,
+        5.4266201914288104e-05
+      ],
+      "max_follower_error_rad": 2.2697204258292913e-05,
+      "max_arm_home_error_rad": 0.04486791789531708,
+      "peak_shaft_rate_rad_s": 0.33008432388305664,
+      "forward_x_m": 0.4425616877807369,
+      "lateral_y_m": 0.09882557178540682,
+      "halt_drift_m": 0.001383885700917947,
+      "forward_start_pose": [
+        0.005222091920554213,
+        0.0016639631393186851,
+        0.006979426419664911,
+        -0.001646917183307868,
+        -8.182868528907684e-05,
+        0.00756371596874913,
+        0.9999700396942913
+      ],
+      "strafe_start_pose": [
+        0.44778377970129113,
+        0.0016087020833232088,
+        0.0071736386918788,
+        -0.0018237104538699148,
+        -0.001561364851434681,
+        -8.942539058189336e-05,
+        0.9999971279058116
+      ],
+      "stop_pose": [
+        0.3312511055615485,
+        0.10043427386873004,
+        0.0072210241026098715,
+        -0.001139458777514894,
+        -0.00022551381376342228,
+        0.03484448005907363,
+        0.9993920735673626
+      ],
+      "final_pose": [
+        0.3298979757499966,
+        0.10072441064043358,
+        0.007244739018789553,
+        0.0003736238537100807,
+        -0.0003322686117990175,
+        0.024276843563489577,
+        0.9997051524206929
+      ],
+      "samples": 418,
+      "change": "retained measured hold between short drive phases with lateral feedback still active",
+      "raw_sources": {
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-held-strafe-eDY0lg/mounted/report.json": "1d0849efca067c56cd98ad810bea9867128dbf6b4412ab237dc41de3b06b1fe3",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-held-strafe-eDY0lg/mounted/trace.json": "e97e64c444880caee4a93c2a7bc40b2e7f50e318707d583bb28ea4ef68ac3e3b",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-held-strafe-eDY0lg/mounted/world.sdf": "a049bab171c268c4716848c1473c812f0212602155d70623cb1fccecb256978e",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-held-strafe-eDY0lg/mounted/gazebo.log": "a0497e81eb8f6a03ecde09174273c413c8a01fe78071436a9ad8829b57e26487",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-held-strafe-eDY0lg/mounted/controllers.log": "05bed473d70f14befe4ac60bc715545e505931d0577f511e33790da47b682925",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-held-strafe-eDY0lg/mounted/adapter.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-held-strafe-eDY0lg/articulation-source.py": "848b2488a202079edd9aa74d86f5db8f6aac92404e0e3c66981d861817150713",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-held-strafe-eDY0lg/adapter-source.py": "478413107d5df912bfcc5eb92b6013ec1435915037e0a8e651cf3dea0f50f5b2",
+        "/workspace/molar/robot_lab_runtime/gazebo_harmonic/mounted-f100-drive-held-strafe-eDY0lg/qualifier-source.py": "8b33463669b4bbe0902fbacb520f228bd3e5bb1e4eb42f53c67f864341150fad"
+      },
+      "strafe_x_drift_m": -0.11653267413974261
     }
   ]
 }
