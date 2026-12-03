@@ -84,7 +84,8 @@ low even when well localized, so do not rely on it there
 ([Gazebo/Isaac round](../status/evidence/v9-gazebo-isaac-faults-2026-12-01/README.md)).
 
 `localization_relocalize:=true` (opt-in; it implies `localization_health`)
-lets the monitor correct AMCL. After the score has been degraded for 1 s, it
+lets the monitor correct AMCL. After the score has been below 0.8
+(`relocalize_below`; the health verdict stays 0.6) for 1 s, it
 searches 1 m around the estimate at every heading for the pose where the
 scan fits the map best (about 0.17 s). It sends that pose to AMCL on
 `/initialpose` only if:
@@ -93,10 +94,9 @@ scan fits the map best (about 0.17 s). It sends that pose to AMCL on
   score was last healthy. A faulted scan makes the score collapse without
   travel, so its "better" poses are refused.
 
-Over the four backends it turned the gyro-bias cells from 3/12 to 10/12
-and left clean runs untouched ([Gazebo/Isaac round](../status/evidence/v9-relocalization-gazebo-isaac-2026-12-03/README.md)).
-It acts only once the score is below 0.6, which a drifting heading reaches
-at about 12–15°. Under a scan fault it waits until the scan is
+Over the four backends it turned the gyro-bias cells from 3/12 to 11/12
+and left clean runs untouched ([round](../status/evidence/v9-relocalize-trigger-2026-12-03/README.md)).
+Under a constant gyro bias about 11° still builds up between attempts. Under a scan fault it waits until the scan is
 clean again. The health message's `relocalization` field lists attempts and
 accepted corrections ([round](../status/evidence/v9-relocalization-2026-12-03/README.md)).
 

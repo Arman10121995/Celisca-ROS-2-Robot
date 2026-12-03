@@ -194,7 +194,7 @@ def generate_launch_description():
         DeclareLaunchArgument("localization_health", default_value="false",
                               description="Publish scan-to-map agreement at the estimate on /localization/health"),
         DeclareLaunchArgument("localization_relocalize", default_value="false",
-                              description="Health monitor: after 1 s degraded (then every 2 s), search 1 m and every heading "
+                              description="Health monitor: after 1 s below a 0.8 score (then every 2 s), search 1 m and every heading "
                                           "for a clearly better scan fit and send it to AMCL on /initialpose"),
         DeclareLaunchArgument("amcl_recovery", default_value="false",
                               description="Inject random particles when the scan likelihood drops "

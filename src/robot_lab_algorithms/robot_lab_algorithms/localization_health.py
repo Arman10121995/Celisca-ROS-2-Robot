@@ -9,7 +9,7 @@ beams whose endpoint is within ``tolerance`` of an occupied cell, averaged
 over a short window. A low score says the estimate and the scan disagree.
 It cannot tell which one is wrong (a faulted scan also scores low), so by
 default it reports and does not correct. With ``relocalize`` on, a score
-degraded for ``relocalize_after_s`` starts a scan-to-map search around the
+below ``relocalize_below`` for ``relocalize_after_s`` starts a scan-to-map search around the
 estimate (``relocalize``), and a clearly better pose goes to AMCL as
 ``/initialpose``.
 """
@@ -51,12 +51,18 @@ def scan_fraction(occupancy, pose, scan, sensor_offset=(0., 0., 0.), tolerance=D
 # accepted only when the scan fits the found pose well and clearly better
 # than the estimate, so a symmetric map does not move a good estimate.
 RELOCALIZE_RADIUS_M = 1.
+# The search starts when the windowed score has been below this for
+# relocalize_after_s. At the 0.6 verdict threshold a 0.1 rad/s gyro bias had
+# turned the estimate 12-15 deg before a correction, and goals landed up to
+# 16 deg off (2026-12-03). The accept rules below, not the trigger, protect
+# a good estimate.
+RELOCALIZE_BELOW = .8
 RELOCALIZE_ACCEPT = .8
 RELOCALIZE_GAIN = .25
 # A drifting estimate moves away from truth as the robot travels; a faulted
 # scan makes the score collapse at once. A correction may shift the estimate
-# at most this much plus this share of the distance travelled since the last
-# healthy score: ranges read 0.6 m short (PyBullet phantom-near, 2026-12-03)
+# at most this much plus this share of the distance travelled since the score
+# was last at or above relocalize_below: ranges read 0.6 m short (PyBullet phantom-near, 2026-12-03)
 # fitted a pose 0.73 m from a good estimate after ~0.3 m of travel.
 RELOCALIZE_SHIFT_M = .3
 RELOCALIZE_SHIFT_PER_M = .3
@@ -149,13 +155,14 @@ def main(args=None):
             self.declare_parameter('relocalize', False)
             # A 0.1 rad/s gyro bias turns the estimate ~6 deg/s: with 2 s and 5 s,
             # 16 deg built up between corrections (PyBullet, 2026-12-03).
+            self.declare_parameter('relocalize_below', RELOCALIZE_BELOW)
             self.declare_parameter('relocalize_after_s', 1.)
             self.declare_parameter('relocalize_period_s', 2.)
             g = lambda name: self.get_parameter(name).value  # noqa: E731
             self.global_frame, self.base_frame = g('global_frame'), g('base_frame')
             self.tolerance, self.period = float(g('tolerance_m')), 1. / float(g('rate_hz'))
             self.health = LocalizationHealth(float(g('threshold')), float(g('window_s')))
-            self.relocalize = bool(g('relocalize'))
+            self.relocalize, self.relocalize_below = bool(g('relocalize')), float(g('relocalize_below'))
             self.relocalize_after, self.relocalize_period = float(g('relocalize_after_s')), float(g('relocalize_period_s'))
             self.degraded_since, self.last_attempt, self.attempts, self.accepted = None, -math.inf, 0, 0
             self.last_report, self.corrections = None, []
@@ -211,12 +218,13 @@ def main(args=None):
             offset = self.offsets[msg.header.frame_id]
             self.health.add(t, scan_fraction(self.occupancy, base, msg, offset, self.tolerance))
             state = self.health.state()
-            if state['healthy'] is not False:
+            low = state['score'] is not None and state['score'] < self.relocalize_below
+            if not low:
                 self.travelled = 0.
             elif self.previous_base is not None:
                 self.travelled += float(np.hypot(*(base[:2] - self.previous_base[:2])))
             self.previous_base = base
-            if state['healthy'] is False:
+            if low:
                 self.degraded_since = t if self.degraded_since is None else self.degraded_since
             else:
                 self.degraded_since = None
