@@ -350,6 +350,15 @@ def generate_launch_description():
                                 "is_ignition:=" + is_ignition,
                                 # Truth under the spawned name (see robot_description above).
                                 "model_name:=" + LaunchConfiguration("robot_name").perform(context))
+        faults = LaunchConfiguration("sensor_faults").perform(context).strip()
+        if faults:
+            # R6.2/V9: a relayed controller topic (the diff-drive odometry) is
+            # published inside Gazebo by ros2_control, not by the bridge.
+            from robot_lab_utils.sensor_fault_relay import (
+                controller_remappings, remap_ros2_control, ros2_control_controllers, scenario_remappings)
+            moved = controller_remappings(scenario_remappings(faults), ros2_control_controllers(urdf))
+            if moved:
+                urdf = remap_ros2_control(urdf, moved)
         if not _truthy("display_plugins", context):
             return [Node(
                 package="robot_state_publisher",
@@ -551,8 +560,14 @@ def generate_launch_description():
                 if entry['ros_topic_name'] in inputs:
                     renamed.add(entry['ros_topic_name'])
                     entry['ros_topic_name'] = inputs[entry['ros_topic_name']]
-            if renamed != set(inputs):
-                raise ValueError('Sensor-fault outputs are not bridged sensor topics: %s' % sorted(set(inputs) - renamed))
+            # Controller topics are moved by the ros2_control remapping
+            # (make_robot_state_publisher), not by the bridge.
+            from robot_lab_utils.sensor_fault_relay import controller_remappings, ros2_control_controllers
+            controlled = {original for original, _ in controller_remappings(
+                list(inputs.items()), ros2_control_controllers(description))}
+            if renamed | controlled != set(inputs):
+                raise ValueError('Sensor-fault outputs are neither bridged sensor topics nor controller topics: %s'
+                                 % sorted(set(inputs) - renamed - controlled))
             trace = os.path.join(os.environ.get('ROBOT_LAB_RUNTIME_ROOT', '/workspace/molar/robot_lab_runtime'),
                                  'sensor_faults', '%s-%d.jsonl' % (rname, os.getpid()))
             os.makedirs(os.path.dirname(trace), exist_ok=True)

@@ -94,3 +94,23 @@ def test_scenario_remappings_move_wheel_odometry_to_the_relay_input(tmp_path):
     path.write_text('relays:\n- {input: /robot_lab_controller/odom_clean, output: /robot_lab_controller/odom,'
                     ' type: Odometry, faults: [{kind: bias, value: 0.1}]}\n')
     assert scenario_remappings(path) == [('/robot_lab_controller/odom', '/robot_lab_controller/odom_clean')]
+
+
+def test_gazebo_controller_odometry_is_remapped_in_the_ros2_control_plugin(tmp_path):
+    import xml.etree.ElementTree as ET
+    from robot_lab_utils.sensor_fault_relay import (
+        controller_remappings, remap_ros2_control, ros2_control_controllers)
+    params = tmp_path / 'controllers.yaml'
+    params.write_text('controller_manager:\n  ros__parameters:\n    update_rate: 100\n'
+                      '    robot_lab_controller: {type: diff_drive_controller/DiffDriveController}\n')
+    urdf = ('<robot name="r"><gazebo><plugin filename="ign_ros2_control-system" name="p">'
+            '<parameters>%s</parameters></plugin></gazebo></robot>' % params)
+    assert ros2_control_controllers(urdf) == {'robot_lab_controller'}
+    moved = controller_remappings([('/robot_lab_controller/odom', '/robot_lab_controller/odom_clean'),
+                                   ('/scan', '/scan_clean')], {'robot_lab_controller'})
+    assert moved == [('/robot_lab_controller/odom', '/robot_lab_controller/odom_clean')]
+    plugin = ET.fromstring(remap_ros2_control(urdf, moved)).find('gazebo/plugin')
+    assert [r.text for r in plugin.findall('ros/remapping')] == [
+        '/robot_lab_controller/odom:=/robot_lab_controller/odom_clean']
+    with pytest.raises(ValueError):
+        remap_ros2_control('<robot name="r"/>', moved)

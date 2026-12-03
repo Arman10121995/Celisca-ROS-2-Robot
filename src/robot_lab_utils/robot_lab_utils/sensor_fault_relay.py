@@ -243,6 +243,53 @@ def scenario_remappings(scenario_path):
     return [(relay['output'], relay['input']) for relay in scenario['relays']]
 
 
+def _ros2_control_plugins(root):
+    return [plugin for plugin in root.iter('plugin') if 'ros2_control' in plugin.get('filename', '')]
+
+
+def ros2_control_controllers(urdf_text):
+    """Controller names the description's Gazebo ros2_control plugin loads from its parameters file."""
+    import xml.etree.ElementTree as ET
+    import yaml
+    names = set()
+    for plugin in _ros2_control_plugins(ET.fromstring(urdf_text)):
+        for parameters in plugin.iter('parameters'):
+            path = Path((parameters.text or '').strip())
+            if path.is_file():
+                manager = ((yaml.safe_load(path.read_text()) or {}).get('controller_manager') or {})
+                names |= {name for name, value in (manager.get('ros__parameters') or {}).items()
+                          if isinstance(value, dict) and 'type' in value}
+    return names
+
+
+def controller_remappings(remappings, controllers):
+    """The (original, relay input) pairs whose topic a ros2_control controller publishes (/<controller>/...)."""
+    return [(original, relay_input) for original, relay_input in remappings
+            if original.strip('/').split('/')[0] in controllers]
+
+
+def remap_ros2_control(urdf_text, remappings):
+    """The description with ``remappings`` given to its Gazebo ros2_control plugin.
+
+    In Gazebo a controller's topics (the diff-drive odometry) come from the
+    controller manager inside the simulator, not the bridge. The plugin's
+    ``<ros><remapping>`` arguments initialise that ROS context, so the
+    controller publishes on the relay's input name.
+    """
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(urdf_text)
+    plugins = _ros2_control_plugins(root)
+    if remappings and not plugins:
+        raise ValueError('The description has no Gazebo ros2_control plugin to remap')
+    for plugin in plugins:
+        ros = plugin.find('ros')
+        if ros is None:
+            ros = ET.SubElement(plugin, 'ros')
+        for original, relay_input in remappings:
+            ET.SubElement(ros, 'remapping').text = '%s:=%s' % (original, relay_input)
+    return ET.tostring(root, encoding='unicode')
+
+
 def launch_actions(scenario_path, robot_name, use_sim_time=True):
     """(remappings, relay Node) for simulators whose own nodes publish the sensors.
 

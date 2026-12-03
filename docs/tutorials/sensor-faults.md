@@ -44,7 +44,11 @@ Wheel odometry follows the same rule. On MuJoCo, PyBullet and Isaac the EKF
 reads the simulator's exact `/odom/ground_truth` by default, and the relay
 refuses truth topics. To fault wheel odometry, add `odometry_source:=wheels`
 and relay `/robot_lab_controller/odom`; the launch then moves the
-`wheel_odometry` node's publisher to the relay input.
+`wheel_odometry` node's publisher to the relay input. On Gazebo the EKF
+already reads the diff-drive controller's `/robot_lab_controller/odom`. That
+controller runs inside Gazebo's ros2_control plugin, so the launch gives the
+plugin a `<ros><remapping>` to the relay input; the same scenario file works
+on all four simulators ([Gazebo wheel round](../status/evidence/v9-gazebo-wheel-faults-2026-12-03/README.md)).
 
 The relay subscribes best-effort and publishes reliable, so both best-effort
 consumers (AMCL, costmaps) and reliable ones (the IMU republisher that feeds
