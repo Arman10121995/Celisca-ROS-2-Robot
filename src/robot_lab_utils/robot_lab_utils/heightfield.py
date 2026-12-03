@@ -148,6 +148,74 @@ def support_height(shape, x, y, samples=None):
     return float(vertices[closest, 2] + position[2])
 
 
+class TerrainClearance:
+    """Check a circular chassis sweep against terrain grades and unaudited seams."""
+
+    def __init__(self, shape, max_slope_deg=0.):
+        from math import atan2, cos, radians, sin, tan
+        from shapely.geometry import box
+
+        self.name = shape['model']
+        w, x, y, z = shape['orientation']
+        if abs(x) > 1e-8 or abs(y) > 1e-8:
+            raise ValueError('Direct fetch terrain must have a yaw-only origin')
+        if not 0. <= max_slope_deg < 90.:
+            raise ValueError('Direct terrain slope must be in [0, 90) degrees')
+        yaw = 2. * atan2(z, w)
+        self.origin = np.asarray(shape['position'][:2])
+        self.inverse_yaw = np.asarray(((cos(yaw), -sin(yaw)), (sin(yaw), cos(yaw))))
+        heights = load_heightmap(shape['heightmap'])
+        rows, columns = heights.shape
+        peak = heights.max()
+        if min(rows, columns) < 2 or not np.isfinite(heights).all() or peak <= 0.:
+            raise ValueError('Direct fetch terrain needs a nonempty heightfield with finite elevations')
+        width, depth, height = shape['size']
+        if not all(np.isfinite(v) and v > 0. for v in (width, depth, height)):
+            raise ValueError('Direct fetch terrain needs finite positive size')
+        heights *= height / peak
+        self.cell = np.asarray((width / columns, depth / rows))
+        self.half_extent = self.cell * (np.asarray((columns, rows)) - 1) / 2.
+        self.extent = box(*(-self.half_extent), *self.half_extent)
+        # Match the two triangles per raster cell in heightfield_grid.
+        dx = np.diff(heights, axis=1) / self.cell[0]
+        dy = np.diff(heights, axis=0) / self.cell[1]
+        grade = np.maximum(np.hypot(dx[:-1], dy[:, 1:]), np.hypot(dx[1:], dy[:, :-1]))
+        self.unsafe = grade > tan(radians(max_slope_deg)) + 1e-9
+
+    def obstruction(self, start, end, radius):
+        """Return a reason when the swept chassis intersects an unsafe patch."""
+        from shapely.geometry import LineString, Point
+
+        points = (np.asarray((start[:2], end[:2])) - self.origin) @ self.inverse_yaw
+        a, b = points
+        # A terrain boundary may be adjacent to a different collider or a drop.
+        # Only allow this checker to accept a sweep wholly inside the surface.
+        if np.any(np.abs(points) + radius >= self.half_extent):
+            path = Point(a) if np.array_equal(a, b) else LineString(points)
+            if self.extent.distance(path) <= radius:
+                return f'{self.name} terrain edge'
+            return None
+
+        # A cell's circumscribed circle conservatively encloses both triangles.
+        # Restrict the search to cells near the segment before testing distance.
+        reach = radius + np.linalg.norm(self.cell) / 2.
+        columns_rows = points * (1., -1.)
+        lo = np.floor((columns_rows.min(axis=0) - reach + self.half_extent) / self.cell).astype(int)
+        hi = np.floor((columns_rows.max(axis=0) + reach + self.half_extent) / self.cell).astype(int) + 1
+        col, row = np.maximum(lo, 0)
+        stop_col, stop_row = np.minimum(hi, self.unsafe.shape[::-1])
+        dy, dx = np.nonzero(self.unsafe[row:stop_row, col:stop_col])
+        centers = ((np.column_stack((dx + col, dy + row)) + .5) * self.cell - self.half_extent) * (1., -1.)
+        offsets = centers - a
+        delta = b - a
+        length_sq = delta @ delta
+        if length_sq > 0.:
+            offsets -= np.clip(offsets @ delta / length_sq, 0., 1.)[:, None] * delta
+        if np.any(np.sum(offsets**2, axis=1) <= reach**2):
+            return f'{self.name} terrain grade'
+        return None
+
+
 def _inverse_rotate(vector, quaternion):
     w, x, y, z = quaternion
     return _rotate_vector(vector, (w, -x, -y, -z))

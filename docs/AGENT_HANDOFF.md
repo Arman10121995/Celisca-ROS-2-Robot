@@ -1,5 +1,16 @@
 # Agent Handoff Protocol
 
+December 3 manipulation: the Harmonic F100 pad candidate gives each source
+CAD pad a fixed single-collision link. The mounted ROS qualifier checks
+exact named contact loads in both Gazebo and the shared articulation state.
+Use the stock Featherstone engine and preserve the original rigid mass,
+inertia, collision geometry, shaft effort and followers. Keep the GUI
+Fetch gate tied to a measured workcell mission. The URDF mobile fetch
+executor also checks the chassis sweep against authored heightfield grades
+and edges on direct drive legs. A profile starts with level terrain only
+and may declare a measured `max_direct_terrain_slope_deg`. Nav2 still owns
+its transit leg. [F100 fixture commands](status/evidence/r143-pro630-f100-2026-11-20/README.md#dedicated-cad-pad-feedback).
+
 November 28 manipulation: preserve the measured loaded PyBullet F100
 opt-in profile, including the single shaft effort, both pads, measured
 release and final clearance. The Isaac profile uses actual-pose gravity compensation within the same

@@ -397,6 +397,34 @@ def test_direct_mobile_legs_check_primitive_obstacles_and_keep_nav2_transit(pick
         node._start_phase(dict(phases=[dict(kind='drive', name='clear')], phase_index=0))
 
 
+def test_mobile_fetch_rejects_terrain_grade_on_direct_docking_and_retreat(pick_place, tmp_path):
+    image = tmp_path / 'riser.pgm'
+    row = ' '.join(['1'] * 10 + ['10'] * 6)
+    image.write_text('P2\n16 16\n10\n' + '\n'.join([row] * 16) + '\n')
+    world = tmp_path / 'terrain.world'
+    world.write_text('''<sdf version="1.7"><world name="lab">
+      <model name="riser"><static>true</static><link name="terrain">
+        <collision name="field"><geometry><heightmap><uri>riser.pgm</uri>
+          <size>8 8 1</size></heightmap></geometry></collision>
+      </link></model></world></sdf>''')
+    node = object.__new__(pick_place.PickPlace)
+    node.config = {'mobile': {'base_radius': .35}}
+    node.mobile = dict(pick_place.MOBILE_DEFAULTS)
+    node.get_parameter = lambda name: SimpleNamespace(value=str(world))
+    node._world_boxes()
+    assert not node.scene_error
+    start = (0., 0., 0., 0.)
+
+    with pytest.raises(ValueError, match='riser terrain grade'):
+        node._route({'transit': 'straight'}, (3., 0., 0.), start, 0., .35)
+    assert node._route({'transit': 'nav2'}, (3., 0., 0.), start, 0., .35)[0]['nav2']
+    with pytest.raises(ValueError, match='riser terrain grade'):
+        node._route({'transit': 'nav2'}, (1.5, 0., 0.), start, 0., .35)
+    node.base_pose = (1.6, 0., 0., 0.)
+    with pytest.raises(ValueError, match='Retreat blocked by riser terrain grade'):
+        node._start_phase(dict(phases=[dict(kind='drive', name='clear')], phase_index=0))
+
+
 def test_fixed_arm_starts_with_camera_and_plans_from_its_estimate(pick_place, monkeypatch):
     node = object.__new__(pick_place.PickPlace)
     monkeypatch.setattr(pick_place, '_now', lambda: 10.)

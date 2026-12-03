@@ -21,13 +21,15 @@ from std_srvs.srv import Trigger
 from robot_lab_utils.drive_kinematics import drive_from_config
 from robot_lab_utils.urdf_articulation import ArticulationROS, DEFAULT_BASE_MOTION_LIMITS
 
+from .gz_f100_contacts import PadNormalForces
+
 
 ARM_DRIVE_DEFLECTION_RAD = .05
 GRIP_DRIVE_DEFLECTION_RAD = .008
 
 
 class F100Control(Node):
-    def __init__(self, model, description, profile, body_topics=None):
+    def __init__(self, model, description, profile, body_topics=None, pad_config=None):
         super().__init__('harmonic_f100_control')
         from gz.msgs10.double_pb2 import Double
         from gz.msgs10.odometry_pb2 import Odometry
@@ -55,6 +57,10 @@ class F100Control(Node):
         self.stale = True
         self.double = Double
         self.gz = GazeboNode()
+        self.pad_contacts = None
+        if pad_config:
+            self.pad_contacts = PadNormalForces(self.gz, pad_config['world'], pad_config['pads'], pad_config['payloads'])
+            self.articulation.grip_contacts = self.grip_contacts
         self.arm = {name: self.gz.advertise(f'/model/{model}/joint/{name}/0/cmd_pos', Double)
                     for name in self.articulation.contract.masters}
         self.gz_topic = f'/model/{model}/odometry_truth'
@@ -118,6 +124,12 @@ class F100Control(Node):
                 self.payload_samples.pop(name, None)
         return receive
 
+    def grip_contacts(self):
+        body = self.body_sample
+        if body is None or self.last_sim is None or time.monotonic() - body[0] > .35:
+            return None
+        return self.pad_contacts.read(self.last_sim)
+
     def publish_observations(self, body):
         # Gazebo callbacks run on transport threads. Let the ROS executor
         # publish their latest snapshots from one thread at a bounded rate.
@@ -172,6 +184,8 @@ class F100Control(Node):
     def reset_plant(self, reason):
         self.hold(reason)
         self.articulation.reset()
+        if self.pad_contacts is not None:
+            self.pad_contacts.clear()
         self.articulation.base_moving = True
         self.joint_sample, self.last_sim = None, None
         self.stale = True
@@ -233,6 +247,8 @@ def main():
     parser.add_argument('--asset-receipt', required=True, type=Path)
     parser.add_argument('--body-topics', default='{}', type=json.loads,
                         help='JSON map of workcell object names to Gazebo odometry topics')
+    parser.add_argument('--pad-config', type=json.loads,
+                        help='scoped world, dedicated pad sensors and exact payload colliders')
     args, ros_args = parser.parse_known_args()
     asset = json.loads(args.asset_receipt.read_text())
     description = args.asset_receipt.resolve().with_name('drive.urdf')
@@ -243,7 +259,7 @@ def main():
     rclpy.init(args=ros_args)
     node = None
     try:
-        node = F100Control(args.model, description, asset, args.body_topics)
+        node = F100Control(args.model, description, asset, args.body_topics, args.pad_config)
         next_tick = time.monotonic()
         while rclpy.ok():
             rclpy.spin_once(node, timeout_sec=max(0., next_tick - time.monotonic()))
@@ -259,6 +275,8 @@ def main():
             node.gz.unsubscribe(node.gz_topic)
             for topic in node.payload_topics.values():
                 node.gz.unsubscribe(topic)
+            if node.pad_contacts is not None:
+                node.pad_contacts.close()
             node.destroy_node()
         rclpy.try_shutdown()
 

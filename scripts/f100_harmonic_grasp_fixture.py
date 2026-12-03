@@ -5,6 +5,8 @@ import xml.etree.ElementTree as ET
 import numpy as np
 from scipy.spatial.transform import Rotation
 
+from robot_lab_adapter.gz_f100_contacts import PadNormalForces, normal_force
+
 
 BLOCK = 'f100_short_block'
 PICKUP = 'f100_pickup_cradle'
@@ -87,18 +89,12 @@ def stamp(message):
 
 
 def contact_force(message, accepts_pair):
-    forces = []
-    for contact in message.contact:
-        pair = contact.collision1.name, contact.collision2.name
-        if accepts_pair(pair):
-            for wrench in contact.wrench:
-                force = wrench.body_1_wrench.force
-                forces.append(math.hypot(force.x, force.y, force.z))
-    return sum(force for force in forces if math.isfinite(force))
+    return sum(normal_force(contact) for contact in message.contact
+               if accepts_pair((contact.collision1.name, contact.collision2.name)))
 
 
 class MountedGraspFixture:
-    def __init__(self, node, model, contact_suffixes, shaft, body_pose, description):
+    def __init__(self, node, model, contact_suffixes, shaft, body_pose, description, pad_sensors=None):
         from gz.msgs10.boolean_pb2 import Boolean
         from gz.msgs10.contacts_pb2 import Contacts
         from gz.msgs10.entity_pb2 import Entity
@@ -109,6 +105,10 @@ class MountedGraspFixture:
         self.flange = FlangeOffset(description)
         self.block = self.delivery_contact = None
         self.forces = {}
+        self.pad_load = (PadNormalForces(node, WORLD, pad_sensors, {BLOCK: f'{BLOCK}::link::box'})
+                         if pad_sensors else None)
+        self.force_field = 'pad_normal_force_n' if self.pad_load else 'finger_link_force_n'
+        pad_topics = {spec['topic_suffix'] for spec in (pad_sensors or {}).values()}
         self.checkpoints = {}
         self.body_pose = body_pose
         self.boolean, self.entity, self.factory_v = Boolean, Entity, EntityFactory_V
@@ -116,7 +116,7 @@ class MountedGraspFixture:
                 (BLOCK_POSE, Odometry, self.block_pose),
                 (f'/world/{WORLD}/model/{DELIVERY}/link/link/sensor/support/contact', Contacts, self.delivery_force),
                 *((f'/world/{WORLD}/{suffix}', Contacts, self.reader(side, suffix))
-                  for side, topics in contact_suffixes.items() for suffix in topics)):
+                  for side, topics in contact_suffixes.items() for suffix in topics if suffix not in pad_topics)):
             if not node.subscribe(kind, topic, callback):
                 raise RuntimeError('Unable to subscribe to ' + topic)
 
@@ -154,8 +154,14 @@ class MountedGraspFixture:
                 by_side[side] += force
         support = self.delivery_contact
         support_force = support[1] if support is not None and abs(support[0]-sim) < .075 else 0.
-        return dict(position=position, offset_from_flange=offset, finger_link_force_n=by_side,
-                    support_force_n=support_force)
+        result = dict(position=position, offset_from_flange=offset, finger_link_force_n=by_side,
+                      support_force_n=support_force)
+        if self.pad_load:
+            pads = self.pad_load.read(sim)['normal_force_n'][BLOCK]
+            result['pad_normal_force_n'] = pads
+            for side, force in pads.items():
+                by_side[side] += force
+        return result
 
     def create(self, *models):
         message = self.factory_v()
@@ -185,18 +191,18 @@ class MountedGraspFixture:
                         box(BLOCK, center, alignment, (.04, .09, .04), .04))
             self.checkpoints['placed'] = dict(position=center.tolist(), orientation=alignment.as_quat().tolist())
         if elapsed >= 9. and 'unsupported' not in self.checkpoints:
-            if data['position'] is None or min(data['finger_link_force_n'].values()) < .20:
-                raise RuntimeError('Both finger links must load the selected block before removing its support')
+            if data['position'] is None or min(data[self.force_field].values()) < .20:
+                raise RuntimeError(f'Both sides must load the selected block before support removal ({self.force_field})')
             self.remove_cradle()
             self.checkpoints['unsupported'] = data
         if elapsed >= 11.5 and 'held' not in self.checkpoints:
             held = self.checkpoints['unsupported']['position']
             if (data['position'] is None or math.dist(held, data['position']) > .008
-                    or min(data['finger_link_force_n'].values()) < .20):
+                    or min(data[self.force_field].values()) < .20):
                 raise RuntimeError('The loaded block did not stay between both fingers after support removal')
             self.checkpoints['held'] = dict(data, body=self.body_pose()[:3])
         if elapsed >= 17. and 'delivered' not in self.checkpoints:
-            if data['position'] is None or min(data['finger_link_force_n'].values()) < .20:
+            if data['position'] is None or min(data[self.force_field].values()) < .20:
                 raise RuntimeError('The block lost physical finger contact during the loaded drive')
             initial = self.checkpoints['held']
             travel = math.dist(self.body_pose()[:2], initial['body'][:2])
@@ -215,7 +221,7 @@ class MountedGraspFixture:
     def result(self, trace):
         carried = [row['payload'] for row in trace if 12.5 <= row['sim_s'] <= 16.]
         held = self.checkpoints['held']['offset_from_flange']
-        if len(carried) < 30 or any(row['position'] is None or min(row['finger_link_force_n'].values()) < .20
+        if len(carried) < 30 or any(row['position'] is None or min(row[self.force_field].values()) < .20
                                    or math.dist(held, row['offset_from_flange']) > .02 for row in carried):
             return dict(passed=False, stages=self.checkpoints, samples=len(trace),
                         error='Sustained bilateral contact was not observed throughout the loaded drive')
@@ -229,11 +235,14 @@ class MountedGraspFixture:
             if (drift < .005 and fingertips < .10 and support_force > .05
                     and .015 < reference[2]-delivered['support_top_m'] < .043
                     and math.dist(reference[:2], delivered['position'][:2]) < .025):
-                return dict(passed=True, stages=self.checkpoints, release_drift_m=drift, release_position=reference,
-                            samples=len(trace), latest_finger_link_force_n=fingertips,
-                            minimum_release_support_force_n=support_force,
-                            maximum_carry_flange_drift_m=max(math.dist(held, row['offset_from_flange']) for row in carried),
-                            minimum_carry_finger_link_force_n=min(min(row['finger_link_force_n'].values())
-                                                                 for row in carried))
+                result = dict(passed=True, stages=self.checkpoints, release_drift_m=drift, release_position=reference,
+                              samples=len(trace), latest_finger_link_force_n=fingertips,
+                              minimum_release_support_force_n=support_force,
+                              maximum_carry_flange_drift_m=max(math.dist(held, row['offset_from_flange']) for row in carried),
+                              minimum_carry_finger_link_force_n=min(min(row['finger_link_force_n'].values())
+                                                                   for row in carried))
+                if self.pad_load:
+                    result['minimum_carry_pad_normal_force_n'] = min(min(row[self.force_field].values()) for row in carried)
+                return result
         return dict(passed=False, stages=self.checkpoints, samples=len(trace),
                     error='The object did not meet the supported release and finger-unload checks')

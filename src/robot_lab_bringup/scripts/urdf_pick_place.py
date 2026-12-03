@@ -310,6 +310,7 @@ class PickPlace(Node):
         path = self.get_parameter('world_path').value
         self.arm_obstacles = []
         self.drive_obstacles = []
+        self.drive_terrain = []
         self.compound_shapes, self.compound_poses = {}, {}
         self.compound_payloads = {}
         self.scene_error = ''
@@ -353,14 +354,24 @@ class PickPlace(Node):
             model_dirs = ()
         resolve = uri_resolver(model_dirs=model_dirs, package_share=get_package_share_directory)
         shapes, skipped = extract_static_shapes(path, resolve, collision_only=True, exclude_dynamic=True)
-        self.scene_error = next((note for note in skipped if note.startswith('unresolved mesh ')), '')
+        collision_errors = ('unresolved mesh ', 'unresolved heightmap ') if config.get('mobile') else ('unresolved mesh ',)
+        self.scene_error = next((note for note in skipped if note.startswith(collision_errors)), '')
         boxes = {}
         for index, shape in enumerate(shapes):
             kind = shape['type']
-            size = _primitive_collision_size(shape)
             name = shape['model']
+            if kind == 'heightmap' and config.get('mobile'):
+                from robot_lab_utils.heightfield import TerrainClearance
+
+                try:
+                    slope = float(config['mobile'].get('max_direct_terrain_slope_deg', 0.))
+                    self.drive_terrain.append(TerrainClearance(shape, slope))
+                except (OSError, ValueError) as exc:
+                    self.scene_error = f'Could not check direct-drive terrain {name}: {exc}'
+                continue
             if kind not in ('box', 'sphere', 'cylinder', 'mesh'):
                 continue
+            size = _primitive_collision_size(shape)
             if kind == 'mesh':
                 try:
                     obstacle = MeshObstacle.from_sdf(name, shape)
@@ -676,6 +687,13 @@ class PickPlace(Node):
         reach = self.mobile.get('place_reach', self.mobile['reach'])
         return place_standoff(self.supports[task['support']], robot_xy, self.mobile['place_inset'], reach)
 
+    def _terrain_obstruction(self, start, end):
+        for terrain in getattr(self, 'drive_terrain', ()):
+            reason = terrain.obstruction(start, end, self.mobile['base_radius'])
+            if reason:
+                return reason
+        return None
+
     def _route(self, task, goal, start, back_off, clearance):
         """Waypoints start -> (back off) -> run-up point -> goal; checked against every table.
 
@@ -707,6 +725,9 @@ class PickPlace(Node):
             straight = index == len(legs) - 1 or (back_off and index == 0)
             if nav2 and not straight:
                 continue
+            terrain = self._terrain_obstruction(a, b)
+            if terrain:
+                raise ValueError(f'No direct route clear of {terrain}')
             needed = self.mobile['base_radius'] if straight else clearance
             distance, nearest = segment_clearance(boxes, a, b)
             if distance < needed:
@@ -748,6 +769,9 @@ class PickPlace(Node):
 
             out = (pose[0] - self.mobile['back_off'] * math.cos(pose[3]),
                    pose[1] - self.mobile['back_off'] * math.sin(pose[3]))
+            terrain = self._terrain_obstruction(pose, out)
+            if terrain:
+                raise ValueError(f'Retreat blocked by {terrain}')
             distance, obstacle = segment_clearance(task.get('drive_obstacles', self.drive_obstacles), pose, out)
             if distance < self.mobile['base_radius']:
                 raise ValueError('Retreat blocked by %s' % obstacle)
@@ -1335,6 +1359,9 @@ class PickPlace(Node):
                 phase['still'] = None
             return
         target = phase['waypoints'][phase['waypoint']]
+        terrain = self._terrain_obstruction((x, y), (target['x'], target['y']))
+        if terrain:
+            return self._finish('failed', f'Direct drive blocked by {terrain}')
         dx, dy = target['x'] - x, target['y'] - y
         distance = math.hypot(dx, dy)
         self.message = (f'{phase_label} at waypoint {phase["waypoint"] + 1} of {len(phase["waypoints"])}. '

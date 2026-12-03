@@ -153,6 +153,36 @@ registered zero load and the delivery support registered 0.392 N. Initial
 placement used the cradle and delivery used the inserted support.
 [Completed mounted fixture](gazebo-harmonic-mounted-supported-release-2026-11-28.json).
 
+### Dedicated CAD pad feedback
+
+Harmonic Featherstone can attribute child shapes on a compound rigid link to
+its first collider. The `--split-pads` candidate moves each pad collision to
+its own fixed link, with the original pose, mesh and surface parameters. The
+link and parent share the original inertial frame and divide the mass and
+tensor 5/95, preserving the total rigid inertia. The contact reader accepts
+the exact pad and payload collision names and expires loads from old steps.
+Featherstone reports the collision normal multiplied by impulse divided by
+the step duration. [Upstream contact implementation](https://github.com/gazebosim/gz-physics/blob/gz-physics7_7.9.0/bullet-featherstone/src/SimulationFeatures.cc#L305-L339).
+
+Use the existing pinned installed `drive.urdf` and the controller overlay.
+Source the ROS workspace and `scripts/ssd_env.sh`, then run on the SSD:
+
+```bash
+python3 -s scripts/prepare_f100_harmonic.py --urdf "$asset/drive.urdf" \
+  --output "$run/model" --arm-control native --split-pads
+flock -w 120 "$ROBOT_LAB_RUNTIME_ROOT/physics-qualification.lock" \
+  timeout --signal=INT --kill-after=25s 195s \
+  python3 -s scripts/qualify_f100_harmonic_mounted.py \
+  --model "$run/model" --asset-receipt "$asset/integration.json" \
+  --output "$run/mounted" --ros-domain 152 --grasp-fixture
+```
+
+The qualifier records both named pad forces, pose relative to the flange,
+delivery support load and release stability. Repeat with `--via-ros` and a
+fresh output directory to check the pad values on the shared articulation
+state during carry. Normal GUI Fetch still requires its own live workcell
+mission.
+
 ## Normal GUI workcell Display (December 3)
 
 The normal **Launch → Run** path started the registered short-block world

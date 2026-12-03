@@ -45,7 +45,7 @@ def make_world(path, model_path):
 
 
 class Pilot(Node):
-    def __init__(self, asset, model, via_ros=False, contact_suffixes=None, description=None):
+    def __init__(self, asset, model, via_ros=False, contact_suffixes=None, description=None, pad_sensors=None):
         super().__init__('mounted_f100_probe')
         from gz.msgs10.contacts_pb2 import Contacts
         from gz.msgs10.double_pb2 import Double
@@ -85,10 +85,12 @@ class Pilot(Node):
         self.reference = 0.
         self.trace = []
         self.payload = None
+        self.payload_name = None
         if contact_suffixes is not None:
-            from f100_harmonic_grasp_fixture import MountedGraspFixture
+            from f100_harmonic_grasp_fixture import BLOCK, MountedGraspFixture
+            self.payload_name = BLOCK
             self.payload = MountedGraspFixture(self.gz, model, contact_suffixes, self.leader,
-                                               lambda: self.body[1], description)
+                                               lambda: self.body[1], description, pad_sensors)
 
     def joints(self, message):
         if (len(message.name) != len(set(message.name))
@@ -177,7 +179,8 @@ class Pilot(Node):
             forward = .10 if 13. <= elapsed < 17. else 0.
             lateral = .10 if 18. <= elapsed < 22. else 0.
         self.reference += max(-.24 * dt, min(.24 * dt, target - self.reference))
-        self.send(target, forward, lateral, dt, command_arm=elapsed < 13.)
+        command_arm = elapsed < 13. if self.payload is None else not 12. <= elapsed < 16.
+        self.send(target, forward, lateral, dt, command_arm=command_arm)
         if not self.trace or elapsed - self.trace[-1]['sim_s'] >= .05:
             ground = self.ground
             self.trace.append(dict(sim_s=elapsed, body=pose, grip_target_rad=self.reference,
@@ -189,12 +192,23 @@ class Pilot(Node):
             if self.via_ros and self.articulation_state is not None:
                 self.trace[-1]['ros_arm'] = {key: self.articulation_state[key] for key in
                                              ('base_inhibited', 'active', 'holding', 'status', 'state_monotonic')}
+                contacts = self.articulation_state.get('grip_contacts', {})
+                if abs(contacts.get('sim_time_s', -math.inf) - sim) < .20:
+                    self.trace[-1]['ros_pad_normal_force_n'] = contacts['normal_force_n'].get(self.payload_name, {})
 
     def result(self):
         if not self.trace or self.trace[-1]['sim_s'] < 25.:
             raise RuntimeError('Mounted feedback window did not complete')
         if self.payload is not None:
-            return self.payload.result(self.trace)
+            result = self.payload.result(self.trace)
+            if self.via_ros and result['passed']:
+                carry = [row.get('ros_pad_normal_force_n', {}) for row in self.trace if 12.5 <= row['sim_s'] <= 16.]
+                loads = [min(row.get(side, 0.) for side in ('left', 'right')) for row in carry]
+                if len(loads) < 30 or min(loads) < .20:
+                    result.update(passed=False, error='Fresh bilateral pad load was missing from ROS during carry')
+                else:
+                    result['minimum_ros_carry_pad_normal_force_n'] = min(loads)
+            return result
 
         def pose_at(moment):
             return min(self.trace, key=lambda row: abs(row['sim_s'] - moment))['body']
@@ -237,8 +251,6 @@ def main():
     model, asset_path, output = (path.resolve() for path in (args.model, args.asset_receipt, args.output))
     if output.parent.stat().st_dev == Path('/').stat().st_dev or not 0 <= args.ros_domain < 233:
         parser.error('Use an SSD output directory and a ROS domain in 0–232.')
-    if args.grasp_fixture and args.via_ros:
-        parser.error('The mounted grasp fixture uses the direct control path.')
     asset = json.loads(asset_path.read_text())
     adaptations = json.loads((model / 'adaptations.json').read_text())
     if adaptations['arm_control'] != 'native' or adaptations['source_sha256'] != asset['description_sha256']:
@@ -246,6 +258,14 @@ def main():
     contacts = adaptations['finger_contact_topic_suffixes'] if args.grasp_fixture else None
     if contacts is not None and set(contacts) != {'left', 'right'}:
         parser.error('The grasp fixture requires both distal finger contact topics.')
+    pad_sensors = adaptations.get('dedicated_pad_sensors', {}) if contacts else {}
+    if pad_sensors and (set(pad_sensors) != {'left', 'right'} or any(
+            spec['topic_suffix'] not in contacts[side] for side, spec in pad_sensors.items())):
+        parser.error('Dedicated pad feedback requires both scoped contact sensors in the prepared model.')
+    if pad_sensors and args.physics_engine is not None:
+        parser.error('The pad normal-force readout is scoped to the stock Featherstone engine.')
+    if args.via_ros and contacts and not pad_sensors:
+        parser.error('The shared ROS grasp fixture requires dedicated pad sensors.')
     overlay = root / 'gazebo_harmonic/gz_ros2_control-0.7.21/install/gz_ros2_control'
     if not (overlay / 'lib/libgz_ros2_control-system.so').is_file():
         parser.error('Provision the Harmonic ros2_control overlay in the runtime root.')
@@ -275,6 +295,8 @@ def main():
     result = dict(passed=False, scope=f'{work}, {controls}',
                   source_sha256=asset['description_sha256'],
                   model_sha256=sha256((model / 'robot.sdf').read_bytes()).hexdigest(), physics_engine=engine)
+    if pad_sensors:
+        result['dedicated_pad_sensors'] = pad_sensors
     if args.physics_engine is not None:
         result['physics_engine_sha256'] = sha256(Path(engine).read_bytes()).hexdigest()
 
@@ -311,10 +333,15 @@ def main():
         if args.via_ros:
             package = Path(__file__).resolve().parents[1] / 'src/robot_lab_adapter'
             pythonpath = os.pathsep.join(filter(None, (str(package), os.environ.get('PYTHONPATH'))))
-            adapter = start('adapter', [sys.executable, '-s', '-m', 'robot_lab_adapter.gz_f100_control',
-                                        '--model', name, '--asset-receipt', str(asset_path)],
+            adapter_cmd = [sys.executable, '-s', '-m', 'robot_lab_adapter.gz_f100_control',
+                           '--model', name, '--asset-receipt', str(asset_path)]
+            if pad_sensors:
+                from f100_harmonic_grasp_fixture import BLOCK, WORLD
+                adapter_cmd += ['--pad-config', json.dumps(dict(world=WORLD, pads=pad_sensors,
+                                                               payloads={BLOCK: f'{BLOCK}::link::box'}))]
+            adapter = start('adapter', adapter_cmd,
                             env=dict(os.environ, PYTHONPATH=pythonpath))
-        pilot = Pilot(asset, name, args.via_ros, contacts, model / 'robot.urdf')
+        pilot = Pilot(asset, name, args.via_ros, contacts, model / 'robot.urdf', pad_sensors)
         deadline = time.monotonic() + 165.
         while time.monotonic() < deadline:
             if (gazebo.poll() is not None or controllers.poll() not in (None, 0)
@@ -335,6 +362,10 @@ def main():
                 pilot.neutral()
             if pilot.payload is not None:
                 result.setdefault('stages', pilot.payload.checkpoints)
+            if pad_sensors:
+                result['peak_observed_pad_normal_force_n'] = {
+                    side: max((row['payload']['pad_normal_force_n'][side] for row in pilot.trace), default=0.)
+                    for side in pad_sensors}
             pilot.destroy_node()
         rclpy.try_shutdown()
         for process in reversed(processes):

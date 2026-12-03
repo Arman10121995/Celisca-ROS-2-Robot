@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Prepare the installed F100 mobile model for a Harmonic development launch."""
 import argparse
+from copy import deepcopy
 from hashlib import sha256
 import json
 import math
@@ -74,27 +75,63 @@ def add_native_arm_controllers(model, articulation):
             element(controller, key, value)
 
 
-def add_finger_contact_sensors(model):
-    """Publish scoped contact data even when Featherstone credits a neighboring collider."""
+def split_pad(model, finger, collision):
+    """Give the source CAD pad its own Bullet collider with the same rigid-body inertia."""
+    name = finger.get('name') + '_pad'
+    pad = ET.SubElement(model, 'link', name=name)
+    element(pad, 'pose', '0 0 0 0 0 0').set('relative_to', finger.get('name'))
+    inertial = finger.find('inertial')
+    pad_inertial = deepcopy(inertial)
+    # Coincident inertial frames make the two scaled tensors sum to the original.
+    for path in ('mass', 'inertia/ixx', 'inertia/iyy', 'inertia/izz',
+                 'inertia/ixy', 'inertia/ixz', 'inertia/iyz'):
+        original = inertial.find(path)
+        value = float(original.text)
+        share = .05 * value
+        original.text = str(value - share)
+        pad_inertial.find(path).text = str(share)
+    pad.append(pad_inertial)
+    finger.remove(collision)
+    pad.append(collision)
+    joint = ET.SubElement(model, 'joint', name=name + '_fixed', type='fixed')
+    element(joint, 'parent', finger.get('name'))
+    element(joint, 'child', name)
+    return pad
+
+
+def add_finger_contact_sensors(model, split_pads=False):
+    """Bind every contact sensor and record the dedicated pad collision scopes."""
     topics = {}
+    pads = {}
     for side in ('left', 'right'):
         link_name = f'pro630_gripper_{side}1'
         link = model.find(f"link[@name='{link_name}']")
-        shapes = [collision.get('name') for collision in link.findall('collision')]
-        if len(shapes) != 3 or sum('_pad_contact_' in name for name in shapes) != 1:
+        shapes = link.findall('collision')
+        pad_shapes = [shape for shape in shapes if '_pad_contact_' in shape.get('name')]
+        if len(shapes) != 3 or len(pad_shapes) != 1:
             raise ValueError(f'Expected the source mount, finger and pad collisions on {link_name}.')
         topics[side] = []
-        for index, collision in enumerate(shapes, start=1):
+        for index, shape in enumerate(shapes, start=1):
+            collision = shape.get('name')
+            is_pad = split_pads and shape is pad_shapes[0]
+            owner = split_pad(model, link, shape) if is_pad else link
+            owner_name = owner.get('name')
+            model_name = model.get('name')
             sensor_name = f'f100_{side}_contact_{index}'
-            sensor = ET.SubElement(link, 'sensor', name=sensor_name, type='contact')
+            sensor = ET.SubElement(owner, 'sensor', name=sensor_name, type='contact')
             element(sensor, 'always_on', 'true')
             element(sensor, 'update_rate', 100)
             element(ET.SubElement(sensor, 'contact'), 'collision', collision)
-            topics[side].append(f'model/{model.get("name")}/link/{link_name}/sensor/{sensor_name}/contact')
-    return topics
+            topic = f'model/{model_name}/link/{owner_name}/sensor/{sensor_name}/contact'
+            topics[side].append(topic)
+            if is_pad:
+                pads[side] = {'topic_suffix': topic, 'collision': f'{model_name}::{owner_name}::{collision}'}
+    return topics, pads
 
 
-def prepare(source_urdf, output, arm_control='effort'):
+def prepare(source_urdf, output, arm_control='effort', *, split_pads=False):
+    if split_pads and arm_control != 'native':
+        raise ValueError('Dedicated contact pads require native arm control.')
     source_urdf = source_urdf.resolve(strict=True)
     source = source_urdf.read_bytes()
     asset = json.loads(source_urdf.with_name('integration.json').read_text())
@@ -150,9 +187,10 @@ def prepare(source_urdf, output, arm_control='effort'):
     sdf.set('version', '1.11')
     model = sdf.find('model')
     contact_topics = {}
+    pad_sensors = {}
     if arm_control == 'native':
         add_native_arm_controllers(model, articulation)
-        contact_topics = add_finger_contact_sensors(model)
+        contact_topics, pad_sensors = add_finger_contact_sensors(model, split_pads)
     for follower, spec in links.items():
         axis = model.find(f"joint[@name='{follower}']/axis")
         mimic = ET.SubElement(axis, 'mimic', joint=leader, axis='axis')
@@ -176,7 +214,8 @@ def prepare(source_urdf, output, arm_control='effort'):
     (output / 'adaptations.json').write_text(json.dumps(dict(
         source_sha256=asset['description_sha256'], adjusted_wheel_inertia=restored_inertia,
         reflected_shaft_inertia_kg_m2=reflected, arm_control=arm_control, powered_arm_joints=list(powered),
-        passive_followers=list(links), finger_contact_topic_suffixes=contact_topics), indent=2) + '\n')
+        passive_followers=list(links), finger_contact_topic_suffixes=contact_topics,
+        dedicated_pad_sensors=pad_sensors), indent=2) + '\n')
     return target
 
 
@@ -231,12 +270,14 @@ def main():
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--arm-control', choices=('effort', 'native'), default='effort',
                         help='ROS effort interface or simulation-rate force-limited position control')
+    parser.add_argument('--split-pads', action='store_true',
+                        help='give each CAD pad a dedicated fixed link and contact sensor')
     args = parser.parse_args()
     output = args.output.resolve()
     if output.parent.stat().st_dev == Path('/').stat().st_dev:
         parser.error('Place the output directory on the mounted SSD.')
     output.mkdir()
-    print(prepare(args.urdf, output, args.arm_control))
+    print(prepare(args.urdf, output, args.arm_control, split_pads=args.split_pads))
 
 
 if __name__ == '__main__':
