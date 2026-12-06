@@ -285,6 +285,33 @@ def test_stretch_dwb_overlay_can_override_footprint_critic_and_speed():
     assert explicit['FollowPath.max_speed_xy'] == .09
 
 
+def test_rpp_latches_the_goal_position_by_default():
+    """Isaac Bumperbot swung through goal B's heading for 70 s at 0.03-0.07 m
+    from a 0.07 m tolerance (2026-12-06): RPP runs as GoalLatchingRPP."""
+    import importlib.util
+    import xml.etree.ElementTree as ET
+    path = os.path.join(os.path.dirname(__file__), '..', '..', 'robot_lab_navigation', 'launch',
+                        'navigation.launch.py')
+    spec = importlib.util.spec_from_file_location('robot_lab_navigation_launch_latch', path)
+    navigation = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(navigation)
+    except Exception as exc:  # pragma: no cover - workspace not installed
+        pytest.skip('navigation launch needs ROS: %s' % exc)
+    latching = navigation.GOAL_LATCHING_RPP_PLUGIN
+    assert navigation._rpp_plugin_overrides(navigation.RPP_PLUGIN, False, 'true') == {
+        'FollowPath.plugin': latching}
+    assert navigation._rpp_plugin_overrides(navigation.MPPI_PLUGIN, True, 'true') == {
+        'Arrival.plugin': latching}
+    assert navigation._rpp_plugin_overrides(navigation.RPP_PLUGIN, True, 'false') == {}
+    assert navigation._rpp_plugin_overrides('dwb_core::DWBLocalPlanner', False, 'true') == {}
+    plugins = ET.parse(os.path.join(os.path.dirname(__file__), '..', '..', 'robot_lab_controller',
+                                    'goal_latching_rpp_plugin.xml'))
+    declared = plugins.getroot().find('class')
+    assert declared.get('name') == latching
+    assert declared.get('base_class_type') == 'nav2_core::Controller'
+
+
 def test_mppi_on_a_differential_base_gets_the_arrival_controller():
     """MPPI came within 0.05-0.19 m of 8 of 15 goals without settling (R7.7):
     a Regulated Pure Pursuit 'Arrival' controller finishes its approach."""

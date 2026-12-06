@@ -18,7 +18,7 @@
   1.5 s after it was sent (1 run).
 - **After.** The reproduction passed **3/3**. Each run backed up and replanned,
   then reached goal B within 0.06–0.16 m by truth.
-- **Full mission.** The CELISCA mission (seeds 1–3) passed **3/3**, and
+- **Full mission.** The CELISCA mission (seeds 1–3) passed **3/3** (a fourth run later recovered from a natural lethal start), and
   Bumperbot's `nav_obstacle` mission, which uses the same tree, passed on
   Gazebo and MuJoCo.
 
@@ -83,6 +83,11 @@ The November 22 protocol, on the new tree:
 None of these runs hit a lethal start, so their recovery never ran. They
 show that the tree change does not affect normal runs. Only the reproduction
 exercises the new path.
+
+**Later the same day** (`../v2-goal-latch-2026-12-06/robots/`), another
+CELISCA mission (seed 1) hit the lethal start on goal B naturally. The new
+tree recovered it: Spin refused, Wait, BackUp, replan, and goal B succeeded
+0.125 m and 6.7° from target by truth.
 
 ## Limits
 

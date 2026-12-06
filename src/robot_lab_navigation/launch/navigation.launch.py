@@ -310,6 +310,22 @@ def _motion_model_overrides(exec_name, motion_model, global_planner_plugin, turn
 
 MPPI_PLUGIN = "nav2_mppi_controller::MPPIController"
 RPP_PLUGIN = "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+# Humble RPP that keeps turning to the goal heading once it has reached the
+# goal position (Jazzy's stateful RPP): Isaac Bumperbot swung through goal
+# B's heading for 70 s at 0.03-0.07 m from a 0.07 m tolerance (2026-12-06).
+GOAL_LATCHING_RPP_PLUGIN = "robot_lab_controller::GoalLatchingRPP"
+
+
+def _rpp_plugin_overrides(local_planner_plugin, arrival, requested):
+    """Swap Nav2's RPP for the goal-latching subclass (``rpp_goal_latch``)."""
+    if requested in ("false", "0", "no", "off"):
+        return {}
+    overrides = {}
+    if local_planner_plugin == RPP_PLUGIN:
+        overrides["FollowPath.plugin"] = GOAL_LATCHING_RPP_PLUGIN
+    if arrival:
+        overrides["Arrival.plugin"] = GOAL_LATCHING_RPP_PLUGIN
+    return overrides
 
 
 def _uses_arrival_controller(local_planner_plugin, motion_model, follow_path_server, requested):
@@ -446,6 +462,7 @@ def _setup(context, *args, **kwargs):
                 'trans_stopped_velocity', 'linear_granularity'))
         elif motion_model == 'omni':
             dwb_params = _dwb_profile_parameters(overlay)
+    rpp_goal_latch = LaunchConfiguration("rpp_goal_latch").perform(context).strip().lower()
     arrival = _uses_arrival_controller(
         local_planner_plugin, motion_model, follow_path_server,
         LaunchConfiguration("arrival_controller").perform(context).strip().lower())
@@ -467,6 +484,10 @@ def _setup(context, *args, **kwargs):
             parameters.append(_arrival_controller_parameters(
                 os.path.join(pkg, "config", config_file),
                 overlay if os.path.exists(overlay) else None))
+        if exec_name in _CONTROLLER_SERVERS:
+            latching = _rpp_plugin_overrides(local_planner_plugin, arrival, rpp_goal_latch)
+            if latching:
+                parameters.append(latching)
         if exec_name == "bt_navigator":
             # Resolve the default behavior tree from the installed package
             # share (portable) instead of an absolute source path.
@@ -606,6 +627,11 @@ def generate_launch_description():
             "arrival_controller", default_value="auto",
             description="auto: MPPI on a differential base gets a Regulated Pure "
                         "Pursuit controller that finishes failed approaches; false: off"),
+        DeclareLaunchArgument(
+            "rpp_goal_latch", default_value="true",
+            description="true: Regulated Pure Pursuit keeps turning to the goal heading once "
+                        "it has reached the goal position (robot_lab_controller::GoalLatchingRPP); "
+                        "false: Nav2's RPP unchanged"),
         DeclareLaunchArgument('car_search_model', default_value='auto',
             description='auto retains current car planning; DUBIN supplies forward-only bicycle-controller paths'),
         DeclareLaunchArgument(

@@ -118,6 +118,8 @@ second's):
     above keeps MPPI's own 7 of 15. `arrival_controller:=false` runs MPPI
     alone.
 
+**Goal latch (2026-12-06).** These tables measured Nav2's own Regulated Pure Pursuit. Since December 6, RPP runs as `robot_lab_controller::GoalLatchingRPP` by default: once the goal position is reached, it keeps turning to the goal heading, and the goal checker keeps that position as reached through replans. To repeat these measurements, pass `rpp_goal_latch:=false` ([evidence](../status/evidence/v2-goal-latch-2026-12-06/README.md)).
+
 **Repeat at one revision (2026-11-22).** V10 re-ran all five on the
 same goals at revision `52964578`:
 - Nav2 RPP, robot_lab pure pursuit and follow-the-gap: 15/15.

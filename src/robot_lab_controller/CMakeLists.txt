@@ -15,11 +15,21 @@ find_package(Eigen3 REQUIRED)
 find_package(dwb_core REQUIRED)
 find_package(dwb_msgs REQUIRED)
 find_package(pluginlib REQUIRED)
+find_package(nav2_core REQUIRED)
+find_package(nav2_util REQUIRED)
+find_package(nav2_regulated_pure_pursuit_controller REQUIRED)
 
 add_library(parallel_steering_critic SHARED src/parallel_steering_critic.cpp)
 ament_target_dependencies(parallel_steering_critic dwb_core dwb_msgs pluginlib)
 pluginlib_export_plugin_description_file(dwb_core parallel_steering_plugin.xml)
 install(TARGETS parallel_steering_critic LIBRARY DESTINATION lib)
+
+add_library(goal_latching_rpp SHARED src/goal_latching_rpp.cpp)
+target_include_directories(goal_latching_rpp PRIVATE include)
+ament_target_dependencies(goal_latching_rpp nav2_core nav2_util
+  nav2_regulated_pure_pursuit_controller pluginlib tf2)
+pluginlib_export_plugin_description_file(nav2_core goal_latching_rpp_plugin.xml)
+install(TARGETS goal_latching_rpp LIBRARY DESTINATION lib)
 
 include_directories(include)
 include_directories(${EIGEN3_INCLUDE_DIR})
@@ -65,6 +75,8 @@ if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
   ament_add_gtest(parallel_steering_critic_test test/test_parallel_steering_critic.cpp)
   ament_target_dependencies(parallel_steering_critic_test dwb_core dwb_msgs pluginlib)
+  ament_add_gtest(goal_latch_test test/test_goal_latch.cpp)
+  target_include_directories(goal_latch_test PRIVATE include)
   # This host's user site carries an anyio pytest plugin that needs a newer
   # pytest than Humble's, so `python3 -m pytest --version` failed and ament
   # silently registered none of these tests.  None of them uses an

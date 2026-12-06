@@ -91,6 +91,22 @@ Two costmaps, because the two jobs differ. The global costmap covers the
 whole house for route planning. The local costmap is a small window that
 moves with the robot and uses the live LiDAR, to dodge things not on the map.
 
+**Finishing a goal.** Close to the goal, the controller only has to turn to
+the goal heading. Nav2 Humble's Regulated Pure Pursuit does that only while
+the goal is within the goal checker's XY tolerance. Just outside it, RPP
+turns to face the goal point a few centimetres away. The controller server
+also resets the goal checker with every replan, once a second. Together they
+can make a robot swing through the goal heading until the progress checker
+gives up.
+
+The lab therefore runs RPP as `robot_lab_controller::GoalLatchingRPP`. Once
+the robot has reached the goal position, it keeps turning to the heading, and
+the checker keeps that position as reached. `rpp_goal_latch:=false` restores
+Nav2's RPP.
+
+When a recovery move is blocked, for example a spin beside a pillar, the
+behaviour tree moves on to waiting and backing up instead of giving up.
+
 ## The control loop
 
 Everything above runs in a loop: sense, estimate, decide, act.
