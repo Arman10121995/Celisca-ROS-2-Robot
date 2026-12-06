@@ -11,6 +11,10 @@
   counting the Isaac reruns after a lidar fix. One Isaac goal aborted while
   turning near a wall, away from any person. One earlier Isaac run never
   started localization.
+- **Contact.** With Bumperbot parked on a walker's path,
+  `actor_collisions:=true` let the walker shove it on every backend:
+  0.46 m in Gazebo, 1.2–1.5 m elsewhere. With the flag off the walker
+  passed through the robot on all four, and the robot stayed put.
 - **Lidar.** Every backend's lidar saw the people where Gazebo's own
   trajectory code puts them: in 97–100 % of the scans where a person was in
   view.
@@ -128,11 +132,32 @@ The robot drives east along the south passage, where `walker_south` paces
   Elsewhere it is within ±3 mm, the stand-in itself. Gazebo agreeing within
   a skin's width means the Python tracks follow Gazebo's own animation live.
 
+### Contact (`contact/`, `run_contact.sh`)
+
+Bumperbot is spawned at (6.5, −2), on `walker_east`'s path, with no goal.
+`scripts/check_actor_contact.py` (run as `sim_nav_mission.sh`'s `CHECKER`)
+records truth for 70 s of simulation time. The walker reaches the robot at
+4.7 s on every backend.
+
+| Backend | Flag on: closest centre | Flag on: robot shoved | Flag on: heading change | Flag off: closest centre | Flag off: robot moved |
+|---|---|---|---|---|---|
+| Gazebo | 0.219 m | 0.461 m | 20° | 0.004 m | 0.000 m |
+| MuJoCo | 0.291 m | 1.231 m | 138° | 0.002 m | 0.000 m |
+| PyBullet | 0.296 m | 1.532 m | 1° | 0.002 m | 0.000 m |
+| Isaac | 0.319 m | 1.300 m | 27° | 0.003 m | 0.000 m |
+
+- **The flag works on every backend.** Without it the walker passes through
+  the robot's centre. With it the robot is pushed off the path once and
+  stays off it, so no later pass touches it. No robot tipped: truth height
+  stayed within 11 mm.
+- **The push differs.** On MuJoCo, PyBullet and Isaac the stand-in is
+  kinematic (infinitely heavy), and it carries the robot 1.2–1.5 m before
+  the robot slides off. Gazebo's collider is an 80 kg body driven to the
+  scripted pose, and it pushed the robot 0.46 m. One run per cell.
+
 ## Limits
 
-- **No contact.** The robot always kept clear, so pushing by a person (the
-  `actor_collisions` path) was not exercised on MuJoCo, PyBullet or Isaac.
-  The 11-15 box push remains the only contact measurement, on Gazebo.
+- **Contact magnitudes differ** across backends by up to 3× (above).
 - **Stand-in shapes.** Off Gazebo a person is a 0.25 m cylinder; legs and
   arms are not modelled.
 - **One map and one robot.** The encounter goals repeat almost the same
@@ -143,6 +168,7 @@ The robot drives east along the south passage, where `walker_south` paces
 ## Reproduce
 
 ```bash
+docs/status/evidence/v2-actor-maps-2026-12-06/run_contact.sh                     # parked robot, flag on and off, four backends
 docs/status/evidence/v2-actor-maps-2026-12-06/run_round.sh                       # main: four backends, seed 1 (CELLS selects)
 CELLS="isaac:1 isaac:2 isaac:3" VARIANT=isaac-visible docs/status/evidence/v2-actor-maps-2026-12-06/run_round.sh
 VARIANT=encounters GOAL_ARGS="--goal-a 7 -7 --goal-b 7.3 3" \

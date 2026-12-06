@@ -50,7 +50,8 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
-python3 "$HERE/sim_nav_mission.py" --timeout "${TIMEOUT:-600}" --trace-out "$OUT.trace.json" "${mode_check[@]}" ${CHECK_ARGS:-} > "$OUT" 2> "$OUT.err"
+# CHECKER replaces the mission checker (e.g. check_actor_contact.py); it gets the same arguments.
+python3 "${CHECKER:-$HERE/sim_nav_mission.py}" --timeout "${TIMEOUT:-600}" --trace-out "$OUT.trace.json" "${mode_check[@]}" ${CHECK_ARGS:-} > "$OUT" 2> "$OUT.err"
 CHECK_RESULT=$?
 [ -s "$OUT" ] || echo '{"error": "checker produced no output"}' > "$OUT"
 exit "$CHECK_RESULT"
