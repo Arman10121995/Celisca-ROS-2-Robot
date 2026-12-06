@@ -4,4 +4,9 @@
          base_class_type="nav2_core::Controller">
     <description>Regulated Pure Pursuit that keeps turning to the goal heading once it has reached the goal position.</description>
   </class>
+  <class name="robot_lab_controller::GoalLatching"
+         type="robot_lab_controller::GoalLatching"
+         base_class_type="nav2_core::Controller">
+    <description>Any Nav2 controller (inner_plugin) with the goal latch: keep a reached goal position through the per-replan goal-checker reset.</description>
+  </class>
 </library>

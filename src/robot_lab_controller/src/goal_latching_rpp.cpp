@@ -26,51 +26,12 @@
 #include "nav2_util/robot_utils.hpp"
 #include "pluginlib/class_list_macros.hpp"
 #include "robot_lab_controller/goal_latch.hpp"
+#include "robot_lab_controller/widened_tolerance.hpp"
 #include "tf2/time.h"
 #include "tf2/utils.h"
 
 namespace robot_lab_controller
 {
-
-namespace
-{
-
-// The real goal checker with a different XY tolerance reported to RPP.
-class WidenedTolerance : public nav2_core::GoalChecker
-{
-public:
-  WidenedTolerance(nav2_core::GoalChecker * checker, double xy)
-  : checker_(checker), xy_(xy) {}
-
-  void initialize(
-    const rclcpp_lifecycle::LifecycleNode::WeakPtr &, const std::string &,
-    const std::shared_ptr<nav2_costmap_2d::Costmap2DROS>) override {}
-  void reset() override {}
-
-  bool isGoalReached(
-    const geometry_msgs::msg::Pose & query_pose, const geometry_msgs::msg::Pose & goal_pose,
-    const geometry_msgs::msg::Twist & velocity) override
-  {
-    return checker_->isGoalReached(query_pose, goal_pose, velocity);
-  }
-
-  bool getTolerances(
-    geometry_msgs::msg::Pose & pose_tolerance, geometry_msgs::msg::Twist & vel_tolerance) override
-  {
-    if (!checker_->getTolerances(pose_tolerance, vel_tolerance)) {
-      return false;
-    }
-    pose_tolerance.position.x = xy_;
-    pose_tolerance.position.y = xy_;
-    return true;
-  }
-
-private:
-  nav2_core::GoalChecker * checker_;
-  double xy_;
-};
-
-}  // namespace
 
 class GoalLatchingRPP : public nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
 {

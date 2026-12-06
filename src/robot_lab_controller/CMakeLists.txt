@@ -24,7 +24,7 @@ ament_target_dependencies(parallel_steering_critic dwb_core dwb_msgs pluginlib)
 pluginlib_export_plugin_description_file(dwb_core parallel_steering_plugin.xml)
 install(TARGETS parallel_steering_critic LIBRARY DESTINATION lib)
 
-add_library(goal_latching_rpp SHARED src/goal_latching_rpp.cpp)
+add_library(goal_latching_rpp SHARED src/goal_latching_rpp.cpp src/goal_latching_controller.cpp)
 target_include_directories(goal_latching_rpp PRIVATE include)
 ament_target_dependencies(goal_latching_rpp nav2_core nav2_util
   nav2_regulated_pure_pursuit_controller pluginlib tf2)

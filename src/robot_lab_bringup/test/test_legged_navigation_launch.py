@@ -305,11 +305,17 @@ def test_rpp_latches_the_goal_position_by_default():
         'Arrival.plugin': latching}
     assert navigation._rpp_plugin_overrides(navigation.RPP_PLUGIN, True, 'false') == {}
     assert navigation._rpp_plugin_overrides('dwb_core::DWBLocalPlanner', False, 'true') == {}
+    # MPPI gets the latch only on request, through the generic wrapper.
+    assert navigation._mppi_latch_overrides(navigation.MPPI_PLUGIN, 'false') == {}
+    assert navigation._mppi_latch_overrides(navigation.MPPI_PLUGIN, 'true') == {
+        'FollowPath.plugin': navigation.GOAL_LATCHING_PLUGIN,
+        'FollowPath.inner_plugin': navigation.MPPI_PLUGIN}
+    assert navigation._mppi_latch_overrides(navigation.RPP_PLUGIN, 'true') == {}
     plugins = ET.parse(os.path.join(os.path.dirname(__file__), '..', '..', 'robot_lab_controller',
                                     'goal_latching_rpp_plugin.xml'))
-    declared = plugins.getroot().find('class')
-    assert declared.get('name') == latching
-    assert declared.get('base_class_type') == 'nav2_core::Controller'
+    declared = {c.get('name'): c.get('base_class_type') for c in plugins.getroot().iter('class')}
+    assert declared == {latching: 'nav2_core::Controller',
+                        navigation.GOAL_LATCHING_PLUGIN: 'nav2_core::Controller'}
 
 
 def test_mppi_on_a_differential_base_gets_the_arrival_controller():
