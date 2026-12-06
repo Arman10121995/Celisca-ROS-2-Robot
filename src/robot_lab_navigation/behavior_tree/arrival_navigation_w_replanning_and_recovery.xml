@@ -16,10 +16,26 @@
                     <FollowPath path="{path}" controller_id="Arrival"/>
                 </RecoveryNode>
             </PipelineSequence>
+            <!-- 2026-12-06 (V8): MOLAR stopped beside a CELISCA pillar with
+                 its AMCL estimate 0.09 m towards it, inside the footprint's
+                 0.31 m inscribed radius, so every replan failed ("Starting
+                 point in lethal space"). Spin refused to turn ("Collision
+                 Ahead") and, as the first step of a strict sequence, ended
+                 the goal. A refused move no longer ends the recovery: spin
+                 if it can, wait, then back away, else drive a short way
+                 forward, as the car and forward-arc trees do. Every move is
+                 collision-checked. -->
             <Sequence>
-                <Spin spin_dist="1.57"/>
+                <Fallback>
+                    <Spin spin_dist="1.57"/>
+                    <AlwaysSuccess/>
+                </Fallback>
                 <Wait wait_duration="5.0"/>
-                <BackUp backup_dist="0.30" backup_speed="0.15"/>
+                <Fallback>
+                    <BackUp backup_dist="0.30" backup_speed="0.15"/>
+                    <DriveOnHeading dist_to_travel="0.20" speed="0.15" time_allowance="5"/>
+                    <AlwaysSuccess/>
+                </Fallback>
             </Sequence>
         </RecoveryNode>
     </BehaviorTree>

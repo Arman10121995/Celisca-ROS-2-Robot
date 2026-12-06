@@ -95,6 +95,22 @@ def test_car_tree_backs_up_and_retries_more_than_once():
     assert recovery.find('.//Spin') is None
 
 
+@pytest.mark.parametrize('name', ['simple', 'arrival', 'lattice'])
+def test_spin_trees_go_on_after_a_refused_move(name):
+    # V8 (2026-12-06): MOLAR's estimate sat inside the inscribed radius of a
+    # CELISCA pillar, Spin refused ("Collision Ahead") and, as the first step
+    # of a strict sequence, aborted goal B. A refused spin or back-up must
+    # not end the recovery.
+    import xml.etree.ElementTree as ET
+    src = Path(__file__).resolve().parents[2]
+    tree = ET.parse(src/f'robot_lab_navigation/behavior_tree/{name}_navigation_w_replanning_and_recovery.xml')
+    recovery = tree.getroot().find('BehaviorTree/RecoveryNode/Sequence')
+    assert [child.tag for child in recovery] == ['Fallback', 'Wait', 'Fallback']
+    spin, escape = recovery.findall('Fallback')
+    assert [child.tag for child in spin] == ['Spin', 'AlwaysSuccess']
+    assert [child.tag for child in escape] == ['BackUp', 'DriveOnHeading', 'AlwaysSuccess']
+
+
 def test_behavior_server_provides_the_car_escape():
     import yaml
     src = Path(__file__).resolve().parents[2]

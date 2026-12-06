@@ -18,6 +18,10 @@ stop made only 3 of 6 tuning goals identical across planners on
   overlapped a mapped obstacle);
 * final position/heading error after one simulated second of settling.
 
+``--goal X Y`` (repeatable) sends fixed goals instead of seeded ones, with
+the same heading rule (along the line from the previous goal, the first
+from the start).
+
 Prints one JSON report; ``--trace-out`` saves the raw truth trace.
 """
 import argparse
@@ -73,7 +77,7 @@ class Trial(Mission):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--base', default='base_footprint')
-    parser.add_argument('--seed', type=int, required=True)
+    parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--goals', type=int, default=3)
     parser.add_argument('--min-path', type=float, default=3.0)
     parser.add_argument('--max-path', type=float, default=10.0)
@@ -83,8 +87,12 @@ def main(argv=None):
     parser.add_argument('--start', type=float, nargs=2, metavar=('X', 'Y'),
                         help='map-frame start the goal sequence is drawn from '
                              '(default: the localized pose at the start)')
+    parser.add_argument('--goal', type=float, nargs=2, action='append', metavar=('X', 'Y'),
+                        help='a fixed map-frame goal (repeatable) instead of the seeded choice')
     parser.add_argument('--trace-out')
     args = parser.parse_args(argv)
+    if args.goal:
+        args.goals = len(args.goal)
     rclpy.init()
     node = Trial()
     rng = np.random.default_rng(args.seed)
@@ -107,7 +115,8 @@ def main(argv=None):
     report['sequence_start'] = [round(v, 3) for v in anchor]
     for index in range(args.goals):
         start = node.pose(args.base)
-        goal = pick_goal(node.map, anchor, rng, args.robot_radius, args.min_path, args.max_path)
+        goal = (dict(x=args.goal[index][0], y=args.goal[index][1]) if args.goal else
+                pick_goal(node.map, anchor, rng, args.robot_radius, args.min_path, args.max_path))
         if goal is None:
             report['goals'].append(dict(index=index, outcome='no_goal', start=start))
             break
