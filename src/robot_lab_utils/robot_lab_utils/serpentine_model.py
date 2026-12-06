@@ -5,6 +5,9 @@ import numpy as np
 import yaml
 
 
+# Reverse commands below this share of max_speed keep the forward yaw bias.
+REVERSE_BIAS_FRACTION = .1
+
 class SerpentineModel:
     def __init__(self,description,config):
         from pathlib import Path
@@ -72,8 +75,11 @@ class SerpentineModel:
         commands on MuJoCo and PyBullet (2026-11-20); the amplitude law alone
         barely changes speed. Surge speed follows the wave frequency, so the
         frequency follows the command.
+
+        Reverse surge runs the phase backwards (negative rate), so the wave
+        shape stays continuous through zero speed (2026-12-06).
         """
-        return self.intensity(velocity)
+        return self.intensity(velocity)*(-1. if float(velocity[0]) < 0 else 1.)
 
     def targets(self,phase,velocity,previous,gait,spine_phase=0.,spine_freq=1.):
         if gait!='serpenoid' or abs(velocity[1])>1e-9:raise ValueError('The wheeled snake supports serpenoid surge/yaw, not strafe or leg schedules')
@@ -82,11 +88,16 @@ class SerpentineModel:
         if intensity<.01:return np.asarray(previous).copy(),None,{}
         amplitude=self.config['wave_amplitude']*math.sqrt(intensity)
         # With this head-to-tail source chain, increasing spatial phase drives
-        # the passive wheels backward. Reverse time phase for forward surge.
-        direction=1. if linear<0 else -1.
-        angles=2*math.pi*(direction*phase+np.arange(len(self.names))*self.config['wave_cycles']/len(self.names)+spine_phase)
+        # the passive wheels backward: the wave runs in -phase, and reverse
+        # surge runs the phase backwards (phase_rate). Flipping the phase's
+        # sign here for a reverse command instead made a tiny reverse command
+        # near a Nav2 goal jump every joint target at once; the burst threw
+        # lab_snake 0.19 m past the goal (MuJoCo, 2026-12-06).
+        angles=2*math.pi*(-phase+np.arange(len(self.names))*self.config['wave_cycles']/len(self.names)+spine_phase)
         # Along the source head-to-tail chain, forward left curvature needs
-        # negative joint bias. Reverse travel reverses that curvature/yaw law.
+        # negative joint bias. Clear reverse travel reverses that curvature/yaw
+        # law; a small reverse command keeps the forward one.
+        direction=1. if linear<-REVERSE_BIAS_FRACTION else -1.
         target=amplitude*np.sin(angles)+direction*.07*max(-1.,min(1.,yaw))
         return np.clip(target,self.lower,self.upper),None,{}
 

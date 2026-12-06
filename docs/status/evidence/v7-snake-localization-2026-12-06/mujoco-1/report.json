@@ -1,0 +1,51 @@
+[
+ {
+  "robot": "lab_snake",
+  "map": "nav_empty",
+  "spawn": null,
+  "simulator": "mujoco",
+  "acquisition": {
+   "run": "robot_lab_runtime/v7-snake-localization-20261206/mujoco-1/runs/ae78f99fd8a2413f889c9a62f7137f33",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "robot_lab_runtime/gait_sessions/lab_snake-ju3db78t/saved_maps/map-e3b2c60eb9/map.yaml",
+   "known_cells": 32313,
+   "start": [
+    -0.2726237336281196,
+    -0.45161308738375394,
+    0.03227711476907996
+   ]
+  },
+  "navigation": {
+   "run": "robot_lab_runtime/v7-snake-localization-20261206/mujoco-1/runs/4fdfa9b83b874a90beb6e02c47cf271e",
+   "goal": [
+    0.22711583594856882,
+    -0.4354773320774097,
+    0.03227711476907996
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      0.22711583594856882,
+      -0.4354773320774097,
+      0.03227711476907996
+     ],
+     "physical_pose": [
+      0.10303965185980622,
+      -0.48224458001887915,
+      0.0036311740519680974
+     ],
+     "linear_m_s": 0.0035465851535024765,
+     "angular_rad_s": 0.00012032842779434067,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ }
+]

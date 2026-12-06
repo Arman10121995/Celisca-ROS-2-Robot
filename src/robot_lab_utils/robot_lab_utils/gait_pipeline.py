@@ -100,11 +100,18 @@ def pipeline(task, description_file, config, pose, map_profile, folder, model,
             # A passive-wheel articulated body cannot pivot like a differential
             # base. Plan curvature-bounded paths and keep the local controller
             # from requesting stationary heading rotations.
+            # Forward-only planning (DUBIN, no RPP reversing) was tried on
+            # 2026-12-06 and also passed 1 of 3 saved-map goals: the snake drove
+            # past beside the goal and had no forward path back. Reversing stays.
             params['planner_server']['ros__parameters']['GridBased'].update(
                 plugin='nav2_smac_planner/SmacPlannerHybrid',motion_model_for_search='REEDS_SHEPP',
                 minimum_turning_radius=2.,angle_quantization_bins=72,allow_unknown=False)
             follow.update(use_rotate_to_heading=False,allow_reversing=True,lookahead_dist=.6,min_lookahead_dist=.4,max_lookahead_dist=1.)
-            params['controller_server']['ros__parameters']['general_goal_checker'].update(xy_goal_tolerance=.04,yaw_goal_tolerance=.08)
+            # 0.10 m / 0.12 rad inside the 0.15 m / 0.15 rad physical contract.
+            # At 0.04 m / 0.08 rad the snake, which barely moves at its 0.005
+            # m/s approach command, dithered 0.064 m from the goal by truth until
+            # "Failed to make progress" (MuJoCo, 2026-12-06).
+            params['controller_server']['ros__parameters']['general_goal_checker'].update(xy_goal_tolerance=.1,yaw_goal_tolerance=.12)
             local=params['local_costmap']['local_costmap']['ros__parameters']
             # The complete head-centred envelope must fit inside its rolling
             # window. The differential-base 3 m window clipped this 3.5 m
@@ -117,6 +124,12 @@ def pipeline(task, description_file, config, pose, map_profile, folder, model,
             params['amcl']['ros__parameters'].update(robot_model_type='nav2_amcl::OmniMotionModel',
                 alpha1=.01,alpha2=.01,alpha3=.03,alpha4=.01,alpha5=.03)
         params['amcl']['ros__parameters']['initial_pose']['yaw']=initial['yaw']+model.config['forward_yaw']
+        # The configured pose is the odometry origin; the robot may have moved
+        # before AMCL starts (lab_snake crept 0.10 m back while arming).
+        origin=params['amcl']['ros__parameters']['initial_pose']
+        nodes.append(Node(package='robot_lab_utils',executable='gait_initial_pose.py',parameters=[dict(use_sim_time=True,
+            origin_x=float(origin['x']),origin_y=float(origin['y']),origin_yaw=float(origin['yaw']),
+            odom_frame=params['amcl']['ros__parameters']['odom_frame_id'],base_frame=params['amcl']['ros__parameters']['base_frame_id'])],output='screen'))
         params['amcl']['ros__parameters'].update(update_min_d=.01,update_min_a=.02)
         for costmap in ('local_costmap','global_costmap'):
             params[costmap][costmap]['ros__parameters']['inflation_layer']['inflation_radius']=float(radius+.15)

@@ -1,0 +1,31 @@
+[
+ {
+  "robot": "lab_snake",
+  "map": "nav_empty",
+  "spawn": null,
+  "simulator": "mujoco",
+  "acquisition": {
+   "run": "robot_lab_runtime/v7-snake-localization-20261206/final-mujoco-1/runs/7e7893a246e6418eb504725415a3c0e7",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "robot_lab_runtime/gait_sessions/lab_snake-tl7iljrt/saved_maps/map-d06fc55e79/map.yaml",
+   "known_cells": 37446,
+   "start": [
+    -0.2730024429439997,
+    -0.45168566556029216,
+    0.031798706646964874
+   ]
+  },
+  "navigation": {
+   "run": "robot_lab_runtime/v7-snake-localization-20261206/final-mujoco-1/runs/652aab458e0c4f67bfdbbc059b7f3044",
+   "goal": [
+    0.22674478892001043,
+    -0.4357889915603859,
+    0.031798706646964874
+   ],
+   "success": false,
+   "reason": "Native Nav2 terminal status 6",
+   "measurements": []
+  }
+ }
+]

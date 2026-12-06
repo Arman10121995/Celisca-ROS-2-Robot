@@ -108,3 +108,16 @@ def test_goal_terminal_holds_shape_and_refuses_queued_old_velocity():
     np.testing.assert_array_equal(node.targets,target);assert node.phase==.37
     assert np.linalg.norm(node.filtered)==0 and not node.navigation_motion_active
     stale=Twist();stale.linear.x=.08;GaitController.nav_drive(node,stale);assert calls==[]
+
+
+def test_a_small_reverse_command_keeps_the_wave_shape_and_runs_its_phase_backwards():
+    """A tiny reverse command near a Nav2 goal flipped every target at once (MuJoCo, 2026-12-06)."""
+    body=model()
+    forward,_,_=body.targets(.316,[.005,0,0],body.initial,'serpenoid')
+    reverse,_,_=body.targets(.316,[-.005,0,0],body.initial,'serpenoid')
+    np.testing.assert_allclose(reverse,forward)
+    assert body.phase_rate([.04,0,0])>0>body.phase_rate([-.04,0,0])
+    # Running the phase backwards from the same shape gives the reverse wave.
+    ahead,_,_=body.targets(.32,[-.04,0,0],body.initial,'serpenoid')
+    behind,_,_=body.targets(.31,[-.04,0,0],body.initial,'serpenoid')
+    assert np.max(np.abs(ahead-behind))<.05

@@ -61,6 +61,15 @@ after reloading the acquired 2D map. Both goals physically settle within
 0.15 m / 0.15 rad, below 0.03 m/s and 0.05 rad/s for 1 simulated second.
 Arrival holds the current shape; straightening after action success previously
 moved the head outside tolerance. [Actual results and limitations](../status/native-forms-2026-10-30.md).
+
+December 6, 2026: AMCL now starts where the snake actually is. It used to
+start at the spawn pose although the wave's settling had crept the snake
+0.03–0.10 m, which left saved-map goals 0.10–0.21 m short. Reverse commands
+now run the wave backwards continuously instead of jumping every joint
+target. The snake goal checker is 0.10 m / 0.12 rad, inside the contract.
+Saved-map goals still pass only 1 in 3 on MuJoCo: the wave answers speed
+changes slowly, so fine positioning near a goal is open
+([round](../status/evidence/v7-snake-localization-2026-12-06/README.md)).
 Earlier backward-wave, clipped-costmap, missing static sensor TF and
 rolling-odometry failures are retained. Longer curved/reverse routes, 3D-map
 relocalization, terrain and other backends remain separate acceptance.

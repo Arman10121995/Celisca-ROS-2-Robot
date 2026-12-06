@@ -51,6 +51,7 @@ install(PROGRAMS
   ${PROJECT_NAME}/gait_controller.py
   ${PROJECT_NAME}/gait_odometry.py
   ${PROJECT_NAME}/serpentine_odometry.py
+  ${PROJECT_NAME}/gait_initial_pose.py
   ${PROJECT_NAME}/gait_sensor_relay.py
   ${PROJECT_NAME}/gait_gazebo_adapter.py
   ${PROJECT_NAME}/map_archive.py
