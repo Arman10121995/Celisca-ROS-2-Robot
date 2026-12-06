@@ -23,6 +23,7 @@ import hashlib
 import json
 import math
 import os
+import queue
 import re
 import signal
 import struct
@@ -191,6 +192,21 @@ def _write_binary_stl(vertices, faces, path):
                 handle.write(struct.pack("<3f", *corner))
             handle.write(struct.pack("<H", 0))
     return path
+
+
+# A ready runtime sends a state event every physics step, even far below
+# real time (the octopod ran at 0.05x).  Twice in 387 recorded launches
+# (2026-10-19, 2026-12-06) it reported ready and never stepped, and the stack
+# waited 600 s for odometry with no error.
+RUNTIME_STALL_S = 30.0
+
+
+def runtime_stall_seconds(ready_wall, feedback_wall, now, limit=RUNTIME_STALL_S):
+    """Seconds without a physics state since readiness, once beyond *limit*; else None."""
+    if ready_wall is None:
+        return None
+    since = now - max(ready_wall, feedback_wall)
+    return since if since > limit else None
 
 
 def _group_alive(pgid):
@@ -374,6 +390,12 @@ class IsaacSpawner(Node):
         from robot_lab_utils.reset_notifications import ResetNotifications
         self._reset_notifications = ResetNotifications(self)
         self._ready = False
+        self._ready_wall = None
+        self._stall_reported = False
+        self._outbox_lock = threading.Lock()
+        self._outbox = None
+        self._writer_proc = None
+        self._dropped_writes = 0
         self._health_timer = self.create_timer(
             1.0, self._publish_health,
             clock=Clock(clock_type=ClockType.SYSTEM_TIME))
@@ -466,9 +488,8 @@ class IsaacSpawner(Node):
             with self._lock:
                 sim_time = (self._state or {}).get('t')
             try:
-                proc.stdin.write(json.dumps({"joint_targets": self._policy_targets.targets(
+                self._send(proc, json.dumps({"joint_targets": self._policy_targets.targets(
                     None if sim_time is None else float(sim_time)), **camera_request}) + "\n")
-                proc.stdin.flush()
             except Exception:
                 pass
             return
@@ -559,10 +580,43 @@ class IsaacSpawner(Node):
             joint_targets = {"velocity": targets.velocity, "position": targets.position}
             if efforts:
                 joint_targets['effort'] = efforts
-            proc.stdin.write(json.dumps({"joint_targets": joint_targets, **camera_request}) + "\n")
-            proc.stdin.flush()
+            self._send(proc, json.dumps({"joint_targets": joint_targets, **camera_request}) + "\n")
         except Exception:
             pass
+
+    def _send(self, proc, line, droppable=True):
+        """Queue one line for the runtime's stdin; the executor never blocks on it.
+
+        A runtime that stops reading (SIGSTOP in the 2026-12-06 check; a hang
+        after readiness in two recorded launches) filled the pipe, blocked the
+        drive write and with it every timer, so the stall was never reported.
+        Drive targets are resent every cycle: a full outbox drops them.
+        """
+        with self._outbox_lock:
+            if self._writer_proc is not proc:
+                self._outbox = queue.Queue(maxsize=64)
+                self._writer_proc = proc
+                threading.Thread(target=self._write_loop, args=(proc, self._outbox),
+                                 daemon=True).start()
+            outbox = self._outbox
+        try:
+            outbox.put_nowait(line)
+        except queue.Full:
+            if droppable:
+                self._dropped_writes += 1
+                return False
+            outbox.put(line, timeout=5.0)
+        return True
+
+    @staticmethod
+    def _write_loop(proc, outbox):
+        while True:
+            line = outbox.get()
+            try:
+                proc.stdin.write(line)
+                proc.stdin.flush()
+            except (OSError, ValueError):
+                return
 
     def _base_moving(self, measured):
         """Base motion from the pose change over the last 0.25 s of sim time.
@@ -1099,6 +1153,7 @@ class IsaacSpawner(Node):
                             self._root_offset = root_offset
                             self._spawned = True
                         # Signal readiness (R2.3).
+                        self._ready_wall = time.monotonic()
                         self._ready = True
                         self._ready_pub.publish(Bool(data=True))
                         self.get_logger().info(
@@ -1196,8 +1251,7 @@ class IsaacSpawner(Node):
                 if self._drive is not None:
                     self._drive.reset()
                 self._reset_ack.clear()
-                self._proc.stdin.write('{"reset": true}\n')
-                self._proc.stdin.flush()
+                self._send(self._proc, '{"reset": true}\n', droppable=False)
                 completed = self._reset_ack.wait(timeout=10)
                 response.success = completed and self._reset_error is None
                 response.message = ('Isaac physical reset acknowledged' if response.success else
@@ -1281,7 +1335,20 @@ class IsaacSpawner(Node):
         status.name = "isaac_spawner"
         status.hardware_id = "isaac"
 
-        if self._ready and self._proc is not None:
+        stalled = runtime_stall_seconds(
+            self._ready_wall, self._articulation_feedback_wall, time.monotonic())
+        if self._ready and self._proc is not None and stalled is not None:
+            status.level = DiagnosticStatus.ERROR
+            status.message = "runtime stalled: no physics state for %.0f s" % stalled
+            if not self._stall_reported:
+                self.get_logger().error(
+                    "Isaac runtime stalled: ready, but no physics state for %.0f s; "
+                    "odometry, scans and the clock are frozen. Restart the session." % stalled)
+                self._stall_reported = True
+        elif self._ready and self._proc is not None:
+            if self._stall_reported:
+                self.get_logger().info("Isaac runtime stepping again")
+                self._stall_reported = False
             status.level = DiagnosticStatus.OK
             status.message = "running"
         elif self._proc is None:
@@ -1292,6 +1359,7 @@ class IsaacSpawner(Node):
             status.message = "not ready"
 
         status.values.append(KeyValue(key="ready", value=str(self._ready)))
+        status.values.append(KeyValue(key="dropped_writes", value=str(self._dropped_writes)))
         status.values.append(
             KeyValue(key="spawned", value=str(self._spawned)))
         status.values.append(

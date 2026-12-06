@@ -283,6 +283,7 @@ as in `docs/status/evidence/myagv-pro-2026-11-12/`.
 | drives in Gazebo, not elsewhere | contact model exists only in Gazebo | a portable variant (the myAGV roller variant) |
 | arm commands refused, "fault/ownership/watchdog hold" | the base counts as moving (arm reaction rocks a light base) | raise `base_motion_limits` within the 0.15 m/s / 0.3 rad/s cap |
 | drive does nothing just after spawn | an articulation is still settling and inhibits the base | wait for *Base Drive available*; the drive screen waits automatically |
+| Isaac: no odometry, scan or clock after "Isaac runtime ready" | the Kit runtime hung before its first physics step (about 1 in 200 launches, cause open) | `/robot_lab/health` says "runtime stalled" after 30 s; restart the session |
 | mode greyed out in the GUI | a missing feature (hover for the reason) or the simulator is not listed | add the measured feature/simulator, or tick the experimental switch |
 
 ## Try it
