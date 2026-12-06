@@ -150,6 +150,9 @@ def _build_mujoco_actions(context):
             LaunchConfiguration("perturbation_axis"), value_type=int),
         "publish_rate": 250.0 if high_rate_effort else 50.0,
         "world_xml": mujoco_xml,
+        # Scripted <actor>s of the SDF world move as mocap bodies.
+        "actor_world": LaunchConfiguration("world_path"),
+        "actor_collisions": ParameterValue(LaunchConfiguration("actor_collisions"), value_type=bool),
         "noslip_iterations": ParameterValue(LaunchConfiguration('noslip_iterations'), value_type=int),
         "workcell_rgbd_pose": ParameterValue(LaunchConfiguration('workcell_rgbd_pose'), value_type=str),
         "robot_name": robot_name,
@@ -317,6 +320,8 @@ def generate_launch_description():
             description="Spawn roll (rad) about body x. Nonzero places a "
                         "fallen pose for get-up tests."),
         DeclareLaunchArgument("use_sim_time", default_value="true"),
+        DeclareLaunchArgument('actor_collisions', default_value='false',
+                              description='Scripted world actors push the robot (they are always seen by sensors).'),
         DeclareLaunchArgument('sensor_faults', default_value='',description='Seeded live sensor-fault scenario YAML'),
         DeclareLaunchArgument("gui", default_value="true"),
         DeclareLaunchArgument(

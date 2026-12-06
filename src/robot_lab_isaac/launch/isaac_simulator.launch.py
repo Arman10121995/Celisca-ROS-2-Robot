@@ -124,6 +124,7 @@ def _build_isaac_actions(context):
     spawner_params = {
         "world_stage": stage_path,
         "world_path": sdf_path,
+        "actor_collisions": ParameterValue(LaunchConfiguration("actor_collisions"), value_type=bool),
         "model": LaunchConfiguration("model"),
         "robot_name": robot_name,
         "robot_package": robot_package,
@@ -237,6 +238,8 @@ def generate_launch_description():
         DeclareLaunchArgument("spawn_z", default_value="0.0"),
         DeclareLaunchArgument("spawn_yaw", default_value="0.0"),
         DeclareLaunchArgument("use_sim_time", default_value="true"),
+        DeclareLaunchArgument('actor_collisions', default_value='false',
+                              description='Scripted world actors push the robot (they are always seen by sensors).'),
         DeclareLaunchArgument('sensor_faults', default_value='',description='Seeded live sensor-fault scenario YAML'),
         DeclareLaunchArgument("gui", default_value="true"),
         DeclareLaunchArgument(

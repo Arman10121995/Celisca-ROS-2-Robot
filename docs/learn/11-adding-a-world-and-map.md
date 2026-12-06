@@ -44,8 +44,18 @@ visuals.
 - Use SI units and a floor at z = 0.
 - Primitives (`box`, `cylinder`, `sphere`, `plane`), meshes, `model://`
   includes and `<heightmap>` terrain are understood by every backend.
-  `<actor>` (scripted people) and `<polyline>` are Gazebo-only; the MuJoCo
-  generator skips them and reports it.
+  `<polyline>` is Gazebo-only; the MuJoCo generator skips it and reports it.
+- An `<actor>` with a `<script><trajectory><waypoint>` list (scripted
+  people or traffic) walks in Gazebo, and on MuJoCo, PyBullet and Isaac a
+  cylinder or box stand-in follows the same path
+  (`robot_lab_utils/actor_motion.py`, which matches Gazebo's spline). Every
+  backend's lidar and camera see it. With `actor_collisions:=true` it also
+  pushes the robot. Use the `tension="1"` attribute on `<trajectory>`:
+  at the default 0 the spline overshoots a waypoint where the actor pauses,
+  by 1.5 m in a 6 m walk with a 1 s turn. Classic
+  `<animation><script><control>` actors do not move in Fortress or
+  anywhere else. Actors stay out of the occupancy map; see `nav_dynamic`
+  (`tools/gen_dynamic_arenas.py`).
 - For an imported world (a dataset, a vendor scene), keep the original
   untouched on the SSD and generate a derived copy, as the installed dataset
   worlds do (`scripts/provision_extension_assets.py`). Their profiles live in

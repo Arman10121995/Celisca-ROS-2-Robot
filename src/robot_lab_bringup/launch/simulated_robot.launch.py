@@ -1247,6 +1247,8 @@ def _build_simulation_actions(context):
         }
         if _launch_value(context, "sensor_faults").strip():
             display_args["sensor_faults"] = _launch_value(context, "sensor_faults").strip()
+        if simulator in ("mujoco", "pybullet", "isaac"):
+            display_args["actor_collisions"] = _launch_value(context, "actor_collisions").strip().lower() or "false"
         display_args.update(drive_args)
         workcell_pose = map_config.get('workcell_rgbd_pose') if (
             simulator in ('mujoco', 'pybullet') and not robot_free and robot_config.get('articulation')
@@ -2253,7 +2255,7 @@ def generate_launch_description():
         DeclareLaunchArgument("sim_seed", default_value="",
                               description="R7: seed the simulator's own random generator (Gazebo sensor noise)"),
         DeclareLaunchArgument("actor_collisions", default_value="false",
-                              description="R6.2: Gazebo actors get moving collision bodies (robots can touch people/traffic)"),
+                              description="R6.2: scripted actors push robots (Gazebo collision bodies; MuJoCo/PyBullet/Isaac actor bodies, which sensors always see)"),
         DeclareLaunchArgument("localization_relocalize", default_value="false",
                               description="V9: the localization health monitor relocalizes AMCL when its score stays degraded"),
         DeclareLaunchArgument("amcl_recovery", default_value="false",

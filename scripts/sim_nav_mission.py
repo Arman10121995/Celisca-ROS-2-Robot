@@ -214,6 +214,9 @@ def main(argv=None):
     parser.add_argument('--max-yaw-error-deg', type=float, default=15.0,
                         help='0 skips the heading check (position goals, e.g. cars)')
     parser.add_argument('--seed', type=int, default=1)
+    parser.add_argument('--goal-a', type=float, nargs=2, metavar=('X', 'Y'),
+                        help='fixed goal A instead of a seeded choice (e.g. across an actor path)')
+    parser.add_argument('--goal-b', type=float, nargs=2, metavar=('X', 'Y'), help='fixed goal B, with --goal-a')
     parser.add_argument('--trace-out', help='save the truth and /cmd_vel traces')
     parser.add_argument('--drive-node', default='mujoco_spawner')
     parser.add_argument('--expected-steering-mode', choices=('ackermann', 'crab', 'in_phase', 'pivot'))
@@ -242,6 +245,11 @@ def main(argv=None):
     node.spin_until(lambda: False, 5.0)
     start = node.pose(args.base)
     goal_a, goal_b, problem = choose_goals(node.map, start, args.robot_radius, rng)
+    if args.goal_a:
+        goal_a = dict(x=args.goal_a[0], y=args.goal_a[1], fixed=True,
+                      straight_m=float(math.hypot(args.goal_a[0]-start[0], args.goal_a[1]-start[1])))
+        goal_b = dict(x=args.goal_b[0], y=args.goal_b[1], fixed=True) if args.goal_b else None
+        problem = None
     report.update(start=[round(v, 3) for v in start], goal_a=goal_a, goal_b=goal_b)
     if goal_a is None:
         report['error'] = problem

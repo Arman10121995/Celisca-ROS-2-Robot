@@ -265,6 +265,8 @@ class IsaacSpawner(Node):
         super().__init__("isaac_spawner")
         self.declare_parameter("world_stage", "")
         self.declare_parameter("world_path", "")
+        # Scripted <actor>s move as kinematic bodies; they push the robot only with this.
+        self.declare_parameter("actor_collisions", False)
         self.declare_parameter("robot_name", "bumperbot")
         self.declare_parameter("robot_package", "robot_lab_robots")
         self.declare_parameter("robot_xacro", "")
@@ -812,6 +814,7 @@ class IsaacSpawner(Node):
         # own SDF reader ignored primitives, poses and model:// includes.
         cfg["world_shapes"] = self._world_shapes(cfg["world_path"])
         cfg["free_bodies"] = self._free_bodies(cfg["world_path"])
+        cfg["actor_collisions"] = bool(self.get_parameter("actor_collisions").value)
         cfg['joint_springs'] = springs
         cfg['trace_links'] = [name for name in str(self.get_parameter('trace_links').value or '').split(',') if name]
         # MOLAR's deck belt (R11): the runtime gives the deck a PhysX surface

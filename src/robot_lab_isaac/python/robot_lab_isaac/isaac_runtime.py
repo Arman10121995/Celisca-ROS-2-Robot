@@ -196,9 +196,12 @@ def _prepare_scan(cfg, dt, robot, stage):
     offsets = scan_cfg.get("offsets") or {}
     base = root_body if root_body in offsets else scan_cfg.get("urdf_root", "")
     offset = offsets.get(base) or _DEFAULT_SCAN_OFFSET
+    # Scripted actors (/World/actors, kinematic) are obstacles, not robot
+    # bodies; until 2026-12-06 they were skipped and the lidar never saw them.
+    # Loose objects stay ignored, as before (a payload rides on the deck).
     ignored = {str(prim.GetPath()) for prim in stage.Traverse()
                if prim.HasAPI(UsdPhysics.RigidBodyAPI)
-               and not str(prim.GetPath()).startswith("/World/map/")}
+               and not str(prim.GetPath()).startswith(("/World/map/", "/World/actors/"))}
     query = scene_query()
 
     def cast(origin, direction, distance, report):
@@ -1405,6 +1408,68 @@ def _add_free_bodies(world, bodies):
     return created
 
 
+def _add_actors(world, world_path):
+    """A kinematic stand-in per scripted world actor (robot_lab_utils.actor_motion).
+
+    PhysX ray casts (the lidar) and cameras see them; _move_actors sets their
+    scripted pose before every step. Returns [(track, rigid prim)].
+    """
+    import re
+
+    import numpy as np
+    from isaacsim.core.prims import SingleRigidPrim
+    from isaacsim.core.utils.stage import get_current_stage
+    from pxr import Gf, UsdGeom, UsdPhysics
+
+    from robot_lab_utils.actor_motion import actor_tracks
+    stage = get_current_stage()
+    actors = []
+    for track in actor_tracks(world_path):
+        actor = track.actor
+        path = '/World/actors/' + re.sub(r"[^A-Za-z0-9_]", "_", actor['name'])
+        UsdGeom.Xform.Define(stage, path)
+        if actor['shape'] == 'box':
+            geometry = UsdGeom.Cube.Define(stage, path + '/geometry')
+            geometry.CreateSizeAttr(1.)
+            geometry.AddScaleOp().Set(Gf.Vec3f(*actor['size']))
+        else:
+            geometry = UsdGeom.Cylinder.Define(stage, path + '/geometry')
+            geometry.CreateRadiusAttr(actor['size'][0])
+            geometry.CreateHeightAttr(actor['size'][1])
+            geometry.CreateAxisAttr('Z')
+        geometry.CreateDisplayColorAttr([Gf.Vec3f(.85, .55, .3)])
+        UsdPhysics.CollisionAPI.Apply(geometry.GetPrim())
+        body = UsdPhysics.RigidBodyAPI.Apply(stage.GetPrimAtPath(path))
+        body.CreateKinematicEnabledAttr(True)
+        pose = track.pose(0.) or (0., 0., actor['half_height'], 0.)
+        prim = SingleRigidPrim(prim_path=path, name='actor_' + path.rsplit('/', 1)[1],
+                               position=np.array(pose[:3]),
+                               orientation=np.array(_isaac_quat_from_yaw(pose[3])))
+        world.scene.add(prim)
+        actors.append((track, prim))
+    if actors:
+        _emit({"event": "log", "msg": "Actors: %s" % [track.actor['name'] for track, _ in actors]})
+    return actors
+
+
+def _filter_actor_contacts(actors, robot_path):
+    """Without actor_collisions, actors pass through the robot; rays still see them."""
+    from isaacsim.core.utils.stage import get_current_stage
+    from pxr import UsdPhysics
+    stage = get_current_stage()
+    for _, prim in actors:
+        UsdPhysics.FilteredPairsAPI.Apply(stage.GetPrimAtPath(prim.prim_path)) \
+            .CreateFilteredPairsRel().AddTarget(robot_path)
+
+
+def _move_actors(actors, t):
+    import numpy as np
+    for track, prim in actors:
+        pose = track.pose(t)
+        if pose is not None:
+            prim.set_world_pose(position=np.array(pose[:3]), orientation=np.array(_isaac_quat_from_yaw(pose[3])))
+
+
 def _deck_belt(stage, cfg, dof_names):
     """MOLAR's deck belt as PhysX surface velocity on the deck link (R11).
 
@@ -1598,6 +1663,7 @@ def _run_stage(app, reader, cfg, state):
     except Exception:
         pass
     free_bodies = _add_free_bodies(world, cfg.get("free_bodies") or [])
+    actors = _add_actors(world, cfg.get("world_path") or "")
     grip_contacts = None
     if cfg.get("ground_material"):
         floors = _apply_ground_material(stage_utils.get_current_stage(), cfg["ground_material"])
@@ -1750,6 +1816,8 @@ def _run_stage(app, reader, cfg, state):
         if cfg.get('gait_probes'):
             from gait_observation import GaitObservation
             gait_observation=GaitObservation(stage_obj,str(root_prim.GetPath()),world,cfg['gait_probes'],cfg['gait_terrain_helper'])
+        if actors and not cfg.get('actor_collisions'):
+            _filter_actor_contacts(actors, str(root_prim.GetPath()))
         world.reset()
         if gait_observation:gait_observation.initialize()
 
@@ -1989,6 +2057,8 @@ def _run_stage(app, reader, cfg, state):
 
         if grip_contacts is not None:
             grip_contacts.begin_step()
+        if actors:
+            _move_actors(actors, sim_step * dt)
         camera_active = camera is not None and (not on_demand or reader.camera_demand)
         camera_due = camera_active and (sim_step + 1) % camera['every'] == 0
         if headless:

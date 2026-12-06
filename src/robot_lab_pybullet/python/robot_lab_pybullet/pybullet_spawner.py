@@ -328,6 +328,9 @@ class PyBulletSpawner(Node):
             self.declare_parameter("use_sim_time", True)
         self.declare_parameter("world_name", "empty")
         self.declare_parameter("world_path", "")
+        # Scripted <actor>s of the SDF world move as kinematic bodies that
+        # sensors see; they push the robot only with actor_collisions.
+        self.declare_parameter("actor_collisions", False)
         self.declare_parameter("wheel_radius", 0.033)
         self.declare_parameter("wheel_separation", 0.17)
         self.declare_parameter("left_wheel_joint", "wheel_left_joint")
@@ -390,6 +393,7 @@ class PyBulletSpawner(Node):
         self._joint_names = []
         self._articulation = None
         self._free_bodies = {}
+        self._actor_bodies = []
         self._free_bodies_pub = None
         self._free_bodies_t = -1.0
         self._lw = -1
@@ -541,6 +545,7 @@ class PyBulletSpawner(Node):
                 self._create_dynamic_body(body)
             else:
                 self._create_mirror_body(body, client)
+        self._create_actor_bodies(world_path, client)
         self.get_logger().info(
             "SDF world '%s': %d static shape(s) created, %d skipped, %d model(s) "
             "drawn from textured visuals, %d free body(ies)"
@@ -574,6 +579,49 @@ class PyBulletSpawner(Node):
             # Truth for loose objects, as the MuJoCo bridge publishes it:
             # JSON {name: [x, y, z, qw, qx, qy, qz]} at 10 Hz. Reports only.
             self._free_bodies_pub = self.create_publisher(String, "/simulation/free_bodies", 10)
+
+    def _create_actor_bodies(self, world_path, client):
+        """A kinematic stand-in per scripted actor (robot_lab_utils.actor_motion).
+
+        The physics client's bodies are moved by _move_actors every step; the
+        mirror render client's copies follow them through _free_poses.
+        """
+        from robot_lab_utils.actor_motion import actor_tracks
+        tracks = actor_tracks(world_path)
+        for track in tracks:
+            actor = track.actor
+            size = actor['size']
+            dims = {"halfExtents": [v / 2. for v in size]} if actor['shape'] == 'box' else {"radius": size[0]}
+            kind = p.GEOM_BOX if actor['shape'] == 'box' else p.GEOM_CYLINDER
+            visual = p.createVisualShape(kind, rgbaColor=[.85, .55, .3, 1.], physicsClientId=client,
+                                         **dims, **({"length": size[1]} if kind == p.GEOM_CYLINDER else {}))
+            collision = -1 if client else p.createCollisionShape(
+                kind, **dims, **({"height": size[1]} if kind == p.GEOM_CYLINDER else {}))
+            pose = track.pose(0.) or (0., 0., actor['half_height'], 0.)
+            uid = p.createMultiBody(baseMass=0., baseCollisionShapeIndex=collision, baseVisualShapeIndex=visual,
+                                    basePosition=pose[:3], baseOrientation=p.getQuaternionFromEuler((0, 0, pose[3])),
+                                    physicsClientId=client)
+            if client:
+                self._mirror_free_bodies['actor__' + actor['name']] = uid
+            else:
+                self._actor_bodies.append((track, uid))
+        if tracks and not client:
+            self.get_logger().info('PyBullet actors: %s' % ', '.join(t.actor['name'] for t in tracks))
+
+    def _filter_actor_contacts(self):
+        """Without actor_collisions, actors pass through the robot; rays still see them."""
+        if self.get_parameter("actor_collisions").value:
+            return
+        for _, uid in self._actor_bodies:
+            for link in range(-1, p.getNumJoints(self._robot_id)):
+                p.setCollisionFilterPair(self._robot_id, uid, link, -1, 0)
+
+    def _move_actors(self):
+        """Put each actor body at its scripted pose for the coming step."""
+        for track, uid in self._actor_bodies:
+            pose = track.pose(self._sim_t)
+            if pose is not None:
+                p.resetBasePositionAndOrientation(uid, pose[:3], p.getQuaternionFromEuler((0, 0, pose[3])))
 
     def _create_mirror_body(self, body, client):
         """A visual-only copy of a loose object in the mirror render client."""
@@ -987,6 +1035,7 @@ class PyBulletSpawner(Node):
         self._robot_urdf_path = tmp.name
         self.get_logger().info(f"Loaded robot id={self._robot_id}"
                                f" ({p.getNumJoints(self._robot_id)} joints)")
+        self._filter_actor_contacts()
         if 'pybullet_expected_mass_kg' in native_config:
             mass = sum(p.getDynamicsInfo(self._robot_id, index)[0]
                        for index in range(-1, p.getNumJoints(self._robot_id)))
@@ -1329,6 +1378,7 @@ class PyBulletSpawner(Node):
         """Step a world without publishing fictitious robot state."""
         while self._running and rclpy.ok():
             start = time.monotonic()
+            self._move_actors()
             p.stepSimulation()
             self._sim_step += 1
             self._sim_t = self._sim_step * self._dt
@@ -1468,6 +1518,7 @@ class PyBulletSpawner(Node):
                         {k: {link: round(n, 2) for link, n in v.items()} for k, v in self._belt.contacts.items()}))
             if self._tracks is not None:self._tracks.step(self._sim_t,self._dt)
             if self._amphibious is not None:self._amphibious.step(self._sim_t)
+            self._move_actors()
             p.stepSimulation()
             if self._gait_plant is not None:self._gait_plant.sample()
             self._sim_step += 1
@@ -1494,6 +1545,8 @@ class PyBulletSpawner(Node):
                     self._cam_pose = (list(state[4]), list(state[5]))
                 self._free_poses = {name: p.getBasePositionAndOrientation(uid)
                                     for name, uid in self._free_bodies.items()}
+                self._free_poses.update({'actor__' + track.actor['name']: p.getBasePositionAndOrientation(uid)
+                                         for track, uid in self._actor_bodies})
 
             try:
                 # A reset rewinds sim time; re-arm the publish gates so the

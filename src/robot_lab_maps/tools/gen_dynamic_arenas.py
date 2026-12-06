@@ -5,8 +5,8 @@ P4.5 - Dynamic-obstacle and sensor-degradation variant generator.
 Produces deterministic arenas that vary the two environment dimensions left
 static in P4.2-P4.4:
 
-  1. nav_dynamic          - a grid arena with scripted dynamic-obstacle actors
-                           (moving boxes) on top of a static maze-like floor.
+  1. nav_dynamic          - a grid arena with three people walking back and
+                           forth through the passages around its central cross.
   2. nav_sensor_degraded  - an arena whose static walls deliberately occlude a
                            LIDAR (featuring sensor-degradation. The static
                            geometry is still rasterized into an occupancy map,
@@ -58,8 +58,12 @@ def outer_walls(lo_x, lo_y, hi_x, hi_y, t=WALL_THICKNESS):
 
 ARENAS = {}
 
-# --- nav_dynamic: 16m x 16m floor with a central cross wall and a scripted
-#     moving obstacle actor crossing the arena periodically. ----------------
+# --- nav_dynamic: 16m x 16m floor with a central cross wall, and three people
+#     pacing through the 3 m passages between the cross and the outer walls.
+#     Each walks 10 m in 14 s, turns for 1 s and walks back (period 30 s);
+#     tension 1 stops the spline overshooting the turning points. Until
+#     2026-12-06 two "moving boxes" used the Classic <animation><control>
+#     form, which Fortress ignores, so they never moved or showed. ---------
 nd_lo = -8.0
 nd_hi = 8.0
 static_boxes = outer_walls(nd_lo, nd_lo, nd_hi, nd_hi) + [
@@ -73,12 +77,9 @@ ARENAS["nav_dynamic"] = {
     "max_xy": (nd_hi, nd_hi),
     "boxes": static_boxes,
     "actors": [
-        {"name": "moving_box_1", "cx": -6.0, "cy": -3.0,
-         "hx": 0.4, "hy": 0.4, "height": 1.0,
-         "x": 12.0, "y": 0.0, "z": 0.0, "phase": 0.0, "period": 12.0},
-        {"name": "moving_box_2", "cx": 6.0, "cy": 3.0,
-         "hx": 0.4, "hy": 0.4, "height": 1.0,
-         "x": -12.0, "y": 0.0, "z": 0.0, "phase": 6.0, "period": 12.0},
+        {"name": "walker_south", "start": (-5.0, -6.5), "end": (5.0, -6.5)},
+        {"name": "walker_east", "start": (6.5, -5.0), "end": (6.5, 5.0)},
+        {"name": "walker_north", "start": (5.0, 6.5), "end": (-5.0, 6.5)},
     ],
     "spawn": [-7.0, -7.0, 0.0],
     "goal": [7.0, 7.0, 0.0],
@@ -136,29 +137,29 @@ def build_world_sdf(name, min_xy, max_xy, boxes, actors):
       </link>
     </model>"""
 
-    def actor_el(a):
-        # A scripted trajectory actor carrying a visible box body.
+    def actor_el(a, walk=14.0, turn=1.0):
+        # A person pacing between two points (robot_lab_utils.actor_motion
+        # moves the same path on the other backends).
+        import math
+        (x0, y0), (x1, y1) = a["start"], a["end"]
+        out = math.atan2(y1 - y0, x1 - x0)
+        back = out + math.pi
+        points = [(0.0, x0, y0, out), (walk, x1, y1, out), (walk + turn, x1, y1, back),
+                  (2 * walk + turn, x0, y0, back), (2 * walk + 2 * turn, x0, y0, out)]
+        waypoints = "\n".join(
+            f"          <waypoint><time>{t:.2f}</time><pose>{x:.2f} {y:.2f} 0 0 0 {yaw:.4f}</pose></waypoint>"
+            for t, x, y, yaw in points)
+        mesh = "package://robot_lab_description/meshes/MaleVisitorWalkDownloaded.dae"
         return f"""    <actor name="{a['name']}">
-      <pose>{a['cx']} {a['cy']} 0 0 0 0</pose>
-      <skin>
-        <material script="Gazebo/Wood"/>
-      </skin>
-      <animation name="move">
-        <script>
-          <loop>true</loop>
-          <step>0.01</step>
-          <trajectory id="0" type="sin">
-            <control>
-              <time>0</time>
-              <pose>{a['cx']} {a['cy']} 0 0 0 0</pose>
-            </control>
-            <control>
-              <time>{a['period']}</time>
-              <pose>{a['cx'] + a['x']} {a['cy'] + a['y']} 0 0 0 0</pose>
-            </control>
-          </trajectory>
-        </script>
-      </animation>
+      <skin><filename>{mesh}</filename><scale>1</scale></skin>
+      <animation name="walk"><filename>{mesh}</filename><interpolate_x>false</interpolate_x></animation>
+      <script>
+        <loop>true</loop>
+        <auto_start>true</auto_start>
+        <trajectory id="0" type="walk" tension="1">
+{waypoints}
+        </trajectory>
+      </script>
     </actor>"""
 
     boxes_xml = "\n\n".join(box_el(b, f"obstacle_{i:02d}")

@@ -68,6 +68,7 @@ def _build_pybullet_actions(context):
         "spawn_yaw": ParameterValue(spawn_yaw, value_type=float),
         "use_sim_time": use_sim_time,
         "world_path": world_path,
+        "actor_collisions": ParameterValue(LaunchConfiguration("actor_collisions"), value_type=bool),
         "gui": gui,
     }
     for drive_key in ("left_wheel_joint", "right_wheel_joint", "wheel_radius", "wheel_separation"):
@@ -141,6 +142,8 @@ def generate_launch_description():
         DeclareLaunchArgument("spawn_z", default_value="0.0"),
         DeclareLaunchArgument("spawn_yaw", default_value="0.0"),
         DeclareLaunchArgument("use_sim_time", default_value="true"),
+        DeclareLaunchArgument('actor_collisions', default_value='false',
+                              description='Scripted world actors push the robot (they are always seen by sensors).'),
         DeclareLaunchArgument('sensor_faults', default_value='',description='Seeded live sensor-fault scenario YAML'),
         DeclareLaunchArgument("gui", default_value="true"),
         DeclareLaunchArgument(

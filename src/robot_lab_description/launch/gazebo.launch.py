@@ -105,27 +105,6 @@ def world_with_seed(path, seed):
     return out
 
 
-# Collision stand-ins for actors (R6.2): (half-height z, SDF geometry, mass).
-# The lab's traffic vehicles are a 4.4 x 1.8 x 1.5 m box skin with the root
-# on the ground; people are about 1.7 m tall and 0.5 m across.
-_ACTOR_COLLIDERS = {
-    'vehicle': (.75, '<box><size>4.4 1.8 1.5</size></box>', 1500.),
-    'person': (.85, '<cylinder><radius>0.25</radius><length>1.7</length></cylinder>', 80.),
-    'other': (.5, '<cylinder><radius>0.3</radius><length>1.0</length></cylinder>', 50.),
-}
-
-
-def _actor_kind(actor):
-    skin = (actor.findtext('skin/filename') or '').lower()
-    name = (actor.get('name') or '').lower()
-    if 'vehicle' in skin or name.startswith(('vehicle', 'car', 'truck', 'bus')):
-        return 'vehicle'
-    if any(word in skin for word in ('walk', 'person', 'human', 'stand', 'talk', 'run')) or \
-            name.startswith(('person', 'walker', 'actor', 'pedestrian')):
-        return 'person'
-    return 'other'
-
-
 def world_with_actor_colliders(path):
     """A copy of the world where every scripted actor has a moving collision body (R6.2).
 
@@ -148,7 +127,11 @@ def world_with_actor_colliders(path):
         name = actor.get('name')
         if world.find("model[@name='%s__collider']" % name) is not None:
             continue
-        z, geometry, mass = _ACTOR_COLLIDERS[_actor_kind(actor)]
+        # Shared with the other backends' moving actor bodies (robot_lab_utils.actor_motion).
+        from robot_lab_utils.actor_motion import COLLIDERS, actor_kind, collider_geometry_sdf
+        kind = actor_kind(actor)
+        z, _, mass = COLLIDERS[kind]
+        geometry = collider_geometry_sdf(kind)
         pose = (actor.findtext('pose') or '0 0 0 0 0 0').split()
         model = ET.fromstring(
             '<model name="%s__collider"><pose>%s %s %g 0 0 0</pose><link name="link"><gravity>false</gravity>'

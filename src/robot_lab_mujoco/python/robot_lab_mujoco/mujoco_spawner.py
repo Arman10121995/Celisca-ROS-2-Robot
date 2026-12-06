@@ -1154,6 +1154,27 @@ def _add_workcell_camera(mjcf_text, optical_pose, fovy_degrees):
     return ET.tostring(root, encoding='unicode')
 
 
+def _add_actor_bodies(mjcf_text, tracks, collide):
+    """A mocap stand-in per scripted world actor (robot_lab_utils.actor_motion).
+
+    Range sensors and cameras see them. They push the robot only with
+    ``collide`` (launch ``actor_collisions:=true``), as Gazebo's colliders do.
+    """
+    root = ET.fromstring(mjcf_text)
+    worldbody = root.find('worldbody')
+    for track in tracks:
+        actor = track.actor
+        pose = track.pose(0.) or (0., 0., actor['half_height'], 0.)
+        body = ET.SubElement(worldbody, 'body', name='actor__' + actor['name'], mocap='true',
+                             pos='%g %g %g' % pose[:3], euler='0 0 %g' % pose[3])
+        size = (' '.join('%g' % (v / 2.) for v in actor['size']) if actor['shape'] == 'box'
+                else '%g %g' % (actor['size'][0], actor['size'][1] / 2.))
+        bits = '1' if collide else '0'
+        ET.SubElement(body, 'geom', name='actor__%s__geom' % actor['name'], type=actor['shape'], size=size,
+                      contype=bits, conaffinity=bits, rgba='0.85 0.55 0.3 1')
+    return ET.tostring(root, encoding='unicode')
+
+
 def _body_frame_velocity(model, data, body_id):
     """(angular, linear) velocity of a body's frame origin, in that frame.
 
@@ -1485,6 +1506,10 @@ class MuJoCoSpawner(Node):
         self.declare_parameter("robot_xacro", "")
         self.declare_parameter("model", "")
         self.declare_parameter("world_xml", "")
+        # The SDF world whose scripted <actor>s move as mocap bodies, and
+        # whether they push the robot (Gazebo's actor_collisions).
+        self.declare_parameter("actor_world", "")
+        self.declare_parameter("actor_collisions", False)
         self.declare_parameter("effort_controller_config", "")
         self.declare_parameter("spawn_x", 0.0)
         self.declare_parameter("spawn_y", 0.0)
@@ -1626,6 +1651,7 @@ class MuJoCoSpawner(Node):
         self._height_scan_pub = None
         self._gait_contacts = self._gait_contact_pub = None
         self._tracks = None
+        self._actor_tracks = []
         self._amphibious = None
         self._go2_trunk_pub = None
         self._go2_support_pub = None
@@ -1966,6 +1992,12 @@ class MuJoCoSpawner(Node):
                 world_xml, robot_mjcf, logger=self.get_logger())
         else:
             world_mjcf = robot_mjcf
+
+        from robot_lab_utils.actor_motion import actor_tracks
+        self._actor_tracks = actor_tracks(self.get_parameter("actor_world").value) if world_xml else []
+        if self._actor_tracks:
+            world_mjcf = _add_actor_bodies(world_mjcf, self._actor_tracks,
+                                           bool(self.get_parameter("actor_collisions").value))
 
         if self._workcell_camera is not None:
             world_mjcf = _add_workcell_camera(world_mjcf, self._workcell_camera,
@@ -2749,6 +2781,7 @@ class MuJoCoSpawner(Node):
         with profile.phase("mj_step"):
             for _ in range(self._substeps):
                 self._apply_perturbation()
+                self._move_actors()
                 if getattr(self, "_belt", None) is not None:
                     self._belt.step()
                 if self._tracks is not None:
@@ -2758,6 +2791,24 @@ class MuJoCoSpawner(Node):
                 mujoco.mj_step(self._model, self._data)
         self._sim_step += 1
         self._read_physics_state()
+
+    def _move_actors(self):
+        """Put each actor's mocap body at its scripted pose for the coming step."""
+        if not self._actor_tracks:
+            return
+        if not hasattr(self, '_actor_mocap'):
+            self._actor_mocap = [int(self._model.body_mocapid[mujoco.mj_name2id(
+                self._model, mujoco.mjtObj.mjOBJ_BODY, 'actor__' + track.actor['name'])])
+                for track in self._actor_tracks]
+            self.get_logger().info('MuJoCo actors: %s' % ', '.join(
+                track.actor['name'] for track in self._actor_tracks))
+        t = float(self._data.time)
+        for track, mocap in zip(self._actor_tracks, self._actor_mocap):
+            pose = track.pose(t)
+            if pose is None:
+                continue
+            self._data.mocap_pos[mocap] = pose[:3]
+            self._data.mocap_quat[mocap] = (math.cos(pose[3] / 2.), 0., 0., math.sin(pose[3] / 2.))
 
     def _apply_perturbation(self):
         """Apply the optional bounded body-frame force pulse before a step."""
