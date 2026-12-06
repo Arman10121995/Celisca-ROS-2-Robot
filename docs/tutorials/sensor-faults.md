@@ -94,6 +94,14 @@ scan fits the map best (about 0.17 s). It sends that pose to AMCL on
   score was last healthy. A faulted scan makes the score collapse without
   travel, so its "better" poses are refused.
 
+The accepted pose is carried along odometry from the scan to the newest
+odom→base transform, and stamped there. When AMCL cannot look up odometry at
+a message's stamp, it applies the pose without the motion since then. During
+a recovery spin that once turned a good correction into a 43° error. No
+search runs while the robot turns faster than 0.4 rad/s
+(`relocalize_max_turn_rate`). On `nav_maze` and `small_house` the gyro-bias
+cells then passed 12/12 ([round](../status/evidence/v9-relocalize-maps-2026-12-06/README.md)).
+
 Over the four backends it turned the gyro-bias cells from 3/12 to 11/12
 and left clean runs untouched ([round](../status/evidence/v9-relocalize-trigger-2026-12-03/README.md)).
 Under a constant gyro bias about 11° still builds up between attempts. Under a scan fault it waits until the scan is

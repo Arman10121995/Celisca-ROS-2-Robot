@@ -99,6 +99,32 @@ def relocalize(occupancy, pose, points, radius=RELOCALIZE_RADIUS_M, accept=RELOC
     return found, report
 
 
+# A correction fits the scan's time, but AMCL applies it at its next update,
+# and when it cannot look odometry up at the message's stamp it applies the
+# pose without the motion since then. During a recovery spin (PyBullet
+# small_house, 2026-12-06), 29 deg of turning between the scan and AMCL's
+# update made a good -11.5 deg correction a 43 deg error. A correction is
+# carried along odometry to its newest transform and stamped there, and none
+# is tried while the robot turns faster than this.
+RELOCALIZE_MAX_TURN_RATE = .4
+TURN_RATE_WINDOW_S = .25
+
+
+def relative(a, b):
+    """The planar motion from pose ``a`` to pose ``b``, in ``a``'s frame."""
+    c, s = math.cos(a[2]), math.sin(a[2])
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    return np.array([c * dx + s * dy, -s * dx + c * dy, math.remainder(b[2] - a[2], 2 * math.pi)])
+
+
+def carry_forward(found, odom_then, odom_now):
+    """The map pose ``found`` at the scan, moved by the odometry since then."""
+    d = relative(odom_then, odom_now)
+    c, s = math.cos(found[2]), math.sin(found[2])
+    return np.array([found[0] + c * d[0] - s * d[1], found[1] + s * d[0] + c * d[1],
+                     math.remainder(found[2] + d[2], 2 * math.pi)])
+
+
 class LocalizationHealth:
     """Windowed scan-to-map agreement with a healthy/degraded verdict."""
 
@@ -148,6 +174,7 @@ def main(args=None):
             super().__init__('localization_health')
             self.declare_parameter('global_frame', 'map')
             self.declare_parameter('base_frame', 'base_footprint')
+            self.declare_parameter('odom_frame', 'odom')
             self.declare_parameter('threshold', DEFAULT_THRESHOLD)
             self.declare_parameter('window_s', DEFAULT_WINDOW_S)
             self.declare_parameter('tolerance_m', DEFAULT_TOLERANCE_M)
@@ -158,8 +185,10 @@ def main(args=None):
             self.declare_parameter('relocalize_below', RELOCALIZE_BELOW)
             self.declare_parameter('relocalize_after_s', 1.)
             self.declare_parameter('relocalize_period_s', 2.)
+            self.declare_parameter('relocalize_max_turn_rate', RELOCALIZE_MAX_TURN_RATE)
             g = lambda name: self.get_parameter(name).value  # noqa: E731
             self.global_frame, self.base_frame = g('global_frame'), g('base_frame')
+            self.odom_frame, self.max_turn_rate = g('odom_frame'), float(g('relocalize_max_turn_rate'))
             self.tolerance, self.period = float(g('tolerance_m')), 1. / float(g('rate_hz'))
             self.health = LocalizationHealth(float(g('threshold')), float(g('window_s')))
             self.relocalize, self.relocalize_below = bool(g('relocalize')), float(g('relocalize_below'))
@@ -245,7 +274,29 @@ def main(args=None):
             self.get_logger().warn('Scans not judged %s; last at %.2f s: %s' % (self.skipped, t, reason[:200]),
                                    throttle_duration_sec=10.)
 
+        def odometry(self, stamp):
+            transform = self.buffer.lookup_transform(self.odom_frame, self.base_frame, stamp)
+            return planar(transform.transform), transform.header.stamp
+
         def try_relocalize(self, msg, base, offset, t):
+            from rclpy.duration import Duration
+            from rclpy.time import Time
+            scan_time = Time.from_msg(msg.header.stamp)
+            try:
+                odom_then, _ = self.odometry(scan_time)
+                odom_now, now_stamp = self.odometry(Time())
+            except Exception as exc:
+                self.last_report = dict(stamp=t, accepted=False, reason='no odometry: %s' % str(exc)[:120])
+                return
+            try:
+                earlier, _ = self.odometry(scan_time - Duration(seconds=TURN_RATE_WINDOW_S))
+                rate = abs(math.remainder(odom_then[2] - earlier[2], 2 * math.pi)) / TURN_RATE_WINDOW_S
+            except Exception:
+                rate = 0.       # too early in the buffer to tell
+            if rate > self.max_turn_rate:
+                # Not an attempt: the next judged scan tries again.
+                self.last_report = dict(stamp=t, accepted=False, reason='turning %.2f rad/s' % rate)
+                return
             self.last_attempt, self.attempts = t, self.attempts + 1
             points = scan_points(msg.ranges, msg.angle_min, msg.angle_increment, msg.range_min, msg.range_max,
                                  step=1, sensor_offset=offset)
@@ -258,8 +309,9 @@ def main(args=None):
             self.accepted += 1
             self.corrections = (self.corrections + [dict(stamp=round(t, 3), shift_m=report['shift_m'],
                                                          turn_rad=report['turn_rad'])])[-20:]
+            found = carry_forward(found, odom_then, odom_now)
             pose = PoseWithCovarianceStamped()
-            pose.header.frame_id, pose.header.stamp = self.global_frame, msg.header.stamp
+            pose.header.frame_id, pose.header.stamp = self.global_frame, now_stamp
             pose.pose.pose.position.x, pose.pose.pose.position.y = float(found[0]), float(found[1])
             pose.pose.pose.orientation.z, pose.pose.pose.orientation.w = math.sin(found[2] / 2), math.cos(found[2] / 2)
             pose.pose.covariance[0] = pose.pose.covariance[7] = .05 ** 2

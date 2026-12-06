@@ -57,3 +57,14 @@ def test_relocalize_recovers_a_wrong_estimate_and_keeps_a_good_one():
     # A shift larger than the travel since the last healthy score explains is refused.
     found, report = relocalize(occupancy, truth + [.6, -.4, 0.], points, max_shift=.4)
     assert found is None and report['shift_m'] > .4 and 'travel' in report['reason']
+
+
+def test_a_correction_is_carried_along_odometry_since_its_scan():
+    from robot_lab_algorithms.localization_health import carry_forward
+    found = np.array([1., 2., math.pi / 2])
+    # Odometry, in its own frame, went 1 m ahead and turned 30 deg after the scan.
+    then = np.array([5., -3., math.radians(-40)])
+    ahead = then + [math.cos(then[2]), math.sin(then[2]), math.radians(30)]
+    carried = carry_forward(found, then, ahead)
+    assert carried == pytest.approx([1., 3., math.radians(120)])
+    assert carry_forward(found, then, then) == pytest.approx(found)
