@@ -18,6 +18,11 @@ A policy trained to get up (``source.json`` task in ``GET_UP_TASKS``) acts
 at any tilt: lying on its side or back is its starting state, so only
 stale state and policy failures stop it.
 
+Yaw-rate trim: with ``yaw_rate_trim_gain`` > 0 (-1 takes the policy's
+entry in ``legged_policy.YAW_RATE_TRIM``, else off), the yaw command handed
+to the policy is trimmed by integral feedback from the measured world yaw
+rate, within the command limit (``YawRateTrim``); status reports it.
+
 Fall recovery: with ``recovery_policy`` (a get-up policy sharing the main
 policy's joints, timing and PD gains, so the simulator's one PD law serves
 both), a tilt beyond ``fall_tilt_rad`` hands control to it instead of
@@ -57,7 +62,8 @@ def recovery_mismatch(main, recovery):
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 
 from robot_lab_adapter.legged_policy import (
-    LeggedPolicy, LeggedState, PolicyContract, clamp_command, mujoco_pd_config,
+    YAW_RATE_TRIM, LeggedPolicy, LeggedState, PolicyContract, YawRateTrim, clamp_command, mujoco_pd_config,
+    world_yaw_rate,
 )
 
 
@@ -104,6 +110,7 @@ class LeggedPolicyController(Node):
         self.declare_parameter('recovery_policy', '')
         self.declare_parameter('recovered_tilt_rad', 0.35)
         self.declare_parameter('recovered_hold_s', 1.0)
+        self.declare_parameter('yaw_rate_trim_gain', -1.0)
         directory = policy_directory(self.get_parameter('policy').value)
         self.contract = PolicyContract.load(directory)
         self.policy = LeggedPolicy(self.contract, model_path=os.path.join(directory, 'policy.onnx'))
@@ -120,6 +127,10 @@ class LeggedPolicyController(Node):
                                          model_path=os.path.join(recovery_directory, 'policy.onnx'))
             self.recovery_name = recovery_contract.source.get('variant', recovery_name)
         self.limits = [float(v) for v in self.get_parameter('command_limits').value]
+        gain = float(self.get_parameter('yaw_rate_trim_gain').value)
+        if gain < 0.0:
+            gain = float(YAW_RATE_TRIM.get(os.path.basename(os.path.normpath(directory)), 0.0))
+        self.yaw_trim, self.policy_yaw = YawRateTrim(gain, self.limits[2]), 0.0
         self.command, self.command_time = [0.0, 0.0, 0.0], None
         self.joints, self.joint_time = None, None
         self.imu, self.imu_time = None, None
@@ -178,6 +189,7 @@ class LeggedPolicyController(Node):
 
     def on_reset(self, _request, response):
         self.policy.reset()
+        self.yaw_trim.reset()
         self.state, self.reason = 'waiting_for_state', ''
         response.success, response.message = True, 'Policy state reset; standing pose until fresh state.'
         return response
@@ -242,10 +254,12 @@ class LeggedPolicyController(Node):
             self.state, self.reason = 'safe_stop', 'tilt %.2f rad exceeds the fall limit' % tilt
             self.standing()
             return
-        command = self.command
+        command = list(self.command)
         if self.recovering or self.command_time is None or \
                 now-self.command_time > float(self.get_parameter('command_timeout_s').value):
             command = [0.0, 0.0, 0.0]
+        command[2] = self.policy_yaw = self.yaw_trim(command[2], world_yaw_rate(quaternion, gyro),
+                                                     self.contract.policy_period)
         state = LeggedState(self.joints[0], self.joints[1], quaternion, gyro, height_scan=self.scan)
         try:
             targets = (self.recovery if self.recovering else self.policy).step(state, command)
@@ -260,6 +274,7 @@ class LeggedPolicyController(Node):
     def report(self):
         self.status_pub.publish(String(data=json.dumps(dict(
             state=self.state, reason=self.reason, steps=self.steps, command=self.command,
+            yaw_rate_trim_gain=self.yaw_trim.gain, policy_yaw_command=round(self.policy_yaw, 3),
             policy=self.contract.source.get('robot', '')+'/'+self.contract.source.get('variant', ''),
             recovery_policy=getattr(self, 'recovery_name', None), recovering=self.recovering,
             switches=self.switches[-20:],

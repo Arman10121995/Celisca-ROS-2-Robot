@@ -354,6 +354,49 @@ def clamp_command(command, limits):
     return out
 
 
+# Integral gain (1/s) of the yaw-rate trim per provisioned policy; a policy
+# not listed runs without it. 2026-12-07 V4 screen: A1 turned in place at
+# 0.10-0.33 of a 0.5 rad/s command but 0.86-0.89 of 1.0 rad/s.
+YAW_RATE_TRIM = {'a1_legged_gym': 2.0, 'go2_himloco': 2.0, 'b2_robot_lab': 2.0}
+
+
+def world_yaw_rate(quaternion, gyro):
+    """World-z angular rate from a (w, x, y, z) body quaternion and body-frame gyro."""
+    w, x, y, z = quaternion
+    row = (2.0 * (x * z - w * y), 2.0 * (y * z + w * x), 1.0 - 2.0 * (x * x + y * y))
+    return float(sum(r * g for r, g in zip(row, gyro)))
+
+
+class YawRateTrim:
+    """Integral trim that makes a policy's achieved yaw rate follow the command.
+
+    Some policies under-turn small yaw commands (a response floor). The trim
+    adds ``gain * integral(command - measured) dt`` to the yaw command it hands
+    the policy, saturated at +/-``limit`` (the policy's command range) with
+    the integral held there (no wind-up). It resets when the yaw command is
+    zero or changes sign, so stops and reversals start from the raw command.
+    """
+
+    def __init__(self, gain, limit):
+        self.gain, self.limit = float(gain), float(limit)
+        self.integral, self.sign = 0.0, 0.0
+
+    def reset(self):
+        self.integral, self.sign = 0.0, 0.0
+
+    def __call__(self, command, measured, dt):
+        command = float(command)
+        sign = math.copysign(1.0, command) if command else 0.0
+        if self.gain <= 0.0 or not sign or sign != self.sign or not math.isfinite(measured):
+            self.integral = 0.0
+        self.sign = sign
+        if self.gain <= 0.0 or not sign:
+            return command
+        self.integral += self.gain * (command - float(measured)) * float(dt)
+        self.integral = max(-self.limit - command, min(self.limit - command, self.integral))
+        return command + self.integral
+
+
 def default_policy_for(robot_model):
     """Provisioned policy name for a lab robot profile, or '' if there is none."""
     for name, profile in POLICY_PROFILES.items():

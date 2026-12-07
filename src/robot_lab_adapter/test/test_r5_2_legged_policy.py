@@ -242,6 +242,28 @@ def test_clamp_command_limits_and_non_finite():
                          (1.0, 1.0, 1.0)) == [0.0, 0.2, 0.0]
 
 
+def test_yaw_rate_trim_raises_an_under_turning_policy_within_its_limit():
+    import math
+    from robot_lab_adapter.legged_policy import YawRateTrim, world_yaw_rate
+    # A policy that turns at 0.3 x (command - 0.2), a response floor.
+    trim, rate = YawRateTrim(2.0, 1.0), 0.0
+    for _ in range(500):                                   # 10 s at 50 Hz
+        handed = trim(0.25, rate, 0.02)
+        rate = max(0.0, 0.3 * (handed - 0.2)) * 3.0
+    assert abs(rate - 0.25) < 0.01 and handed <= 1.0
+    # A policy that cannot turn saturates at the limit without wind-up...
+    stuck = YawRateTrim(2.0, 1.0)
+    assert max(stuck(0.5, 0.0, 0.02) for _ in range(1000)) == pytest.approx(1.0)
+    # ...and a reversal or a stop starts from the raw command.
+    assert stuck(-0.5, 0.0, 0.02) == pytest.approx(-0.5 - 0.02)
+    assert stuck(0.0, 0.0, 0.02) == 0.0
+    assert YawRateTrim(0.0, 1.0)(0.4, 0.0, 0.02) == 0.4    # off
+    # World yaw rate: level body gives gyro z; a body upside down negates it.
+    assert world_yaw_rate((1.0, 0.0, 0.0, 0.0), (0.1, 0.2, 0.5)) == pytest.approx(0.5)
+    flipped = (math.cos(math.pi / 2), math.sin(math.pi / 2), 0.0, 0.0)
+    assert world_yaw_rate(flipped, (0.0, 0.0, 0.5)) == pytest.approx(-0.5)
+
+
 def test_mujoco_pd_config_and_bridge_contract():
     from robot_lab_mujoco.joint_pd import JointPDCommand
     for name in PROVISIONED_POLICIES:

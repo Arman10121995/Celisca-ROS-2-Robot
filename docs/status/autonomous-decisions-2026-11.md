@@ -383,3 +383,6 @@ choices.
 | 12-07 | R13.3 | Classified the sock false positives before raising a threshold | A 0.85-0.90 score cut them but cost 3-7 socks per set; every false positive turned out to be a part box of a real object |
 | 12-07 | R13.3 | Exempted cables from part-box suppression after the first mission | A cable's part box projects to its far end; without it the robot drove onto the cable and failed coverage |
 | 12-07 | R13.3 | Ran a suppression-off baseline at the current revision | The first runs had more stalls and smaller clearances than November 17; the baseline showed the same, so that is drift, not the new rule |
+| 12-07 | V4 | Re-screened B2 at 0.5 m/s and A1/Go2 at 1.0 rad/s before changing code | A failed ratio can be a command floor rather than an inability; A1's 1.0 rad/s turn showed it was a floor |
+| 12-07 | V4 | Fixed A1's small-command turn floor with an integral yaw-rate trim in the controller, not retraining | Retraining needs a GPU; the trim reuses the IMU the controller already reads and stays inside the policy's command range |
+| 12-07 | V4 | Enabled the trim for A1, Go2 and B2 only after a navigation check, and left G1's controller alone | The trim changes how Nav2 turns these robots; 18/18 showed no regression, and G1 already passed |
