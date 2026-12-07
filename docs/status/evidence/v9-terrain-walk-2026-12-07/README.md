@@ -126,8 +126,12 @@ These are not contact results, and they are kept to show the failure.
 - **Map spawn only.** `ground_z` comes from the map profile, so it applies
   at the map's spawn. A `spawn_x`/`spawn_y` override elsewhere on a terrain
   needs an explicit `spawn_ground_z`.
-- **Not measured.** Flight over terrain, contact forces, and slopes steeper
-  than the 35° line.
+- **Height scan.** The A1 policy observes a MuJoCo height scan. These runs
+  predate a fix made the same day: a scan ray that met a foot within 2 cm of
+  the floor restarted under the floor and read −1000 m. The ray now restarts
+  just below the hit with that body excluded.
+- **Not measured.** Contact forces, and slopes steeper than the 35° line.
+  Flight is a [separate round](../v9-terrain-flight-2026-12-07/README.md).
 
 ## Reproduce
 

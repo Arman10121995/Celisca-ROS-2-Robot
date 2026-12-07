@@ -866,8 +866,14 @@ def _build_simulation_actions(context):
             on_flight_pad = flight_spawn and all(float(value) == float(flight_spawn[axis])
                                                 for axis, value in zip(('x', 'y'), spawn_xy))
             # Upstream landing gear sits on the selected floor or pad. Ground
-            # robot base-height offsets are irrelevant to the drone model.
-            spawn_z = _config_value(context, 'spawn_z', flight_spawn['z'] if on_flight_pad else '0.0')
+            # robot base-height offsets are irrelevant to the drone model. A
+            # generated terrain records the ground under its spawn (ground_z);
+            # elsewhere on it, pass spawn_ground_z (or spawn_z) explicitly.
+            on_map_spawn = all(float(value) == float(spawn.get(axis, '0.0'))
+                               for axis, value in zip(('x', 'y'), spawn_xy))
+            ground_z = _config_value(context, 'spawn_ground_z',
+                                     spawn.get('ground_z', '0.0') if on_map_spawn else '0.0')
+            spawn_z = _config_value(context, 'spawn_z', flight_spawn['z'] if on_flight_pad else ground_z)
             for axis, value in zip(('x', 'y', 'z'), (*spawn_xy, spawn_z)):
                 command.extend(['--spawn-'+axis, str(value)])
             if flight_spawn.get('pad_width') is not None:

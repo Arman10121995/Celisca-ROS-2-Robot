@@ -360,3 +360,8 @@ choices.
 | 12-07 | V9 | Ran the legged robots in `mode:=slam` on the driving lines | Their policies walk only in loc/slam modes; display mode left A1 standing |
 | 12-07 | V9 | Fixed spawn clearance once in the launch (`spawn_ground_z` from the map profile) instead of in each backend spawner | The launch already computes the rest-pose clearance for Gazebo and Isaac; passing a cleared height keeps MuJoCo and PyBullet unchanged and covers all four |
 | 12-07 | V9 | Kept the buried first walking round as evidence and reran everything | It shows the failure (9/24) and that Gazebo let Go2 walk out of the heightmap |
+| 12-07 | V9 | Generated `generated_flight_ridges` (6 m relief) for flight | No line on `generated_hills` or `generated_ridges` forces a low route over terrain; the direct round tests only takeoff and slope landing |
+| 12-07 | V9 | Sped up heightmap clearance in the aerial planner instead of raising its 25 s budget | The budget keeps Plan responsive; the cost was a 7 ms trimesh query per sample, and a grid-local exact measure plus a max-height lower bound keeps the planner's distance semantics |
+| 12-07 | V9 | Added an upright landing check to the flight pass rule, applied to recorded fields | PX4 reported a rolled-over Iris as landed |
+| 12-07 | V9 | Flew the ridge at 1.2 m above the terrain after 0.8 m was refused | 0.8 m on the slopes is inside the planner's 0.7 m sphere; refusing it is correct, so the envelope was kept |
+| 12-07 | R5.2 | Fixed the MuJoCo height-scan recast (exclude the hit body, restart 1e-6 m below) found by an order-dependent test failure | A ray under a foot within 2 cm of the floor restarted below the floor and read -1000 m in the A1 policy's observation |

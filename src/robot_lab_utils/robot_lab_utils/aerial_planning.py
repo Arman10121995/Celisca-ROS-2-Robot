@@ -20,6 +20,127 @@ def rotation(q):
                      [2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]])
 
 
+# Heightfield clearance: exact below EXACT_WINDOW; above the surface a lower
+# bound (at most CAP) from the highest vertex within the bound horizontally.
+HEIGHTFIELD_CLEARANCE_CAP = 3.
+HEIGHTFIELD_EXACT_WINDOW = 1.5
+
+
+def _triangle_distances(p, a, ab, ac, ab_ab, ab_ac, ac_ac):
+    """Distances from point ``p`` to triangles a + s ab + t ac (rows of (N, 3) arrays; the dot products
+    precomputed), by Ericson's closest-point regions, highest-priority region assigned last."""
+    ap = p-a
+    d1, d2 = np.einsum('ij,ij->i', ab, ap), np.einsum('ij,ij->i', ac, ap)
+    d3, d4, d5, d6 = d1-ab_ab, d2-ab_ac, d1-ab_ac, d2-ac_ac
+    va, vb, vc = d3*d6-d5*d4, d5*d2-d1*d6, d1*d4-d3*d2
+    with np.errstate(divide='ignore', invalid='ignore'):
+        denominator = va+vb+vc
+        s, t = vb/denominator, vc/denominator                       # interior
+        u = (d4-d3)/((d4-d3)+(d5-d6))                               # edge bc
+        edge = (va <= 0) & (d4-d3 >= 0) & (d5-d6 >= 0)
+        s, t = np.where(edge, 1-u, s), np.where(edge, u, t)
+        edge = (vb <= 0) & (d2 >= 0) & (d6 <= 0)                    # edge ac
+        s, t = np.where(edge, 0., s), np.where(edge, d2/(d2-d6), t)
+        corner = (d6 >= 0) & (d5 <= d6)                             # vertex c
+        s, t = np.where(corner, 0., s), np.where(corner, 1., t)
+        edge = (vc <= 0) & (d1 >= 0) & (d3 <= 0)                    # edge ab
+        s, t = np.where(edge, d1/(d1-d3), s), np.where(edge, 0., t)
+    corner = (d3 >= 0) & (d4 <= d3)                                 # vertex b
+    s, t = np.where(corner, 1., s), np.where(corner, 0., t)
+    corner = (d1 <= 0) & (d2 <= 0)                                  # vertex a
+    s, t = np.where(corner, 0., s), np.where(corner, 0., t)
+    offset = ap-ab*s[:, None]-ac*t[:, None]
+    return np.sqrt(np.einsum('ij,ij->i', offset, offset))
+
+
+class HeightfieldGrid:
+    """Fast local clearance to one heightfield_grid surface (shape-local metres).
+
+    The planner's clearance was a trimesh nearest-point query and a ray per
+    sample, 7 ms on a 129-sample terrain, so a route over one ridge took 550 s
+    against a 25 s budget (V9 terrain flight, 2026-12-07). This uses the
+    grid's own layout. Well above the surface a precomputed maximum height
+    within a radius gives a lower bound at once; nearer, only the triangles
+    within a small window are measured, exactly.
+    """
+
+    def __init__(self, vertices):
+        xs = np.unique(vertices[:, 0])
+        self.columns = len(xs)
+        self.rows = len(vertices)//self.columns
+        self.grid = vertices.reshape(self.rows, self.columns, 3)
+        self.x0, self.y0 = self.grid[0, 0, 0], self.grid[0, 0, 1]
+        self.dx = self.grid[0, 1, 0]-self.x0
+        self.dy = self.y0-self.grid[1, 0, 1]
+        from numpy.lib.stride_tricks import sliding_window_view
+        heights = self.grid[:, :, 2]
+        # Each cell's two triangles, (top-left, bottom-left, bottom-right) and (top-left, bottom-right,
+        # top-right), as a + s ab + t ac with their dot products, for the exact window.
+        g = self.grid
+        tl, tr, bl, br = g[:-1, :-1], g[:-1, 1:], g[1:, :-1], g[1:, 1:]
+        self.a = np.stack([tl, tl], axis=2)
+        self.ab = np.stack([bl-tl, br-tl], axis=2)
+        self.ac = np.stack([br-tl, tr-tl], axis=2)
+        self.ab_ab, self.ab_ac, self.ac_ac = (np.einsum('...i,...i->...', u, v)
+                                              for u, v in ((self.ab, self.ab), (self.ab, self.ac), (self.ac, self.ac)))
+        self.highest = {}
+        for radius in (HEIGHTFIELD_EXACT_WINDOW, HEIGHTFIELD_CLEARANCE_CAP):
+            # Every triangle reaching within ``radius`` of a point has its vertices within these spans of
+            # the point's nearest vertex (r, c): the radius, a cell of triangle and half a cell of rounding.
+            hr, hc = int(math.ceil(radius/self.dy))+2, int(math.ceil(radius/self.dx))+2
+            padded = np.pad(heights, ((hr, hr), (hc, hc)), constant_values=-np.inf)
+            self.highest[radius] = sliding_window_view(padded, (2*hr+1, 2*hc+1)).max(axis=(2, 3))
+
+    def _cell(self, x, y):
+        return (x-self.x0)/self.dx, (self.y0-y)/self.dy
+
+    def height(self, x, y):
+        """Surface height at (x, y) on the grid's triangles, or None outside the grid."""
+        c, r = self._cell(x, y)
+        if not (0 <= c <= self.columns-1 and 0 <= r <= self.rows-1):
+            return None
+        c0, r0 = min(int(c), self.columns-2), min(int(r), self.rows-2)
+        fc, fr = c-c0, r-r0
+        tl, tr = self.grid[r0, c0, 2], self.grid[r0, c0+1, 2]
+        bl, br = self.grid[r0+1, c0, 2], self.grid[r0+1, c0+1, 2]
+        if fr >= fc:                                   # (top-left, bottom-left, bottom-right)
+            return tl+fr*(bl-tl)+fc*(br-bl)
+        return tl+fc*(tr-tl)+fr*(br-tr)                # (top-left, bottom-right, top-right)
+
+    def lower_bound(self, p, radius):
+        """min(radius, height above every vertex within ``radius`` horizontally): no surface is nearer."""
+        c, r = self._cell(p[0], p[1])
+        if c < -radius/self.dx or r < -radius/self.dy or c > self.columns-1+radius/self.dx \
+                or r > self.rows-1+radius/self.dy:
+            return radius
+        ci = min(max(int(round(c)), 0), self.columns-1)
+        ri = min(max(int(round(r)), 0), self.rows-1)
+        return min(radius, float(p[2]-self.highest[radius][ri, ci]))
+
+    def clearance(self, p):
+        """Signed distance to the surface (negative below it): exact below the exact window, else a lower
+        bound of at least that window and at most the cap."""
+        bound = max(self.lower_bound(p, HEIGHTFIELD_EXACT_WINDOW), self.lower_bound(p, HEIGHTFIELD_CLEARANCE_CAP))
+        if bound >= HEIGHTFIELD_EXACT_WINDOW:
+            return bound
+        cap = HEIGHTFIELD_EXACT_WINDOW
+        c, r = self._cell(p[0], p[1])
+        span_c, span_r = cap/self.dx, cap/self.dy
+        c_lo, c_hi = max(int(math.floor(c-span_c)), 0), min(int(math.ceil(c+span_c)), self.columns-1)
+        r_lo, r_hi = max(int(math.floor(r-span_r)), 0), min(int(math.ceil(r+span_r)), self.rows-1)
+        if c_lo >= c_hi or r_lo >= r_hi:
+            return max(cap, bound)                     # no grid cell within the window horizontally
+        window = (slice(r_lo, r_hi), slice(c_lo, c_hi))
+        distance = float(_triangle_distances(
+            np.asarray(p, dtype=float), *(array[window].reshape(-1, 3) for array in (self.a, self.ab, self.ac)),
+            *(array[window].ravel() for array in (self.ab_ab, self.ab_ac, self.ac_ac))).min())
+        surface = self.height(p[0], p[1])
+        # Heightfields are solid below their authored surface.
+        if surface is not None and p[2] < surface:
+            return -min(distance, cap)
+        return distance if distance <= cap else max(cap, bound)
+
+
 class StaticScene:
     def __init__(self, world):
         import trimesh
@@ -55,6 +176,7 @@ class StaticScene:
         if skipped:
             raise ValueError('Incomplete aerial collision scene: '+'; '.join(skipped))
         self.shapes = []
+        self.cache = {}
         self.resources = list(self.resource_stamps)
         for shape in shapes:
             item = dict(shape, rotation=rotation(shape['orientation']))
@@ -69,6 +191,7 @@ class StaticScene:
                     # Shared heightfield_grid retains shape-local metres;
                     # apply the canonical SDF pose in clearance(), as meshes.
                     self.resources.append(shape['heightmap'])
+                    item['grid'] = HeightfieldGrid(vertices)
                 item['surface'] = trimesh.Trimesh(vertices=vertices, faces=faces, process=False)
                 item['solid'] = shape['type'] == 'mesh' and item['surface'].is_watertight
                 item['bounds'] = item['surface'].bounds
@@ -80,6 +203,17 @@ class StaticScene:
             self.shapes.append(item)
 
     def clearance(self, position):
+        # A* checks all 26 edges of a lattice point from that same point.
+        key = tuple(float(v) for v in position)
+        cached = self.cache.get(key)
+        if cached is not None:
+            return cached
+        if len(self.cache) > 200000:
+            self.cache.clear()
+        self.cache[key] = value = self._clearance(position)
+        return value
+
+    def _clearance(self, position):
         distance = math.inf
         for shape in self.shapes:
             p = (np.asarray(position)-shape['position']) @ shape['rotation']
@@ -101,18 +235,13 @@ class StaticScene:
                 bound = np.linalg.norm(np.maximum(np.maximum(lower-p, p-upper), 0))
                 if bound >= distance:
                     continue
+                if kind == 'heightmap':
+                    distance = min(distance, shape['grid'].clearance(p))
+                    continue
                 _, distances, _ = shape['surface'].nearest.on_surface([p])
                 value = float(distances[0])
                 if shape['solid'] and shape['surface'].contains([p])[0]:
                     value = -value
-                elif kind == 'heightmap' and np.all(p[:2] >= lower[:2]) and np.all(p[:2] <= upper[:2]):
-                    # Heightfields are solid below their authored surface.
-                    # Use actual local triangles; an underground route must
-                    # not appear free merely because terrain is open-sided.
-                    hits, _, _ = shape['surface'].ray.intersects_location(
-                        [[p[0], p[1], upper[2]+1.]], [[0., 0., -1.]], multiple_hits=False)
-                    if len(hits) and p[2] < hits[0, 2]:
-                        value = -value
             distance = min(distance, float(value))
         return distance
 
@@ -127,7 +256,8 @@ class StaticScene:
             clearance = self.clearance(p)-radius
             if clearance <= 1e-5:
                 return False
-            if travelled >= length:
+            if travelled >= length or length-travelled < clearance:
+                # The rest lies inside the free ball around p: distance is 1-Lipschitz.
                 return True
             # Distance to a surface is 1-Lipschitz. Advance strictly less
             # than the available clearance so thin walls cannot be skipped.

@@ -139,12 +139,21 @@ lines on their backends; G1 fell once on Isaac on the 35° line
 until its rest-pose collision geometry clears that ground, not z=0. Before
 December 7 a trunk-rooted legged robot started with its feet inside the pad.
 If you override `spawn_x`/`spawn_y` to start elsewhere on a terrain, also
-pass `spawn_ground_z:=<surface height there>`.
+pass `spawn_ground_z:=<surface height there>`. Drones spawn with their gear at
+that height.
+
+Flight (`scripts/terrain_flight_probe.py`): Flight mode from the spawn pad,
+with the takeoff check, a planned route to a point out on a heading at a
+height above the terrain, and a landing on the hillside. Truth is compared
+with the surface. `--via D` first flies low to D metres out, so the route
+must cross what lies between. Results: `generated_hills` 8/8 and over a
+ridge of `generated_flight_ridges` 7/8 (one MuJoCo landing rolled over on an
+18° slope) ([evidence](../status/evidence/v9-terrain-flight-2026-12-07/README.md)).
 
 ## Limits
 
-- Flight on a generated terrain is not yet measured. Driving and walking are
-  measured on one world and start. The grid's slope and step limits are a
+- Driving, walking and flight are measured on one or two worlds from one
+  start. The grid's slope and step limits are a
   planning aid, not a traversability guarantee for a particular robot.
 - The surface is a height field: no overhangs, caves or vertical walls.
 - An imported raster is treated as metres in a local flat frame; map
