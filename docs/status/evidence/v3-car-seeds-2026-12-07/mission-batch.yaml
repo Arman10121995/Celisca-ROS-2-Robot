@@ -1,0 +1,35 @@
+# V3 car seeds (2026-12-07): the Ackermann, rear-steer and anti-Ackermann cars on four backends,
+# nav_obstacle seeds 2 and 3 and nav_warehouse seed 1, indexed by scripts/r9_3_index_missions.py.
+date: '2026-12-07'
+scope: "Exact hashed named simulation screens; unlisted cells remain untested."
+source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - scripts/gazebo_isolation.sh
+  - src/robot_lab_bringup/launch/simulated_robot.launch.py
+  - src/robot_lab_bringup/config/sim_maps.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_robots/config/robots.yaml
+  - src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py
+  - src/robot_lab_navigation/behavior_tree/car_navigation_w_replanning_and_recovery.xml
+  - src/robot_lab_navigation/config/robots/ackermann_car.yaml
+  - src/robot_lab_navigation/config/robots/rear_steer_car.yaml
+  - src/robot_lab_navigation/config/robots/anti_ackermann_car.yaml
+groups:
+  - reports:
+      - docs/status/evidence/v3-car-seeds-2026-12-07/runs/*_nav_obstacle.json
+      - docs/status/evidence/v3-car-seeds-2026-12-07/runs/*_nav_warehouse.json
+    date: '2026-12-07'
+    revision: "235a554a (installed build of that revision)"
+    hash_revision: 235a554a
+    scope: >-
+      sim_nav_mission: detour goal, cancel, resume and near-obstacle goal,
+      truth-measured within 0.30 m, heading not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3
+      on nav_obstacle, seed 1 on nav_warehouse. Details in docs/status/evidence/v3-car-seeds-2026-12-07.
+    limitations:
+      - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)

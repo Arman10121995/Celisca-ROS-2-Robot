@@ -378,3 +378,5 @@ choices.
 | 12-07 | V5 | Built the PyBullet PX4 plant on the MuJoCo plant's vehicle, sensors and lockstep | One vehicle and sensor model across the two non-Gazebo backends; only the physics differs |
 | 12-07 | V5 | Set PyBullet plant friction to 1 on both surfaces | Bullet multiplies coefficients (0.5 x 0.5 = 0.25 by default); 1 x 1 matches MuJoCo's and Gazebo's default |
 | 12-07 | R10.7 | Replaced the Isaac surface-velocity belts with the shared contact-force law the same day | Surface velocity could not reproduce anisotropic belts; the force law turned in place within 0.005 rad and passed Nav2 2/2 and terrain 4/4 |
+| 12-07 | V3 | Kept the goal selector unchanged after the MuJoCo rear-steer warehouse goal proved unreachable | A tolerance or a per-car radius would move every seeded goal already recorded; the cell stays a failure with its cause |
+| 12-07 | V3 | Repeated the failed car cell twice and kept the repeats out of the index | Repeats show the failure is deterministic; the index takes one report per seeded cell |

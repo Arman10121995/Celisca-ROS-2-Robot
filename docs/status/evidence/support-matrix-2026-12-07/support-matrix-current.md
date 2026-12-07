@@ -228,7 +228,7 @@ Unlisted combinations are untested. No row establishes full mission support.
 | ackermann_car | nav_obstacle | gazebo | navigation_mission /  | passed_screen |
 | anti_ackermann_car | nav_obstacle | gazebo | navigation_mission /  | passed_screen |
 | rear_steer_car | nav_obstacle | gazebo | navigation_mission /  | passed_screen |
-| ackermann_car | nav_obstacle | isaac | navigation_mission /  | failed_screen |
+| ackermann_car | nav_obstacle | isaac | navigation_mission /  | passed_screen |
 | anti_ackermann_car | nav_obstacle | isaac | navigation_mission /  | passed_screen |
 | rear_steer_car | nav_obstacle | isaac | navigation_mission /  | passed_screen |
 | ackermann_car | nav_obstacle | mujoco | navigation_mission /  | passed_screen |
@@ -360,6 +360,18 @@ Unlisted combinations are untested. No row establishes full mission support.
 | px4_x500 | celisca_floor_1 | gazebo | flight /  | passed_screen |
 | px4_x500 | outdoor_terrain | gazebo | flight /  | passed_screen |
 | px4_x500 | small_house | gazebo | flight /  | passed_screen |
+| ackermann_car | nav_warehouse | gazebo | navigation_mission /  | passed_screen |
+| anti_ackermann_car | nav_warehouse | gazebo | navigation_mission /  | passed_screen |
+| rear_steer_car | nav_warehouse | gazebo | navigation_mission /  | passed_screen |
+| ackermann_car | nav_warehouse | isaac | navigation_mission /  | passed_screen |
+| anti_ackermann_car | nav_warehouse | isaac | navigation_mission /  | passed_screen |
+| rear_steer_car | nav_warehouse | isaac | navigation_mission /  | passed_screen |
+| ackermann_car | nav_warehouse | mujoco | navigation_mission /  | passed_screen |
+| anti_ackermann_car | nav_warehouse | mujoco | navigation_mission /  | passed_screen |
+| rear_steer_car | nav_warehouse | mujoco | navigation_mission /  | failed_screen |
+| ackermann_car | nav_warehouse | pybullet | navigation_mission /  | passed_screen |
+| anti_ackermann_car | nav_warehouse | pybullet | navigation_mission /  | passed_screen |
+| rear_steer_car | nav_warehouse | pybullet | navigation_mission /  | passed_screen |
 
 Full release blockers:
 

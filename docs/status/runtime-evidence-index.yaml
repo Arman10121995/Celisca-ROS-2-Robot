@@ -14877,3 +14877,615 @@ records:
     in docs/status/evidence/v2-nav-seeds-2026-12-07.'
   limitations:
   - Two seeds per cell, one run each
+- robot_id: ackermann_car
+  environment_id: nav_warehouse
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/gazebo_ackermann_car_seed1_nav_warehouse.json
+  sha256: 5f20faf67638f88313a0845e4f9db95a7af3c28b4f04fcfe7fb569411294df87
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: ackermann_car
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/gazebo_ackermann_car_seed2_nav_obstacle.json
+  sha256: 91dc3600a5821fdea119ccdd0184f186f539509f65b96fec4ef195df68dd88d6
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: ackermann_car
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/gazebo_ackermann_car_seed3_nav_obstacle.json
+  sha256: bf0ea1018ced670f5e1cf959f3a7429052ce77657519fa180747dfc952f59e3e
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: anti_ackermann_car
+  environment_id: nav_warehouse
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/gazebo_anti_ackermann_car_seed1_nav_warehouse.json
+  sha256: 99fb3446070714fe817a9b8dac892fa1d38797a32c08121a884778d35ac8c23c
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: anti_ackermann_car
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/gazebo_anti_ackermann_car_seed2_nav_obstacle.json
+  sha256: ff2cff36545915866cd4571049704daf70df404773c2c64bd2a6842d4367edf3
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: anti_ackermann_car
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/gazebo_anti_ackermann_car_seed3_nav_obstacle.json
+  sha256: edb9beae42d86eff15b0f7bdc8616b38e6f6729cd9ae23102d8620abc9009bdc
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: rear_steer_car
+  environment_id: nav_warehouse
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/gazebo_rear_steer_car_seed1_nav_warehouse.json
+  sha256: 16efa8522f256a64c0b911f4dc12de61087417c1f9471401599aff354b22bd2a
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: rear_steer_car
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/gazebo_rear_steer_car_seed2_nav_obstacle.json
+  sha256: 997794b45cf91dcdd6b02b2f284dc6571eb4cc41abf13373798e4d7a68e2bb41
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: rear_steer_car
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/gazebo_rear_steer_car_seed3_nav_obstacle.json
+  sha256: d55ba355e40c0aa8c514d39a29d1dcaf7896ff8e4f2f7e31fd940d22ee3a7b6e
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: ackermann_car
+  environment_id: nav_warehouse
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/isaac_ackermann_car_seed1_nav_warehouse.json
+  sha256: 26b527aea762956651aa7a17ef26d0384561642417dd18601445d29dba80bbf9
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: ackermann_car
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/isaac_ackermann_car_seed2_nav_obstacle.json
+  sha256: 051b3d53ab5d43e9bb2044180f26da17532c12405908ae89b7b42cbae522aed7
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: ackermann_car
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/isaac_ackermann_car_seed3_nav_obstacle.json
+  sha256: 21fceb7bd497752b2884933a29ef9e51105dd2f0bfad70b261ca885ee1d28a39
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: anti_ackermann_car
+  environment_id: nav_warehouse
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/isaac_anti_ackermann_car_seed1_nav_warehouse.json
+  sha256: 3f107b85b0204d02719e2d96bc5bec710fe16c573255ac93ab62cb3bce53d61a
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: anti_ackermann_car
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/isaac_anti_ackermann_car_seed2_nav_obstacle.json
+  sha256: 13283e4948d1a18433d99b3387a5300ae5df70cd8d3043dc8ac15dac81edac53
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: anti_ackermann_car
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/isaac_anti_ackermann_car_seed3_nav_obstacle.json
+  sha256: 9bbe82e5c734c5eaeb488aede2b1159651e7189aaaceac9db96f60bf1c2109c6
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: rear_steer_car
+  environment_id: nav_warehouse
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/isaac_rear_steer_car_seed1_nav_warehouse.json
+  sha256: 558806d74c87fa7bf45da8c3696d246c9f2f07df9b066da4948461f6107daa23
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: rear_steer_car
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/isaac_rear_steer_car_seed2_nav_obstacle.json
+  sha256: 3d3fa09927ea092e6298d1ba637f0c6c3d56715e3dec258ffafc4d98f667cf49
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: rear_steer_car
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/isaac_rear_steer_car_seed3_nav_obstacle.json
+  sha256: 178e97ecacfdb6360ef900ce71b88d106a6101af543e05d4f2353ed2cf48b714
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: ackermann_car
+  environment_id: nav_warehouse
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/mujoco_ackermann_car_seed1_nav_warehouse.json
+  sha256: a03f149a8147e3a6171285b0970e552f751ed561b2d382c868eed876d75d783a
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: ackermann_car
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/mujoco_ackermann_car_seed2_nav_obstacle.json
+  sha256: c003a5e036a46ed465b45a6c7120dbf89d3ed5264471956ca2df5d4f5a18c6ea
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: ackermann_car
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/mujoco_ackermann_car_seed3_nav_obstacle.json
+  sha256: c0c86652e2e791f675c3ec468e009e229a262c1583f13a8ea19f6ce5ed02ddc4
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: anti_ackermann_car
+  environment_id: nav_warehouse
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/mujoco_anti_ackermann_car_seed1_nav_warehouse.json
+  sha256: b447d1cee0f62c052c1c2c09b1c00a71368098de44792aa2924aa0858b72754a
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: anti_ackermann_car
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/mujoco_anti_ackermann_car_seed2_nav_obstacle.json
+  sha256: 4ff27f97be1cdfa4ef1f99279ae9afcccc9317772faa3ee49974a296e40aa3c8
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: anti_ackermann_car
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/mujoco_anti_ackermann_car_seed3_nav_obstacle.json
+  sha256: 061be7a48033e3aa8e6b1931525fdfcc2cce71e9ee6feaed06b75fa29572cfea
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: rear_steer_car
+  environment_id: nav_warehouse
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/mujoco_rear_steer_car_seed1_nav_warehouse.json
+  sha256: eecbd4d61795b82d8a9d2968491dc5a7b211110b5073c863da0a24978c2cac0f
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: rear_steer_car
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/mujoco_rear_steer_car_seed2_nav_obstacle.json
+  sha256: 200c23b27b4dd36ada7b7c23a5004bf5ce5a2a0292782723f92864db842bf6aa
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: rear_steer_car
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/mujoco_rear_steer_car_seed3_nav_obstacle.json
+  sha256: 7b76fdc586683b711a8cebaf72d2cacf5149f016f9d8d85b4d74a98851539b69
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: ackermann_car
+  environment_id: nav_warehouse
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/pybullet_ackermann_car_seed1_nav_warehouse.json
+  sha256: bdded288ad0eed6d459298ce4a5eda03bee47bf1c431f1d7791462214c944c3a
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: ackermann_car
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/pybullet_ackermann_car_seed2_nav_obstacle.json
+  sha256: 9e6b55088145d6d740de58db74877b20e56e02d2f130e238bbe70b012749fe10
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: ackermann_car
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/pybullet_ackermann_car_seed3_nav_obstacle.json
+  sha256: 1da9e1c572b442f19b3ccbffc9937990c016a837618de224722058be22bacd61
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: anti_ackermann_car
+  environment_id: nav_warehouse
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/pybullet_anti_ackermann_car_seed1_nav_warehouse.json
+  sha256: 1300ccf715f3f831bad45ca1824e199e8cfe78816002a5b98d6c71389b475319
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: anti_ackermann_car
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/pybullet_anti_ackermann_car_seed2_nav_obstacle.json
+  sha256: dc440994bd080fc87a474b782881ef56321a72fbb676a46f8ad27e7fa9b1e5a6
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: anti_ackermann_car
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/pybullet_anti_ackermann_car_seed3_nav_obstacle.json
+  sha256: 4c34bb4f108e472d8418aad2e17b14c741e2759b973f2f9b804ba847983e2b61
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: rear_steer_car
+  environment_id: nav_warehouse
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/pybullet_rear_steer_car_seed1_nav_warehouse.json
+  sha256: 7c2102c7d9701eb22493ffe470b3ba4ac3331cd3acbcaee52bf047fee33c5b32
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: rear_steer_car
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/pybullet_rear_steer_car_seed2_nav_obstacle.json
+  sha256: 8a632270b1ace11da7509f4861e274757a48bf423dd1e243ff3ef31f639ce017
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)
+- robot_id: rear_steer_car
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 235a554a (installed build of that revision)
+  report: docs/status/evidence/v3-car-seeds-2026-12-07/runs/pybullet_rear_steer_car_seed3_nav_obstacle.json
+  sha256: f55c0c2ba9b8cdb281b32cdaef3fb10b3ffcc7813c185fe693fdf396e8a2d2fa
+  source_hashes: docs/status/evidence/v3-car-seeds-2026-12-07/runs/source-hashes-235a554a.json
+  source_hashes_sha256: eafea33a4ff83f7ae159defd0fb3b998d4ea878d29dc61822031a26cf3b45e25
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading
+    not checked (--max-yaw-error-deg 0, the October car protocol); seeds 2 and 3 on nav_obstacle, seed 1 on nav_warehouse.
+    Details in docs/status/evidence/v3-car-seeds-2026-12-07.'
+  limitations:
+  - One run per seed; the failed MuJoCo rear-steer warehouse cell repeated 0/2 (goal behind a 0.6 m gap)

@@ -1,4 +1,14 @@
-# R9.3: support matrix with the December 7 seed round
+# R9.3: support matrix with the December 7 seed rounds
+
+**Update (car seeds).** `scripts/r9_3_index_missions.py
+docs/status/evidence/v3-car-seeds-2026-12-07/mission-batch.yaml` added 36
+car reports, so the index now holds 856 records. The regenerated matrix has
+**366 measured cells**. The 12 new cells are the three cars on
+`nav_warehouse` on four backends, 11 passing; MuJoCo rear-steer failed with
+a recorded cause ([round](../v3-car-seeds-2026-12-07/README.md)). The
+`nav_obstacle` seeds re-measure existing cells. The text below is the first
+regeneration of the day.
+
 
 `scripts/r9_3_index_missions.py docs/status/evidence/v2-nav-seeds-2026-12-07/mission-batch.yaml`
 added 32 records to [runtime-evidence-index.yaml](../../runtime-evidence-index.yaml),
