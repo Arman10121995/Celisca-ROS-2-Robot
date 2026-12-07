@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-07T16:29:45.344602+00:00",
+  "generated_utc": "2026-12-07T17:31:45.054737+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -4869,18 +4869,18 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-10-16",
-      "revision": "cdd1e09 (round 49, 13:09-14:02)",
+      "last_tested": "2026-12-07",
+      "revision": "0d8eee09 (installed build of that revision for robot_lab_adapter)",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/open-items-2026-10-16/go2-inflation/gazebo_unitree_go2_seed3_nav_obstacle.json",
-        "docs/status/evidence/open-items-2026-10-16/b2-isaac/missions/source-hashes-cdd1e09.json"
+        "docs/status/evidence/v4-legged-motion-2026-12-07/nav/gazebo_unitree_go2_seed3_nav_obstacle.json",
+        "docs/status/evidence/v4-legged-motion-2026-12-07/nav/source-hashes-0d8eee09.json"
       ],
       "limitations": [
-        "Goal seeds 1-3 (Bumperbot seed 1), one world; heading not checked",
+        "One run per seed; flat nav_obstacle only",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "nav_obstacle mission: B2 in Isaac with the DC-motor actuator and the friction-1 floor, Go2 with a 0.7 m planner inflation, Bumperbot in Gazebo with the one-sample twist window; truth-measured final poses.",
+      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading not checked (--base base --max-yaw-error-deg 0); seeds 1-3, with the legged controller's yaw-rate trim. Details in docs/status/evidence/v4-legged-motion-2026-12-07.",
       "steering_mode": ""
     },
     {
@@ -4890,19 +4890,18 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-10-19",
-      "revision": "361c2c3 (round 53, 14:31-14:41)",
+      "last_tested": "2026-12-07",
+      "revision": "0d8eee09 (installed build of that revision for robot_lab_adapter)",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/rounds-2026-10-19/go2-isaac-arcs/isaac_unitree_go2_seed3_nav_obstacle.json",
-        "docs/status/evidence/rounds-2026-10-19/go2-isaac-arcs/source-hashes-361c2c3.json"
+        "docs/status/evidence/v4-legged-motion-2026-12-07/nav/isaac_unitree_go2_seed3_nav_obstacle.json",
+        "docs/status/evidence/v4-legged-motion-2026-12-07/nav/source-hashes-0d8eee09.json"
       ],
       "limitations": [
-        "One run per seed; flat floor, no terrain",
-        "The policy does not hold a turn on the spot in Isaac (round 52)",
+        "One run per seed; flat nav_obstacle only",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "Go2 rl_sar policy in Isaac with forward-arc planning (no turn in place), nav_obstacle seeds 1-3: two goals judged from simulator truth, then a cancel and stop.",
+      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading not checked (--base base --max-yaw-error-deg 0); seeds 1-3, with the legged controller's yaw-rate trim. Details in docs/status/evidence/v4-legged-motion-2026-12-07.",
       "steering_mode": ""
     },
     {
@@ -4912,20 +4911,18 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-10-13",
-      "revision": "d17ffa5 (repeats, seeds 2 and 3, 17:28-17:58)",
+      "last_tested": "2026-12-07",
+      "revision": "0d8eee09 (installed build of that revision for robot_lab_adapter)",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/p7-legged-navigation-2026-10-13/repeats/mujoco_unitree_a1_seed3_nav_obstacle.json",
-        "docs/status/evidence/p7-legged-navigation-2026-10-13/repeats/source-hashes-d17ffa5.json"
+        "docs/status/evidence/v4-legged-motion-2026-12-07/nav/mujoco_unitree_a1_seed3_nav_obstacle.json",
+        "docs/status/evidence/v4-legged-motion-2026-12-07/nav/source-hashes-0d8eee09.json"
       ],
       "limitations": [
-        "One goal seed per report; repeats are separate records",
-        "Flat nav_obstacle world; no terrain",
-        "Source hashes derived from git at the recorded revision after the run",
+        "One run per seed; flat nav_obstacle only",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "nav_obstacle mission (detour goal, cancel after travel with stop check, resume, near-obstacle goal) for a walking robot on its provisioned policy with leg kinematic odometry; truth-measured final poses after a settled simulated second. Round details in docs/status/evidence/p7-legged-navigation-2026-10-13.",
+      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading not checked (--base base --max-yaw-error-deg 0); seeds 1-3, with the legged controller's yaw-rate trim. Details in docs/status/evidence/v4-legged-motion-2026-12-07.",
       "steering_mode": ""
     },
     {
@@ -4956,18 +4953,18 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-10-16",
-      "revision": "cdd1e09 (round 49, 13:09-14:02)",
+      "last_tested": "2026-12-07",
+      "revision": "0d8eee09 (installed build of that revision for robot_lab_adapter)",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/open-items-2026-10-16/go2-inflation/mujoco_unitree_go2_seed3_nav_obstacle.json",
-        "docs/status/evidence/open-items-2026-10-16/b2-isaac/missions/source-hashes-cdd1e09.json"
+        "docs/status/evidence/v4-legged-motion-2026-12-07/nav/mujoco_unitree_go2_seed3_nav_obstacle.json",
+        "docs/status/evidence/v4-legged-motion-2026-12-07/nav/source-hashes-0d8eee09.json"
       ],
       "limitations": [
-        "Goal seeds 1-3 (Bumperbot seed 1), one world; heading not checked",
+        "One run per seed; flat nav_obstacle only",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "nav_obstacle mission: B2 in Isaac with the DC-motor actuator and the friction-1 floor, Go2 with a 0.7 m planner inflation, Bumperbot in Gazebo with the one-sample twist window; truth-measured final poses.",
+      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading not checked (--base base --max-yaw-error-deg 0); seeds 1-3, with the legged controller's yaw-rate trim. Details in docs/status/evidence/v4-legged-motion-2026-12-07.",
       "steering_mode": ""
     },
     {
@@ -4977,20 +4974,18 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-10-15",
-      "revision": "463117e (forward-arc round 2)",
+      "last_tested": "2026-12-07",
+      "revision": "0d8eee09 (installed build of that revision for robot_lab_adapter)",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/p7-legged-navigation-2026-10-13/forward-arc-2/mujoco_unitree_b2_seed3_nav_obstacle.json",
-        "docs/status/evidence/p7-legged-navigation-2026-10-13/forward-arc-2/source-hashes-463117e.json"
+        "docs/status/evidence/v4-legged-motion-2026-12-07/nav/mujoco_unitree_b2_seed3_nav_obstacle.json",
+        "docs/status/evidence/v4-legged-motion-2026-12-07/nav/source-hashes-0d8eee09.json"
       ],
       "limitations": [
-        "One goal seed per report; repeats are separate records",
-        "Flat nav_obstacle world; no terrain",
-        "Source hashes derived from git at the recorded revision after the run",
+        "One run per seed; flat nav_obstacle only",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "nav_obstacle mission (detour goal, cancel after travel with stop check, resume, near-obstacle goal) for a walking robot on its provisioned policy with leg kinematic odometry; truth-measured final poses after a settled simulated second. Round details in docs/status/evidence/p7-legged-navigation-2026-10-13.",
+      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading not checked (--base base --max-yaw-error-deg 0); seeds 1-3, with the legged controller's yaw-rate trim. Details in docs/status/evidence/v4-legged-motion-2026-12-07.",
       "steering_mode": ""
     },
     {
@@ -5000,20 +4995,18 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-10-13",
-      "revision": "d17ffa5 (repeats, seeds 2 and 3, 17:28-17:58)",
+      "last_tested": "2026-12-07",
+      "revision": "0d8eee09 (installed build of that revision for robot_lab_adapter)",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/p7-legged-navigation-2026-10-13/repeats/isaac_unitree_a1_seed3_nav_obstacle.json",
-        "docs/status/evidence/p7-legged-navigation-2026-10-13/repeats/source-hashes-d17ffa5.json"
+        "docs/status/evidence/v4-legged-motion-2026-12-07/nav/isaac_unitree_a1_seed3_nav_obstacle.json",
+        "docs/status/evidence/v4-legged-motion-2026-12-07/nav/source-hashes-0d8eee09.json"
       ],
       "limitations": [
-        "One goal seed per report; repeats are separate records",
-        "Flat nav_obstacle world; no terrain",
-        "Source hashes derived from git at the recorded revision after the run",
+        "One run per seed; flat nav_obstacle only",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "nav_obstacle mission (detour goal, cancel after travel with stop check, resume, near-obstacle goal) for a walking robot on its provisioned policy with leg kinematic odometry; truth-measured final poses after a settled simulated second. Round details in docs/status/evidence/p7-legged-navigation-2026-10-13.",
+      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m, heading not checked (--base base --max-yaw-error-deg 0); seeds 1-3, with the legged controller's yaw-rate trim. Details in docs/status/evidence/v4-legged-motion-2026-12-07.",
       "steering_mode": ""
     },
     {

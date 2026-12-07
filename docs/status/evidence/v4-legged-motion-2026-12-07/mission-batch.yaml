@@ -1,0 +1,30 @@
+# V4 legged navigation check (2026-12-07): A1, Go2 and B2 with the yaw-rate trim on their backends,
+# nav_obstacle seeds 1-3, indexed by scripts/r9_3_index_missions.py.
+date: '2026-12-07'
+scope: "Exact hashed named simulation screens; unlisted cells remain untested."
+source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - scripts/gazebo_isolation.sh
+  - src/robot_lab_bringup/launch/simulated_robot.launch.py
+  - src/robot_lab_bringup/config/sim_maps.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_robots/config/robots.yaml
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy_controller.py
+  - src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py
+groups:
+  - reports:
+      - docs/status/evidence/v4-legged-motion-2026-12-07/nav/*_nav_obstacle.json
+    date: '2026-12-07'
+    revision: "0d8eee09 (installed build of that revision for robot_lab_adapter)"
+    hash_revision: 0d8eee09
+    scope: >-
+      sim_nav_mission: detour goal, cancel, resume and near-obstacle goal,
+      truth-measured within 0.30 m, heading not checked (--base base --max-yaw-error-deg 0); seeds 1-3, with the
+      legged controller's yaw-rate trim. Details in docs/status/evidence/v4-legged-motion-2026-12-07.
+    limitations:
+      - One run per seed; flat nav_obstacle only

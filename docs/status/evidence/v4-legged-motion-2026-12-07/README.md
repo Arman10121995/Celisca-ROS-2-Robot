@@ -138,6 +138,10 @@ on (`run_nav_check.sh`):
 - Go2 12/12 on December 3;
 - B2 3/3 on December 3.
 
+The 18 reports are indexed (`mission-batch.yaml`, source hashes at
+`0d8eee09`): the index now holds 874 records, and the matrix stays at 366
+cells, all re-measured.
+
 ## Limits
 
 - One run per screen cell, on flat `nav_empty`; navigation check one run per seed.
