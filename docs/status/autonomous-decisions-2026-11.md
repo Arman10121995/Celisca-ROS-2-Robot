@@ -375,4 +375,6 @@ choices.
 | 12-07 | V7 | Raised the snake's RPP approach floor to 0.025 m/s only for serpentine robots | The other gait robots pass with 0.005 m/s; the snake's wave does not respond to it |
 | 12-07 | V7 | Reverted Smac cusp penalties for the snake | 1/3: with fewer reversals it drove through the goal and on |
 | 12-07 | R5.7 | Moved the CoACD convex-parts helper into robot_lab_utils and reused the stored parts on PyBullet | Both backends then collide the same parts, and PyBullet needs no decomposition of its own |
+| 12-07 | V5 | Built the PyBullet PX4 plant on the MuJoCo plant's vehicle, sensors and lockstep | One vehicle and sensor model across the two non-Gazebo backends; only the physics differs |
+| 12-07 | V5 | Set PyBullet plant friction to 1 on both surfaces | Bullet multiplies coefficients (0.5 x 0.5 = 0.25 by default); 1 x 1 matches MuJoCo's and Gazebo's default |
 | 12-07 | R10.7 | Replaced the Isaac surface-velocity belts with the shared contact-force law the same day | Surface velocity could not reproduce anisotropic belts; the force law turned in place within 0.005 rad and passed Nav2 2/2 and terrain 4/4 |

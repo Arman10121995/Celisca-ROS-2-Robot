@@ -442,7 +442,8 @@ robots:
     supported_modes: [display, flight]
     default_mode: flight
     default_map: aerial_course
-    supported_simulators: [mujoco]
+    # PyBullet: the same plant with PyBullet physics (px4_pybullet_plant.py, 2026-12-07).
+    supported_simulators: [mujoco, pybullet]
     features: [flight_controller]
     drive: {type: px4, max_linear_velocity: 1.0, max_angular_velocity: 1.0, max_speed: 0.5, max_accel: 1.0,
             max_angular_speed: 0.3, max_angular_accel: 0.5}

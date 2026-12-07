@@ -112,7 +112,8 @@ class Plant:
     def body_rates(self):
         return self.data.qvel[3:6].copy()          # MuJoCo free joint: angular velocity in the body frame
 
-    def apply_rotors(self):
+    def rotor_wrench(self):
+        """World force and torque of the four rotors for this step (motor lag advanced by DT)."""
         target = OMEGA_ZERO + OMEGA_SCALE * np.clip(self.command, 0., 1.) if self.armed else np.zeros(4)
         for i in range(4):
             tau = TAU_UP if target[i] > self.omega[i] else TAU_DOWN
@@ -127,8 +128,12 @@ class Plant:
             torque_frd += np.cross(r_frd, np.array([0., 0., -t]))   # thrust is -z in FRD
             torque_frd[2] += km * t                                   # reaction torque (PX4 CA convention)
         torque_flu = flu_to_frd(torque_frd)                          # the same axis flip maps FRD -> FLU
-        self.data.xfrc_applied[self.body, :3] = R @ force_body
-        self.data.xfrc_applied[self.body, 3:] = R @ torque_flu
+        return R @ force_body, R @ torque_flu
+
+    def apply_rotors(self):
+        force, torque = self.rotor_wrench()
+        self.data.xfrc_applied[self.body, :3] = force
+        self.data.xfrc_applied[self.body, 3:] = torque
 
     def step(self):
         self.apply_rotors()
@@ -163,18 +168,29 @@ class Plant:
                     cog=int(course * 100) if speed > .05 else 65535)
 
 
-def run(args):
+def run(args, plant=None, name='MuJoCo'):
+    """Serve PX4's simulator interface on TCP 4560 with ``plant`` (this module's MuJoCo Plant by default)."""
     from pymavlink import mavutil
-    plant = Plant(args.world_mjcf, (args.spawn_x, args.spawn_y, args.spawn_z))
+    plant = plant or Plant(args.world_mjcf, (args.spawn_x, args.spawn_y, args.spawn_z))
     publisher = None
     if args.ros:
         import rclpy
         from nav_msgs.msg import Odometry
         rclpy.init()
-        node = rclpy.create_node('px4_mujoco_plant')
+        node = rclpy.create_node('px4_%s_plant' % name.lower())
         publisher = node.create_publisher(Odometry, '/px4/odometry_truth', 10)
-    print('PX4 MuJoCo plant listening on tcp 4560', flush=True)
-    link = mavutil.mavlink_connection('tcpin:127.0.0.1:4560', source_system=1, source_component=51)
+    # The previous run's plant can hold the port for a moment after its launch
+    # ended: back-to-back PyBullet flights failed to bind it (2026-12-07).
+    deadline = time.monotonic() + 60.
+    while True:
+        try:
+            link = mavutil.mavlink_connection('tcpin:127.0.0.1:4560', source_system=1, source_component=51)
+            break
+        except OSError as exc:
+            if exc.errno != 98 or time.monotonic() > deadline:
+                raise
+            time.sleep(1.)
+    print('PX4 %s plant listening on tcp 4560' % name, flush=True)
     link.wait_heartbeat(timeout=120)
     print('PX4 connected', flush=True)
     lockstep, steps, last_heartbeat, last_truth = False, 0, 0., 0.
