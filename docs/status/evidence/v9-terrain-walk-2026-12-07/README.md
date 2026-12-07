@@ -129,7 +129,10 @@ These are not contact results, and they are kept to show the failure.
 - **Height scan.** The A1 policy observes a MuJoCo height scan. These runs
   predate a fix made the same day: a scan ray that met a foot within 2 cm of
   the floor restarted under the floor and read −1000 m. The ray now restarts
-  just below the hit with that body excluded.
+  just below the hit with that body excluded. Rerun with the fix
+  (`scanfix/`): A1 on MuJoCo again 4/4 and flat 1/1, speeds within
+  0.002 m/s and trunk height within 1 mm of the first run; heading drift on
+  the 0° line 45° (was 61°).
 - **Not measured.** Contact forces, and slopes steeper than the 35° line.
   Flight is a [separate round](../v9-terrain-flight-2026-12-07/README.md).
 
