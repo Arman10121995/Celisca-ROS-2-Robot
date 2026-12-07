@@ -386,3 +386,6 @@ choices.
 | 12-07 | V4 | Re-screened B2 at 0.5 m/s and A1/Go2 at 1.0 rad/s before changing code | A failed ratio can be a command floor rather than an inability; A1's 1.0 rad/s turn showed it was a floor |
 | 12-07 | V4 | Fixed A1's small-command turn floor with an integral yaw-rate trim in the controller, not retraining | Retraining needs a GPU; the trim reuses the IMU the controller already reads and stays inside the policy's command range |
 | 12-07 | V4 | Enabled the trim for A1, Go2 and B2 only after a navigation check, and left G1's controller alone | The trim changes how Nav2 turns these robots; 18/18 showed no regression, and G1 already passed |
+| 12-07 | R10.7 | Compared the Isaac and MuJoCo step traces before touching the flipper servos | The fixed-flipper runs matched to the tilt stop, which ruled out the servos and pointed at what pushes a stopped hull |
+| 12-07 | R10.7 | Took the Isaac angular rate from the pose change instead of PhysX's reported rate | The reported rate jittered at rest and wound the traction integral up; the linear term already used the pose change |
+| 12-07 | R10.7 | Kept the flipper joint-rate term although up-and-over then rolled over | It gave the first Isaac step crossing and matches what MuJoCo's per-body velocities do; the roll-over is recorded as open, and the articulated variants stay unqualified on Isaac |

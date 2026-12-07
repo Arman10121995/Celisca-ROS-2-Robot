@@ -1,0 +1,60 @@
+{
+ "schema": "robot_lab.measured_nav2_result.v1",
+ "run_id": "450ebeb51e0f4928b12be0ca971dc7be",
+ "ros_domain_id": 20,
+ "state": "measured_goals_reached",
+ "reason": "",
+ "success": true,
+ "goals": [
+  {
+   "requested": [
+    -3.0,
+    -4.0,
+    0.0
+   ],
+   "physical_pose": [
+    -3.0497697703286897,
+    -4.004864679640345,
+    -0.04601504729471894
+   ],
+   "position_error_m": 0.05000695098257551,
+   "heading_error_rad": 0.04601504729471894,
+   "settled_sim_s": 1.0,
+   "nav2_status": 4,
+   "truth_samples": 4798,
+   "sim_time": 56.766666666
+  }
+ ],
+ "goal_contract": {
+  "position_m": 0.15,
+  "heading_rad": 0.08726646259971647,
+  "settle_sim_s": 1.0
+ },
+ "physical_path_length_m": 6.508503503267216,
+ "truth_samples": 4798,
+ "clock_samples": 4798,
+ "goal_rejections_before_nav2_active": 1,
+ "nav2_terminal": true,
+ "wall_duration_s": 95.97606200998416,
+ "contacts": null,
+ "swept_footprint_clearance_m": null,
+ "scope": "Actual Nav2 terminal statuses and selected-world independent body endpoints/settling only; full mission/contact qualification separate",
+ "seed_requested": "42",
+ "simulator_seed_applied": {
+  "applied": false,
+  "simulator": "isaac",
+  "reason": "exact sensors, no simulator random source; fault relays carry their scenario seed"
+ },
+ "producer_sha256": "105552954297fb017cf08168a303435224f6e5c80ceaf614a248ce5c8e12d0d3",
+ "workload_sha256": "259e83234eaa0dd0770b54e6692daa5587fe64188a946fbab2baffb0e78d49d7",
+ "trace_sha256": "da718788488e60c932710a2a91598575e59254c51e3566d062887b1488f5ee67",
+ "_evidence": {
+  "revisions": {},
+  "seeds": {},
+  "member_count": 0,
+  "fleet_id": null,
+  "communication_loss": null,
+  "resource_budget": null,
+  "owned_cleanup": false
+ }
+}

@@ -1620,6 +1620,37 @@ def _track_forces(stage, cfg, dt, robot=None, dof_names=()):
             _emit({"event": "log", "msg": "Tracks: flipper joint %s missing; tracks disabled" % joint})
             return None
         servos[joint] = [0.0, list(dof_names).index(joint)]      # target (rad), DOF index
+    if servos and robot is not None:
+        # The articulation's live gains, then the servo's P and D (per radian) and
+        # effort cap set through the articulation controller in SI units, so they
+        # cannot differ from the authored USD drive. The authored drive delivered
+        # 4-12 Nm at 0.8 rad of error where P = 80 Nm/rad saturates its 40 Nm cap
+        # (2026-12-07).
+        try:
+            controller = robot.get_articulation_controller()
+            indices = np.array([index for _, index in servos.values()])
+            kps, kds = (np.array(g, dtype=float).reshape(-1) for g in controller.get_gains())
+            before = [kps[indices].round(3).tolist(), kds[indices].round(3).tolist()]
+            _emit({"event": "log", "msg": "Tracks: flipper gains (kp, kd) as loaded %s" % (before,)})
+            gains = [tracks['config']['flippers'][joint] for joint in servos]
+            efforts = tracks.get('efforts') or {}
+            limits = [min(float(g['cmd_max']), float(efforts.get(joint, 0.0)) or float(g['cmd_max']))
+                      for joint, g in zip(servos, gains)]
+            # set_gains takes every DOF; only the flipper entries change.
+            kps[indices] = [float(g['p']) for g in gains]
+            kds[indices] = [float(g['d']) for g in gains]
+            controller.set_gains(kps=kps, kds=kds)
+            controller.set_max_efforts(np.array(limits), joint_indices=indices)
+            after = [np.asarray(g).reshape(-1)[indices].round(3).tolist() for g in controller.get_gains()]
+            _emit({"event": "log", "msg": "Tracks: flipper gains (kp, kd) before %s, after %s; effort caps %s" % (
+                before, after, limits)})
+        except Exception as exc:
+            _emit({"event": "log", "msg": "Tracks: flipper gains not set through the controller: %r" % (exc,)})
+    # {flipper link: (DOF index, axle origin, axle axis)} in the root frame.
+    flipper_links = {}
+    for joint, (child, origin, axis) in (tracks.get('flipper_frames') or {}).items():
+        if joint in servos:
+            flipper_links[child] = (servos[joint][1], np.asarray(origin, dtype=float), np.asarray(axis, dtype=float))
     state = dict(previous=None, report=dict(contacts=0, normal_N=0.0))
 
     def rotation(q):
@@ -1628,7 +1659,7 @@ def _track_forces(stage, cfg, dt, robot=None, dof_names=()):
                          [2*(x*y+w*z), 1-2*(x*x+z*z), 2*(y*z-w*x)],
                          [2*(x*z-w*y), 2*(y*z+w*x), 1-2*(x*x+y*y)]])
 
-    def step(twist, position, quat, angular, flipper_targets=None):
+    def step(twist, position, quat, angular, flipper_targets=None, physx_linear=None):
         if servos and robot is not None:
             from isaacsim.core.utils.types import ArticulationAction
             for joint, value in (flipper_targets or {}).items():
@@ -1637,11 +1668,32 @@ def _track_forces(stage, cfg, dt, robot=None, dof_names=()):
             robot.apply_action(ArticulationAction(joint_positions=[target for target, _ in servos.values()],
                                                   joint_indices=[index for _, index in servos.values()]))
             joint_positions = robot.get_joint_positions()
+            try:            # the drive's measured joint effort (Nm), for the log
+                efforts = robot.get_measured_joint_efforts()
+            except Exception:
+                efforts = None
             state['flippers'] = {joint: (round(target, 3), round(float(joint_positions[index]), 3))
+                                 + (() if efforts is None else (round(float(efforts[index]), 1),))
                                  for joint, (target, index) in servos.items()}
         position = np.asarray(position, dtype=float)
         linear = (np.zeros(3) if state['previous'] is None else (position - state['previous']) / dt)
         state['previous'] = position
+        # The angular rate also from the pose change over the step, as the
+        # linear velocity. PhysX's reported rate carries contact jitter
+        # (-0.05 to -0.25 rad/s about x on a hull at rest against a riser);
+        # through the lever arms it became load-correlated slip, and the
+        # traction integral wound up to full push with a zero command: the
+        # hull kept rearing to 1.26 rad after the tilt stop (2026-12-07).
+        hull_now = rotation(quat)
+        if state.get('previous_hull') is None:
+            omega = np.asarray(angular, dtype=float)
+        else:
+            delta = hull_now @ state['previous_hull'].T
+            angle = math.acos(max(-1.0, min(1.0, (float(np.trace(delta)) - 1.0) / 2.0)))
+            axis = np.array([delta[2, 1] - delta[1, 2], delta[0, 2] - delta[2, 0], delta[1, 0] - delta[0, 1]])
+            scale = 0.5 if angle < 1e-6 else angle / (2.0 * math.sin(angle))
+            omega = axis * scale / dt
+        state['previous_hull'] = hull_now
         drive.velocity = [float(twist[0]), float(twist[1])]
         headers, data = simulation.get_contact_report()
         sides_rows, normals, loads, points, names = [], [], [], [], []
@@ -1669,9 +1721,23 @@ def _track_forces(stage, cfg, dt, robot=None, dof_names=()):
             state['report'] = dict(contacts=0, normal_N=0.0)
             return
         points = np.asarray(points)
-        omega = np.asarray(angular, dtype=float)
         velocities = linear + np.cross(omega, points - position)
-        hull = rotation(quat)
+        hull = hull_now
+        # A flipper contact also moves with the flipper's own joint rate about
+        # its axle; the hull's rigid motion alone missed that (MuJoCo reads each
+        # body's velocity). Root-frame axle origins and axes from the URDF.
+        if flipper_links and robot is not None:
+            try:
+                rates = robot.get_joint_velocities()
+            except Exception:
+                rates = None
+            if rates is not None:
+                for i, name in enumerate(names):
+                    frame = flipper_links.get(name)
+                    if frame is not None:
+                        index, origin, axis = frame
+                        pivot = position + hull @ origin
+                        velocities[i] += float(rates[index]) * np.cross(hull @ axis, points[i] - pivot)
         forces = drive.forces(sides_rows, np.asarray(normals), loads, velocities, hull[:, 1], dt,
                               points, position, hull[:, 2], names, masses)
         for name, point, force in zip(names, points, forces):
@@ -1680,11 +1746,21 @@ def _track_forces(stage, cfg, dt, robot=None, dof_names=()):
                                           carb.Float3(*(float(v) for v in point)), "Force")
         state['report'] = dict(contacts=len(loads), normal_N=round(float(sum(loads)), 1))
         state['steps'] = state.get('steps', 0) + 1
-        if state['steps'] % max(1, int(round(2.0 / dt))) == 0:
+        if state['steps'] % max(1, int(round(0.5 / dt))) == 0:
             # Belt load against the weight: a deficit is load carried elsewhere (hull, flippers' rims).
-            _emit({"event": "log", "msg": "Tracks: %d contacts, %.1f N on the belts, weight %.1f N, belt force %.1f N; flippers (target, angle) %s" % (
-                len(loads), sum(loads), 9.81 * float(tracks['mass']), float(np.linalg.norm(forces.sum(axis=0))),
-                state.get('flippers'))})
+            # The net belt force (world x, y, z), traction bias and twist show what drives a stopped hull.
+            total = forces.sum(axis=0)
+            # Velocities behind the slip: the hull origin's (pose difference), PhysX's root velocity, the
+            # angular rate and the load-weighted contact velocity along the hull's forward axis.
+            forward = hull[:, 0]
+            along = float(np.dot(np.asarray(loads), velocities @ forward) / max(sum(loads), 1e-9))
+            _emit({"event": "log", "msg": "Tracks: %d contacts, %.1f N on the belts, weight %.1f N, belt force %.1f N (%.1f, %.1f, %.1f); bias %s; twist %s; v_origin %s; v_physx %s; omega %s; contact v along %.3f; flippers (target, angle[, effort Nm]) %s" % (
+                len(loads), sum(loads), 9.81 * float(tracks['mass']), float(np.linalg.norm(total)),
+                float(total[0]), float(total[1]), float(total[2]),
+                {k: round(float(v), 3) for k, v in drive.bias.items()}, [round(float(v), 3) for v in twist],
+                [round(float(v), 3) for v in linear],
+                None if physx_linear is None else [round(float(v), 3) for v in physx_linear],
+                [round(float(v), 3) for v in omega], along, state.get('flippers'))})
 
     step.report = lambda: state['report']
     _emit({"event": "log", "msg": "Tracks: contact-force law on %s" % sorted(bodies)})
@@ -2297,7 +2373,7 @@ def _run_stage(app, reader, cfg, state):
         if deck_belt is not None and jvel:
             deck_belt(jvel)
         if track_belts is not None and q is not None:
-            track_belts(reader.track_twist, pos, q, ang, reader.flipper_targets)
+            track_belts(reader.track_twist, pos, q, ang, reader.flipper_targets, physx_linear=lin)
         free_poses = None
         if free_bodies and sim_step % max(1, int(round(.1 / dt))) == 0:
             free_poses = _free_body_poses(free_bodies)
