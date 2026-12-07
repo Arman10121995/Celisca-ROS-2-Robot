@@ -67,6 +67,8 @@ December 7 Claude: **V5 PX4 flight on PyBullet (implemented, experimental).** `p
 
 December 7 Claude: **V7 Open-RMF lift repeats (measured).** MOLAR's lift round trip through the Open-RMF patrol interface (`fleet_facility` L0 → L1 → L0, Gazebo) passed 3/3. Every arrival was settled within 0.075 m of its exit target, on the right floor map, as in the single November 20 run. [Round](evidence/v7-rmf-lift-2026-12-07/README.md)
 
+December 7 Claude: **I17 loaded MOLAR lift ride (measured).** MOLAR carried a loose 0.5 kg box through the Open-RMF lift round trip 3/3. The box stayed on the deck in every sample, rose 3.00 m and drifted at most 8.6 mm, and the arrivals were within 0.077 m. Only loaded boarding had been measured before. [Round](evidence/v7-molar-loaded-lift-2026-12-07/README.md)
+
 December 7 Claude: **V2 SLAM and 3D SLAM (measured).** Bumperbot mapped `nav_obstacle` and `nav_maze` with slam_toolbox on all four backends (8/8), with trajectory RMSE 0.013–0.061 m and 93–100 % of mapped walls within 0.10 m of the reference. It mapped `nav_obstacle` with RTAB-Map 3D SLAM on MuJoCo and Gazebo (2/2, 0.03 m). [Round](evidence/v2-slam-2026-12-07/README.md)
 
 December 7 Claude: **V2 seeds (measured).** The navigation matrix ran with seeds 2 and 3 for Bumperbot and Labbot on all four backends and both maps, and passed 32/32. Every cell has now passed three seeds. The runs are indexed, and the support matrix was regenerated (354 measured cells). [Round](evidence/v2-nav-seeds-2026-12-07/README.md)
