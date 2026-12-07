@@ -134,7 +134,7 @@ Work top to bottom. Each line links to its task.
 | I4b | [R6.8](#r68--real-world-area-import-from-a-globe) Real-world area import | Done 2026-11-13: globe picker (CesiumJS + OSM), Terrain Tiles + OSM buildings/roads/trees/water, SUMO people/traffic; support and roof heights measured on four simulators | implemented |
 | I5 | [R5.11](#r511--drone-moving-obstacles-and-other-drone-backends) Drone moving obstacles | Done 2026-11-13: Kalman tracks, predicted sweeps, walkway look-both-ways and overflight, evasion, sensor-loss hold/land, EKF heading/height gate; 2 passing flights past walkers (Gazebo); PX4 + MuJoCo plant: takeoff, 5 m route and landing | implemented |
 | I6 | [R5.9](#r59--mobile-manipulators) Mobile manipulation | TIAGo fetch, Nav2 transit and RGB-D pickup measured on MuJoCo and PyBullet. The original Stretch completed the full loaded delivery in the normal MuJoCo GUI 3/3 on 2026-11-28: camera pickup, stow, 1.2 m loaded Nav2 transit with both costmaps acknowledging the outline and both pads loaded (at least 0.72 N), placement and supported release on the named delivery bench, retreat; base 0.078-0.090 m from the goal ([runs](docs/status/evidence/r59-stretch-camera-2026-11-27/gui-loaded-delivery-run1-2026-11-28.json)). Direct URDF fetch legs now check heightfield grade and edge clearance. Loaded terrain trials, Isaac TIAGo fetch, Stretch on other backends and maps, general perception and additional backend planners remain | partial |
-| I7 | [R5.7](#r57--manipulators-and-motion-planning) Arms | URDF Panda cube pickup across all four backends, upright cylinders on MuJoCo/PyBullet/Gazebo, and stepped rigid compound pickup and release on MuJoCo (11-28). UR5/UR10/YuMi joint control runs on Gazebo. MuJoCo imports and plans for authored convex mesh compounds with a primitive pinch surface. Live mesh pickup and release, compound perception, additional camera backends and coupled mechanisms remain | partial |
+| I7 | [R5.7](#r57--manipulators-and-motion-planning) Arms | URDF Panda cube pickup across all four backends, upright cylinders on MuJoCo/PyBullet/Gazebo, and stepped rigid compound pickup and release on MuJoCo (11-28). UR5/UR10/YuMi joint control runs on Gazebo. MuJoCo imports and plans for authored convex mesh compounds with a primitive pinch surface. MuJoCo GUI pick and place of a convex mesh-foot part 3/3 (12-07). Concave meshes, other mesh backends, compound perception, additional camera backends and coupled mechanisms remain | partial |
 | I8 | [R5.8](#r58--robot-hands-and-grippers) Hands | Done-when met 11-19: normal GUI grasp → lift 5 cm → hold → return → supported release passes for Robotiq 2F-85 (both variants, support stage), UMI (source axis) and DEX-EE (synthesized tripod, 2/2); parallel-jaw measured in R5.7/R5.9. 11-20: new Wonik Allegro and Shadow Hand (coupled tendons) pass the same cycle (2/2 each). Arm transport and other backends remain | implemented |
 | I9 | [R10.2](#r102--fleet-management-and-open-rmf) Fleet / Open-RMF | Done 2026-11-14: shared-zone reservations (map passages, doors, docks), cycle breaker, recovery drive-out, RMF energy from a drivetrain calibration; two crossing runs pass (native and RMF). 11-18: doors, docks and energy without a lift (`fleet_ward`: door crossing, docking and charging pass). Larger fleets are V7 | implemented |
 | I10 | [R10.3](#r103--swarm-robotics) Swarms | Done 2026-11-14: ROS2swarm port of per-member scan-only behaviours, scan-sensed cooperative coverage, ground/air member-loss replanning; dispersion and coverage-with-loss measured; aggregation gathers three Bumperbots in `swarm_arena` (11-18); 3–4 drone flight is validation | implemented |
@@ -516,8 +516,12 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     and explicit model-frame inertia. The arm planner retains mesh geometry
     in the payload and uses the named primitive for finger contact. A
     compiled mesh-foot variant passes the Panda plan through retreat and
-    rejects a narrow destination and a foot collision. A normal GUI grasp
-    and supported release on the mesh variant remain pending.
+    rejects a narrow destination and a foot collision. 2026-12-07: the new
+    `arm_pick_place_compound_mesh` (a convex OBJ octagonal-prism foot under
+    the same pinch post) passed the normal MuJoCo GUI pick and place 3/3:
+    99.5 mm lift, placed within 5 mm, upright and stationary
+    ([receipt](docs/status/evidence/r57-mesh-payload-2026-12-07/README.md)).
+    Concave meshes and other backends remain.
   - 2026-11-22: the MuJoCo fixed-arm workcell publishes a calibrated
     overhead RGB-D camera. The existing pick-and-place panel can plan a
     Panda cube grasp from three fresh camera estimates. The normal GUI

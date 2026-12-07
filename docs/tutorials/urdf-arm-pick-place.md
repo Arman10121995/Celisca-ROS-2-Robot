@@ -91,8 +91,11 @@ body a positive mass and a diagonal inertia in the model frame. Use a
 relative mesh URI and scale, and express collider poses in the normal SDF
 link frame. The MJCF converter keeps the mesh and the pinch surface on
 one free body. The planner uses their full extent for collision checks and
-supported placement. The mesh variant has compiled planning coverage, and
-its physical GUI grasp still needs a measured run.
+supported placement. The **Stepped part (mesh foot)** world variant
+(`arm_pick_place_compound_mesh`, MuJoCo) has a convex OBJ foot. Its normal
+GUI pick and place passed 3/3
+([receipt](../status/evidence/r57-mesh-payload-2026-12-07/README.md)).
+Concave meshes need decomposition first.
 
 ## What it does
 
