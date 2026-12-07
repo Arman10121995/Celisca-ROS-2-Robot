@@ -1476,8 +1476,13 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     2026-11-21 (implemented, experimental):** a port of the drive plugin and Fortress buoyancy (lift at the
     submerged centroid) runs the unchanged controller and shore navigation. The shore round trip passes 3/3 on each
     backend (0.07–0.11 m; Gazebo 2/2). With centre-of-shape buoyancy it had bounced at the waterline; those runs are
-    kept ([receipt](docs/status/evidence/r107-amphibious-backends-2026-11-21/README.md)). Isaac tracks/amphibious
-    and the 45° ported climb remain;
+    kept ([receipt](docs/status/evidence/r107-amphibious-backends-2026-11-21/README.md)). **Isaac tracks
+    2026-12-07 (implemented, experimental, not passed):** PhysX surface velocity on the fixed-flipper vehicle's
+    track links, `TrackDrive` commands and odometry, and a turn loop on the measured yaw rate. It drives straight,
+    stops on operator loss and maps `nav_obstacle`. In-place turns wander 0.2–0.6 m with isotropic belt friction,
+    Nav2 aborts 0/2, and it does not move on `generated_hills`; the schema's angular surface velocity had no
+    effect ([receipt](docs/status/evidence/r107-isaac-tracks-2026-12-07/README.md)). The contact-force track law on
+    Isaac, Isaac amphibious and the 45° ported climb remain;
   - angled descents beyond 15° for the tracked vehicle (one track drops first and the 0.35 rad roll hold stops it).
     **Angled approaches done 2026-11-20:** the 0.18 m step is climbed at 15°, 30° and 45° off square and descended
     at 15° (2/2) in a new `terrain_step_wide` ([receipt](docs/status/evidence/r107-tracked-angled-2026-11-20/README.md)).

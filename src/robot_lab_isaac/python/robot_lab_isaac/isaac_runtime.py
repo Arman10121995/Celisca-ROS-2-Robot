@@ -921,6 +921,7 @@ class _StdinReader(threading.Thread):
         super().__init__()
         self.cmd = [0.0, 0.0]
         self.joint_targets = None  # {"velocity": {joint: rad/s}, "position": {joint: rad}}
+        self.track_twist = (0.0, 0.0)  # tracked vehicle: belt (linear, angular) about the track base
         self.targets_received_at = -float('inf')
         self.stop = False
         self.reset_requested = False
@@ -943,7 +944,9 @@ class _StdinReader(threading.Thread):
                     continue
                 if isinstance(msg.get('camera_demand'), bool):
                     self.camera_demand = msg['camera_demand']
-                if "cmd_vel" in msg:
+                if "track_twist" in msg:
+                    self.track_twist = tuple(float(v) for v in list(msg["track_twist"])[:2])
+                elif "cmd_vel" in msg:
                     self.cmd = list(msg["cmd_vel"])[:2]
                 elif "joint_targets" in msg:
                     self.joint_targets = msg["joint_targets"]
@@ -1508,6 +1511,83 @@ def _deck_belt(stage, cfg, dof_names):
     return step
 
 
+# Measured on Isaac Sim 6.0.1 for the deck belt: an authored surface velocity
+# moved the contacting body the opposite way (a payload on +x went to -x).
+# Track belts are authored with the motion the hull should make, so the
+# ground (the contacting body) is driven backwards under them.
+TRACK_SURFACE_SIGN = 1.0
+
+
+def _track_belts(stage, cfg):
+    """Per-link PhysX surface velocities for a tracked vehicle (R10.7 on Isaac).
+
+    Gazebo's TrackController moves each contact surface about the vehicle's
+    centre of rotation; the MuJoCo/PyBullet plant servos the contact point
+    velocity to the same field (robot_lab_utils.track_drive). Here every track
+    link (belts and flippers, kept as separate bodies) gets the commanded
+    twist's motion at its origin, in its own frame: for a link at rotation R
+    and origin o in the base frame, R^T (V + W x o). The schema's angular
+    surface velocity had no measured effect on Isaac Sim 6.0.1 (a 0.4 rad/s
+    turn reached 0.83, 0.85 and 0.88 rad in 5.7 s with it on, off and
+    negated, 2026-12-07), so the turn is a belt-speed difference, which the
+    spawner closes on the measured yaw rate. Returns step(linear, angular).
+    """
+    import numpy as np
+    from pxr import Gf, PhysxSchema, Usd, UsdGeom, UsdPhysics
+
+    tracks = cfg.get('tracks') or {}
+    names = list(tracks.get('left', [])) + list(tracks.get('right', []))
+    bodies = {}
+    for prim in stage.Traverse():
+        name = prim.GetName()
+        if name in set(names) | {tracks.get('base')} and name not in bodies and prim.HasAPI(UsdPhysics.RigidBodyAPI):
+            bodies[name] = prim
+    missing = [name for name in names + [tracks.get('base')] if name not in bodies]
+    if missing:
+        _emit({"event": "log", "msg": "Tracks: rigid bodies missing %s; belts disabled" % missing})
+        return None
+    cache = UsdGeom.XformCache(Usd.TimeCode.Default())
+
+    def frame(prim):
+        matrix = cache.GetLocalToWorldTransform(prim)
+        rotation = matrix.ExtractRotationQuat()
+        imaginary = rotation.GetImaginary()
+        q = np.array([rotation.GetReal(), *imaginary])
+        w, x, y, z = q / np.linalg.norm(q)
+        R = np.array([[1-2*(y*y+z*z), 2*(x*y-w*z), 2*(x*z+w*y)],
+                      [2*(x*y+w*z), 1-2*(x*x+z*z), 2*(y*z-w*x)],
+                      [2*(x*z-w*y), 2*(y*z+w*x), 1-2*(x*x+y*y)]])
+        return R, np.array(matrix.ExtractTranslation())
+
+    base_R, base_p = frame(bodies[tracks['base']])
+    links = []
+    for name in names:
+        R, p = frame(bodies[name])
+        rotation, origin = base_R.T @ R, base_R.T @ (p - base_p)
+        api = PhysxSchema.PhysxSurfaceVelocityAPI.Apply(bodies[name])
+        api.CreateSurfaceVelocityLocalSpaceAttr().Set(True)
+        api.CreateSurfaceVelocityAttr().Set(Gf.Vec3f(0.0, 0.0, 0.0))
+        enabled = api.CreateSurfaceVelocityEnabledAttr()
+        # Cycling the flag makes PhysX take the API on a running stage (as the conveyor node does).
+        enabled.Set(False)
+        enabled.Set(True)
+        links.append((name, rotation, origin, api))
+    last = [None]
+
+    def step(linear, angular):
+        twist = (round(float(linear), 5), round(float(angular), 5))
+        if twist == last[0]:
+            return
+        last[0] = twist
+        V, W = np.array([twist[0], 0.0, 0.0]), np.array([0.0, 0.0, twist[1]])
+        for _, rotation, origin, api in links:
+            surface = TRACK_SURFACE_SIGN * rotation.T @ (V + np.cross(W, origin))
+            api.GetSurfaceVelocityAttr().Set(Gf.Vec3f(*(float(v) for v in surface)))
+    _emit({"event": "log", "msg": "Tracks: surface velocity on %s about %s" % (
+        [name for name, *_ in links], tracks['base'])})
+    return step
+
+
 def _traced_link_prims(stage, names):
     """{name: prim} for the first prim of each traced link name (the importer keeps link names)."""
     wanted, found = set(names), {}
@@ -1870,6 +1950,7 @@ def _run_stage(app, reader, cfg, state):
                "root_body": _articulation_root_body(robot)})
 
     deck_belt = _deck_belt(stage_obj, cfg, dof_names) if not robot_free and cfg.get("belt") else None
+    track_belts = _track_belts(stage_obj, cfg) if not robot_free and cfg.get("tracks") else None
     traced_links = (_traced_link_prims(stage_obj, cfg.get("trace_links") or [])
                     if not robot_free and cfg.get("trace_links") else {})
     if cfg.get("trace_links"):
@@ -2109,6 +2190,8 @@ def _run_stage(app, reader, cfg, state):
 
         if deck_belt is not None and jvel:
             deck_belt(jvel)
+        if track_belts is not None:
+            track_belts(*reader.track_twist)
         free_poses = None
         if free_bodies and sim_step % max(1, int(round(.1 / dt))) == 0:
             free_poses = _free_body_poses(free_bodies)

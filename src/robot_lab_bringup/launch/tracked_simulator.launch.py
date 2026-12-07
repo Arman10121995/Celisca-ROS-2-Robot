@@ -34,7 +34,9 @@ def setup(context):
     robot_profile=yaml.safe_load((Path(share('robot_lab_robots'))/'config/robots.yaml').read_text())['robots'][robot_id]
     if not robot_profile.get('tracked_model'):raise ValueError('A declared native tracked model is required')
     backend=value('simulator')
-    if backend not in ('gazebo','mujoco','pybullet'):raise ValueError('Tracks run on gazebo, mujoco or pybullet')
+    if backend not in ('gazebo','mujoco','pybullet','isaac'):raise ValueError('Tracks run on gazebo, mujoco, pybullet or isaac')
+    # Isaac drives the belts by PhysX surface velocity and has no flipper servos.
+    if backend=='isaac' and robot_profile.get('articulated_flippers'):raise ValueError('Articulated flippers run on gazebo, mujoco or pybullet')
     if profile.get('marine'):raise ValueError('Tracks require a terrestrial collision world')
     gz=profile['gazebo'];source=Path(share(gz.get('world_package','robot_lab_maps')))/gz['world_path']
     if backend!='gazebo':return ported(context,value,include,task,name,profile,robot_id,robot_profile,source)
@@ -176,7 +178,7 @@ TRACKS=dict(left=['left_track','front_left_flipper','rear_left_flipper'],right=[
 
 
 def ported(context,value,include,task,name,profile,robot_id,robot_profile,source):
-    """The same vehicle, owner and pipeline on the MuJoCo or PyBullet track plant."""
+    """The same vehicle, owner and pipeline on the MuJoCo, PyBullet or Isaac track plant."""
     from robot_lab_utils.fleet_session import finite
     backend=value('simulator')
     tracks=dict(TRACKS)
@@ -204,7 +206,9 @@ def ported(context,value,include,task,name,profile,robot_id,robot_profile,source
         world_name=profile['gazebo'].get('world_name') or name,world_path=str(source),
         track_config=json.dumps(tracks),sensor_config=json.dumps(sensors),**{'spawn_'+axis:str(item) for axis,item in pose.items()})
     if backend=='mujoco':args.update(physics_timestep='.002',robot_package='robot_lab_robots',robot_xacro=robot_profile['xacro'])
-    else:args.update(physics_rate='500.')
+    elif backend=='pybullet':args.update(physics_rate='500.')
+    # Isaac inherits the parent launch's robot_package/robot_xacro ('auto'); name the source.
+    else:args.update(robot_package='robot_lab_robots',robot_xacro=robot_profile['xacro'])
     actions=[]
     if not context.environment.get('ROBOT_LAB_RUN_ID'):
         from robot_lab_utils.partition_reaper import start_run_reaper

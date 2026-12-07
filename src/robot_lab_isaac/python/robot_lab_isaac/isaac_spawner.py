@@ -331,6 +331,11 @@ class IsaacSpawner(Node):
         # Links whose world poses the runtime reports (diagnostic truth, e.g.
         # a gripper's tool and finger links), comma-separated.
         self.declare_parameter("trace_links", "")
+        # A tracked vehicle's belt block (robot_lab_utils.track_drive JSON):
+        # the runtime gives each track link a PhysX surface velocity; command
+        # limits and dead-reckoned odometry are TrackDrive's, as on MuJoCo.
+        self.declare_parameter("track_config", "")
+        self._tracks = None
         self._link_poses_pub = None
         self._articulation = None
         self._articulation_loads = {}
@@ -405,6 +410,16 @@ class IsaacSpawner(Node):
         self.create_subscription(Twist, "/robot_lab_controller/cmd_vel_unstamped",
                                  self._on_mux_cmd, 10)
         self._drive = self._make_drive()
+        if str(self.get_parameter("track_config").value or "").strip():
+            from robot_lab_utils.track_drive import parse_config
+            self._track_config = parse_config(self.get_parameter("track_config").value)
+            self._track_odom_pub = self.create_publisher(Odometry, "/robot_lab_controller/odom", 10)
+            from std_msgs.msg import String
+            # Belt command, measured yaw rate and turn boost, for diagnosis.
+            self._belt_state_pub = self.create_publisher(String, "/tracked/belt_state", 10)
+            self.create_subscription(Twist, "/tracked/cmd_vel", self._on_track_cmd, 10)
+            self._last_track_sim_time = None
+            self._turn_boost = 0.0
         self._policy_targets = None
         pd_config = str(self.get_parameter("joint_pd_config").value or "").strip()
         if pd_config:
@@ -482,6 +497,10 @@ class IsaacSpawner(Node):
             camera_request['camera_demand'] = any(
                 publisher.get_subscription_count() for publisher in
                 (self._rgb_pub, self._depth_pub, self._camera_info_pub))
+        if self._tracks is not None:
+            # Belts, not wheels: /tracked/cmd_vel reaches them through TrackDrive.
+            self._send_track_twist(proc, camera_request)
+            return
         if self._policy_targets is not None:
             # A legged policy owns every joint it was trained on; /cmd_vel
             # reaches it through the policy controller, not a wheel model.
@@ -665,6 +684,72 @@ class IsaacSpawner(Node):
             sim_time = (self._state or {}).get('t')
         if sim_time is not None:
             self._policy_targets.receive(msg.data, float(sim_time))
+
+    def _on_track_cmd(self, msg):
+        if self._tracks is None:
+            return
+        with self._lock:
+            sim_time = (self._state or {}).get('t')
+        if sim_time is not None:
+            self._tracks.command(msg.linear.x, msg.angular.z, float(sim_time))
+
+    # Belt-speed difference per rad/s of yaw-rate shortfall, per second, and
+    # its bound in multiples of the turn limit. Isaac's isotropic belt friction
+    # resists a skid turn: open loop the hull turned at 0.4 of the command
+    # (2026-12-07). Gazebo's belts slip less across (mu 0.7 against 150 along).
+    TURN_GAIN = 4.0
+    TURN_BOOST = 4.0
+
+    def _send_track_twist(self, proc, camera_request):
+        """Advance the track command on simulated time and send the belt twist.
+
+        The belts' turn closes on the hull's measured yaw rate (a gyro
+        reading, as the skid-steer drive uses); odometry stays the commanded
+        dead reckoning, as Gazebo's TrackedVehicle.
+        """
+        with self._lock:
+            state = dict(self._state or {})
+        sim_time = state.get('t')
+        if sim_time is None:
+            return
+        sim_time = float(sim_time)
+        dt = 0.0 if self._last_track_sim_time is None else max(0.0, min(sim_time - self._last_track_sim_time, 0.2))
+        self._last_track_sim_time = sim_time
+        if dt > 0.0:
+            self._tracks.advance(sim_time, dt)
+        linear, angular = self._tracks.velocity
+        measured = self._body_yaw_rate(state)
+        bound = self.TURN_BOOST * self._tracks.config['max_angular']
+        if measured is None or (abs(angular) < 1e-3 and abs(linear) < 1e-3):
+            self._turn_boost *= max(0.0, 1.0 - 5.0 * dt)          # stopped: let the boost decay
+        else:
+            self._turn_boost = max(-bound, min(bound, self._turn_boost + self.TURN_GAIN * (angular - measured) * dt))
+        belt = angular + self._turn_boost
+        self._send(proc, json.dumps({"track_twist": [linear, belt], **camera_request}) + "\n")
+        from std_msgs.msg import String
+        self._belt_state_pub.publish(String(data=json.dumps(dict(
+            t=round(sim_time, 3), linear=round(linear, 4), angular=round(angular, 4), belt_angular=round(belt, 4),
+            measured_yaw_rate=None if measured is None else round(measured, 4)))))
+        x, y, yaw = self._tracks.pose
+        m = Odometry()
+        m.header.stamp = Time(sec=int(sim_time), nanosec=int((sim_time - int(sim_time)) * 1e9))
+        m.header.frame_id = "odom"
+        m.child_frame_id = self._base_frame
+        m.pose.pose.position.x, m.pose.pose.position.y = x, y
+        m.pose.pose.orientation.z, m.pose.pose.orientation.w = math.sin(yaw / 2), math.cos(yaw / 2)
+        m.twist.twist.linear.x, m.twist.twist.angular.z = linear, angular
+        self._track_odom_pub.publish(m)
+
+    @staticmethod
+    def _body_yaw_rate(state):
+        """Yaw rate about the hull's own z axis from the simulator body state, or None."""
+        ang, orn = state.get('ang'), state.get('orn')
+        if not ang or not orn:
+            return None
+        x, y, z, w = (float(v) for v in orn)
+        # Body z axis in the world (third column of the rotation).
+        axis = (2 * (x * z + w * y), 2 * (y * z - w * x), 1 - 2 * (x * x + y * y))
+        return sum(float(a) * b for a, b in zip(ang, axis))
 
     def _on_cmd(self, msg):
         if time.monotonic() - getattr(self, "_last_mux_cmd_time", 0.0) < 1.0:
@@ -871,6 +956,17 @@ class IsaacSpawner(Node):
         cfg["actor_collisions"] = bool(self.get_parameter("actor_collisions").value)
         cfg['joint_springs'] = springs
         cfg['trace_links'] = [name for name in str(self.get_parameter('trace_links').value or '').split(',') if name]
+        if getattr(self, '_track_config', None) and not robot_free:
+            import xml.etree.ElementTree as ET
+            from robot_lab_utils.track_drive import TrackDrive, track_collisions
+            track_collisions(urdf, self._track_config)        # every track link exists, with collisions
+            tree = ET.fromstring(urdf)
+            mass = sum(float(m.get('value', 0)) for m in tree.iter('mass'))
+            # The belts' twist is about the link the tracks hang from (base_link).
+            parents = {j.find('child').get('link'): j.find('parent').get('link') for j in tree.iter('joint')}
+            base = parents[self._track_config['left'][0]]
+            self._tracks = TrackDrive(self._track_config, mass)
+            cfg['tracks'] = dict(left=list(self._track_config['left']), right=list(self._track_config['right']), base=base)
         # MOLAR's deck belt (R11): the runtime gives the deck a PhysX surface
         # velocity of roller rate x roller radius, as Isaac's own conveyor
         # does (Gazebo: TrackController; MuJoCo/PyBullet: robot_lab_utils.belt).

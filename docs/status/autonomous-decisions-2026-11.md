@@ -368,3 +368,6 @@ choices.
 | 12-07 | R5.7 | Added a separate mesh-foot world variant instead of changing the measured stepped part | The November 28 stepped-part receipt stays reproducible; the variant isolates the mesh path |
 | 12-07 | R5.7 | Split concave loose-body meshes with CoACD at MJCF generation, stored beside the world | MuJoCo collides only convex hulls; generation-time parts keep the spawner unchanged and `--check` reproducible without CoACD |
 | 12-07 | R5.7 | Reran the convex mesh trials after the hull-cap fix and kept the first ones as superseded | They passed with a tetrahedral collision, so they did not show what they claimed |
+| 12-07 | R10.7 | Tried PhysX surface velocity for Isaac tracks before porting the contact-force law | Isaac's own conveyor uses it and it needs no contact reports; it drives straight but cannot reproduce anisotropic belts, so it is recorded as not passed and the port is the next step |
+| 12-07 | R10.7 | Closed the Isaac belt turn on the measured yaw rate | The skid-steer drive already uses the body's gyro rate; open loop the hull turned at 0.4 of the command |
+| 12-07 | R10.7 | Reverted disabling articulation sleep for tracks | On the terrain pad it left the hull 1 m below the surface instead of resting still; cause open |

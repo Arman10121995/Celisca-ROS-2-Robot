@@ -144,6 +144,8 @@ def _build_isaac_actions(context):
     spawner_params['articulation_config'] = ParameterValue(
         LaunchConfiguration('articulation_config'), value_type=str)
     spawner_params['trace_links'] = ParameterValue(LaunchConfiguration('trace_links'), value_type=str)
+    # A tracked vehicle's belt block (robot_lab_utils.track_drive) as JSON.
+    spawner_params['track_config'] = ParameterValue(LaunchConfiguration('track_config'), value_type=str)
     from robot_lab_utils.sensor_config import sensor_parameters
     spawner_params.update(sensor_parameters(
         LaunchConfiguration('sensor_config').perform(context),
@@ -223,6 +225,8 @@ def generate_launch_description():
         DeclareLaunchArgument('articulation_config', default_value=''),
         DeclareLaunchArgument('trace_links', default_value='',
                               description='Comma-separated links whose world poses are published on /simulation/link_poses'),
+        DeclareLaunchArgument('track_config', default_value='',
+                              description='Tracked vehicle belt block (robot_lab_utils.track_drive JSON); empty for every other robot.'),
         DeclareLaunchArgument('sensor_config', default_value=''),
         DeclareLaunchArgument('gait_probe_config',default_value=''),
         DeclareLaunchArgument('gait_floor_reference',default_value=''),

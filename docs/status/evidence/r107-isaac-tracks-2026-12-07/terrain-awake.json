@@ -1,0 +1,50 @@
+{
+ "drives": {
+  "isaac/0": {
+   "covered_m": 0.0,
+   "reached": false,
+   "path_m": 0.0,
+   "drive_sim_s": 68.9,
+   "mean_speed_mps": 0.0,
+   "along_line_m": 0.0,
+   "off_line_m": 0.0,
+   "heading_change_deg": 0.0,
+   "start_offset_m": -1.0209,
+   "terrain_rise_m": 0.0,
+   "max_grade_deg": 0.0,
+   "height_dev_rms_m": 0.0,
+   "height_dev_max_m": 0.0,
+   "pitch_vs_grade_rms_deg": NaN,
+   "roll_vs_grade_rms_deg": NaN,
+   "max_pitch_deg": 0.0,
+   "max_roll_deg": 0.0,
+   "final_xy": [
+    0.0,
+    0.0
+   ],
+   "profile": []
+  }
+ },
+ "terrain": "generated_hills",
+ "manifest_files": {
+  "maps/map.pgm": "06bb56ef70bdc3ff9c92145ba503b6a7d8cd62b1e40e56baedcdc79db3a95dc5",
+  "maps/map.yaml": "410925276ebfbe2be9b0c102b5edbf824457fd6522f9d97d0cf008e3f5ba9b01",
+  "mjcf/generated_hills.xml": "4963b12071c56fa662fea32eb9ae3aeedb36aadd5e4b8d734b500dd3c929bafc",
+  "preview.png": "15f14dfdc9fe4a1409e93147aa372a7fe7a0f572ab6fbe39df6668e174505cca",
+  "worlds/generated_hills.png": "c7965150c58365c6dcd09fb0f9b4199ec02db7ecfed47ba9b8ee66329c55f5fc",
+  "worlds/generated_hills.world": "b97746820c99c62a67f03ad9b56a45f160f02115f372a1f9bed8bdf93e36dfd8",
+  "worlds/generated_hills_visual.obj": "309ee174854152cdfeca70631bf2823f71b6ac96f51515373d57ebac3b62f9ae"
+ },
+ "robot": "lab_tracked",
+ "start": [
+  0.0,
+  0.0
+ ],
+ "distance_m": 8.0,
+ "speed_mps": 0.3,
+ "half_wheelbase_m": 0.15,
+ "launch_args": [],
+ "cmd_topic": "/key_vel",
+ "mode": null,
+ "method": "constant forward velocity command from the start facing each heading; /odom/ground_truth against the generated surface"
+}

@@ -89,7 +89,15 @@ watchdog (0.4 s) removes stale belt commands.
   - They run at 0.8–0.9× real time, and on stairs the vehicle drifts
     sideways more than on Gazebo.
   - [Receipt](../status/evidence/r107-tracks-backends-2026-11-21/README.md).
-- **Isaac:** not implemented.
+- **Isaac (2026-12-07, experimental, not passed):** fixed-flipper
+  `lab_tracked` only. Each track link gets a PhysX surface velocity, with the
+  same command path and odometry; the belts' turn closes on the measured
+  yaw rate.
+  - It drives straight, stops on operator loss and maps `nav_obstacle`.
+  - In-place turns wander 0.2–0.6 m and Nav2 aborts (0/2). It does not
+    move on `generated_hills`.
+  - The contact-force law used on MuJoCo and PyBullet is the next step.
+  - [Receipt](../status/evidence/r107-isaac-tracks-2026-12-07/README.md).
 
 Navigation autofills A* / regulated pure pursuit and the **Native tracked
 command owner**. Track dead reckoning from the commanded belt speeds

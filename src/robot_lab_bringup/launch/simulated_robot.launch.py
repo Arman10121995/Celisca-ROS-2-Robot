@@ -768,9 +768,9 @@ def _build_simulation_actions(context):
         _validate_robot_for_mode(robot_model, robot_config, mode_name, mode_config,
                                  _launch_value(context, "simulator"))
         if robot_config.get('tracked_model'):
-            # Gazebo's contact-surface tracks, or the ported MuJoCo/PyBullet
-            # track plant (robot_lab_utils.track_drive) for fixed flippers.
-            if _launch_value(context,'simulator') not in ('gazebo','mujoco','pybullet'):raise RuntimeError('Tracks run on Gazebo, MuJoCo or PyBullet')
+            # Gazebo's contact-surface tracks, the ported MuJoCo/PyBullet track
+            # plant (robot_lab_utils.track_drive), or Isaac's PhysX surface velocity.
+            if _launch_value(context,'simulator') not in ('gazebo','mujoco','pybullet','isaac'):raise RuntimeError('Tracks run on Gazebo, MuJoCo, PyBullet or Isaac')
             selected,plugins,nodes,notes=_resolve_algorithm_selection(context,mode_config,_load_algorithm_dispatch(bringup_share),robot_config)
             if nodes:raise RuntimeError('Tracked workflow only implements its declared native stacks and Nav2 plugins')
             tracked_args=dict(robot_model=robot_model,simulator=_launch_value(context,'simulator'),task=mode_name,map_name='empty' if map_free else map_name,
