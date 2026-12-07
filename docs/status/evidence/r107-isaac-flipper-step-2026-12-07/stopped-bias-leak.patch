@@ -1,0 +1,69 @@
+diff --git a/src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py b/src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
+index 85610c89..7cd06a7d 100644
+--- a/src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
++++ b/src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
+@@ -1595,6 +1595,9 @@ def _track_forces(stage, cfg, dt, robot=None, dof_names=()):
+ 
+     tracks = cfg.get('tracks') or {}
+     drive = TrackDrive(tracks['config'], float(tracks['mass']))
++    # A hull wedged at a riser still read a small slip at rest here, and the
++    # traction integral wound up to a full push with both belts stopped.
++    drive.stopped_bias_leak_s = 1.0
+     sides = {name: side for side in ('left', 'right') for name in tracks['config'][side]}
+     bodies = {}
+     robot_bodies = set()
+diff --git a/src/robot_lab_utils/robot_lab_utils/track_drive.py b/src/robot_lab_utils/robot_lab_utils/track_drive.py
+index f3df2b1c..f33b8f35 100644
+--- a/src/robot_lab_utils/robot_lab_utils/track_drive.py
++++ b/src/robot_lab_utils/robot_lab_utils/track_drive.py
+@@ -268,6 +268,11 @@ class TrackDrive:
+         self.mass = float(mass)
+         self.requested = (0.0, 0.0)
+         self.requested_at = -math.inf
++        # Optional time constant (s) by which the traction integral decays while
++        # both belts are commanded still; None keeps it (MuJoCo, PyBullet). On
++        # Isaac a hull wedged at a riser wound it up to a full push with a zero
++        # command (2026-12-07, r107-isaac-flipper-step-2026-12-07).
++        self.stopped_bias_leak_s = None
+         self.reset()
+ 
+     def reset(self):
+@@ -359,4 +364,7 @@ class TrackDrive:
+                 continue
+             mean = float(np.dot(load[rows], slip[rows])) / weight
+             self.bias[name] = max(-c['mu_along'], min(c['mu_along'], self.bias[name] + c['traction_gain'] * mean * dt))
++        if self.stopped_bias_leak_s and not any(self.velocity):
++            decay = math.exp(-dt / self.stopped_bias_leak_s)
++            self.bias = {name: value * decay for name, value in self.bias.items()}
+         return forces
+diff --git a/src/robot_lab_utils/test/test_track_drive.py b/src/robot_lab_utils/test/test_track_drive.py
+index 12dd59db..4efbd424 100644
+--- a/src/robot_lab_utils/test/test_track_drive.py
++++ b/src/robot_lab_utils/test/test_track_drive.py
+@@ -103,6 +103,26 @@ def test_traction_integral_removes_steady_slip():
+     assert drive.bias == dict(left=0.0, right=0.0)
+ 
+ 
++def test_stopped_bias_leak_bounds_the_integral_only_when_set_and_stopped():
++    args = (['left', 'right'], [[0, 0, 1], [0, 0, 1]], [100.0, 100.0])
++    backward = [[-0.02, 0, 0], [-0.02, 0, 0]]          # a steady slip reading with both belts commanded still
++
++    def stopped(leak):
++        drive = TrackDrive(dict(TRACKS, mu_along=1.0), 20.0)
++        drive.stopped_bias_leak_s = leak
++        for _ in range(1000):                          # 10 s
++            drive.forces(*args, backward, [0, 1, 0], 0.01)
++        return drive
++
++    assert stopped(None).bias['left'] == pytest.approx(1.0)     # winds up to the friction limit
++    assert stopped(1.0).bias['left'] == pytest.approx(40.0 * 0.02 * 1.0, rel=0.02)   # gain x slip x tau
++    moving = TrackDrive(dict(TRACKS, mu_along=10.0), 20.0)
++    moving.stopped_bias_leak_s, moving.velocity = 1.0, [0.2, 0.0]
++    for _ in range(100):
++        moving.forces(*args, [[0.15, 0, 0], [0.15, 0, 0]], [0, 1, 0], 0.01)
++    assert moving.bias['left'] == pytest.approx(40.0 * 0.05 * 1.0, rel=1e-6)   # no leak while driving
++
++
+ def test_turn_targets_rotation_about_the_origin():
+     drive = TrackDrive(TRACKS, 20.0)
+     drive.velocity = [0.0, 0.5]

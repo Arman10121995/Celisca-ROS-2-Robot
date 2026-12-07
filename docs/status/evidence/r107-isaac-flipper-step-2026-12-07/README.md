@@ -20,6 +20,11 @@
   - The up-and-over course rolled the vehicle over.
 - **Regression checks.** The flat probe and the Nav2 goal are unchanged
   (0.050 m).
+- **A traction leak, tried and removed** (`leak-*`, December 8). Decaying
+  the traction integral while both belts are commanded still changed
+  nothing measurable, so it is not kept:
+  - auto step 1 of 3, against 1 of 2;
+  - the flight and up-and-over cases swapped which one rolled over.
 
 ## Protocol
 
@@ -113,15 +118,48 @@ For reference, MuJoCo and Gazebo cross the auto step every time, MuJoCo and
 PyBullet climb all five steps, and both pass up-and-over
 ([November 21](../r107-tracks-backends-2026-11-21/README.md)).
 
+## A traction leak (`leak-*`, December 8): no effect, removed
+
+**Change tried.** `TrackDrive.stopped_bias_leak_s`: while both belts were
+commanded still, the traction bias decayed with a 1 s time constant. Isaac
+only, on top of fixes 1 and 2. The patch is kept as `stopped-bias-leak.patch`.
+
+| Case | Fix 1 + 2 (`rate-*`) | With the leak (`leak-*`) |
+|---|---|---|
+| Step, auto | 1 of 2 crossed | 1 of 3 crossed (0.703); the others reared to 1.334 and 1.569 rad |
+| Step, fixed flippers | 0.663 | 0.667 |
+| Five-step flight | second step, upright | second step (max z 0.395), then rolled over |
+| Up and over | rolled over | stuck at the first riser (pitch 1.18), upright |
+| Flat probe, forward / turn | 1.058 m / 1.432 rad | 1.019 m / 1.419 rad |
+| Nav2 goal | 0.050 m | 0.020 m |
+
+**Reading.**
+
+- The leak bounds the bias only where the traction gain (40 per m/s per s)
+  times the leak time times the slip equals the bias. With the 0.01–0.04 m/s
+  contact slip read at rest, that is 0.4–1.0: the full range.
+- In `leak-auto-1` the hull was still with both belts at zero, and the bias
+  stayed at 0.80 / 0.60.
+- The force a still hull carries on a riser is a real holding load, so a
+  stronger leak would let it slide back instead.
+- The runs part at the rear flippers, not at the integral:
+  - In all three, the rear flippers were back-driven from their −0.8 rad
+    target as the hull rose (to between −0.31 and +0.06 rad).
+  - In the crossing run (`leak-auto-2`) they were back at the commanded
+    −0.6 rad about 4 s later.
+  - In `leak-auto-1` they went on past zero to +0.51–0.60 rad and stayed
+    there for the rest of the run.
+  - Throughout, the measured joint effort read only 2–7 Nm. A kp 80 servo
+    1.3 rad from its target should be at its 40 Nm cap.
+
 ## Still open
 
-- **Bias wind-up while wedged.** In the failed `rate-auto-2`, the bias again
-  wound to 1.0 once the hull was wedged against the riser with the flippers
-  back-driven. A small contact-velocity offset remains at rest, and the
-  integral has no leak.
-- **Up-and-over roll-over.** Not analysed.
-- **Next.** A leak or a stopped-command freeze for the traction integral,
-  compared on MuJoCo first. Then repeats of the step, flight and over cases.
+- **Isaac flipper servo.** The auto step crosses in 2 of 5 runs with
+  fixes 1 and 2, and the flight and over cases roll over in about half the
+  runs. The next check is whether the articulation drive delivers its
+  40 Nm cap at all: a bench test that holds a flipper against a known load
+  and compares the drive's torque with the reported effort, then the drive
+  type (force against acceleration) and the units of the cap.
 - **Scope.** Only the articulated-flipper variants on Isaac use fix 2. Fix 1
   applies to every Isaac track run. The fixed-flipper `lab_tracked` probe and
   Nav2 goal still pass.
@@ -130,10 +168,11 @@ PyBullet climb all five steps, and both pass up-and-over
 
 - **Scripts.** `run_diag.sh` (`CASE=fixed-diag2` for the second log),
   `run_fix.sh`, `run_effort.sh`, `run_gains.sh`, `run_gains2.sh`,
-  `run_joint_rate.sh`, with `progress*.txt`.
+  `run_joint_rate.sh`, `run_leak.sh`, with `progress*.txt`.
+- **Leak patch.** `stopped-bias-leak.patch` (removed from the source).
 - **Per case.** `<case>/result.json`, `crossing.json` and `track-log.txt`;
   `result-summary.json` for the course cases.
-- **Regression checks.** `fix-probe.txt`, `rate-probe.txt`,
-  `fix-nav1-result.json`, `rate-nav1-result.json`.
+- **Regression checks.** `fix-probe.txt`, `rate-probe.txt`, `leak-probe.txt`,
+  `fix-nav1-result.json`, `rate-nav1-result.json`, `leak-nav1-result.json`.
 - **Hashes.** `runtime-sha256.txt` covers the launch logs, traces and results
   in `robot_lab_runtime/r107-isaac-flipper-step-20261207`.

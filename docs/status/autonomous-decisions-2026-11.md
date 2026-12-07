@@ -392,3 +392,6 @@ choices.
 | 12-07 | V7 | Recorded the lift-turn deadlock instead of moving the facility's landings | A waiting spot off the exit lane changes the layout MOLAR's measured lift trips ran on; those would all need re-running |
 | 12-07 | V7 | Re-ran the lift turns with RGB-D on after the Bumperbot froze | The frozen scan guard was the known rgbd-off lidar fault, not the lift; the first run is kept as superseded |
 | 12-08 | P4 | Measured flat-region geoms and simplification before changing the MuJoCo world collision | P4 asks for the same contacts; both options change the surface, so neither was adopted |
+| 12-08 | R10.7 | Removed the stopped-belt traction leak after one round and kept it as a patch | It changed no outcome; at the law's traction gain a 1 s leak only bounds the bias at the holding load a still hull on a riser really carries |
+| 12-08 | R10.7 | Pointed the next Isaac track step at the flipper servo instead of the integral | The failed and crossing runs part where the rear flippers are back-driven past zero, with far less measured effort than a saturated servo |
+| 12-08 | V6 | Recorded the Isaac TIAGo close timeout instead of widening the close settle tolerance | The wrist error comes from the base dragging the grasp along the table; a wider tolerance would hide a moving base |
