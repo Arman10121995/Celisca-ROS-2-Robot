@@ -1,0 +1,48 @@
+{
+ "world": "nav_obstacle",
+ "base": "base_footprint",
+ "holonomic": false,
+ "waypoints": [
+  [
+   -3.2,
+   -3.8
+  ],
+  [
+   3.43,
+   -3.72
+  ],
+  [
+   -7.0,
+   -7.0
+  ]
+ ],
+ "route_points": 132,
+ "route_m": 26.93,
+ "backoffs": 0,
+ "skipped_points": 0,
+ "completed_route": true,
+ "drive_wall_s": 75.6,
+ "trajectory": {
+  "samples": 146,
+  "driven_m": 25.28,
+  "rmse_m": 0.061,
+  "max_m": 0.09,
+  "final_m": 0.028,
+  "heading_rmse_deg": 0.37
+ },
+ "world_from_map": [
+  -7.0,
+  -7.0,
+  0.0
+ ],
+ "map": {
+  "slam_occupied_cells": 3471,
+  "precision_0p10": 0.928,
+  "mean_surface_distance_m": 0.137,
+  "p95_surface_distance_m": 0.58,
+  "reference_walls_near_path": 1438,
+  "recall_0p10": 0.651,
+  "slam_free_cells": 56922,
+  "resolution_m": 0.05
+ }
+}

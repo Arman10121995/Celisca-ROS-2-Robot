@@ -99,7 +99,8 @@ class ReferenceMap:
         """The nearest point at least ``clearance`` from any wall."""
         free = ndimage.distance_transform_edt(~self.occupied) * self.resolution
         r, c = self.cell(x, y)
-        if free[r, c] >= clearance:
+        inside = 0 <= r < free.shape[0] and 0 <= c < free.shape[1]
+        if inside and free[r, c] >= clearance:
             return (x, y)
         rows, cols = np.nonzero((free >= clearance) & self.free)
         k = int(np.argmin((rows - r) ** 2 + (cols - c) ** 2))
