@@ -1083,14 +1083,42 @@ class IsaacSpawner(Node):
         }
 
     def _free_bodies(self, world_path):
-        """Loose single-link world models, created as dynamic bodies by the runtime."""
+        """Loose single-link world models, created as dynamic bodies by the runtime.
+
+        Mesh colliders go as inline vertices and faces (the runtime reads no
+        OBJ), a non-convex one as the convex parts stored beside the world
+        (robot_lab_utils.convex_parts), as on MuJoCo and PyBullet.
+        """
         if not world_path or not os.path.isfile(world_path):
             return []
-        from robot_lab_utils.sdf_world import extract_dynamic_bodies
-        bodies = extract_dynamic_bodies(world_path)
+        from ament_index_python.packages import get_package_share_directory
+        from robot_lab_utils.convex_parts import convex_parts
+        from robot_lab_utils.sdf_world import extract_dynamic_bodies, uri_resolver
+        model_dirs = []
+        try:
+            model_dirs.append(os.path.join(get_package_share_directory("robot_lab_models"), "models"))
+        except Exception:
+            pass
+        bodies = extract_dynamic_bodies(world_path, resolve_mesh=uri_resolver(model_dirs, get_package_share_directory))
+        cache = os.path.join(os.environ.get("ROBOT_LAB_RUNTIME_ROOT", "/workspace/molar/robot_lab_runtime"), "convex_parts")
         for body in bodies:
             body['position'] = [float(v) for v in body['position']]
             body['orientation'] = [float(v) for v in body['orientation']]
+            shapes = []
+            for shape in body['shapes']:
+                if shape['type'] != 'mesh':
+                    shapes.append(shape)
+                    continue
+                import trimesh
+                os.makedirs(cache, exist_ok=True)
+                parts = convex_parts(shape, cache, os.path.dirname(os.path.abspath(world_path)))
+                for part, scale in ([(p, [1., 1., 1.]) for p in parts] if parts else [(shape['mesh'], shape['scale'])]):
+                    mesh = trimesh.load(part, force='mesh', process=False)
+                    mesh.apply_scale([float(v) for v in scale])
+                    shapes.append(dict(shape, mesh=part, scale=[1., 1., 1.],
+                                       vertices=mesh.vertices.tolist(), faces=mesh.faces.tolist()))
+            body['shapes'] = shapes
+            body['shape'] = shapes[0] if len(shapes) == 1 else None
         return bodies
 
     def _world_shapes(self, world_path):
@@ -1119,8 +1147,11 @@ class IsaacSpawner(Node):
         except Exception:
             pass
         resolve = uri_resolver(model_dirs, get_package_share_directory)
-        # Loose objects are dynamic bodies (cfg["free_bodies"]), not static shapes.
-        shapes, skipped = extract_static_shapes(world_path, resolve, exclude_dynamic=True)
+        # Loose objects are dynamic bodies (cfg["free_bodies"]), not static shapes,
+        # mesh colliders included: PyBullet kept a static copy of a mesh payload
+        # and the free part rested on it (2026-12-07).
+        shapes, skipped = extract_static_shapes(world_path, resolve, exclude_dynamic=True,
+                                                exclude_dynamic_meshes=True)
         # Textured Collada visuals (R7.2, 2026-10-16): a model with them is
         # drawn from its staged OBJ parts; its collision shapes stay for
         # contacts and rays but are not drawn.

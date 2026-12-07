@@ -131,9 +131,29 @@ Both worlds are now offered on PyBullet, with the same parts.
 
 In every run the part ended inside the support, aligned and stationary.
 
+## Isaac (`isaac/`)
+
+Both worlds are offered on Isaac as well.
+
+- **Spawner.** It admits mesh free bodies and expands a non-convex mesh into
+  the same stored convex parts. It sends each part's vertices and faces
+  inline, because the runtime reads no OBJ. It excludes payload meshes from
+  the static world, the PyBullet bug above.
+- **Runtime.** It authors each part as a `UsdGeom.Mesh` collider with
+  convex-hull approximation, in the free body's model frame. The arch part
+  arrived as three convex parts and the post.
+
+| Part | Runs | Time | Lift | Offset | Height error |
+|---|---|---|---|---|---|
+| octagonal (convex) | 3/3 | 33.6–34.4 s | 98.4–98.6 mm | 0.6–3.7 mm | 0 |
+| arch (concave) | 3/3 | 31.8–34.3 s | 98.5–98.6 mm | 1.2–5.5 mm | 0 |
+
+In every run the part ended inside the support, aligned and stationary.
+
 ## Limits
 
-- **MuJoCo and PyBullet.** Isaac builds no mesh free bodies yet.
+- **Backends.** MuJoCo, PyBullet and Isaac. Gazebo collides the SDF mesh
+  natively, but no Gazebo mesh-part mission was run.
 - **Narrow coverage.** One start pose and truth poses.
 - **Planner geometry.** The planner keeps each mesh's enclosing hull, which
   is conservative near a notch.

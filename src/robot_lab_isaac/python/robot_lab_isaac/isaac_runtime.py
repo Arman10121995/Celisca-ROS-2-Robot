@@ -1351,6 +1351,12 @@ def _author_offset_free_body(stage, path, body, materials):
         elif shape['type'] == 'sphere':
             collider = UsdGeom.Sphere.Define(stage, collider_path)
             collider.CreateRadiusAttr(float(shape['size'][0]))
+        elif shape['type'] == 'mesh':
+            # A convex mesh or one convex part of a concave one (inline from the spawner).
+            collider = UsdGeom.Mesh.Define(stage, collider_path)
+            collider.CreatePointsAttr([Gf.Vec3f(*v) for v in shape['vertices']])
+            collider.CreateFaceVertexCountsAttr([3] * len(shape['faces']))
+            collider.CreateFaceVertexIndicesAttr([int(i) for face in shape['faces'] for i in face])
         else:
             collider = UsdGeom.Cube.Define(stage, collider_path)
             collider.CreateSizeAttr(1.)
@@ -1359,6 +1365,8 @@ def _author_offset_free_body(stage, path, body, materials):
             collider.AddScaleOp().Set(Gf.Vec3f(*shape['size']))
         collider.CreateDisplayColorAttr([Gf.Vec3f(.85, .2, .15)])
         UsdPhysics.CollisionAPI.Apply(collider.GetPrim())
+        if shape['type'] == 'mesh':
+            UsdPhysics.MeshCollisionAPI.Apply(collider.GetPrim()).CreateApproximationAttr('convexHull')
         UsdShade.MaterialBindingAPI.Apply(collider.GetPrim()).Bind(
             materials[shape.get('mu', 1.)], UsdShade.Tokens.strongerThanDescendants, 'physics')
 
@@ -1392,7 +1400,7 @@ def _add_free_bodies(world, bodies):
                       position=[float(v) for v in body['position']],
                       orientation=[float(v) for v in body['orientation']],   # w, x, y, z
                       mass=float(body['mass']), color=np.array([.85, .2, .15]))
-        if (shape is None or shape['type'] == 'sphere'
+        if (shape is None or shape['type'] in ('sphere', 'mesh')
                 or not np.allclose(shape['position'], (0., 0., 0.))
                 or not np.allclose(shape['orientation'], (1., 0., 0., 0.))):
             stage = get_current_stage()
