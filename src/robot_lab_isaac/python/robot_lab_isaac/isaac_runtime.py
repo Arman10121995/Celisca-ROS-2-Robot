@@ -1511,80 +1511,136 @@ def _deck_belt(stage, cfg, dof_names):
     return step
 
 
-# Measured on Isaac Sim 6.0.1 for the deck belt: an authored surface velocity
-# moved the contacting body the opposite way (a payload on +x went to -x).
-# Track belts are authored with the motion the hull should make, so the
-# ground (the contacting body) is driven backwards under them.
-TRACK_SURFACE_SIGN = 1.0
+def _author_track_contacts(stage, cfg):
+    """Before the simulation starts: frictionless belt colliders and contact reports.
 
-
-def _track_belts(stage, cfg):
-    """Per-link PhysX surface velocities for a tracked vehicle (R10.7 on Isaac).
-
-    Gazebo's TrackController moves each contact surface about the vehicle's
-    centre of rotation; the MuJoCo/PyBullet plant servos the contact point
-    velocity to the same field (robot_lab_utils.track_drive). Here every track
-    link (belts and flippers, kept as separate bodies) gets the commanded
-    twist's motion at its origin, in its own frame: for a link at rotation R
-    and origin o in the base frame, R^T (V + W x o). The schema's angular
-    surface velocity had no measured effect on Isaac Sim 6.0.1 (a 0.4 rad/s
-    turn reached 0.83, 0.85 and 0.88 rad in 5.7 s with it on, off and
-    negated, 2026-12-07), so the turn is a belt-speed difference, which the
-    spawner closes on the measured yaw rate. Returns step(linear, angular).
+    Authored on a running stage, the material did not reach PhysX: the belts
+    kept their ground friction, the law's force sat at the friction bound
+    (about 250 N for 277 N of weight) and the vehicle ran at half speed
+    (2026-12-07). Returns the number of belt colliders.
     """
-    import numpy as np
-    from pxr import Gf, PhysxSchema, Usd, UsdGeom, UsdPhysics
+    from pxr import PhysxSchema, Sdf, Usd, UsdPhysics, UsdShade
 
     tracks = cfg.get('tracks') or {}
-    names = list(tracks.get('left', [])) + list(tracks.get('right', []))
-    bodies = {}
+    names = {name for side in ('left', 'right') for name in tracks['config'][side]}
+    material = UsdShade.Material.Define(stage, Sdf.Path('/World/RobotLabTrackBelt'))
+    physics = UsdPhysics.MaterialAPI.Apply(material.GetPrim())
+    physics.CreateStaticFrictionAttr().Set(0.0)
+    physics.CreateDynamicFrictionAttr().Set(0.0)
+    physics.CreateRestitutionAttr().Set(0.0)
+    # 'min' outranks the default 'average', so a belt contact carries no friction.
+    PhysxSchema.PhysxMaterialAPI.Apply(material.GetPrim()).CreateFrictionCombineModeAttr().Set('min')
+    colliders, seen = 0, set()
     for prim in stage.Traverse():
         name = prim.GetName()
-        if name in set(names) | {tracks.get('base')} and name not in bodies and prim.HasAPI(UsdPhysics.RigidBodyAPI):
+        if name not in names or name in seen or not prim.HasAPI(UsdPhysics.RigidBodyAPI):
+            continue
+        seen.add(name)
+        PhysxSchema.PhysxContactReportAPI.Apply(prim).CreateThresholdAttr().Set(0.0)
+        for child in Usd.PrimRange(prim):
+            if child.HasAPI(UsdPhysics.CollisionAPI):
+                UsdShade.MaterialBindingAPI.Apply(child).Bind(
+                    material, UsdShade.Tokens.strongerThanDescendants, 'physics')
+                colliders += 1
+    _emit({"event": "log", "msg": "Tracks: %d belt colliders frictionless on %s" % (colliders, sorted(seen))})
+    return colliders
+
+
+def _track_forces(stage, cfg, dt):
+    """The shared track law on Isaac (R10.7): normal-only belts and contact forces.
+
+    As the MuJoCo and PyBullet plants (robot_lab_utils.track_drive): the
+    track links' colliders get a frictionless material (combine mode min),
+    PhysX reports their contacts with the world, and the law's tangential
+    force is applied at each contact point. PhysX surface velocity, tried
+    first, gives a link one uniform belt speed with isotropic friction: turns
+    in place wandered 0.2-0.6 m and Nav2 aborted (2026-12-07).
+    Returns step(twist, position, isaac_quat_wxyz, angular) or None.
+    """
+    import carb
+    import numpy as np
+    from omni.physx import get_physx_simulation_interface
+    from pxr import PhysicsSchemaTools, UsdPhysics, UsdUtils
+    from robot_lab_utils.track_drive import TrackDrive
+
+    tracks = cfg.get('tracks') or {}
+    drive = TrackDrive(tracks['config'], float(tracks['mass']))
+    sides = {name: side for side in ('left', 'right') for name in tracks['config'][side]}
+    bodies = {}
+    robot_bodies = set()
+    for prim in stage.Traverse():
+        if not prim.HasAPI(UsdPhysics.RigidBodyAPI):
+            continue
+        name = prim.GetName()
+        if name in tracks.get('masses', {}):
+            robot_bodies.add(PhysicsSchemaTools.sdfPathToInt(prim.GetPath()))
+        if name in sides and name not in bodies:
             bodies[name] = prim
-    missing = [name for name in names + [tracks.get('base')] if name not in bodies]
+    missing = sorted(set(sides) - set(bodies))
     if missing:
-        _emit({"event": "log", "msg": "Tracks: rigid bodies missing %s; belts disabled" % missing})
+        _emit({"event": "log", "msg": "Tracks: rigid bodies missing %s; tracks disabled" % missing})
         return None
-    cache = UsdGeom.XformCache(Usd.TimeCode.Default())
+    track_ids = {PhysicsSchemaTools.sdfPathToInt(prim.GetPath()): name for name, prim in bodies.items()}
+    stage_id = UsdUtils.StageCache.Get().GetId(stage).ToLongInt()
+    simulation = get_physx_simulation_interface()
+    masses = {name: float(tracks['masses'].get(name, 0.0)) or 1.0 for name in bodies}
+    state = dict(previous=None, report=dict(contacts=0, normal_N=0.0))
 
-    def frame(prim):
-        matrix = cache.GetLocalToWorldTransform(prim)
-        rotation = matrix.ExtractRotationQuat()
-        imaginary = rotation.GetImaginary()
-        q = np.array([rotation.GetReal(), *imaginary])
-        w, x, y, z = q / np.linalg.norm(q)
-        R = np.array([[1-2*(y*y+z*z), 2*(x*y-w*z), 2*(x*z+w*y)],
-                      [2*(x*y+w*z), 1-2*(x*x+z*z), 2*(y*z-w*x)],
-                      [2*(x*z-w*y), 2*(y*z+w*x), 1-2*(x*x+y*y)]])
-        return R, np.array(matrix.ExtractTranslation())
+    def rotation(q):
+        w, x, y, z = (float(v) for v in q)
+        return np.array([[1-2*(y*y+z*z), 2*(x*y-w*z), 2*(x*z+w*y)],
+                         [2*(x*y+w*z), 1-2*(x*x+z*z), 2*(y*z-w*x)],
+                         [2*(x*z-w*y), 2*(y*z+w*x), 1-2*(x*x+y*y)]])
 
-    base_R, base_p = frame(bodies[tracks['base']])
-    links = []
-    for name in names:
-        R, p = frame(bodies[name])
-        rotation, origin = base_R.T @ R, base_R.T @ (p - base_p)
-        api = PhysxSchema.PhysxSurfaceVelocityAPI.Apply(bodies[name])
-        api.CreateSurfaceVelocityLocalSpaceAttr().Set(True)
-        api.CreateSurfaceVelocityAttr().Set(Gf.Vec3f(0.0, 0.0, 0.0))
-        enabled = api.CreateSurfaceVelocityEnabledAttr()
-        # Cycling the flag makes PhysX take the API on a running stage (as the conveyor node does).
-        enabled.Set(False)
-        enabled.Set(True)
-        links.append((name, rotation, origin, api))
-    last = [None]
-
-    def step(linear, angular):
-        twist = (round(float(linear), 5), round(float(angular), 5))
-        if twist == last[0]:
+    def step(twist, position, quat, angular):
+        position = np.asarray(position, dtype=float)
+        linear = (np.zeros(3) if state['previous'] is None else (position - state['previous']) / dt)
+        state['previous'] = position
+        drive.velocity = [float(twist[0]), float(twist[1])]
+        headers, data = simulation.get_contact_report()
+        sides_rows, normals, loads, points, names = [], [], [], [], []
+        for header in headers:
+            a0, a1 = int(header.actor0), int(header.actor1)
+            if a0 in track_ids and a1 not in robot_bodies:
+                own, sign = a0, 1.0          # PhysX normals point from the second actor to the first
+            elif a1 in track_ids and a0 not in robot_bodies:
+                own, sign = a1, -1.0
+            else:
+                continue
+            for item in data[header.contact_data_offset:header.contact_data_offset + header.num_contact_data]:
+                normal = np.array([item.normal[0], item.normal[1], item.normal[2]], dtype=float) * sign
+                impulse = np.array([item.impulse[0], item.impulse[1], item.impulse[2]], dtype=float)
+                load = abs(float(impulse @ normal)) / dt
+                if load <= 0.0:
+                    continue
+                sides_rows.append(sides[track_ids[own]])
+                normals.append(normal)
+                loads.append(load)
+                points.append([item.position[0], item.position[1], item.position[2]])
+                names.append(track_ids[own])
+        if not loads:
+            drive.forces([], np.zeros((0, 3)), [], np.zeros((0, 3)), np.zeros(3), dt)
+            state['report'] = dict(contacts=0, normal_N=0.0)
             return
-        last[0] = twist
-        V, W = np.array([twist[0], 0.0, 0.0]), np.array([0.0, 0.0, twist[1]])
-        for _, rotation, origin, api in links:
-            surface = TRACK_SURFACE_SIGN * rotation.T @ (V + np.cross(W, origin))
-            api.GetSurfaceVelocityAttr().Set(Gf.Vec3f(*(float(v) for v in surface)))
-    _emit({"event": "log", "msg": "Tracks: surface velocity on %s about %s" % (
-        [name for name, *_ in links], tracks['base'])})
+        points = np.asarray(points)
+        omega = np.asarray(angular, dtype=float)
+        velocities = linear + np.cross(omega, points - position)
+        hull = rotation(quat)
+        forces = drive.forces(sides_rows, np.asarray(normals), loads, velocities, hull[:, 1], dt,
+                              points, position, hull[:, 2], names, masses)
+        for name, point, force in zip(names, points, forces):
+            simulation.apply_force_at_pos(stage_id, PhysicsSchemaTools.sdfPathToInt(bodies[name].GetPath()),
+                                          carb.Float3(*(float(v) for v in force)),
+                                          carb.Float3(*(float(v) for v in point)), "Force")
+        state['report'] = dict(contacts=len(loads), normal_N=round(float(sum(loads)), 1))
+        state['steps'] = state.get('steps', 0) + 1
+        if state['steps'] % max(1, int(round(2.0 / dt))) == 0:
+            # Belt load against the weight: a deficit is load carried elsewhere (hull, flippers' rims).
+            _emit({"event": "log", "msg": "Tracks: %d contacts, %.1f N on the belts, weight %.1f N, belt force %.1f N" % (
+                len(loads), sum(loads), 9.81 * float(tracks['mass']), float(np.linalg.norm(forces.sum(axis=0))))})
+
+    step.report = lambda: state['report']
+    _emit({"event": "log", "msg": "Tracks: contact-force law on %s" % sorted(bodies)})
     return step
 
 
@@ -1898,6 +1954,8 @@ def _run_stage(app, reader, cfg, state):
             gait_observation=GaitObservation(stage_obj,str(root_prim.GetPath()),world,cfg['gait_probes'],cfg['gait_terrain_helper'])
         if actors and not cfg.get('actor_collisions'):
             _filter_actor_contacts(actors, str(root_prim.GetPath()))
+        if cfg.get('tracks'):
+            _author_track_contacts(stage_obj, cfg)
         world.reset()
         if gait_observation:gait_observation.initialize()
 
@@ -1950,7 +2008,7 @@ def _run_stage(app, reader, cfg, state):
                "root_body": _articulation_root_body(robot)})
 
     deck_belt = _deck_belt(stage_obj, cfg, dof_names) if not robot_free and cfg.get("belt") else None
-    track_belts = _track_belts(stage_obj, cfg) if not robot_free and cfg.get("tracks") else None
+    track_belts = _track_forces(stage_obj, cfg, dt) if not robot_free and cfg.get("tracks") else None
     traced_links = (_traced_link_prims(stage_obj, cfg.get("trace_links") or [])
                     if not robot_free and cfg.get("trace_links") else {})
     if cfg.get("trace_links"):
@@ -2190,8 +2248,8 @@ def _run_stage(app, reader, cfg, state):
 
         if deck_belt is not None and jvel:
             deck_belt(jvel)
-        if track_belts is not None:
-            track_belts(*reader.track_twist)
+        if track_belts is not None and q is not None:
+            track_belts(reader.track_twist, pos, q, ang)
         free_poses = None
         if free_bodies and sim_step % max(1, int(round(.1 / dt))) == 0:
             free_poses = _free_body_poses(free_bodies)

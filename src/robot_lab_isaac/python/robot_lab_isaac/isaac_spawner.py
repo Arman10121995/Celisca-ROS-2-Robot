@@ -419,7 +419,6 @@ class IsaacSpawner(Node):
             self._belt_state_pub = self.create_publisher(String, "/tracked/belt_state", 10)
             self.create_subscription(Twist, "/tracked/cmd_vel", self._on_track_cmd, 10)
             self._last_track_sim_time = None
-            self._turn_boost = 0.0
         self._policy_targets = None
         pd_config = str(self.get_parameter("joint_pd_config").value or "").strip()
         if pd_config:
@@ -693,19 +692,11 @@ class IsaacSpawner(Node):
         if sim_time is not None:
             self._tracks.command(msg.linear.x, msg.angular.z, float(sim_time))
 
-    # Belt-speed difference per rad/s of yaw-rate shortfall, per second, and
-    # its bound in multiples of the turn limit. Isaac's isotropic belt friction
-    # resists a skid turn: open loop the hull turned at 0.4 of the command
-    # (2026-12-07). Gazebo's belts slip less across (mu 0.7 against 150 along).
-    TURN_GAIN = 4.0
-    TURN_BOOST = 4.0
-
     def _send_track_twist(self, proc, camera_request):
         """Advance the track command on simulated time and send the belt twist.
 
-        The belts' turn closes on the hull's measured yaw rate (a gyro
-        reading, as the skid-steer drive uses); odometry stays the commanded
-        dead reckoning, as Gazebo's TrackedVehicle.
+        The runtime applies the track law at the contacts; odometry stays the
+        commanded dead reckoning, as Gazebo's TrackedVehicle.
         """
         with self._lock:
             state = dict(self._state or {})
@@ -719,16 +710,10 @@ class IsaacSpawner(Node):
             self._tracks.advance(sim_time, dt)
         linear, angular = self._tracks.velocity
         measured = self._body_yaw_rate(state)
-        bound = self.TURN_BOOST * self._tracks.config['max_angular']
-        if measured is None or (abs(angular) < 1e-3 and abs(linear) < 1e-3):
-            self._turn_boost *= max(0.0, 1.0 - 5.0 * dt)          # stopped: let the boost decay
-        else:
-            self._turn_boost = max(-bound, min(bound, self._turn_boost + self.TURN_GAIN * (angular - measured) * dt))
-        belt = angular + self._turn_boost
-        self._send(proc, json.dumps({"track_twist": [linear, belt], **camera_request}) + "\n")
+        self._send(proc, json.dumps({"track_twist": [linear, angular], **camera_request}) + "\n")
         from std_msgs.msg import String
         self._belt_state_pub.publish(String(data=json.dumps(dict(
-            t=round(sim_time, 3), linear=round(linear, 4), angular=round(angular, 4), belt_angular=round(belt, 4),
+            t=round(sim_time, 3), linear=round(linear, 4), angular=round(angular, 4), belt_angular=round(angular, 4),
             measured_yaw_rate=None if measured is None else round(measured, 4)))))
         x, y, yaw = self._tracks.pose
         m = Odometry()
@@ -966,7 +951,10 @@ class IsaacSpawner(Node):
             parents = {j.find('child').get('link'): j.find('parent').get('link') for j in tree.iter('joint')}
             base = parents[self._track_config['left'][0]]
             self._tracks = TrackDrive(self._track_config, mass)
-            cfg['tracks'] = dict(left=list(self._track_config['left']), right=list(self._track_config['right']), base=base)
+            # The runtime runs the same law on the contacts (robot_lab_utils.track_drive).
+            masses = {link.get('name'): float(link.find('inertial/mass').get('value'))
+                      for link in tree.iter('link') if link.find('inertial/mass') is not None}
+            cfg['tracks'] = dict(config=self._track_config, mass=mass, masses=masses, base=base)
         # MOLAR's deck belt (R11): the runtime gives the deck a PhysX surface
         # velocity of roller rate x roller radius, as Isaac's own conveyor
         # does (Gazebo: TrackController; MuJoCo/PyBullet: robot_lab_utils.belt).

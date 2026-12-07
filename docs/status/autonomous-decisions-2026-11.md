@@ -371,3 +371,4 @@ choices.
 | 12-07 | R10.7 | Tried PhysX surface velocity for Isaac tracks before porting the contact-force law | Isaac's own conveyor uses it and it needs no contact reports; it drives straight but cannot reproduce anisotropic belts, so it is recorded as not passed and the port is the next step |
 | 12-07 | R10.7 | Closed the Isaac belt turn on the measured yaw rate | The skid-steer drive already uses the body's gyro rate; open loop the hull turned at 0.4 of the command |
 | 12-07 | R10.7 | Reverted disabling articulation sleep for tracks | On the terrain pad it left the hull 1 m below the surface instead of resting still; cause open |
+| 12-07 | R10.7 | Replaced the Isaac surface-velocity belts with the shared contact-force law the same day | Surface velocity could not reproduce anisotropic belts; the force law turned in place within 0.005 rad and passed Nav2 2/2 and terrain 4/4 |

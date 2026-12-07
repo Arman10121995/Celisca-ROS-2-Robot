@@ -39,7 +39,10 @@ This round drives on the terrain.
   - `lab_tracked` takes `/key_vel`. Its `tracked_control` ignores `/cmd_vel`
     without `navigation:=true`. The first tracked runs used `/cmd_vel`, did
     not move, and are kept under `superseded`.
-  - `lab_tracked` has no Isaac model; its launch refuses Isaac.
+  - `lab_tracked` had no Isaac model in this round; its launch refused Isaac.
+    Later the same day Isaac got the contact-force track plant and the
+    vehicle crossed all four lines there (4/4, 0.276–0.288 m/s;
+    [R10.7 receipt](../r107-isaac-tracks-2026-12-07/README.md)).
   - Labbot has no Isaac or PyBullet entry in the registry, but its launches
     ran on all four backends.
 
@@ -50,7 +53,7 @@ Reached means at least 7.6 m covered within 68 s.
 | Robot | Gazebo | MuJoCo | PyBullet | Isaac | Flat 5 m |
 |---|---|---|---|---|---|
 | Ackermann car | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 backends |
-| `lab_tracked` | 4/4 | 3/4 | 4/4 | (no model) | 3/3 |
+| `lab_tracked` | 4/4 | 3/4 | 4/4 | (no model; 4/4 later) | 3/3 |
 | Labbot | 1/4 | 1/4 | 4/4 | 0/4 | 4/4 |
 | Bumperbot | 0/4 | 1/4 | 3/4 | 0/4 | 4/4 |
 

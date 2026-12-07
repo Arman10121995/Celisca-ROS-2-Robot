@@ -122,7 +122,8 @@ Use `--cmd-topic /key_vel` for `lab_tracked`.
 On `generated_hills` (grades up to 35°):
 - The Ackermann car crossed 16/16 lines on Gazebo, MuJoCo, PyBullet and
   Isaac with matching contact.
-- `lab_tracked` crossed 11/12.
+- `lab_tracked` crossed 11/12, and 4/4 on Isaac once it had a track plant
+  there.
 - Bumperbot and Labbot stalled. Their casters sit at the drive wheels'
   contact plane, and the hills unload the wheels. Where they stall differs
   by backend, so use an outdoor robot for terrain work.

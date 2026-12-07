@@ -152,8 +152,7 @@ robots:
     default_mode: display
     default_map: nav_empty
     # MuJoCo/PyBullet: the ported track plant (robot_lab_utils.track_drive, R10.7 2026-11-21).
-    # Isaac: PhysX surface velocity on the track links (2026-12-07); fixed flippers only;
-    # experimental, turns wander and Nav2 has not passed there (r107-isaac-tracks-2026-12-07).
+    # Isaac: the same contact-force track law (2026-12-07, r107-isaac-tracks-2026-12-07); fixed flippers only.
     supported_simulators: [gazebo, mujoco, pybullet, isaac]
     drive_in_display: true
     controllers: []
