@@ -269,8 +269,8 @@ def _rviz_fixed_frame(model_path):
     return roots[0] if roots else ""
 
 
-def _clear_spawn_height(model_path, spawn_z):
-    """Spawn height keeping the robot's rest-pose collision geometry above z=0."""
+def _clear_spawn_height(model_path, spawn_z, ground_z=0.0):
+    """Spawn height keeping the robot's rest-pose collision geometry above the ground (z=ground_z)."""
     from robot_lab_utils.urdf_extent import (
         clear_spawn_z, lowest_collision_z, package_resolver)
     try:
@@ -282,7 +282,7 @@ def _clear_spawn_height(model_path, spawn_z):
     except Exception as exc:
         print("[robot_lab] spawn clearance not computed (%s)" % exc)
         return spawn_z
-    return clear_spawn_z(spawn_z, lowest)
+    return float(ground_z) + clear_spawn_z(float(spawn_z) - float(ground_z), lowest)
 
 
 def _urdf_root_link(model_path):
@@ -985,17 +985,23 @@ def _build_simulation_actions(context):
     spawn_y = str(float(_config_value(context, "spawn_y", spawn_config.get("y", "0.0"))))
     spawn_z = str(float(_config_value(context, "spawn_z", spawn_config.get("z", "0.0"))))
     spawn_yaw = str(float(_config_value(context, "spawn_yaw", spawn_config.get("yaw", "0.0"))))
+    # Ground height under the spawn: generated terrains record it in their map
+    # profile. Every backend lifts a robot clear of z=0 only, so on raised
+    # ground a trunk-rooted robot (legs below its root) would start with its
+    # feet inside the terrain; the launch clears it above this ground instead.
+    spawn_ground_z = float(_config_value(context, "spawn_ground_z", spawn_config.get("ground_z", "0.0")))
     # Optional spawn attitude for a *placed* fallen pose (get-up tests): a
     # perturbed robot here either stays upright or rolls fully over, so the
     # only way to exercise a recovery sequence is to spawn it already down.
     spawn_pitch = str(float(_config_value(context, "spawn_pitch", "0.0")))
     spawn_roll = str(float(_config_value(context, "spawn_roll", "0.0")))
 
-    if _launch_value(context, "simulator") == "gazebo" and not robot_free:
+    if (_launch_value(context, "simulator") == "gazebo" or spawn_ground_z != 0.) and not robot_free:
         # The other backends lift a robot whose legs start inside the floor
-        # from their own collision bounds; Gazebo spawns blind, so the root
-        # height is raised here from the description's collision geometry.
-        cleared = _clear_spawn_height(model_path, float(spawn_z))
+        # from their own collision bounds, but only above z=0; Gazebo spawns
+        # blind. So the root height is raised here from the description's
+        # collision geometry on Gazebo, and on raised ground everywhere.
+        cleared = _clear_spawn_height(model_path, float(spawn_z), spawn_ground_z)
         if cleared > float(spawn_z) + 1e-4:
             print("[robot_lab] spawn z %.3f -> %.3f m: keeps %s's lowest "
                   "collision point above the floor" % (float(spawn_z), cleared, robot_model))
@@ -1526,7 +1532,7 @@ def _build_simulation_actions(context):
                 # Isaac spawns where it is told; keep the straight-legged
                 # rest pose above the floor before the PD drives fold it
                 # into the policy's standing pose.
-                cleared = _clear_spawn_height(model_path, float(spawn_z))
+                cleared = _clear_spawn_height(model_path, float(spawn_z), spawn_ground_z)
                 if cleared > float(spawn_z) + 1e-4:
                     spawn_z = str(cleared)
         go2_controller_active = (
@@ -2418,6 +2424,12 @@ def generate_launch_description():
             "spawn_z",
             default_value="auto",
             description="Initial robot spawn z coordinate. 'auto' uses sim_maps.yaml.",
+        ),
+        DeclareLaunchArgument(
+            "spawn_ground_z",
+            default_value="auto",
+            description="Ground height under the spawn (m); the robot's collision geometry is "
+                        "cleared above it. 'auto' uses sim_maps.yaml (spawn.ground_z, else 0).",
         ),
         DeclareLaunchArgument(
             "spawn_yaw",

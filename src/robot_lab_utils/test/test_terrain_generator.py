@@ -116,6 +116,7 @@ def test_registered_terrain_is_an_installed_map_and_cannot_shadow_one(root):
     profile = installed_profiles('maps')['test_hills']
     assert Path(profile['gazebo']['world_path']).is_file() and profile['map']['has_2d_map']
     assert float(profile['spawn']['z']) > 0
+    assert float(profile['spawn']['ground_z']) == pytest.approx(float(profile['spawn']['z']) - .1, abs=1e-4)
     with pytest.raises(ValueError, match='already a map id'):
         t.generate(spec(id='nav_empty'))
     assert t.unregister('test_hills') and 'test_hills' not in installed_profiles('maps')

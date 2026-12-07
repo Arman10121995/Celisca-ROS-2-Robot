@@ -357,3 +357,6 @@ choices.
 | 12-07 | V9 | Shortened the flat baseline to 5 m and kept the 8 m run as superseded | `nav_empty`'s wall is about 6 m from the spawn; the 8 m Gazebo baseline hit it |
 | 12-07 | V9 | Drove `lab_tracked` on `/key_vel` and kept the `/cmd_vel` runs as superseded | `tracked_control` takes `/cmd_vel` only with `navigation:=true`; the first runs never moved |
 | 12-07 | V9 | Left Bumperbot's and Labbot's casters unchanged | Every flat measurement depends on the current models; the stall is documented as a property of the indoor robots instead |
+| 12-07 | V9 | Ran the legged robots in `mode:=slam` on the driving lines | Their policies walk only in loc/slam modes; display mode left A1 standing |
+| 12-07 | V9 | Fixed spawn clearance once in the launch (`spawn_ground_z` from the map profile) instead of in each backend spawner | The launch already computes the rest-pose clearance for Gazebo and Isaac; passing a cleared height keeps MuJoCo and PyBullet unchanged and covers all four |
+| 12-07 | V9 | Kept the buried first walking round as evidence and reran everything | It shows the failure (9/24) and that Gazebo let Go2 walk out of the heightmap |

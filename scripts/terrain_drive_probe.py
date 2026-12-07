@@ -37,6 +37,8 @@ from terrain_support_probe import expected_height  # noqa: E402
 
 # Gazebo starts its ros2_control controllers only with a navigation stack.
 MODES = dict(gazebo='slam')
+# Root this far above the surface; the launch clears legs below the root above the ground (spawn_ground_z).
+SPAWN_ABOVE_GROUND = .1
 
 
 def euler(q):
@@ -110,9 +112,10 @@ def summarize(truth, wheel, height, start_s, heading, distance, half, joints=())
 def drive(log_path, args, simulator, heading, spawn_z, height, timeout, map_name):
     """One launch: settle, drive, measure; always stops the launch."""
     command = ['ros2', 'launch', 'robot_lab_bringup', 'simulated_robot.launch.py',
-               'robot_model:=' + args.robot, 'mode:=' + MODES.get(simulator, 'display'), 'gui:=false',
+               'robot_model:=' + args.robot, 'mode:=' + (args.mode or MODES.get(simulator, 'display')), 'gui:=false',
                'start_rviz:=false', 'simulator:=' + simulator, 'map_name:=' + map_name,
                'spawn_x:=%.4f' % args.x, 'spawn_y:=%.4f' % args.y, 'spawn_z:=%.4f' % spawn_z,
+               'spawn_ground_z:=%.4f' % (spawn_z - SPAWN_ABOVE_GROUND),
                'spawn_yaw:=%.4f' % heading, *args.launch_arg]
     with open(log_path, 'w') as log:
         launch = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
@@ -201,6 +204,9 @@ def main():
     parser.add_argument('--half-wheelbase', type=float, default=.15,
                         help='half the contact span for the terrain grade (m)')
     parser.add_argument('--wheel-odom', default='/robot_lab_controller/odom')
+    parser.add_argument('--mode', default=None,
+                        help='launch mode for every backend (default: slam on Gazebo, else display; '
+                             'legged policies walk in loc/slam)')
     parser.add_argument('--cmd-topic', default='/cmd_vel',
                         help='velocity command topic (lab_tracked takes manual drive on /key_vel)')
     parser.add_argument('--settle-sim-s', type=float, default=3.)
@@ -221,14 +227,14 @@ def main():
     def height(x, y):
         return 0. if args.flat else expected_height(manifest, heights, x, y)
 
-    spawn_z = height(args.x, args.y) + .1
+    spawn_z = height(args.x, args.y) + SPAWN_ABOVE_GROUND
     map_name = args.flat or args.terrain
     args.output.mkdir(parents=True, exist_ok=True)
     report_path = args.output / 'report.json'
     report = json.loads(report_path.read_text()) if report_path.exists() else dict(drives={})
     report.update(terrain=args.terrain, manifest_files=manifest['files'], robot=args.robot,
                   start=[args.x, args.y], distance_m=args.distance, speed_mps=args.speed,
-                  half_wheelbase_m=args.half_wheelbase, launch_args=args.launch_arg, cmd_topic=args.cmd_topic,
+                  half_wheelbase_m=args.half_wheelbase, launch_args=args.launch_arg, cmd_topic=args.cmd_topic, mode=args.mode,
                   method='constant forward velocity command from the start facing each heading; '
                          '/odom/ground_truth against the generated surface')
     import rclpy

@@ -129,9 +129,21 @@ On `generated_hills` (grades up to 35°):
 
 [Evidence](../status/evidence/v9-terrain-drive-2026-12-07/README.md).
 
+Walking: add `--mode slam` for the legged policy robots (A1, Go2, G1), whose
+policies walk only in loc/slam modes. On `generated_hills` they reached 23/24
+lines on their backends; G1 fell once on Isaac on the 35° line
+([evidence](../status/evidence/v9-terrain-walk-2026-12-07/README.md)).
+
+**Spawn height on terrain.** The map profile records the pad height as
+`spawn.ground_z`, and the launch (`spawn_ground_z:=auto`) lifts the robot
+until its rest-pose collision geometry clears that ground, not z=0. Before
+December 7 a trunk-rooted legged robot started with its feet inside the pad.
+If you override `spawn_x`/`spawn_y` to start elsewhere on a terrain, also
+pass `spawn_ground_z:=<surface height there>`.
+
 ## Limits
 
-- Walking and flight on a generated terrain are not yet measured. Driving is
+- Flight on a generated terrain is not yet measured. Driving and walking are
   measured on one world and start. The grid's slope and step limits are a
   planning aid, not a traversability guarantee for a particular robot.
 - The surface is a height field: no overhangs, caves or vertical walls.
