@@ -443,7 +443,8 @@ robots:
     default_mode: flight
     default_map: aerial_course
     # PyBullet: the same plant with PyBullet physics (px4_pybullet_plant.py, 2026-12-07).
-    supported_simulators: [mujoco, pybullet]
+    # Isaac: the same plant with Isaac Sim physics (px4_isaac_plant.py, 2026-12-08).
+    supported_simulators: [mujoco, pybullet, isaac]
     features: [flight_controller]
     drive: {type: px4, max_linear_velocity: 1.0, max_angular_velocity: 1.0, max_speed: 0.5, max_accel: 1.0,
             max_angular_speed: 0.3, max_angular_accel: 0.5}

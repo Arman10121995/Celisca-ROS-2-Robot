@@ -395,3 +395,5 @@ choices.
 | 12-08 | R10.7 | Removed the stopped-belt traction leak after one round and kept it as a patch | It changed no outcome; at the law's traction gain a 1 s leak only bounds the bias at the holding load a still hull on a riser really carries |
 | 12-08 | R10.7 | Pointed the next Isaac track step at the flipper servo instead of the integral | The failed and crossing runs part where the rear flippers are back-driven past zero, with far less measured effort than a saturated servo |
 | 12-08 | V6 | Recorded the Isaac TIAGo close timeout instead of widening the close settle tolerance | The wrist error comes from the base dragging the grasp along the table; a wider tolerance would hide a moving base |
+| 12-08 | V5 | Ran Isaac physics for PX4 in a separate Kit process behind a wrench-in, state-out pipe | The plant's sensors, GPS and lockstep stay the MuJoCo code; only the body step moves into Isaac's own Python |
+| 12-08 | V5 | Stopped the first Isaac flight round and applied its launch edits by hand | Its guard matched an unrelated line and skipped the edits; the launch refused Isaac and the probe would have waited out every timeout |

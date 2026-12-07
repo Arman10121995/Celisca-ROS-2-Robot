@@ -428,13 +428,13 @@ def main():
     parser.add_argument('--preflight-fcu-seconds', type=float, default=8.,
                         help='FCU (simulation) seconds before the controller aligns its origin and allows takeoff: '
                              'the estimator can still reset its local origin just after start (seen 2026-11-13)')
-    parser.add_argument('--plant', default='gz', choices=('gz', 'mujoco', 'pybullet'),
-                        help='gz: upstream X500 in Gazebo Harmonic; mujoco/pybullet: Iris-class quadrotor in MuJoCo '
-                             "or PyBullet through PX4's simulator interface (airframe 10016_none_iris; "
-                             'px4_mujoco_plant, px4_pybullet_plant)')
+    parser.add_argument('--plant', default='gz', choices=('gz', 'mujoco', 'pybullet', 'isaac'),
+                        help='gz: upstream X500 in Gazebo Harmonic; mujoco/pybullet/isaac: Iris-class quadrotor in '
+                             "MuJoCo, PyBullet or Isaac Sim through PX4's simulator interface (airframe 10016_none_iris; "
+                             'px4_mujoco_plant, px4_pybullet_plant, px4_isaac_plant)')
     args = parser.parse_args()
     if args.plant != 'gz' and (args.vehicle != 'x500' or args.mapping != 'none' or args.obstacles != 'none'):
-        parser.error('The MuJoCo/PyBullet plants have no camera yet: use --vehicle x500 without mapping or observed obstacles')
+        parser.error('The MuJoCo/PyBullet/Isaac plants have no camera yet: use --vehicle x500 without mapping or observed obstacles')
     if not math.isfinite(args.log_limit_mb) or args.log_limit_mb <= 0:
         parser.error('PX4 log limit must be positive and finite')
     if args.mapping != 'none' and args.vehicle != 'x500_depth':
@@ -470,7 +470,7 @@ def main():
         (run/folder).mkdir()
     prepared_world = run/'worlds/robot_lab_flight.sdf'
     prepare_world(args.world, prepared_world, upstream, takeoff_pad=args.takeoff_pad)
-    mujoco_plant = args.plant in ('mujoco', 'pybullet')    # an external plant on PX4's simulator interface
+    mujoco_plant = args.plant in ('mujoco', 'pybullet', 'isaac')    # an external plant on PX4's simulator interface
     prepare_model(run/'models/x500', upstream)
     _copy_config(upstream/'models/x500/model.config', run/'models/x500/model.config', 'x500')
     camera = args.vehicle == 'x500_depth'
@@ -521,7 +521,21 @@ def main():
         # PX4 (and the Gazebo server it starts) inherit the lease, so a PX4
         # that outlives this runtime still blocks a second instance on the
         # same MAVLink port instead of silently sharing it.
-        if args.plant == 'pybullet':
+        if args.plant == 'isaac':
+            (run/'plant.json').write_text(json.dumps(dict(plant='isaac', airframe='10016_none_iris',
+                                                          world_sdf=args.world or '')))
+            processes.append(subprocess.Popen(
+                [sys.executable, '-m', 'robot_lab_adapter.px4_isaac_plant', '--world-sdf', args.world or '',
+                 '--spawn-x', str(args.spawn_x), '--spawn-y', str(args.spawn_y), '--spawn-z', str(args.spawn_z),
+                 '--server-log', str(run/'isaac_server.log'), '--ros', '--real-time'],
+                stdout=(run/'plant.log').open('w'), stderr=subprocess.STDOUT, start_new_session=True))
+            # Kit takes a minute or more to start; PX4 starts once the plant listens.
+            deadline = time.monotonic() + 600.
+            while 'listening on tcp 4560' not in (run/'plant.log').read_text():
+                if processes[-1].poll() is not None or time.monotonic() > deadline:
+                    raise RuntimeError('Isaac PX4 plant did not start; see ' + str(run/'plant.log'))
+                time.sleep(1.)
+        elif args.plant == 'pybullet':
             (run/'plant.json').write_text(json.dumps(dict(plant='pybullet', airframe='10016_none_iris',
                                                           world_sdf=args.world or '')))
             processes.append(subprocess.Popen(

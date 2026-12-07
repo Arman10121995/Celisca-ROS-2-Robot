@@ -851,9 +851,9 @@ def _build_simulation_actions(context):
             if obstacles not in ('none', 'mapped_depth') or obstacles != 'none' and (mapping != 'rtabmap' or mode_name != 'flight'):
                 raise RuntimeError('aerial_obstacles must be none or mapped_depth with RGB-D RTAB-Map Flight')
             if robot_model == 'px4_iris':
-                # MuJoCo or PyBullet Iris plant through PX4's simulator interface (no camera yet).
-                if _launch_value(context, 'simulator') not in ('mujoco', 'pybullet'):
-                    raise RuntimeError('px4_iris flies in MuJoCo or PyBullet; the Gazebo drone is px4_x500')
+                # MuJoCo, PyBullet or Isaac Iris plant through PX4's simulator interface (no camera yet).
+                if _launch_value(context, 'simulator') not in ('mujoco', 'pybullet', 'isaac'):
+                    raise RuntimeError('px4_iris flies in MuJoCo, PyBullet or Isaac; the Gazebo drone is px4_x500')
                 if vehicle != 'x500' or mapping != 'none' or obstacles != 'none':
                     raise RuntimeError('px4_iris has no camera yet: no px4_vehicle, aerial_mapping or aerial_obstacles')
                 command += ['--plant', _launch_value(context, 'simulator')]

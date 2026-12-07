@@ -2083,7 +2083,7 @@
     repository: "https://github.com/PX4/PX4-Autopilot"
     license: "BSD-3-Clause"  # PX4; plant protocol after Pegasus Simulator (BSD-3-Clause, github.com/PegasusSimulator)
     maintainer: "PX4 / Robot Lab adapter"
-  supported_simulators: [mujoco, pybullet]
+  supported_simulators: [mujoco, pybullet, isaac]
   locomotion: {type: multirotor, dof: 6, max_velocity: 1.0, max_acceleration: 1.0}
   sensors:
     - {type: odometry, name: fcu_estimate, frame: base_link, topic: /px4/odometry, message_type: nav_msgs/Odometry}
