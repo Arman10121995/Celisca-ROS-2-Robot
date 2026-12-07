@@ -218,6 +218,25 @@
   world_file: robot_lab_maps/maps/arm_pick_place_compound_mesh/worlds/arm_pick_place_compound_mesh.world
   occupancy_map: robot_lab_maps/maps/arm_pick_place_lab/maps/map.pgm
   occupancy_yaml: maps/arm_pick_place_lab/maps/map.yaml
+- id: arm_pick_place_compound_arch
+  name: Arm pick-and-place lab (stepped part, arch foot)
+  description: Tabletop fixture with a loose payload whose foot is a concave mesh arch (collided as convex parts) under a reviewed cylindrical pinch post
+  dimension: 3D
+  dynamics: {dynamic_obstacles: false, static_obstacles: true}
+  ground_truth_available: true
+  ros_package: robot_lab_maps
+  simulator: mujoco
+  simulators: [mujoco]
+  source: {license: Apache-2.0, repository: internal}
+  status: available
+  supported_robot_classes: [manipulator]
+  tags: [manipulation, pick_and_place, tabletop, mesh, concave, experimental]
+  version: 0.1.0
+  size: {x: 6.0, y: 6.0, z: 0.39}
+  seed: 1
+  world_file: robot_lab_maps/maps/arm_pick_place_compound_arch/worlds/arm_pick_place_compound_arch.world
+  occupancy_map: robot_lab_maps/maps/arm_pick_place_lab/maps/map.pgm
+  occupancy_yaml: maps/arm_pick_place_lab/maps/map.yaml
 - id: gait_low_relief
   name: Gait low relief
   dimension: 3D

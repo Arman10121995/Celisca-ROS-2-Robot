@@ -91,11 +91,14 @@ body a positive mass and a diagonal inertia in the model frame. Use a
 relative mesh URI and scale, and express collider poses in the normal SDF
 link frame. The MJCF converter keeps the mesh and the pinch surface on
 one free body. The planner uses their full extent for collision checks and
-supported placement. The **Stepped part (mesh foot)** world variant
-(`arm_pick_place_compound_mesh`, MuJoCo) has a convex OBJ foot. Its normal
-GUI pick and place passed 3/3
+supported placement. A concave OBJ/STL collider on a loose body is split
+into convex parts by `gen_mjcf_worlds.py` (CoACD, stored beside the world;
+`bash scripts/install_geometry_dependencies.sh` installs it). MuJoCo would
+otherwise collide the mesh's convex hull. The **Stepped part (mesh foot)**
+(`arm_pick_place_compound_mesh`, convex) and **Stepped part (arch foot)**
+(`arm_pick_place_compound_arch`, concave) world variants each passed the
+normal GUI pick and place 3/3
 ([receipt](../status/evidence/r57-mesh-payload-2026-12-07/README.md)).
-Concave meshes need decomposition first.
 
 ## What it does
 

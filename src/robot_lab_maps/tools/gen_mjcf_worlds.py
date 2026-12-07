@@ -23,6 +23,14 @@ What is converted
   as it already does for robot meshes;
 * ``<include><uri>model://...</uri></include>``, by recursing into the
   referenced ``model.sdf``.
+* a non-convex OBJ/STL collision mesh on a loose (dynamic) body: MuJoCo
+  collides only the convex hull of a mesh, which fills every notch and
+  hollow, so the mesh is split into convex parts with CoACD (approximate
+  convex decomposition; Wei et al., SIGGRAPH 2022; MIT), written next to
+  the source world as ``<stem>-<digest>-hull<i>.obj``, and emitted as one
+  geom per part on the same body. Existing part files with the same digest
+  are reused, so the checked-in parts regenerate without CoACD. Static
+  world meshes keep their own path (rigid flexes in the spawner).
 * ``<heightmap>`` terrain, emitted as a real ``<asset><hfield>`` plus an
   ``<geom type="hfield">``.  The raster is re-encoded as PNG (MuJoCo reads
   only PNG) and the SDF ``<size>`` becomes MuJoCo's
@@ -177,6 +185,64 @@ def _geom(shape, meshes, hfields, asset_dir):
     return geom
 
 
+# CoACD parameters for loose-body meshes: its default concavity threshold
+# (5 % of the mesh's bounding diagonal) and a fixed seed, so parts regenerate.
+CONVEX_THRESHOLD = 0.05
+CONVEX_SEED = 0
+
+
+def _convex_parts(shape, asset_dir, source_dir=None):
+    """Paths of convex part OBJs (scaled, mesh frame) for a non-convex mesh shape, or None if convex.
+
+    Parts already beside the source world (checked in) are reused, so ``--check`` needs no CoACD.
+    """
+    path = shape["mesh"]
+    if os.path.splitext(path)[1].lower() not in (".obj", ".stl"):
+        return None                                # Collada etc. keep MuJoCo's hull
+    scale = [float(value) for value in shape["scale"]]
+    with open(path, "rb") as stream:
+        content = hashlib.sha256(stream.read()).hexdigest()
+    key = "%s|%s|%s|%s|coacd-1.0.14" % (content, scale, CONVEX_THRESHOLD, CONVEX_SEED)
+    stem = os.path.splitext(os.path.basename(path))[0]
+    stem = "".join(c if c.isalnum() or c in "_-" else "_" for c in stem) or "mesh"
+    prefix = "%s-%s-hull" % (stem, hashlib.sha1(key.encode("utf-8")).hexdigest()[:8])
+    for directory in dict.fromkeys(d for d in (source_dir, asset_dir) if d):
+        existing = [f for f in os.listdir(directory) if f.startswith(prefix) and f.endswith(".obj")]
+        if existing:
+            existing.sort(key=lambda f: int(f[len(prefix):-4]))
+            return [os.path.join(directory, f) for f in existing]
+    import numpy as np
+    import trimesh
+
+    mesh = trimesh.load(path, force="mesh", process=False)
+    mesh.apply_scale(scale)
+    if mesh.is_convex:
+        return None
+    import coacd
+
+    coacd.set_log_level("error")
+    parts = coacd.run_coacd(coacd.Mesh(np.asarray(mesh.vertices, dtype=float), np.asarray(mesh.faces)),
+                            threshold=CONVEX_THRESHOLD, seed=CONVEX_SEED, max_convex_hull=-1)
+    paths = []
+    for index, (vertices, faces) in enumerate(parts):
+        target = os.path.join(asset_dir, "%s%d.obj" % (prefix, index))
+        with open(target, "w") as handle:
+            handle.write("# Convex part %d of %s (CoACD, threshold %g, seed %d), metres.\n"
+                         % (index, os.path.basename(path), CONVEX_THRESHOLD, CONVEX_SEED))
+            handle.writelines("v %.6f %.6f %.6f\n" % tuple(v) for v in vertices)
+            handle.writelines("f %d %d %d\n" % tuple(int(i) + 1 for i in f) for f in faces)
+        paths.append(target)
+    return paths
+
+
+def _body_geoms(shape, meshes, hfields, asset_dir, source_dir=None):
+    """MJCF geoms for one loose-body shape: one per convex part of a non-convex mesh, else one."""
+    parts = _convex_parts(shape, asset_dir, source_dir) if shape["type"] == "mesh" else None
+    if not parts:
+        return [_geom(shape, meshes, hfields, asset_dir)]
+    return [_geom(dict(shape, mesh=part, scale=[1.0, 1.0, 1.0]), meshes, hfields, asset_dir) for part in parts]
+
+
 def convert_world(world_path, name=None, asset_dir=None, *, asset_reference_dir=None):
     """Return (mjcf_text, skipped_notes) for one SDF ``.world`` file.
 
@@ -193,7 +259,9 @@ def convert_world(world_path, name=None, asset_dir=None, *, asset_reference_dir=
     meshes = {}
     hfields = {}
     geoms = [_geom(shape, meshes, hfields, asset_dir) for shape in shapes]
-    body_geoms = [[_geom(shape, meshes, hfields, asset_dir) for shape in body['shapes']] for body in bodies]
+    # Per body, per shape: the geoms that represent it (convex parts of a concave mesh).
+    body_geoms = [[_body_geoms(shape, meshes, hfields, asset_dir, os.path.dirname(world_path))
+                   for shape in body['shapes']] for body in bodies]
 
     def png_reference(path):
         return os.path.relpath(path, asset_reference_dir) if asset_reference_dir else os.path.abspath(path)
@@ -277,15 +345,17 @@ def convert_world(world_path, name=None, asset_dir=None, *, asset_reference_dir=
         else:
             volumes = [_primitive_volume(shape) for shape in body['shapes']]
             total_volume = sum(volumes)
-            for geom, volume in zip(colliders, volumes):
+            for shape_geoms, volume in zip(colliders, volumes):
                 # With no explicit inertial element, the compiler infers
                 # the COM and inertia from geoms with a uniform density.
-                geom['mass'] = '%.12g' % (body['mass'] * volume / total_volume)
-        for shape, geom in zip(body['shapes'], colliders):
-            geom["rgba"] = "0.85 0.2 0.15 1"
-            if "mu" in shape:
-                geom["friction"] = "%.6g 0.005 0.0001" % shape["mu"]
-            ET.SubElement(element, "geom", geom)
+                for geom in shape_geoms:
+                    geom['mass'] = '%.12g' % (body['mass'] * volume / total_volume / len(shape_geoms))
+        for shape, shape_geoms in zip(body['shapes'], colliders):
+            for geom in shape_geoms:
+                geom["rgba"] = "0.85 0.2 0.15 1"
+                if "mu" in shape:
+                    geom["friction"] = "%.6g 0.005 0.0001" % shape["mu"]
+                ET.SubElement(element, "geom", geom)
     ET.SubElement(worldbody, "light",
                   {"diffuse": "0.8 0.8 0.8", "pos": "0 0 10",
                    "dir": "0 0 -1", "castshadow": "true"})
@@ -326,9 +396,9 @@ def _indent(element, level=0):
 
 
 def world_signature(text, directory):
-    """Compare world definitions and PNG contents independent of path layout."""
+    """Compare world definitions and asset file contents independent of path layout."""
     root = ET.fromstring(text)
-    for tag in ("hfield", "texture"):
+    for tag in ("hfield", "texture", "mesh"):
         for asset in root.findall("asset/" + tag):
             file = asset.get("file")
             if file:

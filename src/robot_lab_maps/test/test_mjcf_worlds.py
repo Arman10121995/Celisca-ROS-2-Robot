@@ -105,6 +105,43 @@ def test_mesh_payload_keeps_declared_inertia_and_one_free_body(tmp_path):
     assert data.qpos[2] < .46
 
 
+_ARCH_WORLD = """<sdf version="1.7"><world name="arch_drop">
+  <model name="ground"><static>true</static><link name="link"><collision name="c"><geometry>
+    <box><size>2 2 0.1</size></box></geometry></collision></link><pose>0 0 -0.05 0 0 0</pose></model>
+  <model name="post"><static>true</static><link name="link"><collision name="c"><geometry>
+    <box><size>0.03 0.2 0.008</size></box></geometry></collision></link><pose>0 0 0.004 0 0 0</pose></model>
+  <model name="arch"><static>false</static><pose>0 0 0.03 0 0 0</pose><link name="body">
+    <inertial><mass>0.05</mass><inertia><ixx>2e-05</ixx><iyy>2e-05</iyy><izz>3e-05</izz></inertia></inertial>
+    <collision name="foot"><geometry><mesh><uri>arch_foot.obj</uri><scale>1 1 1</scale></mesh></geometry></collision>
+  </link></model></world></sdf>"""
+
+
+def test_concave_payload_mesh_collides_as_convex_parts_not_its_hull(tmp_path):
+    # MuJoCo collides a mesh as its convex hull: an arch dropped over a low post
+    # would rest on the post. Its CoACD parts let it straddle the post instead.
+    mujoco = pytest.importorskip('mujoco')
+    pytest.importorskip('coacd')
+    import shutil
+    shutil.copy(os.path.join(_PACKAGE, 'maps', 'arm_pick_place_compound_arch', 'worlds', 'arch_foot.obj'), tmp_path)
+    source = tmp_path / 'arch_drop.world'
+    source.write_text(_ARCH_WORLD)
+    generated, skipped = gen_mjcf_worlds.convert_world(str(source))
+    assert not skipped
+    parts = sorted(p.name for p in tmp_path.glob('arch_foot-*-hull*.obj'))
+    assert len(parts) >= 3, parts                      # two legs and the top
+    model = mujoco.MjModel.from_xml_string(generated)
+    arch = model.body('arch')
+    assert arch.geomnum[0] == len(parts) and arch.mass[0] == pytest.approx(.05)
+    data = mujoco.MjData(model)
+    for _ in range(1500):
+        mujoco.mj_step(model, data)
+    # The foot is 20 mm tall about its origin: on the floor its centre is at 10 mm; on the post at 18 mm.
+    assert data.qpos[2] == pytest.approx(.010, abs=.002)
+    # Regenerating reuses the written parts (no CoACD needed for a checked-in world).
+    again, _ = gen_mjcf_worlds.convert_world(str(source))
+    assert again == generated
+
+
 class MjcfWorldTests(unittest.TestCase):
 
     @classmethod

@@ -366,3 +366,5 @@ choices.
 | 12-07 | V9 | Flew the ridge at 1.2 m above the terrain after 0.8 m was refused | 0.8 m on the slopes is inside the planner's 0.7 m sphere; refusing it is correct, so the envelope was kept |
 | 12-07 | R5.2 | Fixed the MuJoCo height-scan recast (exclude the hit body, restart 1e-6 m below) found by an order-dependent test failure | A ray under a foot within 2 cm of the floor restarted below the floor and read -1000 m in the A1 policy's observation |
 | 12-07 | R5.7 | Added a separate mesh-foot world variant instead of changing the measured stepped part | The November 28 stepped-part receipt stays reproducible; the variant isolates the mesh path |
+| 12-07 | R5.7 | Split concave loose-body meshes with CoACD at MJCF generation, stored beside the world | MuJoCo collides only convex hulls; generation-time parts keep the spawner unchanged and `--check` reproducible without CoACD |
+| 12-07 | R5.7 | Reran the convex mesh trials after the hull-cap fix and kept the first ones as superseded | They passed with a tetrahedral collision, so they did not show what they claimed |

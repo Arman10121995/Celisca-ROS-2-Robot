@@ -802,13 +802,21 @@ def _stage_world_meshes(mjcf_text, logger=None, sdf_world=None):
 
     from robot_lab_utils.mesh_assets import stage_world_mesh
     textured = _stage_textured_visuals(root, logger)
+    # Meshes of loose (free-jointed) bodies collide as their convex hulls;
+    # gen_mjcf_worlds already split concave ones into convex parts.
+    loose = {geom.get("mesh") for body in root.iter("body")
+             if body.find("freejoint") is not None for geom in body.iter("geom") if geom.get("mesh")}
     for mesh in assets:
         if mesh.get("name") in textured:
             continue
         source = mesh.get("file") or ""
         mesh.set("file", stage_world_mesh(source, mujoco_format=True))
-        # These are visual/raycast triangles; rigid flex below owns contact.
-        # A detailed convex hull adds cost but cannot represent an open room.
+        if mesh.get("name") in loose:
+            continue
+        # Static scenery: these are visual/raycast triangles; rigid flex below
+        # owns contact. A detailed convex hull adds cost but cannot represent
+        # an open room. On a loose body this cap made a payload's collision a
+        # tetrahedron (2026-12-07: an arch part tilted 11 degrees at rest).
         mesh.set("maxhullvert", "4")
 
     from robot_lab_mujoco.world_collision import add_ray_proxies, add_static_mesh_collisions
