@@ -1463,6 +1463,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     every wave target (a jump threw the snake 0.19 m past a goal), and the snake goal checker is 0.10 m / 0.12 rad.
     Saved-map goals then passed 1/3 (within 0.11 m), forward-only planning also 1/3 (reverted); slow speed
     response near the goal remains ([round](docs/status/evidence/v7-snake-localization-2026-12-06/README.md)).
+    **2026-12-07:** a 0.025 m/s RPP approach floor for serpentine robots (was 0.005) took it to 2/3 (0.125–0.138 m);
+    the failure shuffled at Reeds–Shepp cusps for 400 s ([round](docs/status/evidence/v7-snake-approach-2026-12-07/README.md)).
     **Tracked vehicle on MuJoCo and PyBullet 2026-11-21 (implemented, experimental):** a shared contact-force track
     law (`track_drive.py`) on normal-only track geometry runs fixed-flipper `lab_tracked` through the normal
     launch. It turns in place within 0.001 rad of its odometry with under 0.5 mm of drift, and stops on operator

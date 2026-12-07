@@ -106,7 +106,10 @@ def pipeline(task, description_file, config, pose, map_profile, folder, model,
             params['planner_server']['ros__parameters']['GridBased'].update(
                 plugin='nav2_smac_planner/SmacPlannerHybrid',motion_model_for_search='REEDS_SHEPP',
                 minimum_turning_radius=2.,angle_quantization_bins=72,allow_unknown=False)
-            follow.update(use_rotate_to_heading=False,allow_reversing=True,lookahead_dist=.6,min_lookahead_dist=.4,max_lookahead_dist=1.)
+            # Approach floor inside the wave's speed response: at 0.005 m/s the
+            # snake barely moved and dithered near the goal (2026-12-06).
+            follow.update(use_rotate_to_heading=False,allow_reversing=True,lookahead_dist=.6,min_lookahead_dist=.4,max_lookahead_dist=1.,
+                          min_approach_linear_velocity=.025,regulated_linear_scaling_min_speed=.025)
             # 0.10 m / 0.12 rad inside the 0.15 m / 0.15 rad physical contract.
             # At 0.04 m / 0.08 rad the snake, which barely moves at its 0.005
             # m/s approach command, dithered 0.064 m from the goal by truth until
