@@ -419,6 +419,11 @@ class IsaacSpawner(Node):
             self._belt_state_pub = self.create_publisher(String, "/tracked/belt_state", 10)
             self.create_subscription(Twist, "/tracked/cmd_vel", self._on_track_cmd, 10)
             self._last_track_sim_time = None
+            from std_msgs.msg import Float64
+            self._flipper_targets = {}
+            for joint in self._track_config.get('flippers') or {}:
+                self.create_subscription(Float64, "/tracked/flippers/%s/target" % joint,
+                                         lambda msg, joint=joint: self._flipper_targets.__setitem__(joint, msg.data), 10)
         self._policy_targets = None
         pd_config = str(self.get_parameter("joint_pd_config").value or "").strip()
         if pd_config:
@@ -710,7 +715,8 @@ class IsaacSpawner(Node):
             self._tracks.advance(sim_time, dt)
         linear, angular = self._tracks.velocity
         measured = self._body_yaw_rate(state)
-        self._send(proc, json.dumps({"track_twist": [linear, angular], **camera_request}) + "\n")
+        self._send(proc, json.dumps({"track_twist": [linear, angular], "flipper_targets": dict(self._flipper_targets),
+                                     **camera_request}) + "\n")
         from std_msgs.msg import String
         self._belt_state_pub.publish(String(data=json.dumps(dict(
             t=round(sim_time, 3), linear=round(linear, 4), angular=round(angular, 4), belt_angular=round(angular, 4),
@@ -954,7 +960,9 @@ class IsaacSpawner(Node):
             # The runtime runs the same law on the contacts (robot_lab_utils.track_drive).
             masses = {link.get('name'): float(link.find('inertial/mass').get('value'))
                       for link in tree.iter('link') if link.find('inertial/mass') is not None}
-            cfg['tracks'] = dict(config=self._track_config, mass=mass, masses=masses, base=base)
+            from robot_lab_utils.track_drive import joint_efforts
+            cfg['tracks'] = dict(config=self._track_config, mass=mass, masses=masses, base=base,
+                                 efforts=joint_efforts(urdf))
         # MOLAR's deck belt (R11): the runtime gives the deck a PhysX surface
         # velocity of roller rate x roller radius, as Isaac's own conveyor
         # does (Gazebo: TrackController; MuJoCo/PyBullet: robot_lab_utils.belt).

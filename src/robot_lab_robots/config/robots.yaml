@@ -167,8 +167,9 @@ robots:
   lab_tracked_articulated:
     <<: *lab_tracked_profile
     name: lab_tracked_articulated
-    # MuJoCo/PyBullet: the ported track plant with the SDF flipper servos (R10.7 2026-11-21).
-    supported_simulators: [gazebo, mujoco, pybullet]
+    # MuJoCo/PyBullet: the ported track plant with the SDF flipper servos (R10.7 2026-11-21);
+    # Isaac: the same law with the servos as joint efforts (2026-12-07).
+    supported_simulators: [gazebo, mujoco, pybullet, isaac]
     xacro: lab_tracked_articulated/robot.urdf
     tracked_sdf: lab_tracked_articulated/model.sdf
     articulated_flippers: true
@@ -179,8 +180,9 @@ robots:
   lab_tracked_strong_flippers:
     <<: *lab_tracked_profile
     name: lab_tracked_strong_flippers
-    # MuJoCo/PyBullet: the ported track plant with the SDF flipper servos (R10.7 2026-11-21).
-    supported_simulators: [gazebo, mujoco, pybullet]
+    # MuJoCo/PyBullet: the ported track plant with the SDF flipper servos (R10.7 2026-11-21);
+    # Isaac: the same law with the servos as joint efforts (2026-12-07).
+    supported_simulators: [gazebo, mujoco, pybullet, isaac]
     xacro: lab_tracked_strong_flippers/robot.urdf
     tracked_sdf: lab_tracked_strong_flippers/model.sdf
     articulated_flippers: true

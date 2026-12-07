@@ -1,6 +1,8 @@
 # R10.7: the tracked vehicle on Isaac (December 7, 2026)
 
-**Status: implemented, experimental.** Fixed-flipper `lab_tracked` runs on
+**Status: implemented, experimental.** The articulated-flipper variants also
+launch, and their servos hold targets on flat ground, but they do not climb
+the step (see below). Fixed-flipper `lab_tracked` runs on
 Isaac with the same contact-force track law as the MuJoCo and PyBullet
 plants (`robot_lab_utils/track_drive.py`).
 
@@ -103,10 +105,49 @@ conveyor does.
 
 These runs were committed in 4551897f and are kept with their belt traces.
 
+## Articulated flippers on Isaac (`flippers/`, not passed)
+
+The articulated variants (`lab_tracked_articulated`, `lab_tracked_strong_flippers`)
+now launch on Isaac.
+
+- **Servos.** The flippers hold the owner's targets with PhysX position
+  drives. These carry the variant's JointPositionController P and D gains
+  (converted per degree), capped at its effort, and are authored before
+  `world.reset()`.
+- **Flat hold** (`flipper_diag.py`, `flippers/flat-hold-drive.jsonl`): all
+  four flippers reached 0.5 rad within 0.007 rad and followed −0.5 rad
+  and 0.
+- **The step** (the November 21 `stairs_case.sh` and `course_case.sh`): not
+  crossed.
+
+  | Case | Result |
+  |---|---|
+  | 40 Nm, auto ×2 | rears to 1.05 rad at the riser and stays (0/2) |
+  | 40 Nm, fixed | rears to 1.26 rad (other backends about 0.66 rad) |
+  | 4 Nm, auto | rears to 1.05 rad |
+  | Five-step flight | stops at the first riser |
+  | Up and over | stops at the first riser |
+
+- **What the plant log shows** (`stairs-auto-1-plant-log.txt`):
+  - At the riser the rear flippers are back-driven from their −0.8 rad
+    target to +0.36 rad.
+  - The belts and flippers carry about 150 N of the 277 N weight. The rest
+    is presumably on the hull's own collider at the step edge, which keeps
+    its friction.
+  - Past 0.6 rad of pitch the owner's tilt guard stops the drive.
+- **Next.** The hull and flipper loads at the riser against MuJoCo, and
+  whether the hull collider needs the belts' contact treatment.
+- **First servo version** (`flippers/superseded-explicit-effort/`): the
+  shared FlipperServo torque, applied as a joint effort every 1/60 s step.
+  - It saturated at 40 Nm and swung between the joint limits with either
+    torque sign, so the gains, which are 10× Gazebo's, were unstable at
+    that step.
+  - The same six cases did not cross.
+
 ## Limits
 
-- **Flippers.** Fixed flippers only. Flipper servos, stairs and the step
-  climb on Isaac are not implemented.
+- **Flippers.** The articulated variants run, but they do not climb the
+  step on Isaac (above).
 - **Real-time factor.** Isaac ran at about 0.7× real time headless with
   the contact report. The probes judge by simulated time.
 

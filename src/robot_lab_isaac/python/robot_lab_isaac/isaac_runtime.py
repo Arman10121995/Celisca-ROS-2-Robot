@@ -922,6 +922,7 @@ class _StdinReader(threading.Thread):
         self.cmd = [0.0, 0.0]
         self.joint_targets = None  # {"velocity": {joint: rad/s}, "position": {joint: rad}}
         self.track_twist = (0.0, 0.0)  # tracked vehicle: belt (linear, angular) about the track base
+        self.flipper_targets = {}      # tracked vehicle: flipper joint -> target angle (rad)
         self.targets_received_at = -float('inf')
         self.stop = False
         self.reset_requested = False
@@ -946,6 +947,8 @@ class _StdinReader(threading.Thread):
                     self.camera_demand = msg['camera_demand']
                 if "track_twist" in msg:
                     self.track_twist = tuple(float(v) for v in list(msg["track_twist"])[:2])
+                    if isinstance(msg.get("flipper_targets"), dict):
+                        self.flipper_targets = dict(msg["flipper_targets"])
                 elif "cmd_vel" in msg:
                     self.cmd = list(msg["cmd_vel"])[:2]
                 elif "joint_targets" in msg:
@@ -1542,11 +1545,28 @@ def _author_track_contacts(stage, cfg):
                 UsdShade.MaterialBindingAPI.Apply(child).Bind(
                     material, UsdShade.Tokens.strongerThanDescendants, 'physics')
                 colliders += 1
-    _emit({"event": "log", "msg": "Tracks: %d belt colliders frictionless on %s" % (colliders, sorted(seen))})
+    # Flipper servos: Gazebo's JointPositionController P and D as PhysX's implicit
+    # angular drive (gains per degree), capped at the servo's limit. Applied as an
+    # explicit effort every 1/60 s step, the 40 Nm variant's gains oscillated
+    # between the joint limits (2026-12-07); the integral term is not carried over.
+    flippers = dict(tracks['config'].get('flippers') or {})
+    efforts = tracks.get('efforts') or {}
+    for prim in stage.Traverse():
+        gains = flippers.get(prim.GetName())
+        if gains and prim.IsA(UsdPhysics.RevoluteJoint):
+            drive = UsdPhysics.DriveAPI.Apply(prim, 'angular')
+            limit = min(float(gains['cmd_max']), float(efforts.get(prim.GetName(), 0.0)) or float(gains['cmd_max']))
+            (drive.GetTypeAttr() or drive.CreateTypeAttr()).Set('force')
+            (drive.GetStiffnessAttr() or drive.CreateStiffnessAttr()).Set(float(gains['p']) * math.pi / 180.0)
+            (drive.GetDampingAttr() or drive.CreateDampingAttr()).Set(float(gains['d']) * math.pi / 180.0)
+            (drive.GetMaxForceAttr() or drive.CreateMaxForceAttr()).Set(limit)
+            (drive.GetTargetPositionAttr() or drive.CreateTargetPositionAttr()).Set(0.0)
+    _emit({"event": "log", "msg": "Tracks: %d belt colliders frictionless on %s; %d flipper servos" % (
+        colliders, sorted(seen), len(flippers))})
     return colliders
 
 
-def _track_forces(stage, cfg, dt):
+def _track_forces(stage, cfg, dt, robot=None, dof_names=()):
     """The shared track law on Isaac (R10.7): normal-only belts and contact forces.
 
     As the MuJoCo and PyBullet plants (robot_lab_utils.track_drive): the
@@ -1555,7 +1575,9 @@ def _track_forces(stage, cfg, dt):
     force is applied at each contact point. PhysX surface velocity, tried
     first, gives a link one uniform belt speed with isotropic friction: turns
     in place wandered 0.2-0.6 m and Nav2 aborted (2026-12-07).
-    Returns step(twist, position, isaac_quat_wxyz, angular) or None.
+    Articulated variants' flippers hold their targets with PhysX position
+    drives carrying the JointPositionController's P and D gains.
+    Returns step(twist, position, isaac_quat_wxyz, angular, flipper_targets) or None.
     """
     import carb
     import numpy as np
@@ -1584,6 +1606,12 @@ def _track_forces(stage, cfg, dt):
     stage_id = UsdUtils.StageCache.Get().GetId(stage).ToLongInt()
     simulation = get_physx_simulation_interface()
     masses = {name: float(tracks['masses'].get(name, 0.0)) or 1.0 for name in bodies}
+    servos = {}
+    for joint in tracks['config'].get('flippers') or {}:
+        if joint not in dof_names:
+            _emit({"event": "log", "msg": "Tracks: flipper joint %s missing; tracks disabled" % joint})
+            return None
+        servos[joint] = [0.0, list(dof_names).index(joint)]      # target (rad), DOF index
     state = dict(previous=None, report=dict(contacts=0, normal_N=0.0))
 
     def rotation(q):
@@ -1592,7 +1620,17 @@ def _track_forces(stage, cfg, dt):
                          [2*(x*y+w*z), 1-2*(x*x+z*z), 2*(y*z-w*x)],
                          [2*(x*z-w*y), 2*(y*z+w*x), 1-2*(x*x+y*y)]])
 
-    def step(twist, position, quat, angular):
+    def step(twist, position, quat, angular, flipper_targets=None):
+        if servos and robot is not None:
+            from isaacsim.core.utils.types import ArticulationAction
+            for joint, value in (flipper_targets or {}).items():
+                if joint in servos and math.isfinite(float(value)):
+                    servos[joint][0] = float(value)
+            robot.apply_action(ArticulationAction(joint_positions=[target for target, _ in servos.values()],
+                                                  joint_indices=[index for _, index in servos.values()]))
+            joint_positions = robot.get_joint_positions()
+            state['flippers'] = {joint: (round(target, 3), round(float(joint_positions[index]), 3))
+                                 for joint, (target, index) in servos.items()}
         position = np.asarray(position, dtype=float)
         linear = (np.zeros(3) if state['previous'] is None else (position - state['previous']) / dt)
         state['previous'] = position
@@ -1636,8 +1674,9 @@ def _track_forces(stage, cfg, dt):
         state['steps'] = state.get('steps', 0) + 1
         if state['steps'] % max(1, int(round(2.0 / dt))) == 0:
             # Belt load against the weight: a deficit is load carried elsewhere (hull, flippers' rims).
-            _emit({"event": "log", "msg": "Tracks: %d contacts, %.1f N on the belts, weight %.1f N, belt force %.1f N" % (
-                len(loads), sum(loads), 9.81 * float(tracks['mass']), float(np.linalg.norm(forces.sum(axis=0))))})
+            _emit({"event": "log", "msg": "Tracks: %d contacts, %.1f N on the belts, weight %.1f N, belt force %.1f N; flippers (target, angle) %s" % (
+                len(loads), sum(loads), 9.81 * float(tracks['mass']), float(np.linalg.norm(forces.sum(axis=0))),
+                state.get('flippers'))})
 
     step.report = lambda: state['report']
     _emit({"event": "log", "msg": "Tracks: contact-force law on %s" % sorted(bodies)})
@@ -2008,7 +2047,8 @@ def _run_stage(app, reader, cfg, state):
                "root_body": _articulation_root_body(robot)})
 
     deck_belt = _deck_belt(stage_obj, cfg, dof_names) if not robot_free and cfg.get("belt") else None
-    track_belts = _track_forces(stage_obj, cfg, dt) if not robot_free and cfg.get("tracks") else None
+    track_belts = (_track_forces(stage_obj, cfg, dt, robot, dof_names)
+                   if not robot_free and cfg.get("tracks") else None)
     traced_links = (_traced_link_prims(stage_obj, cfg.get("trace_links") or [])
                     if not robot_free and cfg.get("trace_links") else {})
     if cfg.get("trace_links"):
@@ -2249,7 +2289,7 @@ def _run_stage(app, reader, cfg, state):
         if deck_belt is not None and jvel:
             deck_belt(jvel)
         if track_belts is not None and q is not None:
-            track_belts(reader.track_twist, pos, q, ang)
+            track_belts(reader.track_twist, pos, q, ang, reader.flipper_targets)
         free_poses = None
         if free_bodies and sim_step % max(1, int(round(.1 / dt))) == 0:
             free_poses = _free_body_poses(free_bodies)

@@ -35,8 +35,6 @@ def setup(context):
     if not robot_profile.get('tracked_model'):raise ValueError('A declared native tracked model is required')
     backend=value('simulator')
     if backend not in ('gazebo','mujoco','pybullet','isaac'):raise ValueError('Tracks run on gazebo, mujoco, pybullet or isaac')
-    # Isaac drives the belts by PhysX surface velocity and has no flipper servos.
-    if backend=='isaac' and robot_profile.get('articulated_flippers'):raise ValueError('Articulated flippers run on gazebo, mujoco or pybullet')
     if profile.get('marine'):raise ValueError('Tracks require a terrestrial collision world')
     gz=profile['gazebo'];source=Path(share(gz.get('world_package','robot_lab_maps')))/gz['world_path']
     if backend!='gazebo':return ported(context,value,include,task,name,profile,robot_id,robot_profile,source)

@@ -1481,8 +1481,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     authored before the simulation starts, PhysX contact reports and `apply_force_at_pos`. Fixed-flipper
     `lab_tracked` drives, turns in place (hull 2.5 mm) and reverses within 2 % of its odometry, stops on operator
     loss, maps `nav_obstacle`, reaches the Nav2 goal 2/2 (0.011–0.025 m) and crosses `generated_hills` 4/4. The
-    first port by PhysX surface velocity wandered 0.2–0.6 m in turns and is kept
-    ([receipt](docs/status/evidence/r107-isaac-tracks-2026-12-07/README.md)). Isaac flipper servos, Isaac
+    first port by PhysX surface velocity wandered 0.2–0.6 m in turns and is kept. The articulated variants run on
+    Isaac too, with flipper servos as PhysX position drives (flat hold within 0.007 rad), but the 0.18 m step is not
+    climbed (0/2): the rear flippers are back-driven at the riser and the hull rears to 1.05 rad
+    ([receipt](docs/status/evidence/r107-isaac-tracks-2026-12-07/README.md)). The Isaac step climb, Isaac
     amphibious and the 45° ported climb remain;
   - angled descents beyond 15° for the tracked vehicle (one track drops first and the 0.35 rad roll hold stops it).
     **Angled approaches done 2026-11-20:** the 0.18 m step is climbed at 15°, 30° and 45° off square and descended

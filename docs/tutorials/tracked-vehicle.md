@@ -97,7 +97,9 @@ watchdog (0.4 s) removes stale belt commands.
     stops on operator loss and maps `nav_obstacle`.
   - Nav2 reaches the obstacle-route goal 2/2.
   - It crosses `generated_hills` 4/4.
-  - No flipper servos there, so the articulated variants are refused.
+  - The articulated variants run there too: flipper servos are PhysX
+    position drives with the variant's P and D gains. They do not yet climb
+    the 0.18 m step: the rear flippers are back-driven at the riser.
   - [Receipt](../status/evidence/r107-isaac-tracks-2026-12-07/README.md).
 
 Navigation autofills A* / regulated pure pursuit and the **Native tracked
