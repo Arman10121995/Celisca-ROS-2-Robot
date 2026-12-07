@@ -1,5 +1,5 @@
 schema_version: 1
-date: '2026-11-22'
+date: '2026-12-07'
 scope: "Exact hashed named simulation screens; unlisted cells remain untested."
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
@@ -14365,3 +14365,515 @@ records:
     compliance from the simulator-truth trail.'
   limitations:
   - One run per cell; the November 10 Gazebo start request
+- robot_id: bumperbot
+  environment_id: nav_maze
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/gazebo_bumperbot_seed2_nav_maze.json
+  sha256: 2f5fbc567967e45ce91fdfe75ba16a43f6701537162fdd9c072b46d39808cecc
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: bumperbot
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/gazebo_bumperbot_seed2_nav_obstacle.json
+  sha256: 2e733f32c2c03762abad50681e90d01a791ae1d29ce509283a3a07274cf5cf02
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: bumperbot
+  environment_id: nav_maze
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/gazebo_bumperbot_seed3_nav_maze.json
+  sha256: 39612f932c0ffceb71e976cfe1c82ee89805ce6dd4dd8b08e72347338838c8da
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: bumperbot
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/gazebo_bumperbot_seed3_nav_obstacle.json
+  sha256: a15966aecd05ab6ccbf468f06983d029f6adcc4304cbb68a6a91bec4445c9f13
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: labbot
+  environment_id: nav_maze
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/gazebo_labbot_seed2_nav_maze.json
+  sha256: 515482316258f48f86dafe6d63f484b80bc3a70320ba29959f99b0f5360c5ee4
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: labbot
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/gazebo_labbot_seed2_nav_obstacle.json
+  sha256: afff4520d0dc2bf2d6ecc616c4d4265262e5ac144ced1e72a44015170546a3f7
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: labbot
+  environment_id: nav_maze
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/gazebo_labbot_seed3_nav_maze.json
+  sha256: 25f4ccad1a0912fc0ffbf72c44440eef8820958e1332ac95c39fe2a59e0346e9
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: labbot
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/gazebo_labbot_seed3_nav_obstacle.json
+  sha256: c887f38ab5735c3ea8d11fe6aa52fff82043ee43d0eee673adf81aaa49e52913
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: bumperbot
+  environment_id: nav_maze
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/isaac_bumperbot_seed2_nav_maze.json
+  sha256: 9a265f5d19f1708eb848b63e578945ac50cdbf5e6c39b1c408d6b67caaea34c5
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: bumperbot
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/isaac_bumperbot_seed2_nav_obstacle.json
+  sha256: e9ac73ad07eb0e5244e5ee8aa7aee33c3d9570383d1daee677e0aec99d085eb1
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: bumperbot
+  environment_id: nav_maze
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/isaac_bumperbot_seed3_nav_maze.json
+  sha256: 274b54cc37b46c4573d41514d0046f62dd15a3965217319f45186edf6a6d5ad7
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: bumperbot
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/isaac_bumperbot_seed3_nav_obstacle.json
+  sha256: 91e0bdc6193b9b0f655fe9c605b8b563c1714da4d207f3f94fddf88d6b8f8fb6
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: labbot
+  environment_id: nav_maze
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/isaac_labbot_seed2_nav_maze.json
+  sha256: 2e61137fec1a59314d82efceff95e38af8473ccca42107755d1d6535b9f846d2
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: labbot
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/isaac_labbot_seed2_nav_obstacle.json
+  sha256: 647bd736a81260ff28400d5092cc5b9caf4aec162098db18b6a3f4d8a44e2c53
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: labbot
+  environment_id: nav_maze
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/isaac_labbot_seed3_nav_maze.json
+  sha256: f3016d2f301c40d85a0df0a5d32e8f6fa22ad14c54009b2e44731f0248c0d180
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: labbot
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/isaac_labbot_seed3_nav_obstacle.json
+  sha256: 4c14f7135f31cf8f93bb53e10b8a8b80826309f5212c712607e96a027f401fc8
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: bumperbot
+  environment_id: nav_maze
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/mujoco_bumperbot_seed2_nav_maze.json
+  sha256: 0006a3ca06d1900867a4cf98022df18d11ad9f11aa46148cbeed2399f525981d
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: bumperbot
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/mujoco_bumperbot_seed2_nav_obstacle.json
+  sha256: 797dae7540929f0ea8e16d701d23e500299ccd9c60934c0b463e127996875976
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: bumperbot
+  environment_id: nav_maze
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/mujoco_bumperbot_seed3_nav_maze.json
+  sha256: 9330cc850f7747477824f18214ff80282dfc2304da74896af6595fe5da92e080
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: bumperbot
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/mujoco_bumperbot_seed3_nav_obstacle.json
+  sha256: a8bd3e8516a4df84baa11eac900b3e75e894dfd5732ea18e7f2f8541aa54fabf
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: labbot
+  environment_id: nav_maze
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/mujoco_labbot_seed2_nav_maze.json
+  sha256: 30181c6f5b407c4ea3318afd6c2790a3cf417a9a1650b4cf507cfd9573502ef6
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: labbot
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/mujoco_labbot_seed2_nav_obstacle.json
+  sha256: 24342e7356136f41f41f1d228804c2d7545f6f6eb90e3a81265f6dcc0deb9434
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: labbot
+  environment_id: nav_maze
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/mujoco_labbot_seed3_nav_maze.json
+  sha256: 49dcde567bb5732de6a011364fdee6abb90a6d0b467bf8cf85e4e3c70adce539
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: labbot
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/mujoco_labbot_seed3_nav_obstacle.json
+  sha256: 29a10f5c5d7524041a2e6bfef028f38d70f0fc5fc0578f2f657a2a4b51725538
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: bumperbot
+  environment_id: nav_maze
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/pybullet_bumperbot_seed2_nav_maze.json
+  sha256: 5f3a69195455281e8741e111e97a645d544386b479d495f849a6a0f403ede436
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: bumperbot
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/pybullet_bumperbot_seed2_nav_obstacle.json
+  sha256: 09ab66926722227f513cd166dd50d9d750488b9f986c527b4417a308978bcceb
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: bumperbot
+  environment_id: nav_maze
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/pybullet_bumperbot_seed3_nav_maze.json
+  sha256: c78d2912b139e0e656522084337338481b3d65cb9f8d0b60201e9bb9497911f4
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: bumperbot
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/pybullet_bumperbot_seed3_nav_obstacle.json
+  sha256: a373faa7e1e0d3066340fa26bde769c9ae0bca60cd7a585ea7fe248f4f3b4c27
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: labbot
+  environment_id: nav_maze
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/pybullet_labbot_seed2_nav_maze.json
+  sha256: 99e0ba9da7ab02e474ca6342a00db24ae6c76f29bc32028a067807cbf7294fa9
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: labbot
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/pybullet_labbot_seed2_nav_obstacle.json
+  sha256: f94ff5c74c0c4de9202be193f1198ec8db47cb8ff5c99bc97aeaa12e2286d49d
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: labbot
+  environment_id: nav_maze
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/pybullet_labbot_seed3_nav_maze.json
+  sha256: c6790f49ea3a42559418458d1155fe2c9d942b68476242af42471fe30da96be1
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
+- robot_id: labbot
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-07'
+  revision: 44c68068 (installed build of that revision)
+  report: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/pybullet_labbot_seed3_nav_obstacle.json
+  sha256: e5e970b1d1ef2f2f13ea7cda032b554ca8f00ab51c892567dfa28bfd9ac2769b
+  source_hashes: docs/status/evidence/v2-nav-seeds-2026-12-07/runs/source-hashes-44c68068.json
+  source_hashes_sha256: 9f850582804f015caa926205e73b3b6f089d59d4a74d2b110c5624403782b263
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured; seeds 2 and 3. Details
+    in docs/status/evidence/v2-nav-seeds-2026-12-07.'
+  limitations:
+  - Two seeds per cell, one run each
