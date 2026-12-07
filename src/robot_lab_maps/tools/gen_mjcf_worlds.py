@@ -70,6 +70,7 @@ _UTILS_SOURCE = os.path.join(_SRC_ROOT, "robot_lab_utils")
 if os.path.isdir(_UTILS_SOURCE) and _UTILS_SOURCE not in sys.path:
     sys.path.insert(0, _UTILS_SOURCE)
 
+from robot_lab_utils.convex_parts import convex_parts  # noqa: E402
 from robot_lab_utils.sdf_world import (  # noqa: E402
     extract_dynamic_bodies, extract_static_shapes, uri_resolver)
 
@@ -185,59 +186,9 @@ def _geom(shape, meshes, hfields, asset_dir):
     return geom
 
 
-# CoACD parameters for loose-body meshes: its default concavity threshold
-# (5 % of the mesh's bounding diagonal) and a fixed seed, so parts regenerate.
-CONVEX_THRESHOLD = 0.05
-CONVEX_SEED = 0
-
-
-def _convex_parts(shape, asset_dir, source_dir=None):
-    """Paths of convex part OBJs (scaled, mesh frame) for a non-convex mesh shape, or None if convex.
-
-    Parts already beside the source world (checked in) are reused, so ``--check`` needs no CoACD.
-    """
-    path = shape["mesh"]
-    if os.path.splitext(path)[1].lower() not in (".obj", ".stl"):
-        return None                                # Collada etc. keep MuJoCo's hull
-    scale = [float(value) for value in shape["scale"]]
-    with open(path, "rb") as stream:
-        content = hashlib.sha256(stream.read()).hexdigest()
-    key = "%s|%s|%s|%s|coacd-1.0.14" % (content, scale, CONVEX_THRESHOLD, CONVEX_SEED)
-    stem = os.path.splitext(os.path.basename(path))[0]
-    stem = "".join(c if c.isalnum() or c in "_-" else "_" for c in stem) or "mesh"
-    prefix = "%s-%s-hull" % (stem, hashlib.sha1(key.encode("utf-8")).hexdigest()[:8])
-    for directory in dict.fromkeys(d for d in (source_dir, asset_dir) if d):
-        existing = [f for f in os.listdir(directory) if f.startswith(prefix) and f.endswith(".obj")]
-        if existing:
-            existing.sort(key=lambda f: int(f[len(prefix):-4]))
-            return [os.path.join(directory, f) for f in existing]
-    import numpy as np
-    import trimesh
-
-    mesh = trimesh.load(path, force="mesh", process=False)
-    mesh.apply_scale(scale)
-    if mesh.is_convex:
-        return None
-    import coacd
-
-    coacd.set_log_level("error")
-    parts = coacd.run_coacd(coacd.Mesh(np.asarray(mesh.vertices, dtype=float), np.asarray(mesh.faces)),
-                            threshold=CONVEX_THRESHOLD, seed=CONVEX_SEED, max_convex_hull=-1)
-    paths = []
-    for index, (vertices, faces) in enumerate(parts):
-        target = os.path.join(asset_dir, "%s%d.obj" % (prefix, index))
-        with open(target, "w") as handle:
-            handle.write("# Convex part %d of %s (CoACD, threshold %g, seed %d), metres.\n"
-                         % (index, os.path.basename(path), CONVEX_THRESHOLD, CONVEX_SEED))
-            handle.writelines("v %.6f %.6f %.6f\n" % tuple(v) for v in vertices)
-            handle.writelines("f %d %d %d\n" % tuple(int(i) + 1 for i in f) for f in faces)
-        paths.append(target)
-    return paths
-
-
 def _body_geoms(shape, meshes, hfields, asset_dir, source_dir=None):
     """MJCF geoms for one loose-body shape: one per convex part of a non-convex mesh, else one."""
-    parts = _convex_parts(shape, asset_dir, source_dir) if shape["type"] == "mesh" else None
+    parts = convex_parts(shape, asset_dir, source_dir) if shape["type"] == "mesh" else None
     if not parts:
         return [_geom(shape, meshes, hfields, asset_dir)]
     return [_geom(dict(shape, mesh=part, scale=[1.0, 1.0, 1.0]), meshes, hfields, asset_dir) for part in parts]

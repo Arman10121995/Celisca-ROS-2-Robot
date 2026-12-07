@@ -1,0 +1,84 @@
+{
+  "robot": "asset_franka_panda_panda",
+  "simulator": "pybullet",
+  "map": "arm_pick_place_compound_mesh",
+  "mode": "display",
+  "experimental": true,
+  "steps": [
+    {
+      "pressed": "Home (direct)",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "home",
+      "targets": {
+        "panda_joint1": 0.0,
+        "panda_joint2": -0.785,
+        "panda_joint3": 0.0,
+        "panda_joint4": -2.356,
+        "panda_joint5": 0.0,
+        "panda_joint6": 1.571,
+        "panda_joint7": 0.785,
+        "panda_finger_joint1": 0.04
+      },
+      "settled_s": 8.11,
+      "measured": {
+        "panda_finger_joint1": 0.04,
+        "panda_joint1": -0.0,
+        "panda_joint2": -0.785,
+        "panda_joint3": -0.0,
+        "panda_joint4": -2.3469,
+        "panda_joint5": -0.0,
+        "panda_joint6": 1.571,
+        "panda_joint7": 0.785,
+        "panda_finger_joint2": 0.04
+      }
+    },
+    {
+      "pressed": "Run pick / place",
+      "button_state": "()",
+      "page_status": "executing bounded articulation targets"
+    }
+  ],
+  "passed": false,
+  "request": {
+    "object": "pickup_stepped_mesh",
+    "support": "place_table",
+    "pose_source": "truth",
+    "wall_timeout_s": 600.0
+  },
+  "task_stages": [
+    {
+      "phase": "idle",
+      "stage": null,
+      "drive_phase": null,
+      "wall_seconds": 5.67,
+      "message": "Select an object and a support, then request a pick and place.",
+      "last_completed": null
+    }
+  ],
+  "page_selected": true,
+  "rows": [
+    "J1 \u00b7 joint1",
+    "J2 \u00b7 joint2",
+    "J3 \u00b7 joint3",
+    "J4 \u00b7 joint4",
+    "J5 \u00b7 joint5",
+    "J6 \u00b7 joint6",
+    "J7 \u00b7 joint7",
+    "J8 \u00b7 finger_joint1"
+  ],
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_franka_panda_panda simulator:=pybullet use_sim_time:=true map_name:=arm_pick_place_compound_mesh world_package:=robot_lab_maps world_name:=arm_pick_place_compound_mesh world_path:=maps/arm_pick_place_compound_mesh/worlds/arm_pick_place_compound_mesh.world map_yaml:=maps/arm_pick_place_lab/maps/map.yaml mode:=display gui:=false perception:=none",
+  "launch_profile_sha256": "ca533e5b6383de8c7fa09754c1a0f62132c9bcb806724f87866051901f65f426",
+  "model_sha256": "1685e99c9fa5ab60efe1b05d5b84ee2adacc7db7f2de83ca9aa976e00d8b8fc0",
+  "pick_place": {
+    "result": {
+      "passed": false,
+      "error": "start pose in collision ([('object_part_0', 'obstacle_pickup_table', -0.003)]); move the arm Home first / start pose in collision ([('object_part_0', 'obstacle_pickup_table', -0.003)]); move the arm Home first / start pose in collision ([('object_part_0', 'obstacle_pickup_table', -0.003)]); move the arm Home first / start pose in collision ([('object_part_0', 'obstacle_pickup_table', -0.003)]); move the arm Home first / start pose in collision ([('object_part_0', 'obstacle_pickup_table', -0.003)]); move the arm Home first / start pose in collision ([('object_part_0', 'obstacle_pickup_table', -0.003)]); move the arm Home first / start pose in collision ([('object_part_0', 'obstacle_pickup_table', -0.003)]); move the arm Home first / start pose in collision ([('object_part_0', 'obstacle_pickup_table', -0.003)]); move the arm Home first",
+      "request": "{\"object\": \"pickup_stepped_mesh\", \"support\": \"place_table\", \"lift\": 0.1, \"pose_source\": \"truth\"}"
+    },
+    "page_status": "idle: Not started: start pose in collision ([('object_part_0', 'obstacle_pickup_table', -0.003)]); move the arm Home first / start pose in collision ([('object_part_0', 'obstacle_pickup_table', -0.003)]); move the arm Home first / start pose in collision ([('object_part_0', 'obstacle_pickup_table', -0.003)]); move the arm Home first / start pose in collision ([('object_part_0', 'obstacle_pickup_table', -0.003)]); move the arm Home first / start pose in collision ([('object_part_0', 'obstacle_pickup_table', -0.003)]); move the arm Home first / start pose in collision ([('object_part_0', 'obstacle_pickup_table', -0.003)]); move the arm Home first / start pose in collision ([('object_part_0', 'obstacle_pickup_table', -0.003)]); move the arm Home first / start pose in collision ([('object_part_0', 'obstacle_pickup_table', -0.003)]); move the arm Home first\nLast: None"
+  },
+  "launch_returncode": 0
+}

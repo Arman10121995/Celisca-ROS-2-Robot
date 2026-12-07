@@ -97,7 +97,7 @@ into convex parts by `gen_mjcf_worlds.py` (CoACD, stored beside the world;
 otherwise collide the mesh's convex hull. The **Stepped part (mesh foot)**
 (`arm_pick_place_compound_mesh`, convex) and **Stepped part (arch foot)**
 (`arm_pick_place_compound_arch`, concave) world variants each passed the
-normal GUI pick and place 3/3
+normal GUI pick and place 3/3 on MuJoCo and on PyBullet
 ([receipt](../status/evidence/r57-mesh-payload-2026-12-07/README.md)).
 
 ## What it does

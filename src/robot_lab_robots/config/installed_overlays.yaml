@@ -180,6 +180,14 @@ robots:
         mode: display
         map: arm_pick_place_compound_arch
         evidence: docs/status/evidence/r57-mesh-payload-2026-12-07/mujoco-gui-arch-part-run1.json
+      - simulator: pybullet
+        mode: display
+        map: arm_pick_place_compound_mesh
+        evidence: docs/status/evidence/r57-mesh-payload-2026-12-07/pybullet/pybullet-gui-mesh-part-run1.json
+      - simulator: pybullet
+        mode: display
+        map: arm_pick_place_compound_arch
+        evidence: docs/status/evidence/r57-mesh-payload-2026-12-07/pybullet/pybullet-gui-arch-part-run1.json
     articulation:
       schema: robot_lab.urdf_articulation.v1
       panel: arm

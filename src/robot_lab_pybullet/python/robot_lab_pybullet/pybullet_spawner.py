@@ -292,6 +292,26 @@ def _rpy_quaternion(roll, pitch, yaw):
         z=cr*cp*sy - sr*sp*cy, w=cr*cp*cy + sr*sp*sy)
 
 
+def _mesh_parts(shapes, world_path):
+    """Loose-body shapes with a non-convex mesh replaced by its convex parts.
+
+    Bullet collides a dynamic mesh as its convex hull; the parts are the ones
+    gen_mjcf_worlds.py stored beside the world for MuJoCo (missing parts are
+    made with CoACD into the SSD cache), so both backends collide the same.
+    """
+    from robot_lab_utils.convex_parts import convex_parts
+    cache = os.path.join(os.environ.get("ROBOT_LAB_RUNTIME_ROOT", "/workspace/molar/robot_lab_runtime"), "convex_parts")
+    result = []
+    for shape in shapes:
+        if shape["type"] != "mesh":
+            result.append(shape)
+            continue
+        os.makedirs(cache, exist_ok=True)
+        parts = convex_parts(shape, cache, os.path.dirname(os.path.abspath(world_path)))
+        result.extend([dict(shape, mesh=part, scale=[1., 1., 1.]) for part in parts] if parts else [shape])
+    return result
+
+
 def _is_water_world(world_path):
     """True for an SDF world declaring a Buoyancy system (it has its own seabed)."""
     if not world_path or os.path.splitext(str(world_path))[1].lower() not in (".world", ".sdf") \
@@ -504,7 +524,10 @@ class PyBulletSpawner(Node):
             shapes, skipped = extract_static_shapes(
                 world_path,
                 uri_resolver(model_dirs, get_package_share_directory),
-                prefer_visual=client != 0, exclude_dynamic=True)
+                # A loose body's mesh colliders too: without this the world kept a
+                # static copy of a mesh payload's foot, and the free part rested
+                # on its own copy, tilted 3.6 degrees (2026-12-07).
+                prefer_visual=client != 0, exclude_dynamic=True, exclude_dynamic_meshes=True)
         except Exception as exc:
             self.get_logger().warn(f"SDF world parse error: {exc}")
             return
@@ -540,7 +563,9 @@ class PyBulletSpawner(Node):
                 created += 1
             else:
                 skipped.append("%s shape not created" % shape.get("type"))
-        for body in extract_dynamic_bodies(world_path):
+        # The resolver admits loose bodies with mesh colliders (and explicit inertia).
+        for body in extract_dynamic_bodies(world_path, resolve_mesh=uri_resolver(model_dirs, get_package_share_directory)):
+            body["shapes"] = _mesh_parts(body["shapes"], world_path)
             if client == 0:
                 self._create_dynamic_body(body)
             else:
@@ -637,8 +662,15 @@ class PyBulletSpawner(Node):
 
     @staticmethod
     def _free_body_shape(shapes, *, visual, client):
-        shape_types = {"box": p.GEOM_BOX, "sphere": p.GEOM_SPHERE, "cylinder": p.GEOM_CYLINDER}
+        shape_types = {"box": p.GEOM_BOX, "sphere": p.GEOM_SPHERE, "cylinder": p.GEOM_CYLINDER, "mesh": p.GEOM_MESH}
         frame = "visualFrame" if visual else "collisionFrame"
+        if len(shapes) == 1 and shapes[0]["type"] == "mesh":
+            shape, = shapes
+            dims = {"fileName": shape["mesh"], "meshScale": list(shape["scale"]), frame + "Position": shape["position"],
+                    frame + "Orientation": _xyzw(shape["orientation"])}
+            if visual:
+                return p.createVisualShape(p.GEOM_MESH, rgbaColor=DYNAMIC_BODY_COLOUR, physicsClientId=client, **dims)
+            return p.createCollisionShape(p.GEOM_MESH, physicsClientId=client, **dims)
         if len(shapes) == 1:
             shape, = shapes
             size = shape["size"]
@@ -656,9 +688,12 @@ class PyBulletSpawner(Node):
         params = dict(shapeTypes=[shape_types[s["type"]] for s in shapes],
                       halfExtents=[[v / 2.0 for v in s["size"]] if s["type"] == "box" else [0., 0., 0.]
                                    for s in shapes],
-                      radii=[s["size"][0] if s["type"] != "box" else 0.0 for s in shapes],
+                      radii=[s["size"][0] if s["type"] in ("sphere", "cylinder") else 0.0 for s in shapes],
                       lengths=[s["size"][1] if s["type"] == "cylinder" else 0.0 for s in shapes],
                       physicsClientId=client)
+        if any(s["type"] == "mesh" for s in shapes):
+            params.update(fileNames=[s["mesh"] if s["type"] == "mesh" else "" for s in shapes],
+                          meshScales=[list(s["scale"]) if s["type"] == "mesh" else [1., 1., 1.] for s in shapes])
         params[frame + "Positions"] = [s["position"] for s in shapes]
         params[frame + "Orientations"] = [_xyzw(s["orientation"]) for s in shapes]
         if visual:

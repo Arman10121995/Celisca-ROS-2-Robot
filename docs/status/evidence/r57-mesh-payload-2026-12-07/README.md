@@ -105,9 +105,35 @@ the part inside the support, with its orientation aligned.
 - convex: 3/3, 0.9–5.0 mm, −0.3 mm;
 - arch: 0/3, refused before motion.
 
+## PyBullet (`pybullet/`)
+
+Both worlds are now offered on PyBullet, with the same parts.
+
+- **Convex-parts helper.** It moved from the MJCF tool into
+  `robot_lab_utils/convex_parts.py`. The PyBullet bridge builds a loose
+  body's mesh colliders from the parts stored beside the world, or
+  generates them into the SSD cache.
+- **Physics test.** `test_mesh_payload_parts.py` checks that Bullet, too,
+  straddles the post with the parts and rests on it with one hull.
+- **Static copy bug.** The first six PyBullet runs were refused before
+  motion: "start pose in collision", the part 2–3 mm into its table
+  (`pybullet/superseded-static-copy/`).
+  - A contact log showed why. The bridge's static world kept a copy of the
+    payload's mesh colliders, and the free part rested on its own copy,
+    2.6 cm off and tilted 3.6°.
+  - `extract_static_shapes(..., exclude_dynamic_meshes=True)` fixes it, as
+    the MJCF generator already did.
+
+| Part | Runs | Time | Lift | Offset | Height error |
+|---|---|---|---|---|---|
+| octagonal (convex) | 3/3 | 25.6–26.5 s | 99.7 mm | 0.6–7.4 mm | +1 mm |
+| arch (concave) | 3/3 | 26.4–26.6 s | 99.7–99.8 mm | 1.0–3.1 mm | +1 mm |
+
+In every run the part ended inside the support, aligned and stationary.
+
 ## Limits
 
-- **MuJoCo only.** The mesh payload path exists in the MuJoCo importer only.
+- **MuJoCo and PyBullet.** Isaac builds no mesh free bodies yet.
 - **Narrow coverage.** One start pose and truth poses.
 - **Planner geometry.** The planner keeps each mesh's enclosing hull, which
   is conservative near a notch.
