@@ -1,0 +1,31 @@
+[
+ {
+  "robot": "lab_snake",
+  "map": "nav_empty",
+  "spawn": null,
+  "simulator": "mujoco",
+  "acquisition": {
+   "run": "robot_lab_runtime/v7-snake-approach-20261207/cusp-mujoco-3/runs/64316aafc7534f69a8762a1c361d7648",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "robot_lab_runtime/gait_sessions/lab_snake-crri_urf/saved_maps/map-740def21b4/map.yaml",
+   "known_cells": 32971,
+   "start": [
+    -0.2735133680310141,
+    -0.4524486719076281,
+    0.02311314533231601
+   ]
+  },
+  "navigation": {
+   "run": "robot_lab_runtime/v7-snake-approach-20261207/cusp-mujoco-3/runs/68a314051c904fdba6195e53f2e31b8c",
+   "goal": [
+    0.2263530835426819,
+    -0.4408931281678545,
+    0.02311314533231601
+   ],
+   "success": false,
+   "reason": "Operator interrupted workload",
+   "measurements": []
+  }
+ }
+]

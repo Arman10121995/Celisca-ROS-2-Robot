@@ -373,4 +373,5 @@ choices.
 | 12-07 | R10.7 | Reverted disabling articulation sleep for tracks | On the terrain pad it left the hull 1 m below the surface instead of resting still; cause open |
 | 12-07 | R10.7 | Ran Isaac flipper servos as PhysX position drives with the P and D gains instead of the explicit FlipperServo torque | At Isaac's 1/60 s step the 10× strong-flipper gains swung the explicit torque between the joint limits; implicit drives hold within 0.007 rad (the integral term is dropped) |
 | 12-07 | V7 | Raised the snake's RPP approach floor to 0.025 m/s only for serpentine robots | The other gait robots pass with 0.005 m/s; the snake's wave does not respond to it |
+| 12-07 | V7 | Reverted Smac cusp penalties for the snake | 1/3: with fewer reversals it drove through the goal and on |
 | 12-07 | R10.7 | Replaced the Isaac surface-velocity belts with the shared contact-force law the same day | Surface velocity could not reproduce anisotropic belts; the force law turned in place within 0.005 rad and passed Nav2 2/2 and terrain 4/4 |

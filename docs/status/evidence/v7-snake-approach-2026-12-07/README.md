@@ -36,11 +36,26 @@ lab_snake`, judged by truth.
   farther than December 6's single pass (0.109 m). Nav2's 0.10 m checker
   accepted them on the estimate, about 0.03 m better than truth.
 
+## Variant: fewer cusps (`cusp-mujoco-*`, reverted)
+
+Smac's `change_penalty` (default 0) was set to 2 and `reverse_penalty` (default 2) to 3, on top of the floor.
+
+| Run | Result | Closest approach | End |
+|---|---|---|---|
+| cusp-mujoco-1 | failed after 400 s | 0.000 m (drove through the goal) | 0.354 m |
+| cusp-mujoco-2 | passed | — | 0.055 m, 0.001 rad |
+| cusp-mujoco-3 | failed after 400 s | 0.043 m | 0.190 m |
+
+With fewer reversals the snake reached the goal but did not stop on it:
+1/3, so the penalties were reverted. Three runs per variant cannot separate
+2/3 from 1/3 with confidence.
+
 ## Limits
 
 - **One map, one goal, three runs.** MuJoCo only.
-- **Still open.** The cusp shuffling. Forward-only planning was tried on
-  December 6 and did no better.
+- **Still open.** Fine positioning: cusp shuffling with reversing allowed,
+  overshoot without it. Forward-only planning (December 6) and cusp
+  penalties (above) did no better.
 
 ## Reproduce
 
