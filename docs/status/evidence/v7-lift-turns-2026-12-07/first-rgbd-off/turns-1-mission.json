@@ -1,0 +1,7349 @@
+{
+ "passed": false,
+ "phase": "swap",
+ "reason": "Deadline expired",
+ "arrivals": [
+  {
+   "robot": "molar",
+   "waypoint": "L1_landing",
+   "floor": "L1",
+   "body": {
+    "x": 2.1713647474997595,
+    "y": -0.005193682887807262,
+    "z": 2.9999999946033986,
+    "yaw": 3.1307711030785965,
+    "linear": 0.0,
+    "angular": 0.0,
+    "velocity_source": "finite difference of measured stamped Gazebo poses",
+    "source_reported_twist": {
+     "linear": 0.0,
+     "angular": 0.0
+    }
+   },
+   "wall_s": 126.9
+  },
+  {
+   "robot": "molar",
+   "waypoint": "p12",
+   "floor": "L0",
+   "body": {
+    "x": 1.5389784838794875,
+    "y": -2.348448122541104,
+    "z": -5.40191815876159e-09,
+    "yaw": -1.5624597921029586,
+    "linear": 0.0,
+    "angular": 0.0,
+    "velocity_source": "finite difference of measured stamped Gazebo poses",
+    "source_reported_twist": {
+     "linear": 0.0,
+     "angular": 0.0
+    }
+   },
+   "wall_s": 292.1
+  }
+ ],
+ "arrival_order": [
+  [
+   "molar",
+   "L1"
+  ],
+  [
+   "molar",
+   "L0"
+  ]
+ ],
+ "sent": [
+  {
+   "wall": 15.110274646023754,
+   "robot": "molar",
+   "waypoint": "L1_landing"
+  },
+  {
+   "wall": 126.86808345699683,
+   "robot": "molar",
+   "waypoint": "p12"
+  },
+  {
+   "wall": 126.86815407901304,
+   "robot": "bravo",
+   "waypoint": "L1_landing"
+  }
+ ],
+ "both_in_car_samples": 0,
+ "closest_same_floor_m": 3.64,
+ "lift_events": [
+  {
+   "at": 276041.676968495,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276041.777247843,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276041.876681458,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276041.976431127,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276042.07804288,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276042.177098331,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276042.275640678,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276042.375670946,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276042.477159791,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276042.577221258,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276042.677147625,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276042.776758609,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276042.876724334,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276042.976520304,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276043.0783796,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276043.176460009,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276043.276677213,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276043.375440096,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276043.475737714,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276043.576186943,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276043.677684235,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276043.77685744,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276043.875787004,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276043.976089453,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276044.076198468,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276044.175723053,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276044.27546344,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276044.375605797,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276044.47559472,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276044.576437599,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276044.675703729,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276044.775892772,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276044.876137013,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276044.977958068,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276045.075765459,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276045.175590194,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276045.275665192,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276045.376644258,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276045.476398467,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276045.576172995,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276045.676268953,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276045.776253873,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276045.875859286,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276045.97614634,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276046.075748361,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276046.175526664,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276046.275799095,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276046.376094917,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276046.475592077,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276046.575729536,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276046.676207721,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276046.7761984,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276046.876124056,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276046.975534594,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276047.076445019,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276047.17610998,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276047.275806077,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276047.375741621,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276047.476703341,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276047.57550865,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276047.676409699,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276047.775853099,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276047.87515695,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276047.97594741,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276048.07605754,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276048.177063129,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276048.279056398,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276048.375891593,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276048.476544329,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276048.577342341,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276048.676649136,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276048.777391981,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276048.875829875,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276048.976035904,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276049.076398889,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276049.175397725,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276049.276085979,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276049.376297352,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276049.475378522,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276049.575329871,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276049.67624647,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276049.775854277,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276049.87603461,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276049.97650687,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276050.075332942,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276050.176402943,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276050.275877154,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276050.376210698,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276050.47767659,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276050.578034197,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276050.681947306,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276050.776118199,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276050.881335777,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276050.977014174,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276051.076222953,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276051.176138557,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276051.27552909,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276051.375517876,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276051.476775677,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276051.577206625,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276051.676977082,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276051.775540376,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276051.875909757,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276075.875559717,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276075.974921901,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276076.077229206,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276076.175775769,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276076.274976966,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276076.375222609,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276076.474731413,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276076.574644683,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276076.676330376,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276076.774476694,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276076.874699393,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276076.975299936,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276077.074794818,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276077.175020749,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276077.275130652,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276077.375291817,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276077.47737644,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276077.575075317,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276077.675640916,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276077.7749575,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276077.874426654,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276077.974927679,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276078.075285508,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276078.174691849,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276078.274856052,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276078.375191963,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276078.476131085,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276078.574774314,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276078.675454437,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276078.775096993,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276078.874567138,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276078.975600112,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276079.075830265,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276079.175698253,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276079.275012563,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276079.375623055,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276079.47480169,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276079.574901702,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276079.67576681,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276079.774624078,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276079.874673659,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276079.976207736,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276080.074763926,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276080.174489325,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276080.275146471,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276080.374921597,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276080.474934411,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276080.5746241,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276080.67488177,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276080.775426086,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276080.874709739,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276080.974513375,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276081.074983869,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276081.174891694,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276081.275917658,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276081.376352121,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276081.477169836,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276081.576444146,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276081.674637722,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276081.77502649,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276081.875394682,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276081.974533123,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276082.075515471,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276082.175230725,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276082.280244622,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276082.376697422,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276082.476135948,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276082.574487022,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276082.677217986,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276082.774538277,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276082.874820007,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276082.974971501,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276083.075458408,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276083.175215419,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276083.275272101,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276083.374480458,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276083.474679375,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276083.574334053,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276083.675676357,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276083.774882313,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276083.875188425,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276083.975142996,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276084.074809161,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276084.174495454,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276084.274966232,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276084.374769865,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276084.475937357,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276084.574841851,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276084.674849124,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276084.774266656,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276084.874562592,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276084.976109974,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276085.074672462,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276085.175405407,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276085.274586019,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276085.376394897,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276085.474578517,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276085.574877684,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276085.67559303,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276085.778831364,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276085.878661969,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276085.975603165,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276086.074659619,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276086.174370484,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276086.276278974,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276086.374904434,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276086.474459625,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276086.574663562,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276086.676217951,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276086.774553628,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276086.875108144,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276086.974681925,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276087.074594254,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276087.175241216,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276087.274722775,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276087.374347466,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276087.477729987,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276087.574192541,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276087.675328478,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276087.774325348,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276087.875324425,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276087.97468074,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276088.075430129,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276088.174237725,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276088.274534649,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276088.374766935,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276088.476449765,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276088.574342,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276088.675463152,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276088.774048803,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276088.875212641,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276088.974488861,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276089.076446754,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276089.175236589,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276089.274794688,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276089.375597514,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276089.474913317,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276089.574679537,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276089.675693204,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276089.774321508,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276089.877338021,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276089.974721437,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276090.07577187,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276090.175082392,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276090.275323571,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276090.375844742,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276090.474675599,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276090.574918474,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276090.674591352,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276090.775107753,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276090.8759484,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276090.97513294,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276091.07595474,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276091.176173359,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276091.275835932,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276091.381252429,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276091.474675269,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276091.5744132,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276091.674955264,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276091.774197434,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276091.876605004,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276091.974127518,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276092.074544241,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276092.174915686,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276092.275394295,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276092.373918025,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276092.47513101,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276092.574533686,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276092.674669363,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276092.774198722,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276092.877127842,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276092.974277439,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276093.075208128,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276093.174135299,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276093.275289085,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276093.374069093,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276093.474605939,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276093.574780589,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276093.675009797,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276093.773934631,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276093.875328728,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276093.97418902,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276094.075039935,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276094.174449521,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276094.275402992,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276094.374278195,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276094.475821344,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276094.57489526,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276094.675374827,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276094.77441572,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276094.875412133,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276094.974454786,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276095.074614266,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276095.175527674,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276095.274562071,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276095.375584499,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276095.474568242,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276095.574312951,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276095.675303957,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276095.773971613,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276095.875186065,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276095.974663135,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276096.075004112,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276096.174661367,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276096.276887243,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276096.374894344,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276096.475746793,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276096.575620937,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276096.674628838,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276096.774066164,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276096.873874421,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276096.974272612,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276097.074861355,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276097.174057569,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276097.276174359,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276097.374239569,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276097.474700574,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276097.574281767,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276097.675646165,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276097.775042531,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276097.874744263,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276097.974201171,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276098.076019825,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276098.174440959,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276098.274906026,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276098.373960003,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276098.475198677,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276098.574065396,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276098.675438721,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276098.776204833,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276098.877390771,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276098.974661765,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276099.074658014,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276099.174137224,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276099.27556933,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276099.374876706,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276099.475672769,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276099.574349189,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276099.67479032,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276099.77423417,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276099.874856797,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276099.97415966,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276100.075668658,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276100.174392916,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276100.274824574,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276100.37487826,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276100.474824397,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276100.574493136,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276100.674646307,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276100.774061453,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276100.873919848,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276100.974165399,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276101.075185548,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276101.175089254,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276101.275073341,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276101.374266894,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276101.475512348,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276101.573768524,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276101.676577479,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276101.775384324,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276101.875558676,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276101.973808834,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276102.074705723,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276102.173543414,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276102.274498029,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276102.374333096,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276102.474571478,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276102.573503438,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276102.673765275,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276102.773953962,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276102.874907871,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276102.97383215,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276103.074309659,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276103.174492234,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276103.275811251,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276103.374560497,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276103.473845724,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276103.575009899,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276103.674657675,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276103.774273515,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276103.875760174,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276103.974267122,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276104.07429802,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276104.174399444,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276104.275566497,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276104.374550486,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276104.478574214,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276104.575236454,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276104.676132668,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276104.774775995,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276104.879794953,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276104.974307823,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276105.074672661,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276105.173975806,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276105.274587389,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276105.37363883,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276105.476384198,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276105.573985511,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276105.675627523,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276105.773919981,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276105.874758658,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276105.974813682,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276106.07507785,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276106.174014062,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276106.275738279,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276106.373816439,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276106.47418438,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276106.573691229,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276106.673569651,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276106.774061331,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276106.87548114,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276106.977114222,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276107.075312602,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276107.175391015,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276107.274834217,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276107.373911544,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276107.474314746,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276107.573622241,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276107.673412792,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276107.774563873,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276107.873716076,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276107.973555584,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276108.077484366,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276108.17515553,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276108.275555724,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276108.373990734,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276108.474740996,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276108.574036714,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276108.67615122,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276108.774253856,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276108.875581698,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276108.973622736,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276109.074597342,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276109.174548878,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276109.274141993,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276109.374660966,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276109.476550485,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276109.57403535,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276109.675900486,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276109.773824503,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276109.875180504,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276109.973967628,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276110.075610979,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276110.177606734,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276110.273500386,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276110.373555085,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276110.474750034,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276110.573787678,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276110.674682606,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276110.773712665,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276110.874768994,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276110.97347404,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276111.073632095,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276111.173894946,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276111.274756913,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276111.374553411,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276111.474618733,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276111.573689015,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276111.673289744,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276111.776277048,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276111.875448766,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276111.974067382,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276112.075255257,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276112.17441392,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276112.274899194,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276112.374257082,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276112.474613433,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276112.574152498,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276112.67722604,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276112.774956716,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276112.876450628,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276112.974815875,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276140.766797938,
+   "floor": "L1",
+   "door": 0,
+   "type": 0,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276163.272027905,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276163.372125331,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276163.472508379,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276163.572273656,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276163.67196348,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276163.772078217,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276163.872361459,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276163.971736541,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276164.074932422,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276164.172151703,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276164.271869653,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276164.37191828,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276164.47174141,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276164.572169928,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276164.672437459,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276164.772221198,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276164.872396348,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276164.971520172,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276165.072243591,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276165.172543857,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276165.271876218,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276165.371957355,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276165.473605927,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276165.571682875,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276165.672307065,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276165.77199903,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276165.872296286,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276165.972670532,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276166.072039724,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276166.173207063,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276166.272859541,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276166.372569521,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276166.473117265,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276166.572473561,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276166.672199732,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276166.772172455,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276166.871851459,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276166.971997999,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276167.073370611,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276167.172403364,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276167.273464306,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276167.372327018,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276167.472368602,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276167.571892539,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276167.673098532,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276167.773014903,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276167.871948715,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276167.971598663,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276168.07244294,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276168.172526345,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276168.272261922,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276168.372312753,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276168.47182197,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276168.571898816,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276168.671882161,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276168.772369072,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276168.871529755,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276168.971876447,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276169.071930125,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276169.172052056,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276169.271625558,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276169.37302063,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276169.471720241,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276169.57288601,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276169.672467159,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276169.772419495,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276169.871551763,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276169.97248093,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276170.071635405,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276170.172261126,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276170.271962142,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276170.37199726,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276170.472731458,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276170.571918859,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276170.67250519,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276170.7714086,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276170.872841494,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276170.971440274,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276171.073340608,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276171.172142581,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276171.272143331,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276171.371695679,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276171.471653806,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276171.571686074,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276171.672282996,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276171.771844527,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276171.871798301,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276171.971700333,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276172.071755895,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276172.171499181,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276172.272038119,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276172.371662848,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276172.473012063,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276172.572379841,
+   "floor": "L1",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276194.571295859,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276194.67167699,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276194.771250819,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276194.870528242,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276194.971697601,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276195.070870963,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276195.171648336,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276195.271385775,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276195.371458723,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276195.471131525,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276195.571373043,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276195.672139632,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276195.771136455,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276195.871824902,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276195.970870075,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276196.071523227,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276196.170787113,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276196.271161554,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276196.37126954,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276196.470544402,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276196.57126744,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276196.672208933,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276196.771696363,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276196.871631778,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276196.970764788,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276197.070841894,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276197.171541219,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276197.27107636,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276197.370790566,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276197.470697118,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276197.571628083,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276197.670866946,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276197.771757495,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276197.871033411,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276197.970843742,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276198.071049002,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276198.170983584,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276198.271321257,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276198.372553523,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276198.477764471,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276198.570766039,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276198.671192796,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276198.771705822,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276198.871128132,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276198.971485963,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276199.070857715,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276199.17144181,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276199.272573599,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276199.37185249,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276199.471022744,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276199.570622297,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276199.67085818,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276199.770574751,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276199.870711693,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276199.970632225,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276200.071030374,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276200.171053047,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276200.270468988,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276200.371193238,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276200.470849491,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276200.570261177,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276200.671063984,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276200.770587345,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276200.870929494,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276200.970401145,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276201.07052055,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276201.170645843,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276201.27112914,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276201.370715059,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276201.470882366,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276201.570609784,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276201.671874334,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276201.770705622,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276201.87129909,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276201.97076002,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276202.071130232,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276202.171102793,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276202.270708486,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276202.370934735,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276202.470951582,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276202.570531356,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276202.670738437,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276202.770991468,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276202.870779874,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276202.97053321,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276203.070889341,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276203.171075494,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276203.270945113,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276203.370726416,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276203.470520102,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276203.57090388,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276203.671175502,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276203.770780618,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276203.871006992,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276203.970593932,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276204.071363649,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276204.171205684,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276204.270956459,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276204.370874812,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276204.470201377,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276204.570519876,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276204.671090431,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276204.770491937,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276204.870308948,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276204.971046249,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276205.071232048,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276205.170249214,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276205.27081468,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276205.371164442,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276205.470532637,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276205.570566313,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276205.670264704,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276205.771034131,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276205.870233882,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276205.970619546,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276206.071140308,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276206.170857834,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276206.270363911,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276206.370806469,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276206.471162789,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276206.570605828,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276206.670345658,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276206.771131019,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276206.870526378,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276206.970525782,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276207.070480035,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276207.171077722,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276207.270535064,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276207.370366089,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276207.4714572,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276207.57032093,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276207.670315309,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276207.770623054,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276207.870498652,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276207.970489863,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276208.070322296,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276208.170410623,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276208.271279532,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276208.370788904,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276208.470291875,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276208.571679359,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276208.670209979,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276208.770666421,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276208.870636608,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276208.970004863,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276209.070390043,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276209.170103247,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276209.270688901,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276209.370760108,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276209.47022516,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276209.5706089,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276209.670599438,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276209.770076361,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276209.871518369,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276209.970208246,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276210.070617809,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276210.170408833,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276210.270292621,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276210.370649098,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276210.471401337,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276210.570440771,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276210.670697379,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276210.770541584,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276210.87095921,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276210.970868949,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276211.070136469,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276211.17130223,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276211.27003268,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276211.370910483,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276211.470851868,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276211.570767271,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276211.673315865,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276211.770552893,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276211.870807388,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276211.971494539,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276212.071974178,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276212.170532666,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276212.272221608,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276212.371828604,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276212.470552654,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276212.570663985,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276212.671090698,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276212.770543746,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276212.871243345,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276212.970932769,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276213.070552628,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276213.170728564,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276213.27473941,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276213.370737792,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276213.470416433,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276213.570172639,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276213.670150758,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276213.770372452,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276213.870655743,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276213.973028852,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276214.07082458,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276214.170032676,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276214.27012935,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276214.370765109,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276214.470267595,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276214.570652292,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276214.670645065,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276214.771498288,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276214.870093156,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276214.970308097,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276215.070268263,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276215.170318441,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276215.270383435,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276215.370246772,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276215.471093564,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276215.570786603,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276215.669966891,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276215.771489978,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276215.87049152,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276215.970679549,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276216.069890427,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276216.170688675,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276216.270311987,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276216.370020992,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276216.470342041,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276216.570205505,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276216.67144825,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276216.769808244,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276216.87006379,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276216.969941333,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276217.070539779,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276217.170880282,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276217.271085877,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276217.369974877,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276217.470946431,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276217.570494609,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276217.670774858,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276217.769928488,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276217.87074779,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276217.969967978,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276218.070390365,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276218.169974637,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276218.270864144,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276218.373399868,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276218.47101867,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276218.570162605,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276218.670293674,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276218.770602496,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276218.871490563,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276218.970541987,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276219.072055601,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276219.169860604,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276219.271900567,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276219.370359532,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276219.470300047,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276219.570833982,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276219.671273359,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276219.771150451,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276219.870682179,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276219.970947834,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276220.07136574,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276220.170594405,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276220.270965849,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276220.370123989,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276220.47073712,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276220.570655363,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276220.670278415,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276220.769838109,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276220.870508549,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276220.969711743,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276221.07054765,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276221.170327208,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276221.270512897,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276221.370193962,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276221.47071164,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276221.570865842,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276221.670739189,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276221.770554873,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276221.869815728,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276221.969526168,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276222.070226078,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276222.169853193,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276222.270472178,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276222.369597966,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276222.471350672,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276222.571589062,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276222.670371886,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276222.7706832,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276222.869835898,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276222.97053392,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276223.070461567,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276223.170254819,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276223.270420379,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276223.369944936,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276223.470179229,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276223.570553102,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276223.670533548,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276223.769739139,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276223.870197904,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276223.970189068,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276224.070517949,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276224.170537753,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276224.270708911,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276224.370514194,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276224.470031711,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276224.570396271,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276224.670702817,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276224.769795835,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276224.870249383,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276224.970106183,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276225.070394361,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276225.169856774,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276225.269711751,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276225.369765024,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276225.469785787,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276225.569915986,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276225.669832272,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276225.770177535,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276225.870331508,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276225.969996506,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276226.069951286,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276226.170485022,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276226.270228834,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276226.370861959,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276226.471728132,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276226.569726658,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276226.670506306,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276226.773078277,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276226.870067204,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276226.970762374,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276227.06994758,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276227.170383975,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276227.270416479,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276227.36995844,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276227.469505169,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276227.569792257,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276227.670369831,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276227.769581403,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276227.870163168,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276227.970558027,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276228.07039281,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276228.169843637,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276228.269931307,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276228.37027756,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276228.470422412,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276228.570964242,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276228.67128256,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276228.77109827,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276228.869732388,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276228.970231531,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276229.070301889,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276229.169996003,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276229.269672582,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276229.371474177,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276229.470115303,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276229.570360566,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276229.670323439,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276229.770044624,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276229.870294686,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276229.969526096,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276230.071379495,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276230.169984686,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276230.269669296,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276230.369792962,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276230.470681179,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276230.570320511,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276230.669685931,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276230.769928953,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276230.87018695,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276230.970083232,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276231.069843294,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276231.169405795,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276231.269657873,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276231.37015039,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276253.669712058,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276253.769058963,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276253.868547527,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276253.96970237,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276254.069173399,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276254.168745704,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276254.268615375,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276254.368761677,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276254.469621458,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276254.568603736,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276254.66855446,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276254.768843796,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276254.869054158,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276254.969074479,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276255.070968336,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276255.169273292,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276255.268957241,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276255.368707715,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276255.469393805,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276255.569463725,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276255.669230679,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276255.768874756,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276255.869295606,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276255.970023102,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276256.070603819,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276256.170131229,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276256.269482292,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276256.369208926,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276256.470369687,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276256.569912264,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276256.668526744,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276256.76916781,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276256.869820652,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276256.968937579,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276257.070785419,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276257.168833166,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276257.268851118,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276257.369659058,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276257.469642835,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276257.569020104,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276257.6690274,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276257.769255872,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276257.869209793,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276257.968897995,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276258.068576821,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276258.168448153,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276258.269561394,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276258.369976163,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276258.469095072,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276258.569227291,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276258.669226298,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276258.770249334,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276258.86892957,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276258.968425937,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276259.068584458,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276259.170435177,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276259.26866794,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276259.368771935,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276259.468911225,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276259.56924462,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276259.671585786,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276259.77030506,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276259.86964284,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276259.969476124,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276260.070830411,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276260.169081189,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276260.268971078,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276260.368375224,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276260.468565007,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276260.568426226,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276260.673513121,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276260.768654788,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276260.868648865,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276260.968785689,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276261.068369285,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276261.169019659,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276261.268842062,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276261.368630578,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276261.468585392,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276261.569337683,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276261.669037243,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276261.768769664,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276261.86901426,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276261.969260359,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276262.068656856,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276262.1686421,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276262.268583218,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276262.368659852,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276262.468232854,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276262.568520328,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276262.668867289,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276262.768712729,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276262.86913943,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276262.968833483,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276263.068884421,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276263.168661288,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276263.268242353,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276263.368377128,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276263.468844691,
+   "floor": "L0",
+   "door": 2,
+   "type": 1,
+   "session": "robot_lab/molar"
+  },
+  {
+   "at": 276263.563118771,
+   "floor": "L0",
+   "door": 0,
+   "type": 0,
+   "session": "robot_lab/molar"
+  }
+ ]
+}
