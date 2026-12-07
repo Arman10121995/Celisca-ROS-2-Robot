@@ -1410,6 +1410,58 @@
   updated: '2026-11-13'
   version: 1.0.0
   world_file: robot_lab_maps/maps/aerial_moving/worlds/aerial_moving.world
+- created: '2026-12-08'
+  description: The aerial_moving field with two people who react to the drone (V5) - one stops, one turns back -
+    moved by scripts/qualify_drone_moving.py --reactive-walkers; Gazebo only.
+  dimension: 3D
+  dynamics:
+    dynamic_obstacles: true
+    max_dynamic_count: 2
+    static_obstacles: true
+  goals:
+  - id: far_side
+    pose:
+      x: 10.0
+      y: 0.0
+      yaw: 0.0
+  ground_truth_available: true
+  id: aerial_moving_reactive
+  name: Aerial Moving Obstacles (reacting people)
+  occupancy_map: robot_lab_maps/maps/aerial_moving_reactive/maps/map.pgm
+  reset_service: /robot_lab/reset
+  ros_package: robot_lab_maps
+  seed: 11
+  simulator: gazebo
+  simulators:
+  - gazebo
+  size:
+    x: 30.0
+    y: 30.0
+    z: 8.0
+  source:
+    license: Apache-2.0
+    repository: internal
+  spawn_zones:
+  - id: takeoff_zone
+    pose:
+      x: -10.0
+      y: 0.0
+      z: 0.5
+    size:
+      x: 2.0
+      y: 2.0
+      z: 2.0
+  status: integrated
+  supported_robot_classes:
+  - aerial
+  - mobile
+  tags:
+  - aerial
+  - 3D
+  - dynamic_obstacles
+  updated: '2026-11-13'
+  version: 1.0.0
+  world_file: robot_lab_maps/maps/aerial_moving_reactive/worlds/aerial_moving_reactive.world
 - created: '2026-08-31'
   description: Outdoor 3D slalom course with gate pylons and a gantry for aerial robot
     navigation (P4.4)

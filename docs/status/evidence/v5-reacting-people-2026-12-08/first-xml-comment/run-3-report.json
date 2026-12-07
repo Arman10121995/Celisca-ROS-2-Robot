@@ -1,0 +1,47 @@
+{
+ "world": "aerial_moving_reactive",
+ "robot": "px4_x500",
+ "simulator": "gazebo",
+ "goal": [
+  10.0,
+  0.0,
+  1.2
+ ],
+ "phases": [],
+ "passed": false,
+ "plain": false,
+ "command": [
+  "ros2",
+  "launch",
+  "robot_lab_bringup",
+  "simulated_robot.launch.py",
+  "robot_model:=px4_x500",
+  "simulator:=gazebo",
+  "mode:=flight",
+  "map_name:=aerial_moving_reactive",
+  "gui:=false",
+  "start_rviz:=false",
+  "px4_vehicle:=x500_depth",
+  "aerial_mapping:=rtabmap",
+  "aerial_obstacles:=mapped_depth"
+ ],
+ "error": "TimeoutError: FCU ready",
+ "states": [],
+ "track_history": [],
+ "max_moving_tracks": 0,
+ "last_planning": {},
+ "last_status": {},
+ "tracks_seen": null,
+ "walker_truth": "poses the reactive driver set (set_pose), by monotonic time",
+ "reactions": [],
+ "gz_partition_found": false,
+ "min_walker_distance_m": {},
+ "moving_holds_or_replans": 0,
+ "responses": {
+  "replanning": 0,
+  "scanning": 0,
+  "evading": 0
+ },
+ "truth_samples": 0,
+ "leftover_pids": []
+}

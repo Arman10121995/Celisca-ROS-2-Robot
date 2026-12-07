@@ -140,7 +140,21 @@ flowchart LR
 Limits: constant-velocity prediction (a sudden turn is seen only in the next
 frames); objects never seen are not predicted; the walkway memory is learned
 during the flight; the standing-height prior and the overflight assume open
-space above walkways; people do not react to the drone in the test world.
+space above walkways.
+
+**People who react (December 8, 2026).** In the world `aerial_moving_reactive`
+the two people are models that `scripts/qualify_drone_moving.py
+--reactive-walkers` moves through Gazebo's `set_pose` service. Within 3 m of
+the drone (horizontally, drone below 5 m) walker 0 stops until the drone is
+4 m away, and walker 1 turns back. The probe records each reaction and uses
+the poses it set as the walker truth. The moving-walker flight passed 3/3 with
+reactions in every run
+([round](../status/evidence/v5-reacting-people-2026-12-08/README.md)):
+
+```bash
+python3 scripts/qualify_drone_moving.py --map aerial_moving_reactive --reactive-walkers \
+  --output /workspace/molar/robot_lab_runtime/my-reactive-flight
+```
 
 The integration uses the official
 [RTAB-Map obstacle publishers and frame contract](https://github.com/introlab/rtabmap_ros/blob/ros2/rtabmap_util/src/MapsManager.cpp)

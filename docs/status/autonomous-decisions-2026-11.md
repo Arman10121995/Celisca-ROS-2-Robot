@@ -397,3 +397,6 @@ choices.
 | 12-08 | V6 | Recorded the Isaac TIAGo close timeout instead of widening the close settle tolerance | The wrist error comes from the base dragging the grasp along the table; a wider tolerance would hide a moving base |
 | 12-08 | V5 | Ran Isaac physics for PX4 in a separate Kit process behind a wrench-in, state-out pipe | The plant's sensors, GPS and lockstep stay the MuJoCo code; only the body step moves into Isaac's own Python |
 | 12-08 | V5 | Stopped the first Isaac flight round and applied its launch edits by hand | Its guard matched an unrelated line and skipped the edits; the launch refused Isaac and the probe would have waited out every timeout |
+| 12-08 | V5 | Made the reacting people kinematic models moved over Gazebo set_pose instead of actors | Gazebo actors follow only their own script; a model the probe moves can react and its set poses are exact truth |
+| 12-08 | V5 | Let people react to a drone overhead (up to 5 m) after a 2.6 m ceiling produced no reaction | The planner overflies walkways at about 3.5 m, so the low ceiling never triggered; a person under a passing drone is the case to test |
+| 12-08 | V5 | Switched the flight probe to protobuf's pure-Python implementation | The user-site protobuf refuses the system gz.msgs10 modules; pure Python loads them and 20 Hz pose requests are cheap |
