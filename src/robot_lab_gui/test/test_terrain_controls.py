@@ -98,6 +98,8 @@ def test_raster_source_shows_its_fields_and_requires_attribution(page, tmp_path)
     page.vars['source_metres_per_pixel'][0].set('1')
     page.vars['size_m'][0].set('60')
     page.samples_var.set('33')
+    # The DEM rises up to 5 m; real terrain is never compressed into a smaller height range.
+    page.vars['relief_m'][0].set('5')
     assert not page.generate() and 'attribution' in page.status_var.get()
     page.vars['attribution'][0].set('Synthetic test DEM')
     page.vars['license'][0].set('CC0')
