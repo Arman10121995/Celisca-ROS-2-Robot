@@ -26,7 +26,7 @@ from sensor_msgs.msg import CameraInfo, Image
 from std_msgs.msg import String
 from tf2_ros import Buffer, TransformListener
 
-from .learned_detector import LearnedDetector, LABELS, CLASS_RADIUS, project_detections
+from .learned_detector import CONTAINED_COVER, LearnedDetector, LABELS, CLASS_RADIUS, project_detections
 from .vacuum_objects import _matrix
 from .camera_observations import add_snapshots, aligned_pair, image_array, stamp_seconds
 
@@ -37,6 +37,8 @@ class LearnedObjectDetector(Node):
         p = self.declare_parameter
         p('model_path', '')
         p('score_thresh', 0.4)
+        p('class_score_thresh', '{}')   # JSON {class: score}; overrides score_thresh per class
+        p('contained_cover', CONTAINED_COVER)   # part-box suppression; negative keeps every NMS box
         p('device', 'cpu')
         p('torch_threads', 2)
         p('rgb_topic', '/vacuum/camera/image')
@@ -51,8 +53,11 @@ class LearnedObjectDetector(Node):
         self.classes = {int(k): v for k, v in json.loads(gp('labels')).items()}
         torch.set_num_threads(max(1, int(gp('torch_threads'))))
         model_path = gp('model_path')
+        class_thresh = json.loads(gp('class_score_thresh') or '{}')
+        cover = float(gp('contained_cover'))
         self.detector = LearnedDetector(model_path, score_thresh=float(gp('score_thresh')),
-                                        device=gp('device'), labels=self.classes)
+                                        device=gp('device'), labels=self.classes, class_thresh=class_thresh,
+                                        contained_cover=cover if cover >= 0.0 else None)
         self.buffer = Buffer(cache_time=Duration(seconds=10.0))
         self.listener = TransformListener(self.buffer, self)
         self.info = self.depth = None
@@ -62,8 +67,9 @@ class LearnedObjectDetector(Node):
         self.create_subscription(CameraInfo, gp('camera_info_topic'), self._info, qos_profile_sensor_data)
         self.create_subscription(Image, gp('depth_topic'), self._depth, qos_profile_sensor_data)
         self.create_subscription(Image, gp('rgb_topic'), self._image, qos_profile_sensor_data)
-        self.get_logger().info('Learned object detector (checkpoint %s, score_thresh %.2f)' %
-                               (model_path, float(gp('score_thresh'))))
+        self.get_logger().info('Learned object detector (checkpoint %s, score_thresh %.2f, per class %s, '
+                               'part-box cover %s)' % (model_path, float(gp('score_thresh')),
+                                                       json.dumps(class_thresh), cover if cover >= 0.0 else 'off'))
 
     def _info(self, msg):
         self.info = msg

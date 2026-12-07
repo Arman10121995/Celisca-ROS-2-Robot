@@ -1,0 +1,126 @@
+{
+ "model": "robot_lab_runtime/vacuum-camera-model3-20261117/vacuum_detector.pt",
+ "scope": "deployed-loader inference on held-out Gazebo fixture RGB; no robot mission",
+ "datasets": {
+  "robot_lab_runtime/r133-implementation-20261112/dataset-1": {
+   "images": 32,
+   "per_class": {
+    "cable": {
+     "gt": 13,
+     "matched": 9,
+     "predictions": 13,
+     "false_positives": 4,
+     "recall": 0.692,
+     "precision": 0.692
+    },
+    "pet_waste": {
+     "gt": 5,
+     "matched": 4,
+     "predictions": 5,
+     "false_positives": 1,
+     "recall": 0.8,
+     "precision": 0.8
+    },
+    "shoe": {
+     "gt": 12,
+     "matched": 12,
+     "predictions": 12,
+     "false_positives": 0,
+     "recall": 1.0,
+     "precision": 1.0
+    },
+    "sock": {
+     "gt": 4,
+     "matched": 4,
+     "predictions": 5,
+     "false_positives": 1,
+     "recall": 1.0,
+     "precision": 0.8
+    }
+   },
+   "iou_threshold": 0.5,
+   "score_threshold": 0.5,
+   "inference_mean_wall_s": 0.2198
+  },
+  "robot_lab_runtime/vacuum-camera-data-20261115": {
+   "images": 120,
+   "per_class": {
+    "cable": {
+     "gt": 51,
+     "matched": 43,
+     "predictions": 51,
+     "false_positives": 8,
+     "recall": 0.843,
+     "precision": 0.843
+    },
+    "pet_waste": {
+     "gt": 25,
+     "matched": 23,
+     "predictions": 30,
+     "false_positives": 7,
+     "recall": 0.92,
+     "precision": 0.767
+    },
+    "shoe": {
+     "gt": 43,
+     "matched": 40,
+     "predictions": 40,
+     "false_positives": 0,
+     "recall": 0.93,
+     "precision": 1.0
+    },
+    "sock": {
+     "gt": 43,
+     "matched": 30,
+     "predictions": 41,
+     "false_positives": 11,
+     "recall": 0.698,
+     "precision": 0.732
+    }
+   },
+   "iou_threshold": 0.5,
+   "score_threshold": 0.5,
+   "inference_mean_wall_s": 0.2048
+  },
+  "robot_lab_runtime/vacuum-camera-data2-20261115": {
+   "images": 150,
+   "per_class": {
+    "cable": {
+     "gt": 86,
+     "matched": 76,
+     "predictions": 94,
+     "false_positives": 18,
+     "recall": 0.884,
+     "precision": 0.809
+    },
+    "pet_waste": {
+     "gt": 52,
+     "matched": 38,
+     "predictions": 51,
+     "false_positives": 13,
+     "recall": 0.731,
+     "precision": 0.745
+    },
+    "shoe": {
+     "gt": 58,
+     "matched": 55,
+     "predictions": 56,
+     "false_positives": 1,
+     "recall": 0.948,
+     "precision": 0.982
+    },
+    "sock": {
+     "gt": 70,
+     "matched": 56,
+     "predictions": 82,
+     "false_positives": 26,
+     "recall": 0.8,
+     "precision": 0.683
+    }
+   },
+   "iou_threshold": 0.5,
+   "score_threshold": 0.5,
+   "inference_mean_wall_s": 0.211
+  }
+ }
+}

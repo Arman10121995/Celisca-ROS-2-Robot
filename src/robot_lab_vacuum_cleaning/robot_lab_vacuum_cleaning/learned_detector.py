@@ -28,16 +28,59 @@ CLASS_TO_LABEL = {v: k for k, v in LABELS.items()}
 CLASS_RADIUS = {'cable': 0.4, 'sock': 0.119, 'shoe': 0.151, 'pet_waste': 0.025}
 
 
+# A same-class box this much inside a higher-scored one is a part of that
+# object (2026-12-07: 18 of 24 held-out sock false positives at 0.75 were
+# such part boxes, IoU 0.17-0.45, which the 0.45 NMS keeps). Only compact
+# classes: a part box of a 0.8 m cable projects to its other end, and the
+# learned mission drove onto a cable without it (0.037 m inside, 2026-12-07).
+CONTAINED_COVER = 0.6
+CONTAINED_CLASSES = ('sock', 'shoe', 'pet_waste')
+
+
+def suppress_contained(detections: List[Dict], cover: float = CONTAINED_COVER,
+                       classes: Sequence[str] = CONTAINED_CLASSES) -> List[Dict]:
+    """Drop detections of ``classes`` covered >= ``cover`` of their own area by a higher-scored box of the same class."""
+    kept = []
+    for det in sorted(detections, key=lambda d: -d['score']):
+        if det['class'] not in classes:
+            kept.append(det)
+            continue
+        x1, y1, x2, y2 = det['bbox']
+        area = max(0.0, x2 - x1) * max(0.0, y2 - y1)
+        inside = False
+        for other in kept:
+            if other['class'] != det['class']:
+                continue
+            a1, b1, a2, b2 = other['bbox']
+            overlap = max(0.0, min(x2, a2) - max(x1, a1)) * max(0.0, min(y2, b2) - max(y1, b1))
+            if area > 0 and overlap / area >= cover:
+                inside = True
+                break
+        if not inside:
+            kept.append(det)
+    return kept
+
+
 class LearnedDetector:
     """torchvision detector fine-tuned for the four vacuum floor-object classes."""
 
     def __init__(self, model_path: Optional[str] = None, score_thresh: float = 0.4,
-                 device: str = 'cpu', labels: Dict[int, str] = LABELS):
+                 device: str = 'cpu', labels: Dict[int, str] = LABELS,
+                 class_thresh: Optional[Dict[str, float]] = None,
+                 contained_cover: Optional[float] = CONTAINED_COVER):
         self.labels = dict(labels)
         self.label_to_class = {v: k for k, v in self.labels.items()}
         self.score_thresh = float(score_thresh)
-        if not np.isfinite(self.score_thresh) or not 0.0 <= self.score_thresh <= 1.0:
-            raise ValueError('Detection confidence threshold must be between 0 and 1')
+        # Optional per-class thresholds override score_thresh for those classes.
+        self.class_thresh = {str(k): float(v) for k, v in (class_thresh or {}).items()}
+        # None keeps every NMS survivor (the behaviour before 2026-12-07).
+        self.contained_cover = None if contained_cover is None else float(contained_cover)
+        for value in [self.score_thresh, *self.class_thresh.values()]:
+            if not np.isfinite(value) or not 0.0 <= value <= 1.0:
+                raise ValueError('Detection confidence threshold must be between 0 and 1')
+        if set(self.class_thresh) - set(self.labels.values()):
+            raise ValueError('Per-class thresholds name unknown classes: %s'
+                             % sorted(set(self.class_thresh) - set(self.labels.values())))
         self.device = torch.device(device)
         # category id 1..N in class order; background is 0
         class_names = sorted(self.labels.values())
@@ -85,10 +128,8 @@ class LearnedDetector:
         labels = out['labels'][keep].cpu().numpy()
         detections = []
         for box, score, label in zip(boxes, scores, labels):
-            if float(score) < self.score_thresh:
-                continue
             cls = self.cat_to_class.get(int(label))
-            if cls is None:
+            if cls is None or float(score) < self.class_thresh.get(cls, self.score_thresh):
                 continue
             detections.append({
                 'class': cls,
@@ -96,6 +137,8 @@ class LearnedDetector:
                 'bbox': [float(box[0]), float(box[1]), float(box[2]), float(box[3])],
                 'score': float(score),
             })
+        if self.contained_cover is not None:
+            detections = suppress_contained(detections, self.contained_cover)
         return detections
 
 

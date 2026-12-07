@@ -171,6 +171,7 @@ def generate_launch_description():
             "model_path": LaunchConfiguration("vacuum_detector_model"),
             "device": LaunchConfiguration("vacuum_detector_device"),
             "score_thresh": ParameterValue(LaunchConfiguration("vacuum_detector_score"), value_type=float),
+            "contained_cover": ParameterValue(LaunchConfiguration("vacuum_detector_contained_cover"), value_type=float),
         }],
     )
 
@@ -197,6 +198,9 @@ def generate_launch_description():
         DeclareLaunchArgument("vacuum_detector_score", default_value="0.75",
                               description="Learned detector score threshold; 0.75 is the held-out pick for the "
                                           "2026-11-15 multi-map checkpoint (docs/status/evidence/r133-camera-detector-2026-11-15)."),
+        DeclareLaunchArgument("vacuum_detector_contained_cover", default_value="0.6",
+                              description="Learned detector: drop a sock/shoe/pet-waste box this much inside a stronger "
+                                          "one of its class (part boxes); negative keeps every box (before 2026-12-07)."),
         DeclareLaunchArgument("vacuum_object_truth", default_value="",
                               description="Independent generated-world objects JSON, used only in the run report."),
         DeclareLaunchArgument("allow_experimental_assets", default_value="false",

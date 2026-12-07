@@ -380,3 +380,6 @@ choices.
 | 12-07 | R10.7 | Replaced the Isaac surface-velocity belts with the shared contact-force law the same day | Surface velocity could not reproduce anisotropic belts; the force law turned in place within 0.005 rad and passed Nav2 2/2 and terrain 4/4 |
 | 12-07 | V3 | Kept the goal selector unchanged after the MuJoCo rear-steer warehouse goal proved unreachable | A tolerance or a per-car radius would move every seeded goal already recorded; the cell stays a failure with its cause |
 | 12-07 | V3 | Repeated the failed car cell twice and kept the repeats out of the index | Repeats show the failure is deterministic; the index takes one report per seeded cell |
+| 12-07 | R13.3 | Classified the sock false positives before raising a threshold | A 0.85-0.90 score cut them but cost 3-7 socks per set; every false positive turned out to be a part box of a real object |
+| 12-07 | R13.3 | Exempted cables from part-box suppression after the first mission | A cable's part box projects to its far end; without it the robot drove onto the cable and failed coverage |
+| 12-07 | R13.3 | Ran a suppression-off baseline at the current revision | The first runs had more stalls and smaller clearances than November 17; the baseline showed the same, so that is drift, not the new rule |

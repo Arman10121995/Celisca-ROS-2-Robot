@@ -41,7 +41,7 @@ def match(predictions, truths, threshold=0.5):
     return tp, len(predictions) - tp
 
 
-def evaluate(detector, data, threshold=0.5):
+def evaluate(detector, data, threshold=0.5, dump=None):
     data = Path(data)
     dataset = json.loads((data / 'annotations.json').read_text())
     held_out = set(json.loads((data / 'val_ids.json').read_text()))
@@ -59,6 +59,10 @@ def evaluate(detector, data, threshold=0.5):
         detections = detector.detect(rgb)
         times.append(time.perf_counter() - started)
         boxes = truth.get(image['id'], [])
+        if dump is not None:
+            dump.append(dict(image_id=image['id'], file_name=image['file_name'], truth=boxes,
+                             detections=[dict(cls=d['class'], bbox=d['bbox'], score=round(d['score'], 4))
+                                         for d in detections]))
         for name, row in per_class.items():
             predictions = [d for d in detections if d['class'] == name]
             truths = [box for cls, box in boxes if cls == name]
@@ -80,14 +84,22 @@ def main():
     parser.add_argument('--data', required=True, action='append', help='dataset directory; may repeat')
     parser.add_argument('--score', type=float, default=0.4)
     parser.add_argument('--out', default='')
+    parser.add_argument('--dump', default='', help='also write every detection and truth box per image (JSON)')
     options = parser.parse_args()
     import torch
     torch.set_num_threads(4)
     from robot_lab_vacuum_cleaning.learned_detector import LearnedDetector
     detector = LearnedDetector(options.model, score_thresh=options.score)
     result = dict(model=options.model, scope='deployed-loader inference on held-out Gazebo fixture RGB; no robot mission',
-                  datasets={data: evaluate(detector, data) for data in options.data})
+                  datasets={})
+    dumps = {}
+    for data in options.data:
+        dumps[data] = [] if options.dump else None
+        result['datasets'][data] = evaluate(detector, data, dump=dumps[data])
     print(json.dumps(result, indent=1))
+    if options.dump:
+        Path(options.dump).write_text(json.dumps(dict(model=options.model, score_threshold=options.score,
+                                                      datasets=dumps)) + '\n')
     if options.out:
         Path(options.out).write_text(json.dumps(result, indent=1) + '\n')
 

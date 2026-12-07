@@ -1,0 +1,640 @@
+{
+ "dump": "robot_lab_runtime/vacuum-sock-threshold-20261207/dump-s0.50.json",
+ "model": "robot_lab_runtime/vacuum-camera-model3-20261117/vacuum_detector.pt",
+ "scores": [
+  0.5,
+  0.6,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95
+ ],
+ "datasets": {
+  "robot_lab_runtime/r133-implementation-20261112/dataset-1": {
+   "images": 32,
+   "sweep": {
+    "0.50": {
+     "cable": {
+      "gt": 13,
+      "matched": 9,
+      "false_positives": 4
+     },
+     "pet_waste": {
+      "gt": 5,
+      "matched": 4,
+      "false_positives": 1
+     },
+     "shoe": {
+      "gt": 12,
+      "matched": 12,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 4,
+      "matched": 4,
+      "false_positives": 1
+     }
+    },
+    "0.60": {
+     "cable": {
+      "gt": 13,
+      "matched": 8,
+      "false_positives": 3
+     },
+     "pet_waste": {
+      "gt": 5,
+      "matched": 4,
+      "false_positives": 0
+     },
+     "shoe": {
+      "gt": 12,
+      "matched": 12,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 4,
+      "matched": 4,
+      "false_positives": 1
+     }
+    },
+    "0.70": {
+     "cable": {
+      "gt": 13,
+      "matched": 8,
+      "false_positives": 2
+     },
+     "pet_waste": {
+      "gt": 5,
+      "matched": 4,
+      "false_positives": 0
+     },
+     "shoe": {
+      "gt": 12,
+      "matched": 12,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 4,
+      "matched": 4,
+      "false_positives": 1
+     }
+    },
+    "0.75": {
+     "cable": {
+      "gt": 13,
+      "matched": 8,
+      "false_positives": 0
+     },
+     "pet_waste": {
+      "gt": 5,
+      "matched": 4,
+      "false_positives": 0
+     },
+     "shoe": {
+      "gt": 12,
+      "matched": 12,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 4,
+      "matched": 4,
+      "false_positives": 1
+     }
+    },
+    "0.80": {
+     "cable": {
+      "gt": 13,
+      "matched": 8,
+      "false_positives": 0
+     },
+     "pet_waste": {
+      "gt": 5,
+      "matched": 4,
+      "false_positives": 0
+     },
+     "shoe": {
+      "gt": 12,
+      "matched": 12,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 4,
+      "matched": 4,
+      "false_positives": 1
+     }
+    },
+    "0.85": {
+     "cable": {
+      "gt": 13,
+      "matched": 8,
+      "false_positives": 0
+     },
+     "pet_waste": {
+      "gt": 5,
+      "matched": 4,
+      "false_positives": 0
+     },
+     "shoe": {
+      "gt": 12,
+      "matched": 12,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 4,
+      "matched": 4,
+      "false_positives": 1
+     }
+    },
+    "0.90": {
+     "cable": {
+      "gt": 13,
+      "matched": 7,
+      "false_positives": 0
+     },
+     "pet_waste": {
+      "gt": 5,
+      "matched": 4,
+      "false_positives": 0
+     },
+     "shoe": {
+      "gt": 12,
+      "matched": 12,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 4,
+      "matched": 4,
+      "false_positives": 0
+     }
+    },
+    "0.95": {
+     "cable": {
+      "gt": 13,
+      "matched": 6,
+      "false_positives": 0
+     },
+     "pet_waste": {
+      "gt": 5,
+      "matched": 3,
+      "false_positives": 0
+     },
+     "shoe": {
+      "gt": 12,
+      "matched": 12,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 4,
+      "matched": 4,
+      "false_positives": 0
+     }
+    }
+   },
+   "false_positives_at": {
+    "cable": {
+     "localisation": 0,
+     "confusion": 0,
+     "background": 0,
+     "confused_with": {}
+    },
+    "pet_waste": {
+     "localisation": 0,
+     "confusion": 0,
+     "background": 0,
+     "confused_with": {}
+    },
+    "shoe": {
+     "localisation": 0,
+     "confusion": 0,
+     "background": 0,
+     "confused_with": {}
+    },
+    "sock": {
+     "localisation": 1,
+     "confusion": 0,
+     "background": 0,
+     "confused_with": {}
+    }
+   },
+   "explain_score": 0.75
+  },
+  "robot_lab_runtime/vacuum-camera-data-20261115": {
+   "images": 120,
+   "sweep": {
+    "0.50": {
+     "cable": {
+      "gt": 51,
+      "matched": 43,
+      "false_positives": 8
+     },
+     "pet_waste": {
+      "gt": 25,
+      "matched": 23,
+      "false_positives": 7
+     },
+     "shoe": {
+      "gt": 43,
+      "matched": 40,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 43,
+      "matched": 30,
+      "false_positives": 11
+     }
+    },
+    "0.60": {
+     "cable": {
+      "gt": 51,
+      "matched": 43,
+      "false_positives": 6
+     },
+     "pet_waste": {
+      "gt": 25,
+      "matched": 23,
+      "false_positives": 6
+     },
+     "shoe": {
+      "gt": 43,
+      "matched": 40,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 43,
+      "matched": 29,
+      "false_positives": 11
+     }
+    },
+    "0.70": {
+     "cable": {
+      "gt": 51,
+      "matched": 42,
+      "false_positives": 4
+     },
+     "pet_waste": {
+      "gt": 25,
+      "matched": 20,
+      "false_positives": 5
+     },
+     "shoe": {
+      "gt": 43,
+      "matched": 40,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 43,
+      "matched": 28,
+      "false_positives": 8
+     }
+    },
+    "0.75": {
+     "cable": {
+      "gt": 51,
+      "matched": 42,
+      "false_positives": 4
+     },
+     "pet_waste": {
+      "gt": 25,
+      "matched": 20,
+      "false_positives": 2
+     },
+     "shoe": {
+      "gt": 43,
+      "matched": 40,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 43,
+      "matched": 28,
+      "false_positives": 6
+     }
+    },
+    "0.80": {
+     "cable": {
+      "gt": 51,
+      "matched": 40,
+      "false_positives": 4
+     },
+     "pet_waste": {
+      "gt": 25,
+      "matched": 20,
+      "false_positives": 2
+     },
+     "shoe": {
+      "gt": 43,
+      "matched": 40,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 43,
+      "matched": 27,
+      "false_positives": 3
+     }
+    },
+    "0.85": {
+     "cable": {
+      "gt": 51,
+      "matched": 35,
+      "false_positives": 3
+     },
+     "pet_waste": {
+      "gt": 25,
+      "matched": 19,
+      "false_positives": 2
+     },
+     "shoe": {
+      "gt": 43,
+      "matched": 40,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 43,
+      "matched": 26,
+      "false_positives": 2
+     }
+    },
+    "0.90": {
+     "cable": {
+      "gt": 51,
+      "matched": 33,
+      "false_positives": 0
+     },
+     "pet_waste": {
+      "gt": 25,
+      "matched": 18,
+      "false_positives": 2
+     },
+     "shoe": {
+      "gt": 43,
+      "matched": 40,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 43,
+      "matched": 22,
+      "false_positives": 0
+     }
+    },
+    "0.95": {
+     "cable": {
+      "gt": 51,
+      "matched": 32,
+      "false_positives": 0
+     },
+     "pet_waste": {
+      "gt": 25,
+      "matched": 14,
+      "false_positives": 1
+     },
+     "shoe": {
+      "gt": 43,
+      "matched": 40,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 43,
+      "matched": 20,
+      "false_positives": 0
+     }
+    }
+   },
+   "false_positives_at": {
+    "cable": {
+     "localisation": 4,
+     "confusion": 0,
+     "background": 0,
+     "confused_with": {}
+    },
+    "pet_waste": {
+     "localisation": 2,
+     "confusion": 0,
+     "background": 0,
+     "confused_with": {}
+    },
+    "shoe": {
+     "localisation": 0,
+     "confusion": 0,
+     "background": 0,
+     "confused_with": {}
+    },
+    "sock": {
+     "localisation": 6,
+     "confusion": 0,
+     "background": 0,
+     "confused_with": {}
+    }
+   },
+   "explain_score": 0.75
+  },
+  "robot_lab_runtime/vacuum-camera-data2-20261115": {
+   "images": 150,
+   "sweep": {
+    "0.50": {
+     "cable": {
+      "gt": 86,
+      "matched": 76,
+      "false_positives": 18
+     },
+     "pet_waste": {
+      "gt": 52,
+      "matched": 38,
+      "false_positives": 13
+     },
+     "shoe": {
+      "gt": 58,
+      "matched": 55,
+      "false_positives": 1
+     },
+     "sock": {
+      "gt": 70,
+      "matched": 56,
+      "false_positives": 26
+     }
+    },
+    "0.60": {
+     "cable": {
+      "gt": 86,
+      "matched": 76,
+      "false_positives": 12
+     },
+     "pet_waste": {
+      "gt": 52,
+      "matched": 35,
+      "false_positives": 8
+     },
+     "shoe": {
+      "gt": 58,
+      "matched": 55,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 70,
+      "matched": 56,
+      "false_positives": 24
+     }
+    },
+    "0.70": {
+     "cable": {
+      "gt": 86,
+      "matched": 76,
+      "false_positives": 7
+     },
+     "pet_waste": {
+      "gt": 52,
+      "matched": 33,
+      "false_positives": 5
+     },
+     "shoe": {
+      "gt": 58,
+      "matched": 53,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 70,
+      "matched": 55,
+      "false_positives": 17
+     }
+    },
+    "0.75": {
+     "cable": {
+      "gt": 86,
+      "matched": 72,
+      "false_positives": 7
+     },
+     "pet_waste": {
+      "gt": 52,
+      "matched": 31,
+      "false_positives": 3
+     },
+     "shoe": {
+      "gt": 58,
+      "matched": 52,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 70,
+      "matched": 55,
+      "false_positives": 17
+     }
+    },
+    "0.80": {
+     "cable": {
+      "gt": 86,
+      "matched": 71,
+      "false_positives": 6
+     },
+     "pet_waste": {
+      "gt": 52,
+      "matched": 28,
+      "false_positives": 3
+     },
+     "shoe": {
+      "gt": 58,
+      "matched": 52,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 70,
+      "matched": 53,
+      "false_positives": 16
+     }
+    },
+    "0.85": {
+     "cable": {
+      "gt": 86,
+      "matched": 71,
+      "false_positives": 3
+     },
+     "pet_waste": {
+      "gt": 52,
+      "matched": 28,
+      "false_positives": 2
+     },
+     "shoe": {
+      "gt": 58,
+      "matched": 52,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 70,
+      "matched": 52,
+      "false_positives": 11
+     }
+    },
+    "0.90": {
+     "cable": {
+      "gt": 86,
+      "matched": 63,
+      "false_positives": 1
+     },
+     "pet_waste": {
+      "gt": 52,
+      "matched": 24,
+      "false_positives": 0
+     },
+     "shoe": {
+      "gt": 58,
+      "matched": 50,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 70,
+      "matched": 48,
+      "false_positives": 6
+     }
+    },
+    "0.95": {
+     "cable": {
+      "gt": 86,
+      "matched": 51,
+      "false_positives": 0
+     },
+     "pet_waste": {
+      "gt": 52,
+      "matched": 15,
+      "false_positives": 0
+     },
+     "shoe": {
+      "gt": 58,
+      "matched": 49,
+      "false_positives": 0
+     },
+     "sock": {
+      "gt": 70,
+      "matched": 37,
+      "false_positives": 1
+     }
+    }
+   },
+   "false_positives_at": {
+    "cable": {
+     "localisation": 6,
+     "confusion": 0,
+     "background": 1,
+     "confused_with": {}
+    },
+    "pet_waste": {
+     "localisation": 3,
+     "confusion": 0,
+     "background": 0,
+     "confused_with": {}
+    },
+    "shoe": {
+     "localisation": 0,
+     "confusion": 0,
+     "background": 0,
+     "confused_with": {}
+    },
+    "sock": {
+     "localisation": 17,
+     "confusion": 0,
+     "background": 0,
+     "confused_with": {}
+    }
+   },
+   "explain_score": 0.75
+  }
+ }
+}
