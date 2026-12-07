@@ -145,7 +145,7 @@ Work top to bottom. Each line links to its task.
 | I15 | [R3.6](#r36--external-robot-assets-in-normal-launch) Assets | 2026-11-18: Kinova Jaco 2 gets lab servos (continuous joints with a declared source range; out-of-range zeros spawn at home); MuJoCo screen passes, PyBullet joint 4 overshoots (display-only 65 → 64); 2026-11-18: KUKA iiwa and both Valkyrie forearms also get lab servos (display-only 69 → 66; R2 refused: placeholder hand limits); 2026-11-18: robot_assets ANYmal walks with a policy trained in a legged_gym template (MuJoCo 2/2 drive screens; display-only 66 → 65); 2026-11-17: UR10, UR5, YuMi controllable with declared lab servos (display-only 73 → 69); 2026-11-15: vendor policies for Booster T1 and Unitree G1/H1/H1_2, controllable siblings named, license/mesh audit (114/163 ok). 47 legged need training, 12 URDFs ship no control interface | partial |
 | I16 | [R6.5](#r65--world-to-occupancy-generation) / [R6.6](#r66--external-world-library) / [R6.2](#r62--dynamic-and-sensor-disturbance-cases) Worlds | 2026-11-17: `<polyline>` geometry supported, polylines world installed (20/20 example scenes); upper floors covered by `--height` slicing. 2026-11-15: fixture review of 100 Gazebo examples, Fuel licences, 16 worlds with grids, actor collisions. Missions in new world classes are V9 | implemented |
 | I17 | [R11](#r11--molar--probot-l-family) MOLAR | CELISCA route and transfer measured; transfer on all four backends. Unladen native and Open-RMF lift round trips pass. Loose cargo and Fleet GUI option implemented; 0.5 kg loaded boarding measured; 12-07: the loaded Open-RMF lift ride and return 3/3 (box retained in every sample, 3.0 m travel, drift at most 8.6 mm) and the unladen trip repeated 3/3; the cargo-loss response 3/3 (fault latched in 0.6–0.9 s, stopped in 1.0–1.2 s, 0.07 m travel); the RMF round trip with a parked Bumperbot peer in the fleet 2/2. Two robots taking the lift in turn and mounted sensors (real layout from the user) remain | implemented |
-| I18 | [P4](#p4--mujoco-large-world-speed) MuJoCo speed | 2026-11-14: flex culling, exact tick pacing, oversleep payback, sensor thread (celisca_floor_1 0.81, furnished floor 0.99, hospital 0.43); large worlds remain flex-kinematics bound | partial |
+| I18 | [P4](#p4--mujoco-large-world-speed) MuJoCo speed | 2026-11-14: flex culling, exact tick pacing, oversleep payback, sensor thread (celisca_floor_1 0.81, furnished floor 0.99, hospital 0.43); large worlds remain flex-kinematics bound; 12-08: neither flat-region geoms (25 % of celisca faces are coplanar) nor simplification (30 % fewer faces moves surface 3.2 m) keeps the collision surface, so it needs an engine-side change ([measurement](docs/status/evidence/p4-collision-reduction-2026-12-08/README.md)) | partial |
 | I19 | [R7](#r7--algorithm-breadth) Algorithms | 2026-11-14: Gazebo `sim_seed` (300/300 repeat), sensor-fault relay on all backends, 78 per-method ledger records (9 corrected, 8 noted mismatches) | implemented |
 | I20 | [R9.1](#r91--provenance-licenses-and-clean-host-reproduction) Provenance | 2026-11-14: PX4 checkout + 25 submodules and all vendor sources scanned from their license files; 7 trees without license files listed for review | implemented |
 
@@ -2093,6 +2093,14 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   per tick on celisca_floor_1, 7.7 ms on the hospital. The options that
   remain (fewer collision triangles, SDF or convex static collision) change
   contacts and need their own identity and mission checks.
+- **2026-12-08 (measured, not adopted):** step time grows 0.047 ms per
+  1,000 static flex elements, and MuJoCo 3.17 does not skip rigid world
+  flexes. Only 17,715 of celisca_floor_1's 70,029 collision faces are
+  coplanar, so flat-region convex geoms would remove a quarter at most.
+  Quadric simplification by 30 % already leaves original surface 3.2 m from
+  the result (whole small parts removed). Neither keeps the contacts
+  ([measurement](docs/status/evidence/p4-collision-reduction-2026-12-08/README.md)).
+  What remains is an engine-side change.
 - **Done when:** RTF ≥ 1 on the large worlds, with the same contacts.
 
 ---

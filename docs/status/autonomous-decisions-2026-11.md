@@ -391,3 +391,4 @@ choices.
 | 12-07 | R10.7 | Kept the flipper joint-rate term although up-and-over then rolled over | It gave the first Isaac step crossing and matches what MuJoCo's per-body velocities do; the roll-over is recorded as open, and the articulated variants stay unqualified on Isaac |
 | 12-07 | V7 | Recorded the lift-turn deadlock instead of moving the facility's landings | A waiting spot off the exit lane changes the layout MOLAR's measured lift trips ran on; those would all need re-running |
 | 12-07 | V7 | Re-ran the lift turns with RGB-D on after the Bumperbot froze | The frozen scan guard was the known rgbd-off lidar fault, not the lift; the first run is kept as superseded |
+| 12-08 | P4 | Measured flat-region geoms and simplification before changing the MuJoCo world collision | P4 asks for the same contacts; both options change the surface, so neither was adopted |
