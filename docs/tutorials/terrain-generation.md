@@ -106,11 +106,34 @@ python3 scripts/terrain_support_probe.py --terrain my_ridges \
   --output /workspace/molar/robot_lab_runtime/terrain-probe-my_ridges
 ```
 
+Driving (`scripts/terrain_drive_probe.py`): the robot drives straight from
+the spawn pad at a constant speed on chosen headings. Truth is compared with
+the surface: progress, height, pitch and roll against the grade, and wheel
+slip. `--flat MAP` runs the same drive on a flat map as a baseline.
+
+```bash
+python3 scripts/terrain_drive_probe.py --terrain generated_hills --robot ackermann_car \
+  --simulators gazebo,mujoco --headings 0,90 --distance 8 \
+  --output /workspace/molar/robot_lab_runtime/terrain-drive-car
+```
+
+Use `--cmd-topic /key_vel` for `lab_tracked`.
+
+On `generated_hills` (grades up to 35°):
+- The Ackermann car crossed 16/16 lines on Gazebo, MuJoCo, PyBullet and
+  Isaac with matching contact.
+- `lab_tracked` crossed 11/12.
+- Bumperbot and Labbot stalled. Their casters sit at the drive wheels'
+  contact plane, and the hills unload the wheels. Where they stall differs
+  by backend, so use an outdoor robot for terrain work.
+
+[Evidence](../status/evidence/v9-terrain-drive-2026-12-07/README.md).
+
 ## Limits
 
-- Driving, walking and flight on a generated terrain are not yet measured;
-  the grid's slope and step limits are a planning aid, not a traversability
-  guarantee for a particular robot.
+- Walking and flight on a generated terrain are not yet measured. Driving is
+  measured on one world and start. The grid's slope and step limits are a
+  planning aid, not a traversability guarantee for a particular robot.
 - The surface is a height field: no overhangs, caves or vertical walls.
 - An imported raster is treated as metres in a local flat frame; map
   projections and vertical datums are not converted. Record them in the

@@ -352,3 +352,8 @@ choices.
 | 12-06 | V9 | Fixed the late-applied correction in the health node, not by patching AMCL | Humble AMCL drops the motion since the stamp whenever its odometry lookup fails; carrying the pose to the newest odometry works with the installed AMCL |
 | 12-06 | V9 | Deferred searches above 0.4 rad/s of turning instead of refusing them outright | The motion AMCL still loses grows with the turn rate; a deferral costs a few seconds, and the next judged scan tries again |
 | 12-06 | V9 | Kept relocalization opt-in | Two backends, three seeds; the rerun covered only the relocalization conditions |
+| 12-07 | V9 | Measured terrain contact with straight open-loop drives, not Nav2 missions | A 2D lidar sees hillsides as obstacles, so a Nav2 run on `generated_hills` would test the costmap rather than wheel/track contact |
+| 12-07 | V9 | Added the Ackermann car and the tracked robot after Bumperbot stalled | Bumperbot's stall needed a comparison with drive types built for terrain to separate the robot from the backends |
+| 12-07 | V9 | Shortened the flat baseline to 5 m and kept the 8 m run as superseded | `nav_empty`'s wall is about 6 m from the spawn; the 8 m Gazebo baseline hit it |
+| 12-07 | V9 | Drove `lab_tracked` on `/key_vel` and kept the `/cmd_vel` runs as superseded | `tracked_control` takes `/cmd_vel` only with `navigation:=true`; the first runs never moved |
+| 12-07 | V9 | Left Bumperbot's and Labbot's casters unchanged | Every flat measurement depends on the current models; the stall is documented as a property of the indoor robots instead |
