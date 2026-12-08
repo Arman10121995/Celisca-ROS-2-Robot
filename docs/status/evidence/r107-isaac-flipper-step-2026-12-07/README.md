@@ -238,10 +238,19 @@ maximum joint velocity of 17.19 deg/s. That is the URDF's
 
 ## Still open
 
-- **Isaac flight and up-and-over.** With fix 3 both stay upright but end
-  in the flipper policy's hold, after the first step in the flight and
-  after three climbs up and over. What makes the policy hold on Isaac is
-  the next question; MuJoCo and PyBullet climb all five steps.
+- **Isaac flight and up-and-over.** With fix 3 both stay upright but end in
+  the flipper policy's hold. The traces show why:
+  - The hull drifts sideways while climbing: y −4.0 → −4.41 in the flight,
+    −4.0 → −3.64 up and over. MuJoCo ends the flight at y −4.003.
+  - It then meets the next riser at an angle, rolls past the policy's
+    0.35 rad limit (0.363 and −0.398 rad) and holds. The roll never falls
+    below the 0.245 rad release.
+  - The track log shows a yaw kick at each riser contact, up to −0.87 rad/s
+    with zero turn commanded. After it the per-side traction integrals
+    diverge: left 0.8–1.0, right −0.3 to 0.25.
+  - Next: compare the yaw rate at the same riser on MuJoCo, and whether the
+    flipper joint-rate term (fix 2) at the now-unbounded flipper rates
+    drives the kick. MuJoCo and PyBullet climb all five steps.
 - **Scope.** Only the articulated-flipper variants on Isaac use fix 2. Fix 1
   applies to every Isaac track run. The fixed-flipper `lab_tracked` probe and
   Nav2 goal still pass.
