@@ -57,28 +57,53 @@ tolerance)".
   and the start of the close, about 0.3 mm/s.
 - Run 2: the block moved 21 mm during the close.
 
-**Why the base can creep.**
+**Why the base creeps.** See the parked-base probe below. The wheels
+themselves turn with no command, on Isaac only.
 
-- The Isaac wheels are velocity drives with a zero target (damping 1e4),
-  limited by the source wheel effort, plus the source 2 Nm static friction.
-- 0.7 mm/s is 0.007 rad/s at the 0.0985 m wheel. That already asks the
-  drive for 70 Nm, so the drives are at their effort limit, and the base is
-  being pushed forward harder than they can resist.
-- What pushes it has not been measured.
+## Parked-base probe (`parked_base_probe.py`, `run_parked.sh`, `run_parked2.sh`)
+
+**Setup.** TIAGo standing in `mobile_fetch_lab` in display mode, with the arm
+at home and no command at all. The base is followed by truth
+(`/odom/ground_truth`) for 120 s; the second run also records the wheel
+joint angles.
+
+| Run | Base drift in 120 s | Rate | Wheel turn (right / left) |
+|---|---|---|---|
+| Isaac, `parked-isaac.json` | 60.0 mm, along +x | 0.5 mm/s, rising from about 0.2 to 0.9 mm/s | — |
+| MuJoCo, `parked-mujoco.json` | 0.0 mm | 0 | — |
+| Isaac, `parked2-isaac.json` | 58.9 mm, along +x | 0.49 mm/s | 0.354 / 0.956 rad |
+
+**Reading.**
+
+- The creep is not caused by the arm. The parked base drifts as fast with
+  the arm at home as it did during the grasp.
+- The creep is specific to Isaac. MuJoCo holds the same robot exactly.
+- The wheels roll; the base does not slide over them. The two wheels' mean
+  turn (0.655 rad) at the 0.0985 m radius is 64.5 mm, close to the 58.9 mm
+  drift.
+- The wheel drives therefore turn although nothing commands the base.
+  - Holding still against their 6 Nm limit plus the 2 Nm source friction
+    would take more than 160 N of push, which nothing on a flat floor
+    supplies.
+  - So the drives are more likely following a small non-zero velocity
+    target than being overpowered.
+  - With an arm, the runtime applies wheel velocities only when the
+    articulation targets name the wheels, so that path is the first place
+    to look.
 
 ## Next
 
-- **Parked-base creep probe.** TIAGo on Isaac with the arm still, then the
-  arm extended, then gripping; log the wheel efforts and the base drift.
-  This separates arm reaction from caster or contact drift.
-- **Then the hold itself.** Hold the base at its arrival pose while the arm
-  works, either with a position-hold on the wheels or with a brake while the
-  interlock inhibits driving.
+- **Log the wheel drives.** Log their target velocity and effort while
+  parked, and find where a non-zero target comes from.
+- **Then hold the base.** Hold it at zero while the arm works, and repeat
+  the fetch.
 
 ## Files
 
-- **Script.** `run_round.sh`, with `progress.txt`.
+- **Scripts.** `run_round.sh`, with `progress.txt`; `parked_base_probe.py`,
+  `run_parked.sh` and `run_parked2.sh`, with `progress-parked.txt`.
 - **Results.** `run-1.json`, `run-2.json`: the stages, the 2 Hz trace and
-  the interlock probe.
+  the interlock probe. `parked-isaac.json`, `parked-mujoco.json` and
+  `parked2-isaac.json` hold the parked-base probe.
 - **Launch logs.** Kept in `robot_lab_runtime/v6-isaac-tiago-fetch-20261208`,
   hashed in `runtime-sha256.txt`.
