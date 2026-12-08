@@ -170,47 +170,6 @@ def joint_efforts(description):
     return result
 
 
-def _rpy_matrix(roll, pitch, yaw):
-    cr, sr, cp, sp, cy, sy = math.cos(roll), math.sin(roll), math.cos(pitch), math.sin(pitch), math.cos(yaw), math.sin(yaw)
-    return np.array([[cy * cp, cy * sp * sr - sy * cr, cy * sp * cr + sy * sr],
-                     [sy * cp, sy * sp * sr + cy * cr, sy * sp * cr - cy * sr],
-                     [-sp, cp * sr, cp * cr]])
-
-
-def joint_frames(description, joints):
-    """{joint: (child link, origin, axis)} with origin and axis in the URDF root link's frame.
-
-    For the Isaac track law, which knows only the root's pose: a contact on a
-    flipper moves with the hull and with the flipper's own joint rate about
-    this axis through this origin.
-    """
-    tree = ET.fromstring(description)
-    by_child = {j.find('child').get('link'): j for j in tree.findall('joint')}
-
-    def pose(link):
-        """(rotation, translation) of a link's frame in the root frame."""
-        joint = by_child.get(link)
-        if joint is None:
-            return np.eye(3), np.zeros(3)
-        rotation, translation = pose(joint.find('parent').get('link'))
-        origin = joint.find('origin')
-        xyz = [float(v) for v in (origin.get('xyz', '0 0 0') if origin is not None else '0 0 0').split()]
-        rpy = [float(v) for v in (origin.get('rpy', '0 0 0') if origin is not None else '0 0 0').split()]
-        return rotation @ _rpy_matrix(*rpy), translation + rotation @ np.asarray(xyz)
-
-    result = {}
-    for joint in tree.findall('joint'):
-        name = joint.get('name')
-        if name not in joints:
-            continue
-        child = joint.find('child').get('link')
-        rotation, translation = pose(child)
-        axis = joint.find('axis')
-        local = np.asarray([float(v) for v in (axis.get('xyz', '1 0 0') if axis is not None else '1 0 0').split()])
-        result[name] = (child, translation.tolist(), (rotation @ (local / np.linalg.norm(local))).tolist())
-    return result
-
-
 def track_speeds(linear, angular, separation, steering_efficiency=1.0):
     """Left and right belt speeds for a body twist (TrackedVehicle's law)."""
     turn = angular * separation / (2.0 * steering_efficiency)

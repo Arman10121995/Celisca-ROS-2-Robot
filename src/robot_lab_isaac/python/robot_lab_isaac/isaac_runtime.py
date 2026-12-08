@@ -1820,11 +1820,6 @@ def _track_forces(stage, cfg, dt, robot=None, dof_names=()):
                 before, after, limits)})
         except Exception as exc:
             _emit({"event": "log", "msg": "Tracks: flipper gains not set through the controller: %r" % (exc,)})
-    # {flipper link: (DOF index, axle origin, axle axis)} in the root frame.
-    flipper_links = {}
-    for joint, (child, origin, axis) in (tracks.get('flipper_frames') or {}).items():
-        if joint in servos:
-            flipper_links[child] = (servos[joint][1], np.asarray(origin, dtype=float), np.asarray(axis, dtype=float))
     state = dict(previous=None, report=dict(contacts=0, normal_N=0.0))
 
     def rotation(q):
@@ -1915,21 +1910,10 @@ def _track_forces(stage, cfg, dt, robot=None, dof_names=()):
         points = np.asarray(points)
         velocities = linear + np.cross(omega, points - position)
         hull = hull_now
-        # A flipper contact also moves with the flipper's own joint rate about
-        # its axle; the hull's rigid motion alone missed that (MuJoCo reads each
-        # body's velocity). Root-frame axle origins and axes from the URDF.
-        if flipper_links and robot is not None:
-            try:
-                rates = robot.get_joint_velocities()
-            except Exception:
-                rates = None
-            if rates is not None:
-                for i, name in enumerate(names):
-                    frame = flipper_links.get(name)
-                    if frame is not None:
-                        index, origin, axis = frame
-                        pivot = position + hull @ origin
-                        velocities[i] += float(rates[index]) * np.cross(hull @ axis, points[i] - pivot)
+        # Contacts take the hull's rigid motion only. A term for the flipper's own
+        # joint rate (2026-12-07) was needed only while the importer bounded the
+        # flipper joints at 0.3 rad/s; without that bound it kicked the hull's yaw
+        # at each riser, and the flight and up-and-over climbs stopped (2026-12-08).
         forces = drive.forces(sides_rows, np.asarray(normals), loads, velocities, hull[:, 1], dt,
                               points, position, hull[:, 2], names, masses)
         for name, point, force in zip(names, points, forces):

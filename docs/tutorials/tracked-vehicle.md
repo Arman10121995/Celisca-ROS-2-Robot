@@ -103,9 +103,8 @@ watchdog (0.4 s) removes stale belt commands.
       imported 0.3 rad/s servo rating had let the rear flippers be
       back-driven at the riser.
     - With 40 Nm servos and automatic flippers the vehicle crosses the
-      0.18 m step 3/3.
-    - The five-step flight and up-and-over courses stay upright, but stop
-      in the flipper policy's hold.
+      0.18 m step, climbs the five-step flight and goes up and over, as on
+      MuJoCo.
   - [Receipt](../status/evidence/r107-isaac-tracks-2026-12-07/README.md),
     [step](../status/evidence/r107-isaac-flipper-step-2026-12-07/README.md).
 

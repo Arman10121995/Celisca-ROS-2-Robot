@@ -153,20 +153,3 @@ def test_light_bodies_get_a_capped_servo_mass():
     forces = drive.forces(['left'], [[0, 0, 1]], [100.0], [[0.1, 0, 0]], [0, 1, 0], 0.001,
                           bodies=[7], body_masses={7: 0.75})
     assert forces[0][0] == pytest.approx(50.0 * 3.0 * 0.1)
-
-
-def test_joint_frames_compose_the_chain_into_the_root_frame():
-    from robot_lab_utils.track_drive import joint_frames
-    description = """<robot name="t">
-      <link name="root"/><link name="hull"/><link name="arm"/>
-      <joint name="fix" type="fixed"><parent link="root"/><child link="hull"/>
-        <origin xyz="0 0 0.1" rpy="0 0 1.5707963"/></joint>
-      <joint name="pivot" type="revolute"><parent link="hull"/><child link="arm"/>
-        <origin xyz="0.2 0 0" rpy="3.14159265 0 0"/><axis xyz="0 1 0"/></joint>
-    </robot>"""
-    child, origin, axis = joint_frames(description, ['pivot'])['pivot']
-    assert child == 'arm'
-    # The hull is yawed 90 deg: its x is the root's y; the flipped joint frame turns y into -y, i.e. root +x.
-    assert np.allclose(origin, [0.0, 0.2, 0.1], atol=1e-6)
-    assert np.allclose(axis, [1.0, 0.0, 0.0], atol=1e-6)
-    assert joint_frames(description, ['missing']) == {}

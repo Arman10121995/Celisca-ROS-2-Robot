@@ -1006,11 +1006,9 @@ class IsaacSpawner(Node):
             # The runtime runs the same law on the contacts (robot_lab_utils.track_drive).
             masses = {link.get('name'): float(link.find('inertial/mass').get('value'))
                       for link in tree.iter('link') if link.find('inertial/mass') is not None}
-            from robot_lab_utils.track_drive import joint_efforts, joint_frames
-            # Flipper axles in the root frame: a flipper contact also moves with its joint rate.
+            from robot_lab_utils.track_drive import joint_efforts
             cfg['tracks'] = dict(config=self._track_config, mass=mass, masses=masses, base=base,
-                                 efforts=joint_efforts(urdf),
-                                 flipper_frames=joint_frames(urdf, list(self._track_config.get('flippers') or {})))
+                                 efforts=joint_efforts(urdf))
         if self._amphibious and not robot_free:
             cfg['amphibious'] = dict(config=json.loads(self._amphibious), description=urdf)
         # MOLAR's deck belt (R11): the runtime gives the deck a PhysX surface

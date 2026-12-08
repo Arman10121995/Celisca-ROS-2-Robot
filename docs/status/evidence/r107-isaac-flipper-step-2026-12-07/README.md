@@ -1,8 +1,13 @@
-# R10.7: why the Isaac tracked vehicle reared at the step, and three fixes (December 7–8, 2026)
+# R10.7: why the Isaac tracked vehicle reared at the step, and how it now climbs (December 7–8, 2026)
 
-**Status: implemented, experimental. The single step is crossed 3/3 on
-Isaac; the five-step flight and up-and-over are not completed, but no longer
-roll over.**
+**Status: implemented, experimental. Every stair case now passes on Isaac
+as on MuJoCo:**
+
+- the automatic-flipper step, 6 of 6 since fix 3;
+- the five-step flight (all five steps, ledge stop at x 2.58);
+- up and over (to x 6.0 in 92.6–92.7 s; MuJoCo 92.8 s).
+
+The final law is fix 1 plus fix 3 below. Fix 2 was removed.
 
 - **Diagnosis.** The Isaac track law integrated jitter into a full forward push with a zero
   command. PhysX's reported angular rate carries contact jitter, and the law
@@ -40,6 +45,12 @@ roll over.**
     - the flight and up-and-over cases stayed upright;
     - the flippers never fell more than 0.5 rad behind their targets;
     - the efforts follow the servo law.
+- **Fix 2 removed** (`norate-*`, `final-*`, December 8).
+  - With fix 3 in place, the flipper joint-rate term kicked the hull's yaw
+    at each riser, and the flight and up-and-over stopped in the policy's
+    hold.
+  - Without it, both courses complete.
+  - It had only compensated for the wrongly bounded flipper joints.
 
 ## Protocol
 
@@ -236,35 +247,50 @@ maximum joint velocity of 17.19 deg/s. That is the URDF's
   cases end in the flipper policy's hold, below the heights MuJoCo and
   PyBullet reach.
 
+## Removing fix 2 (`norate-*`, then `final-*`, December 8)
+
+**Test.** The experiment (`run_norate.sh`) built the runtime without the
+flipper joint-rate term, with fix 3 kept. The term was then deleted from the
+source, together with its URDF helper (`track_drive.joint_frames`) and the
+spawner's `flipper_frames`. The confirmation round (`run_final.sh`) ran on
+that code.
+
+| Case | Fixes 1 + 2 + 3 (`vmax-*`) | Without fix 2 (`norate-*`) | Final code (`final-*`) | MuJoCo (Nov 21) |
+|---|---|---|---|---|
+| Step, auto | 3/3, tilt 0.31–0.35 | 2/2, tilt 0.341, 0.339, roll 0.018 | crossed, tilt 0.339 | crossed |
+| Step, fixed flippers | 0.661, not crossed | — | 0.664, not crossed | 0.657, not crossed |
+| Five-step flight | first step, then hold | **5 steps**, max z 0.937, ledge x 2.58 | **5 steps**, 0.937, ledge x 2.58 | 5 steps, 0.93, ledge x 2.53–2.54 |
+| Up and over | three climbs, then hold | **passed**, x 6.0 at 92.7 s | **passed**, 92.6 s | passed, 92.8 s |
+| Max roll (flight / over) | 0.50 / 0.56 | 0.027 / 0.051 | 0.027 / 0.068 | 0.02–0.06 / 0.07–0.09 |
+| Flat probe, forward / turn | — | — | 1.041 m / 1.457 rad | — |
+| Nav2 goal | 0.012 m | — | 0.047 m | — |
+
+**Reading.**
+
+- Without the term, the hull no longer drifts sideways on the treads (flight
+  end y −4.04 to −4.08, MuJoCo −4.00), and the roll stays below 0.07 rad.
+- The Isaac vehicle now climbs, descends and stops at the ledge as on
+  MuJoCo.
+
 ## Still open
 
-- **Isaac flight and up-and-over.** With fix 3 both stay upright but end in
-  the flipper policy's hold. The traces show why:
-  - The hull drifts sideways while climbing: y −4.0 → −4.41 in the flight,
-    −4.0 → −3.64 up and over. MuJoCo ends the flight at y −4.003.
-  - It then meets the next riser at an angle, rolls past the policy's
-    0.35 rad limit (0.363 and −0.398 rad) and holds. The roll never falls
-    below the 0.245 rad release.
-  - The track log shows a yaw kick at each riser contact, up to −0.87 rad/s
-    with zero turn commanded. After it the per-side traction integrals
-    diverge: left 0.8–1.0, right −0.3 to 0.25.
-  - Next: compare the yaw rate at the same riser on MuJoCo, and whether the
-    flipper joint-rate term (fix 2) at the now-unbounded flipper rates
-    drives the kick. MuJoCo and PyBullet climb all five steps.
-- **Scope.** Only the articulated-flipper variants on Isaac use fix 2. Fix 1
-  applies to every Isaac track run. The fixed-flipper `lab_tracked` probe and
+- **Repeats.** The flight and up-and-over have two Isaac runs each with
+  the final law. More repeats belong to validation.
+- **Scope.** Fix 1 applies to every Isaac track run, fix 3 to the
+  articulated-flipper variants. The fixed-flipper `lab_tracked` probe and
   Nav2 goal still pass.
 
 ## Files
 
 - **Scripts.** `run_diag.sh` (`CASE=fixed-diag2` for the second log),
   `run_fix.sh`, `run_effort.sh`, `run_gains.sh`, `run_gains2.sh`,
-  `run_joint_rate.sh`, `run_leak.sh`, `run_far.sh`, `run_vmax.sh`, with `progress*.txt`.
+  `run_joint_rate.sh`, `run_leak.sh`, `run_far.sh`, `run_vmax.sh`, `run_norate.sh`, `run_final.sh`, with `progress*.txt`.
 - **Leak patch.** `stopped-bias-leak.patch` (removed from the source).
 - **Per case.** `<case>/result.json`, `crossing.json` and `track-log.txt`;
   `result-summary.json` for the course cases.
 - **Regression checks.** `fix-probe.txt`, `rate-probe.txt`, `leak-probe.txt`,
-  `vmax-probe.txt`, `fix-nav1-result.json`, `rate-nav1-result.json`,
-  `leak-nav1-result.json`, `vmax-nav1-result.json`.
+  `vmax-probe.txt`, `final-probe.txt`, `fix-nav1-result.json`,
+  `rate-nav1-result.json`, `leak-nav1-result.json`, `vmax-nav1-result.json`,
+  `final-nav1-result.json`.
 - **Hashes.** `runtime-sha256.txt` covers the launch logs, traces and results
   in `robot_lab_runtime/r107-isaac-flipper-step-20261207`.
