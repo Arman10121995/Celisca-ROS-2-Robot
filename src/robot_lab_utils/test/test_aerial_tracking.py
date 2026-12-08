@@ -184,14 +184,32 @@ def test_walkway_lines_extend_beyond_where_a_group_was_seen():
     # V5 traffic 2026-12-08: a group seen walking away (-y) along x = -3 between y = -2 and -8 later came
     # back across the route at y = 0; the walkway must reach y = 0 although nobody was seen there.
     memory = at.WalkwayMemory()
-    for k, y in enumerate(np.arange(-2., -8.1, -.5)):
-        tracks = [make_track((-3. + dx, y, 1.), (0., -1., 0.), radius=.3) for dx in (-.9, 0., .9)]
-        memory.record(tracks, now=k * .5)
+    group = [make_track((-3. + dx, -2., 1.), (0., -1., 0.), radius=.3) for dx in (-.9, 0., .9)]
+    for k in range(13):
+        for track in group:
+            track.x[1] = -2. - .5 * k
+        memory.record(group, now=k * .5)
     assert 1 <= len(memory.lines) <= 3                 # one line per lane, not one per sighting
     columns = memory.columns()
     near = [c for c in columns if abs(c[1]) < .3 and abs(c[0] + 3.) < 1.]
     assert near and all(c[2] >= .6 for c in near) and all(c[3] < 1. < c[4] for c in near)
-    assert max(c[1] for c in columns) == pytest.approx(-2. + at.WALKWAY_EXTEND_M, abs=.6)
+    assert max(c[1] for c in columns) == pytest.approx(-3. + at.WALKWAY_EXTEND_M, abs=.6)
+
+
+def test_walkway_lines_follow_observed_travel_not_a_swinging_velocity():
+    # A merged group's Kalman velocity swung sideways; the line follows where the track actually went.
+    memory = at.WalkwayMemory()
+    track = make_track((0., 0., 1.), (1., 1., 0.))     # velocity says 45 deg
+    for k in range(6):
+        track.x[:2] = (0., .3 * k)                     # it walks straight along +y
+        memory.record([track], now=k * .3)
+    (line,) = memory.lines.values()
+    assert abs(math.cos(line['heading'])) < .05        # along y
+    jumpy = make_track((5., 0., 1.), (0., 1., 0.))
+    for k, x in enumerate((5., 5.6, 5., 5.6, 5.)):      # sideways jumps: not a straight path
+        jumpy.x[:2] = (x, .3 * k)
+        memory.record([jumpy], now=10. + k * .3)
+    assert len(memory.lines) == 1
 
 
 def test_walkway_lines_ignore_coasting_and_slow_tracks():
@@ -200,3 +218,35 @@ def test_walkway_lines_ignore_coasting_and_slow_tracks():
     coasting.stamp, coasting.seen = 5., 3.             # unseen for 2 s: its velocity is a prediction
     memory.record([coasting, make_track((0., 4., 1.), (.1, 0., 0.))], now=5.)
     assert memory.lines == {} and memory.columns() == []
+
+
+def test_a_car_half_in_view_is_tracked_as_moving():
+    # The camera at the origin looks +x (36 deg half view); a 4.2 m car drives +y at 4 m/s with its side
+    # face at x = 4.1 and is cut by the view's side for most of the window: only its leading end is its own
+    # (2026-12-08). The camera sees the face, not the car's width.
+    view = dict(origin=(0., 0.), heading=0., half_fov=math.radians(36.), max_range=8.)
+    edge = 4.1 * math.tan(view['half_fov'])                   # y of the view's side at the face
+    tracker, flags = at.Tracker(), []
+    for k in range(10):
+        t, front = k * .2, -4. + 4. * k * .2                     # leading end at y = front, moving +y
+        low, high = max(front - 4.2, -edge), min(front, edge)
+        if high - low < .6:
+            continue
+        points = slab_points(4.1, 4.4, low, high)
+        tracker.update(at.cluster_points(points, voxel=.3, min_points=3, view=view), t)
+        flags.append(any(track.moving() for track in tracker.tracks))
+    assert len(tracker.tracks) == 1 and tracker.tracks[0].radius > at.MAX_OBJECT_RADIUS
+    assert sum(flags) >= 3                                       # moving while it crosses the view
+
+
+def test_scenery_revealed_at_the_side_of_a_turning_view_is_not_moving():
+    # The drone yaws, so a long static wall comes into view from its far end; that end stays put.
+    tracker = at.Tracker()
+    for k in range(15):
+        heading = math.radians(-50. + 3. * k)
+        view = dict(origin=(0., 0.), heading=heading, half_fov=math.radians(36.), max_range=8.)
+        edge_y = 4. * math.tan(heading + view['half_fov'])      # wall at x = 4 is seen up to the view's side
+        points = slab_points(3.8, 4.2, -3., min(edge_y, 3.))
+        tracker.update(at.cluster_points(points, voxel=.3, min_points=3, view=view), k * .1)
+    big = [t for t in tracker.tracks if t.radius > at.MAX_OBJECT_RADIUS]
+    assert big and not any(t.moving() for t in big)

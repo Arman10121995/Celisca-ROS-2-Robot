@@ -1,7 +1,7 @@
 # V5: a car and a crowd cross the drone's route (December 8, 2026)
 
-**Status: implemented, experimental. 3/3 on the final world, after two
-superseded rounds.**
+**Status: implemented, experimental. 3/3 in the final configuration, after
+four superseded rounds.**
 
 The RGB-D X500 flight with moving obstacles now has a vehicle and a crowd,
 the two cases V5 still listed after the
@@ -54,41 +54,66 @@ obstacles:
   - Scenery coming into view fails this test: one end is its real edge, the
     other the edge of the view.
   - Clusters now carry their horizontal box.
+  - **Using the camera's view.** The depth decoder passes the camera's view
+    in the map frame (position, heading, horizontal half-angle, 8 m range).
+    Each cluster then carries the two ends of its main horizontal axis,
+    each flagged as clipped when it is within 3° of the side of the view or
+    near the range limit. A large cluster counts as moving when an
+    unclipped end moved at 0.3 m/s or more, compared with the latest frame
+    at least 0.6 s back in which that end was also unclipped. Two such ends
+    must agree.
 - **Walkway lines** (`WalkwayMemory`; `px4_planning.walkway`).
   - Each moving track seen in the current frame also marks its line of
     travel, extended 8 m beyond both ends of where it was seen.
+  - The line's direction is the track's own observed travel over at least
+    1 s: at least 0.5 m long, with no point more than 0.25 m off the chord.
+    Lines from the Kalman velocity ran diagonally for groups that merged
+    and split.
   - The walkway hold (look both ways, then cross or overfly) now meets these
     lines as well as the swept columns.
   - Map filtering still uses only the observed swept columns, so nothing
     static is removed along an extended line.
   - The walkway scan stops walking the route once it is past the lookahead
     with nothing found.
-- **Planner diagnostics.** The sensor-loss state now carries its reason:
-  the depth decode error, or how long there has been no depth frame.
+- **Planner diagnostics.**
+  - The sensor-loss state now carries its reason: the depth decode error,
+    or how long there has been no depth frame.
+  - The obstacle state lists up to 12 walkway lines, and the probe records
+    them once a second.
 - **Tests.**
   - **Tracker:** a crossing car is tracked as moving; scenery coming into
     view is not.
   - **Walkway lines:** they extend past where a group was seen, and ignore
     coasting and slow tracks.
   - **Planner:** it holds at a walkway known only from an extended line.
-  - **Result:** 27 tracker, floor-filter, walkway and planner-interrupt
-    tests pass (`walkway-tests.log`).
+  - **Final configuration:** a half-visible car, and lines that follow
+    observed travel rather than a swinging velocity, are covered too.
+  - **Result:** 30 tracker, floor-filter, walkway and planner-interrupt
+    tests pass (`view-tests.log`).
 
 ## Results
 
 | Round | Run | Goal | Closest person | Closest car | Holds / replans / evasions | Result |
 |---|---|---|---|---|---|---|
-| Final, 50 m field (`field-*`) | 1 | 169 s | 1.683 m | 1.702 m | 1 / 4 / 4 | **passed** |
-| | 2 | 171 s | 1.751 m | 1.948 m | 1 / 1 / 1 | **passed** |
-| | 3 | 168 s | 1.745 m | 1.936 m | 1 / 1 / 1 | **passed** |
+| Final: view-aware tracks, observed-travel lines, 50 m field (`view-*`) | 1 | 172 s | 1.718 m | 1.947 m | 2 / 0 / 0 | **passed** |
+| | 2 | 190 s | 1.895 m | 1.961 m | 2 / 1 / 1 | **passed** |
+| | 3 | 158 s | 2.261 m | 1.985 m | 1 / 1 / 1 | **passed** |
 
-Every final run landed 17.8–18.1 s after the camera was cut. The only
+Every final run landed 17.9–18.4 s after the camera was cut. The only
 sensor-loss reason recorded was the intended one ("no depth frame").
 
-**Vehicle tracking is weak.** In the final runs a moving track wider than
-1.5 m (the car) appeared in only 4–5 of about 170 one-second samples per
-flight. The car was mostly avoided because the drone crossed above it, not
-because it was predicted.
+**Vehicle tracking stays weak.** A moving track wider than 1.5 m (the car)
+appeared in 2–14 of about 170 one-second samples per flight, against 4–5
+before the view-aware check. The car was avoided mostly because the drone
+crossed above it.
+
+**Why the camera limits it.**
+- Most car sightings were near the 8 m depth limit. There the visible part
+  of a car crossing sideways is the chord inside the range circle, which
+  hardly moves while the car drives through it. That looks the same as
+  scenery and cannot be told apart from one camera.
+- Closer in, the 72° view is cut on both sides by the 4.2 m car for much of
+  its crossing.
 
 ## Superseded rounds
 
@@ -100,11 +125,20 @@ because it was predicted.
 | `superseded-walkway-round/` | 1 | passed (person 1.882 m, car 2.04 m; 4 walkway holds) | — |
 | | 2 | passed narrowly (person 0.681 m, car 0.70 m) | see below |
 | | 3 | sensor-loss landing at x 8.8, reason "Insufficient valid depth" | 50 m field |
+| `superseded-field-round/` | 1–3 | passed (people at least 1.683 m, car 1.702 m) | lines from observed travel (walkway run 2's diagonal lines) |
+| `superseded-travel-round/` | 1, 2 | passed (people 1.676 and 1.612 m) | — |
+| | 3 | passed narrowly: **0.742 m** from a person | walkway list recorded for diagnosis; view-aware vehicle tracks |
 
 **Walkway run 2.** The group was seen as a merged cluster whose velocity
 had a sideways component. Some of the extended lines therefore ran
 diagonally and already covered the drone. A drone already inside a walkway
 gets only the evasive climb, not a hold, so it crossed 0.6 m above heads.
+
+**Travel run 3.** The group repeated the first round's case: it walked away
+from the route, out of view at about 104 s, and turned back. The drone kept
+executing at 1.2 m until it climbed at 108 s. Which walkway lines existed
+then was not recorded; the probe now records them. The final round did not
+repeat the case closer than 1.7 m.
 
 **The field edge.** Over walkways the drone flies at up to 3.4 m, where its
 level depth camera first meets the ground about 6 m ahead. On the 30 m
@@ -117,22 +151,23 @@ the test world was made 50 m instead.
 
 - **Vehicle tracking** is weak (above). A car that crosses at the drone's
   height without an overflight remains untested.
-- **Diagonal lines.** A merged cluster's sideways velocity can produce
-  diagonal walkway lines that cover the drone, which then relies on the
-  evasive climb.
+- **A group that turns back out of view** can still reach the route before
+  a walkway hold. Over the six flights with observed-travel lines the
+  closest approach was 0.742 m.
 - **Scope.** Three runs of the final configuration, one world and one
   route. Gazebo only.
 
 ## Reproduce
 
 ```bash
-docs/status/evidence/v5-traffic-2026-12-08/run_field.sh      # build, three flights on the 50 m field
+docs/status/evidence/v5-traffic-2026-12-08/run_view.sh       # tests, build, three flights (final configuration)
 ```
 
 **Files.**
 
-- **Scripts.** `run_round.sh` and `run_walkway.sh` produced the superseded
-  rounds; `progress.txt` holds their exit codes.
+- **Scripts.** `run_round.sh`, `run_walkway.sh`, `run_field.sh` and
+  `run_travel.sh` produced the superseded rounds; `progress.txt` holds
+  their exit codes.
 - **Runtime.** Logs, launch output and reports are on the SSD under
   `robot_lab_runtime/v5-traffic-20261208`. Their hashes are in
   `runtime-sha256.txt`.

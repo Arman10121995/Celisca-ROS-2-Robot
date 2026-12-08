@@ -428,3 +428,9 @@ choices.
 | 12-08 | V5 | Recorded weak car tracking as a limit instead of tuning further | The drone avoided the car in every final run; tracking it reliably needs partial-view handling beyond this round |
 | 12-08 | V3 | Ran 4WS/mecanum on nav_warehouse seed 1 and nav_obstacle seed 2 with the November 21 protocol unchanged | The open V3 item was more maps; the same robot radius and pass rule keep the cells comparable with November |
 | 12-08 | R9.3 | Regenerated the support matrix in a new dated folder | A new day's round; the December 7 folder stays as recorded |
+| 12-08 | V5 | Took walkway line directions from each track's observed travel over 1 s instead of its Kalman velocity | A merging and splitting group swung the velocity sideways, and diagonal 8 m lines covered the drone, leaving it only the evasive climb |
+| 12-08 | V5 | Passed the camera's view to the clusterer and let only unclipped ends decide vehicle motion | A car is rarely whole in a forward view; the whole-extent test rejected it with the scenery it was meant to reject |
+| 12-08 | V5 | Stopped improving car tracking after the view-aware round | Most sightings sit near the 8 m depth limit, where a crossing car's visible chord does not move; one camera cannot separate it from scenery there |
+| 12-08 | V10 | Declined the cross-track bisect | It needs an October-revision build beside the current tree (a second checkout, against the master-only rule) for a 0.44 cm mean effect that left the ranking unchanged |
+| 12-08 | I6/I8 | Did not port the hands or Stretch to other backends | They run on MuJoCo-only features (Menagerie MJCF, mujoco.pid plugin, tendons, equality-coupled linkages); a port is a per-backend re-implementation, not an adapter change |
+| 12-08 | V7 | Left the Gazebo hexapod AMCL jump open | One case in three; gait runs record no scans, so a parameter change could not be tied to a cause |

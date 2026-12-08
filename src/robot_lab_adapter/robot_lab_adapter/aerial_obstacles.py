@@ -1,4 +1,5 @@
 """Bounded RTAB-Map/depth ingestion, separate from the FCU setpoint loop."""
+import math
 import queue
 import threading
 import time
@@ -138,9 +139,15 @@ class AerialObstacles:
             points, metadata = depth_points(image, info.k)
         # TF can arrive just after a frame. Wait here, never in a ROS/FCU callback.
         deadline = time.monotonic()+.12
+        view = None
         while True:
             try:
                 points = self.transform(message, points)
+                if kind == 'depth':
+                    # The camera's horizontal view in the map frame: optical z is forward (2026-12-08).
+                    camera = self.transform(message, np.array([[0., 0., 0.], [0., 0., 1.]]))
+                    view = dict(origin=camera[0, :2], heading=math.atan2(*(camera[1, 1::-1]-camera[0, 1::-1])),
+                                half_fov=math.atan(info.width/2./info.k[0]), max_range=metadata['max_range_m'])
                 break
             except Exception:
                 if time.monotonic() >= deadline or self.closed.is_set():
@@ -157,12 +164,12 @@ class AerialObstacles:
         # Clusters for moving-obstacle tracking (R5.11): the depth voxel centres (about 1000, not the
         # raw ~36000 points, which delayed this worker past the freshness limit) that lie neither on
         # the ground nor within 0.35 m of the known static world.
-        clusters = self.unexplained_clusters(layer) if kind == 'depth' else []
+        clusters = self.unexplained_clusters(layer, view) if kind == 'depth' else []
         return dict(sequence=sequence, layer=layer, received=received, clusters=clusters,
             stamp=message.header.stamp.sec+message.header.stamp.nanosec*1e-9,
             source_frame=message.header.frame_id, frame='map', **metadata)
 
-    def unexplained_clusters(self, layer):
+    def unexplained_clusters(self, layer, view=None):
         centres = np.asarray(layer.centres)
         floor = getattr(self, 'ground_z', None)
         if floor is not None and len(centres):
@@ -178,7 +185,7 @@ class AerialObstacles:
         if static is not None and len(centres):
             keep = [static.clearance(point) > .35 for point in centres[:3000]]
             centres = centres[:3000][np.asarray(keep, dtype=bool)]
-        return cluster_points(centres, voxel=.3, min_points=3) if len(centres) else []
+        return cluster_points(centres, voxel=.3, min_points=3, view=view) if len(centres) else []
 
     def work(self):
         while not self.closed.is_set():
@@ -302,6 +309,8 @@ class AerialObstacles:
         result['moving_tracks'] = len(self.moving_tracks())
         result['swept_columns'] = len(self.swept.columns)
         result['walkway_lines'] = len(self.walkways.lines)
+        result['walkways'] = [[round(math.degrees(line['heading'])), round(line['offset'], 2), round(line['low'], 1),
+                               round(line['high'], 1)] for line in list(self.walkways.lines.values())[:12]]
         result['depth_clusters'] = len(self.depth['clusters']) if self.depth else None
         for kind in ('map', 'depth'):
             value = getattr(self, kind)

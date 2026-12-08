@@ -132,7 +132,10 @@ def test_holds_at_a_walkway_known_only_from_an_extended_line(monkeypatch):
     p.obstacles.swept.record([walker(y, -1.) for y in (-6., -5., -4.)], now=0.)
     assert p.walkway(controller.route) is None                  # the swept columns alone miss the route
     p.obstacles.walkways = at.WalkwayMemory()
-    p.obstacles.walkways.record([walker(y, -1.) for y in (-6., -5., -4.)], now=0.)
+    seen = walker(-4., -1.)
+    for k in range(5):                                          # walking from y = -4 to -6, away from the route
+        seen.x[1] = -4. - .5 * k
+        p.obstacles.walkways.record([seen], now=k * .5)
     found = p.walkway(controller.route)
     assert found and found['column'][0] == pytest.approx(5., abs=.01) and not found['inside']
     run(.05)

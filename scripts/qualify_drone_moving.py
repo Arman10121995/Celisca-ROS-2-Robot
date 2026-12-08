@@ -333,7 +333,8 @@ def main():
         if not track_history or time.monotonic() - started - track_history[-1][0] >= 1.:
             track_history.append((round(time.monotonic() - started, 2), status.get('position_enu'),
                                   len(obstacles.get('tracks') or []), obstacles.get('moving_tracks'),
-                                  [(tr['position'], tr['radius'], tr['moving']) for tr in (obstacles.get('tracks') or [])[:6]]))
+                                  [(tr['position'], tr['radius'], tr['moving']) for tr in (obstacles.get('tracks') or [])[:6]],
+                                  obstacles.get('walkways')))        # [heading deg, offset, low, high] (2026-12-08)
         loss = data.get('sensor_loss') or {}
         reason = re.sub(r'[0-9.]+ s', 'N s', loss.get('reason') or '')      # one entry per kind of loss
         if loss.get('state') == 'holding' and reason and reason not in report.setdefault('sensor_loss_reasons', []):

@@ -40,6 +40,11 @@ MAX_VEHICLE_RADIUS = 3.
 RIGID_WINDOW_S = .6
 RIGID_TOLERANCE_M = .4
 RIGID_TOLERANCE = .2       # of the extent's mean displacement
+# A car is rarely whole in a forward camera's view: the end at the edge of the view moves with the view,
+# not the car, and the whole-extent test then failed (a moving car track in 4-5 of about 170 samples,
+# 2026-12-08). With the camera's view known, each cluster carries the two ends of its main horizontal axis
+# and whether each is clipped (at the side of the view or the depth range); only unclipped ends count.
+CLIP_MARGIN = math.radians(3.)
 # A camera at drone height sees only part of a person (tracks 0.5-0.8 m tall, 2026-11-13), and a drone
 # then passed 0.4 m over a walker's head. An object that stands on the ground (its seen bottom within
 # GROUNDED_M of it) is assumed to reach at least MIN_STANDING_HEIGHT_M: a stated prior, not a measurement.
@@ -47,12 +52,14 @@ GROUNDED_M = .8
 MIN_STANDING_HEIGHT_M = 2.
 
 
-def cluster_points(points, voxel=.25, min_points=12, max_clusters=40, floor_z=None):
-    """[(centroid, radius, count, z_low, z_high, box)] of connected voxel groups (26-neighbour).
+def cluster_points(points, voxel=.25, min_points=12, max_clusters=40, floor_z=None, view=None):
+    """[(centroid, radius, count, z_low, z_high, box[, ends])] of connected voxel groups (26-neighbour).
 
     ``radius`` is horizontal and ``z_low``/``z_high`` the vertical extent: a person is a column from
     the ground to the head, not a sphere around its centroid (a drone passed 0.3 m over a walker's head
     when tracks were spheres, 2026-11-13). ``box`` is the horizontal extent (x_min, y_min, x_max, y_max).
+    With ``view`` (dict origin, heading, half_fov, max_range: the camera in the same frame) each cluster
+    also has ``ends``: ((xy, clipped), (xy, clipped)) at the ends of its main horizontal axis.
     """
     from scipy import ndimage
     points = np.asarray(points, dtype=float)
@@ -77,19 +84,39 @@ def cluster_points(points, voxel=.25, min_points=12, max_clusters=40, floor_z=No
             continue
         centroid = members.mean(axis=0)
         radius = float(np.max(np.linalg.norm(members[:, :2] - centroid[:2], axis=1))) + voxel / 2
-        clusters.append((centroid, radius, len(members), float(members[:, 2].min()) - voxel / 2,
-                         float(members[:, 2].max()) + voxel / 2,
-                         np.concatenate([members[:, :2].min(axis=0), members[:, :2].max(axis=0)])))
+        cluster = (centroid, radius, len(members), float(members[:, 2].min()) - voxel / 2,
+                   float(members[:, 2].max()) + voxel / 2,
+                   np.concatenate([members[:, :2].min(axis=0), members[:, :2].max(axis=0)]))
+        clusters.append(cluster + (cluster_ends(members[:, :2], view),) if view is not None else cluster)
     clusters.sort(key=lambda c: -c[2])
     return clusters[:max_clusters]
+
+
+def cluster_ends(xy, view):
+    """((xy, clipped), (xy, clipped)): the extreme points along the main horizontal axis, and whether
+    each lies at the side of the camera's view or near its depth range (so may not be the object's end)."""
+    centred = xy - xy.mean(axis=0)
+    axis = np.linalg.eigh(centred.T @ centred)[1][:, -1] if len(xy) > 1 else np.array([1., 0.])
+    along = centred @ axis
+    origin = np.asarray(view['origin'], dtype=float)[:2]
+    ends = []
+    for point in (xy[np.argmin(along)], xy[np.argmax(along)]):
+        offset = point - origin
+        bearing = math.atan2(offset[1], offset[0]) - view['heading']
+        bearing = math.atan2(math.sin(bearing), math.cos(bearing))
+        clipped = (abs(bearing) > view['half_fov'] - CLIP_MARGIN
+                   or float(np.linalg.norm(offset)) > view['max_range'] - .3)
+        ends.append((point.copy(), bool(clipped)))
+    return tuple(ends)
 
 
 class Track:
     _ids = itertools.count(1)
 
-    def __init__(self, centroid, radius, stamp, z_low=None, z_high=None, box=None):
+    def __init__(self, centroid, radius, stamp, z_low=None, z_high=None, box=None, ends=None):
         self.id = next(Track._ids)
         self.boxes = [] if box is None else [(stamp, np.asarray(box, dtype=float))]
+        self.ends = [] if ends is None else [(stamp, ends)]
         self.z_low = float(centroid[2] - radius) if z_low is None else z_low
         self.z_high = float(centroid[2] + radius) if z_high is None else z_high
         self.x = np.concatenate([centroid, np.zeros(3)])
@@ -109,10 +136,13 @@ class Track:
         self.P = F @ self.P @ F.T + Q
         self.stamp = stamp
 
-    def correct(self, centroid, radius, r=.05, z_low=None, z_high=None, box=None):
+    def correct(self, centroid, radius, r=.05, z_low=None, z_high=None, box=None, ends=None):
         if box is not None:
             self.boxes.append((self.stamp, np.asarray(box, dtype=float)))
             self.boxes = [b for b in self.boxes if self.stamp - b[0] <= 2 * RIGID_WINDOW_S]
+        if ends is not None:
+            self.ends.append((self.stamp, ends))
+            self.ends = [e for e in self.ends if self.stamp - e[0] <= 3 * RIGID_WINDOW_S]
         if z_low is not None:
             self.z_low, self.z_high = min(self.z_low, z_low), max(self.z_high, z_high)   # the extent seen so far
         H = np.hstack([np.eye(3), np.zeros((3, 3))])
@@ -138,7 +168,10 @@ class Track:
         return float(np.linalg.norm(self.velocity[:2]))
 
     def rigid(self):
-        """Both ends of the horizontal extent moved together over the last RIGID_WINDOW_S."""
+        """Both ends of the horizontal extent moved together over the last RIGID_WINDOW_S (with the
+        camera's view known: the unclipped ends moved, and together)."""
+        if self.ends:
+            return self.ends_rigid()
         if len(self.boxes) < 2:
             return False
         now, box = self.boxes[-1]
@@ -148,6 +181,31 @@ class Track:
         low, high = box[:2] - past[-1][1][:2], box[2:] - past[-1][1][2:]
         moved = .5 * (np.linalg.norm(low) + np.linalg.norm(high))
         return bool(np.linalg.norm(low - high) <= RIGID_TOLERANCE_M + RIGID_TOLERANCE * moved)
+
+    def ends_rigid(self):
+        """An unclipped end moved at MOVING_SPEED or more, each compared with the latest frame at least
+        RIGID_WINDOW_S back in which that end was unclipped too; two such ends must move together."""
+        now, current = self.ends[-1]
+        velocities = []
+        for index, (point, clipped) in enumerate(current):
+            if clipped:
+                continue
+            for then, old in reversed(self.ends[:-1]):
+                if now - then < RIGID_WINDOW_S:
+                    continue
+                straight = sum(np.linalg.norm(c[0] - o[0]) for c, o in zip(current, old))
+                swapped = sum(np.linalg.norm(c[0] - o[0]) for c, o in zip(current, old[::-1]))
+                match = (old if straight <= swapped else old[::-1])[index]
+                if not match[1]:
+                    velocities.append((point - match[0]) / (now - then))
+                    break
+        if not velocities:
+            return False
+        speeds = [float(np.linalg.norm(v)) for v in velocities]
+        tolerance = RIGID_TOLERANCE_M / RIGID_WINDOW_S + RIGID_TOLERANCE * float(np.mean(speeds))
+        if len(velocities) == 2 and np.linalg.norm(velocities[0] - velocities[1]) > tolerance:
+            return False
+        return max(speeds) >= MOVING_SPEED
 
     def moving(self):
         if self.frames < MIN_FRAMES or self.speed < MOVING_SPEED:
@@ -193,7 +251,7 @@ class Tracker:
             if distance > GATE_M + self.tracks[t].speed * .5:
                 continue
             self.tracks[t].correct(clusters[i][0], clusters[i][1], z_low=_low(clusters[i]), z_high=_high(clusters[i]),
-                                   box=_box(clusters[i]))
+                                   box=_box(clusters[i]), ends=_ends(clusters[i]))
             used_tracks.add(t)
             unmatched.remove(i)
         for t, track in enumerate(self.tracks):
@@ -203,7 +261,7 @@ class Tracker:
                        or (track.moving() and track.unseen_s <= COAST_S)]
         for i in unmatched:
             self.tracks.append(Track(clusters[i][0], clusters[i][1], stamp, _low(clusters[i]), _high(clusters[i]),
-                                     _box(clusters[i])))
+                                     _box(clusters[i]), _ends(clusters[i])))
         if self.ground_z is not None:
             for track in self.tracks:
                 if track.z_low <= self.ground_z + GROUNDED_M:
@@ -225,6 +283,10 @@ def _high(cluster):
 
 def _box(cluster):
     return cluster[5] if len(cluster) > 5 else None
+
+
+def _ends(cluster):
+    return cluster[6] if len(cluster) > 6 else None
 
 
 def _segment_distance(p, a, b):
@@ -277,6 +339,13 @@ class SweptMemory:
 WALKWAY_EXTEND_M = 8.
 WALKWAY_ANGLE_BIN = math.radians(15.)
 WALKWAY_OFFSET_BIN = 1.
+# A line's direction is the track's own observed travel over at least WALKWAY_WINDOW_S, at least
+# WALKWAY_MIN_TRAVEL_M long, with no point farther than WALKWAY_STRAIGHT_M from the chord. The Kalman
+# velocity of a group that merges and splits swung sideways, and diagonal lines extended 8 m covered the
+# drone itself, which then only climbed instead of holding (0.68 m over heads, 2026-12-08).
+WALKWAY_WINDOW_S = 1.
+WALKWAY_MIN_TRAVEL_M = .5
+WALKWAY_STRAIGHT_M = .25
 
 
 class WalkwayMemory:
@@ -285,22 +354,43 @@ class WalkwayMemory:
     A group seen walking away from the route turned back out of the forward camera's view and came
     across it 0.25 m from the drone: the swept columns covered y -2 .. -8, where the group had been seen,
     not the route at y = 0, so no walkway hold was made (V5 traffic, 2026-12-08). People and vehicles
-    keep to lines, so each moving track seen in the current frame also marks its line of travel,
-    ``extend`` beyond both ends of what was seen. Only the walkway hold uses these columns; map
+    keep to lines, so each moving track seen in the current frame also marks its line of travel
+    (its observed path over the last WALKWAY_WINDOW_S, not its instantaneous velocity), ``extend``
+    beyond both ends of what was seen. Only the walkway hold uses these columns; map
     filtering keeps the observed swept columns, so nothing static is removed along an extended line.
     """
 
     def __init__(self, extend=WALKWAY_EXTEND_M, spacing=.5, pad=.3, memory_s=300., max_lines=64):
         self.extend, self.spacing, self.pad, self.memory_s, self.max_lines = extend, spacing, pad, memory_s, max_lines
-        self.lines = {}
+        self.lines, self.paths = {}, {}
+
+    def travel(self, track, now):
+        """Unit direction of the track's straight observed travel over the window, or None."""
+        path = self.paths.setdefault(track.id, [])
+        path.append((now, np.asarray(track.position[:2], dtype=float).copy()))
+        while len(path) > 2 and now - path[1][0] >= WALKWAY_WINDOW_S:
+            path.pop(0)                                # keep one sample at or beyond the window
+        start, end = path[0][1], path[-1][1]
+        chord = end - start
+        length = float(np.linalg.norm(chord))
+        if now - path[0][0] < WALKWAY_WINDOW_S or length < WALKWAY_MIN_TRAVEL_M:
+            return None
+        u = chord / length
+        if max(abs(u[0] * (q[1] - start[1]) - u[1] * (q[0] - start[0])) for _, q in path) > WALKWAY_STRAIGHT_M:
+            return None
+        return u
 
     def record(self, tracks, now):
         bins = int(round(math.pi / WALKWAY_ANGLE_BIN))
+        seen = set()
         for track in tracks:
-            velocity = np.asarray(track.velocity[:2], dtype=float)
-            if np.linalg.norm(velocity) < MOVING_SPEED or track.unseen_s > 0.:
+            if np.linalg.norm(track.velocity[:2]) < MOVING_SPEED or track.unseen_s > 0.:
                 continue
-            heading = math.atan2(velocity[1], velocity[0]) % math.pi          # a line: either direction
+            seen.add(track.id)
+            travel = self.travel(track, now)
+            if travel is None:
+                continue
+            heading = math.atan2(travel[1], travel[0]) % math.pi              # a line: either direction
             u = np.array([math.cos(heading), math.sin(heading)])
             position = np.asarray(track.position[:2], dtype=float)
             offset, along = float(u[0] * position[1] - u[1] * position[0]), float(u @ position)
@@ -315,6 +405,7 @@ class WalkwayMemory:
             s = float(v @ position)
             line.update(low=min(line['low'], s), high=max(line['high'], s), radius=max(line['radius'], track.radius),
                         z_low=min(line['z_low'], track.z_low), z_high=max(line['z_high'], track.z_high), seen=now)
+        self.paths = {k: v for k, v in self.paths.items() if k in seen or now - v[-1][0] <= COAST_S}
         self.lines = {k: v for k, v in self.lines.items() if now - v['seen'] <= self.memory_s}
         if len(self.lines) > self.max_lines:
             self.lines = dict(sorted(self.lines.items(), key=lambda item: item[1]['seen'])[-self.max_lines:])
