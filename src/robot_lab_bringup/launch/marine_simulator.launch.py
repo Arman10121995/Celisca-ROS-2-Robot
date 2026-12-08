@@ -165,7 +165,7 @@ def _setup(context):
               IGN_GAZEBO_RESOURCE_PATH=resource,GZ_SIM_RESOURCE_PATH=resource).items()]
     plant={'mujoco':'marine_mujoco_plant.py','pybullet':'marine_pybullet_plant.py',
            'isaac':'marine_isaac_plant.py'}.get(value('simulator'))
-    if amphibious and value('simulator') in ('mujoco','pybullet'):
+    if amphibious and value('simulator') in ('mujoco','pybullet','isaac'):
         # The rover's own URDF in the robot spawner with the shore world's collision conversion; the
         # ported AmphibiousDrive/Buoyancy (robot_lab_utils.amphibious_drive) replaces the Gazebo
         # plugins. Same controller and marine pipeline (simulated sensors, estimator, navigation).
@@ -176,6 +176,10 @@ def _setup(context):
                   amphibious_config=json.dumps(dict(surface_z=float(water['surface_z']),density=float(water['density']))),
                   **{'spawn_'+axis:str(spawn.get(axis,0.)) for axis in ('x','y','z','yaw')})
         if backend=='mujoco':args.update(physics_timestep='.002',robot_package=robot_profile['package'],robot_xacro=robot_profile['xacro'])
+        elif backend=='isaac':
+            # 120 Hz: the wheel servos and suspension springs are implicit PhysX drives there (isaac_runtime).
+            args.update(physics_rate='120.',left_wheel_joint='',right_wheel_joint='',
+                        robot_package=robot_profile['package'],robot_xacro=robot_profile['xacro'])
         else:args.update(physics_rate='500.')
         actions.append(IncludeLaunchDescription(PythonLaunchDescriptionSource(str(Path(share('robot_lab_'+backend))/'launch'/(backend+'_simulator.launch.py'))),
                                                 launch_arguments=args.items()))

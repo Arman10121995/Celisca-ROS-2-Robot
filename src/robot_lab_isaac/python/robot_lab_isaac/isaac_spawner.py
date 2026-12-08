@@ -335,6 +335,8 @@ class IsaacSpawner(Node):
         # the runtime gives each track link a PhysX surface velocity; command
         # limits and dead-reckoned odometry are TrackDrive's, as on MuJoCo.
         self.declare_parameter("track_config", "")
+        # The amphibious rover (robot_lab_utils.amphibious_drive), JSON {surface_z, density}.
+        self.declare_parameter("amphibious_config", "")
         self._tracks = None
         self._link_poses_pub = None
         self._articulation = None
@@ -424,6 +426,22 @@ class IsaacSpawner(Node):
             for joint in self._track_config.get('flippers') or {}:
                 self.create_subscription(Float64, "/tracked/flippers/%s/target" % joint,
                                          lambda msg, joint=joint: self._flipper_targets.__setitem__(joint, msg.data), 10)
+        # The amphibious rover: the runtime steps the ported drive and water forces;
+        # commands go to it and its odometry, IMU and plant state come back.
+        self._amphibious = str(self.get_parameter("amphibious_config").value or "").strip()
+        if self._amphibious:
+            from std_msgs.msg import Float64
+            from robot_lab_utils.amphibious_drive import PROPELLERS
+            self._amphibious_pending = {}
+            self.create_subscription(Twist, "/amphibious/wheels", lambda msg: self._amphibious_pending.__setitem__(
+                'wheels', [msg.linear.x, msg.angular.z, msg.linear.y, msg.linear.z]), 10)
+            for joint in PROPELLERS:
+                self.create_subscription(Float64, "/marine/thrusters/%s/force" % joint,
+                                         lambda msg, joint=joint: self._amphibious_pending.setdefault(
+                                             'thrust', {}).__setitem__(joint, msg.data), 10)
+            self._marine_odom_pub = self.create_publisher(Odometry, "/marine/odometry", 10)
+            self._marine_imu_pub = self.create_publisher(Imu, "/marine/imu", 10)
+            self._amphibious_pub = self.create_publisher(String, "/amphibious/plant", 10)
         self._policy_targets = None
         pd_config = str(self.get_parameter("joint_pd_config").value or "").strip()
         if pd_config:
@@ -504,6 +522,11 @@ class IsaacSpawner(Node):
         if self._tracks is not None:
             # Belts, not wheels: /tracked/cmd_vel reaches them through TrackDrive.
             self._send_track_twist(proc, camera_request)
+            return
+        if self._amphibious:
+            # Commands that arrived since the last tick; the runtime leases them on simulated time.
+            pending, self._amphibious_pending = self._amphibious_pending, {}
+            self._send(proc, json.dumps({"amphibious_cmd": pending, **camera_request}) + "\n")
             return
         if self._policy_targets is not None:
             # A legged policy owns every joint it was trained on; /cmd_vel
@@ -696,6 +719,29 @@ class IsaacSpawner(Node):
             sim_time = (self._state or {}).get('t')
         if sim_time is not None:
             self._tracks.command(msg.linear.x, msg.angular.z, float(sim_time))
+
+    def _publish_amphibious(self, msg):
+        """Gazebo's /marine/odometry (map -> base_link, body-frame twist), /marine/imu and /amphibious/plant."""
+        t = float(msg['t'])
+        stamp = Time(sec=int(t), nanosec=int((t - int(t)) * 1e9))
+        x, y, z, w = (float(v) for v in msg['quaternion_xyzw'])
+        q = Quaternion(x=x, y=y, z=z, w=w)
+        linear, angular = msg['body_linear'], msg['body_angular']
+        m = Odometry()
+        m.header.stamp, m.header.frame_id, m.child_frame_id = stamp, "map", "base_link"
+        m.pose.pose.position = Point(**dict(zip('xyz', (float(v) for v in msg['origin']))))
+        m.pose.pose.orientation = q
+        m.twist.twist.linear = Vector3(**dict(zip('xyz', (float(v) for v in linear))))
+        m.twist.twist.angular = Vector3(**dict(zip('xyz', (float(v) for v in angular))))
+        self._marine_odom_pub.publish(m)
+        imu = Imu()
+        imu.header.stamp, imu.header.frame_id = stamp, "base_link"
+        imu.orientation = q
+        imu.orientation_covariance = [0.001, 0.0, 0.0, 0.0, 0.001, 0.0, 0.0, 0.0, 0.001]
+        imu.angular_velocity = Vector3(**dict(zip('xyz', (float(v) for v in angular))))
+        self._marine_imu_pub.publish(imu)
+        if msg.get('plant'):
+            self._amphibious_pub.publish(String(data=msg['plant']))
 
     def _send_track_twist(self, proc, camera_request):
         """Advance the track command on simulated time and send the belt twist.
@@ -965,6 +1011,8 @@ class IsaacSpawner(Node):
             cfg['tracks'] = dict(config=self._track_config, mass=mass, masses=masses, base=base,
                                  efforts=joint_efforts(urdf),
                                  flipper_frames=joint_frames(urdf, list(self._track_config.get('flippers') or {})))
+        if self._amphibious and not robot_free:
+            cfg['amphibious'] = dict(config=json.loads(self._amphibious), description=urdf)
         # MOLAR's deck belt (R11): the runtime gives the deck a PhysX surface
         # velocity of roller rate x roller radius, as Isaac's own conveyor
         # does (Gazebo: TrackController; MuJoCo/PyBullet: robot_lab_utils.belt).
@@ -1154,6 +1202,20 @@ class IsaacSpawner(Node):
         # and the free part rested on it (2026-12-07).
         shapes, skipped = extract_static_shapes(world_path, resolve, exclude_dynamic=True,
                                                 exclude_dynamic_meshes=True)
+        # In a water world (a Buoyancy system) a model without collision is the
+        # water surface or decoration, never a solid lid, as on MuJoCo and
+        # PyBullet. The amphibious rover drove across the shore world's water
+        # plane at 0.33 m until this (2026-12-08).
+        import xml.etree.ElementTree as ET
+        try:
+            source = ET.parse(world_path).getroot().find('world')
+        except ET.ParseError:
+            source = None
+        if source is not None and any(plugin.get('name', '').endswith('::Buoyancy')
+                                      for plugin in source.findall('plugin')):
+            visual_only = {model.get('name') for model in source.findall('model')
+                           if model.find('.//collision') is None}
+            shapes = [shape for shape in shapes if shape.get('model') not in visual_only]
         # Textured Collada visuals (R7.2, 2026-10-16): a model with them is
         # drawn from its staged OBJ parts; its collision shapes stay for
         # contacts and rays but are not drawn.
@@ -1311,6 +1373,8 @@ class IsaacSpawner(Node):
                         if self._link_poses_pub is None:
                             self._link_poses_pub = self.create_publisher(String, '/simulation/link_poses', 10)
                         self._link_poses_pub.publish(String(data=json.dumps(msg['poses'])))
+                    elif ev == 'amphibious':
+                        self._publish_amphibious(msg)
                     elif ev == 'gait':
                         from std_msgs.msg import String
                         self._gait_contact_pub.publish(String(data=json.dumps(msg['contacts'],allow_nan=False)))

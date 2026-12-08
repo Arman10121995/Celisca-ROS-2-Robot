@@ -1,0 +1,67 @@
+{
+  "schema": "robot_lab.measured_extension_result.v1",
+  "workflow": "marine",
+  "task": "navigation",
+  "session_id": "1c5312c7cd084c249d3887b251ec6cf0",
+  "run_id": "d933850406854f5d985ae40510e37a21",
+  "ros_domain_id": 20,
+  "success": true,
+  "reason": "Every native goal physically settled",
+  "measurements": [
+    {
+      "requested": [
+        6.3,
+        0.0,
+        0.134
+      ],
+      "physical_pose": [
+        6.395292282104492,
+        -0.029603872448205948,
+        0.13868938386440277
+      ],
+      "linear_m_s": 0.0036341673516164822,
+      "angular_rad_s": 0.0005264320363104131,
+      "settled_sim_s": 1.0,
+      "member_id": "body",
+      "index": 0,
+      "native_terminal": true,
+      "nav2_status": null
+    },
+    {
+      "requested": [
+        -5.8,
+        0.0,
+        0.74
+      ],
+      "physical_pose": [
+        -5.789806365966797,
+        -0.09989530593156815,
+        0.7271105647087097
+      ],
+      "linear_m_s": 0.007416598358265324,
+      "angular_rad_s": 2.1039491328006696e-06,
+      "settled_sim_s": 1.0,
+      "member_id": "body",
+      "index": 1,
+      "native_terminal": true,
+      "nav2_status": null
+    }
+  ],
+  "goal_contract": {
+    "position_m": 0.2,
+    "linear_m_s": 0.05,
+    "angular_rad_s": 0.05,
+    "settle_sim_s": 1.0
+  },
+  "truth_samples": {
+    "body": 8149
+  },
+  "control_released": true,
+  "wall_duration_s": 319.99053884198656,
+  "contacts": null,
+  "minimum_swept_clearance_m": null,
+  "producer_sha256": "db69c937ce47b992e41e7b31aaa6aa77532c9b01baafc31ca4f25534c83c0b4f",
+  "workload_sha256": "2dca1fb5c2b47b3a99088036452507e781d85c0c22ce8c007f94702040ba3eb6",
+  "trace_sha256": "0091170f2a2c9df9331a201f3f82139d6c2d8cc4f9ed28b7a11a58f5c5daed1f",
+  "scope": "Actual native task and independent physical measurements; parent runner owns process cleanup"
+}

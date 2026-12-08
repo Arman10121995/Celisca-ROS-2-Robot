@@ -927,6 +927,7 @@ class _StdinReader(threading.Thread):
         self.joint_targets = None  # {"velocity": {joint: rad/s}, "position": {joint: rad}}
         self.track_twist = (0.0, 0.0)  # tracked vehicle: belt (linear, angular) about the track base
         self.flipper_targets = {}      # tracked vehicle: flipper joint -> target angle (rad)
+        self.amphibious_cmd = []       # amphibious rover: commands not yet handed to its drive
         self.targets_received_at = -float('inf')
         self.stop = False
         self.reset_requested = False
@@ -949,7 +950,10 @@ class _StdinReader(threading.Thread):
                     continue
                 if isinstance(msg.get('camera_demand'), bool):
                     self.camera_demand = msg['camera_demand']
-                if "track_twist" in msg:
+                if isinstance(msg.get("amphibious_cmd"), dict):
+                    if msg["amphibious_cmd"]:
+                        self.amphibious_cmd.append(msg["amphibious_cmd"])
+                elif "track_twist" in msg:
                     self.track_twist = tuple(float(v) for v in list(msg["track_twist"])[:2])
                     if isinstance(msg.get("flipper_targets"), dict):
                         self.flipper_targets = dict(msg["flipper_targets"])
@@ -1591,6 +1595,159 @@ def _author_track_contacts(stage, cfg):
     return colliders
 
 
+def _quaternion_xyzw(R):
+    """Unit quaternion (x, y, z, w) of a rotation matrix (Shepperd's method)."""
+    import numpy as np
+    R = np.asarray(R, dtype=float)
+    trace = R[0, 0] + R[1, 1] + R[2, 2]
+    if trace > 0:
+        s = 2.0 * math.sqrt(1.0 + trace)
+        q = [(R[2, 1] - R[1, 2]) / s, (R[0, 2] - R[2, 0]) / s, (R[1, 0] - R[0, 1]) / s, .25 * s]
+    elif R[0, 0] > R[1, 1] and R[0, 0] > R[2, 2]:
+        s = 2.0 * math.sqrt(1.0 + R[0, 0] - R[1, 1] - R[2, 2])
+        q = [.25 * s, (R[0, 1] + R[1, 0]) / s, (R[0, 2] + R[2, 0]) / s, (R[2, 1] - R[1, 2]) / s]
+    elif R[1, 1] > R[2, 2]:
+        s = 2.0 * math.sqrt(1.0 + R[1, 1] - R[0, 0] - R[2, 2])
+        q = [(R[0, 1] + R[1, 0]) / s, .25 * s, (R[1, 2] + R[2, 1]) / s, (R[0, 2] - R[2, 0]) / s]
+    else:
+        s = 2.0 * math.sqrt(1.0 + R[2, 2] - R[0, 0] - R[1, 1])
+        q = [(R[0, 2] + R[2, 0]) / s, (R[1, 2] + R[2, 1]) / s, .25 * s, (R[1, 0] - R[0, 1]) / s]
+    norm = math.sqrt(sum(v * v for v in q))
+    return [float(v / norm) for v in q]
+
+
+def _author_amphibious_joints(stage):
+    """The amphibious rover's wheel servos and suspension springs as implicit PhysX drives.
+
+    They carry the shared law's gains and limits (robot_lab_utils.amphibious_drive):
+    wheels a velocity drive of 12 Nm per rad/s capped at 8 Nm, suspension a
+    spring of 10,000 N/m and 200 N s/m capped at 600 N about zero travel.
+    Applied as explicit efforts they needed 500 Hz physics on the light wheels,
+    where Isaac ran at 0.1x real time (2026-12-08). The propellers spin freely,
+    as Gazebo's Thruster leaves the joint. Returns {joint: drive}.
+    """
+    from pxr import Usd, UsdPhysics
+    from robot_lab_utils.amphibious_drive import AmphibiousDrive as law, PROPELLERS, SUSPENSION, WHEELS
+    settings = {name: ('angular', 0.0, law.wheel_gain * math.pi / 180.0, law.torque_limit) for name in WHEELS}
+    settings.update({name: ('linear', law.spring, law.damper, law.spring_limit) for name in SUSPENSION})
+    settings.update({name: ('angular', 0.0, 0.0, None) for name in PROPELLERS})
+    found = {}
+    for prim in stage.Traverse(Usd.TraverseInstanceProxies()):
+        if prim.GetName() not in settings or prim.IsInstanceProxy() or prim.GetName() in found:
+            continue
+        kind, stiffness, damping, cap = settings[prim.GetName()]
+        drive = UsdPhysics.DriveAPI.Apply(prim, kind)
+        (drive.GetTypeAttr() or drive.CreateTypeAttr()).Set('force')
+        (drive.GetStiffnessAttr() or drive.CreateStiffnessAttr()).Set(float(stiffness))
+        (drive.GetDampingAttr() or drive.CreateDampingAttr()).Set(float(damping))
+        if cap is not None:
+            (drive.GetMaxForceAttr() or drive.CreateMaxForceAttr()).Set(float(cap))
+        (drive.GetTargetPositionAttr() or drive.CreateTargetPositionAttr()).Set(0.0)
+        (drive.GetTargetVelocityAttr() or drive.CreateTargetVelocityAttr()).Set(0.0)
+        found[prim.GetName()] = kind
+    return found
+
+
+def _amphibious_plant(stage, cfg, robot, dof_names):
+    """The amphibious rover's drive, suspension, propellers and water on Isaac (R10.7).
+
+    As the MuJoCo and PyBullet plants, robot_lab_utils.amphibious_drive
+    computes the world forces (buoyancy, thrust, drag) from the hull and
+    link poses every physics step; they go through PhysX apply_force_at_pos,
+    the hull drag torque as a force couple. The law's wheel servos and
+    suspension springs are implicit PhysX drives with its gains and limits;
+    the wheels get the law's target rates.
+    Returns step(now) -> dict for the 'amphibious' event, and the drive.
+    """
+    import carb
+    import numpy as np
+    from omni.physx import get_physx_simulation_interface
+    from pxr import PhysicsSchemaTools, Usd, UsdGeom, UsdPhysics, UsdUtils
+    from robot_lab_utils.amphibious_drive import AmphibiousDrive, SUSPENSION, WHEELS
+
+    spec = cfg['amphibious']
+    drive = AmphibiousDrive(spec['description'], spec['config'])
+    missing = [name for name in WHEELS + SUSPENSION if name not in dof_names]
+    if missing:
+        raise RuntimeError('Amphibious joints missing from the articulation: ' + ', '.join(missing))
+    from isaacsim.core.utils.types import ArticulationAction
+    names = list(WHEELS + SUSPENSION)
+    indices = np.array([list(dof_names).index(name) for name in names])
+    wheel_indices = np.array([list(dof_names).index(name) for name in WHEELS])
+    state = dict(fresh=None)
+    links = {shape[0] for shape in drive.shapes} | {'base_link'}
+    bodies = {}
+    for prim in stage.Traverse():
+        if prim.GetName() in links and prim.GetName() not in bodies and prim.HasAPI(UsdPhysics.RigidBodyAPI):
+            bodies[prim.GetName()] = prim
+    if set(links) - set(bodies):
+        raise RuntimeError('Amphibious collision links missing: ' + ', '.join(sorted(set(links) - set(bodies))))
+    ids = {name: PhysicsSchemaTools.sdfPathToInt(prim.GetPath()) for name, prim in bodies.items()}
+    stage_id = UsdUtils.StageCache.Get().GetId(stage).ToLongInt()
+    simulation = get_physx_simulation_interface()
+    try:
+        # The hull's centre of mass in its own frame (PhysX's mass frame).
+        index = robot._articulation_view.get_body_index('base_link')
+        coms, _ = robot._articulation_view.get_body_coms(body_indices=np.array([index]))
+        com_local = np.asarray(coms, dtype=float).reshape(-1, 3)[0]
+    except Exception as exc:
+        com_local = np.zeros(3)
+        _emit({"event": "log", "msg": "Amphibious: hull centre of mass unavailable (%r); using the origin" % (exc,)})
+    _emit({"event": "log", "msg": "Amphibious plant: %d buoyant shapes on %s; hull centre of mass %s" % (
+        len(drive.shapes), sorted(bodies), [round(float(v), 4) for v in com_local])})
+
+    def force(name, vector, point):
+        simulation.apply_force_at_pos(stage_id, ids[name], carb.Float3(*(float(v) for v in vector)),
+                                      carb.Float3(*(float(v) for v in point)), "Force")
+
+    def step(now):
+        cache = UsdGeom.XformCache(Usd.TimeCode.Default())
+        poses = {}
+        for name, prim in bodies.items():
+            matrix = cache.GetLocalToWorldTransform(prim)
+            rotation = np.array([[matrix[i][j] for i in range(3)] for j in range(3)], dtype=float)
+            # Gf matrices are row-vector transforms: the rotation is the transpose of the upper 3x3.
+            scale = np.linalg.norm(rotation, axis=0)
+            poses[name] = (np.array(matrix.ExtractTranslation(), dtype=float), rotation / np.where(scale > 0, scale, 1.0))
+        origin, R = poses['base_link']
+        com = origin + R @ com_local
+        com_linear = np.asarray(robot.get_linear_velocity(), dtype=float)
+        angular = np.asarray(robot.get_angular_velocity(), dtype=float)
+        linear = com_linear + np.cross(angular, origin - com)
+        positions, rates = robot.get_joint_positions(), robot.get_joint_velocities()
+        joints = {name: (float(positions[i]), float(rates[i])) for name, i in zip(names, indices)}
+        efforts, forces, (drag, torque, at) = drive.step(now, R, origin, com, linear, angular, joints, poses)
+        # The wheel servos are the implicit drives (_author_amphibious_joints): their target rates
+        # are the law's; without a fresh wheel command the law applies no effort, so the cap drops to 0.
+        fresh = now - drive.drive_at <= drive.lease
+        targets = [max(-drive.wheel_rate, min(drive.wheel_rate, (drive.drive[0] + (-1. if i < 2 else 1.)
+                   * drive.half_track * drive.drive[1]) / drive.radius)) if fresh else 0. for i in range(len(WHEELS))]
+        robot.apply_action(ArticulationAction(joint_velocities=targets, joint_indices=wheel_indices))
+        if fresh != state['fresh']:
+            state['fresh'] = fresh
+            robot.get_articulation_controller().set_max_efforts(
+                np.full(len(WHEELS), drive.torque_limit if fresh else 0.0), joint_indices=wheel_indices)
+        for link, vector, point in forces:
+            force(link, vector, point)
+        force('base_link', drag, at)
+        size = float(np.linalg.norm(torque))
+        if size > 1e-9:
+            # The hull drag torque as two equal and opposite forces 0.5 m apart about the centre of mass.
+            axis = torque / size
+            arm = np.cross(axis, [1., 0., 0.])
+            if np.linalg.norm(arm) < 1e-6:
+                arm = np.cross(axis, [0., 1., 0.])
+            arm = arm / np.linalg.norm(arm) * .5
+            couple = np.cross(axis, arm)
+            couple = couple / np.linalg.norm(couple) * size / .5
+            force('base_link', couple, at + arm / 2)
+            force('base_link', -couple, at - arm / 2)
+        return dict(origin=origin.tolist(), quaternion_xyzw=_quaternion_xyzw(R),
+                    body_linear=(R.T @ linear).tolist(), body_angular=(R.T @ angular).tolist())
+
+    return step, drive
+
+
 def _track_forces(stage, cfg, dt, robot=None, dof_names=()):
     """The shared track law on Isaac (R10.7): normal-only belts and contact forces.
 
@@ -1953,7 +2110,10 @@ def _run_stage(app, reader, cfg, state):
     if cfg.get('gait_probes'):
         world.get_physics_context().set_enable_scene_query_support(True)
     try:
-        world.scene.add_ground_plane()
+        # A water world has its own seabed: a plane at z 0 would be a solid lid on
+        # the shore world's water surface (as on PyBullet, 2026-11-21).
+        if not cfg.get('amphibious'):
+            world.scene.add_ground_plane()
     except Exception:
         pass
     free_bodies = _add_free_bodies(world, cfg.get("free_bodies") or [])
@@ -2114,6 +2274,8 @@ def _run_stage(app, reader, cfg, state):
             _filter_actor_contacts(actors, str(root_prim.GetPath()))
         if cfg.get('tracks'):
             _author_track_contacts(stage_obj, cfg)
+        if cfg.get('amphibious'):
+            _emit({"event": "log", "msg": "Amphibious implicit drives: %s" % _author_amphibious_joints(stage_obj)})
         world.reset()
         if gait_observation:gait_observation.initialize()
 
@@ -2168,6 +2330,8 @@ def _run_stage(app, reader, cfg, state):
     deck_belt = _deck_belt(stage_obj, cfg, dof_names) if not robot_free and cfg.get("belt") else None
     track_belts = (_track_forces(stage_obj, cfg, dt, robot, dof_names)
                    if not robot_free and cfg.get("tracks") else None)
+    amphibious, amphibious_drive = ((_amphibious_plant(stage_obj, cfg, robot, dof_names))
+                                    if not robot_free and cfg.get("amphibious") else (None, None))
     traced_links = (_traced_link_prims(stage_obj, cfg.get("trace_links") or [])
                     if not robot_free and cfg.get("trace_links") else {})
     if cfg.get("trace_links"):
@@ -2240,6 +2404,8 @@ def _run_stage(app, reader, cfg, state):
             else:
                 reader.cmd = (0.0, 0.0)
                 articulation_watchdog_hold = None
+                if amphibious_drive is not None:
+                    amphibious_drive.reset()
                 if joint_pd and robot is not None:
                     # Back to the policy's standing pose, not zero angles.
                     _place_joint_pd_defaults(robot, dof_names, joint_pd)
@@ -2409,6 +2575,18 @@ def _run_stage(app, reader, cfg, state):
             deck_belt(jvel)
         if track_belts is not None and q is not None:
             track_belts(reader.track_twist, pos, q, ang, reader.flipper_targets, physx_linear=lin)
+        if amphibious is not None and q is not None:
+            while reader.amphibious_cmd:
+                command = reader.amphibious_cmd.pop(0)
+                if command.get('wheels') is not None:
+                    amphibious_drive.command_wheels(*(float(v) for v in command['wheels'][:4]), t)
+                for joint, value in (command.get('thrust') or {}).items():
+                    amphibious_drive.command_thrust(joint, float(value), t)
+            hull = amphibious(t)
+            if sim_step % max(1, int(round(.02 / dt))) == 0:
+                # The plant state every event: the controller wants it within 0.6 s of wall time,
+                # and Isaac can run well below real time.
+                _emit(dict(event='amphibious', t=t, plant=amphibious_drive.plant_message(t), **hull))
         free_poses = None
         if free_bodies and sim_step % max(1, int(round(.1 / dt))) == 0:
             free_poses = _free_body_poses(free_bodies)

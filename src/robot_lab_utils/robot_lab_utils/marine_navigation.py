@@ -282,7 +282,10 @@ class MarineNavigation(Node):
                 self.control('mission_claim')
                 self.status, self.reason, self.index = 'executing', 'Estimated-pose route active', 1
                 budget=max(180.,min(600.,self.auv_plan['length_m']/.2*3.)) if self.auv else 180.
-                self.deadline, self.arrival_at = time.monotonic()+budget, 0.
+                # The route's time budget runs on simulated time: below real time (Isaac
+                # carried the amphibious rover at 0.43x) a wall budget ran out with the
+                # vehicle 0.4 m from its goal (2026-12-08). Freshness stays on wall time.
+                self.deadline, self.arrival_at = self.sim_now()+budget, 0.
                 self.claim_until = time.monotonic()+.6
                 self.event('execute', route=self.route, observer='sensor-only odometry / optional RTAB-Map transform')
             else:
@@ -360,7 +363,7 @@ class MarineNavigation(Node):
                 if kind == 'replan':
                     if (self.status != 'replanning' or not self.fresh() or not self.native.get('operator_fresh')
                             or not self.native.get('enabled') or self.native.get('input_owner') != 'mission'
-                            or now > self.deadline or math.dist(self.position, start) > .25):
+                            or self.sim_now() > self.deadline or math.dist(self.position, start) > .25):
                         self.cancel('Replan ownership, observation, start position or deadline changed; explicit Plan/Execute required')
                         return
                     self.route, self.status = route, 'executing'
@@ -382,6 +385,10 @@ class MarineNavigation(Node):
                 self.cancel(reason)
                 self.event('replan_failed' if kind == 'replan' else 'plan_failed', reason=reason)
 
+    def sim_now(self):
+        """Simulated time (s) from the node clock (use_sim_time)."""
+        return self.get_clock().now().nanoseconds * 1e-9
+
     def tick(self):
         now = time.monotonic()
         if self.status in ('planning', 'planned', 'replanning'):
@@ -391,11 +398,11 @@ class MarineNavigation(Node):
                 # Keep the native mission input watchdog alive with neutral
                 # input while retaining every other ownership/time barrier.
                 self.drive_pub.publish(Twist())
-                if not self.native.get('enabled') or self.native.get('input_owner') != 'mission' or now > self.deadline:
+                if not self.native.get('enabled') or self.native.get('input_owner') != 'mission' or self.sim_now() > self.deadline:
                     self.cancel('Marine replanning control ownership/time budget lost')
         self._poll_plan(now)
         if self.status in ('executing', 'braking', 'coasting'):
-            if not self.fresh() or not self.native.get('operator_fresh') or now > self.deadline:
+            if not self.fresh() or not self.native.get('operator_fresh') or self.sim_now() > self.deadline:
                 self.cancel('Marine mission sensor/operator/time budget lost')
             elif self.status == 'braking':
                 if not self.native.get('enabled') or self.native.get('input_owner')!='mission':

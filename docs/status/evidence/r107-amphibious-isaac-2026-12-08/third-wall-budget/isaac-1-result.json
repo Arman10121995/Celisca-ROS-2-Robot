@@ -1,0 +1,48 @@
+{
+  "schema": "robot_lab.measured_extension_result.v1",
+  "workflow": "marine",
+  "task": "navigation",
+  "session_id": "2109cf71dab24e0ea7bc731a43d90cfa",
+  "run_id": "75f02c66a3bd4837a0a6bd58724aaaef",
+  "ros_domain_id": 20,
+  "success": false,
+  "reason": "Native mission failed: Marine mission sensor/operator/time budget lost",
+  "measurements": [
+    {
+      "requested": [
+        6.3,
+        0.0,
+        0.134
+      ],
+      "physical_pose": [
+        6.3926520347595215,
+        -0.029572969302535057,
+        0.13870780169963837
+      ],
+      "linear_m_s": 0.00476162339296936,
+      "angular_rad_s": -3.5216117885690607e-06,
+      "settled_sim_s": 1.0,
+      "member_id": "body",
+      "index": 0,
+      "native_terminal": true,
+      "nav2_status": null
+    }
+  ],
+  "goal_contract": {
+    "position_m": 0.2,
+    "linear_m_s": 0.05,
+    "angular_rad_s": 0.05,
+    "settle_sim_s": 1.0
+  },
+  "truth_samples": {
+    "body": 7805
+  },
+  "control_released": true,
+  "wall_duration_s": 300.0863399680238,
+  "contacts": null,
+  "minimum_swept_clearance_m": null,
+  "producer_sha256": "db69c937ce47b992e41e7b31aaa6aa77532c9b01baafc31ca4f25534c83c0b4f",
+  "workload_sha256": "2dca1fb5c2b47b3a99088036452507e781d85c0c22ce8c007f94702040ba3eb6",
+  "trace_sha256": "e29f08dbffdd78b3b2e7712c614a715398ef0a412e90686c6c60420e8a38f33b",
+  "scope": "Actual native task and independent physical measurements; parent runner owns process cleanup"
+}

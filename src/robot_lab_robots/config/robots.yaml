@@ -13,10 +13,12 @@ robots:
     default_mode: marine
     default_map: amphibious_shore
     # MuJoCo/PyBullet: the ported AmphibiousDrive/Buoyancy in the robot spawner (R10.7 2026-11-21).
+    # Isaac: the same plant in the Isaac runtime (R10.7 2026-12-08).
     supported_simulators:
     - gazebo
     - mujoco
     - pybullet
+    - isaac
     features:
     - marine_dynamics
     - surface_vessel

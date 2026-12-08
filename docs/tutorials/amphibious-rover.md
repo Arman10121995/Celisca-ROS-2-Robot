@@ -56,7 +56,7 @@ for exact model revisions, actual endpoints and remaining scope.
 
 ## Other simulators (2026-11-21)
 
-Choose **MuJoCo** or **PyBullet** to run the same rover, controller,
+Choose **MuJoCo**, **PyBullet** or **Isaac** to run the same rover, controller,
 simulated sensors and shore navigation:
 
 ```bash
@@ -71,3 +71,16 @@ rover rests on the bank and floats at the Gazebo heights. The shore round
 trip (bank → water → bank) passes 3/3 on each, within 0.11 m of its goals.
 RGB-D mapping is Gazebo-only.
 [Receipt](../status/evidence/r107-amphibious-backends-2026-11-21/README.md).
+
+**Isaac (2026-12-08).** Use `simulator:=isaac` for the same rover.
+
+- **Water forces.** The Isaac runtime applies the same water forces.
+- **Servos and springs.** The wheel servos and suspension springs are
+  implicit PhysX drives with the same gains and caps, at 120 Hz physics.
+- **Speed.** It runs at about 0.43× real time on this host.
+- **Route budgets.** Marine route time budgets now count simulated time,
+  so a run below real time does not run out early.
+- **Measured.** The shore round trip passes 3/3, within 0.10 m of both
+  goals.
+
+[Receipt](../status/evidence/r107-amphibious-isaac-2026-12-08/README.md).

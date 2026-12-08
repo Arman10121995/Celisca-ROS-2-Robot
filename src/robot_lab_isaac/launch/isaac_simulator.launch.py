@@ -146,6 +146,8 @@ def _build_isaac_actions(context):
     spawner_params['trace_links'] = ParameterValue(LaunchConfiguration('trace_links'), value_type=str)
     # A tracked vehicle's belt block (robot_lab_utils.track_drive) as JSON.
     spawner_params['track_config'] = ParameterValue(LaunchConfiguration('track_config'), value_type=str)
+    # The amphibious rover's ported drive, suspension, propellers and water (robot_lab_utils.amphibious_drive).
+    spawner_params['amphibious_config'] = ParameterValue(LaunchConfiguration('amphibious_config'), value_type=str)
     from robot_lab_utils.sensor_config import sensor_parameters
     spawner_params.update(sensor_parameters(
         LaunchConfiguration('sensor_config').perform(context),
@@ -228,6 +230,8 @@ def generate_launch_description():
         DeclareLaunchArgument('track_config', default_value='',
                               description='Tracked vehicle belt block (robot_lab_utils.track_drive JSON); empty for every other robot.'),
         DeclareLaunchArgument('sensor_config', default_value=''),
+        DeclareLaunchArgument('amphibious_config', default_value='',
+                              description='JSON {surface_z, density}: the amphibious rover plant'),
         DeclareLaunchArgument('gait_probe_config',default_value=''),
         DeclareLaunchArgument('gait_floor_reference',default_value=''),
         DeclareLaunchArgument("world_name", default_value="empty"),

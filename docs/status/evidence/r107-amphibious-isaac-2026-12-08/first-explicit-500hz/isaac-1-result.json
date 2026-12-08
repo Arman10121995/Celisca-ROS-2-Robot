@@ -1,0 +1,28 @@
+{
+  "schema": "robot_lab.measured_extension_result.v1",
+  "workflow": "marine",
+  "task": "navigation",
+  "session_id": "c00adb1f352a4101a5f99a35b3ce5298",
+  "run_id": "6ecf70ed8d9b46408d7b0d69c5122818",
+  "ros_domain_id": 20,
+  "success": false,
+  "reason": "Native mission failed: Native marine controller stopped; explicit rearm/replan required",
+  "measurements": [],
+  "goal_contract": {
+    "position_m": 0.2,
+    "linear_m_s": 0.05,
+    "angular_rad_s": 0.05,
+    "settle_sim_s": 1.0
+  },
+  "truth_samples": {
+    "body": 5
+  },
+  "control_released": true,
+  "wall_duration_s": 0.9989959070226178,
+  "contacts": null,
+  "minimum_swept_clearance_m": null,
+  "producer_sha256": "db69c937ce47b992e41e7b31aaa6aa77532c9b01baafc31ca4f25534c83c0b4f",
+  "workload_sha256": "2dca1fb5c2b47b3a99088036452507e781d85c0c22ce8c007f94702040ba3eb6",
+  "trace_sha256": "8ebb09408f96ce4cddab96de27e5bb4cb2fa6c4899f874b1c3f961e9a81360ea",
+  "scope": "Actual native task and independent physical measurements; parent runner owns process cleanup"
+}

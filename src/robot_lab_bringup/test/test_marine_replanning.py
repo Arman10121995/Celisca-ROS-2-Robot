@@ -21,7 +21,7 @@ def mission(monkeypatch):
     node = SimpleNamespace(generation=3, future_generation=3, future_kind='replan', future=None,
         status='replanning', reason='', stop_token=threading.Event(), route=[[0., 0., -1.], [2., 0., -1.]],
         position=np.array([0., 0., -1.]), native=dict(enabled=True, operator_fresh=True, input_owner='mission'),
-        deadline=100., fresh=lambda: True, drive_pub=SimpleNamespace(publish=Mock()), control=Mock(),
+        deadline=100., sim_now=lambda: 10., fresh=lambda: True, drive_pub=SimpleNamespace(publish=Mock()), control=Mock(),
         event=Mock(), index=1, replan_at=-math.inf, auv=False, shore=None, observed=None, scene=object(),
         surface_vessel=False, radius=.4, pose_std=.01, bottom=-6., surface=0., worker=worker)
     for name in ('cancel', '_poll_plan', '_try_replan'):
