@@ -15,6 +15,30 @@ from scipy.spatial.transform import Rotation
 from robot_lab_utils.marine_camera_relay import fixed_extrinsic
 
 
+def rotated_ranges(ranges, angle_min, angle_increment, yaw):
+    """Ranges of a scan turned by ``yaw`` but kept on its own angle grid: the beam at angle a takes the
+    nearest source beam at a - yaw (circularly for a full turn; +inf where no source beam lies).
+
+    slam_toolbox fixes each laser's angles from its first scan, so a virtual drive scan that moved
+    angle_min instead was read with stale angles: SLAM's map -> odom absorbed the snake's mean head
+    rotation (0.28-0.31 rad in every saved map) and the saved-map registration was that far off, while
+    AMCL, which reads angle_min per scan, converged to the true heading (2026-12-08).
+    """
+    n = len(ranges)
+    if n == 0 or angle_increment <= 0:
+        return list(ranges)
+    full = abs(n * angle_increment - 2 * math.pi) <= 1.5 * angle_increment
+    shift = yaw / angle_increment
+    out = []
+    for i in range(n):
+        j = int(round(i - shift))
+        if full:
+            out.append(ranges[j % n])
+        else:
+            out.append(ranges[j] if 0 <= j < n else math.inf)
+    return out
+
+
 class Relay(Node):
     def __init__(self):
         super().__init__('gait_estimated_lidar')
@@ -87,12 +111,12 @@ class Relay(Node):
         q=transform.rotation
         yaw=math.atan2(2*(q.w*q.z+q.x*q.y),1-2*(q.y*q.y+q.z*q.z))
         output=copy.copy(msg);output.header=copy.copy(msg.header);output.header.frame_id='gait/laser_drive_frame'
-        # The laser origin has zero head-plane XY offset. Rotate measured ray
-        # angles into a fixed virtual mounting frame, retaining every range.
-        # AMCL caches its mounting transform, so a moving head TF alone is
-        # insufficient even though RViz can display that dynamic frame.
-        output.angle_min+=yaw;output.angle_max+=yaw
-        output.ranges=self.without_self(msg)
+        # The laser origin has zero head-plane XY offset. Rotate the measured
+        # rays into a fixed virtual mounting frame. AMCL caches its mounting
+        # transform, so a moving head TF alone is insufficient even though
+        # RViz can display that dynamic frame; and the angle grid must stay
+        # fixed, as slam_toolbox reads it from the first scan only.
+        output.ranges=rotated_ranges(self.without_self(msg),msg.angle_min,msg.angle_increment,yaw)
         self.pub.publish(output);self.pending=None
 
 

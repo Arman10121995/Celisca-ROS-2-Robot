@@ -44,7 +44,8 @@ def generate():
     target=ROOT/'src/robot_lab_robots/lab_snake';write(root,target/'urdf/lab_snake.urdf')
     config=dict(kind='serpentine',robot_id='lab_snake',segments=count,segment_length=.16,wheel_radius=.035,wheel_half_track=.05,
         standing_height=.055,forward_yaw=0.,physical_leg_count=0,default_gait='serpenoid',cycle_s=10.6,
-        max_speed=.08,max_yaw=.1,kp=4.,kd=.15,torque_limit=.8,joint_velocity_limit=.8,wave_amplitude=.38,wave_cycles=1.2)
+        max_speed=.08,max_yaw=.1,kp=4.,kd=.15,torque_limit=.8,joint_velocity_limit=.8,wave_amplitude=.38,wave_cycles=1.2,
+        yaw_bias=.14)   # per-joint curvature at full yaw: radius 1.07-1.14 m on MuJoCo (0.07: 2.07-2.42 m, 2026-12-08)
     (target/'config').mkdir(parents=True,exist_ok=True)
     (target/'config/gait.yaml').write_text(yaml.safe_dump(config))
     (target/'SOURCE.json').write_text(json.dumps(dict(author='Robot Lab contributors',license='Apache-2.0',

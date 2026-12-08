@@ -434,3 +434,9 @@ choices.
 | 12-08 | V10 | Declined the cross-track bisect | It needs an October-revision build beside the current tree (a second checkout, against the master-only rule) for a 0.44 cm mean effect that left the ranking unchanged |
 | 12-08 | I6/I8 | Did not port the hands or Stretch to other backends | They run on MuJoCo-only features (Menagerie MJCF, mujoco.pid plugin, tendons, equality-coupled linkages); a port is a per-backend re-implementation, not an adapter change |
 | 12-08 | V7 | Left the Gazebo hexapod AMCL jump open | One case in three; gait runs record no scans, so a parameter change could not be tied to a cause |
+| 12-08 | V7 | Measured the snake's turning before changing its planner radius | The 2 m radius dated from October unmeasured; it turned out right for the old law, which delivered half the commanded yaw rate |
+| 12-08 | V7 | Doubled the snake's per-joint yaw bias (0.14) and set the planner radius to 1.2 m | At 0.14 the yaw rate follows the command at a 1.1 m radius; 0.21 overshoots (0.13 rad/s); a 0.5 m goal with small sideways error then needs no cusp |
+| 12-08 | V7 | Fixed the snake's virtual scan to keep its angle grid and shift beams instead of moving angle_min | slam_toolbox reads a laser's angles from its first scan; every snake map was registered 0.3 rad off while AMCL, reading angles per scan, converged to the truth |
+| 12-08 | V7 | Stopped a snake run that would have mapped with the old relay and navigated with the new one | A mixed run would not test either version |
+| 12-08 | V7 | Did not isolate the scan fix from the bias and radius changes | The registration error was shown directly (0.3 rad before, at most 0.003 after); the bias change is justified by the turning measurements on its own |
+| 12-08 | V7 | Left snake navigation on PyBullet open | Mapping now passes there; navigation stops on the November 20 wheel-contact odometry fault, a separate problem |

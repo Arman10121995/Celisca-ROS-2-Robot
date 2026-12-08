@@ -19,6 +19,17 @@ ros2 launch robot_lab_bringup simulated_robot.launch.py \
   map_name:=nav_empty gait_task:=slam
 ```
 
+**December 8, 2026: saved-map goals.**
+
+- **Result.** Acquire a map in SLAM, save it, then relaunch with
+  `gait_task:=nav` on it. The goal 0.5 m ahead passes 3/3 on MuJoCo
+  (0.036–0.070 m).
+- **Turning.** The snake turns at a radius of about 1.1 m with
+  `yaw_bias: 0.14` in its `gait.yaml`, and the planner assumes 1.2 m.
+- **Old maps.** Maps saved before this date carry a 0.3 rad registration
+  error; acquire them again
+  ([round](../status/evidence/v7-snake-radius-2026-12-08/README.md)).
+
 Connect Gait telemetry, wait for actual joint/contact feedback, then Arm.
 Use the shared latched Drive pad, WASD/joystick and Space. Forward/reverse
 select wave direction; yaw bends the travelling wave. There is no strafe,

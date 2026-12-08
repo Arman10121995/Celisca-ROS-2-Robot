@@ -105,7 +105,10 @@ def pipeline(task, description_file, config, pose, map_profile, folder, model,
             # past beside the goal and had no forward path back. Reversing stays.
             params['planner_server']['ros__parameters']['GridBased'].update(
                 plugin='nav2_smac_planner/SmacPlannerHybrid',motion_model_for_search='REEDS_SHEPP',
-                minimum_turning_radius=2.,angle_quantization_bins=72,allow_unknown=False)
+                minimum_turning_radius=1.2,angle_quantization_bins=72,allow_unknown=False)
+            # 1.2 m: the snake measured 1.07-1.14 m at full command with yaw_bias 0.14 (2.07-2.42 m at the
+            # old 0.07, which the earlier 2 m radius matched). A 0.5 m goal with 0.05 m of sideways error then
+            # fits a forward S-curve (0.49 m) instead of needing a cusp (MuJoCo, 2026-12-08).
             # Smac change_penalty 2 / reverse_penalty 3 (fewer cusps) was tried on
             # 2026-12-07: 1/3, the snake then drove through the goal and on.
             # Approach floor inside the wave's speed response: at 0.005 m/s the

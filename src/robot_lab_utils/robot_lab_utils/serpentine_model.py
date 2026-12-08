@@ -98,7 +98,9 @@ class SerpentineModel:
         # negative joint bias. Clear reverse travel reverses that curvature/yaw
         # law; a small reverse command keeps the forward one.
         direction=1. if linear<-REVERSE_BIAS_FRACTION else -1.
-        target=amplitude*np.sin(angles)+direction*.07*max(-1.,min(1.,yaw))
+        # Per-joint curvature bias at the full yaw command (config yaw_bias, default 0.07 rad): at 0.07 the
+        # snake turned at 0.040-0.047 rad/s for a 0.1 rad/s command, a 2.1-2.4 m radius (MuJoCo, 2026-12-08).
+        target=amplitude*np.sin(angles)+direction*float(self.config.get('yaw_bias',.07))*max(-1.,min(1.,yaw))
         return np.clip(target,self.lower,self.upper),None,{}
 
     def wheels(self,positions):

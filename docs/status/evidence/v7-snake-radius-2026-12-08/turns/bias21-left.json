@@ -1,0 +1,51 @@
+{
+ "metrics": {
+  "walk_sim_s": 40.06,
+  "turned_rad": 5.400819474282373,
+  "mean_yaw_rate": 0.13481825946785753,
+  "displacement_m": 0.9623561276933638,
+  "along_initial_heading_m": -0.9207943514038739,
+  "across_m": 0.27976254025813607,
+  "drift_per_rad_m": 0.1781870570338283
+ },
+ "command": {
+  "yaw": "0.1",
+  "speed": "0.08"
+ },
+ "recovery_reasons": [
+  "null"
+ ],
+ "recovery_history": [
+  {
+   "sim": 1.163999999,
+   "recovery": {
+    "recovering": false,
+    "reason": null,
+    "recoveries_in_window": 0,
+    "budget": 3,
+    "speed_scale": 1.0
+   },
+   "position": {
+    "x": -0.5027878156047763,
+    "y": -0.5000000867619617,
+    "z": 0.05498600461194312
+   },
+   "tilt": 1.018924851949374e-06
+  }
+ ],
+ "push": "",
+ "passed": true,
+ "reason": "turned 5.401 rad in 40.1 s; moved 0.9624 m (along -0.9208, across 0.2798)",
+ "backend": "mujoco",
+ "robot": "lab_snake",
+ "terrain": false,
+ "wall_seconds": 50.21909039100865,
+ "phase": "holding",
+ "wall_budget_s": 300.0,
+ "state_publishers": [
+  {
+   "node": "source_gait_controller",
+   "namespace": "/"
+  }
+ ]
+}
