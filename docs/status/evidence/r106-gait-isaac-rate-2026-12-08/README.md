@@ -100,10 +100,30 @@ AMCL on the gait robots in `nav_empty` is open. The earlier note that
 odometry missed the turn came from misreading the telemetry's quaternion
 fields; it was corrected the same day.
 
+**Three more runs with the filtered scan recorded** (`run_scan_diag.sh`).
+The telemetry recorder now also summarizes the relay's filtered `/gait/scan`
+(finite returns, nearest range). The aim was to test whether the legs'
+own lidar returns reach AMCL.
+
+| Run | Goal by truth | Result | Nearest raw return under 0.4 m | Nearest filtered return |
+|---|---|---|---|---|
+| `gazebo-hexapod-diag-1` | 0.095 m, 0.080 rad | **passed** | 48 % of navigation scans | 5.490 m |
+| `gazebo-hexapod-diag-2` | 0.078 m, 0.138 rad | **passed** | — | 5.489 m |
+| `gazebo-hexapod-diag-3` | 0.134 m, 0.124 rad | **passed** | — | 5.484 m |
+
+**Reading.**
+
+- **Legs ruled out.** The raw lidar sees the legs (returns at 0.17–0.21 m
+  in about half the scans), but the self-filter removes every one: no
+  filtered return came closer than 5.48 m in any of the six recordings
+  (mapping and navigation). The legs cannot have moved AMCL.
+- **Tally.** With the start-pose fix the Gazebo hexapod passes **5 of 6**.
+  The single AMCL jump did not recur and its cause stays unknown.
+
 ## Limits
 
-- Two Isaac runs per robot and three Gazebo hexapod runs; one map, one goal
-  shape.
+- Two Isaac runs per robot and six Gazebo hexapod runs with the fix; one
+  map, one goal shape.
 - The Isaac multi-leg robots run at 0.13–0.18× real time. A longer route
   needs a longer workload limit than the 900 s contract maximum.
 - The octopod and centipede were not repeated on Gazebo. Their November 20

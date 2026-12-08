@@ -1435,7 +1435,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     (implicit leg PD drives; 0.13–0.18× real time instead of 0.05×) the hexapod, octopod and centipede reach their
     saved-map goals on Isaac 6/6 over two rounds (0.052–0.138 m). On Gazebo the December 6 initial-pose node had
     started AMCL 90° off (the hexapod's odometry starts at −90°); it now applies only the motion since it first saw
-    odometry, and the hexapod passes 2/3 (0.061, 0.147 m; in the third AMCL's estimate jumped 1.2 m near the goal)
+    odometry, and the hexapod passes 2/3 (0.061, 0.147 m; in the third AMCL's estimate jumped 1.2 m near the goal); three more runs recording the self-filtered scan passed 3/3 (5/6 in all) and showed no leg return reaches AMCL
     ([receipt](docs/status/evidence/r106-gait-isaac-rate-2026-12-08/README.md)).
 - **How to do it:** `gait_model.py`, `gait_controller.py`, `gait_odometry.py` and
   `gait_terrain.py` in `robot_lab_utils/`. Keep one owner of `/gait/state`.

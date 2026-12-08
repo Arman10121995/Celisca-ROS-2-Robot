@@ -1,0 +1,51 @@
+[
+ {
+  "robot": "hexapod_ros2",
+  "map": "nav_empty",
+  "spawn": null,
+  "simulator": "gazebo",
+  "acquisition": {
+   "run": "robot_lab_runtime/r106-gait-isaac-rate-20261208/gazebo-hexapod-diag-3/runs/2308c99db1964c52915a12a231bf2f82",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "robot_lab_runtime/gait_sessions/hexapod_ros2-jjx5f3oa/saved_maps/map-52806accee/map.yaml",
+   "known_cells": 43307,
+   "start": [
+    -0.2779991845075705,
+    -0.4987160272585626,
+    0.003011499981978361
+   ]
+  },
+  "navigation": {
+   "run": "robot_lab_runtime/r106-gait-isaac-rate-20261208/gazebo-hexapod-diag-3/runs/2c39f592580544f6add01617d4cea407",
+   "goal": [
+    0.22199854821110765,
+    -0.4972102795435467,
+    0.003011499981978361
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      0.22199854821110765,
+      -0.4972102795435467,
+      0.003011499981978362
+     ],
+     "physical_pose": [
+      0.08796459770494633,
+      -0.49464610108734985,
+      0.12716375007132896
+     ],
+     "linear_m_s": 0.011871480647959454,
+     "angular_rad_s": -0.0001673526731416408,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ }
+]

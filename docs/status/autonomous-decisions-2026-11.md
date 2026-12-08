@@ -448,3 +448,4 @@ choices.
 | 12-08 | V7 | Measured snake odometry against truth with a drive probe before tuning further | The earlier 9 percent overstatement compared differently sampled zig-zag paths; the probe showed odometry at 48 percent of the distance driven straight |
 | 12-08 | V7 | Weighted the snake's rolling fit by wheel contact load | Held wheels that carry nothing hardly turn; equal weights pulled the fit down, and with all 20 wheels equally loaded MuJoCo is unchanged |
 | 12-08 | V7 | Kept the PyBullet snake without a distance correction factor | The remaining 20-30 percent shortfall is PyBullet's passive cylinders skidding; a backend scale would hide it, and the goal passes 2/2 without one |
+| 12-08 | V7 | Recorded the gait relay's filtered scan in telemetry and ran three more Gazebo hexapod goals | The raw lidar showed leg returns at 0.17-0.21 m; recording the filtered scan tested whether they reach AMCL (they do not) |

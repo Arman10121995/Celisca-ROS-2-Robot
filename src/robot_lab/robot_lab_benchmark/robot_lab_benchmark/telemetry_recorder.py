@@ -71,10 +71,10 @@ def main(args=None):
             efforts=[value if math.isfinite(value) else None for value in message.effort],
             positions=[value if math.isfinite(value) else None for value in message.position]))
 
-    def scan(message):
+    def scan(message, topic='/scan'):
         values = [float(value) for value in message.ranges
                   if math.isfinite(value) and message.range_min <= value <= message.range_max]
-        record('/scan', dict(finite_returns=len(values), nearest_range=min(values) if values else None))
+        record(topic, dict(finite_returns=len(values), nearest_range=min(values) if values else None))
 
     from std_msgs.msg import String
     def state(message,topic):
@@ -96,6 +96,8 @@ def main(args=None):
         node.create_subscription(Odometry, topic, lambda message, topic=topic: truth(message, topic), qos_profile_sensor_data)
     node.create_subscription(JointState, '/joint_states', joints, qos_profile_sensor_data)
     node.create_subscription(LaserScan, '/scan', scan, qos_profile_sensor_data)
+    # The gait relay's output (self-filtered, possibly rotated): did the legs' own returns reach AMCL (2026-12-08)?
+    node.create_subscription(LaserScan, '/gait/scan', lambda message: scan(message, '/gait/scan'), qos_profile_sensor_data)
 
     def summary():
         wall = clocks[-1][0]-clocks[0][0] if len(clocks) > 1 else 0
