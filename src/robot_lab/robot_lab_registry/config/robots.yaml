@@ -101,7 +101,7 @@
   status: available
   robot_class: mobile
   maturity: prototype
-  supported_simulators: [mujoco]
+  supported_simulators: [mujoco, pybullet]
   supported_modes: [display, gait]
   locomotion: {type: serpenoid_passive_wheels, segments: 10, actuated_joints: 9}
   capabilities: [control, state_estimation, mapping, localization, navigation]
