@@ -91,19 +91,68 @@ joint angles.
     articulation targets name the wheels, so that path is the first place
     to look.
 
+## Is it the wheel command? (`run_parked3.sh`, `run_parked4.sh`, `run_damping.sh`)
+
+**Diagnostic.** A temporary runtime log, while the base command was zero
+and a wheel turned, recorded every 2 s the wheels' applied velocity
+targets, rates and efforts, and once the live drive gains.
+
+| Run | Change | Base drift in 120 s | Wheel turn (right / left) |
+|---|---|---|---|
+| `parked3-isaac.json` | wheel log | 12.7 mm | 0.106 / 0.149 rad |
+| `parked4-isaac.json` | wheel log and live gains | 2.1 mm | 0.019 / 0.022 rad |
+| `damped-parked-1.json` | wheel damping capped at 120 Nm s/rad | 63.4 mm | −1.090 / −0.288 rad |
+| `damped-parked-2.json` | the same | 63.9 mm | −1.100 / −0.291 rad |
+
+**What the log showed.**
+
+- **The applied wheel target is exactly 0**, in every line of both logged
+  runs. Nothing on the ROS side commands the wheels.
+- **The live drives are as authored:** kp 0, kd 5.7e5 Nm s/rad (the
+  runtime's 1e4 per degree), effort cap 6 Nm.
+- **The parked wheels still jitter.** Rates reached up to 0.81 rad/s, while
+  the reported effort had a median of 0.15 Nm and a maximum of 2.6 Nm. A
+  damper that strong would sit at its 6 Nm cap at those rates.
+- **The drift varies widely** from run to run: 2–64 mm.
+
+**One change tried.** A capped wheel drive saturates at about 1e-5 rad/s,
+so a chattering drive was a candidate. The source-loss wheels (TIAGo only)
+got damping of cap / 0.05 rad/s = 120 Nm s/rad.
+
+- The parked drift was unchanged, 63–64 mm.
+- The fetch then failed 0/2. Run 1 passed the close and timed out lifting,
+  on the same 0.024 rad wrist error. Run 2 timed out at the close.
+
+The change and the log were removed again; they are kept as
+`wheel-diagnostics-and-damping.patch`.
+
+**Reading.**
+
+- The wheel command is not the cause: the target is zero and the drive is
+  configured as intended.
+- The wheel joint turns while its drive reports far less torque than its
+  law demands. This matches the Isaac flipper joints, which a hard joint
+  velocity bound had made back-drivable
+  ([R10.7](../r107-isaac-flipper-step-2026-12-07/README.md)).
+
 ## Next
 
-- **Log the wheel drives.** Log their target velocity and effort while
-  parked, and find where a non-zero target comes from.
-- **Then hold the base.** Hold it at zero while the arm works, and repeat
-  the fetch.
+- **Joint properties.** Compare the TIAGo wheel joints' imported PhysX
+  properties (maximum velocity, friction and armature from the source
+  losses) with the same robot's joints in MuJoCo.
+- **Isolate the source losses.** Repeat the parked probe with them off.
+- **Then the fetch.** Repeat it once the parked base holds.
 
 ## Files
 
-- **Scripts.** `run_round.sh`, with `progress.txt`; `parked_base_probe.py`,
-  `run_parked.sh` and `run_parked2.sh`, with `progress-parked.txt`.
+- **Scripts.** `run_round.sh`, with `progress.txt`; `parked_base_probe.py`
+  and `run_parked.sh` to `run_parked4.sh`, with `progress-parked.txt`;
+  `run_damping.sh`, with `progress-damping.txt`.
+- **Removed change.** `wheel-diagnostics-and-damping.patch`.
 - **Results.** `run-1.json`, `run-2.json`: the stages, the 2 Hz trace and
   the interlock probe. `parked-isaac.json`, `parked-mujoco.json` and
-  `parked2-isaac.json` hold the parked-base probe.
+  `parked2-isaac.json` to `parked4-isaac.json`, `parked3-wheel-log.txt`,
+  `parked4-wheel-log.txt`, `damped-parked-*.json` and `damped-fetch-*.json`
+  hold the parked-base work.
 - **Launch logs.** Kept in `robot_lab_runtime/v6-isaac-tiago-fetch-20261208`,
   hashed in `runtime-sha256.txt`.

@@ -1,0 +1,86 @@
+diff --git a/src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py b/src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
+index 170a3912..27480d9b 100644
+--- a/src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
++++ b/src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
+@@ -455,6 +455,34 @@ def _author_source_wheel_losses(stage, specifications):
+     return found
+ 
+ 
++# Wheel speed (rad/s) at which a capped wheel velocity drive reaches its cap.
++CAPPED_WHEEL_SATURATION_RAD_S = .05
++
++
++def _bound_capped_wheel_damping(stage, names):
++    """Damping that keeps a capped wheel drive linear around rest.
++
++    The default 1e4 per degree (5.7e5 Nm s/rad) against TIAGo's 6 Nm wheel cap
++    saturated at 1e-5 rad/s, so the parked drive chattered between its caps.
++    The wheels jittered at up to 0.67 rad/s and the parked base wandered 2-61 mm
++    in 120 s on Isaac (MuJoCo 0; 2026-12-08). With a finite cap the damping
++    becomes cap / CAPPED_WHEEL_SATURATION_RAD_S. Returns {joint: Nm s/rad}.
++    """
++    from pxr import Usd, UsdPhysics
++    found = {}
++    for prim in stage.Traverse(Usd.TraverseInstanceProxies()):
++        if prim.GetName() not in names or prim.IsInstanceProxy() or not prim.IsA(UsdPhysics.RevoluteJoint):
++            continue
++        drive = UsdPhysics.DriveAPI.Get(prim, 'angular')
++        cap = drive.GetMaxForceAttr().Get() if drive and drive.GetMaxForceAttr() else None
++        if cap is None or not math.isfinite(float(cap)) or float(cap) <= 0:
++            continue
++        per_rad = float(cap) / CAPPED_WHEEL_SATURATION_RAD_S
++        drive.GetDampingAttr().Set(min(float(drive.GetDampingAttr().Get() or math.inf), per_rad * math.pi / 180.))
++        found[prim.GetName()] = round(per_rad, 3)
++    return found
++
++
+ def _author_passive_caster_drives(stage, specifications):
+     """No centering motors: only source bearing damping at zero velocity."""
+     from pxr import Usd, UsdPhysics
+@@ -2052,6 +2080,8 @@ def _run_stage(app, reader, cfg, state):
+         if cfg.get('source_wheel_losses'):
+             loss_contract = _author_source_wheel_losses(stage_obj, cfg['source_wheel_losses'])
+             _emit({'event': 'log', 'msg': 'Source wheel torque losses: '+str(loss_contract)})
++            damped = _bound_capped_wheel_damping(stage_obj, cfg['source_wheel_losses'])
++            _emit({'event': 'log', 'msg': 'Capped wheel damping (Nm s/rad): '+str(damped)})
+         if cfg.get('source_link_friction'):
+             friction_bound = _apply_source_link_friction(stage_obj, cfg['source_link_friction'])
+             _emit({'event': 'log', 'msg': 'Source collider friction (min combine): '+str(friction_bound)})
+@@ -2158,6 +2188,7 @@ def _run_stage(app, reader, cfg, state):
+     rw = cfg.get("right_wheel_joint", "")
+     lw_idx = dof_names.index(lw) if lw in dof_names else -1
+     rw_idx = dof_names.index(rw) if rw in dof_names else -1
++    wheel_log_at = -math.inf
+     if not robot_free:
+         _emit({"event": "log", "msg": "Initial articulation pose %s; root body %s; URDF offset %s" % (
+             robot.get_world_pose(), _articulation_root_body(robot),
+@@ -2353,6 +2384,29 @@ def _run_stage(app, reader, cfg, state):
+                     _emit({"event": "log",
+                            "msg": "Wheel command failed: %s" % exc})
+ 
++        # Every 2 s while the base command is zero and a drive wheel still turns: the
++        # wheels' applied velocity targets, rates and efforts. A parked TIAGo rolled
++        # 59 mm in 120 s on Isaac with no command (2026-12-08).
++        if (robot is not None and lw_idx >= 0 and rw_idx >= 0 and not any(reader.cmd)
++                and time.monotonic() - wheel_log_at > 2.0):
++            try:
++                rates = robot.get_joint_velocities()
++                if max(abs(float(rates[lw_idx])), abs(float(rates[rw_idx]))) > 1e-3:
++                    if wheel_log_at == -math.inf:     # once: the live drive gains and caps
++                        kps, kds = robot.get_articulation_controller().get_gains()
++                        caps = robot.get_articulation_controller().get_max_efforts()
++                        _emit({"event": "log", "msg": "Parked wheels live (kp, kd, max effort): %s" % [
++                            (round(float(kps[i]), 4), round(float(kds[i]), 4), round(float(caps[i]), 3))
++                            for i in (lw_idx, rw_idx)]})
++                    wheel_log_at = time.monotonic()
++                    applied = robot.get_applied_action().joint_velocities
++                    efforts = robot.get_measured_joint_efforts()
++                    _emit({"event": "log", "msg": "Parked wheels (applied target, rate, effort): left %s, right %s" % tuple(
++                        (None if applied is None else round(float(applied[i]), 5), round(float(rates[i]), 5),
++                         round(float(efforts[i]), 2)) for i in (lw_idx, rw_idx))})
++            except Exception as exc:
++                wheel_log_at = math.inf
++                _emit({"event": "log", "msg": "Parked wheel log failed: %r" % (exc,)})
+         if grip_contacts is not None:
+             grip_contacts.begin_step()
+         if actors:
