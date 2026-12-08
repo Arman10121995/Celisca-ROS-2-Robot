@@ -408,3 +408,4 @@ choices.
 | 12-08 | R10.7 | Raised the Isaac flipper joints' PhysX velocity bound to 20 rad/s instead of raising gains or caps | The 0.3 rad/s URDF rating is the servo's slew, which the ROS side already applies; as a hard joint bound it also limited back-driven motion, which MuJoCo and Gazebo do not do |
 | 12-08 | V6 | Removed the TIAGo wheel damping bound and the per-2 s wheel log after one round | The bound changed no drift, and the log would fire on every jittering Isaac wheel; both are kept as a patch with the evidence |
 | 12-08 | V6 | Did not switch off TIAGo's source wheel losses for a test | They are part of the hash-checked installed asset contract; changing it would bypass the source gates, so the wheel drift stays open with its data |
+| 12-08 | V9 | Left the walker-shove magnitudes untuned after repeats showed each backend deterministic | Matching one backend would be arbitrary without a physical measurement of a person pushing a robot |
