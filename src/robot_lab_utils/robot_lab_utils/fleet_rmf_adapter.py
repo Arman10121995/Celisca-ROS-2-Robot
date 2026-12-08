@@ -34,6 +34,7 @@ import rmf_adapter.vehicletraits as traits
 from robot_lab_utils.fleet_missions import rmf_navigation_graph
 from robot_lab_utils.fleet_facility_graph import facility_graph, install_lanes
 from robot_lab_utils.fleet_building_graph import building_graph
+from robot_lab_utils.fleet_landing_gate import leading_reached
 from robot_lab_utils.fleet_session import SpawnGrid
 
 
@@ -46,6 +47,7 @@ class Robot(adpt.RobotCommandHandle):
         self.request = None
         self.dock_request = None
         self.sequence = 0
+        self.position = None          # last observed (x, y, yaw) estimate
 
     def follow_new_path(self, waypoints, next_arrival_estimator, path_finished_callback):
         with self.lock:
@@ -68,8 +70,14 @@ class Robot(adpt.RobotCommandHandle):
                 estimator=next_arrival_estimator, finished=path_finished_callback, sequence=self.sequence,
                 acknowledged=False, failed=False, sent=False, accepted_at=time.monotonic(),
                 departures=[max(0.,waypoints[max(0,index-1)].time.timestamp()) for index in range(len(positions))])
+            # A replanned path starts where the robot stands (fleet_landing_gate.leading_reached).
+            keep = {index for index, wp in enumerate(waypoints) if wp.graph_index in self.owner.lift_turns}
+            reached = leading_reached(positions, floors, self.position, self.owner.robot_floors.get(self.name), keep)
+            self.request['arrived'].update('start-at-current-position-%d' % index for index in range(reached))
             goals = []
             for index, (waypoint, p) in enumerate(zip(waypoints, positions)):
+                if index < reached:
+                    continue
                 goal = dict(x=p[0], y=p[1], yaw=p[2], timeout=180.,
                             not_before=self.request['departures'][index])
                 floor = floors[index] or route_floor
@@ -106,6 +114,7 @@ class Robot(adpt.RobotCommandHandle):
         if not self.update or not row.get('ready') or not position:
             return
         p = [position[k] for k in ('x', 'y', 'yaw')]
+        self.position = p
         # Humble's update_position binding takes Start sets. Use tight merge
         # bounds and retain actual XY on lanes; a one-metre waypoint snap can
         # place two distinct bodies on the same holding node.

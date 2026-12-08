@@ -124,6 +124,19 @@ boarding turn and in-car exit turn use Nav2 Spin. Floor, measured station
 and Stop checks apply to both; the in-car turn also needs open lift doors.
 One MOLAR round trip passed with two SDK patrol requests in
 [the revised landing trial](../status/evidence/r11-molar-rmf-return-2026-11-20/README.md).
+
+**Two robots and one lift (December 8, 2026).** Each floor has a single
+landing lane, used both to board and to leave the car.
+
+- **Landing gate.** A robot waiting for the lift may not enter a landing
+  zone (1.5 m around the floor's exit pose) while another member is in the
+  car or in any landing zone. The robot that holds the lift can always
+  leave. The fleet state shows the wait as "Waiting off the lift landing: …"
+  (`robot_lab_utils/fleet_landing_gate.py`).
+- **Replanned paths.** The RMF adapter does not drive back to waypoints the
+  robot already stands on (within 0.2 m), except lift turns.
+- **Measured.** MOLAR and a Bumperbot then took the lift in turn, 3/3
+  ([round](../status/evidence/v7-lift-turns-2026-12-07/README.md)).
 Native
 **Facility → Transport selected robot** is also available.
 

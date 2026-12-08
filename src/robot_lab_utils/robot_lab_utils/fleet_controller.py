@@ -38,6 +38,7 @@ from tf2_ros import Buffer, StaticTransformBroadcaster, TransformException, Tran
 from robot_lab_utils.fleet_lift_recovery import recovery_passengers
 from robot_lab_utils.fleet_cargo import DECK_FRAME, retention
 from robot_lab_utils.fleet_building_graph import approach_boarding_heading, cabin_exit_heading, lift_graph_poses
+from robot_lab_utils.fleet_landing_gate import DEFAULT_CAR_AREA, landing_wait
 from robot_lab_utils.fleet_motion import (Neighbor, angle, scan_guard, separation_guard, swarm_velocities,
                                           turn_away_from_nearest)
 from robot_lab_utils.fleet_session import finite, ID_PATTERN, MEMBER_MODELS, SpawnGrid
@@ -185,12 +186,14 @@ class FleetController(Node):
         self.last_rejection = ''
         self.cargo_fault = ''
         self.lift_poses = self.lift_transport = self.lift_door = self.open_lift_floor = None
+        self.lift_area = DEFAULT_CAR_AREA
         self.landing_doors = {}
         if self.session.get('floor_maps') and self.session.get('infrastructure_file'):
             import yaml
             infrastructure = yaml.safe_load(Path(self.session['infrastructure_file']).read_text())
             self.lift_transport = infrastructure.get('transport')
             self.lift_door = (infrastructure.get('lift') or {}).get('door')
+            self.lift_area = tuple((infrastructure.get('lift') or {}).get('area', DEFAULT_CAR_AREA))
             self.landing_doors = {door['landing_floor']: name for name, door in infrastructure['doors'].items()
                                   if 'landing_floor' in door}
         self._journal = (Path(self.session['directory']) / 'events.jsonl').open('a', buffering=1)
@@ -742,6 +745,18 @@ class FleetController(Node):
         future.add_done_callback(lambda done, m=member, g=generation: self._goal_sent(m, g, done))
         self._event('nav2_goal_sent', member=member.name, task=member.task, goal=goal, generation=generation)
 
+    def _landing_wait(self, member, goal):
+        """Why a facility member must wait off the lift landing before this goal, or None."""
+        if not self.lift_transport or len(self.members) < 2:
+            return None
+        if self.lift_poses is None:
+            self.lift_poses = lift_graph_poses(self.lift_transport, self.session['members'])
+        floor = self.infrastructure_floors.get(member.name)
+        others = {other.name: (self._truth_row(other), self.infrastructure_floors.get(other.name))
+                  for other in self.members.values() if other is not member}
+        return landing_wait(self.lift_poses['exits'], self.lift_area, self._truth_row(member), floor,
+                            goal, goal.get('floor') or floor, others)
+
     def _lift_turn(self, member, goal):
         in_cabin = 'cabin_turn_floor' in goal
         floor = goal['cabin_turn_floor' if in_cabin else 'approach_turn_floor']
@@ -1066,6 +1081,19 @@ class FleetController(Node):
                 item.pop('zone_wait')
                 self._event('zone_granted', member=member.name, zone=zone_wait['zone'], task=item['task'],
                             waited_s=round(now - zone_wait['since'], 3))
+            landing = self._landing_wait(member, item['goal'])
+            if landing:
+                # One robot at a time in the lift's car and landings (fleet_landing_gate).
+                if now - item.setdefault('landing_wait_at', now) > float(
+                        (self.lift_transport or {}).get('queue_wait_timeout_s', 1800.)):
+                    member.queue.pop(0)
+                    self._event('task_finished', member=member.name,
+                                **self.history.finish(item, 'failed', 'Lift landing wait budget expired; queue held for operator'))
+                    member.queue_paused = True
+                member.reason = landing
+                continue
+            if item.pop('landing_wait_at', None) is not None:
+                self._event('landing_granted', member=member.name, task=item['task'])
             waiting_for = item.get('traffic_wait_for')
             if waiting_for:
                 peer = self.members.get(waiting_for['member'])
