@@ -19,6 +19,16 @@ from std_msgs.msg import String
 from tf2_ros import TransformBroadcaster
 from robot_lab_utils.serpentine_model import SerpentineModel,encoder_velocity
 
+# A wheel counts as rolling support if it touched within this much simulated time. On PyBullet's rigid
+# contacts about 4 of the 20 wheels carry the snake (about 10 N each) and the rest read 0 N while on or
+# within millimetres of the floor; MuJoCo spreads the load over all 20. With instantaneous contacts the
+# PyBullet fit used 4 wheels, failed about one sample in five and stopped navigation (2026-12-08).
+SUPPORT_HOLD_S=.3
+
+
+def _stamp(msg):
+    return msg.header.stamp.sec+msg.header.stamp.nanosec*1e-9
+
 
 class SerpentineOdometry(Node):
     def __init__(self):
@@ -30,6 +40,8 @@ class SerpentineOdometry(Node):
         self.position=np.zeros(2);self.last_stamp=self.engine_stamp=None;self.invalidated=False;self.samples=0;self.state_at=-math.inf
         self.covariance=.0001
         self.missing_travel_bound=0.
+        self.touched={}
+        self.pending=None
         self.pub=self.create_publisher(Odometry,'/gait/odometry',10)
         self.state=self.create_publisher(String,'/gait/odometry_state',10);self.tf=TransformBroadcaster(self)
         self.create_subscription(Imu,'/imu/out',self.observe_imu,qos_profile_sensor_data)
@@ -40,6 +52,9 @@ class SerpentineOdometry(Node):
         q=msg.orientation;v=[q.x,q.y,q.z,q.w,msg.angular_velocity.z]
         if np.isfinite(v).all() and abs(sum(x*x for x in v[:4])-1)<.02:
             self.imu=msg;self.imu_at=time.monotonic()
+            if self.pending is not None and _stamp(msg)>=_stamp(self.pending)-1e-6:
+                pending,self.pending=self.pending,None
+                self.process(pending)
 
     def observe_contacts(self,msg):
         try:
@@ -48,9 +63,23 @@ class SerpentineOdometry(Node):
             self.engine_stamp=stamp
             if all(math.isfinite(v) and v>=0 for v in data['normal_forces_N'].values()):
                 self.contacts=data;self.contacts_at=time.monotonic()
+                self.touched.update({name:stamp for name,force in data['normal_forces_N'].items() if force>.02})
         except (ValueError,TypeError,KeyError):return
 
     def observe_joints(self,msg):
+        # Use the IMU sample of this joint sample's own instant. The PyBullet spawner publishes joint states
+        # just before the IMU of the same tick, so the latest IMU was one tick old; with the head's yaw rate
+        # swinging fast on rigid contacts that alone failed the rolling fit (about 70 samples per run, 4 with
+        # matched rates, 2026-12-08). Hold the sample until that IMU arrives; a held sample whose IMU never
+        # comes is processed as before when the next joint sample arrives.
+        if self.imu is not None and _stamp(self.imu)<_stamp(msg)-1e-6:
+            pending,self.pending=self.pending,msg
+            if pending is not None:self.process(pending)
+            return
+        self.pending=None
+        self.process(msg)
+
+    def process(self,msg):
         if self.invalidated or self.imu is None or self.contacts is None:return
         now=time.monotonic();stamp=msg.header.stamp.sec+msg.header.stamp.nanosec*1e-9
         if max(now-self.imu_at,now-self.contacts_at)>.5:return
@@ -71,14 +100,15 @@ class SerpentineOdometry(Node):
         current,relative_velocities=self.model.wheel_kinematics(positions,rates)
         relative_heading=self.model.drive_heading(positions)
         drive_yaw=yaw+relative_heading
-        supports={name for name in current if self.contacts['normal_forces_N'].get(name,0.)>.02}
+        supports={name for name in current if stamp-self.touched.get(name,-math.inf)<=SUPPORT_HOLD_S}
         previous,self.previous=self.previous,(current,supports,drive_yaw)
         old,self.last_stamp=self.last_stamp,stamp
         if previous is None:return
         dt=stamp-old
         try:
             velocity,scatter=encoder_velocity(previous[0],current,{name:rates[name+'_joint'] for name in current},
-                supports,dt,angular,float(self.model.config['wheel_radius']),relative_velocities=relative_velocities)
+                supports,dt,angular,float(self.model.config['wheel_radius']),relative_velocities=relative_velocities,
+                max_outliers=2)
         except ValueError as exc:
             if 0<dt<=.5:
                 # Unobserved travel at twice the configured top speed: the

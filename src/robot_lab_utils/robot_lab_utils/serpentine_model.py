@@ -135,32 +135,42 @@ class SerpentineModel:
         return math.atan2(vector[1],vector[0])
 
 
-def encoder_velocity(previous,current,wheel_rates,supports,dt,yaw_rate,radius,relative_velocities=None):
-    """Fit planar head motion; reject inconsistent rolling/slipping support."""
+def encoder_velocity(previous,current,wheel_rates,supports,dt,yaw_rate,radius,relative_velocities=None,max_outliers=0):
+    """Fit planar head motion; reject inconsistent rolling/slipping support.
+
+    ``max_outliers`` wheels whose encoders disagree most may be dropped before giving up, keeping at least
+    three. On PyBullet's rigid contacts a lightly loaded passive wheel spins at 5-7 rad/s (0.2 m/s at the
+    rim) while the snake moves 0.05-0.1 m/s; its encoder does not measure ground motion. Dropping up to two
+    such wheels cut the failed fits from 140 to 19 of 1,240 in a replay (2026-12-08).
+    """
     if not 0<dt<=.15 or len(supports)<3 or not math.isfinite(yaw_rate):
         raise ValueError('Fresh IMU and at least three measured rolling contacts required')
-    matrix=[];values=[]
+    rows={}
     for name in supports:
         point,heading=current[name];old=previous[name][0]
         articulated=relative_velocities[name] if relative_velocities is not None else (point-old)/dt
         rotating=yaw_rate*np.array([-point[1],point[0]])
         forward=np.array([math.cos(heading),math.sin(heading)])
-        lateral=np.array([-forward[1],forward[0]])
         # Spine waves cause lateral scrub. Encoders measure longitudinal
         # rolling, not zero lateral velocity at every segment.
-        matrix.append(forward)
-        values.append(radius*wheel_rates[name]-forward@(articulated+rotating))
-    matrix=np.asarray(matrix);values=np.asarray(values)
-    if not np.isfinite(matrix).all() or not np.isfinite(values).all():raise ValueError('Finite actual rolling kinematics required')
-    singular=np.linalg.svd(matrix,compute_uv=False)
-    if singular[-1]<singular[0]*.01:
-        # Parallel encoders cannot observe lateral speed. Use one head-near
-        # contact's explicit local no-side-slip assumption in this case.
-        head=min(supports,key=lambda n:np.linalg.norm(current[n][0]))
-        point,heading=current[head];lateral=np.array([-math.sin(heading),math.cos(heading)])
-        extra=(relative_velocities[head] if relative_velocities is not None else (point-previous[head][0])/dt)+yaw_rate*np.array([-point[1],point[0]])
-        matrix=np.vstack((matrix,lateral));values=np.r_[values,-lateral@extra]
-    velocity,_,rank,_=np.linalg.lstsq(matrix,values,rcond=None)
-    scatter=float(np.max(np.abs(matrix@velocity-values)))
-    if rank!=2 or scatter>.15 or np.linalg.norm(velocity)>.5:raise ValueError('Rolling/slip constraints inconsistent; odometry suspended')
-    return velocity,scatter
+        rows[name]=(forward,radius*wheel_rates[name]-forward@(articulated+rotating))
+    while True:
+        names=sorted(rows)
+        matrix=np.asarray([rows[n][0] for n in names]);values=np.asarray([rows[n][1] for n in names])
+        if not np.isfinite(matrix).all() or not np.isfinite(values).all():raise ValueError('Finite actual rolling kinematics required')
+        singular=np.linalg.svd(matrix,compute_uv=False)
+        if singular[-1]<singular[0]*.01:
+            # Parallel encoders cannot observe lateral speed. Use one head-near
+            # contact's explicit local no-side-slip assumption in this case.
+            head=min(names,key=lambda n:np.linalg.norm(current[n][0]))
+            point,heading=current[head];lateral=np.array([-math.sin(heading),math.cos(heading)])
+            extra=(relative_velocities[head] if relative_velocities is not None else (point-previous[head][0])/dt)+yaw_rate*np.array([-point[1],point[0]])
+            matrix=np.vstack((matrix,lateral));values=np.r_[values,-lateral@extra]
+        velocity,_,rank,_=np.linalg.lstsq(matrix,values,rcond=None)
+        residuals=np.abs(matrix@velocity-values)
+        scatter=float(np.max(residuals))
+        if rank==2 and scatter<=.15 and np.linalg.norm(velocity)<=.5:
+            return velocity,scatter
+        if max_outliers<=0 or len(rows)<=3:
+            raise ValueError('Rolling/slip constraints inconsistent; odometry suspended')
+        del rows[names[int(np.argmax(residuals[:len(names)]))]];max_outliers-=1

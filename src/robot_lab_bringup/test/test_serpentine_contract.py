@@ -41,6 +41,12 @@ def test_curved_rolling_body_is_reconstructed_without_truth_and_slip_is_refused(
     rates['wheel_3_left']+=50.
     with pytest.raises(ValueError,match='slip'):
         encoder_velocity(points,points,rates,set(points),.02,omega,body.config['wheel_radius'])
+    # One free-spinning (unloaded) wheel may be dropped when allowed; the fit is then exact again (2026-12-08).
+    measured,scatter=encoder_velocity(points,points,rates,set(points),.02,omega,body.config['wheel_radius'],max_outliers=1)
+    np.testing.assert_allclose(measured,actual,atol=1e-9);assert scatter<1e-9
+    rates['wheel_5_right']+=50.
+    with pytest.raises(ValueError,match='slip'):
+        encoder_velocity(points,points,rates,set(points),.02,omega,body.config['wheel_radius'],max_outliers=1)
 
 
 def test_native_timeout_holds_last_bounded_spine_target_without_actuating_wheels():

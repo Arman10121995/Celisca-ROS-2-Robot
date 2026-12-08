@@ -266,7 +266,14 @@ class GaitController(Node):
                     raise ValueError('Navigation needs fresh consistent rolling odometry; relaunch after lost pose uncertainty')
                 if self.contacts['normal_forces_N']['body']>2.:raise ValueError('Body is supported by an obstacle/floor; recover the stance first')
                 supports=sum(self.contacts['normal_forces_N'][leg['id']]>.2 for leg in self.model.legs)
-                if supports<len(self.model.legs)//2:raise ValueError('Insufficient measured foot support')
+                if self.cfg.get('kind')=='serpentine':
+                    # Passive wheels: on PyBullet's rigid contacts about 4 of 20 wheels carry the whole snake
+                    # (MuJoCo spreads it over all 20), so half the wheels refused Arm at rest (2026-12-08).
+                    # Require three loaded wheels carrying nearly all of the measured weight instead.
+                    wheels=sum(self.contacts['normal_forces_N'][leg['id']] for leg in self.model.legs)
+                    total=wheels+self.contacts['normal_forces_N']['body']
+                    if supports<3 or wheels<.9*total:raise ValueError('Insufficient measured wheel support')
+                elif supports<len(self.model.legs)//2:raise ValueError('Insufficient measured foot support')
                 self.enabled=True;self.command[:]=0.;self.filtered[:]=0.;self.cmd_at=-math.inf
                 self.support_loss_since=None;self.recovery.reset()
                 self.input_owner='navigation' if self.get_parameter('navigation_enabled').value else 'manual'

@@ -440,3 +440,8 @@ choices.
 | 12-08 | V7 | Stopped a snake run that would have mapped with the old relay and navigated with the new one | A mixed run would not test either version |
 | 12-08 | V7 | Did not isolate the scan fix from the bias and radius changes | The registration error was shown directly (0.3 rad before, at most 0.003 after); the bias change is justified by the turning measurements on its own |
 | 12-08 | V7 | Left snake navigation on PyBullet open | Mapping now passes there; navigation stops on the November 20 wheel-contact odometry fault, a separate problem |
+| 12-08 | V7 | Held a snake wheel as support for 0.3 s after its last contact | PyBullet's rigid contacts load about 4 of 20 wheels and the rest read 0 N while on the floor; instantaneous supports left a fragile 4-wheel fit |
+| 12-08 | V7 | Gave serpentine robots their own Arm rule (3 loaded wheels carrying 90 percent of the weight) | Half the wheels refused Arm at rest on PyBullet; the body-contact refusal and the legged rule are unchanged |
+| 12-08 | V7 | Let the snake's rolling fit drop up to two disagreeing wheels | Lightly loaded passive wheels spin freely on PyBullet; a replay showed 140 to 19 failed fits, and three wheels are always kept |
+| 12-08 | V7 | Held each snake joint sample until the IMU sample of its own stamp arrives | The PyBullet spawner publishes joints just before the IMU of the same tick; the one-tick-old yaw rate alone failed most remaining fits |
+| 12-08 | V7 | Left the snake's unobserved-travel navigation gate unchanged | With odometry repaired, PyBullet still fails on a 9 percent distance overstatement that leaves AMCL 0.3 m short; loosening a pose-safety gate would hide that |

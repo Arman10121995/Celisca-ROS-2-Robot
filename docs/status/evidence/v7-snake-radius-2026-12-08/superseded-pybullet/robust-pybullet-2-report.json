@@ -1,0 +1,31 @@
+[
+ {
+  "robot": "lab_snake",
+  "map": "nav_empty",
+  "spawn": null,
+  "simulator": "pybullet",
+  "acquisition": {
+   "run": "robot_lab_runtime/v7-snake-radius-20261208/robust-pybullet-2/runs/1060a837343843d7ad623b80457ce829",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "robot_lab_runtime/gait_sessions/lab_snake-qbs813kt/saved_maps/map-5dc81d5d82/map.yaml",
+   "known_cells": 45348,
+   "start": [
+    -0.2906612157821655,
+    -0.5768557190895081,
+    -0.07435214742086453
+   ]
+  },
+  "navigation": {
+   "run": "robot_lab_runtime/v7-snake-radius-20261208/robust-pybullet-2/runs/bfeedbe89eac478cbd73bec01c9005ed",
+   "goal": [
+    0.20795736034103057,
+    -0.6139975492123833,
+    -0.07435214742086453
+   ],
+   "success": false,
+   "reason": "Native Nav2 terminal status 5",
+   "measurements": []
+  }
+ }
+]
