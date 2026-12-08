@@ -4,6 +4,24 @@ November 3: [bounded low-relief adaptation and four backend adapters](curves-ter
 
 Automatic **Gait map acquisition** and **Gait navigation** now run through Experiments with actual physical outcomes. Nav2 lifecycle activation is checked before dispatch; the independent observer applies the configured CAD-to-drive heading offset. Hexapod acquisition and a physical Nav2 endpoint have measured receipts. [Latest cases and limits](../status/native-workflows-2026-10-27.md).
 
+## December 8: other backends
+
+Saved-map goals for all three models now pass on Isaac too (6/6), and the
+hexapod passes on Gazebo (2/3).
+
+- **Isaac speed.** The gait launch runs Isaac physics at 250 Hz, where the
+  leg PD is an implicit drive. The robots run at about 0.15× real time
+  there, so a 0.5 m goal takes 5–9 minutes. PyBullet stays at 1000 Hz.
+- **Physics rate.** `physics_rate:=<Hz>` on `gait_simulator.launch.py`
+  overrides the rate.
+- **Qualifier.** `scripts/qualify_gait_saved_map.py --launch-arg
+  physics_rate:=<Hz>` passes it to every run.
+- **Start pose.** AMCL now starts at the configured pose plus only the
+  odometry's motion since launch. On Gazebo the hexapod's odometry starts
+  at −90°.
+
+[Round](../status/evidence/r106-gait-isaac-rate-2026-12-08/README.md)
+
 ## October 27 saved maps and goals
 
 The source hexapod, octopod and centipede now share native Gait controls for

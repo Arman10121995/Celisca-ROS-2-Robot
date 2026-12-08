@@ -1,0 +1,100 @@
+[
+ {
+  "robot": "hexapod_ros2",
+  "map": "nav_empty",
+  "spawn": null,
+  "simulator": "isaac",
+  "acquisition": {
+   "run": "robot_lab_runtime/r106-gait-isaac-rate-20261208/hexapod-centipede-250/runs/abd8cce6085d45f895a6b0202a51b91d",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "robot_lab_runtime/gait_sessions/hexapod_ros2-m9q0up8b/saved_maps/map-5a18c9a4b4/map.yaml",
+   "known_cells": 32953,
+   "start": [
+    -0.2762383818626404,
+    -0.4953649640083313,
+    0.011119939487196806
+   ]
+  },
+  "navigation": {
+   "run": "robot_lab_runtime/r106-gait-isaac-rate-20261208/hexapod-centipede-250/runs/5342af235fc94f418f385655901f3fc7",
+   "goal": [
+    0.2237307051923519,
+    -0.4898051088485645,
+    0.011119939487196806
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      0.2237307051923519,
+      -0.4898051088485645,
+      0.011119939487196806
+     ],
+     "physical_pose": [
+      0.13840246200561523,
+      -0.49158668518066406,
+      0.13988522549174287
+     ],
+     "linear_m_s": 0.00012013700229402392,
+     "angular_rad_s": 8.989392330537161e-05,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ },
+ {
+  "robot": "lab_centipede",
+  "map": "nav_empty",
+  "spawn": null,
+  "simulator": "isaac",
+  "acquisition": {
+   "run": "robot_lab_runtime/r106-gait-isaac-rate-20261208/hexapod-centipede-250/runs/d33f568c15fc48d8a9821a34624cbd37",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "robot_lab_runtime/gait_sessions/lab_centipede-mx2xs6yq/saved_maps/map-24efc99ab7/map.yaml",
+   "known_cells": 32404,
+   "start": [
+    -0.2766497731208801,
+    -0.49391698837280273,
+    0.006603072808503563
+   ]
+  },
+  "navigation": {
+   "run": "robot_lab_runtime/r106-gait-isaac-rate-20261208/hexapod-centipede-250/runs/14c60d4d2f544405a43e2010165eb359",
+   "goal": [
+    0.22333932677609558,
+    -0.4906154759599771,
+    0.006603072808503563
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      0.22333932677609558,
+      -0.4906154759599771,
+      0.006603072808503563
+     ],
+     "physical_pose": [
+      0.08698362112045288,
+      -0.5129798054695129,
+      0.01058635587709475
+     ],
+     "linear_m_s": 0.00024131147249387608,
+     "angular_rad_s": 0.00023840263458614527,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ }
+]

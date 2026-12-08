@@ -1,0 +1,149 @@
+[
+ {
+  "robot": "hexapod_ros2",
+  "map": "nav_empty",
+  "spawn": null,
+  "simulator": "isaac",
+  "acquisition": {
+   "run": "robot_lab_runtime/r106-gait-isaac-rate-20261208/default-2/runs/66b7c0e6870e43b8925d2009aa836429",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "robot_lab_runtime/gait_sessions/hexapod_ros2-3au28hlv/saved_maps/map-187656618c/map.yaml",
+   "known_cells": 32968,
+   "start": [
+    -0.2762303948402405,
+    -0.4959765672683716,
+    0.010513603715095687
+   ]
+  },
+  "navigation": {
+   "run": "robot_lab_runtime/r106-gait-isaac-rate-20261208/default-2/runs/3493e008870841e2a30e52505e2f6841",
+   "goal": [
+    0.22374197144853442,
+    -0.4907198622544769,
+    0.010513603715095687
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      0.22374197144853442,
+      -0.4907198622544769,
+      0.010513603715095687
+     ],
+     "physical_pose": [
+      0.1655430793762207,
+      -0.4773307740688324,
+      -0.017222017718456772
+     ],
+     "linear_m_s": 2.0061302211612174e-05,
+     "angular_rad_s": 4.2609798522833636e-05,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ },
+ {
+  "robot": "lab_octopod",
+  "map": "nav_empty",
+  "spawn": null,
+  "simulator": "isaac",
+  "acquisition": {
+   "run": "robot_lab_runtime/r106-gait-isaac-rate-20261208/default-2/runs/2d43c4d17ae44a398fefdeb029b6a986",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "robot_lab_runtime/gait_sessions/lab_octopod-1_pj33yp/saved_maps/map-d5a669206a/map.yaml",
+   "known_cells": 37509,
+   "start": [
+    -0.2726064920425415,
+    -0.4996608793735504,
+    -0.0006898239543682542
+   ]
+  },
+  "navigation": {
+   "run": "robot_lab_runtime/r106-gait-isaac-rate-20261208/default-2/runs/ce35f930b8944815a9f60ed711e5860d",
+   "goal": [
+    0.22739338899319123,
+    -0.5000057913233797,
+    -0.0006898239543682542
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      0.22739338899319123,
+      -0.5000057913233797,
+      -0.000689823954368254
+     ],
+     "physical_pose": [
+      0.17560532689094543,
+      -0.4929561913013458,
+      0.014003256660260647
+     ],
+     "linear_m_s": 8.330000260778302e-06,
+     "angular_rad_s": -1.1172613298683717e-05,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ },
+ {
+  "robot": "lab_centipede",
+  "map": "nav_empty",
+  "spawn": null,
+  "simulator": "isaac",
+  "acquisition": {
+   "run": "robot_lab_runtime/r106-gait-isaac-rate-20261208/default-2/runs/ac3396a7ef83443c8193f7393538e8d1",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "robot_lab_runtime/gait_sessions/lab_centipede-xab_p8ej/saved_maps/map-cb1c35ce2b/map.yaml",
+   "known_cells": 32661,
+   "start": [
+    -0.2765616476535797,
+    -0.4940384030342102,
+    0.00675858009851604
+   ]
+  },
+  "navigation": {
+   "run": "robot_lab_runtime/r106-gait-isaac-rate-20261208/default-2/runs/b68e393a542b48f4b466ea60a749eb68",
+   "goal": [
+    0.22342693278865233,
+    -0.4906591387116567,
+    0.00675858009851604
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      0.22342693278865233,
+      -0.4906591387116567,
+      0.00675858009851604
+     ],
+     "physical_pose": [
+      0.11225718259811401,
+      -0.4926793575286865,
+      0.07016559041033742
+     ],
+     "linear_m_s": 0.0001915538330702419,
+     "angular_rad_s": 7.368194788682977e-05,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ }
+]

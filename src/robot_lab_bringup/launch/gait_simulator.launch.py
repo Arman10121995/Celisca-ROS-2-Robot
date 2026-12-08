@@ -81,7 +81,7 @@ def setup(context):
     if backend in ('pybullet','isaac'):
         args=dict(model=str(description),robot_name=name,gui=value('gui'),world_name=gz['world_name'],world_path=source_world,
             hold_position='false',joint_pd_config=json.dumps(model.pd_config()),gait_probe_config=json.dumps(probes),
-            gait_floor_reference=floor_reference,physics_rate='1000.',**{'spawn_'+key:str(item) for key,item in pose.items()},
+            gait_floor_reference=floor_reference,physics_rate=value('physics_rate').strip() or ('250.' if backend=='isaac' else '1000.'),**{'spawn_'+key:str(item) for key,item in pose.items()},
             **({'gait_contact_config':json.dumps(contacts)} if backend=='pybullet' and not probes else {}),
             **({'sensor_config':args['sensor_config']} if 'sensor_config' in args else {}))
     manifest=dict(robot=name,map=selected,backend=backend,world_xml=explicit_mjcf,spawn=pose,
@@ -151,4 +151,8 @@ def generate_launch_description():
         *[DeclareLaunchArgument('spawn_'+axis,default_value='') for axis in ('x','y','z','yaw')],
         *[DeclareLaunchArgument('perturbation_'+key,default_value=default,description='MuJoCo base force pulse (world axis 0/1/2); 0 N disables')
           for key,default in (('force_n','0.0'),('start_s','0.0'),('duration_s','0.0'),('axis','1'))],
+        # PyBullet/Isaac physics rate. Empty: PyBullet 1000 Hz; Isaac 250 Hz, as it
+        # applies the leg PD as implicit drives (0.16x real time instead of 0.05x;
+        # all three multi-leg saved-map goals pass, 2026-12-08).
+        DeclareLaunchArgument('physics_rate',default_value='',description='PyBullet/Isaac physics rate, Hz (empty: PyBullet 1000, Isaac 250)'),
         OpaqueFunction(function=setup)])

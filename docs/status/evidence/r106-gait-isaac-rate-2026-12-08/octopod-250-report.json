@@ -1,0 +1,51 @@
+[
+ {
+  "robot": "lab_octopod",
+  "map": "nav_empty",
+  "spawn": null,
+  "simulator": "isaac",
+  "acquisition": {
+   "run": "robot_lab_runtime/r106-gait-isaac-rate-20261208/octopod-250/runs/efafbc48ebf74f31b0a6bef06da25bcc",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "robot_lab_runtime/gait_sessions/lab_octopod-cba1gyh4/saved_maps/map-581bb42173/map.yaml",
+   "known_cells": 37477,
+   "start": [
+    -0.2725156247615814,
+    -0.49969249963760376,
+    -0.0009903896460624329
+   ]
+  },
+  "navigation": {
+   "run": "robot_lab_runtime/r106-gait-isaac-rate-20261208/octopod-250/runs/f95f3999cf824112a66af4f222b633f7",
+   "goal": [
+    0.22748413002052587,
+    -0.5001876943796812,
+    -0.0009903896460624329
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      0.22748413002052587,
+      -0.5001876943796812,
+      -0.0009903896460624329
+     ],
+     "physical_pose": [
+      0.17340247333049774,
+      -0.4930603504180908,
+      0.023756089800882608
+     ],
+     "linear_m_s": 1.6660000521586195e-05,
+     "angular_rad_s": -1.699033178115446e-05,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ }
+]

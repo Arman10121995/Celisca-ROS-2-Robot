@@ -1,0 +1,31 @@
+[
+ {
+  "robot": "hexapod_ros2",
+  "map": "nav_empty",
+  "spawn": null,
+  "simulator": "gazebo",
+  "acquisition": {
+   "run": "robot_lab_runtime/r106-gait-isaac-rate-20261208/gazebo-hexapod-fixed-3/runs/4ba72eddc321407fa640e930bccce347",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "robot_lab_runtime/gait_sessions/hexapod_ros2-eifkb5ku/saved_maps/map-389538f041/map.yaml",
+   "known_cells": 43557,
+   "start": [
+    -0.2797430688033791,
+    -0.5002318638489249,
+    -7.578781286543545e-06
+   ]
+  },
+  "navigation": {
+   "run": "robot_lab_runtime/r106-gait-isaac-rate-20261208/gazebo-hexapod-fixed-3/runs/28c97c81e55d4dac965258b7dd4b7aca",
+   "goal": [
+    0.22025693118226142,
+    -0.5002356532395682,
+    -7.578781286543545e-06
+   ],
+   "success": false,
+   "reason": "Measured extension workload timed out",
+   "measurements": []
+  }
+ }
+]

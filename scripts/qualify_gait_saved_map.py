@@ -55,6 +55,8 @@ def main():
                         help='artifact budget per run (default 64; 512 for Isaac, whose slow runs wrote 65 MB of telemetry in 7 min)')
     parser.add_argument('--map-timeout', type=float,
                         help='mapping run budget, wall s (default 120; 600 for Isaac, which reached 6 s of simulation in 120 s)')
+    parser.add_argument('--launch-arg', action='append', default=[],
+                        help='extra gait launch argument for every run, e.g. physics_rate:=250.')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     rss = args.max_rss_mb or (12288. if args.simulator == 'isaac' else 4096.)
@@ -66,7 +68,7 @@ def main():
     report = []
     for robot in args.robots:
         entry = dict(robot=robot, map=args.map, spawn=args.spawn, simulator=args.simulator)
-        acquired = runner.run([RunSpec(command=launch(robot, args.map, 'slam', spawn=args.spawn, simulator=args.simulator), duration_s=map_timeout, max_rss_mb=rss, max_cpu_percent=cpu, max_log_mb=log_mb,
+        acquired = runner.run([RunSpec(command=launch(robot, args.map, 'slam', args.launch_arg, spawn=args.spawn, simulator=args.simulator), duration_s=map_timeout, max_rss_mb=rss, max_cpu_percent=cpu, max_log_mb=log_mb,
             workload=dict(schema='robot_lab.extension_workload.v1', workflow='gait', task='mapping',
                           truth_coordinates='selected_world', distance_m=.2,
                           **({'timeout_s': map_timeout-20.} if map_timeout > 320. else {})))])[0]
@@ -81,7 +83,7 @@ def main():
         goal = [x+args.ahead*math.cos(yaw), y+args.ahead*math.sin(yaw), yaw]
         entry['acquisition'].update(map_yaml=artifact['map_yaml'], known_cells=artifact.get('known_cells'),
                                     start=measured['physical_pose'])
-        navigated = runner.run([RunSpec(command=launch(robot, args.map, 'nav', ['map_yaml:='+artifact['map_yaml']], args.spawn, args.simulator),
+        navigated = runner.run([RunSpec(command=launch(robot, args.map, 'nav', ['map_yaml:='+artifact['map_yaml'], *args.launch_arg], args.spawn, args.simulator),
             duration_s=args.timeout, max_rss_mb=rss, max_cpu_percent=cpu, max_log_mb=log_mb, workload=dict(schema='robot_lab.extension_workload.v1', workflow='gait',
             task='navigation', truth_coordinates='selected_world', goals=[goal], timeout_s=args.timeout-20.))])[0]
         result = mission(navigated)
