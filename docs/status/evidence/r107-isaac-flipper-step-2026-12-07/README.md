@@ -1,6 +1,8 @@
-# R10.7: why the Isaac tracked vehicle reared at the step, and two fixes (December 7, 2026)
+# R10.7: why the Isaac tracked vehicle reared at the step, and three fixes (December 7–8, 2026)
 
-**Status: implemented, experimental; the climb is not qualified.**
+**Status: implemented, experimental. The single step is crossed 3/3 on
+Isaac; the five-step flight and up-and-over are not completed, but no longer
+roll over.**
 
 - **Diagnosis.** The Isaac track law integrated jitter into a full forward push with a zero
   command. PhysX's reported angular rate carries contact jitter, and the law
@@ -25,6 +27,19 @@
   nothing measurable, so it is not kept:
   - auto step 1 of 3, against 1 of 2;
   - the flight and up-and-over cases swapped which one rolled over.
+- **Fix 3: the flipper joints' velocity bound** (`vmax-*`, December 8).
+  - The URDF importer had made the servo's 0.3 rad/s rating PhysX's hard
+    joint maximum velocity, 17.19 deg/s.
+  - Under riser load the flippers were back-driven at up to 2.9 rad/s while
+    the drive delivered a median 6 Nm of its 40 Nm.
+  - The ROS side already slews the targets at 0.3 rad/s, so the Isaac
+    runtime now sets the joints' bound to 20 rad/s.
+  - Results:
+    - the auto step was crossed 3 of 3, with the hull tilting only 0.31–0.35
+      rad;
+    - the flight and up-and-over cases stayed upright;
+    - the flippers never fell more than 0.5 rad behind their targets;
+    - the efforts follow the servo law.
 
 ## Protocol
 
@@ -185,17 +200,48 @@ flipper is more than 0.5 rad from its target (at most 600 lines per run):
   makes 4 of 8 with fixes 1 and 2 (`rate-*` 1/2, `leak-*` 1/3, `far-*` 2/3).
   MuJoCo and Gazebo cross every time.
 
+## Fix 3: the flipper joints' velocity bound (`vmax-*`, December 8)
+
+**Cause.** The Isaac log showed the flipper joints imported with a PhysX
+maximum joint velocity of 17.19 deg/s. That is the URDF's
+`velocity="0.3"`, the servo's rated speed.
+
+- In MuJoCo and Gazebo that rating limits only how fast the target moves.
+  The ROS side already slews the flipper targets at 0.3 rad/s.
+- As a PhysX joint bound it also applies to back-driven motion. On the
+  riser the flippers moved at up to 2.9 rad/s while the drive reported a
+  median 6 Nm (`far-*`).
+
+**Change.** For tracked-vehicle flipper joints, the Isaac runtime authors a
+20 rad/s maximum (`FLIPPER_MAX_VELOCITY_DEG_S`) and logs the imported value.
+
+| Case | Fixes 1 + 2 (`rate-*`, `leak-*`, `far-*`) | With fix 3 (`vmax-*`) |
+|---|---|---|
+| Step, auto | 4 of 8 crossed; tilt 0.63–1.57 rad | **3 of 3 crossed**; tilt 0.309, 0.345, 0.337 rad |
+| Step, fixed flippers | 0.663–0.667, not crossed | 0.661, not crossed (as MuJoCo) |
+| Five-step flight | first or second step; rolled over in 1 of 2 | first step (max z 0.304), then the policy's hold; upright (roll 0.50) |
+| Up and over | stuck or rolled over | three climbs, max z 0.517, then hold; upright (roll 0.56) |
+| Flat probe, per simulated second | 0.189 m/s, 0.347 rad/s | 0.188 m/s, 0.342 rad/s |
+| Nav2 goal | 0.020–0.050 m | 0.012 m |
+
+**Reading.**
+
+- **The step now goes as on MuJoCo.** The flippers lift the hull onto the
+  tread without rearing.
+- **No flipper-far lines.** None was logged in any `vmax-*` run, so no
+  flipper fell more than 0.5 rad behind its target.
+- **Efforts follow the servo law.** For example, 0.28 rad short of its
+  target the rear flipper read 19.2 Nm (the law gives 22 Nm).
+- **The longer courses are not completed.** The flight and up-and-over
+  cases end in the flipper policy's hold, below the heights MuJoCo and
+  PyBullet reach.
+
 ## Still open
 
-- **Isaac flipper servo under load.** The auto step crosses in 4 of 8 runs
-  with fixes 1 and 2, and the flight and over cases roll over in about half
-  the runs.
-  - Off-load, the bench found the servo equal to MuJoCo's.
-  - On the riser, the drive holds the right target but delivers a median of
-    6 Nm where its law asks for 40 Nm. Meanwhile the joint moves at up to
-    2.9 rad/s against its 0.3 rad/s maximum.
-  - Next: the authored joint maximum velocity and drive limits on the USD,
-    and a step case with the maximum velocity raised.
+- **Isaac flight and up-and-over.** With fix 3 both stay upright but end
+  in the flipper policy's hold, after the first step in the flight and
+  after three climbs up and over. What makes the policy hold on Isaac is
+  the next question; MuJoCo and PyBullet climb all five steps.
 - **Scope.** Only the articulated-flipper variants on Isaac use fix 2. Fix 1
   applies to every Isaac track run. The fixed-flipper `lab_tracked` probe and
   Nav2 goal still pass.
@@ -204,11 +250,12 @@ flipper is more than 0.5 rad from its target (at most 600 lines per run):
 
 - **Scripts.** `run_diag.sh` (`CASE=fixed-diag2` for the second log),
   `run_fix.sh`, `run_effort.sh`, `run_gains.sh`, `run_gains2.sh`,
-  `run_joint_rate.sh`, `run_leak.sh`, `run_far.sh`, with `progress*.txt`.
+  `run_joint_rate.sh`, `run_leak.sh`, `run_far.sh`, `run_vmax.sh`, with `progress*.txt`.
 - **Leak patch.** `stopped-bias-leak.patch` (removed from the source).
 - **Per case.** `<case>/result.json`, `crossing.json` and `track-log.txt`;
   `result-summary.json` for the course cases.
 - **Regression checks.** `fix-probe.txt`, `rate-probe.txt`, `leak-probe.txt`,
-  `fix-nav1-result.json`, `rate-nav1-result.json`, `leak-nav1-result.json`.
+  `vmax-probe.txt`, `fix-nav1-result.json`, `rate-nav1-result.json`,
+  `leak-nav1-result.json`, `vmax-nav1-result.json`.
 - **Hashes.** `runtime-sha256.txt` covers the launch logs, traces and results
   in `robot_lab_runtime/r107-isaac-flipper-step-20261207`.

@@ -42,6 +42,10 @@ _WHEEL_DRIVE_DAMPING = 1.0e4
 # the MuJoCo bridge uses for the same reason.
 _WHEEL_ARMATURE = 0.005
 
+# Hard joint velocity bound for tracked-vehicle flipper joints (deg/s, PhysX
+# units): far above the servo's slew, so it only guards against blow-ups.
+FLIPPER_MAX_VELOCITY_DEG_S = 1146.0     # 20 rad/s
+
 
 def _wheel_velocities(linear, angular, radius, separation):
     """Differential-drive (left, right) wheel angular velocities in rad/s.
@@ -1557,11 +1561,21 @@ def _author_track_contacts(stage, cfg):
     # angular drive (gains per degree), capped at the servo's limit. Applied as an
     # explicit effort every 1/60 s step, the 40 Nm variant's gains oscillated
     # between the joint limits (2026-12-07); the integral term is not carried over.
+    # The URDF's 0.3 rad/s flipper velocity is the servo's slew, which the ROS side
+    # already applies to the targets. The importer made it PhysX's hard joint
+    # maximum velocity, which also bounds back-driven motion; on the riser the
+    # flippers then ran at 2.9 rad/s while the drive delivered a median 6 Nm of
+    # its 40 Nm (2026-12-08). The joints get FLIPPER_MAX_VELOCITY_DEG_S instead.
     flippers = dict(tracks['config'].get('flippers') or {})
     efforts = tracks.get('efforts') or {}
+    max_velocities = {}
     for prim in stage.Traverse():
         gains = flippers.get(prim.GetName())
         if gains and prim.IsA(UsdPhysics.RevoluteJoint):
+            joint = PhysxSchema.PhysxJointAPI.Apply(prim)
+            before = joint.GetMaxJointVelocityAttr().Get() if joint.GetMaxJointVelocityAttr() else None
+            (joint.GetMaxJointVelocityAttr() or joint.CreateMaxJointVelocityAttr()).Set(FLIPPER_MAX_VELOCITY_DEG_S)
+            max_velocities[prim.GetName()] = before
             drive = UsdPhysics.DriveAPI.Apply(prim, 'angular')
             limit = min(float(gains['cmd_max']), float(efforts.get(prim.GetName(), 0.0)) or float(gains['cmd_max']))
             (drive.GetTypeAttr() or drive.CreateTypeAttr()).Set('force')
@@ -1571,6 +1585,9 @@ def _author_track_contacts(stage, cfg):
             (drive.GetTargetPositionAttr() or drive.CreateTargetPositionAttr()).Set(0.0)
     _emit({"event": "log", "msg": "Tracks: %d belt colliders frictionless on %s; %d flipper servos" % (
         colliders, sorted(seen), len(flippers))})
+    if max_velocities:
+        _emit({"event": "log", "msg": "Tracks: flipper joint maximum velocity (deg/s) as imported %s, now %s" % (
+            max_velocities, FLIPPER_MAX_VELOCITY_DEG_S)})
     return colliders
 
 
