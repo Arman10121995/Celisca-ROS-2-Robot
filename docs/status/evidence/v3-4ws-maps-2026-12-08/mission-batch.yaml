@@ -1,0 +1,33 @@
+# V3 4WS/mecanum on more maps (2026-12-08): four_wheel_steer_car in four patterns and mecanum_car on four backends,
+# nav_warehouse seed 1 and nav_obstacle seed 2, indexed by scripts/r9_3_index_missions.py.
+date: '2026-12-08'
+scope: "Exact hashed named simulation screens; unlisted cells remain untested."
+source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - scripts/gazebo_isolation.sh
+  - src/robot_lab_bringup/launch/simulated_robot.launch.py
+  - src/robot_lab_bringup/config/sim_maps.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_robots/config/robots.yaml
+  - src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py
+  - src/robot_lab_utils/robot_lab_utils/drive_kinematics.py
+groups:
+  - reports:
+      - docs/status/evidence/v3-4ws-maps-2026-12-08/runs/*_nav_warehouse.json
+      - docs/status/evidence/v3-4ws-maps-2026-12-08/runs/*_nav_obstacle.json
+    four_wheel: true
+    date: '2026-12-08'
+    revision: "ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml map entry)"
+    hash_revision: ac1f2def
+    scope: >-
+      sim_nav_mission: detour goal, cancel, resume and near-obstacle goal,
+      truth-measured within 0.30 m and 15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and
+      nav_obstacle seed 2. Details in docs/status/evidence/v3-4ws-maps-2026-12-08.
+    limitations:
+      - One run per seed and map

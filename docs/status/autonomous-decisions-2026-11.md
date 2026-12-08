@@ -426,3 +426,5 @@ choices.
 | 12-08 | V5 | Batched the traffic poses into one set_pose_vector request per tick | Six pure-Python requests every 50 ms were a suspected load when a flight landed on sensor loss |
 | 12-08 | V5 | Enlarged the traffic field to 50 m instead of lowering the overflight cap | The cap assumes ground continues, as in real terrain; the 30 m field edge was a test-world artefact that starved the 3.4 m camera of depth |
 | 12-08 | V5 | Recorded weak car tracking as a limit instead of tuning further | The drone avoided the car in every final run; tracking it reliably needs partial-view handling beyond this round |
+| 12-08 | V3 | Ran 4WS/mecanum on nav_warehouse seed 1 and nav_obstacle seed 2 with the November 21 protocol unchanged | The open V3 item was more maps; the same robot radius and pass rule keep the cells comparable with November |
+| 12-08 | R9.3 | Regenerated the support matrix in a new dated folder | A new day's round; the December 7 folder stays as recorded |

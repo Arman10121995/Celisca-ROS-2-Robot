@@ -1,5 +1,5 @@
 schema_version: 1
-date: '2026-12-07'
+date: '2026-12-08'
 scope: "Exact hashed named simulation screens; unlisted cells remain untested."
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
@@ -15795,3 +15795,723 @@ records:
     in docs/status/evidence/v4-legged-motion-2026-12-07.'
   limitations:
   - One run per seed; flat nav_obstacle only
+- robot_id: four_wheel_steer_car
+  environment_id: nav_warehouse
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ackermann
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/gazebo_ackermann_seed1_nav_warehouse.json
+  sha256: 59e62b25cd675280813f114a7fd55659e4cc2bbcb3deeb412a4f327c321a0ab2
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ackermann
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/gazebo_ackermann_seed2_nav_obstacle.json
+  sha256: 5d0bd3e30844a4e3dcdbc6641407ebabffaa47be902bafa89c8fe2b8e0d839ad
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_warehouse
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: crab
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/gazebo_crab_seed1_nav_warehouse.json
+  sha256: fabe2c52fc0ef30f85109741c1cb4fa06950ed0ea43bd66a3796c72ca9ee4041
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: crab
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/gazebo_crab_seed2_nav_obstacle.json
+  sha256: 828f8c849cdb4b58d022bdc856e1a7d94c751f7bc41a4732259b79a9b363ebf7
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_warehouse
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: in_phase
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/gazebo_in_phase_seed1_nav_warehouse.json
+  sha256: c1d6d9f95ca4592ebc67af4b66c98831d6cc19512b51a5cada4183f5c2318cc3
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: in_phase
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/gazebo_in_phase_seed2_nav_obstacle.json
+  sha256: c8fa2fe3a8d362434386ac6449d57d7e584f06892dcf606072a2c5a9b5747ea6
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: mecanum_car
+  environment_id: nav_warehouse
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/gazebo_mecanum_seed1_nav_warehouse.json
+  sha256: 351c03cf371a44d2dcf5a10c619073fce8ebf155258f8a3a5ca9b2949a08f477
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: mecanum_car
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/gazebo_mecanum_seed2_nav_obstacle.json
+  sha256: d4b9f6a7d294b824fb0d7e2f07361c1af5d2bf21abd6d584a1915b3440b4677b
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_warehouse
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: pivot
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/gazebo_pivot_seed1_nav_warehouse.json
+  sha256: 279fbab3e79dc1fba466237b3f5cfeff78485cf5bc9c4be7ace8d940542fa860
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: pivot
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/gazebo_pivot_seed2_nav_obstacle.json
+  sha256: 530772c9a53c0d308ca77d0ef7c19be5c2984d03b640c251807efbbc7ac73439
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_warehouse
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ackermann
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/isaac_ackermann_seed1_nav_warehouse.json
+  sha256: b53c25cd377ce456ee2de0a3412a868e7c97fdeb4cbef1a92ce5cfc665588237
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ackermann
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/isaac_ackermann_seed2_nav_obstacle.json
+  sha256: 59ef4ffc22cf46be9558ed4614370eeb17ba72c1b447ad32b09af6a8d75ddd16
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_warehouse
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: crab
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/isaac_crab_seed1_nav_warehouse.json
+  sha256: b65629783d396afcb9e9356d45d623cc0875db47b30de24268e5cb17e694ccf5
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: crab
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/isaac_crab_seed2_nav_obstacle.json
+  sha256: be114a0ec3dbaf817af1471a454be4c951786c93ec8bb8c147ea8168d57d108a
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_warehouse
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: in_phase
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/isaac_in_phase_seed1_nav_warehouse.json
+  sha256: 9eb0807836e9b66988770f7d5e5501fa34769d5f0fc844db1bef9b1259607cc8
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: in_phase
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/isaac_in_phase_seed2_nav_obstacle.json
+  sha256: bdd821744e740f5671070d168f566d8a2cf06fb1cae4e5cf1318689ea937733f
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: mecanum_car
+  environment_id: nav_warehouse
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/isaac_mecanum_seed1_nav_warehouse.json
+  sha256: c0adb29e96fc6c83f084cda34de6b1ace0c4ba1bcf3bc16430926b9a2455827b
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: mecanum_car
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/isaac_mecanum_seed2_nav_obstacle.json
+  sha256: d8158a61b9ff0b5494ae67c56cb77111e5f1103e2e6010f18b0d894bdf26a399
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_warehouse
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: pivot
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/isaac_pivot_seed1_nav_warehouse.json
+  sha256: 63a7fdd4273b72fce9a425ea7352a8c1d400d48a9e981940f1038bd89f9f389a
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: pivot
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/isaac_pivot_seed2_nav_obstacle.json
+  sha256: ef23f5fcc9453b42ed76c7ce07ba48f85c0e561faad92b4886bb13c1c478ad0e
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_warehouse
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ackermann
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/mujoco_ackermann_seed1_nav_warehouse.json
+  sha256: fc9c018e8dd0bec15656fb9b72a5081227fddb20beb2c6109bf9715c4c14cadc
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ackermann
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/mujoco_ackermann_seed2_nav_obstacle.json
+  sha256: 42a7088b3b50775d01fd74a30c8e6be2b82ef15ff0805fcec688f90c3758bf38
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_warehouse
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: crab
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/mujoco_crab_seed1_nav_warehouse.json
+  sha256: f72ee4a7af83d0c111bcc33dd496cd909d7bd3a92eeda3ec6c74880340f88b0d
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: crab
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/mujoco_crab_seed2_nav_obstacle.json
+  sha256: 3739fe983b144f1862eff975667c2ebab7a12c528da14e9afda7f895dc2454cb
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_warehouse
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: in_phase
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/mujoco_in_phase_seed1_nav_warehouse.json
+  sha256: 00191b4584551bede41d4ba1e4ebd44a8d666379dc06e4ae63f4f44688c4e58b
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: in_phase
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/mujoco_in_phase_seed2_nav_obstacle.json
+  sha256: f711bba58da43c2c0d1f2b0a125d7f15b7c031023a45e7ae55be725921b7ca36
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: mecanum_car
+  environment_id: nav_warehouse
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/mujoco_mecanum_seed1_nav_warehouse.json
+  sha256: 53b484d92f838200add4fa7c86f533c69306a8a1d6795d35db26fc1772f2323d
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: mecanum_car
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/mujoco_mecanum_seed2_nav_obstacle.json
+  sha256: 6456251fd3b81b4204bcaf4ae501e14b4d96e47e72d4e9980ca196f0fef154d9
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_warehouse
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: pivot
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/mujoco_pivot_seed1_nav_warehouse.json
+  sha256: a1681bc152365d4e0fb8ea67bc74c0eca8f64e80cc7bba9a3e57fcd267e00114
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: pivot
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/mujoco_pivot_seed2_nav_obstacle.json
+  sha256: 294175875b0bd0c0c086d36383589e94c4aea24233509be640bcb331a9009f89
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_warehouse
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ackermann
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/pybullet_ackermann_seed1_nav_warehouse.json
+  sha256: b5876823e5623b6bba93876345fd18c637d911b456b8c1023c26d48cebb2daf8
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ackermann
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/pybullet_ackermann_seed2_nav_obstacle.json
+  sha256: e6c8ad22c77a645630f65b4a29bb1702b128c1a50d090533b7e0434d3056d557
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_warehouse
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: crab
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/pybullet_crab_seed1_nav_warehouse.json
+  sha256: 851afecbda5c6280aff41b2ff481bb7a647c2caad2bdbf4bc7ef863bd43dc60f
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: crab
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/pybullet_crab_seed2_nav_obstacle.json
+  sha256: a92fa72f57f0d5d10213f5803b406e568893dbcba4524393f8d9f582fd76db94
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_warehouse
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: in_phase
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/pybullet_in_phase_seed1_nav_warehouse.json
+  sha256: 2a8412edf2548aca1a5dd92f1857c30393b9e3765b87e3c3b13331f75b384143
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: in_phase
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/pybullet_in_phase_seed2_nav_obstacle.json
+  sha256: 11c674240149e42499a7c00b57996bdc68f10f29429c03e80203d5911190fc47
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: mecanum_car
+  environment_id: nav_warehouse
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/pybullet_mecanum_seed1_nav_warehouse.json
+  sha256: 5d2318320b0bceacabdef8d1c6fc800c754bc5ebfe3cae088c29d02d1aace5ec
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: mecanum_car
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/pybullet_mecanum_seed2_nav_obstacle.json
+  sha256: 3dc33799cca7ff8d32a452eafd706b0cda430aa87443acfaa06c0457a8b61ce7
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_warehouse
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: pivot
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/pybullet_pivot_seed1_nav_warehouse.json
+  sha256: a90a3bb2037d33447a17c5861486255ec98a5c6f7f008148cc054af080a13b3f
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
+- robot_id: four_wheel_steer_car
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: pivot
+  date: '2026-12-08'
+  revision: ac1f2def (installed build; later commits during the round touched no listed file except an added sim_maps.yaml
+    map entry)
+  report: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/pybullet_pivot_seed2_nav_obstacle.json
+  sha256: 1ed2894060b4eda87bbb39dacaa754a7239579655f93a077215d4e335b569075
+  source_hashes: docs/status/evidence/v3-4ws-maps-2026-12-08/runs/source-hashes-ac1f2def.json
+  source_hashes_sha256: 083bf2e574f564c3c3c8ee28107ef008aa3f3f90c4cd0909a750311098776999
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal, truth-measured within 0.30 m and
+    15 deg, --robot-radius 0.35 (the 10-13 4WS protocol); nav_warehouse seed 1 and nav_obstacle seed 2. Details
+    in docs/status/evidence/v3-4ws-maps-2026-12-08.'
+  limitations:
+  - One run per seed and map
