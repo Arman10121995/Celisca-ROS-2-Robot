@@ -414,3 +414,4 @@ choices.
 | 12-08 | R10.7 | Gave the Isaac amphibious workload a 900 s wall timeout instead of 260 s | The workload limit is wall time and Isaac runs this robot at 0.43x real time; the goal and settle contracts are unchanged |
 | 12-08 | R10.7 | Removed the Isaac flipper joint-rate term after testing the build without it | Once the flipper joint bound was fixed the term kicked the hull's yaw at each riser; without it the flight and up-and-over match MuJoCo |
 | 12-08 | V6 | Tested TIAGo without source wheel losses as a temporary build, not by editing the asset contract | A diagnostic build answers the question and leaves the hash-checked contract intact; the drift was unchanged |
+| 12-08 | V6 | Left the TIAGo caster friction at the source value on Isaac after finding it causes the parked drift | It is a hash-checked source-contract value; an Isaac-only change or swivel casters is the asset owner's call |

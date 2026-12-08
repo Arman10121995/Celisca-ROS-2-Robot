@@ -147,22 +147,45 @@ changed, and the install was rebuilt afterwards.
 
 The drift is the same without them.
 
+**Cause found: the casters' source friction** (`run_nocaster.sh`). A
+temporary runtime build skipped the source collider friction. The fixed
+caster spheres then had the floor's default friction instead of the
+source's 0.01 under the min combine.
+
+| Run | Base drift in 120 s | Wheel turn (right / left) |
+|---|---|---|
+| `nocaster-parked-1.json` | 0.0 mm | 0.0075 / 0.0055 rad |
+| `nocaster-parked-2.json` | 0.0 mm | not recorded (no joint states at the start) |
+
+**Reading.**
+
+- With nearly frictionless caster spheres, the PhysX contacts let the
+  parked base creep forward and turn its wheels.
+- With ordinary friction it holds still, as MuJoCo does with the source
+  values.
+
+**Decision left open.** The 0.01 caster friction is the source's authored
+value, applied through the hash-checked asset contract
+(`isaac_source_friction`). Changing it on Isaac changes a source gate, so it
+was not done here. The options are:
+
+- an Isaac-only caster friction in the contract, recorded as a lab change;
+- swivel casters instead of the source's fixed spheres;
+- a PhysX-side fix for low-friction contacts (no fix is known).
+
+Until then the Isaac TIAGo fetch is expected to keep failing at the close.
+
 ## Next
 
-- **The contacts.** The command, the drive settings and the source losses
-  are ruled out. What is left is how PhysX resolves this base's contacts:
-  - the two wheel cylinders;
-  - the fixed caster spheres, with source friction 0.01 and min combine.
-
-  A parked probe with the casters at the floor's default friction comes
-  next.
-- **Then the fetch.** Repeat it once the parked base holds.
+- **Choose the caster option** (needs the asset owner's agreement).
+- **Then the fetch.** Repeat it with the chosen caster model.
 
 ## Files
 
 - **Scripts.** `run_round.sh`, with `progress.txt`; `parked_base_probe.py`
   and `run_parked.sh` to `run_parked4.sh`, with `progress-parked.txt`;
-  `run_nolosses.sh`, with `progress-nolosses.txt`;
+  `run_nolosses.sh`, with `progress-nolosses.txt`; `run_nocaster.sh`, with
+  `progress-nocaster.txt`;
   `run_damping.sh`, with `progress-damping.txt`.
 - **Removed change.** `wheel-diagnostics-and-damping.patch`.
 - **Results.** `run-1.json`, `run-2.json`: the stages, the 2 Hz trace and
