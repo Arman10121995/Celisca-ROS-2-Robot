@@ -22,6 +22,13 @@ service at 20 Hz along the same schedule, and they react to the drone. Within
 stops until the drone is ``RELEASE_M`` away, and walker 1 turns back once per
 approach. Their recorded poses are the walker truth, and the pass also needs
 at least one reaction.
+
+``--traffic`` (map ``aerial_moving_traffic``, V5 2026-12-08): a car (4.2 x
+1.8 x 1.5 m, 4 m/s across x = 3 m) and a group of five people (1 m/s across
+x = -3 m) are models this script moves at 20 Hz along the generator's
+``TRAFFIC`` schedule. Clearance to a person is the centre distance (above
+``--contact-m``); clearance to the car is the distance to its box, which must
+exceed ``--contact-m`` less a person's 0.25 m radius.
 One simulation at a time; prints and writes a JSON report.
 """
 import argparse
@@ -175,6 +182,67 @@ def reactive_walkers(stop, samples, truth):
         stop.wait(.05)
 
 
+def traffic_schedule():
+    """[(model, x, waypoints [(t, y)], shape)] of the generator's TRAFFIC (looping, as walker_schedule)."""
+    import importlib.util
+    root = Path(__file__).resolve().parents[1] / 'src/robot_lab_maps/tools/gen_aerial_moving.py'
+    spec = importlib.util.spec_from_file_location('gen_aerial_moving', root)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    movers = []
+    for group, (x, y0, y1, leg, pause, offsets) in sorted(module.TRAFFIC.items()):
+        for index, (dx, dy) in enumerate(offsets):
+            points = [(0., y0 + dy), (leg, y1 + dy), (leg + pause, y1 + dy), (2 * leg + pause, y0 + dy),
+                      (2 * (leg + pause), y0 + dy)]
+            movers.append((group if len(offsets) == 1 else '%s_%d' % (group, index), x + dx, points,
+                           'car' if group == 'car' else 'person'))
+    return movers, module.CAR_SIZE
+
+
+def traffic(stop, samples, truth):
+    """Move the car and the crowd along their schedule (see the module docstring).
+
+    One set_pose_vector request per tick: six single set_pose requests at 20 Hz through pure-Python
+    protobuf were a suspected load in the second traffic flight (2026-12-08)."""
+    from gz.msgs10.boolean_pb2 import Boolean
+    from gz.msgs10.pose_v_pb2 import Pose_V
+    from gz.transport13 import Node
+    os.environ.update(gz_environment())
+    node = Node()
+    movers, car = traffic_schedule()
+    samples['_reactive'], samples['_reactions'] = [], []
+    start = None
+    while not stop.is_set():
+        sim = sim_now(samples)
+        if sim is None or not truth:
+            stop.wait(.05)
+            continue
+        if start is None:
+            start = samples['_traffic_start'] = sim
+        row, request = {}, Pose_V()
+        for name, x, points, shape in movers:
+            y = scheduled_y(points, sim - start)
+            pose = request.pose.add()
+            pose.name = name
+            pose.position.x, pose.position.y = x, y
+            pose.position.z = car[2] / 2 if shape == 'car' else .9
+            pose.orientation.w = 1.
+            row[name] = (x, y, 0.)
+        node.request('/world/robot_lab_flight/set_pose_vector', request, Pose_V, Boolean, 200)
+        samples['_reactive'].append((time.monotonic(), row))
+        stop.wait(.05)
+
+
+def mover_distance(name, drone, mover, car_size):
+    """Drone clearance to a mover: a person's 1.8 m column axis, or the car box's surface."""
+    x, y, z = drone
+    wx, wy, wz = mover
+    if name == 'car':
+        hx, hy, hz = car_size[0] / 2, car_size[1] / 2, car_size[2]
+        return math.hypot(math.hypot(max(0., abs(x - wx) - hx), max(0., abs(y - wy) - hy)), max(0., z - (wz + hz)))
+    return math.hypot(math.hypot(x - wx, y - wy), max(0., z - (wz + 1.8)))
+
+
 def gz_clock(stop, samples):
     """Background sampling of Gazebo simulation time, paired with this process's monotonic time."""
     environment = dict(os.environ)
@@ -227,6 +295,8 @@ def main():
     parser.add_argument('--map', default='aerial_moving')
     parser.add_argument('--reactive-walkers', action='store_true',
                         help='move the walker models of aerial_moving_reactive and let them react to the drone')
+    parser.add_argument('--traffic', action='store_true',
+                        help='move the car and the crowd of aerial_moving_traffic across the route')
     parser.add_argument('--plain', action='store_true',
                         help='no camera/observed obstacles: takeoff, route to the goal, land (e.g. px4_iris in MuJoCo)')
     args = parser.parse_args()
@@ -264,6 +334,10 @@ def main():
             track_history.append((round(time.monotonic() - started, 2), status.get('position_enu'),
                                   len(obstacles.get('tracks') or []), obstacles.get('moving_tracks'),
                                   [(tr['position'], tr['radius'], tr['moving']) for tr in (obstacles.get('tracks') or [])[:6]]))
+        loss = data.get('sensor_loss') or {}
+        reason = re.sub(r'[0-9.]+ s', 'N s', loss.get('reason') or '')      # one entry per kind of loss
+        if loss.get('state') == 'holding' and reason and reason not in report.setdefault('sensor_loss_reasons', []):
+            report['sensor_loss_reasons'].append(reason)
         if not states or states[-1][1] != data.get('state') or data.get('sensor_loss', {}).get('state') != states[-1][2]:
             states.append((round(time.monotonic() - started, 2), data.get('state'),
                            data.get('sensor_loss', {}).get('state'), data.get('error', ''),
@@ -306,6 +380,8 @@ def main():
             sampler.start()
         if args.reactive_walkers:
             threading.Thread(target=reactive_walkers, args=(stop, walkers, truth), daemon=True).start()
+        if args.traffic:
+            threading.Thread(target=traffic, args=(stop, walkers, truth), daemon=True).start()
         for takeoff_attempt in range(3):   # PX4 can deny arming on a transient sensor-health check under load
             for attempt in range(5):        # the landed estimate can still settle by > 5 cm during a check
                 until(lambda: status.get('takeoff_ready'), 240, 'FCU takeoff-ready (preflight settled, landed, level)')
@@ -376,7 +452,13 @@ def main():
             # Force a crossing: walker 0 crosses y = 0 at Gazebo time 3 and 10 s of its 14 s loop and the
             # drone needs ~26 s to reach x = 0, so publish the goal at sim time = 4 (mod 7). Test design only.
             until(lambda: sim_now(walkers) is not None, 60, 'Gazebo clock samples')
-            until(lambda: 3.8 <= sim_now(walkers) % 7. <= 4.6, 30, 'crossing phase')
+            if args.traffic:
+                # The crowd crosses y = 0 at 7 and 22 s of its 30 s loop (from the movers' start) and the
+                # drone needs ~18 s to reach x = -3; the car crosses every 8 s and needs no phase.
+                until(lambda: walkers.get('_traffic_start') is not None, 60, 'traffic moving')
+                until(lambda: 18.5 <= (sim_now(walkers) - walkers['_traffic_start']) % 30. <= 19.5, 40, 'crossing phase')
+            else:
+                until(lambda: 3.8 <= sim_now(walkers) % 7. <= 4.6, 30, 'crossing phase')
             report['goal_published_sim_s'] = round(sim_now(walkers), 2)
         fly_to(args.goal)
         report['goal_reached_s'] = round(time.monotonic() - started, 2)
@@ -432,7 +514,10 @@ def main():
         distances = {}
         partition = walkers.pop('_partition', None)
         report['walker_truth'] = ('poses the reactive driver set (set_pose), by monotonic time' if args.reactive_walkers
+                                  else 'poses the traffic driver set (set_pose), by monotonic time' if args.traffic
                                   else 'scripted actor trajectories at Gazebo clock time (actors have no server poses)')
+        car_size = traffic_schedule()[1] if args.traffic else None
+        walkers.pop('_traffic_start', None)
         reactive = walkers.pop('_reactive', None) or []
         report['reactions'] = walkers.pop('_reactions', None) or []
         report['gz_partition_found'] = bool(partition and partition[0])
@@ -445,16 +530,15 @@ def main():
                 if not mono[0] <= stamp <= mono[-1]:
                     continue
                 sim = float(np.interp(stamp, mono, sims))
-                if args.reactive_walkers:
+                if args.reactive_walkers or args.traffic:
                     if not reactive or not reactive[0][0] <= stamp <= reactive[-1][0]:
                         continue
                     positions = min(reactive, key=lambda row: abs(row[0] - stamp))[1]
                 else:
                     positions = walker_positions(sim)
                 for name, (wx, wy, wz) in positions.items():
-                    # walker: a 1.8 m tall column standing on the ground
-                    dz = max(0., z - (wz + 1.8))
-                    distance = math.hypot(math.hypot(x - wx, y - wy), dz)
+                    # walker: a 1.8 m tall column standing on the ground; the car: its box
+                    distance = mover_distance(name, (x, y, z), (wx, wy, wz), car_size)
                     if distance < best.get(name, math.inf):
                         t = round(stamp - started, 2)
                         best[name] = distance
@@ -476,7 +560,8 @@ def main():
             report['passed'] = bool(not report.get('error') and report.get('goal_reached_s') and report.get('landed_after_s'))
         else:
           report['passed'] = bool(not report.get('error') and report.get('goal_reached_s') and holds
-                                and all(d is not None and d > args.contact_m for d in distances.values()) and distances
+                                and all(d is not None and d > args.contact_m - (.25 if name == 'car' else 0.)
+                                        for name, d in distances.items()) and distances
                                 and report.get('landed_after_s')
                                 and (report['reactions'] or not args.reactive_walkers))
         node.destroy_node()

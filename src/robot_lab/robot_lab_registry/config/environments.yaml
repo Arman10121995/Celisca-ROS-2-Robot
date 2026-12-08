@@ -1462,6 +1462,58 @@
   updated: '2026-11-13'
   version: 1.0.0
   world_file: robot_lab_maps/maps/aerial_moving_reactive/worlds/aerial_moving_reactive.world
+- created: '2026-12-08'
+  description: The aerial_moving field with a car crossing at 4 m/s and a group of five people crossing
+    together (V5), moved by scripts/qualify_drone_moving.py --traffic; Gazebo only.
+  dimension: 3D
+  dynamics:
+    dynamic_obstacles: true
+    max_dynamic_count: 6
+    static_obstacles: true
+  goals:
+  - id: far_side
+    pose:
+      x: 10.0
+      y: 0.0
+      yaw: 0.0
+  ground_truth_available: true
+  id: aerial_moving_traffic
+  name: Aerial Moving Obstacles (car and crowd)
+  occupancy_map: robot_lab_maps/maps/aerial_moving_traffic/maps/map.pgm
+  reset_service: /robot_lab/reset
+  ros_package: robot_lab_maps
+  seed: 11
+  simulator: gazebo
+  simulators:
+  - gazebo
+  size:
+    x: 50.0
+    y: 50.0
+    z: 8.0
+  source:
+    license: Apache-2.0
+    repository: internal
+  spawn_zones:
+  - id: takeoff_zone
+    pose:
+      x: -10.0
+      y: 0.0
+      z: 0.5
+    size:
+      x: 2.0
+      y: 2.0
+      z: 2.0
+  status: integrated
+  supported_robot_classes:
+  - aerial
+  - mobile
+  tags:
+  - aerial
+  - 3D
+  - dynamic_obstacles
+  updated: '2026-12-08'
+  version: 1.0.0
+  world_file: robot_lab_maps/maps/aerial_moving_traffic/worlds/aerial_moving_traffic.world
 - created: '2026-08-31'
   description: Outdoor 3D slalom course with gate pylons and a gantry for aerial robot
     navigation (P4.4)

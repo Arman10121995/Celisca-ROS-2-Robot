@@ -34,6 +34,32 @@ def test_a_crossing_box_is_tracked_as_moving_with_its_velocity():
     assert len(tracker.tracks) == 2                                   # the static box is tracked, not moving
 
 
+def slab_points(x0, x1, y0, y1, z0=.3, z1=1.5, step=.2):
+    gx, gy, gz = np.meshgrid(np.arange(x0, x1 + 1e-9, step), np.arange(y0, y1 + 1e-9, step), np.arange(z0, z1 + 1e-9, step))
+    return np.column_stack([gx.ravel(), gy.ravel(), gz.ravel()])
+
+
+def test_a_crossing_car_is_tracked_as_moving():
+    # A 4.2 x 1.8 m car driving +y at 4 m/s, seen at 10 Hz: larger than a person, but rigid (V5 vehicles).
+    tracker = at.Tracker()
+    for k in range(10):
+        t, y = k * .1, -6. + 4. * k * .1
+        tracker.update(at.cluster_points(slab_points(2.1, 3.9, y - 2.1, y + 2.1), voxel=.3, min_points=3), t)
+    (car,) = tracker.moving()
+    assert at.MAX_OBJECT_RADIUS < car.radius <= at.MAX_VEHICLE_RADIUS
+    assert car.velocity[1] == pytest.approx(4., abs=.6) and abs(car.velocity[0]) < .3
+
+
+def test_scenery_coming_into_view_is_not_a_moving_vehicle():
+    # A long wall revealed as the view sweeps along it: its far end stays, the seen end advances 1 m/s.
+    tracker = at.Tracker()
+    for k in range(15):
+        t = k * .1
+        tracker.update(at.cluster_points(slab_points(0., .4, -3., -1. + 1. * t), voxel=.3, min_points=3), t)
+    assert tracker.tracks and tracker.tracks[0].speed >= at.MOVING_SPEED
+    assert tracker.tracks[0].radius > at.MAX_OBJECT_RADIUS and tracker.moving() == []
+
+
 def test_lost_tracks_expire():
     tracker = at.Tracker()
     tracker.update(at.cluster_points(box_points((0, 0, 1))), 0.)
@@ -80,7 +106,7 @@ def test_swept_capsules_block_the_corridor_and_the_planner_detours():
 def test_tracks_are_columns_from_ground_to_head():
     # A walker 1.8 m tall: the drone passing 0.3 m over the head conflicts; 2 m over it does not.
     points = np.vstack([box_points((0., 0., z), half=.15, step=.1) for z in np.arange(.15, 1.8, .3)])
-    (centre, radius, count, low, high), = at.cluster_points(points, voxel=.15, min_points=3)
+    (centre, radius, count, low, high, box), = at.cluster_points(points, voxel=.15, min_points=3)
     assert low < .1 and high > 1.75 and radius < .35
     track = at.Track(centre, radius, 0., low, high)
     track.frames = at.MIN_FRAMES
@@ -152,3 +178,25 @@ def test_a_partly_seen_walker_on_the_ground_is_assumed_person_height():
     grounded, airborne = sorted(tracker.tracks, key=lambda t: t.position[2])
     assert grounded.z_low == 0. and grounded.z_high == at.MIN_STANDING_HEIGHT_M
     assert airborne.z_low == pytest.approx(5.8) and airborne.z_high == pytest.approx(6.2)
+
+
+def test_walkway_lines_extend_beyond_where_a_group_was_seen():
+    # V5 traffic 2026-12-08: a group seen walking away (-y) along x = -3 between y = -2 and -8 later came
+    # back across the route at y = 0; the walkway must reach y = 0 although nobody was seen there.
+    memory = at.WalkwayMemory()
+    for k, y in enumerate(np.arange(-2., -8.1, -.5)):
+        tracks = [make_track((-3. + dx, y, 1.), (0., -1., 0.), radius=.3) for dx in (-.9, 0., .9)]
+        memory.record(tracks, now=k * .5)
+    assert 1 <= len(memory.lines) <= 3                 # one line per lane, not one per sighting
+    columns = memory.columns()
+    near = [c for c in columns if abs(c[1]) < .3 and abs(c[0] + 3.) < 1.]
+    assert near and all(c[2] >= .6 for c in near) and all(c[3] < 1. < c[4] for c in near)
+    assert max(c[1] for c in columns) == pytest.approx(-2. + at.WALKWAY_EXTEND_M, abs=.6)
+
+
+def test_walkway_lines_ignore_coasting_and_slow_tracks():
+    memory = at.WalkwayMemory()
+    coasting = make_track((0., 0., 1.), (1., 0., 0.))
+    coasting.stamp, coasting.seen = 5., 3.             # unseen for 2 s: its velocity is a prediction
+    memory.record([coasting, make_track((0., 4., 1.), (.1, 0., 0.))], now=5.)
+    assert memory.lines == {} and memory.columns() == []

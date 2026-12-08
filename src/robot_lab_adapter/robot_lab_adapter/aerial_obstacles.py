@@ -11,7 +11,7 @@ from sensor_msgs.msg import CameraInfo, Image, PointCloud2
 from tf2_ros import Buffer, TransformListener
 
 from robot_lab_utils.observed_aerial_scene import VoxelObstacles, depth_points, transform_points
-from robot_lab_utils.aerial_tracking import SweptMemory, Tracker, cluster_points, remove_swept, time_conflict
+from robot_lab_utils.aerial_tracking import SweptMemory, Tracker, WalkwayMemory, cluster_points, remove_swept, time_conflict
 
 # Route speed of px4_ros_controller.advance_route (m/s): the time base for moving-obstacle conflicts.
 ROUTE_SPEED = .4
@@ -47,6 +47,7 @@ class AerialObstacles:
         self.tracker = Tracker()
         self.tracked_stamp = None
         self.swept = SweptMemory()
+        self.walkways = WalkwayMemory()
         self.swept_snapshot = (0, [])           # shared with the worker under self.lock
         self.raw_map, self.last_refilter = None, 0.   # worker only
         self.worker = threading.Thread(target=self.work, daemon=True)
@@ -244,6 +245,7 @@ class AerialObstacles:
                     moving = self.tracker.moving()
                     if moving:
                         self.swept.record(moving, time.monotonic())
+                        self.walkways.record(moving, time.monotonic())
                         with self.lock:
                             self.swept_snapshot = self.swept.snapshot()
 
@@ -299,6 +301,7 @@ class AerialObstacles:
         result['tracks'] = [track.state() for track in self.tracker.tracks][:20]
         result['moving_tracks'] = len(self.moving_tracks())
         result['swept_columns'] = len(self.swept.columns)
+        result['walkway_lines'] = len(self.walkways.lines)
         result['depth_clusters'] = len(self.depth['clusters']) if self.depth else None
         for kind in ('map', 'depth'):
             value = getattr(self, kind)

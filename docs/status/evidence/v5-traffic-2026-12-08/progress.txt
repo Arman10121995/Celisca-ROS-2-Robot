@@ -1,0 +1,17 @@
+tests-build exit=0
+run-1 exit=0
+run-2 exit=1
+run-3 exit=1
+ALLDONE
+walkway-tests-build exit=1
+walkway ALLDONE
+walkway-tests-build exit=0
+walkway-1 exit=0
+walkway-2 exit=0
+walkway-3 exit=1
+walkway ALLDONE
+field-build exit=0
+field-1 exit=0
+field-2 exit=0
+field-3 exit=0
+field ALLDONE

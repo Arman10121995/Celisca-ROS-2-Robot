@@ -156,6 +156,23 @@ python3 scripts/qualify_drone_moving.py --map aerial_moving_reactive --reactive-
   --output /workspace/molar/robot_lab_runtime/my-reactive-flight
 ```
 
+**A car and a crowd (December 8, 2026).** In `aerial_moving_traffic` (a 50 m
+field) a 4.2 m car crosses at x = 3 m at 4 m/s and a group of five people
+crosses at x = −3 m, moved by `--traffic`.
+
+- **Vehicles.** The tracker treats a cluster up to 3 m wide as a moving
+  vehicle while both ends of it move together.
+- **Walkway lines.** Each moving track marks its line of travel 8 m beyond
+  where it was seen, so the drone also holds where people may come back
+  across its route.
+- **Result.** The flight passed 3/3, with people no closer than 1.68 m
+  ([round](../status/evidence/v5-traffic-2026-12-08/README.md)).
+
+```bash
+python3 scripts/qualify_drone_moving.py --map aerial_moving_traffic --traffic \
+  --output /workspace/molar/robot_lab_runtime/my-traffic-flight
+```
+
 The integration uses the official
 [RTAB-Map obstacle publishers and frame contract](https://github.com/introlab/rtabmap_ros/blob/ros2/rtabmap_util/src/MapsManager.cpp)
 and [Humble PointCloud2 decoder](https://github.com/ros2/common_interfaces/blob/humble/sensor_msgs_py/sensor_msgs_py/point_cloud2.py).

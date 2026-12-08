@@ -298,7 +298,8 @@ class PX4Planning(Node):
         """Where ``route`` (from the current position) meets a swept walkway: dict(column, entry, length,
         inside) with distances along the route, or None if it does not within ``lookahead``."""
         swept = getattr(self.obstacles, 'swept', None)
-        columns = swept.snapshot()[1] if swept else []
+        walkways = getattr(self.obstacles, 'walkways', None)       # extended lines of travel (2026-12-08)
+        columns = (swept.snapshot()[1] if swept else []) + (walkways.columns() if walkways else [])
         if not columns or not route:
             return None
         def inside(q):
@@ -314,6 +315,8 @@ class PX4Planning(Node):
         first = last = None
         top = -math.inf
         for d, q in samples():
+            if first is None and d > lookahead:
+                return None
             column = inside(q)
             if column and first is None:
                 if d > lookahead:
@@ -477,7 +480,11 @@ class PX4Planning(Node):
             c.target = c.position()
             c.manual = (0., 0., 0., 0.)
         lost = now-self.sensor_loss_since
-        self.sensor_loss = dict(state='holding', lost_s=round(lost, 2), land_in_s=round(max(0., SENSOR_LOSS_LAND_S-lost), 2))
+        # Why the camera counts as lost: a decode error (e.g. no capture-time transform) or no frame at all.
+        reason = getattr(self.obstacles, 'errors', {}).get('depth') or 'no depth frame for %.1f s' % (
+            now-self.obstacles.depth['received'] if self.obstacles.depth else float('inf'))
+        self.sensor_loss = dict(state='holding', lost_s=round(lost, 2), land_in_s=round(max(0., SENSOR_LOSS_LAND_S-lost), 2),
+                                reason=reason)
         if lost >= SENSOR_LOSS_LAND_S:
             response = c.land(None, Trigger.Response())
             self.sensor_loss = dict(state='landing' if response.success else 'land_refused', lost_s=round(lost, 2),

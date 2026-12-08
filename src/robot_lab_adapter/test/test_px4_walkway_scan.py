@@ -122,3 +122,18 @@ def test_no_overflight_when_the_camera_could_not_see_the_ground(monkeypatch):
     p.obstacles.intrinsic[0].k[4] = 1500.                      # narrow vertical view: ground out of range
     route, _ = p.overfly(controller.route, p.walkway(controller.route))
     assert route == controller.route
+
+
+def test_holds_at_a_walkway_known_only_from_an_extended_line(monkeypatch):
+    # Walkers were seen only at y = -6 .. -4 on x = 5 (never on the route at y = 0): the line of travel
+    # still makes the crossing a walkway (V5 traffic, 2026-12-08).
+    p, controller, run = planner(monkeypatch)
+    p.obstacles.swept = at.SweptMemory()
+    p.obstacles.swept.record([walker(y, -1.) for y in (-6., -5., -4.)], now=0.)
+    assert p.walkway(controller.route) is None                  # the swept columns alone miss the route
+    p.obstacles.walkways = at.WalkwayMemory()
+    p.obstacles.walkways.record([walker(y, -1.) for y in (-6., -5., -4.)], now=0.)
+    found = p.walkway(controller.route)
+    assert found and found['column'][0] == pytest.approx(5., abs=.01) and not found['inside']
+    run(.05)
+    assert p.state['state'] == 'scanning'
