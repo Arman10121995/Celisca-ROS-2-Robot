@@ -413,3 +413,4 @@ choices.
 | 12-08 | R10.7 | Moved the marine route time budget to simulated time, keeping freshness checks on wall time | The budget measures mission progress, which runs on simulated time; below real time it expired with the rover 0.4 m from its goal |
 | 12-08 | R10.7 | Gave the Isaac amphibious workload a 900 s wall timeout instead of 260 s | The workload limit is wall time and Isaac runs this robot at 0.43x real time; the goal and settle contracts are unchanged |
 | 12-08 | R10.7 | Removed the Isaac flipper joint-rate term after testing the build without it | Once the flipper joint bound was fixed the term kicked the hull's yaw at each riser; without it the flight and up-and-over match MuJoCo |
+| 12-08 | V6 | Tested TIAGo without source wheel losses as a temporary build, not by editing the asset contract | A diagnostic build answers the question and leaves the hash-checked contract intact; the drift was unchanged |

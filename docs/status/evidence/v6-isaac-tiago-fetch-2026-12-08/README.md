@@ -135,18 +135,34 @@ The change and the log were removed again; they are kept as
   velocity bound had made back-drivable
   ([R10.7](../r107-isaac-flipper-step-2026-12-07/README.md)).
 
+**Source wheel losses ruled out** (`run_nolosses.sh`). A temporary runtime
+build skipped authoring the source wheel losses (2 Nm static and dynamic
+axis friction, viscous friction). The installed asset contract was not
+changed, and the install was rebuilt afterwards.
+
+| Run | Base drift in 120 s | Wheel turn (right / left) |
+|---|---|---|
+| `nolosses-parked-1.json` | 64.1 mm | 0.389 / 1.017 rad |
+| `nolosses-parked-2.json` | 53.1 mm | 0.335 / 0.824 rad |
+
+The drift is the same without them.
+
 ## Next
 
-- **Joint properties.** Compare the TIAGo wheel joints' imported PhysX
-  properties (maximum velocity, friction and armature from the source
-  losses) with the same robot's joints in MuJoCo.
-- **Isolate the source losses.** Repeat the parked probe with them off.
+- **The contacts.** The command, the drive settings and the source losses
+  are ruled out. What is left is how PhysX resolves this base's contacts:
+  - the two wheel cylinders;
+  - the fixed caster spheres, with source friction 0.01 and min combine.
+
+  A parked probe with the casters at the floor's default friction comes
+  next.
 - **Then the fetch.** Repeat it once the parked base holds.
 
 ## Files
 
 - **Scripts.** `run_round.sh`, with `progress.txt`; `parked_base_probe.py`
   and `run_parked.sh` to `run_parked4.sh`, with `progress-parked.txt`;
+  `run_nolosses.sh`, with `progress-nolosses.txt`;
   `run_damping.sh`, with `progress-damping.txt`.
 - **Removed change.** `wheel-diagnostics-and-damping.patch`.
 - **Results.** `run-1.json`, `run-2.json`: the stages, the 2 Hz trace and
