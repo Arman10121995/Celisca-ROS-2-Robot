@@ -152,19 +152,50 @@ only, on top of fixes 1 and 2. The patch is kept as `stopped-bias-leak.patch`.
   - Throughout, the measured joint effort read only 2–7 Nm. A kp 80 servo
     1.3 rad from its target should be at its 40 Nm cap.
 
+## The drive under load, every step (`far-*`, December 8)
+
+**Diagnostic.** The Isaac runtime now logs, on every physics step while a
+flipper is more than 0.5 rad from its target (at most 600 lines per run):
+
+- the target the articulation actually holds (`get_applied_action`);
+- the angle, rate and measured effort.
+
+**Run.** The strong-flipper auto step, three times, with no other change.
+
+| Run | Crossed | Logged flipper-steps | Error | Effort (median / max) | Back-driven rate (max) |
+|---|---|---|---|---|---|
+| far-auto-1 | **yes** (tilt 0.705) | 542 | 0.50–0.76 rad | 5.5 / 24.7 Nm | 2.58 rad/s |
+| far-auto-2 | no (0.643) | 450 | 0.50–0.73 rad | 6.6 / 24.0 Nm | 2.21 rad/s |
+| far-auto-3 | **yes** (0.713) | 535 | 0.50–0.80 rad | 5.6 / 15.3 Nm | 2.86 rad/s |
+
+**Reading.**
+
+- **The target reaches the drive.** In every logged step the articulation
+  held −0.8 rad, the commanded target.
+- **The servo law is not delivered under load.**
+  - 0.5–0.8 rad short of the target, kp 80 asks for at least 40 Nm (the cap).
+  - The drive reported a median of 6 Nm, and never more than 25 Nm.
+  - On flat ground the same drive delivered what the law asks
+    ([bench](../r107-flipper-servo-bench-2026-12-08/README.md)).
+- **The joints exceed their velocity limit.** The back-driven flippers moved
+  at up to 2.9 rad/s, against the URDF velocity limit of 0.3 rad/s, which the
+  importer authors as the joint's maximum velocity. How PhysX treats a drive
+  on a joint that is beyond its maximum velocity is the next question.
+- **Crossings.** The auto step was crossed 2 of 3 times here. On Isaac that
+  makes 4 of 8 with fixes 1 and 2 (`rate-*` 1/2, `leak-*` 1/3, `far-*` 2/3).
+  MuJoCo and Gazebo cross every time.
+
 ## Still open
 
-- **Isaac flipper servo under load.** The auto step crosses in 2 of 5 runs
+- **Isaac flipper servo under load.** The auto step crosses in 4 of 8 runs
   with fixes 1 and 2, and the flight and over cases roll over in about half
   the runs.
-  - A flat-ground bench (December 8,
-    [round](../r107-flipper-servo-bench-2026-12-08/README.md)) found the
-    Isaac servo the same as MuJoCo's: it reaches its targets and reports the
-    effort its law predicts.
-  - The low effort at a 1.3 rad error is therefore specific to the loaded
-    riser contact.
-  - Next: the stair case with the drive's target and effort logged every
-    step.
+  - Off-load, the bench found the servo equal to MuJoCo's.
+  - On the riser, the drive holds the right target but delivers a median of
+    6 Nm where its law asks for 40 Nm. Meanwhile the joint moves at up to
+    2.9 rad/s against its 0.3 rad/s maximum.
+  - Next: the authored joint maximum velocity and drive limits on the USD,
+    and a step case with the maximum velocity raised.
 - **Scope.** Only the articulated-flipper variants on Isaac use fix 2. Fix 1
   applies to every Isaac track run. The fixed-flipper `lab_tracked` probe and
   Nav2 goal still pass.
@@ -173,7 +204,7 @@ only, on top of fixes 1 and 2. The patch is kept as `stopped-bias-leak.patch`.
 
 - **Scripts.** `run_diag.sh` (`CASE=fixed-diag2` for the second log),
   `run_fix.sh`, `run_effort.sh`, `run_gains.sh`, `run_gains2.sh`,
-  `run_joint_rate.sh`, `run_leak.sh`, with `progress*.txt`.
+  `run_joint_rate.sh`, `run_leak.sh`, `run_far.sh`, with `progress*.txt`.
 - **Leak patch.** `stopped-bias-leak.patch` (removed from the source).
 - **Per case.** `<case>/result.json`, `crossing.json` and `track-log.txt`;
   `result-summary.json` for the course cases.

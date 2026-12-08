@@ -1675,6 +1675,24 @@ def _track_forces(stage, cfg, dt, robot=None, dof_names=()):
             state['flippers'] = {joint: (round(target, 3), round(float(joint_positions[index]), 3))
                                  + (() if efforts is None else (round(float(efforts[index]), 1),))
                                  for joint, (target, index) in servos.items()}
+            # Every step while a flipper is over 0.5 rad from its target: the drive target the
+            # articulation holds, angle, rate and effort. A back-driven rear flipper read 2-7 Nm
+            # at 1.3 rad of error where the servo law asks for its 40 Nm cap (2026-12-08).
+            far = [joint for joint, (target, index) in servos.items()
+                   if abs(target - float(joint_positions[index])) > .5]
+            if far and state.setdefault('far_lines', 0) < 600:
+                state['far_lines'] += 1
+                try:
+                    applied = robot.get_applied_action().joint_positions
+                    rates = robot.get_joint_velocities()
+                    _emit({"event": "log", "msg": "Tracks: flipper far %s" % {
+                        joint: (round(servos[joint][0], 3), round(float(applied[servos[joint][1]]), 3),
+                                round(float(joint_positions[servos[joint][1]]), 3),
+                                round(float(rates[servos[joint][1]]), 3),
+                                None if efforts is None else round(float(efforts[servos[joint][1]]), 1))
+                        for joint in far}})
+                except Exception as exc:
+                    _emit({"event": "log", "msg": "Tracks: flipper far log failed: %r" % (exc,)})
         position = np.asarray(position, dtype=float)
         linear = (np.zeros(3) if state['previous'] is None else (position - state['previous']) / dt)
         state['previous'] = position

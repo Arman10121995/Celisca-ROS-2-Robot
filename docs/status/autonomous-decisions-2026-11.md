@@ -404,3 +404,4 @@ choices.
 | 12-08 | V7 | Skipped every leading RMF waypoint within 0.2 m of the robot, except lift turns, after a first-waypoint skip passed 2/3 | RMF prepends an interpolated start at the robot, so the vertex it stands on was the second waypoint; lift turns still need driving in place |
 | 12-08 | R10.7 | Benched the flipper servos on flat ground on Isaac and MuJoCo before changing the Isaac drive | A bench separates the drive from the riser contact; it matched, so no drive change was made |
 | 12-08 | V6 | Probed a parked TIAGo with no command, then with wheel angles, before touching the arm or grasp code | The creep was present with the arm at home and the wheels rolled, which points at the Isaac wheel drive target, not the grasp |
+| 12-08 | R10.7 | Kept the per-step flipper log in the Isaac runtime, capped at 600 lines, active only beyond 0.5 rad of error | It is silent in normal running and records exactly the loaded case the open question is about |
