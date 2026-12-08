@@ -82,18 +82,23 @@ start pose.
 | `gazebo-hexapod-fixed-2` | 0.147 m, 0.065 rad | 297 s / 85.2 s | **passed** |
 | `gazebo-hexapod-fixed-3` | — | 580 s / 166.9 s | **not passed**: workload timeout |
 
-**Third run.** This is an estimation fault, not the start pose: the node
+**Third run.** This is a localization fault, not the start pose: the node
 logged a −90° first sight and no correction.
 
-- **Heading lag.** By 99 s, truth had turned −0.47 rad while AMCL's heading
-  had not moved.
-- **Jump.** At 119 s AMCL jumped 0.5 m.
-- **Uncounted turn.** The hexapod then turned 1.1 rad in place while the
-  AMCL heading stayed still: odometry did not register the in-place turn.
-- **Ending.** It never settled inside Nav2's tolerance, although by truth it
-  had been within 0.09 m of the goal.
+- **Odometry was fine.** Gait odometry followed the truth heading to within
+  0.01 rad throughout (constant −90° offset), and so did AMCL's heading.
+- **AMCL jumped.** While the hexapod turned near the goal, AMCL's position
+  variance grew (0.33 m² at 115 s). Its estimate then jumped about 1.2 m, to
+  (0.20, −1.07), by 122 s, while by truth the robot was 0.09 m from the goal.
+  Random-particle recovery is off (`recovery_alpha_* 0`). The jump came from
+  the particle cloud spreading during slip-heavy turning in a room whose
+  walls are far away.
+- **Ending.** Nav2 then steered from the wrong pose. The hexapod kept
+  turning (1.2 rad by truth) and never settled.
 
-Gazebo gait odometry during in-place turns is open.
+AMCL on the gait robots in `nav_empty` is open. The earlier note that
+odometry missed the turn came from misreading the telemetry's quaternion
+fields; it was corrected the same day.
 
 ## Limits
 

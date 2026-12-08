@@ -419,7 +419,7 @@ choices.
 | 12-08 | R10.6 | Kept PyBullet gait physics at 1000 Hz | Bullet applies the PD explicitly; its measured passes ran at 1000 Hz |
 | 12-08 | V7 | Fixed the gait initial-pose node to apply only the odometry motion since first sight | The configured AMCL pose is the start pose, not the odometry origin; on Gazebo the hexapod odometry starts at -90 deg and AMCL started 90 deg off; identity-start backends are unchanged |
 | 12-08 | V7 | Stopped the second buggy Gazebo hexapod repeat during mapping and reran three after the fix | It would have repeated the known start-pose fault; the first buggy run is kept as superseded |
-| 12-08 | V7 | Recorded the third fixed Gazebo hexapod run as an odometry fault, not tuned | AMCL held still while truth turned 1.1 rad in place; the start pose was correct, so it is a separate open problem |
+| 12-08 | V7 | Recorded the third fixed Gazebo hexapod run as an AMCL jump, not tuned | Odometry and AMCL heading followed truth; AMCL position jumped 1.2 m near the goal with recovery off; the start pose was correct, so it is a separate open problem |
 | 12-08 | V5 | Built the traffic world with kinematic models the probe moves, like the reacting people | Gazebo actors follow only their own script and have no server poses; set poses are exact truth |
 | 12-08 | V5 | Let clusters up to 3 m be moving tracks only while both ends of their extent move together | A 4.2 m car was always dismissed as scenery by the 1.5 m cap; the rigid check keeps partially seen scenery out |
 | 12-08 | V5 | Added extended walkway lines for the walkway hold only, not for map filtering | A group that turned back out of view came within 0.25 m; extended columns in the swept memory would also delete static map points along the line |
