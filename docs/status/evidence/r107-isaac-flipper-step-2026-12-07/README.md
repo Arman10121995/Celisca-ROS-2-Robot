@@ -154,12 +154,17 @@ only, on top of fixes 1 and 2. The patch is kept as `stopped-bias-leak.patch`.
 
 ## Still open
 
-- **Isaac flipper servo.** The auto step crosses in 2 of 5 runs with
-  fixes 1 and 2, and the flight and over cases roll over in about half the
-  runs. The next check is whether the articulation drive delivers its
-  40 Nm cap at all: a bench test that holds a flipper against a known load
-  and compares the drive's torque with the reported effort, then the drive
-  type (force against acceleration) and the units of the cap.
+- **Isaac flipper servo under load.** The auto step crosses in 2 of 5 runs
+  with fixes 1 and 2, and the flight and over cases roll over in about half
+  the runs.
+  - A flat-ground bench (December 8,
+    [round](../r107-flipper-servo-bench-2026-12-08/README.md)) found the
+    Isaac servo the same as MuJoCo's: it reaches its targets and reports the
+    effort its law predicts.
+  - The low effort at a 1.3 rad error is therefore specific to the loaded
+    riser contact.
+  - Next: the stair case with the drive's target and effort logged every
+    step.
 - **Scope.** Only the articulated-flipper variants on Isaac use fix 2. Fix 1
   applies to every Isaac track run. The fixed-flipper `lab_tracked` probe and
   Nav2 goal still pass.
