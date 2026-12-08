@@ -49,6 +49,23 @@ def test_curved_rolling_body_is_reconstructed_without_truth_and_slip_is_refused(
         encoder_velocity(points,points,rates,set(points),.02,omega,body.config['wheel_radius'],max_outliers=1)
 
 
+def test_load_weights_follow_the_loaded_wheels():
+    # PyBullet 2026-12-08: a few wheels carry the snake; the barely touching ones hardly turn.
+    body=model();angle=-.12;omega=.1
+    points=body.wheels({name:angle for name in body.names})
+    centre=-body.config['segment_length']/2/math.tan(angle/2)
+    actual=np.array([omega*centre,0.])
+    rates={name:float(np.array([math.cos(yaw),math.sin(yaw)])@(actual+omega*np.array([-p[1],p[0]])))/body.config['wheel_radius']
+           for name,(p,yaw) in points.items()}
+    loaded={'wheel_1_left','wheel_4_right','wheel_8_left','wheel_9_right'}
+    stalled={name:(rate if name in loaded else .1*rate) for name,rate in rates.items()}
+    weights={name:(10. if name in loaded else .05) for name in points}
+    measured,scatter=encoder_velocity(points,points,stalled,set(points),.02,omega,body.config['wheel_radius'],weights=weights)
+    np.testing.assert_allclose(measured,actual,atol=.05*np.linalg.norm(actual))
+    unweighted,_=encoder_velocity(points,points,stalled,set(points),.02,omega,body.config['wheel_radius'],max_outliers=2)
+    assert np.linalg.norm(unweighted)<.5*np.linalg.norm(actual)       # what equal weights measured
+
+
 def test_native_timeout_holds_last_bounded_spine_target_without_actuating_wheels():
     body=model();config=body.pd_config();pd=JointPDCommand(config)
     assert len(pd.names)==9 and not any('wheel' in name for name in pd.names)

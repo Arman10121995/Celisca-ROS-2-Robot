@@ -24,6 +24,10 @@ from robot_lab_utils.serpentine_model import SerpentineModel,encoder_velocity
 # within millimetres of the floor; MuJoCo spreads the load over all 20. With instantaneous contacts the
 # PyBullet fit used 4 wheels, failed about one sample in five and stopped navigation (2026-12-08).
 SUPPORT_HOLD_S=.3
+# Each support wheel is weighted by its contact load plus this floor (N): a held wheel that carries nothing
+# keeps the fit's rank but barely moves it. With equal weights the barely touching PyBullet wheels, which
+# hardly turn, made the odometry measure 48 % of the distance driven straight (2026-12-08).
+LOAD_WEIGHT_FLOOR_N=.05
 
 
 def _stamp(msg):
@@ -40,7 +44,7 @@ class SerpentineOdometry(Node):
         self.position=np.zeros(2);self.last_stamp=self.engine_stamp=None;self.invalidated=False;self.samples=0;self.state_at=-math.inf
         self.covariance=.0001
         self.missing_travel_bound=0.
-        self.touched={}
+        self.touched={};self.loads={}
         self.pending=None
         self.pub=self.create_publisher(Odometry,'/gait/odometry',10)
         self.state=self.create_publisher(String,'/gait/odometry_state',10);self.tf=TransformBroadcaster(self)
@@ -64,6 +68,7 @@ class SerpentineOdometry(Node):
             if all(math.isfinite(v) and v>=0 for v in data['normal_forces_N'].values()):
                 self.contacts=data;self.contacts_at=time.monotonic()
                 self.touched.update({name:stamp for name,force in data['normal_forces_N'].items() if force>.02})
+                self.loads=dict(data['normal_forces_N'])
         except (ValueError,TypeError,KeyError):return
 
     def observe_joints(self,msg):
@@ -108,7 +113,7 @@ class SerpentineOdometry(Node):
         try:
             velocity,scatter=encoder_velocity(previous[0],current,{name:rates[name+'_joint'] for name in current},
                 supports,dt,angular,float(self.model.config['wheel_radius']),relative_velocities=relative_velocities,
-                max_outliers=2)
+                max_outliers=2,weights={name:LOAD_WEIGHT_FLOOR_N+self.loads.get(name,0.) for name in supports})
         except ValueError as exc:
             if 0<dt<=.5:
                 # Unobserved travel at twice the configured top speed: the

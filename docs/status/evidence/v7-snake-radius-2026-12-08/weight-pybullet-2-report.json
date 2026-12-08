@@ -1,0 +1,51 @@
+[
+ {
+  "robot": "lab_snake",
+  "map": "nav_empty",
+  "spawn": null,
+  "simulator": "pybullet",
+  "acquisition": {
+   "run": "robot_lab_runtime/v7-snake-radius-20261208/weight-pybullet-2/runs/a42a2c7b5cf34a3183ec3b6145043a1d",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "robot_lab_runtime/gait_sessions/lab_snake-shx396km/saved_maps/map-095cc75ab7/map.yaml",
+   "known_cells": 41037,
+   "start": [
+    -0.2814685106277466,
+    -0.5390759706497192,
+    0.0024540958779281086
+   ]
+  },
+  "navigation": {
+   "run": "robot_lab_runtime/v7-snake-radius-20261208/weight-pybullet-2/runs/64719f4656af413dbae0e71ca5a38447",
+   "goal": [
+    0.21852998372636456,
+    -0.5378489239424219,
+    0.0024540958779281086
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      0.21852998372636456,
+      -0.5378489239424219,
+      0.0024540958779281086
+     ],
+     "physical_pose": [
+      0.2519155442714691,
+      -0.39164209365844727,
+      0.05668762851007095
+     ],
+     "linear_m_s": 1.4191582765170295e-05,
+     "angular_rad_s": 1.979539717886142e-05,
+     "settled_sim_s": 1.0019999990000201,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ }
+]

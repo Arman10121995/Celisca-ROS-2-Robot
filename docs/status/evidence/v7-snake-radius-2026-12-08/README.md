@@ -98,7 +98,7 @@ robots use the virtual drive scan.
 the 0.3 rad registration error that every earlier snake run carried, which
 is the likely main cause of the improvement.
 
-## 4. PyBullet: odometry repaired, localization still short
+## 4. PyBullet: odometry repaired, saved-map goal 2/2
 
 `run_pybullet.sh` (superseded): with only the changes above, PyBullet mapped
 for the first time (41,208 cells; it failed on November 20 and December 6).
@@ -131,41 +131,52 @@ replay of the rolling fit.**
    own instant arrives. A held sample whose IMU never comes is processed as
    before when the next sample arrives.
 
-**Tests.** The serpentine contract test covers the outlier drop (8 tests
-pass, `sync-tests.log`).
+4. **Unloaded wheels hardly turn.**
+   - A drive probe on PyBullet (`run_scale.sh`, 40 s, `scale/`) measured the
+     odometry at only **48 %** of the distance driven straight and 66 %
+     while turning.
+   - The held support wheels that carry no load barely rotate, and with
+     equal weights they pulled the fit down.
+   - Each wheel is now weighted by its contact load plus 0.05 N, and the
+     consistency check covers the substantially loaded wheels. That brought
+     69 % straight and 80 % turning.
+   - **Remaining shortfall.** It comes from the loaded wheels themselves:
+     PyBullet's passive cylinders partly skid under the wave.
+   - **MuJoCo.** All 20 wheels carry equal load there, so its fit is
+     unchanged.
+
+**Tests.** The serpentine contract test covers the outlier drop and the
+load weighting (9 tests pass, `weight-tests.log`).
 
 | Round | Navigation samples rejected | Result |
 |---|---|---|
 | `fixscan-pybullet-1` (no odometry change) | 200 of about 800 | interrupted at 38 s, 0.32 m away |
 | `hold-pybullet-1/2` (support hold) | — / 200 of 600 | Arm refused / interrupted at 26 s (0.037 m at closest) |
 | `robust-pybullet-1/2` (+ Arm rule, outliers) | 70 of 570 | interrupted at 30 s, 0.038 m away |
-| **`sync-pybullet-1/2`** (+ matched IMU) | **31 of 2,736 / 34 of 1,872** | **interrupted at 172 s / 119 s** |
+| `sync-pybullet-1/2` (+ matched IMU) | 31 of 2,736 / 34 of 1,872 | interrupted at 172 s / 119 s: AMCL 0.27–0.34 m short along the track while truth was within 0.01–0.06 m of the goal |
+| **`weight-pybullet-1/2`** (+ load weights) | — | **passed: 0.142 m, 0.014 rad (41 s); 0.150 m, 0.054 rad (139 s)** |
 
-**What still stops PyBullet is localization, not the odometry fit.**
+- **First PyBullet passes.** These are the snake's first PyBullet
+  saved-map passes, after it failed on November 20 and December 6.
+- **Close to the limit.** Both ended near the 0.15 m contract: odometry
+  still measures 20–30 % short, and in `nav_empty` the walls are too far
+  to correct along-track error.
+- **The gate is unchanged:** after a long approach the rare rejected
+  samples can still add up past its 0.05 m allowance.
+- **Earlier write-up corrected.** An earlier note said PyBullet odometry
+  overstated distance by about 9 %. That compared differently sampled
+  zig-zag paths; the drive probe shows it understates.
 
-- **Estimate offset.** In `sync-pybullet-1` the snake came within 0.007 m
-  of the goal by truth (0.01–0.06 m from 147 to 158 s). AMCL meanwhile
-  placed it 0.27–0.34 m short along the track, so Nav2 never accepted the
-  goal.
-- **Odometry overstates distance.** On PyBullet the snake's odometry
-  overstates travel by about 9 % (4.27 m against 3.93 m by truth); November
-  20 measured 7 %. In `nav_empty` the walls are too far to correct
-  along-track error.
-- **The gate stops it.** After a long approach the rare rejected samples
-  add up: the cumulative unobserved-travel bound passed 0.1 m, more than
-  0.05 m above its value at the last AMCL fix, and the gate stopped
-  navigation as designed.
-- **Not loosened.** The gate was left unchanged.
-
-**MuJoCo regression with all changes** (`sync-mujoco-1/2`): **passed**
-(0.093 m, 0.055 rad; 0.058 m, 0.078 rad). Odometry rejected none of 1,689
-navigation samples.
+**MuJoCo regression with all changes** (`weight-mujoco-1/2`): **passed**
+(0.127 m, 0.104 rad; 0.079 m, 0.003 rad). With every change but the load
+weights (`sync-mujoco-1/2`), it also passed (0.093 m and 0.058 m).
 
 ## Limits
 
-- **MuJoCo only for the goal:** five runs in all, one map, one goal shape.
-  PyBullet maps and its odometry now holds, but its 9 % distance overstatement
-  leaves AMCL short along the track in `nav_empty`.
+- **Few runs.** MuJoCo has seven passing runs with the registration fix
+  and PyBullet two passing; one map, one goal shape. The PyBullet passes
+  are near the contract limit, because its passive wheels still skid
+  (odometry measures 69–80 % of the distance).
 - **Bias trade-off.** The 0.14 yaw bias makes the body more curved in
   turns; terrain and obstacle maps were not re-run.
 - **Older saved snake maps** keep their wrong registrations. They should
@@ -183,7 +194,9 @@ docs/status/evidence/v7-snake-radius-2026-12-08/run_fixscan.sh    # three saved-
 
 - `run_round.sh` produced the superseded runs; `run_hold.sh` and
   `run_robust.sh` produced the superseded PyBullet rounds
-  (`superseded-pybullet/`); `run_sync.sh` is the final round. The robust
+  (`superseded-pybullet/`, which also holds the `sync` round);
+  `run_weight_all.sh` (scale probes, then `run_weight.sh`) is the final
+  round. The robust
   round's MuJoCo run was stopped after an odometry edit made mid-run. The third of them was
   stopped once the cause was found: it would have mapped with the old relay
   and navigated with the new one.

@@ -135,13 +135,17 @@ class SerpentineModel:
         return math.atan2(vector[1],vector[0])
 
 
-def encoder_velocity(previous,current,wheel_rates,supports,dt,yaw_rate,radius,relative_velocities=None,max_outliers=0):
+def encoder_velocity(previous,current,wheel_rates,supports,dt,yaw_rate,radius,relative_velocities=None,max_outliers=0,weights=None):
     """Fit planar head motion; reject inconsistent rolling/slipping support.
 
     ``max_outliers`` wheels whose encoders disagree most may be dropped before giving up, keeping at least
     three. On PyBullet's rigid contacts a lightly loaded passive wheel spins at 5-7 rad/s (0.2 m/s at the
     rim) while the snake moves 0.05-0.1 m/s; its encoder does not measure ground motion. Dropping up to two
     such wheels cut the failed fits from 140 to 19 of 1,240 in a replay (2026-12-08).
+
+    ``weights`` (per wheel, e.g. its contact load) weight the fit; the consistency check then covers the
+    wheels with at least a fifth of the largest weight. On PyBullet about 4 of 20 wheels carry the snake and
+    the barely touching ones hardly turn: an equal-weight fit measured 48 % of the distance driven straight.
     """
     if not 0<dt<=.15 or len(supports)<3 or not math.isfinite(yaw_rate):
         raise ValueError('Fresh IMU and at least three measured rolling contacts required')
@@ -157,6 +161,8 @@ def encoder_velocity(previous,current,wheel_rates,supports,dt,yaw_rate,radius,re
     while True:
         names=sorted(rows)
         matrix=np.asarray([rows[n][0] for n in names]);values=np.asarray([rows[n][1] for n in names])
+        weight=np.asarray([1. if weights is None else float(weights.get(n,0.)) for n in names])
+        if not np.isfinite(weight).all() or (weight<=0).any():raise ValueError('Positive finite wheel weights required')
         if not np.isfinite(matrix).all() or not np.isfinite(values).all():raise ValueError('Finite actual rolling kinematics required')
         singular=np.linalg.svd(matrix,compute_uv=False)
         if singular[-1]<singular[0]*.01:
@@ -165,12 +171,14 @@ def encoder_velocity(previous,current,wheel_rates,supports,dt,yaw_rate,radius,re
             head=min(names,key=lambda n:np.linalg.norm(current[n][0]))
             point,heading=current[head];lateral=np.array([-math.sin(heading),math.cos(heading)])
             extra=(relative_velocities[head] if relative_velocities is not None else (point-previous[head][0])/dt)+yaw_rate*np.array([-point[1],point[0]])
-            matrix=np.vstack((matrix,lateral));values=np.r_[values,-lateral@extra]
-        velocity,_,rank,_=np.linalg.lstsq(matrix,values,rcond=None)
+            matrix=np.vstack((matrix,lateral));values=np.r_[values,-lateral@extra];weight=np.r_[weight,weight.max()]
+        root=np.sqrt(weight)
+        velocity,_,rank,_=np.linalg.lstsq(matrix*root[:,None],values*root,rcond=None)
         residuals=np.abs(matrix@velocity-values)
-        scatter=float(np.max(residuals))
+        loaded=weight>=.2*weight.max()
+        scatter=float(np.max(residuals[loaded]))
         if rank==2 and scatter<=.15 and np.linalg.norm(velocity)<=.5:
             return velocity,scatter
         if max_outliers<=0 or len(rows)<=3:
             raise ValueError('Rolling/slip constraints inconsistent; odometry suspended')
-        del rows[names[int(np.argmax(residuals[:len(names)]))]];max_outliers-=1
+        del rows[names[int(np.argmax((weight*residuals)[:len(names)]))]];max_outliers-=1

@@ -26,6 +26,9 @@ ros2 launch robot_lab_bringup simulated_robot.launch.py \
   (0.036–0.070 m).
 - **Turning.** The snake turns at a radius of about 1.1 m with
   `yaw_bias: 0.14` in its `gait.yaml`, and the planner assumes 1.2 m.
+- **PyBullet.** The same goal now passes 2/2 there (`simulator:=pybullet`),
+  near the 0.15 m limit: odometry measures 69–80 % of the distance because
+  the passive wheels skid on PyBullet's rigid contacts.
 - **Old maps.** Maps saved before this date carry a 0.3 rad registration
   error; acquire them again
   ([round](../status/evidence/v7-snake-radius-2026-12-08/README.md)).
