@@ -17,11 +17,13 @@ import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
+from nav_msgs.msg import Odometry as RosOdometry
 from sensor_msgs.msg import JointState
 from std_msgs.msg import Empty, Float64MultiArray, String
 import yaml
 
 from robot_lab_utils.drive_kinematics import drive_from_config
+from robot_lab_utils.urdf_articulation import DEFAULT_BASE_MOTION_LIMITS
 
 
 def make_world(path, model_path):
@@ -70,11 +72,13 @@ class Pilot(Node):
         self.via_ros = via_ros
         self.articulation_state, self.grip_request = None, None
         self.grip_request_at = -math.inf
+        self.base_still = None
         if via_ros:
             self.drive_request = self.create_publisher(Twist, '/robot_lab_controller/cmd_vel_unstamped', 1)
             self.lease = self.create_publisher(Empty, '/molar/articulation/heartbeat', 1)
             self.grip_command = self.create_publisher(String, '/molar/articulation/command', 1)
             self.create_subscription(String, '/molar/articulation/state', self.state, 10)
+            self.create_subscription(RosOdometry, '/odom/ground_truth', self.base_motion, 10)
         else:
             self.wheels = self.create_publisher(Float64MultiArray, '/mecanum_wheel_controller/commands', 1)
             self.double = Double
@@ -130,6 +134,12 @@ class Pilot(Node):
         state = json.loads(message.data)
         self.articulation_state = state if state['initialized'] and not state['fault'] else None
 
+    def base_motion(self, message):
+        twist = message.twist.twist
+        linear, yaw = DEFAULT_BASE_MOTION_LIMITS
+        stopped = math.hypot(twist.linear.x, twist.linear.y) <= linear and abs(twist.angular.z) <= yaw
+        self.base_still = time.monotonic(), stopped
+
     def send(self, angle, forward, lateral, dt, command_arm=True):
         if self.via_ros:
             self.lease.publish(Empty())
@@ -174,13 +184,18 @@ class Pilot(Node):
         dt = min(.08, sim - self.last_sim) if self.last_sim is not None else .01
         self.last_sim = sim
         if self.payload is not None:
-            target, forward, lateral = self.payload.commands(elapsed, sim, self.actual)
+            stopped = not self.via_ros or (self.base_still is not None and
+                                           now - self.base_still[0] <= .35 and self.base_still[1])
+            target, forward, lateral = self.payload.commands(elapsed, sim, self.actual, base_stopped=stopped)
+            if self.via_ros and 16. <= elapsed < 19.:
+                self.drive_request.publish(Twist())
+            command_arm = elapsed < 12. or (elapsed >= 19. and stopped)
         else:
             target = .55 if 3. <= elapsed < 8. else 0.
             forward = .10 if 13. <= elapsed < 17. else 0.
             lateral = .10 if 18. <= elapsed < 22. else 0.
+            command_arm = elapsed < 13.
         self.reference += max(-.24 * dt, min(.24 * dt, target - self.reference))
-        command_arm = elapsed < 13. if self.payload is None else not 12. <= elapsed < 16.
         self.send(target, forward, lateral, dt, command_arm=command_arm)
         if not self.trace or elapsed - self.trace[-1]['sim_s'] >= .05:
             ground = self.ground

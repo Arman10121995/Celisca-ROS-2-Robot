@@ -1,0 +1,123 @@
+{
+  "passed": false,
+  "scope": "mounted F100 short-block fixture, shared ROS drive and arm endpoints",
+  "source_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+  "model_sha256": "a78504819c7fa1f37eddf655989c913a1ea0b074747e2e09801b23379b171238",
+  "physics_engine": "gz-physics-bullet-featherstone-plugin",
+  "grasp_angle_rad": 0.467,
+  "dedicated_pad_sensors": {
+    "left": {
+      "topic_suffix": "model/asset_elephant_myagv_pro_pro630_f100/link/pro630_gripper_left1_pad/sensor/f100_left_contact_3/contact",
+      "collision": "asset_elephant_myagv_pro_pro630_f100::pro630_gripper_left1_pad::pro630_gripper_left1_pad_contact_collision_2"
+    },
+    "right": {
+      "topic_suffix": "model/asset_elephant_myagv_pro_pro630_f100/link/pro630_gripper_right1_pad/sensor/f100_right_contact_3/contact",
+      "collision": "asset_elephant_myagv_pro_pro630_f100::pro630_gripper_right1_pad::pro630_gripper_right1_pad_contact_collision_2"
+    }
+  },
+  "stages": {
+    "placed": {
+      "position": [
+        -0.0043180397666471035,
+        0.3313801639351996,
+        1.080898389933931
+      ],
+      "orientation": [
+        0.0031596616689483206,
+        -0.19166253439441835,
+        -0.006469789838542698,
+        -0.9814344762983882
+      ]
+    },
+    "unsupported": {
+      "position": [
+        -0.004038300830870867,
+        0.3276822865009308,
+        1.0767369270324707
+      ],
+      "offset_from_flange": [
+        0.18470103478086214,
+        -0.002817285265787443,
+        0.004425375102403953
+      ],
+      "finger_link_force_n": {
+        "left": 2.3739648891853227,
+        "right": 2.0588648844961055
+      },
+      "support_force_n": 0.0,
+      "pad_normal_force_n": {
+        "left": 2.3739648891853227,
+        "right": 2.0588648844961055
+      }
+    },
+    "held": {
+      "position": [
+        -0.004016207996755838,
+        0.32980844378471375,
+        1.0764483213424683
+      ],
+      "offset_from_flange": [
+        0.18461946512483118,
+        -0.0031689120904246264,
+        0.0040447270246921595
+      ],
+      "finger_link_force_n": {
+        "left": 2.091433656716611,
+        "right": 2.3840613276361324
+      },
+      "support_force_n": 0.0,
+      "pad_normal_force_n": {
+        "left": 2.091433656716611,
+        "right": 2.3840613276361324
+      },
+      "body": [
+        0.0022459138588174984,
+        -0.0006627692019473507,
+        0.006972019761504231
+      ]
+    },
+    "delivered": {
+      "position": [
+        0.2425725758075714,
+        0.3322092294692993,
+        1.0636852979660034
+      ],
+      "offset_from_flange": [
+        0.18346806168188304,
+        -0.00891685311848887,
+        0.004641825412511126
+      ],
+      "finger_link_force_n": {
+        "left": 1.0365079939824178,
+        "right": 1.3885819284233059
+      },
+      "support_force_n": 0.0,
+      "pad_normal_force_n": {
+        "left": 1.0365079939824178,
+        "right": 1.3885819284233059
+      },
+      "body": [
+        0.15966343289041052,
+        0.00295419361207181,
+        0.00707943593669616
+      ],
+      "support_top_m": 1.0235927721743447,
+      "drive_travel_m": 0.15745906680169278,
+      "flange_relative_drift_m": 0.005892459794964501
+    }
+  },
+  "samples": 418,
+  "error": "The object did not meet the supported release and finger-unload checks",
+  "peak_observed_pad_normal_force_n": {
+    "left": 3.431495992068502,
+    "right": 4.208604597689221
+  },
+  "code_revision": "42c593476fa03ba8602fef0b4ebd56560aeaf212",
+  "artifact_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-steady-fetch-oPXuBl/shared-ros-low-squeeze",
+  "trace_sha256": "3e911884212a16499e6c520e772a14c35148e0418eb6da0d4f6d798133711fac",
+  "minimum_ros_pad_normal_force_in_carry_n": 1.1932939998737129,
+  "minimum_release_support_force_n": 0.3923999647668097,
+  "maximum_release_finger_force_n": 0.0,
+  "release_position_error_m": 0.03793902400596243,
+  "release_stationary_drift_m": 0.0
+}

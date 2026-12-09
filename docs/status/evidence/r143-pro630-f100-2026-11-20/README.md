@@ -194,6 +194,13 @@ The experimental GUI candidate selects Fetch on `mobile_fetch_lab_f100`.
 Completion requires the normal GUI workcell mission.
 [Shared ROS attempt](gazebo-harmonic-dedicated-pad-shared-ros-2026-12-03.json).
 
+A weaker 0.467 rad reference allowed the assisted shared-ROS fixture to
+carry the block 157 mm with at least 1.193 N per pad. The released block
+unloaded both fingers and the support carried 0.392 N. It settled 37.9 mm
+from the intended center, beyond the 25 mm gate. The fixture now waits
+for measured chassis stop before adding the support and reopening.
+[Reduced-squeeze attempt](gazebo-harmonic-shared-ros-reduced-squeeze-2026-12-09.json).
+
 ### Normal GUI Fetch approach (December 9)
 
 All 19 command gaps in the December 3 drive sample exceeded the 350 ms

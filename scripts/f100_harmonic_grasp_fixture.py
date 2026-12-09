@@ -180,7 +180,7 @@ class MountedGraspFixture:
         if not success or not response.data:
             raise RuntimeError('Gazebo failed to remove the pickup cradle')
 
-    def commands(self, elapsed, sim, measured):
+    def commands(self, elapsed, sim, measured, *, base_stopped=True):
         data = self.observation(sim, measured)
         if elapsed >= 4.5 and 'placed' not in self.checkpoints:
             if measured[self.shaft][0] < .55:
@@ -203,7 +203,9 @@ class MountedGraspFixture:
                     or min(data[self.force_field].values()) < .20):
                 raise RuntimeError('The loaded block did not stay between both fingers after support removal')
             self.checkpoints['held'] = dict(data, body=self.body_pose()[:3])
-        if elapsed >= 17. and 'delivered' not in self.checkpoints:
+        if elapsed >= 19. and 'delivered' not in self.checkpoints and not base_stopped:
+            raise RuntimeError('The chassis did not settle before the release window')
+        if elapsed >= 17. and 'delivered' not in self.checkpoints and base_stopped:
             if data['position'] is None or min(data[self.force_field].values()) < .20:
                 raise RuntimeError('The block lost physical finger contact during the loaded drive')
             initial = self.checkpoints['held']
