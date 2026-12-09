@@ -38,9 +38,16 @@ One real Fortress run recorded 1.1373 m forward travel and 1.4250 rad turning, r
 0.1718 rad over 3.90 s; this is not an instantaneous stop measurement. No navigation,
 contact, publisher-loss or full underwater mission qualification follows from this run.
 
-Source package metadata declares MIT; the root license text and third-party mesh
-redistribution review remain open. Assets stay in the pinned local SSD cache; the
-original authored ROV and its measurements remain available.
+**Licence (December 9, 2026).**
+
+- **The source package** declares MIT (`package.xml`).
+- **The meshes** come from the model author's MIT repository
+  (`Robotic-Decision-Making-Lab/blue`, with licence files). Provisioning checks
+  that their geometry is identical before using them.
+
+**Measured on Gazebo.** A repeated probe (hold, surge, yaw, strafe, descent,
+operator loss) passed 3/3 ([round](../status/evidence/v7-bluerov2-2026-12-09/README.md)).
+Current response, routes and other backends are not qualified.
 
 [Exact source/physical receipt](../status/evidence/counterparts-2026-11-12/README.md) ·
 [Upstream model](https://github.com/clydemcqueen/bluerov2_gz/tree/4451a5d1b15d204581d43ef7d93df4a0508eddbb).

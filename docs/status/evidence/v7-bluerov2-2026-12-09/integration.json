@@ -1,0 +1,190 @@
+{
+  "source_id": "bluerov2_vendor",
+  "revision": "4451a5d1b15d204581d43ef7d93df4a0508eddbb",
+  "entry": "models/bluerov2_heavy/model.sdf",
+  "source_sdf_sha256": "e7be210ecb225fe7212709651e5f8f8bacb5b633678ffe1d9fbada869fdd16ba",
+  "description_sha256": "1d807e29d91901868badf7e0ead60edc642e2e38ea6d74f4f2f96f6543ef30d9",
+  "mass_kg": 13.016000000000005,
+  "displaced_volume_m3": 0.01313875,
+  "allocation": [
+    [
+      -0.7066810904127819,
+      -0.7073882691642133,
+      0.7069692424768805,
+      0.7071002877891268,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -0.707532215841088,
+      0.7068251811083538,
+      -0.7072442931488836,
+      0.7071132745243386,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -4.148277390345742e-08,
+      -4.148277390345742e-08,
+      -4.148277390345741e-08,
+      -4.148277390345742e-08,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    [
+      -0.007782850557836769,
+      0.007775073175776692,
+      -0.00777968340822252,
+      0.007778242203352524,
+      0.215,
+      -0.215,
+      0.215,
+      -0.215
+    ],
+    [
+      0.007773497802128947,
+      0.007781276768394693,
+      -0.0077766674748340325,
+      -0.007778108973268741,
+      0.118,
+      0.118,
+      -0.118,
+      -0.118
+    ],
+    [
+      -0.16406917053572828,
+      0.16403524611827716,
+      0.16405537134871673,
+      -0.16404908491000708,
+      0.0,
+      0.0,
+      0.0,
+      -0.0
+    ]
+  ],
+  "force_bounds_N": [
+    [
+      -50.0,
+      50.0
+    ],
+    [
+      -50.0,
+      50.0
+    ],
+    [
+      -50.0,
+      50.0
+    ],
+    [
+      -50.0,
+      50.0
+    ],
+    [
+      -50.0,
+      50.0
+    ],
+    [
+      -50.0,
+      50.0
+    ],
+    [
+      -50.0,
+      50.0
+    ],
+    [
+      -50.0,
+      50.0
+    ]
+  ],
+  "source_contract": {
+    "meshes": {
+      "model://bluerov2_heavy/meshes/bluerov2_heavy.dae": "robot_lab_runtime/external_assets/sources/bluerov2_vendor/4451a5d1b15d204581d43ef7d93df4a0508eddbb/models/bluerov2_heavy/meshes/bluerov2_heavy.dae",
+      "model://bluerov2_heavy/meshes/t200_ccw_prop.dae": "robot_lab_runtime/external_assets/sources/bluerov2_vendor/4451a5d1b15d204581d43ef7d93df4a0508eddbb/models/bluerov2_heavy/meshes/t200_ccw_prop.dae",
+      "model://bluerov2_heavy/meshes/t200_cw_prop.dae": "robot_lab_runtime/external_assets/sources/bluerov2_vendor/4451a5d1b15d204581d43ef7d93df4a0508eddbb/models/bluerov2_heavy/meshes/t200_cw_prop.dae"
+    },
+    "force_bounds_N": {
+      "thruster1_joint": [
+        -50.0,
+        50.0
+      ],
+      "thruster2_joint": [
+        -50.0,
+        50.0
+      ],
+      "thruster3_joint": [
+        -50.0,
+        50.0
+      ],
+      "thruster4_joint": [
+        -50.0,
+        50.0
+      ],
+      "thruster5_joint": [
+        -50.0,
+        50.0
+      ],
+      "thruster6_joint": [
+        -50.0,
+        50.0
+      ],
+      "thruster7_joint": [
+        -50.0,
+        50.0
+      ],
+      "thruster8_joint": [
+        -50.0,
+        50.0
+      ]
+    },
+    "source_imu": "Original FRD sensor retained on /marine/source_frd_imu; separate lab ENU IMU added",
+    "actuation": "ArduSub control replaced by existing lab force allocator; no firmware parity claim"
+  },
+  "source_mesh_sha256": {
+    "model://bluerov2_heavy/meshes/bluerov2_heavy.dae": "5bc1c915dfbc7f8b72e1058c6b9aff8651d1e4a989a64f534b9e6e25d2caa997",
+    "model://bluerov2_heavy/meshes/t200_ccw_prop.dae": "3e631592de8b3ae67471634882db89c6464834e7f43844a4d47f863ed7d917e5",
+    "model://bluerov2_heavy/meshes/t200_cw_prop.dae": "a1d42eae2cf6f02953997136cd4e6ea5344d5ede1e96d0834f50ce02ccdf18ea"
+  },
+  "mit_meshes": {
+    "source_id": "blue_description_vendor",
+    "revision": "812fea605cd2056ba20fac504f456457594595fb",
+    "license": "MIT",
+    "license_sha256": "e4da13b8ee8adf3c184f3cfaa765c1b002efd9e1b7a200fe7c507a30391f8fb9",
+    "geometry_check": {
+      "model://bluerov2_heavy/meshes/bluerov2_heavy.dae": {
+        "mit_mesh": "robot_lab_runtime/external_assets/sources/blue_description_vendor/812fea605cd2056ba20fac504f456457594595fb/blue_description/meshes/bluerov2_heavy/bluerov2_heavy.dae",
+        "vertices": 83840,
+        "scene_matrices": 1
+      },
+      "model://bluerov2_heavy/meshes/t200_ccw_prop.dae": {
+        "mit_mesh": "robot_lab_runtime/external_assets/sources/blue_description_vendor/812fea605cd2056ba20fac504f456457594595fb/blue_description/meshes/t200/ccw_prop.dae",
+        "vertices": 1914,
+        "scene_matrices": 1
+      },
+      "model://bluerov2_heavy/meshes/t200_cw_prop.dae": {
+        "mit_mesh": "robot_lab_runtime/external_assets/sources/blue_description_vendor/812fea605cd2056ba20fac504f456457594595fb/blue_description/meshes/t200/cw_prop.dae",
+        "vertices": 1785,
+        "scene_matrices": 1
+      }
+    },
+    "mesh_sha256": {
+      "model://bluerov2_heavy/meshes/bluerov2_heavy.dae": "c34f57e1a67d5924145377f5086358e307de8de9bfbd78beeac9468ac1395df5",
+      "model://bluerov2_heavy/meshes/t200_ccw_prop.dae": "e1918897f91bfa50720cec6feb3053315560878eaa5df8cc9c7519c4484f01dd",
+      "model://bluerov2_heavy/meshes/t200_cw_prop.dae": "9ac826b9c380759777869414fc79d19d880a7c66473886874010aa24101f7a05"
+    }
+  },
+  "license_note": "Package declares MIT (package.xml, maintainer and author Clyde McQueen; model.config author Evan Palmer); no root LICENSE file. Resolved 2026-12-09 - the meshes are taken from blue_description_vendor (Evan Palmer, MIT with LICENSE files), geometry-checked identical; this source contributes the SDF topology and its physical coefficients under its package.xml MIT declaration Meshes: MIT (root LICENSE and blue_description/LICENSE, Copyright (c) 2022 Evan Palmer). Author of the bluerov2_gz Heavy model; its BlueROV2 Heavy hull and T200 propeller meshes have vertex positions identical to the bluerov2_gz copies, checked at provisioning. The installed BlueROV2 Heavy takes its meshes from here.",
+  "runtime_mission_qualified": false,
+  "lab_changes": [
+    "SDF joint/link-frame-preserving URDF derivative",
+    "Fortress built-in system ABI names",
+    "existing lab allocator replaces ArduSub",
+    "native force timeout",
+    "massless ENU IMU/RGB-D kit"
+  ]
+}

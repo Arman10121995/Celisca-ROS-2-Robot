@@ -156,8 +156,15 @@ sources:
   repository: https://github.com/clydemcqueen/bluerov2_gz
   revision: 4451a5d1b15d204581d43ef7d93df4a0508eddbb
   status: installed_candidate
-  license_note: Package declares MIT; root LICENSE absent, third-party mesh redistribution review remains pending. Complete Heavy source-frame derivative is locally installed with experimental Fortress control and one scoped physical run; source cache retained, no unconditional redistribution or mission qualification
+  license_note: Package declares MIT (package.xml, maintainer and author Clyde McQueen; model.config author Evan Palmer); no root LICENSE file. Resolved 2026-12-09 - the meshes are taken from blue_description_vendor (Evan Palmer, MIT with LICENSE files), geometry-checked identical; this source contributes the SDF topology and its physical coefficients under its package.xml MIT declaration
   entries: [models/bluerov2_heavy/model.sdf]
+- id: blue_description_vendor
+  kind: robot_meshes
+  repository: https://github.com/Robotic-Decision-Making-Lab/blue
+  revision: 812fea605cd2056ba20fac504f456457594595fb
+  status: installed
+  license_note: MIT (root LICENSE and blue_description/LICENSE, Copyright (c) 2022 Evan Palmer). Author of the bluerov2_gz Heavy model; its BlueROV2 Heavy hull and T200 propeller meshes have vertex positions identical to the bluerov2_gz copies, checked at provisioning. The installed BlueROV2 Heavy takes its meshes from here.
+  entries: [blue_description/meshes/bluerov2_heavy, blue_description/meshes/t200, blue_description/LICENSE, LICENSE]
 - id: robotnik_description_vendor
   kind: robot
   repository: https://github.com/RobotnikAutomation/robot_description

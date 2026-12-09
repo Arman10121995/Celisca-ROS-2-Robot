@@ -262,11 +262,19 @@ def wamv(store, download=False):
 
 
 def bluerov2_heavy(store,download=False):
-    from robot_lab_utils.bluerov_source import heavy_description
+    from robot_lab_utils.bluerov_source import heavy_description, use_mit_meshes
     from robot_lab_utils.marine_model import MarineModel
     source=load_source('bluerov2_vendor')
+    meshes=load_source('blue_description_vendor')
     entry='models/bluerov2_heavy/model.sdf'
-    if download:checkout(source,'models/bluerov2_heavy',store)
+    if download:
+        checkout(source,'models/bluerov2_heavy',store)
+        for item in meshes['entries']:checkout(meshes,item,store)
+    mesh_root=store/'sources'/meshes['id']/meshes['revision']
+    if subprocess.check_output(['git','rev-parse','HEAD'],cwd=mesh_root,text=True).strip()!=meshes['revision']:
+        raise ValueError('Unexpected BlueROV2 mesh source revision')
+    if 'permission is hereby granted, free of charge' not in (mesh_root/'blue_description/LICENSE').read_text().lower():
+        raise ValueError('Expected the MIT license file beside the BlueROV2 meshes')
     root=store/'sources'/source['id']/source['revision']
     if subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()!=source['revision']:
         raise ValueError('Unexpected BlueROV2 source revision')
@@ -274,6 +282,7 @@ def bluerov2_heavy(store,download=False):
         raise ValueError('Preserve edited BlueROV2 source before provisioning')
     name='asset_bluerov2_heavy'
     document,contract=heavy_description(root/entry,name)
+    mesh_check=use_mit_meshes(document,contract,mesh_root)
     marine_sensor_kit(document,'.25 0 .13')
     text=ET.tostring(document,encoding='unicode');plant=MarineModel(text)
     target=store/'models'/name/hashlib.sha256(text.encode()).hexdigest()
@@ -286,19 +295,22 @@ def bluerov2_heavy(store,download=False):
         supported_simulators=['gazebo'],supported_modes=['display'],default_mode='display',default_map='marine_tank',
         experimental_modes_by_simulator={'gazebo':['display','marine']},
         implementation_state='experimental',qualification_state='experimental_unqualified',validation_state='pending',
-        source_license_review_required=True,
+        source_license='MIT (package.xml); meshes MIT from Robotic-Decision-Making-Lab/blue with LICENSE files',
         drive=dict(type='marine',max_speed=.35,max_accel=.4,max_angular_speed=.35,max_angular_accel=.5),
         features=['marine_dynamics','underwater','eight_thrusters','rgbd_camera','imu'],
         notes='Pinned BlueROV2 Heavy source hull, eight propellers, original mesh scales/inertias/collision volume and hydrodynamics. '
               'Fortress native-force derivative with lab allocator, ±50 N source normalized-control envelope, native watchdog and '
               'massless RGB-D/ENU IMU kit. Original FRD IMU retained separately; ArduSub firmware is not run. '
-              'Marine control requires experimental opt-in. Package declares MIT, root license/third-party mesh redistribution review '
-              'remains pending; assets stay in the pinned local SSD cache. No mission qualification.')
+              'Marine control requires experimental opt-in. Source package declares MIT; the meshes are the MIT copies from the '
+              'model author\'s blue repository, geometry-checked identical at provisioning.')
     receipt=dict(source_id=source['id'],revision=source['revision'],entry=entry,source_sdf_sha256=digest(root/entry),
         description_sha256=digest(output),mass_kg=plant.mass,displaced_volume_m3=plant.displacement,
         allocation=plant.matrix.tolist(),force_bounds_N=plant.bounds.tolist(),source_contract=contract,
         source_mesh_sha256={uri:digest(Path(path)) for uri,path in contract['meshes'].items()},
-        license_note=source['license_note'],runtime_mission_qualified=False,
+        mit_meshes=dict(source_id=meshes['id'],revision=meshes['revision'],license='MIT',
+                        license_sha256=digest(mesh_root/'blue_description/LICENSE'),
+                        geometry_check=mesh_check,mesh_sha256={uri:digest(Path(c['mit_mesh'])) for uri,c in mesh_check.items()}),
+        license_note=source['license_note']+' Meshes: '+meshes['license_note'],runtime_mission_qualified=False,
         lab_changes=['SDF joint/link-frame-preserving URDF derivative','Fortress built-in system ABI names',
                      'existing lab allocator replaces ArduSub','native force timeout','massless ENU IMU/RGB-D kit'])
     evidence=target/'integration.json';write_json(evidence,receipt)
@@ -306,7 +318,7 @@ def bluerov2_heavy(store,download=False):
     entity.update(robot_class='aquatic',capabilities=['display'],tags=['extension','bluerov2','underwater','complete_robot','experimental_control'])
     checkpoint_robots(store,{name:profile},[entity],[dict(source_id=source['id'],revision=source['revision'],
         entry=entry,status='installed_candidate',check=str(evidence),profiles=[dict(id=name,kind='robot',
-        support='Experimental Fortress marine candidate; license review and missions pending',notes=profile['notes'])])])
+        support='Experimental Fortress marine candidate; MIT source and meshes',notes=profile['notes'])])])
     return receipt
 
 

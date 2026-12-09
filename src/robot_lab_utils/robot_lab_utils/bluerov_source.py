@@ -92,3 +92,45 @@ def heavy_description(source_file, model_name):
     return root,dict(meshes=meshes,force_bounds_N=bounds,
                      source_imu='Original FRD sensor retained on /marine/source_frd_imu; separate lab ENU IMU added',
                      actuation='ArduSub control replaced by existing lab force allocator; no firmware parity claim')
+
+
+# The Heavy model's author publishes its meshes under MIT with LICENSE files (Robotic-Decision-Making-Lab/blue);
+# bluerov2_gz declares MIT only in package.xml. The installed model takes the meshes from blue after checking that
+# they are the same geometry (2026-12-09).
+MIT_MESHES={'model://bluerov2_heavy/meshes/bluerov2_heavy.dae':'blue_description/meshes/bluerov2_heavy/bluerov2_heavy.dae',
+            'model://bluerov2_heavy/meshes/t200_ccw_prop.dae':'blue_description/meshes/t200/ccw_prop.dae',
+            'model://bluerov2_heavy/meshes/t200_cw_prop.dae':'blue_description/meshes/t200/cw_prop.dae'}
+
+
+def collada_geometry(path):
+    """(vertex positions sorted row-wise, scene node matrices) of a COLLADA file."""
+    import numpy as np
+    root=ET.parse(path).getroot();ns={'c':root.tag.split('}')[0].strip('{')}
+    arrays=[]
+    for mesh in root.iter('{%s}mesh'%ns['c']):
+        source=mesh.find('c:vertices/c:input[@semantic="POSITION"]',ns).get('source').lstrip('#')
+        values=mesh.find(".//c:source[@id='%s']/c:float_array"%source,ns)
+        arrays.append(np.array(values.text.split(),float).reshape(-1,3))
+    vertices=np.vstack(arrays) if arrays else np.empty((0,3))
+    vertices=vertices[np.lexsort(np.round(vertices,6).T[::-1])]
+    matrices=sorted(tuple(round(float(v),6) for v in m.text.split()) for m in root.iter('{%s}matrix'%ns['c']))
+    return vertices,matrices
+
+
+def use_mit_meshes(document,contract,mit_root,tolerance=1e-6):
+    """Point the description's meshes at the MIT copies once each is shown to be the same geometry."""
+    import numpy as np
+    checked={}
+    replace={}
+    for uri,path in contract['meshes'].items():
+        if uri not in MIT_MESHES:raise ValueError('No MIT copy declared for source mesh: '+uri)
+        mit=Path(mit_root)/MIT_MESHES[uri]
+        (a,am),(b,bm)=collada_geometry(path),collada_geometry(mit)
+        if a.shape!=b.shape or am!=bm or (len(a) and float(np.abs(a-b).max())>tolerance):
+            raise ValueError('MIT mesh differs from the source geometry: '+uri)
+        replace[str(path)]=str(mit);checked[uri]=dict(mit_mesh=str(mit),vertices=int(len(a)),scene_matrices=len(am))
+    for mesh in document.iter('mesh'):
+        if mesh.get('filename') in replace:mesh.set('filename',replace[mesh.get('filename')])
+    if any(mesh.get('filename') in replace for mesh in document.iter('mesh')):
+        raise ValueError('A source mesh path remained')
+    return checked

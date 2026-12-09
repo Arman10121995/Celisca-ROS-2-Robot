@@ -128,7 +128,7 @@ Work top to bottom. Each line links to its task.
 | I0b | [R14.4](#r144--contributor-integration-course) Integration guide chapters | Done 2026-11-13: beginner course part 2 (chapters 9–12) in docs/learn and the GUI docs library; clean-host walkthrough remains | implemented |
 | I1 | [R13.2](#r132--vacuum-carpets-and-mopping) Vacuum carpets and mopping | Done 2026-11-10 (Gazebo mop + rug run passes) | implemented |
 | I2 | [R13.3](#r133--vacuum-camera-obstacle-recognition) Vacuum camera obstacles | Done-when met (ideal and learned). 11-17 retrain 3 installed (fewer pet/cable false positives, pet recall 54 → 60 %); learned zone job passes again (0 contacts, 0.286 m). 12-07: the remaining sock false positives were part boxes of real socks (localisation, none phantom); a compact-class part-box rule cuts them 6 → 1 and 17 → 6 on held-out sets, learned mission 2/2 ([round](docs/status/evidence/r133-part-boxes-2026-12-07/README.md)); repeats/held-out room are V1 | implemented |
-| I3 | [R14.1](#r141--open-source-counterparts-for-self-made-robots) Open-source robots | Initial source-search/integration pass complete: TurtleBot4, WAM-V, Summit-STEEL and source octopod measured; BlueROV2 remains a restricted local candidate. Remaining licensing/mission qualification recorded separately | implemented; acceptance partial |
+| I3 | [R14.1](#r141--open-source-counterparts-for-self-made-robots) Open-source robots | Initial source-search/integration pass complete: TurtleBot4, WAM-V, Summit-STEEL and source octopod measured; BlueROV2's licence is resolved (2026-12-09: meshes from the model author's MIT `blue` repository, geometry-checked identical; SDF under its package.xml MIT) and it passed the lab ROV probe with strafe and descent 3/3 on Gazebo ([round](docs/status/evidence/v7-bluerov2-2026-12-09/README.md)) | implemented; acceptance partial |
 | I4 | [R6.7](#r67--terrain-generation-gui-and-four-backend-conversion) Terrain GUI | Done 2026-11-13: Worlds → Terrain page, procedural/raster sources with manifest, support height measured on all four (Isaac included) | implemented |
 | I4a | [R14.5](#r145--robot-status-markers-in-the-gui-selectors) Robot status markers | Done 2026-11-13: ● measured / ◐ experimental / ○ display only / ✕ unavailable plus mode letters in both robot lists, from recorded evidence | implemented |
 | I4b | [R6.8](#r68--real-world-area-import-from-a-globe) Real-world area import | Done 2026-11-13: globe picker (CesiumJS + OSM), Terrain Tiles + OSM buildings/roads/trees/water, SUMO people/traffic; support and roof heights measured on four simulators | implemented |
@@ -1179,10 +1179,11 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   licenses of every runtime source checkout from its license files: PX4
   v1.16.2 is BSD-3-Clause with 23/25 submodules identified (MAVLink generator
   LGPL-3.0, CycloneDDS EPL-2.0, NuttX Apache-2.0); the R14.1 robots resolve
-  except BlueROV2 (no license file; package.xml MIT).
+  except BlueROV2 (no license file; package.xml MIT); **2026-12-09:** BlueROV2's meshes now come from the MIT
+  `blue` repository with LICENSE files, geometry-checked identical ([round](docs/status/evidence/v7-bluerov2-2026-12-09/README.md)).
   [Report](docs/status/evidence/r91-external-sources-2026-11-14/README.md).
 - **Remaining implementation:** per-model terms for the unresolved datasets
-  (robot_assets, Gazebo model sets), BlueROV2 and Husky before redistribution.
+  (robot_assets, Gazebo model sets) and Husky before redistribution.
 - **Done when:** a fresh host reproduces the golden comparison, and provenance is recorded.
 
 ### R9.2 / R9.3 — Comparison tutorials and release gate
@@ -1321,7 +1322,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   0.9 cm). The MuJoCo plant's spawn yaw was read in degrees; fixed.
   [Receipt](docs/status/evidence/r104-marine-pybullet-2026-11-18/README.md).
 - **Remaining implementation:**
-  - BlueROV2 candidate license review (R9.1);
+  - BlueROV2 candidate license review (R9.1): done 2026-12-09 ([round](docs/status/evidence/v7-bluerov2-2026-12-09/README.md));
   - Done 2026-11-19 (implemented, experimental): the ROV on Isaac Sim
     (`marine_isaac_plant.py`, PhysX rigid body with the shared water
     forces): surge 1.038 m and yaw 1.452 rad, as on the other three
@@ -1818,7 +1819,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **State:** initial implementation complete; broader adoption/mission acceptance partial (2026-11-12) · **Priority:** I3 · requested by the user 2026-11-10
 - **Implemented:** separate `asset_turtlebot4_lite_cleaning` source variant, native bumper/four cliff sensors, stale-feedback pause, GUI opt-in and command autofill. One Gazebo `nav_empty` zone-clean/dock completed (96.8% reported coverage); bumper impact and other-map qualification remain pending. [Receipt](docs/status/evidence/counterparts-2026-11-12/README.md). Continue WAM-V, BlueROV2, Summit-XL and the remaining source-search rows.
 - **WAM-V implemented:** separate `asset_vrx_wamv_h` complete source vessel, private Fortress ABI port of upstream water equations, bounded source-aware controller, native timeout, normal GUI classification/autofill and declared RGB-D kit. One clear-water source run measured 1.8785 m travel and 0.7413 rad turn; other missions/maps/waves and message-loss qualification remain pending. [Guide](docs/tutorials/wamv.md).
-- **BlueROV2 candidate implemented:** separate `asset_bluerov2_heavy`, source-frame-preserving Heavy plant with native forces, bounded allocator/timeout and declared ENU/RGB-D kit. One Gazebo run measured 1.1373 m travel and 1.4250 rad turn; license/mesh redistribution review and broader missions remain pending. [Guide](docs/tutorials/bluerov2.md). Continue Summit-XL and remaining search rows before R6.7.
+- **BlueROV2 candidate implemented:** separate `asset_bluerov2_heavy`, source-frame-preserving Heavy plant with native forces, bounded allocator/timeout and declared ENU/RGB-D kit. One Gazebo run measured 1.1373 m travel and 1.4250 rad turn; 2026-12-09: licence resolved (MIT meshes from the model author's `blue` repository) and the ROV probe with strafe and descent passed 3/3 on Gazebo; current response, routes and other backends remain ([round](docs/status/evidence/v7-bluerov2-2026-12-09/README.md)). [Guide](docs/tutorials/bluerov2.md). Continue Summit-XL and remaining search rows before R6.7.
 - **Summit-STEEL implemented:** complete source `asset_robotnik_summit_steel` with retained source mechanics/contact model, Fortress control/friction-frame port, declared sensing kit and normal GUI defaults/autofill. One Gazebo Display run measured forward/reverse/strafe/yaw, actual sensors, source wheel bounds and 0.112 m publisher-loss travel. Higher-mode pipelines/footprint are implemented but missions remain unqualified. [Guide](docs/tutorials/summit-steel.md). Finish the remaining source-search decisions and license review; preserve the authored four-wheel-steering benchmark, since this source base is mecanum.
 - **Source octopod implemented:** separate MIT `asset_light_robotics_octopod`, original 7.5 kg native plant/27 position servos and source scripted gait, GUI classification/opt-in/autofill. One MuJoCo Display run measured forward/reverse/turn, 2.45 Nm maximum force and command-loss neutral stance. Requested speed is uncalibrated (0.12 m/s requested, about 0.25 m/s measured); terrain/SLAM/navigation remain unavailable. [Guide](docs/tutorials/source-octopod.md).
 - **Search pass complete:** reviewed pins and reasons for retained authored forms are recorded below and in the search guide. Tracked robots were already imported Apache-2.0 source derivatives. BlueROV2 license review found an unresolved redistribution chain; keep it a local candidate, continue R9.1 licensing before distribution. Continue R6.7 initial implementation next; broader source missions belong to the validation queue.
