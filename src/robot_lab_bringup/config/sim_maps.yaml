@@ -1015,7 +1015,7 @@ maps:
       package: robot_lab_maps
       path: maps/arm_pick_place_lab/maps/map.yaml
     spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
-    notes: Experimental mesh-payload variant of arm_pick_place_compound; the part's foot is a convex OBJ octagonal prism (68 x 61 x 20 mm) under the same cylindrical pinch post. MuJoCo only measured.
+    notes: Experimental mesh-payload variant with an octagonal OBJ foot and a cylindrical pinch post. Pick and place measured on MuJoCo, PyBullet and Isaac. Gazebo measurement pending.
   arm_pick_place_compound_arch:
     gazebo:
       world_name: arm_pick_place_compound_arch
@@ -1029,4 +1029,4 @@ maps:
       package: robot_lab_maps
       path: maps/arm_pick_place_lab/maps/map.yaml
     spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
-    notes: Experimental concave-mesh variant of arm_pick_place_compound; the part's foot is an OBJ arch (68 x 61 x 20 mm, a 40 x 12 mm notch underneath) that the MJCF generator splits into CoACD convex parts. MuJoCo only measured.
+    notes: Experimental concave OBJ arch with a cylindrical pinch post. Pick and place measured on MuJoCo, PyBullet and Isaac. Gazebo measurement pending.
