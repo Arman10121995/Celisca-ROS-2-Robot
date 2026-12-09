@@ -1,9 +1,11 @@
+import math
 from types import SimpleNamespace
 import xml.etree.ElementTree as ET
 
 import pytest
 
 from robot_lab_adapter.gz_f100_contacts import PadNormalForces
+from robot_lab_adapter.gz_f100_gravity import ArmGravity
 from robot_lab_adapter.prepare_f100_harmonic import add_finger_contact_sensors
 
 
@@ -71,3 +73,19 @@ def test_pad_feedback_requires_exact_live_pad_payload_pairs():
     assert reader.read(10.11)['normal_force_n']['block'] == {'left': 0., 'right': 0.}
     reader.clear()
     assert reader.read(10.02)['normal_force_n']['block'] == {'left': 0., 'right': 0.}
+
+
+def test_f100_gravity_support_uses_measured_pose_and_descendant_masses():
+    model = ArmGravity('''<robot name="test">
+      <link name="base_footprint"/><link name="mount"/><link name="arm">
+        <inertial><origin xyz=".2 0 0"/><mass value="2"/></inertial></link>
+      <link name="tool"><inertial><mass value="1"/></inertial></link>
+      <joint name="mount_fixed" type="fixed"><parent link="base_footprint"/><child link="mount"/></joint>
+      <joint name="shoulder" type="revolute"><parent link="mount"/><child link="arm"/><axis xyz="0 1 0"/></joint>
+      <joint name="tool_fixed" type="fixed"><parent link="arm"/><child link="tool"/><origin xyz=".4 0 0"/></joint>
+    </robot>''', {'shoulder'})
+    level = (0., 0., 0., 1.)
+    assert model.torques({'shoulder': 0.}, level) == pytest.approx({'shoulder': -.8 * 9.81})
+    assert model.torques({'shoulder': math.pi/2}, level) == pytest.approx({'shoulder': 0.}, abs=1e-10)
+    tipped = (0., math.sqrt(.5), 0., math.sqrt(.5))
+    assert model.torques({'shoulder': -math.pi/2}, tipped) == pytest.approx({'shoulder': -.8 * 9.81})

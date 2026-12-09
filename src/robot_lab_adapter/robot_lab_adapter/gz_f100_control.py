@@ -22,6 +22,7 @@ from robot_lab_utils.drive_kinematics import drive_from_config
 from robot_lab_utils.urdf_articulation import ArticulationROS, DEFAULT_BASE_MOTION_LIMITS
 
 from .gz_f100_contacts import PadNormalForces
+from .prepare_f100_harmonic import NATIVE_ARM_GAINS
 
 
 ARM_DRIVE_DEFLECTION_RAD = .05
@@ -29,7 +30,7 @@ GRIP_DRIVE_DEFLECTION_RAD = .008
 
 
 class F100Control(Node):
-    def __init__(self, model, description, profile, body_topics=None, pad_config=None):
+    def __init__(self, model, description, profile, body_topics=None, pad_config=None, *, compensate_gravity=False):
         super().__init__('harmonic_f100_control')
         from gz.msgs10.double_pb2 import Double
         from gz.msgs10.odometry_pb2 import Odometry
@@ -39,7 +40,13 @@ class F100Control(Node):
         leader, = config['grip_joints']
         shaft = config['joints'][leader]
         joints = dict(config['joints'], **{leader: dict(shaft, max_velocity=min(.24, shaft['max_velocity']))})
-        self.articulation = ArticulationROS(self, dict(config, joints=joints), description.read_text(), str(description))
+        urdf = description.read_text()
+        self.articulation = ArticulationROS(self, dict(config, joints=joints), urdf, str(description))
+        self.arm_gravity = None
+        if compensate_gravity:
+            from .gz_f100_gravity import ArmGravity
+
+            self.arm_gravity = ArmGravity(urdf, set(joints) - {leader})
         self.mecanum = drive_from_config(profile['drive'])
         self.required = set(self.articulation.contract.joints)
         self.wheels = self.create_publisher(Float64MultiArray, '/mecanum_wheel_controller/commands', 1)
@@ -165,7 +172,18 @@ class F100Control(Node):
         values = message.linear.x, message.linear.y, message.angular.z
         self.drive_cmd = (time.monotonic(), values) if all(map(math.isfinite, values)) else None
 
-    def send_arm(self, targets):
+    def send_arm(self, targets, body=None, positions=None):
+        if self.arm_gravity is not None and body is not None and positions is not None:
+            q = body.pose.orientation
+            corrections = self.arm_gravity.torques(positions, (q.x, q.y, q.z, q.w))
+            targets = dict(targets)
+            for name in targets.keys() & corrections.keys():
+                joint = self.articulation.contract.joints[name]
+                moment = max(-joint['effort'], min(joint['effort'], corrections[name]))
+                # The native P loop applies kp * (reference - measured).
+                # Bias its reference to add this moment within the same cap.
+                compensated = targets[name] + moment / NATIVE_ARM_GAINS[name][0]
+                targets[name] = max(joint['lower'], min(joint['upper'], compensated))
         for name, publisher in self.arm.items():
             if name in targets:
                 publisher.publish(self.double(data=targets[name]))
@@ -231,7 +249,7 @@ class F100Control(Node):
         moving = self.drive_hold is not None or math.hypot(*velocity[:2]) > max_linear or abs(velocity[2]) > max_yaw
         if advance:
             targets = self.articulation.step(*joints[1:], dt, base_moving=moving, base_hold=self.drive_hold)
-            self.send_arm(targets['position'])
+            self.send_arm(targets['position'], body[3], joints[1])
 
         if self.articulation.base_inhibited or self.drive_hold is None or not requested:
             self.stop_wheels()
@@ -249,6 +267,8 @@ def main():
                         help='JSON map of workcell object names to Gazebo odometry topics')
     parser.add_argument('--pad-config', type=json.loads,
                         help='scoped world, dedicated pad sensors and exact payload colliders')
+    parser.add_argument('--arm-gravity-compensation', action='store_true',
+                        help='apply measured-pose gravity support to the six arm joints')
     args, ros_args = parser.parse_known_args()
     asset = json.loads(args.asset_receipt.read_text())
     description = args.asset_receipt.resolve().with_name('drive.urdf')
@@ -259,7 +279,8 @@ def main():
     rclpy.init(args=ros_args)
     node = None
     try:
-        node = F100Control(args.model, description, asset, args.body_topics, args.pad_config)
+        node = F100Control(args.model, description, asset, args.body_topics, args.pad_config,
+                           compensate_gravity=args.arm_gravity_compensation)
         next_tick = time.monotonic()
         while rclpy.ok():
             rclpy.spin_once(node, timeout_sec=max(0., next_tick - time.monotonic()))

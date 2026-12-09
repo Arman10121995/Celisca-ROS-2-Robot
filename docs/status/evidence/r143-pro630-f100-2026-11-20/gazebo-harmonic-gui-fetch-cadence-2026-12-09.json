@@ -75,5 +75,48 @@
     "result": "stage above_object timed out (worst joint pro630_joint5_to_joint4 0.1071 rad from its target; 6 over the 0.01 rad settle tolerance)",
     "gui_report_sha256": "45494cd22d6c1b0d3a4c8a554195cf0e245d53a3806d55d618d708cdfd10e9e9",
     "artifact_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-steady-fetch-oPXuBl/gui-postplan"
+  },
+  "dec9_simulation_stage_deadline": {
+    "code_revision": "42c593476fa03ba8602fef0b4ebd56560aeaf212",
+    "position_error_m": 0.003764306044943788,
+    "opened": true,
+    "completed_stages": [
+      {
+        "phase": "to_object_arrived",
+        "final_pose": [
+          0.8864,
+          0.0011,
+          0.0073,
+          0.0098
+        ],
+        "dock_recaptures": 0
+      },
+      {
+        "phase": "to_object",
+        "seconds": 53.11
+      },
+      {
+        "stage": "open",
+        "seconds": 22.29,
+        "object_truth": [
+          1.36,
+          0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          0.8925,
+          0.2864,
+          1.0821
+        ],
+        "passed": true
+      }
+    ],
+    "result": "stage above_object timed out (worst joint pro630_joint2_to_joint1 0.1456 rad from its target; 5 over the 0.01 rad settle tolerance)",
+    "gui_report_sha256": "4fe5edd61a1ad9de24583b4b71361242eccc4c65967becc65316a67321d2af9d",
+    "artifact_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-steady-fetch-oPXuBl/gui-simstage",
+    "median_nonzero_drive_command_gap_s": 0.09995337747386657,
+    "continuous_gap_count": 194,
+    "nonzero_gap_count": 194,
+    "observer_sha256": "5841abf3c32c23e2636970ad2015ec4aade953dc9827e7040a6c0aaf758bba72"
   }
 }

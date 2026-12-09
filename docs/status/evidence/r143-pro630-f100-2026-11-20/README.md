@@ -209,8 +209,14 @@ The next GUI run passed that handoff and completed Open in 22.13 wall
 seconds. It then hit the 30-second wall deadline during `above_object`,
 with the worst arm joint still 0.1071 rad from its target. The Gazebo
 workcell now gives arm stages 30 simulated seconds with a 120-second
-wall limit. The same receipt records both runs. Pickup, carry and release
-still need to pass together in the GUI.
+wall limit. The next run reached the dock to 3.76 mm and opened, but the
+shoulder still missed the above-object target by 0.1456 rad at the deadline.
+Across 194 measured nonzero drive-command gaps during that attempt, the
+median was 100 ms and none exceeded the 350 ms lease. The experimental
+workcell now applies URDF gravity moments to the six arm joints from the
+measured configuration. The native controllers retain the original
+position and effort limits. Pickup, carry and release still need to pass
+together in the GUI.
 
 ## Normal GUI workcell Display (December 3)
 
