@@ -563,6 +563,21 @@ def test_slow_fetch_arm_deadline_uses_simulation_time_with_a_wall_backstop(pick_
     assert node._stage_expired(task)
 
 
+def test_slow_fetch_retains_settling_samples_on_the_waypoint_clock(pick_place, monkeypatch):
+    wall = Mock(side_effect=[10., 10.6, 11.2])
+    monkeypatch.setattr(pick_place, '_now', wall)
+    node = object.__new__(pick_place.PickPlace)
+    node.steady_command_timer = True
+    node.task = {'stage_started': 8., 'stage_started_sim': 3.}
+    node.measured = lambda: {'arm': .011, 'finger': .99}
+    node.spec = SimpleNamespace(pad_geoms=(), finger_joints=('finger',))
+    stage = {'name': 'open', 'targets': [{'arm': .011}], 'finger_goal': {'finger': 1.}}
+    node._sim_seconds = Mock(side_effect=[4.2, 4.3, 4.4, 4.2, 4.3, 4.4])
+    assert [node._settled(stage) for _ in range(3)] == [False, False, True]
+    assert [node._arm_stopped({'arm': 0.}) for _ in range(3)] == [False, False, True]
+    wall.assert_not_called()
+
+
 def test_docking_waits_for_nav2_result_and_measured_stop(pick_place):
     node = object.__new__(pick_place.PickPlace)
     node.amcl_pose, node.amcl_at = (2.01, 1.0, 0.0), pick_place._now()

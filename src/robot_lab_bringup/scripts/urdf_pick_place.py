@@ -1709,6 +1709,11 @@ class PickPlace(Node):
         message.angular.z = float(angular)
         self.cmd_pub.publish(message)
 
+    def _settle_clock(self):
+        if self.steady_command_timer:
+            return self._sim_seconds(), self.task['stage_started_sim']
+        return _now(), self.task['stage_started']
+
     def _settled(self, stage):
         measured = self.measured()
         final = stage['targets'][-1]
@@ -1731,12 +1736,13 @@ class PickPlace(Node):
         # Bullet's reported finger velocities jitter while squeezing.
         on_target = all(abs(measured[n] - stage['finger_goal'][n]) < 0.002 for n in self.spec.finger_joints)
         history = self.task.setdefault('finger_history', [])
-        history.append((_now(), [measured[n] for n in self.spec.finger_joints]))
-        while history and history[0][0] < _now() - FINGER_STILL_WINDOW:
+        now, started = self._settle_clock()
+        history.append((now, [measured[n] for n in self.spec.finger_joints]))
+        while history and history[0][0] < now - FINGER_STILL_WINDOW:
             history.pop(0)
         spans = [max(v[k] for _t, v in history) - min(v[k] for _t, v in history) for k in range(len(self.spec.finger_joints))]
         stopped = len(history) >= 3 and max(spans) < FINGER_STILL_SPAN
-        return on_target or (stopped and _now() - self.task['stage_started'] > 1.0)
+        return on_target or (stopped and now - started > 1.0)
 
     def _arm_stopped(self, final):
         """The arm has held still within GRASP_ALIGN_STOPPED_TOLERANCE of its align
@@ -1749,11 +1755,12 @@ class PickPlace(Node):
             self.task.pop('align_arm_history', None)
             return False
         history = self.task.setdefault('align_arm_history', [])
-        history.append((_now(), [measured[n] for n in final]))
-        while history and history[0][0] < _now() - FINGER_STILL_WINDOW:
+        now, started = self._settle_clock()
+        history.append((now, [measured[n] for n in final]))
+        while history and history[0][0] < now - FINGER_STILL_WINDOW:
             history.pop(0)
         spans = [max(v[k] for _t, v in history) - min(v[k] for _t, v in history) for k in range(len(final))]
-        return len(history) >= 3 and max(spans) < FINGER_STILL_SPAN and _now() - self.task['stage_started'] > 1.0
+        return len(history) >= 3 and max(spans) < FINGER_STILL_SPAN and now - started > 1.0
 
     def _pads_settled(self, stage):
         """Require measured bilateral load on a stable, named payload."""

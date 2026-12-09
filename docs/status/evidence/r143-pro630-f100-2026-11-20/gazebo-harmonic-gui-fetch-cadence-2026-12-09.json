@@ -118,5 +118,76 @@
     "continuous_gap_count": 194,
     "nonzero_gap_count": 194,
     "observer_sha256": "5841abf3c32c23e2636970ad2015ec4aade953dc9827e7040a6c0aaf758bba72"
+  },
+  "dec9_gravity_compensation": {
+    "code_revision": "1f2436554aa224f697bff02e33a46ee7efac1778",
+    "approach_passed": true,
+    "position_error_m": 0.0017492855684535437,
+    "completed_stages": [
+      {
+        "phase": "to_object_arrived",
+        "final_pose": [
+          0.8884,
+          0.001,
+          0.0073,
+          0.0118
+        ],
+        "dock_recaptures": 0
+      },
+      {
+        "phase": "to_object",
+        "seconds": 46.3
+      },
+      {
+        "stage": "open",
+        "seconds": 25.13,
+        "object_truth": [
+          1.36,
+          0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          0.886,
+          0.2863,
+          1.0821
+        ],
+        "passed": true
+      },
+      {
+        "stage": "above_object",
+        "seconds": 41.5,
+        "object_truth": [
+          1.36,
+          0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          1.3604,
+          -0.0002,
+          0.6003
+        ],
+        "passed": true,
+        "replan": true,
+        "pregrasp_base": [
+          0.8914681635157269,
+          -0.0009389763914441964,
+          0.007252500184053781,
+          0.003481098994352772
+        ],
+        "projected_tool_drift_m": 0.00661,
+        "payload_drift_m": 0.0
+      }
+    ],
+    "result": "stage open timed out (worst joint pro630_joint5_to_joint4 0.0011 rad from its target; 0 over the 0.01 rad settle tolerance)",
+    "last_finger_positions_rad": [
+      0.997,
+      0.997,
+      0.997,
+      0.997,
+      0.997,
+      0.997
+    ],
+    "gui_report_sha256": "8444ab0ab0475d6f7b780f51729018fc6cefded9b0b580cb000dc9d5ab43870a",
+    "artifact_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-steady-fetch-oPXuBl/gui-gravity"
   }
 }

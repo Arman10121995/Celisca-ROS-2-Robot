@@ -222,8 +222,12 @@ Across 194 measured nonzero drive-command gaps during that attempt, the
 median was 100 ms and none exceeded the 350 ms lease. The experimental
 workcell now applies URDF gravity moments to the six arm joints from the
 measured configuration. The native controllers retain the original
-position and effort limits. Pickup, carry and release still need to pass
-together in the GUI.
+position and effort limits. With compensation, the GUI opened, reached
+above the block and replanned after 6.61 mm of projected base drift. Its
+second Open held all six gripper joints at 0.997 rad, but the wall-time
+settling window retained too few samples at the simulator's pace. Settling
+histories now follow the same simulation clock as the waypoints. Pickup,
+carry and release still need to pass together in the GUI.
 
 ## Normal GUI workcell Display (December 3)
 
