@@ -499,6 +499,55 @@ def test_stop_waits_for_late_nav2_acceptance_and_terminal_cancel(pick_place):
     node._twist.assert_called_with(0.0, 0.0)
 
 
+def test_steady_fetch_drive_keeps_renewing_but_arm_waits_for_simulation_steps(pick_place, monkeypatch):
+    monkeypatch.setattr(pick_place, '_now', lambda: 10.)
+    node = object.__new__(pick_place.PickPlace)
+    node.steady_command_timer = True
+    node.stopping_nav = None
+    node.state, node.state_at = {}, 10.
+    node.truth, node.truth_at = {'block': []}, 10.
+    node._moved_compound = lambda task: ''
+    node.heartbeat_pub, node._drive, node._look, node._finish = Mock(), Mock(), Mock(), Mock()
+    node._sim_seconds = Mock(return_value=4.)
+    phase = {'kind': 'drive'}
+    node.task = {'phases': [phase], 'phase_index': 0, 'object': 'block', 'traced': 10.}
+    node._advance()
+    node._advance()
+    assert node._drive.call_count == 2
+    node._sim_seconds.assert_not_called()
+
+    phase['kind'] = 'look'
+    node._advance()
+    node._advance()
+    node._look.assert_called_once_with(node.task, phase)
+    node._sim_seconds.return_value += pick_place.PERIOD
+    node._advance()
+    assert node._look.call_count == 2
+    node._sim_seconds.return_value = 1.
+    node._advance()
+    node._finish.assert_called_once_with('failed', 'Simulation clock reset during manipulation')
+    assert node.heartbeat_pub.publish.call_count == 6
+
+
+def test_arm_plan_waits_for_feedback_and_rejects_moved_payload(pick_place, monkeypatch):
+    monkeypatch.setattr(pick_place, '_now', lambda: 10.)
+    node = object.__new__(pick_place.PickPlace)
+    node.stopping_nav = None
+    node.mobile = {'reach': .47}
+    node.base_pose = (.89, 0., 0., 0.)
+    node.base_at, node.state_at, node.truth_at = 9., 9., 9.
+    node.state, node.truth = {}, {'block': [1.36, 0., .54]}
+    node.heartbeat_pub, node._twist, node._finish = Mock(), Mock(), Mock()
+    node.task = {'object': 'block', 'arm_plan_feedback': (9.5, node.base_pose, (1.36, 0., .54))}
+    node._advance()
+    node._twist.assert_called_once_with(0., 0.)
+    node._finish.assert_not_called()
+    node.base_at, node.state_at, node.truth_at = 10., 10., 10.
+    node.truth['block'][0] += .02
+    node._advance()
+    node._finish.assert_called_once_with('failed', 'The base or payload moved while planning the arm route')
+
+
 def test_docking_waits_for_nav2_result_and_measured_stop(pick_place):
     node = object.__new__(pick_place.PickPlace)
     node.amcl_pose, node.amcl_at = (2.01, 1.0, 0.0), pick_place._now()

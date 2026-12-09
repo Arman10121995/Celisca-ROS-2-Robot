@@ -106,11 +106,21 @@ and sensor fusion on recorded Gazebo IMU and wheel odometry (2026-10-15).
 | Local planning | [Five controllers on nav_maze](local_planning_comparison.md) |
 | Control | [Six path trackers, model plant and Gazebo](control_comparison.md) |
 
-The older generated `comparison_*.md` drafts now only point to these pages.
-Historical generated scores and placeholder commands were withdrawn by the
-[October 2 audit](../status/audit-2026-10-02.md). A fair comparison still needs
-actual executables/plugins, matched inputs/parameters/seed budgets, real
-recordings, independently checked metrics and reproducible plots.
+For a comparable live planning run in the GUI, choose **Bumperbot → nav_maze
+→ Gazebo → Navigation**. Use **Nav2 Regulated Pure Pursuit** when varying the
+global planner, or **A\*** when varying the local planner. The CLI protocol
+adds identical seeded goals and collects simulator truth, including failed
+goals. Match the launch flags in the cited round when repeating the results,
+especially goal latching and the MPPI fallback. The offline guides use
+recorded or generated inputs and their own runners.
+[Live comparison protocol](../status/evidence/v10-planner-comparisons-2026-11-22/README.md) · [Offline repeat protocol](../status/evidence/v10-offline-benchmarks-2026-11-22/README.md).
+
+For the release gate, consult the [measured support matrix](../status/evidence/support-matrix-2026-12-08/README.md)
+and the [clean-container report](../status/evidence/r91-clean-host-2026-12-09/README.md).
+The December 8 matrix contains 386 exact support screens. The report lists
+the tested revision, included simulators, and omitted dependencies. The
+[roadmap](../../ROADMAP.md#r92--r93--comparison-tutorials-and-release-gate)
+tracks the remaining coverage and reproduction work.
 
 ## Run documentation and source checks
 

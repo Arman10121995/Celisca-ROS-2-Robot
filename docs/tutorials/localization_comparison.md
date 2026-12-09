@@ -7,6 +7,11 @@ results are in
 **Category:** localization
 **Type:** measured comparison on recorded trajectories with modelled scans
 
+The December 1 replay reproduced every accuracy value on the same six
+recorded Gazebo and MuJoCo bags, including the biased-odometry and
+wrong-pose cases. This checks repeatability on those recordings.
+[Repeat and raw results](../status/evidence/v10-live-replays-2026-12-01/README.md).
+
 ## What is compared
 
 A robot knows the map and its starting pose. Each localizer keeps the pose

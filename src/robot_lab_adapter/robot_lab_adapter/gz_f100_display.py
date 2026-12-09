@@ -72,7 +72,8 @@ def display_actions(source, world, spawn, gui, use_sim_time, environment, profil
     if pick_place:
         actions.append(Node(package='robot_lab_bringup', executable='urdf_pick_place.py', output='screen',
                             additional_env=scoped, parameters=[{
-                                'use_sim_time': use_sim_time, 'model_path': str(source), 'world_path': str(world),
+                                'use_sim_time': use_sim_time, 'steady_command_timer': True,
+                                'model_path': str(source), 'world_path': str(world),
                                 'articulation_config': json.dumps(profile['articulation'], sort_keys=True),
                                 'pick_place_config': json.dumps(pick_place, sort_keys=True),
                                 'base_x': spawn[0], 'base_y': spawn[1], 'base_z': spawn[2], 'base_yaw': spawn[5],

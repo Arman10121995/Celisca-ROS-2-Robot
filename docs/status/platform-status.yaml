@@ -2357,6 +2357,8 @@ tasks:
         next_action: 'Implemented 2026-11-13 (claude, on the user''s request): Gazebo source variant plus the portable roller variant measured driving in MuJoCo, PyBullet and Isaac; Nav2 measured in Gazebo (nav_empty) and PyBullet. Validation: other maps, SLAM, MuJoCo/Isaac navigation.'
         evidence: [docs/status/evidence/myagv-pro-2026-11-12/README.md, docs/tutorials/myagv-pro.md]
       R14.3:
+        gazebo_command_clock_owner_20261209: 'Codex owns the Harmonic F100 workcell command cadence and GUI rerun. December 3 wall-clock command gaps exceeded the drive lease while the arm was settled. Preserve the wall-time watchdog, interlocks and Claude’s separate MOLAR, TIAGo and comparison work.'
+        gazebo_workcell_dock_20261209: 'Normal GUI Fetch with automatic measured arm hold and steady command timing reached the short-block pickup pose in 49.33 wall seconds, 4.25 mm from the target. It began arm planning and stopped on stale articulation at the handoff. The executor now waits for new pose and articulation feedback before issuing the plan. Full pickup and delivery remain pending. docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-gui-fetch-cadence-2026-12-09.json'
         gazebo_pad_feedback_owner_20261203: 'Codex owns dedicated collision feedback and the mounted F100 payload qualifier on Gazebo Harmonic. Claude owns the concurrent localization and sensor-fault trial. Normal GUI Fetch remains gated on a measured workcell mission.'
         gazebo_dedicated_pads_20261203: 'The stock Harmonic mounted fixture carried the 40 g block 270 mm with at least 2.682 N on both dedicated CAD pads and 3.60 mm maximum flange-relative drift. Supported release measured 0.392 N on the table and the pads unloaded. The shared ROS trial measured both pad loads but its 0.0123 rad follower error exceeded the 0.010 rad gate and blocked driving. Experimental GUI Fetch is scoped to the registered short-block map. Live GUI mission and lateral qualification remain open. docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-dedicated-pad-fixture-2026-12-03.json'
         gazebo_workcell_owner_20261203: 'Codex owns the Harmonic F100 shared-control interlock and isolated workcell launch. Preserve Claude’s active navigation and fault-monitor work. Use the existing mounted supported-release receipt as fixture evidence and keep ordinary Gazebo GUI fetch pending until measured.'
@@ -5705,6 +5707,8 @@ tasks:
           certificates. Full declared roadmap acceptance is still open; test counts, metadata and scene loads
           do not qualify remaining robot/map/backend missions. See docs/REMAINING_WORK_GUIDE.md.'
       R9.2:
+        comparison_evidence_owner_20261209: 'Codex owns the tutorial and release-evidence links for already published comparison rounds. Claude owns the active V10 investigation.'
+        comparison_evidence_20261209: 'The seven measured guides retain their exact historical scenarios and link same-input repeats plus current GUI and CLI planner settings. Exercising all commands and sharing replay manifests between GUI and CLI remain open.'
         acceptance_ref: ROADMAP.md
         completion_audit: '2026-10-02: prior completion is not supported by the full
           ROADMAP acceptance; see docs/status/audit-2026-10-02.md.'
@@ -5762,6 +5766,7 @@ tasks:
           certificates. Full declared roadmap acceptance is still open; test counts, metadata and scene loads
           do not qualify remaining robot/map/backend missions. See docs/REMAINING_WORK_GUIDE.md.'
       R9.3:
+        release_evidence_20261209: 'The December 8 published matrix has 914 evidence records and 386 measured screens. The December 9 clean-container report independently documents revision 41cd4d97. Full release coverage remains open. docs/status/evidence/support-matrix-2026-12-08/README.md'
         acceptance_ref: ROADMAP.md
         active_scope: '2026-10-09 codex: synchronize initial implementation, installed
           candidate flags, GUI status, guides, roadmap and ledger. Keep historical

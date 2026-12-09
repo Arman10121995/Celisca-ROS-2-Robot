@@ -7,6 +7,10 @@ results are in
 **Category:** perception
 **Type:** measured comparison on synthetic scenes with known objects
 
+The November 22 repeat reproduced every accuracy value on the same 100
+synthetic scenes. The separate live RGB-D results below come from simulator
+camera frames. [Repeat and raw results](../status/evidence/v10-offline-benchmarks-2026-11-22/README.md).
+
 ## What is compared
 
 Three perception jobs, each with known answers:

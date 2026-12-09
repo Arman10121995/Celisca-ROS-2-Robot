@@ -45,7 +45,8 @@ def make_world(path, model_path):
 
 
 class Pilot(Node):
-    def __init__(self, asset, model, via_ros=False, contact_suffixes=None, description=None, pad_sensors=None):
+    def __init__(self, asset, model, via_ros=False, contact_suffixes=None, description=None, pad_sensors=None,
+                 *, grasp_angle=.45):
         super().__init__('mounted_f100_probe')
         from gz.msgs10.contacts_pb2 import Contacts
         from gz.msgs10.double_pb2 import Double
@@ -90,7 +91,7 @@ class Pilot(Node):
             from f100_harmonic_grasp_fixture import BLOCK, MountedGraspFixture
             self.payload_name = BLOCK
             self.payload = MountedGraspFixture(self.gz, model, contact_suffixes, self.leader,
-                                               lambda: self.body[1], description, pad_sensors)
+                                               lambda: self.body[1], description, pad_sensors, closed_angle=grasp_angle)
 
     def joints(self, message):
         if (len(message.name) != len(set(message.name))
@@ -246,12 +247,19 @@ def main():
     parser.add_argument('--via-ros', action='store_true', help='use the shared drive and arm ROS endpoints')
     parser.add_argument('--physics-engine', type=Path, help='optional absolute path to a private Harmonic engine')
     parser.add_argument('--grasp-fixture', action='store_true', help='run the short-block grasp and support fixture')
+    parser.add_argument('--grasp-angle', type=float, help='closed shaft reference in radians for the supported fixture')
     args = parser.parse_args()
     root = Path(os.environ['ROBOT_LAB_RUNTIME_ROOT'])
     model, asset_path, output = (path.resolve() for path in (args.model, args.asset_receipt, args.output))
     if output.parent.stat().st_dev == Path('/').stat().st_dev or not 0 <= args.ros_domain < 233:
         parser.error('Use an SSD output directory and a ROS domain in 0–232.')
     asset = json.loads(asset_path.read_text())
+    grasp_angle = .45 if args.grasp_angle is None else args.grasp_angle
+    articulation = asset['articulation']
+    shaft, = articulation['grip_joints']
+    if args.grasp_angle is not None and (not args.grasp_fixture or not
+                                        articulation['joints'][shaft]['lower'] <= grasp_angle < .58):
+        parser.error('Use --grasp-angle with the grasp fixture and stay between the shaft lower limit and open angle.')
     adaptations = json.loads((model / 'adaptations.json').read_text())
     if adaptations['arm_control'] != 'native' or adaptations['source_sha256'] != asset['description_sha256']:
         parser.error('Use a native position-control model generated from this exact asset.')
@@ -295,6 +303,8 @@ def main():
     result = dict(passed=False, scope=f'{work}, {controls}',
                   source_sha256=asset['description_sha256'],
                   model_sha256=sha256((model / 'robot.sdf').read_bytes()).hexdigest(), physics_engine=engine)
+    if args.grasp_fixture:
+        result['grasp_angle_rad'] = grasp_angle
     if pad_sensors:
         result['dedicated_pad_sensors'] = pad_sensors
     if args.physics_engine is not None:
@@ -341,7 +351,7 @@ def main():
                                                                payloads={BLOCK: f'{BLOCK}::link::box'}))]
             adapter = start('adapter', adapter_cmd,
                             env=dict(os.environ, PYTHONPATH=pythonpath))
-        pilot = Pilot(asset, name, args.via_ros, contacts, model / 'robot.urdf', pad_sensors)
+        pilot = Pilot(asset, name, args.via_ros, contacts, model / 'robot.urdf', pad_sensors, grasp_angle=grasp_angle)
         deadline = time.monotonic() + 165.
         while time.monotonic() < deadline:
             if (gazebo.poll() is not None or controllers.poll() not in (None, 0)

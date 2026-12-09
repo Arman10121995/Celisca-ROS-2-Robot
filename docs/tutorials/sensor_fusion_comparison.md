@@ -7,6 +7,11 @@ results are in
 **Category:** sensor_fusion
 **Type:** measured comparison on modelled sensors (offline and over ROS)
 
+The November 22 repeat reproduced the offline accuracy figures. The
+recorded-data round uses Gazebo wheel odometry and IMU streams. Use its
+separate results for conclusions about simulator inputs.
+[Offline repeat](../status/evidence/v10-offline-benchmarks-2026-11-22/r75/report.md) · [Recorded input results](../status/evidence/r75-fusion-benchmark-2026-10-13/live/report.md).
+
 ## What is compared
 
 **Attitude from an IMU.** Five attitude filters estimate roll and pitch

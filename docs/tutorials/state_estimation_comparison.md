@@ -7,6 +7,11 @@ results are in
 **Category:** state_estimation
 **Type:** measured comparison on a modelled trajectory and sensor
 
+All six methods reproduced October's accuracy values in the November 22
+repeat with the same modelled input. The recorded-fix experiment further
+down uses actual simulator localization output.
+[Repeat and raw results](../status/evidence/v10-offline-benchmarks-2026-11-22/r74/report.md).
+
 ## What is compared
 
 A sensor reports where the robot is, with noise: AMCL, a GNSS or UWB fix.

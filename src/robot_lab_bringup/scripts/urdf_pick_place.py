@@ -91,6 +91,7 @@ from pathlib import Path
 import numpy as np
 import rclpy
 from action_msgs.msg import GoalStatus
+from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
 from geometry_msgs.msg import Point32, Polygon, PolygonStamped, PoseWithCovarianceStamped, Twist
 from nav_msgs.msg import Odometry
@@ -189,11 +190,13 @@ def _drive_footprint(obstacle):
 
 
 class PickPlace(Node):
+    steady_command_timer = False
+
     def __init__(self):
         super().__init__('urdf_pick_place')
         for name, default in (('model_path', ''), ('articulation_config', ''), ('pick_place_config', ''),
                               ('world_path', ''), ('rgbd_bindings', ''), ('base_x', 0.0), ('base_y', 0.0), ('base_z', 0.0),
-                              ('base_yaw', 0.0), ('workcell_rgbd', False)):
+                              ('base_yaw', 0.0), ('workcell_rgbd', False), ('steady_command_timer', False)):
             self.declare_parameter(name, default)
         self.config = json.loads(self.get_parameter('pick_place_config').value)
         articulation = json.loads(self.get_parameter('articulation_config').value)
@@ -297,8 +300,10 @@ class PickPlace(Node):
         self.state_pub = self.create_publisher(String, '/pick_place/state', 1)
         self.stop_client = self.create_client(Trigger, '/molar/articulation/stop')
         self.create_service(Trigger, '/pick_place/stop', self._on_stop)
-        self.create_timer(PERIOD, self._tick)
-        self.create_timer(0.5, self._publish_state)
+        self.steady_command_timer = self.get_parameter('steady_command_timer').value
+        timer_clock = Clock(clock_type=ClockType.STEADY_TIME) if self.steady_command_timer else self.get_clock()
+        self.create_timer(PERIOD, self._tick, clock=timer_clock)
+        self.create_timer(0.5, self._publish_state, clock=timer_clock)
         root = Path(os.environ.get('ROBOT_LAB_RUNTIME_ROOT', '/workspace/molar/robot_lab_runtime')) / 'pick-place'
         root.mkdir(parents=True, exist_ok=True)
         self.receipts = root
@@ -976,6 +981,10 @@ class PickPlace(Node):
                                finger_goal=stage['fingers']))
         task.update(stages=stages, index=0, step=0, scene=scene, obj=obj, stage=stages[0]['name'],
                     stage_started=_now())
+        if self.steady_command_timer:
+            # Planning blocks this node's executor. Require new feedback
+            # before sending any of the route built from the earlier pose.
+            task['arm_plan_feedback'] = (task['stage_started'], base, tuple(self.truth[name][:3]))
         task.pop('wait_until', None)
         self.message = 'Planned %d %s stages; executing.' % (len(stages), phase['name'])
 
@@ -1199,6 +1208,23 @@ class PickPlace(Node):
         if task is None:
             return
         self.heartbeat_pub.publish(Empty())
+        plan_feedback = task.get('arm_plan_feedback')
+        if plan_feedback is not None:
+            planned_at, base, obj = plan_feedback
+            stamps = (self.state_at, self.truth_at, self.base_at) if self.mobile else (self.state_at, self.truth_at)
+            if min(stamps) <= planned_at:
+                if _now() - planned_at > STATE_STALE:
+                    return self._finish('failed', 'Fresh feedback did not return after arm planning')
+                self.message = 'Waiting for fresh feedback after arm planning.'
+                if self.mobile:
+                    self._twist(0., 0.)
+                return
+            updated = self.truth.get(task['object'])
+            if (updated is None or math.dist(updated[:3], obj) > .005 or
+                    (self.mobile and (math.dist(self.base_pose[:3], base[:3]) > .005 or
+                                      abs(_wrap(self.base_pose[3] - base[3])) > math.radians(2.)))):
+                return self._finish('failed', 'The base or payload moved while planning the arm route')
+            task.pop('arm_plan_feedback')
         if _now() - self.state_at > STATE_STALE or self.state.get('fault'):
             return self._finish('failed', 'articulation state stale or faulted: %s' % self.state.get('status'))
         if _now() - self.truth_at > STATE_STALE or task['object'] not in self.truth:
@@ -1210,6 +1236,16 @@ class PickPlace(Node):
             self._trace(task)
         if phase['kind'] == 'drive':
             return self._drive(task, phase)
+        if self.steady_command_timer:
+            # Keep drive commands and ownership alive in wall time. Arm
+            # waypoints must still advance at the planned simulation rate.
+            sim = self._sim_seconds()
+            previous = phase.get('last_executor_sim_time', -math.inf)
+            if sim < previous:
+                return self._finish('failed', 'Simulation clock reset during manipulation')
+            if sim - previous < PERIOD - 1e-6:
+                return
+            phase['last_executor_sim_time'] = sim
         if phase['kind'] == 'look':
             return self._look(task, phase)
         if self.mobile:

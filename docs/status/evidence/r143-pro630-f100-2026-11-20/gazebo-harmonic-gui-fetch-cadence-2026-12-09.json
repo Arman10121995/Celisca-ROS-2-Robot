@@ -1,0 +1,39 @@
+{
+  "passed": false,
+  "scope": "unassisted normal GUI Display Fetch approach, Harmonic F100 on mobile_fetch_lab_f100",
+  "source_revision_parent": "280ccc9ea2ec7dd83636ef6c3aaa93d70df74809",
+  "source_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=display map_name:=mobile_fetch_lab_f100 robot_model:=asset_elephant_myagv_pro_pro630_f100 simulator:=gazebo gui:=false perception:=none allow_experimental_assets:=true",
+  "automatic_arm_hold": true,
+  "gui_end_returncode": 0,
+  "launch_profile_sha256": "b218e3c24109adf489d18b1df5371a404b43c46ee95e8c7970633f8f800c9222",
+  "baseline_dec3": {
+    "watchdog_s": 0.35,
+    "observed_command_gaps": 19,
+    "gaps_over_watchdog": 19,
+    "median_gap_s": 0.4150950240000384,
+    "max_gap_s": 0.46226136799987216,
+    "observer_sha256": "7c0246dab6d33529d762e93f38178acb62018d7d490587da20301a794b62a34f",
+    "artifact_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/pad-feedback-AlrSfI/gui-fetch-installed"
+  },
+  "dec9_steady_command_timer": {
+    "approach_passed": true,
+    "target_base_pose": [
+      0.89,
+      0.0,
+      0.0
+    ],
+    "measured_base_pose": [
+      0.8862,
+      0.0019,
+      0.0073,
+      0.0144
+    ],
+    "position_error_m": 0.004248529157249623,
+    "approach_wall_seconds": 49.33,
+    "terminal_phase": "pick",
+    "result": "articulation state stale or faulted: stopped; holding measured positions",
+    "gui_report_sha256": "23b7088af5c450327c0066393f38e9625572e76686b5c5a790ccf0903c57be77",
+    "artifact_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-steady-fetch-oPXuBl/gui"
+  }
+}

@@ -194,6 +194,17 @@ The experimental GUI candidate selects Fetch on `mobile_fetch_lab_f100`.
 Completion requires the normal GUI workcell mission.
 [Shared ROS attempt](gazebo-harmonic-dedicated-pad-shared-ros-2026-12-03.json).
 
+### Normal GUI Fetch approach (December 9)
+
+All 19 command gaps in the December 3 drive sample exceeded the 350 ms
+watchdog. The median was 415 ms. The workcell now renews drive commands
+on a steady clock and keeps arm waypoints paced by simulation time. An
+unassisted normal GUI attempt reached the pickup dock in 49.33 wall
+seconds, 4.25 mm from its target. It stopped at the arm-planning handoff
+when the callback's queued feedback aged out. The execution path now
+waits for new feedback after planning and rejects a moved base or payload.
+[Measured approach and failed handoff](gazebo-harmonic-gui-fetch-cadence-2026-12-09.json).
+
 ## Normal GUI workcell Display (December 3)
 
 The normal **Launch → Run** path started the registered short-block world

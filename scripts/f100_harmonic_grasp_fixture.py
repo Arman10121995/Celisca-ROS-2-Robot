@@ -94,7 +94,8 @@ def contact_force(message, accepts_pair):
 
 
 class MountedGraspFixture:
-    def __init__(self, node, model, contact_suffixes, shaft, body_pose, description, pad_sensors=None):
+    def __init__(self, node, model, contact_suffixes, shaft, body_pose, description, pad_sensors=None,
+                 *, closed_angle=.45):
         from gz.msgs10.boolean_pb2 import Boolean
         from gz.msgs10.contacts_pb2 import Contacts
         from gz.msgs10.entity_pb2 import Entity
@@ -102,6 +103,7 @@ class MountedGraspFixture:
         from gz.msgs10.odometry_pb2 import Odometry
 
         self.node, self.model, self.shaft = node, model, shaft
+        self.closed_angle = closed_angle
         self.flange = FlangeOffset(description)
         self.block = self.delivery_contact = None
         self.forces = {}
@@ -215,7 +217,7 @@ class MountedGraspFixture:
             self.create(box(DELIVERY, [*center[:2], z-.025], Rotation.identity(), (.13, .15, .04)))
             self.checkpoints['delivered'] = dict(data, body=self.body_pose()[:3], support_top_m=z-.005,
                                                 drive_travel_m=travel, flange_relative_drift_m=drift)
-        return (.58 if elapsed < 6. or elapsed >= 19. else .45,
+        return (.58 if elapsed < 6. or elapsed >= 19. else self.closed_angle,
                 .06 if 12. <= elapsed < 16. else 0., 0.)
 
     def result(self, trace):

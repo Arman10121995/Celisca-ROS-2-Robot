@@ -1,5 +1,12 @@
 # Current Robot Lab status
 
+December 9 release evidence. The December 8 support matrix records 386
+measured robot, map, backend and task screens. The clean-container run at
+`41cd4d97` reproduced the golden comparison and observed Bumperbot missions
+on MuJoCo, Gazebo and Isaac. The seven measured tutorials explain each
+protocol and its limits. Full release coverage remains open in the roadmap.
+[Support matrix](evidence/support-matrix-2026-12-08/README.md) · [Container report](evidence/r91-clean-host-2026-12-09/README.md) · [Comparison tutorials](../tutorials/README.md#measured-comparisons).
+
 December 3 Codex: **R14.3 experimental Gazebo Harmonic Display.** The
 normal GUI opened the installed F100 in the short-block workcell. Open and
 Close measured 0.9974 and 0.0026 rad, the 54 mm request measured 53.68 mm,
@@ -1072,7 +1079,7 @@ air2 [-3.5,-0.5,0.22649] m); native PX4 EKF range reference applied
 (`EKF2_HGT_REF=2`); the adapter's formation-altitude trim is implemented and
 unit-tested; bounded flight trials recorded. Establishment of
 formation-error/altitude and landing/disarm metrics blocked on a
-driver-protocol fix. [Receipt](docs/status/evidence/aerial-r103-2026-10-29/README.md).
+driver-protocol fix. [Receipt](evidence/aerial-r103-2026-10-29/README.md).
 estimation, saved SLAM/navigation, other backends and broader qualification
 remain open. [Guide](../tutorials/tethys-auv.md),
 [source/measurement scope](auv-2026-10-15.md).
