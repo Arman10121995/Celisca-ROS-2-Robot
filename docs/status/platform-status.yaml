@@ -4213,6 +4213,8 @@ tasks:
         state: active
         title: Qualify four-wheel steering patterns and physical mecanum travel
       R5.7:
+        gazebo_mesh_pick_owner_20261209: 'Codex owns Gazebo live pose feedback and the GUI screen for the existing mesh-foot workcells. Keep Claude’s other robot and benchmark trials on their current paths.'
+        gazebo_mesh_pose_20261209: 'The Gazebo Display bridge discovers a supported loose mesh body using the world URI resolver and drops invalid or stale poses. A focused test exercises the published stepped mesh world and verifies stale poses are removed. Live Gazebo mesh pickup and release remain pending.'
         mesh_payload_owner_20261203: 'Codex owns the MuJoCo collision and planning path for rigid payloads with authored mesh segments and a declared primitive pinch surface. Preserve existing source workcells and Claude’s navigation files.'
         mesh_payload_geometry_20261203: 'MuJoCo converts an SDF loose single-link mesh compound with explicit diagonal mass properties into one free body. The arm planner uses the named primitive for the pinch and every collider for carry, destination clearance and release. A compiled workcell and the Panda mesh-foot route pass their checks. Live GUI grasp and release and other backends remain pending.'
         pybullet_rgbd_cube_20261128: 'The fixed workcell PyBullet GUI completed the camera-guided Panda cube task with three estimates, 0.8 mm position error, 99.7 mm lift and supported release in 39.74 s. The first run stopped because the hue range included the brown tables. A calibrated range isolates the cube in both MuJoCo and PyBullet renders. docs/status/evidence/r57-urdf-arm-pick-place-2026-11-17/pybullet-gui-workcell-rgbd-2026-11-28.json'

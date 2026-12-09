@@ -130,3 +130,40 @@ def test_static_collision_friction_is_reported(tmp_path):
     shapes, _ = sdf_world.extract_static_shapes(str(world), lambda uri, base: "")
     friction = {shape["model"]: shape.get("mu") for shape in shapes}
     assert friction == {"station": 0.05, "wall": None}
+
+
+def test_gazebo_mesh_payload_pose_expires_when_the_world_stream_stops(monkeypatch):
+    import importlib.util
+    import json
+    from pathlib import Path
+    from unittest.mock import Mock
+
+    import pytest
+
+    pytest.importorskip('rclpy')
+    from tf2_msgs.msg import TFMessage
+    from geometry_msgs.msg import TransformStamped
+
+    packages = Path(__file__).resolve().parents[2]
+    world = packages / 'robot_lab_maps/maps/arm_pick_place_compound_mesh/worlds/arm_pick_place_compound_mesh.world'
+    name = 'pickup_stepped_mesh'
+    bodies = sdf_world.extract_dynamic_bodies(world, resolve_mesh=sdf_world.uri_resolver())
+    assert [body['name'] for body in bodies] == [name]
+
+    spec = importlib.util.spec_from_file_location('gazebo_free_bodies',
+                                                packages / 'robot_lab_bringup/scripts/gazebo_free_bodies.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    node = object.__new__(module.GazeboFreeBodies)
+    node.names, node.poses, node.pub = {name}, {}, Mock()
+    transform = TransformStamped(child_frame_id=name)
+    transform.transform.rotation.w = 1.
+    transform.transform.translation.z = .322
+    now = Mock(return_value=4.)
+    monkeypatch.setattr(module.time, 'monotonic', now)
+    node.receive(TFMessage(transforms=[transform]))
+    node.publish()
+    assert json.loads(node.pub.publish.call_args.args[0].data) == {name: [0., 0., .322, 1., 0., 0., 0.]}
+    now.return_value += module.POSE_TIMEOUT_S + .01
+    node.publish()
+    assert json.loads(node.pub.publish.call_args.args[0].data) == {}

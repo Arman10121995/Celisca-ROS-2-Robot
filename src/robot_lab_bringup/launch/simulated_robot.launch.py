@@ -1189,8 +1189,9 @@ def _build_simulation_actions(context):
                                      'world_path': world_path or '', 'base_x': float(spawn_x), 'base_y': float(spawn_y),
                                      'base_z': float(spawn_z), 'base_yaw': float(spawn_yaw)}]))
             if world_path and os.path.isfile(str(world_path)):
-                from robot_lab_utils.sdf_world import extract_dynamic_bodies
-                if extract_dynamic_bodies(str(world_path)):
+                from robot_lab_utils.sdf_world import extract_dynamic_bodies, uri_resolver
+                resolve = uri_resolver(package_share=get_package_share_directory)
+                if extract_dynamic_bodies(str(world_path), resolve_mesh=resolve):
                     # Truth for loose world objects, as on the other backends.
                     actions.append(Node(package='ros_gz_bridge', executable='parameter_bridge', output='screen',
                         arguments=['/world/%s/dynamic_pose/info@tf2_msgs/msg/TFMessage[ignition.msgs.Pose_V'

@@ -8,11 +8,17 @@ models of the world file (``sdf_world.extract_dynamic_bodies``). Reports
 only; nothing is written back.
 """
 import json
+import math
+import time
 
+from ament_index_python.packages import get_package_share_directory
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String
 from tf2_msgs.msg import TFMessage
+
+
+POSE_TIMEOUT_S = .5
 
 
 def dynamic_pose_topic(world):
@@ -24,8 +30,10 @@ class GazeboFreeBodies(Node):
         super().__init__('gazebo_free_bodies')
         self.declare_parameter('world_path', '')
         self.declare_parameter('world_name', '')
-        from robot_lab_utils.sdf_world import extract_dynamic_bodies
-        self.names = {body['name'] for body in extract_dynamic_bodies(self.get_parameter('world_path').value)}
+        from robot_lab_utils.sdf_world import extract_dynamic_bodies, uri_resolver
+        resolve = uri_resolver(package_share=get_package_share_directory)
+        bodies = extract_dynamic_bodies(self.get_parameter('world_path').value, resolve_mesh=resolve)
+        self.names = {body['name'] for body in bodies}
         self.poses = {}
         self.pub = self.create_publisher(String, '/simulation/free_bodies', 10)
         self.create_subscription(TFMessage, dynamic_pose_topic(self.get_parameter('world_name').value),
@@ -33,15 +41,21 @@ class GazeboFreeBodies(Node):
         self.create_timer(.1, self.publish)
 
     def receive(self, message):
+        now = time.monotonic()
         for transform in message.transforms:
             name = transform.child_frame_id          # links are 'model::link'; models are bare names
             if name in self.names:
                 t, q = transform.transform.translation, transform.transform.rotation
-                self.poses[name] = [t.x, t.y, t.z, q.w, q.x, q.y, q.z]
+                pose = [t.x, t.y, t.z, q.w, q.x, q.y, q.z]
+                if all(map(math.isfinite, pose)) and .99 <= math.hypot(*pose[3:]) <= 1.01:
+                    self.poses[name] = (now, pose)
+                else:
+                    self.poses.pop(name, None)
 
     def publish(self):
-        if self.poses:
-            self.pub.publish(String(data=json.dumps(self.poses)))
+        now = time.monotonic()
+        self.poses = {name: sample for name, sample in self.poses.items() if now - sample[0] <= POSE_TIMEOUT_S}
+        self.pub.publish(String(data=json.dumps({name: pose for name, (_, pose) in self.poses.items()})))
 
 
 def main():

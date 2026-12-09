@@ -152,8 +152,10 @@ In every run the part ended inside the support, aligned and stationary.
 
 ## Limits
 
-- **Backends.** MuJoCo, PyBullet and Isaac. Gazebo collides the SDF mesh
-  natively, but no Gazebo mesh-part mission was run.
+- **Measured backends.** MuJoCo, PyBullet and Isaac. The Gazebo launch now
+  discovers loose mesh bodies and forwards their fresh world poses to the
+  same GUI pick-and-place node. The Gazebo mesh mission still needs a
+  live receipt.
 - **Narrow coverage.** One start pose and truth poses.
 - **Planner geometry.** The planner keeps each mesh's enclosing hull, which
   is conservative near a notch.
