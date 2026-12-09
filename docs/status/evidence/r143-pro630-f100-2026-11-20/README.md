@@ -205,6 +205,13 @@ when the callback's queued feedback aged out. The execution path now
 waits for new feedback after planning and rejects a moved base or payload.
 [Measured approach and failed handoff](gazebo-harmonic-gui-fetch-cadence-2026-12-09.json).
 
+The next GUI run passed that handoff and completed Open in 22.13 wall
+seconds. It then hit the 30-second wall deadline during `above_object`,
+with the worst arm joint still 0.1071 rad from its target. The Gazebo
+workcell now gives arm stages 30 simulated seconds with a 120-second
+wall limit. The same receipt records both runs. Pickup, carry and release
+still need to pass together in the GUI.
+
 ## Normal GUI workcell Display (December 3)
 
 The normal **Launch → Run** path started the registered short-block world

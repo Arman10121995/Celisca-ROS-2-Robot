@@ -35,5 +35,45 @@
     "result": "articulation state stale or faulted: stopped; holding measured positions",
     "gui_report_sha256": "23b7088af5c450327c0066393f38e9625572e76686b5c5a790ccf0903c57be77",
     "artifact_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-steady-fetch-oPXuBl/gui"
+  },
+  "dec9_feedback_after_planning": {
+    "code_revision": "902eaca7a1be62dca080f7bdaf256451c27b53ef",
+    "approach_passed": true,
+    "position_error_m": 0.0025961509971494895,
+    "opened": true,
+    "completed_stages": [
+      {
+        "phase": "to_object_arrived",
+        "final_pose": [
+          0.8875,
+          0.0007,
+          0.0072,
+          -0.0184
+        ],
+        "dock_recaptures": 0
+      },
+      {
+        "phase": "to_object",
+        "seconds": 48.41
+      },
+      {
+        "stage": "open",
+        "seconds": 22.13,
+        "object_truth": [
+          1.36,
+          0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          0.8881,
+          0.286,
+          1.0819
+        ],
+        "passed": true
+      }
+    ],
+    "result": "stage above_object timed out (worst joint pro630_joint5_to_joint4 0.1071 rad from its target; 6 over the 0.01 rad settle tolerance)",
+    "gui_report_sha256": "45494cd22d6c1b0d3a4c8a554195cf0e245d53a3806d55d618d708cdfd10e9e9",
+    "artifact_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-steady-fetch-oPXuBl/gui-postplan"
   }
 }

@@ -548,6 +548,21 @@ def test_arm_plan_waits_for_feedback_and_rejects_moved_payload(pick_place, monke
     node._finish.assert_called_once_with('failed', 'The base or payload moved while planning the arm route')
 
 
+def test_slow_fetch_arm_deadline_uses_simulation_time_with_a_wall_backstop(pick_place, monkeypatch):
+    node = object.__new__(pick_place.PickPlace)
+    task = {'stage_started': 10., 'stage_started_sim': 5.}
+    monkeypatch.setattr(pick_place, '_now', lambda: 60.)
+    assert node._stage_expired(task)
+    node.steady_command_timer = True
+    node._sim_seconds = Mock(return_value=15.)
+    assert not node._stage_expired(task)
+    node._sim_seconds.return_value = 36.
+    assert node._stage_expired(task)
+    node._sim_seconds.return_value = 15.
+    monkeypatch.setattr(pick_place, '_now', lambda: 131.)
+    assert node._stage_expired(task)
+
+
 def test_docking_waits_for_nav2_result_and_measured_stop(pick_place):
     node = object.__new__(pick_place.PickPlace)
     node.amcl_pose, node.amcl_at = (2.01, 1.0, 0.0), pick_place._now()

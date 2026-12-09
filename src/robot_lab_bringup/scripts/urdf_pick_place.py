@@ -103,6 +103,7 @@ PERIOD = 0.1            # s between targets while moving
 RATE = 0.3              # rad/s, below the arm channels' 0.35 cap
 SETTLE_TOLERANCE = 0.01  # rad
 STAGE_TIMEOUT = 30.0    # s per stage
+STAGE_WALL_BACKSTOP = 120.0  # s when waypoints and their deadline use simulation time
 FINGER_STILL_WINDOW = 0.5   # s: fingers count as stopped when they move
 FINGER_STILL_SPAN = 0.0005  # m (or rad) less than this within the window
 CALIBRATED_CLOSE_RATE = 0.10  # rad/s near a loose object
@@ -985,6 +986,7 @@ class PickPlace(Node):
             # Planning blocks this node's executor. Require new feedback
             # before sending any of the route built from the earlier pose.
             task['arm_plan_feedback'] = (task['stage_started'], base, tuple(self.truth[name][:3]))
+            task['stage_started_sim'] = self._sim_seconds()
         task.pop('wait_until', None)
         self.message = 'Planned %d %s stages; executing.' % (len(stages), phase['name'])
 
@@ -1243,7 +1245,8 @@ class PickPlace(Node):
             previous = phase.get('last_executor_sim_time', -math.inf)
             if sim < previous:
                 return self._finish('failed', 'Simulation clock reset during manipulation')
-            if sim - previous < PERIOD - 1e-6:
+            if (sim - previous < PERIOD - 1e-6 and
+                    (phase['kind'] != 'arm' or not self._stage_expired(task))):
                 return
             phase['last_executor_sim_time'] = sim
         if phase['kind'] == 'look':
@@ -1258,7 +1261,7 @@ class PickPlace(Node):
         if (self.spec.pad_geoms and stage['name'] in ('lift', 'over_support', 'lower')
                 and self._pads_lost(stage, task['object'])):
             return self._finish('failed', '%s: lost bilateral contact with the payload' % stage['name'])
-        if _now() - task['stage_started'] > STAGE_TIMEOUT:
+        if self._stage_expired(task):
             if stage['name'] == 'close' and self._retry_after_close_timeout(task, phase):
                 return
             measured, final = self.measured(), stage['targets'][-1]
@@ -1317,6 +1320,8 @@ class PickPlace(Node):
         task['index'] += 1
         task['step'] = 0
         task['stage_started'] = _now()
+        if self.steady_command_timer:
+            task['stage_started_sim'] = self._sim_seconds()
         task.pop('wait_until', None)
         task.pop('finger_history', None)
         if task['index'] >= len(task['stages']):
@@ -1326,6 +1331,13 @@ class PickPlace(Node):
             return self._next_phase(task)
         task['stage'] = task['stages'][task['index']]['name']
         self.message = 'Stage %s' % task['stage']
+
+    def _stage_expired(self, task):
+        wall_elapsed = _now() - task['stage_started']
+        if self.steady_command_timer:
+            sim_elapsed = self._sim_seconds() - task['stage_started_sim']
+            return sim_elapsed > STAGE_TIMEOUT or wall_elapsed > STAGE_WALL_BACKSTOP
+        return wall_elapsed > STAGE_TIMEOUT
 
     def _next_phase(self, task):
         phase = task['phases'][task['phase_index']]
