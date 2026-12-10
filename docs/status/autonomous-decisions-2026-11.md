@@ -463,3 +463,5 @@ choices.
 | 12-09 | V10 | Re-measured the good end as step 0 and filtered candidates to commits touching the run's packages | A rise at the good end would mean an environmental cause; untouched commits cannot change the run |
 | 12-10 | V10 | Recorded the bisect as inconclusive instead of accepting its named commit or extending it | The named commit is fleet-only and its step is within one standard error; four times the trials (about 30 h) for a 3 mm effect that partly comes from the host is not worth the host time |
 | 12-10 | V10 | Renamed the driver to run_bisect.py | A file named bisect.py shadows Python's standard module for any script beside it (the analysis script failed to import random) |
+| 12-10 | V12 | Built a recorder, checklist and dry run instead of a simulated trial | No gamepad is attached and the kernel has no uinput; a scripted stand-in can check the tooling, not the physical enable, unplug or close |
+| 12-10 | V12 | Left joy_node's device_id at 0 and recorded it | The GUI's own reader is the operator path; choosing a gamepad device for joy_node needs the device the user will plug in |
