@@ -1706,7 +1706,9 @@
   <joint name="laser_link_mount" type="fixed">
     <parent link="base_link" />
     <child link="laser_link" />
-    <origin xyz=".340 0 .130" rpy="0 0 0" />
+    <!-- Scan plane 12 cm (technical description V1.2: "scans only the area at a height of 12 cm") at the
+         CAD front window (x 0.340); was the window centre, 0.130 (2026-12-09). -->
+    <origin xyz=".340 0 .120" rpy="0 0 0" />
   </joint>
   <link name="rear_scanner_link">
     <inertial>
@@ -1717,7 +1719,7 @@
   <joint name="rear_scanner_link_mount" type="fixed">
     <parent link="base_link" />
     <child link="rear_scanner_link" />
-    <origin xyz="-.302 0 .085" rpy="0 0 3.14159265359" />
+    <origin xyz="-.302 0 .080" rpy="0 0 3.14159265359" />
   </joint>
   <link name="barcode_link">
     <inertial>
@@ -1733,7 +1735,7 @@
   <!-- Front scanner: +-105 deg. A 360 deg scan from this mount hit MOLAR's
        own body behind it (216 of 540 beams at 0.17-0.34 m beyond +-110 deg,
        2026-11-15), which broke AMCL and marked the robot as an obstacle. The
-       rear arc belongs to the hardware's rear scanner, not simulated here. -->
+       rear arc belongs to the hardware's reverse scanner, simulated below since 2026-12-09. -->
   <gazebo reference="laser_link">
     <sensor name="lidar" type="gpu_lidar">
       <always_on>true</always_on>
@@ -1798,6 +1800,34 @@
           <far>10</far>
         </clip>
       </camera>
+    </sensor>
+  </gazebo>
+  <!-- Reverse safety scanner (ASTI ProBOT L technical description V1.2 3.4.1.4, fitted on MOLAR per the
+       2026-11-10 photo review): 8 cm installation height, 170 deg field of view, behind the vehicle.
+       Simulated over the unobstructed +-60 deg: beyond about 62 deg the beams hit the vehicle's own rear
+       hull at 0.05-0.2 m, as the front scanner's outer arc does. Published on /scan_rear (2026-12-09). -->
+  <gazebo reference="rear_scanner_link">
+    <sensor name="rear_lidar" type="gpu_lidar">
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <topic>scan_rear</topic>
+      <update_rate>10</update_rate>
+      <gz_frame_id>rear_scanner_link</gz_frame_id>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>181</samples>
+            <resolution>1</resolution>
+            <min_angle>-1.04719755</min_angle>
+            <max_angle>1.04719755</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>.05</min>
+          <max>12</max>
+          <resolution>.01</resolution>
+        </range>
+      </lidar>
     </sensor>
   </gazebo>
   <gazebo>

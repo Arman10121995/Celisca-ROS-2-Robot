@@ -32,7 +32,14 @@ def test_robot_frames_and_rest_relative_kinematics():
         params=sensor_parameters(profile['sensor_config'],ET.tostring(robot,encoding='unicode'))
         assert params['laser_link_name']=='laser_link'
         scanner=robot.find("joint[@name='laser_link_mount']/origin")
-        assert list(map(float,scanner.get('xyz').split()))==pytest.approx([.340,0,.130])
+        # Scan planes from the ProBOT L technical description V1.2: front 12 cm, reverse 8 cm (2026-12-09).
+        assert list(map(float,scanner.get('xyz').split()))==pytest.approx([.340,0,.120])
+        rear=robot.find("joint[@name='rear_scanner_link_mount']/origin")
+        assert list(map(float,rear.get('xyz').split()))==pytest.approx([-.302,0,.080])
+        sensors={s.get('name'):s for s in robot.iter('sensor')}
+        assert sensors['rear_lidar'].findtext('topic')=='scan_rear'
+        for sensor,limit in (('lidar',1.83259571),('rear_lidar',1.04719755)):
+            assert float(sensors[sensor].findtext('lidar/scan/horizontal/max_angle'))==pytest.approx(limit)
         if name=='molar_hri':
             camera=robot.find("joint[@name='camera_link_mount']/origin")
             assert list(map(float,camera.get('xyz').split()))==pytest.approx([.2704,0,1.649])

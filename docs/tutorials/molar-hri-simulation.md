@@ -341,8 +341,10 @@ python3 scripts/molar_station_transfer_check.py --simulator mujoco --out mujoco.
 
 `mode:=loc|slam|nav` in Gazebo spawns MOLAR's own controllers and `molar_gazebo_control` (its
 odometry is relayed to `/robot_lab_controller/odom`; the EKF owns odom → base_link). The simulated
-front scanner covers ±105°; the rear arc belongs to the unsimulated rear scanner. A 360° scan from
-the front mount hits the robot's own body. First CELISCA floor 1 route:
+front scanner covers ±105° of the S300's 250° at the manual's 12 cm scan plane. The reverse scanner
+(8 cm, 170° on the vehicle) publishes `/scan_rear` over its unobstructed ±60°, and both Nav2 costmaps
+observe it; AMCL uses `/scan` only. Wider arcs from either mount hit the robot's own body
+([sensor layout](../status/evidence/r11-molar-sensors-2026-12-09/README.md)). First CELISCA floor 1 route:
 [receipt](../status/evidence/r11-molar-nav-2026-11-15/README.md). Mission checks need
 `--base base_link --robot-radius 0.49`.
 

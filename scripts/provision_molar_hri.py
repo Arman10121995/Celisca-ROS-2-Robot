@@ -39,8 +39,7 @@ articulation = {
 def add_sensors(robot, variant):
     # CAD front optical window (0.340,0,0.130), not its housing centre.
     # Manual scan plane is about 0.12 m; these extrinsics need a physical survey.
-    # Keep the existing cross-backend 360-degree simulation scan contract; this
-    # is not the physical safety scanner's certified field/protective zones.
+    # Not the physical safety scanners' certified fields or protective zones.
     def frame(name, parent, xyz, rpy='0 0 0'):
         link=ET.SubElement(robot, 'link', name=name)
         # Numerical fixed-frame inertials; hardware mass is already allocated
@@ -52,8 +51,11 @@ def add_sensors(robot, variant):
         ET.SubElement(joint, 'parent', link=parent)
         ET.SubElement(joint, 'child', link=name)
         ET.SubElement(joint, 'origin', xyz=xyz, rpy=rpy)
-    frame('laser_link', 'base_link', '.340 0 .130')
-    frame('rear_scanner_link', 'base_link', '-.302 0 .085', '0 0 3.14159265359')
+    # Scan planes from the ASTI ProBOT L technical description V1.2: the front SICK S300 scans at 12 cm,
+    # the reverse scanner sits at 8 cm with a 170 deg field, of which Gazebo uses the unobstructed +-60 deg
+    # (beyond about 62 deg the beams hit the rear hull at 0.05-0.2 m, 2026-12-09).
+    frame('laser_link', 'base_link', '.340 0 .120')
+    frame('rear_scanner_link', 'base_link', '-.302 0 .080', '0 0 3.14159265359')
     frame('barcode_link', 'conveyor_carriage', '-.0511 0 -.033')
     config = dict(laser_link_name='laser_link', scan_samples=540, scan_rate=10.,
                   scan_range_min=.05, scan_range_max=12.)
@@ -62,7 +64,18 @@ def add_sensors(robot, variant):
     for key,value in dict(always_on='true',visualize='false',topic='scan',update_rate='10',gz_frame_id='laser_link').items():
         ET.SubElement(sensor,key).text=value
     lidar=ET.SubElement(sensor,'lidar'); scan=ET.SubElement(lidar,'scan'); horizontal=ET.SubElement(scan,'horizontal')
-    for key,value in dict(samples='540',resolution='1',min_angle='-3.14159265',max_angle='3.14159265').items():
+    # Gazebo: +-105 deg of the S300's 250 deg; a wider arc hits the vehicle's own body (2026-11-15). The
+    # ported backends keep the 360 deg config scan, whose rays exclude the robot.
+    for key,value in dict(samples='315',resolution='1',min_angle='-1.83259571',max_angle='1.83259571').items():
+        ET.SubElement(horizontal,key).text=value
+    ranges=ET.SubElement(lidar,'range')
+    for key,value in dict(min='.05',max='12',resolution='.01').items(): ET.SubElement(ranges,key).text=value
+    gz=ET.SubElement(robot, 'gazebo', reference='rear_scanner_link')
+    sensor=ET.SubElement(gz,'sensor',name='rear_lidar',type='gpu_lidar')
+    for key,value in dict(always_on='true',visualize='false',topic='scan_rear',update_rate='10',gz_frame_id='rear_scanner_link').items():
+        ET.SubElement(sensor,key).text=value
+    lidar=ET.SubElement(sensor,'lidar'); scan=ET.SubElement(lidar,'scan'); horizontal=ET.SubElement(scan,'horizontal')
+    for key,value in dict(samples='181',resolution='1',min_angle='-1.04719755',max_angle='1.04719755').items():
         ET.SubElement(horizontal,key).text=value
     ranges=ET.SubElement(lidar,'range')
     for key,value in dict(min='.05',max='12',resolution='.01').items(): ET.SubElement(ranges,key).text=value

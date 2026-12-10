@@ -1202,7 +1202,9 @@
   <joint name="laser_link_mount" type="fixed">
     <parent link="base_link" />
     <child link="laser_link" />
-    <origin xyz=".340 0 .130" rpy="0 0 0" />
+    <!-- Scan plane 12 cm (technical description V1.2: "scans only the area at a height of 12 cm") at the
+         CAD front window (x 0.340); was the window centre, 0.130 (2026-12-09). -->
+    <origin xyz=".340 0 .120" rpy="0 0 0" />
   </joint>
   <link name="rear_scanner_link">
     <inertial>
@@ -1213,7 +1215,7 @@
   <joint name="rear_scanner_link_mount" type="fixed">
     <parent link="base_link" />
     <child link="rear_scanner_link" />
-    <origin xyz="-.302 0 .085" rpy="0 0 3.14159265359" />
+    <origin xyz="-.302 0 .080" rpy="0 0 3.14159265359" />
   </joint>
   <link name="barcode_link">
     <inertial>
@@ -1226,6 +1228,8 @@
     <child link="barcode_link" />
     <origin xyz="-.0511 0 -.033" rpy="0 0 0" />
   </joint>
+  <!-- Front SICK S300: +-105 deg of its 250 deg field, as on molar_hri (a wider arc hits the vehicle's own
+       body behind the scanner; 2026-11-15). The rear arc is the reverse scanner below (2026-12-09). -->
   <gazebo reference="laser_link">
     <sensor name="lidar" type="gpu_lidar">
       <always_on>true</always_on>
@@ -1236,10 +1240,38 @@
       <lidar>
         <scan>
           <horizontal>
-            <samples>540</samples>
+            <samples>315</samples>
             <resolution>1</resolution>
-            <min_angle>-3.14159265</min_angle>
-            <max_angle>3.14159265</max_angle>
+            <min_angle>-1.83259571</min_angle>
+            <max_angle>1.83259571</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>.05</min>
+          <max>12</max>
+          <resolution>.01</resolution>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <!-- Reverse safety scanner (ASTI ProBOT L technical description V1.2 3.4.1.4, fitted on MOLAR per the
+       2026-11-10 photo review): 8 cm installation height, 170 deg field of view, behind the vehicle.
+       Simulated over the unobstructed +-60 deg: beyond about 62 deg the beams hit the vehicle's own rear
+       hull at 0.05-0.2 m, as the front scanner's outer arc does. Published on /scan_rear (2026-12-09). -->
+  <gazebo reference="rear_scanner_link">
+    <sensor name="rear_lidar" type="gpu_lidar">
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <topic>scan_rear</topic>
+      <update_rate>10</update_rate>
+      <gz_frame_id>rear_scanner_link</gz_frame_id>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>181</samples>
+            <resolution>1</resolution>
+            <min_angle>-1.04719755</min_angle>
+            <max_angle>1.04719755</max_angle>
           </horizontal>
         </scan>
         <range>

@@ -446,6 +446,12 @@ def generate_launch_description():
               ros_type_name: "sensor_msgs/msg/LaserScan"
               gz_type_name: "gz.msgs.LaserScan"
               direction: "GZ_TO_ROS"
+            # MOLAR's reverse scanner (2026-12-09); idle for robots without it.
+            - ros_topic_name: "/scan_rear"
+              gz_topic_name: "/scan_rear"
+              ros_type_name: "sensor_msgs/msg/LaserScan"
+              gz_type_name: "gz.msgs.LaserScan"
+              direction: "GZ_TO_ROS"
             # Robot-vacuum bumper and cliff sensors (oomwoo); idle for robots
             # without them.
             - ros_topic_name: "/bumper"
