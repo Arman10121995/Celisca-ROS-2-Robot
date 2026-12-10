@@ -726,6 +726,25 @@ def joint_pd_targets(joint_pd, values=None):
     return targets
 
 
+def _place_articulation_spawn(robot, dof_names, spawn_positions):
+    """Start (and reset) articulation joints whose range excludes 0 at their contract home, as PyBullet does.
+
+    The importer starts every joint at 0; a measured sample outside the source range faults the contract
+    (the Allegro thumb rotation, 0.263-1.396 rad, 2026-12-10).
+    """
+    import numpy as np
+    from isaacsim.core.utils.types import ArticulationAction
+    if not spawn_positions:
+        return
+    positions = np.array([float(v) for v in robot.get_joint_positions()])
+    for name, value in spawn_positions.items():
+        if name in dof_names:
+            positions[dof_names.index(name)] = float(value)
+    robot.set_joint_positions(positions)
+    robot.set_joint_velocities(np.zeros_like(positions))
+    robot.apply_action(ArticulationAction(joint_positions=positions))
+
+
 def _place_joint_pd_defaults(robot, dof_names, joint_pd):
     """Start (and reset) the robot in the policy's default pose."""
     import numpy as np
@@ -2290,6 +2309,7 @@ def _run_stage(app, reader, cfg, state):
             for _ in range(5):world.step(render=True)
             gait_observation.align_initial(robot,float(cfg['gait_floor_reference']))
         if articulation_joints:
+            _place_articulation_spawn(robot, dof_names, cfg.get('articulation_spawn_positions') or {})
             reader.joint_targets = _measured_articulation_hold(robot, dof_names, articulation_joints)
             reader.targets_received_at = time.monotonic()
     else:
@@ -2398,6 +2418,7 @@ def _run_stage(app, reader, cfg, state):
                     reader.joint_targets = {kind: {name: 0.0 for name in values}
                         for kind, values in reader.joint_targets.items()}
                 if articulation_joints and robot is not None:
+                    _place_articulation_spawn(robot, dof_names, cfg.get('articulation_spawn_positions') or {})
                     reader.joint_targets = _measured_articulation_hold(robot, dof_names, articulation_joints)
                     reader.targets_received_at = time.monotonic()
                 # The step counter keeps running so /clock never goes back.

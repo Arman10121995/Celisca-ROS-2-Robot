@@ -262,3 +262,26 @@ object attachment is performed. The native Robotiq component fixture reduced
 about 12 N per side to about 5.25 N for a 5 N request, with unchanged source
 gains/force limits. This does not qualify the normal GUI mission, other hands,
 lift/transport or hardware. [Receipt and retained failures](../status/hand-force-2026-11-13.md).
+
+## The Allegro on PyBullet and Isaac (bench, URDF)
+
+The native hands above are MuJoCo models. The Wonik Allegro also exists as a URDF hand on a lab bench lift for
+PyBullet and Isaac (`asset_allegro_bench`, December 10, 2026):
+
+```bash
+python3 scripts/provision_allegro_bench.py --download      # pinned dex-urdf; MIT, hand files BSD-3 (SimLab)
+ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_allegro_bench \
+    simulator:=pybullet mode:=display map_name:=allegro_bench     # or simulator:=isaac
+python3 docs/status/evidence/r58-allegro-urdf-2026-12-10/allegro_cycle.py
+```
+
+- **How it is driven.** Through the shared articulation interface
+  (`/molar/articulation/*`, as TIAGo's arm): the lift `hand_lift` and the
+  sixteen finger joints, renamed `joint_0_0` … `joint_15_0`.
+- **Servos.** The finger servos use the published 0.7 N·m joint torque.
+- **The cycle script.** It closes the fingers, then the thumb
+  (`allegro_bench.GRASP_STAGES`), lifts the block 5 cm, holds it, sets it
+  down and releases it, judged by simulator truth.
+- **Results.** PyBullet 3/3 and Isaac 3/3.
+- **Limit.** The grasp tolerates only a few millimetres of placement error.
+- **Details:** [receipt](../status/evidence/r58-allegro-urdf-2026-12-10/README.md).

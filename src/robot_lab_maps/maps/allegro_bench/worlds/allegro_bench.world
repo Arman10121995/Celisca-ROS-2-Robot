@@ -1,0 +1,67 @@
+<?xml version="1.0" ?>
+<!-- Allegro bench (R5.8 hands on the URDF backends, 2026-12-10). The bench-mounted Allegro hand
+     (asset_allegro_bench) is welded at the origin, palm down with its fingers along +x. A 30 x 30 mm
+     post (top 0.2563 m) at (0.075, 0) carries grasp_block, a loose 50 mm, 100 g cube whose top sits
+     2 mm under the palm at the lowest lift. The post is narrower than the block so the fingers can
+     wrap below its edges. The block is the only dynamic model (free body on PyBullet and Isaac,
+     truth on /simulation/free_bodies). Lab fixture, not a calibrated workcell. -->
+<sdf version="1.7">
+  <world name="allegro_bench">
+    <physics type="ode">
+      <max_step_size>0.002</max_step_size>
+    </physics>
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <direction>-0.3 0.2 -1</direction>
+    </light>
+    <model name="ground_plane">
+      <static>true</static>
+      <pose>0 0 -0.05 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>4.0 4.0 0.1</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>4.0 4.0 0.1</size></box></geometry>
+          <material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="block_post">
+      <static>true</static>
+      <pose>0.075 0 0.12815 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.03 0.03 0.2563</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.03 0.03 0.2563</size></box></geometry>
+          <material><ambient>0.4 0.4 0.42 1</ambient><diffuse>0.4 0.4 0.42 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="grasp_block">
+      <static>false</static>
+      <pose>0.075 0 0.2813 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.1</mass>
+          <inertia><ixx>4.1667e-05</ixx><iyy>4.1667e-05</iyy><izz>4.1667e-05</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+          <material><ambient>0.85 0.3 0.15 1</ambient><diffuse>0.85 0.3 0.15 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

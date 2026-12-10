@@ -1,0 +1,108 @@
+{
+ "phases": {
+  "lower": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "close_fingers": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "close_thumb": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "lift": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "return": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "open": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "raise": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  }
+ },
+ "samples": {
+  "start": {
+   "x": 0.07499999999999768,
+   "y": -7.427257503055158e-16,
+   "z": 0.28128999999999926,
+   "tilt": 0.0
+  },
+  "closed": {
+   "x": 0.07605542519767255,
+   "y": -0.004540294265366356,
+   "z": 0.282185423284644,
+   "tilt": 0.05666882358290502
+  },
+  "lifted": {
+   "x": 0.0742357800538642,
+   "y": -0.004288369175472674,
+   "z": 0.32957582654648854,
+   "tilt": 0.12083135699326299
+  },
+  "held": {
+   "x": 0.07423937119618056,
+   "y": -0.0043014693921140604,
+   "z": 0.32956881733455046,
+   "tilt": 0.12042672454275885
+  },
+  "returned": {
+   "x": 0.07561706415115794,
+   "y": -0.0035114612763040526,
+   "z": 0.2815580288818573,
+   "tilt": 0.03160349491153439
+  },
+  "released": {
+   "x": 0.07616009842718152,
+   "y": -0.003228420255104386,
+   "z": 0.28128999992576287,
+   "tilt": 0.0
+  }
+ },
+ "closed_joints": {
+  "hand_lift": 0.0,
+  "joint_0_0": 0.0,
+  "joint_10_0": 0.592,
+  "joint_11_0": 0.603,
+  "joint_12_0": 0.787,
+  "joint_13_0": 0.596,
+  "joint_14_0": 1.19,
+  "joint_15_0": 0.644,
+  "joint_1_0": 1.57,
+  "joint_2_0": 0.6,
+  "joint_3_0": 0.6,
+  "joint_4_0": -0.0,
+  "joint_5_0": 1.554,
+  "joint_6_0": -0.049,
+  "joint_7_0": 0.558,
+  "joint_8_0": -0.004,
+  "joint_9_0": 1.566
+ },
+ "checks": {
+  "grasp": true,
+  "lift": true,
+  "hold": true,
+  "returned": true,
+  "release": true
+ },
+ "passed": true,
+ "lift_measured": [
+  7.125887786704308e-08,
+  0.049993330734829707
+ ],
+ "rise_m": 0.0483,
+ "hold_slip_m": 0.0,
+ "hold_max_tilt_rad": 0.1207,
+ "release_motion_m": 0.0007,
+ "final_offset_from_start_m": 0.0034,
+ "grasp_shift_m": 0.0047,
+ "faults": []
+}

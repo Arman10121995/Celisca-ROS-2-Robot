@@ -165,6 +165,13 @@ sources:
   status: installed
   license_note: MIT (root LICENSE and blue_description/LICENSE, Copyright (c) 2022 Evan Palmer). Author of the bluerov2_gz Heavy model; its BlueROV2 Heavy hull and T200 propeller meshes have vertex positions identical to the bluerov2_gz copies, checked at provisioning. The installed BlueROV2 Heavy takes its meshes from here.
   entries: [blue_description/meshes/bluerov2_heavy, blue_description/meshes/t200, blue_description/LICENSE, LICENSE]
+- id: dex_urdf_vendor
+  kind: robot
+  repository: https://github.com/dexsuite/dex-urdf
+  revision: f5e7132f22108164577fea4c25ef99b5cc0e1900
+  status: installed
+  license_note: Repository MIT; the Allegro hand directory carries its own BSD-3-Clause LICENSE (Copyright (c) 2016, SimLab). Wonik Allegro right hand as URDF (16 revolute joints, effort 10, velocity 3.14, box/primitive collisions). Installed as asset_allegro_bench, a lab bench wrapper with a lift joint, for the URDF backends (R5.8 other backends).
+  entries: [robots/hands/allegro_hand, LICENSE]
 - id: robotnik_description_vendor
   kind: robot
   repository: https://github.com/RobotnikAutomation/robot_description

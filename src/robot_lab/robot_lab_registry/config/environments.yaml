@@ -126,6 +126,23 @@
   world_file: robot_lab_maps/maps/mobile_fetch_lab_can/worlds/mobile_fetch_lab_can.world
   occupancy_map: robot_lab_maps/maps/mobile_fetch_lab/maps/map.pgm
   occupancy_yaml: maps/mobile_fetch_lab/maps/map.yaml
+- id: allegro_bench
+  name: Allegro hand bench
+  description: Bench-mounted Allegro hand fixture (R5.8) - hand at the origin palm down, a loose 50 mm, 100 g cube on a 30 mm post at (0.075, 0)
+  dimension: 3D
+  dynamics: {dynamic_obstacles: false, static_obstacles: true}
+  ground_truth_available: true
+  ros_package: robot_lab_maps
+  simulator: pybullet
+  simulators: [pybullet, isaac]
+  source: {license: Apache-2.0, repository: internal}
+  status: available
+  supported_robot_classes: [manipulator]
+  tags: [manipulation, hand, grasp, tabletop, experimental]
+  version: 0.1.0
+  size: {x: 4.0, y: 4.0, z: 0.31}
+  seed: 1
+  world_file: robot_lab_maps/maps/allegro_bench/worlds/allegro_bench.world
 - id: arm_pick_place_lab
   name: Arm pick-and-place lab
   description: Fixed-arm pick-and-place fixture (R5.7) - arm at the origin, two 0.3 m tables at (0.5, -/+0.25), a loose 40 mm, 50 g cube

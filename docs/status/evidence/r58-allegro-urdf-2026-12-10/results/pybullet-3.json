@@ -1,0 +1,108 @@
+{
+ "phases": {
+  "lower": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "close_fingers": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "close_thumb": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "lift": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "return": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "open": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "raise": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  }
+ },
+ "samples": {
+  "start": {
+   "x": 0.07499999999999768,
+   "y": -7.63522575063368e-16,
+   "z": 0.28128999999999926,
+   "tilt": 0.0
+  },
+  "closed": {
+   "x": 0.07528703043379506,
+   "y": -0.003937020677181766,
+   "z": 0.28210828132730087,
+   "tilt": 0.049130850271992245
+  },
+  "lifted": {
+   "x": 0.07395238831842016,
+   "y": -0.0038666061670371153,
+   "z": 0.3296553508543628,
+   "tilt": 0.138919435187881
+  },
+  "held": {
+   "x": 0.073934238774454,
+   "y": -0.0039419402745160086,
+   "z": 0.32959655008342276,
+   "tilt": 0.14396770709595166
+  },
+  "returned": {
+   "x": 0.07538759141036887,
+   "y": -0.0037413840935419792,
+   "z": 0.2818285428577633,
+   "tilt": 0.031764931370287124
+  },
+  "released": {
+   "x": 0.0758269877120098,
+   "y": -0.0025950094506509997,
+   "z": 0.2812899980986233,
+   "tilt": 6.664001874625058e-08
+  }
+ },
+ "closed_joints": {
+  "hand_lift": 0.0,
+  "joint_0_0": 0.0,
+  "joint_10_0": 0.604,
+  "joint_11_0": 0.594,
+  "joint_12_0": 0.788,
+  "joint_13_0": 0.598,
+  "joint_14_0": 1.203,
+  "joint_15_0": 0.607,
+  "joint_1_0": 1.57,
+  "joint_2_0": 0.6,
+  "joint_3_0": 0.6,
+  "joint_4_0": 0.0,
+  "joint_5_0": 1.558,
+  "joint_6_0": -0.068,
+  "joint_7_0": 0.585,
+  "joint_8_0": -0.003,
+  "joint_9_0": 1.567
+ },
+ "checks": {
+  "grasp": true,
+  "lift": true,
+  "hold": true,
+  "returned": true,
+  "release": true
+ },
+ "passed": true,
+ "lift_measured": [
+  4.885295875255338e-07,
+  0.04998611156777208
+ ],
+ "rise_m": 0.0484,
+ "hold_slip_m": 0.0002,
+ "hold_max_tilt_rad": 0.144,
+ "release_motion_m": 0.0013,
+ "final_offset_from_start_m": 0.0027,
+ "grasp_shift_m": 0.004,
+ "faults": []
+}

@@ -465,3 +465,11 @@ choices.
 | 12-10 | V10 | Renamed the driver to run_bisect.py | A file named bisect.py shadows Python's standard module for any script beside it (the analysis script failed to import random) |
 | 12-10 | V12 | Built a recorder, checklist and dry run instead of a simulated trial | No gamepad is attached and the kernel has no uinput; a scripted stand-in can check the tooling, not the physical enable, unplug or close |
 | 12-10 | V12 | Left joy_node's device_id at 0 and recorded it | The GUI's own reader is the operator path; choosing a gamepad device for joy_node needs the device the user will plug in |
+| 12-10 | I8 | Ported the Allegro to PyBullet and Isaac from the dex-urdf URDF instead of converting the Menagerie MJCF | The Menagerie hands use MuJoCo-only actuation; dex-urdf ships the same hand as a licensed URDF that the shared articulation interface already drives |
+| 12-10 | I8 | Declared the finger servos at 0.7 Nm, not the URDF's 10 Nm | PyBullet drives position joints at the declared effort; 0.7 Nm is the Allegro V4 published joint torque (vendor listings agree; one outlier says 0.17) |
+| 12-10 | I8 | Designed the grasp offline with the lab's own contract and motor rule, scoring each candidate over placement and friction variants | A pinch tuned to one condition held offline but not in the lab bridge |
+| 12-10 | I8 | Renamed the source's dotted link and joint names in the bench wrapper | Isaac refuses dots in USD names and its importer renames them, so the contract's joints would not match |
+| 12-10 | I8 | Made the Isaac runtime place articulation joints whose range excludes zero at their home, as PyBullet does | The Allegro thumb faulted the contract on its first sample; the same gap affected the Kinova, which now starts clean |
+| 12-10 | I8 | Corrected the release check to judge against the set-down pose | The grasp check already bounds the shift while closing; the start-pose comparison failed a run whose release did not move the box |
+| 12-10 | I8 | Closed the fingers before the thumb | On Isaac the thumb, swinging in from +y, shoved the box 28 mm in 2 of 3 one-stage runs |
+| 12-10 | I8 | Left the other hands and the Stretch on MuJoCo | Each needs its own URDF source, wrapper and grasp design; stretch_urdf is Clear BSD, so its port is possible later |

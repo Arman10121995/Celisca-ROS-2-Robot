@@ -336,9 +336,10 @@ def test_bumperbot_mode_map_matrix(mode_name, mode_config, map_name, map_config)
     has_2d_map = map_config.get("map", {}).get("has_2d_map", False)
     compatible = not mode_config.get("requires_2d_map", False) or has_2d_map
     # These terrain fixtures exercise stair and step traversal without an
-    # authored 2D occupancy grid, just like the ungridded display worlds.
+    # authored 2D occupancy grid, just like the ungridded display worlds
+    # (allegro_bench: the bench-mounted hand's grasp fixture).
     if map_name in {"simple_box", "empty", "terrain_stairs_flight",
-                    "terrain_stairs_over", "terrain_step_wide"}:
+                    "terrain_stairs_over", "terrain_step_wide", "allegro_bench"}:
         assert compatible == (mode_name not in {"loc", "nav"})
     else:
         assert compatible

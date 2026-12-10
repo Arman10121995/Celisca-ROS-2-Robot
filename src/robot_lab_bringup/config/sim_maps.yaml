@@ -948,6 +948,15 @@ maps:
       path: maps/mobile_fetch_lab/maps/map.yaml
     spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
     notes: Experimental mobile fetch fixture with an upright 40 mm diameter, 150 mm tall, 100 g cylinder and a declared RGB-D binding. The saved grid covers the same tables and floor as the original fetch lab.
+  allegro_bench:
+    gazebo:
+      world_name: allegro_bench
+      world_package: robot_lab_maps
+      world_path: maps/allegro_bench/worlds/allegro_bench.world
+    map:
+      has_2d_map: false
+    spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
+    notes: Allegro hand bench (R5.8, 2026-12-10) - the bench-mounted Allegro (asset_allegro_bench) at the origin, palm down, fingers along +x; a loose 50 mm, 100 g cube on a 30 mm post at (0.075, 0), top 2 mm under the palm at the lowest lift. Free body on PyBullet and Isaac. Lab fixture, not a calibrated workcell.
   arm_pick_place_lab:
     gazebo:
       world_name: arm_pick_place_lab
