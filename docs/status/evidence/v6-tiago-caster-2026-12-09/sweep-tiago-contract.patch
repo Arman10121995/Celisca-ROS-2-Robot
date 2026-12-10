@@ -1,0 +1,51 @@
+diff --git a/src/robot_lab_bringup/test/test_tiago_source.py b/src/robot_lab_bringup/test/test_tiago_source.py
+index 8dbd4792..251ff170 100644
+--- a/src/robot_lab_bringup/test/test_tiago_source.py
++++ b/src/robot_lab_bringup/test/test_tiago_source.py
+@@ -42,6 +42,17 @@ def test_preserves_all_source_mechanics_and_independent_fingers(original, tmp_pa
+     assert len(articulation.masters) == 12
+ 
+ 
++def test_isaac_caster_friction_override_names_source_casters(original):
++    # 2026-12-09: Isaac replaces only the four fixed caster spheres' source friction.
++    from robot_lab_utils.urdf_contact import gazebo_link_friction
++    drive, _ = contracts(original)
++    friction = gazebo_link_friction(ET.tostring(original, encoding='unicode'))
++    override = drive['isaac_source_friction_override']
++    assert sorted(override) == sorted(name for name in friction if 'caster' in name)
++    assert all(friction[name] == pytest.approx(.01) for name in override)
++    assert drive['isaac_source_friction'] is True and friction['wheel_left_link'] == pytest.approx(1.)
++
++
+ def test_isaac_tiago_pairs_jaw_targets_and_reports_measured_skew(original, tmp_path):
+     _, config = contracts(original)
+     overlay_path = Path(__file__).resolve().parents[2]/'robot_lab_robots/config/installed_overlays.yaml'
+diff --git a/src/robot_lab_utils/robot_lab_utils/tiago_source.py b/src/robot_lab_utils/robot_lab_utils/tiago_source.py
+index 29e38527..1bcd74b6 100644
+--- a/src/robot_lab_utils/robot_lab_utils/tiago_source.py
++++ b/src/robot_lab_utils/robot_lab_utils/tiago_source.py
+@@ -19,6 +19,10 @@ HOME = dict(zip(POSITION_JOINTS, (.15, .50, -1.34, -.48, 1.94, -1.49, 1.37, 0.,
+                                   .04, .04, 0., 0.)))
+ 
+ 
++CASTERS = ('caster_front_right', 'caster_front_left', 'caster_back_right', 'caster_back_left')
++CASTER_ISAAC_FRICTION = float(__import__('os').environ.get('ROBOT_LAB_TIAGO_CASTER_FRICTION_SWEEP', '0.01'))
++
++
+ def contracts(root):
+     """Check the source interface, derive position limits and bounded servos."""
+     joints = {j.get('name'): j for j in root.findall('joint')}
+@@ -71,7 +75,12 @@ def contracts(root):
+         mujoco_implicit_wheel_control=True, mujoco_preserve_fixed_root_inertia=True,
+         mujoco_expected_mass_kg=mass, pybullet_explicit_massless_frames=True,
+         pybullet_preserve_passive_springs=True, pybullet_expected_mass_kg=mass+1e-6,
+-        isaac_source_friction=True, isaac_source_joint_losses=True)
++        isaac_source_friction=True, isaac_source_joint_losses=True,
++        # Isaac only: the four fixed caster spheres get CASTER_ISAAC_FRICTION instead of the source
++        # 0.01. Under PhysX's min combine 0.01 is nearly frictionless and the parked base crept up to
++        # 64 mm in 120 s, dragging grasps; Isaac's default friction stalls the base instead (the
++        # 2026-11-14 drive check travelled 0.000 m). The value is chosen between the two (2026-12-09).
++        isaac_source_friction_override={c+'_2_link': CASTER_ISAAC_FRICTION for c in CASTERS})
+     return drive, articulation
+ 
+ 

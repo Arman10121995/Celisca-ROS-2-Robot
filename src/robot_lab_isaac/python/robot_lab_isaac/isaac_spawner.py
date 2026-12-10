@@ -857,6 +857,16 @@ class IsaacSpawner(Node):
             if source_friction:
                 from robot_lab_utils.urdf_contact import gazebo_link_friction
                 link_friction = gazebo_link_friction(urdf_text)
+                # Named links whose source friction Isaac replaces with a declared value (an
+                # Isaac-only lab change in the robot's drive contract, 2026-12-09).
+                override = parse_drive_config(self.get_parameter('drive_config').value).get('isaac_source_friction_override', {})
+                if not isinstance(override, dict) or not all(
+                        isinstance(n, str) and isinstance(v, (int, float)) and 0 <= v <= 2 for n, v in override.items()):
+                    raise ValueError('isaac_source_friction_override must map link names to friction in [0, 2]')
+                missing = [n for n in override if n not in link_friction]
+                if missing:
+                    raise ValueError('isaac_source_friction_override names links without source friction: %s' % missing)
+                link_friction.update({n: float(v) for n, v in override.items()})
             source_losses = parse_drive_config(self.get_parameter('drive_config').value).get('isaac_source_joint_losses', False)
             if not isinstance(source_losses, bool):
                 raise ValueError('isaac_source_joint_losses must be boolean')
