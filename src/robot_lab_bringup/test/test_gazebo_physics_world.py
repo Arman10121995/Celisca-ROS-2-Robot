@@ -8,6 +8,7 @@ from robot_lab_utils.gazebo_physics_world import (
     COMPLIANT_STEP_BOUNDS,
     bounded_world_for_robot,
     cap_physics_step,
+    stage_mesh_collisions,
 )
 
 
@@ -32,6 +33,31 @@ def test_compliant_robot_cap_preserves_selected_geometry_and_resource_closure(tm
     assert root.find('world/plugin').get('filename') == 'actor_system'
     assert root.find('world/physics/max_step_size').text == '0.002'
     assert cap_physics_step(world, .002, tmp_path/'runtime') == str(target)
+
+
+@pytest.mark.parametrize('variant', ['mesh', 'arch'])
+def test_fortress_staging_adds_normals_to_the_original_collision_triangles(tmp_path, variant):
+    import struct
+    from urllib.parse import unquote, urlparse
+
+    import numpy as np
+    from robot_lab_utils.mesh_assets import _load_indexed_mesh, _read_binary_stl
+
+    pytest.importorskip('trimesh')
+    name = f'arm_pick_place_compound_{variant}'
+    source = Path(__file__).resolve().parents[2] / 'robot_lab_maps' / 'maps' / name / 'worlds' / f'{name}.world'
+    original = ET.parse(source).find('.//collision/geometry/mesh/uri').text
+    staged = Path(stage_mesh_collisions(source, tmp_path))
+    root = ET.parse(staged)
+    collision = Path(unquote(urlparse(root.findtext('.//collision/geometry/mesh/uri')).path))
+    assert root.findtext('.//visual/geometry/mesh/uri') == (source.parent / original).as_uri()
+    vertices, faces = _load_indexed_mesh(source.parent / original)
+    actual_vertices, actual_faces = _read_binary_stl(collision)
+    assert np.asarray(actual_vertices)[np.asarray(actual_faces)] == pytest.approx(vertices[faces], abs=1e-8)
+    with collision.open('rb') as binary:
+        binary.seek(84)
+        assert np.linalg.norm(struct.unpack('<3f', binary.read(12))) == pytest.approx(1.)
+    assert stage_mesh_collisions(source, tmp_path) == str(staged)
 
 
 @pytest.mark.parametrize('step', [.001, .002, None])

@@ -4,6 +4,7 @@ import json
 import math
 import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import xml.etree.ElementTree as ET
 
 
@@ -97,6 +98,52 @@ def cap_physics_step(world_file, maximum_step, runtime_root=None):
         source_max_step_s=original, effective_max_step_s=maximum,
         output_sha256=hashlib.sha256(payload).hexdigest(), resources=resources,
         scope='Same selected world geometry/plugins; smaller physics integration step'), indent=2)+'\n')
+    return str(target)
+
+
+def stage_mesh_collisions(world_file, runtime_root=None):
+    """Give Fortress DART collision meshes facet normals without changing their triangles."""
+    from .mesh_assets import _load_indexed_mesh, _write_binary_stl
+
+    source = Path(world_file).resolve(strict=True)
+    data = source.read_bytes()
+    root = ET.fromstring(data)
+    meshes = {}
+    for uri in root.findall('.//collision/geometry/mesh/uri'):
+        value = (uri.text or '').strip()
+        if '://' not in value and Path(value).suffix.lower() == '.obj':
+            path = (source.parent / value).resolve(strict=True)
+            meshes.setdefault(path, []).append(uri)
+    if not meshes:
+        return str(source)
+
+    digest = hashlib.sha256(data + str(source).encode())
+    for path in meshes:
+        digest.update(path.read_bytes())
+    root_dir = Path(runtime_root or os.environ.get('ROBOT_LAB_RUNTIME_ROOT', '/workspace/molar/robot_lab_runtime'))
+    output = root_dir / 'gazebo_mesh_collisions' / digest.hexdigest()[:20]
+    output.mkdir(parents=True, exist_ok=True)
+    target = output / source.name
+    if target.is_file():
+        return str(target)
+
+    with TemporaryDirectory(dir=output) as scratch:
+        staging = Path(scratch)
+        for index, (path, elements) in enumerate(meshes.items()):
+            name = f'{index}-{path.stem}.stl'
+            vertices, faces = _load_indexed_mesh(path)
+            _write_binary_stl(staging / name, vertices, faces)
+            (staging / name).replace(output / name)
+            for uri in elements:
+                uri.text = (output / name).resolve().as_uri()
+        for uri in root.iter('uri'):
+            value = (uri.text or '').strip()
+            local = source.parent / value
+            if value and '://' not in value and local.is_file():
+                uri.text = local.resolve().as_uri()
+        candidate = staging / source.name
+        ET.ElementTree(root).write(candidate, encoding='utf-8', xml_declaration=True)
+        candidate.replace(target)
     return str(target)
 
 

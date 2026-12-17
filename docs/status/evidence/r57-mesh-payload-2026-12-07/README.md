@@ -1,4 +1,4 @@
-# R5.7: Panda pick and place of mesh-foot parts in the MuJoCo GUI (December 7, 2026)
+# R5.7 Panda pick and place of mesh-foot parts on four simulators
 
 **Status: implemented, experimental. The normal GUI pick and place placed
 both mesh parts on MuJoCo, upright and stationary each time:**
@@ -31,7 +31,7 @@ part to `pinch_post`, so the fingers close on the post.
 | `arm_pick_place_compound_mesh` | `pickup_stepped_mesh` | `stepped_foot.obj`: a convex octagonal prism, 68 × 61 × 20 mm, with 10 mm chamfers |
 | `arm_pick_place_compound_arch` | `pickup_stepped_arch` | `arch_foot.obj`: an arch, 68 × 61 × 20 mm, with a 40 × 12 mm notch open underneath (concave) |
 
-Both are registered in `sim_maps.yaml` and the registry (MuJoCo only). Both
+Both are registered in `sim_maps.yaml` and the registry for all four simulators. Both
 are GUI world variants under the arm lab.
 
 ## Implementation
@@ -150,12 +150,35 @@ Both worlds are offered on Isaac as well.
 
 In every run the part ended inside the support, aligned and stationary.
 
-## Limits
+## Gazebo Fortress
 
-- **Measured backends.** MuJoCo, PyBullet and Isaac. The Gazebo launch now
-  discovers loose mesh bodies and forwards their fresh world poses to the
-  same GUI pick-and-place node. The Gazebo mesh mission still needs a
-  live receipt.
+The original OBJ collision mesh had no vertex normals. On December 9 DART
+ignored the submesh and crashed in ODE. Both workcells now stage the same
+triangles in binary STL with face normals on the SSD. Rendering still uses
+the OBJ. The free-body bridge sends live model poses to the arm executor.
+
+| GUI trial | Task time | Lift | Hold drift | Final XY offset |
+|---|---:|---:|---:|---:|
+| [Octagonal foot, Dec 9](gazebo/gazebo-gui-mesh-part-run1.json) | 28.02 s | 95.9 mm | 1.1 mm | 16.5 mm |
+| [Arch, Dec 17](gazebo/gazebo-gui-arch-part-run1.json) | 26.50 s | 95.7 mm | 8.4 mm | 23.5 mm |
+
+Both parts ended upright inside the support with zero measured motion over
+the final observation window. Both shutdowns escalated to SIGKILL for the
+articulation relay after the task. The first December 17 launcher attempt
+with Python user packages disabled lacked `jsonschema` and ended before
+the simulator started. [Source revisions and raw file hashes](gazebo/sources.json).
+
+Run from the sourced workspace. Replace `arch` with `mesh` in both names
+for the octagonal part and choose a fresh output directory for each run.
+
+```bash
+xvfb-run -a python3 scripts/qualify_urdf_arm_gui.py --experimental \
+  --robot asset_franka_panda_panda --simulator gazebo \
+  --map arm_pick_place_compound_arch --pick-place pickup_stepped_arch place_table \
+  --task-timeout 180 --output "$ROBOT_LAB_RUNTIME_ROOT/panda-arch-repeat"
+```
+
+## Limits
 - **Narrow coverage.** One start pose and truth poses.
 - **Planner geometry.** The planner keeps each mesh's enclosing hull, which
   is conservative near a notch.

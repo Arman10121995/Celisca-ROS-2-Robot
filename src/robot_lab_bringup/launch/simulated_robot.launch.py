@@ -1118,6 +1118,9 @@ def _build_simulation_actions(context):
                 "use_sim_time": use_sim_time,
                 "gui": gui_value,
             }
+            if map_config.get('gazebo', {}).get('mesh_collision_stl'):
+                from robot_lab_utils.gazebo_physics_world import stage_mesh_collisions
+                gazebo_args['world_path'] = stage_mesh_collisions(world_path)
             if not robot_free:
                 hold = _launch_value(context, "display_hold").strip().lower()
                 gazebo_args.update({

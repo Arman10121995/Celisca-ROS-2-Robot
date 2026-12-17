@@ -1016,6 +1016,7 @@ maps:
       world_name: arm_pick_place_compound_mesh
       world_package: robot_lab_maps
       world_path: maps/arm_pick_place_compound_mesh/worlds/arm_pick_place_compound_mesh.world
+      mesh_collision_stl: true
     mujoco:
       xml_path: mjcf/arm_pick_place_compound_mesh.xml
       noslip_iterations: 10
@@ -1030,6 +1031,7 @@ maps:
       world_name: arm_pick_place_compound_arch
       world_package: robot_lab_maps
       world_path: maps/arm_pick_place_compound_arch/worlds/arm_pick_place_compound_arch.world
+      mesh_collision_stl: true
     mujoco:
       xml_path: mjcf/arm_pick_place_compound_arch.xml
       noslip_iterations: 10

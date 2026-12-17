@@ -4213,6 +4213,7 @@ tasks:
         state: active
         title: Qualify four-wheel steering patterns and physical mecanum travel
       R5.7:
+        gazebo_mesh_placement_20261217: 'Codex measured one Gazebo Fortress Display GUI placement per Panda workcell. Convex foot lifted 95.9 mm, arch 95.7 mm. Both ended stationary, upright and inside place_table. DART uses staged STL collision triangles with normals. Shutdown escalated on both runs. See docs/status/evidence/r57-mesh-payload-2026-12-07/gazebo/.'
         gazebo_mesh_pick_owner_20261209: 'Codex owns Gazebo live pose feedback and the GUI screen for the existing mesh-foot workcells. Keep Claude’s other robot and benchmark trials on their current paths.'
         gazebo_mesh_pose_20261209: 'The Gazebo Display bridge discovers a supported loose mesh body using the world URI resolver and drops invalid or stale poses. A focused test exercises the published stepped mesh world and verifies stale poses are removed. Live Gazebo mesh pickup and release remain pending.'
         mesh_payload_owner_20261203: 'Codex owns the MuJoCo collision and planning path for rigid payloads with authored mesh segments and a declared primitive pinch surface. Preserve existing source workcells and Claude’s navigation files.'

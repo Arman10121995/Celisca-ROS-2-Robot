@@ -527,6 +527,12 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     PyBullet the same day: the shared convex parts, 3/3 and 3/3 within 7.4 mm, after its static world stopped
     keeping a copy of a payload's mesh colliders (the part had rested on its own copy). Isaac the same day: the same
     parts as inline convex-hull USD meshes, 3/3 and 3/3 within 5.5 mm.
+    On December 9 and 17 Gazebo Fortress completed one normal GUI placement
+    of each part. Converting the collision triangles to STL supplies the
+    normals DART requires. The measured lifts were 95.9 and 95.7 mm.
+    Both parts settled upright on the destination. Gazebo shutdown still
+    needed signal escalation in both trials.
+    [Gazebo reports](docs/status/evidence/r57-mesh-payload-2026-12-07/README.md#gazebo-fortress).
   - 2026-11-22: the MuJoCo fixed-arm workcell publishes a calibrated
     overhead RGB-D camera. The existing pick-and-place panel can plan a
     Panda cube grasp from three fresh camera estimates. The normal GUI

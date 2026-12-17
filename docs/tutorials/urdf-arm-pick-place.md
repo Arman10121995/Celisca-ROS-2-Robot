@@ -97,7 +97,11 @@ into convex parts by `gen_mjcf_worlds.py` (CoACD, stored beside the world;
 otherwise collide the mesh's convex hull. The **Stepped part (mesh foot)**
 (`arm_pick_place_compound_mesh`, convex) and **Stepped part (arch foot)**
 (`arm_pick_place_compound_arch`, concave) world variants each passed the
-normal GUI pick and place 3/3 on MuJoCo, PyBullet and Isaac
+normal GUI pick and place 3/3 on MuJoCo, PyBullet and Isaac and once each
+on Gazebo Fortress. In **Display**, choose the URDF Panda and either
+variant. Press **Home**, select `pickup_stepped_mesh` or `pickup_stepped_arch`
+and `place_table`, then press **Run pick / place**. Check the final pose
+after retreat. These two examples use simulator truth
 ([receipt](../status/evidence/r57-mesh-payload-2026-12-07/README.md)).
 
 ## What it does

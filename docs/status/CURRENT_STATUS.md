@@ -1,5 +1,11 @@
 # Current Robot Lab status
 
+December 17 manipulation update. The URDF Panda has now placed both
+mesh-foot parts through the normal GUI on all four simulators. Gazebo
+Fortress completed one run per shape. Each part was upright, stationary
+and inside the support after retreat. Shutdown required signal escalation.
+[Workcell results](evidence/r57-mesh-payload-2026-12-07/README.md#gazebo-fortress).
+
 December 9 release evidence. The December 8 support matrix records 386
 measured robot, map, backend and task screens. The clean-container run at
 `41cd4d97` reproduced the golden comparison and observed Bumperbot missions
