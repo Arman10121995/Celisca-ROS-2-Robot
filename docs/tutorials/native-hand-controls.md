@@ -285,3 +285,25 @@ python3 docs/status/evidence/r58-allegro-urdf-2026-12-10/allegro_cycle.py
 - **Results.** PyBullet 3/3 and Isaac 3/3.
 - **Limit.** The grasp tolerates only a few millimetres of placement error.
 - **Details:** [receipt](../status/evidence/r58-allegro-urdf-2026-12-10/README.md).
+
+## The LEAP hand on PyBullet and Isaac (bench, URDF)
+
+The open-source LEAP right hand (dex-urdf, MIT) uses the same bench (`asset_leap_bench`, December 17, 2026):
+
+```bash
+python3 scripts/provision_hand_bench.py leap --download    # pinned dex-urdf; MIT
+ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_leap_bench \
+    simulator:=pybullet mode:=display map_name:=leap_bench        # or simulator:=isaac
+python3 docs/status/evidence/r58-leap-urdf-2026-12-17/hand_cycle.py leap_bench
+```
+
+- **Shared bench.** The two hands share one bench (`robot_lab_utils/hand_bench.py`) and one provisioner:
+  `provision_hand_bench.py allegro` installs the Allegro as before.
+- **Joints.** The sixteen source joints `0`…`15` are renamed `joint_0` … `joint_15`. Their servos keep the source
+  0.95 N·m.
+- **The cycle script.** It works for either hand: `hand_cycle.py leap_bench` or `hand_cycle.py allegro_bench`.
+- **The LEAP grasp.** A 40 mm block: the thumb closes, then the fingers. The release opens the fingers while
+  holding the thumb, then the thumb.
+- **Results.** PyBullet 3/3, Isaac 2/3.
+- **Isaac.** The fingers press on the thumb, and one run stopped on the articulation bound of the thumb roll.
+- **Details:** [receipt](../status/evidence/r58-leap-urdf-2026-12-17/README.md).

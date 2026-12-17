@@ -957,6 +957,15 @@ maps:
       has_2d_map: false
     spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
     notes: Allegro hand bench (R5.8, 2026-12-10) - the bench-mounted Allegro (asset_allegro_bench) at the origin, palm down, fingers along +x; a loose 50 mm, 100 g cube on a 30 mm post at (0.075, 0), top 2 mm under the palm at the lowest lift. Free body on PyBullet and Isaac. Lab fixture, not a calibrated workcell.
+  leap_bench:
+    gazebo:
+      world_name: leap_bench
+      world_package: robot_lab_maps
+      world_path: maps/leap_bench/worlds/leap_bench.world
+    map:
+      has_2d_map: false
+    spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
+    notes: LEAP hand bench (R5.8, 2026-12-17) - the bench-mounted LEAP hand (asset_leap_bench) at the origin, palm down, fingers along +x; a loose 40 mm, 100 g cube on a 12 mm post at (0.063, 0.02), top 5.2 mm under the palm at the lowest lift. Free body on PyBullet and Isaac. Lab fixture, not a calibrated workcell.
   arm_pick_place_lab:
     gazebo:
       world_name: arm_pick_place_lab

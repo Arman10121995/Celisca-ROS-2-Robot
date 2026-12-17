@@ -1,0 +1,159 @@
+{
+ "phases": {
+  "lower": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "close_0": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "close_1": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "lift": {
+   "status": "fault; holding last finite measured articulation",
+   "fault": "Measured articulation outside source bounds: joint_13"
+  },
+  "return": {
+   "status": "rejected: Requires current plant, fresh heartbeat and stopped base",
+   "fault": "Measured articulation outside source bounds: joint_13"
+  },
+  "open_0": {
+   "status": "rejected: Requires current plant, fresh heartbeat and stopped base",
+   "fault": "Measured articulation outside source bounds: joint_13"
+  },
+  "open_1": {
+   "status": "rejected: Requires current plant, fresh heartbeat and stopped base",
+   "fault": "Measured articulation outside source bounds: joint_13"
+  },
+  "open_2": {
+   "status": "rejected: Requires current plant, fresh heartbeat and stopped base",
+   "fault": "Measured articulation outside source bounds: joint_13"
+  },
+  "raise": {
+   "status": "rejected: Requires current plant, fresh heartbeat and stopped base",
+   "fault": "Measured articulation outside source bounds: joint_13"
+  }
+ },
+ "samples": {
+  "start": {
+   "x": 0.06300130486488342,
+   "y": 0.019998861476778984,
+   "z": 0.26015961170196533,
+   "tilt": 6.0887940710523e-05
+  },
+  "close_0": {
+   "x": 0.06324190646409988,
+   "y": 0.01998795010149479,
+   "z": 0.2601608633995056,
+   "tilt": 0.00012791627551116033
+  },
+  "close_1": {
+   "x": 0.06470412760972977,
+   "y": 0.013468757271766663,
+   "z": 0.26086175441741943,
+   "tilt": 0.04884622158208814
+  },
+  "closed": {
+   "x": 0.06470412760972977,
+   "y": 0.013468757271766663,
+   "z": 0.26086175441741943,
+   "tilt": 0.04884622158208814
+  },
+  "lifted": {
+   "x": 0.06434205919504166,
+   "y": 0.012440947815775871,
+   "z": 0.27151232957839966,
+   "tilt": 0.10774363927222708
+  },
+  "held": {
+   "x": 0.0643218457698822,
+   "y": 0.01243095938116312,
+   "z": 0.27149057388305664,
+   "tilt": 0.10790288973963826
+  },
+  "returned": {
+   "x": 0.06446344405412674,
+   "y": 0.012431954964995384,
+   "z": 0.2710174024105072,
+   "tilt": 0.10718006952931464
+  },
+  "open_0": {
+   "x": 0.06452815979719162,
+   "y": 0.012457276694476604,
+   "z": 0.2706499397754669,
+   "tilt": 0.10696717267440355
+  },
+  "open_1": {
+   "x": 0.06459569931030273,
+   "y": 0.012481597252190113,
+   "z": 0.2702835500240326,
+   "tilt": 0.10684591958858368
+  },
+  "open_2": {
+   "x": 0.06466185301542282,
+   "y": 0.012507462874054909,
+   "z": 0.2699153423309326,
+   "tilt": 0.10692296320292384
+  },
+  "released": {
+   "x": 0.06473051756620407,
+   "y": 0.012533865869045258,
+   "z": 0.26955556869506836,
+   "tilt": 0.10708782754985591
+  },
+  "settled": {
+   "x": 0.06473046541213989,
+   "y": 0.012533874250948429,
+   "z": 0.2695555090904236,
+   "tilt": 0.10708914763171497
+  }
+ },
+ "closed_joints": {
+  "hand_lift": -0.0,
+  "joint_0": -0.002,
+  "joint_1": 1.78,
+  "joint_10": -0.0,
+  "joint_11": -0.0,
+  "joint_12": 1.899,
+  "joint_13": -0.474,
+  "joint_14": 0.114,
+  "joint_15": -0.0,
+  "joint_2": -0.001,
+  "joint_3": -0.0,
+  "joint_4": -0.001,
+  "joint_5": 1.613,
+  "joint_6": 0.001,
+  "joint_7": -0.0,
+  "joint_8": -0.001,
+  "joint_9": 1.848
+ },
+ "checks": {
+  "grasp": true,
+  "lift": false,
+  "hold": true,
+  "returned": false,
+  "release": true
+ },
+ "passed": false,
+ "lift_measured": [
+  -2.6334207632316975e-06,
+  0.015071303583681583
+ ],
+ "rise_m": 0.0114,
+ "hold_slip_m": 0.0,
+ "hold_max_tilt_rad": 0.1079,
+ "release_motion_m": 0.0015,
+ "final_offset_from_start_m": 0.0121,
+ "grasp_shift_m": 0.0068,
+ "faults": [
+  "Measured articulation outside source bounds: joint_13",
+  "Measured articulation outside source bounds: joint_13",
+  "Measured articulation outside source bounds: joint_13",
+  "Measured articulation outside source bounds: joint_13",
+  "Measured articulation outside source bounds: joint_13",
+  "Measured articulation outside source bounds: joint_13"
+ ]
+}
