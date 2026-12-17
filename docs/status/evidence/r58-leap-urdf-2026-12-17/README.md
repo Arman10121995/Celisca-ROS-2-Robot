@@ -196,6 +196,10 @@ articulation initialized and before any command (`thumb-pybullet.json`). The cau
 on the palm-down thumb before the hold engages is the likely one. Every cycle's thumb stage starts from wherever
 the thumb is, and it did not affect any run.
 
+**Isaac runtime build.** The Isaac runs used the runtime installed at 11:23 that day. It was built from a tree that
+held Codex's uncommitted TIAGo options, a parked-wheel hold and position-drive scaling. Both are gated by contract
+keys (`isaac_park_wheels`, `isaac_position_gain_scale`) that the LEAP contract does not set, so neither was active.
+
 ## Limits
 
 - **Isaac.** 2/3; the finger–thumb contact remains (above).
