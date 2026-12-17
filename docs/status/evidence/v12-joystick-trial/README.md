@@ -34,11 +34,32 @@ What is here:
    - **Closing the window:** stops the drive and publishes a final zero.
 
 **The ROS joystick path is separate.** `joystick_teleop.launch.py` runs
-`joy_node` and `joy_teleop`, with deadman button 5 and output on
-`input_joy/cmd_vel_stamped`. `joy_node` opens `device_id: 0`, and on this
-host that is the touch panel, so a gamepad plugged in later (probably
-`js1`) does not reach that path. The trial covers the GUI path. The recorder
-also logs `/joy` so the other path's state is on record.
+`joy_node` and `joy_teleop` in every simulation (`enable_joystick` defaults
+to true):
+
+- **Route.** Hold button 5 (the deadman) and move the sticks: axis 1 drives,
+  axis 3 turns. `joy_teleop` publishes `input_joy/cmd_vel_stamped`;
+  `twist_relay` and the twist_mux `joystick_relay` carry it to `joy_vel`.
+- **Device.** `joy_node` (ros-humble-joy 3.3.0) opens SDL joystick index
+  `device_id: 0`, not `/dev/input/js0`. SDL lists only devices udev tags
+  `ID_INPUT_JOYSTICK`. On this host it lists none: the touch panel at
+  `js0` is tagged a mouse (`sdl-enumeration-2026-12-17.txt`). So a gamepad
+  plugged in becomes index 0 and reaches this path with the present
+  configuration.
+- **Correction, December 17.** This README first said `device_id: 0` was the
+  touch panel and a new gamepad would not reach this path. That was wrong:
+  it confused SDL's index with the `js` number.
+- **Stop.** Releasing the deadman stops the path: `joy_teleop` stops
+  publishing, the mux drops `joy_vel` after its 0.5 s timeout, and the base
+  controller zeroes after its own 0.5 s command timeout.
+- **Priority over the GUI.** `joy_vel` has mux priority 99, above the GUI's
+  `/key_vel` at 90. **GUI Space does not stop a held deadman.** The GUI
+  publishes one zero on `/key_vel`, and the joystick source outranks it.
+  Only the `safety_stop` lock (priority 255) outranks both. This is the
+  usual deadman design, but an operator relying on Space must know it.
+  Step 8 records it.
+
+The recorder logs `/joy` and `input_joy/cmd_vel_stamped` for this path.
 
 ## Checklist
 
@@ -67,6 +88,7 @@ press Enter **at the moment** it happens.
 | 5 Replug | Plug it back in; leave the stick centred for 3 s, then drive a little. | — | no motion while centred; the stick works again |
 | 6 Space | Drive forward, press Space in the GUI and keep the stick pushed 2 s, then release and push again. | `s` | the base stops and stays stopped while the stick is held; it drives again only after the stick returned to centre |
 | 7 Close | Re-enable, drive forward and close the GUI window. | `c` | the base stops |
+| 8 ROS path | Restart the GUI, leave Keyboard/joystick input off. Hold button 5 and push the left stick forward 2 s, then release button 5 with the stick still pushed. Then hold button 5 and drive again, and press Space in the GUI while driving. | `d`, then `s` | moves only while button 5 is held; after `d` the base stops within about 1 s; Space is expected **not** to stop it (priority 99 over 90) |
 
 **Finish.** Press Ctrl-C in the recorder.
 
@@ -107,4 +129,6 @@ commands, 35 mux outputs and 502 truth samples. The base reached 0.200 m/s.
 - `joystick_recorder.py`, the trial recorder.
 - `dry_run_feed.py` and `run_dry.sh`, the dry run.
 - `dry-run-summary.json`, the dry run's summary.
+- `sdl-enumeration-2026-12-17.txt`, what `joy_node`'s SDL lists on this host
+  (no devices, the touch panel excluded).
 - `runtime-sha256.txt`: hashes of the dry run's logs and trial, on the SSD under `robot_lab_runtime/v12-joystick-dry-20261210`.

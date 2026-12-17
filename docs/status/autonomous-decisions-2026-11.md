@@ -473,3 +473,6 @@ choices.
 | 12-10 | I8 | Corrected the release check to judge against the set-down pose | The grasp check already bounds the shift while closing; the start-pose comparison failed a run whose release did not move the box |
 | 12-10 | I8 | Closed the fingers before the thumb | On Isaac the thumb, swinging in from +y, shoved the box 28 mm in 2 of 3 one-stage runs |
 | 12-10 | I8 | Left the other hands and the Stretch on MuJoCo | Each needs its own URDF source, wrapper and grasp design; stretch_urdf is Clear BSD, so its port is possible later |
+| 12-17 | V12 | Kept `joy_node` at `device_id: 0` and corrected the kit's claim that it opens the touch panel | `joy_node` 3.3.0 opens SDL index 0, not `js0`; SDL lists no device on this host because udev tags the panel a mouse, so a gamepad plugged in becomes index 0 |
+| 12-17 | V12 | Documented, not changed, that GUI Space does not override a held ROS deadman; added checklist step 8 and a `d` event | The deadman source outranks `/key_vel` in twist_mux (99 over 90); changing the real robot's stop priorities without a physical trial was not justified |
+| 12-17 | V6 | Left the Isaac TIAGo parked-wheel hold to Codex | Codex has the change and its runs uncommitted in the tree today (`v6-tiago-park-2026-12-17`) |

@@ -7,7 +7,8 @@ for the separate ROS joystick path, /joy and input_joy/cmd_vel_stamped, with mon
 types one letter + Enter at each event (README.md):
   e  joystick enabled in the GUI          u  gamepad unplugged while driving
   r  stick released to neutral            s  Space pressed while driving
-  c  GUI window closed while driving      any other text is kept as a note
+  c  GUI window closed while driving      d  ROS-path deadman (button 5) released
+  any other text is kept as a note
 Ctrl-C writes <out>/trial.jsonl and <out>/summary.json. For each event the summary gives the time until the mux
 output is zero and until the base has stopped by truth (speed below 0.01 m/s and 0.02 rad/s).
 usage: joystick_recorder.py <out-dir>
@@ -20,7 +21,7 @@ from sensor_msgs.msg import Joy
 from geometry_msgs.msg import TwistStamped, Twist
 from nav_msgs.msg import Odometry
 
-EVENTS = dict(e='enable', r='neutral', u='unplug', s='space', c='close')
+EVENTS = dict(e='enable', r='neutral', u='unplug', s='space', c='close', d='deadman')
 ZERO, STOPPED_V, STOPPED_W = 1e-3, .01, .02
 
 
@@ -30,7 +31,7 @@ def moving(row):
 
 def summarize(rows):
     gui = [r for r in rows if r['kind'] == 'gui']; mux = [r for r in rows if r['kind'] == 'mux']
-    truth = [r for r in rows if r['kind'] == 'truth']
+    truth = [r for r in rows if r['kind'] == 'truth']; teleop = [r for r in rows if r['kind'] == 'teleop']
     summary = dict(gui_commands=len(gui), gui_moving=sum(map(moving, gui)), joy_messages=sum(r['kind'] == 'joy' for r in rows),
                    ros_teleop_moving=sum(moving(r) for r in rows if r['kind'] == 'teleop'),
                    max_truth_speed=max((r['v'] for r in truth), default=None),
@@ -41,10 +42,12 @@ def summarize(rows):
         zero = next((r['wall']-t0 for r in mux if r['wall'] >= t0 and not moving(r)), None)
         stopped = next((r['wall']-t0 for r in truth if r['wall'] >= t0 and r['v'] < STOPPED_V and abs(r['w']) < STOPPED_W), None)
         later_motion = [r for r in gui if r['wall'] > t0+1. and moving(r)]
+        later_teleop = [r for r in teleop if r['wall'] > t0+1. and moving(r)]
         summary['events'].append(dict(event=EVENTS.get(note['text'], note['text']), moving_before=commanded,
                                       mux_zero_after_s=None if zero is None else round(zero, 3),
                                       base_stopped_after_s=None if stopped is None else round(stopped, 3),
-                                      gui_motion_resumed_after_s=round(later_motion[0]['wall']-t0, 3) if later_motion else None))
+                                      gui_motion_resumed_after_s=round(later_motion[0]['wall']-t0, 3) if later_motion else None,
+                                      ros_motion_resumed_after_s=round(later_teleop[0]['wall']-t0, 3) if later_teleop else None))
     return summary
 
 

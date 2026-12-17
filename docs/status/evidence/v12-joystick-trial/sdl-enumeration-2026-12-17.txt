@@ -1,0 +1,9 @@
+# 2026-12-17, this host, no gamepad attached
+$ ls /dev/input/js*
+/dev/input/js0
+$ udevadm info -q property -n /dev/input/js0 | grep ID_INPUT
+ID_INPUT=1
+ID_INPUT_MOUSE=1
+$ joy_enumerate_devices   # ros-humble-joy 3.3.0-1jammy.20261106.181841, SDL2 2.0.20+dfsg-2ubuntu1.22.04.2
+ID : GUID                             : GamePad : Mapped : Joystick Device Name
+-------------------------------------------------------------------------------
