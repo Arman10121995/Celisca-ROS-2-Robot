@@ -1029,12 +1029,18 @@ def _build_simulation_actions(context):
 
     # Older Cyclone builds exhaust their automatic participant range in a
     # full Nav2/SLAM graph. Preserve any operator-supplied discovery config.
+    relay_env = {}
     if not context.environment.get("CYCLONEDDS_URI"):
+        discovery = ('<Discovery><ParticipantIndex>auto</ParticipantIndex>'
+                     '<MaxAutoParticipantIndex>99</MaxAutoParticipantIndex></Discovery>')
         actions.append(SetEnvironmentVariable(
-            "CYCLONEDDS_URI", '<CycloneDDS><Domain><Discovery>'
-            '<ParticipantIndex>auto</ParticipantIndex>'
-            '<MaxAutoParticipantIndex>99</MaxAutoParticipantIndex>'
-            '</Discovery></Domain></CycloneDDS>'))
+            "CYCLONEDDS_URI", f'<CycloneDDS><Domain>{discovery}</Domain></CycloneDDS>'))
+        # Only the Display arm relay owns a reliable writer per joint. Once
+        # the bridge exits, lingering separately on every final setpoint
+        # can outlast the launch shutdown deadline.
+        relay_env['CYCLONEDDS_URI'] = (
+            f'<CycloneDDS><Domain>{discovery}<Internal><WriterLingerDuration>50 ms'
+            '</WriterLingerDuration></Internal></Domain></CycloneDDS>')
 
     if mode_name == "display":
         # Display mode visualizes what was selected in the chosen simulator's
@@ -1180,6 +1186,7 @@ def _build_simulation_actions(context):
                     arguments=['%s@std_msgs/msg/Float64]ignition.msgs.Double' % hold_command_topic(robot_name, joint)
                                for joint in joints]))
                 actions.append(Node(package='robot_lab_bringup', executable='urdf_gazebo_articulation.py',
+                    additional_env=relay_env,
                     parameters=[{'use_sim_time': _as_bool(use_sim_time, True), 'model_path': model_path,
                                  'robot_name': robot_name,
                                  'articulation_config': json.dumps(robot_config['articulation'], sort_keys=True)}],

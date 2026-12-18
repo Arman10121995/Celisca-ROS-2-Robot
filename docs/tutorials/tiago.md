@@ -120,12 +120,16 @@ same rigid-scene and source-servo guards as joint planning. The GUI reports
 the measured final error; a [20 mm reach in `nav_empty`](../status/evidence/tiago-cartesian-2026-11-20/README.md)
 settled within 0.15 mm. Use the separate Fetch panel for grasping objects.
 
-## Fetch an object (MuJoCo, PyBullet)
+## Fetch an object (MuJoCo, PyBullet, Isaac Sim)
 
 In world `mobile_fetch_lab`, the **Mobile arm** page's **Fetch** section
 makes TIAGo do the whole task. It drives to `pickup_table`, picks
 `fetch_block`, carries it to `drop_table` and places it. Base and arm never
-move together. Object poses come from simulator truth. The
+move together. For the measured Isaac Sim run, enable experimental
+profiles, use Display, keep the simulator pose and the 0.10 m lift,
+and wait for **Home (direct)** to finish before pressing **Run fetch**.
+The [GUI delivery](../status/evidence/v6-tiago-park-2026-12-17/README.md)
+took 174.61 seconds on the Jetson. The
 [pick-and-place tutorial](urdf-arm-pick-place.md#fetch-with-tiago-mobile-manipulation)
 covers the run, the checks and the limits.
 
@@ -163,6 +167,20 @@ contact pairs. These are declared import approximations. Do not call this
 calibrated or identical dynamics. In the short MuJoCo drive screen, a
 0.12 m/s request reached about 0.079 m/s; source joint friction/damping and
 the original effort envelope remain intact.
+
+The Isaac TIAGo profile enables `isaac_park_wheels`. When both wheel
+commands are zero and both measured speeds fall below 0.05 rad/s, the
+controller records the wheel angles. It counters subsequent encoder
+drift with a correction capped at 0.04 rad/s through the existing wheel
+drives. A turn or forward command releases both wheels. A reset or lost
+articulation command stream clears the recorded angles. The profile uses
+32 position and 8 velocity iterations for this PhysX articulation.
+The lab increases wrist stiffness eightfold so the loaded wrist can
+settle within 0.010 rad. Each finger uses half stiffness to avoid
+squeezing the block sideways. Damping scales with the square root of
+each stiffness ratio. The effort limits stay unchanged.
+The [Isaac trials](../status/evidence/v6-tiago-park-2026-12-17/README.md)
+record the parked base, drive, grasp and lift measurements separately.
 
 Isaac explicitly binds the source scalar link-friction values to original
 colliders, including fixed caster frames and instanced collision meshes.

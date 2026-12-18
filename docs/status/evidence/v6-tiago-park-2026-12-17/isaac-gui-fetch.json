@@ -1,0 +1,639 @@
+{
+  "robot": "asset_pal_tiago",
+  "simulator": "isaac",
+  "map": "mobile_fetch_lab",
+  "mode": "display",
+  "experimental": true,
+  "steps": [
+    {
+      "pressed": "Home (direct)",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "home",
+      "targets": {
+        "torso_lift_joint": 0.15,
+        "arm_1_joint": 0.5,
+        "arm_2_joint": -1.34,
+        "arm_3_joint": -0.48,
+        "arm_4_joint": 1.94,
+        "arm_5_joint": -1.49,
+        "arm_6_joint": 1.37,
+        "arm_7_joint": 0.0,
+        "gripper_left_finger_joint": 0.04,
+        "gripper_right_finger_joint": 0.04,
+        "head_1_joint": 0.0,
+        "head_2_joint": 0.0
+      },
+      "settled_s": 23.31,
+      "measured": {
+        "arm_1_joint": 0.5,
+        "arm_2_joint": -1.3183,
+        "arm_3_joint": -0.48,
+        "arm_4_joint": 1.9399,
+        "arm_5_joint": -1.4615,
+        "arm_6_joint": 1.37,
+        "arm_7_joint": 0.0,
+        "gripper_left_finger_joint": 0.0399,
+        "gripper_right_finger_joint": 0.0401,
+        "head_1_joint": -0.0,
+        "head_2_joint": 0.0,
+        "torso_lift_joint": 0.15
+      }
+    },
+    {
+      "pressed": "Run fetch",
+      "button_state": "()",
+      "page_status": "executing bounded articulation targets"
+    }
+  ],
+  "passed": true,
+  "request": {
+    "object": "fetch_block",
+    "support": "drop_table",
+    "pose_source": "truth",
+    "wall_timeout_s": 460.0
+  },
+  "task_stages": [
+    {
+      "phase": "idle",
+      "stage": null,
+      "drive_phase": null,
+      "wall_seconds": 34.59,
+      "message": "Select an object and a support, then request a pick and place.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "to_object",
+      "drive_phase": "to_object",
+      "wall_seconds": 60.7,
+      "message": "To object paused while the arm settles.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "open",
+      "drive_phase": "pick",
+      "wall_seconds": 89.68,
+      "message": "Planned 5 pick stages; executing.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "above_object",
+      "drive_phase": "pick",
+      "wall_seconds": 90.53,
+      "message": "Stage above_object",
+      "last_completed": {
+        "stage": "open",
+        "seconds": 0.01,
+        "object_truth": [
+          1.45,
+          -0.0,
+          0.575
+        ],
+        "tcp_estimate": [
+          0.9966,
+          0.1837,
+          0.7729
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "down_to_grasp",
+      "drive_phase": "pick",
+      "wall_seconds": 116.57,
+      "message": "Stage down_to_grasp",
+      "last_completed": {
+        "stage": "above_object",
+        "seconds": 26.19,
+        "object_truth": [
+          1.45,
+          -0.0,
+          0.575
+        ],
+        "tcp_estimate": [
+          1.4495,
+          0.0027,
+          0.6772
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "close",
+      "drive_phase": "pick",
+      "wall_seconds": 120.96,
+      "message": "Stage close",
+      "last_completed": {
+        "stage": "down_to_grasp",
+        "seconds": 4.15,
+        "object_truth": [
+          1.45,
+          -0.0,
+          0.575
+        ],
+        "tcp_estimate": [
+          1.4517,
+          -0.0008,
+          0.6325
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "lift",
+      "drive_phase": "pick",
+      "wall_seconds": 123.25,
+      "message": "Stage lift",
+      "last_completed": {
+        "stage": "close",
+        "seconds": 3.2,
+        "object_truth": [
+          1.4513,
+          0.0,
+          0.575
+        ],
+        "tcp_estimate": [
+          1.4497,
+          -0.0003,
+          0.6291
+        ],
+        "passed": true,
+        "finger_positions": [
+          0.0196,
+          0.0203
+        ],
+        "reason": ""
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "carry",
+      "drive_phase": "carry",
+      "wall_seconds": 132.7,
+      "message": "Phase carry",
+      "last_completed": {
+        "stage": "lift",
+        "seconds": 9.38,
+        "object_truth": [
+          1.4516,
+          0.0004,
+          0.6743
+        ],
+        "tcp_estimate": [
+          1.4497,
+          -0.0001,
+          0.7285
+        ],
+        "passed": true,
+        "rise_m": 0.0993,
+        "hold_drift_m": 0.0,
+        "reason": ""
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "over_support",
+      "drive_phase": "place",
+      "wall_seconds": 200.36,
+      "message": "Planned 4 place stages; executing.",
+      "last_completed": {
+        "stage": "lift",
+        "seconds": 9.38,
+        "object_truth": [
+          1.4516,
+          0.0004,
+          0.6743
+        ],
+        "tcp_estimate": [
+          1.4497,
+          -0.0001,
+          0.7285
+        ],
+        "passed": true,
+        "rise_m": 0.0993,
+        "hold_drift_m": 0.0,
+        "reason": ""
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "lower",
+      "drive_phase": "place",
+      "wall_seconds": 202.77,
+      "message": "Stage lower",
+      "last_completed": {
+        "stage": "over_support",
+        "seconds": 1.94,
+        "object_truth": [
+          0.4478,
+          2.0492,
+          0.675
+        ],
+        "tcp_estimate": [
+          0.4477,
+          2.0494,
+          0.7291
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "release",
+      "drive_phase": "place",
+      "wall_seconds": 209.86,
+      "message": "Stage release",
+      "last_completed": {
+        "stage": "lower",
+        "seconds": 7.6,
+        "object_truth": [
+          0.4507,
+          2.0512,
+          0.577
+        ],
+        "tcp_estimate": [
+          0.4504,
+          2.0512,
+          0.6313
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "retreat",
+      "drive_phase": "place",
+      "wall_seconds": 211.09,
+      "message": "Stage retreat",
+      "last_completed": {
+        "stage": "release",
+        "seconds": 1.62,
+        "object_truth": [
+          0.4503,
+          2.0499,
+          0.5753
+        ],
+        "tcp_estimate": [
+          0.4501,
+          2.0501,
+          0.6294
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "clear",
+      "drive_phase": "clear",
+      "wall_seconds": 219.26,
+      "message": "Phase clear",
+      "last_completed": {
+        "stage": "retreat",
+        "seconds": 8.18,
+        "object_truth": [
+          0.4477,
+          2.0444,
+          0.575
+        ],
+        "tcp_estimate": [
+          0.4496,
+          2.0496,
+          0.7279
+        ],
+        "passed": true,
+        "final_pose": [
+          0.4477,
+          2.0444,
+          0.575
+        ],
+        "height_error_m": -0.0,
+        "inside_support": true,
+        "orientation_aligned": true,
+        "moved_last_s_m": 0.0,
+        "reason": ""
+      }
+    },
+    {
+      "phase": "idle",
+      "stage": null,
+      "drive_phase": null,
+      "wall_seconds": 235.64,
+      "message": "Placed fetch_block on drop_table",
+      "last_completed": null
+    }
+  ],
+  "page_selected": true,
+  "rows": [
+    "J1 \u00b7 torso_lift_joint",
+    "J2 \u00b7 arm_1_joint",
+    "J3 \u00b7 arm_2_joint",
+    "J4 \u00b7 arm_3_joint",
+    "J5 \u00b7 arm_4_joint",
+    "J6 \u00b7 arm_5_joint",
+    "J7 \u00b7 arm_6_joint",
+    "J8 \u00b7 arm_7_joint",
+    "J9 \u00b7 gripper_left_finger_joint",
+    "J10 \u00b7 gripper_right_finger_joint",
+    "J11 \u00b7 head_1_joint",
+    "J12 \u00b7 head_2_joint"
+  ],
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=display map_name:=mobile_fetch_lab robot_model:=asset_pal_tiago simulator:=isaac gui:=false perception:=none allow_experimental_assets:=true",
+  "launch_profile_sha256": "1a29236891a0863c2e850e7ff67b369c6f2240b9e23e5c83c9323a7d3ec8a9c6",
+  "model_sha256": "6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3",
+  "pick_place": {
+    "result": {
+      "schema": "robot_lab.pick_place_result.v1",
+      "outcome": "succeeded",
+      "passed": true,
+      "object_pose_reference": "source_collision_center",
+      "message": "Placed fetch_block on drop_table",
+      "request": {
+        "object": "fetch_block",
+        "support": "drop_table",
+        "lift": 0.1,
+        "pose_source": "truth"
+      },
+      "object": "fetch_block",
+      "support": "drop_table",
+      "object_start": [
+        1.4500046968460083,
+        -1.818073997128522e-06,
+        0.5749996900558472
+      ],
+      "plan": {
+        "transit": "straight",
+        "pick_base": [
+          0.83,
+          -0.0,
+          0.0
+        ],
+        "place_base": [
+          0.45,
+          1.43,
+          1.571
+        ],
+        "place_xy": [
+          0.45,
+          2.05
+        ],
+        "grasp_width_m": 0.04,
+        "pick_base_measured": [
+          0.8067,
+          0.0011,
+          0.0,
+          -0.0287
+        ],
+        "carry_direct_drive": {
+          "speed_scale": 1.0,
+          "ramp_seconds": 0.0
+        },
+        "place_base_measured": [
+          0.4509,
+          1.4052,
+          0.0,
+          1.5904
+        ],
+        "place_centre": [
+          0.45,
+          2.05,
+          0.5750086264156182
+        ],
+        "place_orientation": [
+          0.6931328733463341,
+          -2.6461033151355196e-05,
+          0.00015206937008861878,
+          0.7208098196205259
+        ]
+      },
+      "stages": [
+        {
+          "phase": "to_object_arrived",
+          "final_pose": [
+            0.8067,
+            0.0011,
+            0.0,
+            -0.0287
+          ]
+        },
+        {
+          "phase": "to_object",
+          "seconds": 28.11
+        },
+        {
+          "stage": "open",
+          "seconds": 0.01,
+          "object_truth": [
+            1.45,
+            -0.0,
+            0.575
+          ],
+          "tcp_estimate": [
+            0.9966,
+            0.1837,
+            0.7729
+          ],
+          "passed": true
+        },
+        {
+          "stage": "above_object",
+          "seconds": 26.19,
+          "object_truth": [
+            1.45,
+            -0.0,
+            0.575
+          ],
+          "tcp_estimate": [
+            1.4495,
+            0.0027,
+            0.6772
+          ],
+          "passed": true
+        },
+        {
+          "stage": "down_to_grasp",
+          "seconds": 4.15,
+          "object_truth": [
+            1.45,
+            -0.0,
+            0.575
+          ],
+          "tcp_estimate": [
+            1.4517,
+            -0.0008,
+            0.6325
+          ],
+          "passed": true
+        },
+        {
+          "stage": "close",
+          "seconds": 3.2,
+          "object_truth": [
+            1.4513,
+            0.0,
+            0.575
+          ],
+          "tcp_estimate": [
+            1.4497,
+            -0.0003,
+            0.6291
+          ],
+          "passed": true,
+          "finger_positions": [
+            0.0196,
+            0.0203
+          ],
+          "reason": ""
+        },
+        {
+          "stage": "lift",
+          "seconds": 9.38,
+          "object_truth": [
+            1.4516,
+            0.0004,
+            0.6743
+          ],
+          "tcp_estimate": [
+            1.4497,
+            -0.0001,
+            0.7285
+          ],
+          "passed": true,
+          "rise_m": 0.0993,
+          "hold_drift_m": 0.0,
+          "reason": ""
+        },
+        {
+          "phase": "pick",
+          "seconds": 44.25
+        },
+        {
+          "phase": "carry_arrived",
+          "final_pose": [
+            0.4509,
+            1.4052,
+            0.0,
+            1.5904
+          ],
+          "max_carry_drift_m": 0.0048
+        },
+        {
+          "phase": "carry",
+          "seconds": 66.9
+        },
+        {
+          "stage": "over_support",
+          "seconds": 1.94,
+          "object_truth": [
+            0.4478,
+            2.0492,
+            0.675
+          ],
+          "tcp_estimate": [
+            0.4477,
+            2.0494,
+            0.7291
+          ],
+          "passed": true
+        },
+        {
+          "stage": "lower",
+          "seconds": 7.6,
+          "object_truth": [
+            0.4507,
+            2.0512,
+            0.577
+          ],
+          "tcp_estimate": [
+            0.4504,
+            2.0512,
+            0.6313
+          ],
+          "passed": true
+        },
+        {
+          "stage": "release",
+          "seconds": 1.62,
+          "object_truth": [
+            0.4503,
+            2.0499,
+            0.5753
+          ],
+          "tcp_estimate": [
+            0.4501,
+            2.0501,
+            0.6294
+          ],
+          "passed": true
+        },
+        {
+          "stage": "retreat",
+          "seconds": 8.18,
+          "object_truth": [
+            0.4477,
+            2.0444,
+            0.575
+          ],
+          "tcp_estimate": [
+            0.4496,
+            2.0496,
+            0.7279
+          ],
+          "passed": true,
+          "final_pose": [
+            0.4477,
+            2.0444,
+            0.575
+          ],
+          "height_error_m": -0.0,
+          "inside_support": true,
+          "orientation_aligned": true,
+          "moved_last_s_m": 0.0,
+          "reason": ""
+        },
+        {
+          "phase": "place",
+          "seconds": 19.68
+        },
+        {
+          "phase": "clear_arrived",
+          "final_pose": [
+            0.4623,
+            0.831,
+            0.0,
+            1.5891
+          ]
+        },
+        {
+          "phase": "clear",
+          "seconds": 15.68
+        }
+      ],
+      "mobile": true,
+      "interlock": {
+        "max_base_speed_in_arm_phases": 0.002940397263571242,
+        "max_base_turn_in_arm_phases": 0.01327921218742873,
+        "drive_ticks_with_articulation_active": 13,
+        "drive_ticks": 476
+      },
+      "transit": "straight",
+      "pose_source": "truth",
+      "perceived": null,
+      "phase": "clear",
+      "seconds": 174.61,
+      "plant_id": "5245062d53b448b9b79cb20b45bf8b06",
+      "model_sha256": "6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3",
+      "finished": "2026-12-17T11:38:55",
+      "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261217T113855_fetch_block.json"
+    },
+    "page_status": "idle: Placed fetch_block on drop_table\nLast: succeeded \u00b7 /workspace/molar/robot_lab_runtime/pick-place/20261217T113855_fetch_block.json"
+  },
+  "launch_returncode": 0
+}

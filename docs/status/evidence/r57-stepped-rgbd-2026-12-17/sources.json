@@ -1,0 +1,58 @@
+{
+  "base_revision": "f4c5967c",
+  "sources": {
+    "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "8c2d36623b01fea127024c4b88da5f97bdab683c1e88d9207974227d3de8e697",
+    "src/robot_lab_bringup/scripts/urdf_pick_place.py": "6dee143b436f4f030d0dea6f5263dbf44ebd1850dfa4638fb8910715b91b518b",
+    "src/robot_lab_maps/maps/arm_pick_place_compound/rgbd_targets.yaml": "c8d114c064cc6b14d8d20e2fde2e82f19de04a1ead2b135921b488d1cdbedb58",
+    "src/robot_lab_bringup/config/sim_maps.yaml": "b5e23a8a4cfa8a3f1cb7cf476f45c535fe570539a193dfe8e4f4a55b85b7305f",
+    "src/robot_lab_robots/config/installed_overlays.yaml": "b891cd17c46fdb4e2047475ba49eccf4f279a367c919c6ff5235e36be870054f",
+    "scripts/qualify_urdf_arm_gui.py": "facb498f2495afb7f92b33b075a35508ccb182463f907d5535bb8e5733e58e39"
+  },
+  "runs": {
+    "stepped-mujoco1": {
+      "path": "/workspace/molar/robot_lab_runtime/manipulation-20261217/stepped-mujoco1",
+      "hashes": {
+        "carrying.png": "d37c7ea539db149a8adbc758dca2f08ea8fed8a2680bb7de261fd7c752178600",
+        "ready.png": "b023671bdb0865087a6c32f5cabecaf146697130506e19572f38804234d7a52a",
+        "task-stages.jsonl": "4f17b11c07412ede046c03c55bfd3e20317d2656d0bf82c811c4600b8175f231",
+        "gui-output.log": "4cd5df6b5b38cab23e698ab9069682fc4ab68b5f058aac708490c935364b28e1",
+        "report.json": "ba91fc59c6edafe5d264033fc289d19fd178b46c1388bc7060829351150cfa8a",
+        "placed.png": "5e343b28a9cdfaea20ffd450bfb9a0e22eb6643725b447a89aa2d3badbc71fc1",
+        "launch-profile.json": "8393d4800b9c614421b7b7cc7b4334c44acdc4577bff83dafea84c17f2cd7557"
+      }
+    },
+    "stepped-pybullet1": {
+      "path": "/workspace/molar/robot_lab_runtime/manipulation-20261217/stepped-pybullet1",
+      "hashes": {
+        "carrying.png": "afbe0082c1936fc2669bfc8d5b1cef3d09ec8e7267eb3bf579b8773c149f7e7f",
+        "ready.png": "36da1e3422e486e54bdb2a741efc3f039895e73a6bc7f8e14630140545688a5f",
+        "task-stages.jsonl": "c8485a2cf3c422632e050fbd137270de542c54f1d116241e6c302b0e059981db",
+        "gui-output.log": "e4ce6affd616c2699652b6718a7e9de9fdda583cb4473a25b248a8beee6f441a",
+        "report.json": "dfaacd1be6aa6aeb4101071a34aed7c1cccafe5390e1519697563fe4120dedc0",
+        "placed.png": "75031c39707bfe008588f8350db29c3723abceac10de5c35e554e55750cd56d0",
+        "launch-profile.json": "627d933a013d9c2393ec84a9803f09ed612452ca063d39722ae3586e6304b668"
+      },
+      "frame_sha256": "0108bdac9813b6c987c5955241e9ded668387de1dde06dfc62ceb8414a6a22cd"
+    },
+    "stepped-pybullet2": {
+      "path": "/workspace/molar/robot_lab_runtime/manipulation-20261217/stepped-pybullet2",
+      "hashes": {
+        "carrying.png": "ecdfd7092e9fd266e2ab5098f4fab01b8b5a1850c99af499be490b5ff6685fc2",
+        "ready.png": "cdbfc3f445a41117f98abe4cf37e98d35f97206daa54e5e46b3551fbd5f3db61",
+        "task-stages.jsonl": "7191104c41aef498885a0b158ec617e721bc112e406e3beecd81d8f3fa6a5e23",
+        "gui-output.log": "90c54e740e73dbac5ac11dc7bbc62f04de1e0bfa16b8baaf9d7087b0f0605dcc",
+        "report.json": "d0ac2691ed4306d722d869af18922070c8f9386731731c425e2677d6df7b92f0",
+        "placed.png": "8de4868cac52583dedc4bb776357db67aec64042953892860470b94eb40b1722",
+        "launch-profile.json": "627d933a013d9c2393ec84a9803f09ed612452ca063d39722ae3586e6304b668"
+      },
+      "sources": {
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "dd16e5470f35f2355c954a56fef7297061d8d076cc11f182baef065936e939df",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "cdff9508c76dcedec6ce7e77682fc9a0eea633ce3677e277dbc24fb4b69fc86d",
+        "src/robot_lab_maps/maps/arm_pick_place_compound/rgbd_targets.yaml": "c8d114c064cc6b14d8d20e2fde2e82f19de04a1ead2b135921b488d1cdbedb58",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "b5e23a8a4cfa8a3f1cb7cf476f45c535fe570539a193dfe8e4f4a55b85b7305f",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "b891cd17c46fdb4e2047475ba49eccf4f279a367c919c6ff5235e36be870054f",
+        "scripts/qualify_urdf_arm_gui.py": "facb498f2495afb7f92b33b075a35508ccb182463f907d5535bb8e5733e58e39"
+      }
+    }
+  }
+}

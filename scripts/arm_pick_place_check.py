@@ -25,6 +25,7 @@ base and the arm interfere, from outside the node:
 """
 import argparse
 import json
+import math
 import sys
 import time
 
@@ -41,6 +42,9 @@ class Probe:
         self.node, self.arm, self.command, self.heartbeat, self.Twist = node, arm, command, heartbeat, Twist
         self.cmd = node.create_publisher(Twist, '/cmd_vel', 1)
         self.pose = None
+        self.odom_at = -math.inf
+        self.speed = 0.
+        self._carry_start = None
         node.create_subscription(Odometry, '/odom/ground_truth', self._odom, 10)
         self.report = {}
         self.drive_probe = self.arm_probe = None
@@ -48,6 +52,12 @@ class Probe:
     def _odom(self, message):
         p = message.pose.pose.position
         self.pose = (p.x, p.y)
+        velocity = message.twist.twist.linear
+        self.speed = math.hypot(velocity.x, velocity.y)
+        self.odom_at = time.monotonic()
+        if self.drive_probe and 'watch' in self.drive_probe:
+            probe = self.drive_probe
+            probe['peak_m'] = max(probe['peak_m'], math.dist(self.pose, probe['start']))
 
     def _head(self):
         return next((c['measured'] for c in self.arm.get('channels', []) if c['name'] == 'head_1_joint'), None)
@@ -55,7 +65,7 @@ class Probe:
     def tick(self, state):
         now = time.monotonic()
         if self.drive_probe is None and state.get('stage') == 'above_object' and self.pose and self.arm.get('active'):
-            self.drive_probe = dict(start=self.pose, until=now + 1.0, watch=now + 2.0,
+            self.drive_probe = dict(start=self.pose, until=now + 1.0, watch=now + 2.0, peak_m=0.,
                                     base_inhibited=bool(self.arm.get('base_inhibited')), arm_active=bool(self.arm.get('active')))
         if self.drive_probe and 'moved_m' not in self.drive_probe:
             if now < self.drive_probe['until']:
@@ -65,22 +75,37 @@ class Probe:
             elif now >= self.drive_probe['watch']:
                 start = self.drive_probe.pop('start')
                 self.drive_probe['moved_m'] = round(((self.pose[0] - start[0]) ** 2 + (self.pose[1] - start[1]) ** 2) ** 0.5, 4)
+                self.drive_probe['fresh'] = now - self.odom_at < .5
                 self.drive_probe.pop('until')
                 self.drive_probe.pop('watch')
                 self.report['cmd_vel_during_arm_motion'] = self.drive_probe
-        if (self.arm_probe is None and state.get('stage') == 'carry' and state.get('message', '').startswith('Phase carry')
+        # Waypoint progress replaces the phase announcement as soon as the
+        # base starts moving. Human-readable status is not a phase signal.
+        if (self.arm_probe is None and state.get('stage') == 'carry'
                 and self.arm.get('plant_id') and self._head() is not None):
-            # Wait until the base is really moving (the node waits for the arm to settle first).
-            if self.pose and getattr(self, '_carry_start', None) is None:
+            if self.pose and self._carry_start is None:
                 self._carry_start = self.pose
-            moved = self.pose and ((self.pose[0] - self._carry_start[0]) ** 2 + (self.pose[1] - self._carry_start[1]) ** 2) ** 0.5
-            if moved and moved > 0.1:
+            moved = self.pose and math.dist(self.pose, self._carry_start)
+            if moved and moved > 0.1 and now - self.odom_at < .5 and self.speed > .03:
                 head = self._head()
                 self.heartbeat.publish(Empty())
                 self.command.publish(String(data=json.dumps(dict(plant_id=self.arm['plant_id'],
                                                                  targets={'head_1_joint': head + 0.1}))))
-                self.arm_probe = dict(head_start=head, watch=now + 2.0)
+                self.arm_probe = dict(head_start=head, watch=now + 2.0, peak_rad=0.,
+                                      base_travel_m=moved, speed_mps=self.speed,
+                                      first_sample=self.arm.get('state_monotonic'))
+        if self.arm_probe and 'watch' in self.arm_probe and self._head() is not None:
+            probe = self.arm_probe
+            probe['peak_rad'] = max(probe['peak_rad'], abs(self._head() - probe['head_start']))
+            if (self.arm.get('state_monotonic') != probe['first_sample']
+                    and self.arm.get('status', '').startswith('rejected: Requires current plant')):
+                probe['rejected'] = True
         if self.arm_probe and 'head_moved_rad' not in self.arm_probe and now >= self.arm_probe['watch']:
+            if self._head() is None:
+                return
+            sample = self.arm.get('state_monotonic')
+            self.arm_probe['fresh'] = bool(sample and sample != self.arm_probe.pop('first_sample')
+                                           and now - sample < .5)
             self.arm_probe['head_moved_rad'] = round(abs(self._head() - self.arm_probe.pop('head_start')), 4)
             self.arm_probe.pop('watch')
             self.arm_probe['status_after'] = self.arm.get('status')
@@ -89,7 +114,8 @@ class Probe:
     def passed(self):
         drive = self.report.get('cmd_vel_during_arm_motion')
         arm = self.report.get('arm_target_during_carry')
-        return bool(drive and drive['moved_m'] < 0.01 and arm and arm['head_moved_rad'] < 0.01)
+        return bool(drive and drive['base_inhibited'] and drive['fresh'] and drive['peak_m'] < .01
+                    and arm and arm['fresh'] and arm.get('rejected') and arm['peak_rad'] < .01)
 
 
 def main():

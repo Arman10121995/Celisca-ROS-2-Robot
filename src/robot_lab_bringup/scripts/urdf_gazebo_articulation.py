@@ -12,6 +12,7 @@ measured pose. MOLAR keeps its own ros2_control relay (molar_gazebo_control.py).
 """
 import json
 import math
+import signal
 import time
 from pathlib import Path
 
@@ -80,12 +81,22 @@ class UrdfGazeboArticulation(Node):
 
 
 def main():
-    rclpy.init()
+    # Finish the current publish cycle before tearing down the joint
+    # publishers. A context shutdown in the middle of a cycle can hang
+    # this relay when all the Gazebo bridges exit together.
+    stopping = False
+
+    def request_stop(_signum, _frame):
+        nonlocal stopping
+        stopping = True
+
+    signal.signal(signal.SIGINT, request_stop)
+    signal.signal(signal.SIGTERM, request_stop)
+    rclpy.init(signal_handler_options=rclpy.SignalHandlerOptions.NO)
     node = UrdfGazeboArticulation()
     try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
+        while rclpy.ok() and not stopping:
+            rclpy.spin_once(node, timeout_sec=.1)
     finally:
         node.destroy_node()
         if rclpy.ok():

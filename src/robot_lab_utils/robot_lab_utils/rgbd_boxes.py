@@ -44,6 +44,11 @@ def bindings(document, *, allow_primitives=False):
                           hsv_high=high.astype(int).tolist(),depth_noise_m=noise)
         if primitives:
             result[name]['shape'] = shape
+            if 'foot_collision' in row:
+                foot = row['foot_collision']
+                if shape != 'cylinder' or not isinstance(foot, str) or not foot.strip():
+                    raise ValueError('A stepped target needs a cylindrical post and named box foot')
+                result[name]['foot_collision'] = foot
     return result
 
 
@@ -104,12 +109,33 @@ def estimate_primitive(rgb,depth,k,distortion,world_from_camera,binding):
         shape, description = 'box', 'Known-size upright colored box'
     position = [float(centre[0]), float(centre[1]), float(np.median(top[:, 2]) - known[2] / 2)]
     pixel_bound = float(np.max(values) / min(k[0, 0], k[1, 1]))
+    reference = f'collision_{shape}_center'
+    if 'foot_collision' in binding:
+        # A round lid gives no heading. Use the exposed rim of the lower
+        # rectangular face for yaw and require agreement with the lid.
+        foot_size = np.asarray(binding['foot_size_m'])
+        foot_z = position[2] - binding['post_center_z_m'] + binding['foot_top_z_m']
+        rim = points[np.abs(points[:, 2] - foot_z) <= band]
+        if len(rim) < 50:
+            raise ValueError('Insufficient depth on the rectangular foot')
+        foot_hull = cv2.convexHull(rim[:, :2].astype(np.float32))
+        foot_centre, edges, yaw, symmetry = _fit_box_top(rim, foot_hull, foot_size)
+        # Both opposing edges are measured at pixel centers. Each may be
+        # just under a pixel inside the silhouette, never a pixel outside.
+        if (math.dist(foot_centre, centre) > .003 or
+                abs(edges[0] - edges[1]) < max(.003, pixel_bound) or
+                np.any(edges > foot_size[:2] + .003) or
+                np.any(edges < foot_size[:2] - max(.003, 2 * pixel_bound))):
+            raise ValueError('Post and foot geometry disagree or heading is ambiguous')
+        position[2] -= binding['post_center_z_m']
+        shape, description = 'compound', 'Upright cylindrical post on a centered rectangular foot'
+        reference = 'compound_model_origin'
     bound = 3 * noise + 2 * pixel_bound + float(np.max(np.abs(observed-known[:2]))) / 2 + float(np.std(top[:, 2]))
     if not math.isfinite(bound) or bound > .02:
         raise ValueError('Declared target uncertainty exceeds 2 cm')
     return dict(object=binding['object'],type=shape,size=known.tolist(),position=position,
         orientation_wxyz=Rotation.from_euler('z',yaw).as_quat()[[3,0,1,2]].tolist(),
-        pose_reference=f'collision_{shape}_center',position_std_bound_m=bound,
+        pose_reference=reference,position_std_bound_m=bound,
         observed_top_size_m=observed.tolist(),top_points=len(top),yaw_symmetry_order=symmetry,
         scope=description+'; declared depth/pixel bound, not calibrated covariance')
 

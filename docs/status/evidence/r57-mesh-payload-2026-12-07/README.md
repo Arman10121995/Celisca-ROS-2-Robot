@@ -161,12 +161,25 @@ the OBJ. The free-body bridge sends live model poses to the arm executor.
 |---|---:|---:|---:|---:|
 | [Octagonal foot, Dec 9](gazebo/gazebo-gui-mesh-part-run1.json) | 28.02 s | 95.9 mm | 1.1 mm | 16.5 mm |
 | [Arch, Dec 17](gazebo/gazebo-gui-arch-part-run1.json) | 26.50 s | 95.7 mm | 8.4 mm | 23.5 mm |
+| [Octagonal repeat, Dec 17](gazebo/gazebo-gui-mesh-part-run2.json) | 28.88 s | 93.8 mm | 0.2 mm | 3.2 mm |
+| [Octagonal after shutdown fix, Dec 17](gazebo/gazebo-gui-mesh-part-run3.json) | 26.31 s | 96.6 mm | 2.9 mm | 68.5 mm |
 
 Both parts ended upright inside the support with zero measured motion over
-the final observation window. Both shutdowns escalated to SIGKILL for the
+the final observation window. The first three shutdowns escalated to SIGKILL for the
 articulation relay after the task. The first December 17 launcher attempt
 with Python user packages disabled lacked `jsonschema` and ended before
 the simulator started. [Source revisions and raw file hashes](gazebo/sources.json).
+
+A diagnostic run found the arm relay waiting in ROS publisher destruction.
+The first diagnostic failed to start due to a temporary signal handler
+syntax error. After correcting that, the trace showed the wait in
+`rclpy.publisher.destroy`. We capped the default Cyclone DDS writer linger
+time at 50 ms for this relay alone. Operator-supplied DDS settings take
+precedence. The [shutdown probe](gazebo/relay-shutdown.json) and the
+last GUI repeat both showed the relay and pick-and-place node exiting
+cleanly. The Gazebo wrapper still required SIGTERM after five seconds in
+the GUI. The last part stayed fully supported but finished 68.5 mm off
+center, so this evidence does not establish precision placement.
 
 Run from the sourced workspace. Replace `arch` with `mesh` in both names
 for the octagonal part and choose a fresh output directory for each run.

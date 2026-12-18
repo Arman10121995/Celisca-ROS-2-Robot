@@ -1,5 +1,6 @@
 """Pinned complete TIAGo source/adapter checks, separate from robot missions."""
 import os
+import math
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -8,6 +9,33 @@ import yaml
 
 from robot_lab_utils.tiago_source import contracts, portable_description, POSITION_JOINTS
 from robot_lab_utils.urdf_articulation import URDFArticulation
+
+
+def test_isaac_parked_wheels_capture_at_rest_and_release_together():
+    from unittest.mock import Mock
+    from robot_lab_isaac.isaac_runtime import ParkedWheelHold
+
+    robot = Mock()
+    robot.get_joint_positions.return_value = [0., 1., math.pi - .001]
+    robot.get_joint_velocities.return_value = [0., .3, 0.]
+    hold = ParkedWheelHold(['left', 'right'], ['lift', 'right', 'left'])
+    parked = {'velocity': {'left': 0., 'right': 0.}, 'position': {'lift': .2}}
+    assert hold.apply(robot, parked) is parked
+    assert hold.anchor is None
+    robot.get_joint_velocities.return_value = [0., 0., 0.]
+    assert hold.apply(robot, parked) == parked
+    robot.get_joint_positions.return_value = [0., .99, -math.pi + .001]
+    corrected = hold.apply(robot, parked)
+    assert corrected['velocity'] == pytest.approx({'left': -.024, 'right': .04})
+    assert corrected['position'] == parked['position']
+    assert parked['velocity'] == {'left': 0., 'right': 0.}
+    turn = {'velocity': {'left': 0., 'right': .2}}
+    assert hold.apply(robot, turn) is turn
+    assert hold.anchor is None
+    assert hold.apply(robot, parked) == parked
+    robot.get_joint_positions.return_value = [0., math.nan, 0.]
+    assert hold.apply(robot, parked) is parked
+    assert hold.anchor is None
 
 
 @pytest.fixture
@@ -81,3 +109,18 @@ def test_rejects_changed_source_contract(original, change):
                       'mimic', joint='gripper_left_finger_joint')
     with pytest.raises(ValueError):
         contracts(original)
+
+
+def test_isaac_position_gain_override_preserves_source_limits():
+    pytest.importorskip('rclpy')
+    from robot_lab_isaac.isaac_spawner import _scale_position_drives
+
+    joint = dict(mode='position', kp=120., kd=12., effort=3., max_velocity=.35)
+    drive = dict(mode='velocity', kp=0., kd=50.)
+    cfg = dict(joints={'wrist': dict(joint), 'wheel': drive}, isaac_position_gain_scale={'wrist': 4.})
+    _scale_position_drives(cfg)
+    assert cfg['joints']['wrist'] == dict(joint, kp=480., kd=24.)
+    assert drive == dict(mode='velocity', kp=0., kd=50.)
+    for key, value in [('absent', 2.), ('wheel', 1.), ('wrist', -1.), ('wrist', math.nan), ('wrist', True)]:
+        with pytest.raises(ValueError, match='drive scale'):
+            _scale_position_drives(dict(cfg, isaac_position_gain_scale={key: value}))

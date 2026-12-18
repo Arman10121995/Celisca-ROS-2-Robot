@@ -1,0 +1,411 @@
+{
+  "date": "2026-12-17",
+  "robot": "asset_elephant_myagv_pro_pro630_f100",
+  "backend": "Gazebo Harmonic / Bullet Featherstone",
+  "mode": "display",
+  "map": "mobile_fetch_lab_f100",
+  "base_revision": "f4c5967c",
+  "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261217",
+  "trials": {
+    "strafe": {
+      "description": "Above 0.045 m/s extra lateral demand limited to three times the excess or 2.5 times the measured shortfall, with bounded forward and yaw correction.",
+      "report": {
+        "passed": false,
+        "command": [
+          "ros2",
+          "launch",
+          "robot_lab_bringup",
+          "simulated_robot.launch.py",
+          "mode:=display",
+          "map_name:=mobile_fetch_lab_f100",
+          "robot_model:=asset_elephant_myagv_pro_pro630_f100",
+          "simulator:=gazebo",
+          "gui:=false",
+          "start_rviz:=false",
+          "perception:=none",
+          "allow_experimental_assets:=true"
+        ],
+        "scope": "normal Display launch, keyboard topic through mux, independent chassis and short-block odometry",
+        "block_initial": [
+          1.3600000143051147,
+          3.985667048136965e-13,
+          0.5450000166893005,
+          1.0,
+          -5.085849710123602e-12,
+          7.225118940634712e-13,
+          -5.634954308719742e-13
+        ],
+        "forward_x_m": 0.43421583410316106,
+        "lateral_y_m": 0.08230004003517886,
+        "strafe_x_drift_m": -0.016589145671119743,
+        "halt_drift_m": 0.0005630604795180577,
+        "block_displacement_m": 0.0,
+        "block_final": [
+          1.3600000143051147,
+          3.985667048136965e-13,
+          0.5450000166893005,
+          1.0,
+          -5.085849710123602e-12,
+          7.225118940634712e-13,
+          -5.634954308719742e-13
+        ],
+        "results_recorded": 218,
+        "launch_returncode": 0
+      },
+      "raw_sha256": {
+        "gz_f100_control.py": "882204bb47e0040074cb7e1c7d6ac4bd5ad19a26eafceb6e621a5d3f1189d583",
+        "probe.log": "40a1addeee1f3c6e93c946aacc233e1f28e61ee19574900b89a5d5d882a658d5",
+        "report.json": "bc5cb48d7ffc2df4aa7bd8bb4137d198cacef253d0edf5b7d6595824eebab9c0",
+        "launch.log": "30655caaa3af8c389d53cba8918669a2c7d1ae2daf6e9cb84b26736fad91a3f7",
+        "probe.py": "10cc3164126f12e5a641af3a1ac26ba1881e27b5a12dc9b767906a7d7d8bb4ed",
+        "trace.json": "38b815b55eca902cb827bddbb5fd9deab7c38f45e1a946cd4d27dd9021e85771"
+      },
+      "source_sha256": {
+        "src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py": "5c2e7bfab136e1a08e15cef78bb18c6379a85131d9b59cb23d8793e513f7e77c",
+        "src/robot_lab_adapter/robot_lab_adapter/gz_f100_control.py": "882204bb47e0040074cb7e1c7d6ac4bd5ad19a26eafceb6e621a5d3f1189d583",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "b891cd17c46fdb4e2047475ba49eccf4f279a367c919c6ff5235e36be870054f"
+      },
+      "samples_sim_time_chassis_block_inhibited": [
+        [
+          1.98,
+          [
+            0.0008416757838381854,
+            0.0006047380731319232,
+            0.00699394127944232
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005,
+            1.0,
+            -5.085849710123602e-12,
+            7.225118940634712e-13,
+            -5.634954308719742e-13
+          ],
+          false
+        ],
+        [
+          7.0200000000000005,
+          [
+            0.43505750988699926,
+            0.0040976061846492795,
+            0.006939309694546397
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005,
+            1.0,
+            -5.085849710123602e-12,
+            7.225118940634712e-13,
+            -5.634954308719742e-13
+          ],
+          false
+        ],
+        [
+          12.0,
+          [
+            0.4184683642158795,
+            0.08639764621982815,
+            0.007133086239995243
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005,
+            1.0,
+            -5.085849710123602e-12,
+            7.225118940634712e-13,
+            -5.634954308719742e-13
+          ],
+          false
+        ],
+        [
+          13.0,
+          [
+            0.41895669030050386,
+            0.0866779580794962,
+            0.007140557705001077
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005,
+            1.0,
+            -5.085849710123602e-12,
+            7.225118940634712e-13,
+            -5.634954308719742e-13
+          ],
+          true
+        ]
+      ]
+    },
+    "capsule": {
+      "description": "Per-roller capsule matching the overall dimensions of the scaled mesh, local X rotation axis.",
+      "report": {
+        "passed": false,
+        "command": [
+          "ros2",
+          "launch",
+          "robot_lab_bringup",
+          "simulated_robot.launch.py",
+          "mode:=display",
+          "map_name:=mobile_fetch_lab_f100",
+          "robot_model:=asset_elephant_myagv_pro_pro630_f100",
+          "simulator:=gazebo",
+          "gui:=false",
+          "start_rviz:=false",
+          "perception:=none",
+          "allow_experimental_assets:=true"
+        ],
+        "scope": "normal Display launch, keyboard topic through mux, independent chassis and short-block odometry",
+        "block_initial": [
+          1.3600000143051147,
+          3.985667048136965e-13,
+          0.5450000166893005,
+          1.0,
+          -5.085849710123602e-12,
+          7.225118940634712e-13,
+          -5.634954308719742e-13
+        ],
+        "forward_x_m": 0.3829168525952485,
+        "lateral_y_m": 0.029155148007234302,
+        "strafe_x_drift_m": -0.012461868498716333,
+        "halt_drift_m": 0.00014323667433281225,
+        "block_displacement_m": 0.0,
+        "block_final": [
+          1.3600000143051147,
+          3.985667048136965e-13,
+          0.5450000166893005,
+          1.0,
+          -5.085849710123602e-12,
+          7.225118940634712e-13,
+          -5.634954308719742e-13
+        ],
+        "results_recorded": 215,
+        "launch_returncode": 0
+      },
+      "raw_sha256": {
+        "variant.py": "7958253d150ae5dc082341481a659eb0fba662940e65bb62fba80cdc80fca73e",
+        "probe.log": "79f534c3dfdc505fbbd3355ac4fd8a5812977105889eee16255963545c5b3045",
+        "report.json": "b30c5d2b5e5f51ed5f71758e67f656d97baa003323952e8f56a08370c0ac758e",
+        "launch.log": "bd7abb579811b6245808694536ce5a19f14e88144a792e7df36064dc51e8baa3",
+        "probe.py": "10cc3164126f12e5a641af3a1ac26ba1881e27b5a12dc9b767906a7d7d8bb4ed",
+        "trace.json": "8b7d961dfbda582d937b345730090a98cad2225be5aebd3a214b6229ebbabda0"
+      },
+      "source_sha256": {
+        "src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py": "7958253d150ae5dc082341481a659eb0fba662940e65bb62fba80cdc80fca73e",
+        "src/robot_lab_adapter/robot_lab_adapter/gz_f100_control.py": "16b5c1a06a492c0cba6f2aa3cc794a42ccca35c44e7c788a1e91463b1d51d9bc",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "b891cd17c46fdb4e2047475ba49eccf4f279a367c919c6ff5235e36be870054f"
+      },
+      "samples_sim_time_chassis_block_inhibited": [
+        [
+          2.02,
+          [
+            0.00017052468040944582,
+            -8.17586042534135e-06,
+            -0.0020611591640369853
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005,
+            1.0,
+            -5.085849710123602e-12,
+            7.225118940634712e-13,
+            -5.634954308719742e-13
+          ],
+          false
+        ],
+        [
+          6.98,
+          [
+            0.38308737727565795,
+            0.0005149376454274316,
+            -0.0020596284456421005
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005,
+            1.0,
+            -5.085849710123602e-12,
+            7.225118940634712e-13,
+            -5.634954308719742e-13
+          ],
+          false
+        ],
+        [
+          12.02,
+          [
+            0.3706255087769416,
+            0.029670085652661733,
+            -0.0022410608844361107
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005,
+            1.0,
+            -5.085849710123602e-12,
+            7.225118940634712e-13,
+            -5.634954308719742e-13
+          ],
+          true
+        ],
+        [
+          13.0,
+          [
+            0.37051139858671595,
+            0.02958350846536285,
+            -0.0022369376030390714
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005,
+            1.0,
+            -5.085849710123602e-12,
+            7.225118940634712e-13,
+            -5.634954308719742e-13
+          ],
+          true
+        ]
+      ]
+    },
+    "roller": {
+      "description": "Source roller mesh. Copy ODE friction values to Bullet and use zero torsional resistance.",
+      "report": {
+        "passed": false,
+        "command": [
+          "ros2",
+          "launch",
+          "robot_lab_bringup",
+          "simulated_robot.launch.py",
+          "mode:=display",
+          "map_name:=mobile_fetch_lab_f100",
+          "robot_model:=asset_elephant_myagv_pro_pro630_f100",
+          "simulator:=gazebo",
+          "gui:=false",
+          "start_rviz:=false",
+          "perception:=none",
+          "allow_experimental_assets:=true"
+        ],
+        "scope": "normal Display launch, keyboard topic through mux, independent chassis and short-block odometry",
+        "block_initial": [
+          1.3600000143051147,
+          3.985667048136965e-13,
+          0.5450000166893005,
+          1.0,
+          -5.085849710123602e-12,
+          7.225118940634712e-13,
+          -5.634954308719742e-13
+        ],
+        "forward_x_m": 0.4315863284597437,
+        "lateral_y_m": 0.07708554689446077,
+        "strafe_x_drift_m": -0.04016500908553178,
+        "halt_drift_m": 0.001083895594407276,
+        "block_displacement_m": 0.0,
+        "block_final": [
+          1.3600000143051147,
+          3.985667048136965e-13,
+          0.5450000166893005,
+          1.0,
+          -5.085849710123602e-12,
+          7.225118940634712e-13,
+          -5.634954308719742e-13
+        ],
+        "results_recorded": 218,
+        "launch_returncode": 0
+      },
+      "raw_sha256": {
+        "variant.py": "5b15ec8df4426ecd06a4e1415bce9b26716fd449d4029d7f254dd1329fda4eb0",
+        "probe.log": "49a9353e8f5e2848cbe6e2ff73c7bb32c44b3ac422de76b5e9c14b405f06079c",
+        "report.json": "ae26d11d6a887d39b0cdfa7b2bf94732e51dc30553602b5152d8d26a22a0d791",
+        "launch.log": "283017ebeb491d5db406db18f7c46c1c55fd5bba4abb5ab4c981f312fa2547a7",
+        "probe.py": "10cc3164126f12e5a641af3a1ac26ba1881e27b5a12dc9b767906a7d7d8bb4ed",
+        "trace.json": "4c11877a4c4f32ac7048abdf20036d4c5b3f01772979e593a67226820700151d"
+      },
+      "source_sha256": {
+        "src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py": "5b15ec8df4426ecd06a4e1415bce9b26716fd449d4029d7f254dd1329fda4eb0",
+        "src/robot_lab_adapter/robot_lab_adapter/gz_f100_control.py": "16b5c1a06a492c0cba6f2aa3cc794a42ccca35c44e7c788a1e91463b1d51d9bc",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "b891cd17c46fdb4e2047475ba49eccf4f279a367c919c6ff5235e36be870054f"
+      },
+      "samples_sim_time_chassis_block_inhibited": [
+        [
+          1.98,
+          [
+            0.0013485572133464865,
+            0.0015443781302830536,
+            0.00701578391969071
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005,
+            1.0,
+            -5.085849710123602e-12,
+            7.225118940634712e-13,
+            -5.634954308719742e-13
+          ],
+          false
+        ],
+        [
+          7.0200000000000005,
+          [
+            0.4329348856730902,
+            0.006112771180660864,
+            0.007021590590835902
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005,
+            1.0,
+            -5.085849710123602e-12,
+            7.225118940634712e-13,
+            -5.634954308719742e-13
+          ],
+          false
+        ],
+        [
+          12.0,
+          [
+            0.3927698765875584,
+            0.08319831807512164,
+            0.007286485353026839
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005,
+            1.0,
+            -5.085849710123602e-12,
+            7.225118940634712e-13,
+            -5.634954308719742e-13
+          ],
+          false
+        ],
+        [
+          13.0,
+          [
+            0.3934767000265062,
+            0.08402004204686003,
+            0.007367800700702781
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005,
+            1.0,
+            -5.085849710123602e-12,
+            7.225118940634712e-13,
+            -5.634954308719742e-13
+          ],
+          false
+        ]
+      ]
+    }
+  },
+  "measurements": "Independent ground-truth odometry during the normal Display launch. 0.1 m/s on /key_vel forward for 4 simulated seconds, then sideways for 4 simulated seconds. Target >0.20 m forward, >0.15 m lateral and <0.04 m halt drift. Block movement must remain below 0.008 m."
+}

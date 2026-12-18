@@ -1,9 +1,30 @@
 # Current Robot Lab status
 
+December 17 TIAGo update. The experimental Isaac Sim 6.0.1 **Run fetch**
+action completed a [delivery in Display](evidence/v6-tiago-park-2026-12-17/README.md)
+on `mobile_fetch_lab` in 174.61 s. The robot used direct drive and the
+simulator pose, lifted the block 99.3 mm and placed it on `drop_table`.
+Both motion interlocks passed during a separate 120.26 s delivery.
+
+December 17 F100 update. The experimental **Run fetch** action in Gazebo
+Harmonic Display completed pickup, carry, release and clearance in 576.91 s
+on `mobile_fetch_lab_f100`. The pads held 1.32 and 1.28 N at lift. The
+block rose 42.2 mm and ended stationary inside the support. This gives
+the short-block Display task a measured GUI delivery on all four simulators.
+Only MuJoCo has a recorded Navigation delivery.
+[Gazebo GUI receipt](evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-gui-fetch-2026-12-17.json).
+
+December 17 camera update. On the fixed-arm Stepped part map, the URDF
+Panda completed camera-guided pick and place in MuJoCo and PyBullet.
+Both placed the rigid part upright and stationary on the named support.
+[Camera measurements](evidence/r57-stepped-rgbd-2026-12-17/README.md).
+
 December 17 manipulation update. The URDF Panda has now placed both
 mesh-foot parts through the normal GUI on all four simulators. Gazebo
-Fortress completed one run per shape. Each part was upright, stationary
-and inside the support after retreat. Shutdown required signal escalation.
+Fortress completed three octagonal placements and one arch placement.
+Each part was upright, stationary and inside the support after retreat.
+The arm relay and pick-and-place node stopped cleanly on the last repeat.
+The Gazebo wrapper required SIGTERM.
 [Workcell results](evidence/r57-mesh-payload-2026-12-07/README.md#gazebo-fortress).
 
 December 9 release evidence. The December 8 support matrix records 386

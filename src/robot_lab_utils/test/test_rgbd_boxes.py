@@ -97,3 +97,44 @@ def test_rgbd_cache_cannot_replace_marker_targets_or_override_identity_and_refer
     invalid=copy.deepcopy(message);invalid['targets']['cube']['pose_reference']='body_origin'
     with pytest.raises(ValueError):rgbd.receive(invalid,identity,10.)
     with pytest.raises(ValueError):rgbd.get('cube',dict(identity,plant_id='other'),10.)
+
+
+def test_stepped_object_pose_uses_foot_for_yaw_and_post_for_model_origin():
+    rgb, depth, k, world = projected_face(.35)
+    # A red-orange 20 mm diameter post with its lid 40 mm above the foot.
+    y, x = np.indices(depth.shape)
+    lid = ((x - 320) * .70 / 550 - .02)**2 + (-(y - 240) * .70 / 550 - .01)**2 <= .01**2
+    depth[lid] = .70
+    target = dict(bindings(configuration())['cube'], shape='cylinder', size_m=[.02, .02, .04],
+                  foot_collision='base', foot_size_m=[.06, .04, .02], foot_top_z_m=.01, post_center_z_m=.03)
+    result = estimate_primitive(rgb, depth, k, [], world, target)
+    np.testing.assert_allclose(result['position'], [.02, .01, .05], atol=.002)
+    yaw = Rotation.from_quat(np.roll(result['orientation_wxyz'], -1)).as_euler('xyz')[2]
+    assert abs(yaw - .35) < .03 and result['yaw_symmetry_order'] == 2
+    assert result['pose_reference'] == 'compound_model_origin'
+    with pytest.raises(ValueError, match='rectangular foot'):
+        estimate_primitive(rgb, depth, k, [], world, dict(target, foot_top_z_m=-.01))
+    with pytest.raises(ValueError, match='rectangle'):
+        estimate_primitive(rgb, depth, k, [], world, dict(target, foot_size_m=[.08, .04, .02]))
+
+
+def test_stepped_foot_allows_inward_pixel_quantization_at_workcell_resolution():
+    # Reproduce the 320 x 240 optical frame. The 68 mm side projects to
+    # just under 24 pixels and its two extreme pixel centers span only 22.
+    k = np.array([[221.765, 0, 160], [0, 221.765, 119], [0, 0, 1]])
+    world = np.diag([1., -1., -1., 1.])
+    world[2, 3] = .95
+    y, x = np.indices((240, 320))
+    x, y = (x - 160) / k[0, 0], (y - 119) / k[1, 1]
+    foot = (abs(x * .63) < .034) & (abs(y * .63) < .0305)
+    lid = np.hypot(x, y) * .563 < .020
+    rgb = np.zeros((240, 320, 3), dtype=np.uint8)
+    rgb[foot] = [255, 115, 13]
+    depth = np.where(lid, .563, np.where(foot, .63, 2.))
+    target = dict(bindings(configuration())['cube'], shape='cylinder', size_m=[.04, .04, .068],
+                  foot_collision='foot', foot_size_m=[.068, .061, .02], foot_top_z_m=-.002, post_center_z_m=.031)
+    result = estimate_primitive(rgb, depth, k, [], world, target)
+    np.testing.assert_allclose(result['position'], [0, 0, .322], atol=.001)
+    rgb[:, abs(x[0]) > .029 / .63] = 0
+    with pytest.raises(ValueError):
+        estimate_primitive(rgb, depth, k, [], world, target)

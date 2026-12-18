@@ -202,7 +202,14 @@ experimental **Run fetch** with `fetch_block` and `drop_table`. The mounted
 assisted test measured at least 2.682 N on each dedicated pad through
 carry, then 0.392 N on the delivery support after release. The shared ROS
 test observed both pad loads and stopped the loaded drive on follower
-deviation. The full GUI mission still needs qualification.
+deviation. In the GUI workcell the gripper slows its closure and holds
+the current shaft command when both pads report at least 0.7 N on the
+selected block. It checks three independent contact samples, object
+stability and follower alignment before lift. The December 17 GUI run
+lifted the block 42.2 mm, carried it to the delivery table, released it
+and drove clear. Allow about ten minutes on this Jetson. The run used
+simulator object poses and direct drive. Navigation on this backend and
+other payloads remain unqualified.
 [Setup and measured results](../status/evidence/r143-pro630-f100-2026-11-20/README.md#mounted-harmonic-test).
 
 ## How control and sensing connect

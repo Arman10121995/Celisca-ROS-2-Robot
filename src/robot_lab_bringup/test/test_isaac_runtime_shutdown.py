@@ -10,8 +10,9 @@ import subprocess
 import sys
 import tempfile
 import textwrap
+import threading
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 _SRC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(_SRC, "robot_lab_isaac", "python"))
@@ -41,6 +42,31 @@ def _wrapper(child_code):
 
 @unittest.skipIf(_IMPORT_ERROR is not None, "isaac_spawner not importable")
 class IsaacRuntimeShutdownTests(unittest.TestCase):
+
+    def test_fifo_drains_frames_without_publishing_during_shutdown(self):
+        from robot_lab_isaac.isaac_spawner import IsaacSpawner
+
+        node = Mock(_fifo_path='runtime.fifo', _proc=None, _lock=threading.RLock(),
+                    _stopping=False)
+        node.context.ok.return_value = True
+        node._unlink_fifo.side_effect = lambda: IsaacSpawner._unlink_fifo(node)
+        first = '{"event":"rgbd","id":1}\n'
+
+        def frames():
+            yield first
+            node._stopping = True
+            yield '{"event":"rgbd","id":2}\n'
+            yield '{"event":"rgbd","id":3}\n'
+            node.drained()
+
+        with patch('builtins.open') as stream, patch('os.unlink') as unlink:
+            stream.return_value.__enter__.return_value = frames()
+            IsaacSpawner._read_runtime(node)
+            node._unlink_fifo()
+        node._publish_rgbd.assert_called_once_with({'event': 'rgbd', 'id': 1})
+        node.drained.assert_called_once()
+        node.get_logger.return_value.error.assert_not_called()
+        unlink.assert_called_once_with('runtime.fifo')
 
     def test_camera_demand_does_not_change_joint_command_or_stop(self):
         from robot_lab_isaac.isaac_runtime import _StdinReader

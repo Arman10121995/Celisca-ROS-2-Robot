@@ -1,0 +1,39 @@
+{
+  "base_revision": "f4c5967c",
+  "robot": "asset_franka_panda_panda",
+  "map": "arm_pick_place_compound_mesh",
+  "simulator": "Gazebo Fortress",
+  "runtime": "/workspace/molar/robot_lab_runtime/manipulation-20261217",
+  "scope": "Display launch with 24 s warmup, no arm mission. Shutdown after the launch group receives SIGINT.",
+  "runs": {
+    "relay1": {
+      "lines": [
+        "[urdf_gazebo_articulation.py-9] SyntaxError: name 'stopping' is used prior to nonlocal declaration",
+        "[ERROR] [urdf_gazebo_articulation.py-9]: process has died [pid 1159896, exit code 1, cmd '/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_bringup/lib/robot_lab_bringup/urdf_gazebo_articulation.py --ros-args --para"
+      ],
+      "sha256": "de4e8bcfc2129eb282ec8a6e1efa0d03a2a1c053be704bda93ec86323c007324"
+    },
+    "relay2": {
+      "lines": [
+        "[urdf_gazebo_articulation.py-9]   File \"/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py\", line 99 in destroy",
+        "[ERROR] [urdf_gazebo_articulation.py-9]: process[urdf_gazebo_articulation.py-9] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'",
+        "[urdf_gazebo_articulation.py-9]   File \"/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py\", line 99 in destroy",
+        "[urdf_gazebo_articulation.py-9]   File \"/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/publisher.py\", line 99 in destroy",
+        "[ERROR] [urdf_gazebo_articulation.py-9]: process[urdf_gazebo_articulation.py-9] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'",
+        "[ERROR] [urdf_gazebo_articulation.py-9]: process has died [pid 1165183, exit code -9, cmd '/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_bringup/lib/robot_lab_bringup/urdf_gazebo_articulation.py --ros-args --par"
+      ],
+      "sha256": "30aae381751a0ce5c5c3943231d2921c036ff99eafb5916e68d4d3cd5f7ed5cc"
+    },
+    "relay3": {
+      "lines": [
+        "[INFO] [urdf_gazebo_articulation.py-9]: process has finished cleanly [pid 1168941]"
+      ],
+      "sha256": "ea20a154b0d815608eee92e05133a56aea791429f78a44c6d8118ca0bdfe43cd"
+    }
+  },
+  "relay3_source_sha256": {
+    "src/robot_lab_bringup/launch/simulated_robot.launch.py": "462e095deb0209aa59d84e4a4d430de5595c571113a5f268dd8bdad0b2ded331",
+    "src/robot_lab_bringup/scripts/urdf_gazebo_articulation.py": "d7040aa3a0260ecfa9f5c88d6e17c6154232f08e8bf8b65e680513b8701a67af",
+    "src/robot_lab_bringup/scripts/urdf_pick_place.py": "cdff9508c76dcedec6ce7e77682fc9a0eea633ce3677e277dbc24fb4b69fc86d"
+  }
+}

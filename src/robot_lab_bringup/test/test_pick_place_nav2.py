@@ -22,6 +22,7 @@ def pick_place():
 
 def test_calibrated_close_meters_only_the_shaft_during_closure(pick_place):
     node = object.__new__(pick_place.PickPlace)
+    node.close_pad_force = None
     node.spec = SimpleNamespace(aperture=[(0., 0.), (1., .10)])
     node.measured = lambda: {'shaft': .36}
     close = {'name': 'close', 'fingers': {'shaft': .31}}
@@ -29,6 +30,25 @@ def test_calibrated_close_meters_only_the_shaft_during_closure(pick_place):
     assert outputs == pytest.approx([.35, .34, .33, .32, .31, .31, .31])
     release = {'name': 'release', 'fingers': {'shaft': 1.}}
     assert node._stage_fingers(release) == release['fingers']
+
+
+def test_force_limited_grasp_uses_named_bilateral_load_through_placement(pick_place):
+    node = object.__new__(pick_place.PickPlace)
+    node.spec = SimpleNamespace(aperture=[(0., 0.), (1., .10)])
+    node.measured = lambda: {'shaft': .50}
+    node.min_pad_force = .1
+    node.close_pad_force = .7
+    node.task = {'object': 'block'}
+    pads = {'other': {'left': 1., 'right': 1.}, 'block': {'left': 0., 'right': 1.}}
+    node.state = {'grip_contacts': {'normal_force_n': pads}}
+    close = {'name': 'close', 'fingers': {'shaft': .31}}
+    assert node._stage_fingers(close)['shaft'] == pytest.approx(.49)
+    pads['block']['left'] = .8
+    assert node._stage_fingers(close)['shaft'] == pytest.approx(.49)
+    node.task['loaded_grip'] = close['fingers']
+    for name in ('lift', 'over_support', 'lower'):
+        assert node._stage_fingers({'name': name, 'fingers': {'shaft': .31}})['shaft'] == pytest.approx(.49)
+    assert node._stage_fingers({'name': 'release', 'fingers': {'shaft': 1.}}) == {'shaft': 1.}
 
 
 def test_compound_release_accepts_a_settled_heading_but_rejects_rotation(pick_place, monkeypatch):
@@ -280,8 +300,11 @@ def test_shifted_calibrated_grasp_reapproaches_the_original_support_once(pick_pl
     node._plan_arm.assert_called_once_with(task, phase, reapproach=True)
 
 
-def test_retry_uses_fresh_post_retract_pose_on_the_same_support(pick_place, monkeypatch):
+@pytest.mark.parametrize('slow', [False, True])
+def test_retry_uses_fresh_post_retract_pose_on_the_same_support(pick_place, monkeypatch, slow):
     node = object.__new__(pick_place.PickPlace)
+    node.steady_command_timer = slow
+    node.truth_sim_time = 1.
     node.mobile, node.base_twist = True, (0., 0.)
     task = dict(object='block', object_start=[0., 0., .5], reapproach_support='pickup')
     node.truth = {'block': [.02, 0., .5]}
@@ -291,10 +314,12 @@ def test_retry_uses_fresh_post_retract_pose_on_the_same_support(pick_place, monk
     assert node._check(task, 'retract_grasp') is None
     assert node._check(task, 'retract_grasp') is None
     node.truth['block'][0] = .031
+    node.truth_sim_time += .1
     node.truth_at += .1
     assert node._check(task, 'retract_grasp') is None
     for _ in range(2):
-        node.truth_at += .1
+        node.truth_sim_time += .1
+        node.truth_at += .6 if slow else .1
         result = node._check(task, 'retract_grasp')
     assert result['passed'] and result['samples'] == 3
     node._table_under = lambda name: SimpleNamespace(name='another table')
@@ -697,3 +722,22 @@ def test_loaded_outline_encloses_robot_and_rotated_payload_in_base_frame(pick_pl
     assert all(polygon.covers(Point(*point)) for point in robot)
     assert polygon.covers(Point(.76, .12))
     assert polygon.bounds[2] == pytest.approx(.76+pick_place.CARRY_DRIFT)
+
+
+def test_stepped_camera_target_derives_local_offsets_from_declared_colliders(pick_place):
+    node = object.__new__(pick_place.PickPlace)
+    world = Path(__file__).resolve().parents[2] / 'robot_lab_maps/maps/arm_pick_place_compound/worlds/arm_pick_place_compound.world'
+    node.get_parameter = lambda name: SimpleNamespace(value=str(world) if name == 'world_path' else '')
+    node.object_shapes, node.object_collision_frames = {}, {}
+    node.config = {'compound_payloads': {'pickup_stepped': 'pinch_post'}}
+    _, node.object_sizes = node._world_boxes()
+    target = node._rgbd_bindings()['pickup_stepped']
+    assert target['foot_size_m'] == pytest.approx([.068, .061, .020])
+    assert target['post_center_z_m'] == pytest.approx(.031)
+    assert target['foot_top_z_m'] == pytest.approx(-.002)
+    payload = node.compound_payloads['pickup_stepped']
+    payload.parts[payload.grasp_index].position = [.003, 0., .031]
+    with pytest.raises(ValueError, match='stepped world geometry'):
+        node._rgbd_bindings()
+    node.compound_payloads.clear()
+    assert node._rgbd_bindings() == {}

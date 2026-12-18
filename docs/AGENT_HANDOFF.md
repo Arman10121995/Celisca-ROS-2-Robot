@@ -1,5 +1,20 @@
 # Agent Handoff Protocol
 
+December 17 TIAGo. The [Isaac Display delivery](status/evidence/v6-tiago-park-2026-12-17/README.md)
+passed with the 0.01 caster friction, parked wheel control, 32/8 solver
+iterations and the wrist and finger gain overrides. Keep the original
+joint effort limits and the 0.010 rad settling gate. For the interlock
+probe use the structured carry stage, measured speed and travel. The
+waypoint messages change during carry.
+
+December 17 manipulation. Preserve the F100 gripper housing hull and
+bilateral closure cutoff when repeating the Gazebo Harmonic GUI fetch.
+The measured mission used the experimental Display profile, direct drive
+and simulator poses on the short-block map. Use the
+[reproduction command](status/evidence/r143-pro630-f100-2026-11-20/README.md#normal-gui-fetch-december-17).
+The Panda mesh and arch workcells also completed in Gazebo Fortress.
+Keep the staged STL collision geometry and free-body pose bridge.
+
 December 3 manipulation: the Harmonic F100 pad candidate gives each source
 CAD pad a fixed single-collision link. The mounted ROS qualifier checks
 exact named contact loads in both Gazebo and the shared articulation state.

@@ -47,6 +47,37 @@ _WHEEL_ARMATURE = 0.005
 FLIPPER_MAX_VELOCITY_DEG_S = 1146.0     # 20 rad/s
 
 
+class ParkedWheelHold:
+    """Use wheel encoders to oppose creep through the existing velocity drives."""
+
+    def __init__(self, names, dofs):
+        self.indices = {name: dofs.index(name) for name in names}
+        self.anchor = None
+
+    def apply(self, robot, targets):
+        rates = targets.get('velocity') or {}
+        if any(rates.get(name) != 0. for name in self.indices):
+            self.anchor = None
+            return targets
+        positions = robot.get_joint_positions()
+        measured = {name: float(positions[i]) for name, i in self.indices.items()}
+        if not all(map(math.isfinite, measured.values())):
+            self.anchor = None
+            return targets
+        if self.anchor is None:
+            speeds = robot.get_joint_velocities()
+            if not all(abs(float(speeds[i])) < .05 for i in self.indices.values()):
+                return targets
+            self.anchor = measured
+        # A wheel can wrap at +/-pi. Limit correction to 4 mm/s on TIAGo
+        # and release both wheels together on the first commanded motion.
+        commands = dict(rates)
+        for name, angle in measured.items():
+            error = math.remainder(self.anchor[name] - angle, math.tau)
+            commands[name] = max(-.04, min(.04, 12. * error))
+        return dict(targets, velocity=commands)
+
+
 def _wheel_velocities(linear, angular, radius, separation):
     """Differential-drive (left, right) wheel angular velocities in rad/s.
 
@@ -588,7 +619,13 @@ def _tune_roller_contacts(stage, root_prim, contact_offset=0.002, position_itera
         (collision.GetContactOffsetAttr() or collision.CreateContactOffsetAttr()).Set(float(contact_offset))
         (collision.GetRestOffsetAttr() or collision.CreateRestOffsetAttr()).Set(0.0)
         tuned += 1
-    # The iteration counts belong on the prim carrying the articulation root.
+    return tuned, _set_solver_iterations(root_prim, position_iterations, velocity_iterations)
+
+
+def _set_solver_iterations(root_prim, position_iterations, velocity_iterations):
+    """Set PhysX solver precision on the prim carrying the articulation root."""
+    from pxr import PhysxSchema, Usd, UsdPhysics
+
     articulated = next((p for p in Usd.PrimRange(root_prim) if p.HasAPI(UsdPhysics.ArticulationRootAPI)),
                        root_prim)
     articulation = PhysxSchema.PhysxArticulationAPI.Apply(articulated)
@@ -596,7 +633,7 @@ def _tune_roller_contacts(stage, root_prim, contact_offset=0.002, position_itera
      or articulation.CreateSolverPositionIterationCountAttr()).Set(int(position_iterations))
     (articulation.GetSolverVelocityIterationCountAttr()
      or articulation.CreateSolverVelocityIterationCountAttr()).Set(int(velocity_iterations))
-    return tuned, (int(position_iterations), int(velocity_iterations))
+    return int(position_iterations), int(velocity_iterations)
 
 
 def _author_steer_position_drives(stage, joint_names, stiffness=5.0,
@@ -2215,6 +2252,9 @@ def _run_stage(app, reader, cfg, state):
         if cfg.get('source_wheel_losses'):
             loss_contract = _author_source_wheel_losses(stage_obj, cfg['source_wheel_losses'])
             _emit({'event': 'log', 'msg': 'Source wheel torque losses: '+str(loss_contract)})
+        if cfg.get('park_wheels'):
+            iterations = _set_solver_iterations(root_prim, 32, 8)
+            _emit({'event': 'log', 'msg': 'Parked wheel solver iterations: %s' % (iterations,)})
         if cfg.get('source_link_friction'):
             friction_bound = _apply_source_link_friction(stage_obj, cfg['source_link_friction'])
             _emit({'event': 'log', 'msg': 'Source collider friction (min combine): '+str(friction_bound)})
@@ -2386,6 +2426,7 @@ def _run_stage(app, reader, cfg, state):
     if articulation_joints:
         hold_joints = False  # articulated servos hold selected joints; casters stay free
     articulation_watchdog_hold = None
+    parking = ParkedWheelHold(cfg['drive_wheel_joints'], dof_names) if cfg.get('park_wheels') else None
     hold_pose = None
     if hold_joints and not robot_free and robot is not None:
         try:
@@ -2408,6 +2449,8 @@ def _run_stage(app, reader, cfg, state):
             else:
                 reader.cmd = (0.0, 0.0)
                 articulation_watchdog_hold = None
+                if parking:
+                    parking.anchor = None
                 if amphibious_drive is not None:
                     amphibious_drive.reset()
                 if joint_pd and robot is not None:
@@ -2449,6 +2492,11 @@ def _run_stage(app, reader, cfg, state):
                 targets['velocity'].update(articulation_watchdog_hold['velocity'])
             else:
                 articulation_watchdog_hold = None
+            if parking:
+                if articulation_watchdog_hold is None:
+                    targets = parking.apply(robot, targets)
+                else:
+                    parking.anchor = None
         if dc_motor and targets is not None and robot is not None:
             # Explicit PD through the motors' torque-speed limits, every
             # physics step; the position targets stop at this torque.

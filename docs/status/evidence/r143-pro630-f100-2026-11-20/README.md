@@ -226,8 +226,41 @@ position and effort limits. With compensation, the GUI opened, reached
 above the block and replanned after 6.61 mm of projected base drift. Its
 second Open held all six gripper joints at 0.997 rad, but the wall-time
 settling window retained too few samples at the simulator's pace. Settling
-histories now follow the same simulation clock as the waypoints. Pickup,
-carry and release still need to pass together in the GUI.
+histories now follow the same simulation clock as the waypoints.
+
+## Normal GUI Fetch (December 17)
+
+One experimental Display run succeeded on the short-block map. In a
+sourced workspace with the isolated Harmonic runtime installed, run
+
+```bash
+source scripts/ssd_env.sh
+ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=151 xvfb-run -a python3 scripts/qualify_urdf_arm_gui.py \
+  --experimental --simulator gazebo --robot asset_elephant_myagv_pro_pro630_f100 \
+  --map mobile_fetch_lab_f100 --pick-place fetch_block drop_table \
+  --task-timeout 640 --output "$ROBOT_LAB_RUNTIME_ROOT/f100-fetch-$(date +%s)"
+```
+
+The integral-control attempt failed during Open and was discarded. The
+open housing had only 2.7 mm planned clearance to the block. The stock
+[Featherstone mesh path](https://github.com/gazebosim/gz-physics/blob/gz-physics7_7.9.0/bullet-featherstone/src/SDFFeatures.cc#L1199-L1248)
+adds 10 mm of margin. Using the convex hull of that already convex housing
+allowed descent. The next run squeezed the block until follower deviation
+reached 0.0291 rad. Lift remained inhibited and the retry timed out.
+
+With the bilateral 0.7 N cutoff, the shaft reference held at 0.4875 rad.
+The close stage measured 1.074 and 1.467 N. Peak follower deviation in
+the sampled bilateral closure was 0.0062 rad, within the original 0.010
+rad gate. The block rose 42.2 mm with 0.1 mm hold drift. The 301.47 s
+loaded route ended at (0.4505, 1.5117) m, with 21.4 mm maximum carry drift.
+After retreat the block was stationary, aligned and inside the table at
+(0.4516, 1.9563, 0.5450) m. The base cleared the table and the session
+closed normally. The complete task took 576.91 wall seconds.
+
+This used simulator poses and direct motion, with no cradle or separate
+fixture assistance. No other map, sensor source or Nav2 route is covered.
+[GUI result](gazebo-harmonic-gui-fetch-2026-12-17.json) ·
+[Attempts, source hashes and odometry](gazebo-harmonic-gui-grasp-2026-12-17.json).
 
 ## Normal GUI workcell Display (December 3)
 
@@ -253,6 +286,25 @@ during the sideways command. Independent object odometry held the named
 block at its original pickup pose, and the base remained within 0.1 mm of
 its stop over the final sampled second. The strafe missed the 150 mm gate.
 [Normal workcell drive receipt](gazebo-harmonic-workcell-drive-2026-12-03.json).
+
+### December 17 lateral motion comparisons
+
+The same unloaded Display launch and keyboard topic commanded 0.1 m/s
+forward for four simulated seconds, stopped, then commanded 0.1 m/s to
+the side for four seconds. Chassis odometry supplied the displacement.
+The sampler checked that the block stayed within 8 mm of its initial pose.
+
+| Variant | Forward | Lateral | Cross-axis motion | Stop drift |
+|---|---:|---:|---:|---:|
+| December 3 baseline | 432 mm | 110 mm | −30 mm | 0.04 mm |
+| Bounded slip feedback | 434 mm | 82 mm | −17 mm | 0.56 mm |
+| Capsules matching the roller extents | 383 mm | 29 mm | −12 mm | 0.14 mm |
+| Original mesh with explicit Bullet friction and no torsional friction | 432 mm | 77 mm | −40 mm | 1.08 mm |
+
+The 150 mm lateral threshold remains open. None of the three variants
+improved lateral travel, so the control law and roller contacts from the
+successful fetch remain in use. The three trials measured zero block
+displacement. [Drive comparisons](gazebo-harmonic-strafe-feedback-2026-12-17.json).
 
 ## Live flange planning and CAD pads
 

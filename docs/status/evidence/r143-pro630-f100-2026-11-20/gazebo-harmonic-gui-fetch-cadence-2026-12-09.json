@@ -189,5 +189,106 @@
     ],
     "gui_report_sha256": "8444ab0ab0475d6f7b780f51729018fc6cefded9b0b580cb000dc9d5ab43870a",
     "artifact_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-steady-fetch-oPXuBl/gui-gravity"
+  },
+  "dec9_simulation_settling_history": {
+    "code_revision": "195434a5",
+    "position_error_m": 0.002549509756796388,
+    "completed_stages": [
+      {
+        "phase": "to_object_arrived",
+        "final_pose": [
+          0.8865,
+          -0.0023,
+          0.0073,
+          0.0182
+        ],
+        "dock_recaptures": 0
+      },
+      {
+        "phase": "to_object",
+        "seconds": 48.06
+      },
+      {
+        "stage": "open",
+        "seconds": 25.02,
+        "object_truth": [
+          1.36,
+          0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          0.8815,
+          0.283,
+          1.0821
+        ],
+        "passed": true
+      },
+      {
+        "stage": "above_object",
+        "seconds": 39.0,
+        "object_truth": [
+          1.36,
+          0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          1.3611,
+          -0.0043,
+          0.5997
+        ],
+        "passed": true,
+        "replan": true,
+        "pregrasp_base": [
+          0.8911239486032781,
+          -0.002285014083513289,
+          0.007083131435867293,
+          0.021807159137059034
+        ],
+        "projected_tool_drift_m": 0.00489,
+        "payload_drift_m": 0.0
+      },
+      {
+        "stage": "open",
+        "seconds": 7.82,
+        "object_truth": [
+          1.36,
+          0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          1.3655,
+          -0.0054,
+          0.6013
+        ],
+        "passed": true
+      },
+      {
+        "stage": "above_object",
+        "seconds": 2.5,
+        "object_truth": [
+          1.36,
+          0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          1.36,
+          0.0027,
+          0.608
+        ],
+        "passed": true,
+        "replan": false,
+        "pregrasp_base": [
+          0.8919048100469934,
+          -0.002531971522122463,
+          0.0071218654249812635,
+          0.02303691086753329
+        ],
+        "projected_tool_drift_m": 0.00084,
+        "payload_drift_m": 0.0
+      }
+    ],
+    "result": "stage down_to_grasp timed out (worst joint pro630_joint4_to_joint3 0.0301 rad from its target; 2 over the 0.01 rad settle tolerance)",
+    "gui_report_sha256": "543bf2e05cd83578b75c63b0e73877690fbac2a46d7df6920978a0369e1bee9a",
+    "artifact_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-steady-fetch-oPXuBl/gui-gravity-settle"
   }
 }

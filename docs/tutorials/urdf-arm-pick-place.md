@@ -9,7 +9,7 @@ configured RGB-D targets for the grasp. The catalog includes:
   **fetches**: it drives to the object, picks it, carries it and places it.
   See [Fetch with TIAGo](#fetch-with-tiago-mobile-manipulation).
 - the myAGV Pro with myCobot Pro630 and the F100 gripper, measured through
-  a complete MuJoCo Display fetch. [F100 setup](myagv-pro.md).
+  a complete Display fetch on all four backends. [F100 setup](myagv-pro.md).
 
 ## Run
 
@@ -67,8 +67,9 @@ object visible from the arm's start pose.
 
 Choose the URDF Franka Panda, **Display** and **Fixed-arm pick-and-place
 lab → Stepped part**. Select `pickup_stepped` as the object and
-`place_table` as the destination. Use **Simulator truth** for this
-experimental workflow. The planner pinches the cylindrical post and
+`place_table` as the destination. Choose **RGB-D camera** in MuJoCo or
+PyBullet to plan from the overhead camera, or **Simulator truth** for
+the original pose source. The planner pinches the cylindrical post and
 checks the attached post and box foot during the entire move. At release
 it checks the footprint and bottom height of the complete part against
 the table. A circular grasp surface permits any settled heading. The
@@ -82,8 +83,26 @@ single link and named box, sphere or cylinder collision elements. In the
 arm's `pick_place.compound_payloads` configuration, map the exact SDF
 model name to its unique box or cylinder grasp collider. The binding
 sets the pinch geometry. Placement and collision checks still use all
-colliders. This workflow currently covers fixed arms using measured
-simulator poses.
+colliders.
+
+The camera variant uses the single red body rendered by these two
+backends. A round lid reveals the center of the post but gives no
+heading. The exposed rectangular foot provides a second center and an
+orientation modulo 180 degrees. The camera checks both widths, rejects
+a center mismatch over 3 mm and uses the source offsets to locate the
+model origin. It checks three frames before planning. Simulator poses
+remain available to judge the result.
+
+The December 17 camera runs completed supported placement in 32.98 s
+on MuJoCo and 40.36 s on PyBullet.
+[Measured poses and reproduction](../status/evidence/r57-stepped-rgbd-2026-12-17/README.md).
+
+To configure another two-part target, use the cylindrical post dimensions
+in `rgbd_targets.yaml` and name the rectangular collider in
+`foot_collision`. The two colliders must be centered on the model Z axis
+and aligned to the model frame. Keep the two foot dimensions distinct
+and make sure the rim is visible from above. Mesh feet require a separate
+pose estimator.
 
 For a MuJoCo workcell, the same payload can combine a convex OBJ or STL
 collision mesh with the named box or cylinder pinch surface. Give the SDF
@@ -190,10 +209,13 @@ plans are checked. A physical side-lying run remains experimental.
 ## Fetch with TIAGo (mobile manipulation)
 
 From the GUI: choose **Mobile manipulators → PAL Robotics TIAGo** (official source variant),
-world **mobile_fetch_lab**, simulator **MuJoCo** or **PyBullet**, task
+world **mobile_fetch_lab**, simulator **MuJoCo**, **PyBullet** or **Isaac**, task
 **Display**, and launch. On the **Mobile arm** page press **Home (direct)**,
 then in **Fetch** choose `fetch_block` and `drop_table` and press **Run
-fetch**. From the command line:
+fetch**. For the [Isaac delivery](../status/evidence/v6-tiago-park-2026-12-17/README.md),
+enable experimental profiles and keep the simulator pose and direct drive.
+To repeat the interlock check on Isaac, use `simulator:=isaac` and add
+`--warmup 40 --timeout 820` before `--launch` in this command.
 
 ```bash
 python3 scripts/run_with_launch.py --log run.log --launch \

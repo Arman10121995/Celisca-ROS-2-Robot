@@ -259,6 +259,15 @@ def stage_display_world(source_world, robot_sdf, output, spawn):
         body_topics[body_name] = topic
 
     robot = ET.parse(robot_sdf).find('model')
+    if name == 'mobile_fetch_lab_f100':
+        # The source housing is a convex, twelve-triangle solid. Featherstone
+        # gives triangle meshes a 10 mm margin, greater than the 2.7 mm of
+        # planned clearance above the block. Its hull path uses 1 mm.
+        housings = [mesh for mesh in robot.findall('link/collision/geometry/mesh')
+                    if Path(mesh.findtext('uri', '')).name == 'pro_gripper_base_exact.stl']
+        if len(housings) != 1:
+            raise ValueError('Expected the single F100 gripper housing collision mesh.')
+        housings[0].set('optimization', 'convex_hull')
     robot_name = robot.get('name')
     if world.find(f"model[@name='{robot_name}']") is not None:
         raise ValueError(f'The workcell already declares {robot_name}.')

@@ -124,7 +124,7 @@ Work top to bottom. Each line links to its task.
 | Order | Task | Remaining implementation (short) | State |
 |---|---|---|---|
 | I0 | [R14.2](#r142--elephant-robotics-myagv-pro) myAGV Pro | Done: Gazebo source variant plus portable roller variant driving in MuJoCo, PyBullet and Isaac; Nav2 measured in Gazebo and PyBullet | implemented |
-| I0a | [R14.3](#r143--elephant-myagv-pro-mobile-manipulator) Elephant mobile manipulator | F100 completed MuJoCo Display and Navigation and PyBullet and Isaac Display GUI fetches on the short-block map. Gazebo Harmonic measured both pads during a 270 mm assisted carry and supported release. Shared ROS recorded both loads and inhibited loaded drive on follower deviation. On December 9 the normal GUI reached the pickup dock within 4.25 mm after the command timing fix. Full GUI pickup and delivery, the Gazebo lateral gate and additional maps and modes remain ([results](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#mounted-harmonic-test)) | partial |
+| I0a | [R14.3](#r143--elephant-myagv-pro-mobile-manipulator) Elephant mobile manipulator | F100 short-block GUI delivery measured in Display on all four simulators and Navigation on MuJoCo. On December 17 Gazebo Harmonic completed pickup, carry, supported release and clearance in 576.91 s. Strafe qualification, additional maps and modes remain ([results](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#normal-gui-fetch-december-17)) | partial |
 | I0b | [R14.4](#r144--contributor-integration-course) Integration guide chapters | Done 2026-11-13: beginner course part 2 (chapters 9–12) in docs/learn and the GUI docs library; clean-host walkthrough remains | implemented |
 | I1 | [R13.2](#r132--vacuum-carpets-and-mopping) Vacuum carpets and mopping | Done 2026-11-10 (Gazebo mop + rug run passes) | implemented |
 | I2 | [R13.3](#r133--vacuum-camera-obstacle-recognition) Vacuum camera obstacles | Done-when met (ideal and learned). 11-17 retrain 3 installed (fewer pet/cable false positives, pet recall 54 → 60 %); learned zone job passes again (0 contacts, 0.286 m). 12-07: the remaining sock false positives were part boxes of real socks (localisation, none phantom); a compact-class part-box rule cuts them 6 → 1 and 17 → 6 on held-out sets, learned mission 2/2 ([round](docs/status/evidence/r133-part-boxes-2026-12-07/README.md)); repeats/held-out room are V1 | implemented |
@@ -133,8 +133,8 @@ Work top to bottom. Each line links to its task.
 | I4a | [R14.5](#r145--robot-status-markers-in-the-gui-selectors) Robot status markers | Done 2026-11-13: ● measured / ◐ experimental / ○ display only / ✕ unavailable plus mode letters in both robot lists, from recorded evidence | implemented |
 | I4b | [R6.8](#r68--real-world-area-import-from-a-globe) Real-world area import | Done 2026-11-13: globe picker (CesiumJS + OSM), Terrain Tiles + OSM buildings/roads/trees/water, SUMO people/traffic; support and roof heights measured on four simulators | implemented |
 | I5 | [R5.11](#r511--drone-moving-obstacles-and-other-drone-backends) Drone moving obstacles | Done 2026-11-13: Kalman tracks, predicted sweeps, walkway look-both-ways and overflight, evasion, sensor-loss hold/land, EKF heading/height gate; 2 passing flights past walkers (Gazebo); PX4 + MuJoCo plant: takeoff, 5 m route and landing | implemented |
-| I6 | [R5.9](#r59--mobile-manipulators) Mobile manipulation | TIAGo fetch, Nav2 transit and RGB-D pickup measured on MuJoCo and PyBullet; on Isaac (12-08) the symmetric jaw coupling closes on the block, but the parked base creeps 0.7 mm/s and drags the grasp, so the close never settles (0/2, [round](docs/status/evidence/v6-isaac-tiago-fetch-2026-12-08/README.md)); with no command at all the Isaac wheels roll (2–64 mm in 120 s; MuJoCo 0) although their applied target is zero; the cause is the source's 0.01 friction on the fixed caster spheres (with default caster friction the parked base holds, 0.0 mm), a source-contract value; a sweep of the Isaac caster friction (2026-12-09: 0.05, 0.1, 0.2) stopped the creep (1.1 mm or less) but also cut driving (forward 0.277 → 0.148 m and turning 0.60 → 0.07 rad at 0.05; no motion at 0.1 and above), so the source value stays and the creep needs swivelling casters or a parked brake ([sweep](docs/status/evidence/v6-tiago-caster-2026-12-09/README.md)). The original Stretch completed the full loaded delivery in the normal MuJoCo GUI 3/3 on 2026-11-28: camera pickup, stow, 1.2 m loaded Nav2 transit with both costmaps acknowledging the outline and both pads loaded (at least 0.72 N), placement and supported release on the named delivery bench, retreat; base 0.078-0.090 m from the goal ([runs](docs/status/evidence/r59-stretch-camera-2026-11-27/gui-loaded-delivery-run1-2026-11-28.json)). Direct URDF fetch legs now check heightfield grade and edge clearance. Loaded terrain trials, Isaac TIAGo fetch, Stretch on other backends and maps, general perception and additional backend planners remain | partial |
-| I7 | [R5.7](#r57--manipulators-and-motion-planning) Arms | URDF Panda cube pickup across all four backends, upright cylinders on MuJoCo/PyBullet/Gazebo, and stepped rigid compound pickup and release on MuJoCo (11-28). UR5/UR10/YuMi joint control runs on Gazebo. MuJoCo imports and plans for authored convex mesh compounds with a primitive pinch surface. MuJoCo, PyBullet and Isaac GUI pick and place of convex and concave (CoACD parts) mesh-foot parts 3/3 each per backend (12-07). compound perception, additional camera backends and coupled mechanisms remain | partial |
+| I6 | [R5.9](#r59--mobile-manipulators) Mobile manipulation | TIAGo fetch, Nav2 transit and RGB-D pickup measured on MuJoCo and PyBullet. On December 17 Isaac Sim completed the [Display fetch](docs/status/evidence/v6-tiago-park-2026-12-17/README.md) with direct drive and simulator pose in 174.61 s. A second delivery passed both motion interlocks. The parked wheel controller retains [source caster friction](docs/status/evidence/v6-tiago-caster-2026-12-09/README.md). The original Stretch completed the full loaded delivery in the normal MuJoCo GUI 3/3 on 2026-11-28: camera pickup, stow, 1.2 m loaded Nav2 transit with both costmaps acknowledging the outline and both pads loaded (at least 0.72 N), placement and supported release on the named delivery bench, retreat; base 0.078-0.090 m from the goal ([runs](docs/status/evidence/r59-stretch-camera-2026-11-27/gui-loaded-delivery-run1-2026-11-28.json)). Direct URDF fetch legs now check heightfield grade and edge clearance. Loaded terrain trials, Isaac TIAGo RGB-D and Nav2 transit, Stretch on other backends and maps, general perception and additional backend planners remain | partial |
+| I7 | [R5.7](#r57--manipulators-and-motion-planning) Arms | URDF Panda cube pickup across all four backends, upright cylinders on MuJoCo/PyBullet/Gazebo, and stepped rigid compound pickup and release on MuJoCo (11-28). UR5/UR10/YuMi joint control runs on Gazebo. MuJoCo imports and plans for authored convex mesh compounds with a primitive pinch surface. MuJoCo, PyBullet and Isaac GUI pick and place of convex and concave (CoACD parts) mesh-foot parts 3/3 each per backend (12-07). Gazebo Fortress also completed three octagonal placements and one arch placement through the GUI (12-09 and 12-17). Camera-guided stepped part with rectangular foot measured on [MuJoCo and PyBullet](docs/status/evidence/r57-stepped-rgbd-2026-12-17/README.md). Mesh-foot perception, additional camera backends and coupled mechanisms remain | partial |
 | I8 | [R5.8](#r58--robot-hands-and-grippers) Hands | Done-when met 11-19: normal GUI grasp → lift 5 cm → hold → return → supported release passes for Robotiq 2F-85 (both variants, support stage), UMI (source axis) and DEX-EE (synthesized tripod, 2/2); parallel-jaw measured in R5.7/R5.9. 11-20: new Wonik Allegro and Shadow Hand (coupled tendons) pass the same cycle (2/2 each). 12-10: the Allegro also runs on PyBullet and Isaac, from the dex-urdf URDF (MIT; hand files BSD-3, SimLab) on a lab bench lift (`asset_allegro_bench`, fixture `allegro_bench`) through the shared articulation interface: grasp, 5 cm lift, 3 s hold, set down and release judged by truth, PyBullet 3/3 and Isaac 3/3 with a two-stage close (fingers, then thumb); the Isaac runtime now places joints whose range excludes zero at their contract home, which also lets the Kinova start clean on Isaac ([round](docs/status/evidence/r58-allegro-urdf-2026-12-10/README.md)). 12-17: the LEAP hand (dex-urdf, MIT) joins it on the shared bench (`hand_bench`; `asset_leap_bench`, fixture `leap_bench`, a 40 mm block): PyBullet 3/3, Isaac 2/3. On Isaac the folding fingers press on the thumb in every run (self-contact that the PyBullet design did not reproduce); one run tripped the articulation bound on the thumb roll and stopped ([round](docs/status/evidence/r58-leap-urdf-2026-12-17/README.md)). Arm transport, the other hands on other backends, the LEAP finger-thumb contact on Isaac and the Stretch port remain (stretch_urdf is Clear BSD) | implemented |
 | I9 | [R10.2](#r102--fleet-management-and-open-rmf) Fleet / Open-RMF | Done 2026-11-14: shared-zone reservations (map passages, doors, docks), cycle breaker, recovery drive-out, RMF energy from a drivetrain calibration; two crossing runs pass (native and RMF). 11-18: doors, docks and energy without a lift (`fleet_ward`: door crossing, docking and charging pass). Larger fleets are V7 | implemented |
 | I10 | [R10.3](#r103--swarm-robotics) Swarms | Done 2026-11-14: ROS2swarm port of per-member scan-only behaviours, scan-sensed cooperative coverage, ground/air member-loss replanning; dispersion and coverage-with-loss measured; aggregation gathers three Bumperbots in `swarm_arena` (11-18); 3–4 drone flight is validation | implemented |
@@ -424,6 +424,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 
 - **State:** partial · **Priority:** I7 · **Depends on:** R3.6, R2.2, R3.4
 - **Goal:** arms jog, plan (MoveIt) and pick/place real objects on every backend.
+- **2026-12-17:** the URDF Panda used its overhead camera to locate a
+  two-part stepped payload from the post lid and rectangular foot. The
+  normal GUI completed a supported placement in MuJoCo and PyBullet.
+  [Trials and scope](docs/status/evidence/r57-stepped-rgbd-2026-12-17/README.md).
 - **Have:**
   - Native Panda: joints, Home, Stop, trajectories, MoveIt Cartesian targets
     and a physical cube grasp.
@@ -698,7 +702,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   - 2026-11-20: the fetch waits for the owned Nav2 action's terminal result
     and a measured base stop before docking. Stop during action admission
     drains a late acceptance. Runtime requalification remains pending.
-  - fetch on Isaac: drive and interlock work, but the TIAGo grasp fails
+  - Early Isaac trials passed drive and interlock checks, but the TIAGo grasp failed
     (2026-11-17: the block tips at the pre-grasp, or the descent stalls).
     [Receipt](docs/status/evidence/r57-isaac-pick-place-2026-11-17/README.md).
     2026-11-18: true link poses showed a sideways approach at block height
@@ -708,8 +712,12 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     closing axis.
     [Receipt](docs/status/evidence/r59-isaac-tiago-approach-2026-11-18/README.md).
     2026-11-20: opt-in compliant PhysX jaw coupling and paired commands are
-    implemented. Isaac 6.0.1 schema and source-limit checks pass. An actual
-    close, lift, carry and release run remains pending.
+    implemented. Isaac 6.0.1 schema and source-limit checks passed.
+  - **2026-12-17** The [Isaac GUI delivery](docs/status/evidence/v6-tiago-park-2026-12-17/README.md)
+    on `mobile_fetch_lab` lifted `fetch_block` 99.3 mm, held it within
+    4.8 mm through carry and left it upright and stationary on `drop_table`.
+    The base drove clear. An independent checker measured both interlocks
+    during a second delivery. These trials used simulator poses in Display.
   - Done 2026-11-18 (implemented, experimental): **the fetch's grasp
     planned from TIAGo's head camera** (`"pose_source": "rgbd"`; GUI
     **Object pose → RGB-D camera**). A look phase tilts the head; three
@@ -2051,9 +2059,18 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   remains open. Independent odometry observed the block at its pickup pose.
   [GUI workcell receipt](docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-gui-workcell-gripper-2026-12-03.json).
   [Workcell drive receipt](docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-workcell-drive-2026-12-03.json).
-- **Remaining implementation:** complete the lateral travel screen, qualify
-  pad-level contact feedback and run the named workcell fetch from the
-  normal Launch tab.
+- **2026-12-17 Harmonic Display:** the normal GUI completed a truth-guided
+  fetch on the short-block map. The original convex gripper housing now
+  uses its hull and closure holds the shaft command at bilateral pad contact.
+  Lift was 42.2 mm, maximum carry drift 21.4 mm. The block stayed aligned
+  inside the support after retreat and the robot drove clear.
+  [GUI result](docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-gui-fetch-2026-12-17.json).
+- **December 17 strafe:** feedback, capsules and explicit friction measured
+  82, 29 and 77 mm respectively. Retained the original rollers and command
+  law, which reached 110 mm in the December 3 workcell.
+  [Comparisons](docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-strafe-feedback-2026-12-17.json).
+- **Remaining implementation:** reach 150 mm sideways in four simulated
+  seconds through the keyboard mux while preserving the loaded fetch.
   Repeat the scoped Isaac and PyBullet screens with their declared settings
   before expanding supported maps, objects and navigation modes.
 - **How to do it:** preserve the vendor flange and follower transforms, one

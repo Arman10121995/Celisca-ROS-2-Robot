@@ -85,6 +85,7 @@ from dataclasses import replace
 import json
 import math
 import os
+import signal
 import time
 from pathlib import Path
 
@@ -223,6 +224,12 @@ class PickPlace(Node):
         self.min_pad_force = float(self.config.get('min_pad_force_n', .1))
         if not math.isfinite(self.min_pad_force) or self.min_pad_force <= 0.:
             raise ValueError('Grasp pad normal load threshold must be finite and positive')
+        self.close_pad_force = self.config.get('close_pad_force_n')
+        if self.close_pad_force is not None:
+            self.close_pad_force = float(self.close_pad_force)
+            if (not self.spec.pad_geoms or not math.isfinite(self.close_pad_force)
+                    or self.close_pad_force < self.min_pad_force):
+                raise ValueError('Force-limited closure needs calibrated pads and a load at least as high as the hold threshold')
         self.base = tuple(float(self.get_parameter(k).value) for k in ('base_x', 'base_y', 'base_z', 'base_yaw'))
         self.object_shapes = {}
         self.object_collision_frames = {}
@@ -428,7 +435,25 @@ class PickPlace(Node):
         import yaml
         from robot_lab_utils.rgbd_boxes import bindings
         targets = bindings(yaml.safe_load(Path(path).read_text()), allow_primitives=True)
-        for name, target in targets.items():
+        for name, target in list(targets.items()):
+            if 'foot_collision' in target:
+                payload = self.compound_payloads.get(name)
+                if payload is None and name in self.compound_shapes:
+                    # This arm can only use the compound as an obstacle.
+                    del targets[name]
+                    continue
+                if payload is None or len(payload.parts) != 2:
+                    raise ValueError('Missing two-part RGB-D payload for '+name)
+                post = payload.parts[payload.grasp_index]
+                foot = payload.parts[1 - payload.grasp_index]
+                if (foot.name != target['foot_collision'] or foot.shape != 'box' or post.shape != 'cylinder'
+                        or not np.allclose(target['size_m'], post.size, rtol=0., atol=1e-6)
+                        or any(not np.allclose(part.position[:2], 0., atol=1e-6)
+                               or not np.allclose(part.rotation(), np.eye(3), atol=1e-6) for part in (foot, post))
+                        or min(foot.size[:2]) <= post.size[0] or post.top <= foot.top):
+                    raise ValueError('RGB-D binding does not match stepped world geometry for '+name)
+                target.update(foot_size_m=list(foot.size), foot_top_z_m=foot.top, post_center_z_m=post.position[2])
+                continue
             if (name not in self.object_sizes or target.get('shape', 'box') != self.object_shapes.get(name, 'box')
                     or not np.allclose(target['size_m'], self.object_sizes[name], rtol=0., atol=1e-6)):
                 raise ValueError('RGB-D binding does not match the declared world geometry for '+name)
@@ -469,6 +494,8 @@ class PickPlace(Node):
         self.truth = truth
         self.compound_poses = compounds
         self.truth_at = _now()
+        if self.steady_command_timer:
+            self.truth_sim_time = self._sim_seconds()
 
     def _snapshot_compounds(self, task):
         """Freeze measured collision geometry for planning this mission."""
@@ -842,6 +869,8 @@ class PickPlace(Node):
         perceived = dict(position=centre.tolist(), orientation_wxyz=last['orientation_wxyz'], spread_m=spread,
                          position_std_bound_m=max(e['position_std_bound_m'] for e in phase['estimates']),
                          frames_used=phase['frames_used'], camera_frame=last['camera_frame'])
+        if last.get('type') == 'compound':
+            perceived.update(pose_reference=last['pose_reference'], yaw_symmetry_order=last['yaw_symmetry_order'])
         truth = self.truth.get(task['object'])
         if truth is not None:
             # Receipt only: the estimate's error against simulator truth.
@@ -995,6 +1024,8 @@ class PickPlace(Node):
         self.command_pub.publish(String(data=json.dumps(dict(plant_id=self.state.get('plant_id'), targets=targets))))
 
     def _stage_fingers(self, stage):
+        if stage['name'] in ('lift', 'over_support', 'lower') and 'loaded_grip' in self.task:
+            stage['fingers'] = self.task['loaded_grip']
         goals = stage['fingers']
         if not self.spec.aperture or stage['name'] != 'close':
             return goals
@@ -1004,6 +1035,15 @@ class PickPlace(Node):
             stage['metered_close'] = {name: min(high, max(low, measured[name])) for name in goals}
         reference = stage['metered_close']
         name, = goals
+        if self.close_pad_force is not None:
+            # A mesh contact margin can stop the jaws well before the nominal
+            # aperture. Hold the last command as soon as both named pads load.
+            # The normal independent sample, alignment and coupling gates
+            # still have to pass before this reference can be used for lift.
+            reading = self._pad_check(self.task['object'])
+            if reading['passed'] and min(reading['pad_normal_force_n'].values()) >= self.close_pad_force:
+                stage['fingers'] = dict(reference)
+                return reference
         error = goals[name]-reference[name]
         step = CALIBRATED_CLOSE_RATE * PERIOD
         reference[name] = goals[name] if abs(error) <= step else reference[name]+math.copysign(step, error)
@@ -1305,6 +1345,9 @@ class PickPlace(Node):
                                 tcp_estimate=[round(float(v), 4) for v in tcp], **check))
         if not check.get('passed', True):
             return self._finish('failed', '%s: %s' % (stage['name'], check.get('reason')))
+        if stage['name'] == 'close' and self.close_pad_force is not None:
+            task['loaded_grip'] = dict(stage['fingers'])
+            task['log'][-1]['loaded_grip'] = task['loaded_grip']
         if check.get('replan'):
             task['pregrasp_replans'] = task.get('pregrasp_replans', 0) + 1
             task['pregrasp_previous_drift'] = max(check['projected_tool_drift_m'], check['payload_drift_m'])
@@ -1807,10 +1850,13 @@ class PickPlace(Node):
                     or (self.mobile and max(self.base_twist) >= STILL_SPEED)):
                 samples.clear()
                 return None
-            if not samples or self.truth_at > samples[-1][0]:
-                if samples and self.truth_at - samples[-1][0] > PAD_SETTLE_MAX_GAP:
+            # Keep the wall-clock freshness check above. The interval
+            # between physical observations follows the simulator clock.
+            stamp = self.truth_sim_time if self.steady_command_timer else self.truth_at
+            if not samples or stamp != samples[-1][0]:
+                if samples and not 0. < stamp - samples[-1][0] <= PAD_SETTLE_MAX_GAP:
                     samples.clear()
-                samples.append((self.truth_at, pose))
+                samples.append((stamp, pose))
                 del samples[:-PAD_SETTLE_SAMPLES]
             if len(samples) < PAD_SETTLE_SAMPLES or any(
                     np.linalg.norm(sample-samples[0][1]) > PAD_SETTLE_DRIFT for _, sample in samples):
@@ -1930,6 +1976,9 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
+        # A launch group shutdown may deliver SIGINT both via the process
+        # group and via launch. Don't interrupt the service teardown twice.
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
         node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()

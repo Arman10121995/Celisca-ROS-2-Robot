@@ -1019,6 +1019,7 @@ maps:
       package: robot_lab_maps
       path: maps/arm_pick_place_lab/maps/map.yaml
     spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
+    workcell_rgbd_pose: [0.5, -0.25, 0.95, 0.0, 1.0, 0.0, 0.0]
     notes: Experimental tabletop fixture with one loose rigid part made of a box foot and a cylindrical pinch post. The saved grid uses the identical floor and tables from the cube fixture.
   arm_pick_place_compound_mesh:
     gazebo:
@@ -1034,7 +1035,7 @@ maps:
       package: robot_lab_maps
       path: maps/arm_pick_place_lab/maps/map.yaml
     spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
-    notes: Experimental mesh-payload variant with an octagonal OBJ foot and a cylindrical pinch post. Pick and place measured on MuJoCo, PyBullet and Isaac. Gazebo measurement pending.
+    notes: Experimental mesh-payload variant with an octagonal OBJ foot and a cylindrical pinch post. GUI pick and place measured on MuJoCo, PyBullet, Isaac and Gazebo Fortress.
   arm_pick_place_compound_arch:
     gazebo:
       world_name: arm_pick_place_compound_arch
@@ -1049,4 +1050,4 @@ maps:
       package: robot_lab_maps
       path: maps/arm_pick_place_lab/maps/map.yaml
     spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
-    notes: Experimental concave OBJ arch with a cylindrical pinch post. Pick and place measured on MuJoCo, PyBullet and Isaac. Gazebo measurement pending.
+    notes: Experimental concave OBJ arch with a cylindrical pinch post. GUI pick and place measured on MuJoCo, PyBullet, Isaac and Gazebo Fortress.

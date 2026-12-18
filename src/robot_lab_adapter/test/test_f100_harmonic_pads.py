@@ -9,6 +9,25 @@ from robot_lab_adapter.gz_f100_gravity import ArmGravity
 from robot_lab_adapter.prepare_f100_harmonic import add_finger_contact_sensors
 
 
+@pytest.mark.parametrize('world', ['mobile_fetch_lab_f100', 'nav_empty'])
+def test_housing_margin_is_scoped_to_the_harmonic_fetch_world(world, tmp_path, monkeypatch):
+    from robot_lab_adapter import prepare_f100_harmonic as harmonic
+
+    monkeypatch.setattr(harmonic.subprocess, 'run', lambda *args, **kwargs: None)
+    source = tmp_path / 'source.world'
+    source.write_text(f'<sdf><world name="{world}"/></sdf>')
+    robot = tmp_path / 'robot.sdf'
+    robot.write_text('''<sdf><model name="f100"><link name="flange">
+        <collision><geometry><mesh><uri>pro_gripper_base_exact.stl</uri></mesh></geometry></collision>
+        <collision><geometry><mesh><uri>finger_pad.stl</uri></mesh></geometry></collision>
+    </link></model></sdf>''')
+    staged = tmp_path / 'workcell.sdf'
+    harmonic.stage_display_world(source, robot, staged, (0.,) * 6)
+    housing, pad = ET.parse(staged).findall('.//collision/geometry/mesh')
+    assert housing.get('optimization') == ('convex_hull' if world == 'mobile_fetch_lab_f100' else None)
+    assert pad.get('optimization') is None
+
+
 @pytest.mark.parametrize('split', [False, True])
 def test_pad_feedback_preserves_cad_collision_and_rigid_inertia(split):
     model = ET.Element('model', name='f100')

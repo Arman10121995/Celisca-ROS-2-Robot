@@ -81,6 +81,17 @@ def _default_isaac_python():
 _DEFAULT_ISAAC_PY = _default_isaac_python()
 
 
+def _scale_position_drives(config):
+    """Scale selected Isaac position servos without changing source effort limits."""
+    for name, scale in config.get('isaac_position_gain_scale', {}).items():
+        spec = config['joints'].get(name)
+        if (not spec or spec['mode'] != 'position' or type(scale) not in (int, float)
+                or not .1 <= scale <= 10.):
+            raise ValueError(f'Invalid Isaac position drive scale for {name}')
+        spec['kp'] *= scale
+        spec['kd'] *= math.sqrt(scale)
+
+
 class PolicyTargets:
     """Latest learned-policy joint targets, falling back to the default pose.
 
@@ -468,6 +479,7 @@ class IsaacSpawner(Node):
 
         self._proc = None
         self._fifo_path = None
+        self._stopping = False
         self._lock = threading.RLock()
         self._dofs = []
         self._state = None
@@ -847,6 +859,7 @@ class IsaacSpawner(Node):
         springs = {}
         link_friction = {}
         wheel_losses = {}
+        park_wheels = False
         if not robot_free:
             if not os.path.isfile(str(model)):
                 raise RuntimeError("robot model not found: %r" % model)
@@ -899,6 +912,10 @@ class IsaacSpawner(Node):
                     raise ValueError('Articulation cannot share ownership with a learned policy')
                 from robot_lab_utils.urdf_articulation import ArticulationROS, URDFArticulation, gravity_loads
                 config = json.loads(articulation_config)
+                _scale_position_drives(config)
+                park_wheels = config.get('isaac_park_wheels', False)
+                if not isinstance(park_wheels, bool) or (park_wheels and len(self._drive.wheel_joints) != 2):
+                    raise ValueError('isaac_park_wheels requires a boolean and a two-wheel drive')
                 contract = URDFArticulation(config, urdf, str(model), symmetric_grip=config.get('isaac_symmetric_grip', False))
                 self._articulation = ArticulationROS(self, contract, urdf, str(model))
                 if contract.config.get('grip_contact_geoms'):
@@ -990,6 +1007,7 @@ class IsaacSpawner(Node):
             # Joints the drive commands: all get velocity drives (wheels) or
             # position drives (steering) in the runtime.
             "drive_wheel_joints": list(self._drive.wheel_joints),
+            "park_wheels": park_wheels,
             "drive_steer_joints": list(self._drive.steer_joints),
             "collision_from_visuals": bool(
                 self.get_parameter("collision_from_visuals").value),
@@ -1328,11 +1346,16 @@ class IsaacSpawner(Node):
             pass
 
     def _read_runtime(self):
-        if not self._fifo_path:
+        path = self._fifo_path
+        if not path:
             return
         try:
-            with open(self._fifo_path, "r") as fh:
+            with open(path, "r") as fh:
                 for line in fh:
+                    # Keep draining until Kit closes its writer. Otherwise
+                    # shutdown can block behind a full pipe of camera frames.
+                    if self._stopping or not self.context.ok():
+                        continue
                     line = line.strip()
                     if not line:
                         continue
@@ -1405,7 +1428,8 @@ class IsaacSpawner(Node):
                     elif ev == "exit":
                         break
         except Exception as e:
-            self.get_logger().error("FIFO read failed: %s" % e)
+            if self.context.ok():
+                self.get_logger().error("FIFO read failed: %s" % e)
         proc = self._proc
         if proc is not None:
             try:
@@ -1413,17 +1437,22 @@ class IsaacSpawner(Node):
             except Exception:
                 pass
             rc = proc.wait()
-            self.get_logger().warn("Isaac runtime exited (rc=%s)" % rc)
+            if not self._stopping and self.context.ok():
+                self.get_logger().warn("Isaac runtime exited (rc=%s)" % rc)
 
         with self._lock:
             self._proc = None
             self._spawned = True  # do not respawn a crashed Kit
-        if self._fifo_path:
+        self._unlink_fifo()
+
+    def _unlink_fifo(self):
+        with self._lock:
+            path, self._fifo_path = self._fifo_path, None
+        if path:
             try:
-                os.unlink(self._fifo_path)
+                os.unlink(path)
             except OSError:
                 pass
-            self._fifo_path = None
 
     def _publish_gait_plant_state(self):
         """Native diagnostics only; GaitController exclusively owns /gait/state."""
@@ -1628,6 +1657,7 @@ class IsaacSpawner(Node):
         self._imu_pub.publish(im)
 
     def shutdown(self):
+        self._stopping = True
         # A second signal from launch's escalation must not abort cleanup
         # half-way and leave Kit running.
         try:
@@ -1641,28 +1671,27 @@ class IsaacSpawner(Node):
                 self.get_logger().info("Isaac runtime stopped (%s)" % outcome)
             except Exception:
                 pass
-        if self._fifo_path:
-            try:
-                os.unlink(self._fifo_path)
-            except OSError:
-                pass
-            self._fifo_path = None
-
-
-def _raise_system_exit(_signum, _frame):
-    raise SystemExit(0)
+        self._unlink_fifo()
 
 
 def main(args=None):
-    rclpy.init(args=args)
-    # Without a handler SIGTERM ends the interpreter without running the
-    # `finally` below, which is what orphaned the Isaac runtime.
-    signal.signal(signal.SIGTERM, _raise_system_exit)
+    # Keep ROS alive through the final FIFO publish and child cleanup.
+    # The default SIGINT handler invalidates publishers from another thread.
+    stopping = False
+
+    def request_stop(_signum, _frame):
+        nonlocal stopping
+        stopping = True
+
+    signal.signal(signal.SIGINT, request_stop)
+    signal.signal(signal.SIGTERM, request_stop)
+    rclpy.init(args=args, signal_handler_options=rclpy.SignalHandlerOptions.NO)
     # Stop (and take the runtime down) if the launch dies without stopping us.
     exit_with_parent()
     node = IsaacSpawner()
     try:
-        rclpy.spin(node)
+        while rclpy.ok() and not stopping:
+            rclpy.spin_once(node, timeout_sec=.1)
     except (KeyboardInterrupt, SystemExit):
         pass
     except Exception as exc:  # ExternalShutdownException on launch SIGINT
