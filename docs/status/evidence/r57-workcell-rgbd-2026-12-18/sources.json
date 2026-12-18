@@ -1,0 +1,69 @@
+{
+  "base_revision": "ecad6097",
+  "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261218",
+  "runs": {
+    "mesh-mujoco": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "89ea91f08162fcc77268b8688d50c058b87e5963bc8536f4554f885687c64599",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "2407b4d1ae5c02921153f06d8e42dca31a22cd856320596fbbb7f9891e6557fe",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/arm_pick_place_compound_mesh/rgbd_targets.yaml": "8304f252188a8e67d723fd30d1b2b4854c14484f3abfcda3e82ce614190b7773",
+        "src/robot_lab_maps/maps/arm_pick_place_compound_arch/rgbd_targets.yaml": "727c908cfe15ada66cab4c531c84226b053e9c6f7403847c0f527cbd0d86c478",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "6725191c4f02eb8ea89450ff657ec1215069870f0103ca05986b72deb26b5fa1",
+        "scripts/qualify_urdf_arm_gui.py": "facb498f2495afb7f92b33b075a35508ccb182463f907d5535bb8e5733e58e39"
+      },
+      "hashes": {
+        "carrying.png": "54e894ea832107ec89be0f7820070281a203390506d94342511b3b588a7b6aae",
+        "gui-output.log": "eb26f781117c1055f4bc7554b68340ccd76c70e4c7215d49b927818c88a35725",
+        "launch-profile.json": "2670ba41e3c67907f58f3f1157138ed3f21b62df9f9809f8933fb416f8c1f3df",
+        "placed.png": "0a155d4eb9b618b15ea859a6726406640597821e07107c679c61d8999af4e707",
+        "ready.png": "c24126ad6d1b9ff12bd072841a8f5f2e35fb29de4cc8558221b9d46920fb5a8b",
+        "report.json": "9e950f4a807a0a9a1da650bbe77202044c0b3f6d419f98cb36767aa80325ef96",
+        "task-stages.jsonl": "991621563b38695785eed1a6884e613e92cc457bcb5340eb5dee1388cd583358"
+      },
+      "note": "Source files changed between prelaunch checksums and GUI launch. The Isaac-specific appearance option added before this launch does not apply to MuJoCo."
+    },
+    "mesh-isaac": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "a91bb902cf76810356a039834ff00e8a3ac62d2be721ed7ddbfc8c937668f685",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "7616edaeb239dfbb94f0834ab18f0ec77524fc5904c5b894e9f1349415456253",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/arm_pick_place_compound_mesh/rgbd_targets.yaml": "10a7eaa185f74e08886f3bebe970cbb0bf00006cfddaa27a388cf18c4507b1c1",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "6725191c4f02eb8ea89450ff657ec1215069870f0103ca05986b72deb26b5fa1",
+        "scripts/qualify_urdf_arm_gui.py": "facb498f2495afb7f92b33b075a35508ccb182463f907d5535bb8e5733e58e39",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "842bfecf2526d5baa74dfc357cdc4ae62b400ba6c9241db73e4c0efe3b4ad1d4",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py": "a46b93c3d0419f751122ea8eed1a61168312d58285024f16b8117d5937088e37",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "b4d25c9b9f7406cbd8727d7cfc1d864f90c2c40be4e6bc7f4c776aec91f4b846",
+        "src/robot_lab_isaac/launch/isaac_simulator.launch.py": "9ececf4d8ec91d76432ca1545cb3408b9aeae4a02c9a4e51bdbddaf52eac0c19"
+      },
+      "hashes": {
+        "carrying.png": "37fac846d54b0d1b8de0be4539ffd1eb46a17f23793287541679571c00ed7bee",
+        "gui-output.log": "ef6e167dc50cf8a67e6feaa8e831da973bfbbc85b1c7c43e42164e787ee9997a",
+        "launch-profile.json": "915eb218516054a455bc2e856efbf70aba61406eedaae865a2276c38ba1dd0ce",
+        "placed.png": "c01d0026cc6d53afb47d435eaa76395e6b08ef85199e9c1abb620e25d4a6ebfa",
+        "ready.png": "01e14ab2386d81fc53301d0dd594b4752a953e548ab3832443ff9354c6137783",
+        "report.json": "580a18f2a4d0cf1fe3d4ee3d50e0bb6b5c7778d50d84cfbf62ccea1771c8ef76",
+        "task-stages.jsonl": "25f0361f85cd9df00d0d3ad991be97c4ddab8a85986293ee99ec4cb8a0b96bd1"
+      },
+      "note": "Gazebo-only camera wiring was added to the shared launch file between prelaunch checksums and GUI launch."
+    },
+    "tiago-camera": {
+      "prelaunch_sources": {
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py": "059e93d89876b829f3b1cdbafa0726f01293dbff1ae82b8cf0a7eabdcea6a2ab",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "d7f4241a00c902a4134c3f65df8687c912bbd6c76092427b249ea89ac5a6d7fa",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "6725191c4f02eb8ea89450ff657ec1215069870f0103ca05986b72deb26b5fa1",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "2407b4d1ae5c02921153f06d8e42dca31a22cd856320596fbbb7f9891e6557fe",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "462e095deb0209aa59d84e4a4d430de5595c571113a5f268dd8bdad0b2ded331"
+      },
+      "hashes": {
+        "gui-output.log": "961ac72182063f94f6898866d71b2a16d01bf6d55604176e892ab2e1c6b32825",
+        "launch-profile.json": "83905d7de3164138e064804aa5c5d4fe4254f9c4d335dff2c09b8f37351bc0ad",
+        "placed.png": "7a4281d25ddb7b5121fcd6eb8ece1f35deaa1af50c758000583d0aeb8c671581",
+        "ready.png": "ae1ff25021e5bc0eb982b7ab1ab53ada7a79cc35a50fe32005ea8223d93379a7",
+        "report.json": "b5c5fe9e49cb907246d6f6c1cddca01702dc782352a6eb7bc0046a9d1570a463",
+        "task-stages.jsonl": "4fc5a3fe5f41b9ec48e65d1ce0b7ffb5825885fe48c753a337bed41cc4df6f99"
+      },
+      "look_frame_sha256": "b054d0e6205d629689cb0c96500f02f1a940ad7bc7a28859091b04367b037bf6"
+    }
+  }
+}

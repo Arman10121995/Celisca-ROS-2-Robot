@@ -147,6 +147,68 @@ def stage_mesh_collisions(world_file, runtime_root=None):
     return str(target)
 
 
+def stage_workcell_camera(world_file, optical_pose, runtime_root=None):
+    """Add the overhead RGB-D fixture after loading Fortress's default systems."""
+    import warnings
+    import numpy as np
+    from scipy.spatial.transform import Rotation
+    from .camera_model import OAKD, WORKCELL_RGBD_FRAME
+
+    pose = np.asarray(optical_pose, dtype=float)
+    if pose.shape != (7,) or not np.isfinite(pose).all() or not np.isclose(np.linalg.norm(pose[3:]), 1.):
+        raise ValueError('Workcell camera needs an XYZ position and a unit WXYZ optical quaternion')
+    root = ET.parse(world_file).getroot()
+    world = root.find('world')
+    if world is None or not world.findall('plugin'):
+        raise ValueError('Prepare the world systems before adding the workcell sensor')
+    if not any(p.get('name', '').endswith('::Sensors') for p in world.findall('plugin')):
+        system = ET.SubElement(world, 'plugin', filename='ignition-gazebo-sensors-system',
+                               name='ignition::gazebo::systems::Sensors')
+        ET.SubElement(system, 'render_engine').text = 'ogre2'
+    # Gazebo renders along link X with Z up. Optical +Z is forward, -Y is up.
+    optical = Rotation.from_quat(np.roll(pose[3:], -1))
+    mount = optical * Rotation.from_matrix([[0., -1., 0.], [0., 0., -1.], [1., 0., 0.]])
+    with warnings.catch_warnings():
+        # Straight down has equivalent RPY triples. SciPy fixes yaw to zero.
+        warnings.filterwarnings('ignore', message='Gimbal lock detected')
+        angles = mount.as_euler('xyz')
+    model = ET.SubElement(world, 'model', name='robot_lab_workcell_camera')
+    ET.SubElement(model, 'static').text = 'true'
+    ET.SubElement(model, 'pose').text = ' '.join(map(str, (*pose[:3], *angles)))
+    link = ET.SubElement(model, 'link', name='mount')
+    sensor = ET.SubElement(link, 'sensor', type='rgbd_camera', name='rgbd_camera')
+    ET.SubElement(sensor, 'topic').text = '/robot_lab/workcell'
+    ET.SubElement(sensor, 'always_on').text = 'true'
+    ET.SubElement(sensor, 'update_rate').text = '5'
+    camera = ET.SubElement(sensor, 'camera')
+    ET.SubElement(camera, 'optical_frame_id').text = WORKCELL_RGBD_FRAME
+    ET.SubElement(camera, 'horizontal_fov').text = str(OAKD['horizontal_fov'])
+    for group, fields in [('image', ('width', 'height')), ('clip', ('near', 'far'))]:
+        element = ET.SubElement(camera, group)
+        for field in fields:
+            ET.SubElement(element, field).text = str(OAKD[field])
+    # Match the single red finish of these loose bodies in the other engines.
+    # Keep both the original visual meshes and all physics properties.
+    for part in world.findall('model'):
+        if part.get('name') in ('pickup_stepped', 'pickup_stepped_arch', 'pickup_stepped_mesh'):
+            for material in part.findall('link/visual/material'):
+                for field in ('ambient', 'diffuse'):
+                    value = material.find(field)
+                    if value is None:
+                        value = ET.SubElement(material, field)
+                    value.text = '0.85 0.2 0.15 1'
+    data = ET.tostring(root, encoding='utf-8', xml_declaration=True)
+    base = Path(runtime_root or os.environ.get('ROBOT_LAB_RUNTIME_ROOT', '/workspace/molar/robot_lab_runtime'))
+    output = base / 'gazebo_workcell' / hashlib.sha256(data).hexdigest()[:20]
+    output.mkdir(parents=True, exist_ok=True)
+    target = output / Path(world_file).name
+    with TemporaryDirectory(dir=output) as scratch:
+        candidate = Path(scratch) / target.name
+        candidate.write_bytes(data)
+        candidate.replace(target)
+    return str(target)
+
+
 def track_physics_engine(runtime_root=None):
     """The private DART physics plugin that Gazebo TrackController needs, or None.
 

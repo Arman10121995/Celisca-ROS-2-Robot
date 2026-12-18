@@ -44,11 +44,26 @@ def test_binding_names_a_loose_world_box_of_its_size_and_colour():
     assert _inside(_opencv_hsv([0.5 * c for c in colour]), declared['fetch_block'])
 
 
-def test_no_other_world_model_falls_in_the_colour_range():
-    declared = bindings(yaml.safe_load((MAP / 'rgbd_boxes.yaml').read_text()))['fetch_block']
+@pytest.mark.parametrize('simulator', ['', 'isaac'])
+def test_no_other_world_model_falls_in_the_colour_range(simulator):
+    declared = bindings(yaml.safe_load((MAP / 'rgbd_boxes.yaml').read_text()),
+                        simulator=simulator)['fetch_block']
     for name, (_size, colour) in _world_boxes().items():
         if name != 'fetch_block':
             assert not _inside(_opencv_hsv(colour), declared), name
+
+
+def test_isaac_bright_lid_appearance_is_scoped_and_preserves_depth_and_geometry():
+    doc = yaml.safe_load((MAP / 'rgbd_boxes.yaml').read_text())
+    target = bindings(doc, simulator='isaac')['fetch_block']
+    original = bindings(doc, simulator='mujoco')['fetch_block']
+    assert target['median_rgb'] and 'median_rgb' not in original
+    assert _inside([8, 55, 245], target) and not _inside([8, 55, 245], original)
+    assert not _inside([0, 0, 200], target)
+    assert target['size_m'] == original['size_m']
+    doc['boxes'][0]['appearance']['isaac']['size_m'] = [.01] * 3
+    with pytest.raises(ValueError, match='HSV bounds'):
+        bindings(doc, simulator='isaac')
 
 
 def test_cylinder_fixture_reuses_static_world_and_declares_the_loose_lid_target():

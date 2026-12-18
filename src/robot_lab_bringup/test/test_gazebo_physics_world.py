@@ -9,7 +9,37 @@ from robot_lab_utils.gazebo_physics_world import (
     bounded_world_for_robot,
     cap_physics_step,
     stage_mesh_collisions,
+    stage_workcell_camera,
 )
+
+
+def test_workcell_camera_renders_optical_axis_and_preserves_collision_geometry(tmp_path):
+    from scipy.spatial.transform import Rotation
+    from robot_lab_utils.camera_model import WORKCELL_RGBD_FRAME
+
+    source = tmp_path / 'fixture.world'
+    source.write_text('''<sdf version="1.7"><world name="fixture">
+      <plugin name="ignition::gazebo::systems::Physics" filename="ignition-gazebo-physics-system"/>
+      <model name="pickup_stepped_mesh"><link name="link">
+        <collision name="foot"><geometry><mesh><uri>file:///foot.stl</uri></mesh></geometry></collision>
+        <visual name="foot"><material><diffuse>.24 .48 .78 1</diffuse></material></visual>
+      </link></model></world></sdf>''')
+    pose = [.5, -.25, .95, 0., 1., 0., 0.]
+    result = Path(stage_workcell_camera(source, pose, tmp_path))
+    world = ET.parse(result).find('world')
+    assert [p.get('name').split('::')[-1] for p in world.findall('plugin')] == ['Physics', 'Sensors']
+    assert ET.tostring(world.find('.//collision')) == ET.tostring(ET.parse(source).find('.//collision'))
+    assert world.findtext('.//visual/material/ambient') == '0.85 0.2 0.15 1'
+    assert not ET.parse(source).findall('.//sensor')
+    camera = world.find("model[@name='robot_lab_workcell_camera']")
+    assert camera.findtext('link/sensor/camera/optical_frame_id') == WORKCELL_RGBD_FRAME
+    values = list(map(float, camera.findtext('pose').split()))
+    assert values[:3] == pose[:3]
+    mount = Rotation.from_euler('xyz', values[3:])
+    assert mount.apply([1., 0., 0.]) == pytest.approx([0., 0., -1.])
+    assert mount.apply([0., 0., 1.]) == pytest.approx([0., 1., 0.])
+    with pytest.raises(ValueError, match='unit WXYZ'):
+        stage_workcell_camera(source, [0.] * 7, tmp_path)
 
 
 def test_compliant_robot_cap_preserves_selected_geometry_and_resource_closure(tmp_path):

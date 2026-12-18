@@ -696,6 +696,7 @@ def test_held_arm_interlock_leaves_existing_nav2_goal_owned(pick_place):
 def test_stop_keeps_the_loaded_costmap_polygon(pick_place, tmp_path):
     node = object.__new__(pick_place.PickPlace)
     node.mobile, node.carried_footprint = True, [(0.6, 0.15)]
+    node.compound_payloads = {}
     node.state, node.receipts = {}, tmp_path
     node._set_footprint, node._twist, node.get_logger = Mock(), Mock(), Mock()
     node.stop_client = SimpleNamespace(service_is_ready=lambda: False)
@@ -724,18 +725,46 @@ def test_loaded_outline_encloses_robot_and_rotated_payload_in_base_frame(pick_pl
     assert polygon.bounds[2] == pytest.approx(.76+pick_place.CARRY_DRIFT)
 
 
-def test_stepped_camera_target_derives_local_offsets_from_declared_colliders(pick_place):
+def test_camera_requires_consecutive_fresh_estimates_after_rejection(pick_place, monkeypatch):
     node = object.__new__(pick_place.PickPlace)
-    world = Path(__file__).resolve().parents[2] / 'robot_lab_maps/maps/arm_pick_place_compound/worlds/arm_pick_place_compound.world'
+    node.measured = lambda: {}
+    node.truth = {}
+    node._next_phase = Mock()
+    phase = dict(targets={}, settled=1., started=0., frames_used=0, estimates=[], rejected=[])
+    task = dict(object='block', log=[])
+    monkeypatch.setattr(pick_place, '_now', lambda: 10.)
+    fit = dict(position=[0., 0., .3], orientation_wxyz=[1., 0., 0., 0.],
+               camera_frame='optical', position_std_bound_m=.005)
+    node._rgbd_estimate = Mock(side_effect=[
+        dict(fit, stamp_s=1.), dict(fit, stamp_s=1.), dict(fit, stamp_s=2.),
+        ValueError('clipped rim'), *(dict(fit, stamp_s=i) for i in [3., 4., 5.])])
+    for i in range(7):
+        node._next_phase.assert_not_called()
+        node.camera = {key: (None, 2. + i) for key in ('rgb', 'depth', 'info')}
+        node._look(task, phase)
+        if i in (1, 3):
+            assert not phase['estimates'] and 'rejected' in node.message
+    node._next_phase.assert_called_once_with(task)
+    assert task['perceived']['frames_used'] == 7
+    assert 'clipped rim' in task['log'][0]['rejected'][-1]
+
+
+@pytest.mark.parametrize(('suffix', 'corners'), [('', 0), ('_mesh', 8), ('_arch', 4)])
+def test_stepped_camera_target_derives_local_offsets_from_declared_colliders(pick_place, suffix, corners):
+    node = object.__new__(pick_place.PickPlace)
+    name = 'pickup_stepped' + suffix
+    workcell = 'arm_pick_place_compound' + suffix
+    world = Path(__file__).resolve().parents[2] / 'robot_lab_maps/maps' / workcell / 'worlds' / (workcell + '.world')
     node.get_parameter = lambda name: SimpleNamespace(value=str(world) if name == 'world_path' else '')
     node.object_shapes, node.object_collision_frames = {}, {}
-    node.config = {'compound_payloads': {'pickup_stepped': 'pinch_post'}}
+    node.config = {'compound_payloads': {name: 'pinch_post'}}
     _, node.object_sizes = node._world_boxes()
-    target = node._rgbd_bindings()['pickup_stepped']
+    target = node._rgbd_bindings()[name]
+    assert len(target.get('foot_outline_m', [])) == corners
     assert target['foot_size_m'] == pytest.approx([.068, .061, .020])
     assert target['post_center_z_m'] == pytest.approx(.031)
     assert target['foot_top_z_m'] == pytest.approx(-.002)
-    payload = node.compound_payloads['pickup_stepped']
+    payload = node.compound_payloads[name]
     payload.parts[payload.grasp_index].position = [.003, 0., .031]
     with pytest.raises(ValueError, match='stepped world geometry'):
         node._rgbd_bindings()

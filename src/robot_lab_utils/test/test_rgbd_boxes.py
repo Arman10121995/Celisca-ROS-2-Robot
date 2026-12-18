@@ -1,12 +1,15 @@
 """Projected RGB-D geometry checks; no simulated mission success flags."""
 import copy
+import json
 import math
+from pathlib import Path
+import runpy
 
 import numpy as np
 import pytest
 from scipy.spatial.transform import Rotation
 
-from robot_lab_utils.rgbd_boxes import bindings,estimate_box,estimate_primitive
+from robot_lab_utils.rgbd_boxes import bindings,estimate_box,estimate_primitive,mesh_top_outline
 from robot_lab_utils.object_estimates import ObjectEstimates
 
 
@@ -35,6 +38,26 @@ def test_color_depth_and_camera_transform_recover_unmarked_box_center_and_symmet
     yaw=Rotation.from_quat(np.array(result['orientation_wxyz'])[[1,2,3,0]]).as_euler('xyz')[2]
     assert abs(yaw-.35)<.03 and result['yaw_symmetry_order']==2
     assert result['position_std_bound_m']<.02 and result['pose_reference']=='collision_box_center'
+
+
+def test_offline_replay_reuses_depth_and_allows_only_a_color_change(tmp_path):
+    replay = runpy.run_path(str(Path(__file__).resolve().parents[3] / 'scripts/replay_pick_place_rgbd.py'))['replay']
+    rgb, depth, k, world = projected_face()
+    binding = bindings(configuration())['cube']
+    binding['hsv_low'] = [25, 100, 50]
+    archive = tmp_path / 'look.npz'
+    np.savez_compressed(archive, rgb=rgb, depth=depth, k=k, distortion=[], world_from_camera=world,
+                        binding=json.dumps(binding))
+    with pytest.raises(ValueError, match='configured color'):
+        replay(archive)
+    targets = tmp_path / 'targets.yaml'
+    targets.write_text(json.dumps(configuration()))
+    np.testing.assert_allclose(replay(archive, targets)['position'], [.02, .01, .03], atol=.002)
+    changed = configuration()
+    changed['boxes'][0]['size_m'][1] = .05
+    targets.write_text(json.dumps(changed))
+    with pytest.raises(ValueError, match='original object geometry'):
+        replay(archive, targets)
 
 
 @pytest.mark.parametrize('case',['missing_depth','wrong_size','two_objects','no_color','occluded','hole'])
@@ -135,6 +158,18 @@ def test_stepped_foot_allows_inward_pixel_quantization_at_workcell_resolution():
                   foot_collision='foot', foot_size_m=[.068, .061, .02], foot_top_z_m=-.002, post_center_z_m=.031)
     result = estimate_primitive(rgb, depth, k, [], world, target)
     np.testing.assert_allclose(result['position'], [0, 0, .322], atol=.001)
+    corners = [(a * u, b * v, .01) for a in (-1, 1) for b in (-1, 1)
+               for u, v in ((.034, .0205), (.024, .0305))]
+    octagon = dict(target, foot_outline_m=mesh_top_outline(corners, target['foot_size_m']))
+    with pytest.raises(ValueError, match='mesh outline'):
+        estimate_primitive(rgb, depth, k, [], world, octagon)
+    chamfered = rgb.copy()
+    chamfered[(abs(x) + abs(y)) * .63 > .0545] = 0
+    result = estimate_primitive(chamfered, depth, k, [], world, octagon)
+    assert result['yaw_symmetry_order'] == 2
+    np.testing.assert_allclose(result['position'], [0, 0, .322], atol=.001)
+    with pytest.raises(ValueError, match='symmetric'):
+        mesh_top_outline(corners[:-1], target['foot_size_m'])
     rgb[:, abs(x[0]) > .029 / .63] = 0
     with pytest.raises(ValueError):
         estimate_primitive(rgb, depth, k, [], world, target)

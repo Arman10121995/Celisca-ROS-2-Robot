@@ -9,7 +9,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 
-def bindings(document, *, allow_primitives=False):
+def bindings(document, *, allow_primitives=False, simulator=''):
     schema = document.get('schema') if isinstance(document, dict) else None
     primitives = allow_primitives and schema == 'robot_lab.rgbd_primitives.v1'
     if schema != 'robot_lab.rgbd_boxes.v1' and not primitives:
@@ -19,6 +19,15 @@ def bindings(document, *, allow_primitives=False):
     result={}
     for row in rows:
         if not isinstance(row,dict):raise ValueError('Each box needs a binding')
+        # A renderer can change the appearance, never the source geometry.
+        appearance = row.get('appearance', {})
+        if not isinstance(appearance, dict):
+            raise ValueError('Expected renderer-specific appearance settings')
+        override = appearance.get(simulator, {})
+        if (not isinstance(override, dict) or set(override) - {'hsv_low', 'hsv_high', 'median_rgb'}
+                or not isinstance(override.get('median_rgb', False), bool)):
+            raise ValueError('Only HSV bounds and median_rgb can vary with the renderer')
+        row = {**row, **override}
         shape = row.get('shape') if primitives else 'box'
         if shape not in ('box', 'cylinder'):
             raise ValueError('Choose a box or an upright cylinder')
@@ -42,14 +51,51 @@ def bindings(document, *, allow_primitives=False):
                 raise ValueError('Named box color ranges must not overlap')
         result[name]=dict(object=name,size_m=size.tolist(),hsv_low=low.astype(int).tolist(),
                           hsv_high=high.astype(int).tolist(),depth_noise_m=noise)
+        if override.get('median_rgb'):
+            result[name]['median_rgb'] = True
         if primitives:
             result[name]['shape'] = shape
             if 'foot_collision' in row:
                 foot = row['foot_collision']
                 if shape != 'cylinder' or not isinstance(foot, str) or not foot.strip():
-                    raise ValueError('A stepped target needs a cylindrical post and named box foot')
+                    raise ValueError('A stepped target needs a cylindrical post and named foot')
                 result[name]['foot_collision'] = foot
     return result
+
+
+def mesh_top_outline(vertices, size):
+    """Local XY boundary for a flat-topped foot with a half-turn symmetry."""
+    from scipy.spatial import ConvexHull
+
+    vertices = np.asarray(vertices, dtype=float)
+    top = vertices[np.isclose(vertices[:, 2], size[2] / 2, rtol=0., atol=1e-6), :2]
+    if len(top) < 4 or np.linalg.matrix_rank(top - top.mean(axis=0)) < 2:
+        raise ValueError('Mesh foot needs a flat top with a measurable rim')
+    hull = ConvexHull(top)
+    ring = top[hull.vertices]
+    # The observed rim must span the collision bounds. Do not infer the
+    # pose of asymmetric feet from a rectangle observable only modulo pi.
+    if (len(ring) % 2 or not np.allclose(np.roll(ring, len(ring)//2, axis=0), -ring, atol=1e-6)
+            or not np.allclose(np.ptp(ring, axis=0), size[:2], atol=1e-6)
+            or hull.volume < .7 * size[0] * size[1]):
+        raise ValueError('Mesh foot needs a centered, half-turn symmetric upper outline')
+    return ring.tolist()
+
+
+def _check_mesh_outline(rim, outline, centre, yaw, pixel_bound):
+    """Compare support distances along the mesh edges and corner bisectors."""
+    local = (rim[:, :2] - centre) @ Rotation.from_euler('z', yaw).as_matrix()[:2, :2]
+    ring = np.asarray(outline)
+    edges = np.roll(ring, -1, axis=0) - ring
+    normals = np.column_stack((edges[:, 1], -edges[:, 0]))
+    normals /= np.linalg.norm(normals, axis=1)[:, None]
+    axes = np.vstack((normals, normals + np.roll(normals, 1, axis=0)))
+    axes /= np.linalg.norm(axes, axis=1)[:, None]
+    errors = (local @ axes.T).max(axis=0) - (ring @ axes.T).max(axis=0)
+    # Pixel centers can fall just inside both edges of a corner. Reject
+    # excess material too, e.g. a square corner on a chamfered part.
+    if errors.min() < -max(.002, 1.6 * pixel_bound) or errors.max() > max(.001, .6 * pixel_bound):
+        raise ValueError('Visible rim disagrees with the declared mesh outline')
 
 
 def estimate_box(rgb,depth,k,distortion,world_from_camera,binding):
@@ -71,6 +117,8 @@ def estimate_primitive(rgb,depth,k,distortion,world_from_camera,binding):
             or not np.allclose(world[:3,:3].T@world[:3,:3],np.eye(3),atol=1e-6)
             or not np.isclose(np.linalg.det(world[:3,:3]),1.,atol=1e-6)):
         raise ValueError('Calibrated camera and rigid world transform required')
+    if binding.get('median_rgb'):
+        rgb = cv2.medianBlur(rgb, 3)
     hsv=cv2.cvtColor(rgb,cv2.COLOR_RGB2HSV)
     mask=cv2.inRange(hsv,np.asarray(binding['hsv_low'],dtype=np.uint8),np.asarray(binding['hsv_high'],dtype=np.uint8))
     mask=cv2.morphologyEx(mask,cv2.MORPH_OPEN,np.ones((3,3),dtype=np.uint8))
@@ -112,12 +160,12 @@ def estimate_primitive(rgb,depth,k,distortion,world_from_camera,binding):
     reference = f'collision_{shape}_center'
     if 'foot_collision' in binding:
         # A round lid gives no heading. Use the exposed rim of the lower
-        # rectangular face for yaw and require agreement with the lid.
+        # face for yaw and require agreement with the lid.
         foot_size = np.asarray(binding['foot_size_m'])
         foot_z = position[2] - binding['post_center_z_m'] + binding['foot_top_z_m']
         rim = points[np.abs(points[:, 2] - foot_z) <= band]
         if len(rim) < 50:
-            raise ValueError('Insufficient depth on the rectangular foot')
+            raise ValueError('Insufficient depth on the rectangular foot or mesh rim')
         foot_hull = cv2.convexHull(rim[:, :2].astype(np.float32))
         foot_centre, edges, yaw, symmetry = _fit_box_top(rim, foot_hull, foot_size)
         # Both opposing edges are measured at pixel centers. Each may be
@@ -129,6 +177,9 @@ def estimate_primitive(rgb,depth,k,distortion,world_from_camera,binding):
             raise ValueError('Post and foot geometry disagree or heading is ambiguous')
         position[2] -= binding['post_center_z_m']
         shape, description = 'compound', 'Upright cylindrical post on a centered rectangular foot'
+        if 'foot_outline_m' in binding:
+            _check_mesh_outline(rim, binding['foot_outline_m'], foot_centre, yaw, pixel_bound)
+            description = 'Upright cylindrical post on a mesh foot with a known upper outline'
         reference = 'compound_model_origin'
     bound = 3 * noise + 2 * pixel_bound + float(np.max(np.abs(observed-known[:2]))) / 2 + float(np.std(top[:, 2]))
     if not math.isfinite(bound) or bound > .02:

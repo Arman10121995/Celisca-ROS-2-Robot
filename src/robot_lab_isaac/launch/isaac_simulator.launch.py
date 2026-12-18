@@ -144,6 +144,8 @@ def _build_isaac_actions(context):
     spawner_params['articulation_config'] = ParameterValue(
         LaunchConfiguration('articulation_config'), value_type=str)
     spawner_params['trace_links'] = ParameterValue(LaunchConfiguration('trace_links'), value_type=str)
+    spawner_params['workcell_rgbd_pose'] = ParameterValue(
+        LaunchConfiguration('workcell_rgbd_pose'), value_type=str)
     # A tracked vehicle's belt block (robot_lab_utils.track_drive) as JSON.
     spawner_params['track_config'] = ParameterValue(LaunchConfiguration('track_config'), value_type=str)
     # The amphibious rover's ported drive, suspension, propellers and water (robot_lab_utils.amphibious_drive).
@@ -225,6 +227,7 @@ def generate_launch_description():
         DeclareLaunchArgument("wheel_separation", default_value="0.17"),
         DeclareLaunchArgument("drive_config", default_value=""),
         DeclareLaunchArgument('articulation_config', default_value=''),
+        DeclareLaunchArgument('workcell_rgbd_pose', default_value=''),
         DeclareLaunchArgument('trace_links', default_value='',
                               description='Comma-separated links whose world poses are published on /simulation/link_poses'),
         DeclareLaunchArgument('track_config', default_value='',

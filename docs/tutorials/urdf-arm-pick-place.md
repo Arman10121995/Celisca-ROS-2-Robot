@@ -56,12 +56,16 @@ measured objects from its physics client. The normal GUI run on November
 supported release in 39.74 seconds.
 [MuJoCo GUI receipt](../status/evidence/r57-urdf-arm-pick-place-2026-11-17/mujoco-gui-workcell-rgbd-2026-11-22.json) · [PyBullet GUI receipt](../status/evidence/r57-urdf-arm-pick-place-2026-11-17/pybullet-gui-workcell-rgbd-2026-11-28.json).
 
-To add a stationary camera to another MuJoCo or PyBullet fixed-arm workcell, set
+To add a stationary camera to another fixed-arm workcell, set
 `workcell_rgbd_pose` on the map entry in `sim_maps.yaml`. Give the camera's
 world XYZ position in metres and WXYZ orientation of its ROS optical frame.
 Add `rgbd_targets.yaml` alongside `worlds/` in the map directory with the
 object identity, collision dimensions and measured HSV range. Keep the
-object visible from the arm's start pose.
+object visible from the arm's start pose. Isaac uses a USD camera at
+the world root. Gazebo Fortress stages a static RGB-D sensor and bridges
+its images and calibration to the shared camera topics. In the stepped
+workcells the staged Gazebo visual uses the same red finish as the
+other backends. Collision geometry stays unchanged.
 
 ## Pick a stepped part
 
@@ -98,11 +102,13 @@ on MuJoCo and 40.36 s on PyBullet.
 [Measured poses and reproduction](../status/evidence/r57-stepped-rgbd-2026-12-17/README.md).
 
 To configure another two-part target, use the cylindrical post dimensions
-in `rgbd_targets.yaml` and name the rectangular collider in
+in `rgbd_targets.yaml` and name the box or mesh collider in
 `foot_collision`. The two colliders must be centered on the model Z axis
 and aligned to the model frame. Keep the two foot dimensions distinct
-and make sure the rim is visible from above. Mesh feet require a separate
-pose estimator.
+and make sure the rim is visible from above. A mesh needs a flat top with
+a centered outline that repeats after half a turn. The estimator compares
+the measured rim against the mesh edges and corners. A hidden notch
+underneath the part cannot be inferred from this image.
 
 For a MuJoCo workcell, the same payload can combine a convex OBJ or STL
 collision mesh with the named box or cylinder pinch surface. Give the SDF
@@ -116,12 +122,39 @@ into convex parts by `gen_mjcf_worlds.py` (CoACD, stored beside the world;
 otherwise collide the mesh's convex hull. The **Stepped part (mesh foot)**
 (`arm_pick_place_compound_mesh`, convex) and **Stepped part (arch foot)**
 (`arm_pick_place_compound_arch`, concave) world variants each passed the
-normal GUI pick and place 3/3 on MuJoCo, PyBullet and Isaac and once each
+normal GUI pick and place 3/3 on MuJoCo, PyBullet and Isaac and at least once each
 on Gazebo Fortress. In **Display**, choose the URDF Panda and either
 variant. Press **Home**, select `pickup_stepped_mesh` or `pickup_stepped_arch`
 and `place_table`, then press **Run pick / place**. Check the final pose
-after retreat. These two examples use simulator truth
-([receipt](../status/evidence/r57-mesh-payload-2026-12-07/README.md)).
+after retreat. The [original runs](../status/evidence/r57-mesh-payload-2026-12-07/README.md)
+used simulator poses. To plan the grasp from the image, select **RGB-D
+camera** under **Object pose** before starting. See the [camera trials](../status/evidence/r57-workcell-rgbd-2026-12-18/README.md)
+for the exact simulator and part combinations.
+
+## Diagnose a camera rejection
+
+Watch the Mobile arm panel during the look phase. It shows the last
+rejection and the number of consecutive accepted frames. The camera must
+see one complete target with valid depth. The lab checks the dimensions
+against the world before moving the arm. If the selected object lacks
+a camera profile, choose one of the listed targets or explicitly select
+**Simulator truth**.
+
+If a fit times out, open the JSON receipt shown below the task. When
+a synchronized sample reached the estimator, `plan.look_sample` points
+to the rejected RGB, depth, camera calibration, transform and binding.
+Use that file to repeat the estimate offline. This command sends no
+motion commands.
+
+```bash
+python3 scripts/replay_pick_place_rgbd.py "$sample"
+python3 scripts/replay_pick_place_rgbd.py "$sample" --simulator isaac \
+  --targets src/robot_lab_maps/maps/mobile_fetch_lab/rgbd_boxes.yaml
+```
+
+The second command is for TIAGo's block. It substitutes only the color
+settings. If there is no sample, check the image topics, timestamps and
+optical frame before changing the color range.
 
 ## What it does
 

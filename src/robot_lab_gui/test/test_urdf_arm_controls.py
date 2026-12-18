@@ -305,11 +305,24 @@ def test_camera_pose_source_is_offered_only_when_the_node_has_it(panel, model):
     assert list(panel.pick_source_box['values']) == ['Simulator truth', 'RGB-D camera']
     panel.pick_source.set('RGB-D camera')
     panel.pick_object.set('other_block')
+    panel.update_pick_place()
+    assert panel.pick_run_button.instate(['disabled'])
+    assert 'fetch_block' in panel.pick_status.get()
     assert not panel.run_pick_place()                               # no declared colour and size
     panel.pick_pub.publish.assert_not_called()
     panel.pick_object.set('fetch_block')
+    panel.update_pick_place()
+    assert panel.pick_run_button.instate(['!disabled'])
+    assert 'head camera' in panel.pick_status.get()
+    panel.pick_lift_entry.delete(0, 'end')
+    assert not panel.run_pick_place()
+    panel.pick_lift.set(.10)
     assert panel.run_pick_place()
     assert json.loads(panel.pick_pub.publish.call_args.args[0].data)['pose_source'] == 'rgbd'
+    state['last_result'] = dict(outcome='succeeded', perceived=dict(frames_used=4, spread_m=.0012))
+    panel.receive_pick_place(SimpleNamespace(data=json.dumps(state)))
+    panel.update_pick_place()
+    assert '4 frames · 1.2 mm spread' in panel.pick_status.get()
 
 
 def test_mobile_node_labels_the_section_as_fetch(panel, model):

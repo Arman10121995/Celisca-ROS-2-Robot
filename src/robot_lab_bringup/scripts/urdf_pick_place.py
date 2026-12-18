@@ -198,7 +198,8 @@ class PickPlace(Node):
         super().__init__('urdf_pick_place')
         for name, default in (('model_path', ''), ('articulation_config', ''), ('pick_place_config', ''),
                               ('world_path', ''), ('rgbd_bindings', ''), ('base_x', 0.0), ('base_y', 0.0), ('base_z', 0.0),
-                              ('base_yaw', 0.0), ('workcell_rgbd', False), ('steady_command_timer', False)):
+                              ('base_yaw', 0.0), ('workcell_rgbd', False), ('rgbd_simulator', ''),
+                              ('steady_command_timer', False)):
             self.declare_parameter(name, default)
         self.config = json.loads(self.get_parameter('pick_place_config').value)
         articulation = json.loads(self.get_parameter('articulation_config').value)
@@ -433,8 +434,9 @@ class PickPlace(Node):
         if not path or not os.path.isfile(path):
             return {}
         import yaml
-        from robot_lab_utils.rgbd_boxes import bindings
-        targets = bindings(yaml.safe_load(Path(path).read_text()), allow_primitives=True)
+        from robot_lab_utils.rgbd_boxes import bindings, mesh_top_outline
+        targets = bindings(yaml.safe_load(Path(path).read_text()), allow_primitives=True,
+                           simulator=self.get_parameter('rgbd_simulator').value)
         for name, target in list(targets.items()):
             if 'foot_collision' in target:
                 payload = self.compound_payloads.get(name)
@@ -446,13 +448,16 @@ class PickPlace(Node):
                     raise ValueError('Missing two-part RGB-D payload for '+name)
                 post = payload.parts[payload.grasp_index]
                 foot = payload.parts[1 - payload.grasp_index]
-                if (foot.name != target['foot_collision'] or foot.shape != 'box' or post.shape != 'cylinder'
+                if (foot.name != target['foot_collision'] or foot.shape not in ('box', 'mesh')
+                        or post.shape != 'cylinder'
                         or not np.allclose(target['size_m'], post.size, rtol=0., atol=1e-6)
                         or any(not np.allclose(part.position[:2], 0., atol=1e-6)
                                or not np.allclose(part.rotation(), np.eye(3), atol=1e-6) for part in (foot, post))
                         or min(foot.size[:2]) <= post.size[0] or post.top <= foot.top):
                     raise ValueError('RGB-D binding does not match stepped world geometry for '+name)
                 target.update(foot_size_m=list(foot.size), foot_top_z_m=foot.top, post_center_z_m=post.position[2])
+                if foot.shape == 'mesh':
+                    target['foot_outline_m'] = mesh_top_outline(foot.vertices, foot.size)
                 continue
             if (name not in self.object_sizes or target.get('shape', 'box') != self.object_shapes.get(name, 'box')
                     or not np.allclose(target['size_m'], self.object_sizes[name], rtol=0., atol=1e-6)):
@@ -800,6 +805,8 @@ class PickPlace(Node):
             return
         if phase['kind'] == 'look':
             targets = {n: float(v) for n, v in self.look.items()} if self.mobile else {}
+            self._rejected_frame = None
+            self.message = 'Waiting for the camera to settle and send aligned RGB-D frames.'
             phase.update(targets=targets, estimates=[], rejected=[],
                          settled=None, frames_used=0)
             return
@@ -843,6 +850,8 @@ class PickPlace(Node):
         measured = self.measured()
         if any(abs(measured.get(n, math.inf) - v) > LOOK_TOLERANCE for n, v in phase['targets'].items()):
             phase['settled'] = None
+            phase['estimates'].clear()
+            self.message = 'Aiming the head camera at the pickup table.'
             return self._send(dict(phase['targets']))
         phase['settled'] = phase['settled'] or _now()
         if _now() - phase['settled'] < LOOK_SETTLE or not all(k in self.camera for k in ('rgb', 'depth', 'info')):
@@ -854,16 +863,24 @@ class PickPlace(Node):
         phase['frames_used'] += 1
         try:
             estimate = self._rgbd_estimate(task['object'])
+            if estimate['stamp_s'] <= phase.get('last_stamp_s', -math.inf):
+                raise ValueError('Waiting for a newer camera sample')
+            phase['last_stamp_s'] = estimate['stamp_s']
         except Exception as exc:  # noqa: BLE001 - every rejection is reported
+            phase['estimates'].clear()
             phase['rejected'] = (phase['rejected'] + ['%s: %s' % (type(exc).__name__, exc)])[-5:]
+            self.message = f"RGB-D frame {phase['frames_used']} rejected. {exc}"
             return
         phase['estimates'] = (phase['estimates'] + [estimate])[-LOOK_FRAMES:]
         if len(phase['estimates']) < LOOK_FRAMES:
+            self.message = f"RGB-D camera accepted {len(phase['estimates'])} of {LOOK_FRAMES} consecutive frames."
             return
         positions = np.array([e['position'] for e in phase['estimates']])
         centre = np.median(positions, axis=0)
         spread = float(np.max(np.linalg.norm(positions - centre, axis=1)))
         if spread > LOOK_SPREAD:
+            self.message = f'RGB-D estimates vary by {1000 * spread:.1f} mm. Waiting for a stable pose.'
+            phase['rejected'] = (phase['rejected'] + [self.message])[-5:]
             return
         last = phase['estimates'][-1]
         perceived = dict(position=centre.tolist(), orientation_wxyz=last['orientation_wxyz'], spread_m=spread,
@@ -878,6 +895,7 @@ class PickPlace(Node):
             perceived['error_m'] = round(float(np.linalg.norm(centre - np.asarray(truth[:3]))), 4)
             perceived['error_xyz_m'] = [round(float(v), 4) for v in centre - np.asarray(truth[:3])]
         task['perceived'] = perceived
+        self._rejected_frame = None
         task['log'].append(dict(phase='look', seconds=round(_now() - phase['started'], 2), head=dict(phase['targets']),
                                 rejected=phase['rejected'], **{k: v for k, v in perceived.items()}))
         self._next_phase(task)
@@ -890,8 +908,16 @@ class PickPlace(Node):
             import cv2
             from robot_lab_utils.rgbd_object_pose import pixels
             path = self.receipts / ('%s_%s_look.png' % (time.strftime('%Y%m%dT%H%M%S'), task['object']))
-            cv2.imwrite(str(path), pixels(self.camera['rgb'][0])[:, :, ::-1])
-            task['plan']['look_frame'] = str(path)
+            sample = self._rejected_frame
+            if sample:
+                # Save the synchronized inputs actually rejected by the fit.
+                # A newer RGB frame alone cannot reproduce a depth rejection.
+                np.savez_compressed(path.with_suffix('.npz'), **sample)
+                task['plan']['look_sample'] = str(path.with_suffix('.npz'))
+            rgb = sample['rgb'] if sample else pixels(self.camera['rgb'][0])
+            if cv2.imwrite(str(path), rgb[:, :, ::-1]):
+                task['plan']['look_frame'] = str(path)
+            self._rejected_frame = None
         except Exception as exc:  # noqa: BLE001 - the frame is a diagnostic only
             self.get_logger().warn('could not save the look frame: %r' % exc)
 
@@ -923,8 +949,14 @@ class PickPlace(Node):
         base_from_camera = np.eye(4)
         base_from_camera[:3, :3] = Rotation.from_quat([t.rotation.x, t.rotation.y, t.rotation.z, t.rotation.w]).as_matrix()
         base_from_camera[:3, 3] = [t.translation.x, t.translation.y, t.translation.z]
-        result = estimate_primitive(pixels(rgb), pixels(depth, True), np.asarray(info.k).reshape(3, 3), info.d,
-                                    world_from_base @ base_from_camera, self.rgbd_bindings[name])
+        inputs = dict(rgb=pixels(rgb), depth=pixels(depth, True), k=np.asarray(info.k).reshape(3, 3),
+                      distortion=np.asarray(info.d), world_from_camera=world_from_base @ base_from_camera)
+        try:
+            result = estimate_primitive(**inputs, binding=self.rgbd_bindings[name])
+        except ValueError:
+            self._rejected_frame = dict(**inputs, binding=json.dumps(self.rgbd_bindings[name], default=_plain))
+            raise
+        result['stamp_s'] = stamp(rgb)
         result['camera_frame'] = rgb.header.frame_id
         return result
 
@@ -1951,7 +1983,8 @@ class PickPlace(Node):
         if task is None:
             return
         result = dict(schema='robot_lab.pick_place_result.v1', outcome=outcome, passed=outcome == 'succeeded',
-                      object_pose_reference='source_collision_center',
+                      object_pose_reference=('compound_model_origin' if task['object'] in self.compound_payloads
+                                             else 'source_collision_center'),
                       message=message, request=task['request'], object=task['object'], support=task['support'],
                       object_start=task['object_start'], plan=task['plan'], stages=task['log'],
                       mobile=bool(self.mobile), interlock=task.get('interlock') if self.mobile else None,

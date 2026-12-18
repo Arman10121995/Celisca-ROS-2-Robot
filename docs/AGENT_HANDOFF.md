@@ -1,5 +1,11 @@
 # Agent Handoff Protocol
 
+December 18 camera work. Reproduce the [Panda mesh trials](status/evidence/r57-workcell-rgbd-2026-12-18/README.md)
+with the URDF profile. Check `pose_source`, `perceived`, lift and retreat
+in the task report. If estimation fails, [replay the rejected sample](tutorials/urdf-arm-pick-place.md#diagnose-a-camera-rejection).
+Keep appearance changes specific to the renderer. The camera fits an
+upper outline and cannot see the arch cutout beneath it.
+
 December 17 TIAGo. The [Isaac Display delivery](status/evidence/v6-tiago-park-2026-12-17/README.md)
 passed with the 0.01 caster friction, parked wheel control, 32/8 solver
 iterations and the wrist and finger gain overrides. Keep the original

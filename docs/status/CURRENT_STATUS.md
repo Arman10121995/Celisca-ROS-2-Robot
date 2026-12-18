@@ -1,5 +1,11 @@
 # Current Robot Lab status
 
+December 18 camera update. The URDF Panda completed the [octagonal mesh
+placement](evidence/r57-workcell-rgbd-2026-12-18/README.md) using RGB-D in
+MuJoCo and Isaac Sim. The Mobile arm panel reports progress and explains
+camera rejections. [Offline replay](../tutorials/urdf-arm-pick-place.md#diagnose-a-camera-rejection)
+uses the captured sample without launching a robot.
+
 December 17 TIAGo update. The experimental Isaac Sim 6.0.1 **Run fetch**
 action completed a [delivery in Display](evidence/v6-tiago-park-2026-12-17/README.md)
 on `mobile_fetch_lab` in 174.61 s. The robot used direct drive and the

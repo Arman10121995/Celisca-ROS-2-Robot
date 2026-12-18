@@ -372,6 +372,7 @@ class IsaacSpawner(Node):
         # Gazebo sensor's intrinsics, as in the PyBullet and MuJoCo bridges;
         # 0 Hz disables it.
         self.declare_parameter("camera_rate", 5.0)
+        self.declare_parameter('workcell_rgbd_pose', '')
         self.declare_parameter("camera_link_name", camera_model.OAKD["link"])
         self.declare_parameter("camera_optical_frame",
                                camera_model.OAKD["optical_frame"])
@@ -1094,17 +1095,18 @@ class IsaacSpawner(Node):
     def _camera_config(self, urdf_text):
         """Camera settings for the runtime; creates the image publishers.
 
-        The rate is 0 (no camera) when the description has no camera link.
+        A fixed workcell camera can operate without a robot camera link.
         """
         link = self.get_parameter("camera_link_name").value
         rate = float(self.get_parameter("camera_rate").value)
         from robot_lab_utils.sim_frames import rigid_sensor_offsets
-        offsets = rigid_sensor_offsets(urdf_text, link) if rate > 0 else {}
+        workcell = self.get_parameter('workcell_rgbd_pose').value
+        offsets = rigid_sensor_offsets(urdf_text, link) if rate > 0 and not workcell else {}
         on_demand = parse_drive_config(self.get_parameter('drive_config').value).get('isaac_rgbd_on_demand', False)
         if not isinstance(on_demand, bool):
             raise ValueError('isaac_rgbd_on_demand must be a boolean')
         config = {
-            "rate": rate if offsets else 0.0,
+            "rate": rate if offsets or workcell else 0.0,
             "on_demand": on_demand,
             "link": link,
             "width": int(self.get_parameter("camera_width").value),
@@ -1117,7 +1119,22 @@ class IsaacSpawner(Node):
                         for base, (position, quaternion) in offsets.items()},
             "rigid_carriers": list(offsets),
         }
-        if rate > 0 and not offsets:
+        if rate > 0 and workcell:
+            from tf2_ros import StaticTransformBroadcaster
+
+            pose = np.asarray(json.loads(workcell), dtype=float)
+            if pose.shape != (7,) or not np.isfinite(pose).all() or not np.isclose(np.linalg.norm(pose[3:]), 1.):
+                raise ValueError('Workcell camera needs an XYZ position and a unit WXYZ optical quaternion')
+            px, py, pz, w, x, y, z = pose.tolist()
+            config['workcell_pose'] = pose.tolist()
+            optical = TransformStamped()
+            optical.header.frame_id = 'world'
+            optical.child_frame_id = camera_model.WORKCELL_RGBD_FRAME
+            optical.transform.translation = Vector3(x=px, y=py, z=pz)
+            optical.transform.rotation = Quaternion(w=w, x=x, y=y, z=z)
+            self._workcell_camera_tf = StaticTransformBroadcaster(self)
+            self._workcell_camera_tf.sendTransform(optical)
+        elif rate > 0 and not offsets:
             self.get_logger().info(
                 "Robot has no '%s' link; no RGB-D camera is published." % link)
         if config["rate"] > 0 and self._camera is None:
@@ -1530,7 +1547,8 @@ class IsaacSpawner(Node):
             return
         t, rgb, depth = frame
         stamp = Time(sec=int(t), nanosec=int((t - int(t)) * 1e9))
-        optical = self.get_parameter("camera_optical_frame").value
+        optical = (camera_model.WORKCELL_RGBD_FRAME if 'workcell_pose' in camera
+                   else self.get_parameter("camera_optical_frame").value)
         self._rgb_pub.publish(image_msg(stamp, optical, rgb, "rgb8"))
         self._depth_pub.publish(image_msg(stamp, optical, depth, "32FC1"))
         self._camera_info_pub.publish(camera_info_msg(

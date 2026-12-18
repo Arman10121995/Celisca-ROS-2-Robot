@@ -296,18 +296,12 @@ def _encode_rgbd(rgba, depth, width, height, far):
             "depth": base64.b64encode(depth.astype("<f4").tobytes()).decode("ascii")}
 
 
-def _prepare_camera(cfg, dt, robot, stage):
-    """USD camera plus replicator annotators, or None when there is no camera.
-
-    The camera is parented to the camera link prim when the importer kept
-    one, otherwise to the nearest retained rigid carrier. Legacy configs
-    without carrier metadata retain their original root-body mount.
-    """
-    camera_cfg = cfg.get("camera") or {}
-    rate = float(camera_cfg.get("rate", 0.0) or 0.0)
-    if rate <= 0.0:
-        return None
-    from pxr import Gf, UsdGeom
+def _camera_mount(camera_cfg, robot, stage):
+    """Return a USD parent, translation and camera rotation in WXYZ order."""
+    pose = camera_cfg.get('workcell_pose')
+    if pose is not None:
+        # ROS optical +Z forward / +Y down becomes USD -Z forward / +Y up.
+        return stage.GetPseudoRoot(), pose[:3], _multiply_wxyz(pose[3:], (0., 1., 0., 0.))
 
     link = camera_cfg.get("link", "")
     root_body = _articulation_root_body(robot)
@@ -346,6 +340,26 @@ def _prepare_camera(cfg, dt, robot, stage):
                    "msg": "Camera link '%s' not found; no RGB-D camera" % link})
             return None
 
+    return parent, offset[0], _multiply_wxyz(offset[1], _LINK_TO_USD_CAMERA)
+
+
+def _prepare_camera(cfg, dt, robot, stage):
+    """USD camera plus replicator annotators, or None when there is no camera.
+
+    The camera is parented to the camera link prim when the importer kept
+    one, otherwise to the nearest retained rigid carrier. Legacy configs
+    without carrier metadata retain their original root-body mount.
+    """
+    camera_cfg = cfg.get("camera") or {}
+    rate = float(camera_cfg.get("rate", 0.0) or 0.0)
+    if rate <= 0.0:
+        return None
+    from pxr import Gf, UsdGeom
+
+    mount = _camera_mount(camera_cfg, robot, stage)
+    if mount is None:
+        return None
+    parent, translation, rotation = mount
     width, height = int(camera_cfg["width"]), int(camera_cfg["height"])
     focal_length = 18.0
     horizontal, vertical = _camera_apertures(
@@ -359,8 +373,8 @@ def _prepare_camera(cfg, dt, robot, stage):
                                             float(camera_cfg["far"])))
     xformable = UsdGeom.Xformable(camera.GetPrim())
     xformable.ClearXformOpOrder()
-    xformable.AddTranslateOp().Set(Gf.Vec3d(*[float(v) for v in offset[0]]))
-    w, x, y, z = _multiply_wxyz(offset[1], _LINK_TO_USD_CAMERA)
+    xformable.AddTranslateOp().Set(Gf.Vec3d(*[float(v) for v in translation]))
+    w, x, y, z = rotation
     xformable.AddOrientOp().Set(Gf.Quatf(w, Gf.Vec3f(x, y, z)))
 
     from isaacsim.core.utils.extensions import enable_extension

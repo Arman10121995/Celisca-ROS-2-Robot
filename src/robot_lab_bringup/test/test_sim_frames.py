@@ -616,6 +616,42 @@ class IsaacCameraTests(unittest.TestCase):
         self.assertEqual(camera_model.LINK_TO_OPENGL_CAMERA,
                          self.runtime._LINK_TO_USD_CAMERA)
 
+    def test_world_camera_uses_optical_axes_without_a_robot_carrier(self):
+        from unittest.mock import Mock
+
+        stage = Mock()
+        parent, xyz, rotation = self.runtime._camera_mount(
+            {'workcell_pose': [.5, -.25, .95, 0., 1., 0., 0.]}, None, stage)
+        self.assertIs(parent, stage.GetPseudoRoot.return_value)
+        self.assertEqual([.5, -.25, .95], xyz)
+        # Looking straight down is the USD identity (either quaternion sign).
+        self.assertEqual(1., abs(rotation[0]))
+        self.assertEqual([0., 0., 0.], list(rotation[1:]))
+        stage.Traverse.assert_not_called()
+
+    def test_workcell_tf_and_renderer_use_the_same_pose(self):
+        from unittest.mock import Mock, patch
+        from robot_lab_isaac.isaac_spawner import IsaacSpawner
+        from robot_lab_utils.camera_model import WORKCELL_RGBD_FRAME
+
+        pose = [.5, -.25, .95, 0., 1., 0., 0.]
+        params = dict(workcell_rgbd_pose=json.dumps(pose), camera_rate=5., camera_link_name='',
+                      camera_width=320, camera_height=240, camera_horizontal_fov=1.25,
+                      camera_near=.1, camera_far=8., drive_config='{}')
+        node = Mock(_camera=None)
+        node.get_parameter.side_effect = lambda name: Mock(value=params[name])
+        with patch('tf2_ros.StaticTransformBroadcaster') as tf:
+            config = IsaacSpawner._camera_config(node, '')
+            msg = tf.return_value.sendTransform.call_args.args[0]
+            self.assertEqual('world', msg.header.frame_id)
+            self.assertEqual(WORKCELL_RGBD_FRAME, msg.child_frame_id)
+            self.assertEqual(config['workcell_pose'], pose)
+            self.assertEqual(msg.transform.translation.z, pose[2])
+            self.assertEqual(msg.transform.rotation.x, pose[4])
+            params['workcell_rgbd_pose'] = json.dumps(pose[:3] + [0.] * 4)
+            with self.assertRaisesRegex(ValueError, 'unit WXYZ'):
+                IsaacSpawner._camera_config(node, '')
+
     def test_frames_round_trip_to_the_spawner(self):
         try:
             import numpy as np

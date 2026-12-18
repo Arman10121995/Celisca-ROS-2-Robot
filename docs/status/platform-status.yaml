@@ -4215,6 +4215,11 @@ tasks:
         state: active
         title: Qualify four-wheel steering patterns and physical mecanum travel
       R5.7:
+        workcell_mesh_rgbd_20261218: 'Panda GUI Display on arm_pick_place_compound_mesh used three RGB-D estimates and completed placement and retreat on MuJoCo (32.31 s, 99.5 mm lift) and Isaac Sim (40.88 s, 98.3 mm lift). The optical pose is fixed in world coordinates. docs/status/evidence/r57-workcell-rgbd-2026-12-18/README.md'
+        workcell_feedback_owner_20261218: 'Codex owns RGB-D progress, invalid selection handling in the Mobile arm panel and replayable diagnostics for rejected camera observations.'
+        gazebo_workcell_owner_20261218: 'Codex owns the Fortress fixed RGB-D workcell, optical frame and bridge. Keep the staged mesh collision path and simulator-based task checks.'
+        isaac_workcell_owner_20261218: 'Codex owns the fixed optical frame and USD workcell camera for authored Panda fixtures in Isaac Sim. Preserve moving link cameras for mobile manipulation.'
+        mesh_rgbd_owner_20261218: 'Codex owns the Panda camera workflow for the octagonal and arch workcells. Derive the visible outline from the authored mesh and compare against measured depth at the rim.'
         gazebo_mesh_repeats_20261217: 'Two further octagonal Panda GUI placements passed on Fortress. After bounding the default DDS writer linger time on the relay, both Robot Lab nodes exited cleanly. The wrapper still needed SIGTERM. Final offset 68.5 mm on the last repeat. See r57-mesh-payload-2026-12-07/gazebo/gazebo-gui-mesh-part-run3.json.'
         compound_rgbd_20261217: 'URDF Panda GUI Display, arm_pick_place_compound, RGB-D. MuJoCo 32.98 s with 99.5 mm lift. First PyBullet fit rejected, then PyBullet 40.36 s with 99.8 mm lift after accounting for pixel sampling. Both supported releases stationary. docs/status/evidence/r57-stepped-rgbd-2026-12-17/README.md'
         compound_rgbd_owner_20261217: 'Codex owns the fixed Panda camera follow-up. Fit the cylindrical lid and rectangular foot in the RGB-D point cloud and use both for the compound pose. Preserve the independent simulator judge.'
@@ -4461,6 +4466,7 @@ tasks:
               broader acceptance pending
         title: Robot hand and gripper actuation
       R5.9:
+        tiago_isaac_look_20261218: 'First camera-guided Isaac GUI approach docked then rejected all 34 frames. The shutdown fix drained the event stream and Isaac stopped gracefully. Renderer-specific RGB filtering preserves depth and geometry. docs/status/evidence/r57-workcell-rgbd-2026-12-18/tiago-camera.json'
         isaac_tiago_fetch_20261217: 'Isaac Sim 6.0.1, asset_pal_tiago, mobile_fetch_lab, Display, direct drive, simulator pose. Normal GUI fetch_block to drop_table in 174.61 s, lift 99.3 mm, maximum carry drift 4.8 mm, stationary supported release and clearance. Independent 120.26 s delivery passed both motion interlocks. docs/status/evidence/v6-tiago-park-2026-12-17/README.md'
         isaac_tiago_camera_owner_20261218: 'Codex owns the TIAGo camera-guided Isaac Display delivery and orderly FIFO shutdown after the direct truth-guided run.'
         isaac_tiago_park_owner_20261217: 'Codex owns the Isaac TIAGo parked wheel control follow-up. Preserve source caster friction and drive effort, release the brake on motion commands and measure parked drift plus drive response.'

@@ -292,7 +292,7 @@ class UrdfArmControls(MolarControls):
         self.pick_pub = self.pick_stop_client = None
         self.pick_object, self.pick_support = tk.StringVar(), tk.StringVar()
         self.pick_lift = tk.DoubleVar(value=.10)
-        # Object pose for the grasp: simulator truth, or the head camera (mobile fetch).
+        # Object pose from the simulator, mobile head or fixed workcell camera.
         self.pick_source = tk.StringVar(value=POSE_SOURCE_LABELS['truth'])
         ttk.Label(frame, text='Object').grid(row=0, column=0, sticky='w')
         self.pick_object_box = ttk.Combobox(frame, textvariable=self.pick_object, state='readonly', width=18)
@@ -361,7 +361,11 @@ class UrdfArmControls(MolarControls):
         if use_nav and not self.pick_state.get('nav2_available'):
             self.pick_status.set('Waiting for the Nav2 transit action.')
             return False
-        lift = finite(self.pick_lift.get())
+        try:
+            lift = finite(self.pick_lift.get())
+        except (tk.TclError, ValueError):
+            self.pick_status.set('Enter a lift between 0.03 and 0.25 m.')
+            return False
         if not .03 <= lift <= .25 or self.pick_object.get() not in self.pick_state.get('objects', []) \
                 or self.pick_support.get() not in self.pick_state.get('supports', []):
             self.pick_status.set('Choose an object, a support and a 0.03-0.25 m lift.')
@@ -407,8 +411,10 @@ class UrdfArmControls(MolarControls):
             self.pick_frame.configure(text=title)
             self.pick_run_button.configure(text='Run fetch' if mobile else 'Run pick / place')
         waiting_for_nav2 = self._pick_uses_nav2() and not state.get('nav2_available')
+        camera_selected = self.pick_source.get() == POSE_SOURCE_LABELS['rgbd']
+        missing_target = camera_selected and self.pick_object.get() not in state.get('rgbd_objects', [])
         can_start = (fresh and idle and not state.get('restart_required') and not waiting_for_nav2
-                     and state.get('ready', True) and self.ready())
+                     and not missing_target and state.get('ready', True) and self.ready())
         self.pick_run_button.state(['!disabled'] if can_start else ['disabled'])
         self.pick_stop_button.state(['!disabled'] if fresh and not idle else ['disabled'])
         if not self.pick_supported():
@@ -419,11 +425,25 @@ class UrdfArmControls(MolarControls):
             self.pick_status.set(state['feedback_blocker'])
         elif idle and waiting_for_nav2 and not state.get('restart_required'):
             self.pick_status.set('Waiting for the Nav2 transit action.')
+        elif idle and missing_target and not state.get('restart_required'):
+            targets = ', '.join(state.get('rgbd_objects', []))
+            self.pick_status.set('No camera profile for this object. Choose %s or use Simulator truth.'
+                                 % (targets or 'another object'))
         else:
-            text = '%s: %s' % (state.get('phase'), state.get('message'))
+            text = state.get('message') or ''
             result = state.get('last_result') or {}
             if idle and result:
-                text += '\nLast: %s%s' % (result.get('outcome'), (' · ' + result['receipt']) if result.get('receipt') else '')
+                if result.get('outcome'):
+                    text = result['outcome'].capitalize() + ' · ' + text
+                perceived = result.get('perceived') or {}
+                if perceived.get('frames_used') and isinstance(perceived.get('spread_m'), (float, int)):
+                    text += '\nRGB-D · %d frames · %.1f mm spread' % (
+                        perceived['frames_used'], 1000 * perceived['spread_m'])
+                if result.get('receipt'):
+                    text += '\n' + result['receipt']
+            elif idle and camera_selected and not state.get('restart_required'):
+                text += ('\nThe head camera looks after docking.' if mobile else
+                         '\nThe overhead camera needs a clear view of the top of the part.')
             self.pick_status.set(text)
 
     def arm(self):

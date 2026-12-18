@@ -9,3 +9,6 @@ boxes:
     hsv_low: [0, 150, 40]
     hsv_high: [10, 255, 255]
     depth_noise_m: 0.001
+    # Bright RTX lighting desaturates the red lid. Filter RGB speckle only.
+    appearance:
+      isaac: {hsv_low: [0, 40, 35], hsv_high: [12, 255, 255], median_rgb: true}

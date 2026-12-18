@@ -1094,6 +1094,9 @@ def _build_simulation_actions(context):
                 remappings=[('cmd_vel_out', '/robot_lab_controller/cmd_vel_unstamped')],
                 output='screen'))
 
+        workcell_pose = map_config.get('workcell_rgbd_pose') if (
+            not robot_free and robot_config.get('articulation')
+            and robot_config.get('pick_place') and not robot_config['pick_place'].get('mobile')) else None
         if simulator == "gazebo":
             # Gazebo runs for every display selection, like the other
             # backends: a robot without a map is spawned into the empty
@@ -1127,6 +1130,14 @@ def _build_simulation_actions(context):
             if map_config.get('gazebo', {}).get('mesh_collision_stl'):
                 from robot_lab_utils.gazebo_physics_world import stage_mesh_collisions
                 gazebo_args['world_path'] = stage_mesh_collisions(world_path)
+            if workcell_pose:
+                from robot_lab_utils.camera_model import WORKCELL_RGBD_FRAME
+                gazebo_args['workcell_rgbd_pose'] = json.dumps(workcell_pose)
+                x, y, z, qw, qx, qy, qz = map(str, workcell_pose)
+                actions.append(Node(package='tf2_ros', executable='static_transform_publisher',
+                    name='workcell_rgbd_transform', arguments=[
+                        '--frame-id', 'world', '--child-frame-id', WORKCELL_RGBD_FRAME,
+                        '--x', x, '--y', y, '--z', z, '--qw', qw, '--qx', qx, '--qy', qy, '--qz', qz]))
             if not robot_free:
                 hold = _launch_value(context, "display_hold").strip().lower()
                 gazebo_args.update({
@@ -1196,6 +1207,8 @@ def _build_simulation_actions(context):
                         parameters=[{'use_sim_time': _as_bool(use_sim_time, True), 'model_path': model_path,
                                      'articulation_config': json.dumps(robot_config['articulation'], sort_keys=True),
                                      'pick_place_config': json.dumps(robot_config['pick_place'], sort_keys=True),
+                                     'rgbd_simulator': simulator,
+                                     'workcell_rgbd': bool(workcell_pose),
                                      'world_path': world_path or '', 'base_x': float(spawn_x), 'base_y': float(spawn_y),
                                      'base_z': float(spawn_z), 'base_yaw': float(spawn_yaw)}]))
             if world_path and os.path.isfile(str(world_path)):
@@ -1273,9 +1286,6 @@ def _build_simulation_actions(context):
         if simulator in ("mujoco", "pybullet", "isaac"):
             display_args["actor_collisions"] = _launch_value(context, "actor_collisions").strip().lower() or "false"
         display_args.update(drive_args)
-        workcell_pose = map_config.get('workcell_rgbd_pose') if (
-            simulator in ('mujoco', 'pybullet') and not robot_free and robot_config.get('articulation')
-            and robot_config.get('pick_place') and not robot_config['pick_place'].get('mobile')) else None
         if workcell_pose:
             display_args['workcell_rgbd_pose'] = json.dumps(workcell_pose)
         if simulator == 'mujoco' and 'noslip_iterations' in map_config.get('mujoco', {}):
@@ -1339,6 +1349,7 @@ def _build_simulation_actions(context):
                 parameters=[{'use_sim_time': _as_bool(use_sim_time, True), 'model_path': model_path,
                              'articulation_config': json.dumps(robot_config['articulation'], sort_keys=True),
                              'pick_place_config': json.dumps(robot_config['pick_place'], sort_keys=True),
+                             'rgbd_simulator': simulator,
                              'workcell_rgbd': bool(workcell_pose),
                              'world_path': world_path or '', 'base_x': float(spawn_x), 'base_y': float(spawn_y),
                              'base_z': float(spawn_z), 'base_yaw': float(spawn_yaw)}]))
@@ -1745,6 +1756,7 @@ def _build_simulation_actions(context):
                 parameters=[{'use_sim_time': _as_bool(use_sim_time, True), 'model_path': model_path,
                              'articulation_config': json.dumps(robot_config['articulation'], sort_keys=True),
                              'pick_place_config': json.dumps(robot_config['pick_place'], sort_keys=True),
+                             'rgbd_simulator': simulator,
                              'world_path': world_path or '', 'base_x': float(spawn_x), 'base_y': float(spawn_y),
                              'base_z': float(spawn_z), 'base_yaw': float(spawn_yaw)}]))
         # MOLAR-family robots (an owned articulation) bring their own

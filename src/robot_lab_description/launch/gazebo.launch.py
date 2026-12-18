@@ -1,4 +1,5 @@
 import hashlib
+import json
 import os
 import re
 import subprocess
@@ -415,6 +416,9 @@ def generate_launch_description():
             f"/world/{gz_world_name}/model/{rname}/link/"
             "oakd_rgb_camera_frame/sensor/rgbd_camera"
         )
+        workcell = LaunchConfiguration('workcell_rgbd_pose').perform(context)
+        if workcell:
+            oakd_gz_prefix = '/robot_lab/workcell'
         safe_world_name = "".join(
             char if char.isalnum() or char in ("-", "_") else "_"
             for char in world_name
@@ -521,7 +525,7 @@ def generate_launch_description():
                 'is_ignition:=' + is_ignition, 'model_name:=' + rname)
             from robot_lab_utils.sensor_config import mounted_rgbd_sensor
             mounted = mounted_rgbd_sensor(description)
-            if mounted:
+            if mounted and not workcell:
                 actual_prefix=f'/world/{gz_world_name}/model/{rname}/link/{mounted[0]}/sensor/{mounted[1]}'
                 for entry in entries:
                     topic=entry['gz_topic_name']
@@ -566,6 +570,20 @@ def generate_launch_description():
         with open(bridge_config_path, "w", encoding="utf-8") as bridge_config_file:
             yaml.safe_dump(entries, bridge_config_file)
 
+        from robot_lab_utils.camera_model import OAKD, WORKCELL_RGBD_FRAME
+        relays.append(Node(
+            package="robot_lab_description",
+            executable="gz_pointcloud_to_optical.py",
+            name="oakd_pointcloud_converter",
+            output="screen",
+            condition=IfCondition(spawn_robot),
+            parameters=[{
+                "input_topic": "/oakd/points_gz",
+                "output_topic": "/oakd/points",
+                "frame_id": WORKCELL_RGBD_FRAME if workcell else OAKD["optical_frame"],
+                "use_sim_time": use_sim_time
+            }]
+        ))
         return relays + [Node(
             package="ros_gz_bridge",
             executable="parameter_bridge",
@@ -600,6 +618,10 @@ def generate_launch_description():
             if not os.path.exists(w):
                 raise RuntimeError("Selected Gazebo world does not exist: " + w)
         w = world_with_contact_system(w)
+        workcell = LaunchConfiguration('workcell_rgbd_pose').perform(context)
+        if workcell:
+            from robot_lab_utils.gazebo_physics_world import stage_workcell_camera
+            w = stage_workcell_camera(w, json.loads(workcell))
         seed = LaunchConfiguration('sim_seed').perform(context).strip()
         if seed:
             w = world_with_seed(w, int(seed))
@@ -794,24 +816,11 @@ def generate_launch_description():
 
     gz_ros2_bridge = OpaqueFunction(function=create_gz_ros2_bridge)
 
-    oakd_pointcloud_converter = Node(
-        package="robot_lab_description",
-        executable="gz_pointcloud_to_optical.py",
-        name="oakd_pointcloud_converter",
-        output="screen",
-        condition=IfCondition(spawn_robot),
-        parameters=[{
-            "input_topic": "/oakd/points_gz",
-            "output_topic": "/oakd/points",
-            "frame_id": "oakd_rgb_camera_optical_frame",
-            "use_sim_time": use_sim_time
-        }]
-    )
-
     return LaunchDescription([
         use_sim_time_arg,
         model_arg, # Re-added model_arg
         spawn_robot_arg,
+        DeclareLaunchArgument('workcell_rgbd_pose', default_value=''),
         world_name_arg,
         sensor_faults_arg,
         sim_seed_arg,
@@ -833,5 +842,4 @@ def generate_launch_description():
         gazebo,
         gz_spawn_entity,
         gz_ros2_bridge,
-        oakd_pointcloud_converter
     ])

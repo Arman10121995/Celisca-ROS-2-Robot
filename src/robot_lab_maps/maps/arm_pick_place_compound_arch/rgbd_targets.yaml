@@ -1,0 +1,14 @@
+# The MuJoCo and PyBullet workcell cameras see a single red rigid body.
+# Match the post to the declared pinch collider and infer yaw from the foot.
+schema: robot_lab.rgbd_primitives.v1
+objects:
+  - object: pickup_stepped_arch
+    shape: cylinder
+    size_m: [0.04, 0.04, 0.068]
+    foot_collision: foot
+    hsv_low: [0, 75, 35]
+    hsv_high: [12, 255, 255]
+    depth_noise_m: 0.001
+    # Bright RTX lighting desaturates the red lid. Filter RGB speckle only.
+    appearance:
+      isaac: {hsv_low: [0, 40, 35], hsv_high: [12, 255, 255], median_rgb: true}
