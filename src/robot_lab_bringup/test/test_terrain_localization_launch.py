@@ -82,6 +82,7 @@ def test_gazebo_renames_its_bridged_scan_instead_of_a_scoped_group():
                                                     map_name='generated_hills')
     assert len(terrain) == 1 and remaps == []
     assert _parameters(context, terrain[0])['level_scan'] is False
+    assert _parameters(context, terrain[0])['beam_pitch_deg'] == 0.4
     gazebo = _includes(context, every, 'gazebo.launch.py')
     assert {_text(context, k): _text(context, v) for k, v in gazebo[0].launch_arguments}['scan_topic'] == '/scan_raw'
 

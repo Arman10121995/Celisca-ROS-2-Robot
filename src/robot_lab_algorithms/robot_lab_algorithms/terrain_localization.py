@@ -29,7 +29,10 @@ A hit point needs the scanner's full pose in the map frame:
 - roll and pitch: the IMU orientation, gravity-referenced.  They tilt the
   scanner's position, and its beams too unless ``level_scan`` is set: the
   MuJoCo, PyBullet and Isaac bridges cast level rays from the sensor's
-  position, while Gazebo's GPU lidar tilts with the body, like a real one;
+  position, while Gazebo's GPU lidar tilts with the body, like a real one.
+  Gazebo's beams also point 0.40 deg below the scan plane (``beam_pitch_deg``;
+  fitted from a ground-truth line: hits rose 7 mm per metre of range, and 4 mm
+  median remained after the fit);
 - height: the base rests on its lowest contact.  For each contact (feet, or
   the base itself for a wheeled footprint) the base height that puts it on
   the surface is ``h(contact) + radius - dz``, where ``dz`` is the contact's
@@ -46,6 +49,7 @@ from __future__ import annotations
 
 import json
 import math
+from collections import deque
 from pathlib import Path
 
 import numpy as np
@@ -128,8 +132,15 @@ def base_height(height, base_xy, rotation, contacts, radius=0.0):
     return float(candidates.max()) if len(candidates) else None
 
 
+def beam_directions(angles, pitch=0.0):
+    """Unit beam directions in the scanner frame; ``pitch`` (rad) tips every beam below the scan plane."""
+    angles = np.asarray(angles, dtype=float)
+    return np.column_stack([math.cos(pitch) * np.cos(angles), math.cos(pitch) * np.sin(angles),
+                            np.full(len(angles), -math.sin(pitch))])
+
+
 def ground_returns(ranges, angle_min, angle_increment, origin, rotation, height, clearance,
-                   range_min=0.0, range_max=math.inf):
+                   range_min=0.0, range_max=math.inf, pitch=0.0):
     """Boolean mask of the returns that hit the ground.
 
     ``origin``: scanner position in the map frame; ``rotation``: map <- scanner
@@ -140,7 +151,7 @@ def ground_returns(ranges, angle_min, angle_increment, origin, rotation, height,
     ranges = np.asarray(ranges, dtype=float)
     angles = angle_min + angle_increment * np.arange(len(ranges))
     valid = np.isfinite(ranges) & (ranges >= range_min) & (ranges < range_max)
-    directions = np.column_stack([np.cos(angles), np.sin(angles), np.zeros_like(angles)])
+    directions = beam_directions(angles, pitch)
     points = np.asarray(origin, dtype=float) + (directions * np.where(valid, ranges, 0.0)[:, None]) \
         @ np.asarray(rotation).T
     surface = height(points[:, 0], points[:, 1])
@@ -151,12 +162,14 @@ def ground_returns(ranges, angle_min, angle_increment, origin, rotation, height,
 class Scanner:
     """The scanner and contacts in the base frame, and how its beams are cast."""
 
-    def __init__(self, laser, laser_rotation=None, contacts=((0.0, 0.0, 0.0),), radius=0.0, level=False):
+    def __init__(self, laser, laser_rotation=None, contacts=((0.0, 0.0, 0.0),), radius=0.0, level=False,
+                 pitch=0.0):
         self.laser = np.asarray(laser, dtype=float)
         self.laser_rotation = np.eye(3) if laser_rotation is None else np.asarray(laser_rotation, dtype=float)
         self.contacts = np.atleast_2d(np.asarray(contacts, dtype=float))
         self.radius = float(radius)
         self.level = bool(level)
+        self.pitch = float(pitch)      # beams below the scan plane (rad): Gazebo's GPU lidar, 0.40 deg
 
     def beams(self, rotation):
         """map <- scanner beam rotation for a base rotation (map <- base)."""
@@ -177,7 +190,7 @@ def match_score(height, scanner, tilt, x, y, yaw, ranges, angles, trim=0.8):
     with np.errstate(invalid='ignore'):
         z = np.nanmax(np.where(np.isfinite(ground), ground, -np.inf), axis=1)
     laser = rotation @ scanner.laser
-    directions = np.column_stack([np.cos(angles), np.sin(angles), np.zeros_like(angles)]) @ scanner.beams(rotation).T
+    directions = beam_directions(angles, scanner.pitch) @ scanner.beams(rotation).T
     hits = directions * np.asarray(ranges, dtype=float)[:, None]
     surface = height(x[:, None] + laser[0] + hits[None, :, 0], y[:, None] + laser[1] + hits[None, :, 1])
     error = np.abs(z[:, None] + laser[2] + hits[None, :, 2] - surface)
@@ -287,13 +300,15 @@ def main(args=None):
                                   ('imu_topic', '/imu/out'), ('map_frame', 'map'), ('odom_frame', 'odom'),
                                   ('base_frame', 'base'), ('robot_description', ''), ('contact_radius', 0.02),
                                   ('ground_clearance', 0.25), ('initial_pose', [0.0, 0.0, 0.0]),
-                                  ('level_scan', False), ('localize', True), ('transform_tolerance', 1.0)):
+                                  ('level_scan', False), ('localize', True), ('transform_tolerance', 1.0),
+                                  ('beam_pitch_deg', 0.0)):
                 self.declare_parameter(name, default)
             self.declare_parameter('contact_frames', [''])
             g = lambda name: self.get_parameter(name).value  # noqa: E731
             self.height = TerrainHeight.from_manifest(str(g('terrain_manifest')))
             self.clearance = float(g('ground_clearance'))
             self.level_scan = bool(g('level_scan'))
+            self.beam_pitch = math.radians(float(g('beam_pitch_deg')))
             self.radius = float(g('contact_radius'))
             self.tolerance = Duration(seconds=float(g('transform_tolerance')))
             self.map_frame, self.odom_frame, self.base_frame = g('map_frame'), g('odom_frame'), g('base_frame')
@@ -314,6 +329,7 @@ def main(args=None):
             self.listener = TransformListener(self.tf, self)
             self.broadcaster = TransformBroadcaster(self) if self.localizer else None
             self.imu = None
+            self.imu_history = deque(maxlen=200)
             self.imu_frame_warned = False
             self.dropped = self.total = self.scans = self.unfiltered = 0
             # Reliable, so reliable and best-effort subscribers both receive it.
@@ -331,6 +347,19 @@ def main(args=None):
         def on_imu(self, msg):
             q = msg.orientation
             self.imu = (msg.header.frame_id, quaternion_matrix(q.x, q.y, q.z, q.w))
+            self.imu_history.append((Time.from_msg(msg.header.stamp).nanoseconds, self.imu[1]))
+
+        def imu_at(self, stamp):
+            """The IMU orientation nearest the scan's stamp: a trotting trunk pitches within a scan period."""
+            t = Time.from_msg(stamp).nanoseconds
+            return min(self.imu_history, key=lambda sample: abs(sample[0] - t))[1] if self.imu_history else self.imu[1]
+
+        def lookup(self, target, source, stamp):
+            """The transform at the scan's stamp, else the newest one."""
+            try:
+                return self.tf.lookup_transform(target, source, Time.from_msg(stamp))
+            except TransformException:
+                return self.tf.lookup_transform(target, source, Time())
 
         def on_initial_pose(self, msg):
             p, q = msg.pose.pose.position, msg.pose.pose.orientation
@@ -342,7 +371,7 @@ def main(args=None):
             self.localizer.reset(pose, odom_base)
             self.get_logger().info('terrain localization: pose set to (%.2f, %.2f, %.2f)' % pose)
 
-        def scanner(self, frame):
+        def scanner(self, frame, stamp):
             try:
                 imu_rotation, _ = transform_matrix(self.tf.lookup_transform(self.base_frame, self.imu[0], Time()))
             except TransformException:
@@ -354,10 +383,10 @@ def main(args=None):
                     self.imu_frame_warned = True
                 imu_rotation = np.eye(3)
             laser_rotation, laser = transform_matrix(self.tf.lookup_transform(self.base_frame, frame, Time()))
-            contacts = [transform_matrix(self.tf.lookup_transform(self.base_frame, f, Time()))[1]
+            contacts = [transform_matrix(self.lookup(self.base_frame, f, stamp))[1]
                         for f in self.contacts] or [np.zeros(3)]
-            tilt = tilt_matrix(self.imu[1] @ imu_rotation.T)     # world <- base, yaw removed
-            return Scanner(laser, laser_rotation, contacts, self.radius, self.level_scan), tilt
+            tilt = tilt_matrix(self.imu_at(stamp) @ imu_rotation.T)     # world <- base, yaw removed
+            return Scanner(laser, laser_rotation, contacts, self.radius, self.level_scan, self.beam_pitch), tilt
 
         def on_scan(self, msg):
             self.scans += 1
@@ -369,16 +398,16 @@ def main(args=None):
                 scanner, tilt = None, None
                 if self.imu is not None:
                     try:
-                        scanner, tilt = self.scanner(msg.header.frame_id)
+                        scanner, tilt = self.scanner(msg.header.frame_id, msg.header.stamp)
                     except TransformException:
                         pass                          # no scanner geometry yet: odometry carries the estimate
                 if self.localizer:
-                    odom_base = planar(self.tf.lookup_transform(self.odom_frame, self.base_frame, Time()))
+                    odom_base = planar(self.lookup(self.odom_frame, self.base_frame, msg.header.stamp))
                     pose = (self.localizer.update(odom_base, scanner, tilt, ranges[valid], angles[valid])
                             if scanner is not None else self.localizer.predict(odom_base))
                     self.publish_estimate(msg.header.stamp, pose, odom_base)
                 else:
-                    pose = planar(self.tf.lookup_transform(self.map_frame, self.base_frame, Time()))
+                    pose = planar(self.lookup(self.map_frame, self.base_frame, msg.header.stamp))
                 if scanner is not None:
                     rotation = rotation_z(pose[2]) @ tilt
                     z = base_height(self.height, pose[:2], rotation, scanner.contacts, scanner.radius)
@@ -386,7 +415,7 @@ def main(args=None):
                         origin = np.array([pose[0], pose[1], z]) + rotation @ scanner.laser
                         mask = ground_returns(ranges, msg.angle_min, msg.angle_increment, origin,
                                               scanner.beams(rotation), self.height, self.clearance,
-                                              msg.range_min, msg.range_max)
+                                              msg.range_min, msg.range_max, scanner.pitch)
             except TransformException:
                 mask = None
             if mask is None:

@@ -80,6 +80,16 @@ def test_base_height_rests_the_lowest_contact_on_the_surface():
     assert base_height(surface, (2.0, 0.0), np.eye(3), [[0, 0, 0]]) == pytest.approx(float(surface(2.0, 0.0)))
 
 
+def test_pitched_beams_meet_flat_ground_at_their_slant_range():
+    from robot_lab_algorithms.terrain_localization import beam_directions
+    flat = TerrainHeight(np.zeros((9, 9)), 40.0)
+    pitch = math.radians(5.0)
+    hit = 0.45 / math.sin(pitch)                   # a level scanner 0.45 m up, every beam 5 deg down
+    mask = ground_returns([hit, 3.0], 0.0, math.pi / 2, (0, 0, 0.45), np.eye(3), flat, 0.01, pitch=pitch)
+    assert mask.tolist() == [True, False]
+    assert np.allclose(np.linalg.norm(beam_directions([0.0, 1.0], pitch), axis=1), 1.0)
+
+
 def test_tilt_matrix_removes_only_yaw():
     rotation = rotation_z(1.2) @ pitch(0.2)
     assert np.allclose(tilt_matrix(rotation), pitch(0.2))

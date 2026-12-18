@@ -1902,6 +1902,9 @@ def _build_simulation_actions(context):
                 "initial_pose": [float(initial_pose_x), float(initial_pose_y), float(initial_pose_yaw)],
                 # The MuJoCo, PyBullet and Isaac bridges cast level rays; Gazebo's lidar tilts with the body.
                 "level_scan": _launch_value(context, "simulator") != "gazebo",
+                # Gazebo's GPU lidar beams point 0.40 deg below its scan plane (fitted on a ground-truth
+                # generated_hills line, 2026-12-18; Isaac 0.001 deg).
+                "beam_pitch_deg": 0.4 if _launch_value(context, "simulator") == "gazebo" else 0.0,
                 "localize": terrain_localize,
             }],
         ))
