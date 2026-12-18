@@ -1764,12 +1764,15 @@ def _build_simulation_actions(context):
                     **({"physics_timestep": _launch_value(
                         context, "bhl_physics_timestep")}
                        if bhl_policy_active else {}),
+                    **({"scan_topic": "/scan_raw"} if terrain_scan_manifest and simulator == "gazebo" else {}),
                     **drive_args,
                 }.items(),
             )
         )
-        if terrain_scan_manifest:
+        if terrain_scan_manifest and simulator != "gazebo":
             # The simulator's scan is renamed; terrain_localization republishes /scan without ground returns.
+            # Gazebo takes scan_topic instead: a scoped group hides its launch configurations from the event
+            # handlers it registers ("launch configuration 'spawn_robot' does not exist", 2026-12-18).
             actions[-1] = GroupAction([SetRemap(src="/scan", dst="/scan_raw"), actions[-1]], scoped=True)
         # Mobile manipulators with a pick_place description fetch with Nav2
         # transit legs in these modes (R5.9); Display keeps the straight legs.

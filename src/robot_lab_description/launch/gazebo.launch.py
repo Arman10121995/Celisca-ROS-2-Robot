@@ -177,6 +177,11 @@ def generate_launch_description():
                     "spawn_robot:=false shows the world on its own."
     )
 
+    scan_topic_arg = DeclareLaunchArgument(
+        name="scan_topic", default_value="/scan",
+        description="ROS topic of the robot's planar scan (/scan_raw when terrain_localization filters it)."
+    )
+
     spawn_robot_arg = DeclareLaunchArgument(
         name="spawn_robot", default_value="true",
         description="Spawn a robot into the world. 'false' runs the world "
@@ -429,6 +434,8 @@ def generate_launch_description():
             # sessions on the same world overwrite each other's bridge.
             f"bumperbot_ros_gz_bridge_{safe_world_name}_{rname}_{os.getpid()}.yaml"
         )
+        # terrain_localization takes the raw scan and republishes /scan (V4, 2026-12-18).
+        scan_topic = LaunchConfiguration("scan_topic").perform(context).strip() or "/scan"
         bridge_config = f"""\
             - ros_topic_name: "/odom/ground_truth"
               gz_topic_name: "/model/{rname}/odometry_truth"
@@ -445,7 +452,7 @@ def generate_launch_description():
               ros_type_name: "sensor_msgs/msg/Imu"
               gz_type_name: "gz.msgs.IMU"
               direction: "GZ_TO_ROS"
-            - ros_topic_name: "/scan"
+            - ros_topic_name: "{scan_topic}"
               gz_topic_name: "/scan"
               ros_type_name: "sensor_msgs/msg/LaserScan"
               gz_type_name: "gz.msgs.LaserScan"
@@ -820,6 +827,7 @@ def generate_launch_description():
         use_sim_time_arg,
         model_arg, # Re-added model_arg
         spawn_robot_arg,
+        scan_topic_arg,
         DeclareLaunchArgument('workcell_rgbd_pose', default_value=''),
         world_name_arg,
         sensor_faults_arg,

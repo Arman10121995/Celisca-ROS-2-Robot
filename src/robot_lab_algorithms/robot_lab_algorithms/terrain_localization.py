@@ -232,11 +232,15 @@ class TerrainLocalizer:
     def reset(self, map_base, odom_base):
         self.map_odom = compose(map_base, inverse(odom_base))
 
-    def update(self, odom_base, scanner, tilt, ranges, angles):
-        """One scan at odometry pose ``odom_base``; returns the map <- base estimate."""
+    def predict(self, odom_base):
+        """The map <- base estimate from odometry alone (anchoring at the initial pose first)."""
         if self.map_odom is None:
             self.reset(self.initial, odom_base)
-        predicted = compose(self.map_odom, odom_base)
+        return compose(self.map_odom, odom_base)
+
+    def update(self, odom_base, scanner, tilt, ranges, angles):
+        """One scan at odometry pose ``odom_base``; returns the map <- base estimate."""
+        predicted = self.predict(odom_base)
         ranges, angles = np.asarray(ranges, dtype=float), np.asarray(angles, dtype=float)
         if len(ranges) < self.min_returns:
             self.skipped += 1
@@ -310,6 +314,7 @@ def main(args=None):
             self.listener = TransformListener(self.tf, self)
             self.broadcaster = TransformBroadcaster(self) if self.localizer else None
             self.imu = None
+            self.imu_frame_warned = False
             self.dropped = self.total = self.scans = self.unfiltered = 0
             # Reliable, so reliable and best-effort subscribers both receive it.
             self.pub = self.create_publisher(LaserScan, str(g('output_topic')), 10)
@@ -338,7 +343,16 @@ def main(args=None):
             self.get_logger().info('terrain localization: pose set to (%.2f, %.2f, %.2f)' % pose)
 
         def scanner(self, frame):
-            imu_rotation, _ = transform_matrix(self.tf.lookup_transform(self.base_frame, self.imu[0], Time()))
+            try:
+                imu_rotation, _ = transform_matrix(self.tf.lookup_transform(self.base_frame, self.imu[0], Time()))
+            except TransformException:
+                # An IMU frame outside the description (G1's spawner stamps imu_link; its URDF has
+                # imu_in_pelvis): the simulators report the base orientation, as leg_odometry assumes.
+                if not self.imu_frame_warned:
+                    self.get_logger().warning('terrain localization: no transform %s -> %s; using the IMU '
+                                              'orientation as the base orientation' % (self.base_frame, self.imu[0]))
+                    self.imu_frame_warned = True
+                imu_rotation = np.eye(3)
             laser_rotation, laser = transform_matrix(self.tf.lookup_transform(self.base_frame, frame, Time()))
             contacts = [transform_matrix(self.tf.lookup_transform(self.base_frame, f, Time()))[1]
                         for f in self.contacts] or [np.zeros(3)]
@@ -348,15 +362,20 @@ def main(args=None):
         def on_scan(self, msg):
             self.scans += 1
             mask = None
+            ranges = np.asarray(msg.ranges, dtype=float)
+            angles = msg.angle_min + msg.angle_increment * np.arange(len(ranges))
+            valid = np.isfinite(ranges) & (ranges >= msg.range_min) & (ranges < msg.range_max)
             try:
-                scanner, tilt = self.scanner(msg.header.frame_id) if self.imu is not None else (None, None)
-                ranges = np.asarray(msg.ranges, dtype=float)
-                angles = msg.angle_min + msg.angle_increment * np.arange(len(ranges))
-                valid = np.isfinite(ranges) & (ranges >= msg.range_min) & (ranges < msg.range_max)
+                scanner, tilt = None, None
+                if self.imu is not None:
+                    try:
+                        scanner, tilt = self.scanner(msg.header.frame_id)
+                    except TransformException:
+                        pass                          # no scanner geometry yet: odometry carries the estimate
                 if self.localizer:
                     odom_base = planar(self.tf.lookup_transform(self.odom_frame, self.base_frame, Time()))
                     pose = (self.localizer.update(odom_base, scanner, tilt, ranges[valid], angles[valid])
-                            if scanner is not None else compose(self.localizer.map_odom or self.initial, (0, 0, 0)))
+                            if scanner is not None else self.localizer.predict(odom_base))
                     self.publish_estimate(msg.header.stamp, pose, odom_base)
                 else:
                     pose = planar(self.tf.lookup_transform(self.map_frame, self.base_frame, Time()))
