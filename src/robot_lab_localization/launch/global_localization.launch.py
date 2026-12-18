@@ -138,6 +138,10 @@ def generate_launch_description():
         # off in yaw without it (2026-12-01).
         if amcl_recovery_enabled(LaunchConfiguration("amcl_recovery").perform(context)):
             amcl_parameters.append(AMCL_RECOVERY_ALPHAS)
+        # Another localizer owns map -> odom (terrain_localization on generated
+        # terrain); AMCL still publishes /amcl_pose for comparison.
+        if not amcl_recovery_enabled(LaunchConfiguration("amcl_tf_broadcast").perform(context)):
+            amcl_parameters.append({"tf_broadcast": False})
         nodes = [
             Node(
                 package="nav2_amcl",
@@ -196,6 +200,8 @@ def generate_launch_description():
         DeclareLaunchArgument("localization_relocalize", default_value="false",
                               description="Health monitor: after 1 s below a 0.8 score (then every 2 s), search 1 m and every heading "
                                           "for a clearly better scan fit and send it to AMCL on /initialpose"),
+        DeclareLaunchArgument("amcl_tf_broadcast", default_value="true",
+                              description="false: AMCL publishes /amcl_pose only and another node owns map -> odom"),
         DeclareLaunchArgument("amcl_recovery", default_value="false",
                               description="Inject random particles when the scan likelihood drops "
                                           "(recovery_alpha_slow/fast 0.001/0.1)"),

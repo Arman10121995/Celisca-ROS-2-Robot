@@ -97,6 +97,24 @@ def test_tilt_decides_which_feet_touch():
     assert stance == ['front']
 
 
+def test_uphill_stance_feet_count_on_a_slope():
+    # Trotting up a 15 degree grade, the trunk pitched with it (nose up): FL and RR stand, FR and RL are
+    # 4 cm up. Under gravity the front feet stand 0.1 m above the rear ones, so a gravity height window
+    # kept only RR; measured from the plane of the feet, both stance feet count.
+    grade = math.radians(15.0)
+    orientation = np.array([[math.cos(grade), 0, -math.sin(grade)], [0, 1, 0],
+                            [math.sin(grade), 0, math.cos(grade)]])
+    v_base = np.array([0.3, 0.0, 0.0])
+    feet = {}
+    for name, p, stance in (('FL', [0.19, 0.1, -0.30], True), ('RR', [-0.19, -0.1, -0.30], True),
+                            ('FR', [0.19, -0.1, -0.26], False), ('RL', [-0.19, 0.1, -0.26], False)):
+        feet[name] = (np.array(p), -v_base if stance else np.array([0.3, 0.0, 0.05]))
+    assert (orientation @ feet['FL'][0])[2] - (orientation @ feet['RR'][0])[2] > 0.09
+    velocity, stance = stance_velocity(feet, np.zeros(3), orientation, stance_height=0.03)
+    assert stance == ['FL', 'RR']
+    assert velocity == pytest.approx(v_base, abs=1e-12)
+
+
 def test_odometry_integrates_a_walk_without_truth():
     """Feet planted in the world, base moving: the odometry follows the base."""
     kinematics = LegKinematics(toy_robot())

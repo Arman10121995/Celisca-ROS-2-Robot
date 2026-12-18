@@ -9,8 +9,10 @@ with v_b, w_b the base linear and angular velocity in the base frame (w_b
 from the IMU gyro).  Each foot gives one such estimate; the stance feet are
 chosen in two steps:
 
-1. candidates: feet within ``stance_height`` of the lowest foot in the
-   gravity-aligned base frame (IMU roll and pitch);
+1. candidates: feet within ``stance_height`` of the lowest foot, measured
+   from the least-squares plane through the feet in the gravity-aligned base
+   frame (IMU roll and pitch), so that a slope does not hide the uphill feet;
+   with fewer than three feet, measured along gravity;
 2. stance: candidates whose estimate lies within a gate of the previous
    velocity (``gate + gate_per_speed * |v|``) - a foot in swing moves at
    about twice the body speed, so its estimate is far off.  If none passes,
@@ -160,6 +162,23 @@ def tilt_matrix(orientation):
     return _axis_angle((0, 0, 1), -yaw) @ orientation
 
 
+def plane_heights(points):
+    """Heights of the feet over the least-squares plane through them (gravity-aligned base frame).
+
+    On a slope the uphill feet stand higher under gravity than the downhill
+    ones (0.1 m for a Go2 on 15 degrees), so a gravity height window kept only
+    the downhill feet as stance candidates and leg odometry read 0.44-0.71 of
+    the straight distance on generated_hills (Isaac, 2026-12-18).  Measured
+    from the plane of the feet, the stance feet are the low ones again; a
+    trot's diagonal lift is a saddle, which the plane fit does not absorb.
+    """
+    names = sorted(points)
+    p = np.array([points[name] for name in names], dtype=float)
+    design = np.column_stack([p[:, 0], p[:, 1], np.ones(len(p))])
+    coefficients = np.linalg.lstsq(design, p[:, 2], rcond=None)[0]
+    return {name: float(p[i, 2] - design[i] @ coefficients) for i, name in enumerate(names)}
+
+
 def stance_velocity(feet, angular_velocity, orientation, stance_height=0.03, previous=None,
                     gate=0.15, gate_per_speed=0.3):
     """Base velocity (base frame) from stance feet -> (velocity or None, stance names).
@@ -171,7 +190,10 @@ def stance_velocity(feet, angular_velocity, orientation, stance_height=0.03, pre
     if not feet:
         return None, []
     tilt = tilt_matrix(orientation)
-    heights = {name: float((tilt @ p)[2]) for name, (p, _) in feet.items()}
+    if len(feet) >= 3:
+        heights = plane_heights({name: tilt @ p for name, (p, _) in feet.items()})
+    else:
+        heights = {name: float((tilt @ p)[2]) for name, (p, _) in feet.items()}
     lowest = min(heights.values())
     estimates = {name: -(v + np.cross(angular_velocity, p)) for name, (p, v) in feet.items()
                  if heights[name] <= lowest + stance_height}

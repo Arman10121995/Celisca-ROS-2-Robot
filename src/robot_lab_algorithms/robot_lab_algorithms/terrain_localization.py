@@ -1,0 +1,420 @@
+"""Localization and scan filtering for a planar scanner on known terrain (V4 terrain navigation, 2026-12-18).
+
+A 2D lidar on a robot walking over hills hits the ground: in front when the
+grade rises, behind when it falls.  On ``generated_hills`` (no walls) every
+return of a Go2 on Isaac was ground.  Nav2 marked those returns as obstacles,
+and AMCL matched them against an occupancy map that holds only the slopes
+too steep to cross, so it drifted: 1.9 m truth error at a goal that AMCL put
+0.25 m away (2026-12-18).
+
+The terrain's elevation is known (the robot navigates on its generated map),
+and those same ground returns locate the robot on it.  Given the true pose,
+the raw hits of an 8 m Isaac line lay within 3 mm of the generated surface.
+This node therefore
+
+1. **localizes** (``localize``): each scan, it predicts the pose from the
+   last estimate and the odometry increment, then searches a small window of
+   (x, y, yaw) for the pose whose hit points lie closest to the surface
+   (trimmed mean height error), blends toward it and publishes ``map ->
+   odom``.  With too few returns, or no clear minimum, the odometry carries
+   the estimate.  AMCL keeps running without broadcasting its transform.
+2. **filters**: it republishes the scan with the ground returns (hits less
+   than ``ground_clearance`` above the surface, or under it) set to ``inf``,
+   so the costmaps see only objects that stand clear of the ground.  Without
+   ``localize`` it filters at the ``map -> base`` pose that AMCL publishes.
+
+A hit point needs the scanner's full pose in the map frame:
+
+- x, y and yaw: the estimate (``map -> base``, planar);
+- roll and pitch: the IMU orientation, gravity-referenced.  They tilt the
+  scanner's position, and its beams too unless ``level_scan`` is set: the
+  MuJoCo, PyBullet and Isaac bridges cast level rays from the sensor's
+  position, while Gazebo's GPU lidar tilts with the body, like a real one;
+- height: the base rests on its lowest contact.  For each contact (feet, or
+  the base itself for a wheeled footprint) the base height that puts it on
+  the surface is ``h(contact) + radius - dz``, where ``dz`` is the contact's
+  height relative to the base after tilting; the largest is the supporting
+  one (a swing foot gives a lower value).
+
+Nav2 keeps planning on the static slope map: steep hillsides are lethal
+there whatever the scan sees.  Limitations: the elevation is the generated
+(quantised) surface, not a mapped one; on flat or uniformly sloped ground
+the match has no minimum along the level direction and the odometry carries
+the estimate; objects lower than the clearance are dropped with the ground.
+"""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+
+
+class TerrainHeight:
+    """Bilinear height of a generated terrain's quantised raster, in its map frame.
+
+    The layout follows ``robot_lab_utils.heightfield``: elevation is the
+    raster value over the raster's own maximum times the elevation range,
+    row 0 is maximum +y, samples are cell-centred over ``size`` metres
+    centred on the origin.  Outside the sampled area the height is NaN.
+    """
+
+    def __init__(self, heights, size_m):
+        self.heights = np.asarray(heights, dtype=float)
+        rows, columns = self.heights.shape
+        if rows < 2 or columns < 2:
+            raise ValueError('terrain raster needs at least 2x2 samples')
+        self.size = float(size_m)
+        self.cell = (self.size / columns, self.size / rows)
+
+    @classmethod
+    def from_manifest(cls, path):
+        """A generated terrain (``robot_lab.terrain.v1`` manifest) -> its surface."""
+        from PIL import Image
+        path = Path(path)
+        manifest = json.loads(path.read_text())
+        if manifest.get('schema') != 'robot_lab.terrain.v1':
+            raise ValueError('%s is not a robot_lab.terrain.v1 manifest' % path)
+        with Image.open(path.parent / 'worlds' / ('%s.png' % manifest['id'])) as image:
+            raster = np.asarray(image.convert('L'), dtype=float)   # as robot_lab_utils.heightfield
+        peak = float(raster.max())
+        if peak <= 0.0:
+            raise ValueError('terrain raster has no positive elevation')
+        heights = raster / peak * float(manifest['elevation']['max_m'])
+        return cls(heights, manifest['inputs']['size_m'])
+
+    def __call__(self, x, y):
+        x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
+        rows, columns = self.heights.shape
+        column = (x + self.size / 2.0) / self.cell[0] - 0.5
+        row = (self.size / 2.0 - y) / self.cell[1] - 0.5
+        inside = (column >= 0) & (column <= columns - 1) & (row >= 0) & (row <= rows - 1)
+        c0 = np.clip(np.floor(np.nan_to_num(column)), 0, columns - 2).astype(int)
+        r0 = np.clip(np.floor(np.nan_to_num(row)), 0, rows - 2).astype(int)
+        fc, fr = column - c0, row - r0
+        h = self.heights
+        value = ((1 - fr) * ((1 - fc) * h[r0, c0] + fc * h[r0, c0 + 1])
+                 + fr * ((1 - fc) * h[r0 + 1, c0] + fc * h[r0 + 1, c0 + 1]))
+        return np.where(inside, value, np.nan)
+
+
+def rotation_z(yaw):
+    c, s = math.cos(yaw), math.sin(yaw)
+    return np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
+
+
+def tilt_matrix(orientation):
+    """Roll/pitch part of a world <- body rotation (its yaw removed)."""
+    yaw = math.atan2(orientation[1, 0], orientation[0, 0])
+    return rotation_z(-yaw) @ orientation
+
+
+def yaw_of(rotation):
+    return math.atan2(rotation[1, 0], rotation[0, 0])
+
+
+def base_height(height, base_xy, rotation, contacts, radius=0.0):
+    """Base height that rests the lowest contact on the surface, or None if no contact is on it.
+
+    ``rotation``: world <- base; ``contacts``: (N, 3) contact points in the
+    base frame; ``radius``: contact sphere radius (feet), 0 for a footprint.
+    """
+    contacts = np.atleast_2d(np.asarray(contacts, dtype=float))
+    world = contacts @ np.asarray(rotation).T
+    ground = height(base_xy[0] + world[:, 0], base_xy[1] + world[:, 1])
+    candidates = ground + radius - world[:, 2]
+    candidates = candidates[np.isfinite(candidates)]
+    return float(candidates.max()) if len(candidates) else None
+
+
+def ground_returns(ranges, angle_min, angle_increment, origin, rotation, height, clearance,
+                   range_min=0.0, range_max=math.inf):
+    """Boolean mask of the returns that hit the ground.
+
+    ``origin``: scanner position in the map frame; ``rotation``: map <- scanner
+    (beam directions).  A return is ground when its hit point is less than
+    ``clearance`` above the surface (or under it).  Invalid returns and hits
+    off the raster are kept.
+    """
+    ranges = np.asarray(ranges, dtype=float)
+    angles = angle_min + angle_increment * np.arange(len(ranges))
+    valid = np.isfinite(ranges) & (ranges >= range_min) & (ranges < range_max)
+    directions = np.column_stack([np.cos(angles), np.sin(angles), np.zeros_like(angles)])
+    points = np.asarray(origin, dtype=float) + (directions * np.where(valid, ranges, 0.0)[:, None]) \
+        @ np.asarray(rotation).T
+    surface = height(points[:, 0], points[:, 1])
+    with np.errstate(invalid='ignore'):
+        return valid & np.isfinite(surface) & (points[:, 2] - surface < clearance)
+
+
+class Scanner:
+    """The scanner and contacts in the base frame, and how its beams are cast."""
+
+    def __init__(self, laser, laser_rotation=None, contacts=((0.0, 0.0, 0.0),), radius=0.0, level=False):
+        self.laser = np.asarray(laser, dtype=float)
+        self.laser_rotation = np.eye(3) if laser_rotation is None else np.asarray(laser_rotation, dtype=float)
+        self.contacts = np.atleast_2d(np.asarray(contacts, dtype=float))
+        self.radius = float(radius)
+        self.level = bool(level)
+
+    def beams(self, rotation):
+        """map <- scanner beam rotation for a base rotation (map <- base)."""
+        full = rotation @ self.laser_rotation
+        return rotation_z(yaw_of(full)) if self.level else full
+
+
+def match_score(height, scanner, tilt, x, y, yaw, ranges, angles, trim=0.8):
+    """Trimmed mean height of the scan's hit points above the surface, for base poses (x, y) at one yaw.
+
+    ``x``, ``y``: arrays of candidate base positions; returns one score per
+    candidate (NaN when the base is off the surface).
+    """
+    x, y = np.atleast_1d(np.asarray(x, dtype=float)), np.atleast_1d(np.asarray(y, dtype=float))
+    rotation = rotation_z(yaw) @ tilt
+    feet = scanner.contacts @ rotation.T
+    ground = height(x[:, None] + feet[None, :, 0], y[:, None] + feet[None, :, 1]) + scanner.radius - feet[None, :, 2]
+    with np.errstate(invalid='ignore'):
+        z = np.nanmax(np.where(np.isfinite(ground), ground, -np.inf), axis=1)
+    laser = rotation @ scanner.laser
+    directions = np.column_stack([np.cos(angles), np.sin(angles), np.zeros_like(angles)]) @ scanner.beams(rotation).T
+    hits = directions * np.asarray(ranges, dtype=float)[:, None]
+    surface = height(x[:, None] + laser[0] + hits[None, :, 0], y[:, None] + laser[1] + hits[None, :, 1])
+    error = np.abs(z[:, None] + laser[2] + hits[None, :, 2] - surface)
+    error = np.sort(np.where(np.isfinite(error), error, np.inf), axis=1)
+    keep = max(1, int(trim * error.shape[1]))
+    score = error[:, :keep].mean(axis=1)
+    return np.where(np.isfinite(z) & np.isfinite(score), score, np.nan)
+
+
+def match_pose(height, scanner, tilt, predicted, ranges, angles, window=0.3, step=0.05,
+               yaw_window=math.radians(3.0), yaw_step=math.radians(1.0), trim=0.8):
+    """Best (x, y, yaw) near ``predicted`` for one scan -> (pose, best score, score at the prediction)."""
+    offsets = np.arange(-window, window + 1e-9, step)
+    gx, gy = np.meshgrid(offsets, offsets)
+    x, y = predicted[0] + gx.ravel(), predicted[1] + gy.ravel()
+    at_prediction = float(match_score(height, scanner, tilt, predicted[0], predicted[1], predicted[2],
+                                      ranges, angles, trim)[0])
+    best = (math.inf, predicted)
+    for dyaw in np.arange(-yaw_window, yaw_window + 1e-9, yaw_step):
+        yaw = predicted[2] + dyaw
+        scores = match_score(height, scanner, tilt, x, y, yaw, ranges, angles, trim)
+        if np.all(np.isnan(scores)):
+            continue
+        k = int(np.nanargmin(scores))
+        if scores[k] < best[0]:
+            best = (float(scores[k]), (float(x[k]), float(y[k]), float(yaw)))
+    return best[1], best[0], at_prediction
+
+
+def compose(a, b):
+    """Planar pose composition a * b, poses (x, y, yaw)."""
+    c, s = math.cos(a[2]), math.sin(a[2])
+    return (a[0] + c * b[0] - s * b[1], a[1] + s * b[0] + c * b[1], a[2] + b[2])
+
+
+def inverse(a):
+    c, s = math.cos(a[2]), math.sin(a[2])
+    return (-c * a[0] - s * a[1], s * a[0] - c * a[1], -a[2])
+
+
+class TerrainLocalizer:
+    """map <- odom from odometry and terrain matches (no ROS)."""
+
+    def __init__(self, height, initial, blend=0.5, min_returns=30, min_gain=0.002, max_score=0.05, **search):
+        self.height = height
+        self.map_odom = None
+        self.initial = tuple(initial)
+        self.blend, self.min_returns, self.min_gain, self.max_score = blend, min_returns, min_gain, max_score
+        self.search = search
+        self.matched = self.skipped = 0
+
+    def reset(self, map_base, odom_base):
+        self.map_odom = compose(map_base, inverse(odom_base))
+
+    def update(self, odom_base, scanner, tilt, ranges, angles):
+        """One scan at odometry pose ``odom_base``; returns the map <- base estimate."""
+        if self.map_odom is None:
+            self.reset(self.initial, odom_base)
+        predicted = compose(self.map_odom, odom_base)
+        ranges, angles = np.asarray(ranges, dtype=float), np.asarray(angles, dtype=float)
+        if len(ranges) < self.min_returns:
+            self.skipped += 1
+            return predicted
+        pose, score, at_prediction = match_pose(self.height, scanner, tilt, predicted, ranges, angles,
+                                                **self.search)
+        # A clear minimum only: on flat or uniformly sloped ground every pose fits alike.
+        if not (score <= self.max_score and at_prediction - score >= self.min_gain):
+            self.skipped += 1
+            return predicted
+        self.matched += 1
+        w = self.blend
+        dyaw = math.atan2(math.sin(pose[2] - predicted[2]), math.cos(pose[2] - predicted[2]))
+        estimate = (predicted[0] + w * (pose[0] - predicted[0]), predicted[1] + w * (pose[1] - predicted[1]),
+                    predicted[2] + w * dyaw)
+        self.reset(estimate, odom_base)
+        return estimate
+
+
+def main(args=None):
+    import rclpy
+    from geometry_msgs.msg import PoseWithCovarianceStamped, TransformStamped
+    from rclpy.duration import Duration
+    from rclpy.node import Node
+    from rclpy.qos import qos_profile_sensor_data
+    from rclpy.time import Time
+    from sensor_msgs.msg import Imu, LaserScan
+    from tf2_ros import Buffer, TransformBroadcaster, TransformException, TransformListener
+
+    from robot_lab_algorithms.leg_odometry import LegKinematics, quaternion_matrix
+
+    def transform_matrix(t):
+        q, p = t.transform.rotation, t.transform.translation
+        return quaternion_matrix(q.x, q.y, q.z, q.w), np.array([p.x, p.y, p.z])
+
+    def planar(t):
+        rotation, position = transform_matrix(t)
+        return (float(position[0]), float(position[1]), yaw_of(rotation))
+
+    class TerrainLocalization(Node):
+        def __init__(self):
+            super().__init__('terrain_localization')
+            for name, default in (('terrain_manifest', ''), ('input_topic', '/scan_raw'), ('output_topic', '/scan'),
+                                  ('imu_topic', '/imu/out'), ('map_frame', 'map'), ('odom_frame', 'odom'),
+                                  ('base_frame', 'base'), ('robot_description', ''), ('contact_radius', 0.02),
+                                  ('ground_clearance', 0.25), ('initial_pose', [0.0, 0.0, 0.0]),
+                                  ('level_scan', False), ('localize', True), ('transform_tolerance', 1.0)):
+                self.declare_parameter(name, default)
+            self.declare_parameter('contact_frames', [''])
+            g = lambda name: self.get_parameter(name).value  # noqa: E731
+            self.height = TerrainHeight.from_manifest(str(g('terrain_manifest')))
+            self.clearance = float(g('ground_clearance'))
+            self.level_scan = bool(g('level_scan'))
+            self.radius = float(g('contact_radius'))
+            self.tolerance = Duration(seconds=float(g('transform_tolerance')))
+            self.map_frame, self.odom_frame, self.base_frame = g('map_frame'), g('odom_frame'), g('base_frame')
+            contacts = [f for f in (g('contact_frames') or []) if f]
+            if not contacts and str(g('robot_description')).strip():
+                try:
+                    contacts = LegKinematics(str(g('robot_description')), base_link=self.base_frame).foot_links
+                except ValueError:
+                    contacts = []
+            # No feet: the base frame is a footprint on the ground.
+            self.contacts = contacts
+            if not contacts:
+                self.radius = 0.0
+            initial = tuple(float(v) for v in g('initial_pose'))
+            self.localizer = TerrainLocalizer(self.height, initial) if bool(g('localize')) else None
+            self.initial = initial
+            self.tf = Buffer(cache_time=Duration(seconds=10.0))
+            self.listener = TransformListener(self.tf, self)
+            self.broadcaster = TransformBroadcaster(self) if self.localizer else None
+            self.imu = None
+            self.dropped = self.total = self.scans = self.unfiltered = 0
+            # Reliable, so reliable and best-effort subscribers both receive it.
+            self.pub = self.create_publisher(LaserScan, str(g('output_topic')), 10)
+            if self.localizer:
+                self.pose_pub = self.create_publisher(PoseWithCovarianceStamped, '/terrain_localization/pose', 10)
+                self.create_subscription(PoseWithCovarianceStamped, '/initialpose', self.on_initial_pose, 10)
+            self.create_subscription(Imu, str(g('imu_topic')), self.on_imu, qos_profile_sensor_data)
+            self.create_subscription(LaserScan, str(g('input_topic')), self.on_scan, qos_profile_sensor_data)
+            self.create_timer(10.0, self.report)
+            self.get_logger().info('terrain localization: %s -> %s, localize %s, clearance %.2f m, contacts %s'
+                                   % (g('input_topic'), g('output_topic'), bool(self.localizer), self.clearance,
+                                      ', '.join(self.contacts) or self.base_frame))
+
+        def on_imu(self, msg):
+            q = msg.orientation
+            self.imu = (msg.header.frame_id, quaternion_matrix(q.x, q.y, q.z, q.w))
+
+        def on_initial_pose(self, msg):
+            p, q = msg.pose.pose.position, msg.pose.pose.orientation
+            pose = (p.x, p.y, math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z)))
+            try:
+                odom_base = planar(self.tf.lookup_transform(self.odom_frame, self.base_frame, Time()))
+            except TransformException:
+                return
+            self.localizer.reset(pose, odom_base)
+            self.get_logger().info('terrain localization: pose set to (%.2f, %.2f, %.2f)' % pose)
+
+        def scanner(self, frame):
+            imu_rotation, _ = transform_matrix(self.tf.lookup_transform(self.base_frame, self.imu[0], Time()))
+            laser_rotation, laser = transform_matrix(self.tf.lookup_transform(self.base_frame, frame, Time()))
+            contacts = [transform_matrix(self.tf.lookup_transform(self.base_frame, f, Time()))[1]
+                        for f in self.contacts] or [np.zeros(3)]
+            tilt = tilt_matrix(self.imu[1] @ imu_rotation.T)     # world <- base, yaw removed
+            return Scanner(laser, laser_rotation, contacts, self.radius, self.level_scan), tilt
+
+        def on_scan(self, msg):
+            self.scans += 1
+            mask = None
+            try:
+                scanner, tilt = self.scanner(msg.header.frame_id) if self.imu is not None else (None, None)
+                ranges = np.asarray(msg.ranges, dtype=float)
+                angles = msg.angle_min + msg.angle_increment * np.arange(len(ranges))
+                valid = np.isfinite(ranges) & (ranges >= msg.range_min) & (ranges < msg.range_max)
+                if self.localizer:
+                    odom_base = planar(self.tf.lookup_transform(self.odom_frame, self.base_frame, Time()))
+                    pose = (self.localizer.update(odom_base, scanner, tilt, ranges[valid], angles[valid])
+                            if scanner is not None else compose(self.localizer.map_odom or self.initial, (0, 0, 0)))
+                    self.publish_estimate(msg.header.stamp, pose, odom_base)
+                else:
+                    pose = planar(self.tf.lookup_transform(self.map_frame, self.base_frame, Time()))
+                if scanner is not None:
+                    rotation = rotation_z(pose[2]) @ tilt
+                    z = base_height(self.height, pose[:2], rotation, scanner.contacts, scanner.radius)
+                    if z is not None:
+                        origin = np.array([pose[0], pose[1], z]) + rotation @ scanner.laser
+                        mask = ground_returns(ranges, msg.angle_min, msg.angle_increment, origin,
+                                              scanner.beams(rotation), self.height, self.clearance,
+                                              msg.range_min, msg.range_max)
+            except TransformException:
+                mask = None
+            if mask is None:
+                # No pose yet: pass the scan through rather than starve the consumers.
+                self.unfiltered += 1
+                self.pub.publish(msg)
+                return
+            self.total += int(valid.sum())
+            self.dropped += int(mask.sum())
+            ranges[mask] = math.inf
+            msg.ranges = ranges.tolist()
+            self.pub.publish(msg)
+
+        def publish_estimate(self, stamp, pose, odom_base):
+            map_odom = compose(pose, inverse(odom_base))
+            t = TransformStamped()
+            # Future-dated like AMCL's, so lookups at the newest odometry succeed.
+            t.header.stamp = (Time.from_msg(stamp) + self.tolerance).to_msg()
+            t.header.frame_id, t.child_frame_id = self.map_frame, self.odom_frame
+            t.transform.translation.x, t.transform.translation.y = map_odom[0], map_odom[1]
+            t.transform.rotation.z, t.transform.rotation.w = math.sin(map_odom[2] / 2), math.cos(map_odom[2] / 2)
+            self.broadcaster.sendTransform(t)
+            p = PoseWithCovarianceStamped()
+            p.header.stamp, p.header.frame_id = stamp, self.map_frame
+            p.pose.pose.position.x, p.pose.pose.position.y = pose[0], pose[1]
+            p.pose.pose.orientation.z, p.pose.pose.orientation.w = math.sin(pose[2] / 2), math.cos(pose[2] / 2)
+            self.pose_pub.publish(p)
+
+        def report(self):
+            if self.scans:
+                matched = (', %d matched, %d on odometry' % (self.localizer.matched, self.localizer.skipped)
+                           if self.localizer else '')
+                self.get_logger().info('terrain localization: %d scans (%d unfiltered)%s, %d of %d returns '
+                                       'dropped as ground' % (self.scans, self.unfiltered, matched,
+                                                              self.dropped, self.total))
+
+    rclpy.init(args=args)
+    node = TerrainLocalization()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()

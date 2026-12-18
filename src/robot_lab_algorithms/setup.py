@@ -58,6 +58,7 @@ setup(
             'nav2_local_planner = robot_lab_algorithms.nav2_adapters:local_planner_main',
             'nav2_bicycle = robot_lab_algorithms.nav2_bicycle:main',
             'leg_odometry = robot_lab_algorithms.leg_odometry:main',
+            'terrain_localization = robot_lab_algorithms.terrain_localization:main',
             'wheel_odometry = robot_lab_algorithms.wheel_odometry:main',
             'localization_health = robot_lab_algorithms.localization_health:main',
             'rrt_planner = robot_lab_algorithms.global_planning:rrt_planner_main',

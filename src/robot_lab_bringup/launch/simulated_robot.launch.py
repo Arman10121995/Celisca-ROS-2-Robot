@@ -6,13 +6,13 @@ from pathlib import Path
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import (DeclareLaunchArgument, ExecuteProcess,
+from launch.actions import (DeclareLaunchArgument, ExecuteProcess, GroupAction,
                             IncludeLaunchDescription, OpaqueFunction,
                             RegisterEventHandler, SetEnvironmentVariable)
 from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
-from launch_ros.actions import Node
+from launch_ros.actions import Node, SetRemap
 from launch_ros.parameter_descriptions import ParameterValue
 
 try:
@@ -372,6 +372,24 @@ def _as_bool(value, default=False):
     if normalized in ("false", "0", "no", "off"):
         return False
     return default
+
+
+def _terrain_localization(context, map_config, mode_config):
+    """(manifest, localize) for terrain_localization on a generated terrain, or ('', False) when it is off.
+
+    On a generated terrain a planar scan hits the hills: AMCL and the costmaps
+    read those returns as walls, and on open hills there is nothing else to
+    match (V4, 2026-12-18).  'auto' localizes on the terrain surface and
+    filters the ground returns, in the modes that localize on its map;
+    'filter' only filters, and AMCL localizes.
+    """
+    choice = _launch_value(context, "terrain_localization").strip().lower()
+    if choice not in ("auto", "filter", "false"):
+        raise ValueError("terrain_localization must be auto, filter or false")
+    manifest = str((map_config.get("terrain") or {}).get("manifest") or "")
+    if choice == "false" or not manifest or not _section_enabled(mode_config.get("global_localization")):
+        return "", False
+    return manifest, choice == "auto"
 
 
 def _section_enabled(section, default=False):
@@ -996,6 +1014,8 @@ def _build_simulation_actions(context):
     # ground a trunk-rooted robot (legs below its root) would start with its
     # feet inside the terrain; the launch clears it above this ground instead.
     spawn_ground_z = float(_config_value(context, "spawn_ground_z", spawn_config.get("ground_z", "0.0")))
+    terrain_scan_manifest, terrain_localize = ("", False) if map_free else _terrain_localization(
+        context, map_config, mode_config)
     # Optional spawn attitude for a *placed* fallen pose (get-up tests): a
     # perturbed robot here either stays upright or rolls fully over, so the
     # only way to exercise a recovery sequence is to spawn it already down.
@@ -1748,6 +1768,9 @@ def _build_simulation_actions(context):
                 }.items(),
             )
         )
+        if terrain_scan_manifest:
+            # The simulator's scan is renamed; terrain_localization republishes /scan without ground returns.
+            actions[-1] = GroupAction([SetRemap(src="/scan", dst="/scan_raw"), actions[-1]], scoped=True)
         # Mobile manipulators with a pick_place description fetch with Nav2
         # transit legs in these modes (R5.9); Display keeps the straight legs.
         if (simulator != "gazebo" and robot_config.get('pick_place') and robot_config.get('articulation')
@@ -1862,6 +1885,24 @@ def _build_simulation_actions(context):
                     "forward_arc" if forward_arc else
                     "diff")
 
+    if terrain_scan_manifest:
+        gated_actions.append(Node(
+            package="robot_lab_algorithms",
+            executable="terrain_localization",
+            output="screen",
+            parameters=[{
+                "use_sim_time": _as_bool(use_sim_time, True),
+                "terrain_manifest": terrain_scan_manifest,
+                "base_frame": base_frame,
+                # Walking robots rest on their feet; others on their base frame.
+                "robot_description": _xacro_urdf(model_path) if legged_active else "",
+                "initial_pose": [float(initial_pose_x), float(initial_pose_y), float(initial_pose_yaw)],
+                # The MuJoCo, PyBullet and Isaac bridges cast level rays; Gazebo's lidar tilts with the body.
+                "level_scan": _launch_value(context, "simulator") != "gazebo",
+                "localize": terrain_localize,
+            }],
+        ))
+
     if _section_enabled(mode_config.get("global_localization")):
         gated_actions.append(
             IncludeLaunchDescription(
@@ -1879,6 +1920,8 @@ def _build_simulation_actions(context):
                     "amcl_recovery": _launch_value(context, "amcl_recovery"),
                     "localization_health": _launch_value(context, "localization_health"),
                     "localization_relocalize": _launch_value(context, "localization_relocalize"),
+                    # terrain_localization owns map -> odom on generated terrain.
+                    "amcl_tf_broadcast": "false" if terrain_localize else "true",
                 }.items(),
             )
         )
@@ -2459,6 +2502,13 @@ def generate_launch_description():
             default_value="auto",
             description="Ground height under the spawn (m); the robot's collision geometry is "
                         "cleared above it. 'auto' uses sim_maps.yaml (spawn.ground_z, else 0).",
+        ),
+        DeclareLaunchArgument(
+            "terrain_localization",
+            default_value="auto",
+            description="On generated terrain in loc/nav modes: auto localizes on the known surface (map -> odom; "
+                        "AMCL reports only) and drops planar-scan ground returns before the costmaps; filter only "
+                        "drops them (AMCL localizes); false leaves the scan and AMCL as on any map.",
         ),
         DeclareLaunchArgument(
             "spawn_yaw",
