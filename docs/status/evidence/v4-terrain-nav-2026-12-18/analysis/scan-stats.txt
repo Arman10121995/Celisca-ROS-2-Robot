@@ -1,0 +1,5 @@
+Valid lidar returns per scan (scan_stats.py and the fix1 comparison), Go2 Isaac generated_hills seed 1.
+Round 1 (no filter), /scan: 455 scans, finite fraction mean 0.43, p10 0.09, p90 0.86; returns under 3 m mean 0.05, max 0.45
+Round 2 (tilted-beam filter): /scan_raw valid 0.480, /scan valid 0.232 (half the ground returns kept)
+Round 3 (level beams, AMCL localizing): filter log 45174 of 52505 finite returns dropped as ground (86%); the rest were not examined
+Round 4 on (terrain_localization): every valid return dropped as ground (no objects in the world)

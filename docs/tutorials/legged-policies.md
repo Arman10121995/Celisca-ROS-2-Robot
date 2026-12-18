@@ -120,7 +120,9 @@ ros2 launch robot_lab_bringup simulated_robot.launch.py \
   rate, gives `v = -(J q̇ + ω × p)` for each foot on the ground;
 - a foot counts as stance when it is within 3 cm of the lowest foot and
   agrees with the previous estimate (swing feet near the ground would
-  otherwise make the robot look 20-40% slower);
+  otherwise make the robot look 20-40% slower). With three or more feet,
+  heights are measured from the plane through the feet, so on a slope the
+  uphill feet still count (2026-12-18; the G1 keeps the gravity rule);
 - the result is published on `/leg_odometry`, and the EKF uses it as
   `odom0`. AMCL then corrects the drift against the map.
 
@@ -181,6 +183,37 @@ and the MuJoCo and Isaac maps put every wall cell on a real wall
 ```bash
 scripts/slam_mapping_check.sh mujoco unitree_a1 nav_obstacle /path/to/out.json
 ```
+
+## Navigation on generated terrain (experimental, 2026-12-18)
+
+On open hills a 2D lidar sees only the ground. On a generated terrain in
+`loc` and `nav` modes the launch therefore starts `terrain_localization`
+(`terrain_localization:=auto`, the default):
+
+- it matches each scan's ground hits to the terrain's known surface and
+  publishes `map -> odom`; AMCL keeps running and reports `/amcl_pose`;
+- it republishes `/scan` without the ground returns (the simulator scan
+  is `/scan_raw`), so the costmaps see only objects that stand clear of
+  the ground; steep slopes stay blocked on the terrain's map.
+
+`terrain_localization:=filter` only filters and lets AMCL localize;
+`false` leaves the scan and AMCL as on any map.
+
+Use a slope limit the robot can walk. The default generated map blocks
+slopes over 15 degrees, which traps the Go2's footprint between blocked
+cells; generate a legged variant on **Worlds & mapping -> Terrain** with
+**Drivable slope limit** 25, or from the command line:
+
+```bash
+python3 -m robot_lab_utils.terrain_generator --spec \
+    docs/status/evidence/v4-terrain-nav-2026-12-18/generated_hills_legged.spec.json
+ros2 launch robot_lab_bringup simulated_robot.launch.py \
+    mode:=nav simulator:=isaac map_name:=generated_hills_legged robot_model:=unitree_go2 gui:=false
+```
+
+Measured on `generated_hills_legged`: Go2 7/9 (Isaac, MuJoCo, Gazebo), A1
+5/6, G1 1/6 (it falls on the hills), B2 0/3 (its planner finds no path
+beside blocked patches). [Round](../status/evidence/v4-terrain-nav-2026-12-18/README.md).
 
 ## Safety contract
 

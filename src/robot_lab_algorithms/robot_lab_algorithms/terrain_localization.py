@@ -340,6 +340,11 @@ def main(args=None):
             self.create_subscription(Imu, str(g('imu_topic')), self.on_imu, qos_profile_sensor_data)
             self.create_subscription(LaserScan, str(g('input_topic')), self.on_scan, qos_profile_sensor_data)
             self.create_timer(10.0, self.report)
+            if self.localizer:
+                # Republish the latest correction between scans: a slow scan stream (G1 on MuJoCo, 95 scans in
+                # 54 s of simulation) otherwise left map -> odom stale for the controller (2026-12-18).
+                self.last_map_odom = None
+                self.create_timer(0.1, self.republish)
             self.get_logger().info('terrain localization: %s -> %s, localize %s, clearance %.2f m, contacts %s'
                                    % (g('input_topic'), g('output_topic'), bool(self.localizer), self.clearance,
                                       ', '.join(self.contacts) or self.base_frame))
@@ -429,15 +434,22 @@ def main(args=None):
             msg.ranges = ranges.tolist()
             self.pub.publish(msg)
 
-        def publish_estimate(self, stamp, pose, odom_base):
-            map_odom = compose(pose, inverse(odom_base))
+        def republish(self):
+            if self.last_map_odom is not None:
+                self.send_map_odom(self.get_clock().now(), self.last_map_odom)
+
+        def send_map_odom(self, time, map_odom):
             t = TransformStamped()
             # Future-dated like AMCL's, so lookups at the newest odometry succeed.
-            t.header.stamp = (Time.from_msg(stamp) + self.tolerance).to_msg()
+            t.header.stamp = (time + self.tolerance).to_msg()
             t.header.frame_id, t.child_frame_id = self.map_frame, self.odom_frame
             t.transform.translation.x, t.transform.translation.y = map_odom[0], map_odom[1]
             t.transform.rotation.z, t.transform.rotation.w = math.sin(map_odom[2] / 2), math.cos(map_odom[2] / 2)
             self.broadcaster.sendTransform(t)
+
+        def publish_estimate(self, stamp, pose, odom_base):
+            self.last_map_odom = compose(pose, inverse(odom_base))
+            self.send_map_odom(Time.from_msg(stamp), self.last_map_odom)
             p = PoseWithCovarianceStamped()
             p.header.stamp, p.header.frame_id = stamp, self.map_frame
             p.pose.pose.position.x, p.pose.pose.position.y = pose[0], pose[1]

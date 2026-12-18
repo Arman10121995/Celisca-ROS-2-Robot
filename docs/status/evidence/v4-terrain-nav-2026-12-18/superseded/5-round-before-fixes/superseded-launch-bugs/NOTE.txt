@@ -1,0 +1,6 @@
+The first G1 seed-1 attempts (before 931c24ba: IMU frame imu_link missing from the G1 TF, so the node never
+published map -> odom) keep only their .txt and .tf.bag here. Their .json, .json.err and .json.launch.log were
+overwritten by a mistaken mv of the second attempts on 2026-12-18; the second attempts (base frame bug: the
+round passed --base base, the G1 base is pelvis) are in ../superseded-base-frame. The first attempts' reports
+read "no localization_tf after 606 s" (MuJoCo) and "after 604 s" (Isaac); their node logs reported 1112 and 650
+scans, all unfiltered.

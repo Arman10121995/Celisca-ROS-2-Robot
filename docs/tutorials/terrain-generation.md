@@ -151,6 +151,17 @@ must cross what lies between. Results: `generated_hills` 8/8 and over a
 ridge of `generated_flight_ridges` 7/8 (one MuJoCo landing rolled over on an
 18° slope) ([evidence](../status/evidence/v9-terrain-flight-2026-12-07/README.md)).
 
+## Navigating on a generated terrain (2026-12-18)
+
+In `loc` and `nav` modes a generated terrain starts `terrain_localization`:
+the robot is located by matching its lidar's ground hits to this terrain's
+surface, and those hits are removed from `/scan` before the costmaps. Nav2
+plans on the terrain's 2D map, so pick a **Drivable slope limit** the robot
+can take: the 15° default suits wheeled robots, and the legged robots
+navigated on a 25° copy of `generated_hills`
+([legged tutorial](legged-policies.md#navigation-on-generated-terrain-experimental-2026-12-18),
+[evidence](../status/evidence/v4-terrain-nav-2026-12-18/README.md)).
+
 ## Limits
 
 - Driving, walking and flight are measured on one or two worlds from one
