@@ -156,19 +156,60 @@ node's receipt under `result` (stages, trace, plan). Monitor logs and launch log
 SSD (`robot_lab_runtime/stretch-grasp-20261219`,
 [hashes](results/runtime-sha256.txt)).
 
-## Nav2 transit: attempted, not passed ([superseded/fetch-nav2](superseded/fetch-nav2/))
+## Nav2 transit in a walled lab: 3/3 PyBullet, 3/3 Isaac ([results/fetch-nav2-walled](results/fetch-nav2-walled/))
 
-Two PyBullet Navigation-mode fetches (`--transit nav2`) ended on the first
-leg: Nav2's planner refused every plan, "Starting point in lethal space",
-with AMCL 0.31 and 0.35 m off truth. `mobile_fetch_lab` has no walls: at
-rest 513 of the Stretch's 640 lidar beams return nothing
+The same fetch in Navigation mode with `--transit nav2` and both
+interlock probes, in `mobile_fetch_lab_walled`: the fetch lab's tables
+and block unchanged inside a 5.2 x 5.6 m room with a pillar and a
+cabinet (`scripts/generate_mobile_fetch_lab_walled.py`, world, grid and
+MJCF generated together). Both drive legs are Nav2 actions. The node
+hands over to direct docking 0.15 m from the run-up point by AMCL, or
+Nav2 arrives first (status 4). Node file `41c7651f` (HEAD `56b91502`,
+no worktree diff); [queue](walled_queue.sh), [runner](run_fetch_mode.sh).
+
+| Run | AMCL error at handover (pick, carry) | Max carry drift | Placed vs plan (block centre, plan rounded to 1 mm) | Release shift | Task |
+|---|---|---|---|---|---|
+| PyBullet 1 | 0.068, 0.020 m | 19.2 mm | 5.9 mm | 0.0 mm | 128 s |
+| PyBullet 2 | 0.057, 0.024 m | 17.4 mm | 0.9 mm | 0.0 mm | 128 s |
+| PyBullet 3 | 0.025, 0.070 m | 17.9 mm | 0.8 mm | 0.0 mm | 141 s |
+| Isaac 1 | 0.016 (arrived), 0.026 m | 7.8 mm | 0.4 mm | 0.01 mm | 160 s |
+| Isaac 2 | 0.044, 0.023 m (arrived) | 7.2 mm | 1.5 mm | 0.01 mm | 159 s |
+| Isaac 3 | 0.050, 0.010 m (arrived) | 8.6 mm | 1.0 mm | 0.01 mm | 160 s |
+
+Every run kept the base still in arm phases (at most 0.011 m/s; up to 4
+drive ticks overlapped a measured articulation move on Isaac, none at
+speed), refused `cmd_vel` while the arm moved and refused an arm target
+during the loaded carry. Two changes were needed, each found by a run
+([superseded/fetch-nav2-walled](superseded/fetch-nav2-walled/)):
+
+- **Loaded start too close to the table.** The Stretch's reverse
+  back-off runs along the table edge, so the 0.6 m default left the
+  base 0.36 m from the pickup corner. Smac 2D refuses a start within the
+  footprint's inscribed radius (0.30 m), and a 0.14 m AMCL error put it
+  there; the recovery spin then met the table. `mobile.nav2_back_off`
+  (Stretch 1.0 m) lengthens only the loaded Nav2 leg's back-off; straight
+  transit keeps `back_off`.
+- **Goal before Nav2 was active (Isaac 0/3).** `navigate_to_pose` exists
+  while bt_navigator is still inactive, and Isaac's start let the fetch
+  send its goal then; it was rejected in 0.17 s. The node now reports
+  `nav2_available` and accepts `transit: nav2` only after
+  `lifecycle_manager_navigation/is_active`; the CLI waits for it and the
+  GUI already did. Three PyBullet passes before this gate are kept in
+  [node-before-ready-gate](results/fetch-nav2-walled/node-before-ready-gate/).
+
+### Open lab: attempted, not passed ([superseded/fetch-nav2](superseded/fetch-nav2/))
+
+Two PyBullet Navigation-mode fetches in `mobile_fetch_lab` ended on the
+first leg: Nav2's planner refused every plan, "Starting point in lethal
+space", with AMCL 0.31 and 0.35 m off truth. `mobile_fetch_lab` has no
+walls: at rest 513 of the Stretch's 640 lidar beams return nothing
 ([scan](analysis/scan-mobile-fetch-lab-at-rest.json)), so AMCL has only the
 two tables to match, and the drifted estimate puts the base inside a
 table's inflation. A longer run-up (1.0 m, tried and reverted) did not
-help. Localization in this open map, or a map with walls, comes first.
+help. The open lab stays unchanged for the TIAGo and F100 evidence.
 
 ## Remaining
 
-Nav2 transit for the fetch (Navigation mode), camera object poses (the
+Nav2 transit in the open fetch lab (localization), camera object poses (the
 gripper and head D435 frames exist), other objects and widths away from
 40 mm, and the native MuJoCo Stretch on the same task.

@@ -509,3 +509,6 @@ choices.
 | 12-19 | R5.9 | Fold the Stretch telescope before the carry instead of widening carry_radius | The circle check is the only guard for the carried arm's sweep; folding keeps it honest at 0.30 m |
 | 12-19 | R5.9 | Declare a 0.03 rad coupling tolerance for the Stretch fingers, keeping 0.01 as the default | A 3 mm off-centre grip splits the servoed follower 0.015 rad on Isaac while holding well; other couplings keep the stricter check |
 | 12-19 | R3.6 | Did not port the Fetch | Its official fetch_description is CC BY-NC-SA 4.0 (non-commercial); the standing preference is open-source robots, so this needs the user's decision |
+| 12-19 | R5.9 | Added a walled variant of the fetch lab instead of adding walls to `mobile_fetch_lab` or tuning AMCL for it | TIAGo and F100 evidence names the open lab's scene; a room is the ordinary setting for AMCL, and the tables and block stay byte-identical |
+| 12-19 | R5.9 | Added `mobile.nav2_back_off` (Stretch 1.0 m) instead of raising `back_off` | Only the loaded Nav2 start needs the extra distance; straight-transit fetches and other robots keep their measured 0.6 m |
+| 12-19 | R5.9 | Gate `nav2_available` on `lifecycle_manager_navigation/is_active` rather than retrying rejected goals | An inactive bt_navigator rejects every goal; the GUI already waited on this flag, so it now waits for the real condition |

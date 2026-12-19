@@ -28,3 +28,9 @@ fetch/coupling-tolerance-001/           PyBullet 3/3; Isaac 0/3 (fingers split 0
 Nav2 fetch transit (PyBullet, Navigation mode), not passed:
 fetch-nav2/pybullet-1-runup-lethal        first leg aborted: start in lethal space, AMCL 0.31 m off
 fetch-nav2/pybullet-1-runup-1m-amcl-drift same with a 1.0 m run-up (key reverted): AMCL 0.35 m off
+
+Nav2 fetch transit in mobile_fetch_lab_walled (Navigation mode), in order:
+fetch-nav2-walled/pybullet-1-backoff-0.6-start-inscribed  pick leg passed (AMCL 0.08 m); loaded leg refused:
+                                         base 0.36 m from the pickup corner, AMCL 0.14 m off: start inside the inscribed radius
+fetch-nav2-walled/isaac-1..3-goal-before-nav2-active      first goal rejected in 0.17 s: bt_navigator not yet active
+(results/fetch-nav2-walled/node-before-ready-gate: PyBullet 3/3 with nav2_back_off 1.0, before the active gate)

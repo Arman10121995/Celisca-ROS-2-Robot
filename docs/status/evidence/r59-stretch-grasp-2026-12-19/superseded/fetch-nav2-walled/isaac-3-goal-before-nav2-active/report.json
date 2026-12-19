@@ -1,0 +1,132 @@
+{
+ "object": "fetch_block",
+ "support": "drop_table",
+ "home_reached": true,
+ "result": {
+  "schema": "robot_lab.pick_place_result.v1",
+  "outcome": "failed",
+  "passed": false,
+  "object_pose_reference": "source_collision_center",
+  "message": "to_object: Nav2 rejected the goal",
+  "request": {
+   "object": "fetch_block",
+   "support": "drop_table",
+   "lift": 0.1,
+   "transit": "nav2",
+   "pose_source": "truth"
+  },
+  "object": "fetch_block",
+  "support": "drop_table",
+  "object_start": [
+   1.4500091075897217,
+   3.848725100397132e-06,
+   0.5749993920326233
+  ],
+  "plan": {
+   "transit": "nav2",
+   "pick_base": [
+    0.95,
+    0.021,
+    1.571
+   ],
+   "place_base": [
+    0.429,
+    1.55,
+    -3.142
+   ],
+   "place_xy": [
+    0.45,
+    2.05
+   ]
+  },
+  "stages": [
+   {
+    "phase": "to_object_nav2",
+    "status": "rejected",
+    "handed_over": false,
+    "seconds": 0.22,
+    "goal": [
+     0.95,
+     -0.579,
+     1.571
+    ],
+    "truth": [
+     -0.0003,
+     -0.0,
+     0.0006
+    ],
+    "goal_error_m": 1.113,
+    "goal_yaw_error_rad": 1.5702,
+    "localization_error_m": 0.0003,
+    "localization_yaw_error_rad": -0.0006,
+    "localization_age_s": 3.14
+   }
+  ],
+  "mobile": true,
+  "interlock": {
+   "max_base_speed_in_arm_phases": 0.0,
+   "max_base_turn_in_arm_phases": 0.0,
+   "drive_ticks_with_articulation_active": 0,
+   "drive_ticks": 2
+  },
+  "transit": "nav2",
+  "pose_source": "truth",
+  "perceived": null,
+  "trace": [
+   {
+    "t": 0.02,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     0.0,
+     0.575,
+     1.0,
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "tcp_truth": [
+     -0.0217,
+     0.094,
+     0.2361
+    ],
+    "finger_links": {
+     "link_gripper_finger_right": [
+      0.0028,
+      -0.0835,
+      0.3117
+     ]
+    },
+    "base": [
+     -0.0004,
+     0.0,
+     0.0003,
+     0.0005
+    ],
+    "object_in_base": [
+     1.4504,
+     -0.0007,
+     0.5747
+    ]
+   }
+  ],
+  "phase": "to_object",
+  "seconds": 0.24,
+  "plant_id": "796e4f6ba29f4db5a66b454766178370",
+  "model_sha256": "1b29310b4b71205bc1dbce4704f0249035d31b1f66c99f5c1dc94fdef4c893f2",
+  "finished": "2026-12-19T20:54:16",
+  "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261219T205416_fetch_block.json"
+ },
+ "final_message": "to_object: Nav2 rejected the goal",
+ "fresh_result": true,
+ "passed": false,
+ "withdrawal_verified": false,
+ "loaded_nav2_outcome": null,
+ "interlock_probe": {}
+}
