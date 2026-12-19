@@ -983,6 +983,10 @@ class IsaacSpawner(Node):
                 name: coupling for name, coupling in self._articulation.contract.couplings.items()
                 if coupling.get('mechanical') and coupling.get('passive')
             } if self._articulation else {},
+            "articulation_mimic_couplings": {
+                name: coupling for name, coupling in self._articulation.contract.couplings.items()
+                if coupling.get('mechanical') and not coupling.get('passive')
+            } if self._articulation and self._articulation.contract.config.get('isaac_mechanical_mimic') else {},
             "articulation_symmetric_grip": self._articulation.contract.symmetric_grip if self._articulation else (),
             "articulation_native_gravity": (self._articulation.contract.config.get(
                 'isaac_native_gravity_compensation', False) if self._articulation else False),

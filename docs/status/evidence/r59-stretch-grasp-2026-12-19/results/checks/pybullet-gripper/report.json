@@ -1,0 +1,130 @@
+{
+  "robot": "asset_hello_stretch3",
+  "simulator": "pybullet",
+  "map": "nav_empty",
+  "mode": "display",
+  "experimental": false,
+  "steps": [
+    {
+      "pressed": "Open",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "gripper open",
+      "targets": {
+        "joint_gripper_finger_right": 0.4,
+        "joint_gripper_finger_left": 0.4
+      },
+      "settled_s": 0.9,
+      "measured": {
+        "joint_arm_l3": -0.0,
+        "joint_gripper_finger_right": 0.3922,
+        "joint_head_pan": -0.0,
+        "joint_head_tilt": -0.0,
+        "joint_lift": 0.23,
+        "joint_wrist_pitch": -0.4,
+        "joint_wrist_roll": 0.0,
+        "joint_wrist_yaw": 3.14,
+        "joint_arm_l0": -0.0,
+        "joint_arm_l1": -0.0,
+        "joint_arm_l2": -0.0,
+        "joint_gripper_finger_left": 0.3922
+      }
+    },
+    {
+      "pressed": "Close",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "gripper close",
+      "targets": {
+        "joint_gripper_finger_right": 0.02,
+        "joint_gripper_finger_left": 0.02
+      },
+      "settled_s": 0.92,
+      "measured": {
+        "joint_arm_l3": -0.0,
+        "joint_gripper_finger_right": 0.0264,
+        "joint_head_pan": -0.0,
+        "joint_head_tilt": -0.0,
+        "joint_lift": 0.23,
+        "joint_wrist_pitch": -0.4,
+        "joint_wrist_roll": 0.0,
+        "joint_wrist_yaw": 3.14,
+        "joint_arm_l0": -0.0,
+        "joint_arm_l1": -0.0,
+        "joint_arm_l2": -0.0,
+        "joint_gripper_finger_left": 0.0264
+      }
+    },
+    {
+      "pressed": "Set opening (mm)",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "calibrated opening",
+      "targets": {
+        "joint_gripper_finger_right": 0.18829113924050633
+      },
+      "settled_s": 0.44,
+      "measured": {
+        "joint_arm_l3": -0.0,
+        "joint_gripper_finger_right": 0.1793,
+        "joint_head_pan": -0.0,
+        "joint_head_tilt": -0.0,
+        "joint_lift": 0.23,
+        "joint_wrist_pitch": -0.4,
+        "joint_wrist_roll": 0.0,
+        "joint_wrist_yaw": 3.14,
+        "joint_arm_l0": -0.0,
+        "joint_arm_l1": -0.0,
+        "joint_arm_l2": -0.0,
+        "joint_gripper_finger_left": 0.1793
+      }
+    }
+  ],
+  "passed": true,
+  "page_selected": true,
+  "rows": [
+    "J1 \u00b7 lift",
+    "J2 \u00b7 arm_l3",
+    "J3 \u00b7 wrist_yaw",
+    "J4 \u00b7 wrist_pitch",
+    "J5 \u00b7 wrist_roll",
+    "Gripper",
+    "J7 \u00b7 head_pan",
+    "J8 \u00b7 head_tilt"
+  ],
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_hello_stretch3 simulator:=pybullet use_sim_time:=true map_name:=nav_empty world_package:=robot_lab_maps world_name:=nav_empty world_path:=maps/nav_empty/worlds/nav_empty.world map_yaml:=maps/nav_empty/maps/map.yaml mode:=display gui:=false perception:=none",
+  "launch_profile_sha256": "5c3bdff06debe2f49b0c8784eedbe2a68469950789f2886a93e7a9fe4884804d",
+  "model_sha256": "1b29310b4b71205bc1dbce4704f0249035d31b1f66c99f5c1dc94fdef4c893f2",
+  "gripper": {
+    "open": {
+      "target": 0.4,
+      "leader": 0.3999997017064829,
+      "followers": {
+        "joint_gripper_finger_left": 0.39999950600810474
+      },
+      "max_skew_rad": 1.9569837816924007e-07
+    },
+    "close": {
+      "target": 0.02,
+      "leader": 0.02000017072691105,
+      "followers": {
+        "joint_gripper_finger_left": 0.019999874983160255
+      },
+      "max_skew_rad": 2.957437507944416e-07
+    }
+  },
+  "calibrated_opening": {
+    "command_mm": 66,
+    "estimated_mm": 65.9999876159418,
+    "feedback": "Estimated opening 66.0 mm",
+    "shaft_target_rad": 0.18829113924050633,
+    "measured_shaft_rad": 0.18829110005044875
+  },
+  "launch_returncode": 0
+}

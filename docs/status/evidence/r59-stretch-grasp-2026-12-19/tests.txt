@@ -1,0 +1,10 @@
+2026-12-19, at the commit of this receipt (working tree with Codex's unstaged urdf_pick_place.py diagnostics):
+python3 -m pytest -q src/robot_lab_utils/test/test_stretch_source.py src/robot_lab_utils/test/test_urdf_articulation.py
+  src/robot_lab_mujoco/test/test_arm_pick_place.py src/robot_lab_bringup/test/test_pick_place_nav2.py
+  scripts/test_arm_pick_place_check.py src/robot_lab_bringup/test/test_myagv_pro630.py
+  src/robot_lab_gui/test/test_urdf_arm_controls.py src/robot_lab_pybullet/test/test_*.py
+  -> 136 passed
+python3 -m pytest -q src/robot_lab_maps/test/  -> 92 passed (MJCF generated for stretch_side_reach and
+  for four earlier PyBullet/Isaac or Gazebo-only maps that lacked one: allegro_bench, leap_bench,
+  aerial_moving_reactive, aerial_moving_traffic)
+python3 scripts/check_documented_commands.py  -> 82 documents: ok 264, unchecked 147

@@ -42,8 +42,27 @@ CONTACT_DEPTH_EPSILON_M = 0.0001  # numeric tolerance when replaying the same he
 # fingertips swept past the block within millimetres, and Isaac's tracking
 # pushed it over (2026-11-18).
 OBJECT_CLEARANCE_M = 0.015
+CAP_FRACTION = 0.9           # of a joint's contract rate cap, when below the pacing rate
 SEARCH_SECONDS = 15.0       # RRT-Connect budget when direct and via routes collide
 GRASP_RAISE_STEP_M = 0.006
+
+
+def _couplings(config, arm_joints, finger_joints):
+    leaders = set(arm_joints) | set(finger_joints)
+    couplings = {}
+    for follower, spec in dict(config).items():
+        leader, multiplier = str(spec['joint']), float(spec.get('multiplier', 1.))
+        if leader not in leaders or follower in leaders or not math.isfinite(multiplier) or multiplier == 0.:
+            raise ValueError('A planned coupling follows one planned joint: ' + follower)
+        couplings[str(follower)] = (leader, multiplier)
+    return couplings
+
+
+def _route_clearance(value):
+    value = float(value)
+    if not 0. <= value <= .1:
+        raise ValueError('route_clearance_m must be within 0-0.1 m')
+    return value
 
 
 def _rotation_step(value):
@@ -70,6 +89,21 @@ class ArmSpec:
     # IK rotation step: 'cross' (sin-like, every arm measured before 2026-11-20)
     # or 'exact' (full rotation vector; the F100 profile was developed on it).
     ik_rotation_step: str = 'cross'
+    # Followers moved by a planned joint, {follower: (leader, multiplier)}:
+    # a telescope's segments or a gripper's second finger (Stretch 3).
+    couplings: Dict[str, Sequence[float]] = field(default_factory=dict)
+    # Exclude robot body pairs that interpenetrate at the zero pose (nested
+    # telescope tubes, a lift carriage around its mast), as the spawner does.
+    exclude_rest_contacts: bool = False
+    # Declared body pairs whose convex collision hulls always touch across
+    # one joint (the Stretch wrist pitch link under its arm's end).
+    exclude_contacts: Sequence[Sequence[str]] = ()
+    # Distance moving robot parts keep from the scenery on free joint routes
+    # (not on the straight descents to a grasp or place). The plant does not
+    # track the straight joint line exactly: the Stretch 3's slow lift lags
+    # while its wrist pitches down, and a 1.7 mm plan swept its fingers
+    # through the pickup table (2026-12-19).
+    route_clearance_m: float = 0.
 
     @classmethod
     def from_config(cls, config):
@@ -81,7 +115,11 @@ class ArmSpec:
                    tcp_quat=tuple(config.get('tcp_quat', (1., 0., 0., 0.))),
                    pad_geoms=tuple(config.get('pad_geoms', ())),
                    min_object_width=float(config.get('min_object_width', 0.)),
-                   ik_rotation_step=_rotation_step(config.get('ik_rotation_step', 'cross')))
+                   ik_rotation_step=_rotation_step(config.get('ik_rotation_step', 'cross')),
+                   couplings=_couplings(config.get('couplings', {}), config['arm_joints'], config['finger_joints']),
+                   exclude_rest_contacts=bool(config.get('exclude_rest_contacts', False)),
+                   exclude_contacts=tuple(tuple(map(str, pair)) for pair in config.get('exclude_contacts', ())),
+                   route_clearance_m=_route_clearance(config.get('route_clearance_m', 0.)))
 
     def closing_targets(self, width, squeeze=.004):
         """Position-servo references. F100 targets a small calibrated squeeze."""
@@ -240,6 +278,21 @@ class ArmScene:
         for body in [c for c in world if c.tag == 'body']:
             for joint in [j for j in body if j.tag == 'freejoint' or (j.tag == 'joint' and j.get('type') == 'free')]:
                 body.remove(joint)
+        if spec.exclude_rest_contacts:
+            # Welded to the world, the root loses MuJoCo's parent-child filter.
+            from .mujoco_spawner import _exclude_rest_pose_self_contacts
+            root = ET.fromstring(_exclude_rest_pose_self_contacts(ET.tostring(root, encoding='unicode')))
+            world = root.find('worldbody')
+            tool = next(b for b in world.iter('body') if b.get('name') == spec.tool_body)
+        if spec.exclude_contacts:
+            bodies = {b.get('name') for b in world.iter('body')}
+            contact = root.find('contact')
+            if contact is None:
+                contact = ET.SubElement(root, 'contact')
+            for pair in spec.exclude_contacts:
+                if len(pair) != 2 or not set(pair) <= bodies:
+                    raise ValueError('excluded contact pair %s not in the robot model' % (pair,))
+                ET.SubElement(contact, 'exclude', body1=pair[0], body2=pair[1])
         ET.SubElement(tool, 'site', name='pick_place_tcp', size='0.005',
                       pos='%g %g %g' % tuple(spec.tcp_offset), quat='%.10g %.10g %.10g %.10g' % tuple(spec.tcp_quat))
         if any(abs(v) > 1e-12 for v in base):
@@ -261,9 +314,11 @@ class ArmScene:
             return dict(type='mesh', mesh=mesh_name)
 
         for index, box in enumerate(obstacles):
+            # Contacts up to the route clearance are generated, then judged per motion.
+            margin = {} if box.floor or not spec.route_clearance_m else dict(margin='%g' % spec.route_clearance_m)
             ET.SubElement(world, 'geom', name='obstacle_' + box.name,
                           pos='%g %g %g' % tuple(box.position), quat='%g %g %g %g' % tuple(box.quaternion),
-                          **geometry(box, f'pick_place_obstacle_mesh_{index}'))
+                          **geometry(box, f'pick_place_obstacle_mesh_{index}'), **margin)
         holder = ET.SubElement(world, 'body', name='pick_place_object', mocap='true',
                                pos='%g %g %g' % tuple(obj.position), quat='%g %g %g %g' % tuple(obj.quaternion))
         # Retain every collider in the object's frame. Only the declared
@@ -303,10 +358,18 @@ class ArmScene:
             self.joint_dof[name] = int(m.jnt_dofadr[j])
             self.limits[name] = (float(m.jnt_range[j][0]), float(m.jnt_range[j][1])) if m.jnt_limited[j] \
                 else (-math.pi, math.pi)
+        self.followers = {}          # leader -> [(qpos, dof, multiplier, body)]
+        for follower, (leader, multiplier) in spec.couplings.items():
+            j = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, follower)
+            if j < 0:
+                raise ValueError('coupled joint %s not in the robot model' % follower)
+            self.followers.setdefault(leader, []).append(
+                (int(m.jnt_qposadr[j]), int(m.jnt_dofadr[j]), multiplier, int(m.jnt_bodyid[j])))
         object_body = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, 'pick_place_object')
         robot_geoms = [g for g in range(m.ngeom) if m.geom_bodyid[g] != 0 and m.geom_bodyid[g] != object_body
                        and (m.geom_contype[g] or m.geom_conaffinity[g])]
         finger_bodies = {int(m.jnt_bodyid[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, f)]) for f in spec.finger_joints}
+        finger_bodies |= {body for f in spec.finger_joints for *_, body in self.followers.get(f, ())}
         self.robot_geoms = set(robot_geoms)
         # Geoms the plan moves: bodies at or below a planned joint. Contacts
         # between two robot geoms that never move (a mobile base's wheels in
@@ -345,6 +408,8 @@ class ArmScene:
     def set_joints(self, q: Dict[str, float]):
         for name, value in q.items():
             self.data.qpos[self.joint_qpos[name]] = value
+            for qpos, _dof, multiplier, _body in self.followers.get(name, ()):
+                self.data.qpos[qpos] = multiplier * value
         self.mj.mj_kinematics(self.model, self.data)
         if self.attached is not None:
             position, rotation = self.tcp()
@@ -419,7 +484,7 @@ class ArmScene:
         return max(float(delta @ axis) - part.half_extent(-rotation.T @ axis) - obstacle.half_extent(axis)
                    for axis in (*axes, *(-axes)))
 
-    def collisions(self, allow_fingers=False, allow_supports=(), object_clearance=True):
+    def collisions(self, allow_fingers=False, allow_supports=(), object_clearance=True, scenery_clearance=False):
         """Contacts deeper than the margin, excluding allowed pairs: [(geom name, geom name, depth)].
 
         Robot parts must also keep OBJECT_CLEARANCE_M from the object, unless
@@ -427,6 +492,7 @@ class ArmScene:
         into a pre-grasp that straddles the object)."""
         m, d, found = self.model, self.data, []
         allowed_supports = {self.obstacle_geoms[name] for name in allow_supports}
+        obstacle_geoms = set(self.obstacle_geoms.values())
         # The mocap payload and static world geoms have no free degrees of
         # freedom. Native distance queries check them outside the solver.
         for name, geom in self.obstacle_geoms.items():
@@ -470,6 +536,10 @@ class ArmScene:
                     continue
                 clearance = object_clearance and not finger_contact and other in self.robot_geoms
                 if c.dist > (OBJECT_CLEARANCE_M if clearance else -CONTACT_MARGIN_M):
+                    continue
+            elif (scenery_clearance and pair & self.moving_geoms and pair & obstacle_geoms
+                    and not pair & allowed_supports and not pair & self.floor_geoms):
+                if c.dist >= self.spec.route_clearance_m:
                     continue
             elif c.dist > -CONTACT_MARGIN_M:
                 continue
@@ -523,6 +593,9 @@ class ArmScene:
                 0.5 * sum(np.cross(tcp_rotation[:, k], target_rotation[:, k]) for k in range(3))
             self.mj.mj_jacSite(m, d, jacp, jacr, self.site)
             jacobian = np.vstack([jacp[:, dofs], jacr[:, dofs]])
+            for column, name in enumerate(names):
+                for _qpos, dof, multiplier, _body in self.followers.get(name, ()):
+                    jacobian[:, column] += multiplier * np.concatenate([jacp[:, dof], jacr[:, dof]])
             error = np.concatenate([error_position, error_rotation])
             damping = 1e-3
             step = jacobian.T @ np.linalg.solve(jacobian @ jacobian.T + damping * np.eye(6), error)
@@ -577,6 +650,8 @@ class ArmScene:
                 return self.joint_route(start, via, vias, fingers, **allow) + down
             except PlanningError:
                 continue
+        if self.spec.route_clearance_m:
+            allow = dict(allow, scenery_clearance=True)
         try:
             return self.joint_segment(start, end, fingers, **allow)
         except PlanningError as direct:
@@ -923,12 +998,18 @@ def segment_clearance(boxes: Sequence[Box], start, end, step: float = 0.02):
     return best
 
 
-def synchronised(waypoints: List[Dict[str, float]], start: Dict[str, float], rate: float, period: float):
-    """Densify a waypoint list so no joint moves faster than rate (rad/s) between period-spaced targets."""
+def synchronised(waypoints: List[Dict[str, float]], start: Dict[str, float], rate: float, period: float,
+                 caps: Optional[Dict[str, float]] = None):
+    """Densify a waypoint list so no joint moves faster than rate (rad/s) between period-spaced targets.
+
+    ``caps`` (the contract's per-joint rate limits) slows a joint whose cap is
+    below ``rate`` to 90 % of that cap: the Stretch 3 lift (0.1 m/s) otherwise
+    fell 0.3 m behind its plan and swept the fingers into a table (2026-12-19)."""
     out, previous = [], dict(start)
+    caps = caps or {}
     for target in waypoints:
-        delta = max(abs(target[n] - previous[n]) for n in target)
-        steps = max(1, int(math.ceil(delta / (rate * period))))
+        delta = max(abs(target[n] - previous[n]) / min(rate, CAP_FRACTION * caps.get(n, math.inf)) for n in target)
+        steps = max(1, int(math.ceil(delta / period)))
         for k in range(1, steps + 1):
             out.append({n: previous[n] + (target[n] - previous[n]) * k / steps for n in target})
         previous = dict(target)

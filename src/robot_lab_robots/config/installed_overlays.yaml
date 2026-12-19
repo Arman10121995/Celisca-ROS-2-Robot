@@ -634,3 +634,35 @@ robots:
     experimental_modes_by_simulator:
       mujoco: [display, loc]
       isaac: [display, loc]
+
+  # R5.9 (2026-12-19): the Stretch 3 URDF picks top down with the wrist
+  # pitched down. Its telescope reaches along -y and the wrist adds only
+  # about 2 cm across that plane, so the planner moves the four telescope
+  # segments and both fingers as their leaders' followers, and an object
+  # must lie in the arm's plane (the stretch_side_reach map; Display mode,
+  # the base stays where it was spawned). The TCP is the source
+  # link_grasp_center: 0.251 m along the wrist roll axis.
+  asset_hello_stretch3:
+    pick_place:
+      arm_joints: [joint_lift, joint_arm_l3, joint_wrist_yaw, joint_wrist_pitch, joint_wrist_roll]
+      finger_joints: [joint_gripper_finger_right]
+      couplings:
+        joint_arm_l2: {joint: joint_arm_l3}
+        joint_arm_l1: {joint: joint_arm_l3}
+        joint_arm_l0: {joint: joint_arm_l3}
+        joint_gripper_finger_left: {joint: joint_gripper_finger_right}
+      exclude_rest_contacts: true
+      # The pitch link hangs from the wrist yaw at the end of link_arm_l0;
+      # their convex collision hulls overlap 1.5-5.5 mm at every yaw.
+      exclude_contacts: [[link_arm_l0, link_wrist_pitch]]
+      # The 100 N lift lags the wrist; free swings keep 30 mm from the tables.
+      route_clearance_m: 0.03
+      tool_body: link_wrist_roll
+      tcp_offset: [0.0, 0.0, 0.251]
+      finger_open: 0.3
+      finger_closed: 0.0
+      # Close to the object's width less 4 mm on the measured jaw curve
+      # (articulation grip_aperture): saturated servos let the jaws drift.
+      grip_aperture_close: true
+      max_object_width: 0.08
+      tool_yaw_offset: 0.0

@@ -1,0 +1,19 @@
+Superseded Stretch 3 side-reach attempts (2026-12-19), in order. Each failed
+or ran on an earlier contract; the README's "What it took" table gives the
+change that followed. Node receipts are the timestamped JSON files.
+
+pybullet-1-spawn-zero-finger-fault  articulation fault at start (all joints spawned at 0)
+debug-state-spawn-zero              articulation state captured for that fault
+pybullet-1-route-grazed-table       finger sag during the swing; route 1.7 mm from the table
+pybullet-1-finger-sag               the same with 30 mm route clearance (base-motion holds)
+diag-monitor-base-rock-holds        20 Hz monitor: base yaw 0.053 rad/s, repeated holds
+pybullet-1-finger-sag-2             base limits raised; sag persisted
+diag-swing-single-joints            one joint at a time: the fingers hold (nav_empty)
+diag-monitor2-lift-lag              every state: lift 0.3 m behind its plan at the sag
+pybullet-1-point-tips-pivot         rate caps: the cube lifted but pivoted 45 deg (point contacts)
+pybullet-1-finger-chatter           rubber pads: cube level, jaws chattered, 2 cm slide
+passive-follower/                   PyBullet 3/3 passed; Isaac 0/3 (passive mimic follower yielded)
+no-isaac-mimic/                     follower servo: PyBullet 3/3, Isaac 2/3 (off-centre pinch, one drop)
+saturated-close/                    Isaac mimic added: PyBullet 3/3, Isaac 2/3 (still 18 mm off-centre)
+width-close-kp80/                   width-targeted close: centred, but the cube slid out on Isaac
+  isaac-1-kp150-edge-pads           kp 150: still slid out (pads met the cube 18 deg off its faces)

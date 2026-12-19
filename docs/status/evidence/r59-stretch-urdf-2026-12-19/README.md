@@ -103,5 +103,11 @@ Gripper open/close presets and grasps, the head camera's object pipeline,
 more Nav2 seeds and maps, PyBullet localization at goal B, and the native
 MuJoCo and URDF variants compared on the same task.
 
+**Later the same day:** the gripper got Open/Close presets, Menagerie rubber
+pads and a geared second finger, and a side-reach pick and place passed 3/3
+on each backend; drive and this arm check passed again on that model
+([grasp receipt](../r59-stretch-grasp-2026-12-19/README.md)). The
+measurements above are for `2563300b…` and stay as measured.
+
 Runtime traces and TF bags stay on the SSD
 (`robot_lab_runtime/stretch-urdf-20261219`, [hashes](results/runtime-sha256.txt)).

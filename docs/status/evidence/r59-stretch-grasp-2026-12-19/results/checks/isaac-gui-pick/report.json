@@ -1,0 +1,3511 @@
+{
+  "robot": "asset_hello_stretch3",
+  "simulator": "isaac",
+  "map": "stretch_side_reach",
+  "mode": "display",
+  "experimental": false,
+  "steps": [
+    {
+      "pressed": "Home (direct)",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "home",
+      "targets": {
+        "joint_lift": 0.23,
+        "joint_arm_l3": 0.0,
+        "joint_wrist_yaw": 3.14,
+        "joint_wrist_pitch": -0.4,
+        "joint_wrist_roll": 0.0,
+        "joint_gripper_finger_right": 0.0,
+        "joint_head_pan": 0.0,
+        "joint_head_tilt": 0.0
+      },
+      "settled_s": 0.0,
+      "measured": {
+        "joint_arm_l3": 0.0002,
+        "joint_gripper_finger_right": 0.0,
+        "joint_head_pan": -0.0,
+        "joint_head_tilt": -0.0002,
+        "joint_lift": 0.2299,
+        "joint_wrist_pitch": -0.401,
+        "joint_wrist_roll": -0.0,
+        "joint_wrist_yaw": 3.14,
+        "joint_arm_l0": 0.0001,
+        "joint_arm_l1": 0.0002,
+        "joint_arm_l2": 0.0002,
+        "joint_gripper_finger_left": 0.0
+      }
+    },
+    {
+      "pressed": "Run pick / place",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    }
+  ],
+  "passed": true,
+  "request": {
+    "object": "pickup_cube",
+    "support": "place_table",
+    "pose_source": "truth",
+    "wall_timeout_s": 600.0
+  },
+  "task_stages": [
+    {
+      "phase": "idle",
+      "stage": null,
+      "drive_phase": null,
+      "wall_seconds": 32.4,
+      "message": "Select an object and a support, then request a pick and place.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "open",
+      "drive_phase": "pick_place",
+      "wall_seconds": 36.29,
+      "message": "Planned 9 pick_place stages; executing.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "above_object",
+      "drive_phase": "pick_place",
+      "wall_seconds": 38.17,
+      "message": "Stage above_object",
+      "last_completed": {
+        "stage": "open",
+        "seconds": 1.52,
+        "object_truth": [
+          -0.02,
+          -0.4,
+          0.62
+        ],
+        "tcp_estimate": [
+          -0.0211,
+          0.0933,
+          0.242
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "down_to_grasp",
+      "drive_phase": "pick_place",
+      "wall_seconds": 57.1,
+      "message": "Stage down_to_grasp",
+      "last_completed": {
+        "stage": "above_object",
+        "seconds": 19.56,
+        "object_truth": [
+          -0.02,
+          -0.4,
+          0.62
+        ],
+        "tcp_estimate": [
+          -0.0217,
+          -0.4001,
+          0.7296
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "close",
+      "drive_phase": "pick_place",
+      "wall_seconds": 61.51,
+      "message": "Stage close",
+      "last_completed": {
+        "stage": "down_to_grasp",
+        "seconds": 3.86,
+        "object_truth": [
+          -0.02,
+          -0.4,
+          0.62
+        ],
+        "tcp_estimate": [
+          -0.0206,
+          -0.4002,
+          0.6228
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "lift",
+      "drive_phase": "pick_place",
+      "wall_seconds": 65.77,
+      "message": "Stage lift",
+      "last_completed": {
+        "stage": "close",
+        "seconds": 4.35,
+        "object_truth": [
+          -0.0208,
+          -0.4009,
+          0.6205
+        ],
+        "tcp_estimate": [
+          -0.0206,
+          -0.3996,
+          0.62
+        ],
+        "passed": true,
+        "finger_positions": [
+          0.1177
+        ],
+        "reason": ""
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "over_support",
+      "drive_phase": "pick_place",
+      "wall_seconds": 71.06,
+      "message": "Stage over_support",
+      "last_completed": {
+        "stage": "lift",
+        "seconds": 5.37,
+        "object_truth": [
+          -0.0252,
+          -0.4004,
+          0.7203
+        ],
+        "tcp_estimate": [
+          -0.0202,
+          -0.3995,
+          0.7199
+        ],
+        "passed": true,
+        "rise_m": 0.1003,
+        "hold_drift_m": 0.0013,
+        "reason": ""
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "lower",
+      "drive_phase": "pick_place",
+      "wall_seconds": 76.24,
+      "message": "Stage lower",
+      "last_completed": {
+        "stage": "over_support",
+        "seconds": 4.82,
+        "object_truth": [
+          -0.0332,
+          -0.5803,
+          0.7211
+        ],
+        "tcp_estimate": [
+          -0.0203,
+          -0.5793,
+          0.7209
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "release",
+      "drive_phase": "pick_place",
+      "wall_seconds": 79.67,
+      "message": "Stage release",
+      "last_completed": {
+        "stage": "lower",
+        "seconds": 4.08,
+        "object_truth": [
+          -0.0388,
+          -0.5798,
+          0.6218
+        ],
+        "tcp_estimate": [
+          -0.0205,
+          -0.5794,
+          0.6213
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "retreat",
+      "drive_phase": "pick_place",
+      "wall_seconds": 81.34,
+      "message": "Stage retreat",
+      "last_completed": {
+        "stage": "release",
+        "seconds": 1.1,
+        "object_truth": [
+          -0.0391,
+          -0.5803,
+          0.62
+        ],
+        "tcp_estimate": [
+          -0.0205,
+          -0.5791,
+          0.62
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "idle",
+      "stage": null,
+      "drive_phase": null,
+      "wall_seconds": 86.62,
+      "message": "Placed pickup_cube on place_table",
+      "last_completed": null
+    }
+  ],
+  "page_selected": true,
+  "rows": [
+    "J1 \u00b7 lift",
+    "J2 \u00b7 arm_l3",
+    "J3 \u00b7 wrist_yaw",
+    "J4 \u00b7 wrist_pitch",
+    "J5 \u00b7 wrist_roll",
+    "Gripper",
+    "J7 \u00b7 head_pan",
+    "J8 \u00b7 head_tilt"
+  ],
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_hello_stretch3 simulator:=isaac use_sim_time:=true map_name:=stretch_side_reach world_package:=robot_lab_maps world_name:=stretch_side_reach world_path:=maps/stretch_side_reach/worlds/stretch_side_reach.world map_yaml:=maps/stretch_side_reach/maps/map.yaml mode:=display gui:=false perception:=none",
+  "launch_profile_sha256": "ed8c845835660431290d67d65c20cac9fa5cdd2859f3aaf7e3bbad185ea4817e",
+  "model_sha256": "1b29310b4b71205bc1dbce4704f0249035d31b1f66c99f5c1dc94fdef4c893f2",
+  "pick_place": {
+    "result": {
+      "schema": "robot_lab.pick_place_result.v1",
+      "outcome": "succeeded",
+      "passed": true,
+      "object_pose_reference": "source_collision_center",
+      "message": "Placed pickup_cube on place_table",
+      "request": {
+        "object": "pickup_cube",
+        "support": "place_table",
+        "lift": 0.1,
+        "pose_source": "truth"
+      },
+      "object": "pickup_cube",
+      "support": "place_table",
+      "object_start": [
+        -0.020000141113996506,
+        -0.40000030398368835,
+        0.6200001835823059
+      ],
+      "plan": {
+        "grasp_width_m": 0.04,
+        "place_centre": [
+          -0.02,
+          -0.58,
+          0.6200167060577575
+        ],
+        "place_orientation": [
+          0.9999999189523588,
+          -0.00040230510614458373,
+          -1.550756330565481e-05,
+          -2.322232401959698e-06
+        ]
+      },
+      "stages": [
+        {
+          "stage": "open",
+          "seconds": 1.52,
+          "object_truth": [
+            -0.02,
+            -0.4,
+            0.62
+          ],
+          "tcp_estimate": [
+            -0.0211,
+            0.0933,
+            0.242
+          ],
+          "passed": true
+        },
+        {
+          "stage": "above_object",
+          "seconds": 19.56,
+          "object_truth": [
+            -0.02,
+            -0.4,
+            0.62
+          ],
+          "tcp_estimate": [
+            -0.0217,
+            -0.4001,
+            0.7296
+          ],
+          "passed": true
+        },
+        {
+          "stage": "down_to_grasp",
+          "seconds": 3.86,
+          "object_truth": [
+            -0.02,
+            -0.4,
+            0.62
+          ],
+          "tcp_estimate": [
+            -0.0206,
+            -0.4002,
+            0.6228
+          ],
+          "passed": true
+        },
+        {
+          "stage": "close",
+          "seconds": 4.35,
+          "object_truth": [
+            -0.0208,
+            -0.4009,
+            0.6205
+          ],
+          "tcp_estimate": [
+            -0.0206,
+            -0.3996,
+            0.62
+          ],
+          "passed": true,
+          "finger_positions": [
+            0.1177
+          ],
+          "reason": ""
+        },
+        {
+          "stage": "lift",
+          "seconds": 5.37,
+          "object_truth": [
+            -0.0252,
+            -0.4004,
+            0.7203
+          ],
+          "tcp_estimate": [
+            -0.0202,
+            -0.3995,
+            0.7199
+          ],
+          "passed": true,
+          "rise_m": 0.1003,
+          "hold_drift_m": 0.0013,
+          "reason": ""
+        },
+        {
+          "stage": "over_support",
+          "seconds": 4.82,
+          "object_truth": [
+            -0.0332,
+            -0.5803,
+            0.7211
+          ],
+          "tcp_estimate": [
+            -0.0203,
+            -0.5793,
+            0.7209
+          ],
+          "passed": true
+        },
+        {
+          "stage": "lower",
+          "seconds": 4.08,
+          "object_truth": [
+            -0.0388,
+            -0.5798,
+            0.6218
+          ],
+          "tcp_estimate": [
+            -0.0205,
+            -0.5794,
+            0.6213
+          ],
+          "passed": true
+        },
+        {
+          "stage": "release",
+          "seconds": 1.1,
+          "object_truth": [
+            -0.0391,
+            -0.5803,
+            0.62
+          ],
+          "tcp_estimate": [
+            -0.0205,
+            -0.5791,
+            0.62
+          ],
+          "passed": true
+        },
+        {
+          "stage": "retreat",
+          "seconds": 5.22,
+          "object_truth": [
+            -0.0391,
+            -0.5803,
+            0.62
+          ],
+          "tcp_estimate": [
+            -0.0205,
+            -0.5794,
+            0.7199
+          ],
+          "passed": true,
+          "final_pose": [
+            -0.0391,
+            -0.5803,
+            0.62
+          ],
+          "height_error_m": -0.0,
+          "inside_support": true,
+          "orientation_aligned": true,
+          "moved_last_s_m": 0.0,
+          "reason": "",
+          "rotation_moved_last_s_rad": 0.0
+        },
+        {
+          "phase": "pick_place",
+          "seconds": 50.47
+        }
+      ],
+      "mobile": false,
+      "interlock": null,
+      "transit": null,
+      "pose_source": "truth",
+      "perceived": null,
+      "trace": [
+        {
+          "t": 0.58,
+          "stage": "open",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.0
+          ],
+          "finger_references": [
+            0.0
+          ],
+          "tcp_truth": [
+            -0.0222,
+            0.0937,
+            0.2363
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              0.0024,
+              -0.0838,
+              0.3118
+            ]
+          },
+          "tcp_estimate": [
+            -0.0211,
+            0.0936,
+            0.2423
+          ]
+        },
+        {
+          "t": 1.21,
+          "stage": "open",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.0957
+          ],
+          "finger_references": [
+            0.15
+          ],
+          "tcp_truth": [
+            -0.0221,
+            0.0937,
+            0.2361
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              0.0025,
+              -0.0838,
+              0.3115
+            ]
+          },
+          "tcp_estimate": [
+            -0.0211,
+            0.0934,
+            0.242
+          ]
+        },
+        {
+          "t": 1.9,
+          "stage": "open",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2974
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0223,
+            0.0935,
+            0.236
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              0.0023,
+              -0.0839,
+              0.3116
+            ]
+          },
+          "tcp_estimate": [
+            -0.0211,
+            0.093,
+            0.2419
+          ]
+        },
+        {
+          "t": 2.57,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2998
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0225,
+            0.0936,
+            0.2361
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              0.002,
+              -0.0838,
+              0.3117
+            ]
+          },
+          "tcp_estimate": [
+            -0.0211,
+            0.0919,
+            0.2418
+          ]
+        },
+        {
+          "t": 3.31,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2998
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0218,
+            0.0769,
+            0.2541
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              0.0024,
+              -0.0979,
+              0.3357
+            ]
+          },
+          "tcp_estimate": [
+            -0.0205,
+            0.0742,
+            0.2637
+          ]
+        },
+        {
+          "t": 3.95,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2998
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0216,
+            0.0665,
+            0.2688
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              0.0023,
+              -0.1064,
+              0.3543
+            ]
+          },
+          "tcp_estimate": [
+            -0.02,
+            0.0562,
+            0.2882
+          ]
+        },
+        {
+          "t": 4.49,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2998
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0211,
+            0.0418,
+            0.3026
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              0.0023,
+              -0.1269,
+              0.3962
+            ]
+          },
+          "tcp_estimate": [
+            -0.0197,
+            0.0447,
+            0.3053
+          ]
+        },
+        {
+          "t": 5.17,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2997
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0209,
+            0.0306,
+            0.3194
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              0.0022,
+              -0.1361,
+              0.4167
+            ]
+          },
+          "tcp_estimate": [
+            -0.0193,
+            0.0278,
+            0.3286
+          ]
+        },
+        {
+          "t": 5.77,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2997
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0207,
+            0.0182,
+            0.3356
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              0.002,
+              -0.1462,
+              0.4369
+            ]
+          },
+          "tcp_estimate": [
+            -0.0189,
+            0.0092,
+            0.3554
+          ]
+        },
+        {
+          "t": 6.29,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2997
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0204,
+            -0.0059,
+            0.3702
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              0.0017,
+              -0.1657,
+              0.4787
+            ]
+          },
+          "tcp_estimate": [
+            -0.0186,
+            -0.003,
+            0.3729
+          ]
+        },
+        {
+          "t": 6.89,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0203,
+            -0.0178,
+            0.3874
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              0.0014,
+              -0.1751,
+              0.4996
+            ]
+          },
+          "tcp_estimate": [
+            -0.0182,
+            -0.0208,
+            0.3964
+          ]
+        },
+        {
+          "t": 7.51,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.02,
+            -0.0312,
+            0.4043
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              0.0014,
+              -0.1859,
+              0.5201
+            ]
+          },
+          "tcp_estimate": [
+            -0.0179,
+            -0.0409,
+            0.4241
+          ]
+        },
+        {
+          "t": 8.05,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0196,
+            -0.0568,
+            0.4391
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              0.0011,
+              -0.2061,
+              0.5619
+            ]
+          },
+          "tcp_estimate": [
+            -0.0177,
+            -0.0537,
+            0.4415
+          ]
+        },
+        {
+          "t": 8.65,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0199,
+            -0.0687,
+            0.4572
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              0.0005,
+              -0.2152,
+              0.5833
+            ]
+          },
+          "tcp_estimate": [
+            -0.0175,
+            -0.0726,
+            0.4678
+          ]
+        },
+        {
+          "t": 9.25,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2995
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0197,
+            -0.0814,
+            0.474
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              0.0004,
+              -0.2251,
+              0.6033
+            ]
+          },
+          "tcp_estimate": [
+            -0.0172,
+            -0.0933,
+            0.4947
+          ]
+        },
+        {
+          "t": 9.76,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0195,
+            -0.1079,
+            0.5103
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0001,
+              -0.2457,
+              0.646
+            ]
+          },
+          "tcp_estimate": [
+            -0.0171,
+            -0.1057,
+            0.5131
+          ]
+        },
+        {
+          "t": 10.33,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2995
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0196,
+            -0.1219,
+            0.5286
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0005,
+              -0.2565,
+              0.6676
+            ]
+          },
+          "tcp_estimate": [
+            -0.017,
+            -0.1266,
+            0.5409
+          ]
+        },
+        {
+          "t": 11.02,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2995
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0193,
+            -0.1353,
+            0.546
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0005,
+              -0.2667,
+              0.688
+            ]
+          },
+          "tcp_estimate": [
+            -0.0169,
+            -0.1467,
+            0.5673
+          ]
+        },
+        {
+          "t": 11.65,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2995
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0194,
+            -0.1628,
+            0.5844
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0013,
+              -0.2876,
+              0.7324
+            ]
+          },
+          "tcp_estimate": [
+            -0.0168,
+            -0.1684,
+            0.598
+          ]
+        },
+        {
+          "t": 12.23,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2995
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0199,
+            -0.1909,
+            0.6222
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0025,
+              -0.3086,
+              0.776
+            ]
+          },
+          "tcp_estimate": [
+            -0.0168,
+            -0.188,
+            0.6241
+          ]
+        },
+        {
+          "t": 12.87,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2995
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0208,
+            -0.2035,
+            0.642
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0039,
+              -0.3177,
+              0.7983
+            ]
+          },
+          "tcp_estimate": [
+            -0.0169,
+            -0.2102,
+            0.6554
+          ]
+        },
+        {
+          "t": 13.39,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2995
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0202,
+            -0.219,
+            0.6605
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0035,
+              -0.3294,
+              0.8195
+            ]
+          },
+          "tcp_estimate": [
+            -0.0169,
+            -0.2267,
+            0.6773
+          ]
+        },
+        {
+          "t": 14.07,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0208,
+            -0.247,
+            0.6991
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0046,
+              -0.3498,
+              0.8633
+            ]
+          },
+          "tcp_estimate": [
+            -0.0175,
+            -0.2524,
+            0.7103
+          ]
+        },
+        {
+          "t": 14.63,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0213,
+            -0.2572,
+            0.7084
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0057,
+              -0.3557,
+              0.8752
+            ]
+          },
+          "tcp_estimate": [
+            -0.0183,
+            -0.2659,
+            0.7186
+          ]
+        },
+        {
+          "t": 15.25,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2995
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0226,
+            -0.2701,
+            0.7159
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0078,
+              -0.3628,
+              0.8861
+            ]
+          },
+          "tcp_estimate": [
+            -0.0191,
+            -0.2789,
+            0.7269
+          ]
+        },
+        {
+          "t": 15.87,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.024,
+            -0.2919,
+            0.7294
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0108,
+              -0.3743,
+              0.9049
+            ]
+          },
+          "tcp_estimate": [
+            -0.0199,
+            -0.2979,
+            0.7389
+          ]
+        },
+        {
+          "t": 16.51,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0249,
+            -0.3157,
+            0.7451
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.014,
+              -0.3866,
+              0.9258
+            ]
+          },
+          "tcp_estimate": [
+            -0.0206,
+            -0.3168,
+            0.7515
+          ]
+        },
+        {
+          "t": 17.17,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0253,
+            -0.3266,
+            0.753
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0157,
+              -0.392,
+              0.9357
+            ]
+          },
+          "tcp_estimate": [
+            -0.021,
+            -0.3311,
+            0.7619
+          ]
+        },
+        {
+          "t": 17.76,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.026,
+            -0.3397,
+            0.7624
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0178,
+              -0.3983,
+              0.9475
+            ]
+          },
+          "tcp_estimate": [
+            -0.0213,
+            -0.349,
+            0.7757
+          ]
+        },
+        {
+          "t": 18.45,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0263,
+            -0.3634,
+            0.7804
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.021,
+              -0.4092,
+              0.9692
+            ]
+          },
+          "tcp_estimate": [
+            -0.0215,
+            -0.3679,
+            0.7903
+          ]
+        },
+        {
+          "t": 19.03,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0266,
+            -0.3874,
+            0.8007
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0247,
+              -0.4194,
+              0.9924
+            ]
+          },
+          "tcp_estimate": [
+            -0.0214,
+            -0.3875,
+            0.8065
+          ]
+        },
+        {
+          "t": 19.59,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0269,
+            -0.3977,
+            0.8107
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0268,
+              -0.4234,
+              1.0033
+            ]
+          },
+          "tcp_estimate": [
+            -0.0213,
+            -0.3969,
+            0.8158
+          ]
+        },
+        {
+          "t": 20.15,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0272,
+            -0.3999,
+            0.7996
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0273,
+              -0.4249,
+              0.9924
+            ]
+          },
+          "tcp_estimate": [
+            -0.0214,
+            -0.3998,
+            0.7979
+          ]
+        },
+        {
+          "t": 20.75,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0274,
+            -0.4001,
+            0.7598
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0274,
+              -0.4249,
+              0.9526
+            ]
+          },
+          "tcp_estimate": [
+            -0.0215,
+            -0.4002,
+            0.7657
+          ]
+        },
+        {
+          "t": 21.33,
+          "stage": "above_object",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0279,
+            -0.3999,
+            0.7385
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.028,
+              -0.4249,
+              0.9313
+            ]
+          },
+          "tcp_estimate": [
+            -0.0216,
+            -0.4,
+            0.7395
+          ]
+        },
+        {
+          "t": 21.99,
+          "stage": "down_to_grasp",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0279,
+            -0.3996,
+            0.7197
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.028,
+              -0.4245,
+              0.9125
+            ]
+          },
+          "tcp_estimate": [
+            -0.0217,
+            -0.4007,
+            0.722
+          ]
+        },
+        {
+          "t": 22.57,
+          "stage": "down_to_grasp",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0283,
+            -0.3989,
+            0.7005
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0283,
+              -0.4238,
+              0.8933
+            ]
+          },
+          "tcp_estimate": [
+            -0.0216,
+            -0.3993,
+            0.7094
+          ]
+        },
+        {
+          "t": 23.11,
+          "stage": "down_to_grasp",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0284,
+            -0.3993,
+            0.6889
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0284,
+              -0.4242,
+              0.8817
+            ]
+          },
+          "tcp_estimate": [
+            -0.0215,
+            -0.3994,
+            0.6957
+          ]
+        },
+        {
+          "t": 23.65,
+          "stage": "down_to_grasp",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2997
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0287,
+            -0.3993,
+            0.6761
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0288,
+              -0.4241,
+              0.8689
+            ]
+          },
+          "tcp_estimate": [
+            -0.0213,
+            -0.3983,
+            0.6761
+          ]
+        },
+        {
+          "t": 24.27,
+          "stage": "down_to_grasp",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0288,
+            -0.3997,
+            0.6511
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0289,
+              -0.4244,
+              0.8439
+            ]
+          },
+          "tcp_estimate": [
+            -0.021,
+            -0.4007,
+            0.6564
+          ]
+        },
+        {
+          "t": 25.05,
+          "stage": "down_to_grasp",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0288,
+            -0.3994,
+            0.638
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.029,
+              -0.4244,
+              0.8308
+            ]
+          },
+          "tcp_estimate": [
+            -0.0207,
+            -0.3997,
+            0.6364
+          ]
+        },
+        {
+          "t": 25.69,
+          "stage": "close",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0288,
+            -0.3997,
+            0.6157
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0289,
+              -0.4248,
+              0.8084
+            ]
+          },
+          "tcp_estimate": [
+            -0.0206,
+            -0.4,
+            0.6213
+          ]
+        },
+        {
+          "t": 26.2,
+          "stage": "close",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2831
+          ],
+          "finger_references": [
+            0.2696
+          ],
+          "tcp_truth": [
+            -0.0288,
+            -0.3999,
+            0.6142
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0288,
+              -0.4249,
+              0.8069
+            ]
+          },
+          "tcp_estimate": [
+            -0.0206,
+            -0.3991,
+            0.6202
+          ]
+        },
+        {
+          "t": 26.85,
+          "stage": "close",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2428
+          ],
+          "finger_references": [
+            0.2396
+          ],
+          "tcp_truth": [
+            -0.0292,
+            -0.3996,
+            0.6142
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0293,
+              -0.4245,
+              0.807
+            ]
+          },
+          "tcp_estimate": [
+            -0.0206,
+            -0.4,
+            0.62
+          ]
+        },
+        {
+          "t": 27.43,
+          "stage": "close",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.2047
+          ],
+          "finger_references": [
+            0.1996
+          ],
+          "tcp_truth": [
+            -0.0296,
+            -0.3997,
+            0.614
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0297,
+              -0.4246,
+              0.8068
+            ]
+          },
+          "tcp_estimate": [
+            -0.0206,
+            -0.3994,
+            0.6199
+          ]
+        },
+        {
+          "t": 28.15,
+          "stage": "close",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.1636
+          ],
+          "finger_references": [
+            0.1596
+          ],
+          "tcp_truth": [
+            -0.0304,
+            -0.3996,
+            0.6137
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0305,
+              -0.4247,
+              0.8065
+            ]
+          },
+          "tcp_estimate": [
+            -0.0206,
+            -0.3995,
+            0.62
+          ]
+        },
+        {
+          "t": 28.73,
+          "stage": "close",
+          "object": [
+            -0.02,
+            -0.4,
+            0.62,
+            1.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "fingers": [
+            0.124
+          ],
+          "finger_references": [
+            0.1196
+          ],
+          "tcp_truth": [
+            -0.0306,
+            -0.3996,
+            0.614
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0306,
+              -0.4245,
+              0.8068
+            ]
+          },
+          "tcp_estimate": [
+            -0.0206,
+            -0.3998,
+            0.62
+          ]
+        },
+        {
+          "t": 29.27,
+          "stage": "close",
+          "object": [
+            -0.0203,
+            -0.4004,
+            0.6204,
+            1.0,
+            0.0006,
+            -0.0002,
+            -0.001
+          ],
+          "fingers": [
+            0.1162
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.031,
+            -0.3997,
+            0.6139
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0311,
+              -0.4247,
+              0.8066
+            ]
+          },
+          "tcp_estimate": [
+            -0.0206,
+            -0.4005,
+            0.6199
+          ]
+        },
+        {
+          "t": 29.87,
+          "stage": "close",
+          "object": [
+            -0.0208,
+            -0.4009,
+            0.6205,
+            1.0,
+            -0.0008,
+            0.0012,
+            -0.0013
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.032,
+            -0.3993,
+            0.6141
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0324,
+              -0.4243,
+              0.8069
+            ]
+          },
+          "tcp_estimate": [
+            -0.0206,
+            -0.3996,
+            0.62
+          ]
+        },
+        {
+          "t": 30.47,
+          "stage": "lift",
+          "object": [
+            -0.0216,
+            -0.4009,
+            0.6282,
+            1.0,
+            -0.0003,
+            0.0013,
+            -0.0021
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0324,
+            -0.3996,
+            0.6181
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0326,
+              -0.4247,
+              0.8109
+            ]
+          },
+          "tcp_estimate": [
+            -0.0205,
+            -0.3996,
+            0.628
+          ]
+        },
+        {
+          "t": 31.01,
+          "stage": "lift",
+          "object": [
+            -0.0219,
+            -0.4003,
+            0.6417,
+            1.0,
+            -0.0005,
+            0.0014,
+            -0.0023
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0325,
+            -0.3994,
+            0.6286
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0326,
+              -0.4243,
+              0.8214
+            ]
+          },
+          "tcp_estimate": [
+            -0.0205,
+            -0.3995,
+            0.6388
+          ]
+        },
+        {
+          "t": 31.55,
+          "stage": "lift",
+          "object": [
+            -0.0222,
+            -0.4005,
+            0.6555,
+            1.0,
+            -0.0005,
+            0.0014,
+            -0.0026
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0329,
+            -0.3992,
+            0.6396
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.033,
+              -0.4242,
+              0.8324
+            ]
+          },
+          "tcp_estimate": [
+            -0.0205,
+            -0.3995,
+            0.6559
+          ]
+        },
+        {
+          "t": 32.17,
+          "stage": "lift",
+          "object": [
+            -0.023,
+            -0.4009,
+            0.6734,
+            1.0,
+            -0.0002,
+            0.0012,
+            -0.003
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0336,
+            -0.3996,
+            0.6624
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0338,
+              -0.4246,
+              0.8551
+            ]
+          },
+          "tcp_estimate": [
+            -0.0204,
+            -0.3996,
+            0.6733
+          ]
+        },
+        {
+          "t": 32.73,
+          "stage": "lift",
+          "object": [
+            -0.0233,
+            -0.4017,
+            0.6874,
+            1.0,
+            -0.0008,
+            0.0012,
+            -0.0033
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.034,
+            -0.3995,
+            0.6739
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0342,
+              -0.4246,
+              0.8667
+            ]
+          },
+          "tcp_estimate": [
+            -0.0203,
+            -0.4,
+            0.6877
+          ]
+        },
+        {
+          "t": 33.31,
+          "stage": "lift",
+          "object": [
+            -0.0235,
+            -0.4006,
+            0.7013,
+            1.0,
+            -0.0006,
+            0.0013,
+            -0.0034
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0344,
+            -0.3988,
+            0.6851
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0346,
+              -0.4239,
+              0.8779
+            ]
+          },
+          "tcp_estimate": [
+            -0.0203,
+            -0.3998,
+            0.7009
+          ]
+        },
+        {
+          "t": 34.01,
+          "stage": "lift",
+          "object": [
+            -0.0245,
+            -0.4004,
+            0.7175,
+            1.0,
+            -0.0002,
+            0.0011,
+            -0.004
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0353,
+            -0.3994,
+            0.7075
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0356,
+              -0.4245,
+              0.9003
+            ]
+          },
+          "tcp_estimate": [
+            -0.0202,
+            -0.3988,
+            0.7173
+          ]
+        },
+        {
+          "t": 34.56,
+          "stage": "lift",
+          "object": [
+            -0.0245,
+            -0.4007,
+            0.7202,
+            1.0,
+            -0.0007,
+            0.0014,
+            -0.0042
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0351,
+            -0.3997,
+            0.7132
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0353,
+              -0.4247,
+              0.906
+            ]
+          },
+          "tcp_estimate": [
+            -0.0202,
+            -0.3999,
+            0.7196
+          ]
+        },
+        {
+          "t": 35.15,
+          "stage": "lift",
+          "object": [
+            -0.025,
+            -0.4008,
+            0.7203,
+            1.0,
+            -0.0006,
+            0.0013,
+            -0.0046
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0355,
+            -0.3985,
+            0.714
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0357,
+              -0.4234,
+              0.9068
+            ]
+          },
+          "tcp_estimate": [
+            -0.0202,
+            -0.4,
+            0.7199
+          ]
+        },
+        {
+          "t": 35.72,
+          "stage": "over_support",
+          "object": [
+            -0.0256,
+            -0.4112,
+            0.7266,
+            1.0,
+            -0.0002,
+            0.0014,
+            -0.0048
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0364,
+            -0.3997,
+            0.7147
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0366,
+              -0.4247,
+              0.9075
+            ]
+          },
+          "tcp_estimate": [
+            -0.0202,
+            -0.4039,
+            0.723
+          ]
+        },
+        {
+          "t": 36.29,
+          "stage": "over_support",
+          "object": [
+            -0.0272,
+            -0.4575,
+            0.7499,
+            1.0,
+            0.0,
+            0.0011,
+            -0.0053
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0376,
+            -0.4335,
+            0.7314
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.038,
+              -0.4586,
+              0.9241
+            ]
+          },
+          "tcp_estimate": [
+            -0.0203,
+            -0.4588,
+            0.7514
+          ]
+        },
+        {
+          "t": 36.87,
+          "stage": "over_support",
+          "object": [
+            -0.028,
+            -0.5027,
+            0.775,
+            1.0,
+            -0.0005,
+            0.0014,
+            -0.0057
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.038,
+            -0.4704,
+            0.7513
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0383,
+              -0.4953,
+              0.9441
+            ]
+          },
+          "tcp_estimate": [
+            -0.0203,
+            -0.5045,
+            0.7763
+          ]
+        },
+        {
+          "t": 37.49,
+          "stage": "over_support",
+          "object": [
+            -0.0303,
+            -0.5614,
+            0.8077,
+            1.0,
+            -0.0001,
+            0.0012,
+            -0.0065
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0406,
+            -0.545,
+            0.7923
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.041,
+              -0.57,
+              0.9851
+            ]
+          },
+          "tcp_estimate": [
+            -0.0203,
+            -0.5598,
+            0.8077
+          ]
+        },
+        {
+          "t": 38.05,
+          "stage": "over_support",
+          "object": [
+            -0.0308,
+            -0.5804,
+            0.8053,
+            1.0,
+            -0.0005,
+            0.0013,
+            -0.0069
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0414,
+            -0.5773,
+            0.8065
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0417,
+              -0.6021,
+              0.9993
+            ]
+          },
+          "tcp_estimate": [
+            -0.0203,
+            -0.5793,
+            0.8093
+          ]
+        },
+        {
+          "t": 38.57,
+          "stage": "over_support",
+          "object": [
+            -0.031,
+            -0.5799,
+            0.782,
+            1.0,
+            -0.0004,
+            0.0014,
+            -0.007
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0418,
+            -0.5791,
+            0.7926
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0423,
+              -0.6041,
+              0.9853
+            ]
+          },
+          "tcp_estimate": [
+            -0.0203,
+            -0.5796,
+            0.7802
+          ]
+        },
+        {
+          "t": 39.19,
+          "stage": "over_support",
+          "object": [
+            -0.0319,
+            -0.5802,
+            0.7492,
+            1.0,
+            -0.0005,
+            0.0013,
+            -0.0074
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0423,
+            -0.5791,
+            0.7519
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0427,
+              -0.6041,
+              0.9447
+            ]
+          },
+          "tcp_estimate": [
+            -0.0203,
+            -0.5794,
+            0.7488
+          ]
+        },
+        {
+          "t": 39.76,
+          "stage": "over_support",
+          "object": [
+            -0.0326,
+            -0.5805,
+            0.7256,
+            1.0,
+            -0.0005,
+            0.0013,
+            -0.0081
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0433,
+            -0.5788,
+            0.7306
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0437,
+              -0.6036,
+              0.9233
+            ]
+          },
+          "tcp_estimate": [
+            -0.0203,
+            -0.5793,
+            0.724
+          ]
+        },
+        {
+          "t": 40.37,
+          "stage": "lower",
+          "object": [
+            -0.0335,
+            -0.5804,
+            0.7205,
+            1.0,
+            -0.0003,
+            0.0013,
+            -0.0083
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0438,
+            -0.5795,
+            0.716
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0443,
+              -0.6045,
+              0.9088
+            ]
+          },
+          "tcp_estimate": [
+            -0.0203,
+            -0.5796,
+            0.7203
+          ]
+        },
+        {
+          "t": 40.96,
+          "stage": "lower",
+          "object": [
+            -0.0344,
+            -0.5799,
+            0.7058,
+            1.0,
+            -0.0,
+            0.0011,
+            -0.0087
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0445,
+            -0.5789,
+            0.7051
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0449,
+              -0.6039,
+              0.8979
+            ]
+          },
+          "tcp_estimate": [
+            -0.0203,
+            -0.579,
+            0.7068
+          ]
+        },
+        {
+          "t": 41.53,
+          "stage": "lower",
+          "object": [
+            -0.0347,
+            -0.5797,
+            0.6913,
+            1.0,
+            -0.0001,
+            0.0012,
+            -0.0089
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0455,
+            -0.5791,
+            0.6933
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0461,
+              -0.604,
+              0.8861
+            ]
+          },
+          "tcp_estimate": [
+            -0.0203,
+            -0.5789,
+            0.6904
+          ]
+        },
+        {
+          "t": 42.09,
+          "stage": "lower",
+          "object": [
+            -0.0358,
+            -0.5799,
+            0.6765,
+            1.0,
+            -0.0001,
+            0.0011,
+            -0.0095
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0458,
+            -0.579,
+            0.6807
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0464,
+              -0.604,
+              0.8734
+            ]
+          },
+          "tcp_estimate": [
+            -0.0204,
+            -0.5785,
+            0.6765
+          ]
+        },
+        {
+          "t": 42.77,
+          "stage": "lower",
+          "object": [
+            -0.0364,
+            -0.5799,
+            0.6573,
+            0.9999,
+            -0.0005,
+            0.0014,
+            -0.0099
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.047,
+            -0.5784,
+            0.6555
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0475,
+              -0.6033,
+              0.8483
+            ]
+          },
+          "tcp_estimate": [
+            -0.0204,
+            -0.5793,
+            0.6561
+          ]
+        },
+        {
+          "t": 43.37,
+          "stage": "lower",
+          "object": [
+            -0.0377,
+            -0.58,
+            0.6374,
+            0.9999,
+            -0.0009,
+            0.0011,
+            -0.0106
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0485,
+            -0.5785,
+            0.6311
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0491,
+              -0.6033,
+              0.8239
+            ]
+          },
+          "tcp_estimate": [
+            -0.0204,
+            -0.5799,
+            0.6365
+          ]
+        },
+        {
+          "t": 43.88,
+          "stage": "lower",
+          "object": [
+            -0.0385,
+            -0.5805,
+            0.623,
+            0.9999,
+            -0.0002,
+            0.0012,
+            -0.011
+          ],
+          "fingers": [
+            0.1177
+          ],
+          "finger_references": [
+            0.1021
+          ],
+          "tcp_truth": [
+            -0.0494,
+            -0.5789,
+            0.618
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0502,
+              -0.6041,
+              0.8108
+            ]
+          },
+          "tcp_estimate": [
+            -0.0205,
+            -0.5788,
+            0.6246
+          ]
+        },
+        {
+          "t": 44.47,
+          "stage": "release",
+          "object": [
+            -0.0391,
+            -0.5803,
+            0.62,
+            0.9999,
+            0.0,
+            -0.0,
+            -0.0115
+          ],
+          "fingers": [
+            0.1352
+          ],
+          "finger_references": [
+            0.1721
+          ],
+          "tcp_truth": [
+            -0.0499,
+            -0.5788,
+            0.6143
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0505,
+              -0.6038,
+              0.8071
+            ]
+          },
+          "tcp_estimate": [
+            -0.0205,
+            -0.5799,
+            0.6202
+          ]
+        },
+        {
+          "t": 45.05,
+          "stage": "release",
+          "object": [
+            -0.0391,
+            -0.5803,
+            0.62,
+            0.9999,
+            0.0,
+            -0.0,
+            -0.0115
+          ],
+          "fingers": [
+            0.2959
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0513,
+            -0.5785,
+            0.614
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0519,
+              -0.6034,
+              0.8068
+            ]
+          },
+          "tcp_estimate": [
+            -0.0205,
+            -0.5795,
+            0.62
+          ]
+        },
+        {
+          "t": 45.56,
+          "stage": "retreat",
+          "object": [
+            -0.0391,
+            -0.5803,
+            0.62,
+            0.9999,
+            0.0,
+            -0.0,
+            -0.0115
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0522,
+            -0.5788,
+            0.6136
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.053,
+              -0.604,
+              0.8063
+            ]
+          },
+          "tcp_estimate": [
+            -0.0205,
+            -0.5794,
+            0.6209
+          ]
+        },
+        {
+          "t": 46.13,
+          "stage": "retreat",
+          "object": [
+            -0.0391,
+            -0.5803,
+            0.62,
+            0.9999,
+            0.0,
+            -0.0,
+            -0.0115
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0525,
+            -0.5784,
+            0.622
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0531,
+              -0.6033,
+              0.8148
+            ]
+          },
+          "tcp_estimate": [
+            -0.0205,
+            -0.5797,
+            0.6327
+          ]
+        },
+        {
+          "t": 46.77,
+          "stage": "retreat",
+          "object": [
+            -0.0391,
+            -0.5803,
+            0.62,
+            0.9999,
+            0.0,
+            -0.0,
+            -0.0115
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0536,
+            -0.5785,
+            0.6443
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0544,
+              -0.6035,
+              0.8371
+            ]
+          },
+          "tcp_estimate": [
+            -0.0205,
+            -0.5794,
+            0.6504
+          ]
+        },
+        {
+          "t": 47.32,
+          "stage": "retreat",
+          "object": [
+            -0.0391,
+            -0.5803,
+            0.62,
+            0.9999,
+            0.0,
+            -0.0,
+            -0.0115
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.054,
+            -0.5782,
+            0.6555
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0547,
+              -0.6031,
+              0.8483
+            ]
+          },
+          "tcp_estimate": [
+            -0.0205,
+            -0.5796,
+            0.6608
+          ]
+        },
+        {
+          "t": 47.93,
+          "stage": "retreat",
+          "object": [
+            -0.0391,
+            -0.5803,
+            0.62,
+            0.9999,
+            0.0,
+            -0.0,
+            -0.0115
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0544,
+            -0.5785,
+            0.6668
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0551,
+              -0.6033,
+              0.8596
+            ]
+          },
+          "tcp_estimate": [
+            -0.0205,
+            -0.5798,
+            0.6776
+          ]
+        },
+        {
+          "t": 48.55,
+          "stage": "retreat",
+          "object": [
+            -0.0391,
+            -0.5803,
+            0.62,
+            0.9999,
+            0.0,
+            -0.0,
+            -0.0115
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0556,
+            -0.5781,
+            0.6893
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0564,
+              -0.6031,
+              0.8821
+            ]
+          },
+          "tcp_estimate": [
+            -0.0205,
+            -0.5792,
+            0.6955
+          ]
+        },
+        {
+          "t": 49.3,
+          "stage": "retreat",
+          "object": [
+            -0.0391,
+            -0.5803,
+            0.62,
+            0.9999,
+            0.0,
+            -0.0,
+            -0.0115
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0564,
+            -0.5783,
+            0.7007
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0572,
+              -0.6031,
+              0.8935
+            ]
+          },
+          "tcp_estimate": [
+            -0.0205,
+            -0.5793,
+            0.7141
+          ]
+        },
+        {
+          "t": 49.91,
+          "stage": "retreat",
+          "object": [
+            -0.0391,
+            -0.5803,
+            0.62,
+            0.9999,
+            0.0,
+            -0.0,
+            -0.0115
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0581,
+            -0.5782,
+            0.7133
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0589,
+              -0.6033,
+              0.9061
+            ]
+          },
+          "tcp_estimate": [
+            -0.0205,
+            -0.5797,
+            0.7198
+          ]
+        },
+        {
+          "t": 50.47,
+          "stage": "retreat",
+          "object": [
+            -0.0391,
+            -0.5803,
+            0.62,
+            0.9999,
+            0.0,
+            -0.0,
+            -0.0115
+          ],
+          "fingers": [
+            0.2996
+          ],
+          "finger_references": [
+            0.3
+          ],
+          "tcp_truth": [
+            -0.0587,
+            -0.5787,
+            0.7136
+          ],
+          "finger_links": {
+            "link_gripper_finger_right": [
+              -0.0596,
+              -0.6037,
+              0.9064
+            ]
+          },
+          "tcp_estimate": [
+            -0.0205,
+            -0.5794,
+            0.7199
+          ]
+        }
+      ],
+      "phase": "pick_place",
+      "seconds": 50.47,
+      "plant_id": "23ee1cf3a12246f799e5c3b6440673a9",
+      "model_sha256": "1b29310b4b71205bc1dbce4704f0249035d31b1f66c99f5c1dc94fdef4c893f2",
+      "finished": "2026-12-19T15:50:35",
+      "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261219T155035_pickup_cube.json"
+    },
+    "page_status": "Succeeded \u00b7 Placed pickup_cube on place_table\n/workspace/molar/robot_lab_runtime/pick-place/20261219T155035_pickup_cube.json"
+  },
+  "launch_returncode": 0
+}

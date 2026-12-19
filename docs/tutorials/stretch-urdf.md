@@ -22,7 +22,7 @@ entry to the runtime store.
 ## What the adapter changes
 
 The source keeps its kinematics, inertias, meshes and caster sphere. The
-URDF was not written for physics, so four declared lab changes come from the
+URDF was not written for physics, so five declared lab changes come from the
 Hello Robot-provided [Menagerie Stretch 3](https://github.com/google-deepmind/mujoco_menagerie/tree/main/hello_robot_stretch_3):
 
 | Source | Lab model |
@@ -30,14 +30,18 @@ Hello Robot-provided [Menagerie Stretch 3](https://github.com/google-deepmind/mu
 | wheel collisions are 0.10 m boxes | 0.0508 m-radius, 25 mm cylinders (PyBullet loads them as true cylinders) |
 | base collision box reaches the floor | its bottom is raised to 13.7 mm |
 | caster sphere with default friction | the same sphere, frictionless |
-| fingers locked (zero limits, effort and rate) | +-0.6 rad, a 2 Nm lab servo, the left finger following the right |
+| fingers locked (zero limits, effort and rate) | +-0.6 rad, a 2 Nm lab servo; the left finger a geared follower of the right (one motor drives both) |
+| rounded fingertip cups (point contacts) | the Menagerie rubber pads (40 x 40 x 20 mm, friction 2), pitched 18.2 deg to lie flat at a 40 mm grasp |
 
 The telescope's four segments (`joint_arm_l3` to `l0`, 0.13 m each) move
 together under one channel. Servo gains, efforts below the URDF's 100 N/Nm
 placeholders, the 0.2 m/s and 0.5 rad/s drive caps and the lab sensors
 (lidar at the RPLidar frame, head D435i colour optics at 320x240, IMU at
 `base_imu`) are simulation choices, not Hello Robot tuning. Home is the
-stow posture (lift 0.23 m, wrist yaw 3.14 rad, wrist pitch -0.4 rad).
+stow posture (lift 0.23 m, wrist yaw 3.14 rad, wrist pitch -0.4 rad), and
+the robot spawns in it: at zero the gripper points straight out beside the
+base. The arm holds while the base moves faster than 0.025 m/s or
+0.1 rad/s; its own swing rocks the standing base up to 0.053 rad/s.
 
 ## Run
 
@@ -48,7 +52,29 @@ ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_hello
 
 In the GUI choose **Hello Robot Stretch 3 (URDF)** under mobile
 manipulators. **Drive** moves the base; the **Arm** column moves the lift,
-telescope, wrist, head and gripper and has **Home** and **Stop**.
+telescope, wrist, head and gripper and has **Home** and **Stop**. The
+**Gripper** row has **Open** (0.4 rad, 132 mm between the pads), **Close**
+(0.02 rad, 4 mm) and **Set opening (mm)**, converted on the measured jaw
+curve.
+
+## Pick and place
+
+The arm reaches along the base's -y axis and the wrist adds only about 2 cm
+across that plane, so the base supplies the third axis. The fetch that
+docks the base for that is not written yet; the `stretch_side_reach` map
+puts both tables in the arm's plane for a pick from where the robot stands:
+
+```bash
+ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_hello_stretch3 \
+    simulator:=pybullet mode:=display map_name:=stretch_side_reach     # or simulator:=isaac
+```
+
+In the Arm column's pick controls choose `pickup_cube` and `place_table`.
+The plan is top down from the stow posture. The pick profile
+(`installed_overlays.yaml`) declares what the Stretch needs from the
+shared planner: the telescope segments and second finger as followers, a
+30 mm clearance from the tables on free swings, and a close to the
+object's width less 4 mm rather than to the stop.
 
 ## Measured
 
@@ -64,5 +90,12 @@ December 19, 2026 ([receipt](../status/evidence/r59-stretch-urdf-2026-12-19/READ
   PyBullet reached the detour goal (0.179 m) but ended 0.35 m from the
   near-obstacle goal, over the 0.30 m limit.
 
-Gripper presets and grasps, camera object tasks and more navigation are not
-measured yet.
+December 19, later ([grasp receipt](../status/evidence/r59-stretch-grasp-2026-12-19/README.md),
+the model with pads and presets): drive and the arm GUI check passed again
+on both; the Open/Close buttons and a 66 mm opening reached their targets;
+the side-reach pick and place passed 3/3 on PyBullet (placed 3-4 mm from
+the target) and 3/3 on Isaac (17-19 mm), and once more from the GUI's pick
+controls on each.
+
+A mobile fetch, camera object poses, other objects and more navigation are
+not measured yet.

@@ -966,6 +966,15 @@ maps:
       has_2d_map: false
     spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
     notes: LEAP hand bench (R5.8, 2026-12-17) - the bench-mounted LEAP hand (asset_leap_bench) at the origin, palm down, fingers along +x; a loose 40 mm, 100 g cube on a 12 mm post at (0.063, 0.02), top 5.2 mm under the palm at the lowest lift. Free body on PyBullet and Isaac. Lab fixture, not a calibrated workcell.
+  stretch_side_reach:
+    gazebo:
+      world_name: stretch_side_reach
+      world_package: robot_lab_maps
+      world_path: maps/stretch_side_reach/worlds/stretch_side_reach.world
+    map:
+      has_2d_map: false
+    spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
+    notes: Stretch 3 side-reach pick-and-place (R5.9, 2026-12-19) - the robot at the origin, yaw 0, its arm along -y in the plane x = -0.02 m; pickup_table and place_table (0.3 x 0.14 m, tops at 0.60 m) centred at y -0.40 and -0.58 (the tool reaches y -0.64), a loose 40 mm, 50 g cube on pickup_table. Free body on PyBullet and Isaac. Lab fixture, not a calibrated workcell.
   arm_pick_place_lab:
     gazebo:
       world_name: arm_pick_place_lab

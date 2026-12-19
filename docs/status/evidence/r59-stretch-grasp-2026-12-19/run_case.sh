@@ -1,0 +1,17 @@
+#!/bin/bash
+# usage: run_case.sh <simulator> <label>
+
+cd /workspace/molar/ros_ws/bumperbot_ws
+source scripts/ssd_env.sh >/dev/null 2>&1
+source install/setup.bash
+export ROS_DOMAIN_ID=117
+out=/workspace/molar/robot_lab_runtime/stretch-grasp-20261219/$2
+mkdir -p "$out"
+git diff src/robot_lab_bringup/scripts/urdf_pick_place.py | sha256sum > "$out/pick-node-worktree-diff.sha256"
+sha256sum src/robot_lab_bringup/scripts/urdf_pick_place.py src/robot_lab_mujoco/python/robot_lab_mujoco/arm_pick_place.py >> "$out/pick-node-worktree-diff.sha256"
+flock -w 3600 /workspace/molar/robot_lab_runtime/physics-qualification.lock \
+  timeout 1500 python3 scripts/run_with_launch.py --log "$out/launch.log" --launch \
+    "robot_model:=asset_hello_stretch3 simulator:=$1 mode:=display map_name:=stretch_side_reach" \
+    -- bash -c "python3 docs/status/evidence/r59-stretch-grasp-2026-12-19/analysis/monitor.py $out/monitor.jsonl & M=\$!; python3 scripts/arm_pick_place_check.py --robot asset_hello_stretch3 --object pickup_cube \
+       --support place_table --ready-timeout 400 --task-timeout 900; r=\$?; kill \$M; exit \$r" > "$out/report.json" 2> "$out/check.err"
+echo "exit $?" > "$out/exit.txt"

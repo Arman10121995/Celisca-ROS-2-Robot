@@ -11,7 +11,15 @@ changes make it a simulated plant, each taken from Hello Robot's own models:
 - caster: the source sphere stays and slides without friction
   (``<gazebo><mu1>0``; Menagerie uses a frictionless contact);
 - fingers: the source ships them locked (zero limits, effort and rate); they
-  get the Menagerie Stretch 3 range +-0.6 rad and a declared 2 Nm lab servo.
+  get the Menagerie Stretch 3 range +-0.6 rad and a declared 2 Nm lab servo;
+- fingertips: the source collision is a 40 x 40 x 17 mm rounded cup that
+  touches an object at a point, so a pinched block pivots; each becomes the
+  Menagerie rubber pad, a 40 x 40 x 20 mm box in the same tip frame with
+  friction 2 (``<gazebo><mu1>``). Menagerie hangs the pad on two compliant
+  hinges so it lies flat on what it holds; the lab pad is rigid, pitched
+  18.2 deg about the tip's y axis to lie flat at a 40 mm grasp (within 3 deg
+  from 30 to 60 mm). Unpitched, it touched along one edge and the block
+  slid out on Isaac.
 
 Isaac's URDF converter refuses unnamed materials: unnamed visual colours get
 their link's name, and the head D435i's Collada visual (an unnamed material
@@ -33,7 +41,22 @@ WHEEL_RADIUS, WHEEL_SEPARATION, WHEEL_WIDTH = .0508, .3153, .025
 TELESCOPE = ('joint_arm_l3', 'joint_arm_l2', 'joint_arm_l1', 'joint_arm_l0')
 FINGERS = ('joint_gripper_finger_right', 'joint_gripper_finger_left')
 FINGER_RANGE = .6
+# Positive finger angles open the SG3; the pitched rubber pads meet at
+# 0.010 rad and cross below it. Menagerie drives the fingers from -0.2 to
+# 0.4 rad (ten times its slide range); the presets keep the open end and close
+# to a 4 mm gap. Gap between the fingertip pads, measured in PyBullet with the
+# left finger following the right (2026-12-19,
+# docs/status/evidence/r59-stretch-grasp-2026-12-19/analysis/gap-pads.json).
+GRIP_PRESETS = dict(open=.4, close=.02)
+GRIP_APERTURE = ((0, -0.0038), (0.05, 0.0156), (0.1, 0.0352), (0.15, 0.0539), (0.2, 0.0697), (0.25, 0.0854), (0.3, 0.101), (0.35, 0.1165), (0.4, 0.1318))
+BASE_MOTION_LIMITS = (.025, .1)
 BASE_BOTTOM_M = .0137
+FINGERTIPS = ('link_gripper_fingertip_right', 'link_gripper_fingertip_left')
+# Menagerie Stretch 3 "rubber" class: box 0.02 0.02 0.01 half-size at z 0.01, friction 2.
+FINGERTIP_PAD, FINGERTIP_FRICTION = (.04, .04, .02), 2.
+# Pad face parallel to the closing line at the 40 mm grasp (finger 0.138 rad;
+# docs/status/evidence/r59-stretch-grasp-2026-12-19/analysis/pad_align.py).
+FINGERTIP_PAD_PITCH = .3169
 # Declared lab servos: (effort N or Nm, kp, kd, max velocity).
 SERVOS = {
     'joint_lift': (100., 15000., 1800., .1),
@@ -41,7 +64,9 @@ SERVOS = {
     'joint_wrist_yaw': (10., 400., 25., .5),
     'joint_wrist_pitch': (10., 400., 25., .5),
     'joint_wrist_roll': (10., 200., 12., .5),
-    'joint_gripper_finger_right': (2., 80., 5., .6),
+    # kp sets the squeeze of a width-targeted close: 4 mm (0.012 rad) gives 1.8 Nm,
+    # inside the 2 Nm cap, so both fingers stay linear and hold the block centred.
+    'joint_gripper_finger_right': (2., 150., 9., .6),
     'joint_head_pan': (5., 200., 18., .5),
     'joint_head_tilt': (5., 200., 18., .5),
 }
@@ -119,6 +144,20 @@ def portable_description(root):
         for index, material in enumerate(link.findall('visual/material')):
             if not material.get('name'):
                 material.set('name', '%s_colour%s' % (link.get('name'), index or ''))
+    for name in FINGERTIPS:
+        link = root.find("link[@name='%s']" % name)
+        (collision,) = link.findall('collision')
+        if not collision.find('geometry/mesh').get('filename', '').endswith('_collision.STL'):
+            raise ValueError('Unexpected Stretch fingertip collision: '+name)
+        link.remove(collision)
+        collision = ET.SubElement(link, 'collision')
+        half = FINGERTIP_PAD[2]/2
+        ET.SubElement(collision, 'origin', rpy='0 %g 0' % FINGERTIP_PAD_PITCH, xyz='%.5f 0 %.5f' % (
+            half*math.sin(FINGERTIP_PAD_PITCH), half*math.cos(FINGERTIP_PAD_PITCH)))
+        ET.SubElement(ET.SubElement(collision, 'geometry'), 'box', size=' '.join('%g' % v for v in FINGERTIP_PAD))
+        pad = ET.SubElement(root, 'gazebo', reference=name)
+        for key in ('mu1', 'mu2'):
+            ET.SubElement(pad, key).text = '%g' % FINGERTIP_FRICTION
     friction = ET.SubElement(root, 'gazebo', reference='caster_link')
     ET.SubElement(friction, 'mu1').text = '0'
     ET.SubElement(friction, 'mu2').text = '0'
@@ -149,8 +188,21 @@ def contracts(root):
     joints = {joint.get('name'): joint for joint in root.findall('joint')}
     articulation = dict(schema='robot_lab.urdf_articulation.v1', panel='arm', home=dict(HOME), joints={},
                         couplings={name: dict(joint=TELESCOPE[0], multiplier=1.) for name in TELESCOPE[1:]},
-                        grip_joints=[FINGERS[0]])
-    articulation['couplings'][FINGERS[1]] = dict(joint=FINGERS[0], multiplier=1.)
+                        grip_joints=[FINGERS[0]], spawn_at_home=True)
+    # One SG3 motor drives both fingers through a linkage: the coupling is
+    # mechanical (PyBullet gears them; two free servos chattered and slid the
+    # block 2 cm). The left keeps a follower servo: a passive PhysX mimic on a
+    # 6e-5 kg m^2 finger yielded 0.25 rad to the squeeze (2026-12-19).
+    articulation['couplings'][FINGERS[1]] = dict(joint=FINGERS[0], multiplier=1., offset=0., mechanical=True)
+    # Isaac adds a PhysX mimic beside that servo, as PyBullet's gear: two equal
+    # servos alone pinned the block off-centre and one run dropped it.
+    articulation['isaac_mechanical_mimic'] = True
+    articulation['grip_presets'] = {FINGERS[0]: dict(GRIP_PRESETS)}
+    articulation['grip_aperture'] = {FINGERS[0]: [list(pair) for pair in GRIP_APERTURE]}
+    # The arm's own swing rocks the standing base up to 0.053 rad/s (PyBullet,
+    # 2026-12-19), past the default 0.05 rad/s hold; the lab limit stays a
+    # fifth of the 0.5 rad/s drive cap.
+    articulation['base_motion_limits'] = list(BASE_MOTION_LIMITS)
     for name, (effort, kp, kd, rate) in SERVOS.items():
         limit = joints[name].find('limit')
         low, high = float(limit.get('lower')), float(limit.get('upper'))

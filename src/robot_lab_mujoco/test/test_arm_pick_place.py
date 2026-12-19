@@ -340,3 +340,73 @@ def test_ik_rotation_step_is_declared_per_arm():
     assert ArmSpec.from_config(dict(base, ik_rotation_step='exact')).ik_rotation_step == 'exact'
     with pytest.raises(ValueError):
         ArmSpec.from_config(dict(base, ik_rotation_step='rotvec'))
+
+
+def test_couplings_follow_planned_leaders_and_are_validated():
+    """R5.9 (2026-12-19): the Stretch telescope and second finger are followers."""
+    base = dict(arm_joints=['lift', 'l3'], finger_joints=['finger'], tool_body='tool')
+    spec = ArmSpec.from_config(dict(base, couplings={'l2': {'joint': 'l3'}, 'left': {'joint': 'finger', 'multiplier': -1}}))
+    assert spec.couplings == {'l2': ('l3', 1.), 'left': ('finger', -1.)}
+    for bad in ({'l2': {'joint': 'head'}}, {'l3': {'joint': 'lift'}}, {'l2': {'joint': 'l3', 'multiplier': 0}}):
+        with pytest.raises(ValueError, match='coupling'):
+            ArmSpec.from_config(dict(base, couplings=bad))
+
+
+def test_stretch_side_reach_plan_moves_the_telescope_as_one_joint():
+    try:
+        from robot_lab_utils.installed_assets import installed_profiles
+        profile = installed_profiles('robots')['asset_hello_stretch3']
+        from robot_lab_adapter.legged_training import _package_map
+        from robot_lab_mujoco.mujoco_spawner import _build_mjcf_from_urdf
+    except Exception:  # noqa: BLE001
+        pytest.skip('the provisioned Stretch 3 URDF and installed packages are needed')
+    if 'pick_place' not in profile:
+        pytest.skip('installed overlays without the Stretch pick_place block')
+    from robot_lab_utils.sdf_world import extract_dynamic_bodies, extract_static_shapes
+    world = WORLD.parents[2] / 'stretch_side_reach/worlds/stretch_side_reach.world'
+    urdf = Path(profile['xacro']).read_text()
+    mjcf = _build_mjcf_from_urdf(urdf, _package_map(urdf), robot_name='stretch')
+    spec = ArmSpec.from_config(profile['pick_place'])
+    shapes, _ = extract_static_shapes(str(world), lambda uri, base: '', exclude_dynamic=True)
+    obstacles = [Box(s['model'], s['position'], s['orientation'], s['size']) for s in shapes if s['type'] == 'box']
+    body = extract_dynamic_bodies(str(world))[0]
+    cube = Box(body['name'], body['position'], body['orientation'], body['shape']['size'])
+    home = profile['articulation']['home']
+    held = {n: home[n] for n in ('joint_head_pan', 'joint_head_tilt')}
+    scene = ArmScene(mjcf, spec, obstacles, cube, held=held)
+    # Welded to the world, the lift carriage around the mast must not count as a collision.
+    stow = {n: home[n] for n in spec.arm_joints}
+    scene.set_joints(stow)
+    assert scene.collisions() == []
+    support = next(b for b in obstacles if b.name == 'place_table')
+    plan = plan_pick_place(scene, stow, cube, support, seeds=[stow])
+    assert [s['stage'] for s in plan['stages']][-1] == 'retreat'
+    lower = next(s for s in plan['stages'] if s['stage'] == 'lower')
+    scene.detach()
+    scene.set_joints(dict(lower['waypoints'][-1], **lower['fingers']))
+    np.testing.assert_allclose(scene.tcp()[0][:2], support.position[:2], atol=0.003)
+    l3 = lower['waypoints'][-1]['joint_arm_l3']
+    for follower in ('joint_arm_l2', 'joint_arm_l1', 'joint_arm_l0'):
+        assert scene.data.qpos[scene.model.jnt_qposadr[mujoco.mj_name2id(
+            scene.model, mujoco.mjtObj.mjOBJ_JOINT, follower)]] == pytest.approx(l3)
+    # Both SG3 fingers are grasp contacts.
+    assert {scene.model.body(int(scene.model.geom_bodyid[g])).name for g in scene.finger_geoms} >= {
+        'link_gripper_finger_left', 'link_gripper_finger_right'}
+
+
+def test_route_clearance_is_bounded_and_opt_in():
+    base = dict(arm_joints=['arm'], finger_joints=[], tool_body='tool')
+    assert ArmSpec.from_config(base).route_clearance_m == 0.
+    assert ArmSpec.from_config(dict(base, route_clearance_m=.03)).route_clearance_m == .03
+    with pytest.raises(ValueError, match='route_clearance_m'):
+        ArmSpec.from_config(dict(base, route_clearance_m=.2))
+
+
+def test_synchronised_slows_only_joints_capped_below_the_rate():
+    start = {'lift': 0.0, 'arm': 0.0}
+    plain = synchronised([{'lift': 0.3, 'arm': 0.3}], start, rate=0.3, period=0.1)
+    assert len(plain) == 10
+    # The 0.1 m/s lift paces the move at 90 % of its cap; an arm cap above the rate changes nothing.
+    capped = synchronised([{'lift': 0.3, 'arm': 0.3}], start, rate=0.3, period=0.1, caps={'lift': 0.1, 'arm': 0.35})
+    assert len(capped) == 34
+    assert synchronised([{'lift': 0.3, 'arm': 0.3}], start, rate=0.3, period=0.1, caps={'arm': 0.35}) == plain

@@ -205,6 +205,8 @@ class PickPlace(Node):
         articulation = json.loads(self.get_parameter('articulation_config').value)
         from robot_lab_mujoco.arm_pick_place import ArmSpec
         self.spec = ArmSpec.from_config(self.config)
+        # Waypoints never outpace a joint's contract rate cap (the Stretch 3 lift).
+        self.rate_caps = {name: float(spec['max_velocity']) for name, spec in articulation['joints'].items()}
         self.seeds = [{name: float(articulation['home'][name]) for name in self.spec.arm_joints}]
         for pose in self.config.get('arm_seeds', ()):
             seed = dict(zip(self.spec.arm_joints, map(float, pose), strict=True))
@@ -222,6 +224,16 @@ class PickPlace(Node):
             self.spec.aperture = grip_aperture_samples(articulation, self.finger_masters[0])
             if not self.spec.aperture:
                 raise ValueError('Calibrated grasp requires a shaft aperture curve')
+        elif self.config.get('grip_aperture_close'):
+            # Close to the object's width less a small squeeze, not to the stop:
+            # two saturated finger servos push equally anywhere, and on Isaac the
+            # Stretch jaws drifted 18 mm off-centre with the block (2026-12-19).
+            from robot_lab_utils.urdf_articulation import grip_aperture_samples
+            if len(self.finger_masters) != 1:
+                raise ValueError('An aperture-targeted close requires one finger shaft')
+            self.spec.aperture = grip_aperture_samples(articulation, self.finger_masters[0])
+            if not self.spec.aperture:
+                raise ValueError('An aperture-targeted close requires a shaft aperture curve')
         self.min_pad_force = float(self.config.get('min_pad_force_n', .1))
         if not math.isfinite(self.min_pad_force) or self.min_pad_force <= 0.:
             raise ValueError('Grasp pad normal load threshold must be finite and positive')
@@ -1054,7 +1066,7 @@ class PickPlace(Node):
             task['plan'].update(place_centre=planned['place_centre'], place_orientation=planned['place_orientation'])
         stages = []
         for stage in planned['stages']:
-            targets = synchronised(stage['waypoints'], previous, RATE, PERIOD)
+            targets = synchronised(stage['waypoints'], previous, RATE, PERIOD, self.rate_caps)
             previous = dict(stage['waypoints'][-1])
             stages.append(dict(name=stage['stage'], targets=targets,
                                fingers={n: v for n, v in stage['fingers'].items() if n in self.finger_masters},
@@ -1217,7 +1229,7 @@ class PickPlace(Node):
         lift, closed = plan_pick_lift(scene, goal, obj, target, rotation, task['plan']['grasp_width_m'], task['lift'])
         continuation = []
         for stage, waypoints, fingers in (('align_grasp', align, opened), ('close', [goal], closed), ('lift', lift, closed)):
-            targets = synchronised(waypoints, current, RATE, PERIOD)
+            targets = synchronised(waypoints, current, RATE, PERIOD, self.rate_caps)
             continuation.append(dict(name=stage, targets=targets,
                                      fingers={n: fingers[n] for n in self.finger_masters}, finger_goal=fingers))
             current = waypoints[-1]
@@ -1950,6 +1962,10 @@ class PickPlace(Node):
             width = task['plan']['grasp_width_m']
             # Each finger stopped against the object, not at its closed limit.
             gripping = all(g > 0.25 * width / 2 for g in gaps)
+            if self.spec.aperture:
+                # A width-targeted close stops at its target only when nothing is held.
+                target = self.spec.closing_targets(width)
+                gripping = all(measured[n] > target[n] + .003 for n in self.spec.finger_joints)
             return dict(passed=gripping, finger_positions=[round(g, 4) for g in gaps],
                         reason='fingers closed past the object' if not gripping else '')
         if stage == 'lift':

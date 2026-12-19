@@ -1258,7 +1258,7 @@ class PyBulletSpawner(Node):
                     p.changeDynamics(self._robot_id, link, frictionAnchor=True)
             if set(self._articulation.contract.joints) & set(self._drive.wheel_joints):
                 raise ValueError('Articulation cannot own drive wheels')
-            # Joints whose range excludes 0 start at their home (contract).
+            # Joints whose range excludes 0, or every joint with spawn_at_home, start at their home (contract).
             for name, value in self._articulation.contract.spawn_positions.items():
                 if name in self._joint_idx:
                     p.resetJointState(self._robot_id, self._joint_idx[name], value)

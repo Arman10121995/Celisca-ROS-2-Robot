@@ -1,0 +1,234 @@
+{
+ "/molar/articulation/state": {
+  "schema": "robot_lab.urdf_articulation.v1",
+  "plant_id": "9377e512955042ff99c0eefb89cf8640",
+  "state_monotonic": 687316.875449991,
+  "model_path": "/workspace/molar/robot_lab_runtime/external_assets/models/asset_hello_stretch3/e361240671a864325d782bce4e6fd71c45a94951a7e2eacca6075734d8d9265b/robot.urdf",
+  "model_sha256": "001e3d4f4170722337bc861cbfd655669262dbb14caba2fa81181c6f3465ee89",
+  "urdf_sha256": "e4b417625e8788c2ba302363a58670e6bb37c2dde583e6c3fbacce451b3467bb",
+  "initialized": true,
+  "status": "fault; holding last finite measured articulation; coupling deviation inhibits base",
+  "fault": "Measured articulation outside source bounds: joint_gripper_finger_right",
+  "base_inhibited": true,
+  "active": false,
+  "holding": true,
+  "qualification": "implemented adapter; runtime validation pending",
+  "coupling_error": {
+   "joint_arm_l0": 0.005921925384855953,
+   "joint_arm_l1": 2.3011047635659366e-07,
+   "joint_arm_l2": 3.1523936985825276e-05,
+   "joint_gripper_finger_left": 1.1084290512551878
+  },
+  "coupling_inhibited": true,
+  "symmetric_grip": [],
+  "channels": [
+   {
+    "name": "joint_arm_l3",
+    "mode": "position",
+    "units": "m",
+    "measured": -2.599060121401078e-08,
+    "target": 0.0,
+    "reference": 0.0,
+    "measured_velocity": 2.97927098939299e-09,
+    "limits": [
+     0.0,
+     0.13
+    ],
+    "max_velocity": 0.05,
+    "coupled": false
+   },
+   {
+    "name": "joint_gripper_finger_right",
+    "mode": "position",
+    "units": "rad",
+    "measured": -0.5529282022724022,
+    "target": -0.5529280339690289,
+    "reference": -0.5529280339690289,
+    "measured_velocity": 3.674096698685783e-08,
+    "limits": [
+     -0.6,
+     0.6
+    ],
+    "max_velocity": 0.6,
+    "coupled": false
+   },
+   {
+    "name": "joint_head_pan",
+    "mode": "position",
+    "units": "rad",
+    "measured": 0.0003400649667922549,
+    "target": 0.00033918086588704356,
+    "reference": 0.00033918086588704356,
+    "measured_velocity": -6.545288597743705e-08,
+    "limits": [
+     -3.9,
+     1.5
+    ],
+    "max_velocity": 0.5,
+    "coupled": false
+   },
+   {
+    "name": "joint_head_tilt",
+    "mode": "position",
+    "units": "rad",
+    "measured": 1.672506989585166e-05,
+    "target": 1.673642036232676e-05,
+    "reference": 1.673642036232676e-05,
+    "measured_velocity": -1.0823784967364481e-08,
+    "limits": [
+     -1.53,
+     0.79
+    ],
+    "max_velocity": 0.5,
+    "coupled": false
+   },
+   {
+    "name": "joint_lift",
+    "mode": "position",
+    "units": "m",
+    "measured": 6.769557270838248e-10,
+    "target": 0.0,
+    "reference": 0.0,
+    "measured_velocity": -1.8086107309881352e-10,
+    "limits": [
+     0.0,
+     1.1
+    ],
+    "max_velocity": 0.1,
+    "coupled": false
+   },
+   {
+    "name": "joint_wrist_pitch",
+    "mode": "position",
+    "units": "rad",
+    "measured": 0.051792101743553504,
+    "target": 0.05179215604909705,
+    "reference": 0.05179215604909705,
+    "measured_velocity": 9.74514120862591e-09,
+    "limits": [
+     -1.57,
+     0.56
+    ],
+    "max_velocity": 0.5,
+    "coupled": false
+   },
+   {
+    "name": "joint_wrist_roll",
+    "mode": "position",
+    "units": "rad",
+    "measured": -0.10627239432180796,
+    "target": -0.10627237499569572,
+    "reference": -0.10627237499569572,
+    "measured_velocity": 9.00419075808711e-09,
+    "limits": [
+     -3.14,
+     3.14
+    ],
+    "max_velocity": 0.5,
+    "coupled": false
+   },
+   {
+    "name": "joint_wrist_yaw",
+    "mode": "position",
+    "units": "rad",
+    "measured": -0.40101679346798547,
+    "target": -0.40101796469746853,
+    "reference": -0.40101796469746853,
+    "measured_velocity": -1.876965829233077e-07,
+    "limits": [
+     -1.75,
+     4.0
+    ],
+    "max_velocity": 0.5,
+    "coupled": false
+   },
+   {
+    "name": "joint_arm_l0",
+    "mode": "position",
+    "units": "m",
+    "measured": 0.0059218993942547395,
+    "target": 0.005921927954512807,
+    "reference": 0.005921927954512807,
+    "measured_velocity": 3.2046282794219138e-09,
+    "limits": [
+     0.0,
+     0.13
+    ],
+    "max_velocity": 0.05,
+    "coupled": true
+   },
+   {
+    "name": "joint_arm_l1",
+    "mode": "position",
+    "units": "m",
+    "measured": 2.0411987514258288e-07,
+    "target": 5.149848970815227e-09,
+    "reference": 5.149848970815227e-09,
+    "measured_velocity": -1.00393365344679e-07,
+    "limits": [
+     0.0,
+     0.13
+    ],
+    "max_velocity": 0.05,
+    "coupled": true
+   },
+   {
+    "name": "joint_arm_l2",
+    "mode": "position",
+    "units": "m",
+    "measured": 3.149794638461126e-05,
+    "target": 3.130313445094359e-05,
+    "reference": 3.130313445094359e-05,
+    "measured_velocity": -1.4272762690295771e-07,
+    "limits": [
+     0.0,
+     0.13
+    ],
+    "max_velocity": 0.05,
+    "coupled": true
+   },
+   {
+    "name": "joint_gripper_finger_left",
+    "mode": "position",
+    "units": "rad",
+    "measured": 0.5555008489827855,
+    "target": 0.5555011357143985,
+    "reference": 0.5555011357143985,
+    "measured_velocity": 4.080894266094072e-08,
+    "limits": [
+     -0.6,
+     0.6
+    ],
+    "max_velocity": 0.6,
+    "coupled": true
+   }
+  ]
+ },
+ "/pick_place/state": {
+  "schema": "robot_lab.pick_place_state.v1",
+  "phase": "idle",
+  "stage": null,
+  "message": "Select an object and a support, then request a pick and place.",
+  "objects": [
+   "pickup_cube"
+  ],
+  "supports": [
+   "pickup_table",
+   "place_table"
+  ],
+  "mobile": false,
+  "pose_sources": [
+   "truth"
+  ],
+  "nav2_available": false,
+  "rgbd_objects": [],
+  "pose_source": null,
+  "drive_phase": null,
+  "restart_required": false,
+  "ready": false,
+  "feedback_blocker": "Waiting for fresh articulation feedback",
+  "last_completed": null,
+  "last_result": null,
+  "truth_age_s": 0.09
+ }
+}

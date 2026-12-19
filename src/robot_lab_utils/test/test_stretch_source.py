@@ -52,9 +52,23 @@ def test_contract_couples_telescope_and_fingers(tmp_path):
     assert {name: c['joint'] for name, c in contract.couplings.items()} == dict(
         joint_arm_l2='joint_arm_l3', joint_arm_l1='joint_arm_l3', joint_arm_l0='joint_arm_l3',
         joint_gripper_finger_left='joint_gripper_finger_right')
-    assert contract.joints['joint_arm_l0']['upper'] == .13 and contract.spawn_positions == {}
+    assert contract.joints['joint_arm_l0']['upper'] == .13
+    # The zero pose points the gripper out beside the base; the plants spawn the stow posture.
+    assert contract.spawn_positions == stretch_source.HOME
+    assert articulation['base_motion_limits'] == [.025, .1]
     assert drive['wheel_separation'] == .3153 and math.isclose(drive['pybullet_expected_mass_kg'], 24.7894446, abs_tol=1e-6)
     assert sensors['laser_link_name'] == 'laser' and sensors['imu_link_name'] == 'base_imu'
+    # Open/Close presets inside the stroke; the GUI's jaw opening converts both ways.
+    from robot_lab_utils.urdf_articulation import grip_aperture_interpolate, grip_aperture_samples
+    aperture = grip_aperture_samples(articulation, 'joint_gripper_finger_right')
+    assert articulation['grip_presets'] == {'joint_gripper_finger_right': {'open': .4, 'close': .02}}
+    assert math.isclose(grip_aperture_interpolate(.04, aperture, by_gap=True), .1+.05*(.04-.0352)/(.0539-.0352))
+    # Menagerie rubber pads on both fingertips.
+    for name in stretch_source.FINGERTIPS:
+        (box,) = root.findall("link[@name='%s']/collision/geometry/box" % name)
+        assert box.get('size') == '0.04 0.04 0.02'
+        assert root.find("link[@name='%s']/collision/origin" % name).get('rpy') == '0 0.3169 0'
+        assert root.find("gazebo[@reference='%s']/mu1" % name).text == '2'
 
 
 def test_changed_upstream_fingers_are_refused():

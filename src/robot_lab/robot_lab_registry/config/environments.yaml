@@ -160,6 +160,23 @@
   size: {x: 4.0, y: 4.0, z: 0.29}
   seed: 1
   world_file: robot_lab_maps/maps/leap_bench/worlds/leap_bench.world
+- id: stretch_side_reach
+  name: Stretch side-reach pick and place
+  description: Side-reach fixture (R5.9) - a mobile manipulator at the origin reaching along -y, two 0.6 m tables at y -0.40 and -0.58 in the plane x = -0.02 m, a loose 40 mm, 50 g cube
+  dimension: 3D
+  dynamics: {dynamic_obstacles: false, static_obstacles: true}
+  ground_truth_available: true
+  ros_package: robot_lab_maps
+  simulator: pybullet
+  simulators: [pybullet, isaac]
+  source: {license: Apache-2.0, repository: internal}
+  status: available
+  supported_robot_classes: [mobile, manipulator]
+  tags: [manipulation, mobile_manipulation, pick_and_place, tabletop, experimental]
+  version: 0.1.0
+  size: {x: 6.0, y: 6.0, z: 0.64}
+  seed: 1
+  world_file: robot_lab_maps/maps/stretch_side_reach/worlds/stretch_side_reach.world
 - id: arm_pick_place_lab
   name: Arm pick-and-place lab
   description: Fixed-arm pick-and-place fixture (R5.7) - arm at the origin, two 0.3 m tables at (0.5, -/+0.25), a loose 40 mm, 50 g cube

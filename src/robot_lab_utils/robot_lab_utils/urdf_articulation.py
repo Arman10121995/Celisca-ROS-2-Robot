@@ -171,10 +171,16 @@ class URDFArticulation:
         # Plants spawn joints at 0. A joint whose range excludes 0 (Kinova's
         # shoulder, 0.82-5.46 rad) would start outside its bounds, which
         # faults the contract; it starts at its home, clamped into range.
+        # ``spawn_at_home`` starts every position joint at its home: the
+        # Stretch 3's zero pose points the gripper straight out beside the base.
+        spawn_at_home = config.get('spawn_at_home', False)
+        if not isinstance(spawn_at_home, bool):
+            raise ValueError('spawn_at_home must be boolean')
         self.spawn_positions = {
             name: min(max(float(home.get(name, spec['lower'])), spec['lower']), spec['upper'])
             for name, spec in self.joints.items()
-            if spec['mode'] == 'position' and not spec['lower'] <= 0.0 <= spec['upper']}
+            if spec['mode'] == 'position' and (
+                not spec['lower'] <= 0.0 <= spec['upper'] or (spawn_at_home and name in home))}
         self.grip = tuple(config.get('grip_joints', ()))
         if any(name not in self.joints or self.joints[name]['mode'] != 'position' for name in self.grip):
             raise ValueError('grip_joints must be configured position joints')

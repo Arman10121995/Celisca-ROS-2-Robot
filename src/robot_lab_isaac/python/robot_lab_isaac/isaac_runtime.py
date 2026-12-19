@@ -905,8 +905,13 @@ def _author_symmetric_grip(stage, names, dt):
     return str(follower.GetPath())
 
 
-def _author_passive_rotary_couplings(stage, couplings, dt):
-    """Author bounded revolute followers on the same PhysX articulation."""
+def _author_passive_rotary_couplings(stage, couplings, dt, keep_drive=False):
+    """Author bounded revolute followers on the same PhysX articulation.
+
+    ``keep_drive`` adds the mimic to a follower that keeps its own servo
+    (``isaac_mechanical_mimic``): alone, the mimic on a 6e-5 kg m^2 Stretch
+    finger yielded 0.25 rad to the squeeze; alone, two equal servos pinned
+    the block off-centre wherever the faster finger met it (2026-12-19)."""
     from pxr import PhysxSchema, Usd, UsdPhysics
 
     names = set(couplings) | {c['joint'] for c in couplings.values()}
@@ -927,10 +932,11 @@ def _author_passive_rotary_couplings(stage, couplings, dt):
         if any(not math.isfinite(joint.GetLowerLimitAttr().Get()) or not math.isfinite(joint.GetUpperLimitAttr().Get())
                for joint in (follower, leader)):
             raise ValueError('PhysX rotary coupling requires finite joint limits: '+name)
-        drive = UsdPhysics.DriveAPI.Apply(follower.GetPrim(), 'angular')
-        drive.CreateStiffnessAttr().Set(0.)
-        drive.CreateDampingAttr().Set(0.)
-        drive.CreateMaxForceAttr().Set(0.)
+        if not keep_drive:
+            drive = UsdPhysics.DriveAPI.Apply(follower.GetPrim(), 'angular')
+            drive.CreateStiffnessAttr().Set(0.)
+            drive.CreateDampingAttr().Set(0.)
+            drive.CreateMaxForceAttr().Set(0.)
         mimic = PhysxSchema.PhysxMimicJointAPI.Apply(follower.GetPrim(), axis)
         if not mimic:
             raise RuntimeError('Could not apply the PhysX rotary mimic schema to '+name)
@@ -2294,6 +2300,9 @@ def _run_stage(app, reader, cfg, state):
             if passive_couplings:
                 followers = _author_passive_rotary_couplings(stage_obj, passive_couplings, dt)
                 _emit({'event': 'log', 'msg': 'Passive rotary joint followers: '+str(followers)})
+            if cfg.get('articulation_mimic_couplings'):
+                followers = _author_passive_rotary_couplings(stage_obj, cfg['articulation_mimic_couplings'], dt, keep_drive=True)
+                _emit({'event': 'log', 'msg': 'Driven rotary joint followers with a mimic: '+str(followers)})
             if free_bodies and cfg.get('grip_contact_geoms'):
                 from grip_contacts import GripContacts, pad_colliders
                 pads = pad_colliders(stage_obj, root_prim, cfg['urdf_file'], cfg['grip_contact_geoms'], _load_stl)
