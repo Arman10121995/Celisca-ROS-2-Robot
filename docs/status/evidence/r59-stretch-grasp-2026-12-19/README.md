@@ -156,6 +156,17 @@ node's receipt under `result` (stages, trace, plan). Monitor logs and launch log
 SSD (`robot_lab_runtime/stretch-grasp-20261219`,
 [hashes](results/runtime-sha256.txt)).
 
+## Nav2 transit: attempted, not passed ([superseded/fetch-nav2](superseded/fetch-nav2/))
+
+Two PyBullet Navigation-mode fetches (`--transit nav2`) ended on the first
+leg: Nav2's planner refused every plan, "Starting point in lethal space",
+with AMCL 0.31 and 0.35 m off truth. `mobile_fetch_lab` has no walls: at
+rest 513 of the Stretch's 640 lidar beams return nothing
+([scan](analysis/scan-mobile-fetch-lab-at-rest.json)), so AMCL has only the
+two tables to match, and the drifted estimate puts the base inside a
+table's inflation. A longer run-up (1.0 m, tried and reverted) did not
+help. Localization in this open map, or a map with walls, comes first.
+
 ## Remaining
 
 Nav2 transit for the fetch (Navigation mode), camera object poses (the

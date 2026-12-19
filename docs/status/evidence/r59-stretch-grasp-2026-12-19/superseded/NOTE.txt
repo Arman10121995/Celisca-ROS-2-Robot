@@ -24,3 +24,7 @@ fetch/pybullet-1-tiago-probe-joint      fetch passed; probe commanded TIAGo's he
 fetch/hold-squeeze-default/             PyBullet 3/3; Isaac 0/3 (block slid 3 cm down the pads)
 fetch/dock-yaw-003/                     PyBullet 3/3; Isaac 2/3 (no IK above the drop table)
 fetch/coupling-tolerance-001/           PyBullet 3/3; Isaac 0/3 (fingers split 0.015 rad: base inhibited)
+
+Nav2 fetch transit (PyBullet, Navigation mode), not passed:
+fetch-nav2/pybullet-1-runup-lethal        first leg aborted: start in lethal space, AMCL 0.31 m off
+fetch-nav2/pybullet-1-runup-1m-amcl-drift same with a 1.0 m run-up (key reverted): AMCL 0.35 m off
