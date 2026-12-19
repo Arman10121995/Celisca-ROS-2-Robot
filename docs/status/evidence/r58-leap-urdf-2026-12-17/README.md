@@ -184,6 +184,10 @@ On PyBullet the thumb stayed at 1.566 and 0.
   tip by 11.7 mm. With the index straight, the middle fingertip is 10.5 mm from it.
 - **Not reproduced offline.** PyBullet with self-collision enabled shows no thumb contact in the lab grasp
   (`design/selfcol.jsonl`). Isaac's collision shapes for these links evidently reach further.
+  **Correction (2026-12-19):** measured link by link at the zero pose, Isaac's collision shapes lie 1-4 mm inside
+  PyBullet's bounds on every LEAP link, nowhere further
+  ([comparison](../r58-allegro-grasp-margin-2026-12-19/README.md#is-isaacs-collision-geometry-different-collision)).
+  The static shapes do not explain the contact; Isaac's contact behaviour remains the suspect.
 - **Changes tried did not help.** Lower index targets and an index left out both lose the hold offline. Swinging
   the thumb further moves the conflict but does not remove it.
 - **The cause.** The hanging thumb and the fingertips meet in the same space under the block. A different grasp

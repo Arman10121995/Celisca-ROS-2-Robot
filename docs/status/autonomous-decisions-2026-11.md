@@ -500,3 +500,5 @@ choices.
 | 12-19 | R5.9 | Use the Stretch 3 (SE3, DexWrist 3, SG3) | The current product and the counterpart of the native Menagerie stretch_3 |
 | 12-19 | R5.9 | Load the Stretch wheels as true cylinders in PyBullet through an opt-in drive key | Faceted hulls yawed the base 19 deg over 0.76 m; other robots keep their measured behaviour |
 | 12-19 | R5.9 | Generalise the GUI arm checker to declared ranges and Home instead of adding a Stretch-only path | Its jog, Home and Stop targets assumed a revolute second joint and a zero Home; the revolute arms keep the same values |
+| 12-19 | R5.8 | Kept the December Allegro grasp after a flatter PyBullet grasp failed on Isaac | The new grasp passed PyBullet 3/3 at 0.075 rad but Isaac 0/3; one grasp for both backends is what the cycle tests, and the old one passes both |
+| 12-19 | R5.8 | Measured the collision shapes of both hands in Isaac and PyBullet instead of assuming Isaac's were larger | The LEAP receipt's explanation was untested; Isaac's shapes lie inside PyBullet's on every link, so the explanation was corrected |
