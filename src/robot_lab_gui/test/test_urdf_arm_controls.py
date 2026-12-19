@@ -380,6 +380,36 @@ def test_mobile_node_labels_the_section_as_fetch(panel, model):
     assert panel.pick_run_button.cget('text') == 'Run pick / place'
 
 
+def test_fetch_shows_measured_lift_and_distinguishes_nav2_handoff(panel, model):
+    profile = {'articulation': CONFIG, 'pick_place': {'arm_joints': [J1, J2], 'mobile': {}}}
+    panel.app._robot_config = lambda: profile
+    activate(panel, model)
+    state = dict(schema='robot_lab.pick_place_state.v1', phase='executing', mobile=True,
+                 objects=['can'], supports=['table'], drive_phase='carry', max_carry_drift_m=.0049,
+                 last_completed=dict(stage='lift', passed=True, rise_m=.0991))
+
+    def show():
+        panel.receive_pick_place(SimpleNamespace(data=json.dumps(state)))
+        panel.update_pick_place()
+        return panel.pick_status.get()
+
+    assert '99.1 mm' in show() and '4.9 mm' in show()
+    goal = dict(phase='carry_nav2', status=5, handed_over=True,
+                goal=[.4, .8, 1.57], truth=[.3, .7, 0., 1.4])
+    stages = [dict(phase='carry_footprint_ready', consumers=['local', 'global']),
+              goal, dict(phase='carry_arrived', final_pose=[.4, 1.4, 0., 1.57], max_carry_drift_m=.0049),
+              dict(phase='clear_arrived', passed=True, max_release_shift_m=.001,
+                   max_release_rotation_rad=.01, object_final_pose=[0., 0., .575, 1., 0., 0., 0.])]
+    state.update(phase='idle', last_result=dict(outcome='succeeded', passed=True, transit='nav2', stages=stages))
+    assert 'handed off' in show() and 'Both costmaps' in show()
+    goal.update(status=4, handed_over=False)
+    assert 'goal reached' in show()
+    goal.update(status=5)
+    assert 'No confirmed loaded Nav2 leg' in show()
+    stages[-1]['max_release_shift_m'] = .1
+    assert 'unverified' in show()
+
+
 def test_gripper_presets_are_explicit_and_held_joints_are_excluded_from_plans(panel, model):
     config = dict(CONFIG, planning={'joints': [J1]}, grip_presets={J2: {'open': .3, 'close': 0.}},
                   grip_joints=[J2], grip_aperture={J2: [[0., 0.], [.3, .06]]})

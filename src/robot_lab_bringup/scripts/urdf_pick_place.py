@@ -638,6 +638,9 @@ class PickPlace(Node):
     def _publish_state(self):
         task = self.task or {}
         blocker = self._feedback_blocker()
+        phases = task.get('phases') or []
+        index = task.get('phase_index', 0)
+        current = phases[index] if 0 <= index < len(phases) else {}
         last_completed = next((entry for entry in reversed(task.get('log', ())) if 'stage' in entry), None)
         self.state_pub.publish(String(data=json.dumps(dict(
             schema='robot_lab.pick_place_state.v1',
@@ -645,8 +648,8 @@ class PickPlace(Node):
             message=self.message, objects=sorted(self.truth), supports=sorted(self.supports),
             mobile=bool(self.mobile), pose_sources=['truth'] + (['rgbd'] if self.rgbd_enabled else []),
             nav2_available=bool(self.mobile and self.nav_client.server_is_ready()),
-            rgbd_objects=sorted(self.rgbd_bindings), pose_source=task.get('pose_source'), drive_phase=(task.get('phases') or [{}])[task.get('phase_index', 0)].get('name')
-            if task else None,
+            rgbd_objects=sorted(self.rgbd_bindings), pose_source=task.get('pose_source'),
+            drive_phase=current.get('name'), max_carry_drift_m=current.get('max_drift'),
             restart_required=not task and self.carried_footprint is not None,
             ready=not blocker, feedback_blocker=blocker,
             last_completed=last_completed,
@@ -1786,6 +1789,8 @@ class PickPlace(Node):
         status = self._nav_status(nav, cancel=handed_over)
         # Leave Nav2 in sole control until the exact action has terminated.
         if status is None:
+            if handed_over:
+                self.message = 'Near the table. Waiting for Nav2 to release control before docking.'
             if handed_over and now-nav['handoff_requested'] > NAV2_HANDOFF_TIMEOUT:
                 self._finish('failed', 'Nav2 did not acknowledge the docking handoff')
             return
@@ -1793,6 +1798,7 @@ class PickPlace(Node):
         if accepted:
             self._twist(0.0, 0.0)
             if max(self.base_twist) >= STILL_SPEED:
+                self.message = 'Nav2 released control. Waiting for the base to stop before docking.'
                 if now-nav.setdefault('settle_started', now) > NAV2_HANDOFF_TIMEOUT:
                     self._finish('failed', 'Base did not settle after Nav2 released the action')
                 return

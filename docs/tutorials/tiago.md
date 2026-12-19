@@ -136,18 +136,25 @@ object until the chassis stops. The
 [pick-and-place tutorial](urdf-arm-pick-place.md#fetch-with-tiago-mobile-manipulation)
 covers the run, the checks and the limits.
 
-To compare shapes in Display, change the map to `mobile_fetch_lab_can`,
+To compare shapes, change the map to `mobile_fetch_lab_can`,
 select `fetch_can` and `drop_table`, then use **RGB-D camera** again.
-Inspect the peak movement shown under **Fetch** after the base stops.
+Use Display for a direct drive or Navigation for a Nav2 transit.
+During carry, **Fetch** shows the measured lift and how far the can
+has moved relative to the chassis. After docking, compare this with
+the movement on the table while the robot backs away.
 If the arm cancels its descent, check how far the can moved during
 approach. A displacement of 10 mm invalidates the camera estimate.
 Reset the scene before trying again with a tipped can.
 [Upright cylinder measurements](../status/evidence/r57-workcell-rgbd-2026-12-18/README.md#tiago-upright-cylinder).
 
-In Navigation mode, the fetch waits for Nav2 to finish or cancel its owned
-action, then checks that the base has stopped before steering the short docking
-move. On Stop, the panel stays in **stopping** until the previous action ends,
-including when its acceptance arrives after Stop.
+In Navigation mode, both costmaps must confirm the footprint of the
+loaded robot. **Handed off** means the fetch requested cancellation near
+the table, waited for Nav2 to release control and stopped the base before
+direct docking. **Goal reached** means Nav2 finished the transit itself.
+Short legs can stay on direct drive. In that case the panel reports
+**No confirmed loaded Nav2 leg** even when placement succeeds. On Stop,
+the panel stays in **stopping** until the previous action ends, including
+when its acceptance arrives after Stop.
 
 ## What stays original, and what the lab supplies
 

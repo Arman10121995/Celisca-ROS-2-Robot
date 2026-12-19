@@ -674,11 +674,13 @@ def test_docking_waits_for_nav2_result_and_measured_stop(pick_place):
     task, target = dict(log=[]), dict(x=2., y=1., yaw=0.)
     node._nav2_leg(task, phase, target)
     nav['handle'].cancel_goal_async.assert_called_once_with()
+    assert 'release control before docking' in node.message
     node._twist.assert_not_called()
     nav['result'].set_result(SimpleNamespace(status=pick_place.GoalStatus.STATUS_CANCELED))
     node._nav2_leg(task, phase, target)
     node._twist.assert_called_with(0., 0.)
     assert phase['waypoint'] == 0 and not task['log']
+    assert 'base to stop before docking' in node.message
     node.base_twist = (0., 0.)
     node._nav2_leg(task, phase, target)
     assert phase['waypoint'] == 1 and phase['nav_goal'] is None

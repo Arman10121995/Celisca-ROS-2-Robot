@@ -759,9 +759,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     fetch map variant are implemented. Projected-image tests cover center
     estimation and partial lid rejection.
   - **2026-12-19** [TIAGo cylinder deliveries](docs/status/evidence/r57-workcell-rgbd-2026-12-18/README.md#tiago-upright-cylinder)
-    reached the final base stop with an upright can in MuJoCo Display
-    (119.88 s) and PyBullet Display (128.93 s). Cylinder Navigation and
-    other environments remain open.
+    reached the final base stop with an upright can in Display on MuJoCo
+    (119.88 s), PyBullet (128.93 s) and Isaac (214.14 s). Navigation
+    with loaded Nav2 transit and direct docking passed on MuJoCo (168.90 s).
+    Repeats and other environments remain open.
   - 2026-11-21: the native Stretch task builder and MuJoCo executor now
     also accept declared upright-cylinder camera targets. The installed
     Mobile manipulation lab variant retains the two benches and occupancy

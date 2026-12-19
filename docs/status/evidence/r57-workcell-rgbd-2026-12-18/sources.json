@@ -588,6 +588,65 @@
       "receipt_helper_sha256": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
       "note": "Restored 180 mm cylinder approach with passive articulation observer and timeout diagnostics.",
       "observer_sha256": "9f557a964ae0af8c388f1c6492044a2788d2457eb91fedbfb84258b0e6156437"
+    },
+    "can-isaac6": {
+      "prelaunch_sources": {
+        "install/robot_lab_mujoco/lib/python3.10/site-packages/robot_lab_mujoco/arm_pick_place.py": "033e1c1c853e26c798c6b0327da3e26b947625042197a7bffa44003ce50d3b5c",
+        "install/robot_lab_utils/lib/python3.10/site-packages/robot_lab_utils/urdf_articulation.py": "9740f4885ceb70514811ef3ce5fe9dbce7f5d18474da3c049936dfaa2bb6acd9",
+        "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "e970b6dbb148447808f2ce813b6c0ab9691bc6468e435e31211764c7122eeeae",
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "302e7dfa769a5f190e1db8f6d55adfb3e6597d42b4c9f10a85e9d9832dcbe9a1",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "f3d29f59c255c6cda71203765c689383243952e4f8b9fba60a54ec407568b620",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "901a5df9120bfa1eb244f411e831bbf2f627bdfa3bd19ae5504f86ea9cc9869f",
+        "src/robot_lab_maps/maps/mobile_fetch_lab_can/rgbd_targets.yaml": "ec0f5c303ba7807e0a70d00446aac96b080a0dee58cc29e57db546b51c1a7aa9",
+        "scripts/pick_place_receipt.py": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "ba07a7becd0d0aa7fe8477b443f11bd2e6c1ec67f32a2e90d99bea54d9660250",
+        "scripts/qualify_urdf_arm_gui.py": "f89e96fcc3a62f32f056b0d9b12bdfaddbfc97ae348f75e3c09b0588a6f229df",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "df18ede24f3a98c4aad76482840a5ed2f0d550c8e4cb87c7b5afffee23a56bc8",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py": "904c6d61c6c121da6931175e914be11fdb8781e6115f9173e14c21e327d2c6be",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "9a33ab4b69a32534c8c38eb5b34ad1d4db88b8239146264051f128371d915659"
+      },
+      "hashes": {
+        "carrying.png": "39c8f61d13c7c7e25f180f9cea9eeaf60974249ba474ad8e7cb5292f1c729b9d",
+        "gui-output.log": "9120df59811a1994ffeee029f2aa038deb356881fec38f9ecb26d6d036a4a119",
+        "launch-profile.json": "a94c5faed0d27e391faeda140795e1771a49fd9ba06cc0c4f02d2ecf04f740bd",
+        "placed.png": "31cbfc9273b37378be76c279fd28ba0ca943e084a7182e01d92f4718cb40500c",
+        "ready.png": "dd4dd5894af10e2307cd5719820553de687a07f5c2503f9cac310fcc6804dd4e",
+        "report.json": "0dc98215f3f0cd84c45e8a07653e59cee007f7ebbd001d13d8c0a4db9037cb72",
+        "task-stages.jsonl": "1ad0886b8d0782393aa98bdcd25498986631b8173d7fda49f99f191f9425a814"
+      },
+      "base_revision": "8ac0e3ee1ba4f817df88a0725e3dc5d50b513a7a",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219",
+      "receipt_helper_sha256": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
+      "note": "180 mm cylinder approach with IK limits intersected with the source articulation. Includes concurrent Stretch changes in shared files. See prelaunch checksums."
+    },
+    "can-nav-mujoco": {
+      "prelaunch_sources": {
+        "install/robot_lab_mujoco/lib/python3.10/site-packages/robot_lab_mujoco/arm_pick_place.py": "033e1c1c853e26c798c6b0327da3e26b947625042197a7bffa44003ce50d3b5c",
+        "install/robot_lab_utils/lib/python3.10/site-packages/robot_lab_utils/urdf_articulation.py": "9740f4885ceb70514811ef3ce5fe9dbce7f5d18474da3c049936dfaa2bb6acd9",
+        "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "e970b6dbb148447808f2ce813b6c0ab9691bc6468e435e31211764c7122eeeae",
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "302e7dfa769a5f190e1db8f6d55adfb3e6597d42b4c9f10a85e9d9832dcbe9a1",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "f3d29f59c255c6cda71203765c689383243952e4f8b9fba60a54ec407568b620",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "901a5df9120bfa1eb244f411e831bbf2f627bdfa3bd19ae5504f86ea9cc9869f",
+        "src/robot_lab_maps/maps/mobile_fetch_lab_can/rgbd_targets.yaml": "ec0f5c303ba7807e0a70d00446aac96b080a0dee58cc29e57db546b51c1a7aa9",
+        "scripts/pick_place_receipt.py": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "ba07a7becd0d0aa7fe8477b443f11bd2e6c1ec67f32a2e90d99bea54d9660250",
+        "scripts/qualify_urdf_arm_gui.py": "f89e96fcc3a62f32f056b0d9b12bdfaddbfc97ae348f75e3c09b0588a6f229df",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "df18ede24f3a98c4aad76482840a5ed2f0d550c8e4cb87c7b5afffee23a56bc8",
+        "src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py": "1ca4d28413740ed0ac10e0515761bbc11612f5380f67b0e8c546bd6802b1ffab"
+      },
+      "hashes": {
+        "carrying.png": "aad92a6e491685388fff370c8fc956a7bd2ec3058624168c3a56a1b40cb184c6",
+        "gui-output.log": "cee2122e264a1fbbacc96c2f512eef004cad7cd26cd1eabd675a62a5d252822f",
+        "launch-profile.json": "befb0bef34912d7df43d05092f1f7c260155260f7a94086c17e9ea32eb41f7eb",
+        "placed.png": "3ee9e05285fd3ce52f30937c2b6671ccb9fc84ad789d6c5afcb812f22da06522",
+        "ready.png": "c4c63f511d6823ac7c36edcccdef2a61a2b27b875e6bf000c1ba61a3d9a3783d",
+        "report.json": "291e799546086c4d6469e813d219d90592d3d4b510f695d79671deba44f7522e",
+        "task-stages.jsonl": "4b82f1b1c62073ca8d79f684ffc1fa9318245c2c34ea6869b54ee7cf6c79a79b"
+      },
+      "base_revision": "4abe529c22aba80f38bc6b168e05175d2fb819fe",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219",
+      "receipt_helper_sha256": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
+      "note": "GUI Navigation camera-guided cylinder delivery attempt after source-limit correction. See prelaunch checksums."
     }
   }
 }

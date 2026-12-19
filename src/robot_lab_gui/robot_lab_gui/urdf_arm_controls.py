@@ -13,6 +13,7 @@ import time
 import tkinter as tk
 from tkinter import ttk
 
+from robot_lab_utils.fetch_receipt import loaded_nav2_outcome, withdrawal_verified
 from robot_lab_utils.urdf_articulation import grip_aperture_interpolate, grip_aperture_samples
 
 from .molar_controls import BACKENDS, MODES, SCHEMA, MolarControls, finite, validate_identity
@@ -439,13 +440,20 @@ class UrdfArmControls(MolarControls):
                 turn = withdrawal.get('max_release_rotation_rad')
                 measured = all(isinstance(v, (int, float)) and math.isfinite(v) and v >= 0
                                for v in (shift, turn))
-                pose = withdrawal.get('object_final_pose')
-                verified = (measured and withdrawal.get('phase') == 'clear_arrived'
-                            and withdrawal.get('passed') is True and isinstance(pose, list) and len(pose) == 7)
-                if mobile and result.get('passed') and not verified:
+                if mobile and result.get('passed') and not withdrawal_verified(result):
                     text = 'Placement reported · object stability during withdrawal is unverified.'
                 elif result.get('outcome'):
                     text = result['outcome'].capitalize() + ' · ' + text
+                if mobile and result.get('transit') == 'nav2':
+                    transit = loaded_nav2_outcome(result)
+                    if transit == 'handoff':
+                        text += '\nLoaded Nav2 goal handed off to direct docking.'
+                    elif transit == 'arrived':
+                        text += '\nLoaded Nav2 goal reached before direct docking.'
+                    elif result.get('passed'):
+                        text += '\nNo confirmed loaded Nav2 leg.'
+                    if transit:
+                        text += ' Both costmaps confirmed the payload.'
                 if mobile and measured:
                     text += '\nPeak object movement while backing away · %.2f mm · %.2f°' % (
                         1000 * shift, math.degrees(turn))
@@ -455,8 +463,17 @@ class UrdfArmControls(MolarControls):
                         perceived['frames_used'], 1000 * perceived['spread_m'])
                 if result.get('receipt'):
                     text += '\n' + result['receipt']
-            elif mobile and state.get('phase') == 'executing' and state.get('drive_phase') == 'clear':
-                text += '\nChecking that the object stays in place until the base stops.'
+            elif mobile and state.get('phase') == 'executing':
+                if state.get('drive_phase') == 'clear':
+                    text += '\nChecking that the object stays in place until the base stops.'
+                elif state.get('drive_phase') == 'carry':
+                    lift = state.get('last_completed') or {}
+                    rise = lift.get('rise_m')
+                    if lift.get('passed') and isinstance(rise, (int, float)) and math.isfinite(rise):
+                        text += '\nMeasured lift · %.1f mm' % (rise * 1000)
+                    drift = state.get('max_carry_drift_m')
+                    if isinstance(drift, (int, float)) and math.isfinite(drift):
+                        text += '\nPeak movement relative to base · %.1f mm' % (drift * 1000)
             elif idle and camera_selected and not state.get('restart_required'):
                 text += ('\nThe head camera looks after docking.' if mobile else
                          '\nThe overhead camera needs a clear view of the top of the part.')

@@ -105,10 +105,11 @@ measurements used to judge the lift, transport, release and withdrawal.
 |---|---:|---:|---:|---:|---:|
 | [MuJoCo](can-mujoco.json) | 119.88 s | 1.2 mm | 99.0 mm | 10.8 mm | 0 mm |
 | [PyBullet](can-pybullet.json) | 128.93 s | 3.8 mm | 99.8 mm | 16.7 mm | 0 mm |
+| [Isaac Sim](can-isaac6.json) | 214.14 s | 0.1 mm | 99.1 mm | 4.9 mm | 0.01 mm |
 
-These were direct drives. Neither trial used Navigation. Both left the
-can upright at the far table through the final stop. The new GUI
-summary of withdrawal movement was added after the trials.
+These Display runs used direct drive and left the can upright at the
+far table through the final stop. The GUI summary of withdrawal
+movement was added after the MuJoCo and PyBullet trials.
 
 The [first Isaac attempt](can-isaac.json) rejected 34 camera samples.
 The recorded color mask left a convex hull covering 76.4% of the
@@ -142,6 +143,26 @@ The planner now intersects the collision model's limits with the
 controller's limits before solving the arm route or a grasp correction.
 It reserves up to 10⁻¹⁰ rad or m at each endpoint for interpolation
 roundoff. The controller still rejects out-of-range commands.
+
+With the same 180 mm approach, [attempt 6](can-isaac6.json) completed
+the descent in 7.70 s. The center of the released can was at
+(0.44553, 2.03698, 0.575) m after withdrawal. The head camera supplied
+the grasp estimate. The two tables and final docking pose still came
+from the known scene and simulator feedback.
+
+### Carry the cylinder with Nav2
+
+The Navigation runs use the same head camera, can and tables. Compare
+the time spent on the loaded Nav2 goal with the full task time. Both
+costmaps accepted the loaded footprint before dispatch. The fetch
+requested cancellation near the approach point, waited for the base
+to stop and docked directly using the measured simulator pose.
+
+| Backend | Task | Nav2 leg | Lift | Peak carry drift | Peak shift during withdrawal |
+|---|---:|---:|---:|---:|---:|
+| [MuJoCo](can-nav-mujoco.json) | 168.90 s | 67.85 s | 95.4 mm | 18.8 mm | 0 mm |
+
+For Display, run the command below. For Navigation, add `--mode nav`.
 
 ```bash
 source scripts/ssd_env.sh
