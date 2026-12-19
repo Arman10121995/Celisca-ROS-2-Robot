@@ -32,7 +32,7 @@ import time
 import rclpy
 from std_msgs.msg import Empty, String
 
-from pick_place_receipt import matches_request, withdrawal_verified
+from pick_place_receipt import loaded_nav2_outcome, matches_request, withdrawal_verified
 
 
 class Probe:
@@ -189,6 +189,10 @@ def main():
     if state.get('mobile') or result.get('mobile'):
         report['withdrawal_verified'] = withdrawal_verified(result)
         report['passed'] = report['passed'] and report['withdrawal_verified']
+        if args.transit == 'nav2' or result.get('transit') == 'nav2':
+            report['loaded_nav2_outcome'] = loaded_nav2_outcome(result)
+            if args.transit == 'nav2':
+                report['passed'] = report['passed'] and report['loaded_nav2_outcome'] is not None
     if probe:
         report['interlock_probe'] = probe.report
         report['passed'] = report['passed'] and probe.passed()

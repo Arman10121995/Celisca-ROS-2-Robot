@@ -161,6 +161,7 @@ to stop and docked directly using the measured simulator pose.
 | Backend | Task | Nav2 leg | Lift | Peak carry drift | Peak shift during withdrawal |
 |---|---:|---:|---:|---:|---:|
 | [MuJoCo](can-nav-mujoco.json) | 168.90 s | 67.85 s | 95.4 mm | 18.8 mm | 0 mm |
+| [PyBullet](can-nav-pybullet.json) | 164.98 s | 34.29 s | 99.9 mm | 26.4 mm | 0 mm |
 
 For Display, run the command below. For Navigation, add `--mode nav`.
 

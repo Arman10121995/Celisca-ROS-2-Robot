@@ -17,7 +17,7 @@ import struct
 import subprocess
 import time
 
-from pick_place_receipt import matches_request, withdrawal_verified
+from pick_place_receipt import loaded_nav2_outcome, matches_request, withdrawal_verified
 from robot_lab_gui.launcher import SimulationLauncherGui
 from robot_lab_gui.urdf_arm_controls import POSE_SOURCE_LABELS
 
@@ -88,8 +88,8 @@ def pick_place(app, page, args, report, press, settle, until, pump, screenshot):
         report['withdrawal_verified'] = withdrawal_verified(result)
         report['passed'] = report['passed'] and report['withdrawal_verified']
     if args.mode == 'nav':
-        stages = {stage.get('phase') for stage in result.get('stages', [])}
-        report['passed'] = report['passed'] and {'carry_footprint_ready', 'carry_nav2'} <= stages
+        report['loaded_nav2_outcome'] = loaded_nav2_outcome(result)
+        report['passed'] = report['passed'] and report['loaded_nav2_outcome'] is not None
 
 
 def main():

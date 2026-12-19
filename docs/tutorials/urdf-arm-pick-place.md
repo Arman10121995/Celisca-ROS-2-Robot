@@ -366,6 +366,14 @@ wait until the robot has backed away. The status shows peak translation
 and rotation of the released object during withdrawal. An old receipt
 without this measurement shows **unverified**.
 
+For loaded Navigation, the GUI qualifier and the CLI with
+`--transit nav2` require both costmaps to confirm the payload before
+the Nav2 action, followed by a measured arrival at the table.
+`loaded_nav2_outcome` records `arrived` for a completed action and
+`handoff` when the fetch canceled its action near the table for direct
+docking. A short drive without an action can still deliver the object,
+but it cannot qualify a loaded Nav2 route.
+
 If the arm stops before descending, check the approach stage for
 `pregrasp_shift_m`. A 10 mm change in object position cancels the grasp.
 For a timed-out stage, compare `planned`, `target`, `reference` and

@@ -647,6 +647,36 @@
       "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219",
       "receipt_helper_sha256": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
       "note": "GUI Navigation camera-guided cylinder delivery attempt after source-limit correction. See prelaunch checksums."
+    },
+    "can-nav-pybullet": {
+      "prelaunch_sources": {
+        "install/robot_lab_mujoco/lib/python3.10/site-packages/robot_lab_mujoco/arm_pick_place.py": "033e1c1c853e26c798c6b0327da3e26b947625042197a7bffa44003ce50d3b5c",
+        "install/robot_lab_utils/lib/python3.10/site-packages/robot_lab_utils/urdf_articulation.py": "9740f4885ceb70514811ef3ce5fe9dbce7f5d18474da3c049936dfaa2bb6acd9",
+        "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "60a07ca6c5f46820452e4f85cd9e9d53977c06bcf10b98dc0940302ce9e5232a",
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "302e7dfa769a5f190e1db8f6d55adfb3e6597d42b4c9f10a85e9d9832dcbe9a1",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "fadbf27c749224193cf2e0a8b5156839d0f7788ff8f10c52131d3f0ea394b727",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "901a5df9120bfa1eb244f411e831bbf2f627bdfa3bd19ae5504f86ea9cc9869f",
+        "src/robot_lab_maps/maps/mobile_fetch_lab_can/rgbd_targets.yaml": "ec0f5c303ba7807e0a70d00446aac96b080a0dee58cc29e57db546b51c1a7aa9",
+        "scripts/pick_place_receipt.py": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "b09fbef110aecd5e283bf6a76c4b59413cfae85e42570fee61d16b651dc93655",
+        "scripts/qualify_urdf_arm_gui.py": "f89e96fcc3a62f32f056b0d9b12bdfaddbfc97ae348f75e3c09b0588a6f229df",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "df18ede24f3a98c4aad76482840a5ed2f0d550c8e4cb87c7b5afffee23a56bc8",
+        "src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py": "542c1a0be343ed2bf4fd4f3a71202228c907be5ecc99b718b12936abee46b92a"
+      },
+      "hashes": {
+        "carrying.png": "7a0fff4141a30dc6ab500fa5b482df595a5693e1f81456ff2425cfb7919a52b1",
+        "gui-output.log": "3830f660e2af88b6c7d1d8bc237a94a8a87a7e760d8eff22ea138e96f39c406e",
+        "launch-profile.json": "0be6462c06b588c5dcd2b501bb41f0b11b4ba9e2cf846ba0570415cbef7788b3",
+        "placed.png": "b961f9c686b5d139b611bfdba66de5966bc3ae21acddfbe7e16ab2507514df03",
+        "ready.png": "8dfc653ac07e0368ade8c17bf4e172cc5a57a191f5391a862ebb84f8563fdb67",
+        "report.json": "d3b93681ada0688080f0a26bac4019bcf6916d4be6660b40e50932948f0fd413",
+        "task-stages.jsonl": "45505e397bc73fdb867bfc14be28eeb09184844fc77e85301f143117f990bb05"
+      },
+      "base_revision": "4abe529c22aba80f38bc6b168e05175d2fb819fe",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219",
+      "receipt_helper_sha256": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
+      "note": "GUI Navigation camera-guided cylinder delivery attempt after source-limit correction. See prelaunch checksums. Live carry progress and handoff messages were added to the node. The installed GUI still uses the earlier summary.",
+      "installed_gui_sha256": "e970b6dbb148447808f2ce813b6c0ab9691bc6468e435e31211764c7122eeeae"
     }
   }
 }

@@ -1,5 +1,14 @@
 # Agent Handoff Protocol
 
+December 19 cylinder follow-up. For [TIAGo can deliveries](status/evidence/r57-workcell-rgbd-2026-12-18/README.md#tiago-upright-cylinder)
+keep the 180 mm Isaac cylinder approach and intersect the planning
+limits with the source articulation. Attempt 5 explains why a rounded
+MJCF limit can invalidate a whole command. Rebuild `robot_lab_utils` and
+`robot_lab_gui` together for the shared fetch result checks. A loaded
+Nav2 claim needs both costmaps, a terminal action and a measured dock.
+Check the withdrawal separately. The GUI qualifier and the CLI with
+`--transit nav2` enforce both checks.
+
 December 19 follow-up. For the [TIAGo block task](status/evidence/r57-workcell-rgbd-2026-12-18/README.md#tiago-deliveries),
 use the corrected head-camera runs as the reference. The GUI qualifier
 now requires a measured object pose and peak drift through withdrawal.
