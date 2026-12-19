@@ -1,0 +1,249 @@
+{
+  "schema": "robot_lab.experiment_manifest.v1",
+  "created_by": "cli",
+  "source": {
+    "module_sha256": {
+      "/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab/robot_lab_benchmark/robot_lab_benchmark/concurrent_runner.py": "0f0d0d8b0b6b6e20a9afa8c1650d8c9eabfa321c4d637ef48fc7c62580e0e6cc",
+      "/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab/robot_lab_benchmark/robot_lab_benchmark/telemetry_recorder.py": "9e1d918f9841f1f8c1760b74a209cd11985ef1f4576431e7bd7127e3ea33ec6d",
+      "/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab/robot_lab_benchmark/robot_lab_benchmark/nav2_workload.py": "105552954297fb017cf08168a303435224f6e5c80ceaf614a248ce5c8e12d0d3",
+      "/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab/robot_lab_benchmark/robot_lab_benchmark/fleet_workload.py": "1c9a7d3073b806e4a5dc685fca8b086a25c6e72e77dc3556fcb590271ec1ee51",
+      "/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab/robot_lab_benchmark/robot_lab_benchmark/fleet_reset.py": "af15788fbcfbbd800707c794278fa8ca09718377e8daa3a294970ee6ed40144a",
+      "/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab/robot_lab_benchmark/robot_lab_benchmark/extension_workload.py": "db69c937ce47b992e41e7b31aaa6aa77532c9b01baafc31ca4f25534c83c0b4f",
+      "/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab/robot_lab_benchmark/robot_lab_benchmark/extension_contract.py": "2c09bc0200301481ebb8982fdae7512a34330d0370299a2a6bba1eef4284cdeb",
+      "/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab/robot_lab_benchmark/robot_lab_benchmark/extension_result.py": "67a821fe3906324c78ee63044dc219c87ec3f85ce41633ff8b00e78ada548433",
+      "/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab/robot_lab_benchmark/robot_lab_benchmark/workload_contract.py": "65a94d4dc433f18fd7f7dc325d788886dc3bcccd3bd61c761ab7e75aa37b7d5e"
+    },
+    "scope": "Coordinator, recorder, scoped reset and actual Nav2/fleet/native-extension workloads; external task sources remain separate",
+    "repository": "/workspace/molar/ros_ws/bumperbot_ws",
+    "base_revision": "7ae8c97846e044a8e30011d96789ebaca44f0beb",
+    "working_tree_status": "M  ROADMAP.md\nM  docs/status/CURRENT_STATUS.md\n M docs/status/asset-sources-2026-10-05.yaml\nM  docs/status/autonomous-decisions-2026-11.md\n M docs/status/evidence/r143-pro630-f100-2026-11-20/README.md\n M docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-strafe-2026-12-19.json\n M docs/status/evidence/r57-workcell-rgbd-2026-12-18/README.md\n M docs/status/evidence/r57-workcell-rgbd-2026-12-18/sources.json\nMM docs/status/platform-status.yaml\n M docs/tutorials/myagv-pro.md\n M docs/tutorials/tiago.md\n M docs/tutorials/urdf-arm-pick-place.md\n M src/robot_lab_adapter/robot_lab_adapter/gz_f100_display.py\n M src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py\n M src/robot_lab_adapter/test/test_f100_harmonic_pads.py\n M src/robot_lab_bringup/test/test_fetch_rgbd_binding.py\n M src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py\n M src/robot_lab_gui/test/test_urdf_arm_controls.py\n M src/robot_lab_maps/maps/mobile_fetch_lab_can/rgbd_targets.yaml\n M src/robot_lab_robots/config/installed_overlays.yaml\n?? docs/status/evidence/r57-workcell-rgbd-2026-12-18/can-isaac.json\n?? docs/status/evidence/r57-workcell-rgbd-2026-12-18/can-mujoco.json\n?? docs/status/evidence/r57-workcell-rgbd-2026-12-18/can-pybullet.json\n?? docs/status/evidence/v13-commands-manifests-2026-12-19/\n?? scripts/check_f100_workcell_drive.py\n?? scripts/test_f100_workcell_drive.py\n",
+    "tracked_diff_sha256": "205fc20f9f1e89707f7b51edc9ce205e57e9abff587e69c2aafcbb2552c4d082"
+  },
+  "jobs": [
+    {
+      "command": [
+        "ros2",
+        "launch",
+        "robot_lab_bringup",
+        "gait_simulator.launch.py",
+        "robot_model:=lab_centipede",
+        "task:=slam",
+        "map_name:=nav_obstacle",
+        "gui:=false",
+        "rviz:=false"
+      ],
+      "duration_s": 120.0,
+      "startup_timeout_s": 300.0,
+      "max_rss_mb": 4096.0,
+      "max_cpu_percent": 800.0,
+      "max_log_mb": 64.0,
+      "task_command": [],
+      "selection": {
+        "replay_of": "/workspace/molar/robot_lab_runtime/gait-saved-map-obstacle-20261120/runs/025565da8c1147c6af57c4b67a29e5a3/run.json"
+      },
+      "seed": 42,
+      "record_bag": false,
+      "readiness_topic": "/clock",
+      "readiness_stall_s": 10.0,
+      "workload": {
+        "schema": "robot_lab.extension_workload.v1",
+        "workflow": "gait",
+        "task": "mapping",
+        "truth_coordinates": "selected_world",
+        "distance_m": 0.2,
+        "timeout_s": 300.0
+      }
+    },
+    {
+      "command": [
+        "ros2",
+        "launch",
+        "robot_lab_bringup",
+        "gait_simulator.launch.py",
+        "robot_model:=lab_octopod",
+        "task:=slam",
+        "map_name:=nav_obstacle",
+        "gui:=false",
+        "rviz:=false"
+      ],
+      "duration_s": 120.0,
+      "startup_timeout_s": 300.0,
+      "max_rss_mb": 4096.0,
+      "max_cpu_percent": 800.0,
+      "max_log_mb": 64.0,
+      "task_command": [],
+      "selection": {
+        "replay_of": "/workspace/molar/robot_lab_runtime/gait-saved-map-obstacle-20261120/runs/4830e18413314911afa8ce2c3510132e/run.json"
+      },
+      "seed": 42,
+      "record_bag": false,
+      "readiness_topic": "/clock",
+      "readiness_stall_s": 10.0,
+      "workload": {
+        "schema": "robot_lab.extension_workload.v1",
+        "workflow": "gait",
+        "task": "mapping",
+        "truth_coordinates": "selected_world",
+        "distance_m": 0.2,
+        "timeout_s": 300.0
+      }
+    },
+    {
+      "command": [
+        "ros2",
+        "launch",
+        "robot_lab_bringup",
+        "gait_simulator.launch.py",
+        "robot_model:=lab_octopod",
+        "task:=nav",
+        "map_name:=nav_obstacle",
+        "gui:=false",
+        "rviz:=false",
+        "map_yaml:=/workspace/molar/robot_lab_runtime/gait_sessions/lab_octopod-2v25w6uo/saved_maps/map-0071c4ec2e/map.yaml"
+      ],
+      "duration_s": 240.0,
+      "startup_timeout_s": 300.0,
+      "max_rss_mb": 4096.0,
+      "max_cpu_percent": 800.0,
+      "max_log_mb": 64.0,
+      "task_command": [],
+      "selection": {
+        "replay_of": "/workspace/molar/robot_lab_runtime/gait-saved-map-obstacle-20261120/runs/61de06aee7024d7dbd5ec05758988674/run.json"
+      },
+      "seed": 42,
+      "record_bag": false,
+      "readiness_topic": "/clock",
+      "readiness_stall_s": 10.0,
+      "workload": {
+        "schema": "robot_lab.extension_workload.v1",
+        "workflow": "gait",
+        "task": "navigation",
+        "truth_coordinates": "selected_world",
+        "goals": [
+          [
+            -6.294576660624486,
+            -7.0000070287310745,
+            -9.053036086030079e-05
+          ]
+        ],
+        "timeout_s": 220.0
+      }
+    },
+    {
+      "command": [
+        "ros2",
+        "launch",
+        "robot_lab_bringup",
+        "gait_simulator.launch.py",
+        "robot_model:=lab_centipede",
+        "task:=nav",
+        "map_name:=nav_obstacle",
+        "gui:=false",
+        "rviz:=false",
+        "map_yaml:=/workspace/molar/robot_lab_runtime/gait_sessions/lab_centipede-6qxk5k9i/saved_maps/map-067d367ddc/map.yaml"
+      ],
+      "duration_s": 240.0,
+      "startup_timeout_s": 300.0,
+      "max_rss_mb": 4096.0,
+      "max_cpu_percent": 800.0,
+      "max_log_mb": 64.0,
+      "task_command": [],
+      "selection": {
+        "replay_of": "/workspace/molar/robot_lab_runtime/gait-saved-map-obstacle-20261120/runs/bd91876f14344d0b95bdacabfaab41da/run.json"
+      },
+      "seed": 42,
+      "record_bag": false,
+      "readiness_topic": "/clock",
+      "readiness_stall_s": 10.0,
+      "workload": {
+        "schema": "robot_lab.extension_workload.v1",
+        "workflow": "gait",
+        "task": "navigation",
+        "truth_coordinates": "selected_world",
+        "goals": [
+          [
+            -6.295278238995777,
+            -6.9666433678552675,
+            0.031199670090909112
+          ]
+        ],
+        "timeout_s": 220.0
+      }
+    },
+    {
+      "command": [
+        "ros2",
+        "launch",
+        "robot_lab_bringup",
+        "gait_simulator.launch.py",
+        "robot_model:=hexapod_ros2",
+        "task:=nav",
+        "map_name:=nav_obstacle",
+        "gui:=false",
+        "rviz:=false",
+        "map_yaml:=/workspace/molar/robot_lab_runtime/gait_sessions/hexapod_ros2-kttpwjaa/saved_maps/map-634eb69ee5/map.yaml"
+      ],
+      "duration_s": 240.0,
+      "startup_timeout_s": 300.0,
+      "max_rss_mb": 4096.0,
+      "max_cpu_percent": 800.0,
+      "max_log_mb": 64.0,
+      "task_command": [],
+      "selection": {
+        "replay_of": "/workspace/molar/robot_lab_runtime/gait-saved-map-obstacle-20261120/runs/ceffe58566f341309b243cfea3493d31/run.json"
+      },
+      "seed": 42,
+      "record_bag": false,
+      "readiness_topic": "/clock",
+      "readiness_stall_s": 10.0,
+      "workload": {
+        "schema": "robot_lab.extension_workload.v1",
+        "workflow": "gait",
+        "task": "navigation",
+        "truth_coordinates": "selected_world",
+        "goals": [
+          [
+            -6.295800669003637,
+            -6.996277066989511,
+            0.0031428967492634907
+          ]
+        ],
+        "timeout_s": 220.0
+      }
+    },
+    {
+      "command": [
+        "ros2",
+        "launch",
+        "robot_lab_bringup",
+        "gait_simulator.launch.py",
+        "robot_model:=hexapod_ros2",
+        "task:=slam",
+        "map_name:=nav_obstacle",
+        "gui:=false",
+        "rviz:=false"
+      ],
+      "duration_s": 120.0,
+      "startup_timeout_s": 300.0,
+      "max_rss_mb": 4096.0,
+      "max_cpu_percent": 800.0,
+      "max_log_mb": 64.0,
+      "task_command": [],
+      "selection": {
+        "replay_of": "/workspace/molar/robot_lab_runtime/gait-saved-map-obstacle-20261120/runs/dcdc6bee07dd48f78d8bbb69204ad03b/run.json"
+      },
+      "seed": 42,
+      "record_bag": false,
+      "readiness_topic": "/clock",
+      "readiness_stall_s": 10.0,
+      "workload": {
+        "schema": "robot_lab.extension_workload.v1",
+        "workflow": "gait",
+        "task": "mapping",
+        "truth_coordinates": "selected_world",
+        "distance_m": 0.2,
+        "timeout_s": 300.0
+      }
+    }
+  ]
+}

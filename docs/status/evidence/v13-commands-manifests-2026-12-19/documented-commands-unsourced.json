@@ -1,0 +1,2963 @@
+{
+ "schema": "robot_lab.documented_commands.v1",
+ "root": "/workspace/molar/ros_ws/bumperbot_ws",
+ "revision": "7ae8c97846e044a8e30011d96789ebaca44f0beb",
+ "modified_documents": [],
+ "documents": 81,
+ "summary": {
+  "unchecked": 147,
+  "ok": 259,
+  "failed": 1
+ },
+ "kinds": {
+  "source": {
+   "ok": 59,
+   "failed": 0,
+   "unchecked": 97
+  },
+  "ros2 run": {
+   "ok": 59,
+   "failed": 1,
+   "unchecked": 0
+  },
+  "ros2 launch": {
+   "ok": 53,
+   "failed": 0,
+   "unchecked": 0
+  },
+  "script": {
+   "ok": 77,
+   "failed": 0,
+   "unchecked": 0
+  },
+  "substitution": {
+   "ok": 0,
+   "failed": 0,
+   "unchecked": 4
+  },
+  "cd": {
+   "ok": 0,
+   "failed": 0,
+   "unchecked": 7
+  },
+  "git": {
+   "ok": 0,
+   "failed": 0,
+   "unchecked": 4
+  },
+  "mkdir": {
+   "ok": 0,
+   "failed": 0,
+   "unchecked": 1
+  },
+  "printf": {
+   "ok": 0,
+   "failed": 0,
+   "unchecked": 1
+  },
+  "other": {
+   "ok": 0,
+   "failed": 0,
+   "unchecked": 5
+  },
+  "df": {
+   "ok": 0,
+   "failed": 0,
+   "unchecked": 1
+  },
+  "python3 -m": {
+   "ok": 8,
+   "failed": 0,
+   "unchecked": 2
+  },
+  "export": {
+   "ok": 0,
+   "failed": 0,
+   "unchecked": 8
+  },
+  "ros2 topic": {
+   "ok": 0,
+   "failed": 0,
+   "unchecked": 8
+  },
+  "colcon": {
+   "ok": 3,
+   "failed": 0,
+   "unchecked": 0
+  },
+  "test": {
+   "ok": 0,
+   "failed": 0,
+   "unchecked": 1
+  },
+  "assignment": {
+   "ok": 0,
+   "failed": 0,
+   "unchecked": 2
+  },
+  "ros2 service": {
+   "ok": 0,
+   "failed": 0,
+   "unchecked": 5
+  },
+  "ros2 pkg": {
+   "ok": 0,
+   "failed": 0,
+   "unchecked": 1
+  }
+ },
+ "commands": [
+  {
+   "document": "README.md",
+   "line": 110,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "README.md",
+   "line": 111,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "README.md",
+   "line": 114,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "README.md",
+   "line": 117,
+   "command": "ros2 run robot_lab_gui robot_lab_gui",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "README.md",
+   "line": 132,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=bumperbot simulator:=gazebo map_name:=nav_empty mode:=display",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/ASSET_EXTENSION_GUIDE.md",
+   "line": 82,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/ASSET_EXTENSION_GUIDE.md",
+   "line": 83,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/ASSET_EXTENSION_GUIDE.md",
+   "line": 84,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/ASSET_EXTENSION_GUIDE.md",
+   "line": 85,
+   "command": "bash scripts/install_geometry_dependencies.sh",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/ASSET_EXTENSION_GUIDE.md",
+   "line": 86,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/ASSET_EXTENSION_GUIDE.md",
+   "line": 87,
+   "command": "python3 scripts/provision_extension_assets.py --kind all",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/ASSET_EXTENSION_GUIDE.md",
+   "line": 89,
+   "command": "python3 scripts/provision_extension_assets.py --kind all --no-download",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/ASSET_EXTENSION_GUIDE.md",
+   "line": 165,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/ASSET_EXTENSION_GUIDE.md",
+   "line": 166,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/ASSET_EXTENSION_GUIDE.md",
+   "line": 167,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/ASSET_EXTENSION_GUIDE.md",
+   "line": 168,
+   "command": "ROBOT_LAB_REFRESH_RUN_DIR=$(mktemp -d \"$ROBOT_LAB_RUNTIME_ROOT/occupancy-refresh-XXXXXX\")",
+   "kind": "substitution",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/ASSET_EXTENSION_GUIDE.md",
+   "line": 169,
+   "command": "python3 scripts/refresh_installed_occupancy_maps.py --output '$ROBOT_LAB_REFRESH_RUN_DIR/run'",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/ASSET_EXTENSION_GUIDE.md",
+   "line": 220,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/ASSET_EXTENSION_GUIDE.md",
+   "line": 221,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/ASSET_EXTENSION_GUIDE.md",
+   "line": 222,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/ASSET_EXTENSION_GUIDE.md",
+   "line": 223,
+   "command": "ros2 run robot_lab_maps generate_occupancy_map.py --world '$PWD/src/robot_lab_maps/maps/nav_obstacle/worlds/nav_obstacle.world' --output-dir '$ROBOT_LAB_RUNTIME_ROOT/generated_maps' --resolution 0.1 --height 0.3 --seed-x -7 --seed-y -7",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/PATCH_EXECUTION_GUIDE.md",
+   "line": 191,
+   "command": "python3 src/robot_lab_maps/tools/resize_celisca_maps.py --factor 1.2 --check",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/PATCH_EXECUTION_GUIDE.md",
+   "line": 192,
+   "command": "python3 src/robot_lab_maps/tools/celisca_extents.py --align",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/PATCH_EXECUTION_GUIDE.md",
+   "line": 193,
+   "command": "python3 src/robot_lab_maps/tools/gen_mjcf_worlds.py --check",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/REMAINING_WORK_GUIDE.md",
+   "line": 133,
+   "command": "cd /workspace/molar/ros_ws/bumperbot_ws",
+   "kind": "cd",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/REMAINING_WORK_GUIDE.md",
+   "line": 134,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/REMAINING_WORK_GUIDE.md",
+   "line": 135,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/REMAINING_WORK_GUIDE.md",
+   "line": 136,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/REMAINING_WORK_GUIDE.md",
+   "line": 137,
+   "command": "git status --short --branch",
+   "kind": "git",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/REMAINING_WORK_GUIDE.md",
+   "line": 138,
+   "command": "git rev-parse HEAD",
+   "kind": "git",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/REMAINING_WORK_GUIDE.md",
+   "line": 139,
+   "command": "run_dir=$(mktemp -d \"$ROBOT_LAB_RUNTIME_ROOT/remaining-work-20261027-XXXXXX\")",
+   "kind": "substitution",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/STORAGE.md",
+   "line": 53,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/STORAGE.md",
+   "line": 54,
+   "command": "mkdir -p '$ROBOT_LAB_RUNTIME_ROOT/px4/runs'",
+   "kind": "mkdir",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/STORAGE.md",
+   "line": 55,
+   "command": "run_dir=$(mktemp -d \"$ROBOT_LAB_RUNTIME_ROOT/px4/runs/trial-XXXXXX\")",
+   "kind": "substitution",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/STORAGE.md",
+   "line": 56,
+   "command": "printf '%s\\n' '$run_dir'",
+   "kind": "printf",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/STORAGE.md",
+   "line": 69,
+   "command": "some_trial_command",
+   "kind": "other",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/STORAGE.md",
+   "line": 83,
+   "command": "df -h / /workspace",
+   "kind": "df",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/STORAGE.md",
+   "line": 84,
+   "command": "findmnt -T /workspace/molar/robot_lab_runtime",
+   "kind": "other",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/STORAGE.md",
+   "line": 85,
+   "command": "readlink -f /tmp/px4_form/px4_run.log",
+   "kind": "other",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/STORAGE.md",
+   "line": 86,
+   "command": "/workspace/molar/px4/PX4-Autopilot/build/px4_sitl_default/bin/px4 -h",
+   "kind": "other",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/TESTING.md",
+   "line": 49,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/TESTING.md",
+   "line": 50,
+   "command": "bash scripts/test_fast.sh",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/TESTING.md",
+   "line": 51,
+   "command": "bash scripts/test_tiers.sh --list",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/TESTING.md",
+   "line": 52,
+   "command": "bash scripts/test_tiers.sh fast",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/TESTING.md",
+   "line": 53,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/TESTING.md",
+   "line": 54,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/TESTING.md",
+   "line": 55,
+   "command": "bash scripts/test_tiers.sh physics",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/TESTING.md",
+   "line": 56,
+   "command": "bash scripts/test_tiers.sh integration",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/TESTING.md",
+   "line": 62,
+   "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 xvfb-run -a python3 -m pytest -q src/robot_lab_gui/test",
+   "kind": "python3 -m",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/TESTING.md",
+   "line": 70,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/TESTING.md",
+   "line": 71,
+   "command": "python3 scripts/check_documented_commands.py --output '$ROBOT_LAB_RUNTIME_ROOT/documented-commands.json'",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/WORKFLOW.md",
+   "line": 43,
+   "command": "cd /workspace/molar/ros_ws/bumperbot_ws",
+   "kind": "cd",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/WORKFLOW.md",
+   "line": 44,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/WORKFLOW.md",
+   "line": 45,
+   "command": "git rev-parse --short HEAD",
+   "kind": "git",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/WORKFLOW.md",
+   "line": 46,
+   "command": "git status --short --branch",
+   "kind": "git",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/WORKFLOW.md",
+   "line": 61,
+   "command": "scripts/test_fast.sh",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/WORKFLOW.md",
+   "line": 73,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/WORKFLOW.md",
+   "line": 74,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/WORKFLOW.md",
+   "line": 75,
+   "command": "bash scripts/test_tiers.sh integration",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/WORKFLOW.md",
+   "line": 86,
+   "command": "export 'PYTHONPATH=$PWD/src/robot_lab/robot_lab_registry:$PWD/src/robot_lab_utils:$PWD/src/robot_lab_adapter${PYTHONPATH:+:$PYTHONPATH}'",
+   "kind": "export",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/WORKFLOW.md",
+   "line": 87,
+   "command": "python3 -m robot_lab_registry.cli validate -c src/robot_lab/robot_lab_registry/config --cross-references",
+   "kind": "python3 -m",
+   "status": "ok"
+  },
+  {
+   "document": "docs/WORKFLOW.md",
+   "line": 98,
+   "command": "python3 -m robot_lab_registry.cli launch -c src/robot_lab/robot_lab_registry/config --composition '{\"robot_id\":\"bumperbot\",\"environment_id\":\"nav_empty\",\"simulator\":\"mujoco\",\"algorithm_ids\":{\"localization\":\"amcl\"}}'",
+   "kind": "python3 -m",
+   "status": "ok"
+  },
+  {
+   "document": "docs/WORKFLOW.md",
+   "line": 125,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/WORKFLOW.md",
+   "line": 126,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/WORKFLOW.md",
+   "line": 127,
+   "command": "export ROS_DOMAIN_ID=77",
+   "kind": "export",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/WORKFLOW.md",
+   "line": 128,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=loc simulator:=mujoco robot_model:=bumperbot map_name:=nav_empty gui:=false start_rviz:=false",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/README.md",
+   "line": 62,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/README.md",
+   "line": 63,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/README.md",
+   "line": 64,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/README.md",
+   "line": 65,
+   "command": "ros2 run robot_lab_gui robot_lab_gui",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/README.md",
+   "line": 128,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/README.md",
+   "line": 129,
+   "command": "bash scripts/test_tiers.sh fast",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/aerial-swarm.md",
+   "line": 63,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/aerial-swarm.md",
+   "line": 64,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/aerial-swarm.md",
+   "line": 65,
+   "command": "ros2 launch robot_lab_bringup aerial_swarm.launch.py map_name:=nav_empty gui:=true",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/amphibious-rover.md",
+   "line": 13,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/amphibious-rover.md",
+   "line": 14,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/amphibious-rover.md",
+   "line": 15,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=lab_amphibious simulator:=gazebo mode:=marine map_name:=amphibious_shore",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/amphibious-rover.md",
+   "line": 63,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=lab_amphibious simulator:=mujoco mode:=marine map_name:=amphibious_shore",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/bicycle-control.md",
+   "line": 82,
+   "command": "ros2 topic pub --once /car_parking/command std_msgs/msg/String '{data: \"{\\\"op\\\": \\\"park\\\", \\\"x\\\": 2.0, \\\"y\\\": 1.0, \\\"yaw\\\": 1.57}\"}'",
+   "kind": "ros2 topic",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/bicycle-control.md",
+   "line": 84,
+   "command": "ros2 topic echo /car_parking/state",
+   "kind": "ros2 topic",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/bicycle-control.md",
+   "line": 105,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/bicycle-control.md",
+   "line": 106,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/bicycle-control.md",
+   "line": 107,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/bicycle-control.md",
+   "line": 108,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=ackermann_car simulator:=mujoco mode:=nav map_name:=nav_obstacle control:=bicycle_pure_pursuit",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/bluerov2.md",
+   "line": 18,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/bluerov2.md",
+   "line": 19,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/bluerov2.md",
+   "line": 20,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/bluerov2.md",
+   "line": 21,
+   "command": "python3 scripts/provision_robot_counterparts.py --robot bluerov2_heavy --download",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/bluerov2.md",
+   "line": 22,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_bluerov2_heavy simulator:=gazebo mode:=marine map_name:=marine_tank allow_experimental_assets:=true",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/camera-object-targets.md",
+   "line": 17,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/camera-object-targets.md",
+   "line": 18,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/camera-object-targets.md",
+   "line": 19,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/camera-object-targets.md",
+   "line": 20,
+   "command": "python3 scripts/provision_mobile_manipulation_scene.py",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/camera-object-targets.md",
+   "line": 21,
+   "command": "colcon build --packages-select robot_lab_utils robot_lab_mujoco robot_lab_bringup robot_lab_gui",
+   "kind": "colcon",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/camera-object-targets.md",
+   "line": 22,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/camera-object-targets.md",
+   "line": 23,
+   "command": "ros2 run robot_lab_gui robot_lab_gui",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/concurrent-experiments.md",
+   "line": 98,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/concurrent-experiments.md",
+   "line": 99,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/concurrent-experiments.md",
+   "line": 100,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/concurrent-experiments.md",
+   "line": 101,
+   "command": "ros2 run robot_lab_benchmark robot-lab-concurrent /workspace/molar/robot_lab_runtime/experiments/jobs.json --output /workspace/molar/robot_lab_runtime/experiments/run-001 --parallel 1",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/concurrent-experiments.md",
+   "line": 124,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/concurrent-experiments.md",
+   "line": 125,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/concurrent-experiments.md",
+   "line": 126,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/concurrent-experiments.md",
+   "line": 127,
+   "command": "ros2 run robot_lab_benchmark robot-lab-concurrent /workspace/molar/robot_lab_runtime/experiments/jobs.json --output /workspace/molar/robot_lab_runtime/experiments/run-001 --parallel 1",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/concurrent-experiments.md",
+   "line": 162,
+   "command": "ros2 run robot_lab_benchmark robot-lab-concurrent /workspace/molar/robot_lab_runtime/experiments/jobs.json --write-manifest /workspace/molar/robot_lab_runtime/experiments/queue.json",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/concurrent-experiments.md",
+   "line": 166,
+   "command": "ros2 run robot_lab_benchmark robot-lab-concurrent /workspace/molar/robot_lab_runtime/experiments/run-001 --output /workspace/molar/robot_lab_runtime/experiments/run-001-replay --parallel 1",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/control.md",
+   "line": 747,
+   "command": "ros2 run robot_lab_algorithms pid_controller",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/control.md",
+   "line": 750,
+   "command": "ros2 run robot_lab_algorithms lqr_controller",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/control.md",
+   "line": 753,
+   "command": "ros2 run robot_lab_algorithms mpc_controller",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/control.md",
+   "line": 756,
+   "command": "ros2 run robot_lab_algorithms nonlinear_mpc",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/control.md",
+   "line": 759,
+   "command": "ros2 run robot_lab_algorithms feedback_linearization",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/control.md",
+   "line": 762,
+   "command": "ros2 run robot_lab_algorithms backstepping_controller",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/control_comparison.md",
+   "line": 40,
+   "command": "python3 scripts/r7_8_control_benchmark.py --out",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/control_comparison.md",
+   "line": 47,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=nav simulator:=gazebo robot_model:=bumperbot map_name:=nav_maze control:=lqr_controller",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/curves-terrain-concurrency.md",
+   "line": 10,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/curves-terrain-concurrency.md",
+   "line": 11,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/curves-terrain-concurrency.md",
+   "line": 12,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/curves-terrain-concurrency.md",
+   "line": 13,
+   "command": "ros2 run robot_lab_gui robot_lab_gui",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/fleet-and-swarm.md",
+   "line": 285,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/fleet-and-swarm.md",
+   "line": 286,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/fleet-and-swarm.md",
+   "line": 287,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/fleet-and-swarm.md",
+   "line": 288,
+   "command": "ros2 launch robot_lab_bringup shared_world.launch.py map_name:=nav_empty navigation:=true gui:=true rviz:=true",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/fleet-infrastructure.md",
+   "line": 154,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/fleet-infrastructure.md",
+   "line": 155,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/fleet-infrastructure.md",
+   "line": 156,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/fleet-infrastructure.md",
+   "line": 157,
+   "command": "source scripts/rmf_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/fleet-infrastructure.md",
+   "line": 158,
+   "command": "scripts/build_rmf_graph_fix.sh",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/fleet-infrastructure.md",
+   "line": 184,
+   "command": "python3 -m robot_lab_utils.fleet_energy_calibration --session alpha --output",
+   "kind": "python3 -m",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/global_planning_comparison.md",
+   "line": 49,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/global_planning_comparison.md",
+   "line": 50,
+   "command": "GOALS=3 ROBOT_RADIUS=0.12 scripts/planner_comparison.sh bumperbot nav_maze global_planning 'a_star_planner navfn_planner hybrid_a_star_planner state_lattice_planner rrt_planner rrt_star_planner prm_planner voronoi_planner' '11 23 37 41 53' local_planning:=pure_pursuit",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/global_planning_comparison.md",
+   "line": 53,
+   "command": "python3 scripts/planner_comparison_report.py report.md",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/go2.md",
+   "line": 36,
+   "command": "cd /workspace/molar/ros_ws/bumperbot_ws",
+   "kind": "cd",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/go2.md",
+   "line": 37,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/go2.md",
+   "line": 38,
+   "command": "ROBOT_LAB_TUTORIAL_RUN_DIR=$(mktemp -d \"$ROBOT_LAB_RUNTIME_ROOT/go2-tutorial-XXXXXX\")",
+   "kind": "substitution",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/go2.md",
+   "line": 39,
+   "command": "export ROBOT_LAB_TUTORIAL_RUN_DIR",
+   "kind": "export",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/go2.md",
+   "line": 40,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/go2.md",
+   "line": 41,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/go2.md",
+   "line": 42,
+   "command": "export ROS_DOMAIN_ID=78",
+   "kind": "export",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/go2.md",
+   "line": 58,
+   "command": "python3 docs/status/evidence/r52-go2-2026-09-25/probe_stance.py --duration 7 --drive-vx 0.25 --drive-start 1 --drive-end",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/go2.md",
+   "line": 65,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=loc simulator:=mujoco robot_model:=unitree_go2 map_name:=nav_empty gui:=false start_rviz:=false go2_policy_path:=auto",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/go2.md",
+   "line": 85,
+   "command": "python3 docs/status/evidence/r52-go2-2026-09-25/probe_stance.py --duration 7 --drive-wz 0.5 --drive-start 1 --drive-end 4 --drop-command-after-drive",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/go2.md",
+   "line": 104,
+   "command": "python3 docs/status/evidence/r52-go2-2026-09-25/probe_stance.py --duration 7 --drive-vx -0.25 --drive-start 1 --drive-end",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/go2.md",
+   "line": 114,
+   "command": "docs/status/evidence/r52-go2-policy-2026-09-25/run_flat_ground_suite.sh --out-dir '$ROBOT_LAB_TUTORIAL_RUN_DIR/go2-flat-suite' --domain-base 211 --map inverse",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/go2.md",
+   "line": 158,
+   "command": "ROS_DOMAIN_ID=231 FORCE_N=35.0 docs/status/evidence/r52-go2-policy-2026-09-25/run_perturbation_trial.sh '$ROBOT_LAB_TUTORIAL_RUN_DIR/go2-perturbation'",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/go2.md",
+   "line": 191,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=loc simulator:=mujoco robot_model:=unitree_go2 map_name:=nav_empty go2_policy_path:=auto enable_fall_recovery:=true fall_recovery_timeout_s:=8.0",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/go2.md",
+   "line": 265,
+   "command": "FORCE_N=0.0 SPAWN_PITCH=1.4 FALL_RECOVERY=true FALL_RECOVERY_TIMEOUT_S=8.0 DURATION_S=20 docs/status/evidence/r52-go2-policy-2026-09-25/run_perturbation_trial.sh '$ROBOT_LAB_TUTORIAL_RUN_DIR/placed_pitch'",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/go2.md",
+   "line": 355,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=loc simulator:=mujoco robot_model:=unitree_go2 map_name:=nav_empty go2_policy_path:=auto enable_fall_recovery:=true go2_recovery_policy_path:=auto fall_recovery_timeout_s:=8.0",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/gui-quickstart.md",
+   "line": 6,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/gui-quickstart.md",
+   "line": 7,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/gui-quickstart.md",
+   "line": 8,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/gui-quickstart.md",
+   "line": 9,
+   "command": "ros2 run robot_lab_gui robot_lab_gui",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/gui-workspace.md",
+   "line": 32,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/gui-workspace.md",
+   "line": 33,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/gui-workspace.md",
+   "line": 34,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/gui-workspace.md",
+   "line": 35,
+   "command": "ros2 run robot_lab_gui robot_lab_gui",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/husky.md",
+   "line": 19,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/husky.md",
+   "line": 20,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/husky.md",
+   "line": 21,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/husky.md",
+   "line": 22,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_husky simulator:=mujoco map_name:=nav_empty mode:=display gui:=true",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/index.md",
+   "line": 22,
+   "command": "test -d src/robot_lab_algorithms/robot_lab_algorithms",
+   "kind": "test",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/index.md",
+   "line": 23,
+   "command": "export 'PYTHONPATH=$PWD/src/robot_lab_algorithms${PYTHONPATH:+:$PYTHONPATH}'",
+   "kind": "export",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/index.md",
+   "line": 24,
+   "command": "export PYTHONDONTWRITEBYTECODE=1",
+   "kind": "export",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/index.md",
+   "line": 87,
+   "command": "ros2 run robot_lab_registry robot-lab list experiments",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/index.md",
+   "line": 88,
+   "command": "ros2 run robot_lab_registry robot-lab validate -c src/robot_lab/robot_lab_registry/config --cross-references",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/legged-policies.md",
+   "line": 62,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/legged-policies.md",
+   "line": 62,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/legged-policies.md",
+   "line": 63,
+   "command": "export ROS_DOMAIN_ID=42",
+   "kind": "export",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/legged-policies.md",
+   "line": 64,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=loc simulator:=mujoco map_name:=nav_empty robot_model:=unitree_go2 legged_policy:=go2_himloco gui:=false",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/legged-policies.md",
+   "line": 74,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=loc simulator:=isaac map_name:=nav_empty robot_model:=unitree_g1_29dof gui:=false",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/legged-policies.md",
+   "line": 112,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=nav simulator:=mujoco map_name:=nav_obstacle robot_model:=unitree_go2 gui:=false",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/legged-policies.md",
+   "line": 184,
+   "command": "scripts/slam_mapping_check.sh mujoco unitree_a1 nav_obstacle /path/to/out.json",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/legged-policies.md",
+   "line": 208,
+   "command": "python3 -m robot_lab_utils.terrain_generator --spec docs/status/evidence/v4-terrain-nav-2026-12-18/generated_hills_legged.spec.json",
+   "kind": "python3 -m",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/legged-policies.md",
+   "line": 210,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=nav simulator:=isaac map_name:=generated_hills_legged robot_model:=unitree_go2 gui:=false",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/legged-policies.md",
+   "line": 242,
+   "command": "python3 scripts/run_with_launch.py --log run.log --warmup 3 --launch 'robot_model:=unitree_go2 simulator:=mujoco mode:=loc map_name:=nav_empty  legged_policy:=go2_himloco  legged_recovery_policy:=/workspace/molar/robot_lab_runtime/training/go2_get_up_roll_r2/policy  go2_perturbation_force_n:=200 go2_perturbation_start_s:=10 go2_perturbation_duration_s:=0.2' -- python3 scripts/screen_get_up.py --stand-height 0.32 --seconds 40 --drive 0.3",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/legged-policy-training.md",
+   "line": 29,
+   "command": "'RUN=$ROBOT_LAB_RUNTIME_ROOT/training/go2_walk_1'",
+   "kind": "assignment",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/legged-policy-training.md",
+   "line": 30,
+   "command": "ros2 run robot_lab_adapter legged-train train --robot unitree_go2 --task walk --envs 512 --iterations 1500 --out '$RUN'",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/legged-policy-training.md",
+   "line": 31,
+   "command": "ros2 run robot_lab_adapter legged-train evaluate --policy-dir '$RUN/policy' --task walk --commands '0.5,0,0;0,0,0.8;0,0,0'",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/legged-policy-training.md",
+   "line": 139,
+   "command": "cd /workspace/molar/ros_ws/bumperbot_ws",
+   "kind": "cd",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/legged-policy-training.md",
+   "line": 140,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/legged-policy-training.md",
+   "line": 140,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/legged-policy-training.md",
+   "line": 140,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/legged-policy-training.md",
+   "line": 141,
+   "command": "ros2 run robot_lab_gui robot_lab_gui",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/legged-policy-training.md",
+   "line": 168,
+   "command": "'RUN=$ROBOT_LAB_RUNTIME_ROOT/training/go2_walk_1'",
+   "kind": "assignment",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/legged-policy-training.md",
+   "line": 169,
+   "command": "ros2 run robot_lab_adapter legged-train train --robot unitree_go2 --task walk --envs 512 --iterations 1500 --out '$RUN'",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/legged-policy-training.md",
+   "line": 170,
+   "command": "ros2 run robot_lab_adapter legged-train evaluate --policy-dir '$RUN/policy' --task walk --commands '0.5,0,0;0,0,0.8;0,0,0'",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/legged-policy-training.md",
+   "line": 171,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=loc simulator:=mujoco map_name:=nav_empty robot_model:=unitree_go2 'legged_policy:=$RUN/policy' gui:=false",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/local_planning.md",
+   "line": 481,
+   "command": "ros2 run robot_lab_algorithms dwb_local_planner",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/local_planning.md",
+   "line": 484,
+   "command": "ros2 run robot_lab_algorithms regulated_pure_pursuit",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/local_planning.md",
+   "line": 487,
+   "command": "ros2 run robot_lab_algorithms teb_local_planner",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/local_planning.md",
+   "line": 490,
+   "command": "ros2 run robot_lab_algorithms mppi_local_planner",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/local_planning.md",
+   "line": 493,
+   "command": "ros2 run robot_lab_algorithms follow_the_gap",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/local_planning_comparison.md",
+   "line": 44,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/local_planning_comparison.md",
+   "line": 45,
+   "command": "GOALS=3 ROBOT_RADIUS=0.12 scripts/planner_comparison.sh bumperbot nav_maze local_planning 'pure_pursuit dwb_local_planner mppi_controller regulated_pure_pursuit follow_the_gap' '11 23 37 41 53' global_planning:=a_star_planner",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/local_planning_comparison.md",
+   "line": 48,
+   "command": "python3 scripts/planner_comparison_report.py report.md",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/localization.md",
+   "line": 254,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/localization.md",
+   "line": 255,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/localization.md",
+   "line": 256,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/localization.md",
+   "line": 259,
+   "command": "ros2 run robot_lab_algorithms dead_reckoning",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/localization.md",
+   "line": 262,
+   "command": "ros2 run robot_lab_algorithms amcl",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/localization.md",
+   "line": 265,
+   "command": "ros2 run robot_lab_algorithms icp_localization",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/localization.md",
+   "line": 268,
+   "command": "ros2 run robot_lab_algorithms ndt_localization",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/localization.md",
+   "line": 271,
+   "command": "ros2 run robot_lab_algorithms rgbd_slam_localization",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/localization.md",
+   "line": 284,
+   "command": "ros2 run robot_lab_algorithms dead_reckoning",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/localization.md",
+   "line": 287,
+   "command": "ros2 run robot_lab_algorithms amcl",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/localization.md",
+   "line": 290,
+   "command": "ros2 run robot_lab_algorithms icp_localization",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/localization.md",
+   "line": 293,
+   "command": "ros2 run robot_lab_algorithms ndt_localization",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/localization.md",
+   "line": 296,
+   "command": "ros2 run robot_lab_algorithms rgbd_slam_localization",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/localization_comparison.md",
+   "line": 41,
+   "command": "python3 scripts/r7_3_localization_benchmark.py --out Gazebo trace.json",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/localization_comparison.md",
+   "line": 48,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=nav simulator:=gazebo robot_model:=bumperbot map_name:=nav_maze localization:=plicp_localization",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/mapped-drone-planning.md",
+   "line": 39,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/mapped-drone-planning.md",
+   "line": 40,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/mapped-drone-planning.md",
+   "line": 41,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/mapped-drone-planning.md",
+   "line": 42,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=px4_x500 simulator:=gazebo mode:=flight map_name:=nav_empty px4_vehicle:=x500_depth aerial_mapping:=rtabmap aerial_obstacles:=mapped_depth",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/mapped-drone-planning.md",
+   "line": 155,
+   "command": "python3 scripts/qualify_drone_moving.py --map aerial_moving_reactive --reactive-walkers --output /workspace/molar/robot_lab_runtime/my-reactive-flight",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/mapped-drone-planning.md",
+   "line": 173,
+   "command": "python3 scripts/qualify_drone_moving.py --map aerial_moving_traffic --traffic --output /workspace/molar/robot_lab_runtime/my-traffic-flight",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/marine-rov.md",
+   "line": 96,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=lab_rov simulator:=gazebo mode:=marine map_name:=marine_tank",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/molar-hri-simulation.md",
+   "line": 24,
+   "command": "cd /workspace/molar/ros_ws/bumperbot_ws",
+   "kind": "cd",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/molar-hri-simulation.md",
+   "line": 25,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/molar-hri-simulation.md",
+   "line": 26,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/molar-hri-simulation.md",
+   "line": 27,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/molar-hri-simulation.md",
+   "line": 28,
+   "command": "ros2 run robot_lab_gui robot_lab_gui",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/molar-hri-simulation.md",
+   "line": 200,
+   "command": "ros2 topic echo --once /molar/articulation/state std_msgs/msg/String",
+   "kind": "ros2 topic",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/molar-hri-simulation.md",
+   "line": 201,
+   "command": "ros2 topic info -v /molar/articulation/state",
+   "kind": "ros2 topic",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/molar-hri-simulation.md",
+   "line": 259,
+   "command": "cd /workspace/molar/ros_ws/bumperbot_ws",
+   "kind": "cd",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/molar-hri-simulation.md",
+   "line": 260,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/molar-hri-simulation.md",
+   "line": 261,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/molar-hri-simulation.md",
+   "line": 262,
+   "command": "python3 scripts/provision_celisca_detailed.py --source /workspace/molar_voice_super_gui_redesign/simulation/celisca --runtime-root /workspace/molar/robot_lab_runtime",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/molar-hri-simulation.md",
+   "line": 336,
+   "command": "python3 scripts/molar_station_transfer_check.py --simulator gazebo --out gazebo.json",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/molar-hri-simulation.md",
+   "line": 337,
+   "command": "python3 scripts/molar_station_transfer_check.py --simulator mujoco --out mujoco.json",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/multi-leg-gaits.md",
+   "line": 43,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=hexapod_ros2 simulator:=mujoco mode:=gait map_name:=nav_empty gait_task:=slam",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/multi-leg-gaits.md",
+   "line": 47,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=hexapod_ros2 simulator:=mujoco mode:=gait map_name:=nav_empty gait_task:=nav gait_map_yaml:=/workspace/.../map.yaml",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/multi-leg-gaits.md",
+   "line": 113,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=lab_octopod simulator:=mujoco mode:=gait map_name:=nav_empty",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/myagv-pro.md",
+   "line": 25,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/myagv-pro.md",
+   "line": 26,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/myagv-pro.md",
+   "line": 27,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/myagv-pro.md",
+   "line": 28,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_elephant_myagv_pro simulator:=gazebo mode:=display map_name:=nav_empty",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/myagv-pro.md",
+   "line": 47,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_elephant_myagv_pro_rollers simulator:=isaac mode:=display map_name:=nav_empty",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/myagv-pro.md",
+   "line": 74,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_elephant_myagv_pro_pro630 simulator:=pybullet mode:=display map_name:=nav_empty",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/myagv-pro.md",
+   "line": 176,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/myagv-pro.md",
+   "line": 177,
+   "command": "xvfb-run -a python3 scripts/qualify_urdf_arm_gui.py --robot asset_elephant_myagv_pro_pro630_f100 --simulator isaac --mode display --map mobile_fetch_lab_f100 --experimental --pick-place fetch_block drop_table --task-timeout 1500 --output '$ROBOT_LAB_RUNTIME_ROOT/f100-isaac-gui'",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/myagv-pro.md",
+   "line": 283,
+   "command": "python3 scripts/provision_myagv_pro.py --download",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/myagv-pro.md",
+   "line": 284,
+   "command": "python3 scripts/provision_myagv_pro.py --download --variant rollers",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/myagv-pro.md",
+   "line": 285,
+   "command": "python3 scripts/provision_myagv_pro.py --download --variant pro630",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/myagv-pro.md",
+   "line": 286,
+   "command": "python3 scripts/provision_myagv_pro.py --download --variant pro630-f100",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/native-arm-planning.md",
+   "line": 65,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/native-arm-planning.md",
+   "line": 66,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/native-arm-planning.md",
+   "line": 67,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/native-arm-planning.md",
+   "line": 68,
+   "command": "colcon build --packages-select robot_lab_utils robot_lab_mujoco robot_lab_bringup robot_lab_gui --symlink-install",
+   "kind": "colcon",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/native-arm-planning.md",
+   "line": 69,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/native-arm-planning.md",
+   "line": 70,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=menagerie_universal_robots_ur5e simulator:=mujoco mode:=display map_name:=nav_empty enable_native_articulation:=true arm_planning:=native_moveit",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/native-controls.md",
+   "line": 56,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=policy_unitree_g1 simulator:=mujoco mode:=display map_name:=nav_empty enable_native_locomotion:=true",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/native-controls.md",
+   "line": 143,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/native-controls.md",
+   "line": 144,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/native-controls.md",
+   "line": 145,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/native-controls.md",
+   "line": 146,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=stretch simulator:=mujoco map_name:=nav_empty mode:=display gui:=false start_rviz:=false enable_joystick:=false",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/native-controls.md",
+   "line": 158,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=menagerie_hello_robot_stretch_3 simulator:=mujoco mode:=display map_name:=nav_empty enable_native_mobile:=true native_task:=nav",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/native-hand-controls.md",
+   "line": 58,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/native-hand-controls.md",
+   "line": 59,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=menagerie_shadow_dexee simulator:=mujoco mode:=display map_name:=nav_empty enable_native_articulation:=true",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/native-hand-controls.md",
+   "line": 155,
+   "command": "xvfb-run -a -s '-screen 0 1600x1000x24' python3 scripts/qualify_native_hand_gui.py --robot menagerie_shadow_dexee --output /workspace/molar/robot_lab_runtime/hands/dexee",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/native-hand-controls.md",
+   "line": 164,
+   "command": "xvfb-run -a -s '-screen 0 1600x1000x24' python3 scripts/qualify_native_hand_gui.py --robot menagerie_robotiq_2f85 --output /workspace/molar/robot_lab_runtime/hands/robotiq",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/native-hand-controls.md",
+   "line": 272,
+   "command": "python3 scripts/provision_allegro_bench.py --download",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/native-hand-controls.md",
+   "line": 273,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_allegro_bench simulator:=pybullet mode:=display map_name:=allegro_bench",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/native-hand-controls.md",
+   "line": 275,
+   "command": "python3 docs/status/evidence/r58-allegro-urdf-2026-12-10/allegro_cycle.py",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/native-hand-controls.md",
+   "line": 294,
+   "command": "python3 scripts/provision_hand_bench.py leap --download",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/native-hand-controls.md",
+   "line": 295,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_leap_bench simulator:=pybullet mode:=display map_name:=leap_bench",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/native-hand-controls.md",
+   "line": 297,
+   "command": "python3 docs/status/evidence/r58-leap-urdf-2026-12-17/hand_cycle.py leap_bench",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/native-object-tasks.md",
+   "line": 20,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/native-object-tasks.md",
+   "line": 21,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/native-object-tasks.md",
+   "line": 22,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/native-object-tasks.md",
+   "line": 23,
+   "command": "python3 scripts/provision_mobile_manipulation_scene.py",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/panda_arm.md",
+   "line": 28,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/panda_arm.md",
+   "line": 29,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/panda_arm.md",
+   "line": 30,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/panda_arm.md",
+   "line": 31,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=menagerie_franka_emika_panda simulator:=mujoco mode:=display map_name:=nav_empty arm_control:=panda arm_planning:=moveit",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/perception.md",
+   "line": 145,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/perception.md",
+   "line": 146,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/perception.md",
+   "line": 147,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/perception.md",
+   "line": 150,
+   "command": "ros2 run robot_lab_algorithms obstacle_detector",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/perception.md",
+   "line": 153,
+   "command": "ros2 run robot_lab_algorithms euclidean_clusterer",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/perception.md",
+   "line": 156,
+   "command": "ros2 run robot_lab_algorithms dbscan_clusterer",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/perception.md",
+   "line": 159,
+   "command": "ros2 run robot_lab_algorithms ransac_ground_removal",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/perception.md",
+   "line": 162,
+   "command": "ros2 run robot_lab_algorithms pointcloud_segmenter",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/perception.md",
+   "line": 175,
+   "command": "ros2 run robot_lab_algorithms obstacle_detector",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/perception.md",
+   "line": 178,
+   "command": "ros2 run robot_lab_algorithms euclidean_clusterer",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/perception.md",
+   "line": 181,
+   "command": "ros2 run robot_lab_algorithms dbscan_clusterer",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/perception.md",
+   "line": 184,
+   "command": "ros2 run robot_lab_algorithms ransac_ground_removal",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/perception.md",
+   "line": 187,
+   "command": "ros2 run robot_lab_algorithms pointcloud_segmenter",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/perception_comparison.md",
+   "line": 49,
+   "command": "python3 scripts/r7_2_perception_benchmark.py --out",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/perception_comparison.md",
+   "line": 55,
+   "command": "'SIDECAR=install/robot_lab_algorithms/lib/robot_lab_algorithms/depth_image_to_pointcloud  --ros-args -p use_sim_time:=true & python3 scripts/r7_2_depth_live.py --map nav_obstacle  --topic /perception/depth_points --out depth.json & wait' 'CHECK_ARGS=--speed 0.3 --min-speed 0.1 --turn-in-place --radius 0.3' scripts/slam_mapping_check.sh mujoco bumperbot nav_obstacle drive.json odometry_source:=wheels",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/perception_comparison.md",
+   "line": 66,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=nav simulator:=gazebo robot_model:=bumperbot map_name:=nav_obstacle perception:=scan_clusterer",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/planning.md",
+   "line": 586,
+   "command": "ros2 run robot_lab_algorithms dijkstra_planner",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/planning.md",
+   "line": 589,
+   "command": "ros2 run robot_lab_algorithms a_star_planner",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/planning.md",
+   "line": 592,
+   "command": "ros2 run robot_lab_algorithms rrt_planner",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/px4_x500.md",
+   "line": 156,
+   "command": "cd /workspace/molar/ros_ws/bumperbot_ws",
+   "kind": "cd",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/px4_x500.md",
+   "line": 157,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/px4_x500.md",
+   "line": 158,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/px4_x500.md",
+   "line": 159,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/px4_x500.md",
+   "line": 160,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=px4_x500 simulator:=gazebo mode:=flight map_name:=nav_empty gui:=true start_rviz:=true",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/px4_x500.md",
+   "line": 175,
+   "command": "ros2 service call /px4/takeoff_check std_srvs/srv/Trigger '{}'",
+   "kind": "ros2 service",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/px4_x500.md",
+   "line": 177,
+   "command": "ros2 service call /px4/takeoff std_srvs/srv/Trigger '{}'",
+   "kind": "ros2 service",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/px4_x500.md",
+   "line": 178,
+   "command": "ros2 topic echo /px4/status",
+   "kind": "ros2 topic",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/px4_x500.md",
+   "line": 179,
+   "command": "ros2 topic pub --once /px4/goal geometry_msgs/msg/PoseStamped '{header: {frame_id: map}, pose: {position: {x: 1.0, y: 1.0, z: 3.2}, orientation: {w: 1.0}}}'",
+   "kind": "ros2 topic",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/px4_x500.md",
+   "line": 181,
+   "command": "ros2 service call /px4/hold std_srvs/srv/Trigger '{}'",
+   "kind": "ros2 service",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/px4_x500.md",
+   "line": 182,
+   "command": "ros2 service call /px4/land std_srvs/srv/Trigger '{}'",
+   "kind": "ros2 service",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/px4_x500.md",
+   "line": 209,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=px4_iris simulator:=pybullet mode:=flight map_name:=aerial_course",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/px4_x500.md",
+   "line": 228,
+   "command": "python3 scripts/probe_flight_spawns.py --output probe.json",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/px4_x500.md",
+   "line": 254,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/px4_x500.md",
+   "line": 255,
+   "command": "python3 -m venv --system-site-packages '$ROBOT_LAB_RUNTIME_ROOT/px4/venv'",
+   "kind": "python3 -m",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/px4_x500.md",
+   "line": 256,
+   "command": "'$ROBOT_LAB_RUNTIME_ROOT/px4/venv/bin/python3' -m pip install pymavlink==2.4.50",
+   "kind": "other",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/px4_x500.md",
+   "line": 257,
+   "command": "colcon build --symlink-install --packages-select robot_lab_registry robot_lab_utils robot_lab_adapter robot_lab_bringup robot_lab_robots robot_lab_gui",
+   "kind": "colcon",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/real-world-import.md",
+   "line": 28,
+   "command": "python3 -m robot_lab_utils.real_world_import rostock_centre --bbox 54.0874 12.1382 54.0901 12.1428 --samples 257 '[--people' '--traffic]'",
+   "kind": "python3 -m",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/real-world-import.md",
+   "line": 30,
+   "command": "python3 -m robot_lab_utils.real_world_import rostock_centre --check",
+   "kind": "python3 -m",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/real-world-import.md",
+   "line": 80,
+   "command": "python3 scripts/terrain_support_probe.py --terrain rostock_centre --output /workspace/molar/robot_lab_runtime/probe-rostock",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/rgbd-object-targets.md",
+   "line": 65,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/rgbd-object-targets.md",
+   "line": 66,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/rgbd-object-targets.md",
+   "line": 67,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/rgbd-object-targets.md",
+   "line": 68,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=menagerie_hello_robot_stretch simulator:=mujoco mode:=display map_name:=mobile_manipulation_lab_unmarked allow_experimental_assets:=true enable_native_mobile:=true native_task:=display object_rgbd:=auto",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/robot-vacuum.md",
+   "line": 94,
+   "command": "ros2 service call /vacuum/start std_srvs/srv/Trigger",
+   "kind": "ros2 service",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/robot-vacuum.md",
+   "line": 95,
+   "command": "ros2 topic pub --once /vacuum/command std_msgs/String 'data: '\"'\"'{\"cmd\": \"start\", \"mode\": \"rooms\", \"rooms\": [2, 4], \"suction\": \"turbo\"}'\"'\"''",
+   "kind": "ros2 topic",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/robot-vacuum.md",
+   "line": 102,
+   "command": "scripts/sim_vacuum_mission.sh gazebo oomwoo small_house out.json '{\"mode\": \"zones\", \"zones\": [[4.0, -3.5, 7.5, -0.5]]}'",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/scan-cloud-conversion.md",
+   "line": 23,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/scan-cloud-conversion.md",
+   "line": 24,
+   "command": "python3 scripts/provision_perception_runtime.py",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/scan-cloud-conversion.md",
+   "line": 25,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/scan-cloud-conversion.md",
+   "line": 26,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/scan-cloud-conversion.md",
+   "line": 27,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/scan-cloud-conversion.md",
+   "line": 28,
+   "command": "ros2 pkg executables pointcloud_to_laserscan",
+   "kind": "ros2 pkg",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/scan-cloud-conversion.md",
+   "line": 29,
+   "command": "ros2 run robot_lab_gui robot_lab_gui",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/scan-cloud-conversion.md",
+   "line": 43,
+   "command": "ros2 run pointcloud_to_laserscan laserscan_to_pointcloud_node --ros-args -r scan_in:=/scan -r cloud:=/cloud",
+   "kind": "ros2 run",
+   "status": "failed",
+   "problems": [
+    "no package pointcloud_to_laserscan in src or on AMENT_PREFIX_PATH"
+   ]
+  },
+  {
+   "document": "docs/tutorials/sensor-faults.md",
+   "line": 32,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py simulator:=gazebo robot_model:=bumperbot map_name:=nav_obstacle sensor_faults:=/path/scenario.yaml",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/sensor_fusion.md",
+   "line": 398,
+   "command": "ros2 run robot_lab_algorithms mahony_filter",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/sensor_fusion.md",
+   "line": 401,
+   "command": "ros2 run robot_lab_algorithms madgwick_filter",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/sensor_fusion.md",
+   "line": 404,
+   "command": "ros2 run robot_lab_algorithms wheel_imu_fusion",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/sensor_fusion_comparison.md",
+   "line": 44,
+   "command": "python3 scripts/r7_5_fusion_benchmark.py --out",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/sensor_fusion_comparison.md",
+   "line": 45,
+   "command": "scripts/r7_5_attitude_replay.sh",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/source-octopod.md",
+   "line": 19,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/source-octopod.md",
+   "line": 20,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/source-octopod.md",
+   "line": 21,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/source-octopod.md",
+   "line": 22,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_light_robotics_octopod simulator:=mujoco mode:=display map_name:=none enable_native_locomotion:=true",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/source-octopod.md",
+   "line": 59,
+   "command": "python3 scripts/provision_robot_counterparts.py --robot octopod --download",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/state_estimation.md",
+   "line": 407,
+   "command": "ros2 run robot_lab_algorithms linear_kalman_filter",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/state_estimation.md",
+   "line": 410,
+   "command": "ros2 run robot_lab_algorithms ekf_3d_estimator",
+   "kind": "ros2 run",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/state_estimation_comparison.md",
+   "line": 41,
+   "command": "python3 scripts/r7_4_state_estimation_benchmark.py --out",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/state_estimation_comparison.md",
+   "line": 47,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=nav simulator:=gazebo robot_model:=bumperbot map_name:=nav_maze state_estimation:=motion_model_estimator",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/state_estimation_comparison.md",
+   "line": 49,
+   "command": "ros2 topic echo /odometry/imm",
+   "kind": "ros2 topic",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/summit-steel.md",
+   "line": 17,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/summit-steel.md",
+   "line": 18,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/summit-steel.md",
+   "line": 19,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/summit-steel.md",
+   "line": 20,
+   "command": "python3 scripts/provision_robot_counterparts.py --robot summit_steel --download",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/summit-steel.md",
+   "line": 21,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_robotnik_summit_steel simulator:=gazebo mode:=display map_name:=nav_empty",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/surface-vessel.md",
+   "line": 19,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/surface-vessel.md",
+   "line": 20,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/surface-vessel.md",
+   "line": 21,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/surface-vessel.md",
+   "line": 22,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=lab_usv simulator:=gazebo mode:=marine map_name:=surface_harbor marine_slam:=true",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/terrain-generation.md",
+   "line": 39,
+   "command": "python3 -m robot_lab_utils.terrain_generator my_crater --style crater --relief-m 4 --roughness 0.3",
+   "kind": "python3 -m",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/terrain-generation.md",
+   "line": 40,
+   "command": "python3 -m robot_lab_utils.terrain_generator my_crater --check",
+   "kind": "python3 -m",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/terrain-generation.md",
+   "line": 105,
+   "command": "python3 scripts/terrain_support_probe.py --terrain my_ridges --output /workspace/molar/robot_lab_runtime/terrain-probe-my_ridges",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/terrain-generation.md",
+   "line": 115,
+   "command": "python3 scripts/terrain_drive_probe.py --terrain generated_hills --robot ackermann_car --simulators gazebo,mujoco --headings 0,90 --distance 8 --output /workspace/molar/robot_lab_runtime/terrain-drive-car",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/tethys-auv.md",
+   "line": 96,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=tethys_auv simulator:=gazebo mode:=marine map_name:=marine_reef",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/tethys-auv.md",
+   "line": 103,
+   "command": "ros2 launch robot_lab_bringup auv_simulator.launch.py simulator:=mujoco map_name:=marine_tank",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/tiago.md",
+   "line": 27,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/tiago.md",
+   "line": 28,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/tiago.md",
+   "line": 29,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/tiago.md",
+   "line": 30,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_pal_tiago simulator:=mujoco mode:=display map_name:=nav_empty",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/tiago.md",
+   "line": 226,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/tiago.md",
+   "line": 227,
+   "command": "python3 scripts/provision_tiago.py --download",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/tracked-vehicle.md",
+   "line": 11,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=lab_tracked mode:=nav map_name:=nav_obstacle simulator:=mujoco",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/turtlebot3.md",
+   "line": 32,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/turtlebot3.md",
+   "line": 33,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/turtlebot3.md",
+   "line": 34,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/turtlebot3.md",
+   "line": 35,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_turtlebot3_burger simulator:=mujoco map_name:=nav_empty mode:=display gui:=true",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/turtlebot3.md",
+   "line": 112,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/turtlebot3.md",
+   "line": 113,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/turtlebot3.md",
+   "line": 114,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/turtlebot3.md",
+   "line": 115,
+   "command": "python3 scripts/provision_extension_assets.py --kind robots --source turtlebot3_vendor",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/turtlebot3.md",
+   "line": 117,
+   "command": "python3 scripts/provision_extension_assets.py --kind robots --source turtlebot3_vendor --no-download",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/turtlebot4.md",
+   "line": 33,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/turtlebot4.md",
+   "line": 34,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/turtlebot4.md",
+   "line": 35,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/turtlebot4.md",
+   "line": 36,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_turtlebot4_standard simulator:=mujoco map_name:=nav_empty mode:=display gui:=true",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/turtlebot4.md",
+   "line": 64,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/turtlebot4.md",
+   "line": 65,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/turtlebot4.md",
+   "line": 66,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/turtlebot4.md",
+   "line": 67,
+   "command": "python3 scripts/provision_extension_assets.py --kind robots --source turtlebot4_vendor",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/urdf-arm-pick-place.md",
+   "line": 33,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/urdf-arm-pick-place.md",
+   "line": 33,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/urdf-arm-pick-place.md",
+   "line": 33,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/urdf-arm-pick-place.md",
+   "line": 34,
+   "command": "python3 scripts/run_with_launch.py --log run.log --launch 'robot_model:=asset_franka_panda_panda simulator:=pybullet mode:=display map_name:=arm_pick_place_lab' -- python3 scripts/arm_pick_place_check.py --object pickup_cube --support place_table",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/urdf-arm-pick-place.md",
+   "line": 154,
+   "command": "python3 scripts/replay_pick_place_rgbd.py '$sample'",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/urdf-arm-pick-place.md",
+   "line": 155,
+   "command": "python3 scripts/replay_pick_place_rgbd.py '$sample' --simulator isaac --targets src/robot_lab_maps/maps/mobile_fetch_lab/rgbd_boxes.yaml",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/urdf-arm-pick-place.md",
+   "line": 166,
+   "command": "python3 scripts/replay_pick_place_rgbd.py '$sample' --simulator gazebo --targets src/robot_lab_maps/maps/arm_pick_place_compound_mesh/rgbd_targets.yaml",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/urdf-arm-pick-place.md",
+   "line": 272,
+   "command": "python3 scripts/run_with_launch.py --log run.log --launch 'robot_model:=asset_pal_tiago simulator:=mujoco mode:=display map_name:=mobile_fetch_lab' -- python3 scripts/arm_pick_place_check.py --robot asset_pal_tiago --object fetch_block --support drop_table --probe-interlock",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/vacuum-camera.md",
+   "line": 74,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/vacuum-camera.md",
+   "line": 75,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/vacuum-camera.md",
+   "line": 76,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/vacuum-camera.md",
+   "line": 77,
+   "command": "export 'TORCH_HOME=$ROBOT_LAB_RUNTIME_ROOT/torch'",
+   "kind": "export",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/vacuum-camera.md",
+   "line": 79,
+   "command": "python3 scripts/capture_vacuum_detector_data.py --out '$ROBOT_LAB_RUNTIME_ROOT/vacuum-camera-data' --scene house-a-layout-1 --split train --frames 100 --timeout 300",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/vacuum-camera.md",
+   "line": 87,
+   "command": "python3 scripts/capture_vacuum_detector_data.py --out '$ROBOT_LAB_RUNTIME_ROOT/vacuum-camera-data' --scene house-b-layout-2 --split val --frames 40 --timeout 180",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/vacuum-camera.md",
+   "line": 111,
+   "command": "python3 scripts/train_vacuum_detector.py --data '$ROBOT_LAB_RUNTIME_ROOT/vacuum-camera-data' --out '$ROBOT_LAB_RUNTIME_ROOT/vacuum-camera-model' --epochs 8 --batch 2 --device cpu",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/vacuum-camera.md",
+   "line": 136,
+   "command": "python3 scripts/provision_vacuum_detector.py --checkpoint '$ROBOT_LAB_RUNTIME_ROOT/vacuum-camera-model/vacuum_detector.pt' --data '$ROBOT_LAB_RUNTIME_ROOT/vacuum-camera-data'",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/vacuum-camera.md",
+   "line": 150,
+   "command": "ros2 launch robot_lab_bringup simulated_room_vacuum.launch.py robot_model:=oomwoo map_name:=small_house simulator:=gazebo controller:=cleaning vacuum_detector:=learned vacuum_detector_model:=auto",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/wamv.md",
+   "line": 21,
+   "command": "source scripts/ssd_env.sh",
+   "kind": "source",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/wamv.md",
+   "line": 22,
+   "command": "source /opt/ros/humble/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/wamv.md",
+   "line": 23,
+   "command": "source install/setup.bash",
+   "kind": "source",
+   "status": "unchecked"
+  },
+  {
+   "document": "docs/tutorials/wamv.md",
+   "line": 24,
+   "command": "python3 scripts/provision_robot_counterparts.py --robot wamv --download",
+   "kind": "script",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/wamv.md",
+   "line": 25,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_vrx_wamv_h simulator:=gazebo mode:=marine map_name:=surface_harbor allow_experimental_assets:=true",
+   "kind": "ros2 launch",
+   "status": "ok"
+  },
+  {
+   "document": "docs/tutorials/wheeled-snake.md",
+   "line": 17,
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=lab_snake simulator:=mujoco mode:=gait map_name:=nav_empty gait_task:=slam",
+   "kind": "ros2 launch",
+   "status": "ok"
+  }
+ ]
+}
