@@ -870,7 +870,12 @@ class PickPlace(Node):
             task['plan']['carry_direct_drive'] = dict(
                 speed_scale=self.mobile.get('carry_drive_speed_scale', 1.0),
                 ramp_seconds=self.mobile.get('carry_drive_ramp_seconds', 0.0))
-            phase['waypoints'] = self._route(task, goal, pose, self.mobile['back_off'], self.mobile['carry_radius'])
+            # A side-reach arm backs off along the table edge, so Nav2 may need
+            # a longer straight leg before its loaded footprint is clear to turn.
+            back_off = self.mobile['back_off']
+            if task.get('transit') == 'nav2':
+                back_off = float(self.mobile.get('nav2_back_off', back_off))
+            phase['waypoints'] = self._route(task, goal, pose, back_off, self.mobile['carry_radius'])
             phase['reference'] = self._in_base(self.truth[task['object']][:3]).tolist()
         else:
             from robot_lab_mujoco.arm_pick_place import segment_clearance

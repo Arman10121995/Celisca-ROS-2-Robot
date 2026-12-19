@@ -126,6 +126,25 @@
   world_file: robot_lab_maps/maps/mobile_fetch_lab_can/worlds/mobile_fetch_lab_can.world
   occupancy_map: robot_lab_maps/maps/mobile_fetch_lab/maps/map.pgm
   occupancy_yaml: maps/mobile_fetch_lab/maps/map.yaml
+- id: mobile_fetch_lab_walled
+  name: Walled mobile fetch lab
+  description: The original fetch lab tables and tall block inside a 5.2 x 5.6 m walled room with a pillar and a cabinet, so AMCL can localize during Nav2 transit
+  dimension: 3D
+  dynamics: {dynamic_obstacles: false, static_obstacles: true}
+  ground_truth_available: true
+  ros_package: robot_lab_maps
+  simulator: mujoco
+  simulators: [gazebo, mujoco, pybullet, isaac]
+  source: {license: Apache-2.0, repository: internal}
+  status: available
+  supported_robot_classes: [mobile, manipulator, aerial]
+  tags: [manipulation, mobile_manipulation, pick_and_place, navigation, experimental]
+  version: 0.1.0
+  size: {x: 8.0, y: 8.0, z: 1.0}
+  seed: 1
+  world_file: robot_lab_maps/maps/mobile_fetch_lab_walled/worlds/mobile_fetch_lab_walled.world
+  occupancy_map: robot_lab_maps/maps/mobile_fetch_lab_walled/maps/map.pgm
+  occupancy_yaml: maps/mobile_fetch_lab_walled/maps/map.yaml
 - id: allegro_bench
   name: Allegro hand bench
   description: Bench-mounted Allegro hand fixture (R5.8) - hand at the origin palm down, a loose 50 mm, 100 g cube on a 30 mm post at (0.075, 0)

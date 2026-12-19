@@ -722,3 +722,6 @@ robots:
         carry_posture: {joint_arm_l3: 0.0}
         dock_position_tolerance: 0.008
         dock_yaw_tolerance: 0.01
+        # The side-mounted arm backs off along the table edge. Nav2 starts the
+        # loaded leg 1.0 m back, clear of the table for its footprint and turn.
+        nav2_back_off: 1.0
