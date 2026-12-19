@@ -1,0 +1,341 @@
+{
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_hello_stretch3 simulator:=pybullet use_sim_time:=true map_name:=mobile_fetch_lab world_package:=robot_lab_maps world_name:=mobile_fetch_lab world_path:=maps/mobile_fetch_lab/worlds/mobile_fetch_lab.world map_yaml:=maps/mobile_fetch_lab/maps/map.yaml mode:=display gui:=false perception:=none",
+  "robot": {
+    "articulation": {
+      "base_motion_limits": [
+        0.025,
+        0.1
+      ],
+      "couplings": {
+        "joint_arm_l0": {
+          "joint": "joint_arm_l3",
+          "multiplier": 1.0,
+          "offset": 0.0,
+          "tolerance": 0.01
+        },
+        "joint_arm_l1": {
+          "joint": "joint_arm_l3",
+          "multiplier": 1.0,
+          "offset": 0.0,
+          "tolerance": 0.01
+        },
+        "joint_arm_l2": {
+          "joint": "joint_arm_l3",
+          "multiplier": 1.0,
+          "offset": 0.0,
+          "tolerance": 0.01
+        },
+        "joint_gripper_finger_left": {
+          "joint": "joint_gripper_finger_right",
+          "mechanical": true,
+          "multiplier": 1.0,
+          "offset": 0.0,
+          "tolerance": 0.03
+        }
+      },
+      "grip_aperture": {
+        "joint_gripper_finger_right": [
+          [
+            0,
+            -0.0038
+          ],
+          [
+            0.05,
+            0.0156
+          ],
+          [
+            0.1,
+            0.0352
+          ],
+          [
+            0.15,
+            0.0539
+          ],
+          [
+            0.2,
+            0.0697
+          ],
+          [
+            0.25,
+            0.0854
+          ],
+          [
+            0.3,
+            0.101
+          ],
+          [
+            0.35,
+            0.1165
+          ],
+          [
+            0.4,
+            0.1318
+          ]
+        ]
+      },
+      "grip_hold_squeeze": 0.012,
+      "grip_joints": [
+        "joint_gripper_finger_right"
+      ],
+      "grip_presets": {
+        "joint_gripper_finger_right": {
+          "close": 0.02,
+          "open": 0.4
+        }
+      },
+      "home": {
+        "joint_arm_l3": 0.0,
+        "joint_gripper_finger_right": 0.0,
+        "joint_head_pan": 0.0,
+        "joint_head_tilt": 0.0,
+        "joint_lift": 0.23,
+        "joint_wrist_pitch": -0.4,
+        "joint_wrist_roll": 0.0,
+        "joint_wrist_yaw": 3.14
+      },
+      "isaac_mechanical_mimic": true,
+      "joints": {
+        "joint_arm_l3": {
+          "effort": 100.0,
+          "kd": 400.0,
+          "kp": 4000.0,
+          "lower": 0.0,
+          "max_velocity": 0.05,
+          "mode": "position",
+          "upper": 0.13
+        },
+        "joint_gripper_finger_right": {
+          "effort": 2.0,
+          "kd": 9.0,
+          "kp": 150.0,
+          "lower": -0.6,
+          "max_velocity": 0.6,
+          "mode": "position",
+          "upper": 0.6
+        },
+        "joint_head_pan": {
+          "effort": 5.0,
+          "kd": 18.0,
+          "kp": 200.0,
+          "lower": -3.9,
+          "max_velocity": 0.5,
+          "mode": "position",
+          "upper": 1.5
+        },
+        "joint_head_tilt": {
+          "effort": 5.0,
+          "kd": 18.0,
+          "kp": 200.0,
+          "lower": -1.53,
+          "max_velocity": 0.5,
+          "mode": "position",
+          "upper": 0.79
+        },
+        "joint_lift": {
+          "effort": 100.0,
+          "kd": 1800.0,
+          "kp": 15000.0,
+          "lower": 0.0,
+          "max_velocity": 0.1,
+          "mode": "position",
+          "upper": 1.1
+        },
+        "joint_wrist_pitch": {
+          "effort": 10.0,
+          "kd": 25.0,
+          "kp": 400.0,
+          "lower": -1.57,
+          "max_velocity": 0.5,
+          "mode": "position",
+          "upper": 0.56
+        },
+        "joint_wrist_roll": {
+          "effort": 10.0,
+          "kd": 12.0,
+          "kp": 200.0,
+          "lower": -3.14,
+          "max_velocity": 0.5,
+          "mode": "position",
+          "upper": 3.14
+        },
+        "joint_wrist_yaw": {
+          "effort": 10.0,
+          "kd": 25.0,
+          "kp": 400.0,
+          "lower": -1.75,
+          "max_velocity": 0.5,
+          "mode": "position",
+          "upper": 4.0
+        }
+      },
+      "panel": "arm",
+      "schema": "robot_lab.urdf_articulation.v1",
+      "spawn_at_home": true
+    },
+    "asset_origin": "extension",
+    "default_map": "nav_empty",
+    "default_mode": "display",
+    "drive": {
+      "isaac_source_friction": true,
+      "left_wheel_joint": "joint_left_wheel",
+      "max_accel": 0.2,
+      "max_angular_accel": 0.5,
+      "max_angular_speed": 0.5,
+      "max_speed": 0.2,
+      "pybullet_expected_mass_kg": 24.789444580770493,
+      "pybullet_explicit_massless_frames": true,
+      "pybullet_implicit_cylinders": true,
+      "right_wheel_joint": "joint_right_wheel",
+      "type": "diff",
+      "wheel_force_limit": 6.0,
+      "wheel_radius": 0.0508,
+      "wheel_separation": 0.3153
+    },
+    "drive_in_display": true,
+    "experimental_modes_by_simulator": {
+      "isaac": [
+        "display",
+        "loc",
+        "slam",
+        "nav"
+      ],
+      "pybullet": [
+        "display",
+        "loc",
+        "slam",
+        "nav"
+      ]
+    },
+    "external_asset": true,
+    "features": [
+      "velocity_base",
+      "articulated_arm",
+      "lidar_2d",
+      "rgbd_camera",
+      "imu"
+    ],
+    "implementation_state": "experimental",
+    "name": "asset_hello_stretch3",
+    "notes": "Official Hello Robot Stretch 3 URDF (stretch_urdf, Clear BSD; no patent rights granted) for PyBullet and Isaac. Source kinematics, inertias and visuals; declared lab wheel/base/caster collisions and finger range from the Hello Robot-provided Menagerie Stretch 3, lab servos and sensors. Experimental; no mission certificate. The MuJoCo Stretch is the separate native Menagerie model.",
+    "package": "robot_lab_robots",
+    "pick_place": {
+      "arm_joints": [
+        "joint_lift",
+        "joint_arm_l3",
+        "joint_wrist_yaw",
+        "joint_wrist_pitch",
+        "joint_wrist_roll"
+      ],
+      "couplings": {
+        "joint_arm_l0": {
+          "joint": "joint_arm_l3"
+        },
+        "joint_arm_l1": {
+          "joint": "joint_arm_l3"
+        },
+        "joint_arm_l2": {
+          "joint": "joint_arm_l3"
+        },
+        "joint_gripper_finger_left": {
+          "joint": "joint_gripper_finger_right"
+        }
+      },
+      "exclude_contacts": [
+        [
+          "link_arm_l0",
+          "link_wrist_pitch"
+        ]
+      ],
+      "exclude_rest_contacts": true,
+      "finger_closed": 0.0,
+      "finger_joints": [
+        "joint_gripper_finger_right"
+      ],
+      "finger_open": 0.3,
+      "grip_aperture_close": true,
+      "max_object_width": 0.08,
+      "mobile": {
+        "arm_mount": [
+          -0.0206,
+          0.0,
+          -1.5708
+        ],
+        "base_radius": 0.25,
+        "carry_posture": {
+          "joint_arm_l3": 0.0
+        },
+        "carry_radius": 0.3,
+        "dock_position_tolerance": 0.008,
+        "dock_yaw_tolerance": 0.01,
+        "fixed_base_maps": [
+          "stretch_side_reach"
+        ],
+        "max_depth": 0.2,
+        "reach": 0.5
+      },
+      "route_clearance_m": 0.03,
+      "tcp_offset": [
+        0.0,
+        0.0,
+        0.251
+      ],
+      "tool_body": "link_wrist_roll",
+      "tool_yaw_offset": 0.0
+    },
+    "qualification_state": "experimental_unqualified",
+    "sensor_config": {
+      "camera_far": 8.0,
+      "camera_height": 240,
+      "camera_horizontal_fov": 1.2043,
+      "camera_link_name": "camera_color_frame",
+      "camera_near": 0.28,
+      "camera_optical_frame": "camera_color_optical_frame",
+      "camera_rate": 5.0,
+      "camera_width": 320,
+      "imu_link_name": "base_imu",
+      "laser_link_name": "laser",
+      "scan_range_max": 12.0,
+      "scan_range_min": 0.15,
+      "scan_rate": 5.0,
+      "scan_samples": 640
+    },
+    "source_entry": "stretch_urdf/SE3/stretch_description_SE3_eoa_wrist_dw3_tool_sg3.urdf",
+    "source_id": "hello_robot_stretch_urdf",
+    "source_revision": "c8c6e27e1f87db126118049f22611399253cbe2b",
+    "spawn": {
+      "z": 0.006
+    },
+    "supported_modes": [
+      "display"
+    ],
+    "supported_simulators": [
+      "pybullet",
+      "isaac"
+    ],
+    "type": "mobile_manipulator",
+    "validation_state": "pending",
+    "xacro": "/workspace/molar/robot_lab_runtime/external_assets/models/asset_hello_stretch3/409ce13854a694a99061843c4710c1404e8c0f8f817d854a9b47b2ab7bf5a883/robot.urdf"
+  },
+  "world": {
+    "gazebo": {
+      "world_name": "mobile_fetch_lab",
+      "world_package": "robot_lab_maps",
+      "world_path": "maps/mobile_fetch_lab/worlds/mobile_fetch_lab.world"
+    },
+    "map": {
+      "has_2d_map": true,
+      "package": "robot_lab_maps",
+      "path": "maps/mobile_fetch_lab/maps/map.yaml"
+    },
+    "mujoco": {
+      "xml_path": "mjcf/mobile_fetch_lab.xml"
+    },
+    "notes": "Mobile pick-carry-place fixture (R5.9) - robot at the origin facing +x, pickup_table (top 0.5 m) at (1.6, 0) with a loose 40 x 40 x 150 mm, 100 g block, drop_table at (0, 2.2); free body on MuJoCo and PyBullet. Lab fixture, not a calibrated workcell.",
+    "spawn": {
+      "x": 0.0,
+      "y": 0.0,
+      "yaw": 0.0,
+      "z": 0.0
+    }
+  }
+}

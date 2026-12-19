@@ -506,3 +506,6 @@ choices.
 | 12-19 | R5.9 | Pace each arm joint at most 90 % of its contract rate cap | The 0.1 m/s Stretch lift lagged its plan by 0.3 m; every other pick robot's arm caps are above the 0.3 rad/s pacing, so they are unchanged |
 | 12-19 | R5.9 | Close the Stretch fingers to the object's width less 4 mm, kp 150 | Closing to the stop saturates both servos, which then hold the jaws anywhere: Isaac pinned the cube 18 mm off-centre and dropped it once |
 | 12-19 | R5.9 | Pitch the rigid Menagerie pads 18.2 deg instead of adding Menagerie's compliant pad hinges | Flat within 3 deg from 30 to 60 mm grasps with no new joints on three backends |
+| 12-19 | R5.9 | Fold the Stretch telescope before the carry instead of widening carry_radius | The circle check is the only guard for the carried arm's sweep; folding keeps it honest at 0.30 m |
+| 12-19 | R5.9 | Declare a 0.03 rad coupling tolerance for the Stretch fingers, keeping 0.01 as the default | A 3 mm off-centre grip splits the servoed follower 0.015 rad on Isaac while holding well; other couplings keep the stricter check |
+| 12-19 | R3.6 | Did not port the Fetch | Its official fetch_description is CC BY-NC-SA 4.0 (non-commercial); the standing preference is open-source robots, so this needs the user's decision |

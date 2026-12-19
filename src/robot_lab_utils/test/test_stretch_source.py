@@ -56,6 +56,7 @@ def test_contract_couples_telescope_and_fingers(tmp_path):
     # The zero pose points the gripper out beside the base; the plants spawn the stow posture.
     assert contract.spawn_positions == stretch_source.HOME
     assert articulation['base_motion_limits'] == [.025, .1]
+    assert contract.grip_squeeze == .012
     assert drive['wheel_separation'] == .3153 and math.isclose(drive['pybullet_expected_mass_kg'], 24.7894446, abs_tol=1e-6)
     assert sensors['laser_link_name'] == 'laser' and sensors['imu_link_name'] == 'base_imu'
     # Open/Close presets inside the stroke; the GUI's jaw opening converts both ways.

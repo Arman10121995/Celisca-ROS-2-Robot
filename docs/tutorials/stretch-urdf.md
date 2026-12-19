@@ -98,5 +98,24 @@ the target) and 3/3 on Isaac (17-19 mm), and once more from the GUI's pick
 controls on each. Nav2 seeds 1-3 on nav_obstacle passed on both (goal B
 within 0.12-0.26 m of the 0.30 m limit).
 
-A mobile fetch, camera object poses, other objects and more navigation are
-not measured yet.
+## Mobile fetch
+
+In `mobile_fetch_lab` the same pick controls run a mobile fetch: choose
+`fetch_block` and `drop_table`. The base docks parallel to each table edge
+with the object in the arm's plane, the telescope folds the block in for
+the carry, and the base and arm never move together. The pick profile's
+`mobile` block declares the arm's mount (`arm_mount`), the fold
+(`carry_posture`) and a 0.01 rad docking heading tolerance; the
+`stretch_side_reach` map keeps the fixed-base pick (`fixed_base_maps`).
+
+```bash
+ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_hello_stretch3 \
+    simulator:=pybullet mode:=display map_name:=mobile_fetch_lab     # or simulator:=isaac
+```
+
+Measured on the final model ([receipt](../status/evidence/r59-stretch-grasp-2026-12-19/README.md)):
+3/3 on PyBullet (113 s) and 3/3 on Isaac (140 s), each with outside
+`/cmd_vel` and arm commands refused, and once from the GUI on each.
+
+Nav2 transit for the fetch, camera object poses and other objects are not
+measured yet.

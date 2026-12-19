@@ -17,3 +17,10 @@ no-isaac-mimic/                     follower servo: PyBullet 3/3, Isaac 2/3 (off
 saturated-close/                    Isaac mimic added: PyBullet 3/3, Isaac 2/3 (still 18 mm off-centre)
 width-close-kp80/                   width-targeted close: centred, but the cube slid out on Isaac
   isaac-1-kp150-edge-pads           kp 150: still slid out (pads met the cube 18 deg off its faces)
+
+Mobile fetch (mobile_fetch_lab), in order:
+fetch/pybullet-1-reach047-carry-corner  pick passed; carry refused (0.29 m < 0.30 m carry radius)
+fetch/pybullet-1-tiago-probe-joint      fetch passed; probe commanded TIAGo's head_1_joint
+fetch/hold-squeeze-default/             PyBullet 3/3; Isaac 0/3 (block slid 3 cm down the pads)
+fetch/dock-yaw-003/                     PyBullet 3/3; Isaac 2/3 (no IK above the drop table)
+fetch/coupling-tolerance-001/           PyBullet 3/3; Isaac 0/3 (fingers split 0.015 rad: base inhibited)

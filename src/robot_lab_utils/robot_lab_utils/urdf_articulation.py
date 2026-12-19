@@ -55,6 +55,8 @@ DEFAULT_BASE_MOTION_LIMITS = (.025, .05)
 # presses on an object.  (2026-11-17: a 100 g block crept 2.6 mm/s down
 # TIAGo's fingers in MuJoCo at 5 mm x 800 N/m = 4 N; it held at 16 N.)
 DEFAULT_GRIP_HOLD_SQUEEZE = .005
+# Coupled follower deviation (rad or m) above which the base is inhibited.
+COUPLING_TOLERANCE, MAX_COUPLING_TOLERANCE = .01, .05
 MAX_GRIP_HOLD_SQUEEZE = .03
 
 
@@ -204,6 +206,12 @@ class URDFArticulation:
                 raise ValueError('Only bounded position joints can be coupled')
             coupling['multiplier'] = number(coupling.get('multiplier', 1), name+' multiplier', True)
             coupling['offset'] = number(coupling.get('offset', 0), name+' offset')
+            # Deviation that inhibits the base. A follower that keeps its own
+            # servo may declare more under load: the Stretch 3's fingers split
+            # 0.015 rad round a held block on Isaac (2026-12-19).
+            coupling['tolerance'] = number(coupling.get('tolerance', COUPLING_TOLERANCE), name+' tolerance', True)
+            if not 0. < coupling['tolerance'] <= MAX_COUPLING_TOLERANCE:
+                raise ValueError('Coupling tolerance must be within 0-%g: %s' % (MAX_COUPLING_TOLERANCE, name))
             follower = dict(master)
             follower['lower'] = master['lower'] * coupling['multiplier'] + coupling['offset']
             follower['upper'] = master['upper'] * coupling['multiplier'] + coupling['offset']
@@ -377,8 +385,12 @@ class URDFArticulation:
             measured_motion_blocks_base = self.active if base_hold is None else not holding_inside_envelope
             self.base_inhibited = bool(self.fault or measured_motion_blocks_base
                                        or any(self.measured.get(name, 0.) > .005 for name in ('telescope_stage1_joint', 'telescope_stage2_joint'))
-                                       or any(abs(error) > .01+1e-9 for error in coupling_errors.values()))
+                                       or self._coupling_exceeded(coupling_errors))
             return result
+
+    def _coupling_exceeded(self, errors):
+        return any(abs(error) > self.couplings.get(name, {}).get('tolerance', COUPLING_TOLERANCE)+1e-9
+                   for name, error in errors.items())
 
     def _coupling_errors(self):
         errors = {name: self.measured.get(name, 0.)-(self.measured.get(c['joint'], 0.)*c['multiplier']+c['offset'])
@@ -402,7 +414,7 @@ class URDFArticulation:
     def state(self):
         with self.lock:
             coupling_error = self._coupling_errors()
-            coupling_inhibited = any(abs(error) > .01+1e-9 for error in coupling_error.values())
+            coupling_inhibited = self._coupling_exceeded(coupling_error)
             return dict(schema=self.config['schema'], plant_id=self.plant_id,
                 state_monotonic=time.monotonic(),
                 model_path=self.model_path, model_sha256=self.model_sha256, urdf_sha256=self.urdf_sha256,

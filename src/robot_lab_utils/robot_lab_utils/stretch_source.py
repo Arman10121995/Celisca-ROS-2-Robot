@@ -193,7 +193,8 @@ def contracts(root):
     # mechanical (PyBullet gears them; two free servos chattered and slid the
     # block 2 cm). The left keeps a follower servo: a passive PhysX mimic on a
     # 6e-5 kg m^2 finger yielded 0.25 rad to the squeeze (2026-12-19).
-    articulation['couplings'][FINGERS[1]] = dict(joint=FINGERS[0], multiplier=1., offset=0., mechanical=True)
+    articulation['couplings'][FINGERS[1]] = dict(joint=FINGERS[0], multiplier=1., offset=0., mechanical=True,
+                                                 tolerance=.03)
     # Isaac adds a PhysX mimic beside that servo, as PyBullet's gear: two equal
     # servos alone pinned the block off-centre and one run dropped it.
     articulation['isaac_mechanical_mimic'] = True
@@ -203,6 +204,10 @@ def contracts(root):
     # 2026-12-19), past the default 0.05 rad/s hold; the lab limit stays a
     # fifth of the 0.5 rad/s drive cap.
     articulation['base_motion_limits'] = list(BASE_MOTION_LIMITS)
+    # A held grip keeps this squeeze while the base drives (the hold): the
+    # 4 mm close, 0.012 rad (1.8 Nm). At the 0.005 default (0.75 Nm) the fetch
+    # block slid 3 cm down the pads during the Isaac carry (2026-12-19).
+    articulation['grip_hold_squeeze'] = .012
     for name, (effort, kp, kd, rate) in SERVOS.items():
         limit = joints[name].find('limit')
         low, high = float(limit.get('lower')), float(limit.get('upper'))

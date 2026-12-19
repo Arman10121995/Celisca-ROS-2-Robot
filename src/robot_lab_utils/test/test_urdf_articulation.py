@@ -472,3 +472,21 @@ def test_configured_squeeze_keeps_the_full_grasp_force(tmp_path):
     squeeze_on_object(controller, at=.0195)
     controller.stop()
     assert controller.targets['finger_joint'] == pytest.approx(0.)    # 19.5 mm < 20 mm: the full target is kept
+
+
+def test_a_declared_coupling_tolerance_replaces_the_default(tmp_path):
+    model = tmp_path/'robot.urdf'
+    model.write_text(URDF)
+    config = deepcopy(CONFIG)
+    (follower,) = config['couplings']
+    config['couplings'][follower]['tolerance'] = .04
+    loose = URDFArticulation(config, URDF, model)
+    strict = URDFArticulation(deepcopy(CONFIG), URDF, model)
+    for contract, inhibited in ((loose, False), (strict, True)):
+        position, velocity = measurement(contract, slide=.05)
+        position[follower] = .08
+        contract.step(position, velocity, .01, now=1.)
+        assert contract.state()['coupling_inhibited'] is inhibited
+    config['couplings'][follower]['tolerance'] = .2
+    with pytest.raises(ValueError, match='tolerance'):
+        URDFArticulation(config, URDF, model)

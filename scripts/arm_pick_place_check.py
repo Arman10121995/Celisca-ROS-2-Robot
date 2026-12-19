@@ -11,8 +11,8 @@ base and the arm interfere, from outside the node:
 - while the arm moves to the object it sends /cmd_vel 0.1 m/s for one
   second; the base must not move;
 - while the base carries the object it sends one articulation target
-  (head_1_joint +0.1 rad); the contract must reject it and the head must
-  not move.
+  (``--probe-joint``, default TIAGo's head_1_joint, +0.1 rad); the contract
+  must reject it and the joint must not move.
 
   python3 scripts/run_with_launch.py --log run.log --launch \\
       "robot_model:=asset_pal_tiago simulator:=mujoco mode:=display map_name:=mobile_fetch_lab" \\
@@ -38,10 +38,11 @@ from pick_place_receipt import matches_request, withdrawal_verified
 class Probe:
     """Outside attempts to move the base during an arm stage and the arm during a carry."""
 
-    def __init__(self, node, arm, command, heartbeat):
+    def __init__(self, node, arm, command, heartbeat, joint='head_1_joint'):
         from geometry_msgs.msg import Twist
         from nav_msgs.msg import Odometry
         self.node, self.arm, self.command, self.heartbeat, self.Twist = node, arm, command, heartbeat, Twist
+        self.joint = joint
         self.cmd = node.create_publisher(Twist, '/cmd_vel', 1)
         self.pose = None
         self.odom_at = -math.inf
@@ -62,7 +63,7 @@ class Probe:
             probe['peak_m'] = max(probe['peak_m'], math.dist(self.pose, probe['start']))
 
     def _head(self):
-        return next((c['measured'] for c in self.arm.get('channels', []) if c['name'] == 'head_1_joint'), None)
+        return next((c['measured'] for c in self.arm.get('channels', []) if c['name'] == self.joint), None)
 
     def tick(self, state):
         now = time.monotonic()
@@ -92,7 +93,7 @@ class Probe:
                 head = self._head()
                 self.heartbeat.publish(Empty())
                 self.command.publish(String(data=json.dumps(dict(plant_id=self.arm['plant_id'],
-                                                                 targets={'head_1_joint': head + 0.1}))))
+                                                                 targets={self.joint: head + 0.1}))))
                 self.arm_probe = dict(head_start=head, watch=now + 2.0, peak_rad=0.,
                                       base_travel_m=moved, speed_mps=self.speed,
                                       first_sample=self.arm.get('state_monotonic'))
@@ -129,6 +130,7 @@ def main():
     ap.add_argument('--ready-timeout', type=float, default=180.0)
     ap.add_argument('--task-timeout', type=float, default=600.0)
     ap.add_argument('--probe-interlock', action='store_true', help='try base/arm interference (mobile)')
+    ap.add_argument('--probe-joint', default='head_1_joint', help='joint the carry probe commands (Stretch 3: joint_head_pan)')
     ap.add_argument('--transit', choices=('auto', 'nav2', 'straight'), default='auto',
                     help='mobile drive legs: Nav2 when its server is up (auto), or forced')
     ap.add_argument('--pose-source', choices=('truth', 'rgbd'), default='truth',
@@ -172,7 +174,7 @@ def main():
     previous = state.get('last_result')
     request.publish(String(data=json.dumps(dict(object=args.object, support=args.support, lift=args.lift,
                                                 transit=args.transit, pose_source=args.pose_source))))
-    probe = Probe(node, arm, command, heartbeat) if args.probe_interlock else None
+    probe = Probe(node, arm, command, heartbeat, args.probe_joint) if args.probe_interlock else None
     end = time.monotonic() + args.task_timeout
     while time.monotonic() < end:
         rclpy.spin_once(node, timeout_sec=0.05)

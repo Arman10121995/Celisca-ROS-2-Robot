@@ -1,0 +1,173 @@
+{
+  "robot": "asset_hello_stretch3",
+  "simulator": "isaac",
+  "map": "nav_empty",
+  "mode": "display",
+  "experimental": false,
+  "steps": [
+    {
+      "pressed": "Apply",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "apply J1 0.5",
+      "targets": {
+        "joint_lift": 0.5
+      },
+      "settled_s": 4.58,
+      "measured": {
+        "joint_arm_l3": 0.0,
+        "joint_gripper_finger_right": -0.0,
+        "joint_head_pan": -0.0001,
+        "joint_head_tilt": -0.0004,
+        "joint_lift": 0.4765,
+        "joint_wrist_pitch": -0.4019,
+        "joint_wrist_roll": -0.0,
+        "joint_wrist_yaw": 3.1399,
+        "joint_arm_l0": 0.0,
+        "joint_arm_l1": 0.0,
+        "joint_arm_l2": 0.0,
+        "joint_gripper_finger_left": -0.0
+      }
+    },
+    {
+      "pressed": "+",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "jog J2 +0.013",
+      "targets": {
+        "joint_arm_l3": 0.013099999999999999
+      },
+      "settled_s": 0.52,
+      "measured": {
+        "joint_arm_l3": 0.0095,
+        "joint_gripper_finger_right": 0.0,
+        "joint_head_pan": -0.0,
+        "joint_head_tilt": -0.0004,
+        "joint_lift": 0.4981,
+        "joint_wrist_pitch": -0.4019,
+        "joint_wrist_roll": -0.0,
+        "joint_wrist_yaw": 3.1401,
+        "joint_arm_l0": 0.0096,
+        "joint_arm_l1": 0.0095,
+        "joint_arm_l2": 0.0095,
+        "joint_gripper_finger_left": 0.0
+      }
+    },
+    {
+      "pressed": "Home (direct)",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "home",
+      "targets": {
+        "joint_lift": 0.23,
+        "joint_arm_l3": 0.0,
+        "joint_wrist_yaw": 3.14,
+        "joint_wrist_pitch": -0.4,
+        "joint_wrist_roll": 0.0,
+        "joint_gripper_finger_right": 0.0,
+        "joint_head_pan": 0.0,
+        "joint_head_tilt": 0.0
+      },
+      "settled_s": 4.68,
+      "measured": {
+        "joint_arm_l3": 0.0001,
+        "joint_gripper_finger_right": 0.0,
+        "joint_head_pan": 0.0,
+        "joint_head_tilt": -0.0002,
+        "joint_lift": 0.2546,
+        "joint_wrist_pitch": -0.401,
+        "joint_wrist_roll": 0.0,
+        "joint_wrist_yaw": 3.1401,
+        "joint_arm_l0": 0.0001,
+        "joint_arm_l1": 0.0001,
+        "joint_arm_l2": 0.0001,
+        "joint_gripper_finger_left": 0.0
+      }
+    },
+    {
+      "pressed": "Apply",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "pressed": "Stop / hold",
+      "button_state": "()",
+      "page_status": "Stop requested; holding measured arm and revoking its plan."
+    },
+    {
+      "pressed": "Home (direct)",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "home after stop",
+      "targets": {
+        "joint_lift": 0.23,
+        "joint_arm_l3": 0.0,
+        "joint_wrist_yaw": 3.14,
+        "joint_wrist_pitch": -0.4,
+        "joint_wrist_roll": 0.0,
+        "joint_gripper_finger_right": 0.0,
+        "joint_head_pan": 0.0,
+        "joint_head_tilt": 0.0
+      },
+      "settled_s": 0.6,
+      "measured": {
+        "joint_arm_l3": 0.0001,
+        "joint_gripper_finger_right": 0.0,
+        "joint_head_pan": -0.0,
+        "joint_head_tilt": -0.0002,
+        "joint_lift": 0.2551,
+        "joint_wrist_pitch": -0.401,
+        "joint_wrist_roll": -0.0,
+        "joint_wrist_yaw": 3.14,
+        "joint_arm_l0": 0.0001,
+        "joint_arm_l1": 0.0001,
+        "joint_arm_l2": 0.0001,
+        "joint_gripper_finger_left": 0.0
+      }
+    }
+  ],
+  "passed": true,
+  "page_selected": true,
+  "rows": [
+    "J1 \u00b7 lift",
+    "J2 \u00b7 arm_l3",
+    "J3 \u00b7 wrist_yaw",
+    "J4 \u00b7 wrist_pitch",
+    "J5 \u00b7 wrist_roll",
+    "Gripper",
+    "J7 \u00b7 head_pan",
+    "J8 \u00b7 head_tilt"
+  ],
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_hello_stretch3 simulator:=isaac use_sim_time:=true map_name:=nav_empty world_package:=robot_lab_maps world_name:=nav_empty world_path:=maps/nav_empty/worlds/nav_empty.world map_yaml:=maps/nav_empty/maps/map.yaml mode:=display gui:=false perception:=none",
+  "launch_profile_sha256": "a2aa1e332bb31012fb13f022f05ad2d65bc233c4570499df070de4412ebd6394",
+  "model_sha256": "1b29310b4b71205bc1dbce4704f0249035d31b1f66c99f5c1dc94fdef4c893f2",
+  "home_measured": {
+    "joint_arm_l3": 0.0001,
+    "joint_gripper_finger_right": 0.0,
+    "joint_head_pan": -0.0,
+    "joint_head_tilt": -0.0004,
+    "joint_lift": 0.2297,
+    "joint_wrist_pitch": -0.402,
+    "joint_wrist_roll": -0.0,
+    "joint_wrist_yaw": 3.1401,
+    "joint_arm_l0": 0.0001,
+    "joint_arm_l1": 0.0001,
+    "joint_arm_l2": 0.0001,
+    "joint_gripper_finger_left": 0.0
+  },
+  "stop": {
+    "held_at": 0.2714,
+    "target_was": 1.1,
+    "drift_after_rad": 0.0004,
+    "passed": true
+  },
+  "launch_returncode": 0
+}

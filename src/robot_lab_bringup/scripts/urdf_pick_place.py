@@ -171,6 +171,19 @@ def _plain(value):
     return value.tolist() if hasattr(value, 'tolist') else str(value)
 
 
+def _intersect_arm_limits(limits, source):
+    """Keep IK inside both the collision model and the controller's envelope."""
+    for name, (lower, upper) in source.items():
+        # MjSpec.to_xml() rounds TIAGo's -2.094395102... to -2.0944.
+        # Leave room for floating point error in the interpolated endpoint.
+        lo, hi = limits[name]
+        lo, hi = max(lo, lower), min(hi, upper)
+        if not math.isfinite(lo) or not math.isfinite(hi) or lo >= hi:
+            raise ValueError('No common planning and control range for ' + name)
+        margin = min(1e-10, (hi - lo) / 4)
+        limits[name] = (lo + margin, hi - margin)
+
+
 def _primitive_collision_size(shape):
     kind, size = shape['type'], shape.get('size', [])
     if kind == 'sphere':
@@ -205,6 +218,8 @@ class PickPlace(Node):
         articulation = json.loads(self.get_parameter('articulation_config').value)
         from robot_lab_mujoco.arm_pick_place import ArmSpec
         self.spec = ArmSpec.from_config(self.config)
+        self.arm_limits = {name: (float(joint['lower']), float(joint['upper']))
+                           for name, joint in articulation['joints'].items() if name in self.spec.arm_joints}
         # Waypoints never outpace a joint's contract rate cap (the Stretch 3 lift).
         self.rate_caps = {name: float(spec['max_velocity']) for name, spec in articulation['joints'].items()}
         self.seeds = [{name: float(articulation['home'][name]) for name in self.spec.arm_joints}]
@@ -259,7 +274,15 @@ class PickPlace(Node):
         self.last_result = None
         self.message = 'Select an object and a support, then request a pick and place.'
         self.mobile = dict(MOBILE_DEFAULTS, **self.config['mobile']) if self.config.get('mobile') else None
+        if self.mobile and Path(self.get_parameter('world_path').value or '').stem in self.mobile.get('fixed_base_maps', ()):
+            # A map laid out for the arm alone (Stretch 3: stretch_side_reach) keeps the fixed-base pick.
+            self.mobile = None
         self.dock_tolerance = float((self.mobile or {}).get('dock_position_tolerance', POSITION_TOLERANCE))
+        # A side-reaching arm turns its heading error into lateral tool error:
+        # 1.7 deg at the Stretch 3's 0.5 m reach is 15 mm, most of its wrist's range.
+        self.dock_yaw_tolerance = float((self.mobile or {}).get('dock_yaw_tolerance', YAW_TOLERANCE))
+        if not .005 <= self.dock_yaw_tolerance <= YAW_TOLERANCE:
+            raise ValueError('Docking heading tolerance must be between 0.005 and %g rad' % YAW_TOLERANCE)
         if not .005 <= self.dock_tolerance <= POSITION_TOLERANCE:
             raise ValueError('Docking position tolerance must be between 5 and 30 mm')
         if self.mobile:
@@ -747,12 +770,25 @@ class PickPlace(Node):
         x, y, yaw, depth = standoff(table, self.truth[task['object']][:2], self.mobile['reach'], self.base_pose[:2])
         if depth > self.mobile['max_depth']:
             raise ValueError('object %.2f m inside the table edge; out of reach (%.2f m)' % (depth, self.mobile['max_depth']))
-        return x, y, yaw
+        return self._mounted((x, y, yaw))
 
     def _place_standoff(self, task, robot_xy):
         from robot_lab_mujoco.arm_pick_place import place_standoff
         reach = self.mobile.get('place_reach', self.mobile['reach'])
-        return place_standoff(self.supports[task['support']], robot_xy, self.mobile['place_inset'], reach)
+        base, place = place_standoff(self.supports[task['support']], robot_xy, self.mobile['place_inset'], reach)
+        return self._mounted(base), place
+
+    def _mounted(self, pose):
+        """Base pose that puts the arm's reach frame at ``pose`` (x, y, facing the table).
+
+        ``mobile.arm_mount`` is that frame in the base frame: [x, y, heading].
+        The default faces the base at the table; the Stretch 3 reaches along
+        -y from the plane x = -0.02 m, so it docks parallel to the edge.
+        """
+        mx, my, heading = (float(v) for v in self.mobile.get('arm_mount', (0., 0., 0.)))
+        x, y, yaw = pose
+        yaw = _wrap(yaw - heading)
+        return (x - math.cos(yaw) * mx + math.sin(yaw) * my, y - math.sin(yaw) * mx - math.cos(yaw) * my, yaw)
 
     def _terrain_obstruction(self, start, end):
         for terrain in getattr(self, 'drive_terrain', ()):
@@ -1021,6 +1057,7 @@ class PickPlace(Node):
                 if c.get('mode') == 'position' and c.get('measured') is not None and c['name'] not in planned_joints}
         obstacles = task.get('arm_obstacles', self.arm_obstacles)
         scene = ArmScene(self.robot_mjcf, self.spec, obstacles, obj, base=base, held=held)
+        _intersect_arm_limits(scene.limits, self.arm_limits)
         start = {n: float(measured[n]) for n in self.spec.arm_joints}
         previous = dict(start)
         options = dict(approach=task['approach'], lift=task['lift'], seeds=self.seeds)
@@ -1043,6 +1080,13 @@ class PickPlace(Node):
                 options['approach'] = max(options['approach'], minimum)
                 task['plan']['pick_approach_m'] = options['approach']
             planned = plan_pick(scene, start, obj, **options)
+            if self.mobile.get('carry_posture'):
+                # Fold the held object in before the carry (Stretch 3: the telescope retracts),
+                # so the carried arm stays inside mobile.carry_radius.
+                lifted = planned['stages'][-1]
+                posture = dict(lifted['waypoints'][-1], **{n: float(v) for n, v in self.mobile['carry_posture'].items()})
+                fold = scene.joint_segment(lifted['waypoints'][-1], posture, lifted['fingers'], allow_fingers=True)
+                planned['stages'].append(dict(stage='stow_for_carry', waypoints=fold, fingers=lifted['fingers']))
             task['plan'].update(grasp_width_m=planned['grasp_width_m'], pick_base_measured=[round(v, 4) for v in base])
             # The lift is judged against truth, whatever the plan used.
             task['object_start'] = list(self.truth[name][:3])
@@ -1061,6 +1105,17 @@ class PickPlace(Node):
                 raise ValueError('Release retreat must be within 0–0.25 m')
             options['approach'] = max(options['approach'], retreat)
             task['plan']['release_retreat_m'] = options['approach']
+            if self.mobile.get('arm_mount'):
+                # Along the edge the place point is free: put it in the arm's
+                # measured plane, which the docked heading error has swung.
+                mx, my, heading = (float(v) for v in self.mobile['arm_mount'])
+                bx, by, _bz, yaw = base
+                origin = np.array([bx + math.cos(yaw)*mx - math.sin(yaw)*my, by + math.sin(yaw)*mx + math.cos(yaw)*my])
+                direction = np.array([math.cos(yaw + heading), math.sin(yaw + heading)])
+                planned_xy = np.asarray(task['plan']['place_xy'], dtype=float)
+                projected = origin + direction * float((planned_xy - origin) @ direction)
+                task['plan']['place_xy_planned'] = task['plan']['place_xy']
+                task['plan']['place_xy'] = [round(float(v), 4) for v in projected]
             planned = plan_place(scene, start, obj, support, place_xy=task['plan']['place_xy'],
                                  grasp_width=task['plan']['grasp_width_m'], measured_fingers=fingers, **options)
             task['plan'].update(place_centre=planned['place_centre'], place_orientation=planned['place_orientation'])
@@ -1193,6 +1248,7 @@ class PickPlace(Node):
                 and c['name'] not in current and c['name'] not in opened}
         scene = ArmScene(self.robot_mjcf, self.spec, task.get('arm_obstacles', self.arm_obstacles), obj,
                          base=(bx + bias[0], by + bias[1], bz, yaw), held=held)
+        _intersect_arm_limits(scene.limits, self.arm_limits)
         scene.set_joints(dict(current, **opened))
         position, rotation = scene.tcp()
         target = position + [*shift, 0.]
@@ -1542,7 +1598,7 @@ class PickPlace(Node):
                 if _now() - phase['still'] > 0.5:
                     dock = phase.get('precision_dock')
                     if dock and (math.hypot(dock['x']-x, dock['y']-y) > self.dock_tolerance
-                                 or abs(_wrap(dock['yaw']-yaw)) > YAW_TOLERANCE):
+                                 or abs(_wrap(dock['yaw']-yaw)) > getattr(self, 'dock_yaw_tolerance', YAW_TOLERANCE)):
                         phase.update(waypoint=len(phase['waypoints'])-1, rolling=False, at_point=False)
                         phase.pop('still', None)
                         phase['dock_recaptures'] = phase.get('dock_recaptures', 0) + 1
@@ -1609,7 +1665,8 @@ class PickPlace(Node):
         phase['at_point'] = True
         if 'yaw' in target:
             error = _wrap(target['yaw'] - yaw)
-            if abs(error) > YAW_TOLERANCE:
+            if abs(error) > (getattr(self, 'dock_yaw_tolerance', YAW_TOLERANCE)
+                             if phase['waypoint'] == len(phase['waypoints']) - 1 else YAW_TOLERANCE):
                 angular = max(-TURN_SPEED, min(TURN_SPEED, max(0.08, 1.5 * abs(error)) * math.copysign(1, error)))
                 return self._drive_twist(phase, 0.0, angular)
         phase['waypoint'] += 1
@@ -1968,11 +2025,12 @@ class PickPlace(Node):
                 gripping = all(measured[n] > target[n] + .003 for n in self.spec.finger_joints)
             return dict(passed=gripping, finger_positions=[round(g, 4) for g in gaps],
                         reason='fingers closed past the object' if not gripping else '')
-        if stage == 'lift':
+        if stage in ('lift', 'stow_for_carry'):
             if 'wait_until' not in task:
                 task['wait_until'] = _now() + 1.0       # hold one second unsupported
-                position, rotation = self._tcp(task)
-                task['held_offset'] = (rotation.T @ (pose - position)).tolist()
+                if stage == 'lift':                     # the stowed object keeps the lift's offset
+                    position, rotation = self._tcp(task)
+                    task['held_offset'] = (rotation.T @ (pose - position)).tolist()
                 return None
             if _now() < task['wait_until']:
                 return None
@@ -1985,7 +2043,9 @@ class PickPlace(Node):
             rise = float(pose[2] - task['object_start'][2])
             lift = task['lift']
             passed = rise > 0.8 * lift and drift < 0.01
-            return dict(passed=passed, rise_m=round(rise, 4), hold_drift_m=round(drift, 4),
+            if stage == 'stow_for_carry':
+                passed, rise = drift < 0.01, None
+            return dict(passed=passed, rise_m=rise if rise is None else round(rise, 4), hold_drift_m=round(drift, 4),
                         reason='object did not rise with the tool' if not passed else '',
                         **({'pad_normal_force_n': force_check['pad_normal_force_n']} if force_check else {}))
         if stage == 'retreat':

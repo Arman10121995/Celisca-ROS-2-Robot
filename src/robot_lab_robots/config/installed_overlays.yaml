@@ -666,3 +666,19 @@ robots:
       grip_aperture_close: true
       max_object_width: 0.08
       tool_yaw_offset: 0.0
+      # Mobile fetch (2026-12-19): the base docks parallel to the table edge
+      # with the object in the arm's plane (arm_mount: the reach frame at base
+      # x = -0.0206 m, facing -y), and the telescope retracts after the lift so
+      # the carried block stays inside carry_radius. The side-reach map keeps
+      # the fixed-base pick. Radii are about the base_link origin: the base
+      # box is 0.36 m wide; docking legs run along the table edge.
+      mobile:
+        fixed_base_maps: [stretch_side_reach]
+        arm_mount: [-0.0206, 0.0, -1.5708]
+        reach: 0.50
+        max_depth: 0.2
+        base_radius: 0.25
+        carry_radius: 0.30
+        carry_posture: {joint_arm_l3: 0.0}
+        dock_position_tolerance: 0.008
+        dock_yaw_tolerance: 0.01
