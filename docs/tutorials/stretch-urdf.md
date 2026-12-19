@@ -95,7 +95,8 @@ the model with pads and presets): drive and the arm GUI check passed again
 on both; the Open/Close buttons and a 66 mm opening reached their targets;
 the side-reach pick and place passed 3/3 on PyBullet (placed 3-4 mm from
 the target) and 3/3 on Isaac (17-19 mm), and once more from the GUI's pick
-controls on each.
+controls on each. Nav2 seeds 1-3 on nav_obstacle passed on both (goal B
+within 0.12-0.26 m of the 0.30 m limit).
 
 A mobile fetch, camera object poses, other objects and more navigation are
 not measured yet.

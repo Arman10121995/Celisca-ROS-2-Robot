@@ -679,7 +679,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   Isaac, and once more from the GUI's pick controls on each. Shared planner
   additions are opt-in (planned followers, rest-contact exclusions, route
   clearance, width-targeted close); pacing now respects each joint's rate cap.
-  A mobile fetch that docks the base in the arm's plane remains.
+  Nav2 seeds 1-3 on nav_obstacle then passed 6/6 (goal B 0.12-0.26 m, limit
+  0.30). A mobile fetch that docks the base in the arm's plane remains.
   [Receipt](docs/status/evidence/r59-stretch-grasp-2026-12-19/README.md).
 - **Have:** native Stretch / Stretch 3 navigation plus taught articulation
   (`native_mobile_control.py`, `native_mobile_workflow.launch.py`,

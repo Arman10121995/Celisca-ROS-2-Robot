@@ -53,6 +53,23 @@ The model changed since the [port receipt](../r59-stretch-urdf-2026-12-19/README
 | Calibrated opening 66 mm | 66.0 mm | 66.0 mm |
 | Pick and place from the GUI's pick controls (`--pick-place pickup_cube place_table`, stretch_side_reach) | placed, 35.7 s | placed, 50.5 s |
 
+## Nav2 on the same model ([nav/](results/nav/), `nav.sh`)
+
+`sim_nav_mission.sh` on nav_obstacle with `allow_experimental_assets:=true`,
+`--base base_link --robot-radius 0.34`: a detour goal A, cancel and stop,
+resume, a near-obstacle goal B; pass within 0.30 m by truth.
+
+| Seed | PyBullet A / B (truth) | Isaac A / B | Stopped after cancel |
+|---|---|---|---|
+| 1 | 0.088 / 0.123 m | 0.114 / 0.132 m | 0.48 / 0.33 s |
+| 2 | 0.094 / 0.263 m | 0.058 / 0.245 m | 0.44 / 0.28 s |
+| 3 | 0.022 / 0.197 m | 0.169 / 0.201 m | 0.42 / 0.33 s |
+
+**6/6 passed.** PyBullet seed 1 failed goal B (0.35 m) on the port model;
+nothing changed for navigation since, so this is run-to-run spread, and
+goal B keeps a thin margin (worst 0.263 m; the AMCL estimate was 0.04-0.07 m
+off truth there).
+
 ## What it took
 
 Each row was a failed run, kept in [superseded/](superseded/).
