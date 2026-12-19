@@ -172,6 +172,30 @@ robots:
     implementation_state: experimental
     validation_state: pending
     measured_screens:
+      - simulator: gazebo
+        mode: display
+        map: arm_pick_place_compound_mesh
+        evidence: docs/status/evidence/r57-workcell-rgbd-2026-12-18/mesh-gazebo3.json
+      - simulator: isaac
+        mode: display
+        map: arm_pick_place_compound_arch
+        evidence: docs/status/evidence/r57-workcell-rgbd-2026-12-18/arch-isaac.json
+      - simulator: gazebo
+        mode: display
+        map: arm_pick_place_compound_arch
+        evidence: docs/status/evidence/r57-workcell-rgbd-2026-12-18/arch-gazebo2.json
+      - simulator: pybullet
+        mode: display
+        map: arm_pick_place_compound_mesh
+        evidence: docs/status/evidence/r57-workcell-rgbd-2026-12-18/mesh-pybullet.json
+      - simulator: mujoco
+        mode: display
+        map: arm_pick_place_compound_arch
+        evidence: docs/status/evidence/r57-workcell-rgbd-2026-12-18/arch-mujoco.json
+      - simulator: pybullet
+        mode: display
+        map: arm_pick_place_compound_arch
+        evidence: docs/status/evidence/r57-workcell-rgbd-2026-12-18/arch-pybullet.json
       - simulator: mujoco
         mode: display
         map: arm_pick_place_compound_mesh
@@ -275,14 +299,47 @@ robots:
   # the grasp itself (4 N let a 100 g block creep in MuJoCo).
   asset_pal_tiago:
     measured_screens:
-      - {simulator: isaac, mode: display, map: mobile_fetch_lab, evidence: docs/status/evidence/v6-tiago-park-2026-12-17/isaac-gui-fetch.json}
+      - simulator: isaac
+        mode: nav
+        map: mobile_fetch_lab
+        evidence: docs/status/evidence/r57-workcell-rgbd-2026-12-18/nav-isaac.json
+      - simulator: pybullet
+        mode: nav
+        map: mobile_fetch_lab
+        evidence: docs/status/evidence/r57-workcell-rgbd-2026-12-18/nav-pybullet.json
+      - simulator: mujoco
+        mode: nav
+        map: mobile_fetch_lab
+        evidence: docs/status/evidence/r57-workcell-rgbd-2026-12-18/nav-mujoco.json
+      - simulator: isaac
+        mode: display
+        map: mobile_fetch_lab
+        evidence: docs/status/evidence/r57-workcell-rgbd-2026-12-18/tiago-camera3.json
     runtime_screens:
+      - backend: isaac
+        mode: nav
+        maps: [mobile_fetch_lab]
+        reports: [docs/status/evidence/r57-workcell-rgbd-2026-12-18/nav-isaac.json]
+        model_sha256: 6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3
+        task: Block fetch and stable release through withdrawal (RGB-D, Nav2 transit and direct docking)
+      - backend: pybullet
+        mode: nav
+        maps: [mobile_fetch_lab]
+        reports: [docs/status/evidence/r57-workcell-rgbd-2026-12-18/nav-pybullet.json]
+        model_sha256: 6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3
+        task: Block fetch and stable release through withdrawal (RGB-D, Nav2 transit and direct docking)
+      - backend: mujoco
+        mode: nav
+        maps: [mobile_fetch_lab]
+        reports: [docs/status/evidence/r57-workcell-rgbd-2026-12-18/nav-mujoco.json]
+        model_sha256: 6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3
+        task: Block fetch and stable release through withdrawal (RGB-D, Nav2 transit and direct docking)
       - backend: isaac
         mode: display
         maps: [mobile_fetch_lab]
-        reports: [docs/status/evidence/v6-tiago-park-2026-12-17/isaac-gui-fetch.json]
+        reports: [docs/status/evidence/r57-workcell-rgbd-2026-12-18/tiago-camera3.json]
         model_sha256: 6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3
-        task: Block fetch and supported release (Display, simulator pose, direct drive)
+        task: Block fetch and stable release through withdrawal (RGB-D, direct drive)
     articulation:
       isaac_park_wheels: true
       # Preserve the source torque and velocity caps at the loaded wrist.
@@ -317,6 +374,7 @@ robots:
       look: {head_1_joint: 0.0, head_2_joint: -0.85}
       mobile:
         reach: 0.62            # base centre to the object, torso at Home (0.15 m)
+        release_retreat_m: 0.15  # lift the open fingers above the block before reversing
         max_depth: 0.3
         back_off: 0.6
         approach_run: 0.6

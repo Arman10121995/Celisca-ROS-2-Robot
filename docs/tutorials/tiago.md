@@ -125,11 +125,14 @@ settled within 0.15 mm. Use the separate Fetch panel for grasping objects.
 In world `mobile_fetch_lab`, the **Mobile arm** page's **Fetch** section
 makes TIAGo do the whole task. It drives to `pickup_table`, picks
 `fetch_block`, carries it to `drop_table` and places it. Base and arm never
-move together. For the measured Isaac Sim run, enable experimental
-profiles, use Display, keep the simulator pose and the 0.10 m lift,
-and wait for **Home (direct)** to finish before pressing **Run fetch**.
-The [GUI delivery](../status/evidence/v6-tiago-park-2026-12-17/README.md)
-took 174.61 seconds on the Jetson. The
+move together. Enable experimental profiles and select Navigation in
+MuJoCo, PyBullet or Isaac Sim. Isaac Display also completed the task. Wait for **Home (direct)**
+to finish and select **Object pose → RGB-D camera** before pressing
+**Run fetch**. Compare your run with the [measured deliveries](../status/evidence/r57-workcell-rgbd-2026-12-18/README.md#tiago-deliveries).
+The [first Isaac runs](../status/evidence/v6-tiago-park-2026-12-17/README.md)
+tipped the block while backing up. The controller now raises the open
+fingers by at least 0.15 m before reversing and checks the released
+object until the chassis stops. The
 [pick-and-place tutorial](urdf-arm-pick-place.md#fetch-with-tiago-mobile-manipulation)
 covers the run, the checks and the limits.
 

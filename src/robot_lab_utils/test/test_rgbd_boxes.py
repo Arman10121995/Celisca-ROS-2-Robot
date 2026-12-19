@@ -9,7 +9,9 @@ import numpy as np
 import pytest
 from scipy.spatial.transform import Rotation
 
-from robot_lab_utils.rgbd_boxes import bindings,estimate_box,estimate_primitive,mesh_top_outline
+from robot_lab_utils.rgbd_boxes import (
+    bindings, estimate_box, estimate_primitive, mesh_top_outline, workcell_intrinsics,
+)
 from robot_lab_utils.object_estimates import ObjectEstimates
 
 
@@ -141,6 +143,15 @@ def test_stepped_object_pose_uses_foot_for_yaw_and_post_for_model_origin():
         estimate_primitive(rgb, depth, k, [], world, dict(target, foot_size_m=[.08, .04, .02]))
 
 
+def test_fortress_workcell_corrects_only_the_reported_pixel_corner_once():
+    k = np.array([[221.765, 0, 160], [0, 221.765, 120], [0, 0, 1]])
+    corrected = workcell_intrinsics(k, 320, 240, 'gazebo')
+    np.testing.assert_equal(corrected[:2, 2], [159.5, 119.5])
+    np.testing.assert_equal(k[:2, 2], [160, 120])
+    np.testing.assert_equal(workcell_intrinsics(corrected, 320, 240, 'gazebo'), corrected)
+    np.testing.assert_equal(workcell_intrinsics(k, 320, 240, 'pybullet'), k)
+
+
 def test_stepped_foot_allows_inward_pixel_quantization_at_workcell_resolution():
     # Reproduce the 320 x 240 optical frame. The 68 mm side projects to
     # just under 24 pixels and its two extreme pixel centers span only 22.
@@ -168,6 +179,17 @@ def test_stepped_foot_allows_inward_pixel_quantization_at_workcell_resolution():
     result = estimate_primitive(chamfered, depth, k, [], world, octagon)
     assert result['yaw_symmetry_order'] == 2
     np.testing.assert_allclose(result['position'], [0, 0, .322], atol=.001)
+    white = chamfered.copy()
+    white[(white[:, :, 0] > 0) & ~lid] = 255
+    white[5:40, 5:40] = 255  # separate bright object must not enter the fit
+    with pytest.raises(ValueError, match='mesh rim'):
+        estimate_primitive(white, depth, k, [], world, octagon)
+    fortress = dict(octagon, white_foot=True)
+    observed = estimate_primitive(white, depth, k, [], world, fortress)
+    np.testing.assert_allclose(observed['position'], result['position'])
+    white[5:35, 5:35] = [255, 115, 13]
+    with pytest.raises(ValueError, match='exactly one'):
+        estimate_primitive(white, depth, k, [], world, fortress)
     with pytest.raises(ValueError, match='symmetric'):
         mesh_top_outline(corners[:-1], target['foot_size_m'])
     rgb[:, abs(x[0]) > .029 / .63] = 0

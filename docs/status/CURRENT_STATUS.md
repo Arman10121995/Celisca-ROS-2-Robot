@@ -1,16 +1,18 @@
 # Current Robot Lab status
 
-December 18 camera update. The URDF Panda completed the [octagonal mesh
-placement](evidence/r57-workcell-rgbd-2026-12-18/README.md) using RGB-D in
-MuJoCo and Isaac Sim. The Mobile arm panel reports progress and explains
+December 19 camera update. The URDF Panda placed [both the arch and octagon](evidence/r57-workcell-rgbd-2026-12-18/README.md)
+using RGB-D in all four simulators. The Gazebo octagon was 32 mm off
+center but remained upright on the support. The Mobile arm panel reports progress and explains
 camera rejections. [Offline replay](../tutorials/urdf-arm-pick-place.md#diagnose-a-camera-rejection)
 uses the captured sample without launching a robot.
 
-December 17 TIAGo update. The experimental Isaac Sim 6.0.1 **Run fetch**
-action completed a [delivery in Display](evidence/v6-tiago-park-2026-12-17/README.md)
-on `mobile_fetch_lab` in 174.61 s. The robot used direct drive and the
-simulator pose, lifted the block 99.3 mm and placed it on `drop_table`.
-Both motion interlocks passed during a separate 120.26 s delivery.
+December 19 TIAGo correction. The [trace audit](evidence/v6-tiago-park-2026-12-17/README.md)
+showed the block tipping over during withdrawal in three Isaac Sim
+Display trials. The 99.3 mm GUI lift and the separate motion interlocks
+remain measured. Sixteen earlier MuJoCo and PyBullet traces showed the
+same fall. The [new camera-guided deliveries](evidence/r57-workcell-rgbd-2026-12-18/README.md#tiago-deliveries)
+used a 150 mm open-gripper retreat and stayed upright through the final
+base stop in MuJoCo, PyBullet and Isaac Navigation and in Isaac Display.
 
 December 17 F100 update. The experimental **Run fetch** action in Gazebo
 Harmonic Display completed pickup, carry, release and clearance in 576.91 s
@@ -60,7 +62,7 @@ to the maps, robots and simulator versions in their receipts.
 | Ground mobility | Bumperbot and Labbot 16/16 on the four-backend navigation repeat. Bumperbot 10/12 on three more maps (November 28). Four-wheel steering and mecanum 20/20. Car matrix 11/12 in the original round, with the Isaac Ackermann case passing the November 28 rerun. | More maps and seeds, actor maps, and SLAM and 3D SLAM repeats. |
 | Legged | A1 and the recovered G1 policy passed 6/6 apiece on the November navigation course. Go2 on MuJoCo and Isaac and one B2 case passed the November 28 tight-goal reruns. | Gazebo Go2 still aborted near goal B. Two other B2 cases missed the 0.30 m end tolerance. Stairs, BHL balance and walking, and unqualified backends remain open. |
 | Aerial | X500 manual GUI flight passed in eight earlier Gazebo worlds and all 12 additional worlds. The moving-walker screen passed 3/3. | Remaining installed worlds, additional flight backends and larger formations. |
-| Manipulation | Panda cube 4/4, can 3/3, and stepped part on MuJoCo. Shadow Hand 2/2 and TIAGo RGB-D fetch 2/2. The F100 completed MuJoCo Display and Navigation and PyBullet and Isaac Display fetches. Stretch completed the full loaded delivery (camera pickup, loaded Nav2 transit, release on the named bench) 3/3 in MuJoCo. | Stretch on other backends and maps, the mounted F100 in Gazebo Harmonic and mounted fetch, more maps and modes, arbitrary mesh payloads, and additional camera-guided backends. |
+| Manipulation | Panda cube 4/4, can 3/3, and stepped part on MuJoCo. Shadow Hand 2/2. TIAGo RGB-D block delivery measured through withdrawal on MuJoCo, PyBullet and Isaac. The F100 completed MuJoCo Display and Navigation and PyBullet and Isaac Display fetches. Stretch completed the full loaded delivery (camera pickup, loaded Nav2 transit, release on the named bench) 3/3 in MuJoCo. | Stretch on other backends and maps, the mounted F100 in Gazebo Harmonic and mounted fetch, more maps and modes, arbitrary mesh payloads, and additional camera-guided backends. |
 | Fleet, swarm and marine | Fleet Ward 3/3 and fleet-lift transports 3/3. Gazebo, MuJoCo and PyBullet concurrent Nav2 jobs 6/6. The Isaac coordinator round passed 5/5 jobs with a 1200% CPU budget. USV, AUV and ROV each passed the four-backend 8/8 round. | Open-RMF conflict and lift repeats, larger aerial formations, and broader marine and multi-leg missions. |
 | Release | Scoped runtime receipts and the current CI results are available. | Complete matrix, clean-host reproduction, comparison tutorials and optional hardware trials. |
 

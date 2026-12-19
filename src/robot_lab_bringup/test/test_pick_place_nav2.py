@@ -573,19 +573,39 @@ def test_arm_plan_waits_for_feedback_and_rejects_moved_payload(pick_place, monke
     node._finish.assert_called_once_with('failed', 'The base or payload moved while planning the arm route')
 
 
-def test_slow_fetch_arm_deadline_uses_simulation_time_with_a_wall_backstop(pick_place, monkeypatch):
+@pytest.mark.parametrize('steady', [True, False])
+def test_slow_fetch_arm_deadline_uses_simulation_time_with_a_wall_backstop(pick_place, monkeypatch, steady):
     node = object.__new__(pick_place.PickPlace)
     task = {'stage_started': 10., 'stage_started_sim': 5.}
     monkeypatch.setattr(pick_place, '_now', lambda: 60.)
-    assert node._stage_expired(task)
-    node.steady_command_timer = True
+    assert node._stage_expired({'stage_started': 10.})
+    node.steady_command_timer = steady
     node._sim_seconds = Mock(return_value=15.)
     assert not node._stage_expired(task)
     node._sim_seconds.return_value = 36.
     assert node._stage_expired(task)
+    node._sim_seconds.return_value = 2.
+    assert node._stage_expired(task)
     node._sim_seconds.return_value = 15.
     monkeypatch.setattr(pick_place, '_now', lambda: 131.)
     assert node._stage_expired(task)
+
+
+def test_clearance_rejects_tip_or_shift_even_after_successful_arm_retreat(pick_place):
+    node = object.__new__(pick_place.PickPlace)
+    pose = [.4477, 2.0444, .575, 1., 0., 0., 0.]
+    task = dict(object='block', released_pose=pose)
+    node.truth = {'block': pose.copy()}
+    phase = {}
+    assert node._check_clearance(task, phase)['passed']
+    node.truth['block'][3:] = [-1., 0., 0., 0.]  # equivalent quaternion
+    assert node._check_clearance(task, phase)['passed']
+    node.truth['block'][3:] = [.70710678, .70710678, 0., 0.]
+    assert not node._check_clearance(task, phase)['passed']
+    node.truth['block'] = pose.copy()
+    assert not node._check_clearance(task, phase)['passed']
+    node.truth['block'][:3] = [.4527, 1.9458, .52]
+    assert not node._check_clearance(task, {})['passed']
 
 
 def test_slow_fetch_retains_settling_samples_on_the_waypoint_clock(pick_place, monkeypatch):

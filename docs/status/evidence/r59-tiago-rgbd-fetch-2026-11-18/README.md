@@ -1,5 +1,11 @@
 # TIAGo fetch with the grasp planned from its head camera (November 18, 2026)
 
+> **December 18 correction.** The [withdrawal audit](../v6-tiago-park-2026-12-17/README.md)
+> found the block tipping over after the arm retreated on the recorded
+> MuJoCo and PyBullet runs with a clear-phase trace. The earlier success
+> flags apply only through arm retreat. The original measurements below
+> are retained for diagnosis.
+
 **Status: implemented, experimental.** R5.9's "perception" item: the
 fetch's object pose for the grasp comes from TIAGo's head RGB-D camera, not
 from simulator truth.

@@ -1,0 +1,137 @@
+{
+  "robot": "asset_franka_panda_panda",
+  "simulator": "gazebo",
+  "map": "arm_pick_place_compound_mesh",
+  "mode": "display",
+  "experimental": true,
+  "steps": [
+    {
+      "pressed": "Home (direct)",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "home",
+      "targets": {
+        "panda_joint1": 0.0,
+        "panda_joint2": -0.785,
+        "panda_joint3": 0.0,
+        "panda_joint4": -2.356,
+        "panda_joint5": 0.0,
+        "panda_joint6": 1.571,
+        "panda_joint7": 0.785,
+        "panda_finger_joint1": 0.04
+      },
+      "settled_s": 7.94,
+      "measured": {
+        "panda_finger_joint1": 0.04,
+        "panda_joint1": -0.0,
+        "panda_joint2": -0.785,
+        "panda_joint3": 0.0,
+        "panda_joint4": -2.3366,
+        "panda_joint5": -0.0,
+        "panda_joint6": 1.571,
+        "panda_joint7": 0.785,
+        "panda_finger_joint2": 0.04
+      }
+    },
+    {
+      "pressed": "Run pick / place",
+      "button_state": "()",
+      "page_status": "executing bounded articulation targets"
+    }
+  ],
+  "passed": false,
+  "request": {
+    "object": "pickup_stepped_mesh",
+    "support": "place_table",
+    "pose_source": "rgbd",
+    "wall_timeout_s": 240.0
+  },
+  "task_stages": [
+    {
+      "phase": "idle",
+      "stage": null,
+      "drive_phase": null,
+      "wall_seconds": 9.21,
+      "message": "Select an object and a support, then request a pick and place.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "look",
+      "drive_phase": "look",
+      "wall_seconds": 19.91,
+      "message": "Waiting for the camera to settle and send aligned RGB-D frames.",
+      "last_completed": null
+    },
+    {
+      "phase": "idle",
+      "stage": null,
+      "drive_phase": null,
+      "wall_seconds": 50.2,
+      "message": "no RGB-D pose for pickup_stepped_mesh within 30 s (114 frames; last: ValueError: Insufficient depth on the rectangular foot or mesh rim)",
+      "last_completed": null
+    }
+  ],
+  "page_selected": true,
+  "rows": [
+    "J1 \u00b7 joint1",
+    "J2 \u00b7 joint2",
+    "J3 \u00b7 joint3",
+    "J4 \u00b7 joint4",
+    "J5 \u00b7 joint5",
+    "J6 \u00b7 joint6",
+    "J7 \u00b7 joint7",
+    "J8 \u00b7 finger_joint1"
+  ],
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_franka_panda_panda simulator:=gazebo use_sim_time:=true map_name:=arm_pick_place_compound_mesh world_package:=robot_lab_maps world_name:=arm_pick_place_compound_mesh world_path:=maps/arm_pick_place_compound_mesh/worlds/arm_pick_place_compound_mesh.world map_yaml:=maps/arm_pick_place_lab/maps/map.yaml mode:=display gui:=false perception:=none",
+  "launch_profile_sha256": "1d0427a53f89adeced606ad0db5a01c0a0ecc3b38cd58d6b6772b95f1281d740",
+  "model_sha256": "1685e99c9fa5ab60efe1b05d5b84ee2adacc7db7f2de83ca9aa976e00d8b8fc0",
+  "pick_place": {
+    "result": {
+      "schema": "robot_lab.pick_place_result.v1",
+      "outcome": "failed",
+      "passed": false,
+      "object_pose_reference": "compound_model_origin",
+      "message": "no RGB-D pose for pickup_stepped_mesh within 30 s (114 frames; last: ValueError: Insufficient depth on the rectangular foot or mesh rim)",
+      "request": {
+        "object": "pickup_stepped_mesh",
+        "support": "place_table",
+        "lift": 0.1,
+        "pose_source": "rgbd"
+      },
+      "object": "pickup_stepped_mesh",
+      "support": "place_table",
+      "object_start": [
+        0.5000000000000319,
+        -0.2500000000000168,
+        0.32199989025342723
+      ],
+      "plan": {
+        "compound_obstacles": [],
+        "pose_sources": {
+          "grasp": "rgbd: workcell camera estimate",
+          "place": "rgbd: planned grasp and declared support",
+          "judged_by": "truth"
+        },
+        "look_sample": "/workspace/molar/robot_lab_runtime/pick-place/20261218T084110_pickup_stepped_mesh_look.npz",
+        "look_frame": "/workspace/molar/robot_lab_runtime/pick-place/20261218T084110_pickup_stepped_mesh_look.png"
+      },
+      "stages": [],
+      "mobile": false,
+      "interlock": null,
+      "transit": null,
+      "pose_source": "rgbd",
+      "perceived": null,
+      "phase": "look",
+      "seconds": 30.09,
+      "plant_id": "fe496183b0ef415a92ddd8cd24ba819b",
+      "model_sha256": "1685e99c9fa5ab60efe1b05d5b84ee2adacc7db7f2de83ca9aa976e00d8b8fc0",
+      "finished": "2026-12-18T08:41:10",
+      "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261218T084110_pickup_stepped_mesh.json"
+    },
+    "page_status": "idle: no RGB-D pose for pickup_stepped_mesh within 30 s (114 frames; last: ValueError: Insufficient depth on the rectangular foot or mesh rim)\nLast: failed \u00b7 /workspace/molar/robot_lab_runtime/pick-place/20261218T084110_pickup_stepped_mesh.json"
+  },
+  "launch_returncode": 0
+}

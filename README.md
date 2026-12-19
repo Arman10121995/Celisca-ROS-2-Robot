@@ -26,10 +26,10 @@ with base Drive and twelve Mobile arm channels for the torso, arm, fingers
 and head. Source mechanics and effort limits are retained. Lab servo and sensor
 adapters and importer approximations are declared. Head/torso/arm/finger,
 forward, Stop and camera screens pass in MuJoCo, PyBullet and Isaac.
-Fetch with Nav2 transit and RGB-D grasp estimation has measured runs on
-MuJoCo and PyBullet. On Isaac Sim, TIAGo completed a
-[GUI delivery](docs/status/evidence/v6-tiago-park-2026-12-17/README.md)
-in Display using direct drive and the simulator's object pose.
+The [RGB-D block fetch](docs/status/evidence/r57-workcell-rgbd-2026-12-18/README.md#tiago-deliveries)
+kept the block upright through withdrawal in MuJoCo, PyBullet and Isaac Sim
+Navigation and in Isaac Sim Display. Earlier [traces](docs/status/evidence/v6-tiago-park-2026-12-17/README.md)
+show why arm retreat alone could miss a tipped block.
 [TIAGo guide](docs/tutorials/tiago.md).
 
 TIAGo's MuJoCo **Mobile arm** page supports **Plan targets**, **Plan Home**
@@ -200,7 +200,7 @@ Read the full [architecture overview](docs/architecture/overview.md) and [networ
 - Single-drone route flight in Gazebo and the PX4 MuJoCo plant. Two X500s have measured range-reference formation. [Drone flight evidence](docs/status/evidence/drone-moving-2026-11-13/README.md) · [Swarm roadmap](ROADMAP.md#r103--swarm-robotics).
 - The X500 passed the manual Gazebo GUI screen in 19 distinct sampled worlds by November 28. The `small_warehouse` trial armed and stayed on the ground. [Earlier screen](docs/status/evidence/v5-px4-worlds-2026-11-21/README.md) · [Terrain Heightfield rerun](docs/status/evidence/v5-px4-worlds-2026-11-21/terrain-heightfield-gui-2026-11-27.json) · [Additional worlds](docs/status/evidence/v5-px4-more-worlds-2026-11-28/README.md).
 - GUI redesign: Home, Ctrl+K search, dark theme, right-hand control column, live session indicator
-- The URDF Panda can use the overhead RGB-D camera to place parts with mesh feet. The [octagonal workcell](docs/status/evidence/r57-workcell-rgbd-2026-12-18/README.md) passed on MuJoCo and Isaac Sim. The [arm panel guide](docs/tutorials/urdf-arm-pick-place.md#diagnose-a-camera-rejection) explains how to replay a rejected frame.
+- The URDF Panda can use the overhead RGB-D camera to place parts with mesh feet. Both the [arch and octagon](docs/status/evidence/r57-workcell-rgbd-2026-12-18/README.md) passed on all four simulators. The [arm panel guide](docs/tutorials/urdf-arm-pick-place.md#diagnose-a-camera-rejection) explains how to replay a rejected frame.
 - The URDF Franka Panda completed camera-guided cube pickup and release in the fixed-arm workcell on MuJoCo in 26.52 s and PyBullet in 39.74 s. [Arm guide](docs/tutorials/urdf-arm-pick-place.md#pick-the-cube-with-the-workcell-camera).
 - The URDF Franka Panda placed the [stepped compound part using RGB-D](docs/status/evidence/r57-stepped-rgbd-2026-12-17/README.md) in MuJoCo and PyBullet and both [mesh-foot parts](docs/status/evidence/r57-mesh-payload-2026-12-07/README.md) on all four simulators. The original Stretch used its head camera to pick up the cylinder and return it to the Pickup bench in MuJoCo. [Panda receipt](docs/status/evidence/r57-urdf-arm-pick-place-2026-11-17/mujoco-gui-stepped-part-place-2026-11-28.json) · [Stretch receipt](docs/status/evidence/r59-stretch-camera-2026-11-27/gui-camera-pick-supported-release-2026-11-28.json).
 - Original Stretch completed three full MuJoCo GUI deliveries on the Mobile manipulation lab cylinder variant. Each run picked from the head camera, transported the cylinder through Nav2, released it onto the Delivery bench, and retracted the arm. [Loaded delivery receipt](docs/status/evidence/r59-stretch-camera-2026-11-27/gui-loaded-delivery-run1-2026-11-28.json) · [Placement controls](docs/tutorials/native-object-tasks.md#build-a-task).

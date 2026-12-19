@@ -1,0 +1,565 @@
+{
+  "robot": "asset_franka_panda_panda",
+  "simulator": "pybullet",
+  "map": "arm_pick_place_compound_arch",
+  "mode": "display",
+  "experimental": true,
+  "steps": [
+    {
+      "pressed": "Home (direct)",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "home",
+      "targets": {
+        "panda_joint1": 0.0,
+        "panda_joint2": -0.785,
+        "panda_joint3": 0.0,
+        "panda_joint4": -2.356,
+        "panda_joint5": 0.0,
+        "panda_joint6": 1.571,
+        "panda_joint7": 0.785,
+        "panda_finger_joint1": 0.04
+      },
+      "settled_s": 12.1,
+      "measured": {
+        "panda_finger_joint1": 0.04,
+        "panda_joint1": -0.0,
+        "panda_joint2": -0.785,
+        "panda_joint3": -0.0,
+        "panda_joint4": -2.3486,
+        "panda_joint5": -0.0,
+        "panda_joint6": 1.571,
+        "panda_joint7": 0.785,
+        "panda_finger_joint2": 0.04
+      }
+    },
+    {
+      "pressed": "Run pick / place",
+      "button_state": "()",
+      "page_status": "executing bounded articulation targets"
+    }
+  ],
+  "passed": true,
+  "request": {
+    "object": "pickup_stepped_arch",
+    "support": "place_table",
+    "pose_source": "rgbd",
+    "wall_timeout_s": 180.0
+  },
+  "task_stages": [
+    {
+      "phase": "idle",
+      "stage": null,
+      "drive_phase": null,
+      "wall_seconds": 5.61,
+      "message": "Select an object and a support, then request a pick and place.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "look",
+      "drive_phase": "look",
+      "wall_seconds": 21.55,
+      "message": "Waiting for the camera to settle and send aligned RGB-D frames.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "open",
+      "drive_phase": "pick_place",
+      "wall_seconds": 22.99,
+      "message": "Planned 9 pick_place stages; executing.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "above_object",
+      "drive_phase": "pick_place",
+      "wall_seconds": 23.34,
+      "message": "Stage above_object",
+      "last_completed": {
+        "stage": "open",
+        "seconds": 0.06,
+        "object_truth": [
+          0.5,
+          -0.25,
+          0.323
+        ],
+        "tcp_estimate": [
+          0.307,
+          -0.0,
+          0.4869
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "down_to_grasp",
+      "drive_phase": "pick_place",
+      "wall_seconds": 38.94,
+      "message": "Stage down_to_grasp",
+      "last_completed": {
+        "stage": "above_object",
+        "seconds": 15.44,
+        "object_truth": [
+          0.5,
+          -0.25,
+          0.323
+        ],
+        "tcp_estimate": [
+          0.4994,
+          -0.2493,
+          0.4553
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "close",
+      "drive_phase": "pick_place",
+      "wall_seconds": 40.84,
+      "message": "Stage close",
+      "last_completed": {
+        "stage": "down_to_grasp",
+        "seconds": 2.29,
+        "object_truth": [
+          0.5,
+          -0.25,
+          0.323
+        ],
+        "tcp_estimate": [
+          0.4997,
+          -0.25,
+          0.3552
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "lift",
+      "drive_phase": "pick_place",
+      "wall_seconds": 43.5,
+      "message": "Stage lift",
+      "last_completed": {
+        "stage": "close",
+        "seconds": 2.29,
+        "object_truth": [
+          0.5001,
+          -0.25,
+          0.323
+        ],
+        "tcp_estimate": [
+          0.4997,
+          -0.2501,
+          0.355
+        ],
+        "passed": true,
+        "finger_positions": [
+          0.0195,
+          0.0206
+        ],
+        "reason": ""
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "over_support",
+      "drive_phase": "pick_place",
+      "wall_seconds": 47.2,
+      "message": "Stage over_support",
+      "last_completed": {
+        "stage": "lift",
+        "seconds": 3.41,
+        "object_truth": [
+          0.4982,
+          -0.25,
+          0.4227
+        ],
+        "tcp_estimate": [
+          0.4998,
+          -0.2499,
+          0.4547
+        ],
+        "passed": true,
+        "rise_m": 0.0997,
+        "hold_drift_m": 0.0002,
+        "reason": ""
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "lower",
+      "drive_phase": "pick_place",
+      "wall_seconds": 55.11,
+      "message": "Stage lower",
+      "last_completed": {
+        "stage": "over_support",
+        "seconds": 7.96,
+        "object_truth": [
+          0.4982,
+          0.2492,
+          0.421
+        ],
+        "tcp_estimate": [
+          0.4998,
+          0.2499,
+          0.453
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "release",
+      "drive_phase": "pick_place",
+      "wall_seconds": 56.84,
+      "message": "Stage release",
+      "last_completed": {
+        "stage": "lower",
+        "seconds": 2.45,
+        "object_truth": [
+          0.4988,
+          0.2524,
+          0.3218
+        ],
+        "tcp_estimate": [
+          0.4991,
+          0.2512,
+          0.3533
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "retreat",
+      "drive_phase": "pick_place",
+      "wall_seconds": 58.65,
+      "message": "Stage retreat",
+      "last_completed": {
+        "stage": "release",
+        "seconds": 1.1,
+        "object_truth": [
+          0.4987,
+          0.2524,
+          0.3218
+        ],
+        "tcp_estimate": [
+          0.4991,
+          0.2511,
+          0.3533
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "idle",
+      "stage": null,
+      "drive_phase": null,
+      "wall_seconds": 61.36,
+      "message": "Placed pickup_stepped_arch on place_table",
+      "last_completed": null
+    }
+  ],
+  "page_selected": true,
+  "rows": [
+    "J1 \u00b7 joint1",
+    "J2 \u00b7 joint2",
+    "J3 \u00b7 joint3",
+    "J4 \u00b7 joint4",
+    "J5 \u00b7 joint5",
+    "J6 \u00b7 joint6",
+    "J7 \u00b7 joint7",
+    "J8 \u00b7 finger_joint1"
+  ],
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_franka_panda_panda simulator:=pybullet use_sim_time:=true map_name:=arm_pick_place_compound_arch world_package:=robot_lab_maps world_name:=arm_pick_place_compound_arch world_path:=maps/arm_pick_place_compound_arch/worlds/arm_pick_place_compound_arch.world map_yaml:=maps/arm_pick_place_lab/maps/map.yaml mode:=display gui:=false perception:=none",
+  "launch_profile_sha256": "361a65b7b99b46d0523310229c4c5340afedd59252d3bbc15152147ae479d427",
+  "model_sha256": "1685e99c9fa5ab60efe1b05d5b84ee2adacc7db7f2de83ca9aa976e00d8b8fc0",
+  "pick_place": {
+    "result": {
+      "schema": "robot_lab.pick_place_result.v1",
+      "outcome": "succeeded",
+      "passed": true,
+      "object_pose_reference": "compound_model_origin",
+      "message": "Placed pickup_stepped_arch on place_table",
+      "request": {
+        "object": "pickup_stepped_arch",
+        "support": "place_table",
+        "lift": 0.1,
+        "pose_source": "rgbd"
+      },
+      "object": "pickup_stepped_arch",
+      "support": "place_table",
+      "object_start": [
+        0.4999994805911172,
+        -0.2500000000009015,
+        0.3229896962309703
+      ],
+      "plan": {
+        "compound_obstacles": [],
+        "pose_sources": {
+          "grasp": "rgbd: workcell camera estimate",
+          "place": "rgbd: planned grasp and declared support",
+          "judged_by": "truth"
+        },
+        "grasp_width_m": 0.04,
+        "place_centre": [
+          0.5,
+          0.25,
+          0.3220060500581383
+        ],
+        "place_orientation": [
+          0.9999999863076227,
+          7.739415009597796e-05,
+          -1.953978394716878e-05,
+          0.00014495894830886198
+        ]
+      },
+      "stages": [
+        {
+          "phase": "look",
+          "seconds": 1.44,
+          "head": {},
+          "rejected": [],
+          "position": [
+            0.49999916553497314,
+            -0.25000008940696716,
+            0.32386780738830556
+          ],
+          "orientation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_m": 0.0,
+          "position_std_bound_m": 0.009323933618080265,
+          "frames_used": 3,
+          "camera_frame": "workcell_rgbd_optical_frame",
+          "pose_reference": "compound_model_origin",
+          "yaw_symmetry_order": 2,
+          "truth": [
+            0.5,
+            -0.25,
+            0.323
+          ],
+          "error_m": 0.0009,
+          "error_xyz_m": [
+            -0.0,
+            -0.0,
+            0.0009
+          ]
+        },
+        {
+          "phase": "look",
+          "seconds": 1.44
+        },
+        {
+          "stage": "open",
+          "seconds": 0.06,
+          "object_truth": [
+            0.5,
+            -0.25,
+            0.323
+          ],
+          "tcp_estimate": [
+            0.307,
+            -0.0,
+            0.4869
+          ],
+          "passed": true
+        },
+        {
+          "stage": "above_object",
+          "seconds": 15.44,
+          "object_truth": [
+            0.5,
+            -0.25,
+            0.323
+          ],
+          "tcp_estimate": [
+            0.4994,
+            -0.2493,
+            0.4553
+          ],
+          "passed": true
+        },
+        {
+          "stage": "down_to_grasp",
+          "seconds": 2.29,
+          "object_truth": [
+            0.5,
+            -0.25,
+            0.323
+          ],
+          "tcp_estimate": [
+            0.4997,
+            -0.25,
+            0.3552
+          ],
+          "passed": true
+        },
+        {
+          "stage": "close",
+          "seconds": 2.29,
+          "object_truth": [
+            0.5001,
+            -0.25,
+            0.323
+          ],
+          "tcp_estimate": [
+            0.4997,
+            -0.2501,
+            0.355
+          ],
+          "passed": true,
+          "finger_positions": [
+            0.0195,
+            0.0206
+          ],
+          "reason": ""
+        },
+        {
+          "stage": "lift",
+          "seconds": 3.41,
+          "object_truth": [
+            0.4982,
+            -0.25,
+            0.4227
+          ],
+          "tcp_estimate": [
+            0.4998,
+            -0.2499,
+            0.4547
+          ],
+          "passed": true,
+          "rise_m": 0.0997,
+          "hold_drift_m": 0.0002,
+          "reason": ""
+        },
+        {
+          "stage": "over_support",
+          "seconds": 7.96,
+          "object_truth": [
+            0.4982,
+            0.2492,
+            0.421
+          ],
+          "tcp_estimate": [
+            0.4998,
+            0.2499,
+            0.453
+          ],
+          "passed": true
+        },
+        {
+          "stage": "lower",
+          "seconds": 2.45,
+          "object_truth": [
+            0.4988,
+            0.2524,
+            0.3218
+          ],
+          "tcp_estimate": [
+            0.4991,
+            0.2512,
+            0.3533
+          ],
+          "passed": true
+        },
+        {
+          "stage": "release",
+          "seconds": 1.1,
+          "object_truth": [
+            0.4987,
+            0.2524,
+            0.3218
+          ],
+          "tcp_estimate": [
+            0.4991,
+            0.2511,
+            0.3533
+          ],
+          "passed": true
+        },
+        {
+          "stage": "retreat",
+          "seconds": 3.18,
+          "object_truth": [
+            0.5001,
+            0.2525,
+            0.323
+          ],
+          "tcp_estimate": [
+            0.4995,
+            0.2499,
+            0.453
+          ],
+          "passed": true,
+          "final_pose": [
+            0.5001,
+            0.2525,
+            0.323
+          ],
+          "height_error_m": 0.001,
+          "inside_support": true,
+          "orientation_aligned": true,
+          "moved_last_s_m": 0.0,
+          "reason": "",
+          "rotation_moved_last_s_rad": 0.0
+        },
+        {
+          "phase": "pick_place",
+          "seconds": 38.59
+        }
+      ],
+      "mobile": false,
+      "interlock": null,
+      "transit": null,
+      "pose_source": "rgbd",
+      "perceived": {
+        "position": [
+          0.49999916553497314,
+          -0.25000008940696716,
+          0.32386780738830556
+        ],
+        "orientation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spread_m": 0.0,
+        "position_std_bound_m": 0.009323933618080265,
+        "frames_used": 3,
+        "camera_frame": "workcell_rgbd_optical_frame",
+        "pose_reference": "compound_model_origin",
+        "yaw_symmetry_order": 2,
+        "truth": [
+          0.5,
+          -0.25,
+          0.323
+        ],
+        "error_m": 0.0009,
+        "error_xyz_m": [
+          -0.0,
+          -0.0,
+          0.0009
+        ]
+      },
+      "phase": "pick_place",
+      "seconds": 40.03,
+      "plant_id": "44d7ae5f9cc44a9e9f18cf0dfe31258d",
+      "model_sha256": "1685e99c9fa5ab60efe1b05d5b84ee2adacc7db7f2de83ca9aa976e00d8b8fc0",
+      "finished": "2026-12-18T08:39:26",
+      "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261218T083926_pickup_stepped_arch.json"
+    },
+    "page_status": "idle: Placed pickup_stepped_arch on place_table\nLast: succeeded \u00b7 /workspace/molar/robot_lab_runtime/pick-place/20261218T083926_pickup_stepped_arch.json"
+  },
+  "launch_returncode": 0
+}

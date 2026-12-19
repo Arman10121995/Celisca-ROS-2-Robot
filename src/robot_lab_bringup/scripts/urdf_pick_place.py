@@ -924,7 +924,7 @@ class PickPlace(Node):
     def _rgbd_estimate(self, name):
         """One estimate of the object's pose (world) from the latest RGB-D frames."""
         from robot_lab_utils.camera_model import WORKCELL_RGBD_FRAME
-        from robot_lab_utils.rgbd_boxes import estimate_primitive
+        from robot_lab_utils.rgbd_boxes import estimate_primitive, workcell_intrinsics
         from robot_lab_utils.rgbd_object_pose import pixels, stamp
         from scipy.spatial.transform import Rotation
         rgb, depth, info = (self.camera[k][0] for k in ('rgb', 'depth', 'info'))
@@ -951,6 +951,9 @@ class PickPlace(Node):
         base_from_camera[:3, 3] = [t.translation.x, t.translation.y, t.translation.z]
         inputs = dict(rgb=pixels(rgb), depth=pixels(depth, True), k=np.asarray(info.k).reshape(3, 3),
                       distortion=np.asarray(info.d), world_from_camera=world_from_base @ base_from_camera)
+        if self.workcell_rgbd:
+            inputs['k'] = workcell_intrinsics(info.k, rgb.width, rgb.height,
+                                              self.get_parameter('rgbd_simulator').value)
         try:
             result = estimate_primitive(**inputs, binding=self.rgbd_bindings[name])
         except ValueError:
@@ -1031,6 +1034,12 @@ class PickPlace(Node):
                 raise ValueError('Both pads must retain the object before planning placement')
             scene.set_joints(dict(start, **fingers))
             scene.attach(measured_grasp=bool(self.spec.pad_geoms))
+            # The open fingertips must clear the top before the base backs up.
+            retreat = float(self.mobile.get('release_retreat_m', 0.))
+            if not 0. <= retreat <= .25:
+                raise ValueError('Release retreat must be within 0–0.25 m')
+            options['approach'] = max(options['approach'], retreat)
+            task['plan']['release_retreat_m'] = options['approach']
             planned = plan_place(scene, start, obj, support, place_xy=task['plan']['place_xy'],
                                  grasp_width=task['plan']['grasp_width_m'], measured_fingers=fingers, **options)
             task['plan'].update(place_centre=planned['place_centre'], place_orientation=planned['place_orientation'])
@@ -1042,12 +1051,11 @@ class PickPlace(Node):
                                fingers={n: v for n, v in stage['fingers'].items() if n in self.finger_masters},
                                finger_goal=stage['fingers']))
         task.update(stages=stages, index=0, step=0, scene=scene, obj=obj, stage=stages[0]['name'],
-                    stage_started=_now())
+                    stage_started=_now(), stage_started_sim=self._drive_clock())
         if self.steady_command_timer:
             # Planning blocks this node's executor. Require new feedback
             # before sending any of the route built from the earlier pose.
             task['arm_plan_feedback'] = (task['stage_started'], base, tuple(self.truth[name][:3]))
-            task['stage_started_sim'] = self._sim_seconds()
         task.pop('wait_until', None)
         self.message = 'Planned %d %s stages; executing.' % (len(stages), phase['name'])
 
@@ -1390,13 +1398,13 @@ class PickPlace(Node):
             self.carried_footprint = self._carry_outline(task)
             self._set_footprint(self.carried_footprint, task['object'])
         elif self.mobile and phase['name'] == 'place' and stage['name'] == 'retreat':
+            task['released_pose'] = list(self.truth[task['object']])
             self.carried_footprint = None
             self._set_footprint(None)
         task['index'] += 1
         task['step'] = 0
         task['stage_started'] = _now()
-        if self.steady_command_timer:
-            task['stage_started_sim'] = self._sim_seconds()
+        task['stage_started_sim'] = self._drive_clock()
         task.pop('wait_until', None)
         task.pop('finger_history', None)
         if task['index'] >= len(task['stages']):
@@ -1409,9 +1417,9 @@ class PickPlace(Node):
 
     def _stage_expired(self, task):
         wall_elapsed = _now() - task['stage_started']
-        if self.steady_command_timer:
+        if self.steady_command_timer or task.get('stage_started_sim', 0.) > 0.:
             sim_elapsed = self._sim_seconds() - task['stage_started_sim']
-            return sim_elapsed > STAGE_TIMEOUT or wall_elapsed > STAGE_WALL_BACKSTOP
+            return sim_elapsed < 0. or sim_elapsed > STAGE_TIMEOUT or wall_elapsed > STAGE_WALL_BACKSTOP
         return wall_elapsed > STAGE_TIMEOUT
 
     def _next_phase(self, task):
@@ -1429,10 +1437,29 @@ class PickPlace(Node):
         except Exception as exc:  # noqa: BLE001 - reported in the receipt
             return self._finish('failed', '%s not planned: %s' % (task['phases'][task['phase_index']]['name'], exc))
 
+    def _check_clearance(self, task, phase):
+        """Track the released object until the chassis has stopped clear."""
+        pose = self.truth[task['object']]
+        reference = task['released_pose']
+        shift = math.dist(pose[:3], reference[:3])
+        rotation = 2. * math.acos(min(1., abs(float(np.dot(pose[3:], reference[3:])))))
+        phase['max_shift'] = max(phase.get('max_shift', 0.), shift)
+        phase['max_rotation'] = max(phase.get('max_rotation', 0.), rotation)
+        return dict(passed=bool(phase['max_shift'] < .005 and phase['max_rotation'] <= math.radians(3.)),
+                    object_final_pose=[round(v, 5) for v in pose],
+                    max_release_shift_m=round(phase['max_shift'], 5),
+                    max_release_rotation_rad=round(phase['max_rotation'], 5))
+
     def _drive(self, task, phase):
         """Follow the phase's waypoints on /cmd_vel; never while the articulation is active."""
         if self.base_pose is None or _now() - self.base_at > STATE_STALE:
             return self._finish('failed', 'base pose stale')
+        release = None
+        if phase['name'] == 'clear':
+            release = self._check_clearance(task, phase)
+            if not release['passed']:
+                task['log'].append(dict(phase='clear_failed', **release))
+                return self._finish('failed', 'Released object moved while the base was backing away')
         # Simulated seconds when the clock runs: Isaac drove the loaded F100 at
         # 4 % of real time, so a wall-clock budget timed out a carry that was
         # progressing (2026-11-22). A wall backstop catches a stalled clock.
@@ -1500,6 +1527,8 @@ class PickPlace(Node):
                         phase['dock_recaptures'] = phase.get('dock_recaptures', 0) + 1
                         return
                     entry = dict(final_pose=[round(v, 4) for v in self.base_pose])
+                    if release is not None:
+                        entry.update(release)
                     if dock:
                         entry['dock_recaptures'] = phase.get('dock_recaptures', 0)
                     if phase.get('carrying'):
@@ -1949,7 +1978,7 @@ class PickPlace(Node):
             if actual.shape == 'cylinder':
                 placed = actual.at_pose(pose, task['plan']['place_orientation'])
                 aligned = abs(float(placed.rotation()[:, 2] @ actual.rotation()[:, 2])) >= math.cos(math.radians(10.))
-            elif actual.shape == 'compound':
+            elif actual.shape in ('box', 'compound'):
                 placed = actual.at_pose(pose, task['plan']['place_orientation'])
                 # The tested action places the whole part on the support.
                 # The cylindrical pinch provides no commanded heading.

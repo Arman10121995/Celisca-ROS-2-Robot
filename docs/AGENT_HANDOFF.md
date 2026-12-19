@@ -1,17 +1,23 @@
 # Agent Handoff Protocol
 
+December 19 follow-up. For the [TIAGo block task](status/evidence/r57-workcell-rgbd-2026-12-18/README.md#tiago-deliveries),
+use the corrected head-camera runs as the reference. The GUI qualifier
+now requires a measured object pose and peak drift through withdrawal.
+On Navigation runs inspect both costmap acknowledgements and the Nav2
+result. A canceled goal with `handed_over: true` records the transition
+to direct docking. It does not show Nav2 driving to the table itself.
+
 December 18 camera work. Reproduce the [Panda mesh trials](status/evidence/r57-workcell-rgbd-2026-12-18/README.md)
 with the URDF profile. Check `pose_source`, `perceived`, lift and retreat
 in the task report. If estimation fails, [replay the rejected sample](tutorials/urdf-arm-pick-place.md#diagnose-a-camera-rejection).
 Keep appearance changes specific to the renderer. The camera fits an
 upper outline and cannot see the arch cutout beneath it.
 
-December 17 TIAGo. The [Isaac Display delivery](status/evidence/v6-tiago-park-2026-12-17/README.md)
-passed with the 0.01 caster friction, parked wheel control, 32/8 solver
-iterations and the wrist and finger gain overrides. Keep the original
-joint effort limits and the 0.010 rad settling gate. For the interlock
-probe use the structured carry stage, measured speed and travel. The
-waypoint messages change during carry.
+December 18 TIAGo correction. The [December 17 traces](status/evidence/v6-tiago-park-2026-12-17/clearance-audit.json)
+show the block falling during chassis withdrawal. Require a fresh
+`clear_arrived` object pose and both release drift checks on future
+mobile fetches. Keep the 0.010 rad joint gate and the source caster
+friction. The interlock probes remain valid independently of the fall.
 
 December 17 manipulation. Preserve the F100 gripper housing hull and
 bilateral closure cutoff when repeating the Gazebo Harmonic GUI fetch.

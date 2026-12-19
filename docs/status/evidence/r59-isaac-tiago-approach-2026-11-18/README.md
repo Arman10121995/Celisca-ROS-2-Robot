@@ -1,5 +1,11 @@
 # TIAGo on Isaac: the block no longer tips; the grasp now drifts (November 18, 2026)
 
+> **December 18 correction.** The [withdrawal audit](../v6-tiago-park-2026-12-17/README.md)
+> found the block tipping over after the arm retreated on the recorded
+> MuJoCo and PyBullet runs with a clear-phase trace. The earlier success
+> flags apply only through arm retreat. The original measurements below
+> are retained for diagnosis.
+
 **Status: implemented, experimental; TIAGo fetch on Isaac still not passed.**
 
 ## The block-tipping cause (found with link truth)

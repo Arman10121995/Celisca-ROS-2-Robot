@@ -1,0 +1,141 @@
+{
+  "robot": "asset_elephant_myagv_pro_pro630_f100",
+  "backend": "Gazebo Harmonic / Bullet Featherstone",
+  "map": "mobile_fetch_lab_f100",
+  "mode": "display",
+  "command_profile": "0.1 m/s forward for 4 simulated seconds, pause for one second, 0.1 m/s sideways for 4 simulated seconds. Keyboard topic through normal mux. Reject lateral travel of 150 mm or less.",
+  "trials": {
+    "f100-half-step": {
+      "description": "Change only the physics timestep from 1 to 0.5 ms.",
+      "base_revision": "60cd3357",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261218/f100-half-step",
+      "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-xd9evonr",
+      "max_step_s": 0.0005,
+      "passive_rollers": 60,
+      "roller_ixx_range_kg_m2": [
+        6.384095001737064e-07,
+        8.886858317668057e-07
+      ],
+      "sha256": {
+        "probe.py": "10cc3164126f12e5a641af3a1ac26ba1881e27b5a12dc9b767906a7d7d8bb4ed",
+        "trace.json": "a00732f208c0eba00250ba99a436f721378365c0143151cfb9b3a9cb22a1d265",
+        "report.json": "cba639c52491e133b03838fa23e5275076e1d7f5daa81f6267543d7cd709f418",
+        "launch.log": "78e951178bbc75abb686e58d2dfc8832c2847092b9870b3143f8344515511ad3",
+        "prepare_f100_harmonic.py": "311f848fc8869d2c28ff9739ba1dc5740f6c23af7bf5119d49dc4ef9fb6c9364",
+        "robot.sdf": "1e67e8b61ca4a0e125735e30168b4d296b0d90f7cfa48c6ca4e4a251386ee1d9",
+        "world.sdf": "742b5f32ef11e5ae163606e8bf5e9bdce8419e76b3fed3017622690057099100",
+        "controllers.yaml": "5a4f27b39738e019da840f6cf7ab33052a6b75363d2024e0386a7c434bfc276e",
+        "adaptations.json": "e2b4b89f898da5720ac6b9f8bb2ab47a77e66a20a2a11c60b104ff28b3d23610"
+      },
+      "report": {
+        "passed": false,
+        "command": [
+          "ros2",
+          "launch",
+          "robot_lab_bringup",
+          "simulated_robot.launch.py",
+          "mode:=display",
+          "map_name:=mobile_fetch_lab_f100",
+          "robot_model:=asset_elephant_myagv_pro_pro630_f100",
+          "simulator:=gazebo",
+          "gui:=false",
+          "start_rviz:=false",
+          "perception:=none",
+          "allow_experimental_assets:=true"
+        ],
+        "scope": "normal Display launch, keyboard topic through mux, independent chassis and short-block odometry",
+        "block_initial": [
+          1.3600000143051147,
+          9.964167620342412e-14,
+          0.5450000166893005,
+          1.0,
+          -1.2714624275309006e-12,
+          1.806279735158678e-13,
+          -1.4087385771799354e-13
+        ],
+        "forward_x_m": 0.4308418969249358,
+        "lateral_y_m": 0.05257610454179214,
+        "strafe_x_drift_m": -0.02016441808117786,
+        "halt_drift_m": 0.0030853009608384154,
+        "block_displacement_m": 0.0,
+        "block_final": [
+          1.3600000143051147,
+          9.964167620342412e-14,
+          0.5450000166893005,
+          1.0,
+          -1.2714624275309006e-12,
+          1.806279735158678e-13,
+          -1.4087385771799354e-13
+        ],
+        "results_recorded": 218,
+        "launch_returncode": 0
+      }
+    },
+    "f100-inertia": {
+      "description": "Original timestep. Each passive roller has the inertia of a uniform cylinder of radius 9.664 mm, length 41.632 mm and the original mass. The rotated tensor difference is added back to each wheel core before the ordinary physical inertia repair. Original collision mesh and joint damping.",
+      "base_revision": "5935b2bf",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219/f100-inertia",
+      "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-68tbs5hn",
+      "max_step_s": 0.001,
+      "passive_rollers": 60,
+      "roller_ixx_range_kg_m2": [
+        6.743200345584771e-08,
+        9.386744098036882e-08
+      ],
+      "sha256": {
+        "probe.py": "10cc3164126f12e5a641af3a1ac26ba1881e27b5a12dc9b767906a7d7d8bb4ed",
+        "trace.json": "6c2b158e34f793305c6eefb4ad381ad068ad78269657839811c463e8b594b117",
+        "report.json": "5296fb9c3c0421660fec248454889a2eef35b3f4e8200eee08e179f9f1b79a32",
+        "launch.log": "3e7212687b71a32af8090dbb9e1e04cbb61f99e49793e73fd2b0320f5329c6c0",
+        "prepare_f100_harmonic.py": "7351ca89f3225b7364edd9627397e1bb24125aa4ed46ee5de14ef7180c74d999",
+        "robot.sdf": "8cfb30344f635a02e7dea3476848a6f39b805f042af4587097d0f895f47a1efd",
+        "world.sdf": "6af3bbdf2b7567bfc67c04f0d28bfc9e643d40a74a2b1f4473cd52474381998b",
+        "controllers.yaml": "5a4f27b39738e019da840f6cf7ab33052a6b75363d2024e0386a7c434bfc276e",
+        "adaptations.json": "dc691ab0409960938f13023cf47989a00b002c57b3749f9c4bf9b2c9eb351e60"
+      },
+      "report": {
+        "passed": false,
+        "command": [
+          "ros2",
+          "launch",
+          "robot_lab_bringup",
+          "simulated_robot.launch.py",
+          "mode:=display",
+          "map_name:=mobile_fetch_lab_f100",
+          "robot_model:=asset_elephant_myagv_pro_pro630_f100",
+          "simulator:=gazebo",
+          "gui:=false",
+          "start_rviz:=false",
+          "perception:=none",
+          "allow_experimental_assets:=true"
+        ],
+        "scope": "normal Display launch, keyboard topic through mux, independent chassis and short-block odometry",
+        "block_initial": [
+          1.3600000143051147,
+          3.985667048136965e-13,
+          0.5450000166893005,
+          1.0,
+          -5.085849710123602e-12,
+          7.225118940634712e-13,
+          -5.634954308719742e-13
+        ],
+        "forward_x_m": 0.4335242743614573,
+        "lateral_y_m": 0.00013265463684744138,
+        "strafe_x_drift_m": 0.01633930266710726,
+        "halt_drift_m": 5.544243230568701e-06,
+        "block_displacement_m": 0.0,
+        "block_final": [
+          1.3600000143051147,
+          3.985667048136965e-13,
+          0.5450000166893005,
+          1.0,
+          -5.085849710123602e-12,
+          7.225118940634712e-13,
+          -5.634954308719742e-13
+        ],
+        "results_recorded": 218,
+        "launch_returncode": 0
+      }
+    }
+  }
+}

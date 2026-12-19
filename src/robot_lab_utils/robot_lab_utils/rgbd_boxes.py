@@ -9,6 +9,16 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 
+def workcell_intrinsics(k, width, height, simulator):
+    """Convert Fortress CameraInfo to the pixel centres of its rendered image."""
+    from robot_lab_utils.camera_model import OAKD, intrinsics
+
+    k = np.array(k, dtype=float, copy=True).reshape(3, 3)
+    if simulator == 'gazebo' and tuple(k[:2, 2]) == (width / 2, height / 2):
+        k[:2, 2] = intrinsics(width, height, OAKD['horizontal_fov'])[2:]
+    return k
+
+
 def bindings(document, *, allow_primitives=False, simulator=''):
     schema = document.get('schema') if isinstance(document, dict) else None
     primitives = allow_primitives and schema == 'robot_lab.rgbd_primitives.v1'
@@ -24,9 +34,10 @@ def bindings(document, *, allow_primitives=False, simulator=''):
         if not isinstance(appearance, dict):
             raise ValueError('Expected renderer-specific appearance settings')
         override = appearance.get(simulator, {})
-        if (not isinstance(override, dict) or set(override) - {'hsv_low', 'hsv_high', 'median_rgb'}
-                or not isinstance(override.get('median_rgb', False), bool)):
-            raise ValueError('Only HSV bounds and median_rgb can vary with the renderer')
+        if (not isinstance(override, dict) or set(override) - {'hsv_low', 'hsv_high', 'median_rgb', 'white_foot'}
+                or not isinstance(override.get('median_rgb', False), bool)
+                or not isinstance(override.get('white_foot', False), bool)):
+            raise ValueError('Only HSV bounds, white_foot and median_rgb can vary with the renderer')
         row = {**row, **override}
         shape = row.get('shape') if primitives else 'box'
         if shape not in ('box', 'cylinder'):
@@ -60,6 +71,10 @@ def bindings(document, *, allow_primitives=False, simulator=''):
                 if shape != 'cylinder' or not isinstance(foot, str) or not foot.strip():
                     raise ValueError('A stepped target needs a cylindrical post and named foot')
                 result[name]['foot_collision'] = foot
+        if override.get('white_foot'):
+            if 'foot_collision' not in result[name]:
+                raise ValueError('A white foot requires a stepped target')
+            result[name]['white_foot'] = True
     return result
 
 
@@ -125,7 +140,16 @@ def estimate_primitive(rgb,depth,k,distortion,world_from_camera,binding):
     count,labels,stats,_=cv2.connectedComponentsWithStats(mask)
     candidates=[i for i in range(1,count) if stats[i,cv2.CC_STAT_AREA]>=80]
     if len(candidates)!=1:raise ValueError('Need exactly one visible object of the configured color')
-    label=candidates[0];x,y,width,height,_=stats[label]
+    label=candidates[0]
+    if binding.get('white_foot'):
+        # Fortress renders the OBJ foot white. First require a unique
+        # colored post, then include only adjacent bright neutral pixels.
+        post = labels == label
+        combined = cv2.inRange(hsv, (0, 0, 225), (179, 25, 255))
+        combined[post] = 255
+        _, labels, stats, _ = cv2.connectedComponentsWithStats(combined)
+        label = labels[post][0]
+    x,y,width,height,_=stats[label]
     if min(width,height)<12 or x<2 or y<2 or x+width>rgb.shape[1]-2 or y+height>rgb.shape[0]-2:
         raise ValueError('Object too small or clipped by the image boundary')
     ys,xs=np.nonzero(labels==label);values=depth[ys,xs].astype(float)

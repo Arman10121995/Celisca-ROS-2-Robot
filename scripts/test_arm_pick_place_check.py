@@ -56,3 +56,19 @@ def test_probe_follows_carry_state_and_measured_travel(monkeypatch, outcome):
     probe.tick(state)
     command.publish.assert_called_once()
     assert probe.passed() is (outcome == 'rejected')
+
+
+def test_receipt_requires_requested_operation_and_measured_withdrawal():
+    result = dict(object='block', support='table', pose_source='rgbd', passed=True,
+                  stages=[dict(phase='clear_arrived', final_pose=[0, 0, 0, 0])])
+    assert checker.matches_request(result, 'block', 'table', 'rgbd')
+    for args in [('can', 'table', 'rgbd'), ('block', 'bench', 'rgbd'), ('block', 'table', 'truth')]:
+        assert not checker.matches_request(result, *args)
+    assert not checker.withdrawal_verified(result)
+    clear = result['stages'][0]
+    clear.update(passed=True, object_final_pose=[.45, 2., .575, 1., 0., 0., 0.],
+                 max_release_shift_m=.001, max_release_rotation_rad=.01)
+    assert checker.withdrawal_verified(result)
+    for change in (dict(passed=False), dict(max_release_shift_m=.006), dict(max_release_rotation_rad=.06),
+                   dict(object_final_pose=[0.] * 7), dict(object_final_pose=[float('nan')] * 7)):
+        assert not checker.withdrawal_verified(dict(result, stages=[dict(clear, **change)]))

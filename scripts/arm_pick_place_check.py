@@ -32,6 +32,8 @@ import time
 import rclpy
 from std_msgs.msg import Empty, String
 
+from pick_place_receipt import matches_request, withdrawal_verified
+
 
 class Probe:
     """Outside attempts to move the base during an arm stage and the arm during a carry."""
@@ -167,7 +169,7 @@ def main():
             break
     report['home_reached'] = bool(sent and not arm.get('active'))
     time.sleep(1.0)
-    previous = json.dumps(state.get('last_result'))
+    previous = state.get('last_result')
     request.publish(String(data=json.dumps(dict(object=args.object, support=args.support, lift=args.lift,
                                                 transit=args.transit, pose_source=args.pose_source))))
     probe = Probe(node, arm, command, heartbeat) if args.probe_interlock else None
@@ -176,10 +178,15 @@ def main():
         rclpy.spin_once(node, timeout_sec=0.05)
         if probe:
             probe.tick(state)
-        if json.dumps(state.get('last_result')) != previous and state.get('phase') == 'idle':
+        if state.get('last_result') != previous and state.get('phase') == 'idle':
             break
-    report.update(result=state.get('last_result'), final_message=state.get('message'))
-    report['passed'] = bool((state.get('last_result') or {}).get('passed'))
+    result = state.get('last_result') or {}
+    fresh = state.get('phase') == 'idle' and result != previous
+    report.update(result=result, final_message=state.get('message'), fresh_result=fresh)
+    report['passed'] = fresh and matches_request(result, args.object, args.support, args.pose_source)
+    if state.get('mobile') or result.get('mobile'):
+        report['withdrawal_verified'] = withdrawal_verified(result)
+        report['passed'] = report['passed'] and report['withdrawal_verified']
     if probe:
         report['interlock_probe'] = probe.report
         report['passed'] = report['passed'] and probe.passed()

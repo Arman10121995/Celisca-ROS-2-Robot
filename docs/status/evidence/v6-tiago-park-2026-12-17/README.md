@@ -1,6 +1,30 @@
 # TIAGo parked wheel control in Isaac Sim
 
-All runs used the installed PAL TIAGo in Display on `mobile_fetch_lab`
+**December 18 correction. All three December 17 deliveries failed during
+base withdrawal.** The original checker tested the block after the arm
+retreated. The block was upright then. The [remaining trace samples](clearance-audit.json)
+show it falling onto its side while the chassis backed up. Its center
+moved 113–114 mm in each trial and fell from 575 to 520 mm above the floor.
+The early success flags below are historical. The lift, carry and
+interlock measurements remain valid for those phases. The same audit of
+the F100 Harmonic trial (`force`) showed no movement at the recorded
+precision. The new checker watches translation and rotation through
+the final base stop. TIAGo now requests 150 mm of vertical retreat.
+
+The same [audit of 14 older traces](historical-audit.json) from MuJoCo
+and PyBullet found 111–120 mm of motion in each case. Those trials cover
+straight-line and Nav2 transit, and both camera and simulator poses.
+In all 14 the final block center was near 520 mm instead of 575 mm.
+The head-camera estimates, approach, lift and Nav2 phases can still
+be inspected separately. The old runs do not establish a stable delivery.
+
+The [new camera-guided deliveries](../r57-workcell-rgbd-2026-12-18/README.md#tiago-deliveries)
+include measurements through the final base stop.
+
+The [two November 22 repeats](november22-audit.json) also ended with
+their blocks at 520 mm. These are separate from the 14 traces above.
+
+All December 17 TIAGo runs used the installed PAL TIAGo in Display on `mobile_fetch_lab`
 and retained the original caster friction of 0.01. The position loop
 records the two wheel angles once both target rates are zero and both
 measured wheel speeds are below 0.05 rad/s. The correction passes through

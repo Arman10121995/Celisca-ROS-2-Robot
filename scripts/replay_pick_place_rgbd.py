@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from robot_lab_utils.rgbd_boxes import bindings, estimate_primitive
+from robot_lab_utils.rgbd_boxes import bindings, estimate_primitive, workcell_intrinsics
 
 
 def replay(path, targets=None, simulator=''):
@@ -18,9 +18,11 @@ def replay(path, targets=None, simulator=''):
                               simulator=simulator)[binding['object']]
             if any(binding.get(k) != config.get(k) for k in ('size_m', 'shape', 'foot_collision')):
                 raise ValueError('Replay must keep the original object geometry')
-            for key in ('hsv_low', 'hsv_high', 'median_rgb'):
+            for key in ('hsv_low', 'hsv_high', 'median_rgb', 'white_foot'):
                 binding[key] = config.get(key, False)
-        return estimate_primitive(sample['rgb'], sample['depth'], sample['k'],
+        depth = sample['depth']
+        k = workcell_intrinsics(sample['k'], depth.shape[1], depth.shape[0], simulator)
+        return estimate_primitive(sample['rgb'], depth, k,
                                   sample['distortion'], sample['world_from_camera'], binding)
 
 

@@ -1,6 +1,12 @@
 # V6: manipulation missions repeated, and a TIAGo regression fixed (November 22, 2026)
 
-**Status: 13 of 13 passed, after a fix.** The TIAGo camera-guided fetch
+**December 19 correction.** Both TIAGo runs passed the original arm checks.
+The [withdrawal samples](../v6-tiago-park-2026-12-17/november22-audit.json)
+show both blocks falling as the base backed up. These are failed deliveries.
+See the [new runs](../r57-workcell-rgbd-2026-12-18/README.md#tiago-deliveries)
+for the updated planner and checker.
+
+**Original assessment.** The TIAGo camera-guided fetch
 had regressed on MuJoCo and PyBullet. A bisect found the cause in the
 arm IK, and the fix is implemented, experimental.
 
@@ -15,8 +21,8 @@ plus the fix below:
 | URDF Panda upright can by script ([r57 cylinder](../r57-cylinder-pick-place-2026-11-18/README.md)) | MuJoCo | **passed** | 28.1 s | 92.9 mm / 1.5 mm | 28.8 s, 92.6 mm |
 | | PyBullet | **passed** | 24.9 s | 98.1 mm / 0 mm | 24.0 s, 98.1 mm |
 | | Gazebo | **passed** | 23.6 s | 96.8 mm / 0.4 mm | 25.2 s, 96.5 mm |
-| TIAGo fetch with the head RGB-D estimate ([r59](../r59-tiago-rgbd-fetch-2026-11-18/README.md)) | MuJoCo | **passed** after the fix | 168.1 s | 99.3 mm / 0.2 mm; estimate 1.5 mm | 167.7 s, 1.5 mm |
-| | PyBullet | **passed** after the fix | 173.2 s | 99.9 mm / 0 mm; estimate 6.5 mm | 142.5 s, 5.1 mm |
+| TIAGo fetch with the head RGB-D estimate ([r59](../r59-tiago-rgbd-fetch-2026-11-18/README.md)) | MuJoCo | Arm passed, block tipped on withdrawal | 168.1 s | 99.3 mm / 0.2 mm; estimate 1.5 mm | 167.7 s, 1.5 mm |
+| | PyBullet | Arm passed, block tipped on withdrawal | 173.2 s | 99.9 mm / 0 mm; estimate 6.5 mm | 142.5 s, 5.1 mm |
 | Shadow hand GUI screen ([r58](../r58-shadow-hand-2026-11-20/README.md)) | MuJoCo ×2 | **passed ×2** | | | passed |
 
 ## The TIAGo regression

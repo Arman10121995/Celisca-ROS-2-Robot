@@ -129,7 +129,11 @@ and `place_table`, then press **Run pick / place**. Check the final pose
 after retreat. The [original runs](../status/evidence/r57-mesh-payload-2026-12-07/README.md)
 used simulator poses. To plan the grasp from the image, select **RGB-D
 camera** under **Object pose** before starting. See the [camera trials](../status/evidence/r57-workcell-rgbd-2026-12-18/README.md)
-for the exact simulator and part combinations.
+for lift and final placement measurements on all four simulators.
+In Gazebo Fortress the mesh foot appears white. The detector finds the
+colored post first, then checks the connected rim against the known
+geometry. Successful placement means the part rests upright within the
+table bounds. The measured octagon was 32 mm from the target center.
 
 ## Diagnose a camera rejection
 
@@ -155,6 +159,17 @@ python3 scripts/replay_pick_place_rgbd.py "$sample" --simulator isaac \
 The second command is for TIAGo's block. It substitutes only the color
 settings. If there is no sample, check the image topics, timestamps and
 optical frame before changing the color range.
+
+For the Gazebo octagon, replay the saved sample with its own map instead.
+
+```bash
+python3 scripts/replay_pick_place_rgbd.py "$sample" --simulator gazebo \
+  --targets src/robot_lab_maps/maps/arm_pick_place_compound_mesh/rgbd_targets.yaml
+```
+
+This applies the current foot mask and converts the principal point of
+older Fortress captures to pixel centers. Already corrected captures
+keep their original calibration.
 
 ## What it does
 
@@ -245,8 +260,11 @@ From the GUI: choose **Mobile manipulators → PAL Robotics TIAGo** (official so
 world **mobile_fetch_lab**, simulator **MuJoCo**, **PyBullet** or **Isaac**, task
 **Display**, and launch. On the **Mobile arm** page press **Home (direct)**,
 then in **Fetch** choose `fetch_block` and `drop_table` and press **Run
-fetch**. For the [Isaac delivery](../status/evidence/v6-tiago-park-2026-12-17/README.md),
-enable experimental profiles and keep the simulator pose and direct drive.
+fetch**. For the [measured camera runs](../status/evidence/r57-workcell-rgbd-2026-12-18/README.md#tiago-deliveries),
+enable experimental profiles and choose **Object pose → RGB-D camera**.
+Use Navigation in any of these three simulators or Display in Isaac. Check the final
+`clear_arrived` entry for the block pose after withdrawal. The task
+fails if the released block shifts 5 mm or more or rotates over 3°.
 To repeat the interlock check on Isaac, use `simulator:=isaac` and add
 `--warmup 40 --timeout 820` before `--launch` in this command.
 
@@ -291,7 +309,7 @@ run-up point before the drop table.
 - **Forcing straight legs:** `--transit straight` (request
   `"transit": "straight"`) keeps the straight legs in Nav mode.
 
-[Measured Nav2 runs](../status/evidence/r59-tiago-nav2-fetch-2026-11-17/README.md).
+[Navigation through withdrawal](../status/evidence/r57-workcell-rgbd-2026-12-18/README.md#tiago-deliveries) · [Earlier transit only](../status/evidence/r59-tiago-nav2-fetch-2026-11-17/README.md).
 
 **Base and arm never move together.**
 
@@ -335,7 +353,7 @@ The receipt's `perceived` block records the estimate and its error against
 truth. A world without a binding for the object offers only **Simulator
 truth**. If no estimate comes within 30 s, the task stops, and the last
 camera frame is saved next to the receipt.
-[Measured runs](../status/evidence/r59-tiago-rgbd-fetch-2026-11-18/README.md).
+[Measured head-camera deliveries](../status/evidence/r57-workcell-rgbd-2026-12-18/README.md#tiago-deliveries).
 
 To exercise the cylinder fit, select **Mobile fetch lab → Upright cylinder
 for TIAGo**, choose `fetch_can`, and use the camera pose option. The estimator

@@ -64,6 +64,339 @@
         "task-stages.jsonl": "4fc5a3fe5f41b9ec48e65d1ce0b7ffb5825885fe48c753a337bed41cc4df6f99"
       },
       "look_frame_sha256": "b054d0e6205d629689cb0c96500f02f1a940ad7bc7a28859091b04367b037bf6"
+    },
+    "tiago-camera2": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "a91bb902cf76810356a039834ff00e8a3ac62d2be721ed7ddbfc8c937668f685",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "04e6a08f2b77827a7f8d1c98c35ae6ddcdeb4572df4501cfd3d1b2be68fa0a1b",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/mobile_fetch_lab/rgbd_boxes.yaml": "d750c7501966e445c59b12db1129ddc5770ce9707a62c4e339373023eae8a532",
+        "src/robot_lab_maps/maps/arm_pick_place_compound_mesh/rgbd_targets.yaml": "10a7eaa185f74e08886f3bebe970cbb0bf00006cfddaa27a388cf18c4507b1c1",
+        "src/robot_lab_maps/maps/arm_pick_place_compound_arch/rgbd_targets.yaml": "e12b834c3ac40b6f165d341764dee7129424fd26a20774e9020db38bad67feff",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "1a4a5368d9c9f9a1ce68a0bea62f435f54d79106e3fca4360a099c42e7419933",
+        "scripts/qualify_urdf_arm_gui.py": "facb498f2495afb7f92b33b075a35508ccb182463f907d5535bb8e5733e58e39",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "51c390b7498a459004a6ec8f8dee8f2fb96d6d1328d0369babf06bb7d8fe08ca",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py": "a46b93c3d0419f751122ea8eed1a61168312d58285024f16b8117d5937088e37",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "b4d25c9b9f7406cbd8727d7cfc1d864f90c2c40be4e6bc7f4c776aec91f4b846"
+      },
+      "hashes": {
+        "gui-output.log": "34ed8a02e226e28a0ce00a61b2c8c6a73a8096ce8b852a8a6da0044682b9c889",
+        "launch-profile.json": "83905d7de3164138e064804aa5c5d4fe4254f9c4d335dff2c09b8f37351bc0ad",
+        "placed.png": "c57ef73b557e1785ebbd0ba341522e26bc06c90380621aade4da19c96bbd0c6d",
+        "ready.png": "c1e9a8af791f54b80c6a46af968334a572e501f180640becb1f07d398070e910",
+        "report.json": "ff420556cb97614619b19e8295f4790e728e4ce1fd7bf4a3e457313576e3281a",
+        "task-stages.jsonl": "da743cfcd3391ba0e7fdef4591976f56942d2411f88ff26b6b89ae3891ec2b5a"
+      }
+    },
+    "arch-mujoco": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "a91bb902cf76810356a039834ff00e8a3ac62d2be721ed7ddbfc8c937668f685",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "04e6a08f2b77827a7f8d1c98c35ae6ddcdeb4572df4501cfd3d1b2be68fa0a1b",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/mobile_fetch_lab/rgbd_boxes.yaml": "d750c7501966e445c59b12db1129ddc5770ce9707a62c4e339373023eae8a532",
+        "src/robot_lab_maps/maps/arm_pick_place_compound_mesh/rgbd_targets.yaml": "10a7eaa185f74e08886f3bebe970cbb0bf00006cfddaa27a388cf18c4507b1c1",
+        "src/robot_lab_maps/maps/arm_pick_place_compound_arch/rgbd_targets.yaml": "e12b834c3ac40b6f165d341764dee7129424fd26a20774e9020db38bad67feff",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "1a4a5368d9c9f9a1ce68a0bea62f435f54d79106e3fca4360a099c42e7419933",
+        "scripts/qualify_urdf_arm_gui.py": "facb498f2495afb7f92b33b075a35508ccb182463f907d5535bb8e5733e58e39",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "51c390b7498a459004a6ec8f8dee8f2fb96d6d1328d0369babf06bb7d8fe08ca",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py": "a46b93c3d0419f751122ea8eed1a61168312d58285024f16b8117d5937088e37",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "b4d25c9b9f7406cbd8727d7cfc1d864f90c2c40be4e6bc7f4c776aec91f4b846"
+      },
+      "hashes": {
+        "carrying.png": "c44fb24bd746c0675863dbbf25a1564e994f8e745d9b296b0ff1e61ffbd02f58",
+        "gui-output.log": "45cde6b4aa279db91cbfc8a6ef92fd4085dcb257ce28eee66507ca2dd33d0147",
+        "launch-profile.json": "6e6fd4f14c5623113f5f86a43847520f45de96b612235e16ac827bd66edc0508",
+        "placed.png": "b722244899a26dd38aed24f4e5d73f65753ca528d0726b44fe882006cf9a78ee",
+        "ready.png": "21829ff52cc57367f9fe25d895d9f25c598eb3bb57ac87bacf001a5290c11f42",
+        "report.json": "be12072576fdbe3bc2f0d24bf9dfeef79120018e21a9665b224af575e81b7e06",
+        "task-stages.jsonl": "d81bc394a2c7bb346b3f9c5a6b61a3cc5df4bc857ab814b04e05a8ed6aa69add"
+      }
+    },
+    "mesh-pybullet": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "a91bb902cf76810356a039834ff00e8a3ac62d2be721ed7ddbfc8c937668f685",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "04e6a08f2b77827a7f8d1c98c35ae6ddcdeb4572df4501cfd3d1b2be68fa0a1b",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/mobile_fetch_lab/rgbd_boxes.yaml": "d750c7501966e445c59b12db1129ddc5770ce9707a62c4e339373023eae8a532",
+        "src/robot_lab_maps/maps/arm_pick_place_compound_mesh/rgbd_targets.yaml": "10a7eaa185f74e08886f3bebe970cbb0bf00006cfddaa27a388cf18c4507b1c1",
+        "src/robot_lab_maps/maps/arm_pick_place_compound_arch/rgbd_targets.yaml": "e12b834c3ac40b6f165d341764dee7129424fd26a20774e9020db38bad67feff",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "1a4a5368d9c9f9a1ce68a0bea62f435f54d79106e3fca4360a099c42e7419933",
+        "scripts/qualify_urdf_arm_gui.py": "facb498f2495afb7f92b33b075a35508ccb182463f907d5535bb8e5733e58e39",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "51c390b7498a459004a6ec8f8dee8f2fb96d6d1328d0369babf06bb7d8fe08ca",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py": "a46b93c3d0419f751122ea8eed1a61168312d58285024f16b8117d5937088e37",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "b4d25c9b9f7406cbd8727d7cfc1d864f90c2c40be4e6bc7f4c776aec91f4b846"
+      },
+      "hashes": {
+        "carrying.png": "291ba165a00311e691e2d713bbb84535e1eecc5581366d2e83d500f92e251811",
+        "gui-output.log": "2190afcb666f60c61a0b73790c551bec828b405d8265df22a66ce4caf1ec30c0",
+        "launch-profile.json": "26a704883564e26b409cabeacd5ca92de0e37548d7389aa2a46f2a5505454138",
+        "placed.png": "899a5c6316e7eaf126a54f8581735e01200508aa22fe5045247e13a0b51efca1",
+        "ready.png": "ad989c6f27da4f6e0b99db0ee2282393e54bb0305a28b1a967ea83628f8d75bc",
+        "report.json": "c8f1067bc6700064f57f5f93708eca93a848b045e83385d6d272b2251d8915ee",
+        "task-stages.jsonl": "30e71680b4d90287251ef419a008b6198f9e3a07dc5a8beb7bfd71af2f4b51cf"
+      }
+    },
+    "arch-pybullet": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "a91bb902cf76810356a039834ff00e8a3ac62d2be721ed7ddbfc8c937668f685",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "04e6a08f2b77827a7f8d1c98c35ae6ddcdeb4572df4501cfd3d1b2be68fa0a1b",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/mobile_fetch_lab/rgbd_boxes.yaml": "d750c7501966e445c59b12db1129ddc5770ce9707a62c4e339373023eae8a532",
+        "src/robot_lab_maps/maps/arm_pick_place_compound_mesh/rgbd_targets.yaml": "10a7eaa185f74e08886f3bebe970cbb0bf00006cfddaa27a388cf18c4507b1c1",
+        "src/robot_lab_maps/maps/arm_pick_place_compound_arch/rgbd_targets.yaml": "e12b834c3ac40b6f165d341764dee7129424fd26a20774e9020db38bad67feff",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "1a4a5368d9c9f9a1ce68a0bea62f435f54d79106e3fca4360a099c42e7419933",
+        "scripts/qualify_urdf_arm_gui.py": "facb498f2495afb7f92b33b075a35508ccb182463f907d5535bb8e5733e58e39",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "51c390b7498a459004a6ec8f8dee8f2fb96d6d1328d0369babf06bb7d8fe08ca",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py": "a46b93c3d0419f751122ea8eed1a61168312d58285024f16b8117d5937088e37",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "b4d25c9b9f7406cbd8727d7cfc1d864f90c2c40be4e6bc7f4c776aec91f4b846"
+      },
+      "hashes": {
+        "carrying.png": "b7a1494404695475e0f9e19108b13232d8463b4f2f3254dda337fdc2353ec775",
+        "gui-output.log": "9fd50c8544c68c1da99c6c4bf1ef2da02cba052d749237c16065a8e9b66e7f6b",
+        "launch-profile.json": "361a65b7b99b46d0523310229c4c5340afedd59252d3bbc15152147ae479d427",
+        "placed.png": "95fa65598f0059b9c487c328d21797e1b7d0705e2b6ee1f1f52ce8501f61c08f",
+        "ready.png": "5df9457a2f98f2644417f787c7ffd39436af40e441423a7d1579aec480edb35d",
+        "report.json": "8df2d526ccba5e0243e6c55ef8f2cd174e128e92893480c31bcc83a86166f89c",
+        "task-stages.jsonl": "9f92341dfcd6ff4317d9f06efbc6ad71d1b108ad0289adc89e8c6daff3abc66f"
+      }
+    },
+    "mesh-gazebo": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "a91bb902cf76810356a039834ff00e8a3ac62d2be721ed7ddbfc8c937668f685",
+        "src/robot_lab_utils/robot_lab_utils/gazebo_physics_world.py": "55cec974bf859d6b9bff30904bbf99ccad1945553e4a00b9545fe3e4029e4900",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "21a643bf2b157af47731c9db134808adf5aabd187e755e641fe55e321c336933",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/arm_pick_place_compound_mesh/rgbd_targets.yaml": "10a7eaa185f74e08886f3bebe970cbb0bf00006cfddaa27a388cf18c4507b1c1",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "af355af13207cfd10a3593a7120f39319a5c46a60173991a2a0d33f1a5edd295",
+        "scripts/qualify_urdf_arm_gui.py": "facb498f2495afb7f92b33b075a35508ccb182463f907d5535bb8e5733e58e39",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "51c390b7498a459004a6ec8f8dee8f2fb96d6d1328d0369babf06bb7d8fe08ca",
+        "src/robot_lab_description/launch/gazebo.launch.py": "466ac78fe76584c620a4cd697668b6500df3a1b025030e63b278508ae2cf6420"
+      },
+      "hashes": {
+        "carrying.png": "3d8a0de8ce76aed9a46a31f34b95b2bfa72dfeecb26a8cd9a9fbbf293923b89c",
+        "gui-output.log": "6c1b550b0af29d078404752e80a7f70d78126af67fac4f102ecba35a62d1febf",
+        "launch-profile.json": "1d0427a53f89adeced606ad0db5a01c0a0ecc3b38cd58d6b6772b95f1281d740",
+        "placed.png": "b96db68ac66835d2c2ce68c50a8c523502fecda6bbd1d5410c89f65164f5606b",
+        "ready.png": "b6747afd5a6815172a322a42177f47266f88751bc061615d93118dafb48bf62d",
+        "report.json": "2f8963cd8e44fcffc57d0be66924d72bc72a4dee1c8bbeaf185a494a1a7062b3",
+        "task-stages.jsonl": "bc3e6d6429530fda52d7d85bb1d5c012fe87895fe6381f6ebdf83821e213d6c6"
+      },
+      "base_revision": "60cd3357",
+      "look_frame_sha256": "e1d1d812b1690e85799f2c4291b668eff7df019ead1e3f1bca9d61fa65edcef0",
+      "look_sample_sha256": "f20fa573a97497afa554b2d8ea780f1556c9c5e51c58826edec455f8dfe49aa0"
+    },
+    "tiago-camera3": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "ca3eddd265e19e355ef8e8625ce2e8660d812a24c205e09f7947406e482db7f5",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "21a643bf2b157af47731c9db134808adf5aabd187e755e641fe55e321c336933",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/mobile_fetch_lab/rgbd_boxes.yaml": "d750c7501966e445c59b12db1129ddc5770ce9707a62c4e339373023eae8a532",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "85e46e4fac5e6d5aa2edcda14b92b8ea74c17af22aecad9e7a40e9d279abb9ed",
+        "scripts/qualify_urdf_arm_gui.py": "facb498f2495afb7f92b33b075a35508ccb182463f907d5535bb8e5733e58e39",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "51c390b7498a459004a6ec8f8dee8f2fb96d6d1328d0369babf06bb7d8fe08ca",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py": "a46b93c3d0419f751122ea8eed1a61168312d58285024f16b8117d5937088e37",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "b4d25c9b9f7406cbd8727d7cfc1d864f90c2c40be4e6bc7f4c776aec91f4b846"
+      },
+      "hashes": {
+        "carrying.png": "a58a07329d87b47fcdffabf63f6c07b95662ea98cd91d413a2bac962b69f589a",
+        "gui-output.log": "bb62f017fe2a6b192cb9dcd703b4d156c08d9d8b0c9d5c16785c74d9d2c81420",
+        "launch-profile.json": "c52940d753c668648c63ad394c2955f634d6f408f9fde732b8a902159edcf6e6",
+        "placed.png": "9ef226f561f62d4c08674beed3d564f210104802158f84d1e97e7c66fa36272c",
+        "ready.png": "9b9c32fdf0377b04be64a23efa902221ecf723ea00de8b165e7c2006f1f90a2f",
+        "report.json": "2966bc4a8472135b0e83acbf070ca04bc495587abda6bcef3439219451020461",
+        "task-stages.jsonl": "78b1b302895ec49e1b26bf34554b6af9fcab11fa2c808d80a49f07871ea2e619"
+      },
+      "base_revision": "60cd3357"
+    },
+    "nav-mujoco": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "ca3eddd265e19e355ef8e8625ce2e8660d812a24c205e09f7947406e482db7f5",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "21a643bf2b157af47731c9db134808adf5aabd187e755e641fe55e321c336933",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/mobile_fetch_lab/rgbd_boxes.yaml": "d750c7501966e445c59b12db1129ddc5770ce9707a62c4e339373023eae8a532",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "85e46e4fac5e6d5aa2edcda14b92b8ea74c17af22aecad9e7a40e9d279abb9ed",
+        "scripts/qualify_urdf_arm_gui.py": "facb498f2495afb7f92b33b075a35508ccb182463f907d5535bb8e5733e58e39",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "51c390b7498a459004a6ec8f8dee8f2fb96d6d1328d0369babf06bb7d8fe08ca",
+        "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "b4db5116f5021ff88789992db70595bad723fbd1e2d45082f603c935a289e31f"
+      },
+      "hashes": {
+        "carrying.png": "9742f0932009f0ddd998c7855c831c3426c5384edc23eb2c5e5d62a252900086",
+        "gui-output.log": "27750b34b73c08f271128bc7488c4cb07ce170fa4751559db9d826b573289d74",
+        "launch-profile.json": "8b0a18160d10bf1074a237d3f56359a894dada988ff5d33602ca80a0ebd2557a",
+        "placed.png": "bf64d246cc0ae0a7b18e6ef637fa841024a73f8eb1c73bf84ae94aa672f083c1",
+        "ready.png": "3642c9320efa91346c12659c61960399998df2def11ae9b577b2bf9e8b483321",
+        "report.json": "12ce3b74e2df8df3910878718b9e79aa26e41a82720230c217911f9e21fb3215",
+        "task-stages.jsonl": "ece740c00d00c2c825167576d901eb1d15c33550222e876905bde133fd97b4e5"
+      },
+      "base_revision": "60cd3357"
+    },
+    "nav-pybullet": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "ca3eddd265e19e355ef8e8625ce2e8660d812a24c205e09f7947406e482db7f5",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "21a643bf2b157af47731c9db134808adf5aabd187e755e641fe55e321c336933",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/mobile_fetch_lab/rgbd_boxes.yaml": "d750c7501966e445c59b12db1129ddc5770ce9707a62c4e339373023eae8a532",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "85e46e4fac5e6d5aa2edcda14b92b8ea74c17af22aecad9e7a40e9d279abb9ed",
+        "scripts/qualify_urdf_arm_gui.py": "facb498f2495afb7f92b33b075a35508ccb182463f907d5535bb8e5733e58e39",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "51c390b7498a459004a6ec8f8dee8f2fb96d6d1328d0369babf06bb7d8fe08ca",
+        "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "b4db5116f5021ff88789992db70595bad723fbd1e2d45082f603c935a289e31f"
+      },
+      "hashes": {
+        "carrying.png": "9f08fa27495ea449395d088cb30caad6418d0fd16814ef953da33e1443568040",
+        "gui-output.log": "3cb98adae243a03821981a530df686e80b41b797448135a8bfe6e5fe3fb41280",
+        "launch-profile.json": "15e376faf611148e335ac297b91a3f339c3146ffe86b323f5475fb2ea4e408e4",
+        "placed.png": "bb9f866b21bac1ff2c18ba8fa2848221480badc43e4dd0090b8aaec641fa57bd",
+        "ready.png": "1cac67c6f32b0e47e0cf7d7c9ef941b5fdf4a4652c4eb374d6195ca58dbf13c4",
+        "report.json": "c89446011de31fc232ad1c9075cee4450cc9e8b9ae76145a610fb5f9f5f6223d",
+        "task-stages.jsonl": "8d7f4a2d5b04293822b99ea5c737fa45351188b2c1743b3cf51d9fa4ba2c50e7"
+      },
+      "base_revision": "60cd3357"
+    },
+    "mesh-gazebo2": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "ca3eddd265e19e355ef8e8625ce2e8660d812a24c205e09f7947406e482db7f5",
+        "src/robot_lab_utils/robot_lab_utils/gazebo_physics_world.py": "55cec974bf859d6b9bff30904bbf99ccad1945553e4a00b9545fe3e4029e4900",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "21a643bf2b157af47731c9db134808adf5aabd187e755e641fe55e321c336933",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/arm_pick_place_compound_mesh/rgbd_targets.yaml": "1c8a5520b352956cb685266464e033edc9b7c07685451c7e3a0f1752dc829f58",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "85e46e4fac5e6d5aa2edcda14b92b8ea74c17af22aecad9e7a40e9d279abb9ed",
+        "scripts/qualify_urdf_arm_gui.py": "facb498f2495afb7f92b33b075a35508ccb182463f907d5535bb8e5733e58e39",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "51c390b7498a459004a6ec8f8dee8f2fb96d6d1328d0369babf06bb7d8fe08ca",
+        "src/robot_lab_description/launch/gazebo.launch.py": "466ac78fe76584c620a4cd697668b6500df3a1b025030e63b278508ae2cf6420"
+      },
+      "hashes": {
+        "carrying.png": "e7b3f6dd08ee2d90c149b938dd8533959ec53a7837c843ecb458d3c91f302563",
+        "gui-output.log": "d1b3e614985ca87e44661dfbf2111577bab002759006be0bc3b348b04bafd233",
+        "launch-profile.json": "122290f8e0ae7f79fd0e48af3171436dde457ded41c8b6438dcddf4d3c98eeee",
+        "placed.png": "06e5bc3b5fba4f77747e8a99089c9b7ddb4b1cf2df125e2d32ab2c769dca54fd",
+        "ready.png": "6d7165f3085023e6424f98c8dcea89689542b8dbf7e5eac69e538a96492a06ff",
+        "report.json": "e4c79c8a3a4b4f82382f5767d8fd625df24209960d5ea7217d9b25838d6d77aa",
+        "task-stages.jsonl": "2f536d56dbcde8a838b55932c41f8cef38b471e68872ed58e19f495d645b4b75"
+      },
+      "base_revision": "60cd3357"
+    },
+    "arch-gazebo": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "ca3eddd265e19e355ef8e8625ce2e8660d812a24c205e09f7947406e482db7f5",
+        "src/robot_lab_utils/robot_lab_utils/gazebo_physics_world.py": "55cec974bf859d6b9bff30904bbf99ccad1945553e4a00b9545fe3e4029e4900",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "21a643bf2b157af47731c9db134808adf5aabd187e755e641fe55e321c336933",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/arm_pick_place_compound_arch/rgbd_targets.yaml": "f59f53bbb73a32ff2d4fd4fca20dc43c94571c59ac33b45c115ac4f68e16fd2e",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "85e46e4fac5e6d5aa2edcda14b92b8ea74c17af22aecad9e7a40e9d279abb9ed",
+        "scripts/qualify_urdf_arm_gui.py": "facb498f2495afb7f92b33b075a35508ccb182463f907d5535bb8e5733e58e39",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "51c390b7498a459004a6ec8f8dee8f2fb96d6d1328d0369babf06bb7d8fe08ca",
+        "src/robot_lab_description/launch/gazebo.launch.py": "466ac78fe76584c620a4cd697668b6500df3a1b025030e63b278508ae2cf6420"
+      },
+      "hashes": {
+        "carrying.png": "f8473a8e246d240bb74abfa718472cbef10e41c1d85f907067efacf7e770920b",
+        "gui-output.log": "59f30589b521fc13772809255b7e832b9383815354e3875c40cb0bd7e9bcc358",
+        "launch-profile.json": "207d492c120a99ec12de761b757af316d24305cb8bfdb5e054895b4183c591c4",
+        "placed.png": "4f2ea3dcb34ca9b51f4c7326d883d6db04bfbda60299e5ea4d9b6610cb26c97e",
+        "ready.png": "6f5e06cb0895938faa1f1187d89c6b5f3248026e0465e7de33fa3f80725d8412",
+        "report.json": "9f0238d583c79cceaa245340b2eaee7da5402b13a772c7ba91d61d92a57e3ce3",
+        "task-stages.jsonl": "189e8b1320b3128fd99fc42bfe5e5beb28c9148f53acef343431af0029e0471a"
+      },
+      "base_revision": "60cd3357"
+    },
+    "arch-isaac": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "ca3eddd265e19e355ef8e8625ce2e8660d812a24c205e09f7947406e482db7f5",
+        "src/robot_lab_utils/robot_lab_utils/gazebo_physics_world.py": "55cec974bf859d6b9bff30904bbf99ccad1945553e4a00b9545fe3e4029e4900",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "21a643bf2b157af47731c9db134808adf5aabd187e755e641fe55e321c336933",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/arm_pick_place_compound_arch/rgbd_targets.yaml": "f59f53bbb73a32ff2d4fd4fca20dc43c94571c59ac33b45c115ac4f68e16fd2e",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "85e46e4fac5e6d5aa2edcda14b92b8ea74c17af22aecad9e7a40e9d279abb9ed",
+        "scripts/qualify_urdf_arm_gui.py": "facb498f2495afb7f92b33b075a35508ccb182463f907d5535bb8e5733e58e39",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "51c390b7498a459004a6ec8f8dee8f2fb96d6d1328d0369babf06bb7d8fe08ca",
+        "src/robot_lab_description/launch/gazebo.launch.py": "466ac78fe76584c620a4cd697668b6500df3a1b025030e63b278508ae2cf6420"
+      },
+      "hashes": {
+        "carrying.png": "8b3b2f676c6c9da9efe769c8a329ab0f3122b302e2c89af8d5ccecf28a0dac75",
+        "gui-output.log": "b179ca487fcfa6eaf4f90f42ea056dc8cab22803beeeef477760b8bbef8176ce",
+        "launch-profile.json": "a9664c9d802bc97efd1c46cbc4968c258b371899ad3b34d80e582f333120ca55",
+        "placed.png": "90d60b8ebb7d9cb2251e199dac142fdad6c751c289f3e1b1effbd4cd03b93786",
+        "ready.png": "1f3fd8d9dab1430d878885be5465090e66212ee1b5f98892490417cd7829a87a",
+        "report.json": "515579f0f379b060f7e8098b4a575b628623cd90d86b9a2cb0449f052dddedcc",
+        "task-stages.jsonl": "0d67f500fd3313761b7a1e1507062a6b555b49d3609e5cf86c099a06e9d661b6"
+      },
+      "base_revision": "60cd3357"
+    },
+    "mesh-gazebo3": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/camera_model.py": "935bc43c366caa73bbed99f445b0a5460613770b4339605851c4d7295757beba",
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "302e7dfa769a5f190e1db8f6d55adfb3e6597d42b4c9f10a85e9d9832dcbe9a1",
+        "src/robot_lab_utils/robot_lab_utils/gazebo_physics_world.py": "55cec974bf859d6b9bff30904bbf99ccad1945553e4a00b9545fe3e4029e4900",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "58eaa83a2170cfe0729b390c11bdf244904c71c5c24c16df844e1bcd5995faf6",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/arm_pick_place_compound_mesh/rgbd_targets.yaml": "1c8a5520b352956cb685266464e033edc9b7c07685451c7e3a0f1752dc829f58",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "29202f945bb36c092ac441da154d51190bdb66f93ec93d555d181f5e1f3cd23e",
+        "scripts/qualify_urdf_arm_gui.py": "41ba39d9fb9eb012a5d82a55d67d5929c9d43936429dc8cf310ae92e15e79ea6",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "df18ede24f3a98c4aad76482840a5ed2f0d550c8e4cb87c7b5afffee23a56bc8",
+        "src/robot_lab_description/launch/gazebo.launch.py": "819212e96a7b20e02c9a4cf885b967b268a993d9adb5207ebf84d2a3d032eacd"
+      },
+      "hashes": {
+        "carrying.png": "b7cfa00c6db2575402cdde576d4ace3a315432cf59f9077eac5b78f84cf88ff0",
+        "gui-output.log": "c16d9109c3120d7eb56b5f0ef03e55eb9fd72f343e5205b8f84306561d534cd0",
+        "launch-profile.json": "c2f220819db01087c45d89a76a9109577eb86bcaeb534d4fe49c87813266897d",
+        "placed.png": "c91561ec015182f99ce113a612b506d646bdeba1c077621006d00e5bbb09a9b4",
+        "ready.png": "e4acc391e1d393c39ad3ef478fb2725e0cd05000adb065e71c36b85d0fe20b9d",
+        "report.json": "a906730d1208966b83f25cdeff99a3e41f98ae9bc6b627347f0c2a7543e99954",
+        "task-stages.jsonl": "cf6191bd430b9d0d850b308b0c3b9ad0237607eae6e3645b7779bb15785296f2"
+      },
+      "base_revision": "5935b2bf",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219",
+      "receipt_helper_sha256": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431"
+    },
+    "arch-gazebo2": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/camera_model.py": "935bc43c366caa73bbed99f445b0a5460613770b4339605851c4d7295757beba",
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "302e7dfa769a5f190e1db8f6d55adfb3e6597d42b4c9f10a85e9d9832dcbe9a1",
+        "src/robot_lab_utils/robot_lab_utils/gazebo_physics_world.py": "55cec974bf859d6b9bff30904bbf99ccad1945553e4a00b9545fe3e4029e4900",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "58eaa83a2170cfe0729b390c11bdf244904c71c5c24c16df844e1bcd5995faf6",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/arm_pick_place_compound_arch/rgbd_targets.yaml": "f59f53bbb73a32ff2d4fd4fca20dc43c94571c59ac33b45c115ac4f68e16fd2e",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "902f6b12dea4210d92f648525a050f51ac729655d4bd2c1b04b03a6ab8929efb",
+        "scripts/qualify_urdf_arm_gui.py": "41ba39d9fb9eb012a5d82a55d67d5929c9d43936429dc8cf310ae92e15e79ea6",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "df18ede24f3a98c4aad76482840a5ed2f0d550c8e4cb87c7b5afffee23a56bc8",
+        "src/robot_lab_description/launch/gazebo.launch.py": "819212e96a7b20e02c9a4cf885b967b268a993d9adb5207ebf84d2a3d032eacd"
+      },
+      "hashes": {
+        "carrying.png": "16a3bdfc22a9332c023d35b1726eb4c8ce0479a1ed5a5be3690418ed2b43ba2b",
+        "gui-output.log": "4014036fb5701d5feee106d2a06472e341f87b6abc054a4df3318eb68df654c3",
+        "launch-profile.json": "2a81d91c8e8758407a59ce87730fb3ac1f87f22a742b34b230238dd562d316d6",
+        "placed.png": "b71a93369be551a94c4b6019bacee65cd1c5d92f446e6dbaae7fc71a277dba3f",
+        "ready.png": "fe97733d4dc82b23b310ff8369e042470c2855d4df6d33a0a5c2c2a08d056d5f",
+        "report.json": "eb5cc69d656bc8d695df7cd384944918fbec7c6cb0ec67c2c2ffb60e9e98364c",
+        "task-stages.jsonl": "69a7c572e22785958a85f555eb9a15b8930074932ecd42a346b731329393387f"
+      },
+      "base_revision": "5935b2bf",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219",
+      "receipt_helper_sha256": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431"
+    },
+    "nav-isaac": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "ca3eddd265e19e355ef8e8625ce2e8660d812a24c205e09f7947406e482db7f5",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "21a643bf2b157af47731c9db134808adf5aabd187e755e641fe55e321c336933",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/mobile_fetch_lab/rgbd_boxes.yaml": "d750c7501966e445c59b12db1129ddc5770ce9707a62c4e339373023eae8a532",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "85e46e4fac5e6d5aa2edcda14b92b8ea74c17af22aecad9e7a40e9d279abb9ed",
+        "scripts/qualify_urdf_arm_gui.py": "ae9dcf94b6db4c73d006ea7bd189298528578191024b5e72126cc6789bbd75f7",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "df18ede24f3a98c4aad76482840a5ed2f0d550c8e4cb87c7b5afffee23a56bc8",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py": "a46b93c3d0419f751122ea8eed1a61168312d58285024f16b8117d5937088e37",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "b4d25c9b9f7406cbd8727d7cfc1d864f90c2c40be4e6bc7f4c776aec91f4b846"
+      },
+      "hashes": {
+        "carrying.png": "0dbdba832d9b066012de5e35661e55ea1bdc95a8f738005545d8799f1c58501f",
+        "gui-output.log": "eb74cc6f0c40a74372b103aeab9c5cc3c2320fd6985ca2daecc9f10a655e805b",
+        "launch-profile.json": "b6a46c87a185cb677923186eb84f28ed655074afa534ac8dd5c32139d50945a2",
+        "placed.png": "e5ccc904e384e3dc71c4a722ee8eec00eff07e177bba0ba832dfd603b3b617f9",
+        "ready.png": "db40b88d34d512bd0c3250c6ed846a46839e6a612bb06a64558d5b19f7a5130c",
+        "report.json": "7ce33587980dd43475d470737eb8a11b1c61ea2913819dc8ae093ee590ad50c5",
+        "task-stages.jsonl": "e71a33e7a8fc027a2132f10cc34110649e686064a8c96135c9429bcf3eeb5b88"
+      },
+      "base_revision": "5935b2bf",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219",
+      "note": "The fixed-camera calibration change during startup does not apply to the mobile head camera."
     }
   }
 }
