@@ -31,7 +31,9 @@ kept the block upright through withdrawal in MuJoCo, PyBullet and Isaac Sim
 Navigation and in Isaac Sim Display. Earlier [traces](docs/status/evidence/v6-tiago-park-2026-12-17/README.md)
 show why arm retreat alone could miss a tipped block.
 The [upright can](docs/status/evidence/r57-workcell-rgbd-2026-12-18/README.md#tiago-upright-cylinder)
-also reached the far table in MuJoCo, PyBullet and Isaac Display.
+also reached the far table in Display and Navigation on MuJoCo,
+PyBullet and Isaac. Navigation used Nav2 for transit and direct control
+for final docking. The Fetch panel shows the handoff and object movement.
 [TIAGo guide](docs/tutorials/tiago.md).
 
 TIAGo's MuJoCo **Mobile arm** page supports **Plan targets**, **Plan Home**

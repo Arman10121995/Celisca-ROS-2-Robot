@@ -714,6 +714,39 @@
         "isaac-nav-carry.png": "aefa68b5e2b8cb75bb30e418bcfbba452c6f047d6c8290b0815bec35eb23710b"
       },
       "decoder_sha256": "68471c533ef6b01927df99d0bab0078db8a2140a9d2a3d99b483ba503586b0bc"
+    },
+    "can-nav-isaac2": {
+      "prelaunch_sources": {
+        "scripts/xwd_capture.py": "68471c533ef6b01927df99d0bab0078db8a2140a9d2a3d99b483ba503586b0bc",
+        "src/robot_lab_utils/robot_lab_utils/fetch_receipt.py": "5329b8b4788f62036ea6803669a6e408e9f67f5ea6151a392e74a53e141cdc7f",
+        "install/robot_lab_gui/lib/python3.10/site-packages/robot_lab_gui/urdf_arm_controls.py": "60a07ca6c5f46820452e4f85cd9e9d53977c06bcf10b98dc0940302ce9e5232a",
+        "install/robot_lab_mujoco/lib/python3.10/site-packages/robot_lab_mujoco/arm_pick_place.py": "033e1c1c853e26c798c6b0327da3e26b947625042197a7bffa44003ce50d3b5c",
+        "install/robot_lab_utils/lib/python3.10/site-packages/robot_lab_utils/urdf_articulation.py": "9740f4885ceb70514811ef3ce5fe9dbce7f5d18474da3c049936dfaa2bb6acd9",
+        "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "60a07ca6c5f46820452e4f85cd9e9d53977c06bcf10b98dc0940302ce9e5232a",
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "302e7dfa769a5f190e1db8f6d55adfb3e6597d42b4c9f10a85e9d9832dcbe9a1",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "7fc4c26691795496f85aa5df23c8f71e4c8ac34e4b1732d4cfeb14e69c61590b",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "901a5df9120bfa1eb244f411e831bbf2f627bdfa3bd19ae5504f86ea9cc9869f",
+        "src/robot_lab_maps/maps/mobile_fetch_lab_can/rgbd_targets.yaml": "ec0f5c303ba7807e0a70d00446aac96b080a0dee58cc29e57db546b51c1a7aa9",
+        "scripts/pick_place_receipt.py": "817eb35875ad5b6b117bc3ee1c5f2d9074106e040c60c29bfb2505ca4d80c3b0",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "3588c417da3b0e54113d18cef5eb50deeb64e7316dc19d53616a2dbbdad088f0",
+        "scripts/qualify_urdf_arm_gui.py": "e7fe6e60b3d6ed9c4ef2b11f98a0a49d5bd7c06648e9ddbc897147e61217dc1b",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "df18ede24f3a98c4aad76482840a5ed2f0d550c8e4cb87c7b5afffee23a56bc8",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "9a33ab4b69a32534c8c38eb5b34ad1d4db88b8239146264051f128371d915659",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py": "904c6d61c6c121da6931175e914be11fdb8781e6115f9173e14c21e327d2c6be"
+      },
+      "hashes": {
+        "carrying.png": "8eb180dadac7931c7b5ec558aae9f0b4392620e6771e68a22cdd326ef9cfaed2",
+        "gui-output.log": "2925f37ccc579c4aac1b0dade83cfa7661f5d4c4a86f3d3077ed0b9f958fe977",
+        "launch-profile.json": "58cfd2f58cde6689849302d427ec6c58e0fbf9bb667f2f6f02837af613506980",
+        "placed.png": "f041cd2801d03496c5bf261c1dd736ffa9edc73b2cb674ea790d53db88238dba",
+        "ready.png": "238be438ae00f15ff6416cf871fecc7261367a2b7a89fe02616b1b8780fbcd41",
+        "report.json": "51a4588090d7cf94c0a8ce8197d3998432a6c7ca9414451a86ef97dcfaa861d3",
+        "task-stages.jsonl": "5645ac06cce17c5b1ea9cd5f40ef1196006edfbe39f2631f7ba4179ec99cf1ba"
+      },
+      "base_revision": "faf1fd09f5e3cc8f8654ce73edfd8326209c332b",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219",
+      "receipt_helper_sha256": "817eb35875ad5b6b117bc3ee1c5f2d9074106e040c60c29bfb2505ca4d80c3b0",
+      "note": "GUI Navigation camera-guided cylinder delivery attempt after source-limit correction. See prelaunch checksums. Planar pose consumer and packed XWD reader corrections in cd927a14. Also includes the concurrent Stretch-only approach setting in shared files. The outer shell ended during transit. The bounded qualifier continued, shut down the simulator and wrote the result."
     }
   }
 }

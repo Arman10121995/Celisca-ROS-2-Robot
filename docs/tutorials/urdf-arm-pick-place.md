@@ -361,7 +361,7 @@ uses the observed circular lid and the declared height to recover the body
 center. Circular symmetry gives no observable yaw, so the estimate uses a
 canonical upright orientation. A clipped or incomplete lid is rejected.
 The [cylinder deliveries](../status/evidence/r57-workcell-rgbd-2026-12-18/README.md#tiago-upright-cylinder)
-used Display and direct drive on MuJoCo, PyBullet and Isaac Sim. In **Mobile arm**,
+used both Display and Navigation on MuJoCo, PyBullet and Isaac Sim. In **Mobile arm**,
 wait until the robot has backed away. The status shows peak translation
 and rotation of the released object during withdrawal. An old receipt
 without this measurement shows **unverified**.

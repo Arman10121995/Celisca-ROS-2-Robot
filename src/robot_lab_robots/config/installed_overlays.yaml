@@ -299,6 +299,10 @@ robots:
   # the grasp itself (4 N let a 100 g block creep in MuJoCo).
   asset_pal_tiago:
     measured_screens:
+      - simulator: isaac
+        mode: nav
+        map: mobile_fetch_lab_can
+        evidence: docs/status/evidence/r57-workcell-rgbd-2026-12-18/can-nav-isaac2.json
       - simulator: pybullet
         mode: nav
         map: mobile_fetch_lab_can
@@ -336,6 +340,12 @@ robots:
         map: mobile_fetch_lab
         evidence: docs/status/evidence/r57-workcell-rgbd-2026-12-18/tiago-camera3.json
     runtime_screens:
+      - backend: isaac
+        mode: nav
+        maps: [mobile_fetch_lab_can]
+        reports: [docs/status/evidence/r57-workcell-rgbd-2026-12-18/can-nav-isaac2.json]
+        model_sha256: 6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3
+        task: Cylinder fetch and stable release through withdrawal (RGB-D, Nav2 transit and direct docking)
       - backend: pybullet
         mode: nav
         maps: [mobile_fetch_lab_can]

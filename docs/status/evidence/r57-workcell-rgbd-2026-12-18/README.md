@@ -162,6 +162,7 @@ to stop and docked directly using the measured simulator pose.
 |---|---:|---:|---:|---:|---:|
 | [MuJoCo](can-nav-mujoco.json) | 168.90 s | 67.85 s | 95.4 mm | 18.8 mm | 0 mm |
 | [PyBullet](can-nav-pybullet.json) | 164.98 s | 34.29 s | 99.9 mm | 26.4 mm | 0 mm |
+| [Isaac Sim](can-nav-isaac2.json) | 237.94 s | 55.05 s | 99.3 mm | 6.3 mm | 0 mm |
 
 The [first Isaac Navigation trial](can-nav-isaac.json) delivered the can
 in 252.30 s, with 0.02 mm of movement during withdrawal. Its top-level
@@ -170,6 +171,13 @@ action records x, y and yaw. Only the later docking pose includes z.
 The original failure is preserved. Replaying all six block and cylinder
 Navigation receipts with the corrected reader confirmed both costmaps,
 the handoff and the final object checks in every case.
+
+On the [fresh Isaac run](can-nav-isaac2.json) the GUI and the qualifier
+both confirmed the handoff. The final can center was at
+(0.44612, 2.03762, 0.575) m and the peak rotation during withdrawal was
+zero at the recorded precision. The outer shell ended during transit.
+The qualifier continued under its timeout and recorded both a passing
+task and simulator launch exit code 0.
 
 The [RViz view](isaac-nav-carry.png) is a separate capture during that
 first Isaac transit. Earlier automatic screenshots read 24-bit BGR

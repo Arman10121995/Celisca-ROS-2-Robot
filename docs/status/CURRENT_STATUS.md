@@ -21,10 +21,11 @@ camera rejections. [Offline replay](../tutorials/urdf-arm-pick-place.md#diagnose
 uses the captured sample without launching a robot.
 
 December 19 TIAGo cylinder. [RGB-D can deliveries](evidence/r57-workcell-rgbd-2026-12-18/README.md#tiago-upright-cylinder)
-in `mobile_fetch_lab_can` passed through withdrawal in MuJoCo, PyBullet
-and Isaac Display. MuJoCo and PyBullet also completed the delivery in
-Navigation with Nav2 transit and direct docking. Isaac had rejected a
-rounded wrist target. Planning now uses the controller limits together
+in `mobile_fetch_lab_can` passed through withdrawal in Display and
+Navigation on MuJoCo, PyBullet and Isaac. Navigation used Nav2 transit
+and direct docking with simulator pose feedback. The Fetch panel now
+reports the handoff and peak movement of the object. Isaac had rejected
+a rounded wrist target. Planning now uses the controller limits together
 with the collision model limits.
 
 December 19 TIAGo correction. The [trace audit](evidence/v6-tiago-park-2026-12-17/README.md)
