@@ -2357,7 +2357,10 @@ tasks:
         next_action: 'Implemented 2026-11-13 (claude, on the user''s request): Gazebo source variant plus the portable roller variant measured driving in MuJoCo, PyBullet and Isaac; Nav2 measured in Gazebo (nav_empty) and PyBullet. Validation: other maps, SLAM, MuJoCo/Isaac navigation.'
         evidence: [docs/status/evidence/myagv-pro-2026-11-12/README.md, docs/tutorials/myagv-pro.md]
       R14.3:
-        harmonic_roller_owner_20261219: 'Codex owns the isolated F100 roller inertia and 2 ms step comparisons. Preserve the assembled wheel tensor, roller joint axes, keyboard command and measured fetch profile.'
+        harmonic_fetch_400hz_20261219: 'Rejected the 400 Hz F100 Harmonic GUI delivery setting. Closure shifted the short block and the retry timed out with three joints outside tolerance before lift. docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-fetch-400hz-2026-12-19.json'
+        harmonic_mux_20261219: 'The installed 400 Hz Harmonic F100 keyboard mux experiment in mobile_fetch_lab_f100 moved sideways 153 mm, then 143 mm. No block shift. One of two exceeded the 150 mm target. Retained the 1000 Hz default and original roller tensors. docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-strafe-2026-12-19.json'
+        harmonic_mux_owner_20261219: 'Codex owns the installed F100 400 Hz mux repeats and loaded GUI regression. Keep the 1000 Hz default until the same settings satisfy both missions reliably.'
+        harmonic_roller_owner_20261219: 'Codex owns the isolated F100 roller inertia, 2 ms and 2.5 ms step comparisons. Preserve the assembled wheel tensor, roller joint axes, keyboard command and measured fetch profile.'
         harmonic_step_20261218: 'A 0.5 ms step yielded 52.6 mm lateral travel, 430.8 mm forward, 3.1 mm stop drift and no block displacement. Rejected against the 150 mm goal. The installed profile is unchanged.'
         harmonic_step_owner_20261218: 'Codex owns the isolated half-step Harmonic lateral trial. Keep the four-second command, original passive rollers and measured workcell delivery profile unchanged.'
         harmonic_strafe_20261217: 'Unloaded Display on mobile_fetch_lab_f100. Lateral feedback 82 mm, capsule rollers 29 mm and source friction copied to Bullet with no torsional friction 77 mm, all below the 150 mm target. Reverted all three. See gazebo-harmonic-strafe-feedback-2026-12-17.json in the R14.3 evidence directory.'
@@ -4471,7 +4474,8 @@ tasks:
               broader acceptance pending
         title: Robot hand and gripper actuation
       R5.9:
-        tiago_can_owner_20261219: 'Codex owns the first TIAGo camera-guided fetch of the upright cylinder in mobile_fetch_lab_can, starting with the experimental MuJoCo Display profile.'
+        tiago_can_20261219: 'The experimental TIAGo RGB-D GUI Display delivery of fetch_can to drop_table in mobile_fetch_lab_can kept the can upright through withdrawal on MuJoCo (119.88 s) and PyBullet (128.93 s). No cylinder Nav2 measurement. docs/status/evidence/r57-workcell-rgbd-2026-12-18/README.md'
+        tiago_can_owner_20261219: 'Codex owns TIAGo RGB-D upright cylinder delivery in mobile_fetch_lab_can using the experimental MuJoCo, PyBullet and Isaac Display profiles.'
         tiago_nav_20261219: 'Isaac Sim 6.0.1 on mobile_fetch_lab. The GUI Navigation block fetch used three RGB-D estimates (1.4 mm position error), lifted 99.2 mm, received both loaded costmap outlines, transferred from Nav2 to direct docking and cleared the table in 241.56 s. Final block height 575 mm with no recorded shift or rotation during withdrawal. docs/status/evidence/r57-workcell-rgbd-2026-12-18/nav-isaac.json'
         tiago_nav_owner_20261219: 'Codex owns Isaac TIAGo Navigation in mobile_fetch_lab and the GUI test for measured withdrawal.'
         tiago_clear_audit_20261218: 'Withdrew the old delivery claims for 14 MuJoCo and PyBullet trials and three Isaac trials after reviewing the falling block. The 150 mm retreat and checks through clear_arrived now cover mobile withdrawal. docs/status/evidence/v6-tiago-park-2026-12-17/README.md'

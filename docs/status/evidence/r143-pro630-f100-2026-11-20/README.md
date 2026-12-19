@@ -306,6 +306,65 @@ improved lateral travel, so the control law and roller contacts from the
 successful fetch remain in use. The three trials measured zero block
 displacement. [Drive comparisons](gazebo-harmonic-strafe-feedback-2026-12-17.json).
 
+### December 18–19 drive results
+
+All trials used the unloaded F100 on `mobile_fetch_lab_f100` with
+the same four-second forward and lateral commands at 0.1 m/s. The
+first four variants used a private copy of the staging code. The last
+two used the installed rate selector and the checker below. The checker
+compares the peak block displacement with 8 mm. Earlier probes compared
+only the starting and ending positions. No trial measured block movement.
+
+| Setting | Forward | Lateral | Cross-axis motion | Stop drift |
+|---|---:|---:|---:|---:|
+| 2000 Hz | 431 mm | 52.6 mm | −20.2 mm | 3.09 mm |
+| 1000 Hz, redistributed roller inertia | 434 mm | 0.1 mm | 16.3 mm | 0.01 mm |
+| 500 Hz | 433 mm | 139.3 mm | −14.5 mm | 0.10 mm |
+| 400 Hz, private staging | 438 mm | 146.3 mm | −11.3 mm | 0.75 mm |
+| 400 Hz, installed | 435 mm | 153.0 mm | −13.8 mm | 1.01 mm |
+| 400 Hz, installed repeat | 434 mm | 143.0 mm | −17.4 mm | 0.75 mm |
+
+Only one run exceeded 150 mm. The result depends on the integration
+step, and the same setting did not repeat. The default stays at 1000 Hz.
+The inertia experiment used a uniform cylinder approximation for each
+roller, adding the rotated difference to its wheel core. The stock
+roller mass distribution and collision meshes remain in use.
+[Run records and hashes](gazebo-harmonic-strafe-2026-12-19.json).
+
+The [400 Hz GUI delivery](gazebo-harmonic-fetch-400hz-2026-12-19.json)
+stopped at closure after 243.84 s. The first grasp displaced the block
+by about 12 mm. The controller reopened, retracted and planned from its
+new position. The second closure ended with pad forces of 1.873 and
+6.302 N, 0.0851 rad maximum follower error and three arm joints outside
+the 0.010 rad settling limit. No lift was authorized. The 1000 Hz
+delivery remains the only measured Harmonic delivery profile.
+
+### Reproduce the workcell drive check
+
+Use an idle Jetson with the Harmonic controller provisioned, the ROS
+workspace built and sourced, and a private ROS domain. This launches
+only the simulation. The checker waits for the Harmonic F100 control
+node, the arm and both odometry streams before it publishes on
+`/key_vel`. The two four-second motions use the chassis clock.
+The trace includes the stop interval and all sampled block positions.
+
+```bash
+source scripts/ssd_env.sh
+out="$ROBOT_LAB_RUNTIME_ROOT/f100-drive-$(date +%s)"
+mkdir -p "$out"
+ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=175 ROBOT_LAB_F100_EXPERIMENT_HZ=1000 \
+  python3 scripts/run_with_launch.py --log "$out/launch.log" --warmup 6 --timeout 230 \
+  --launch "mode:=display robot_model:=asset_elephant_myagv_pro_pro630_f100 simulator:=gazebo map_name:=mobile_fetch_lab_f100 perception:=none allow_experimental_assets:=true" \
+  -- python3 scripts/check_f100_workcell_drive.py > "$out/report.json"
+```
+
+The normal Display profile uses 1000 Hz. The experimental setting is
+specific to the Harmonic F100 launch. It accepts 400, 500, 1000 or
+2000 Hz, each an integer multiple of the 100 Hz wheel controller rate.
+Inspect `physics_hz` and the staged world hash in the launch session.
+A drive result alone cannot establish that the gripper can still
+lift, transport and release the block with a different timestep.
+
 ## Live flange planning and CAD pads
 
 Both variants completed one **Plan pose → Execute plan** move in the normal

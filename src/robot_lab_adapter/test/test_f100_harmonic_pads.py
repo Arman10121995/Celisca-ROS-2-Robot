@@ -23,9 +23,15 @@ def test_housing_margin_is_scoped_to_the_harmonic_fetch_world(world, tmp_path, m
     </link></model></sdf>''')
     staged = tmp_path / 'workcell.sdf'
     harmonic.stage_display_world(source, robot, staged, (0.,) * 6)
+    assert ET.parse(staged).findtext('.//physics/max_step_size') == '0.001'
     housing, pad = ET.parse(staged).findall('.//collision/geometry/mesh')
     assert housing.get('optimization') == ('convex_hull' if world == 'mobile_fetch_lab_f100' else None)
     assert pad.get('optimization') is None
+    for hz in (400, 500, 2000):
+        harmonic.stage_display_world(source, robot, staged, (0.,) * 6, physics_hz=hz)
+        assert float(ET.parse(staged).findtext('.//physics/max_step_size')) == 1. / hz
+    with pytest.raises(ValueError, match='physics rate'):
+        harmonic.stage_display_world(source, robot, staged, (0.,) * 6, physics_hz=333)
 
 
 @pytest.mark.parametrize('split', [False, True])

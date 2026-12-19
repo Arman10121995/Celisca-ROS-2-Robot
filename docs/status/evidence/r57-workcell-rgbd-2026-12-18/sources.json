@@ -397,6 +397,114 @@
       "base_revision": "5935b2bf",
       "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219",
       "note": "The fixed-camera calibration change during startup does not apply to the mobile head camera."
+    },
+    "can-mujoco": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "302e7dfa769a5f190e1db8f6d55adfb3e6597d42b4c9f10a85e9d9832dcbe9a1",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "58eaa83a2170cfe0729b390c11bdf244904c71c5c24c16df844e1bcd5995faf6",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/mobile_fetch_lab_can/rgbd_targets.yaml": "49a35510825044e0447d8a263437e9256d5c1ea75ee88463ba66f94cbc9eb349",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "f253861b3868194ae87ef38c1cb4cdf051c11f75b883e914fcb88019eebb99d2",
+        "scripts/qualify_urdf_arm_gui.py": "41ba39d9fb9eb012a5d82a55d67d5929c9d43936429dc8cf310ae92e15e79ea6",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "df18ede24f3a98c4aad76482840a5ed2f0d550c8e4cb87c7b5afffee23a56bc8",
+        "src/robot_lab_mujoco/python/robot_lab_mujoco/arm_pick_place.py": "d49a226e39d2c27c27b6af2d162eb6081d6f8fbd8d4db8e68ae0d660f860825b",
+        "src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py": "1ca4d28413740ed0ac10e0515761bbc11612f5380f67b0e8c546bd6802b1ffab"
+      },
+      "hashes": {
+        "carrying.png": "8f5142f1450efa39f79488e43a7d48b31347872eda1a8ca5ff49b61f76fe11ab",
+        "gui-output.log": "94cfeb03ae682f529a44a54e153ae60ac5f4004a89a53c8e026001aa61d2dbb4",
+        "launch-profile.json": "90a7d97f049462518201db964f8813c2c82e468c38f3df3d0788a43b79cfd84e",
+        "placed.png": "f842c1841a21d58418323235cf846869370c0f6800804b0baa17d23ac58dc262",
+        "ready.png": "59dd985435c570d1ebe23a42f901de845c55c65ec34da1f8e94e665ad3c8fc93",
+        "report.json": "0a92055255d6d2c0eb16464a9949057a30a3bf1e716fa6cdf9cd9208c378b3d1",
+        "task-stages.jsonl": "f231cdbe0691b6976240aa870cfd8b1e284f9519b0e30585fd2481608185afc1"
+      },
+      "base_revision": "5935b2bf",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219",
+      "receipt_helper_sha256": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
+      "note": "Trials used the installed GUI from December 18, before the peak withdrawal drift label. The Isaac-only appearance override was added during the MuJoCo run and does not apply there."
+    },
+    "can-pybullet": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "302e7dfa769a5f190e1db8f6d55adfb3e6597d42b4c9f10a85e9d9832dcbe9a1",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "58eaa83a2170cfe0729b390c11bdf244904c71c5c24c16df844e1bcd5995faf6",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/mobile_fetch_lab_can/rgbd_targets.yaml": "217d2b6c8176cf95bd15c790a937c51c56e669eaf14e38428332183d0df25a98",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "95cf4a82aa3456496de2fc5fff0bf186ad93e5f6f537f91d2a92b73ae89fd0d8",
+        "scripts/qualify_urdf_arm_gui.py": "41ba39d9fb9eb012a5d82a55d67d5929c9d43936429dc8cf310ae92e15e79ea6",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "df18ede24f3a98c4aad76482840a5ed2f0d550c8e4cb87c7b5afffee23a56bc8",
+        "src/robot_lab_mujoco/python/robot_lab_mujoco/arm_pick_place.py": "d49a226e39d2c27c27b6af2d162eb6081d6f8fbd8d4db8e68ae0d660f860825b",
+        "src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py": "f9a3fce85bcc8c0232ec724c1bc66763946a0b40acbacabe54240b7506869a91",
+        "scripts/pick_place_receipt.py": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431"
+      },
+      "hashes": {
+        "carrying.png": "dc73bcc54bb0346337cef1ed9875176b3e0b1494e4ea533696aba6051082a592",
+        "gui-output.log": "96d7b0a85e0487b23703a64a21b93ad1605fd1e00e1907d7fea92dee872e9e00",
+        "launch-profile.json": "d0d55bd9e17020bfb543d12c43f2a6db9281c492f7d9f54448cc01f40db35b45",
+        "placed.png": "4ce9017359d2ebb520c4c4c918ffb2002cea8a1807263b688c733028ec0d73b1",
+        "ready.png": "63a1a47e23d52b9b0b59bbe98b8575c92c4e40ec48d1588cfd558272d4bc9e3b",
+        "report.json": "fd8f111fcfefa4bfadb8adaa06769b0380d22600cfbaa2299498d98033ead781",
+        "task-stages.jsonl": "17a52b7e3d4363f66de1c24abb4af6b9240fa3d25c094358dd65fe0365fff7cd"
+      },
+      "base_revision": "7ae8c978",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219",
+      "receipt_helper_sha256": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
+      "note": "Trials used the installed GUI from December 18, before the peak withdrawal drift label. The Isaac-only appearance override was added during the MuJoCo run and does not apply there."
+    },
+    "can-isaac": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "302e7dfa769a5f190e1db8f6d55adfb3e6597d42b4c9f10a85e9d9832dcbe9a1",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "58eaa83a2170cfe0729b390c11bdf244904c71c5c24c16df844e1bcd5995faf6",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/mobile_fetch_lab_can/rgbd_targets.yaml": "217d2b6c8176cf95bd15c790a937c51c56e669eaf14e38428332183d0df25a98",
+        "scripts/pick_place_receipt.py": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "95cf4a82aa3456496de2fc5fff0bf186ad93e5f6f537f91d2a92b73ae89fd0d8",
+        "scripts/qualify_urdf_arm_gui.py": "41ba39d9fb9eb012a5d82a55d67d5929c9d43936429dc8cf310ae92e15e79ea6",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "df18ede24f3a98c4aad76482840a5ed2f0d550c8e4cb87c7b5afffee23a56bc8",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py": "a46b93c3d0419f751122ea8eed1a61168312d58285024f16b8117d5937088e37",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "b4d25c9b9f7406cbd8727d7cfc1d864f90c2c40be4e6bc7f4c776aec91f4b846"
+      },
+      "hashes": {
+        "gui-output.log": "8526c38abffa880bd0d9570aba15e9af8389bcf469630aeee47062e18206b6df",
+        "launch-profile.json": "3ef9fa774d48c7f028a48da68569b8f8f886d48ab29358766ef32d66a17821cf",
+        "placed.png": "72d4757a073b35297b8e8b13e016c287527f73aca1d7753d6e5bc4954cece550",
+        "ready.png": "1c37af5d2e322cda7ea8d41548f5528e483e068444c3774bc8e1522850615854",
+        "report.json": "80b65b94e1bd6028c16841465d07657780e3e007fb97cab6c541c1746ee7fdd3",
+        "task-stages.jsonl": "414eb150855fca8bb0cb9e11778f538bf18fc53b623307fbb2b07e9777f17c60"
+      },
+      "base_revision": "7ae8c978",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219",
+      "receipt_helper_sha256": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
+      "note": "Trials used the installed GUI from December 18, before the peak withdrawal drift label. The Isaac-only appearance override was added during the MuJoCo run and does not apply there.",
+      "look_frame_sha256": "9a2d3f8a3dcc2ccdf5987162c289ccf6837c08e1585410080cc6b60da2b8d9d1",
+      "look_sample_sha256": "cbebe4f006803e12249302edac617983d3798c928432260d71c141ea24ecff10"
+    },
+    "can-isaac2": {
+      "prelaunch_sources": {
+        "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "e970b6dbb148447808f2ce813b6c0ab9691bc6468e435e31211764c7122eeeae",
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "302e7dfa769a5f190e1db8f6d55adfb3e6597d42b4c9f10a85e9d9832dcbe9a1",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "58eaa83a2170cfe0729b390c11bdf244904c71c5c24c16df844e1bcd5995faf6",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/mobile_fetch_lab_can/rgbd_targets.yaml": "ec0f5c303ba7807e0a70d00446aac96b080a0dee58cc29e57db546b51c1a7aa9",
+        "scripts/pick_place_receipt.py": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "067989b12e59e8edd0450d1275f392a0f976ceba166c47226188c8a3e20aa124",
+        "scripts/qualify_urdf_arm_gui.py": "41ba39d9fb9eb012a5d82a55d67d5929c9d43936429dc8cf310ae92e15e79ea6",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "df18ede24f3a98c4aad76482840a5ed2f0d550c8e4cb87c7b5afffee23a56bc8",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py": "a46b93c3d0419f751122ea8eed1a61168312d58285024f16b8117d5937088e37",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "b4d25c9b9f7406cbd8727d7cfc1d864f90c2c40be4e6bc7f4c776aec91f4b846"
+      },
+      "hashes": {
+        "gui-output.log": "2f705dcd7f8ae6300dd92909e2f2931751c4feb0332298b1c56e3497b1679e21",
+        "launch-profile.json": "3ef9fa774d48c7f028a48da68569b8f8f886d48ab29358766ef32d66a17821cf",
+        "placed.png": "f8ad84e945c05fd43ec0302eda5763fd28fd9b7b1b027f26b485f2073cbd2a7b",
+        "ready.png": "840c5b0e4c5cfa37a958a08ac9cf0b4e6522c45e7ba402535433d8102e4c4844",
+        "report.json": "0655934c601d3c22fd7485097b4b28a9914571d0d0596e1ad1afd67d64fa3c8f",
+        "task-stages.jsonl": "131929d95428d3f1135f3f142dc71545abbb02a4130932b902829beff46e34a8"
+      },
+      "base_revision": "bef70856",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219",
+      "receipt_helper_sha256": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
+      "note": "Live retry with the rebuilt GUI and the Isaac cylinder saturation floor set to 20."
     }
   }
 }

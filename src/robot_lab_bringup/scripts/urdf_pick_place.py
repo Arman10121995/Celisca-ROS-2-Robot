@@ -1021,6 +1021,15 @@ class PickPlace(Node):
             task['plan'].update(grasp_width_m=planned['grasp_width_m'], place_centre=planned['place_centre'],
                                 place_orientation=planned['place_orientation'])
         elif phase['name'] == 'pick':
+            if obj.shape == 'cylinder' and self.mobile.get('cylinder_approach_m'):
+                # The wrist turns as the arm extends. On Isaac the open TIAGo
+                # fingers swept through the lid before the vertical descent.
+                backend = self.get_parameter('rgbd_simulator').value
+                minimum = float(self.mobile['cylinder_approach_m'].get(backend, 0.))
+                if not 0. <= minimum <= .25:
+                    raise ValueError('Cylinder approach must be within 0–0.25 m')
+                options['approach'] = max(options['approach'], minimum)
+                task['plan']['pick_approach_m'] = options['approach']
             planned = plan_pick(scene, start, obj, **options)
             task['plan'].update(grasp_width_m=planned['grasp_width_m'], pick_base_measured=[round(v, 4) for v in base])
             # The lift is judged against truth, whatever the plan used.
@@ -1905,6 +1914,12 @@ class PickPlace(Node):
         if _now() - self.truth_at > STATE_STALE:
             return dict(passed=False, reason='object truth stale')
         pose = np.asarray(self.truth[name][:3])
+        if stage == 'above_object' and task.get('pose_source') == 'rgbd' and self.mobile:
+            # A disturbed target invalidates the stationary camera fit. Use
+            # simulator feedback only to reject it, never to retarget the grasp.
+            shift = math.dist(task['object_start'], pose)
+            return dict(passed=shift < LOOK_SPREAD, pregrasp_shift_m=round(shift, 5),
+                        reason='' if shift < LOOK_SPREAD else 'Object moved during approach. Descent canceled.')
         if stage == 'retract_grasp':
             samples = task.setdefault('reapproach_observations', [])
             if (_now() - self.truth_at > PAD_SETTLE_MAX_GAP

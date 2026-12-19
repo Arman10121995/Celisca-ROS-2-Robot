@@ -1,0 +1,403 @@
+{
+  "robot": "asset_pal_tiago",
+  "simulator": "isaac",
+  "map": "mobile_fetch_lab_can",
+  "mode": "display",
+  "experimental": true,
+  "steps": [
+    {
+      "pressed": "Home (direct)",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "home",
+      "targets": {
+        "torso_lift_joint": 0.15,
+        "arm_1_joint": 0.5,
+        "arm_2_joint": -1.34,
+        "arm_3_joint": -0.48,
+        "arm_4_joint": 1.94,
+        "arm_5_joint": -1.49,
+        "arm_6_joint": 1.37,
+        "arm_7_joint": 0.0,
+        "gripper_left_finger_joint": 0.04,
+        "gripper_right_finger_joint": 0.04,
+        "head_1_joint": 0.0,
+        "head_2_joint": 0.0
+      },
+      "settled_s": 24.37,
+      "measured": {
+        "arm_1_joint": 0.5001,
+        "arm_2_joint": -1.3132,
+        "arm_3_joint": -0.48,
+        "arm_4_joint": 1.9397,
+        "arm_5_joint": -1.4629,
+        "arm_6_joint": 1.37,
+        "arm_7_joint": -0.0,
+        "gripper_left_finger_joint": 0.0401,
+        "gripper_right_finger_joint": 0.0399,
+        "head_1_joint": -0.0,
+        "head_2_joint": 0.0,
+        "torso_lift_joint": 0.15
+      }
+    },
+    {
+      "pressed": "Run fetch",
+      "button_state": "()",
+      "page_status": "executing bounded articulation targets"
+    }
+  ],
+  "passed": false,
+  "request": {
+    "object": "fetch_can",
+    "support": "drop_table",
+    "pose_source": "rgbd",
+    "wall_timeout_s": 620.0
+  },
+  "task_stages": [
+    {
+      "phase": "idle",
+      "stage": null,
+      "drive_phase": null,
+      "wall_seconds": 35.89,
+      "message": "Select an object and a support, then request a pick and place.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "to_object",
+      "drive_phase": "to_object",
+      "wall_seconds": 63.99,
+      "message": "To object paused while the arm settles.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "look",
+      "drive_phase": "look",
+      "wall_seconds": 90.57,
+      "message": "Waiting for the camera to settle and send aligned RGB-D frames.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "open",
+      "drive_phase": "pick",
+      "wall_seconds": 104.8,
+      "message": "Planned 5 pick stages; executing.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "above_object",
+      "drive_phase": "pick",
+      "wall_seconds": 105.45,
+      "message": "Stage above_object",
+      "last_completed": {
+        "stage": "open",
+        "seconds": 0.12,
+        "object_truth": [
+          1.45,
+          0.0,
+          0.575
+        ],
+        "tcp_estimate": [
+          0.9941,
+          0.1841,
+          0.7729
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "down_to_grasp",
+      "drive_phase": "pick",
+      "wall_seconds": 133.36,
+      "message": "Stage down_to_grasp",
+      "last_completed": {
+        "stage": "above_object",
+        "seconds": 27.97,
+        "object_truth": [
+          1.4276,
+          -0.1126,
+          0.52
+        ],
+        "tcp_estimate": [
+          1.4464,
+          0.0004,
+          0.6713
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "close",
+      "drive_phase": "pick",
+      "wall_seconds": 138.21,
+      "message": "Stage close",
+      "last_completed": {
+        "stage": "down_to_grasp",
+        "seconds": 4.62,
+        "object_truth": [
+          1.3984,
+          -0.0995,
+          0.52
+        ],
+        "tcp_estimate": [
+          1.4498,
+          -0.0006,
+          0.6313
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "idle",
+      "stage": null,
+      "drive_phase": null,
+      "wall_seconds": 143.01,
+      "message": "close: fingers closed past the object",
+      "last_completed": null
+    }
+  ],
+  "page_selected": true,
+  "rows": [
+    "J1 \u00b7 torso_lift_joint",
+    "J2 \u00b7 arm_1_joint",
+    "J3 \u00b7 arm_2_joint",
+    "J4 \u00b7 arm_3_joint",
+    "J5 \u00b7 arm_4_joint",
+    "J6 \u00b7 arm_5_joint",
+    "J7 \u00b7 arm_6_joint",
+    "J8 \u00b7 arm_7_joint",
+    "J9 \u00b7 gripper_left_finger_joint",
+    "J10 \u00b7 gripper_right_finger_joint",
+    "J11 \u00b7 head_1_joint",
+    "J12 \u00b7 head_2_joint"
+  ],
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=display map_name:=mobile_fetch_lab_can robot_model:=asset_pal_tiago simulator:=isaac gui:=false perception:=none allow_experimental_assets:=true",
+  "launch_profile_sha256": "3ef9fa774d48c7f028a48da68569b8f8f886d48ab29358766ef32d66a17821cf",
+  "model_sha256": "6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3",
+  "pick_place": {
+    "result": {
+      "schema": "robot_lab.pick_place_result.v1",
+      "outcome": "failed",
+      "passed": false,
+      "object_pose_reference": "source_collision_center",
+      "message": "close: fingers closed past the object",
+      "request": {
+        "object": "fetch_can",
+        "support": "drop_table",
+        "lift": 0.1,
+        "pose_source": "rgbd"
+      },
+      "object": "fetch_can",
+      "support": "drop_table",
+      "object_start": [
+        1.450000524520874,
+        6.568338903889526e-06,
+        0.5749998092651367
+      ],
+      "plan": {
+        "transit": "straight",
+        "pick_base": [
+          0.83,
+          0.0,
+          0.0
+        ],
+        "place_base": [
+          0.45,
+          1.43,
+          1.571
+        ],
+        "place_xy": [
+          0.45,
+          2.05
+        ],
+        "pose_sources": {
+          "navigation": "truth: the object table and standoff",
+          "grasp": "rgbd: head camera estimate",
+          "place": "rgbd: grasp-time object offset carried by the measured arm",
+          "judged_by": "truth"
+        },
+        "grasp_width_m": 0.04,
+        "pick_base_measured": [
+          0.8044,
+          0.0013,
+          0.0,
+          -0.0272
+        ]
+      },
+      "stages": [
+        {
+          "phase": "to_object_arrived",
+          "final_pose": [
+            0.8041,
+            0.0013,
+            0.0,
+            -0.0279
+          ]
+        },
+        {
+          "phase": "to_object",
+          "seconds": 27.71
+        },
+        {
+          "phase": "look",
+          "seconds": 12.93,
+          "head": {
+            "head_1_joint": 0.0,
+            "head_2_joint": -0.85
+          },
+          "rejected": [
+            "ValueError: Cylinder lid is incomplete or occluded"
+          ],
+          "position": [
+            1.4482508897781372,
+            3.9455448131775483e-05,
+            0.5740467340341993
+          ],
+          "orientation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_m": 0.0010850638711334605,
+          "position_std_bound_m": 0.010277792234591819,
+          "frames_used": 4,
+          "camera_frame": "head_front_camera_color_optical_frame",
+          "truth": [
+            1.45,
+            0.0,
+            0.575
+          ],
+          "error_m": 0.002,
+          "error_xyz_m": [
+            -0.0017,
+            0.0,
+            -0.001
+          ]
+        },
+        {
+          "phase": "look",
+          "seconds": 12.93
+        },
+        {
+          "stage": "open",
+          "seconds": 0.12,
+          "object_truth": [
+            1.45,
+            0.0,
+            0.575
+          ],
+          "tcp_estimate": [
+            0.9941,
+            0.1841,
+            0.7729
+          ],
+          "passed": true
+        },
+        {
+          "stage": "above_object",
+          "seconds": 27.97,
+          "object_truth": [
+            1.4276,
+            -0.1126,
+            0.52
+          ],
+          "tcp_estimate": [
+            1.4464,
+            0.0004,
+            0.6713
+          ],
+          "passed": true
+        },
+        {
+          "stage": "down_to_grasp",
+          "seconds": 4.62,
+          "object_truth": [
+            1.3984,
+            -0.0995,
+            0.52
+          ],
+          "tcp_estimate": [
+            1.4498,
+            -0.0006,
+            0.6313
+          ],
+          "passed": true
+        },
+        {
+          "stage": "close",
+          "seconds": 5.42,
+          "object_truth": [
+            1.4034,
+            -0.1017,
+            0.52
+          ],
+          "tcp_estimate": [
+            1.4481,
+            -0.0,
+            0.6281
+          ],
+          "passed": false,
+          "finger_positions": [
+            0.0018,
+            0.0018
+          ],
+          "reason": "fingers closed past the object"
+        }
+      ],
+      "mobile": true,
+      "interlock": {
+        "max_base_speed_in_arm_phases": 0.0024561329835597477,
+        "max_base_turn_in_arm_phases": 0.006126288198891054,
+        "drive_ticks_with_articulation_active": 10,
+        "drive_ticks": 120
+      },
+      "transit": "straight",
+      "pose_source": "rgbd",
+      "perceived": {
+        "position": [
+          1.4482508897781372,
+          3.9455448131775483e-05,
+          0.5740467340341993
+        ],
+        "orientation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spread_m": 0.0010850638711334605,
+        "position_std_bound_m": 0.010277792234591819,
+        "frames_used": 4,
+        "camera_frame": "head_front_camera_color_optical_frame",
+        "truth": [
+          1.45,
+          0.0,
+          0.575
+        ],
+        "error_m": 0.002,
+        "error_xyz_m": [
+          -0.0017,
+          0.0,
+          -0.001
+        ]
+      },
+      "phase": "pick",
+      "seconds": 80.07,
+      "plant_id": "2e0cc05983c246488281b2410551b2c3",
+      "model_sha256": "6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3",
+      "finished": "2026-12-19T10:29:28",
+      "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261219T102928_fetch_can.json"
+    },
+    "page_status": "Failed \u00b7 close: fingers closed past the object\nRGB-D \u00b7 4 frames \u00b7 1.1 mm spread\n/workspace/molar/robot_lab_runtime/pick-place/20261219T102928_fetch_can.json"
+  },
+  "withdrawal_verified": false,
+  "launch_returncode": 0
+}

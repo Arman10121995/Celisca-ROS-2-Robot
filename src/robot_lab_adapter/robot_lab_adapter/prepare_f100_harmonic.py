@@ -219,8 +219,12 @@ def prepare(source_urdf, output, arm_control='effort', *, split_pads=False):
     return target
 
 
-def stage_display_world(source_world, robot_sdf, output, spawn):
+def stage_display_world(source_world, robot_sdf, output, spawn, *, physics_hz=1000):
     """Mount the prepared robot in the selected self-contained workcell."""
+    # Keep a whole number of steps per 100 Hz wheel-control cycle. These
+    # are the rates exercised in the workcell timestep comparisons.
+    if physics_hz not in (400, 500, 1000, 2000):
+        raise ValueError('F100 physics rate must be 400, 500, 1000 or 2000 Hz')
     tree = ET.parse(source_world)
     root = tree.getroot()
     world, = root.findall('world')
@@ -232,7 +236,7 @@ def stage_display_world(source_world, robot_sdf, output, spawn):
     for physics in world.findall('physics'):
         world.remove(physics)
     physics = ET.SubElement(world, 'physics', name='f100_native', type='ignored')
-    element(physics, 'max_step_size', .001)
+    element(physics, 'max_step_size', 1. / physics_hz)
     element(physics, 'real_time_factor', 1.)
     for stem, system in (('physics', 'Physics'), ('user-commands', 'UserCommands'),
                          ('scene-broadcaster', 'SceneBroadcaster'), ('contact', 'Contact')):

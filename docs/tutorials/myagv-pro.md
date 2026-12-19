@@ -197,6 +197,12 @@ for F100**. The same option accepts the empty navigation arena and no map.
 Use the **Drive** and **Mobile arm** panels for manual control. The
 registered short-block world also publishes independent object pose feedback.
 
+For the [unloaded drive check](../status/evidence/r143-pro630-f100-2026-11-20/README.md#reproduce-the-workcell-drive-check),
+start a separate simulation with the supplied command. It drives forward,
+stops and strafes through the same keyboard mux as the GUI. Compare
+`lateral_y_m` with the 0.15 m target. Keep the default 1000 Hz physics
+rate for the measured loaded delivery.
+
 For **Mobile fetch lab → Short block for F100**, **Mobile arm** also offers
 experimental **Run fetch** with `fetch_block` and `drop_table`. The mounted
 assisted test measured at least 2.682 N on each dedicated pad through

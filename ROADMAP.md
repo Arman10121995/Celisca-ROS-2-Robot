@@ -124,7 +124,7 @@ Work top to bottom. Each line links to its task.
 | Order | Task | Remaining implementation (short) | State |
 |---|---|---|---|
 | I0 | [R14.2](#r142--elephant-robotics-myagv-pro) myAGV Pro | Done: Gazebo source variant plus portable roller variant driving in MuJoCo, PyBullet and Isaac; Nav2 measured in Gazebo and PyBullet | implemented |
-| I0a | [R14.3](#r143--elephant-myagv-pro-mobile-manipulator) Elephant mobile manipulator | F100 short-block GUI delivery measured in Display on all four simulators and Navigation on MuJoCo. On December 17 Gazebo Harmonic completed pickup, carry, supported release and clearance in 576.91 s. Strafe qualification, additional maps and modes remain ([results](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#normal-gui-fetch-december-17)) | partial |
+| I0a | [R14.3](#r143--elephant-myagv-pro-mobile-manipulator) Elephant mobile manipulator | F100 short-block GUI delivery measured in Display on all four simulators and Navigation on MuJoCo. On December 17 Gazebo Harmonic completed pickup, carry, supported release and clearance in 576.91 s. Strafe reached 153 then 143 mm at 400 Hz. Repeatability, additional maps and modes remain ([results](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#normal-gui-fetch-december-17)) | partial |
 | I0b | [R14.4](#r144--contributor-integration-course) Integration guide chapters | Done 2026-11-13: beginner course part 2 (chapters 9–12) in docs/learn and the GUI docs library; clean-host walkthrough remains | implemented |
 | I1 | [R13.2](#r132--vacuum-carpets-and-mopping) Vacuum carpets and mopping | Done 2026-11-10 (Gazebo mop + rug run passes) | implemented |
 | I2 | [R13.3](#r133--vacuum-camera-obstacle-recognition) Vacuum camera obstacles | Done-when met (ideal and learned). 11-17 retrain 3 installed (fewer pet/cable false positives, pet recall 54 → 60 %); learned zone job passes again (0 contacts, 0.286 m). 12-07: the remaining sock false positives were part boxes of real socks (localisation, none phantom); a compact-class part-box rule cuts them 6 → 1 and 17 → 6 on held-out sets, learned mission 2/2 ([round](docs/status/evidence/r133-part-boxes-2026-12-07/README.md)); repeats/held-out room are V1 | implemented |
@@ -737,7 +737,11 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     [Receipt](docs/status/evidence/r59-tiago-rgbd-fetch-2026-11-18/README.md);
   - 2026-11-21: declared upright-cylinder RGB-D lid fitting and a TIAGo
     fetch map variant are implemented. Projected-image tests cover center
-    estimation and partial lid rejection. The live cylinder mission remains open.
+    estimation and partial lid rejection.
+  - **2026-12-19** [TIAGo cylinder deliveries](docs/status/evidence/r57-workcell-rgbd-2026-12-18/README.md#tiago-upright-cylinder)
+    reached the final base stop with an upright can in MuJoCo Display
+    (119.88 s) and PyBullet Display (128.93 s). Cylinder Navigation and
+    other environments remain open.
   - 2026-11-21: the native Stretch task builder and MuJoCo executor now
     also accept declared upright-cylinder camera targets. The installed
     Mobile manipulation lab variant retains the two benches and occupancy
@@ -2084,8 +2088,13 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   82, 29 and 77 mm respectively. Retained the original rollers and command
   law, which reached 110 mm in the December 3 workcell.
   [Comparisons](docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-strafe-feedback-2026-12-17.json).
-  A 0.5 ms physics step measured only 53 mm on December 18. The default
-  timestep remains 1 ms.
+- **December 19 drive experiments.** At 400 Hz the installed
+  [keyboard mux check](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#december-1819-drive-results)
+  measured 153 mm, then 143 mm. This misses repeatability and leaves
+  the default at 1000 Hz. A 500 Hz trial reached 139 mm and 2000 Hz
+  reached 53 mm. The roller inertia experiment reached only 0.1 mm.
+  The [400 Hz GUI delivery](docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-fetch-400hz-2026-12-19.json)
+  stopped before lift after the grasp retry failed to settle.
 - **Remaining implementation:** reach 150 mm sideways in four simulated
   seconds through the keyboard mux while preserving the loaded fetch.
   Repeat the scoped Isaac and PyBullet screens with their declared settings

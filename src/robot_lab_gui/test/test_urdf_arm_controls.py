@@ -334,6 +334,18 @@ def test_mobile_node_labels_the_section_as_fetch(panel, model):
     panel.receive_pick_place(SimpleNamespace(data=json.dumps(state)))
     panel.update_pick_place()
     assert panel.pick_frame.cget('text').startswith('Fetch') and panel.pick_run_button.cget('text') == 'Run fetch'
+    panel.receive_pick_place(SimpleNamespace(data=json.dumps(dict(state, phase='executing', drive_phase='clear'))))
+    panel.update_pick_place()
+    assert 'until the base stops' in panel.pick_status.get()
+    result = dict(passed=True, outcome='succeeded', stages=[dict(phase='clear_arrived')])
+    panel.receive_pick_place(SimpleNamespace(data=json.dumps(dict(state, last_result=result))))
+    panel.update_pick_place()
+    assert 'unverified' in panel.pick_status.get() and 'Succeeded' not in panel.pick_status.get()
+    result['stages'][0].update(passed=True, max_release_shift_m=.0012, max_release_rotation_rad=.01,
+                               object_final_pose=[.45, 2.05, .575, 1., 0., 0., 0.])
+    panel.receive_pick_place(SimpleNamespace(data=json.dumps(dict(state, last_result=result))))
+    panel.update_pick_place()
+    assert 'Succeeded' in panel.pick_status.get() and '1.20 mm · 0.57°' in panel.pick_status.get()
     panel.pick_pub = Mock()
     panel.app.mode_var.set('nav')
     activate(panel, model)

@@ -1,0 +1,191 @@
+{
+  "robot": "asset_pal_tiago",
+  "simulator": "isaac",
+  "map": "mobile_fetch_lab_can",
+  "mode": "display",
+  "experimental": true,
+  "steps": [
+    {
+      "pressed": "Home (direct)",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "home",
+      "targets": {
+        "torso_lift_joint": 0.15,
+        "arm_1_joint": 0.5,
+        "arm_2_joint": -1.34,
+        "arm_3_joint": -0.48,
+        "arm_4_joint": 1.94,
+        "arm_5_joint": -1.49,
+        "arm_6_joint": 1.37,
+        "arm_7_joint": 0.0,
+        "gripper_left_finger_joint": 0.04,
+        "gripper_right_finger_joint": 0.04,
+        "head_1_joint": 0.0,
+        "head_2_joint": 0.0
+      },
+      "settled_s": 24.82,
+      "measured": {
+        "arm_1_joint": 0.5,
+        "arm_2_joint": -1.3179,
+        "arm_3_joint": -0.48,
+        "arm_4_joint": 1.9398,
+        "arm_5_joint": -1.4606,
+        "arm_6_joint": 1.37,
+        "arm_7_joint": -0.0,
+        "gripper_left_finger_joint": 0.04,
+        "gripper_right_finger_joint": 0.04,
+        "head_1_joint": -0.0,
+        "head_2_joint": 0.0,
+        "torso_lift_joint": 0.15
+      }
+    },
+    {
+      "pressed": "Run fetch",
+      "button_state": "()",
+      "page_status": "executing bounded articulation targets"
+    }
+  ],
+  "passed": false,
+  "request": {
+    "object": "fetch_can",
+    "support": "drop_table",
+    "pose_source": "rgbd",
+    "wall_timeout_s": 620.0
+  },
+  "task_stages": [
+    {
+      "phase": "idle",
+      "stage": null,
+      "drive_phase": null,
+      "wall_seconds": 34.3,
+      "message": "Select an object and a support, then request a pick and place.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "to_object",
+      "drive_phase": "to_object",
+      "wall_seconds": 63.02,
+      "message": "To object paused while the arm settles.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "look",
+      "drive_phase": "look",
+      "wall_seconds": 89.93,
+      "message": "Waiting for the camera to settle and send aligned RGB-D frames.",
+      "last_completed": null
+    },
+    {
+      "phase": "idle",
+      "stage": null,
+      "drive_phase": null,
+      "wall_seconds": 120.75,
+      "message": "no RGB-D pose for fetch_can within 30 s (34 frames; last: ValueError: Cylinder lid is incomplete or occluded)",
+      "last_completed": null
+    }
+  ],
+  "page_selected": true,
+  "rows": [
+    "J1 \u00b7 torso_lift_joint",
+    "J2 \u00b7 arm_1_joint",
+    "J3 \u00b7 arm_2_joint",
+    "J4 \u00b7 arm_3_joint",
+    "J5 \u00b7 arm_4_joint",
+    "J6 \u00b7 arm_5_joint",
+    "J7 \u00b7 arm_6_joint",
+    "J8 \u00b7 arm_7_joint",
+    "J9 \u00b7 gripper_left_finger_joint",
+    "J10 \u00b7 gripper_right_finger_joint",
+    "J11 \u00b7 head_1_joint",
+    "J12 \u00b7 head_2_joint"
+  ],
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=display map_name:=mobile_fetch_lab_can robot_model:=asset_pal_tiago simulator:=isaac gui:=false perception:=none allow_experimental_assets:=true",
+  "launch_profile_sha256": "3ef9fa774d48c7f028a48da68569b8f8f886d48ab29358766ef32d66a17821cf",
+  "model_sha256": "6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3",
+  "pick_place": {
+    "result": {
+      "schema": "robot_lab.pick_place_result.v1",
+      "outcome": "failed",
+      "passed": false,
+      "object_pose_reference": "source_collision_center",
+      "message": "no RGB-D pose for fetch_can within 30 s (34 frames; last: ValueError: Cylinder lid is incomplete or occluded)",
+      "request": {
+        "object": "fetch_can",
+        "support": "drop_table",
+        "lift": 0.1,
+        "pose_source": "rgbd"
+      },
+      "object": "fetch_can",
+      "support": "drop_table",
+      "object_start": [
+        1.4500006437301636,
+        6.569964170921594e-06,
+        0.5749998092651367
+      ],
+      "plan": {
+        "transit": "straight",
+        "pick_base": [
+          0.83,
+          0.0,
+          0.0
+        ],
+        "place_base": [
+          0.45,
+          1.43,
+          1.571
+        ],
+        "place_xy": [
+          0.45,
+          2.05
+        ],
+        "pose_sources": {
+          "navigation": "truth: the object table and standoff",
+          "grasp": "rgbd: head camera estimate",
+          "place": "rgbd: grasp-time object offset carried by the measured arm",
+          "judged_by": "truth"
+        },
+        "look_sample": "/workspace/molar/robot_lab_runtime/pick-place/20261219T102511_fetch_can_look.npz",
+        "look_frame": "/workspace/molar/robot_lab_runtime/pick-place/20261219T102511_fetch_can_look.png"
+      },
+      "stages": [
+        {
+          "phase": "to_object_arrived",
+          "final_pose": [
+            0.8042,
+            0.0011,
+            0.0,
+            -0.0299
+          ]
+        },
+        {
+          "phase": "to_object",
+          "seconds": 28.07
+        }
+      ],
+      "mobile": true,
+      "interlock": {
+        "max_base_speed_in_arm_phases": 0.0,
+        "max_base_turn_in_arm_phases": 0.0,
+        "drive_ticks_with_articulation_active": 10,
+        "drive_ticks": 115
+      },
+      "transit": "straight",
+      "pose_source": "rgbd",
+      "perceived": null,
+      "phase": "look",
+      "seconds": 58.16,
+      "plant_id": "9c6f6054194d4623bb3f8c182a743199",
+      "model_sha256": "6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3",
+      "finished": "2026-12-19T10:25:11",
+      "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261219T102511_fetch_can.json"
+    },
+    "page_status": "Failed \u00b7 no RGB-D pose for fetch_can within 30 s (34 frames; last: ValueError: Cylinder lid is incomplete or occluded)\n/workspace/molar/robot_lab_runtime/pick-place/20261219T102511_fetch_can.json"
+  },
+  "withdrawal_verified": false,
+  "launch_returncode": 0
+}

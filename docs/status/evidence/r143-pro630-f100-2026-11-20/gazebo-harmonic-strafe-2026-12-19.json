@@ -5,6 +5,138 @@
   "mode": "display",
   "command_profile": "0.1 m/s forward for 4 simulated seconds, pause for one second, 0.1 m/s sideways for 4 simulated seconds. Keyboard topic through normal mux. Reject lateral travel of 150 mm or less.",
   "trials": {
+    "f100-400hz": {
+      "description": "Change only the physics timestep from 1 to 2.5 ms.",
+      "base_revision": "7ae8c978",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219/f100-400hz",
+      "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-xzkrjavf",
+      "max_step_s": 0.0025,
+      "passive_rollers": 60,
+      "roller_ixx_range_kg_m2": [
+        6.384095001737064e-07,
+        8.886858317668057e-07
+      ],
+      "sha256": {
+        "probe.py": "10cc3164126f12e5a641af3a1ac26ba1881e27b5a12dc9b767906a7d7d8bb4ed",
+        "trace.json": "b832ca676f5a5f25f2e13bd246eccc4c1c60fd52f1b98c0460400b6d3e320f7e",
+        "report.json": "70f2989075584f635348d5ad8c687b6f9df6932379bdfd603544e4742ec013d0",
+        "launch.log": "a8d65808d7d4cf0d5ed1e33a44325b6c17b7cb6e1a290373b8c6406f5d552aa3",
+        "prepare_f100_harmonic.py": "b1323add662a865cf9b6ffae7a689d48ad3b303ec942069eb622703f6f061d22",
+        "robot.sdf": "b5d11d7e47aa0eb25adcdd906331a43c45bd4365bac079dddb3f66d01d28764f",
+        "world.sdf": "fb3a94693f5bc4efa69f84e347ebae555555469a8e01c4447daa4efab4fea8b5",
+        "controllers.yaml": "5a4f27b39738e019da840f6cf7ab33052a6b75363d2024e0386a7c434bfc276e",
+        "adaptations.json": "e2b4b89f898da5720ac6b9f8bb2ab47a77e66a20a2a11c60b104ff28b3d23610"
+      },
+      "report": {
+        "passed": false,
+        "command": [
+          "ros2",
+          "launch",
+          "robot_lab_bringup",
+          "simulated_robot.launch.py",
+          "mode:=display",
+          "map_name:=mobile_fetch_lab_f100",
+          "robot_model:=asset_elephant_myagv_pro_pro630_f100",
+          "simulator:=gazebo",
+          "gui:=false",
+          "start_rviz:=false",
+          "perception:=none",
+          "allow_experimental_assets:=true"
+        ],
+        "scope": "normal Display launch, keyboard topic through mux, independent chassis and short-block odometry",
+        "block_initial": [
+          1.3600000143051147,
+          3.0761565170123184e-12,
+          0.5450000166893005,
+          1.0,
+          -3.514884563959875e-11,
+          7.345497474164908e-12,
+          -3.64365872543293e-12
+        ],
+        "forward_x_m": 0.4375934701978512,
+        "lateral_y_m": 0.14625272024679714,
+        "strafe_x_drift_m": -0.01126947890626534,
+        "halt_drift_m": 0.000749745975411565,
+        "block_displacement_m": 0.0,
+        "block_final": [
+          1.3600000143051147,
+          3.0761565170123184e-12,
+          0.5450000166893005,
+          1.0,
+          -3.514884563959875e-11,
+          7.345497474164908e-12,
+          -3.64365872543293e-12
+        ],
+        "results_recorded": 195,
+        "launch_returncode": 0
+      }
+    },
+    "f100-double": {
+      "description": "Change only the physics timestep from 1 to 2 ms.",
+      "base_revision": "def190ec",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219/f100-double",
+      "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-68g6uq4l",
+      "max_step_s": 0.002,
+      "passive_rollers": 60,
+      "roller_ixx_range_kg_m2": [
+        6.384095001737064e-07,
+        8.886858317668057e-07
+      ],
+      "sha256": {
+        "probe.py": "10cc3164126f12e5a641af3a1ac26ba1881e27b5a12dc9b767906a7d7d8bb4ed",
+        "trace.json": "9769972e0e63ef7f8f724b9033596e1fc92c11e0203c8c9b107a93e5b0c76f44",
+        "report.json": "bbfb300612d86694e1b02814700a193c4abe784e9546a42e469df4ca95996fd2",
+        "launch.log": "186c1605f4a6df3633e04079207eb65afdbe0eb315ac3fdded2db4fccb99b26e",
+        "prepare_f100_harmonic.py": "0c1bfec4952b9a1235e39506113f2c2ddccbdfb9ab0b724cf92d32b71ef23a9c",
+        "robot.sdf": "5d43a79c971f41d81806c944f3468e05d07b206a29cde7bdf2df8f9eeb76e15b",
+        "world.sdf": "81ba3293d05ca4ef5e9897ddaacb36090383708d7523e7dbad41c701f08afbae",
+        "controllers.yaml": "5a4f27b39738e019da840f6cf7ab33052a6b75363d2024e0386a7c434bfc276e",
+        "adaptations.json": "e2b4b89f898da5720ac6b9f8bb2ab47a77e66a20a2a11c60b104ff28b3d23610"
+      },
+      "report": {
+        "passed": false,
+        "command": [
+          "ros2",
+          "launch",
+          "robot_lab_bringup",
+          "simulated_robot.launch.py",
+          "mode:=display",
+          "map_name:=mobile_fetch_lab_f100",
+          "robot_model:=asset_elephant_myagv_pro_pro630_f100",
+          "simulator:=gazebo",
+          "gui:=false",
+          "start_rviz:=false",
+          "perception:=none",
+          "allow_experimental_assets:=true"
+        ],
+        "scope": "normal Display launch, keyboard topic through mux, independent chassis and short-block odometry",
+        "block_initial": [
+          1.3600000143051147,
+          1.594266819254786e-12,
+          0.5450000166893005,
+          1.0,
+          -2.034339884049441e-11,
+          2.8900475762538846e-12,
+          -2.2539817234878967e-12
+        ],
+        "forward_x_m": 0.43348397752054335,
+        "lateral_y_m": 0.13932027188613672,
+        "strafe_x_drift_m": -0.01447302814533058,
+        "halt_drift_m": 0.00010064761674870538,
+        "block_displacement_m": 0.0,
+        "block_final": [
+          1.3600000143051147,
+          1.594266819254786e-12,
+          0.5450000166893005,
+          1.0,
+          -2.034339884049441e-11,
+          2.8900475762538846e-12,
+          -2.2539817234878967e-12
+        ],
+        "results_recorded": 212,
+        "launch_returncode": 0
+      }
+    },
     "f100-half-step": {
       "description": "Change only the physics timestep from 1 to 0.5 ms.",
       "base_revision": "60cd3357",
@@ -135,6 +267,64 @@
         ],
         "results_recorded": 218,
         "launch_returncode": 0
+      }
+    },
+    "f100-mux": {
+      "description": "Installed experimental 400 Hz launch with scripts/check_f100_workcell_drive.py. Peak block excursion across the full trace is checked in place of end-to-end displacement.",
+      "base_revision": "bef70856",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219/f100-mux",
+      "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-w0iqyd4o",
+      "physics_hz": 400,
+      "results_recorded": 472,
+      "sha256": {
+        "report.json": "eb678aaf6bb980c1f6c5c9c5170c950117b228315780fd1c3eec788c6f1094c5",
+        "launch.log": "0f4c9195b22c13238f03bf9514ac4e7ac834c298478e7c29037ec65e5eca6977",
+        "session.json": "9a2c7eb14d717ae5de86b15d540e2cf19f1f299eade37e66e53149729d7f6d28",
+        "world.sdf": "dc5cd8c5af7bfa8440020a4cadb9c70f13de448469bf9a727d6903af485a5b2a",
+        "robot.sdf": "e9d35b35cc9c029b8d1ecd780b87399156532c92b4f3a999b5e29a2f9c555603"
+      },
+      "prelaunch_sources": {
+        "src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py": "16387fcf951b0079bf33c5a175474850152a3da8d1912bb21c8f85ffe696f131",
+        "src/robot_lab_adapter/robot_lab_adapter/gz_f100_display.py": "be7b3cfed45a5c668c080553b94bfd5a0a6efc5e6513ee7bdf2732f2395b03ef",
+        "scripts/run_with_launch.py": "2ffcec7d7da3526d939c23e2ff8b78a73a7a08224c6195c9bd4d853b30cd1b9e",
+        "scripts/check_f100_workcell_drive.py": "703a58dee56d7b329a6e6ecf7decf38c08615b1698dbe14a85aa9d8529c0c921"
+      },
+      "report": {
+        "forward_x_m": 0.4347661177424735,
+        "lateral_y_m": 0.1529640654183934,
+        "strafe_x_drift_m": -0.013773484132470315,
+        "halt_drift_m": 0.0010143343898040317,
+        "max_block_displacement_m": 0.0,
+        "passed": true
+      }
+    },
+    "f100-repeat": {
+      "description": "Installed experimental 400 Hz launch with scripts/check_f100_workcell_drive.py. Peak block excursion across the full trace is checked in place of end-to-end displacement.",
+      "base_revision": "bef70856",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219/f100-repeat",
+      "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-6xw0dxtk",
+      "physics_hz": 400,
+      "results_recorded": 470,
+      "sha256": {
+        "report.json": "d0fab8352fd6b5584851c0ad4c860ebb0e7ffee6fe395b728e622b65513f6a38",
+        "launch.log": "8f5ea108edf0275c070164616f9c6a5b081ce4e10771dac720643d0f7b25ff56",
+        "session.json": "7af12f29dfc581d806829e860a0de9f0e1066a9f9d801a97bbf6cf2cab402792",
+        "world.sdf": "58fadd7e1973f67a9203d6913f3a6a00b73a454fefc4ebada55781344429fe0d",
+        "robot.sdf": "91ea73d977545f94d65d76fe5d5b156a9c48504f3416ca0755af0978e395a34e"
+      },
+      "prelaunch_sources": {
+        "src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py": "16387fcf951b0079bf33c5a175474850152a3da8d1912bb21c8f85ffe696f131",
+        "src/robot_lab_adapter/robot_lab_adapter/gz_f100_display.py": "be7b3cfed45a5c668c080553b94bfd5a0a6efc5e6513ee7bdf2732f2395b03ef",
+        "scripts/run_with_launch.py": "2ffcec7d7da3526d939c23e2ff8b78a73a7a08224c6195c9bd4d853b30cd1b9e",
+        "scripts/check_f100_workcell_drive.py": "703a58dee56d7b329a6e6ecf7decf38c08615b1698dbe14a85aa9d8529c0c921"
+      },
+      "report": {
+        "forward_x_m": 0.43402572911109577,
+        "lateral_y_m": 0.14304210082686575,
+        "strafe_x_drift_m": -0.017420588043030205,
+        "halt_drift_m": 0.0007512788634025657,
+        "max_block_displacement_m": 0.0,
+        "passed": false
       }
     }
   }

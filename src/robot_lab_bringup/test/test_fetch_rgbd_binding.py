@@ -83,6 +83,20 @@ def test_cylinder_fixture_reuses_static_world_and_declares_the_loose_lid_target(
     assert _inside(_opencv_hsv(colour), target)
 
 
+def test_isaac_can_uses_the_bright_block_finish_without_changing_lid_geometry():
+    path = MAP.with_name('mobile_fetch_lab_can') / 'rgbd_targets.yaml'
+    config = yaml.safe_load(path.read_text())
+    target = bindings(config, allow_primitives=True, simulator='isaac')['fetch_can']
+    original = bindings(config, allow_primitives=True, simulator='pybullet')['fetch_can']
+    assert target['shape'] == 'cylinder' and target['size_m'] == original['size_m']
+    assert _inside([8, 22, 245], target) and not _inside([0, 0, 245], target)
+    assert target['median_rgb'] and 'median_rgb' not in original
+    assert _inside([8, 55, 245], target) and not _inside([8, 55, 245], original)
+    for name, (_, colour) in _world_boxes().items():
+        if name != 'fetch_block':
+            assert not _inside(_opencv_hsv(colour), target), name
+
+
 @pytest.mark.parametrize('variant,object_name,size,shape', [
     ('mobile_fetch_lab', 'fetch_block', [.04, .04, .15], 'box'),
     ('mobile_fetch_lab_can', 'fetch_can', [.04, .04, .15], 'cylinder'),

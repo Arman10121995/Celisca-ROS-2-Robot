@@ -2,6 +2,10 @@
 
 December 19 Claude: **V13 documented commands and shared experiment manifests (implemented, experimental).** `scripts/check_documented_commands.py` checks every shell command in the README, `docs/*.md` and the tutorials against the source at a revision: packages, launch files and argument names (with includes), executables, scripts and their flags. At `7ae8c978` all 260 checkable commands pass; 147 runtime or environment lines are listed as not checkable. Static only: nothing was run. The GUI **Concurrent experiments** queue now saves and loads the same experiment manifest that `robot-lab-concurrent` runs, and a finished `run.json` or run folder loads as a replay of its recorded command, seed, workload and budgets (the six November 20 gait runs convert into one manifest). Running every documented command and release qualification remain. [Receipt](evidence/v13-commands-manifests-2026-12-19/README.md)
 
+December 19 F100 update. In the [400 Hz experiment](evidence/r143-pro630-f100-2026-11-20/README.md#december-1819-drive-results)
+the F100 moved sideways 153 mm, then 143 mm. The loaded run timed out at
+closure. The measured delivery still uses the default 1000 Hz setting.
+
 December 19 camera update. The URDF Panda placed [both the arch and octagon](evidence/r57-workcell-rgbd-2026-12-18/README.md)
 using RGB-D in all four simulators. The Gazebo octagon was 32 mm off
 center but remained upright on the support. The Mobile arm panel reports progress and explains

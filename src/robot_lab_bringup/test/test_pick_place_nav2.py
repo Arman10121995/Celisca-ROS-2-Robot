@@ -591,6 +591,19 @@ def test_slow_fetch_arm_deadline_uses_simulation_time_with_a_wall_backstop(pick_
     assert node._stage_expired(task)
 
 
+def test_rgbd_fetch_rejects_disturbed_can_before_descent(pick_place, monkeypatch):
+    node = object.__new__(pick_place.PickPlace)
+    node.mobile = {'reach': .62}
+    node.truth_at = 2.
+    monkeypatch.setattr(pick_place, '_now', lambda: 2.)
+    task = dict(object='can', object_start=[1.45, 0., .575], pose_source='rgbd')
+    node.truth = {'can': [1.451, 0., .575, 1., 0., 0., 0.]}
+    assert node._check(task, 'above_object')['passed']
+    node.truth['can'][:3] = [1.4276, -.1126, .52]
+    outcome = node._check(task, 'above_object')
+    assert not outcome['passed'] and outcome['pregrasp_shift_m'] > .12
+
+
 def test_clearance_rejects_tip_or_shift_even_after_successful_arm_retreat(pick_place):
     node = object.__new__(pick_place.PickPlace)
     pose = [.4477, 2.0444, .575, 1., 0., 0., 0.]

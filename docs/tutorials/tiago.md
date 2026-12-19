@@ -136,6 +136,11 @@ object until the chassis stops. The
 [pick-and-place tutorial](urdf-arm-pick-place.md#fetch-with-tiago-mobile-manipulation)
 covers the run, the checks and the limits.
 
+To compare shapes in Display, change the map to `mobile_fetch_lab_can`,
+select `fetch_can` and `drop_table`, then use **RGB-D camera** again.
+Inspect the peak movement shown under **Fetch** after the base stops.
+[Upright cylinder measurements](../status/evidence/r57-workcell-rgbd-2026-12-18/README.md#tiago-upright-cylinder).
+
 In Navigation mode, the fetch waits for Nav2 to finish or cancel its owned
 action, then checks that the base has stopped before steering the short docking
 move. On Stop, the panel stays in **stopping** until the previous action ends,

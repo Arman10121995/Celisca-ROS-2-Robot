@@ -406,7 +406,7 @@ class UrdfArmControls(MolarControls):
         idle = state.get('phase') == 'idle'
         # A mobile profile fetches: drive, pick, carry, place (urdf_pick_place.py).
         mobile = bool(state.get('mobile'))
-        title = 'Fetch: drive · pick · carry · place' if mobile else 'Pick / place'
+        title = 'Fetch · drive · pick · carry · place · back away' if mobile else 'Pick / place'
         if self.pick_frame.cget('text') != title:
             self.pick_frame.configure(text=title)
             self.pick_run_button.configure(text='Run fetch' if mobile else 'Run pick / place')
@@ -433,14 +433,30 @@ class UrdfArmControls(MolarControls):
             text = state.get('message') or ''
             result = state.get('last_result') or {}
             if idle and result:
-                if result.get('outcome'):
+                withdrawal = next((s for s in reversed(result.get('stages') or [])
+                                   if isinstance(s, dict) and s.get('phase') in ('clear_failed', 'clear_arrived')), {})
+                shift = withdrawal.get('max_release_shift_m')
+                turn = withdrawal.get('max_release_rotation_rad')
+                measured = all(isinstance(v, (int, float)) and math.isfinite(v) and v >= 0
+                               for v in (shift, turn))
+                pose = withdrawal.get('object_final_pose')
+                verified = (measured and withdrawal.get('phase') == 'clear_arrived'
+                            and withdrawal.get('passed') is True and isinstance(pose, list) and len(pose) == 7)
+                if mobile and result.get('passed') and not verified:
+                    text = 'Placement reported · object stability during withdrawal is unverified.'
+                elif result.get('outcome'):
                     text = result['outcome'].capitalize() + ' · ' + text
+                if mobile and measured:
+                    text += '\nPeak object movement while backing away · %.2f mm · %.2f°' % (
+                        1000 * shift, math.degrees(turn))
                 perceived = result.get('perceived') or {}
                 if perceived.get('frames_used') and isinstance(perceived.get('spread_m'), (float, int)):
                     text += '\nRGB-D · %d frames · %.1f mm spread' % (
                         perceived['frames_used'], 1000 * perceived['spread_m'])
                 if result.get('receipt'):
                     text += '\n' + result['receipt']
+            elif mobile and state.get('phase') == 'executing' and state.get('drive_phase') == 'clear':
+                text += '\nChecking that the object stays in place until the base stops.'
             elif idle and camera_selected and not state.get('restart_required'):
                 text += ('\nThe head camera looks after docking.' if mobile else
                          '\nThe overhead camera needs a clear view of the top of the part.')

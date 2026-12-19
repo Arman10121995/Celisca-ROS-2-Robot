@@ -32,7 +32,9 @@ def display_actions(source, world, spawn, gui, use_sim_time, environment, profil
     pick_place = profile.get('pick_place') if world.stem in profile.get('pick_place_maps', ()) else None
     prepared = prepare(source, output, arm_control='native', split_pads=bool(pick_place))
     stage = output / 'world.sdf'
-    world_name, model, topics, collisions = stage_display_world(world, prepared, stage, spawn)
+    physics_hz = int(environment.get('ROBOT_LAB_F100_EXPERIMENT_HZ', '1000'))
+    world_name, model, topics, collisions = stage_display_world(
+        world, prepared, stage, spawn, physics_hz=physics_hz)
     control = [sys.executable, '-s', '-m', 'robot_lab_adapter.gz_f100_control', '--model', model,
                '--asset-receipt', str(source.with_name('integration.json')), '--body-topics', json.dumps(topics, sort_keys=True)]
     pad_config = None
@@ -45,7 +47,7 @@ def display_actions(source, world, spawn, gui, use_sim_time, environment, profil
         'staged_world_sha256': sha256(stage.read_bytes()).hexdigest(),
         'source_description_sha256': sha256(source.read_bytes()).hexdigest(),
         'prepared_model_sha256': sha256(prepared.read_bytes()).hexdigest(),
-        'spawn': spawn, 'object_topics': topics, 'pad_contacts': pad_config,
+        'spawn': spawn, 'object_topics': topics, 'pad_contacts': pad_config, 'physics_hz': physics_hz,
     }, indent=2) + '\n')
     scoped = dict(GZ_PARTITION='robot_lab_f100_' + uuid.uuid4().hex,
                   GZ_DISCOVERY_MSG_PORT='10427', GZ_DISCOVERY_SRV_PORT='10428',

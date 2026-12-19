@@ -93,6 +93,45 @@ The recorded status 5 with `handed_over: true` describes this cancellation.
 Display used direct drive throughout. The older [trace audit](../v6-tiago-park-2026-12-17/README.md)
 explains why the original success flags were withdrawn.
 
+## TIAGo upright cylinder
+
+The Display runs used `mobile_fetch_lab_can` and the same two tables.
+The 100 g can is 40 mm across and 150 mm tall. Its circular lid supplies
+a center but no yaw. The head camera estimated the center from three
+frames. The arm pinched across the diameter. The simulator supplied the
+measurements used to judge the lift, transport, release and withdrawal.
+
+| Backend | Task | Position error | Lift | Peak carry drift | Peak shift during withdrawal |
+|---|---:|---:|---:|---:|---:|
+| [MuJoCo](can-mujoco.json) | 119.88 s | 1.2 mm | 99.0 mm | 10.8 mm | 0 mm |
+| [PyBullet](can-pybullet.json) | 128.93 s | 3.8 mm | 99.8 mm | 16.7 mm | 0 mm |
+
+These were direct drives. Neither trial used Navigation. Both left the
+can upright at the far table through the final stop. The new GUI
+summary of withdrawal movement was added after the trials.
+
+The [first Isaac attempt](can-isaac.json) rejected 34 camera samples.
+The recorded color mask left a convex hull covering 76.4% of the
+nominal lid area. On the [same saved frame](sources.json), changing
+only the Isaac saturation floor from 40 to 20 brought that to 82.3%.
+The required area remains 80%. The [live retry](can-isaac2.json)
+estimated the center within 2 mm. The fingers brushed the can during
+approach. It tipped and moved about 127 mm before the arm reached the
+overhead waypoint. The controller now requests a 180 mm approach above
+the cylinder center for TIAGo on Isaac. A camera-guided mobile approach
+also checks whether the object moved 10 mm before descent and stops
+if it has. Truth is used only to reject a disturbed target.
+
+```bash
+source scripts/ssd_env.sh
+sim=mujoco
+ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=168 xvfb-run -a \
+  python3 scripts/qualify_urdf_arm_gui.py --experimental --simulator "$sim" \
+  --robot asset_pal_tiago --map mobile_fetch_lab_can --pose-source rgbd \
+  --pick-place fetch_can drop_table --task-timeout 620 \
+  --output "$ROBOT_LAB_RUNTIME_ROOT/can-$sim-$(date +%s)"
+```
+
 ## Repeat a Panda trial
 
 After building and sourcing the workspace, select the simulator and
