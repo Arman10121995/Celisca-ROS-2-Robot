@@ -573,6 +573,33 @@ def test_arm_plan_waits_for_feedback_and_rejects_moved_payload(pick_place, monke
     node._finish.assert_called_once_with('failed', 'The base or payload moved while planning the arm route')
 
 
+def test_pick_limits_respect_exact_tiago_wrist_bounds_and_tighter_scene(pick_place):
+    source = math.radians(120.)
+    limits = {'arm_5_joint': (-2.0944, 2.0944), 'slide': (0., .3), 'finger': (0., .04)}
+    pick_place._intersect_arm_limits(limits, {'arm_5_joint': (-source, source), 'slide': (-.1, .4)})
+    lo, hi = limits['arm_5_joint']
+    assert -source < lo < hi < source
+    assert (lo, hi) == pytest.approx((-source, source), abs=1e-9)
+    assert 0. <= limits['slide'][0] < limits['slide'][1] <= .3
+    assert limits['finger'] == (0., .04)
+    with pytest.raises(ValueError, match='slide'):
+        pick_place._intersect_arm_limits(limits, {'slide': (.5, .6)})
+
+
+def test_timeout_receipt_distinguishes_planned_and_accepted_joint_targets(pick_place):
+    node = object.__new__(pick_place.PickPlace)
+    node.state = dict(status='rejected', channels=[
+        dict(name='slide', target=.2, reference=.19, measured=.18, units='m')])
+    task = dict(log=[])
+    stage = dict(name='down_to_grasp', targets=[dict(slide=.3)], fingers=dict(jaw=.04))
+    message = node._timeout_details(task, stage)
+    assert '0.1200 m' in message and 'rejected' in message
+    observation, = task['log']
+    assert observation['passed'] is False
+    assert observation['joints']['slide'] == dict(planned=.3, target=.2, reference=.19, measured=.18, units='m')
+    assert observation['joints']['jaw']['measured'] is None
+
+
 @pytest.mark.parametrize('steady', [True, False])
 def test_slow_fetch_arm_deadline_uses_simulation_time_with_a_wall_backstop(pick_place, monkeypatch, steady):
     node = object.__new__(pick_place.PickPlace)
@@ -602,6 +629,7 @@ def test_rgbd_fetch_rejects_disturbed_can_before_descent(pick_place, monkeypatch
     node.truth['can'][:3] = [1.4276, -.1126, .52]
     outcome = node._check(task, 'above_object')
     assert not outcome['passed'] and outcome['pregrasp_shift_m'] > .12
+    assert 'limit 10.0 mm' in outcome['reason'] and 'Descent canceled' in outcome['reason']
 
 
 def test_clearance_rejects_tip_or_shift_even_after_successful_arm_retreat(pick_place):

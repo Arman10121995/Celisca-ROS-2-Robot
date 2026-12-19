@@ -366,6 +366,14 @@ wait until the robot has backed away. The status shows peak translation
 and rotation of the released object during withdrawal. An old receipt
 without this measurement shows **unverified**.
 
+If the arm stops before descending, check the approach stage for
+`pregrasp_shift_m`. A 10 mm change in object position cancels the grasp.
+For a timed-out stage, compare `planned`, `target`, `reference` and
+`measured` in its `joints` record. A different target can mean that
+the command was rejected. Check `controller_status` before adjusting
+the path. If the reference has reached the target but the measured
+position stays behind, inspect the joint motion and nearby contacts.
+
 ## Add another arm
 
 Give the arm's installed profile these blocks (TIAGo's in

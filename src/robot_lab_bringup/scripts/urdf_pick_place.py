@@ -1421,11 +1421,7 @@ class PickPlace(Node):
         if self._stage_expired(task):
             if stage['name'] == 'close' and self._retry_after_close_timeout(task, phase):
                 return
-            measured, final = self.measured(), stage['targets'][-1]
-            errors = {n: abs(measured[n] - final[n]) for n in final if n in measured}
-            worst = max(errors, key=errors.get) if errors else None
-            details = ' (worst joint %s %.4f rad from its target; %d over the %.2f rad settle tolerance)' % (
-                worst, errors[worst], sum(e > SETTLE_TOLERANCE for e in errors.values()), SETTLE_TOLERANCE) if worst else ''
+            details = self._timeout_details(task, stage)
             if stage['name'] == 'close' and self.spec.pad_geoms:
                 loads = self._pad_check(task['object'])['pad_normal_force_n']
                 coupling = self.state.get('coupling_error') or {}
@@ -1491,6 +1487,29 @@ class PickPlace(Node):
             return self._next_phase(task)
         task['stage'] = task['stages'][task['index']]['name']
         self.message = 'Stage %s' % task['stage']
+
+    def _timeout_details(self, task, stage):
+        """Distinguish a rejected command from a joint that could not track it."""
+        final = dict(stage['targets'][-1], **stage.get('fingers', {}))
+        channels = {c['name']: c for c in self.state.get('channels', [])}
+        observations = {}
+        for name, goal in final.items():
+            channel = channels.get(name, {})
+            observations[name] = dict(planned=goal, target=channel.get('target'),
+                                      reference=channel.get('reference'), measured=channel.get('measured'),
+                                      units=channel.get('units'))
+        status = self.state.get('status') or ''
+        task['log'].append(dict(stage=stage['name'], passed=False, reason='timeout',
+                                controller_status=status, joints=observations))
+        errors = {name: abs(obs['measured'] - obs['planned']) for name, obs in observations.items()
+                  if name in stage['targets'][-1] and obs['measured'] is not None}
+        details = ''
+        if errors:
+            worst = max(errors, key=errors.get)
+            unit = observations[worst]['units'] or ''
+            details = ' (%s is %.4f %s from target, %d joints outside tolerance)' % (
+                worst, errors[worst], unit, sum(e > SETTLE_TOLERANCE for e in errors.values()))
+        return details + (' · ' + status if status else '')
 
     def _stage_expired(self, task):
         wall_elapsed = _now() - task['stage_started']
@@ -1987,8 +2006,10 @@ class PickPlace(Node):
             # A disturbed target invalidates the stationary camera fit. Use
             # simulator feedback only to reject it, never to retarget the grasp.
             shift = math.dist(task['object_start'], pose)
-            return dict(passed=shift < LOOK_SPREAD, pregrasp_shift_m=round(shift, 5),
-                        reason='' if shift < LOOK_SPREAD else 'Object moved during approach. Descent canceled.')
+            reason = '' if shift < LOOK_SPREAD else (
+                'Object moved %.1f mm during approach (limit %.1f mm). Descent canceled.'
+                % (shift * 1000, LOOK_SPREAD * 1000))
+            return dict(passed=shift < LOOK_SPREAD, pregrasp_shift_m=round(shift, 5), reason=reason)
         if stage == 'retract_grasp':
             samples = task.setdefault('reapproach_observations', [])
             if (_now() - self.truth_at > PAD_SETTLE_MAX_GAP

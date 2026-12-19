@@ -117,10 +117,31 @@ only the Isaac saturation floor from 40 to 20 brought that to 82.3%.
 The required area remains 80%. The [live retry](can-isaac2.json)
 estimated the center within 2 mm. The fingers brushed the can during
 approach. It tipped and moved about 127 mm before the arm reached the
-overhead waypoint. The controller now requests a 180 mm approach above
-the cylinder center for TIAGo on Isaac. A camera-guided mobile approach
-also checks whether the object moved 10 mm before descent and stops
-if it has. Truth is used only to reject a disturbed target.
+overhead waypoint.
+
+On [attempt 3](can-isaac3.json), the 180 mm overhead waypoint cleared
+the lid. The can moved only 0.01 mm, but the arm stalled on descent.
+The wrist joint `arm_6_joint` ended 0.3002 rad short of its goal.
+A [150 mm approach](can-isaac4.json) swept the can 113 mm away from
+its starting pose. The new 10 mm movement check stopped the arm before
+descent. It uses simulator truth to reject a disturbed target. The
+camera still supplies the pick position.
+
+For a timeout, look in the final failed stage under `pick_place.result.stages`.
+Compare the planned endpoint, the controller's accepted target, the
+rate-limited reference and the measured joint position. Read
+`controller_status` alongside them. The diagnostic applies to new runs
+starting with attempt 5.
+
+[Attempt 5](can-isaac5.json) pinpointed why the descent stopped. The
+largest position error was at joint 6, but the controller rejected
+the whole command because joint 5 was outside its source bounds.
+The [launch profile](sources.json) gave a lower limit of
+−2.0943951023931953 rad. Conversion to MJCF rounded this to −2.0944.
+The planner now intersects the collision model's limits with the
+controller's limits before solving the arm route or a grasp correction.
+It reserves up to 10⁻¹⁰ rad or m at each endpoint for interpolation
+roundoff. The controller still rejects out-of-range commands.
 
 ```bash
 source scripts/ssd_env.sh

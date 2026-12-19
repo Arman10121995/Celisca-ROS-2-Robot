@@ -1,0 +1,422 @@
+{
+  "robot": "asset_pal_tiago",
+  "simulator": "isaac",
+  "map": "mobile_fetch_lab_can",
+  "mode": "display",
+  "experimental": true,
+  "steps": [
+    {
+      "pressed": "Home (direct)",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "home",
+      "targets": {
+        "torso_lift_joint": 0.15,
+        "arm_1_joint": 0.5,
+        "arm_2_joint": -1.34,
+        "arm_3_joint": -0.48,
+        "arm_4_joint": 1.94,
+        "arm_5_joint": -1.49,
+        "arm_6_joint": 1.37,
+        "arm_7_joint": 0.0,
+        "gripper_left_finger_joint": 0.04,
+        "gripper_right_finger_joint": 0.04,
+        "head_1_joint": 0.0,
+        "head_2_joint": 0.0
+      },
+      "settled_s": 23.57,
+      "measured": {
+        "arm_1_joint": 0.4999,
+        "arm_2_joint": -1.3223,
+        "arm_3_joint": -0.48,
+        "arm_4_joint": 1.9399,
+        "arm_5_joint": -1.4616,
+        "arm_6_joint": 1.37,
+        "arm_7_joint": -0.0,
+        "gripper_left_finger_joint": 0.04,
+        "gripper_right_finger_joint": 0.04,
+        "head_1_joint": -0.0,
+        "head_2_joint": 0.0,
+        "torso_lift_joint": 0.15
+      }
+    },
+    {
+      "pressed": "Run fetch",
+      "button_state": "()",
+      "page_status": "executing bounded articulation targets"
+    }
+  ],
+  "passed": false,
+  "request": {
+    "object": "fetch_can",
+    "support": "drop_table",
+    "pose_source": "rgbd",
+    "wall_timeout_s": 620.0
+  },
+  "task_stages": [
+    {
+      "phase": "idle",
+      "stage": null,
+      "drive_phase": null,
+      "wall_seconds": 34.19,
+      "message": "Select an object and a support, then request a pick and place.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "to_object",
+      "drive_phase": "to_object",
+      "wall_seconds": 61.73,
+      "message": "To object paused while the arm settles.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "look",
+      "drive_phase": "look",
+      "wall_seconds": 87.28,
+      "message": "Waiting for the camera to settle and send aligned RGB-D frames.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "open",
+      "drive_phase": "pick",
+      "wall_seconds": 105.62,
+      "message": "Planned 5 pick stages; executing.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "above_object",
+      "drive_phase": "pick",
+      "wall_seconds": 105.76,
+      "message": "Stage above_object",
+      "last_completed": {
+        "stage": "open",
+        "seconds": 0.12,
+        "object_truth": [
+          1.45,
+          0.0,
+          0.575
+        ],
+        "tcp_estimate": [
+          0.9939,
+          0.1846,
+          0.7729
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "executing",
+      "stage": "down_to_grasp",
+      "drive_phase": "pick",
+      "wall_seconds": 140.05,
+      "message": "Stage down_to_grasp",
+      "last_completed": {
+        "stage": "above_object",
+        "seconds": 33.91,
+        "object_truth": [
+          1.45,
+          0.0,
+          0.575
+        ],
+        "tcp_estimate": [
+          1.4487,
+          0.0011,
+          0.7551
+        ],
+        "passed": true,
+        "pregrasp_shift_m": 1e-05,
+        "reason": ""
+      }
+    },
+    {
+      "phase": "idle",
+      "stage": null,
+      "drive_phase": null,
+      "wall_seconds": 211.72,
+      "message": "stage down_to_grasp timed out (arm_6_joint is 0.2979 rad from target, 7 joints outside tolerance) \u00b7 rejected: Finite target outside source bounds: arm_5_joint",
+      "last_completed": null
+    }
+  ],
+  "page_selected": true,
+  "rows": [
+    "J1 \u00b7 torso_lift_joint",
+    "J2 \u00b7 arm_1_joint",
+    "J3 \u00b7 arm_2_joint",
+    "J4 \u00b7 arm_3_joint",
+    "J5 \u00b7 arm_4_joint",
+    "J6 \u00b7 arm_5_joint",
+    "J7 \u00b7 arm_6_joint",
+    "J8 \u00b7 arm_7_joint",
+    "J9 \u00b7 gripper_left_finger_joint",
+    "J10 \u00b7 gripper_right_finger_joint",
+    "J11 \u00b7 head_1_joint",
+    "J12 \u00b7 head_2_joint"
+  ],
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=display map_name:=mobile_fetch_lab_can robot_model:=asset_pal_tiago simulator:=isaac gui:=false perception:=none allow_experimental_assets:=true",
+  "launch_profile_sha256": "a94c5faed0d27e391faeda140795e1771a49fd9ba06cc0c4f02d2ecf04f740bd",
+  "model_sha256": "6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3",
+  "pick_place": {
+    "result": {
+      "schema": "robot_lab.pick_place_result.v1",
+      "outcome": "failed",
+      "passed": false,
+      "object_pose_reference": "source_collision_center",
+      "message": "stage down_to_grasp timed out (arm_6_joint is 0.2979 rad from target, 7 joints outside tolerance) \u00b7 rejected: Finite target outside source bounds: arm_5_joint",
+      "request": {
+        "object": "fetch_can",
+        "support": "drop_table",
+        "lift": 0.1,
+        "pose_source": "rgbd"
+      },
+      "object": "fetch_can",
+      "support": "drop_table",
+      "object_start": [
+        1.450000524520874,
+        6.576481609954499e-06,
+        0.5749998092651367
+      ],
+      "plan": {
+        "transit": "straight",
+        "pick_base": [
+          0.83,
+          0.0,
+          0.0
+        ],
+        "place_base": [
+          0.45,
+          1.43,
+          1.571
+        ],
+        "place_xy": [
+          0.45,
+          2.05
+        ],
+        "pose_sources": {
+          "navigation": "truth: the object table and standoff",
+          "grasp": "rgbd: head camera estimate",
+          "place": "rgbd: grasp-time object offset carried by the measured arm",
+          "judged_by": "truth"
+        },
+        "pick_approach_m": 0.18,
+        "grasp_width_m": 0.04,
+        "pick_base_measured": [
+          0.8053,
+          0.0008,
+          0.0,
+          -0.022
+        ]
+      },
+      "stages": [
+        {
+          "phase": "to_object_arrived",
+          "final_pose": [
+            0.8052,
+            0.0008,
+            0.0,
+            -0.0222
+          ]
+        },
+        {
+          "phase": "to_object",
+          "seconds": 26.67
+        },
+        {
+          "phase": "look",
+          "seconds": 16.96,
+          "head": {
+            "head_1_joint": 0.0,
+            "head_2_joint": -0.85
+          },
+          "rejected": [
+            "ValueError: Cylinder lid is incomplete or occluded"
+          ],
+          "position": [
+            1.44962739944458,
+            -0.00028331042267382145,
+            0.5749884619709098
+          ],
+          "orientation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_m": 0.00043122045462951064,
+          "position_std_bound_m": 0.010510564206159239,
+          "frames_used": 6,
+          "camera_frame": "head_front_camera_color_optical_frame",
+          "truth": [
+            1.45,
+            0.0,
+            0.575
+          ],
+          "error_m": 0.0005,
+          "error_xyz_m": [
+            -0.0004,
+            -0.0003,
+            -0.0
+          ]
+        },
+        {
+          "phase": "look",
+          "seconds": 16.96
+        },
+        {
+          "stage": "open",
+          "seconds": 0.12,
+          "object_truth": [
+            1.45,
+            0.0,
+            0.575
+          ],
+          "tcp_estimate": [
+            0.9939,
+            0.1846,
+            0.7729
+          ],
+          "passed": true
+        },
+        {
+          "stage": "above_object",
+          "seconds": 33.91,
+          "object_truth": [
+            1.45,
+            0.0,
+            0.575
+          ],
+          "tcp_estimate": [
+            1.4487,
+            0.0011,
+            0.7551
+          ],
+          "passed": true,
+          "pregrasp_shift_m": 1e-05,
+          "reason": ""
+        },
+        {
+          "stage": "down_to_grasp",
+          "passed": false,
+          "reason": "timeout",
+          "controller_status": "rejected: Finite target outside source bounds: arm_5_joint",
+          "joints": {
+            "arm_1_joint": {
+              "planned": 1.270460967431881,
+              "target": 1.0984134674072266,
+              "reference": 1.0984134674072266,
+              "measured": 1.0983860492706299,
+              "units": "rad"
+            },
+            "arm_2_joint": {
+              "planned": 0.7429780569206004,
+              "target": 0.9421957731246948,
+              "reference": 0.9421957731246948,
+              "measured": 0.942210853099823,
+              "units": "rad"
+            },
+            "arm_3_joint": {
+              "planned": -0.4518641865119628,
+              "target": -0.7059991359710693,
+              "reference": -0.7059991359710693,
+              "measured": -0.7060131430625916,
+              "units": "rad"
+            },
+            "arm_4_joint": {
+              "planned": 1.7592121554444988,
+              "target": 1.7189470529556274,
+              "reference": 1.7189470529556274,
+              "measured": 1.7189621925354004,
+              "units": "rad"
+            },
+            "arm_5_joint": {
+              "planned": -2.0944,
+              "target": -2.0565667152404785,
+              "reference": -2.0565667152404785,
+              "measured": -2.05656361579895,
+              "units": "rad"
+            },
+            "arm_6_joint": {
+              "planned": 0.6801306321414061,
+              "target": 0.9779964685440063,
+              "reference": 0.9779964685440063,
+              "measured": 0.9780071377754211,
+              "units": "rad"
+            },
+            "arm_7_joint": {
+              "planned": 1.998992935898006,
+              "target": 2.0144519805908203,
+              "reference": 2.0144519805908203,
+              "measured": 2.014451503753662,
+              "units": "rad"
+            },
+            "gripper_left_finger_joint": {
+              "planned": 0.04,
+              "target": 0.04,
+              "reference": 0.04,
+              "measured": 0.0399988554418087,
+              "units": "m"
+            },
+            "gripper_right_finger_joint": {
+              "planned": 0.04,
+              "target": 0.04,
+              "reference": 0.04,
+              "measured": 0.0399901382625103,
+              "units": "m"
+            }
+          }
+        }
+      ],
+      "mobile": true,
+      "interlock": {
+        "max_base_speed_in_arm_phases": 0.004390973337705361,
+        "max_base_turn_in_arm_phases": 0.018442164409937307,
+        "drive_ticks_with_articulation_active": 10,
+        "drive_ticks": 115
+      },
+      "transit": "straight",
+      "pose_source": "rgbd",
+      "perceived": {
+        "position": [
+          1.44962739944458,
+          -0.00028331042267382145,
+          0.5749884619709098
+        ],
+        "orientation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spread_m": 0.00043122045462951064,
+        "position_std_bound_m": 0.010510564206159239,
+        "frames_used": 6,
+        "camera_frame": "head_front_camera_color_optical_frame",
+        "truth": [
+          1.45,
+          0.0,
+          0.575
+        ],
+        "error_m": 0.0005,
+        "error_xyz_m": [
+          -0.0004,
+          -0.0003,
+          -0.0
+        ]
+      },
+      "phase": "pick",
+      "seconds": 150.88,
+      "plant_id": "8f2cea59f9e241c899187f6b6114a7d2",
+      "model_sha256": "6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3",
+      "finished": "2026-12-19T10:47:09",
+      "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261219T104709_fetch_can.json"
+    },
+    "page_status": "Failed \u00b7 stage down_to_grasp timed out (arm_6_joint is 0.2979 rad from target, 7 joints outside tolerance) \u00b7 rejected: Finite target outside source bounds: arm_5_joint\nRGB-D \u00b7 6 frames \u00b7 0.4 mm spread\n/workspace/molar/robot_lab_runtime/pick-place/20261219T104709_fetch_can.json"
+  },
+  "withdrawal_verified": false,
+  "launch_returncode": 0
+}

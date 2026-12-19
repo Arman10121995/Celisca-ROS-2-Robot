@@ -1,0 +1,325 @@
+{
+  "robot": "asset_pal_tiago",
+  "simulator": "isaac",
+  "map": "mobile_fetch_lab_can",
+  "mode": "display",
+  "experimental": true,
+  "steps": [
+    {
+      "pressed": "Home (direct)",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "home",
+      "targets": {
+        "torso_lift_joint": 0.15,
+        "arm_1_joint": 0.5,
+        "arm_2_joint": -1.34,
+        "arm_3_joint": -0.48,
+        "arm_4_joint": 1.94,
+        "arm_5_joint": -1.49,
+        "arm_6_joint": 1.37,
+        "arm_7_joint": 0.0,
+        "gripper_left_finger_joint": 0.04,
+        "gripper_right_finger_joint": 0.04,
+        "head_1_joint": 0.0,
+        "head_2_joint": 0.0
+      },
+      "settled_s": 24.22,
+      "measured": {
+        "arm_1_joint": 0.5,
+        "arm_2_joint": -1.3197,
+        "arm_3_joint": -0.48,
+        "arm_4_joint": 1.9398,
+        "arm_5_joint": -1.4605,
+        "arm_6_joint": 1.37,
+        "arm_7_joint": 0.0,
+        "gripper_left_finger_joint": 0.04,
+        "gripper_right_finger_joint": 0.0399,
+        "head_1_joint": -0.0,
+        "head_2_joint": 0.0,
+        "torso_lift_joint": 0.15
+      }
+    },
+    {
+      "pressed": "Run fetch",
+      "button_state": "()",
+      "page_status": "executing bounded articulation targets"
+    }
+  ],
+  "passed": false,
+  "request": {
+    "object": "fetch_can",
+    "support": "drop_table",
+    "pose_source": "rgbd",
+    "wall_timeout_s": 620.0
+  },
+  "task_stages": [
+    {
+      "phase": "idle",
+      "stage": null,
+      "drive_phase": null,
+      "wall_seconds": 33.85,
+      "message": "Select an object and a support, then request a pick and place.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "to_object",
+      "drive_phase": "to_object",
+      "wall_seconds": 60.63,
+      "message": "To object paused while the arm settles.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "look",
+      "drive_phase": "look",
+      "wall_seconds": 87.47,
+      "message": "Aiming the head camera at the pickup table.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "open",
+      "drive_phase": "pick",
+      "wall_seconds": 101.17,
+      "message": "Planned 5 pick stages; executing.",
+      "last_completed": null
+    },
+    {
+      "phase": "executing",
+      "stage": "above_object",
+      "drive_phase": "pick",
+      "wall_seconds": 102.18,
+      "message": "Stage above_object",
+      "last_completed": {
+        "stage": "open",
+        "seconds": 0.13,
+        "object_truth": [
+          1.45,
+          0.0,
+          0.575
+        ],
+        "tcp_estimate": [
+          0.9921,
+          0.1854,
+          0.773
+        ],
+        "passed": true
+      }
+    },
+    {
+      "phase": "idle",
+      "stage": null,
+      "drive_phase": null,
+      "wall_seconds": 140.69,
+      "message": "above_object: Object moved during approach. Descent canceled.",
+      "last_completed": null
+    }
+  ],
+  "page_selected": true,
+  "rows": [
+    "J1 \u00b7 torso_lift_joint",
+    "J2 \u00b7 arm_1_joint",
+    "J3 \u00b7 arm_2_joint",
+    "J4 \u00b7 arm_3_joint",
+    "J5 \u00b7 arm_4_joint",
+    "J6 \u00b7 arm_5_joint",
+    "J7 \u00b7 arm_6_joint",
+    "J8 \u00b7 arm_7_joint",
+    "J9 \u00b7 gripper_left_finger_joint",
+    "J10 \u00b7 gripper_right_finger_joint",
+    "J11 \u00b7 head_1_joint",
+    "J12 \u00b7 head_2_joint"
+  ],
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=display map_name:=mobile_fetch_lab_can robot_model:=asset_pal_tiago simulator:=isaac gui:=false perception:=none allow_experimental_assets:=true",
+  "launch_profile_sha256": "ee025c880a93da00f2a4cd4086c39f01b3e5216113cbd4041b033fb3ac7d3008",
+  "model_sha256": "6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3",
+  "pick_place": {
+    "result": {
+      "schema": "robot_lab.pick_place_result.v1",
+      "outcome": "failed",
+      "passed": false,
+      "object_pose_reference": "source_collision_center",
+      "message": "above_object: Object moved during approach. Descent canceled.",
+      "request": {
+        "object": "fetch_can",
+        "support": "drop_table",
+        "lift": 0.1,
+        "pose_source": "rgbd"
+      },
+      "object": "fetch_can",
+      "support": "drop_table",
+      "object_start": [
+        1.4500006437301636,
+        6.566826414200477e-06,
+        0.5749998092651367
+      ],
+      "plan": {
+        "transit": "straight",
+        "pick_base": [
+          0.83,
+          0.0,
+          0.0
+        ],
+        "place_base": [
+          0.45,
+          1.43,
+          1.571
+        ],
+        "place_xy": [
+          0.45,
+          2.05
+        ],
+        "pose_sources": {
+          "navigation": "truth: the object table and standoff",
+          "grasp": "rgbd: head camera estimate",
+          "place": "rgbd: grasp-time object offset carried by the measured arm",
+          "judged_by": "truth"
+        },
+        "pick_approach_m": 0.15,
+        "grasp_width_m": 0.04,
+        "pick_base_measured": [
+          0.8045,
+          0.0007,
+          0.0,
+          -0.0167
+        ]
+      },
+      "stages": [
+        {
+          "phase": "to_object_arrived",
+          "final_pose": [
+            0.8039,
+            0.0007,
+            0.0,
+            -0.0174
+          ]
+        },
+        {
+          "phase": "to_object",
+          "seconds": 26.49
+        },
+        {
+          "phase": "look",
+          "seconds": 13.15,
+          "head": {
+            "head_1_joint": 0.0,
+            "head_2_joint": -0.85
+          },
+          "rejected": [],
+          "position": [
+            1.4480088949203491,
+            0.000250757671892643,
+            0.573258991245999
+          ],
+          "orientation_wxyz": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "spread_m": 0.0011687157310275097,
+          "position_std_bound_m": 0.010328278797592584,
+          "frames_used": 3,
+          "camera_frame": "head_front_camera_color_optical_frame",
+          "truth": [
+            1.45,
+            0.0,
+            0.575
+          ],
+          "error_m": 0.0027,
+          "error_xyz_m": [
+            -0.002,
+            0.0002,
+            -0.0017
+          ]
+        },
+        {
+          "phase": "look",
+          "seconds": 13.15
+        },
+        {
+          "stage": "open",
+          "seconds": 0.13,
+          "object_truth": [
+            1.45,
+            0.0,
+            0.575
+          ],
+          "tcp_estimate": [
+            0.9921,
+            0.1854,
+            0.773
+          ],
+          "passed": true
+        },
+        {
+          "stage": "above_object",
+          "seconds": 39.08,
+          "object_truth": [
+            1.4674,
+            -0.0974,
+            0.52
+          ],
+          "tcp_estimate": [
+            1.4468,
+            0.0004,
+            0.7203
+          ],
+          "passed": false,
+          "pregrasp_shift_m": 0.11316,
+          "reason": "Object moved during approach. Descent canceled."
+        }
+      ],
+      "mobile": true,
+      "interlock": {
+        "max_base_speed_in_arm_phases": 0.00300445948059429,
+        "max_base_turn_in_arm_phases": 0.023449891703836778,
+        "drive_ticks_with_articulation_active": 11,
+        "drive_ticks": 114
+      },
+      "transit": "straight",
+      "pose_source": "rgbd",
+      "perceived": {
+        "position": [
+          1.4480088949203491,
+          0.000250757671892643,
+          0.573258991245999
+        ],
+        "orientation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spread_m": 0.0011687157310275097,
+        "position_std_bound_m": 0.010328278797592584,
+        "frames_used": 3,
+        "camera_frame": "head_front_camera_color_optical_frame",
+        "truth": [
+          1.45,
+          0.0,
+          0.575
+        ],
+        "error_m": 0.0027,
+        "error_xyz_m": [
+          -0.002,
+          0.0002,
+          -0.0017
+        ]
+      },
+      "phase": "pick",
+      "seconds": 80.11,
+      "plant_id": "1076c7f1b8db4d96a35aada3c2407617",
+      "model_sha256": "6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3",
+      "finished": "2026-12-19T10:42:25",
+      "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261219T104225_fetch_can.json"
+    },
+    "page_status": "Failed \u00b7 above_object: Object moved during approach. Descent canceled.\nRGB-D \u00b7 3 frames \u00b7 1.2 mm spread\n/workspace/molar/robot_lab_runtime/pick-place/20261219T104225_fetch_can.json"
+  },
+  "withdrawal_verified": false,
+  "launch_returncode": 0
+}

@@ -139,6 +139,9 @@ covers the run, the checks and the limits.
 To compare shapes in Display, change the map to `mobile_fetch_lab_can`,
 select `fetch_can` and `drop_table`, then use **RGB-D camera** again.
 Inspect the peak movement shown under **Fetch** after the base stops.
+If the arm cancels its descent, check how far the can moved during
+approach. A displacement of 10 mm invalidates the camera estimate.
+Reset the scene before trying again with a tipped can.
 [Upright cylinder measurements](../status/evidence/r57-workcell-rgbd-2026-12-18/README.md#tiago-upright-cylinder).
 
 In Navigation mode, the fetch waits for Nav2 to finish or cancel its owned

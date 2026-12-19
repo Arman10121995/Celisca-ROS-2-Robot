@@ -505,6 +505,89 @@
       "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219",
       "receipt_helper_sha256": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
       "note": "Live retry with the rebuilt GUI and the Isaac cylinder saturation floor set to 20."
+    },
+    "can-isaac3": {
+      "prelaunch_sources": {
+        "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "e970b6dbb148447808f2ce813b6c0ab9691bc6468e435e31211764c7122eeeae",
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "302e7dfa769a5f190e1db8f6d55adfb3e6597d42b4c9f10a85e9d9832dcbe9a1",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "ad4548c7a68285974caba76959a23746752e7343b168bdb5195b20fd26965474",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/mobile_fetch_lab_can/rgbd_targets.yaml": "ec0f5c303ba7807e0a70d00446aac96b080a0dee58cc29e57db546b51c1a7aa9",
+        "scripts/pick_place_receipt.py": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "84977889bba58561d3689528777cfd4d70db3e248b7669215304afed6842d3ea",
+        "scripts/qualify_urdf_arm_gui.py": "41ba39d9fb9eb012a5d82a55d67d5929c9d43936429dc8cf310ae92e15e79ea6",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "df18ede24f3a98c4aad76482840a5ed2f0d550c8e4cb87c7b5afffee23a56bc8",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py": "a46b93c3d0419f751122ea8eed1a61168312d58285024f16b8117d5937088e37",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "b4d25c9b9f7406cbd8727d7cfc1d864f90c2c40be4e6bc7f4c776aec91f4b846"
+      },
+      "hashes": {
+        "gui-output.log": "3ab5e2e436eb798944f64e501c56ec40d55254c8084a494ffabdb7f399d987cf",
+        "launch-profile.json": "a94c5faed0d27e391faeda140795e1771a49fd9ba06cc0c4f02d2ecf04f740bd",
+        "placed.png": "83d730da3f26eef099c58efceb20e50088dbff57c8ab2adfdedb2fd502532038",
+        "ready.png": "e32a9d38f18da2ef249f00636e45c7d9062d24738d41d0f014429433abcda937",
+        "report.json": "4d4e6aa0b73f5865c7bd033ae56b2e5bd3826972b8e3e0d5e91c6595bbdae608",
+        "task-stages.jsonl": "b5624ba0d36d0b096e05e8df279f3dc14765249b31d7aa519a0a2eb0beead5a6"
+      },
+      "base_revision": "bef70856",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219",
+      "receipt_helper_sha256": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
+      "note": "Live retry with the 180 mm cylinder approach and pre-descent shift check."
+    },
+    "can-isaac4": {
+      "prelaunch_sources": {
+        "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "e970b6dbb148447808f2ce813b6c0ab9691bc6468e435e31211764c7122eeeae",
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "302e7dfa769a5f190e1db8f6d55adfb3e6597d42b4c9f10a85e9d9832dcbe9a1",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "ad4548c7a68285974caba76959a23746752e7343b168bdb5195b20fd26965474",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/mobile_fetch_lab_can/rgbd_targets.yaml": "ec0f5c303ba7807e0a70d00446aac96b080a0dee58cc29e57db546b51c1a7aa9",
+        "scripts/pick_place_receipt.py": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "d5c56c2a76d50515dee3acb48807dbb3779755e6d6a4797f4214c73de11b0ad4",
+        "scripts/qualify_urdf_arm_gui.py": "41ba39d9fb9eb012a5d82a55d67d5929c9d43936429dc8cf310ae92e15e79ea6",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "df18ede24f3a98c4aad76482840a5ed2f0d550c8e4cb87c7b5afffee23a56bc8",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py": "a46b93c3d0419f751122ea8eed1a61168312d58285024f16b8117d5937088e37",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "b4d25c9b9f7406cbd8727d7cfc1d864f90c2c40be4e6bc7f4c776aec91f4b846"
+      },
+      "hashes": {
+        "gui-output.log": "af7a8cb2f4321caebb2c782af3b54e3260954d43fa8efd7ea720a05655861a56",
+        "launch-profile.json": "ee025c880a93da00f2a4cd4086c39f01b3e5216113cbd4041b033fb3ac7d3008",
+        "placed.png": "25fe1b22e1fac151cb8f3a5f6166fdad6a0903ce85dd28fc02f350ac17a036dd",
+        "ready.png": "67de94041c7e065147949e6c0eccaf0fa793ed46233eb83e625b503b859bf7d0",
+        "report.json": "9a81e4d172e6e8efd0488830c766a3443f1f4267dbd5912a82933f4b6b788c81",
+        "task-stages.jsonl": "01fbec1249cb702360ec8380b6ce1e40b81ce65edc64b9112fef4ec0ddb32255"
+      },
+      "base_revision": "0dc1da63",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219",
+      "receipt_helper_sha256": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
+      "note": "The 150 mm cylinder approach and a passive articulation observer. Timeout diagnostics were added after node startup.",
+      "observer_sha256": "d42ee9a81edc73e92cb3703c25133b4c567819de3002d2fffe5375f921aac10a"
+    },
+    "can-isaac5": {
+      "prelaunch_sources": {
+        "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "e970b6dbb148447808f2ce813b6c0ab9691bc6468e435e31211764c7122eeeae",
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "302e7dfa769a5f190e1db8f6d55adfb3e6597d42b4c9f10a85e9d9832dcbe9a1",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "f06aac5414c6cca39f699ff4cad98d9f92328323f9e245582be4b76473091c73",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "65583aef9ca97793e12bd0545500b24482a87e97e4b66305aa5ade8515226e8a",
+        "src/robot_lab_maps/maps/mobile_fetch_lab_can/rgbd_targets.yaml": "ec0f5c303ba7807e0a70d00446aac96b080a0dee58cc29e57db546b51c1a7aa9",
+        "scripts/pick_place_receipt.py": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "84977889bba58561d3689528777cfd4d70db3e248b7669215304afed6842d3ea",
+        "scripts/qualify_urdf_arm_gui.py": "41ba39d9fb9eb012a5d82a55d67d5929c9d43936429dc8cf310ae92e15e79ea6",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "df18ede24f3a98c4aad76482840a5ed2f0d550c8e4cb87c7b5afffee23a56bc8",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py": "a46b93c3d0419f751122ea8eed1a61168312d58285024f16b8117d5937088e37",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "b4d25c9b9f7406cbd8727d7cfc1d864f90c2c40be4e6bc7f4c776aec91f4b846"
+      },
+      "hashes": {
+        "gui-output.log": "8d0f21cfe51fdfb608cee0c299c098fb6c2d3ed2350d168de3c2b1a9211254db",
+        "launch-profile.json": "a94c5faed0d27e391faeda140795e1771a49fd9ba06cc0c4f02d2ecf04f740bd",
+        "placed.png": "cdf69af7af5490651a20d67b49a19f2762b3e86c21049bd4f9505c49e9517090",
+        "ready.png": "38e7232ad1d5abc22f4a2d88b488c8f92c9449a44f932a315183ea15aa42bc9e",
+        "report.json": "a0954549b01bf7ed9ebf08fffd0d54039178fbeb4937fd03b3221177692fe53b",
+        "task-stages.jsonl": "1c1a42e300a02cccd6953a2272646b774938077f17bb1faa57829381e55c6401"
+      },
+      "base_revision": "0dc1da63",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219",
+      "receipt_helper_sha256": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
+      "note": "Restored 180 mm cylinder approach with passive articulation observer and timeout diagnostics.",
+      "observer_sha256": "9f557a964ae0af8c388f1c6492044a2788d2457eb91fedbfb84258b0e6156437"
     }
   }
 }
