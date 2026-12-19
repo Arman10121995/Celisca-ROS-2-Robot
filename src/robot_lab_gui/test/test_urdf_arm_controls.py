@@ -395,7 +395,7 @@ def test_fetch_shows_measured_lift_and_distinguishes_nav2_handoff(panel, model):
 
     assert '99.1 mm' in show() and '4.9 mm' in show()
     goal = dict(phase='carry_nav2', status=5, handed_over=True,
-                goal=[.4, .8, 1.57], truth=[.3, .7, 0., 1.4])
+                goal=[.4, .8, 1.57], truth=[.3, .7, 1.4])
     stages = [dict(phase='carry_footprint_ready', consumers=['local', 'global']),
               goal, dict(phase='carry_arrived', final_pose=[.4, 1.4, 0., 1.57], max_carry_drift_m=.0049),
               dict(phase='clear_arrived', passed=True, max_release_shift_m=.001,

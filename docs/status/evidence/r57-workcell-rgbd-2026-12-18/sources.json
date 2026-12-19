@@ -677,6 +677,43 @@
       "receipt_helper_sha256": "5be20312d8fa9e1d326a0698f6d781da5a58b565abb5fc8c681c1a1f3b734431",
       "note": "GUI Navigation camera-guided cylinder delivery attempt after source-limit correction. See prelaunch checksums. Live carry progress and handoff messages were added to the node. The installed GUI still uses the earlier summary.",
       "installed_gui_sha256": "e970b6dbb148447808f2ce813b6c0ab9691bc6468e435e31211764c7122eeeae"
+    },
+    "can-nav-isaac": {
+      "prelaunch_sources": {
+        "src/robot_lab_utils/robot_lab_utils/fetch_receipt.py": "9ebcf278498f3c101bc417309472c6613bb0513bc337dcd5380b0dc2b9c8bb69",
+        "install/robot_lab_gui/lib/python3.10/site-packages/robot_lab_gui/urdf_arm_controls.py": "60a07ca6c5f46820452e4f85cd9e9d53977c06bcf10b98dc0940302ce9e5232a",
+        "install/robot_lab_mujoco/lib/python3.10/site-packages/robot_lab_mujoco/arm_pick_place.py": "033e1c1c853e26c798c6b0327da3e26b947625042197a7bffa44003ce50d3b5c",
+        "install/robot_lab_utils/lib/python3.10/site-packages/robot_lab_utils/urdf_articulation.py": "9740f4885ceb70514811ef3ce5fe9dbce7f5d18474da3c049936dfaa2bb6acd9",
+        "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "60a07ca6c5f46820452e4f85cd9e9d53977c06bcf10b98dc0940302ce9e5232a",
+        "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "302e7dfa769a5f190e1db8f6d55adfb3e6597d42b4c9f10a85e9d9832dcbe9a1",
+        "src/robot_lab_bringup/scripts/urdf_pick_place.py": "7fc4c26691795496f85aa5df23c8f71e4c8ac34e4b1732d4cfeb14e69c61590b",
+        "src/robot_lab_bringup/config/sim_maps.yaml": "901a5df9120bfa1eb244f411e831bbf2f627bdfa3bd19ae5504f86ea9cc9869f",
+        "src/robot_lab_maps/maps/mobile_fetch_lab_can/rgbd_targets.yaml": "ec0f5c303ba7807e0a70d00446aac96b080a0dee58cc29e57db546b51c1a7aa9",
+        "scripts/pick_place_receipt.py": "817eb35875ad5b6b117bc3ee1c5f2d9074106e040c60c29bfb2505ca4d80c3b0",
+        "src/robot_lab_robots/config/installed_overlays.yaml": "3588c417da3b0e54113d18cef5eb50deeb64e7316dc19d53616a2dbbdad088f0",
+        "scripts/qualify_urdf_arm_gui.py": "6ad6ecd62c5f9484ca2f49ed34740cd9a2ec27003af9e896c1a7c3c251a1b93b",
+        "src/robot_lab_bringup/launch/simulated_robot.launch.py": "df18ede24f3a98c4aad76482840a5ed2f0d550c8e4cb87c7b5afffee23a56bc8",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "9a33ab4b69a32534c8c38eb5b34ad1d4db88b8239146264051f128371d915659",
+        "src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py": "904c6d61c6c121da6931175e914be11fdb8781e6115f9173e14c21e327d2c6be"
+      },
+      "hashes": {
+        "carrying.png": "02b33022b8e325a5f3037146942cd23cf904acfd86c51942e18800f8c39a952f",
+        "gui-output.log": "58bdc637b3e720bb7f75eba454c095de9ff4630375c1ea5608e24fc094d1ad30",
+        "launch-profile.json": "58cfd2f58cde6689849302d427ec6c58e0fbf9bb667f2f6f02837af613506980",
+        "placed.png": "e69b4cbd024a905d81aaf21c57f10d5b0219556feb4271f179e046e814473bab",
+        "ready.png": "4369c71b48957ebaeec327ee817dc1123dfe8094b7b2787774436a53f39f0ca3",
+        "report.json": "e1a767f5be900178ae1a4ea2154379bb684989c847cedf2e115ad25fafc06884",
+        "task-stages.jsonl": "17f153480e0fd66e823a9909429b449ba6cd1b4074554efa4a1e5af29e6a958e"
+      },
+      "base_revision": "faf1fd09f5e3cc8f8654ce73edfd8326209c332b",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/manipulation-20261219",
+      "receipt_helper_sha256": "817eb35875ad5b6b117bc3ee1c5f2d9074106e040c60c29bfb2505ca4d80c3b0",
+      "note": "GUI Navigation camera-guided cylinder delivery attempt after source-limit correction. See prelaunch checksums. Rebuilt Mobile arm GUI and shared result checks. Concurrent Stretch-only approach setting in shared files. The automatic screenshots used the earlier decoder. A separate raw XWD was captured during carry and decoded with scripts/xwd_capture.py.",
+      "extra_capture_sha256": {
+        "isaac-nav-carry.xwd": "53a0e5ff71809f4c0e0a59e40ecb7508ef2e5b13df17ea5773978d4e2c0e1afe",
+        "isaac-nav-carry.png": "aefa68b5e2b8cb75bb30e418bcfbba452c6f047d6c8290b0815bec35eb23710b"
+      },
+      "decoder_sha256": "68471c533ef6b01927df99d0bab0078db8a2140a9d2a3d99b483ba503586b0bc"
     }
   }
 }

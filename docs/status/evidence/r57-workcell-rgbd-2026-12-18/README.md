@@ -163,6 +163,20 @@ to stop and docked directly using the measured simulator pose.
 | [MuJoCo](can-nav-mujoco.json) | 168.90 s | 67.85 s | 95.4 mm | 18.8 mm | 0 mm |
 | [PyBullet](can-nav-pybullet.json) | 164.98 s | 34.29 s | 99.9 mm | 26.4 mm | 0 mm |
 
+The [first Isaac Navigation trial](can-nav-isaac.json) delivered the can
+in 252.30 s, with 0.02 mm of movement during withdrawal. Its top-level
+qualifier failed because it expected a four-value Nav2 pose. The
+action records x, y and yaw. Only the later docking pose includes z.
+The original failure is preserved. Replaying all six block and cylinder
+Navigation receipts with the corrected reader confirmed both costmaps,
+the handoff and the final object checks in every case.
+
+The [RViz view](isaac-nav-carry.png) is a separate capture during that
+first Isaac transit. Earlier automatic screenshots read 24-bit BGR
+pixels as 32-bit BGRX, so they show stripes. The new decoder respects
+both pixel width and row padding. The [manifest](sources.json) includes
+hashes of the raw XWD and its decoded PNG.
+
 For Display, run the command below. For Navigation, add `--mode nav`.
 
 ```bash

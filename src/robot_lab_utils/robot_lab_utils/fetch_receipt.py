@@ -45,7 +45,8 @@ def loaded_nav2_outcome(result):
     consumers = ready.get('consumers')
     if not isinstance(consumers, list) or 'local' not in consumers or 'global' not in consumers:
         return None
-    if not (_pose(goal.get('goal'), 3) and _pose(goal.get('truth'), 4)
+    # Nav2 logs planar x, y, yaw. The later dock pose also records z.
+    if not (_pose(goal.get('goal'), 3) and _pose(goal.get('truth'), 3)
             and _pose(dock.get('final_pose'), 4) and _finite(dock.get('max_carry_drift_m'))
             and dock['max_carry_drift_m'] >= 0):
         return None

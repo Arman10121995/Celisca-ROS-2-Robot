@@ -686,6 +686,10 @@ def test_docking_waits_for_nav2_result_and_measured_stop(pick_place):
     assert phase['waypoint'] == 1 and phase['nav_goal'] is None
     assert task['log'][0]['status'] == pick_place.GoalStatus.STATUS_CANCELED
     assert task['log'][0]['handed_over']
+    from robot_lab_utils.fetch_receipt import loaded_nav2_outcome
+    ready = dict(phase='carry_footprint_ready', consumers=['local', 'global'])
+    dock = dict(phase='carry_arrived', final_pose=list(node.base_pose), max_carry_drift_m=.01)
+    assert loaded_nav2_outcome(dict(transit='nav2', stages=[ready, *task['log'], dock])) == 'handoff'
 
 
 def test_loaded_nav2_action_requires_two_fresh_shape_receipts(pick_place):

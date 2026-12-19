@@ -11,7 +11,7 @@ from robot_lab_utils.fetch_receipt import loaded_nav2_outcome, withdrawal_verifi
 def test_loaded_goal_requires_ordered_costmap_ack_and_docking(status, handoff, expected):
     ready = dict(phase='carry_footprint_ready', consumers=['global', 'local'])
     goal = dict(phase='carry_nav2', status=status, handed_over=handoff,
-                goal=[.4, .8, 1.57], truth=[.3, .7, 0., 1.4])
+                goal=[.4, .8, 1.57], truth=[.3, .7, 1.4])
     dock = dict(phase='carry_arrived', final_pose=[.4, 1.4, 0., 1.57], max_carry_drift_m=.01)
     result = dict(transit='nav2', stages=[ready, goal, dock])
     assert loaded_nav2_outcome(result) == expected

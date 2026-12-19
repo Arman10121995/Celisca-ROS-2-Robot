@@ -17,7 +17,6 @@ import json
 import math
 import os
 from pathlib import Path
-import struct
 import subprocess
 import sys
 import time
@@ -31,6 +30,7 @@ from robot_lab_gui.launcher import SimulationLauncherGui
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
+from xwd_capture import screenshot  # noqa: E402
 from r9_3_support_matrix import cleaning_screen  # noqa: E402
 
 OFFICE = (7.5, 2.0)                                   # a point inside the office
@@ -41,18 +41,6 @@ WALL = ((7.0, -3.6), (7.0, -2.0))
 
 def yaw_of(q):
     return math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
-
-
-def screenshot(path):
-    """Grab the X display (xwd) and save it as PNG."""
-    from PIL import Image
-    data = subprocess.run(['xwd', '-root', '-silent'], check=True, capture_output=True).stdout
-    fields = struct.unpack('>25I', data[:100])
-    header, width, height = fields[0], fields[4], fields[5]
-    byte_order, bytes_per_line, ncolors = fields[7], fields[12], fields[19]
-    raw = data[header + ncolors * 12:header + ncolors * 12 + bytes_per_line * height]
-    Image.frombuffer('RGB', (width, height), raw, 'raw', 'BGRX' if byte_order == 0 else 'XRGB',
-                     bytes_per_line, 1).save(path)
 
 
 def main():

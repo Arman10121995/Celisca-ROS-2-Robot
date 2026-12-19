@@ -13,24 +13,12 @@ from hashlib import sha256
 import json
 import math
 from pathlib import Path
-import struct
-import subprocess
 import time
 
+from xwd_capture import screenshot
 from pick_place_receipt import loaded_nav2_outcome, matches_request, withdrawal_verified
 from robot_lab_gui.launcher import SimulationLauncherGui
 from robot_lab_gui.urdf_arm_controls import POSE_SOURCE_LABELS
-
-
-def screenshot(path):
-    from PIL import Image
-    data = subprocess.run(['xwd', '-root', '-silent'], check=True, capture_output=True).stdout
-    fields = struct.unpack('>25I', data[:100])
-    header, width, height = fields[0], fields[4], fields[5]
-    byte_order, bytes_per_line, ncolors = fields[7], fields[12], fields[19]
-    raw = data[header + ncolors * 12:header + ncolors * 12 + bytes_per_line * height]
-    Image.frombuffer('RGB', (width, height), raw, 'raw', 'BGRX' if byte_order == 0 else 'XRGB',
-                     bytes_per_line, 1).save(path)
 
 
 def pick_place(app, page, args, report, press, settle, until, pump, screenshot):
