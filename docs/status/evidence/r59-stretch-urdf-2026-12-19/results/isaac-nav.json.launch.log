@@ -1,0 +1,571 @@
+[INFO] [launch]: All log files can be found below /workspace/molar/robot_lab_runtime/ros/log/2026-12-19-11-42-06-659469-molar1-2846020
+[INFO] [launch]: Default logging verbosity is set to INFO
+[robot_lab] algorithm localization=amcl -> global_localization stack
+[robot_lab] algorithm state_estimation=ekf_localization_node -> local_localization stack
+[robot_lab] algorithm sensor_fusion=wheel_imu_fusion -> node robot_lab_algorithms/wheel_imu_fusion
+[robot_lab] algorithm global_planning=a_star_planner -> plugin nav2_smac_planner/SmacPlanner2D
+[robot_lab] algorithm local_planning=dwb_local_planner -> plugin dwb_core::DWBLocalPlanner
+[robot_lab] algorithm control=simple_controller -> controller stack
+[INFO] [robot_state_publisher-1]: process started with pid [2846120]
+[INFO] [isaac_spawner-2]: process started with pid [2846122]
+[INFO] [sensor_bridge-3]: process started with pid [2846124]
+[INFO] [joy_teleop-4]: process started with pid [2846126]
+[INFO] [joy_node-5]: process started with pid [2846128]
+[INFO] [twist_mux-6]: process started with pid [2846130]
+[INFO] [twist_marker-7]: process started with pid [2846132]
+[INFO] [joystick_relay.py-8]: process started with pid [2846134]
+[INFO] [twist_relay-9]: process started with pid [2846136]
+[INFO] [simulator_ready_gate-10]: process started with pid [2846138]
+[twist_mux-6] [INFO] [1797676928.859759501] [twist_mux]: Topic handler 'topics.joystick' subscribed to topic 'joy_vel': timeout = 0.500000s , priority = 99.
+[twist_mux-6] [INFO] [1797676928.862246737] [twist_mux]: Topic handler 'topics.keyboard' subscribed to topic 'key_vel': timeout = 0.500000s , priority = 90.
+[twist_mux-6] [INFO] [1797676928.863139494] [twist_mux]: Topic handler 'topics.navigation' subscribed to topic 'cmd_vel': timeout = 0.500000s , priority = 80.
+[twist_mux-6] [INFO] [1797676928.863931613] [twist_mux]: Topic handler 'locks.safety_stop' subscribed to topic 'safety_stop': timeout = None , priority = 255.
+[robot_state_publisher-1] [WARN] [1797676928.867373686] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-1] [INFO] [1797676928.869234305] [robot_state_publisher]: got segment base_imu
+[robot_state_publisher-1] [INFO] [1797676928.870171094] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-1] [INFO] [1797676928.870768720] [robot_state_publisher]: got segment camera_accel_frame
+[robot_state_publisher-1] [INFO] [1797676928.871259274] [robot_state_publisher]: got segment camera_accel_optical_frame
+[robot_state_publisher-1] [INFO] [1797676928.871707365] [robot_state_publisher]: got segment camera_bottom_screw_frame
+[robot_state_publisher-1] [INFO] [1797676928.872443229] [robot_state_publisher]: got segment camera_color_frame
+[robot_state_publisher-1] [INFO] [1797676928.872893879] [robot_state_publisher]: got segment camera_color_optical_frame
+[robot_state_publisher-1] [INFO] [1797676928.873329938] [robot_state_publisher]: got segment camera_depth_frame
+[robot_state_publisher-1] [INFO] [1797676928.873756142] [robot_state_publisher]: got segment camera_depth_optical_frame
+[robot_state_publisher-1] [INFO] [1797676928.874196233] [robot_state_publisher]: got segment camera_gyro_frame
+[robot_state_publisher-1] [INFO] [1797676928.874605956] [robot_state_publisher]: got segment camera_gyro_optical_frame
+[robot_state_publisher-1] [INFO] [1797676928.875013183] [robot_state_publisher]: got segment camera_infra1_frame
+[robot_state_publisher-1] [INFO] [1797676928.875416987] [robot_state_publisher]: got segment camera_infra1_optical_frame
+[robot_state_publisher-1] [INFO] [1797676928.875831318] [robot_state_publisher]: got segment camera_infra2_frame
+[robot_state_publisher-1] [INFO] [1797676928.876262769] [robot_state_publisher]: got segment camera_infra2_optical_frame
+[robot_state_publisher-1] [INFO] [1797676928.876686956] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-1] [INFO] [1797676928.877092552] [robot_state_publisher]: got segment caster_link
+[robot_state_publisher-1] [INFO] [1797676928.877529251] [robot_state_publisher]: got segment gripper_camera_bottom_screw_frame
+[robot_state_publisher-1] [INFO] [1797676928.877929054] [robot_state_publisher]: got segment gripper_camera_color_frame
+[robot_state_publisher-1] [INFO] [1797676928.878302522] [robot_state_publisher]: got segment gripper_camera_color_optical_frame
+[robot_state_publisher-1] [INFO] [1797676928.878664054] [robot_state_publisher]: got segment gripper_camera_depth_frame
+[robot_state_publisher-1] [INFO] [1797676928.879021426] [robot_state_publisher]: got segment gripper_camera_depth_optical_frame
+[robot_state_publisher-1] [INFO] [1797676928.879402957] [robot_state_publisher]: got segment gripper_camera_infra1_frame
+[robot_state_publisher-1] [INFO] [1797676928.879776457] [robot_state_publisher]: got segment gripper_camera_infra1_optical_frame
+[robot_state_publisher-1] [INFO] [1797676928.880193892] [robot_state_publisher]: got segment gripper_camera_infra2_frame
+[robot_state_publisher-1] [INFO] [1797676928.880215204] [robot_state_publisher]: got segment gripper_camera_infra2_optical_frame
+[robot_state_publisher-1] [INFO] [1797676928.880228452] [robot_state_publisher]: got segment gripper_camera_link
+[robot_state_publisher-1] [INFO] [1797676928.880238052] [robot_state_publisher]: got segment laser
+[robot_state_publisher-1] [INFO] [1797676928.880247780] [robot_state_publisher]: got segment link_arm_l0
+[robot_state_publisher-1] [INFO] [1797676928.880255748] [robot_state_publisher]: got segment link_arm_l1
+[robot_state_publisher-1] [INFO] [1797676928.880263492] [robot_state_publisher]: got segment link_arm_l2
+[robot_state_publisher-1] [INFO] [1797676928.880271235] [robot_state_publisher]: got segment link_arm_l3
+[robot_state_publisher-1] [INFO] [1797676928.880282307] [robot_state_publisher]: got segment link_arm_l4
+[robot_state_publisher-1] [INFO] [1797676928.880291395] [robot_state_publisher]: got segment link_aruco_d405
+[robot_state_publisher-1] [INFO] [1797676928.880299235] [robot_state_publisher]: got segment link_aruco_fingertip_left
+[robot_state_publisher-1] [INFO] [1797676928.880307203] [robot_state_publisher]: got segment link_aruco_fingertip_right
+[robot_state_publisher-1] [INFO] [1797676928.880315523] [robot_state_publisher]: got segment link_aruco_inner_wrist
+[robot_state_publisher-1] [INFO] [1797676928.880323523] [robot_state_publisher]: got segment link_aruco_left_base
+[robot_state_publisher-1] [INFO] [1797676928.880332675] [robot_state_publisher]: got segment link_aruco_right_base
+[robot_state_publisher-1] [INFO] [1797676928.880340451] [robot_state_publisher]: got segment link_aruco_shoulder
+[robot_state_publisher-1] [INFO] [1797676928.880348355] [robot_state_publisher]: got segment link_aruco_top_wrist
+[robot_state_publisher-1] [INFO] [1797676928.880356259] [robot_state_publisher]: got segment link_grasp_center
+[robot_state_publisher-1] [INFO] [1797676928.880363746] [robot_state_publisher]: got segment link_gripper_finger_left
+[robot_state_publisher-1] [INFO] [1797676928.880372002] [robot_state_publisher]: got segment link_gripper_finger_right
+[robot_state_publisher-1] [INFO] [1797676928.880432642] [robot_state_publisher]: got segment link_gripper_fingertip_left
+[robot_state_publisher-1] [INFO] [1797676928.880446401] [robot_state_publisher]: got segment link_gripper_fingertip_right
+[robot_state_publisher-1] [INFO] [1797676928.880455169] [robot_state_publisher]: got segment link_gripper_s3_body
+[robot_state_publisher-1] [INFO] [1797676928.880465345] [robot_state_publisher]: got segment link_head
+[robot_state_publisher-1] [INFO] [1797676928.880473633] [robot_state_publisher]: got segment link_head_nav_cam
+[robot_state_publisher-1] [INFO] [1797676928.880481569] [robot_state_publisher]: got segment link_head_pan
+[robot_state_publisher-1] [INFO] [1797676928.880489633] [robot_state_publisher]: got segment link_head_tilt
+[robot_state_publisher-1] [INFO] [1797676928.880499457] [robot_state_publisher]: got segment link_left_wheel
+[robot_state_publisher-1] [INFO] [1797676928.880508033] [robot_state_publisher]: got segment link_lift
+[robot_state_publisher-1] [INFO] [1797676928.880515841] [robot_state_publisher]: got segment link_mast
+[robot_state_publisher-1] [INFO] [1797676928.880523233] [robot_state_publisher]: got segment link_right_wheel
+[robot_state_publisher-1] [INFO] [1797676928.880530689] [robot_state_publisher]: got segment link_wrist_pitch
+[robot_state_publisher-1] [INFO] [1797676928.880538144] [robot_state_publisher]: got segment link_wrist_quick_connect
+[robot_state_publisher-1] [INFO] [1797676928.880546368] [robot_state_publisher]: got segment link_wrist_roll
+[robot_state_publisher-1] [INFO] [1797676928.880554176] [robot_state_publisher]: got segment link_wrist_yaw
+[robot_state_publisher-1] [INFO] [1797676928.880561664] [robot_state_publisher]: got segment link_wrist_yaw_bottom
+[robot_state_publisher-1] [INFO] [1797676928.880569664] [robot_state_publisher]: got segment respeaker_base
+[sensor_bridge-3] [WARN] [1797676929.301937508] [isaac_sensor_bridge]: Isaac Sim Python API not available. Sensor bridge running in offline mode.
+[isaac_spawner-2] [INFO] [1797676930.345858547] [isaac_spawner]: URDF written to /workspace/molar/robot_lab_runtime/tmp/tmpixrm3g3d.urdf
+[isaac_spawner-2] [INFO] [1797676930.369242793] [isaac_spawner]: World 'nav_obstacle.world': 17 static shape(s) for Isaac, 0 skipped
+[isaac_spawner-2] [INFO] [1797676930.371079988] [isaac_spawner]: Launching Isaac runtime: /workspace/molar/installs/IsaacSim-6.0.1/_build/linux-aarch64/release/python.sh /workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_isaac/lib/python3.10/site-packages/robot_lab_isaac/isaac_runtime.py (gui=False)
+[isaac_spawner-2] [INFO] [1797676930.371822347] [isaac_spawner]: Isaac runtime LD_PRELOAD: /workspace/molar/installs/IsaacSim-6.0.1/_build/linux-aarch64/release/extsDeprecated/omni.isaac.ml_archive/pip_prebundle/nvidia/nvjitlink/lib/libnvJitLink.so.12 /lib/aarch64-linux-gnu/libgomp.so.1
+[isaac_spawner-2] [INFO] [1797676950.029478106] [isaac_spawner]: Isaac runtime: World shapes created: 17 box
+[isaac_spawner-2] [INFO] [1797676950.230843233] [isaac_spawner]: Isaac runtime: Default lighting added: ['/World/robot_lab_lights/dome', '/World/robot_lab_lights/sun']
+[isaac_spawner-2] [INFO] [1797676955.839028179] [isaac_spawner]: Isaac runtime: Wheel velocity drives: ['/World/Physics/joint_left_wheel', '/World/Physics/joint_right_wheel']
+[isaac_spawner-2] [INFO] [1797676955.852778483] [isaac_spawner]: Isaac runtime: Source collider friction (min combine): {'caster_link': 1}
+[isaac_spawner-2] [INFO] [1797676955.904724440] [isaac_spawner]: Isaac runtime: Passive caster bearing joints: []
+[isaac_spawner-2] [INFO] [1797676957.009539353] [isaac_spawner]: Isaac runtime: Initial articulation pose (array([-7.0000000e+00, -7.0000000e+00,  5.9999973e-03], dtype=float32), array([1., 0., 0., 0.], dtype=float32)); root body base_link; URDF offset [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0]]
+[isaac_spawner-2] [INFO] [1797676957.018006487] [isaac_spawner]: Isaac runtime ready (dofs=['joint_right_wheel', 'joint_left_wheel', 'joint_lift', 'joint_head_pan', 'joint_arm_l3', 'joint_head_tilt', 'joint_arm_l2', 'joint_arm_l1', 'joint_arm_l0', 'joint_wrist_yaw', 'joint_wrist_pitch', 'joint_wrist_roll', 'joint_gripper_finger_right', 'joint_gripper_finger_left'])
+[isaac_spawner-2] [INFO] [1797676957.019383719] [isaac_spawner]: Isaac runtime: Scan: 640 rays every 12 steps from offset [0.004, 0.0, 0.1664] of 'base_link' (root body 'base_link'); 37 robot bodies ignored
+[isaac_spawner-2] [INFO] [1797676957.137135630] [isaac_spawner]: Isaac runtime: RGB-D camera /World/Geometry/base_link/link_mast/link_head/link_head_pan/link_head_tilt/camera_bottom_screw_frame/camera_link/camera_color_frame/robot_lab_rgbd: 320x240 every 12 steps
+[isaac_spawner-2] [INFO] [1797676957.138522558] [isaac_spawner]: Isaac runtime: Headless rendering every 12 physics steps; physics dt remains 0.016667 s
+[INFO] [simulator_ready_gate-10]: process has finished cleanly [pid 2846138]
+[INFO] [amcl-12]: process started with pid [2846812]
+[INFO] [map_server-11]: process started with pid [2846810]
+[INFO] [lifecycle_manager-13]: process started with pid [2846814]
+[INFO] [wheel_odometry-14]: process started with pid [2846816]
+[INFO] [ekf_node-15]: process started with pid [2846818]
+[INFO] [imu_republisher.py-16]: process started with pid [2846820]
+[INFO] [controller_server-17]: process started with pid [2846822]
+[INFO] [planner_server-18]: process started with pid [2846824]
+[INFO] [smoother_server-19]: process started with pid [2846826]
+[INFO] [bt_navigator-20]: process started with pid [2846828]
+[INFO] [behavior_server-21]: process started with pid [2846830]
+[INFO] [nav2_goal_relay.py-22]: process started with pid [2846836]
+[INFO] [lifecycle_manager-23]: process started with pid [2846838]
+[INFO] [wheel_imu_fusion-24]: process started with pid [2846840]
+[map_server-11] [INFO] [1797676957.694735262] [map_server]: 
+[map_server-11] 	map_server lifecycle node launched. 
+[map_server-11] 	Waiting on external lifecycle transitions to activate
+[map_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-11] [INFO] [1797676957.696533321] [map_server]: Creating
+[smoother_server-19] [INFO] [1797676957.698976236] [smoother_server]: 
+[smoother_server-19] 	smoother_server lifecycle node launched. 
+[smoother_server-19] 	Waiting on external lifecycle transitions to activate
+[smoother_server-19] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-12] [0m[INFO] [1797676957.701500815] [amcl]: 
+[amcl-12] 	amcl lifecycle node launched. 
+[amcl-12] 	Waiting on external lifecycle transitions to activate
+[amcl-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.[0m
+[amcl-12] [0m[INFO] [1797676957.703426233] [amcl]: Creating[0m
+[lifecycle_manager-13] [INFO] [1797676957.705690014] [lifecycle_manager_localization]: Creating
+[smoother_server-19] [INFO] [1797676957.707297324] [smoother_server]: Creating smoother server
+[bt_navigator-20] [INFO] [1797676957.728443606] [bt_navigator]: 
+[bt_navigator-20] 	bt_navigator lifecycle node launched. 
+[bt_navigator-20] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-20] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-18] [INFO] [1797676957.729480330] [planner_server]: 
+[planner_server-18] 	planner_server lifecycle node launched. 
+[planner_server-18] 	Waiting on external lifecycle transitions to activate
+[planner_server-18] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-20] [INFO] [1797676957.730849722] [bt_navigator]: Creating
+[lifecycle_manager-23] [INFO] [1797676957.731462739] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-13] [INFO] [1797676957.732846115] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-17] [INFO] [1797676957.735663362] [controller_server]: 
+[controller_server-17] 	controller_server lifecycle node launched. 
+[controller_server-17] 	Waiting on external lifecycle transitions to activate
+[controller_server-17] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-23] [INFO] [1797676957.737498029] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[behavior_server-21] [INFO] [1797676957.752597469] [behavior_server]: 
+[behavior_server-21] 	behavior_server lifecycle node launched. 
+[behavior_server-21] 	Waiting on external lifecycle transitions to activate
+[behavior_server-21] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-17] [INFO] [1797676957.793793406] [controller_server]: Creating controller server
+[lifecycle_manager-13] [INFO] [1797676957.853805189] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-13] [INFO] [1797676957.853929347] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-11] [INFO] [1797676957.862189443] [map_server]: Configuring
+[map_server-11] [INFO] [1797676957.862329922] [map_io]: Loading yaml file: /workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_maps/share/robot_lab_maps/maps/nav_obstacle/maps/map.yaml
+[map_server-11] [INFO] [1797676957.862717085] [map_io]: resolution: 0.05
+[map_server-11] [INFO] [1797676957.862735837] [map_io]: origin[0]: -9.5
+[map_server-11] [INFO] [1797676957.862741757] [map_io]: origin[1]: -9.5
+[map_server-11] [INFO] [1797676957.862746109] [map_io]: origin[2]: 0
+[map_server-11] [INFO] [1797676957.862750909] [map_io]: free_thresh: 0.196
+[map_server-11] [INFO] [1797676957.862755549] [map_io]: occupied_thresh: 0.65
+[map_server-11] [INFO] [1797676957.862761213] [map_io]: mode: trinary
+[map_server-11] [INFO] [1797676957.862767709] [map_io]: negate: 0
+[map_server-11] [INFO] [1797676957.863141304] [map_io]: Loading image_file: /workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_maps/share/robot_lab_maps/maps/nav_obstacle/maps/map.pgm
+[planner_server-18] [INFO] [1797676957.910131830] [planner_server]: Creating
+[map_server-11] [INFO] [1797676957.913166995] [map_io]: Read map /workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_maps/share/robot_lab_maps/maps/nav_obstacle/maps/map.pgm: 380 X 380 map @ 0.05 m/cell
+[controller_server-17] [INFO] [1797676957.913911338] [local_costmap.local_costmap]: 
+[controller_server-17] 	local_costmap lifecycle node launched. 
+[controller_server-17] 	Waiting on external lifecycle transitions to activate
+[controller_server-17] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-17] [INFO] [1797676957.917374914] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-23] [INFO] [1797676957.963303756] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-23] [INFO] [1797676957.963694856] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-17] [INFO] [1797676957.964573597] [controller_server]: Configuring controller interface
+[controller_server-17] [INFO] [1797676957.965517010] [controller_server]: getting goal checker plugins..
+[controller_server-17] [INFO] [1797676957.966637285] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-17] [INFO] [1797676957.966737860] [local_costmap.local_costmap]: Configuring
+[planner_server-18] [INFO] [1797676957.974662312] [global_costmap.global_costmap]: 
+[planner_server-18] 	global_costmap lifecycle node launched. 
+[planner_server-18] 	Waiting on external lifecycle transitions to activate
+[planner_server-18] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-13] [INFO] [1797676957.976321493] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-12] [0m[INFO] [1797676957.976838767] [amcl]: Configuring[0m
+[amcl-12] [0m[INFO] [1797676957.977041676] [amcl]: initTransforms[0m
+[planner_server-18] [INFO] [1797676957.981816373] [global_costmap.global_costmap]: Creating Costmap
+[controller_server-17] [INFO] [1797676957.988589094] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[controller_server-17] [INFO] [1797676958.002304199] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-17] [INFO] [1797676958.017449943] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-17] [INFO] [1797676958.017541782] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[amcl-12] [0m[INFO] [1797676958.018658761] [amcl]: initPubSub[0m
+[controller_server-17] [INFO] [1797676958.024437189] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[amcl-12] [0m[INFO] [1797676958.037994856] [amcl]: Subscribed to map topic.[0m
+[lifecycle_manager-13] [INFO] [1797676958.057203432] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-11] [INFO] [1797676958.057565092] [map_server]: Activating
+[map_server-11] [INFO] [1797676958.058049630] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-12] [0m[INFO] [1797676958.061578805] [amcl]: Received a 380 X 380 map @ 0.050 m/pix[0m
+[controller_server-17] [INFO] [1797676958.070160530] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-17] [INFO] [1797676958.073607305] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-17] [INFO] [1797676958.075779440] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-17] [INFO] [1797676958.084728552] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-17] [INFO] [1797676958.089442289] [controller_server]: Setting transform_tolerance to 0.200000
+[controller_server-17] [INFO] [1797676958.129790972] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-17] [INFO] [1797676958.138306201] [controller_server]: Critic plugin initialized
+[controller_server-17] [INFO] [1797676958.138954577] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-17] [INFO] [1797676958.144766830] [controller_server]: Critic plugin initialized
+[controller_server-17] [INFO] [1797676958.145486533] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-17] [INFO] [1797676958.146504026] [controller_server]: Critic plugin initialized
+[controller_server-17] [INFO] [1797676958.147161650] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-17] [INFO] [1797676958.149076668] [controller_server]: Critic plugin initialized
+[controller_server-17] [INFO] [1797676958.151576543] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-17] [INFO] [1797676958.152913839] [controller_server]: Critic plugin initialized
+[controller_server-17] [INFO] [1797676958.153952803] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-17] [INFO] [1797676958.155025430] [controller_server]: Critic plugin initialized
+[controller_server-17] [INFO] [1797676958.155991691] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-17] [INFO] [1797676958.157140638] [controller_server]: Critic plugin initialized
+[controller_server-17] [INFO] [1797676958.157804598] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-13] [INFO] [1797676958.163413557] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-13] [INFO] [1797676958.163506356] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-12] [0m[INFO] [1797676958.163931791] [amcl]: Activating[0m
+[amcl-12] [0m[INFO] [1797676958.165818969] [amcl]: initialPoseReceived[0m
+[amcl-12] [0m[INFO] [1797676958.166186421] [amcl]: Setting pose (0.183333): -7.000 -7.000 0.000[0m
+[amcl-12] [0m[INFO] [1797676958.167014507] [amcl]: Creating bond (amcl) to lifecycle manager.[0m
+[lifecycle_manager-23] [INFO] [1797676958.174764401] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-18] [INFO] [1797676958.175128045] [planner_server]: Configuring
+[planner_server-18] [INFO] [1797676958.175199820] [global_costmap.global_costmap]: Configuring
+[planner_server-18] [INFO] [1797676958.187173665] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-18] [INFO] [1797676958.198406526] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-18] [INFO] [1797676958.200567845] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-18] [INFO] [1797676958.200634308] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-18] [INFO] [1797676958.216676457] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-18] [INFO] [1797676958.235163026] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-18] [INFO] [1797676958.235240146] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-18] [INFO] [1797676958.239011430] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-18] [INFO] [1797676958.260463820] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 380 X 380 at 0.050000 m/pix
+[planner_server-18] [INFO] [1797676958.275166721] [planner_server]: Created global planner plugin GridBased of type nav2_smac_planner/SmacPlanner2D
+[planner_server-18] [INFO] [1797676958.275278272] [planner_server]: Configuring GridBased of type SmacPlanner2D
+[lifecycle_manager-13] [INFO] [1797676958.279211154] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-13] [INFO] [1797676958.279296817] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-13] [INFO] [1797676958.279320081] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[planner_server-18] [INFO] [1797676958.286448574] [planner_server]: Configured plugin GridBased of type SmacPlanner2D with tolerance 0.12, maximum iterations 1000000, max on approach iterations 1000, and allowing unknown traversal.
+[planner_server-18] [INFO] [1797676958.290579310] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-23] [INFO] [1797676958.317414422] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-19] [INFO] [1797676958.317796657] [smoother_server]: Configuring smoother server
+[smoother_server-19] [INFO] [1797676958.333038784] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-19] [INFO] [1797676958.337591659] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-23] [INFO] [1797676958.350951376] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-20] [INFO] [1797676958.351319595] [bt_navigator]: Configuring
+[lifecycle_manager-23] [INFO] [1797676958.598022870] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-21] [INFO] [1797676958.604440971] [behavior_server]: Configuring
+[behavior_server-21] [INFO] [1797676958.616712189] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-21] [INFO] [1797676958.618347882] [behavior_server]: Configuring spin
+[behavior_server-21] [INFO] [1797676958.635346724] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-21] [INFO] [1797676958.636978929] [behavior_server]: Configuring backup
+[behavior_server-21] [INFO] [1797676958.651073901] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-21] [INFO] [1797676958.652646907] [behavior_server]: Configuring drive_on_heading
+[behavior_server-21] [INFO] [1797676958.664483569] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-21] [INFO] [1797676958.666120734] [behavior_server]: Configuring wait
+[lifecycle_manager-23] [INFO] [1797676958.675006391] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-17] [INFO] [1797676958.675342355] [controller_server]: Activating
+[controller_server-17] [INFO] [1797676958.675423698] [local_costmap.local_costmap]: Activating
+[controller_server-17] [INFO] [1797676958.675454513] [local_costmap.local_costmap]: Checking transform
+[controller_server-17] [INFO] [1797676958.675636175] [local_costmap.local_costmap]: start
+[wheel_odometry-14] [INFO] [1797676958.723649953] [wheel_odometry]: wheel odometry (diff drive, joints joint_left_wheel, joint_right_wheel) -> /robot_lab_controller/odom
+[amcl-12] [0m[INFO] [1797676958.806597980] [amcl]: createLaserObject[0m
+[controller_server-17] [INFO] [1797676958.876397680] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[wheel_imu_fusion-24] [INFO] [1797676958.939020632] [sensor_fusion_wheel_imu_fusion]: ekf pose fusion -> /odometry/wheel_imu (GNSS off)
+[lifecycle_manager-23] [INFO] [1797676958.981227789] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-23] [INFO] [1797676958.981311308] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-18] [INFO] [1797676958.981670664] [planner_server]: Activating
+[planner_server-18] [INFO] [1797676958.981750087] [global_costmap.global_costmap]: Activating
+[planner_server-18] [INFO] [1797676958.981772871] [global_costmap.global_costmap]: Checking transform
+[planner_server-18] [INFO] [1797676958.981873446] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation at time 0.316667, but only time 1.200000 is in the buffer, when looking up transform from frame [base_link] to frame [map]
+[nav2_goal_relay.py-22] [INFO] [1797676959.005941582] [nav2_goal_relay]: relaying /robot_lab/goal_pose to 'navigate_to_pose' with the stack clock: client stamps (e.g. the nav2 RViz panel's system-time stamp) are discarded
+[planner_server-18] [INFO] [1797676959.481922986] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.550000 but the earliest data is at time 1.200000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-18] [INFO] [1797676959.981904334] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.850000 but the earliest data is at time 1.200000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-18] [INFO] [1797676960.481898287] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.150000 but the earliest data is at time 1.200000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-18] [INFO] [1797676960.982243563] [global_costmap.global_costmap]: start
+[planner_server-18] [INFO] [1797676962.033270161] [planner_server]: Activating plugin GridBased of type SmacPlanner2D
+[planner_server-18] [INFO] [1797676962.034319749] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-23] [INFO] [1797676962.138503270] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-23] [INFO] [1797676962.138597669] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-19] [INFO] [1797676962.138957696] [smoother_server]: Activating
+[smoother_server-19] [INFO] [1797676962.139035391] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-23] [INFO] [1797676962.243183617] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-23] [INFO] [1797676962.243271072] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-20] [INFO] [1797676962.243677819] [bt_navigator]: Activating
+[bt_navigator-20] [INFO] [1797676962.320832919] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-23] [INFO] [1797676962.425861486] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-23] [INFO] [1797676962.425948493] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-21] [INFO] [1797676962.426757124] [behavior_server]: Activating
+[behavior_server-21] [INFO] [1797676962.426820227] [behavior_server]: Activating spin
+[behavior_server-21] [INFO] [1797676962.426843459] [behavior_server]: Activating backup
+[behavior_server-21] [INFO] [1797676962.426860386] [behavior_server]: Activating drive_on_heading
+[behavior_server-21] [INFO] [1797676962.426874722] [behavior_server]: Activating wait
+[behavior_server-21] [INFO] [1797676962.426894498] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-23] [INFO] [1797676962.533435335] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-23] [INFO] [1797676962.533517222] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-23] [INFO] [1797676962.533575910] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[bt_navigator-20] [INFO] [1797676966.712063070] [bt_navigator]: Begin navigating from current location (-7.00, -7.00) to (-3.77, -3.77)
+[controller_server-17] [INFO] [1797676966.733535939] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-17] [WARN] [1797676966.733654529] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-17] [INFO] [1797676967.783919839] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676968.833916567] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676969.833914800] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676970.883947190] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676971.884679190] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676972.933919125] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676973.984193022] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676974.983921713] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676976.033922796] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676977.033915372] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676978.083922198] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676978.983918465] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-17] [INFO] [1797676978.984005632] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-20] [INFO] [1797676978.984347836] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-20] [INFO] [1797676978.984607513] [bt_navigator]: Goal canceled
+[bt_navigator-20] [INFO] [1797676979.593396937] [bt_navigator]: Begin navigating from current location (-6.10, -6.69) to (-3.77, -3.77)
+[controller_server-17] [INFO] [1797676979.614526064] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-17] [INFO] [1797676980.664990175] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676981.714969196] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676982.714973406] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676983.764970394] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676984.764963484] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676985.814969735] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676986.864982696] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676987.864992627] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676988.914976708] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676989.915026302] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676990.964969023] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676992.014975799] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676993.014985434] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676994.064989889] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676995.064970356] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676996.114971307] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676997.165011417] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676998.164994484] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797676999.214976082] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677000.214972446] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677001.265001387] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677002.314933425] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677003.314972997] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677004.364971962] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677005.364926336] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677006.414980452] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677007.465732792] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677008.465761733] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677009.514975803] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677010.515000025] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677011.564974998] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677012.565206786] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677013.614978962] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677014.664977975] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677015.664972015] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677016.714976132] [controller_server]: Passing new path to controller.
+[bt_navigator-20] [WARN] [1797677017.261171323] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-17] [INFO] [1797677017.714973485] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677018.764972018] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677019.764970092] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677020.814979361] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677021.814962317] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677022.864983762] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677023.914974352] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677024.914982821] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677025.914968467] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677026.964967481] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677027.678389333] [controller_server]: Reached the goal!
+[bt_navigator-20] [INFO] [1797677027.703884863] [bt_navigator]: Goal succeeded
+[bt_navigator-20] [INFO] [1797677029.476094561] [bt_navigator]: Begin navigating from current location (-3.80, -3.95) to (3.48, -3.27)
+[controller_server-17] [INFO] [1797677029.498404593] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-17] [INFO] [1797677030.549389713] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677031.599393972] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677032.599385618] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677033.649377287] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677034.649376598] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677035.699384251] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677036.699369436] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677037.749374449] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677038.799382591] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677039.799375082] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677040.849380201] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677041.849372774] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677042.899381174] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677043.949378046] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677044.949383525] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677045.999381983] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677046.999371191] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677048.049382337] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677049.049381548] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677050.099381671] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677051.149378747] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677052.149387920] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677053.199380565] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677054.199367069] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677055.249380499] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677056.299378562] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677057.299375796] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677058.349328117] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677059.349375832] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677060.400958039] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677061.449448244] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677062.449381444] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677063.499364160] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677064.499386113] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677065.549377807] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677066.599380245] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677067.599381442] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677068.649375066] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677069.649383001] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677070.699331556] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677071.699381685] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677072.749389328] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677073.799378885] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677074.799347011] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677075.849543334] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677076.899382248] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677077.899379121] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677078.949379170] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677079.949382045] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677080.999427744] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677081.999772234] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677083.049401508] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677084.099385138] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677085.099379212] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677086.149380044] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677087.149380473] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677088.199378828] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677089.249380471] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677090.249383920] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677091.299381870] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677092.299368091] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677093.349383914] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677094.399374835] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677095.399382636] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677096.449385608] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677097.449372532] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677098.499340386] [controller_server]: Passing new path to controller.
+[controller_server-17] [INFO] [1797677098.955717499] [controller_server]: Reached the goal!
+[bt_navigator-20] [INFO] [1797677098.987628008] [bt_navigator]: Goal succeeded
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [wheel_imu_fusion-24]: sending signal 'SIGINT' to process[wheel_imu_fusion-24]
+[INFO] [lifecycle_manager-23]: sending signal 'SIGINT' to process[lifecycle_manager-23]
+[INFO] [nav2_goal_relay.py-22]: sending signal 'SIGINT' to process[nav2_goal_relay.py-22]
+[INFO] [behavior_server-21]: sending signal 'SIGINT' to process[behavior_server-21]
+[INFO] [bt_navigator-20]: sending signal 'SIGINT' to process[bt_navigator-20]
+[INFO] [smoother_server-19]: sending signal 'SIGINT' to process[smoother_server-19]
+[INFO] [planner_server-18]: sending signal 'SIGINT' to process[planner_server-18]
+[INFO] [controller_server-17]: sending signal 'SIGINT' to process[controller_server-17]
+[INFO] [imu_republisher.py-16]: sending signal 'SIGINT' to process[imu_republisher.py-16]
+[INFO] [ekf_node-15]: sending signal 'SIGINT' to process[ekf_node-15]
+[INFO] [wheel_odometry-14]: sending signal 'SIGINT' to process[wheel_odometry-14]
+[INFO] [lifecycle_manager-13]: sending signal 'SIGINT' to process[lifecycle_manager-13]
+[INFO] [amcl-12]: sending signal 'SIGINT' to process[amcl-12]
+[INFO] [map_server-11]: sending signal 'SIGINT' to process[map_server-11]
+[INFO] [twist_relay-9]: sending signal 'SIGINT' to process[twist_relay-9]
+[INFO] [joystick_relay.py-8]: sending signal 'SIGINT' to process[joystick_relay.py-8]
+[INFO] [twist_marker-7]: sending signal 'SIGINT' to process[twist_marker-7]
+[INFO] [twist_mux-6]: sending signal 'SIGINT' to process[twist_mux-6]
+[INFO] [joy_node-5]: sending signal 'SIGINT' to process[joy_node-5]
+[INFO] [joy_teleop-4]: sending signal 'SIGINT' to process[joy_teleop-4]
+[INFO] [sensor_bridge-3]: sending signal 'SIGINT' to process[sensor_bridge-3]
+[INFO] [isaac_spawner-2]: sending signal 'SIGINT' to process[isaac_spawner-2]
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[INFO] [ekf_node-15]: process has finished cleanly [pid 2846818]
+[lifecycle_manager-23] [INFO] [1797677101.561643257] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-23] [INFO] [1797677101.561808631] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-23] [INFO] [1797677101.561867478] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[behavior_server-21] [INFO] [1797677101.579305305] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-21] [INFO] [1797677101.579465239] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-21] [INFO] [1797677101.579582166] [behavior_server]: Deactivating
+[behavior_server-21] [INFO] [1797677101.579618933] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[bt_navigator-20] [INFO] [1797677101.585487627] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-20] [INFO] [1797677101.585601866] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-20] [INFO] [1797677101.585710184] [bt_navigator]: Deactivating
+[bt_navigator-20] [INFO] [1797677101.585742056] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[behavior_server-21] [INFO] [1797677101.590326766] [behavior_server]: Cleaning up
+[INFO] [twist_relay-9]: process has finished cleanly [pid 2846136]
+[smoother_server-19] [INFO] [1797677101.592298389] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-19] [INFO] [1797677101.592448435] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-19] [INFO] [1797677101.592548306] [smoother_server]: Deactivating
+[smoother_server-19] [INFO] [1797677101.592576657] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[planner_server-18] [INFO] [1797677101.594953747] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-18] [INFO] [1797677101.595059346] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-18] [INFO] [1797677101.595152049] [planner_server]: Deactivating
+[planner_server-18] [INFO] [1797677101.595198352] [global_costmap.global_costmap]: Deactivating
+[bt_navigator-20] [INFO] [1797677101.596187012] [bt_navigator]: Cleaning up
+[controller_server-17] [INFO] [1797677101.600554604] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-17] [INFO] [1797677101.600721482] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-17] [INFO] [1797677101.600831561] [controller_server]: Deactivating
+[controller_server-17] [INFO] [1797677101.600887496] [local_costmap.local_costmap]: Deactivating
+[smoother_server-19] [INFO] [1797677101.603105004] [smoother_server]: Cleaning up
+[ekf_node-15] [INFO] [1797677101.612064059] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-21] [INFO] [1797677101.615377297] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-13] [INFO] [1797677101.623821190] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-13] [INFO] [1797677101.623968868] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[lifecycle_manager-13] [INFO] [1797677101.624036067] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[INFO] [wheel_imu_fusion-24]: process has finished cleanly [pid 2846840]
+[amcl-12] [0m[INFO] [1797677101.630066039] [rclcpp]: signal_handler(SIGINT/SIGTERM)[0m
+[amcl-12] [0m[INFO] [1797677101.630360275] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)[0m
+[amcl-12] [0m[INFO] [1797677101.630477746] [amcl]: Deactivating[0m
+[amcl-12] [0m[INFO] [1797677101.630516977] [amcl]: Destroying bond (amcl) to lifecycle manager.[0m
+[map_server-11] [INFO] [1797677101.635769135] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-11] [INFO] [1797677101.635963052] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[map_server-11] [INFO] [1797677101.636062699] [map_server]: Deactivating
+[map_server-11] [INFO] [1797677101.636086347] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[amcl-12] [0m[INFO] [1797677101.640947021] [amcl]: Cleaning up[0m
+[twist_relay-9] [INFO] [1797677101.641405479] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-11] [INFO] [1797677101.646319529] [map_server]: Cleaning up
+[map_server-11] [INFO] [1797677101.646466695] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[amcl-12] [0m[INFO] [1797677101.671371820] [amcl]: Destroying bond (amcl) to lifecycle manager.[0m
+[smoother_server-19] [INFO] [1797677101.668180949] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[controller_server-17] [INFO] [1797677101.675983858] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[twist_marker-7] [INFO] [1797677101.714080080] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-21] [INFO] [1797677101.732000077] [behavior_server]: Destroying
+[smoother_server-19] [INFO] [1797677101.741145817] [smoother_server]: Destroying
+[twist_mux-6] [INFO] [1797677101.746339319] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-17] [INFO] [1797677101.746503925] [controller_server]: Cleaning up
+[controller_server-17] [INFO] [1797677101.746882544] [local_costmap.local_costmap]: Cleaning up
+[joy_node-5] [INFO] [1797677101.759650959] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[map_server-11] [INFO] [1797677101.761752532] [map_server]: Destroying
+[amcl-12] [0m[INFO] [1797677101.775065740] [amcl]: Destroying[0m
+[lifecycle_manager-13] [INFO] [1797677101.781345340] [lifecycle_manager_localization]: Destroying lifecycle_manager_localization
+[controller_server-17] [INFO] [1797677101.827234840] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[robot_state_publisher-1] [INFO] [1797677101.843799590] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-17] [INFO] [1797677101.879300325] [local_costmap.local_costmap]: Destroying
+[controller_server-17] [INFO] [1797677101.906860136] [controller_server]: Destroying
+[INFO] [smoother_server-19]: process has finished cleanly [pid 2846826]
+[INFO] [twist_marker-7]: process has finished cleanly [pid 2846132]
+[bt_navigator-20] [INFO] [1797677101.943970418] [bt_navigator]: Completed Cleaning up
+[bt_navigator-20] [INFO] [1797677101.944097328] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [lifecycle_manager-13]: process has finished cleanly [pid 2846814]
+[lifecycle_manager-23] [INFO] [1797677101.953674743] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [twist_mux-6]: process has finished cleanly [pid 2846130]
+[bt_navigator-20] [INFO] [1797677101.971005340] [bt_navigator]: Destroying
+[INFO] [joy_node-5]: process has finished cleanly [pid 2846128]
+[planner_server-18] [INFO] [1797677101.982540970] [planner_server]: Deactivating plugin GridBased of type SmacPlanner2D
+[planner_server-18] [INFO] [1797677101.982634377] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [map_server-11]: process has finished cleanly [pid 2846810]
+[INFO] [wheel_odometry-14]: process has finished cleanly [pid 2846816]
+[planner_server-18] [INFO] [1797677101.992837640] [planner_server]: Cleaning up
+[planner_server-18] [INFO] [1797677102.004929711] [global_costmap.global_costmap]: Cleaning up
+[INFO] [behavior_server-21]: process has finished cleanly [pid 2846830]
+[INFO] [imu_republisher.py-16]: process has finished cleanly [pid 2846820]
+[planner_server-18] [INFO] [1797677102.024097724] [planner_server]: Cleaning up plugin GridBased of type SmacPlanner2D
+[planner_server-18] [INFO] [1797677102.024311321] [planner_server]: Destroying plugin GridBased of type SmacPlanner2D
+[planner_server-18] [INFO] [1797677102.034255451] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-18] [INFO] [1797677102.039582680] [global_costmap.global_costmap]: Destroying
+[joy_teleop-4] Traceback (most recent call last):
+[joy_teleop-4]   File "/opt/ros/humble/lib/joy_teleop/joy_teleop", line 33, in <module>
+[joy_teleop-4]     sys.exit(load_entry_point('joy-teleop==1.6.0', 'console_scripts', 'joy_teleop')())
+[joy_teleop-4]   File "/opt/ros/humble/lib/python3.10/site-packages/joy_teleop/joy_teleop.py", line 442, in main
+[joy_teleop-4]     rclpy.shutdown()
+[joy_teleop-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 130, in shutdown
+[joy_teleop-4]     _shutdown(context=context)
+[joy_teleop-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/utilities.py", line 58, in shutdown
+[joy_teleop-4]     return context.shutdown()
+[joy_teleop-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/context.py", line 102, in shutdown
+[joy_teleop-4]     self.__context.shutdown()
+[joy_teleop-4] rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:241
+[planner_server-18] [INFO] [1797677102.052135193] [planner_server]: Destroying
+[INFO] [amcl-12]: process has finished cleanly [pid 2846812]
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 2846120]
+[INFO] [controller_server-17]: process has finished cleanly [pid 2846822]
+[INFO] [sensor_bridge-3]: process has finished cleanly [pid 2846124]
+[INFO] [nav2_goal_relay.py-22]: process has finished cleanly [pid 2846836]
+[INFO] [bt_navigator-20]: process has finished cleanly [pid 2846828]
+[INFO] [joystick_relay.py-8]: process has finished cleanly [pid 2846134]
+[INFO] [lifecycle_manager-23]: process has finished cleanly [pid 2846838]
+[ERROR] [joy_teleop-4]: process has died [pid 2846126, exit code 1, cmd '/opt/ros/humble/lib/joy_teleop/joy_teleop --ros-args --params-file /workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_controller/share/robot_lab_controller/config/joy_teleop.yaml --params-file /workspace/molar/robot_lab_runtime/tmp/launch_params_xyzvddug'].
+[INFO] [planner_server-18]: process has finished cleanly [pid 2846824]
+[isaac_spawner-2] [INFO] [1797677103.696781691] [isaac_spawner]: Isaac runtime stopped (graceful)
+[INFO] [isaac_spawner-2]: process has finished cleanly [pid 2846122]

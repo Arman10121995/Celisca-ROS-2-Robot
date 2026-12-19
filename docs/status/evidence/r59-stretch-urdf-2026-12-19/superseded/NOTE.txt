@@ -1,0 +1,25 @@
+Superseded attempts, 2026-12-19 (newest model 2563300b..., code 778b0bdf).
+
+1. PyBullet drive check on model b6f9ae57 (before the Isaac material fixes): same
+   phases and the same figures as the final run (straight 0.199 m/s, spin 0.498 rad/s).
+   Its output file was overwritten by the final run of the same name.
+
+2. Isaac drive check, twice: the robot never spawned ("no odometry on /odom/ground_truth").
+   Isaac 6.0's URDF converter refused materials without a name: first the 35 visual
+   colours the SolidWorks export names "", then the unnamed material inside the head
+   D435i Collada mesh (analysis/isaac-import-d435-material.txt). Both are fixed in
+   stretch_source.portable_description. The runtime used to hide the converter's error
+   behind the legacy importer's ImportConfig error; it now logs it. Outputs overwritten
+   by the final run.
+
+3. Normal-GUI articulation check, first attempt on both backends: lift Apply 0.5 m passed
+   (PyBullet 0.476 m measured after 5.96 s), then "jog J2 +0.2 rad" timed out: the page
+   correctly refused the step ("Jog step must be positive and no larger than 10% of the
+   range"; the telescope's range is 0.13 m). The checker assumed a revolute second joint,
+   a zero Home and a Stop target of 2.0; it now takes them from the declared articulation.
+   These first report folders were deleted before the rerun (my mistake); the figures
+   above are from this session's transcript.
+
+4. PyBullet Nav2 screen without allow_experimental_assets:=true: the launch refused
+   mode nav ("Supported modes: ['display']"), so no map ever came up
+   (pybullet-nav-no-opt-in.*). Nav2 is an experimental mode of this asset.

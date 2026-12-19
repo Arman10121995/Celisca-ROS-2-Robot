@@ -1,0 +1,49 @@
+{
+ "mass_kg": 24.789,
+ "damping_capped": {
+  "joint_right_wheel": [
+   21.75,
+   0.0061
+  ],
+  "joint_left_wheel": [
+   21.75,
+   0.0061
+  ]
+ },
+ "rest": {
+  "z": 0.0007,
+  "roll_deg": -0.0,
+  "pitch_deg": -0.17,
+  "contact_normal_N": {
+   "link_right_wheel": 74.0,
+   "link_left_wheel": 87.6,
+   "caster_link": 81.6
+  }
+ },
+ "straight_5s": {
+  "dx": 0.759,
+  "dy": -0.092,
+  "yaw_deg": -19.09,
+  "expected_m": 0.9,
+  "max_pitch_deg": 0.27,
+  "mean_load_N": {
+   "link_right_wheel": 67.5,
+   "link_left_wheel": 91.8,
+   "caster_link": 84.0
+  },
+  "mean_wheel_surface_speed": [
+   0.1891,
+   0.19
+  ]
+ },
+ "turn_4s": {
+  "contact_normal_N": {
+   "link_right_wheel": 58.9,
+   "link_left_wheel": 99.2,
+   "caster_link": 83.7
+  },
+  "yaw_deg": 86.7,
+  "expected_deg": 100.3,
+  "drift_m": 0.006
+ }
+}

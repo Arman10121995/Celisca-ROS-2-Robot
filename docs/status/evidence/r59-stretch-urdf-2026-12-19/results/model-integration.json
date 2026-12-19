@@ -1,0 +1,240 @@
+{
+  "schema": "robot_lab.source_adapter.v1",
+  "robot": "asset_hello_stretch3",
+  "source_id": "hello_robot_stretch_urdf",
+  "source_entry": "stretch_urdf/SE3/stretch_description_SE3_eoa_wrist_dw3_tool_sg3.urdf",
+  "sources": [
+    {
+      "id": "hello_robot_stretch_urdf",
+      "repository": "https://github.com/hello-robot/stretch_urdf",
+      "revision": "c8c6e27e1f87db126118049f22611399253cbe2b",
+      "license": "Clear BSD (Hello Robot Inc.)",
+      "license_sha256": "2e911e85c745952b29cfe73ad4bbbff96920437113576ff694eb5c4ae8934c06"
+    }
+  ],
+  "source_sha256": "14ef56041efaa5cae405ce2ae4aa7a6ac45c98cc0bdc0c3ff2a873c6241627f1",
+  "description": "/workspace/molar/robot_lab_runtime/external_assets/models/asset_hello_stretch3/2563300bd6c4e05d192150bffdc67cfba5d4a068ff29b3999965ca618a490c03/robot.urdf",
+  "description_sha256": "001e3d4f4170722337bc861cbfd655669262dbb14caba2fa81181c6f3465ee89",
+  "resources": {
+    "stretch_urdf/SE3/meshes/base_link.STL": "f2288639ee80604933fcb37e8e7a463ecdac81b7177c7b3108b64f3029c78b49",
+    "stretch_urdf/SE3/meshes/link_right_wheel.STL": "ddd6c64a337913f5c2d23c4e9484476cbff842dc770853d8e98f1bc23280e0a6",
+    "stretch_urdf/SE3/meshes/link_left_wheel.STL": "569263a58ccee877114d65e4cdd970bc343bc4dc44ee71ea66e4ed466926e582",
+    "stretch_urdf/SE3/meshes/omni_wheel_m.STL": "fc8a5a0c481f9ba04a319c46d6f86ac5181813699a39669bd760df849fa0088f",
+    "stretch_urdf/SE3/meshes/link_mast.STL": "b534aa7a35440d1ce02d4a810c2db527335d90c4e962fb4d47353a3d4ebb27ee",
+    "stretch_urdf/SE3/meshes/link_mast_collision.STL": "4011d60b196b8847336df0e6dabde0571dbaa276174e12e5dabcb14da984eed7",
+    "stretch_urdf/SE3/meshes/link_lift.STL": "c658d83d052ca69d922970d85a26768d3162aefd5d043584fa5d2c97b32d6010",
+    "stretch_urdf/SE3/meshes/link_lift_collision.STL": "ce47e8b2c8941932af475f92d160c39ca23f10f59e38937a3d3ecc037337083e",
+    "stretch_urdf/SE3/meshes/link_arm_l4.STL": "54ff5e6fd42a9e23989e66c5c1b93cb0ecebdc72afb577be440fb959c17e4e59",
+    "stretch_urdf/SE3/meshes/link_arm_l4_collision.STL": "216a1ababa0d88d16a73f99e6f4e8c2d9d43b5cfb705edde99d5fd4fe0155dab",
+    "stretch_urdf/SE3/meshes/link_arm_l3.STL": "4c1689afa4153b95fc0bf374c707e495a71d67d938cef712d98f21c7bd6b041a",
+    "stretch_urdf/SE3/meshes/link_arm_l3_collision.STL": "6f3aabfb646f726fa3d2f0d708b2804049bf9204aae62272334e7f5b4dc0af82",
+    "stretch_urdf/SE3/meshes/link_arm_l2.STL": "471dfcb056de103b6eb1e264a19d71b89f3b78da5dbec38c9dbcc66e26f22d6b",
+    "stretch_urdf/SE3/meshes/link_arm_l2_collision.STL": "42572100e9af8c40fb0eeeb542136f958f8cfd9208d299a4232be03f90e4f799",
+    "stretch_urdf/SE3/meshes/link_arm_l1.STL": "25eb89b94cbad1e9c264a3e85a8261161945d34b86f1b239c687a1786ceea47c",
+    "stretch_urdf/SE3/meshes/link_arm_l1_collision.STL": "a17bc7f3ebb60082779cc6836f88b62cd1e02fdeefae6d2edf8122ccb0ab4501",
+    "stretch_urdf/SE3/meshes/link_arm_l0.STL": "b0d60db38a7865dcb24276b76b3a0b7f1b41fa22bb54298c917918639fc88ab9",
+    "stretch_urdf/SE3/meshes/link_arm_l0_collision.STL": "2a3a3cc76847c85e814c620ed1007ea96d9b27230286054b9357c1b660c722a0",
+    "stretch_urdf/SE3/meshes/link_wrist_yaw.STL": "0b0dfd2303a39f47e4cba973cdef249d2ab32578c4f51a7228a398b18a6fbbec",
+    "stretch_urdf/SE3/meshes/link_wrist_yaw_collision.STL": "2367e793dee3022c36f1d6eda41489f55f3638ee212ca9ffb1bb861bb79370fe",
+    "stretch_urdf/SE3/meshes/link_head.STL": "612886542425962cc47d02bfa77c93cdb1440feb707c8f86cd062018f272043c",
+    "stretch_urdf/SE3/meshes/link_head_collision.STL": "461e40f90793a025f6fdcf237935cef50082f63c50e8909fce780e400a36a7c7",
+    "stretch_urdf/SE3/meshes/link_head_pan.STL": "b845a558a8da8a09b0a333d5291217a2a88956b7cb86854d65af168bc410cd40",
+    "stretch_urdf/SE3/meshes/link_head_pan_collision.STL": "cbb7d1a333d8c2a70b6a1a89253bc2b7e410e0c424d7f716fcb523a6916ed25f",
+    "stretch_urdf/SE3/meshes/link_head_tilt.STL": "db9ffb55af9fa1cc47e9aa03c319186157605c5a4c20d4a75480dfdb66cb842f",
+    "stretch_urdf/SE3/meshes/link_head_tilt_collision.STL": "5953f9e4c5d65843893f4542887bd1a0c392ededcef528b30e83c7eb45e34aee",
+    "stretch_urdf/SE3/meshes/link_aruco_right_base.STL": "3eed2da7c4a37d26fdb49db931a8c46d5bd01aea7fc65d0e850612aad9974d70",
+    "stretch_urdf/SE3/meshes/link_aruco_left_base.STL": "fa43a9a14ac57614e18ac91cca6afb79d46fd489dcac51aa575927b0ef871026",
+    "stretch_urdf/SE3/meshes/link_aruco_shoulder.STL": "6d3954dbbceae5e180eb61e95c36d89945c00dd6cf6baeafb7f8da32765c5457",
+    "stretch_urdf/SE3/meshes/link_aruco_top_wrist.STL": "f9305049c8abf25700029a67e13afa1342a0be9955f9311a0464487841c66750",
+    "stretch_urdf/SE3/meshes/link_aruco_inner_wrist.STL": "c4c02f372675ecc53abe9371a78c00aff62a18d43dcf3ed0821591243884669d",
+    "stretch_urdf/SE3/meshes/d405.stl": "a248f41149d12b28311829feecbe7a80cf1481fd05e0f5df2c4c7ecd556edd48",
+    "stretch_urdf/SE3/meshes/laser.STL": "3df00385906829cc0116112c28297caf935e91b88fa346611d898c58273d7a11",
+    "stretch_urdf/SE3/meshes/laser_collision.STL": "1de9a41c69fa9d52e8ba86742c42824801edea8264b693faa2219947a77bacb3",
+    "stretch_urdf/SE3/meshes/base_imu.STL": "d384abc4c7462c795c6b7956f7ada7c6969922f2d90bb75985619690f30f58cd",
+    "stretch_urdf/SE3/meshes/respeaker_base.STL": "cf9543341d23e998369c6c94bcb01b5d15c63b671072ff0accb984def31b69e6",
+    "stretch_urdf/SE3/meshes/link_DW3_wrist_yaw_bottom.STL": "e6e7052e8334f01edc3b8d03e698c06bc03d27289f9568e20baed562d6a36cab",
+    "stretch_urdf/SE3/meshes/link_DW3_wrist_yaw_bottom_collision.STL": "484e90c562d5adc1236914802b464815f53f3036adb6ff623a12db7abc7c8617",
+    "stretch_urdf/SE3/meshes/link_DW3_wrist_pitch.STL": "9fb47ba958d9ce65d8020d3aa328aa62bc47d4bbb01fd30e3b632a6b25238b5c",
+    "stretch_urdf/SE3/meshes/link_DW3_wrist_pitch_collision.STL": "b9aef1c18d7906702e1ef0acad3d379ea6d067fbf1475d8a9763706974817d1c",
+    "stretch_urdf/SE3/meshes/link_DW3_wrist_roll.STL": "011844e1ac98d106d9bcf0c94eff7567716fa4841b8ab26eee55c5689bc3c90b",
+    "stretch_urdf/SE3/meshes/link_DW3_wrist_roll_collision.STL": "da5007bd06034f0748698530c49960093f75cef4d47faed42a7addf3550c9a38",
+    "stretch_urdf/SE3/meshes/link_SG3_gripper_body.STL": "ebddc8eccad8917b57602d0c1c9ffd3450ef66e9d97de75ef559b7168f0e59e3",
+    "stretch_urdf/SE3/meshes/link_SG3_gripper_body_collision.STL": "a22e1490ac099b93e54273a58cc948a9569048fa0a70627a617c8c35ce289ab2",
+    "stretch_urdf/SE3/meshes/link_SG3_gripper_finger_right.STL": "850c6a8aef06e0099db72f06bca3f04ad5cfe868edeacde998ea105f35eacb18",
+    "stretch_urdf/SE3/meshes/link_SG3_gripper_finger_right_collision.STL": "4d7ff5038a67c802845dc88e5a72d973fa80a9485374e1139c1d6722c687e48c",
+    "stretch_urdf/SE3/meshes/link_SG3_gripper_fingertip_right.STL": "21e7b3c8fb1a4c1d061e01dd17d32dda70868c3a4ac1ebc6075887453ad04178",
+    "stretch_urdf/SE3/meshes/link_SG3_gripper_fingertip_right_collision.STL": "beef6adf6c6a9c92200dd66cd29b375f6cff61b57ea4ca78281cd60f76003595",
+    "stretch_urdf/SE3/meshes/link_SG3_aruco_fingertip_right.STL": "62930afd6d1fc875709ee4e6c17c06a2ad96d2f51de173408ab41dc2b52754d2",
+    "stretch_urdf/SE3/meshes/link_SG3_gripper_finger_left.STL": "7789e43160728aa4cf69ac5131e77c4eb2ae479024e67aa3bde7ef15355050b2",
+    "stretch_urdf/SE3/meshes/link_SG3_gripper_finger_left_collision.STL": "f8984676d705ea3e292a03f56991d84f71b778fc28975f032ad9fa778486233b",
+    "stretch_urdf/SE3/meshes/link_SG3_gripper_fingertip_left.STL": "c20d0895d03b1be7262997797de824b257fb19e2c6a92080e30f86dde736a36d",
+    "stretch_urdf/SE3/meshes/link_SG3_gripper_fingertip_left_collision.STL": "beef6adf6c6a9c92200dd66cd29b375f6cff61b57ea4ca78281cd60f76003595",
+    "stretch_urdf/SE3/meshes/link_SG3_aruco_fingertip_left.STL": "d0f9b10e7fce70db0bd3c4b2b316bc7224455081510b5fb1b0b8793833c23017",
+    "stretch_urdf/SE3/meshes/link_SG3_aruco_d405.STL": "f66c19da9687ba064be67b7d4b233b1779488427db7667db3604c60b8348c170",
+    "stretch_urdf/SE3/meshes/link_SE3_head_nav_cam.STL": "be4645b82f4b4912b257a7f675176504d83377c3d5c7e9528efd2aa8e6d5623d",
+    "stretch_urdf/SE3/meshes/link_SE3_head_nav_cam_collision.STL": "c8e28ca98c21691fd54797895c275e1f0a39fc0b27fc06861bd123ffb0f9da22"
+  },
+  "drive": {
+    "type": "diff",
+    "left_wheel_joint": "joint_left_wheel",
+    "right_wheel_joint": "joint_right_wheel",
+    "wheel_radius": 0.0508,
+    "wheel_separation": 0.3153,
+    "max_speed": 0.2,
+    "max_accel": 0.2,
+    "max_angular_speed": 0.5,
+    "max_angular_accel": 0.5,
+    "wheel_force_limit": 6.0,
+    "pybullet_explicit_massless_frames": true,
+    "pybullet_expected_mass_kg": 24.789444580770493,
+    "pybullet_implicit_cylinders": true,
+    "isaac_source_friction": true
+  },
+  "articulation": {
+    "schema": "robot_lab.urdf_articulation.v1",
+    "panel": "arm",
+    "home": {
+      "joint_lift": 0.23,
+      "joint_arm_l3": 0.0,
+      "joint_wrist_yaw": 3.14,
+      "joint_wrist_pitch": -0.4,
+      "joint_wrist_roll": 0.0,
+      "joint_gripper_finger_right": 0.0,
+      "joint_head_pan": 0.0,
+      "joint_head_tilt": 0.0
+    },
+    "joints": {
+      "joint_lift": {
+        "mode": "position",
+        "lower": 0.0,
+        "upper": 1.1,
+        "effort": 100.0,
+        "max_velocity": 0.1,
+        "kp": 15000.0,
+        "kd": 1800.0
+      },
+      "joint_arm_l3": {
+        "mode": "position",
+        "lower": 0.0,
+        "upper": 0.13,
+        "effort": 100.0,
+        "max_velocity": 0.05,
+        "kp": 4000.0,
+        "kd": 400.0
+      },
+      "joint_wrist_yaw": {
+        "mode": "position",
+        "lower": -1.75,
+        "upper": 4.0,
+        "effort": 10.0,
+        "max_velocity": 0.5,
+        "kp": 400.0,
+        "kd": 25.0
+      },
+      "joint_wrist_pitch": {
+        "mode": "position",
+        "lower": -1.57,
+        "upper": 0.56,
+        "effort": 10.0,
+        "max_velocity": 0.5,
+        "kp": 400.0,
+        "kd": 25.0
+      },
+      "joint_wrist_roll": {
+        "mode": "position",
+        "lower": -3.14,
+        "upper": 3.14,
+        "effort": 10.0,
+        "max_velocity": 0.5,
+        "kp": 200.0,
+        "kd": 12.0
+      },
+      "joint_gripper_finger_right": {
+        "mode": "position",
+        "lower": -0.6,
+        "upper": 0.6,
+        "effort": 2.0,
+        "max_velocity": 0.6,
+        "kp": 80.0,
+        "kd": 5.0
+      },
+      "joint_head_pan": {
+        "mode": "position",
+        "lower": -3.9,
+        "upper": 1.5,
+        "effort": 5.0,
+        "max_velocity": 0.5,
+        "kp": 200.0,
+        "kd": 18.0
+      },
+      "joint_head_tilt": {
+        "mode": "position",
+        "lower": -1.53,
+        "upper": 0.79,
+        "effort": 5.0,
+        "max_velocity": 0.5,
+        "kp": 200.0,
+        "kd": 18.0
+      }
+    },
+    "couplings": {
+      "joint_arm_l2": {
+        "joint": "joint_arm_l3",
+        "multiplier": 1.0,
+        "offset": 0.0
+      },
+      "joint_arm_l1": {
+        "joint": "joint_arm_l3",
+        "multiplier": 1.0,
+        "offset": 0.0
+      },
+      "joint_arm_l0": {
+        "joint": "joint_arm_l3",
+        "multiplier": 1.0,
+        "offset": 0.0
+      },
+      "joint_gripper_finger_left": {
+        "joint": "joint_gripper_finger_right",
+        "multiplier": 1.0,
+        "offset": 0.0
+      }
+    },
+    "grip_joints": [
+      "joint_gripper_finger_right"
+    ]
+  },
+  "sensor_config": {
+    "laser_link_name": "laser",
+    "scan_samples": 640,
+    "scan_rate": 5.0,
+    "scan_range_min": 0.15,
+    "scan_range_max": 12.0,
+    "camera_link_name": "camera_color_frame",
+    "camera_optical_frame": "camera_color_optical_frame",
+    "camera_width": 320,
+    "camera_height": 240,
+    "camera_rate": 5.0,
+    "camera_horizontal_fov": 1.2043,
+    "camera_near": 0.28,
+    "camera_far": 8.0,
+    "imu_link_name": "base_imu"
+  },
+  "source_mass_kg": 24.789444580770493,
+  "lab_changes": [
+    "Official Stretch 3 (SE3, DexWrist 3, SG3 gripper) URDF: source kinematics, inertias, visual meshes and caster sphere retained",
+    "Wheel collisions: the source 0.10 m box meshes become 0.0508 m-radius, 25 mm cylinders inward of each wheel frame (Menagerie Stretch 3 wheel collision)",
+    "Base collision: the source box bottom at z = 0 is raised to 13.7 mm (Menagerie casterless base); same footprint and top",
+    "Caster sphere slides without friction (mu 0; Menagerie frictionless caster contact)",
+    "Fingers: source zero limits replaced by the Menagerie Stretch 3 range +-0.6 rad and a declared 2 Nm, 0.6 rad/s servo; left finger follows the right",
+    "Telescope: joint_arm_l2, l1 and l0 follow joint_arm_l3 one to one (0-0.13 m each, 0.52 m in all)",
+    "Declared lab servos below the URDF 100 placeholders: lift 100 N, telescope 100 N, wrist 10 Nm, head 5 Nm, with bounded rates",
+    "Lab drive caps 0.2 m/s and 0.5 rad/s, 6 Nm wheels, stretch_body wheel diameter 0.1016 m and separation 0.3153 m",
+    "PyBullet loads the wheel cylinders as true cylinders (faceted hulls yawed the base 19 deg over 0.76 m); the spawner caps the source 21.75 wheel damping at its stability bound",
+    "Declared panoramic lab lidar at the source RPLidar frame, ideal IMU at base_imu, head D435i colour optics at 320x240/5 Hz",
+    "Home is the Hello Robot stow posture (Menagerie Stretch 3 stow keyframe)",
+    "Unnamed visual colours (material name \"\") named after their link for the Isaac URDF converter; colours unchanged",
+    "Head D435i visual: the Collada mesh (an unnamed material the Isaac converter refuses) is drawn as the source camera collision box",
+    "MuJoCo keeps the native Menagerie Stretch 3; this URDF variant is PyBullet and Isaac only"
+  ],
+  "runtime_mission_qualified": false
+}

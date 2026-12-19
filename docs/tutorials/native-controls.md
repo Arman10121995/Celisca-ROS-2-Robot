@@ -110,6 +110,10 @@ Panda retains its separate joint trajectory/MoveIt workflow.
 
 ## Stretch and Stretch 3 mobile controls
 
+These are the native MuJoCo models. The Stretch 3 also runs on PyBullet and
+Isaac from Hello Robot's official URDF: [Stretch 3 (URDF)](stretch-urdf.md)
+(December 19, 2026, experimental).
+
 Select the normal complete Stretch family and exact original/Stretch 3
 variant → MuJoCo → Display → enable **Native mobile controls** before Run.
 Drive/WASD uses actual source wheel cylinders, axes, axle and transmissions:

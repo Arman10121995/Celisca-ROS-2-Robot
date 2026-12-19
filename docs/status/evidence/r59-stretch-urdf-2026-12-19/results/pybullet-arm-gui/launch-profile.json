@@ -1,0 +1,220 @@
+{
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_hello_stretch3 simulator:=pybullet use_sim_time:=true map_name:=nav_empty world_package:=robot_lab_maps world_name:=nav_empty world_path:=maps/nav_empty/worlds/nav_empty.world map_yaml:=maps/nav_empty/maps/map.yaml mode:=display gui:=false perception:=none",
+  "robot": {
+    "articulation": {
+      "couplings": {
+        "joint_arm_l0": {
+          "joint": "joint_arm_l3",
+          "multiplier": 1.0,
+          "offset": 0.0
+        },
+        "joint_arm_l1": {
+          "joint": "joint_arm_l3",
+          "multiplier": 1.0,
+          "offset": 0.0
+        },
+        "joint_arm_l2": {
+          "joint": "joint_arm_l3",
+          "multiplier": 1.0,
+          "offset": 0.0
+        },
+        "joint_gripper_finger_left": {
+          "joint": "joint_gripper_finger_right",
+          "multiplier": 1.0,
+          "offset": 0.0
+        }
+      },
+      "grip_joints": [
+        "joint_gripper_finger_right"
+      ],
+      "home": {
+        "joint_arm_l3": 0.0,
+        "joint_gripper_finger_right": 0.0,
+        "joint_head_pan": 0.0,
+        "joint_head_tilt": 0.0,
+        "joint_lift": 0.23,
+        "joint_wrist_pitch": -0.4,
+        "joint_wrist_roll": 0.0,
+        "joint_wrist_yaw": 3.14
+      },
+      "joints": {
+        "joint_arm_l3": {
+          "effort": 100.0,
+          "kd": 400.0,
+          "kp": 4000.0,
+          "lower": 0.0,
+          "max_velocity": 0.05,
+          "mode": "position",
+          "upper": 0.13
+        },
+        "joint_gripper_finger_right": {
+          "effort": 2.0,
+          "kd": 5.0,
+          "kp": 80.0,
+          "lower": -0.6,
+          "max_velocity": 0.6,
+          "mode": "position",
+          "upper": 0.6
+        },
+        "joint_head_pan": {
+          "effort": 5.0,
+          "kd": 18.0,
+          "kp": 200.0,
+          "lower": -3.9,
+          "max_velocity": 0.5,
+          "mode": "position",
+          "upper": 1.5
+        },
+        "joint_head_tilt": {
+          "effort": 5.0,
+          "kd": 18.0,
+          "kp": 200.0,
+          "lower": -1.53,
+          "max_velocity": 0.5,
+          "mode": "position",
+          "upper": 0.79
+        },
+        "joint_lift": {
+          "effort": 100.0,
+          "kd": 1800.0,
+          "kp": 15000.0,
+          "lower": 0.0,
+          "max_velocity": 0.1,
+          "mode": "position",
+          "upper": 1.1
+        },
+        "joint_wrist_pitch": {
+          "effort": 10.0,
+          "kd": 25.0,
+          "kp": 400.0,
+          "lower": -1.57,
+          "max_velocity": 0.5,
+          "mode": "position",
+          "upper": 0.56
+        },
+        "joint_wrist_roll": {
+          "effort": 10.0,
+          "kd": 12.0,
+          "kp": 200.0,
+          "lower": -3.14,
+          "max_velocity": 0.5,
+          "mode": "position",
+          "upper": 3.14
+        },
+        "joint_wrist_yaw": {
+          "effort": 10.0,
+          "kd": 25.0,
+          "kp": 400.0,
+          "lower": -1.75,
+          "max_velocity": 0.5,
+          "mode": "position",
+          "upper": 4.0
+        }
+      },
+      "panel": "arm",
+      "schema": "robot_lab.urdf_articulation.v1"
+    },
+    "asset_origin": "extension",
+    "default_map": "nav_empty",
+    "default_mode": "display",
+    "drive": {
+      "isaac_source_friction": true,
+      "left_wheel_joint": "joint_left_wheel",
+      "max_accel": 0.2,
+      "max_angular_accel": 0.5,
+      "max_angular_speed": 0.5,
+      "max_speed": 0.2,
+      "pybullet_expected_mass_kg": 24.789444580770493,
+      "pybullet_explicit_massless_frames": true,
+      "pybullet_implicit_cylinders": true,
+      "right_wheel_joint": "joint_right_wheel",
+      "type": "diff",
+      "wheel_force_limit": 6.0,
+      "wheel_radius": 0.0508,
+      "wheel_separation": 0.3153
+    },
+    "drive_in_display": true,
+    "experimental_modes_by_simulator": {
+      "isaac": [
+        "display",
+        "loc",
+        "slam",
+        "nav"
+      ],
+      "pybullet": [
+        "display",
+        "loc",
+        "slam",
+        "nav"
+      ]
+    },
+    "external_asset": true,
+    "features": [
+      "velocity_base",
+      "articulated_arm",
+      "lidar_2d",
+      "rgbd_camera",
+      "imu"
+    ],
+    "implementation_state": "experimental",
+    "name": "asset_hello_stretch3",
+    "notes": "Official Hello Robot Stretch 3 URDF (stretch_urdf, Clear BSD; no patent rights granted) for PyBullet and Isaac. Source kinematics, inertias and visuals; declared lab wheel/base/caster collisions and finger range from the Hello Robot-provided Menagerie Stretch 3, lab servos and sensors. Experimental; no mission certificate. The MuJoCo Stretch is the separate native Menagerie model.",
+    "package": "robot_lab_robots",
+    "qualification_state": "experimental_unqualified",
+    "sensor_config": {
+      "camera_far": 8.0,
+      "camera_height": 240,
+      "camera_horizontal_fov": 1.2043,
+      "camera_link_name": "camera_color_frame",
+      "camera_near": 0.28,
+      "camera_optical_frame": "camera_color_optical_frame",
+      "camera_rate": 5.0,
+      "camera_width": 320,
+      "imu_link_name": "base_imu",
+      "laser_link_name": "laser",
+      "scan_range_max": 12.0,
+      "scan_range_min": 0.15,
+      "scan_rate": 5.0,
+      "scan_samples": 640
+    },
+    "source_entry": "stretch_urdf/SE3/stretch_description_SE3_eoa_wrist_dw3_tool_sg3.urdf",
+    "source_id": "hello_robot_stretch_urdf",
+    "source_revision": "c8c6e27e1f87db126118049f22611399253cbe2b",
+    "spawn": {
+      "z": 0.006
+    },
+    "supported_modes": [
+      "display"
+    ],
+    "supported_simulators": [
+      "pybullet",
+      "isaac"
+    ],
+    "type": "mobile_manipulator",
+    "validation_state": "pending",
+    "xacro": "/workspace/molar/robot_lab_runtime/external_assets/models/asset_hello_stretch3/2563300bd6c4e05d192150bffdc67cfba5d4a068ff29b3999965ca618a490c03/robot.urdf"
+  },
+  "world": {
+    "gazebo": {
+      "world_name": "nav_empty",
+      "world_package": "robot_lab_maps",
+      "world_path": "maps/nav_empty/worlds/nav_empty.world"
+    },
+    "initial_pose": {
+      "x": "-0.5",
+      "y": "-0.5",
+      "yaw": "0.0"
+    },
+    "map": {
+      "has_2d_map": true,
+      "package": "robot_lab_maps",
+      "path": "maps/nav_empty/maps/map.yaml"
+    },
+    "spawn": {
+      "x": "-0.5",
+      "y": "-0.5",
+      "yaw": "0.0",
+      "z": "0.1"
+    }
+  }
+}
