@@ -962,6 +962,12 @@ class PyBulletSpawner(Node):
         tmp = None
         link_friction = {}
         native_config = parse_drive_config(self.get_parameter('drive_config').value)
+        # Bullet turns URDF cylinders into faceted convex hulls unless asked for
+        # true cylinders.  The Stretch's 0.0508 m wheels rolled on the facets and
+        # yawed 19 deg over 0.76 m of straight drive; with true cylinders, 0.3 deg.
+        self._urdf_flags = p.URDF_USE_INERTIA_FROM_FILE
+        if native_config.get('pybullet_implicit_cylinders', False):
+            self._urdf_flags |= p.URDF_USE_IMPLICIT_CYLINDER
         source_springs = None
         if not robot_free:
             if not os.path.isfile(str(model)):
@@ -1064,7 +1070,7 @@ class PyBulletSpawner(Node):
         self._robot_id = p.loadURDF(
             tmp.name, [sx, sy, sz], [orn.x, orn.y, orn.z, orn.w],
             useFixedBase=False,
-            flags=p.URDF_USE_INERTIA_FROM_FILE)
+            flags=self._urdf_flags)
         # The URDF file is kept until the mirror render client (below) has
         # loaded its own copy, then removed.
         self._robot_urdf_path = tmp.name
@@ -1147,7 +1153,7 @@ class PyBulletSpawner(Node):
                     self._robot_urdf_path, [sx, sy, sz],
                     [orn.x, orn.y, orn.z, orn.w],
                     useFixedBase=False,
-                    flags=p.URDF_USE_INERTIA_FROM_FILE,
+                    flags=self._urdf_flags,
                     physicsClientId=self._render_client)
                 self._render_joint_idx = {
                     p.getJointInfo(self._render_robot_id, i,

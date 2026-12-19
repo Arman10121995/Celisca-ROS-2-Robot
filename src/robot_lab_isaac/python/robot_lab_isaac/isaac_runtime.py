@@ -2212,7 +2212,10 @@ def _run_stage(app, reader, cfg, state):
                 imp_cfg.joint_drive_type = "force"
                 usd_path = URDFImporter(imp_cfg).import_urdf()
                 prim = stage_utils.add_reference_to_stage(usd_path, "/World")
-            except Exception:
+            except Exception as exc:
+                # The legacy fallback's own error hides this one (an unnamed
+                # Stretch material surfaced only as an ImportConfig error).
+                _emit({"event": "log", "msg": "URDF importer failed, trying the legacy importer: %r" % exc})
                 prim = None
         if prim is None:
             # Legacy importer path (4.x/5.x style bindings).

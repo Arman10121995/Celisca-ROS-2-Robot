@@ -171,11 +171,11 @@ def main():
         button.invoke()
         report['steps'].append(dict(pressed=button.cget('text'), button_state=state, page_status=page.status.get()))
 
-    def settle(targets, label, seconds=30.):
+    def settle(targets, label, seconds=30., tolerance=.03):
         start = time.monotonic()
         sim_start = (page.state or {}).get('grip_contacts', {}).get('sim_time_s')
         try:
-            until(lambda: page.ready() and all(abs(measured()[n] - v) < .03 for n, v in targets.items()), seconds, label)
+            until(lambda: page.ready() and all(abs(measured()[n] - v) < tolerance for n, v in targets.items()), seconds, label)
         except TimeoutError:
             state = page.state or {}
             sim_end = state.get('grip_contacts', {}).get('sim_time_s')
@@ -285,19 +285,30 @@ def main():
         else:
             home = {n: round(v, 4) for n, v in measured().items()}
             report['home_measured'] = home
-            page.target_vars[names[0]].set(.5)
+            # Targets inside each joint's declared range: a prismatic lift or a
+            # 0.13 m telescope (the Stretch) cannot take the revolute arm's values.
+            arm = profile['articulation']
+            ranges = {n: (float(arm['joints'][n]['lower']), float(arm['joints'][n]['upper'])) for n in names[:2]}
+            declared_home = {n: float(arm.get('home', {}).get(n, 0.)) for n in names}
+            low, high = ranges[names[0]]
+            apply_target = .5 if low <= .5 <= high else round((low + high)/2, 4)
+            page.target_vars[names[0]].set(apply_target)
             press(page.apply_buttons[names[0]])
-            settle({names[0]: .5}, 'apply J1 0.5 rad')
-            page.step.set(.2)
+            settle({names[0]: apply_target}, 'apply J1 %g' % apply_target)
+            # The page accepts jog steps up to 10% of the range.
+            step = min(.2, round(.1*(ranges[names[1]][1] - ranges[names[1]][0]), 4))
+            page.step.set(step)
             page.target_vars[names[1]].set(round(measured()[names[1]], 4))
             press(page.jog_buttons[names[1], 1])
-            settle({names[1]: home[names[1]] + .2}, 'jog J2 +0.2 rad')
+            # A small jog (13 mm on the telescope) must be told from no motion.
+            settle({names[1]: home[names[1]] + step}, 'jog J2 +%g' % step, tolerance=min(.03, step/3))
             screenshot(args.output / 'moved.png')
             pump(1.)                               # heartbeat resumes before the next command
             press(page.home_button)
-            settle({n: 0. for n in names}, 'home')
+            settle(declared_home, 'home')
             # Stop part-way through a long J1 move: the measured joint must hold.
-            page.target_vars[names[0]].set(2.)
+            far = 2. if low <= 2. <= high else (high if high - declared_home[names[0]] >= declared_home[names[0]] - low else low)
+            page.target_vars[names[0]].set(far)
             press(page.apply_buttons[names[0]])
             pump(.8)
             press(page.stop_button)
@@ -306,10 +317,10 @@ def main():
             held = measured()[names[0]]
             pump(2.)
             drift = abs(measured()[names[0]] - held)
-            stop_ok = drift < .02 and abs(held - 2.) > .3
-            report['stop'] = dict(held_at=round(held, 4), target_was=2., drift_after_rad=round(drift, 4), passed=stop_ok)
+            stop_ok = drift < .02 and abs(held - far) > min(.3, .25*(high - low))
+            report['stop'] = dict(held_at=round(held, 4), target_was=far, drift_after_rad=round(drift, 4), passed=stop_ok)
             press(page.home_button)
-            settle({n: 0. for n in names}, 'home after stop', 40.)
+            settle(declared_home, 'home after stop', 40.)
             report['passed'] = bool(report['page_selected'] and len(report['rows']) == len(names) and stop_ok)
     except BaseException as exc:
         report['passed'] = False
