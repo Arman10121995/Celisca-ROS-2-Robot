@@ -62,6 +62,15 @@ For actual GUI checks on this Jetson:
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 xvfb-run -a python3 -m pytest -q src/robot_lab_gui/test
 ```
 
+To check that the commands in the README, `docs/*.md` and the tutorials
+still name existing packages, launch files and arguments, executables,
+scripts and flags at this revision (static; nothing is run, 2026-12-19):
+
+```bash
+source scripts/ssd_env.sh
+python3 scripts/check_documented_commands.py --output "$ROBOT_LAB_RUNTIME_ROOT/documented-commands.json"
+```
+
 Use the intended sourced/package environment and keep output under
 `$ROBOT_LAB_RUNTIME_ROOT`. Build changed packages and compare installed files
 with source before mission-producing trials. Run only checks appropriate to

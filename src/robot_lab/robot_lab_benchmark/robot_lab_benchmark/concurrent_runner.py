@@ -447,12 +447,23 @@ class ConcurrentRunner:
 
 def main():
     import argparse
+    from .replay_manifest import load_specifications, write_manifest
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('specifications', type=Path)
-    parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('specifications', type=Path, nargs='+',
+                        help='experiment manifests (GUI or CLI), RunSpec JSON lists, run.json files or run folders to replay')
+    parser.add_argument('--output', type=Path)
     parser.add_argument('--parallel', type=int, default=2)
+    parser.add_argument('--write-manifest', type=Path,
+                        help='write the loaded jobs as one experiment manifest (the GUI queue loads it)')
     options = parser.parse_args()
-    specifications = [RunSpec(**entry) for entry in json.loads(options.specifications.read_text())]
+    specifications = [specification for path in options.specifications for specification in load_specifications(path)]
+    if options.write_manifest:
+        write_manifest(options.write_manifest, specifications, 'cli')
+        print('wrote %d jobs to %s' % (len(specifications), options.write_manifest))
+        if options.output is None:
+            return
+    if options.output is None:
+        parser.error('--output is required to run the jobs')
     runner = ConcurrentRunner(options.output, options.parallel, lambda result: print(json.dumps(result), flush=True))
     def stop(_signal, _frame):
         runner.cancel()

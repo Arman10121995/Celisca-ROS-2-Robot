@@ -141,6 +141,37 @@ startup to 600 s. CPU is aggregate process CPU, so one full core is approximatel
 including bags/ROS logs and queued PX4 logs. Shared source/model/cache stores
 remain outside these per-job artifacts.
 
+## Share a queue and replay a run (experiment manifest)
+
+The GUI queue and `robot-lab-concurrent` read and write one file, the
+experiment manifest (`robot_lab.experiment_manifest.v1`, 2026-12-19,
+implemented and experimental). It lists the exact jobs (command, workload,
+seed, budgets, readiness topic) and the source revision it was written at.
+
+- **GUI → CLI:** queue jobs, then **Save queue manifest…**; the status line
+  prints the matching `robot-lab-concurrent` command.
+- **CLI → GUI:** **Load manifest / run.json…** adds the file's jobs to the
+  queue. Nothing runs until **Run queue**.
+- **Replay a finished job:** load its `run.json` (GUI) or pass its
+  `run.json` or run folder (CLI). The replay uses the recorded command —
+  including the `sim_seed` that was applied — workload, seed and budgets, and
+  records `replay_of` in its selection.
+
+```bash
+# Write one manifest from a CLI job list or earlier runs, without running it
+ros2 run robot_lab_benchmark robot-lab-concurrent \
+  /workspace/molar/robot_lab_runtime/experiments/jobs.json \
+  --write-manifest /workspace/molar/robot_lab_runtime/experiments/queue.json
+# Replay every job of an earlier queue
+ros2 run robot_lab_benchmark robot-lab-concurrent \
+  /workspace/molar/robot_lab_runtime/experiments/run-001 \
+  --output /workspace/molar/robot_lab_runtime/experiments/run-001-replay --parallel 1
+```
+
+Fleet and aerial jobs name a saved session file (`session:=`). The manifest
+stores its SHA-256 and refuses to load when that file changed or is gone.
+A replay repeats the inputs; whether the outcome repeats is a new measurement.
+
 ## Read the actual results
 
 `run.json` records base revision, working-tree state/diff digest, coordinator/

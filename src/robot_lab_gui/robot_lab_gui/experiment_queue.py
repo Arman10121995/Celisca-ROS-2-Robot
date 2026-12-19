@@ -59,7 +59,12 @@ class ExperimentQueue(ttk.LabelFrame):
         self.reset_button = ttk.Button(self, text='Reset selected run', command=self.reset)
         for column, button in enumerate((self.add_button, self.run_button, self.clear_button, self.cancel_button, self.reset_button)):
             button.grid(row=7, column=column, sticky='ew', padx=2, pady=6)
-        ttk.Label(self, textvariable=self.status, wraplength=800).grid(row=8, column=0, columnspan=6, sticky='w')
+        # The same manifest robot-lab-concurrent runs; a finished run.json loads as its replay.
+        self.save_button = ttk.Button(self, text='Save queue manifest…', command=self.save_manifest)
+        self.load_button = ttk.Button(self, text='Load manifest / run.json…', command=self.load_manifest)
+        self.save_button.grid(row=8, column=0, columnspan=2, sticky='ew', padx=2)
+        self.load_button.grid(row=8, column=2, columnspan=2, sticky='ew', padx=2)
+        ttk.Label(self, textvariable=self.status, wraplength=800).grid(row=9, column=0, columnspan=6, sticky='w')
         self.after(200, self.poll)
         self.bind('<Destroy>', lambda event: self.cancel() if event.widget is self else None, add='+')
 
@@ -187,6 +192,49 @@ class ExperimentQueue(ttk.LabelFrame):
         except Exception as exc:
             self.status.set(str(exc))
 
+    def save_manifest(self, path=None):
+        if not self.specifications:
+            self.status.set('Queue jobs before saving a manifest.')
+            return
+        if path is None:
+            from tkinter import filedialog
+            path = filedialog.asksaveasfilename(parent=self, title='Save experiment manifest', defaultextension='.json',
+                initialdir=self.output.get(), filetypes=[('Experiment manifest', '*.json')])
+            if not path:
+                return
+        try:
+            from robot_lab_benchmark.replay_manifest import write_manifest
+            write_manifest(path, self.specifications, 'gui')
+            self.status.set('Saved '+str(len(self.specifications))+' jobs to '+str(path)+
+                '; run it with robot-lab-concurrent '+shlex.quote(str(path))+' --output <folder>.')
+        except Exception as exc:
+            self.status.set(str(exc))
+
+    def load_manifest(self, path=None):
+        if self.runner is not None:
+            return
+        if path is None:
+            from tkinter import filedialog
+            path = filedialog.askopenfilename(parent=self, title='Load experiment manifest or run.json',
+                initialdir=self.output.get(), filetypes=[('Manifest or run.json', '*.json')])
+            if not path:
+                return
+        try:
+            from robot_lab_benchmark.replay_manifest import load_specifications
+            loaded = load_specifications(path)
+        except Exception as exc:
+            self.status.set(str(exc))
+            return
+        for specification in loaded:
+            self.specifications.append(specification)
+            selection, command = specification.selection, specification.command
+            robot = selection.get('robot') or next((part.split(':=', 1)[1] for part in command if part.startswith('robot_model:=')), '?')
+            self.tree.insert('', 'end', values=(robot, selection.get('map') or next((part.split(':=', 1)[1] for part in command
+                if part.startswith('map_name:=')), '?'), selection.get('backend') or next((part.split(':=', 1)[1] for part in command
+                if part.startswith('simulator:=')), '?'), selection.get('workload') or ('workload' if specification.workload else 'capture'),
+                'queued (replay)' if 'replay_of' in selection else 'queued (manifest)'))
+        self.status.set('Loaded '+str(len(loaded))+' exact jobs from '+str(path)+'; nothing runs until Run queue.')
+
     def clear(self):
         if self.runner is None:
             self.specifications.clear()
@@ -203,7 +251,7 @@ class ExperimentQueue(ttk.LabelFrame):
             specifications = list(self.specifications)
             self.tree.delete(*self.tree.get_children())
             self.status.set('Launching '+str(len(specifications))+' jobs; artifacts: '+str(directory))
-            for button in (self.add_button, self.run_button, self.clear_button):
+            for button in (self.add_button, self.run_button, self.clear_button, self.load_button):
                 button.state(['disabled'])
             threading.Thread(target=self.worker, args=(self.runner, specifications), daemon=False).start()
         except Exception as exc:
@@ -240,7 +288,7 @@ class ExperimentQueue(ttk.LabelFrame):
                 if result.get('queue_finished'):
                     self.runner = None
                     self.specifications.clear()
-                    for button in (self.add_button, self.run_button, self.clear_button):
+                    for button in (self.add_button, self.run_button, self.clear_button, self.load_button):
                         button.state(['!disabled'])
                     results = result.get('results', [])
                     measured = sum(bool((item.get('mission_result') or {}).get('success')) for item in results)
