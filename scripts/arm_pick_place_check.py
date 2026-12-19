@@ -170,6 +170,15 @@ def main():
                 and not arm.get('active'):
             break
     report['home_reached'] = bool(sent and not arm.get('active'))
+    if args.transit == 'nav2':
+        # The pick node refuses a Nav2 fetch until every navigation node is active.
+        end = time.monotonic() + args.ready_timeout
+        while time.monotonic() < end and not state.get('nav2_available'):
+            rclpy.spin_once(node, timeout_sec=0.2)
+        if not state.get('nav2_available'):
+            report.update(passed=False, error='Nav2 never became active', state=state)
+            print(json.dumps(report, indent=1))
+            return 1
     time.sleep(1.0)
     previous = state.get('last_result')
     request.publish(String(data=json.dumps(dict(object=args.object, support=args.support, lift=args.lift,

@@ -12,6 +12,9 @@ PARENT, WALLED = MAPS / 'mobile_fetch_lab', MAPS / 'mobile_fetch_lab_walled'
 
 def _models(folder):
     world = ET.parse(folder / 'worlds' / (folder.name + '.world')).getroot().find('world')
+    for element in world.iter():       # the generator re-indents the copied models
+        element.text = (element.text or '').strip() or None
+        element.tail = None
     return {model.get('name'): ET.tostring(model) for model in world.findall('model')}
 
 

@@ -306,6 +306,8 @@ class PickPlace(Node):
             from nav2_msgs.action import NavigateToPose
             self.nav_action = NavigateToPose
             self.nav_client = ActionClient(self, NavigateToPose, 'navigate_to_pose')
+            self.nav_active_client = self.create_client(Trigger, '/lifecycle_manager_navigation/is_active')
+            self.nav_active, self.nav_active_call = False, None
             self.footprint_pubs = [self.create_publisher(Polygon, topic, 1) for topic in
                                    ('/local_costmap/footprint', '/global_costmap/footprint')]
             from rclpy.qos import qos_profile_sensor_data
@@ -647,7 +649,7 @@ class PickPlace(Node):
             phase='stopping' if self.stopping_nav else task.get('phase', 'idle'), stage=task.get('stage'),
             message=self.message, objects=sorted(self.truth), supports=sorted(self.supports),
             mobile=bool(self.mobile), pose_sources=['truth'] + (['rgbd'] if self.rgbd_enabled else []),
-            nav2_available=bool(self.mobile and self.nav_client.server_is_ready()),
+            nav2_available=bool(self.mobile and self._nav2_ready()),
             rgbd_objects=sorted(self.rgbd_bindings), pose_source=task.get('pose_source'),
             drive_phase=current.get('name'), max_carry_drift_m=current.get('max_drift'),
             restart_required=not task and self.carried_footprint is not None,
@@ -655,6 +657,25 @@ class PickPlace(Node):
             last_completed=last_completed,
             last_result=self.last_result, truth_age_s=round(_now() - self.truth_at, 2) if self.truth else None),
             default=_plain)))
+
+    def _nav2_ready(self):
+        """Nav2 accepts goals once its lifecycle manager reports every node active.
+
+        The navigate_to_pose server appears while bt_navigator is still
+        inactive, and an inactive navigator rejects goals.
+        """
+        if not self.nav_client.server_is_ready():
+            return False
+        client = getattr(self, 'nav_active_client', None)
+        if client is None or self.nav_active:
+            return True
+        call = self.nav_active_call
+        if call is not None and call.done():
+            result = call.result()
+            self.nav_active, self.nav_active_call = bool(result is not None and result.success), None
+        elif call is None and client.service_is_ready():
+            self.nav_active_call = client.call_async(Trigger.Request())
+        return self.nav_active
 
     # --- requests ---------------------------------------------------------------
     def _on_stop(self, request, response):
@@ -737,9 +758,11 @@ class PickPlace(Node):
         transit = request.get('transit', 'auto')
         if transit not in ('auto', 'nav2', 'straight'):
             raise ValueError('transit must be auto, nav2 or straight')
-        nav2 = transit == 'nav2' or (transit == 'auto' and self.nav_client.server_is_ready())
+        nav2 = transit == 'nav2' or (transit == 'auto' and self._nav2_ready())
         if transit == 'nav2' and not self.nav_client.server_is_ready():
             raise ValueError('no Nav2 navigate_to_pose server (start the robot in Nav mode)')
+        if transit == 'nav2' and not self._nav2_ready():
+            raise ValueError('Nav2 is still starting; wait until its navigation nodes are active')
         task['transit'] = 'nav2' if nav2 else 'straight'
         task['plan']['transit'] = task['transit']
         # Check both stops now so that a bad request is refused before moving.
