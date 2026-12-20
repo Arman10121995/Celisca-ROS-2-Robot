@@ -29,7 +29,7 @@ ARM_DRIVE_DEFLECTION_RAD = .05
 GRIP_DRIVE_DEFLECTION_RAD = .008
 
 
-def turn_trim(command, measured_yaw_rate, dt, previous):
+def turn_trim(command, measured_yaw_rate, dt, previous, *, stowed=False):
     """Integrate lost yaw during in-place turns on the workcell rollers."""
     vx, vy, wz = command
     if vx or vy or not wz or dt <= 0.:
@@ -38,8 +38,12 @@ def turn_trim(command, measured_yaw_rate, dt, previous):
     # if blocked, and shrink the bound during the final docking ramp.
     sign = math.copysign(1., wz)
     lost = sign * (wz - measured_yaw_rate)
-    trim = max(0., sign * previous) + dt * lost
-    return sign * min(.06, .4 * abs(wz), max(0., trim))
+    gain = 2. if stowed else 1.
+    trim = max(0., sign * previous) + gain * dt * lost
+    # Allow more compensation only in the upright travel pose. The
+    # extended arm and payload retain the gentler loaded pivot limits.
+    limit = min(.15, abs(wz)) if stowed else min(.06, .4 * abs(wz))
+    return sign * min(limit, max(0., trim))
 
 
 class F100Control(Node):
@@ -79,6 +83,7 @@ class F100Control(Node):
         self.drive_cmd = None
         self.drive_hold = None
         self.correct_turns = bool(pad_config and pad_config['world'] == 'mobile_fetch_lab_f100')
+        self.arm_axes = set(joints) - {leader}
         self.turn_trim = 0.
         self.stale = True
         self.double = Double
@@ -292,7 +297,8 @@ class F100Control(Node):
         elif advance:
             vx, vy, wz = command[1]
             if self.correct_turns:
-                self.turn_trim = turn_trim(command[1], velocity[2], dt, self.turn_trim)
+                stowed = all(abs(joints[1][name]) < .05 for name in self.arm_axes)
+                self.turn_trim = turn_trim(command[1], velocity[2], dt, self.turn_trim, stowed=stowed)
                 wz += self.turn_trim
             targets = self.mecanum.targets(vx, wz, dt=dt, vy=vy).velocity
             self.wheels.publish(Float64MultiArray(data=[targets[name] for name in self.mecanum.wheel_joints]))

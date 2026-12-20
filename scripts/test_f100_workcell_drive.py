@@ -86,6 +86,10 @@ def test_pivot_trim_is_bounded_and_cannot_restart_a_stopped_base(sign):
     for _ in range(100):
         trim = turn_trim(pivot, sign*.1, .02, trim)
     assert trim == pytest.approx(sign*.06)
+    assert turn_trim(pivot, sign*.1, .02, 0., stowed=True) == pytest.approx(sign*.002)
+    travel = turn_trim(pivot, sign*.1, .02, sign*.15, stowed=True)
+    assert travel == pytest.approx(sign*.15)
+    assert turn_trim(pivot, sign*.1, .02, travel) == pytest.approx(sign*.06)
     assert turn_trim(pivot, sign*.25, .02, trim) == pytest.approx(sign*.058)
     assert turn_trim((0., 0., sign*.01), 0., .02, trim) == pytest.approx(sign*.004)
     assert turn_trim((0., 0., -sign*.15), 0., .02, trim) == pytest.approx(-sign*.003)

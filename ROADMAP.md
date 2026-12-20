@@ -2150,6 +2150,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **PyBullet Navigation delivery.** [The revised docking controller](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-navigation-delivery)
   completed the loaded Nav2 handoff, supported release and withdrawal
   in 549.48 s. Peak carry drift was 10.8 mm. The block stayed in place.
+- **December 20 upright turn.** [The revised travel controller](docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-drive-turn-2026-12-20.json)
+  reached 92.8° and 97.1° in 12 s and moved 286 and 301 mm sideways before
+  release. The extended arm keeps the loaded turn limits. Navigation
+  receipts now compare AMCL with time-matched simulator odometry when available.
 - **Remaining implementation:** reduce the 141 mm AMCL position error at
   handoff before relying on localization for final docking. Expand the
   measured map, object, sensing and navigation coverage.

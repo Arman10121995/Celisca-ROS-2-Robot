@@ -1,6 +1,7 @@
 """Pro630 arm composition onto the myAGV Pro: declared estimates, not missions."""
 import copy
 import json
+import math
 import os
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -17,7 +18,7 @@ REVISION = 'd42ff61a78122c79246623391540d75738b03b23'
 F100_REVISION = 'b8176c264e583b073e1c4293c2edb1241b20e1aa'
 
 
-def test_f100_experimental_delivery_screens_match_their_gui_reports():
+def test_f100_experimental_workcell_screens_match_their_reports():
     repo = Path(__file__).resolve().parents[3]
     robot = 'asset_elephant_myagv_pro_pro630_f100'
     overlays = yaml.safe_load((repo / 'src/robot_lab_robots/config/installed_overlays.yaml').read_text())
@@ -32,6 +33,19 @@ def test_f100_experimental_delivery_screens_match_their_gui_reports():
             assert screen['reports']
             for path in screen['reports']:
                 report = json.loads((repo / path).read_text())
+                if 'trials' in report:
+                    assert report['robot'] == robot and [report['map']] == screen['maps']
+                    assert backend == 'gazebo' and report['backend'] == 'Gazebo Harmonic / Bullet Featherstone'
+                    assert mode == report['mode'] == 'display'
+                    passes = [row for row in report['trials'].values()
+                              if row['source_description_sha256'] == screen['model_sha256']
+                              and row['measurements']['passed']]
+                    assert len(passes) >= 2
+                    for row in passes:
+                        motion = row['measurements']
+                        assert motion['lateral_at_release_m'] > .15
+                        assert motion['turn']['passed'] and motion['turn']['angle_rad'] >= math.pi / 2
+                    continue
                 result = report['result'] if 'result' in report else report['pick_place']['result']
                 assert report['robot'] == robot and report['simulator'] == backend
                 assert report['mode'] == mode and [report['map']] == screen['maps']

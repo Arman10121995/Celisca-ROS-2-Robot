@@ -90,6 +90,12 @@ robots:
           - backend: gazebo
             mode: display
             maps: [mobile_fetch_lab_f100]
+            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-drive-turn-2026-12-20.json]
+            model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
+            task: F100 upright drive repeated with strafe and turn over 90 degrees
+          - backend: gazebo
+            mode: display
+            maps: [mobile_fetch_lab_f100]
             reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-gui-fetch-2026-12-17.json]
             model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
             task: F100 delivery with the December 17 roller settings

@@ -434,6 +434,37 @@ def test_holonomic_dock_corrects_the_measured_pose_after_settling(pick_place, mo
     assert task['log'][0]['dock_recaptures'] == 1
 
 
+def test_handoff_compares_amcl_at_the_scan_stamp_without_extrapolation(pick_place):
+    from collections import deque
+
+    node = object.__new__(pick_place.PickPlace)
+    node.odom_history = deque(maxlen=512)
+    node.base_frame = 'base'
+
+    def pose(msg, ms, x, yaw):
+        msg.header.stamp.sec, ms = divmod(ms, 1000)
+        msg.header.stamp.nanosec = ms * 1_000_000
+        msg.pose.pose.position.x = x
+        msg.pose.pose.orientation.z = math.sin(yaw / 2)
+        msg.pose.pose.orientation.w = math.cos(yaw / 2)
+        return msg
+
+    node._on_odom(pose(pick_place.Odometry(), 1000, .1, math.pi-.05))
+    node._on_amcl(pose(pick_place.PoseWithCovarianceStamped(), 1050, .11, math.pi))
+    assert node._localization_at_sample() is None
+    node._on_odom(pose(pick_place.Odometry(), 1100, .12, -math.pi+.05))
+    sample = node._localization_at_sample()
+    assert sample['error_m'] == sample['yaw_error_rad'] == 0.
+    assert sample['travel_to_stop_m'] == .01 and sample['age_at_stop_s'] == .05
+    node._on_odom(pose(pick_place.Odometry(), 1500, .2, 0.))
+    node._on_amcl(pose(pick_place.PoseWithCovarianceStamped(), 1200, .14, 0.))
+    assert node._localization_at_sample() is None  # feedback gap
+    node._on_amcl(pose(pick_place.PoseWithCovarianceStamped(), 1500, .25, 0.))
+    assert node._localization_at_sample()['error_m'] == .05
+    node._on_odom(pose(pick_place.Odometry(), 0, 0., 0.))
+    assert not node.odom_history and node._localization_at_sample() is None
+
+
 def test_carry_pad_readout_distinguishes_zero_from_missing_feedback(pick_place):
     node = object.__new__(pick_place.PickPlace)
     node.min_pad_force = .7

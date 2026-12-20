@@ -425,9 +425,29 @@ The [unloaded turn check](gazebo-harmonic-drive-turn-2026-12-20.json)
 measured 295 mm lateral travel at release and 297 mm after settling.
 Open-loop wheel commands turned the chassis only 1.154 rad in 12 s.
 During pure pivots the bridge now integrates the difference between
-commanded and measured yaw rate. The extra wheel demand is limited to
-40% of the command and 0.06 rad/s of equivalent chassis rotation. Stop,
-translation and direction reversal discard accumulated error.
+commanded and measured yaw rate. With the arm extended the extra wheel
+demand is limited to 40% of the command and 0.06 rad/s of equivalent
+chassis rotation. Stop, translation and direction reversal discard
+accumulated error.
+
+The upright travel setting applies only when all six arm axes are
+within 0.05 rad of zero. It doubles the integral gain and limits extra
+yaw demand to the smaller of the requested magnitude and 0.15 rad/s.
+The same mecanum acceleration and wheel limits still apply. The loaded
+delivery below predates the upright adjustment.
+
+| Upright arm trial | Lateral travel before release | Turn in 12 s | Combined result |
+|---|---:|---:|---|
+| Open loop | 295 mm | 66.1° | Short turn |
+| Correction capped at 0.06 rad/s | 294 mm | 83.7° | Short turn |
+| Correction capped at 0.10 rad/s | 280 and 297 mm | 87.0° and 83.6° | Both turns short |
+| Faster correction capped at 0.15 rad/s | 286 and 301 mm | 92.8° and 97.1° | Both passed |
+
+Both final runs used the normal keyboard mux at 1000 Hz physics. The
+block remained stationary. Their last-second rotation after stopping
+was 0.00103 and 0.000012 rad. The 1.8 rad target corresponds to 103.1°,
+so both turns remained below the ideal command despite passing the
+90° minimum.
 
 The [PyBullet approach with a steady heartbeat](pybullet-navigation-approach-2026-12-20.json)
 stopped before descent. The base shift projected to 4.71 mm of tool
@@ -488,6 +508,12 @@ completed in **549.48 s**. It used the experimental F100 profile on
 This measures one mixed Nav2 and direct-drive delivery. The 141 mm
 localization error matters for any workflow that relies on AMCL for
 final alignment. The fetch used simulator feedback for that step.
+The original error compares the latest AMCL reading with the chassis
+at the stop. New receipts also include `localization_at_sample` when
+simulator odometry brackets the AMCL timestamp within 150 ms. Its
+`error_m` compares the two poses at the same time and
+`travel_to_stop_m` measures subsequent displacement. These fields
+were unavailable in this run.
 
 ### Reproduce the workcell drive check
 

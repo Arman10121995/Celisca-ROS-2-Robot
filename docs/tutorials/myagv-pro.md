@@ -226,6 +226,9 @@ much traction is lost. After the strafe the robot pivots for 12 seconds
 at 0.15 rad/s, then stops. Inspect `turn.angle_rad` against the requested
 1.8 rad and `turn.halt_rotation_rad` for drift. A translation pass alone
 does not qualify the turn. Keep the default 1000 Hz physics rate.
+The launch pose keeps the arm upright for this check. Extending the
+arm reduces the permitted turn correction. Do the drive check in a
+fresh simulation before trying a loaded fetch.
 
 The [roller settings and yaw correction](../status/evidence/r143-pro630-f100-2026-11-20/README.md#turning-with-the-block-and-settling-the-wrist)
 apply only in this workcell. Before departure the fetch checks for a

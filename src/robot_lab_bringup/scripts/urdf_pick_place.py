@@ -84,6 +84,7 @@ or, for the grasp of a mobile fetch, from the robot's RGB-D camera
   task with Stop.
 - Each task writes a JSON receipt under ``$ROBOT_LAB_RUNTIME_ROOT/pick-place/``.
 """
+from collections import deque
 from dataclasses import replace
 import json
 import math
@@ -320,6 +321,8 @@ class PickPlace(Node):
                 self.create_subscription(PolygonStamped, f'/{consumer}_costmap/published_footprint',
                     lambda msg, source=consumer: self._on_footprint(source, msg), qos_profile_sensor_data)
             self.amcl_pose, self.amcl_at = None, -math.inf
+            self.amcl_stamp = None
+            self.odom_history = deque(maxlen=512)
             self.create_subscription(PoseWithCovarianceStamped, '/amcl_pose', self._on_amcl, 10)
         self.base_frame = None
         self.look = dict(self.config.get('look') or {})
@@ -598,11 +601,51 @@ class PickPlace(Node):
         t = message.twist.twist
         self.base_twist = (math.hypot(t.linear.x, t.linear.y), abs(t.angular.z))
         self.base_at = _now()
+        stamp = message.header.stamp.sec + message.header.stamp.nanosec * 1e-9
+        if self.odom_history and stamp < self.odom_history[-1][0]:
+            self.odom_history.clear()
+            self.amcl_pose, self.amcl_at, self.amcl_stamp = None, -math.inf, None
+        if stamp > 0. and (not self.odom_history or stamp > self.odom_history[-1][0]):
+            self.odom_history.append((stamp, p.x, p.y, yaw))
 
     def _on_amcl(self, message):
         p, q = message.pose.pose.position, message.pose.pose.orientation
         self.amcl_pose = (p.x, p.y, math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z)))
         self.amcl_at = _now()
+        self.amcl_stamp = message.header.stamp.sec + message.header.stamp.nanosec * 1e-9
+
+    def _localization_at_sample(self):
+        """Separate AMCL error at scan time from travel since that scan."""
+        stamp = getattr(self, 'amcl_stamp', None)
+        if not stamp or not self.odom_history or self.amcl_pose is None:
+            return None
+        # Never extrapolate, interpolate through a feedback gap or join
+        # samples across a simulation restart.
+        newer = None
+        for sample in reversed(self.odom_history):
+            t, x, y, yaw = sample
+            if t > stamp:
+                newer = sample
+                continue
+            gap = 0.
+            if t < stamp:
+                if newer is None or newer[0] - t > .15:
+                    return None
+                end, x1, y1, yaw1 = newer
+                gap = end - t
+                fraction = (stamp - t) / gap
+                x += fraction * (x1 - x)
+                y += fraction * (y1 - y)
+                yaw = _wrap(yaw + fraction * _wrap(yaw1 - yaw))
+            ax, ay, heading = self.amcl_pose
+            latest, stop_x, stop_y, _ = self.odom_history[-1]
+            if not all(map(math.isfinite, (x, y, yaw, ax, ay, heading, stop_x, stop_y))):
+                return None
+            return dict(stamp_s=stamp, truth_gap_s=round(gap, 6), age_at_stop_s=round(latest-stamp, 6),
+                        amcl=[ax, ay, heading], truth=[x, y, yaw],
+                        error_m=round(math.hypot(ax-x, ay-y), 4), yaw_error_rad=round(_wrap(heading-yaw), 4),
+                        travel_to_stop_m=round(math.hypot(stop_x-x, stop_y-y), 4))
+        return None
 
     def _on_footprint(self, consumer, message):
         stamp = message.header.stamp.sec + message.header.stamp.nanosec * 1e-9
@@ -1890,6 +1933,9 @@ class PickPlace(Node):
             entry['localization_error_m'] = round(math.hypot(self.amcl_pose[0] - x, self.amcl_pose[1] - y), 4)
             entry['localization_yaw_error_rad'] = round(_wrap(self.amcl_pose[2] - yaw), 4)
             entry['localization_age_s'] = round(_now() - self.amcl_at, 2)
+            aligned = self._localization_at_sample()
+            if aligned is not None:
+                entry['localization_at_sample'] = aligned
         task['log'].append(entry)
         if not accepted:
             reason = 'Nav2 rejected the goal' if status == 'rejected' else 'Nav2 ended with status %d' % status

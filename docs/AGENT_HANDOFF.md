@@ -7,9 +7,12 @@ and limited yaw correction with an extended arm. After rebuilding the
 adapter check that RViz receives file URIs. For PyBullet Navigation,
 source the workspace and confirm `FollowPath.max_speed_xy` is 0.075
 and `FollowPath.max_vel_theta` is 0.15 on `/controller_server`.
-Check both dedicated pads through transit. A handoff needs the matching
-action result and a measured dock. Require the block to stay supported
-while the chassis backs away before recording delivery.
+The [measured PyBullet delivery](status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-navigation-delivery)
+needed a 0.014 m/s docking floor after loaded scaling. Keep the
+5 mm tolerance. The 141 mm error compares the latest AMCL sample to
+truth at handoff. Compare `localization_at_sample.error_m` against
+`travel_to_stop_m` in the next receipt before tuning the particle filter. Check both
+dedicated pads through transit and block stability during withdrawal.
 
 December 19 cylinder follow-up. For [TIAGo can deliveries](status/evidence/r57-workcell-rgbd-2026-12-18/README.md#tiago-upright-cylinder)
 keep the 180 mm Isaac cylinder approach and intersect the planning
