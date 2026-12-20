@@ -138,6 +138,16 @@ For the block pose from the head camera instead of the simulator, add
 controls). After docking, the head turns to the profile's `look` pose and
 the grasp waits for three RGB-D fits within 10 mm of their median. This passed 3/3
 on PyBullet and 3/3 on Isaac, and once on each with Nav2 in the walled lab.
-The estimate was within 2.2 mm of the block. Placement can be up to 10 mm
-off the plan, because the block in the jaws is not re-measured. Other
-objects are not measured yet.
+The estimate was within 2.2 mm of the block.
+
+The carry can slide the block in the jaws (7-10 mm in two December 20
+PyBullet runs). So in camera mode the Stretch 3 now measures the held block
+again at the drop table, with its gripper D405, before it plans the place
+(`pick_place.held_look`). The D405 is the PyBullet and Isaac wrist camera
+(`/wrist_camera/...`), rendered only during that phase. The grasp sits
+35 mm above the block's centre so the D405 sees the block's whole top face.
+Measured ([receipt](../status/evidence/r59-stretch-held-look-2026-12-20/README.md)):
+3/3 on PyBullet and 3/3 on Isaac, and once on Isaac with Nav2. The held fit
+was 0.6-2.2 mm from the block and the place 0.4-4.2 mm from the plan.
+PyBullet's fit sits about 2 mm off along the jaws. Other objects are not
+measured yet.

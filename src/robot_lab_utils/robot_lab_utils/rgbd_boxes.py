@@ -119,7 +119,13 @@ def estimate_box(rgb,depth,k,distortion,world_from_camera,binding):
     return estimate_primitive(rgb, depth, k, distortion, world_from_camera, binding)
 
 
-def estimate_primitive(rgb,depth,k,distortion,world_from_camera,binding):
+def estimate_primitive(rgb,depth,k,distortion,world_from_camera,binding,*,held=False):
+    """Pose of the declared object from its complete visible top face.
+
+    *held*: the object hangs in a gripper and its sides may run past the image
+    edge of a camera on the wrist (the Stretch 3 gripper D405 sees the top of
+    a block in its jaws). Then only the top face must lie inside the image.
+    """
     import cv2
     rgb=np.asarray(rgb);depth=np.asarray(depth);k=np.asarray(k,dtype=float)
     world=np.asarray(world_from_camera,dtype=float);distortion=np.asarray(distortion,dtype=float)
@@ -150,7 +156,7 @@ def estimate_primitive(rgb,depth,k,distortion,world_from_camera,binding):
         _, labels, stats, _ = cv2.connectedComponentsWithStats(combined)
         label = labels[post][0]
     x,y,width,height,_=stats[label]
-    if min(width,height)<12 or x<2 or y<2 or x+width>rgb.shape[1]-2 or y+height>rgb.shape[0]-2:
+    if min(width,height)<12 or (not held and (x<2 or y<2 or x+width>rgb.shape[1]-2 or y+height>rgb.shape[0]-2)):
         raise ValueError('Object too small or clipped by the image boundary')
     ys,xs=np.nonzero(labels==label);values=depth[ys,xs].astype(float)
     valid=np.isfinite(values)&(values>=.08)&(values<=3.)
@@ -164,6 +170,9 @@ def estimate_primitive(rgb,depth,k,distortion,world_from_camera,binding):
     top_mask=np.abs(points[:,2]-np.percentile(points[:,2],95))<=band
     top=points[top_mask]
     if len(top)<50:raise ValueError('Insufficient visible top-face depth points')
+    if held and (xs[top_mask].min()<2 or ys[top_mask].min()<2 or xs[top_mask].max()>rgb.shape[1]-3
+                 or ys[top_mask].max()>rgb.shape[0]-3):
+        raise ValueError('Top face clipped by the image boundary')
     pixel_hull=cv2.convexHull(np.column_stack((xs[top_mask],ys[top_mask])).astype(np.float32))
     if len(top)*stride<.7*cv2.contourArea(pixel_hull):raise ValueError('Top-face color coverage is incomplete')
     center=top.mean(axis=0);_,singular,vectors=np.linalg.svd(top-center,full_matrices=False)
@@ -177,7 +186,14 @@ def estimate_primitive(rgb,depth,k,distortion,world_from_camera,binding):
         yaw, symmetry = 0., None  # rotations of a circular lid are indistinguishable
         shape, description = 'cylinder', 'Known-size upright colored cylinder'
     else:
-        centre, observed, yaw, symmetry = _fit_box_top(top, hull, known)
+        try:
+            centre, observed, yaw, symmetry = _fit_box_top(top, hull, known)
+            hidden = 0.
+        except ValueError as exc:
+            if not held or 'does not match' not in str(exc):
+                raise
+            centre, observed, yaw, symmetry, hidden = _complete_held_top(
+                top, known, depth, k, distortion, world, band)
         shape, description = 'box', 'Known-size upright colored box'
     position = [float(centre[0]), float(centre[1]), float(np.median(top[:, 2]) - known[2] / 2)]
     pixel_bound = float(np.max(values) / min(k[0, 0], k[1, 1]))
@@ -212,6 +228,7 @@ def estimate_primitive(rgb,depth,k,distortion,world_from_camera,binding):
         orientation_wxyz=Rotation.from_euler('z',yaw).as_quat()[[3,0,1,2]].tolist(),
         pose_reference=reference,position_std_bound_m=bound,
         observed_top_size_m=observed.tolist(),top_points=len(top),yaw_symmetry_order=symmetry,
+        **({'hidden_top_edge_m': round(hidden, 4)} if binding.get('shape', 'box') != 'cylinder' and hidden else {}),
         scope=description+'; declared depth/pixel bound, not calibrated covariance')
 
 
@@ -226,6 +243,61 @@ def _fit_cylinder_lid(hull, known_diameter):
     if cv2.contourArea(hull) < .80 * expected_area:
         raise ValueError('Cylinder lid is incomplete or occluded')
     return centre, diameter
+
+
+def _complete_held_top(top, known, depth, k, distortion, world, band):
+    """A held box whose top face a finger cuts short on one side: anchor it at the visible opposite edge.
+
+    One side must match the known size and the other be short by at most 40 %. The missing strip is tested on
+    each end in the image: on the hidden end something nearer the camera covers it (the finger), on the open end
+    the depth lies beyond the face. Exactly one hidden end is required. Returns _fit_box_top's values and the
+    hidden width; observed stays the measured (short) size, so the uncertainty bound keeps that half width.
+    """
+    import cv2
+
+    rectangle = cv2.minAreaRect(top[:, :2].astype(np.float32))
+    sides = cv2.boxPoints(rectangle).astype(float)
+    axes = [sides[1]-sides[0], sides[2]-sides[1]]
+    lengths = np.array([np.linalg.norm(axis) for axis in axes])
+    if abs(lengths[0]-known[0])+abs(lengths[1]-known[1]) > abs(lengths[1]-known[0])+abs(lengths[0]-known[1]):
+        axes, lengths = axes[::-1], lengths[::-1]
+    tolerance = np.maximum(.003, known[:2]*.12)
+    error = lengths - known[:2]
+    short = int(np.argmin(error))
+    if (abs(error[1-short]) > tolerance[1-short] or not -.4*known[short] <= error[short] < -tolerance[short]):
+        raise ValueError('Visible rectangle does not match known box dimensions')
+    missing = float(-error[short])
+    direction = axes[short]/lengths[short]
+    along = axes[1-short]/lengths[1-short]
+    centre = np.asarray(rectangle[0], dtype=float)
+    z = float(np.median(top[:, 2]))
+    camera_from_world = np.linalg.inv(world)
+    hidden_ends = []
+    for sign in (1., -1.):
+        offsets = [sign*(lengths[short]/2 + t*missing)*direction + a*lengths[1-short]*along
+                   for t in (.25, .5, .75) for a in np.linspace(-.35, .35, 5)]
+        points = np.array([[*(centre+o), z] for o in offsets])
+        local = points @ camera_from_world[:3, :3].T + camera_from_world[:3, 3]
+        pixels, _ = cv2.projectPoints(local, np.zeros(3), np.zeros(3), k, distortion)
+        pixels = np.rint(pixels.reshape(-1, 2)).astype(int)
+        inside = ((pixels[:, 0] >= 0) & (pixels[:, 0] < depth.shape[1]) & (pixels[:, 1] >= 0)
+                  & (pixels[:, 1] < depth.shape[0]) & (local[:, 2] > 0))
+        if not np.all(inside):
+            raise ValueError('Top face clipped by the image boundary')
+        seen = depth[pixels[:, 1], pixels[:, 0]].astype(float)
+        nearer = np.isfinite(seen) & (seen < local[:, 2] - band)
+        if np.mean(nearer) >= .8:
+            hidden_ends.append(sign)
+        elif np.mean(nearer) > .2:
+            raise ValueError('Held top face partly covered on an ambiguous side')
+    if len(hidden_ends) != 1:
+        raise ValueError('Visible rectangle does not match known box dimensions')
+    centre = centre + hidden_ends[0]*missing/2*direction
+    square = abs(known[0]-known[1]) < 1e-6
+    period = math.pi/2 if square else math.pi
+    edge = axes[0]
+    yaw = (math.atan2(edge[1], edge[0])+period/2) % period-period/2
+    return centre, lengths, yaw, 4 if square else 2, missing
 
 
 def _fit_box_top(top, hull, known):

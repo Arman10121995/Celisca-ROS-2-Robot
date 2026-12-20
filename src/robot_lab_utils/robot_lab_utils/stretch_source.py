@@ -103,9 +103,18 @@ def check_source(root):
     caster = root.find("link[@name='caster_link']/collision/geometry/sphere")
     if caster is None or float(caster.get('radius')) != .032:
         raise ValueError('Unexpected Stretch caster')
-    for name in ('laser', 'base_imu', 'camera_color_frame', 'camera_color_optical_frame'):
+    for name in ('laser', 'base_imu', 'camera_color_frame', 'camera_color_optical_frame',
+                 'gripper_camera_color_frame', 'gripper_camera_color_optical_frame'):
         if root.find("link[@name='%s']" % name) is None:
             raise ValueError('Missing Stretch sensor frame: '+name)
+
+
+# Gripper D405 colour optics (Intel: 87 deg horizontal, 7 cm minimum depth) at its 424x240 mode and the lab's 5 Hz,
+# as the URDF bridges' wrist camera: it sees the top of a block held in the jaws.
+GRIPPER_CAMERA = dict(wrist_camera_link_name='gripper_camera_color_frame',
+                      wrist_camera_optical_frame='gripper_camera_color_optical_frame', wrist_camera_width=424,
+                      wrist_camera_height=240, wrist_camera_rate=5., wrist_camera_horizontal_fov=1.5184,
+                      wrist_camera_near=.07, wrist_camera_far=2.)
 
 
 def portable_description(root):
@@ -180,7 +189,7 @@ def portable_description(root):
     return sensor_parameters(dict(laser_link_name='laser', scan_samples=640, scan_rate=5., scan_range_min=.15,
         scan_range_max=12., camera_link_name=camera_frame, camera_optical_frame='camera_color_optical_frame',
         camera_width=320, camera_height=240, camera_rate=5., camera_horizontal_fov=1.2043, camera_near=.28,
-        camera_far=8., imu_link_name='base_imu'), ET.tostring(root, encoding='unicode'))
+        camera_far=8., imu_link_name='base_imu', **GRIPPER_CAMERA), ET.tostring(root, encoding='unicode'))
 
 
 def contracts(root):

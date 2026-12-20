@@ -34,3 +34,24 @@ def test_original_sensor_frame_and_calibration_survive_serialization():
 def test_invalid_import_cannot_silently_advertise_a_different_sensor(config):
     with pytest.raises(ValueError):
         sensor_parameters(config, '<robot name="fixture"><link name="base"/></robot>')
+
+
+WRIST = dict(camera_link_name='head', wrist_camera_link_name='gripper_cam', wrist_camera_optical_frame='gripper_cam',
+             wrist_camera_width=424, wrist_camera_height=240, wrist_camera_rate=5., wrist_camera_horizontal_fov=1.518,
+             wrist_camera_near=.07, wrist_camera_far=2.)
+WRIST_ROBOT = '<robot name="w"><link name="head"/><link name="gripper_cam"/></robot>'
+
+
+def test_a_complete_wrist_camera_is_kept_beside_the_main_camera():
+    params = sensor_parameters(WRIST, WRIST_ROBOT)
+    assert params['wrist_camera_width'] == 424 and params['wrist_camera_far'] == 2.
+
+
+@pytest.mark.parametrize('change', [
+    {'wrist_camera_far': None}, {'camera_link_name': None}, {'wrist_camera_rate': 0.},
+    {'wrist_camera_near': 3.}, {'wrist_camera_horizontal_fov': math.pi}, {'wrist_camera_link_name': 'missing'},
+])
+def test_a_partial_or_unmounted_wrist_camera_is_refused(change):
+    config = {k: v for k, v in dict(WRIST, **change).items() if v is not None}
+    with pytest.raises(ValueError):
+        sensor_parameters(config, WRIST_ROBOT)

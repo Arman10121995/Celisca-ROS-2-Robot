@@ -382,6 +382,17 @@ class IsaacSpawner(Node):
                                camera_model.OAKD["horizontal_fov"])
         self.declare_parameter("camera_near", camera_model.OAKD["near"])
         self.declare_parameter("camera_far", camera_model.OAKD["far"])
+        # Optional second RGB-D camera on the wrist (sensor_config
+        # wrist_camera_*), camera_model.WRIST_RGBD topics, rendered only for
+        # subscribers; none by default.
+        self.declare_parameter("wrist_camera_link_name", "")
+        self.declare_parameter("wrist_camera_optical_frame", "")
+        self.declare_parameter("wrist_camera_rate", 0.0)
+        self.declare_parameter("wrist_camera_width", 0)
+        self.declare_parameter("wrist_camera_height", 0)
+        self.declare_parameter("wrist_camera_horizontal_fov", 0.0)
+        self.declare_parameter("wrist_camera_near", 0.0)
+        self.declare_parameter("wrist_camera_far", 0.0)
 
         if not self.has_parameter("use_sim_time"):
             self.declare_parameter("use_sim_time", True)
@@ -491,6 +502,7 @@ class IsaacSpawner(Node):
         self._urdf_text = ""
         self._base_frame = "base_footprint"
         self._camera = None  # camera settings once the runtime is launched
+        self._wrist_camera = None
         self._camera_error_reported = False
         self._root_offset = None  # Isaac's root body in the URDF root frame
         self._latest_gait = None  # latest gait contacts/terrain, set from event FIFO
@@ -532,6 +544,9 @@ class IsaacSpawner(Node):
             camera_request['camera_demand'] = any(
                 publisher.get_subscription_count() for publisher in
                 (self._rgb_pub, self._depth_pub, self._camera_info_pub))
+        if self._wrist_camera:
+            camera_request['wrist_camera_demand'] = any(
+                publisher.get_subscription_count() for publisher in self._wrist_pubs)
         if self._tracks is not None:
             # Belts, not wheels: /tracked/cmd_vel reaches them through TrackDrive.
             self._send_track_twist(proc, camera_request)
@@ -1018,6 +1033,7 @@ class IsaacSpawner(Node):
                 self.get_parameter("collision_from_visuals").value),
             "scan": self._scan_config(urdf),
             "camera": self._camera_config(urdf),
+            "wrist_camera": self._wrist_camera_config(urdf),
         }
         # The world is parsed here, on the ROS side, and handed over as plain
         # records: the runtime's interpreter has no ROS package index, and its
@@ -1149,6 +1165,41 @@ class IsaacSpawner(Node):
             self._camera_info_pub = self.create_publisher(
                 CameraInfo, camera_model.OAKD["info_topic"], 5)
         self._camera = config if config["rate"] > 0 else None
+        return config
+
+    def _wrist_camera_config(self, urdf_text):
+        """The optional wrist camera for the runtime; creates its publishers.
+
+        Mounted like the main camera (rigid carriers of its link); the runtime
+        renders it only while the spawner reports subscribers.
+        """
+        link = self.get_parameter("wrist_camera_link_name").value
+        rate = float(self.get_parameter("wrist_camera_rate").value)
+        if not link or rate <= 0.0:
+            return None
+        from robot_lab_utils.sim_frames import rigid_sensor_offsets
+        offsets = rigid_sensor_offsets(urdf_text, link)
+        if not offsets or self._camera is None:
+            self.get_logger().warn(
+                "Wrist camera on '%s' needs the main RGB-D camera and that link; none is published." % link)
+            return None
+        config = {
+            "rate": rate,
+            "link": link,
+            "width": int(self.get_parameter("wrist_camera_width").value),
+            "height": int(self.get_parameter("wrist_camera_height").value),
+            "horizontal_fov": float(self.get_parameter("wrist_camera_horizontal_fov").value),
+            "near": float(self.get_parameter("wrist_camera_near").value),
+            "far": float(self.get_parameter("wrist_camera_far").value),
+            "offsets": {base: [list(position), list(quaternion)]
+                        for base, (position, quaternion) in offsets.items()},
+            "rigid_carriers": list(offsets),
+        }
+        if self._wrist_camera is None:
+            self._wrist_pubs = (self.create_publisher(Image, camera_model.WRIST_RGBD["rgb_topic"], 5),
+                                self.create_publisher(Image, camera_model.WRIST_RGBD["depth_topic"], 5),
+                                self.create_publisher(CameraInfo, camera_model.WRIST_RGBD["info_topic"], 5))
+        self._wrist_camera = config
         return config
 
     def _scan_config(self, urdf_text):
@@ -1538,7 +1589,8 @@ class IsaacSpawner(Node):
         return offset
 
     def _publish_rgbd(self, event):
-        camera = self._camera
+        wrist = event.get('camera') == 'wrist'
+        camera = self._wrist_camera if wrist else self._camera
         if camera is None:
             return
         try:
@@ -1551,11 +1603,14 @@ class IsaacSpawner(Node):
             return
         t, rgb, depth = frame
         stamp = Time(sec=int(t), nanosec=int((t - int(t)) * 1e9))
-        optical = (camera_model.WORKCELL_RGBD_FRAME if 'workcell_pose' in camera
+        optical = (self.get_parameter("wrist_camera_optical_frame").value if wrist
+                   else camera_model.WORKCELL_RGBD_FRAME if 'workcell_pose' in camera
                    else self.get_parameter("camera_optical_frame").value)
-        self._rgb_pub.publish(image_msg(stamp, optical, rgb, "rgb8"))
-        self._depth_pub.publish(image_msg(stamp, optical, depth, "32FC1"))
-        self._camera_info_pub.publish(camera_info_msg(
+        rgb_pub, depth_pub, info_pub = (self._wrist_pubs if wrist else
+                                        (self._rgb_pub, self._depth_pub, self._camera_info_pub))
+        rgb_pub.publish(image_msg(stamp, optical, rgb, "rgb8"))
+        depth_pub.publish(image_msg(stamp, optical, depth, "32FC1"))
+        info_pub.publish(camera_info_msg(
             stamp, optical, camera["width"], camera["height"],
             camera["horizontal_fov"]))
 

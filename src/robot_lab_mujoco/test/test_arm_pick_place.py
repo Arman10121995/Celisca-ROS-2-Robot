@@ -122,6 +122,18 @@ def test_pick_lift_exempts_only_the_payloads_starting_support(panda, monkeypatch
     assert seen == [expected]
 
 
+def test_a_declared_grasp_raise_grips_higher_and_stays_on_the_object(panda):
+    from robot_lab_mujoco.arm_pick_place import plan_pick
+
+    scene, spec, _obstacles, obj, profile = scene_for(panda)
+    home = {name: profile['articulation']['home'][name] for name in spec.arm_joints}
+    plain = plan_pick(scene, home, obj, seeds=[home])['grasp_point'][2]
+    raised = plan_pick(scene, home, obj, seeds=[home], grasp_raise=.01)['grasp_point'][2]
+    assert raised == pytest.approx(max(plain, obj.position[2] + .01))
+    with pytest.raises(PlanningError, match='grasp raise'):
+        plan_pick(scene, home, obj, seeds=[home], grasp_raise=obj.size[2] / 2)
+
+
 def test_a_colliding_start_or_a_too_wide_object_is_refused(panda):
     scene, spec, obstacles, obj, profile = scene_for(panda)
     support = next(b for b in obstacles if b.name == 'place_table')

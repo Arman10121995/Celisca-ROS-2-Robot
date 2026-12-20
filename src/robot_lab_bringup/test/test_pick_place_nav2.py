@@ -629,12 +629,12 @@ def test_fixed_arm_starts_with_camera_and_plans_from_its_estimate(pick_place, mo
     look, arm = task['phases']
     assert look['kind'] == 'look' and look['targets'] == {}
     node._plan_arm.assert_not_called()
-    node._camera_stream.assert_called_once_with(True)
+    node._camera_stream.assert_called_once_with('head')
     task['perceived'] = {'position': [.501, -.25, .32], 'orientation_wxyz': [1., 0., 0., 0.]}
     assert node._object_pose(task, arm) == [.501, -.25, .32, 1., 0., 0., 0.]
     node._next_phase(task)
     node._plan_arm.assert_called_once_with(task, arm)
-    node._camera_stream.assert_called_with(False)
+    node._camera_stream.assert_called_with(None)
 
 
 def test_camera_streams_exist_only_during_a_look(pick_place):
@@ -643,13 +643,20 @@ def test_camera_streams_exist_only_during_a_look(pick_place):
     created, destroyed = [], []
     node.create_subscription = lambda kind, topic, callback, qos: created.append(topic) or topic
     node.destroy_subscription = destroyed.append
-    node.camera, node.camera_subs, node.camera_qos = {'rgb': 'stale'}, [], 'qos'
-    node.camera_topics = (('rgb', '/rgb', object), ('depth', '/depth', object))
-    node._camera_stream(True)
-    node._camera_stream(True)
+    node.camera, node.camera_subs, node.camera_qos, node.camera_kind = {'rgb': 'stale'}, [], 'qos', None
+    node.camera_topics = dict(head=(('rgb', '/rgb', object), ('depth', '/depth', object)),
+                              wrist=(('rgb', '/wrist/rgb', object), ('depth', '/wrist/depth', object)))
+    node._camera_stream('head')
+    node._camera_stream('head')
     assert created == ['/rgb', '/depth'] and node.camera == {}
-    node._camera_stream(False)
+    node._camera_stream(None)
     assert destroyed == ['/rgb', '/depth'] and node.camera_subs == []
+    # A held look switches straight to the wrist camera's topics.
+    node._camera_stream('head')
+    node.camera['rgb'] = 'head frame'
+    node._camera_stream('wrist')
+    assert created[-2:] == ['/wrist/rgb', '/wrist/depth'] and destroyed[-2:] == ['/rgb', '/depth']
+    assert node.camera == {} and node.camera_kind == 'wrist'
 
 
 def test_stop_waits_for_late_nav2_acceptance_and_terminal_cancel(pick_place):
@@ -938,6 +945,77 @@ def test_loaded_outline_encloses_robot_and_rotated_payload_in_base_frame(pick_pl
     assert all(polygon.covers(Point(*point)) for point in robot)
     assert polygon.covers(Point(.76, .12))
     assert polygon.bounds[2] == pytest.approx(.76+pick_place.CARRY_DRIFT)
+
+
+def test_mobile_camera_fetch_measures_the_held_object_with_the_wrist_camera(pick_place):
+    node = object.__new__(pick_place.PickPlace)
+    node.mobile, node.look, node.config = dict(pick_place.MOBILE_DEFAULTS), {'pan': 0.}, {}
+    node.held_look = {'grasp_raise_m': .03}
+    node.compound_shapes = {}
+    node.truth, node.truth_at = {'block': [1.45, 0., .575, 1., 0., 0., 0.]}, pick_place._now()
+    node.supports = {'drop': object()}
+    node.rgbd_enabled, node.rgbd_bindings = True, {'block': object()}
+    node.spec = SimpleNamespace(arm_joints=('arm',), finger_joints=('jaw',))
+    node._feedback_blocker = lambda pose_source=None: None
+    node.measured = lambda: {'arm': 0., 'jaw': 0., 'pan': 0.}
+    node._table_under = lambda name: SimpleNamespace(name='pickup')
+    node._pick_standoff = lambda task: (1., 0., 0.)
+    node._place_standoff = lambda task, xy: ((0., 1., 0.), (0., 1.5))
+    node._start_phase = Mock()
+    node.camera_topics = dict(wrist=(('rgb', '/wrist_camera/rgb/image_raw', object),))
+    node.count_publishers = Mock(return_value=0)
+    request = {'object': 'block', 'support': 'drop', 'pose_source': 'rgbd', 'transit': 'straight'}
+    with pytest.raises(ValueError, match='wrist camera'):
+        node._plan(request)
+    node.count_publishers.assert_called_once_with('/wrist_camera/rgb/image_raw')
+    node.count_publishers.return_value = 1
+    task = node._plan(request)
+    names = [phase['name'] for phase in task['phases']]
+    assert names == ['to_object', 'look', 'pick', 'carry', 'held_look', 'place', 'clear']
+    assert task['phases'][4]['camera'] == 'wrist' and 'wrist camera' in task['plan']['pose_sources']['place']
+    node.held_look = {}
+    assert 'held_look' not in [phase['name'] for phase in node._plan(request)['phases']]
+
+
+def test_held_look_replaces_the_grasp_offset_unless_it_moved_too_far(pick_place, monkeypatch):
+    import numpy as np
+
+    node = object.__new__(pick_place.PickPlace)
+    monkeypatch.setattr(pick_place, '_now', lambda: 10.)
+    rotation = np.array([[0., -1., 0.], [1., 0., 0.], [0., 0., 1.]])
+    node._measured_tcp = lambda name: (np.array([1., 2., .7]), rotation)
+    node.truth = {'block': [1.008, 2., .67, 1., 0., 0., 0.]}
+    node._next_phase, node._finish = Mock(), Mock()
+    node.measured = lambda: {}
+    node.base_twist = (.05, 0.)
+    task = dict(object='block', log=[], held_in_tool=(np.array([0., 0., -.03]), np.eye(3)))
+    phase = dict(name='held_look', targets={}, settled=None, started=9., frames_used=0, estimates=[], rejected=[])
+    node.camera = {key: (None, 9.) for key in ('rgb', 'depth', 'info')}
+    node._rgbd_estimate = Mock()
+    node._look(task, phase)
+    assert 'base to stop' in node.message and phase['settled'] is None
+    node._rgbd_estimate.assert_not_called()
+    node.base_twist = (0., 0.)
+    fit = dict(position=[1.007, 2., .67], orientation_wxyz=[1., 0., 0., 0.], camera_frame='wrist',
+               position_std_bound_m=.004)
+    node._rgbd_estimate = Mock(side_effect=[dict(fit, stamp_s=float(i), **({'hidden_top_edge_m': .006} if i == 2 else {}))
+                                            for i in range(1, 4)])
+    phase['settled'] = 1.
+    for i in range(3):
+        node.camera = {key: (None, 11. + i) for key in ('rgb', 'depth', 'info')}
+        node._look(task, phase)
+    assert all(call.kwargs == {'held': True} for call in node._rgbd_estimate.call_args_list)
+    node._next_phase.assert_called_once_with(task)
+    node._finish.assert_not_called()
+    # 7 mm along world x is 7 mm along -y of this tool.
+    np.testing.assert_allclose(task['held_in_tool'][0], [0., -.007, -.03], atol=1e-9)
+    entry = task['log'][-1]
+    assert entry['phase'] == 'held_look' and entry['correction_m'] == pytest.approx(.007)
+    assert entry['offset_in_tool_truth_m'] == pytest.approx([0., -.008, -.03])
+    assert entry['hidden_top_edge_m'] == .006
+    task['held_in_tool'] = (np.array([0., .03, -.03]), np.eye(3))
+    assert 'Placement canceled' in node._remeasure_held(task, dict(fit))
+    assert task['held_in_tool'][0][1] == .03
 
 
 def test_camera_requires_consecutive_fresh_estimates_after_rejection(pick_place, monkeypatch):

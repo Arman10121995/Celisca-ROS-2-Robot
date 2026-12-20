@@ -401,11 +401,22 @@ class PyBulletSpawner(Node):
                                camera_model.OAKD["horizontal_fov"])
         self.declare_parameter("camera_near", camera_model.OAKD["near"])
         self.declare_parameter("camera_far", camera_model.OAKD["far"])
+        # Optional second RGB-D camera on the wrist (sensor_config
+        # wrist_camera_*), on camera_model.WRIST_RGBD topics; none by default.
+        self.declare_parameter("wrist_camera_link_name", "")
+        self.declare_parameter("wrist_camera_optical_frame", "")
+        self.declare_parameter("wrist_camera_rate", 0.0)
+        self.declare_parameter("wrist_camera_width", 0)
+        self.declare_parameter("wrist_camera_height", 0)
+        self.declare_parameter("wrist_camera_horizontal_fov", 0.0)
+        self.declare_parameter("wrist_camera_near", 0.0)
+        self.declare_parameter("wrist_camera_far", 0.0)
 
         # State
         self._robot_id = -1
         self._link_idx = {}
         self._camera = None
+        self._wrist_camera, self._wrist_cam_pose = None, None
         self._base_frame = "base_footprint"
         # Root link frame in PyBullet's base (inertial) frame; see _base_link_pose.
         self._base_inertial_offset = None
@@ -1127,6 +1138,7 @@ class PyBulletSpawner(Node):
                                                  _MAX_LATERAL_FRICTION))
                             for link in applied))
         self._camera = self._camera_setup()
+        self._wrist_camera = self._wrist_camera_setup()
         if self.get_parameter("laser_link_name").value not in self._link_idx:
             # The scan is cast from above the root link; give it that frame.
             self._scan_frame_tf = publish_fallback_scan_frame(
@@ -1189,7 +1201,7 @@ class PyBulletSpawner(Node):
                 self.get_logger().warn(
                     f"Mirror render client unavailable ({e}); "
                     "RGB-D camera disabled")
-                self._camera = None
+                self._camera = self._wrist_camera = None
                 if self._render_client >= 0:
                     try:
                         p.disconnect(physicsClientId=self._render_client)
@@ -1584,6 +1596,9 @@ class PyBulletSpawner(Node):
                 if self._camera['link'] >= 0:
                     state = p.getLinkState(self._robot_id, self._camera['link'], computeForwardKinematics=True)
                     self._cam_pose = (list(state[4]), list(state[5]))
+                if self._wrist_camera is not None:
+                    state = p.getLinkState(self._robot_id, self._wrist_camera['link'], computeForwardKinematics=True)
+                    self._wrist_cam_pose = (list(state[4]), list(state[5]))
                 self._free_poses = {name: p.getBasePositionAndOrientation(uid)
                                     for name, uid in self._free_bodies.items()}
                 self._free_poses.update({'actor__' + track.actor['name']: p.getBasePositionAndOrientation(uid)
@@ -1901,6 +1916,37 @@ class PyBulletSpawner(Node):
             % (link, camera["width"], camera["height"], rate))
         return camera
 
+    def _wrist_camera_setup(self):
+        """The optional wrist camera's settings and publishers, or None.
+
+        It renders from the main camera's mirror client, so it needs the main
+        camera. Its link moves with the arm; the pose follows each snapshot.
+        """
+        link = self.get_parameter("wrist_camera_link_name").value
+        rate = float(self.get_parameter("wrist_camera_rate").value)
+        if not link or rate <= 0.0:
+            return None
+        if self._camera is None or link not in self._link_idx:
+            self.get_logger().warn(
+                "Wrist camera on '%s' needs the main RGB-D camera and that link; none is published." % link)
+            return None
+        camera = {
+            "link": self._link_idx[link],
+            "rate": rate,
+            "frame": self.get_parameter("wrist_camera_optical_frame").value,
+            "width": int(self.get_parameter("wrist_camera_width").value),
+            "height": int(self.get_parameter("wrist_camera_height").value),
+            "horizontal_fov": float(self.get_parameter("wrist_camera_horizontal_fov").value),
+            "near": float(self.get_parameter("wrist_camera_near").value),
+            "far": float(self.get_parameter("wrist_camera_far").value),
+        }
+        camera["pubs"] = (self.create_publisher(Image, camera_model.WRIST_RGBD["rgb_topic"], 5),
+                          self.create_publisher(Image, camera_model.WRIST_RGBD["depth_topic"], 5),
+                          self.create_publisher(CameraInfo, camera_model.WRIST_RGBD["info_topic"], 5))
+        self.get_logger().info("Wrist RGB-D camera on '%s': %dx%d at %.1f Hz, rendered only for subscribers"
+                               % (link, camera["width"], camera["height"], rate))
+        return camera
+
     def _camera_loop(self):
         """Render and publish RGB-D from the mirror client (R8.1).
 
@@ -1910,65 +1956,78 @@ class PyBulletSpawner(Node):
         state snapshot into the dedicated render client, so the image is
         geometrically faithful to the simulated world.  The publish gate
         uses sim time so the stamped camera_rate contract holds in sim
-        seconds regardless of render duration.
+        seconds regardless of render duration.  A wrist camera has its own
+        gate and topics.
         """
-        camera = self._camera
-        camera_dt = 1.0 / max(camera["rate"], 0.1)
-        last_sim = -camera_dt
+        views = [dict(camera=self._camera, pose=lambda: self._cam_pose,
+                      pubs=(self._rgb_pub, self._depth_pub, self._camera_info_pub))]
+        if self._wrist_camera is not None:
+            views.append(dict(camera=self._wrist_camera, pose=lambda: self._wrist_cam_pose,
+                              pubs=self._wrist_camera["pubs"]))
+        for view in views:
+            view["dt"] = 1.0 / max(view["camera"]["rate"], 0.1)
+            view["last"] = -view["dt"]
         while self._running and rclpy.ok():
-            # A reset rewinds sim time; re-arm so the first post-reset frame
-            # flows immediately.
-            last_sim = min(last_sim, self._sim_t)
-            if (self._cam_pose is None or self._render_client < 0
-                    or self._sim_t - last_sim < camera_dt):
+            served = False
+            for view in views:
+                # A reset rewinds sim time; re-arm so the first post-reset
+                # frame flows immediately.
+                view["last"] = min(view["last"], self._sim_t)
+                pose = view["pose"]()
+                if (pose is None or self._render_client < 0
+                        or self._sim_t - view["last"] < view["dt"]):
+                    continue
+                view["last"] = self._sim_t
+                served = True
+                try:
+                    self._publish_view(view["camera"], pose, *view["pubs"])
+                except Exception:
+                    # Shutting down: the physics client may already be gone.
+                    if not rclpy.ok() or not self._running:
+                        return
+                    raise
+            if not served:
                 time.sleep(0.002)
-                continue
-            last_sim = self._sim_t
-            try:
-                want_rgb = self._rgb_pub.get_subscription_count() > 0
-                want_depth = self._depth_pub.get_subscription_count() > 0
-                want_info = self._camera_info_pub.get_subscription_count() > 0
-                if not (want_rgb or want_depth or want_info):
-                    continue
-                # Stamp at the snapshot moment: the image reflects this sim
-                # time, and consecutive stamps then honour the camera_rate
-                # interval exactly regardless of render duration.
-                stamp = self._stamp()
-                if not (want_rgb or want_depth):
-                    self._camera_info_pub.publish(camera_info_msg(
-                        stamp, camera["frame"], camera["width"], camera["height"],
-                        camera["horizontal_fov"], camera_model.TINY_RENDERER))
-                    continue
-                p.resetBasePositionAndOrientation(
-                    self._render_robot_id, self._bpos, self._born,
-                    physicsClientId=self._render_client)
-                for jn, jp, jv in zip(self._joint_names, self._jpos,
-                                      self._jvel):
-                    ji = self._render_joint_idx.get(jn)
-                    if ji is not None:
-                        p.resetJointState(self._render_robot_id, ji, jp, jv,
-                                          physicsClientId=self._render_client)
-                for name, (position, orientation) in self._free_poses.items():
-                    uid = self._mirror_free_bodies.get(name)
-                    if uid is not None:
-                        p.resetBasePositionAndOrientation(uid, position, orientation,
-                                                          physicsClientId=self._render_client)
-                rgb, depth = _render_rgbd(
-                    self._cam_pose[0], self._cam_pose[1], camera,
-                    client=self._render_client)
-                if want_rgb:
-                    self._rgb_pub.publish(image_msg(stamp, camera["frame"], rgb, "rgb8"))
-                if want_depth:
-                    self._depth_pub.publish(image_msg(stamp, camera["frame"], depth, "32FC1"))
-                # TinyRenderer's optical axis is at (w / 2, h / 2 - 1).
-                self._camera_info_pub.publish(camera_info_msg(
-                    stamp, camera["frame"], camera["width"], camera["height"],
-                    camera["horizontal_fov"], camera_model.TINY_RENDERER))
-            except Exception:
-                # Shutting down: the physics client may already be gone.
-                if not rclpy.ok() or not self._running:
-                    break
-                raise
+
+    def _publish_view(self, camera, pose, rgb_pub, depth_pub, info_pub):
+        """Render one camera for its subscribers; nothing without any."""
+        want_rgb = rgb_pub.get_subscription_count() > 0
+        want_depth = depth_pub.get_subscription_count() > 0
+        want_info = info_pub.get_subscription_count() > 0
+        if not (want_rgb or want_depth or want_info):
+            return
+        # Stamp at the snapshot moment: the image reflects this sim
+        # time, and consecutive stamps then honour the camera_rate
+        # interval exactly regardless of render duration.
+        stamp = self._stamp()
+        if not (want_rgb or want_depth):
+            info_pub.publish(camera_info_msg(
+                stamp, camera["frame"], camera["width"], camera["height"],
+                camera["horizontal_fov"], camera_model.TINY_RENDERER))
+            return
+        p.resetBasePositionAndOrientation(
+            self._render_robot_id, self._bpos, self._born,
+            physicsClientId=self._render_client)
+        for jn, jp, jv in zip(self._joint_names, self._jpos,
+                              self._jvel):
+            ji = self._render_joint_idx.get(jn)
+            if ji is not None:
+                p.resetJointState(self._render_robot_id, ji, jp, jv,
+                                  physicsClientId=self._render_client)
+        for name, (position, orientation) in self._free_poses.items():
+            uid = self._mirror_free_bodies.get(name)
+            if uid is not None:
+                p.resetBasePositionAndOrientation(uid, position, orientation,
+                                                  physicsClientId=self._render_client)
+        rgb, depth = _render_rgbd(pose[0], pose[1], camera, client=self._render_client)
+        if want_rgb:
+            rgb_pub.publish(image_msg(stamp, camera["frame"], rgb, "rgb8"))
+        if want_depth:
+            depth_pub.publish(image_msg(stamp, camera["frame"], depth, "32FC1"))
+        # TinyRenderer's optical axis is at (w / 2, h / 2 - 1).
+        info_pub.publish(camera_info_msg(
+            stamp, camera["frame"], camera["width"], camera["height"],
+            camera["horizontal_fov"], camera_model.TINY_RENDERER))
 
     def _base_link_pose(self):
         """World pose of the root link frame, not of its centre of mass.

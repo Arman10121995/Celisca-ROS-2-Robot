@@ -519,4 +519,8 @@ choices.
 | 12-20 | R5.8 | Declared a separate Isaac grasp for the LEAP bench instead of one grasp for both backends | No common grasp held with margin: any thumb roll drops the block on PyBullet, and roll 0 at MCP 1.72 or more pins the Isaac thumb on its stop |
 | 12-20 | R5.8 | Diagnosed in the lab on Isaac, not offline on PyBullet | PyBullet never showed the push; the lab probe with block truth showed the in-air probe had closed on the block |
 | 12-20 | R5.8 | Did not change Isaac self-collision | As imported, PhysX self-collision is off, as the importer intends; forcing it on did not move the thumb |
+| 12-20 | R5.9 | Measured the held block with the gripper D405, not the head camera | The top-down grasp puts the wrist over the block's top face for the head; the D405 looks down between the fingers |
+| 12-20 | R5.9 | Gripped the block 35 mm above its centre in camera mode only | Gripped at its centre, the top face falls off the D405 frame; truth-pose fetches keep the validated centre grasp |
+| 12-20 | R5.9 | Completed a finger-hidden top edge instead of rejecting it | Two PyBullet Nav2 fetches lost 5-6 mm of the face to a finger; the open edge and the known size still locate it, and an ambiguous side is refused |
+| 12-20 | R5.9 | Left Nav2 in the open fetch lab open | 513 of 640 lidar beams return nothing there; the walled lab covers Nav2 transit |
 | 12-20 | R5.8 | Adopted the 12-19 flatter Allegro grasp for PyBullet only | Per-backend grasps were now the LEAP's pattern; it widens the PyBullet tilt margin from 0.01-0.03 to 0.07 rad, and Isaac keeps the grasp that passes there |

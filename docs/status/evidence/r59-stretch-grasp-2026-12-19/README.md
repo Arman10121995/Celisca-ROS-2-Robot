@@ -275,3 +275,8 @@ Nav2 transit in the open fetch lab (localization), re-measuring the carried
 block before the place in camera mode (the gripper D405 frame exists), other
 objects and widths away from 40 mm, and the native MuJoCo Stretch on the
 same task.
+
+**Update (2026-12-20).** Camera fetches now measure the carried block with
+the gripper D405 before the place
+([held look](../r59-stretch-held-look-2026-12-20/README.md)). The
+measurements above are unchanged.

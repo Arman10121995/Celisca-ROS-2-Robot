@@ -28,6 +28,16 @@ OAKD = {
     "info_topic": "/oakd/rgb/camera_info",
 }
 
+# A second robot camera on the wrist or gripper (sensor_config wrist_camera_*,
+# e.g. the Stretch 3 gripper D405), rendered by the URDF bridges only while
+# something subscribes. Its link and optics come from the robot; the topics
+# are fixed.
+WRIST_RGBD = {
+    "rgb_topic": "/wrist_camera/rgb/image_raw",
+    "depth_topic": "/wrist_camera/depth/image_raw",
+    "info_topic": "/wrist_camera/rgb/camera_info",
+}
+
 # Scalar-first rotation from the camera link (x forward, y left, z up) to an
 # OpenGL-style camera frame (x right, y up, looking along -z).
 LINK_TO_OPENGL_CAMERA = (0.5, 0.5, -0.5, -0.5)

@@ -59,6 +59,9 @@ def test_contract_couples_telescope_and_fingers(tmp_path):
     assert contract.grip_squeeze == .012
     assert drive['wheel_separation'] == .3153 and math.isclose(drive['pybullet_expected_mass_kg'], 24.7894446, abs_tol=1e-6)
     assert sensors['laser_link_name'] == 'laser' and sensors['imu_link_name'] == 'base_imu'
+    # The gripper D405 is the wrist camera, on its source frames.
+    assert sensors['wrist_camera_optical_frame'] == 'gripper_camera_color_optical_frame'
+    assert sensors['wrist_camera_width'] == 424 and sensors['wrist_camera_near'] == .07
     # Open/Close presets inside the stroke; the GUI's jaw opening converts both ways.
     from robot_lab_utils.urdf_articulation import grip_aperture_interpolate, grip_aperture_samples
     aperture = grip_aperture_samples(articulation, 'joint_gripper_finger_right')

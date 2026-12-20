@@ -343,14 +343,15 @@ def _camera_mount(camera_cfg, robot, stage):
     return parent, offset[0], _multiply_wxyz(offset[1], _LINK_TO_USD_CAMERA)
 
 
-def _prepare_camera(cfg, dt, robot, stage):
+def _prepare_camera(cfg, dt, robot, stage, key="camera", prim_name="robot_lab_rgbd"):
     """USD camera plus replicator annotators, or None when there is no camera.
 
     The camera is parented to the camera link prim when the importer kept
     one, otherwise to the nearest retained rigid carrier. Legacy configs
-    without carrier metadata retain their original root-body mount.
+    without carrier metadata retain their original root-body mount. *key*
+    selects the main camera or the optional wrist camera.
     """
-    camera_cfg = cfg.get("camera") or {}
+    camera_cfg = cfg.get(key) or {}
     rate = float(camera_cfg.get("rate", 0.0) or 0.0)
     if rate <= 0.0:
         return None
@@ -365,7 +366,7 @@ def _prepare_camera(cfg, dt, robot, stage):
     horizontal, vertical = _camera_apertures(
         camera_cfg["horizontal_fov"], width, height, focal_length)
     camera = UsdGeom.Camera.Define(
-        stage, parent.GetPath().AppendChild("robot_lab_rgbd"))
+        stage, parent.GetPath().AppendChild(prim_name))
     camera.CreateFocalLengthAttr(focal_length)
     camera.CreateHorizontalApertureAttr(horizontal)
     camera.CreateVerticalApertureAttr(vertical)
@@ -391,7 +392,18 @@ def _prepare_camera(cfg, dt, robot, stage):
            "msg": "RGB-D camera %s: %dx%d every %d steps"
                   % (camera.GetPath(), width, height, every)})
     return {"rgb": rgb, "depth": depth, "every": every, "width": width,
-            "height": height, "far": float(camera_cfg["far"])}
+            "height": height, "far": float(camera_cfg["far"]), "product": render_product}
+
+
+def _set_camera_updates(camera, enabled):
+    """Pause or resume a camera's render product; returns whether it renders."""
+    try:
+        camera["product"].hydra_texture.set_updates_enabled(bool(enabled))
+    except Exception as exc:  # noqa: BLE001 - an older replicator keeps rendering
+        _emit({"event": "log", "msg": "Camera render updates cannot be switched (%s); it keeps rendering" % exc})
+        camera["switchable"] = False
+        return True
+    return bool(enabled)
 
 
 def _author_passive_springs(stage, springs):
@@ -1011,6 +1023,7 @@ class _StdinReader(threading.Thread):
         self.terrain_enabled = False
         self.operator_id = ''
         self.camera_demand = True
+        self.wrist_camera_demand = False
 
     def run(self):
         try:
@@ -1026,6 +1039,8 @@ class _StdinReader(threading.Thread):
                     continue
                 if isinstance(msg.get('camera_demand'), bool):
                     self.camera_demand = msg['camera_demand']
+                if isinstance(msg.get('wrist_camera_demand'), bool):
+                    self.wrist_camera_demand = msg['wrist_camera_demand']
                 if isinstance(msg.get("amphibious_cmd"), dict):
                     if msg["amphibious_cmd"]:
                         self.amphibious_cmd.append(msg["amphibious_cmd"])
@@ -2244,6 +2259,7 @@ def _run_stage(app, reader, cfg, state):
     stage_obj = stage_utils.get_current_stage()
     scan = None
     camera = None
+    wrist, wrist_rendering = None, False
     robot = None
     dof_names = []
     gait_observation=None
@@ -2418,6 +2434,14 @@ def _run_stage(app, reader, cfg, state):
         except Exception as exc:
             camera = None
             _emit({"event": "log", "msg": "RGB-D camera unavailable: %s" % exc})
+        if camera is not None and cfg.get('wrist_camera'):
+            try:
+                wrist = _prepare_camera(cfg, dt, robot, stage_obj, 'wrist_camera', 'robot_lab_wrist_rgbd')
+            except Exception as exc:
+                _emit({"event": "log", "msg": "Wrist RGB-D camera unavailable: %s" % exc})
+            else:
+                # Rendered only while the spawner reports subscribers.
+                wrist_rendering = _set_camera_updates(wrist, False)
 
     wheel_radius = float(cfg.get("wheel_radius", 0.033))
     wheel_separation = float(cfg.get("wheel_separation", 0.17))
@@ -2604,6 +2628,11 @@ def _run_stage(app, reader, cfg, state):
             _move_actors(actors, sim_step * dt)
         camera_active = camera is not None and (not on_demand or reader.camera_demand)
         camera_due = camera_active and (sim_step + 1) % camera['every'] == 0
+        wrist_due = False
+        if wrist is not None:
+            if wrist.get('switchable', True) and reader.wrist_camera_demand != wrist_rendering:
+                wrist_rendering = _set_camera_updates(wrist, reader.wrist_camera_demand)
+            wrist_due = reader.wrist_camera_demand and (sim_step + 1) % wrist['every'] == 0
         if headless:
             # Keep every physics/control step. Render only when a camera
             # sample is due (or periodically to service Kit without a camera).
@@ -2613,8 +2642,8 @@ def _run_stage(app, reader, cfg, state):
             # temporal accumulation and anti-aliasing see more than one
             # sample of it before the annotators are read.
             world.step(render=False)
-            if camera_due or (not camera_active and (sim_step + 1) % idle_every == 0):
-                for _ in range(render_subframes if camera_due else 1):
+            if camera_due or wrist_due or (not camera_active and (sim_step + 1) % idle_every == 0):
+                for _ in range(render_subframes if camera_due or wrist_due else 1):
                     world.render()
         else:
             world.step(render=True)
@@ -2711,6 +2740,17 @@ def _run_stage(app, reader, cfg, state):
             else:
                 if frame is not None:
                     frame.update(event="rgbd", t=t)
+                    _emit(frame)
+        if wrist_due:
+            try:
+                frame = _encode_rgbd(wrist["rgb"].get_data(), wrist["depth"].get_data(),
+                                     wrist["width"], wrist["height"], wrist["far"])
+            except Exception as exc:
+                _emit({"event": "log", "msg": "Wrist RGB-D camera disabled after read failure: %s" % exc})
+                wrist = None
+            else:
+                if frame is not None:
+                    frame.update(event="rgbd", camera="wrist", t=t)
                     _emit(frame)
 
     if grip_contacts is not None:

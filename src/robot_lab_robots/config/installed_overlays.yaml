@@ -737,6 +737,11 @@ robots:
       # Head D435i aimed at a docked object (arm plane, 0.50 m reach, a 0.5 m
       # table): the colour frame's axis within 0.1 deg of it, 0.84 m away.
       look: {joint_head_pan: -1.62, joint_head_tilt: -0.99}
+      # Camera fetches measure the held block again with the gripper D405
+      # (the wrist camera) at the drop table: the carry slid it 7-10 mm in
+      # the jaws. Gripped 35 mm above its centre, the 40 mm block's whole top
+      # face is in the D405 frame (offline PyBullet render, 2026-12-20).
+      held_look: {grasp_raise_m: 0.035}
       # Mobile fetch (2026-12-19): the base docks parallel to the table edge
       # with the object in the arm's plane (arm_mount: the reach frame at base
       # x = -0.0206 m, facing -y), and the telescope retracts after the lift so

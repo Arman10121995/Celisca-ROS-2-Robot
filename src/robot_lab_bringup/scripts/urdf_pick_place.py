@@ -77,6 +77,13 @@ or, for the grasp of a mobile fetch, from the robot's RGB-D camera
 - The node subscribes to the RGB-D streams only during a look phase. The
   PyBullet and Isaac cameras render only for subscribers, and rendering
   halves PyBullet's speed for the rest of the task.
+- With ``pick_place.held_look`` (a robot with a wrist camera, the Stretch 3
+  gripper D405) a ``held_look`` phase after the carry fits the held object's
+  top face in the wrist camera (``estimate_primitive(held=True)``) and
+  replaces the grasp-time offset with that measurement before the place is
+  planned. ``held_look.grasp_raise_m`` grips that much above the object's
+  centre so the camera sees its whole top. An offset change above
+  ``HELD_LOOK_MAX_CORRECTION`` stops the task.
 
 **Stopping and receipts**
 
@@ -158,6 +165,7 @@ LOOK_SETTLE = 0.5       # s after the head settles before frames count
 LOOK_FRAMES = 3         # consecutive RGB-D estimates for one object pose
 LOOK_SPREAD = 0.01      # m: those estimates must lie this close to their median
 LOOK_TIMEOUT = 30.0     # s for the look phase
+HELD_LOOK_MAX_CORRECTION = 0.03  # m: a larger held-object offset change is a failed fit or a lost grip
 MOBILE_DEFAULTS = dict(reach=0.62, max_depth=0.3, back_off=0.6, approach_run=0.6, base_radius=0.35,
                        carry_radius=0.85, place_inset=0.15, nav_footprint_padding=0.01)
 
@@ -326,20 +334,24 @@ class PickPlace(Node):
             self.create_subscription(PoseWithCovarianceStamped, '/amcl_pose', self._on_amcl, 10)
         self.base_frame = None
         self.look = dict(self.config.get('look') or {})
+        self.held_look = dict(self.config.get('held_look') or {})
+        if set(self.held_look) - {'grasp_raise_m'} or not 0. <= float(self.held_look.get('grasp_raise_m', 0.)) <= .1:
+            raise ValueError('held_look takes grasp_raise_m within 0-0.1 m')
         self.rgbd_bindings = self._rgbd_bindings()
         self.workcell_rgbd = not self.mobile and self.get_parameter('workcell_rgbd').value
         self.rgbd_enabled = bool(self.rgbd_bindings and (self.workcell_rgbd or (self.mobile and self.look)))
         self.camera = {}
         if self.rgbd_enabled:
             from rclpy.qos import qos_profile_sensor_data
-            from robot_lab_utils.camera_model import OAKD
+            from robot_lab_utils.camera_model import OAKD, WRIST_RGBD
             from sensor_msgs.msg import CameraInfo, Image
             from tf2_ros import Buffer, TransformListener
             self.tf = Buffer()
             self.tf_listener = TransformListener(self.tf, self)
-            self.camera_qos, self.camera_subs = qos_profile_sensor_data, []
-            self.camera_topics = (('rgb', OAKD['rgb_topic'], Image), ('depth', OAKD['depth_topic'], Image),
-                                  ('info', OAKD['info_topic'], CameraInfo))
+            self.camera_qos, self.camera_subs, self.camera_kind = qos_profile_sensor_data, [], None
+            self.camera_topics = {kind: (('rgb', topics['rgb_topic'], Image), ('depth', topics['depth_topic'], Image),
+                                         ('info', topics['info_topic'], CameraInfo))
+                                  for kind, topics in (('head', OAKD), ('wrist', WRIST_RGBD))}
         self.create_subscription(String, '/simulation/free_bodies', self._on_truth, 10)
         # Optional truth for the tool and finger links (Isaac: trace_links).
         self.link_poses, self.link_poses_at = {}, -math.inf
@@ -791,6 +803,9 @@ class PickPlace(Node):
             missing = [n for n in self.look if self.mobile and n not in measured]
             if missing:
                 raise ValueError('no measurement for look joints %s' % missing)
+            if self.mobile and self.held_look and not self.count_publishers(self.camera_topics['wrist'][0][1]):
+                raise ValueError('The held-object re-measure needs the wrist camera; nothing publishes %s'
+                                 % self.camera_topics['wrist'][0][1])
         task = dict(phase='executing', request=request, object=name, support=support_name, lift=lift,
                     approach=approach, started=_now(), log=[], plan={}, phase_index=0, pose_source=pose_source,
                     object_start=list(self.truth[name][:3]),
@@ -833,6 +848,11 @@ class PickPlace(Node):
             task['plan']['pose_sources'] = dict(
                 navigation='truth: the object table and standoff', grasp='rgbd: head camera estimate',
                 place='rgbd: grasp-time object offset carried by the measured arm', judged_by='truth')
+            if self.held_look:
+                place = next(i for i, phase in enumerate(task['phases']) if phase['name'] == 'place')
+                task['phases'].insert(place, dict(kind='look', name='held_look', camera='wrist'))
+                task['plan']['pose_sources']['place'] = (
+                    'rgbd: wrist camera measurement of the held object at the drop table, carried by the measured arm')
         self._start_phase(task)
         return task
 
@@ -929,13 +949,14 @@ class PickPlace(Node):
         phase['started_sim'] = self._drive_clock()
         task['stage'] = phase['name']
         if getattr(self, 'rgbd_enabled', False):
-            self._camera_stream(phase['kind'] == 'look')
+            self._camera_stream(phase.get('camera', 'head') if phase['kind'] == 'look' else None)
         self.message = 'Phase %s' % phase['name']
         if phase['kind'] == 'arm':
             self._plan_arm(task, phase)
             return
         if phase['kind'] == 'look':
-            targets = {n: float(v) for n, v in self.look.items()} if self.mobile else {}
+            # The held look keeps the head where it is: the wrist camera moves with the object.
+            targets = {n: float(v) for n, v in self.look.items()} if self.mobile and phase['name'] == 'look' else {}
             self._rejected_frame = None
             self.message = 'Waiting for the camera to settle and send aligned RGB-D frames.'
             phase.update(targets=targets, estimates=[], rejected=[],
@@ -989,6 +1010,11 @@ class PickPlace(Node):
             phase['estimates'].clear()
             self.message = 'Aiming the head camera at the pickup table.'
             return self._send(dict(phase['targets']))
+        if phase.get('name') == 'held_look' and max(self.base_twist) >= STILL_SPEED:
+            phase['settled'] = None
+            phase['estimates'].clear()
+            self.message = 'Waiting for the base to stop before measuring the held object.'
+            return
         phase['settled'] = phase['settled'] or _now()
         if _now() - phase['settled'] < LOOK_SETTLE or not all(k in self.camera for k in ('rgb', 'depth', 'info')):
             return
@@ -998,7 +1024,7 @@ class PickPlace(Node):
         phase['last_frame'] = max(received)
         phase['frames_used'] += 1
         try:
-            estimate = self._rgbd_estimate(task['object'])
+            estimate = self._rgbd_estimate(task['object'], held=phase.get('name') == 'held_look')
             if estimate['stamp_s'] <= phase.get('last_stamp_s', -math.inf):
                 raise ValueError('Waiting for a newer camera sample')
             phase['last_stamp_s'] = estimate['stamp_s']
@@ -1024,29 +1050,62 @@ class PickPlace(Node):
                          frames_used=phase['frames_used'], camera_frame=last['camera_frame'])
         if last.get('type') == 'compound':
             perceived.update(pose_reference=last['pose_reference'], yaw_symmetry_order=last['yaw_symmetry_order'])
+        hidden = [e['hidden_top_edge_m'] for e in phase['estimates'] if 'hidden_top_edge_m' in e]
+        if hidden:
+            # A finger covered part of the held top face; the fit was anchored at its open edge.
+            perceived['hidden_top_edge_m'] = max(hidden)
         truth = self.truth.get(task['object'])
         if truth is not None:
             # Receipt only: the estimate's error against simulator truth.
             perceived['truth'] = [round(v, 4) for v in truth[:3]]
             perceived['error_m'] = round(float(np.linalg.norm(centre - np.asarray(truth[:3]))), 4)
             perceived['error_xyz_m'] = [round(float(v), 4) for v in centre - np.asarray(truth[:3])]
-        task['perceived'] = perceived
+        if phase.get('name') == 'held_look':
+            if (failure := self._remeasure_held(task, perceived)):
+                return self._finish('failed', failure)
+        else:
+            task['perceived'] = perceived
         self._rejected_frame = None
-        task['log'].append(dict(phase='look', seconds=round(_now() - phase['started'], 2), head=dict(phase['targets']),
-                                rejected=phase['rejected'], **{k: v for k, v in perceived.items()}))
+        task['log'].append(dict(phase=phase.get('name', 'look'), seconds=round(_now() - phase['started'], 2),
+                                head=dict(phase['targets']), rejected=phase['rejected'],
+                                **{k: v for k, v in perceived.items()}))
         self._next_phase(task)
 
-    def _camera_stream(self, on):
-        """Subscribe to the RGB-D streams for a look phase and drop them after it."""
-        if on and not self.camera_subs:
+    def _remeasure_held(self, task, perceived):
+        """Replace the grasp-time object offset with the wrist camera's fit; a reason on failure."""
+        position, rotation = self._measured_tcp(task['object'])
+        planned, relative = task['held_in_tool']
+        measured = rotation.T @ (np.asarray(perceived['position']) - position)
+        correction = float(np.linalg.norm(measured - planned))
+        perceived.update(offset_in_tool_planned_m=[round(float(v), 4) for v in planned],
+                         offset_in_tool_measured_m=[round(float(v), 4) for v in measured],
+                         correction_m=round(correction, 4))
+        truth = self.truth.get(task['object'])
+        if truth is not None:
+            # Receipt only: where the object really sits on the measured tool.
+            perceived['offset_in_tool_truth_m'] = [
+                round(float(v), 4) for v in rotation.T @ (np.asarray(truth[:3]) - position)]
+        task['held_perceived'] = perceived
+        if correction > HELD_LOOK_MAX_CORRECTION:
+            return ('The wrist camera puts the held object %.1f mm from its grasp offset (limit %.0f mm). '
+                    'Placement canceled.' % (correction * 1000, HELD_LOOK_MAX_CORRECTION * 1000))
+        task['held_in_tool'] = (measured, relative)
+        return ''
+
+    def _camera_stream(self, kind):
+        """Subscribe to one camera's RGB-D streams for a look phase and drop them after it."""
+        if kind and self.camera_kind not in (None, kind):
+            self._camera_stream(None)
+        if kind and not self.camera_subs:
             self.camera.clear()
+            self.camera_kind = kind
             self.camera_subs = [self.create_subscription(
-                kind, topic, lambda m, key=key: self.camera.__setitem__(key, (m, _now())), self.camera_qos)
-                for key, topic, kind in self.camera_topics]
-        elif not on:
+                msg_type, topic, lambda m, key=key: self.camera.__setitem__(key, (m, _now())), self.camera_qos)
+                for key, topic, msg_type in self.camera_topics[kind]]
+        elif not kind:
             for sub in self.camera_subs:
                 self.destroy_subscription(sub)
-            self.camera_subs = []
+            self.camera_subs, self.camera_kind = [], None
 
     def _save_look_frame(self, task):
         """Keep the last RGB frame of a failed look next to the receipts, for the operator."""
@@ -1069,7 +1128,7 @@ class PickPlace(Node):
         except Exception as exc:  # noqa: BLE001 - the frame is a diagnostic only
             self.get_logger().warn('could not save the look frame: %r' % exc)
 
-    def _rgbd_estimate(self, name):
+    def _rgbd_estimate(self, name, held=False):
         """One estimate of the object's pose (world) from the latest RGB-D frames."""
         from robot_lab_utils.camera_model import WORKCELL_RGBD_FRAME
         from robot_lab_utils.rgbd_boxes import estimate_primitive, workcell_intrinsics
@@ -1103,7 +1162,7 @@ class PickPlace(Node):
             inputs['k'] = workcell_intrinsics(info.k, rgb.width, rgb.height,
                                               self.get_parameter('rgbd_simulator').value)
         try:
-            result = estimate_primitive(**inputs, binding=self.rgbd_bindings[name])
+            result = estimate_primitive(**inputs, binding=self.rgbd_bindings[name], held=held)
         except ValueError:
             self._rejected_frame = dict(**inputs, binding=json.dumps(self.rgbd_bindings[name], default=_plain))
             raise
@@ -1179,6 +1238,10 @@ class PickPlace(Node):
                     raise ValueError('Cylinder approach must be within 0–0.25 m')
                 options['approach'] = max(options['approach'], minimum)
                 task['plan']['pick_approach_m'] = options['approach']
+            if task['pose_source'] == 'rgbd' and self.held_look.get('grasp_raise_m'):
+                # Grip higher so the wrist camera sees the held object's whole top face.
+                options['grasp_raise'] = float(self.held_look['grasp_raise_m'])
+                task['plan']['grasp_raise_m'] = options['grasp_raise']
             planned = plan_pick(scene, start, obj, **options)
             if self.mobile.get('carry_posture'):
                 # Fold the held object in before the carry (Stretch 3: the telescope retracts),
@@ -2248,7 +2311,7 @@ class PickPlace(Node):
     def _finish(self, outcome, message):
         task, self.task = self.task, None
         if getattr(self, 'rgbd_enabled', False):
-            self._camera_stream(False)
+            self._camera_stream(None)
         if self.mobile:
             phase = task['phases'][min(task['phase_index'], len(task['phases']) - 1)] if task else {}
             nav = phase.get('nav_goal')

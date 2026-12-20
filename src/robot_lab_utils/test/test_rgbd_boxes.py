@@ -112,6 +112,46 @@ def test_upright_cylinder_uses_its_lid_centre_and_rejects_partial_view():
         estimate_primitive(rgb, depth, k, [], world, binding)
 
 
+def test_a_held_object_may_leave_the_image_but_its_top_face_may_not():
+    # A wrist camera over a held block: the block runs past the bottom edge.
+    rgb, depth, k, world = projected_face(0.)
+    binding = bindings(configuration())['cube']
+    colored = np.nonzero(rgb[:, :, 0] > 200)
+    rows = colored[0].max()
+    rgb[rows:, colored[1].min():colored[1].max() + 1] = [255, 115, 13]
+    depth[rows:, colored[1].min():colored[1].max() + 1] = 1.2   # the side, farther down
+    with pytest.raises(ValueError, match='clipped'):
+        estimate_primitive(rgb, depth, k, [], world, binding)
+    result = estimate_primitive(rgb, depth, k, [], world, binding, held=True)
+    np.testing.assert_allclose(result['position'], [.02, .01, .03], atol=.002)
+    # The top face itself cut by the image edge: crop the rows above its middle.
+    cut = (colored[0].min() + rows) // 2
+    k = k.copy()
+    k[1, 2] -= cut
+    with pytest.raises(ValueError, match='Top face clipped'):
+        estimate_primitive(rgb[cut:], depth[cut:], k, [], world, binding, held=True)
+
+
+def test_a_held_top_face_cut_by_a_nearer_finger_is_anchored_at_its_open_edge():
+    # The top face spans world x -0.01..0.05 at z 0.06; a finger nearer the camera hides x > 0.04.
+    rgb, depth, k, world = projected_face(0.)
+    binding = bindings(configuration())['cube']
+    columns = np.arange(rgb.shape[1])
+    finger = (columns - 320.) / 550. * .74 > .04
+    face = rgb[:, :, 0] > 200
+    rgb[face & finger] = 80
+    depth[face & finger] = .70
+    with pytest.raises(ValueError, match='does not match'):
+        estimate_primitive(rgb, depth, k, [], world, binding)
+    result = estimate_primitive(rgb, depth, k, [], world, binding, held=True)
+    np.testing.assert_allclose(result['position'], [.02, .01, .03], atol=.002)
+    assert result['hidden_top_edge_m'] == pytest.approx(.01, abs=.002)
+    # The same short face with nothing in front of it is not completed.
+    depth[face & finger] = 2.
+    with pytest.raises(ValueError, match='does not match'):
+        estimate_primitive(rgb, depth, k, [], world, binding, held=True)
+
+
 def test_rgbd_cache_cannot_replace_marker_targets_or_override_identity_and_reference():
     identity=dict(plant_id='p',source_sha256='s',scene_id='w');rgb,depth,k,world=projected_face()
     target=estimate_box(rgb,depth,k,[],world,bindings(configuration())['cube']);target['observation_id']='rgb/depth'

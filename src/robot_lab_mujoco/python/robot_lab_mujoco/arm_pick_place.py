@@ -711,10 +711,11 @@ def plan_grasp_retraction(scene: ArmScene, current, measured_fingers, approach_h
 
 
 def plan_pick(scene: ArmScene, current: Dict[str, float], obj: Box, *, approach=0.10, lift=0.10,
-              seeds: Sequence[Dict[str, float]] = ()):
+              seeds: Sequence[Dict[str, float]] = (), grasp_raise=0.0):
     """Stages open -> above the object -> down to the grasp -> close -> lift.
 
-    The object is grasped top-down at its centre, fingers across the
+    The object is grasped top-down at its centre, or *grasp_raise* metres
+    above it (a wrist camera then sees the held object's top), fingers across the
     object's x or y extent (whichever is narrower, within the gripper), or
     across a cylinder's diameter. For a lying cylinder, the fingers close
     perpendicular to its horizontal axis. The scene holds the lifted object.
@@ -756,19 +757,22 @@ def plan_pick(scene: ArmScene, current: Dict[str, float], obj: Box, *, approach=
     errors = []
     for _rank, width, candidate in candidates:
         try:
-            return _plan_pick_at(scene, current, obj, candidate, width, approach, lift, seeds)
+            return _plan_pick_at(scene, current, obj, candidate, width, approach, lift, seeds, grasp_raise)
         except PlanningError as exc:
             errors.append(str(exc))
     raise PlanningError(' / '.join(errors))
 
 
-def _plan_pick_at(scene, current, obj, tool_yaw, width, approach, lift, seeds):
+def _plan_pick_at(scene, current, obj, tool_yaw, width, approach, lift, seeds, grasp_raise=0.0):
     spec = scene.spec
     open_f = {n: spec.finger_open for n in spec.finger_joints}
     rotation = top_down_rotation(tool_yaw)
     primitive = obj.grasp_primitive()
     centre = np.asarray(primitive.position, dtype=float)
-    grasp_point = centre.copy()            # TCP at the object's centre
+    half = primitive.half_extent((0., 0., 1.))
+    if not 0. <= grasp_raise <= half - GRASP_RAISE_STEP_M:
+        raise PlanningError('grasp raise %.3f m outside 0-%.3f m for this object' % (grasp_raise, half - GRASP_RAISE_STEP_M))
+    grasp_point = centre + [0, 0, grasp_raise]   # TCP at the object's centre unless raised
     above_object = centre + [0, 0, approach]
     stages = []
     scene.detach()
@@ -794,8 +798,7 @@ def _plan_pick_at(scene, current, obj, tool_yaw, width, approach, lift, seeds):
     # Fingertips may reach below the TCP: grip higher on the object (in
     # GRASP_RAISE_STEP_M steps, keeping that much of its upper half) until
     # they clear what the object stands on.
-    half = primitive.half_extent((0., 0., 1.))
-    raise_m = 0.0
+    raise_m = grasp_raise
     while True:
         try:
             down = scene.straight_line(above, grasp_point, rotation, open_f, allow_fingers=True)

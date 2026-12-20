@@ -36,6 +36,7 @@ CHANGES = [
     'Lab drive caps 0.2 m/s and 0.5 rad/s, 6 Nm wheels, stretch_body wheel diameter 0.1016 m and separation 0.3153 m',
     'PyBullet loads the wheel cylinders as true cylinders (faceted hulls yawed the base 19 deg over 0.76 m); the spawner caps the source 21.75 wheel damping at its stability bound',
     'Declared panoramic lab lidar at the source RPLidar frame, ideal IMU at base_imu, head D435i colour optics at 320x240/5 Hz',
+    'Gripper D405 colour optics at its 424x240 mode, 87 deg, 0.07-2 m, 5 Hz: the PyBullet and Isaac wrist camera, rendered only for subscribers',
     'Home is the Hello Robot stow posture (Menagerie Stretch 3 stow keyframe)',
     'Unnamed visual colours (material name "") named after their link for the Isaac URDF converter; colours unchanged',
     'Head D435i visual: the Collada mesh (an unnamed material the Isaac converter refuses) is drawn as the source camera collision box',
