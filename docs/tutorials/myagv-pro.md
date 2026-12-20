@@ -244,6 +244,21 @@ object poses and direct drive. Navigation on this backend and other
 payloads remain unqualified.
 [Setup and measured results](../status/evidence/r143-pro630-f100-2026-11-20/README.md#mounted-harmonic-test).
 
+#### Read the carry feedback
+
+On **Mobile arm**, watch **Measured lift** when the robot leaves the
+pickup table. **Peak movement relative to base** tracks the largest
+change in the block's position in the chassis frame during this carry.
+It can increase as the arm flexes or the block slips.
+
+**Pad force** shows left and right contact loads in newtons for the
+selected block. A measured zero means that pad has no load. The line
+disappears if either reading is missing or the feedback goes stale.
+A load elsewhere on the jaw cannot count as a pad load. After placement,
+check the reported block movement while backing away. A canceled Nav2
+action can be a planned handoff for direct docking, so check the final
+delivery result as well as the action status.
+
 ## How control and sensing connect
 
 ```mermaid

@@ -394,6 +394,12 @@ def test_fetch_shows_measured_lift_and_distinguishes_nav2_handoff(panel, model):
         return panel.pick_status.get()
 
     assert '99.1 mm' in show() and '4.9 mm' in show()
+    state['carry_pads'] = dict(normal_force_n=dict(left=2.7, right=0.), bilateral=False)
+    assert 'left 2.70 N' in show() and 'right 0.00 N' in show() and 'both pads' in show()
+    state['carry_pads'].update(normal_force_n=dict(left=2.7, right=2.3), bilateral=True)
+    assert 'right 2.30 N' in show() and 'both pads' not in show()
+    state['carry_pads']['normal_force_n'].pop('right')
+    assert 'Pad force' not in show()
     goal = dict(phase='carry_nav2', status=5, handed_over=True,
                 goal=[.4, .8, 1.57], truth=[.3, .7, 1.4])
     stages = [dict(phase='carry_footprint_ready', consumers=['local', 'global']),

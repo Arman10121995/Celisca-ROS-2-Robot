@@ -474,6 +474,13 @@ class UrdfArmControls(MolarControls):
                     drift = state.get('max_carry_drift_m')
                     if isinstance(drift, (int, float)) and math.isfinite(drift):
                         text += '\nPeak movement relative to base · %.1f mm' % (drift * 1000)
+                    pads = state.get('carry_pads')
+                    if isinstance(pads, dict) and isinstance(pads.get('normal_force_n'), dict):
+                        loads = [pads['normal_force_n'].get(side) for side in ('left', 'right')]
+                        if all(type(v) in (float, int) and math.isfinite(v) and v >= 0 for v in loads):
+                            text += '\nPad force · left %.2f N · right %.2f N' % tuple(loads)
+                            if pads.get('bilateral') is False:
+                                text += '\nWaiting for both pads to hold the object.'
             elif idle and camera_selected and not state.get('restart_required'):
                 text += ('\nThe head camera looks after docking.' if mobile else
                          '\nThe overhead camera needs a clear view of the top of the part.')

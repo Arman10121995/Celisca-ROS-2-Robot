@@ -434,6 +434,21 @@ def test_holonomic_dock_corrects_the_measured_pose_after_settling(pick_place, mo
     assert task['log'][0]['dock_recaptures'] == 1
 
 
+def test_carry_pad_readout_distinguishes_zero_from_missing_feedback(pick_place):
+    node = object.__new__(pick_place.PickPlace)
+    node.min_pad_force = .7
+    pair = {'left': 2.7}
+    node.state = {'grip_contacts': {'normal_force_n': {'block': pair}}}
+    assert node._carry_pads('block') is None
+    pair['right'] = 0.
+    assert node._carry_pads('block') == {'normal_force_n': pair, 'bilateral': False}
+    pair['right'] = 2.
+    assert node._carry_pads('block')['bilateral']
+    assert node._carry_pads('other') is None
+    pair['right'] = float('nan')
+    assert node._carry_pads('block') is None
+
+
 def test_loaded_nav2_dock_preserves_minimum_speed_and_heading_limit(pick_place, monkeypatch):
     node = object.__new__(pick_place.PickPlace)
     node.base_pose = (.468, 1.515, -.002, math.pi / 2)

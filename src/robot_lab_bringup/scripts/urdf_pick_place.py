@@ -652,6 +652,9 @@ class PickPlace(Node):
         index = task.get('phase_index', 0)
         current = phases[index] if 0 <= index < len(phases) else {}
         last_completed = next((entry for entry in reversed(task.get('log', ())) if 'stage' in entry), None)
+        pads = None
+        if current.get('carrying') and self.spec.pad_geoms and not blocker:
+            pads = self._carry_pads(task['object'])
         self.state_pub.publish(String(data=json.dumps(dict(
             schema='robot_lab.pick_place_state.v1',
             phase='stopping' if self.stopping_nav else task.get('phase', 'idle'), stage=task.get('stage'),
@@ -660,6 +663,7 @@ class PickPlace(Node):
             nav2_available=bool(self.mobile and self._nav2_ready()),
             rgbd_objects=sorted(self.rgbd_bindings), pose_source=task.get('pose_source'),
             drive_phase=current.get('name'), max_carry_drift_m=current.get('max_drift'),
+            carry_pads=pads,
             restart_required=not task and self.carried_footprint is not None,
             ready=not blocker, feedback_blocker=blocker,
             last_completed=last_completed,
@@ -2067,6 +2071,16 @@ class PickPlace(Node):
         passed = all(math.isfinite(load) and load >= self.min_pad_force for load in forces.values())
         return dict(passed=passed, pad_normal_force_n=forces,
                     reason='' if passed else 'both pads did not press the selected object')
+
+    def _carry_pads(self, name):
+        """Only show a zero load when the plant actually reported zero."""
+        contacts = self.state.get('grip_contacts') or {}
+        forces = contacts.get('normal_force_n', {}).get(name, {})
+        if not all(type(forces.get(side)) in (int, float) and math.isfinite(forces[side]) and forces[side] >= 0.
+                   for side in ('left', 'right')):
+            return None
+        reading = self._pad_check(name)
+        return dict(normal_force_n=reading['pad_normal_force_n'], bilateral=reading['passed'])
 
     def _pads_lost(self, motion, name):
         if self._pad_check(name)['passed']:
