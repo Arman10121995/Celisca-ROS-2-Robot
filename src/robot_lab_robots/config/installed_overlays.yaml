@@ -708,6 +708,9 @@ robots:
       grip_aperture_close: true
       max_object_width: 0.08
       tool_yaw_offset: 0.0
+      # Head D435i aimed at a docked object (arm plane, 0.50 m reach, a 0.5 m
+      # table): the colour frame's axis within 0.1 deg of it, 0.84 m away.
+      look: {joint_head_pan: -1.62, joint_head_tilt: -0.99}
       # Mobile fetch (2026-12-19): the base docks parallel to the table edge
       # with the object in the arm's plane (arm_mount: the reach frame at base
       # x = -0.0206 m, facing -y), and the telescope retracts after the lift so
