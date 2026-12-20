@@ -1,0 +1,535 @@
+{
+  "robot": "asset_elephant_myagv_pro_pro630_f100",
+  "backend": "Gazebo Harmonic / Bullet Featherstone",
+  "map": "mobile_fetch_lab_f100",
+  "mode": "display",
+  "date": "2026-12-19",
+  "scope": "Keyboard mux 0.1 m/s forward at [2,6) then sideways at [7,11) in simulated seconds. Sampling chassis and block truth independently. Only the two installed repeats apply the additional 11 s lateral gate. Wheel estimates are diagnostic only.",
+  "trials": {
+    "feed2": {
+      "description": "Private lateral target 0.21 m/s at 0.1 m/s input",
+      "base_revision": "d6c7290396fc48c06cb07ea6f2c59c3109d95b72",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/feed2",
+      "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-6ygdhivv",
+      "physics_hz": 1000,
+      "roller_count": 60,
+      "bullet_friction": null,
+      "bullet_friction2": null,
+      "source_world_sha256": "79a169bd5c0dc05f8ec1a7d2f744df8b05cd4b24f5642d3af77cd4bb4448e7f9",
+      "source_description_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+      "staged_world_sha256": "b01b99a9378b6485c30d68834152b4e8fc5cc5e330fabafbb0998e3465ea22e0",
+      "sha256": {
+        "report.json": "232e08e98799e7260232d574c48d6bc0c176bcb406181005ab09e1903c611f2b",
+        "launch.log": "19f31a04f5a5978e2f1cdf32d62ef7015beee5cf94b5826bbaa1d9a6fa9463c0",
+        "sources": "56eba5db0720dad3023a70af7ec1a0e868a383522f962b1c80b8a19db7f0b7aa",
+        "session.json": "0a64f3938120dafd4f07304016f28e1586be67999b571c6c40144a93c1fbca2f",
+        "gz_f100_control.py": "0580032270cfa870ed409e2bdcb407e6b7a43d6b322079f80d0b7c44908b242d"
+      },
+      "samples": 651,
+      "measurements": {
+        "forward_x_m": 0.43336642320117397,
+        "lateral_y_m": 0.08444044567812149,
+        "strafe_x_drift_m": -0.032908082815677864,
+        "halt_drift_m": 6.261436693999428e-05,
+        "max_block_displacement_m": 0.0,
+        "passed": false
+      }
+    },
+    "slower": {
+      "description": "Private lateral target 0.055 m/s at 0.1 m/s input",
+      "base_revision": "d6c7290396fc48c06cb07ea6f2c59c3109d95b72",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/slower",
+      "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-j86os1i2",
+      "physics_hz": 1000,
+      "roller_count": 60,
+      "bullet_friction": null,
+      "bullet_friction2": null,
+      "source_world_sha256": "79a169bd5c0dc05f8ec1a7d2f744df8b05cd4b24f5642d3af77cd4bb4448e7f9",
+      "source_description_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+      "staged_world_sha256": "59907e71e79f3d7023e1ea0ba1770b95be9a9dbae17ab1286aff16a57364502d",
+      "sha256": {
+        "report.json": "7fad331cb273b8158dced79d17cdf0bef2c384f9fa8a889d6f867fe3fcade68e",
+        "launch.log": "b9c697695cc2d19e1754e2a6ea2c63bbdeb325e470fefbfbc1da339f70cb28e3",
+        "sources": "56eba5db0720dad3023a70af7ec1a0e868a383522f962b1c80b8a19db7f0b7aa",
+        "session.json": "bd82611109d1ce40715e61101830271531800fb0988ace9d411c9dae2078b0e9",
+        "gz_f100_control.py": "edf2c47cac5285373de37f399c5bf0f1af1f93a76f777442bc1198e73e2873b4"
+      },
+      "samples": 651,
+      "measurements": {
+        "forward_x_m": 0.4331677773160185,
+        "lateral_y_m": 0.07996242794471897,
+        "strafe_x_drift_m": -0.019655117203811523,
+        "halt_drift_m": 0.00028266097113694127,
+        "max_block_displacement_m": 0.0,
+        "passed": false
+      }
+    },
+    "hull": {
+      "description": "Private convex hull optimization on the roller meshes",
+      "base_revision": "d6c7290396fc48c06cb07ea6f2c59c3109d95b72",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/hull",
+      "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-putlgzyc",
+      "physics_hz": 1000,
+      "roller_count": 60,
+      "bullet_friction": null,
+      "bullet_friction2": null,
+      "source_world_sha256": "79a169bd5c0dc05f8ec1a7d2f744df8b05cd4b24f5642d3af77cd4bb4448e7f9",
+      "source_description_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+      "staged_world_sha256": "b9d1fad7452b536f076baf71039ffe4446adaedc7bc93a69629a7cfc7c06b86c",
+      "sha256": {
+        "report.json": "8d05d1f88b2d494ad4642771b67c7b3806089750441ba5b695572589c7161be3",
+        "launch.log": "5a6adff8b569286795776ede72e10da4d7f0644b2abee83f40c5ed266f503ff0",
+        "sources": "56eba5db0720dad3023a70af7ec1a0e868a383522f962b1c80b8a19db7f0b7aa",
+        "session.json": "08aac9463eb2a177062a445608619cdadf9a972d9b525928f618f5fe2c6688a1",
+        "prepare_f100_harmonic.py": "635b6fb38fd3d07cda51ccf4aae5a2f75324624cf20f761a9e2756450930856c"
+      },
+      "samples": 634,
+      "measurements": {
+        "forward_x_m": 0.38951033066100677,
+        "lateral_y_m": 0.025218555397043173,
+        "strafe_x_drift_m": -0.026311716779473027,
+        "halt_drift_m": 0.0009582963071052073,
+        "max_block_displacement_m": 0.0,
+        "passed": false
+      }
+    },
+    "tread": {
+      "description": "Private Bullet friction 1.3, friction2 1",
+      "base_revision": "d6c7290396fc48c06cb07ea6f2c59c3109d95b72",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/tread",
+      "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-xgjzfdyw",
+      "physics_hz": 1000,
+      "roller_count": 60,
+      "bullet_friction": "1.3",
+      "bullet_friction2": "1",
+      "source_world_sha256": "79a169bd5c0dc05f8ec1a7d2f744df8b05cd4b24f5642d3af77cd4bb4448e7f9",
+      "source_description_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+      "staged_world_sha256": "41c738fe33f6453256833a0a5041666608b489571540ea7eae1d1686b8f6c836",
+      "sha256": {
+        "report.json": "8d974a426d2ab61cd782254513127da83a78a0484109508de5760e6c0164ae43",
+        "launch.log": "45b70fef98ff945d3d677cd149c6b339c8e9282711e56c2f2fbb9e21a0fb31b3",
+        "sources": "56eba5db0720dad3023a70af7ec1a0e868a383522f962b1c80b8a19db7f0b7aa",
+        "session.json": "095f29f2fe92a38942904011579786e4e67045af908febea8761977495121355",
+        "prepare_f100_harmonic.py": "df223ae2ea9fdeefc7a09a52ac88a5504a2ff83e210c650696c670e92ed1ede7"
+      },
+      "samples": 651,
+      "measurements": {
+        "forward_x_m": 0.43402384122479715,
+        "lateral_y_m": 0.19512172263602048,
+        "strafe_x_drift_m": -0.027945424645847428,
+        "halt_drift_m": 0.00015295548353468812,
+        "max_block_displacement_m": 0.0,
+        "passed": true
+      }
+    },
+    "installed1": {
+      "description": "Installed comparison with Bullet friction 1.3, friction2 1",
+      "base_revision": "d6c7290396fc48c06cb07ea6f2c59c3109d95b72",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/installed1",
+      "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-lbh_oxnb",
+      "physics_hz": 1000,
+      "roller_count": 60,
+      "bullet_friction": "1.3",
+      "bullet_friction2": "1.0",
+      "source_world_sha256": "79a169bd5c0dc05f8ec1a7d2f744df8b05cd4b24f5642d3af77cd4bb4448e7f9",
+      "source_description_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+      "staged_world_sha256": "64694668e24235e53e75fae4abf213df678552b3b3a2ce58b2f3305849b0c3e9",
+      "sha256": {
+        "report.json": "59c3f0f70c09ce3c2792a81332b177a3270569558f1be146cdcb197ade37196d",
+        "launch.log": "977f8400b0cff2df099824f002f3e5acbfa201c0100e539b95d65ad330dcc662",
+        "sources": "a05e21dc2e0f7c80df84b832ac263e82b3881a37e64f8f27459f7fa133c072a6",
+        "session.json": "222352f976927d2fdef54afec580d030e95ce718f5c3c8de253e3d98b878f9a5"
+      },
+      "samples": 651,
+      "measurements": {
+        "wheels": {
+          "joints": [
+            "left_front_wheel_joint",
+            "left_rear_wheel_joint",
+            "right_front_wheel_joint",
+            "right_rear_wheel_joint"
+          ],
+          "radius_m": 0.0762,
+          "forward": {
+            "rotation_rad": [
+              5.026668859180063,
+              5.028252063784748,
+              5.022220720238693,
+              5.029947865754366
+            ],
+            "ideal_x_m": 0.38304005514564743,
+            "ideal_y_m": -0.00011704207435432182
+          },
+          "strafe": {
+            "rotation_rad": [
+              -4.835467308759689,
+              4.7906718254089355,
+              4.881593704223633,
+              -4.859398171305656
+            ],
+            "ideal_x_m": -0.0004305290557444096,
+            "ideal_y_m": 0.36894384573474526
+          }
+        },
+        "forward_x_m": 0.4332685098205875,
+        "lateral_y_m": 0.1858436141251127,
+        "strafe_x_drift_m": -0.028002242094419594,
+        "halt_drift_m": 0.0012542124960694264,
+        "max_block_displacement_m": 0.0,
+        "passed": true
+      }
+    },
+    "directional": {
+      "description": "Private transverse friction trial",
+      "base_revision": "d6c7290396fc48c06cb07ea6f2c59c3109d95b72",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/directional",
+      "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-ml10psvv",
+      "physics_hz": 1000,
+      "roller_count": 60,
+      "bullet_friction": "1",
+      "bullet_friction2": "0.2",
+      "source_world_sha256": "79a169bd5c0dc05f8ec1a7d2f744df8b05cd4b24f5642d3af77cd4bb4448e7f9",
+      "source_description_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+      "staged_world_sha256": "d9b01bc52dd82673e3e734dfec0b5e9a9d7f7716d2c5a09a4fc222146b81dadf",
+      "sha256": {
+        "report.json": "386d25f7e5ac8f1c8f107549d34641172bd5d7d0c8cd5977df72184e755c0262",
+        "launch.log": "cc111ccf833fb3a4b24835515df47365b16de8f4b226a9841d738bee6114a71c",
+        "sources": "8ce56d3cb21680d06dcbf5df3cba6f7f1316bd846ac483cc57373aa16853d347",
+        "session.json": "2714ec83bf73fc75bd4782a74e8b459d04ec252fd691e5a2a121135ebfd3be58",
+        "prepare_f100_harmonic.py": "bf012965fead0ced98ec7f8c0b66821cbdbdd15d67a44f9f5c276868621012eb"
+      },
+      "samples": 651,
+      "measurements": {
+        "wheels": {
+          "joints": [
+            "left_front_wheel_joint",
+            "left_rear_wheel_joint",
+            "right_front_wheel_joint",
+            "right_rear_wheel_joint"
+          ],
+          "radius_m": 0.0762,
+          "forward": {
+            "rotation_rad": [
+              5.0386512484401464,
+              5.038529734243639,
+              5.036787998047657,
+              5.037663259659894
+            ],
+            "ideal_x_m": 0.383888594179455,
+            "ideal_y_m": -1.8988579156575727e-05
+          },
+          "strafe": {
+            "rotation_rad": [
+              -4.9563376903533936,
+              4.975081920623779,
+              4.938787460327148,
+              -4.96320267021656
+            ],
+            "ideal_x_m": -0.0001080321617424488,
+            "ideal_y_m": 0.37782645557597283
+          }
+        },
+        "forward_x_m": 0.4304082148085633,
+        "lateral_y_m": 0.2857908323700373,
+        "strafe_x_drift_m": -0.003411500995804284,
+        "halt_drift_m": 0.0002171640307721218,
+        "max_block_displacement_m": 0.0,
+        "passed": true
+      }
+    },
+    "repeat1": {
+      "description": "Installed transverse friction",
+      "base_revision": "d6c7290396fc48c06cb07ea6f2c59c3109d95b72",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/repeat1",
+      "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-zylv_lib",
+      "physics_hz": 1000,
+      "roller_count": 60,
+      "bullet_friction": "1.0",
+      "bullet_friction2": "0.2",
+      "source_world_sha256": "79a169bd5c0dc05f8ec1a7d2f744df8b05cd4b24f5642d3af77cd4bb4448e7f9",
+      "source_description_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+      "staged_world_sha256": "2b6eedfc72ed61b52d864bbe6889ad72dc4ab359f0f27fd60195fe01e37f12f1",
+      "sha256": {
+        "report.json": "b32e62301236d7e72a626f5756576ba6e145d78fe10fab7ed2c91dac58889489",
+        "launch.log": "d11fb7f77cca82247cf18b491f5f86e19dd5ff4cd9f1c0e5c3f908b730b21851",
+        "sources": "45cdcac4105624001e17167ce895f69de1c112e3b765a136bff9306bec97a86c",
+        "session.json": "ebe396739548562c84963ea136b6c3480b30509e9be25966e65abc9cbba66737"
+      },
+      "samples": 651,
+      "measurements": {
+        "wheels": {
+          "joints": [
+            "left_front_wheel_joint",
+            "left_rear_wheel_joint",
+            "right_front_wheel_joint",
+            "right_rear_wheel_joint"
+          ],
+          "radius_m": 0.0762,
+          "forward": {
+            "rotation_rad": [
+              5.027379798004404,
+              5.022661150665954,
+              5.023382632789435,
+              5.02624141681008
+            ],
+            "ideal_x_m": 0.3828986182170411,
+            "ideal_y_m": -0.00014435006739076927
+          },
+          "strafe": {
+            "rotation_rad": [
+              -4.961793325841427,
+              4.974009037017822,
+              4.932509422302246,
+              -4.9526495188474655
+            ],
+            "ideal_x_m": -0.0001509595412760973,
+            "ideal_y_m": 0.3775893128413707
+          }
+        },
+        "forward_x_m": 0.42916624587766367,
+        "lateral_at_release_m": 0.29207541837085843,
+        "lateral_y_m": 0.2940707367178759,
+        "strafe_x_drift_m": -0.006117491632921301,
+        "halt_drift_m": 0.0006708611613920304,
+        "max_block_displacement_m": 0.0,
+        "passed": true
+      },
+      "sources": {
+        "src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py": "92630cceb7338fe01a25023a9838e11fb24fca7322bd6e710bd370c1f1e0c675",
+        "src/robot_lab_adapter/robot_lab_adapter/gz_f100_display.py": "be7b3cfed45a5c668c080553b94bfd5a0a6efc5e6513ee7bdf2732f2395b03ef",
+        "src/robot_lab_adapter/robot_lab_adapter/gz_f100_control.py": "16b5c1a06a492c0cba6f2aa3cc794a42ccca35c44e7c788a1e91463b1d51d9bc",
+        "scripts/run_with_launch.py": "2ffcec7d7da3526d939c23e2ff8b78a73a7a08224c6195c9bd4d853b30cd1b9e",
+        "scripts/check_f100_workcell_drive.py": "9543c483724f91a5c66a70060af12f19e0728eb34b77da76c32d68c6845ef1a6",
+        "src/robot_lab_utils/robot_lab_utils/drive_kinematics.py": "a5c689583902e8c1596b63b46341b0ae9afe49e6c1a35e8e121df9cd924b7d14",
+        "src/robot_lab_utils/robot_lab_utils/urdf_articulation.py": "9740f4885ceb70514811ef3ce5fe9dbce7f5d18474da3c049936dfaa2bb6acd9"
+      },
+      "checkpoints": [
+        [
+          2.0,
+          [
+            0.0007877515983063972,
+            0.0004276293973007121,
+            0.007053989640729272
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          6.0,
+          [
+            0.4263093298974911,
+            0.0023003099727194566,
+            0.007474199434064438
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          7.0,
+          [
+            0.4299539974759701,
+            0.0025137145502940306,
+            0.007020704030190464
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          11.0,
+          [
+            0.4243829929653352,
+            0.29458913292115246,
+            0.007315161071848236
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          12.0,
+          [
+            0.42383650584304877,
+            0.29658445126816996,
+            0.007407180055874624
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          13.0,
+          [
+            0.4232526298398614,
+            0.29625408251848834,
+            0.007400569593111361
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ]
+      ]
+    },
+    "repeat2": {
+      "description": "Installed transverse friction repeat",
+      "base_revision": "d6c7290396fc48c06cb07ea6f2c59c3109d95b72",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/repeat2",
+      "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-0h4xnevx",
+      "physics_hz": 1000,
+      "roller_count": 60,
+      "bullet_friction": "1.0",
+      "bullet_friction2": "0.2",
+      "source_world_sha256": "79a169bd5c0dc05f8ec1a7d2f744df8b05cd4b24f5642d3af77cd4bb4448e7f9",
+      "source_description_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+      "staged_world_sha256": "d611b3b23cdf7ae8e917fc38c4d85891e439d4fbc4803d789a5190a12a40912c",
+      "sha256": {
+        "report.json": "6bfb17ebb1e99a855e80d6121048bcca024680001207645c5cb97aee7620502f",
+        "launch.log": "9ebaeb233689c1297eaf2486bf113c4044152be402d3f01221b1d6f064aea3c0",
+        "sources": "45cdcac4105624001e17167ce895f69de1c112e3b765a136bff9306bec97a86c",
+        "session.json": "3a31382cf26a8ea04a1aad983ae7925d36fe61d0f90059c9e3baa2308856f9a8"
+      },
+      "samples": 651,
+      "measurements": {
+        "wheels": {
+          "joints": [
+            "left_front_wheel_joint",
+            "left_rear_wheel_joint",
+            "right_front_wheel_joint",
+            "right_rear_wheel_joint"
+          ],
+          "radius_m": 0.0762,
+          "forward": {
+            "rotation_rad": [
+              5.038465258432552,
+              5.0367988385260105,
+              5.03851951751858,
+              5.036900732899085
+            ],
+            "ideal_x_m": 0.38387053681751715,
+            "ideal_y_m": -9.074522182345391e-07
+          },
+          "strafe": {
+            "rotation_rad": [
+              -4.953927464783192,
+              4.97707986831665,
+              4.928546905517578,
+              -4.96751968562603
+            ],
+            "ideal_x_m": -0.0003013781737536192,
+            "ideal_y_m": 0.3777057582568377
+          }
+        },
+        "forward_x_m": 0.4294446928668914,
+        "lateral_at_release_m": 0.29397737376291,
+        "lateral_y_m": 0.2961260253229544,
+        "strafe_x_drift_m": -0.007062727103300415,
+        "halt_drift_m": 0.0009740814204474153,
+        "max_block_displacement_m": 0.0,
+        "passed": true
+      },
+      "sources": {
+        "src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py": "92630cceb7338fe01a25023a9838e11fb24fca7322bd6e710bd370c1f1e0c675",
+        "src/robot_lab_adapter/robot_lab_adapter/gz_f100_display.py": "be7b3cfed45a5c668c080553b94bfd5a0a6efc5e6513ee7bdf2732f2395b03ef",
+        "src/robot_lab_adapter/robot_lab_adapter/gz_f100_control.py": "16b5c1a06a492c0cba6f2aa3cc794a42ccca35c44e7c788a1e91463b1d51d9bc",
+        "scripts/run_with_launch.py": "2ffcec7d7da3526d939c23e2ff8b78a73a7a08224c6195c9bd4d853b30cd1b9e",
+        "scripts/check_f100_workcell_drive.py": "9543c483724f91a5c66a70060af12f19e0728eb34b77da76c32d68c6845ef1a6",
+        "src/robot_lab_utils/robot_lab_utils/drive_kinematics.py": "a5c689583902e8c1596b63b46341b0ae9afe49e6c1a35e8e121df9cd924b7d14",
+        "src/robot_lab_utils/robot_lab_utils/urdf_articulation.py": "9740f4885ceb70514811ef3ce5fe9dbce7f5d18474da3c049936dfaa2bb6acd9"
+      },
+      "checkpoints": [
+        [
+          2.0,
+          [
+            0.001418890189304009,
+            0.0015321744799489108,
+            0.007065724246936647
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          6.0,
+          [
+            0.42662952559434636,
+            0.010154701411226146,
+            0.0075863916623196415
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          7.0,
+          [
+            0.43086358305619543,
+            0.010392279271952526,
+            0.007040376458679387
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          11.0,
+          [
+            0.4243157667673329,
+            0.3043696530348625,
+            0.007296567562181777
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          12.0,
+          [
+            0.423800855952895,
+            0.3065183045949069,
+            0.007276684718368329
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          13.0,
+          [
+            0.42283308172164635,
+            0.30640763548904665,
+            0.007272041080349484
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ]
+      ]
+    }
+  }
+}

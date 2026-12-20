@@ -200,8 +200,10 @@ registered short-block world also publishes independent object pose feedback.
 For the [unloaded drive check](../status/evidence/r143-pro630-f100-2026-11-20/README.md#reproduce-the-workcell-drive-check),
 start a separate simulation with the supplied command. It drives forward,
 stops and strafes through the same keyboard mux as the GUI. Compare
-`lateral_y_m` with the 0.15 m target. Keep the default 1000 Hz physics
-rate for the measured loaded delivery.
+`lateral_at_release_m` and `lateral_y_m` with the 0.15 m target. Both
+must exceed it. The `wheels` section estimates travel without slip from
+the measured hub rotations. Compare it with chassis motion to see how
+much traction is lost. Keep the default 1000 Hz physics rate.
 
 For **Mobile fetch lab → Short block for F100**, **Mobile arm** also offers
 experimental **Run fetch** with `fetch_block` and `drop_table`. The mounted

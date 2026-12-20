@@ -339,6 +339,37 @@ new position. The second closure ended with pad forces of 1.873 and
 the 0.010 rad settling limit. No lift was authorized. The 1000 Hz
 delivery remains the only measured Harmonic delivery profile.
 
+### Roller traction and loaded repeats
+
+On December 19 the same 1000 Hz workcell was tested with different
+Bullet contact properties on the 60 passive rollers. All other collision
+materials and joint limits stayed in place. The first six trials recorded
+the settled position. The last two also checked position at the end of
+the four-second command. All measured zero peak block displacement.
+
+| 1000 Hz trial | Forward | Lateral at release | Lateral after settling | X drift during strafe |
+|---|---:|---:|---:|---:|
+| Lateral wheel target equivalent to 0.21 m/s | 433 mm | — | 84 mm | −33 mm |
+| Lateral wheel target equivalent to 0.055 m/s | 433 mm | — | 80 mm | −20 mm |
+| Convex roller collision hulls | 390 mm | — | 25 mm | −26 mm |
+| Bullet friction 1.3, friction2 1 | 434 mm | — | 195 mm | −28 mm |
+| Same settings, installed | 433 mm | — | 186 mm | −28 mm |
+| Bullet friction 1, friction2 0.2 | 430 mm | — | 286 mm | −3 mm |
+| Same settings, installed | 429 mm | 292 mm | 294 mm | −6 mm |
+| Installed repeat | 429 mm | 294 mm | 296 mm | −7 mm |
+
+[Drive measurements and source hashes](gazebo-harmonic-roller-traction-2026-12-19.json).
+The low transverse friction setting passed both unloaded repeats but
+[failed the loaded GUI check](gazebo-harmonic-transverse-closure-2026-12-19.json).
+At closure both pads reported load. Wrist joint 5 remained 0.0126 rad
+from target, outside the 0.010 rad tolerance. The controller withheld lift.
+
+The separate [PyBullet GUI repeat](bullet-gui-fetch-repeat-2026-12-19.json)
+finished in 292.75 s with a 45.5 mm lift and 8.9 mm maximum carry drift.
+After release the base withdrew 569 mm. The independent block pose showed
+no measurable shift during withdrawal. This was Display with direct drive
+and simulator object poses.
+
 ### Reproduce the workcell drive check
 
 Use an idle Jetson with the Harmonic controller provisioned, the ROS
@@ -347,6 +378,10 @@ only the simulation. The checker waits for the Harmonic F100 control
 node, the arm and both odometry streams before it publishes on
 `/key_vel`. The two four-second motions use the chassis clock.
 The trace includes the stop interval and all sampled block positions.
+Both `lateral_at_release_m` (11 s) and `lateral_y_m` (12 s) must exceed
+0.15 m. The checker separately integrates measured wheel rotations from
+`/joint_states`. Its ideal travel estimate helps identify slip. Only chassis
+and block odometry determine the travel result.
 
 ```bash
 source scripts/ssd_env.sh

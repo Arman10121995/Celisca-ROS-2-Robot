@@ -11,7 +11,34 @@ import time
 import rclpy
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
+from sensor_msgs.msg import JointState
 from std_msgs.msg import String
+
+from robot_lab_utils.myagv_pro import ROLES
+
+
+WHEELS = tuple(ROLES[corner] + '_joint' for corner in
+               ('front_left', 'front_right', 'rear_left', 'rear_right'))
+
+
+def wheel_travel(samples):
+    """Compare measured hub rotation to chassis travel without scoring encoders."""
+    if not samples or samples[0][0] > 2. or samples[-1][0] < 12.:
+        return {'error': 'Incomplete wheel feedback'}
+    if any(not 0 < b[0] - a[0] <= .15 for a, b in zip(samples, samples[1:])):
+        return {'error': 'Discontinuous wheel feedback'}
+    result = {'joints': WHEELS, 'radius_m': .0762}
+    for phase, start, end in (('forward', 2., 7.), ('strafe', 7., 12.)):
+        # Sum small increments so a continuous joint wrapping at pi does
+        # not look like the hub reversed direction.
+        rows = [angles for t, angles in samples if start <= t < end]
+        turns = [sum(math.remainder(b-a, math.tau) for a, b in zip(axis, axis[1:]))
+                 for axis in zip(*rows)]
+        fl, fr, rl, rr = turns
+        result[phase] = dict(rotation_rad=turns,
+                             ideal_x_m=result['radius_m'] * sum(turns) / 4.,
+                             ideal_y_m=result['radius_m'] * (-fl + fr + rl - rr) / 4.)
+    return result
 
 
 def summarize(trace):
@@ -26,18 +53,21 @@ def summarize(trace):
     def at(t):
         return min(trace, key=lambda row: abs(t - row[0]))[1]
 
-    before, forward, stop, final = map(at, (2., 7., 12., 13.))
+    before, forward, release, stop, final = map(at, (2., 7., 11., 12., 13.))
     travel = forward[0] - before[0]
+    at_release = release[1] - forward[1]
     lateral = stop[1] - forward[1]
     drift = math.dist(stop[:2], final[:2])
     block_motion = max(math.dist(trace[0][2], row[2]) for row in trace)
-    return dict(forward_x_m=travel, lateral_y_m=lateral, strafe_x_drift_m=stop[0]-forward[0],
+    return dict(forward_x_m=travel, lateral_at_release_m=at_release,
+                lateral_y_m=lateral, strafe_x_drift_m=stop[0]-forward[0],
                 halt_drift_m=drift, max_block_displacement_m=block_motion,
-                passed=travel > .20 and lateral > .15 and drift < .04 and block_motion < .008)
+                passed=travel > .20 and min(at_release, lateral) > .15 and drift < .04 and block_motion < .008)
 
 
 def measure(node):
     chassis, block, arm, trace = {}, {}, {}, []
+    wheels = []
     pub = node.create_publisher(Twist, '/key_vel', 1)
 
     def odom(msg):
@@ -54,6 +84,16 @@ def measure(node):
         state = json.loads(msg.data)
         arm.update(initialized=state.get('initialized'), fault=state.get('fault'), at=time.monotonic())
 
+    def joints(msg):
+        if start is None:
+            return
+        positions = dict(zip(msg.name, msg.position))
+        if all(math.isfinite(positions.get(name, math.nan)) for name in WHEELS):
+            stamp = msg.header.stamp
+            elapsed = stamp.sec + stamp.nanosec * 1e-9 - start
+            wheels.append((elapsed, [positions[name] for name in WHEELS]))
+
+    node.create_subscription(JointState, '/joint_states', joints, 10)
     node.create_subscription(Odometry, '/odom/ground_truth', odom, 10)
     node.create_subscription(String, '/simulation/free_bodies', bodies, 10)
     node.create_subscription(String, '/molar/articulation/state', articulation, 10)
@@ -76,7 +116,7 @@ def measure(node):
             if not trace or elapsed > trace[-1][0]:
                 trace.append([elapsed, chassis['xyz'], block['xyz']])
             if elapsed >= 13.:
-                return dict(trace=trace, **summarize(trace))
+                return dict(trace=trace, wheels=wheel_travel(wheels), **summarize(trace))
             msg = Twist()
             if 2. <= elapsed < 6.:
                 msg.linear.x = .1
