@@ -46,6 +46,7 @@ def test_f100_experimental_delivery_screens_match_their_gui_reports():
     # Older receipts predate continuous post-release observation. Require
     # a full withdrawal record for each backend advertised in Display.
     assert {(name, 'display') for name in ('gazebo', 'isaac', 'pybullet')} <= verified
+    assert ('pybullet', 'nav') in verified
 
 
 def test_f100_display_badge_requires_matching_measured_release(monkeypatch, tmp_path):

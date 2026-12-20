@@ -177,7 +177,12 @@ the loaded footprint. Watch the two pad loads during the turn. In the
 [first loaded Nav2 leg](../status/evidence/r143-pro630-f100-2026-11-20/pybullet-navigation-pad-loss-2026-12-20.json)
 the right jaw took the load and the pad lost contact, so the robot stopped.
 The experimental PyBullet planner now limits translation to 0.075 m/s
-and rotation to 0.15 rad/s. If the panel reports a retained loaded
+and rotation to 0.15 rad/s. The [full Navigation delivery](../status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-navigation-delivery)
+finished in about nine minutes. Select **Simulator truth**, `fetch_block`
+and `drop_table`. Nav2 steers the loaded transit leg, then the robot
+docks using simulator feedback. Watch for **Loaded Nav2 goal handed off
+to direct docking** and check peak movement during withdrawal.
+If the panel reports a retained loaded
 footprint, restart the simulation before retrying.
 Use **PyBullet → Display** to reproduce the
 [direct delivery](../status/evidence/r143-pro630-f100-2026-11-20/bullet-gui-fetch-repeat-2026-12-19.json).

@@ -3,8 +3,10 @@
 December 20 F100. [Gazebo Harmonic and Isaac](evidence/r143-pro630-f100-2026-11-20/README.md#december-20-deliveries)
 completed the experimental short-block GUI delivery using direct drive
 and simulator poses. Both blocks stayed on the support through withdrawal.
-PyBullet Navigation kept both pads loaded through the slower Nav2 turn
-and handoff. Its first precision approach stalled outside 5 mm.
+[PyBullet Navigation](evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-navigation-delivery)
+completed a 549.48 s delivery with a loaded Nav2 handoff and direct
+docking. AMCL position error was 141 mm at handoff. The final alignment
+used simulator feedback.
 
 December 20 Claude: **The Stretch 3 fetch uses its head camera for the block (implemented, experimental).** With `pose_source: rgbd` the Stretch 3 docks, points its head D435i at the pickup table (a new `look` pose solved on the URDF) and plans the grasp from three agreeing RGB-D fits of the block. Truth still picks the table and judges the result. It passed 3/3 on PyBullet and 3/3 on Isaac in `mobile_fetch_lab`, and once on each with Nav2 in `mobile_fetch_lab_walled`, with both interlock probes and withdrawal. The estimate was 0.5-2.2 mm from truth. Placement was 1.4-10.2 mm from the plan: camera mode does not re-measure the block in the jaws, and on PyBullet it sat up to 10 mm off the tool at the place. The runs also found that PyBullet and Isaac render the camera only for subscribers, and the pick node had subscribed for its whole life once a profile had a look pose. That ran every PyBullet Stretch fetch 2.3x slower. The node now subscribes only during a look phase: the camera fetch then took 124 s on PyBullet, and a truth-pose fetch 113.5 s as before. TIAGo also has a look pose and gains the same. [Receipt](evidence/r59-stretch-grasp-2026-12-19/README.md#camera-object-poses-33-pybullet-33-isaac-and-with-nav2-on-each-resultsfetch-rgbd).
 

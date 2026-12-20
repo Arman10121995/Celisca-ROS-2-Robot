@@ -121,6 +121,12 @@ robots:
               - docs/status/evidence/r143-pro630-f100-2026-11-20/bullet-gui-fetch-repeat-2026-12-19.json
             model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
             task: F100 short-block delivery repeated with verified withdrawal (direct drive)
+          - backend: pybullet
+            mode: nav
+            maps: [mobile_fetch_lab_f100]
+            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-navigation-delivery-2026-12-20.json]
+            model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
+            task: F100 short-block delivery with Nav2 handoff, direct docking and verified withdrawal
         # Match the loaded direct-drive scale during the Nav2 turn.
         omni_dwb_motion_scale: 0.5
         drive:

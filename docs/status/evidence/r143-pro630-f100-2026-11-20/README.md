@@ -468,6 +468,27 @@ reached both command topics. Loaded scaling had halved the 0.014 m/s
 docking floor. The next revision preserves that floor during direct
 docking after Nav2, subject to the loaded speed cap and slew limits.
 
+### PyBullet Navigation delivery
+
+The [next GUI request](pybullet-navigation-delivery-2026-12-20.json)
+completed in **549.48 s**. It used the experimental F100 profile on
+`mobile_fetch_lab_f100` with A*, DWB, AMCL and simulator object poses.
+
+1. The F100 lifted the 40 g block 46.5 mm. The pads measured 2.75 and
+   2.53 N. Both local and global costmaps confirmed the payload footprint.
+2. The loaded Nav2 action ran for 87.92 s. The executor requested
+   handoff, waited for status 5 (canceled) and a stopped chassis, then
+   took over direct docking. The simulator still measured 242 mm to the
+   Nav2 target and an AMCL position error of 141 mm at handoff.
+3. Direct docking reached (0.4479, 1.5106) m with no recapture. Peak
+   movement of the block relative to the chassis was 10.8 mm.
+4. The block stayed aligned inside the support. The base withdrew
+   569 mm. Both peak shift and rotation rounded to zero during withdrawal.
+
+This measures one mixed Nav2 and direct-drive delivery. The 141 mm
+localization error matters for any workflow that relies on AMCL for
+final alignment. The fetch used simulator feedback for that step.
+
 ### Reproduce the workcell drive check
 
 Use an idle Jetson with the Harmonic controller provisioned, the ROS
