@@ -1,0 +1,2186 @@
+diff --git a/ROADMAP.md b/ROADMAP.md
+index fd847712..bc050a26 100644
+--- a/ROADMAP.md
++++ b/ROADMAP.md
+@@ -2131,6 +2131,11 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
+   Loaded lift lost one pad. The Harmonic bridge now supplies the measured
+   tool pose for alignment. The separate PyBullet Navigation GUI trial
+   reached 31.9 mm lift and stopped before the loaded Nav2 leg.
++- **December 20 loaded turn.** [The measured flange correction](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#turning-with-the-block-and-settling-the-wrist)
++  reduced the grasp error to 0.39 mm and allowed lift. The loaded turn
++  stalled. The workcell now uses lower transverse friction and bounded
++  yaw correction. The PyBullet Nav2 approach now times the pregrasp
++  stop in simulated seconds after a 4.71 mm drift rejection.
+ - **Remaining implementation:** complete a loaded Harmonic delivery with
+   the revised tread and a PyBullet delivery through Nav2 handoff.
+   Repeat the scoped Isaac screen with its declared settings
+diff --git a/docs/status/evidence/r143-pro630-f100-2026-11-20/README.md b/docs/status/evidence/r143-pro630-f100-2026-11-20/README.md
+index 4faee65b..46af04d2 100644
+--- a/docs/status/evidence/r143-pro630-f100-2026-11-20/README.md
++++ b/docs/status/evidence/r143-pro630-f100-2026-11-20/README.md
+@@ -372,7 +372,7 @@ and simulator object poses.
+ 
+ ### December 20 workcell trials
+ 
+-Harmonic now stages the FUJI roller contacts on the short-block map with
++The first Harmonic trials staged the FUJI roller contacts on the short-block map with
+ Bullet `friction=1.3` and `friction2=1`. The plugin applies the first value
+ to both the friction scalar and the multiplier along the roller axle.
+ These are lab simulation settings. The wheel meshes, all 60 passive joints,
+@@ -408,6 +408,32 @@ a steady clock while advancing arm waypoints on simulation time. This
+ keeps slow simulation steps from consuming the 0.5 s ownership lease.
+ The Display profile retains its original clock.
+ 
++### Turning with the block and settling the wrist
++
++The [next loaded run](gazebo-harmonic-loaded-turn-2026-12-20.json)
++corrected the open-jaw offset from 7.02 mm to 0.39 mm and lifted the
++block 46 mm. The chassis stalled mid-turn near 0.826 rad despite a
++0.15 rad/s command. We stopped the run with the loaded footprint active.
++The workcell now uses the December 19 low transverse friction setting
++(`friction=1`, `friction2=0.2`). In the [next approach](gazebo-harmonic-tool-settling-2026-12-20.json)
++the tool reported three fresh poses but the wrist was still moving
++when the four wall seconds ran out. Alignment now waits up to four
++simulated seconds with fresh samples and a 40 s wall limit. Missing
++feedback still times out after four wall seconds.
++
++The [unloaded turn check](gazebo-harmonic-drive-turn-2026-12-20.json)
++measured 295 mm lateral travel at release and 297 mm after settling.
++Open-loop wheel commands turned the chassis only 1.154 rad in 12 s.
++During pure pivots the bridge now integrates the difference between
++commanded and measured yaw rate. The extra wheel demand is limited to
++40% of the command and 0.06 rad/s of equivalent chassis rotation. Stop,
++translation and direction reversal discard accumulated error.
++
++The [PyBullet approach with a steady heartbeat](pybullet-navigation-approach-2026-12-20.json)
++stopped before descent. The base shift projected to 4.71 mm of tool
++drift after two replans. Navigation now requires half a simulated
++second at rest before reassessing the original 4 mm limit.
++
+ ### Reproduce the workcell drive check
+ 
+ Use an idle Jetson with the Harmonic controller provisioned, the ROS
+@@ -419,7 +445,11 @@ The trace includes the stop interval and all sampled block positions.
+ Both `lateral_at_release_m` (11 s) and `lateral_y_m` (12 s) must exceed
+ 0.15 m. The checker separately integrates measured wheel rotations from
+ `/joint_states`. Its ideal travel estimate helps identify slip. Only chassis
+-and block odometry determine the travel result.
++and block odometry determine the travel result. From 13 to 25 s a
++0.15 rad/s in-place turn targets 1.8 rad. The measured turn must fall
++between 1.571 and 2.029 rad, with less than 40 mm of translation and
++0.04 rad of rotation over the last second of the two-second stop. Check
++`translation_passed` and `turn.passed` separately.
+ 
+ ```bash
+ source scripts/ssd_env.sh
+diff --git a/docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-drive-turn-2026-12-20.json b/docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-drive-turn-2026-12-20.json
+new file mode 100644
+index 00000000..a141ca64
+--- /dev/null
++++ b/docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-drive-turn-2026-12-20.json
+@@ -0,0 +1,425 @@
++{
++  "robot": "asset_elephant_myagv_pro_pro630_f100",
++  "backend": "Gazebo Harmonic / Bullet Featherstone",
++  "map": "mobile_fetch_lab_f100",
++  "mode": "display",
++  "date": "2026-12-20",
++  "scope": "Keyboard mux 0.1 m/s forward at [2,6) then sideways at [7,11) in simulated seconds. Sampling chassis and block truth independently. The turn command is 0.15 rad/s at [13,25) followed by a two second stop. Wheel estimates are diagnostic only.",
++  "trials": {
++    "turn-drive1": {
++      "description": "Workcell rollers without yaw correction",
++      "base_revision": "e0a6cb07927396165e05ce89a3038499ce1910a3",
++      "raw_directory": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/turn-drive1",
++      "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-9twmm_vx",
++      "physics_hz": 1000,
++      "roller_count": 60,
++      "bullet_friction": "1.0",
++      "bullet_friction2": "0.2",
++      "source_world_sha256": "79a169bd5c0dc05f8ec1a7d2f744df8b05cd4b24f5642d3af77cd4bb4448e7f9",
++      "source_description_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
++      "staged_world_sha256": "8d5977e7d29e97576f77b9f4f532be2e60bd227ee60909d142d212c337fb3377",
++      "sha256": {
++        "report.json": "eda6a4098290f0145a6d0b002e2fdf722a8de0166c298a25acd2d21766126bc7",
++        "launch.log": "7307b1e33f6113d854d347045bd5bcb6fdcc6766f1e9a9a3a6d561e8b78b8b9d",
++        "sources": "f1b32a5ec3a8c0aef103467e5b9564608fed8c5499a86f46b7a53b0180dcb255",
++        "session.json": "ed42641772969c82121c9696224502a04c41e0d2e7978d69e92e39a7e994e22c"
++      },
++      "samples": 1351,
++      "measurements": {
++        "turn": {
++          "angle_rad": 1.1538171521814347,
++          "halt_drift_m": 0.0006132747193664754,
++          "halt_rotation_rad": 0.00148136281425848,
++          "passed": false
++        },
++        "wheels": {
++          "joints": [
++            "left_front_wheel_joint",
++            "left_rear_wheel_joint",
++            "right_front_wheel_joint",
++            "right_rear_wheel_joint"
++          ],
++          "radius_m": 0.0762,
++          "forward": {
++            "rotation_rad": [
++              5.02572694059927,
++              5.0248674438335,
++              5.024299150230945,
++              5.025700704194605
++            ],
++            "ideal_x_m": 0.382916320250251,
++            "ideal_y_m": -4.307301639564685e-05
++          },
++          "strafe": {
++            "rotation_rad": [
++              -4.976598404347897,
++              4.968366622924805,
++              4.919766426086426,
++              -4.947914183139801
++            ],
++            "ideal_x_m": -0.0006930302079766989,
++            "ideal_y_m": 0.3774308993753046
++          }
++        },
++        "forward_x_m": 0.42988761387238245,
++        "lateral_at_release_m": 0.2954396706032632,
++        "lateral_y_m": 0.29738307326720376,
++        "strafe_x_drift_m": -0.027452394573746763,
++        "halt_drift_m": 0.00021256464310509188,
++        "max_block_displacement_m": 0.0,
++        "passed": false
++      },
++      "sources": {
++        "src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py": "d9352252aaaa8421ef771eac2b1452c4c6c07c8d4c91a666d729ce4981cf4a77",
++        "src/robot_lab_adapter/robot_lab_adapter/gz_f100_display.py": "83859cb4e4ac1bfd9bb912ca2ce547c020fc12998a6ad7177dec6ed2e6f17b74",
++        "src/robot_lab_adapter/robot_lab_adapter/gz_f100_control.py": "6cc83d1335a0c9cff14b195e1970ab777d1d49cf90458ec52c2f99c98a25324b",
++        "src/robot_lab_adapter/robot_lab_adapter/gz_f100_poses.py": "e27bf11c38c9f63a15dd962f0dcb3e6327bf3eb087facbae97f96a44fdbab145",
++        "scripts/run_with_launch.py": "2ffcec7d7da3526d939c23e2ff8b78a73a7a08224c6195c9bd4d853b30cd1b9e",
++        "scripts/check_f100_workcell_drive.py": "dcd6426ecaa399c7b0416cc31baa3dbe8d7cb260589f143d08790aa95a6405ae",
++        "src/robot_lab_utils/robot_lab_utils/drive_kinematics.py": "a5c689583902e8c1596b63b46341b0ae9afe49e6c1a35e8e121df9cd924b7d14",
++        "src/robot_lab_utils/robot_lab_utils/urdf_articulation.py": "9740f4885ceb70514811ef3ce5fe9dbce7f5d18474da3c049936dfaa2bb6acd9"
++      },
++      "heading_samples_s_rad": [
++        [
++          0.0,
++          3.247203989908456e-05
++        ],
++        [
++          0.5,
++          0.00191277325618377
++        ],
++        [
++          1.0,
++          0.005437911756945194
++        ],
++        [
++          1.5,
++          0.009680614618624349
++        ],
++        [
++          2.0,
++          0.013356919476789623
++        ],
++        [
++          2.5,
++          0.014750058072348601
++        ],
++        [
++          3.0,
++          0.016262887483521952
++        ],
++        [
++          3.5,
++          0.018948724517529766
++        ],
++        [
++          3.9999999999999996,
++          0.021906803101913334
++        ],
++        [
++          4.5,
++          0.023959132662488503
++        ],
++        [
++          5.0,
++          0.02120070642615035
++        ],
++        [
++          5.5,
++          0.0212648561909888
++        ],
++        [
++          6.0,
++          0.021217837737368572
++        ],
++        [
++          6.5,
++          0.02119085265730444
++        ],
++        [
++          7.0,
++          0.020329657877389523
++        ],
++        [
++          7.5,
++          0.018035015736928978
++        ],
++        [
++          8.0,
++          0.02603293572073172
++        ],
++        [
++          8.5,
++          0.022482739996563382
++        ],
++        [
++          9.0,
++          0.021734945200371347
++        ],
++        [
++          9.5,
++          0.03951978360323094
++        ],
++        [
++          10.0,
++          0.03604471559395983
++        ],
++        [
++          10.5,
++          0.04272326387608115
++        ],
++        [
++          11.0,
++          0.032280059346071775
++        ],
++        [
++          11.5,
++          0.033487521635397796
++        ],
++        [
++          12.0,
++          0.03332103461880878
++        ],
++        [
++          12.5,
++          0.033213564103671454
++        ],
++        [
++          13.0,
++          0.03308342807096842
++        ],
++        [
++          13.5,
++          0.0567065000413039
++        ],
++        [
++          14.0,
++          0.09446091803857276
++        ],
++        [
++          14.5,
++          0.12588937390974736
++        ],
++        [
++          15.0,
++          0.1616160799545803
++        ],
++        [
++          15.5,
++          0.1926796214785957
++        ],
++        [
++          16.0,
++          0.23190957998256048
++        ],
++        [
++          16.5,
++          0.27497076015758604
++        ],
++        [
++          17.0,
++          0.3214946095761848
++        ],
++        [
++          17.5,
++          0.3698315420858138
++        ],
++        [
++          18.0,
++          0.42301531687165206
++        ],
++        [
++          18.5,
++          0.4701378735540873
++        ],
++        [
++          19.0,
++          0.5270943032751663
++        ],
++        [
++          19.5,
++          0.5699802532623469
++        ],
++        [
++          20.0,
++          0.6352608477833763
++        ],
++        [
++          20.5,
++          0.698582818024997
++        ],
++        [
++          21.0,
++          0.7603495055346872
++        ],
++        [
++          21.5,
++          0.7768900898897454
++        ],
++        [
++          22.0,
++          0.8461443207471281
++        ],
++        [
++          22.5,
++          0.905678616755163
++        ],
++        [
++          23.0,
++          0.9627996390784471
++        ],
++        [
++          23.5,
++          1.0364813694627932
++        ],
++        [
++          24.0,
++          1.0992262130529817
++        ],
++        [
++          24.5,
++          1.1414934625058906
++        ],
++        [
++          25.0,
++          1.1869005802524029
++        ],
++        [
++          25.5,
++          1.1872951695202316
++        ],
++        [
++          26.0,
++          1.1866897388995048
++        ],
++        [
++          26.5,
++          1.1860599723834588
++        ],
++        [
++          27.0,
++          1.1852083760852463
++        ]
++      ],
++      "checkpoints": [
++        [
++          2.0,
++          [
++            0.0012530326647038643,
++            0.0015184238154894302,
++            0.0070341182265501595
++          ],
++          [
++            1.3600000143051147,
++            3.985667048136965e-13,
++            0.5450000166893005
++          ]
++        ],
++        [
++          6.0,
++          [
++            0.4271651806619513,
++            0.0064742014616601395,
++            0.00750060666785278
++          ],
++          [
++            1.3600000143051147,
++            3.985667048136965e-13,
++            0.5450000166893005
++          ]
++        ],
++        [
++          7.0,
++          [
++            0.43114064653708634,
++            0.006487106475575833,
++            0.007034199530929527
++          ],
++          [
++            1.3600000143051147,
++            3.985667048136965e-13,
++            0.5450000166893005
++          ]
++        ],
++        [
++          11.0,
++          [
++            0.404064342226803,
++            0.301926777078839,
++            0.007337887997399123
++          ],
++          [
++            1.3600000143051147,
++            3.985667048136965e-13,
++            0.5450000166893005
++          ]
++        ],
++        [
++          12.0,
++          [
++            0.4036882519633396,
++            0.3038701797427796,
++            0.007365816763223579
++          ],
++          [
++            1.3600000143051147,
++            3.985667048136965e-13,
++            0.5450000166893005
++          ]
++        ],
++        [
++          13.0,
++          [
++            0.4034767370553948,
++            0.3038490806618636,
++            0.007350589016483541
++          ],
++          [
++            1.3600000143051147,
++            3.985667048136965e-13,
++            0.5450000166893005
++          ]
++        ],
++        [
++          25.0,
++          [
++            0.3699298552691735,
++            0.32507561228810145,
++            0.007267549307772819
++          ],
++          [
++            1.3600000143051147,
++            3.985667048136965e-13,
++            0.5450000166893005
++          ]
++        ],
++        [
++          26.0,
++          [
++            0.3689845209270234,
++            0.32509244971695556,
++            0.007214124083157775
++          ],
++          [
++            1.3600000143051147,
++            3.985667048136965e-13,
++            0.5450000166893005
++          ]
++        ],
++        [
++          27.0,
++          [
++            0.3685031800033504,
++            0.32547247181711775,
++            0.007286905177862138
++          ],
++          [
++            1.3600000143051147,
++            3.985667048136965e-13,
++            0.5450000166893005
++          ]
++        ]
++      ]
++    }
++  }
++}
+diff --git a/docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-loaded-turn-2026-12-20.json b/docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-loaded-turn-2026-12-20.json
+new file mode 100644
+index 00000000..3f4c4a58
+--- /dev/null
++++ b/docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-loaded-turn-2026-12-20.json
+@@ -0,0 +1,695 @@
++{
++  "robot": "asset_elephant_myagv_pro_pro630_f100",
++  "simulator": "gazebo",
++  "mode": "display",
++  "map": "mobile_fetch_lab_f100",
++  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=display map_name:=mobile_fetch_lab_f100 robot_model:=asset_elephant_myagv_pro_pro630_f100 simulator:=gazebo gui:=false perception:=none allow_experimental_assets:=true",
++  "model_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
++  "launch_profile_sha256": "33844dd7564361f73f75839e8aaf26a9c371d06b64139c10f4a687254d6330dd",
++  "page_selected": true,
++  "passed": false,
++  "launch_returncode": 0,
++  "request": {
++    "object": "fetch_block",
++    "support": "drop_table",
++    "pose_source": "truth",
++    "wall_timeout_s": 820.0
++  },
++  "withdrawal_verified": false,
++  "date": "2026-12-20",
++  "base_revision": "24e3f71bfa9206a4da101705717c00f2a1ce4c77",
++  "raw_report": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/align2/report.json",
++  "raw_sha256": "a45974ef4215bd3da8b7f0a196699879ec247a7ef695f7bcc68639a087d18d93",
++  "launch_profile": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/align2/launch-profile.json",
++  "observed_stage_file": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/align2/task-stages.jsonl",
++  "stages_sha256": "81615209094f6716edce5d168ec99c49d9dace96ae948b029edaa2a26d5851d2",
++  "sources": {
++    "src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py": "0efd666cf353f87d89510023b3e6b73b8f1295a257c6c5f6efab3437ee6202b0",
++    "src/robot_lab_adapter/robot_lab_adapter/gz_f100_display.py": "83859cb4e4ac1bfd9bb912ca2ce547c020fc12998a6ad7177dec6ed2e6f17b74",
++    "src/robot_lab_adapter/robot_lab_adapter/gz_f100_control.py": "6cc83d1335a0c9cff14b195e1970ab777d1d49cf90458ec52c2f99c98a25324b",
++    "src/robot_lab_adapter/robot_lab_adapter/gz_f100_poses.py": "e27bf11c38c9f63a15dd962f0dcb3e6327bf3eb087facbae97f96a44fdbab145",
++    "scripts/qualify_urdf_arm_gui.py": "e7fe6e60b3d6ed9c4ef2b11f98a0a49d5bd7c06648e9ddbc897147e61217dc1b",
++    "scripts/pick_place_receipt.py": "817eb35875ad5b6b117bc3ee1c5f2d9074106e040c60c29bfb2505ca4d80c3b0",
++    "src/robot_lab_bringup/scripts/urdf_pick_place.py": "5a6ebb088a437f135ee9797776e09d5c33fb1733a7d0dd0c34a22ab89ed5a686",
++    "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "60a07ca6c5f46820452e4f85cd9e9d53977c06bcf10b98dc0940302ce9e5232a",
++    "src/robot_lab_robots/config/installed_overlays.yaml": "8baad755183cde4df0c6afbe0746c2a2e12739ffc4f2a900f01fb9e0d760f4ca"
++  },
++  "result": {
++    "schema": "robot_lab.pick_place_result.v1",
++    "outcome": "stopped",
++    "passed": false,
++    "object_pose_reference": "source_collision_center",
++    "message": "Stopped by request. Loaded footprint retained. Restart the simulation before another fetch.",
++    "request": {
++      "object": "fetch_block",
++      "support": "drop_table",
++      "lift": 0.05,
++      "pose_source": "truth"
++    },
++    "object": "fetch_block",
++    "support": "drop_table",
++    "object_start": [
++      1.3600000143051147,
++      3.985667048136965e-13,
++      0.5450000166893005
++    ],
++    "plan": {
++      "transit": "straight",
++      "pick_base": [
++        0.89,
++        0.0,
++        0.0
++      ],
++      "place_base": [
++        0.45,
++        1.515,
++        1.571
++      ],
++      "place_xy": [
++        0.45,
++        1.96
++      ],
++      "grasp_width_m": 0.04,
++      "pick_base_measured": [
++        0.8843,
++        0.0025,
++        0.0073,
++        0.0042
++      ],
++      "carry_direct_drive": {
++        "speed_scale": 0.5,
++        "ramp_seconds": 2.0
++      }
++    },
++    "stages": [
++      {
++        "phase": "to_object_arrived",
++        "final_pose": [
++          0.8863,
++          0.0018,
++          0.0071,
++          0.0061
++        ],
++        "dock_recaptures": 0
++      },
++      {
++        "phase": "to_object",
++        "seconds": 45.04
++      },
++      {
++        "stage": "open",
++        "seconds": 27.7,
++        "object_truth": [
++          1.36,
++          0.0,
++          0.545
++        ],
++        "tcp_estimate": [
++          0.8826,
++          0.287,
++          1.0819
++        ],
++        "passed": true
++      },
++      {
++        "stage": "above_object",
++        "seconds": 43.3,
++        "object_truth": [
++          1.36,
++          0.0,
++          0.545
++        ],
++        "tcp_estimate": [
++          1.3605,
++          -0.0005,
++          0.5987
++        ],
++        "passed": true,
++        "replan": true,
++        "pregrasp_base": [
++          0.8843428102024458,
++          0.0025260820601053107,
++          0.007256043042888835,
++          0.004184024568863944
++        ],
++        "projected_tool_drift_m": 0.00201,
++        "payload_drift_m": 0.0
++      },
++      {
++        "stage": "open",
++        "seconds": 5.78,
++        "object_truth": [
++          1.36,
++          0.0,
++          0.545
++        ],
++        "tcp_estimate": [
++          1.3583,
++          -0.0017,
++          0.6009
++        ],
++        "passed": true
++      },
++      {
++        "stage": "above_object",
++        "seconds": 2.3,
++        "object_truth": [
++          1.36,
++          0.0,
++          0.545
++        ],
++        "tcp_estimate": [
++          1.3589,
++          0.0007,
++          0.6053
++        ],
++        "passed": true,
++        "replan": false,
++        "pregrasp_base": [
++          0.8844785659217922,
++          0.002636670433544178,
++          0.0072757392322471415,
++          0.00336229067755486
++        ],
++        "projected_tool_drift_m": 0.00031,
++        "payload_drift_m": 0.0
++      },
++      {
++        "stage": "down_to_grasp",
++        "seconds": 8.18,
++        "object_truth": [
++          1.36,
++          -0.0,
++          0.545
++        ],
++        "tcp_estimate": [
++          1.3612,
++          0.0017,
++          0.5801
++        ],
++        "passed": true,
++        "align": true,
++        "alignment_correction": 1,
++        "alignment_path": "raised",
++        "live_grasp_error_m": 0.00702,
++        "measured_tool_xyz_m": [
++          1.3669064335615335,
++          0.0014420713428392698,
++          0.575458897968653
++        ],
++        "correction_xy_m": [
++          -0.006868510702341624,
++          -0.001429160749353584
++        ],
++        "grasp_alignment_tolerance_m": 0.00125
++      },
++      {
++        "stage": "align_grasp",
++        "seconds": 12.42,
++        "object_truth": [
++          1.36,
++          -0.0,
++          0.545
++        ],
++        "tcp_estimate": [
++          1.3602,
++          -0.0002,
++          0.58
++        ],
++        "passed": true,
++        "live_grasp_error_m": 0.00039,
++        "measured_tool_xyz_m": [
++          1.3604162022306932,
++          -0.0001815421268621667,
++          0.5752136005388364
++        ],
++        "correction_xy_m": [
++          -0.0003741070463669782,
++          9.187735025120056e-05
++        ],
++        "grasp_alignment_tolerance_m": 0.00125
++      },
++      {
++        "stage": "close",
++        "seconds": 30.5,
++        "object_truth": [
++          1.3603,
++          0.0,
++          0.545
++        ],
++        "tcp_estimate": [
++          1.3601,
++          -0.0003,
++          0.5808
++        ],
++        "finger_positions": [
++          0.5124238133430481,
++          0.5124210715293884,
++          0.508924126625061,
++          0.5126659870147705,
++          0.5124257206916809,
++          0.5100167393684387
++        ],
++        "passed": true,
++        "pad_normal_force_n": {
++          "left": 0.8989084539159673,
++          "right": 0.8298186409406048
++        },
++        "reason": "",
++        "loaded_grip": {
++          "pro630_gripper_controller": 0.4971401691436763
++        }
++      },
++      {
++        "stage": "lift",
++        "seconds": 13.8,
++        "object_truth": [
++          1.3593,
++          -0.0019,
++          0.591
++        ],
++        "tcp_estimate": [
++          1.3594,
++          -0.0008,
++          0.6266
++        ],
++        "passed": true,
++        "rise_m": 0.046,
++        "hold_drift_m": 0.0004,
++        "reason": "",
++        "pad_normal_force_n": {
++          "left": 0.9644242392637941,
++          "right": 0.9131924309183932
++        }
++      },
++      {
++        "phase": "pick",
++        "seconds": 145.69
++      }
++    ],
++    "mobile": true,
++    "interlock": {
++      "max_base_speed_in_arm_phases": 0.001662301472586004,
++      "max_base_turn_in_arm_phases": 0.008687567433286362,
++      "drive_ticks_with_articulation_active": 8,
++      "drive_ticks": 4161
++    },
++    "transit": "straight",
++    "pose_source": "truth",
++    "perceived": null,
++    "phase": "carry",
++    "seconds": 561.67,
++    "plant_id": "c36ae2722afe41f3a4190122441d4174",
++    "model_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
++    "finished": "2026-12-20T06:58:59",
++    "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261220T065859_fetch_block.json"
++  },
++  "trace_samples": 997,
++  "last_sample": {
++    "t": 561.53,
++    "stage": "carry",
++    "object": [
++      0.6697,
++      0.347,
++      0.5884,
++      0.9162,
++      0.002,
++      0.007,
++      0.4007
++    ],
++    "fingers": [
++      0.5119,
++      0.5119,
++      0.508,
++      0.5123,
++      0.5119,
++      0.5091
++    ],
++    "finger_references": [
++      0.4971,
++      0.512,
++      0.5078,
++      0.5123,
++      0.512,
++      0.5099
++    ],
++    "pad_normal_force_n": {
++      "left": 0.8732939995071406,
++      "right": 0.9199239484956372
++    },
++    "arm_joints": {
++      "pro630_joint1_to_base": -0.20145,
++      "pro630_joint2_to_joint1": 1.01439,
++      "pro630_joint3_to_joint2": -0.47189,
++      "pro630_joint4_to_joint3": 1.03126,
++      "pro630_joint5_to_joint4": -1.56525,
++      "pro630_joint6_to_joint5": 2.16219
++    },
++    "tcp_truth": [
++      0.6693,
++      0.3477,
++      0.6198
++    ],
++    "finger_links": {},
++    "base": [
++      0.3439,
++      0.0018,
++      0.0072,
++      0.8255
++    ],
++    "object_in_base": [
++      0.4746,
++      -0.0053,
++      0.5812
++    ]
++  },
++  "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-rlzlzpv7",
++  "physics_hz": 1000,
++  "staged_world_sha256": "ba605a362c3b5d3124ddba83af1ffc1d1768d5a14b05239637add201caa40f52",
++  "roller_count": 60,
++  "bullet_friction": "1.3",
++  "bullet_friction2": "1.0",
++  "scope": "Normal GUI run stopped with /pick_place/stop after the loaded turn stalled. The second waypoint remained 0.92 m away. The block was still held. No placement or withdrawal.",
++  "carry_samples": [
++    {
++      "t": 190.94,
++      "stage": "carry",
++      "object": [
++        1.3593,
++        -0.002,
++        0.591,
++        1.0,
++        0.0016,
++        0.0052,
++        -0.0006
++      ],
++      "fingers": [
++        0.512,
++        0.512,
++        0.5078,
++        0.5123,
++        0.512,
++        0.51
++      ],
++      "finger_references": [
++        0.4971,
++        0.512,
++        0.5078,
++        0.5123,
++        0.512,
++        0.5099
++      ],
++      "pad_normal_force_n": {
++        "left": 0.8627973718676802,
++        "right": 0.9068884159847681
++      },
++      "arm_joints": {
++        "pro630_joint1_to_base": -0.20132,
++        "pro630_joint2_to_joint1": 1.01201,
++        "pro630_joint3_to_joint2": -0.47406,
++        "pro630_joint4_to_joint3": 1.02653,
++        "pro630_joint5_to_joint4": -1.56533,
++        "pro630_joint6_to_joint5": 2.16167
++      },
++      "tcp_truth": [
++        1.3595,
++        -0.0009,
++        0.622
++      ],
++      "finger_links": {},
++      "base": [
++        0.8841,
++        0.0034,
++        0.0072,
++        0.0014
++      ],
++      "object_in_base": [
++        0.4751,
++        -0.0061,
++        0.5837
++      ]
++    },
++    {
++      "t": 292.13,
++      "stage": "carry",
++      "object": [
++        0.6798,
++        0.3397,
++        0.584,
++        0.9271,
++        -0.0083,
++        0.0084,
++        0.3747
++      ],
++      "fingers": [
++        0.5116,
++        0.5116,
++        0.5077,
++        0.5119,
++        0.5116,
++        0.5085
++      ],
++      "finger_references": [
++        0.4971,
++        0.512,
++        0.5078,
++        0.5123,
++        0.512,
++        0.5099
++      ],
++      "pad_normal_force_n": {
++        "left": 1.0785386272623454,
++        "right": 1.109037231323375
++      },
++      "arm_joints": {
++        "pro630_joint1_to_base": -0.21123,
++        "pro630_joint2_to_joint1": 1.02091,
++        "pro630_joint3_to_joint2": -0.46706,
++        "pro630_joint4_to_joint3": 1.02887,
++        "pro630_joint5_to_joint4": -1.57899,
++        "pro630_joint6_to_joint5": 2.15347
++      },
++      "tcp_truth": [
++        0.6788,
++        0.3411,
++        0.6158
++      ],
++      "finger_links": {},
++      "base": [
++        0.3339,
++        0.0136,
++        0.007,
++        0.7838
++      ],
++      "object_in_base": [
++        0.4752,
++        -0.0133,
++        0.5769
++      ]
++    },
++    {
++      "t": 394.13,
++      "stage": "carry",
++      "object": [
++        0.6698,
++        0.3469,
++        0.5881,
++        0.9161,
++        0.0,
++        0.0059,
++        0.401
++      ],
++      "fingers": [
++        0.5119,
++        0.5119,
++        0.5081,
++        0.5123,
++        0.5119,
++        0.5092
++      ],
++      "finger_references": [
++        0.4971,
++        0.512,
++        0.5078,
++        0.5123,
++        0.512,
++        0.5099
++      ],
++      "pad_normal_force_n": {
++        "left": 0.8951757940855707,
++        "right": 0.9497937775816505
++      },
++      "arm_joints": {
++        "pro630_joint1_to_base": -0.20134,
++        "pro630_joint2_to_joint1": 1.01443,
++        "pro630_joint3_to_joint2": -0.47181,
++        "pro630_joint4_to_joint3": 1.03075,
++        "pro630_joint5_to_joint4": -1.5652,
++        "pro630_joint6_to_joint5": 2.16229
++      },
++      "tcp_truth": [
++        0.6694,
++        0.3478,
++        0.6199
++      ],
++      "finger_links": {},
++      "base": [
++        0.3439,
++        0.0017,
++        0.0072,
++        0.8255
++      ],
++      "object_in_base": [
++        0.4748,
++        -0.0054,
++        0.581
++      ]
++    },
++    {
++      "t": 494.93,
++      "stage": "carry",
++      "object": [
++        0.6698,
++        0.347,
++        0.5883,
++        0.9161,
++        0.0011,
++        0.0064,
++        0.4009
++      ],
++      "fingers": [
++        0.512,
++        0.512,
++        0.5081,
++        0.5123,
++        0.512,
++        0.5092
++      ],
++      "finger_references": [
++        0.4971,
++        0.512,
++        0.5078,
++        0.5123,
++        0.512,
++        0.5099
++      ],
++      "pad_normal_force_n": {
++        "left": 0.9190431907957648,
++        "right": 0.9421494700337221
++      },
++      "arm_joints": {
++        "pro630_joint1_to_base": -0.20144,
++        "pro630_joint2_to_joint1": 1.01449,
++        "pro630_joint3_to_joint2": -0.47178,
++        "pro630_joint4_to_joint3": 1.03066,
++        "pro630_joint5_to_joint4": -1.56525,
++        "pro630_joint6_to_joint5": 2.16208
++      },
++      "tcp_truth": [
++        0.6694,
++        0.3478,
++        0.6198
++      ],
++      "finger_links": {},
++      "base": [
++        0.3439,
++        0.0018,
++        0.0072,
++        0.8255
++      ],
++      "object_in_base": [
++        0.4748,
++        -0.0054,
++        0.5811
++      ]
++    },
++    {
++      "t": 561.53,
++      "stage": "carry",
++      "object": [
++        0.6697,
++        0.347,
++        0.5884,
++        0.9162,
++        0.002,
++        0.007,
++        0.4007
++      ],
++      "fingers": [
++        0.5119,
++        0.5119,
++        0.508,
++        0.5123,
++        0.5119,
++        0.5091
++      ],
++      "finger_references": [
++        0.4971,
++        0.512,
++        0.5078,
++        0.5123,
++        0.512,
++        0.5099
++      ],
++      "pad_normal_force_n": {
++        "left": 0.8732939995071406,
++        "right": 0.9199239484956372
++      },
++      "arm_joints": {
++        "pro630_joint1_to_base": -0.20145,
++        "pro630_joint2_to_joint1": 1.01439,
++        "pro630_joint3_to_joint2": -0.47189,
++        "pro630_joint4_to_joint3": 1.03126,
++        "pro630_joint5_to_joint4": -1.56525,
++        "pro630_joint6_to_joint5": 2.16219
++      },
++      "tcp_truth": [
++        0.6693,
++        0.3477,
++        0.6198
++      ],
++      "finger_links": {},
++      "base": [
++        0.3439,
++        0.0018,
++        0.0072,
++        0.8255
++      ],
++      "object_in_base": [
++        0.4746,
++        -0.0053,
++        0.5812
++      ]
++    }
++  ],
++  "command_observation": {
++    "raw": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/align2/stalled-command.txt",
++    "sha256": "311d96385b8e6ddf63279ced54ccd381d1061f6e38f1b275ddd42cc212a53257",
++    "scope": "Latest samples over a three-second ROS observation of joint_states, mecanum_wheel_controller/commands, robot_lab_controller/cmd_vel_unstamped, pick_place/state and molar/articulation/state. Unordered hub velocities in rad/s.",
++    "joints": [
++      0.003,
++      0.00306,
++      0.00314,
++      0.0029
++    ],
++    "message": "Carry at waypoint 2 of 3. 0.92 m remaining to this waypoint.",
++    "stage": "carry",
++    "feedback_blocker": "",
++    "max_carry_drift_m": 0.02340771448988029,
++    "command": [
++      0.0,
++      0.0,
++      0.15
++    ],
++    "status": "stopped; holding measured positions",
++    "fault": "",
++    "base_inhibited": false,
++    "holding": true,
++    "wheels": [
++      -0.6462130708661417,
++      0.6462130708661417,
++      -0.6462130708661417,
++      0.6462130708661417
++    ]
++  }
++}
+diff --git a/docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-tool-settling-2026-12-20.json b/docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-tool-settling-2026-12-20.json
+new file mode 100644
+index 00000000..f40d7876
+--- /dev/null
++++ b/docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-tool-settling-2026-12-20.json
+@@ -0,0 +1,283 @@
++{
++  "robot": "asset_elephant_myagv_pro_pro630_f100",
++  "simulator": "gazebo",
++  "mode": "display",
++  "map": "mobile_fetch_lab_f100",
++  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=display map_name:=mobile_fetch_lab_f100 robot_model:=asset_elephant_myagv_pro_pro630_f100 simulator:=gazebo gui:=false perception:=none allow_experimental_assets:=true",
++  "model_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
++  "launch_profile_sha256": "33844dd7564361f73f75839e8aaf26a9c371d06b64139c10f4a687254d6330dd",
++  "page_selected": true,
++  "passed": false,
++  "launch_returncode": 0,
++  "request": {
++    "object": "fetch_block",
++    "support": "drop_table",
++    "pose_source": "truth",
++    "wall_timeout_s": 820.0
++  },
++  "withdrawal_verified": false,
++  "date": "2026-12-20",
++  "base_revision": "e0a6cb07927396165e05ce89a3038499ce1910a3",
++  "raw_report": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/align3/report.json",
++  "raw_sha256": "780b6333c96f813086f11a3b4971979839e59672cfc12990e23ce0927cf47821",
++  "launch_profile": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/align3/launch-profile.json",
++  "observed_stage_file": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/align3/task-stages.jsonl",
++  "stages_sha256": "7e85b100ebae3ff76d4a1266e1c380ca97d5b012332bcef07002753b21eb63c2",
++  "sources": {
++    "src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py": "d9352252aaaa8421ef771eac2b1452c4c6c07c8d4c91a666d729ce4981cf4a77",
++    "src/robot_lab_adapter/robot_lab_adapter/gz_f100_display.py": "83859cb4e4ac1bfd9bb912ca2ce547c020fc12998a6ad7177dec6ed2e6f17b74",
++    "src/robot_lab_adapter/robot_lab_adapter/gz_f100_control.py": "6cc83d1335a0c9cff14b195e1970ab777d1d49cf90458ec52c2f99c98a25324b",
++    "src/robot_lab_adapter/robot_lab_adapter/gz_f100_poses.py": "e27bf11c38c9f63a15dd962f0dcb3e6327bf3eb087facbae97f96a44fdbab145",
++    "scripts/qualify_urdf_arm_gui.py": "e7fe6e60b3d6ed9c4ef2b11f98a0a49d5bd7c06648e9ddbc897147e61217dc1b",
++    "scripts/pick_place_receipt.py": "817eb35875ad5b6b117bc3ee1c5f2d9074106e040c60c29bfb2505ca4d80c3b0",
++    "src/robot_lab_bringup/scripts/urdf_pick_place.py": "5a6ebb088a437f135ee9797776e09d5c33fb1733a7d0dd0c34a22ab89ed5a686",
++    "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "60a07ca6c5f46820452e4f85cd9e9d53977c06bcf10b98dc0940302ce9e5232a",
++    "src/robot_lab_robots/config/installed_overlays.yaml": "8baad755183cde4df0c6afbe0746c2a2e12739ffc4f2a900f01fb9e0d760f4ca"
++  },
++  "result": {
++    "schema": "robot_lab.pick_place_result.v1",
++    "outcome": "failed",
++    "passed": false,
++    "object_pose_reference": "source_collision_center",
++    "message": "down_to_grasp: no stable measured tool alignment",
++    "request": {
++      "object": "fetch_block",
++      "support": "drop_table",
++      "lift": 0.05,
++      "pose_source": "truth"
++    },
++    "object": "fetch_block",
++    "support": "drop_table",
++    "object_start": [
++      1.3600000143051147,
++      3.985667048136965e-13,
++      0.5450000166893005
++    ],
++    "plan": {
++      "transit": "straight",
++      "pick_base": [
++        0.89,
++        0.0,
++        0.0
++      ],
++      "place_base": [
++        0.45,
++        1.515,
++        1.571
++      ],
++      "place_xy": [
++        0.45,
++        1.96
++      ],
++      "grasp_width_m": 0.04,
++      "pick_base_measured": [
++        0.8844,
++        0.0038,
++        0.0071,
++        0.0063
++      ]
++    },
++    "stages": [
++      {
++        "phase": "to_object_arrived",
++        "final_pose": [
++          0.8862,
++          -0.0005,
++          0.0072,
++          0.0071
++        ],
++        "dock_recaptures": 0
++      },
++      {
++        "phase": "to_object",
++        "seconds": 44.84
++      },
++      {
++        "stage": "open",
++        "seconds": 24.53,
++        "object_truth": [
++          1.36,
++          0.0,
++          0.545
++        ],
++        "tcp_estimate": [
++          0.8867,
++          0.2848,
++          1.082
++        ],
++        "passed": true
++      },
++      {
++        "stage": "above_object",
++        "seconds": 38.4,
++        "object_truth": [
++          1.36,
++          0.0,
++          0.545
++        ],
++        "tcp_estimate": [
++          1.3618,
++          -0.0007,
++          0.6004
++        ],
++        "passed": true,
++        "replan": true,
++        "pregrasp_base": [
++          0.8844272431908283,
++          0.0038361513212917726,
++          0.00706145119431667,
++          0.006342450325275692
++        ],
++        "projected_tool_drift_m": 0.00433,
++        "payload_drift_m": 0.0
++      },
++      {
++        "stage": "open",
++        "seconds": 4.85,
++        "object_truth": [
++          1.36,
++          0.0,
++          0.545
++        ],
++        "tcp_estimate": [
++          1.3596,
++          0.0017,
++          0.6028
++        ],
++        "passed": true
++      },
++      {
++        "stage": "above_object",
++        "seconds": 2.1,
++        "object_truth": [
++          1.36,
++          0.0,
++          0.545
++        ],
++        "tcp_estimate": [
++          1.3595,
++          0.0009,
++          0.605
++        ],
++        "passed": true,
++        "replan": false,
++        "pregrasp_base": [
++          0.8838687760194135,
++          0.004610421522442817,
++          0.007005775999683481,
++          0.006394910072020689
++        ],
++        "projected_tool_drift_m": 0.00098,
++        "payload_drift_m": 0.0
++      },
++      {
++        "stage": "down_to_grasp",
++        "seconds": 10.2,
++        "object_truth": [
++          1.36,
++          -0.0,
++          0.545
++        ],
++        "tcp_estimate": [
++          1.3586,
++          -0.0003,
++          0.5792
++        ],
++        "passed": false,
++        "reason": "no stable measured tool alignment",
++        "alignment_samples": 3,
++        "tool_feedback_age_s": 0.07,
++        "base_twist": [
++          0.00029000392454094705,
++          6.703743556745084e-05
++        ]
++      }
++    ],
++    "mobile": true,
++    "interlock": {
++      "max_base_speed_in_arm_phases": 0.0050631157528255736,
++      "max_base_turn_in_arm_phases": 0.0007070882994211967,
++      "drive_ticks_with_articulation_active": 9,
++      "drive_ticks": 449
++    },
++    "transit": "straight",
++    "pose_source": "truth",
++    "perceived": null,
++    "phase": "pick",
++    "seconds": 126.25,
++    "plant_id": "448e869139614a51aa852345f8b257ff",
++    "model_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
++    "finished": "2026-12-20T07:04:41",
++    "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261220T070441_fetch_block.json"
++  },
++  "trace_samples": 223,
++  "last_sample": {
++    "t": 126.24,
++    "stage": "down_to_grasp",
++    "object": [
++      1.36,
++      -0.0,
++      0.545,
++      1.0,
++      -0.0,
++      0.0001,
++      0.0
++    ],
++    "fingers": [
++      0.9959,
++      0.9959,
++      0.9959,
++      0.9959,
++      0.9959,
++      0.9959
++    ],
++    "finger_references": [
++      1.0,
++      1.0,
++      1.0,
++      1.0,
++      1.0,
++      1.0
++    ],
++    "pad_normal_force_n": {
++      "left": 0.0,
++      "right": 0.0
++    },
++    "arm_joints": {
++      "pro630_joint1_to_base": -0.20132,
++      "pro630_joint2_to_joint1": 1.2568,
++      "pro630_joint3_to_joint2": -0.81598,
++      "pro630_joint4_to_joint3": 1.12254,
++      "pro630_joint5_to_joint4": -1.57077,
++      "pro630_joint6_to_joint5": 2.15617
++    },
++    "tcp_truth": [
++      1.3619,
++      0.001,
++      0.5747
++    ],
++    "finger_links": {},
++    "tcp_estimate": [
++      1.3586,
++      -0.0003,
++      0.5792
++    ],
++    "base": [
++      0.8838,
++      0.0051,
++      0.0071,
++      0.0065
++    ],
++    "object_in_base": [
++      0.4762,
++      -0.0082,
++      0.5379
++    ]
++  },
++  "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-axhn1p76",
++  "physics_hz": 1000,
++  "staged_world_sha256": "419ce6ac1709314cd62cfd84dbb598c0874156c752d08e190ec32f4ef3f55286",
++  "roller_count": 60,
++  "bullet_friction": "1.0",
++  "bullet_friction2": "0.2"
++}
+diff --git a/docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-navigation-approach-2026-12-20.json b/docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-navigation-approach-2026-12-20.json
+new file mode 100644
+index 00000000..ddaec6f8
+--- /dev/null
++++ b/docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-navigation-approach-2026-12-20.json
+@@ -0,0 +1,293 @@
++{
++  "robot": "asset_elephant_myagv_pro_pro630_f100",
++  "simulator": "pybullet",
++  "mode": "nav",
++  "map": "mobile_fetch_lab_f100",
++  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=nav map_name:=mobile_fetch_lab_f100 robot_model:=asset_elephant_myagv_pro_pro630_f100 simulator:=pybullet gui:=false global_planning:=a_star_planner local_planning:=dwb_local_planner control:=native_holonomic_controller localization:=amcl state_estimation:=ekf_localization_node sensor_fusion:=wheel_imu_fusion allow_experimental_assets:=true",
++  "model_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
++  "launch_profile_sha256": "63c7853bb1ecef89718afa96362d6e06196d21ca3539f822b17edec993b02ca2",
++  "page_selected": true,
++  "passed": false,
++  "launch_returncode": 0,
++  "request": {
++    "object": "fetch_block",
++    "support": "drop_table",
++    "pose_source": "truth",
++    "wall_timeout_s": 660.0
++  },
++  "withdrawal_verified": false,
++  "loaded_nav2_outcome": null,
++  "date": "2026-12-20",
++  "base_revision": "e0a6cb07927396165e05ce89a3038499ce1910a3",
++  "raw_report": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/bullet-nav2/report.json",
++  "raw_sha256": "2d18cbd2a280a267271b83705ef5b2df791d02cc27a2eea4bb06da405bb9c546",
++  "launch_profile": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/bullet-nav2/launch-profile.json",
++  "observed_stage_file": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/bullet-nav2/task-stages.jsonl",
++  "stages_sha256": "9b74fdef97b27d24005da539068fd5421f3ebe6717c9c6b2957ead16b7729bdc",
++  "sources": {
++    "src/robot_lab_bringup/launch/simulated_robot.launch.py": "1b01e1adf27a503f3840e31b2f4885a2f737938348a116a833a724073c6d33aa",
++    "install/robot_lab_gui/lib/python3.10/site-packages/robot_lab_gui/urdf_arm_controls.py": "60a07ca6c5f46820452e4f85cd9e9d53977c06bcf10b98dc0940302ce9e5232a",
++    "install/robot_lab_bringup/lib/robot_lab_bringup/urdf_pick_place.py": "5a6ebb088a437f135ee9797776e09d5c33fb1733a7d0dd0c34a22ab89ed5a686",
++    "install/robot_lab_utils/lib/python3.10/site-packages/robot_lab_utils/fetch_receipt.py": "5329b8b4788f62036ea6803669a6e408e9f67f5ea6151a392e74a53e141cdc7f",
++    "install/robot_lab_utils/lib/python3.10/site-packages/robot_lab_utils/urdf_articulation.py": "9740f4885ceb70514811ef3ce5fe9dbce7f5d18474da3c049936dfaa2bb6acd9",
++    "src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py": "0efd666cf353f87d89510023b3e6b73b8f1295a257c6c5f6efab3437ee6202b0",
++    "src/robot_lab_adapter/robot_lab_adapter/gz_f100_display.py": "83859cb4e4ac1bfd9bb912ca2ce547c020fc12998a6ad7177dec6ed2e6f17b74",
++    "src/robot_lab_adapter/robot_lab_adapter/gz_f100_control.py": "6cc83d1335a0c9cff14b195e1970ab777d1d49cf90458ec52c2f99c98a25324b",
++    "scripts/qualify_urdf_arm_gui.py": "e7fe6e60b3d6ed9c4ef2b11f98a0a49d5bd7c06648e9ddbc897147e61217dc1b",
++    "scripts/pick_place_receipt.py": "817eb35875ad5b6b117bc3ee1c5f2d9074106e040c60c29bfb2505ca4d80c3b0",
++    "src/robot_lab_bringup/scripts/urdf_pick_place.py": "5a6ebb088a437f135ee9797776e09d5c33fb1733a7d0dd0c34a22ab89ed5a686",
++    "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "60a07ca6c5f46820452e4f85cd9e9d53977c06bcf10b98dc0940302ce9e5232a",
++    "src/robot_lab_robots/config/installed_overlays.yaml": "8baad755183cde4df0c6afbe0746c2a2e12739ffc4f2a900f01fb9e0d760f4ca"
++  },
++  "result": {
++    "schema": "robot_lab.pick_place_result.v1",
++    "outcome": "failed",
++    "passed": false,
++    "object_pose_reference": "source_collision_center",
++    "message": "above_object: base or payload drifted beyond the pregrasp tolerance",
++    "request": {
++      "object": "fetch_block",
++      "support": "drop_table",
++      "lift": 0.05,
++      "pose_source": "truth",
++      "transit": "nav2"
++    },
++    "object": "fetch_block",
++    "support": "drop_table",
++    "object_start": [
++      1.3600000000000003,
++      -6.036016917552715e-19,
++      0.5449899999999993
++    ],
++    "plan": {
++      "transit": "nav2",
++      "pick_base": [
++        0.89,
++        -0.0,
++        0.0
++      ],
++      "place_base": [
++        0.45,
++        1.515,
++        1.571
++      ],
++      "place_xy": [
++        0.45,
++        1.96
++      ],
++      "grasp_width_m": 0.04,
++      "pick_base_measured": [
++        0.8871,
++        0.0152,
++        -0.0019,
++        0.0168
++      ]
++    },
++    "stages": [
++      {
++        "phase": "to_object_arrived",
++        "final_pose": [
++          0.8913,
++          0.0045,
++          -0.0019,
++          0.0181
++        ],
++        "dock_recaptures": 1
++      },
++      {
++        "phase": "to_object",
++        "seconds": 62.96
++      },
++      {
++        "stage": "open",
++        "seconds": 10.76,
++        "object_truth": [
++          1.36,
++          -0.0,
++          0.545
++        ],
++        "tcp_estimate": [
++          0.8863,
++          0.2897,
++          1.0729
++        ],
++        "passed": true
++      },
++      {
++        "stage": "above_object",
++        "seconds": 38.57,
++        "object_truth": [
++          1.36,
++          0.0,
++          0.545
++        ],
++        "tcp_estimate": [
++          1.3595,
++          0.0012,
++          0.6055
++        ],
++        "passed": true,
++        "replan": true,
++        "pregrasp_base": [
++          0.8912535309791565,
++          0.015365471132099628,
++          -0.0018780537648126483,
++          0.020101727094543286
++        ],
++        "projected_tool_drift_m": 0.01182,
++        "payload_drift_m": 1e-05
++      },
++      {
++        "stage": "open",
++        "seconds": 0.14,
++        "object_truth": [
++          1.36,
++          0.0,
++          0.545
++        ],
++        "tcp_estimate": [
++          1.3594,
++          0.013,
++          0.6056
++        ],
++        "passed": true
++      },
++      {
++        "stage": "above_object",
++        "seconds": 3.66,
++        "object_truth": [
++          1.36,
++          -0.0,
++          0.545
++        ],
++        "tcp_estimate": [
++          1.3597,
++          0.0005,
++          0.6049
++        ],
++        "passed": true,
++        "replan": true,
++        "pregrasp_base": [
++          0.887119710445404,
++          0.015204187482595444,
++          -0.0018818642711266875,
++          0.01676960712455102
++        ],
++        "projected_tool_drift_m": 0.00453,
++        "payload_drift_m": 0.0
++      },
++      {
++        "stage": "open",
++        "seconds": 0.14,
++        "object_truth": [
++          1.36,
++          0.0,
++          0.545
++        ],
++        "tcp_estimate": [
++          1.3555,
++          -0.0013,
++          0.6049
++        ],
++        "passed": true
++      },
++      {
++        "stage": "above_object",
++        "seconds": 4.65,
++        "object_truth": [
++          1.36,
++          0.0,
++          0.545
++        ],
++        "tcp_estimate": [
++          1.3593,
++          0.0,
++          0.6045
++        ],
++        "passed": false,
++        "reason": "base or payload drifted beyond the pregrasp tolerance",
++        "pregrasp_base": [
++          0.8841139078140259,
++          0.01644781604409218,
++          -0.0019966838881373405,
++          0.006792967431958178
++        ],
++        "projected_tool_drift_m": 0.00471,
++        "payload_drift_m": 0.0
++      }
++    ],
++    "mobile": true,
++    "interlock": {
++      "max_base_speed_in_arm_phases": 0.029387879927850614,
++      "max_base_turn_in_arm_phases": 0.03775585273616611,
++      "drive_ticks_with_articulation_active": 0,
++      "drive_ticks": 139
++    },
++    "transit": "nav2",
++    "pose_source": "truth",
++    "perceived": null,
++    "phase": "pick",
++    "seconds": 123.85,
++    "plant_id": "c90e43e5237c489e919c9b2372d3ed4e",
++    "model_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
++    "finished": "2026-12-20T07:01:46",
++    "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261220T070146_fetch_block.json"
++  },
++  "trace_samples": 135,
++  "last_sample": {
++    "t": 123.84,
++    "stage": "above_object",
++    "object": [
++      1.36,
++      0.0,
++      0.545,
++      1.0,
++      0.0,
++      -0.0,
++      -0.0
++    ],
++    "fingers": [
++      1.0,
++      1.0,
++      1.0,
++      1.0,
++      1.0,
++      1.0
++    ],
++    "finger_references": [
++      1.0,
++      1.0,
++      1.0,
++      1.0,
++      1.0,
++      1.0
++    ],
++    "pad_normal_force_n": {
++      "left": 0.0,
++      "right": 0.0
++    },
++    "non_pad_jaw_normal_force_n": {
++      "left": 0.0,
++      "right": 0.0
++    },
++    "arm_joints": {
++      "pro630_joint1_to_base": -0.23602,
++      "pro630_joint2_to_joint1": 1.07532,
++      "pro630_joint3_to_joint2": -0.55477,
++      "pro630_joint4_to_joint3": 1.0499,
++      "pro630_joint5_to_joint4": -1.5706,
++      "pro630_joint6_to_joint5": 2.18275
++    },
++    "base": [
++      0.8841,
++      0.0164,
++      -0.002,
++      0.0068
++    ],
++    "object_in_base": [
++      0.4758,
++      -0.0197,
++      0.547
++    ]
++  }
++}
+diff --git a/docs/status/platform-status.yaml b/docs/status/platform-status.yaml
+index 2444aece..48966e94 100644
+--- a/docs/status/platform-status.yaml
++++ b/docs/status/platform-status.yaml
+@@ -2357,6 +2357,7 @@ tasks:
+         next_action: 'Implemented 2026-11-13 (claude, on the user''s request): Gazebo source variant plus the portable roller variant measured driving in MuJoCo, PyBullet and Isaac; Nav2 measured in Gazebo (nav_empty) and PyBullet. Validation: other maps, SLAM, MuJoCo/Isaac navigation.'
+         evidence: [docs/status/evidence/myagv-pro-2026-11-12/README.md, docs/tutorials/myagv-pro.md]
+       R14.3:
++        harmonic_loaded_turn_20261220: 'F100 on mobile_fetch_lab_f100 lifted after measured alignment but stalled on the loaded turn. Restored low transverse friction, added bounded pivot correction and timed wrist settling on the simulation clock. PyBullet Nav2 rejected 4.71 mm projected drift. See docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#turning-with-the-block-and-settling-the-wrist'
+         harmonic_traction_20261220: 'F100 Display on mobile_fetch_lab_f100 with Bullet friction 1.3 and friction2 1 moved 192.5 and 191.9 mm laterally at release at 1000 Hz. One pad lost contact during loaded lift. The measured flange alignment follow-up exposed a Gazebo nested message registration issue. docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#december-20-workcell-trials'
+         pybullet_nav_20261220: 'F100 PyBullet Navigation is selectable experimentally. The GUI trial on mobile_fetch_lab_f100 reached 31.9 mm rise and stopped before the loaded Nav2 leg. docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-navigation-lift-2026-12-20.json'
+         harmonic_traction_owner_20261220: 'Codex owns the R14.3 loaded traction follow-up and PyBullet and Isaac delivery repeats. Keep the four-second lateral gate and the existing closure and withdrawal checks.'
+diff --git a/docs/tutorials/myagv-pro.md b/docs/tutorials/myagv-pro.md
+index 6551b04d..d0d502c6 100644
+--- a/docs/tutorials/myagv-pro.md
++++ b/docs/tutorials/myagv-pro.md
+@@ -210,9 +210,12 @@ stops and strafes through the same keyboard mux as the GUI. Compare
+ `lateral_at_release_m` and `lateral_y_m` with the 0.15 m target. Both
+ must exceed it. The `wheels` section estimates travel without slip from
+ the measured hub rotations. Compare it with chassis motion to see how
+-much traction is lost. Keep the default 1000 Hz physics rate.
++much traction is lost. After the strafe the robot pivots for 12 seconds
++at 0.15 rad/s, then stops. Inspect `turn.angle_rad` against the requested
++1.8 rad and `turn.halt_rotation_rad` for drift. A translation pass alone
++does not qualify the turn. Keep the default 1000 Hz physics rate.
+ 
+-The [December 20 roller settings](../status/evidence/r143-pro630-f100-2026-11-20/README.md#december-20-workcell-trials)
++The [roller settings and yaw correction](../status/evidence/r143-pro630-f100-2026-11-20/README.md#turning-with-the-block-and-settling-the-wrist)
+ apply only in this workcell. Before departure the fetch checks for a
+ fresh `pro630_link6` pose on `/simulation/link_poses`. Before closure,
+ the arm can correct the measured tool position while the jaws are open.
+@@ -230,7 +233,8 @@ selected block. It checks three independent contact samples, object
+ stability and follower alignment before lift. The December 17 GUI run
+ lifted the block 42.2 mm, carried it to the delivery table, released it
+ and drove clear. Allow about ten minutes on this Jetson. The run used
+-simulator object poses and direct drive. Navigation on this backend and
++simulator object poses, direct drive and the original roller settings.
++Navigation on this backend and
+ other payloads remain unqualified.
+ [Setup and measured results](../status/evidence/r143-pro630-f100-2026-11-20/README.md#mounted-harmonic-test).
+ 
+diff --git a/scripts/check_f100_workcell_drive.py b/scripts/check_f100_workcell_drive.py
+index b0461405..81d8dc90 100644
+--- a/scripts/check_f100_workcell_drive.py
++++ b/scripts/check_f100_workcell_drive.py
+@@ -65,15 +65,42 @@ def summarize(trace):
+                 passed=travel > .20 and min(at_release, lateral) > .15 and drift < .04 and block_motion < .008)
+ 
+ 
++def turn_result(trace, headings):
++    """Measure a quarter turn at the loaded controller's 0.15 rad/s command."""
++    if not trace or trace[-1][0] < 27. or len(trace) != len(headings):
++        raise ValueError('Incomplete turn trace')
++    if not all(map(math.isfinite, headings)):
++        raise ValueError('Invalid turn heading')
++    yaw = [0.]
++    for a, b in zip(headings, headings[1:]):
++        yaw.append(yaw[-1] + math.remainder(b-a, math.tau))
++
++    def at(t):
++        return min(range(len(trace)), key=lambda i: abs(t - trace[i][0]))
++
++    start, release, stop, final = map(at, (13., 25., 26., 27.))
++    angle = yaw[release] - yaw[start]
++    drift = math.dist(trace[stop][1][:2], trace[final][1][:2])
++    rotation = abs(yaw[final] - yaw[stop])
++    target = .15 * 12.
++    # Allow equal under- and overshoot. A spinning chassis must fail too.
++    return dict(angle_rad=angle, target_rad=target, halt_drift_m=drift, halt_rotation_rad=rotation,
++                passed=math.pi/2 <= angle <= 2*target-math.pi/2 and drift < .04 and rotation < .04)
++
++
+ def measure(node):
+     chassis, block, arm, trace = {}, {}, {}, []
+-    wheels = []
++    wheels, headings = [], []
+     pub = node.create_publisher(Twist, '/key_vel', 1)
+ 
+     def odom(msg):
+         stamp = msg.header.stamp
+         p = msg.pose.pose.position
+-        chassis.update(t=stamp.sec + stamp.nanosec * 1e-9, xyz=[p.x, p.y, p.z], at=time.monotonic())
++        q = msg.pose.pose.orientation
++        if not .99 <= math.hypot(q.x, q.y, q.z, q.w) <= 1.01:
++            raise ValueError('Invalid odometry orientation')
++        yaw = math.atan2(2*(q.w*q.z + q.x*q.y), 1-2*(q.y*q.y + q.z*q.z))
++        chassis.update(t=stamp.sec + stamp.nanosec * 1e-9, xyz=[p.x, p.y, p.z], yaw=yaw, at=time.monotonic())
+ 
+     def bodies(msg):
+         pose = json.loads(msg.data).get('fetch_block')
+@@ -115,13 +142,20 @@ def measure(node):
+                 raise ValueError('Simulation clock reset')
+             if not trace or elapsed > trace[-1][0]:
+                 trace.append([elapsed, chassis['xyz'], block['xyz']])
+-            if elapsed >= 13.:
+-                return dict(trace=trace, wheels=wheel_travel(wheels), **summarize(trace))
++                headings.append(chassis['yaw'])
++            if elapsed >= 27.:
++                result = summarize(trace)
++                turn = turn_result(trace, headings)
++                result['translation_passed'] = result['passed']
++                result['passed'] = result['translation_passed'] and turn['passed']
++                return dict(trace=trace, headings_rad=headings, turn=turn, wheels=wheel_travel(wheels), **result)
+             msg = Twist()
+             if 2. <= elapsed < 6.:
+                 msg.linear.x = .1
+             if 7. <= elapsed < 11.:
+                 msg.linear.y = .1
++            if 13. <= elapsed < 25.:
++                msg.angular.z = .15
+             pub.publish(msg)
+         raise ValueError('Timed out waiting for the F100 workcell or drive feedback')
+     except ValueError as exc:
+diff --git a/scripts/test_f100_workcell_drive.py b/scripts/test_f100_workcell_drive.py
+index 122cf217..b1a0e41b 100644
+--- a/scripts/test_f100_workcell_drive.py
++++ b/scripts/test_f100_workcell_drive.py
+@@ -4,7 +4,8 @@ import math
+ import pytest
+ 
+ pytest.importorskip('rclpy')
+-from check_f100_workcell_drive import summarize, wheel_travel
++from check_f100_workcell_drive import summarize, turn_result, wheel_travel
++from robot_lab_adapter.gz_f100_control import turn_trim
+ 
+ 
+ def samples():
+@@ -62,3 +63,31 @@ def test_incomplete_or_discontinuous_odometry_is_rejected():
+     trace[40][1][2] = float('nan')
+     with pytest.raises(ValueError, match='Invalid'):
+         summarize(trace)
++
++
++def test_turn_crosses_pi_and_rejects_stalled_or_coasting_chassis():
++    trace = samples()
++    trace.extend([[i/10, *trace[-1][1:]] for i in range(131, 271)])
++    yaw = [math.remainder(2.8 + .15*min(12., max(0., t-13.)), math.tau) for t, *_ in trace]
++    result = turn_result(trace, yaw)
++    assert result['passed'] and result['angle_rad'] == pytest.approx(1.8)
++    assert not turn_result(trace, yaw[:190] + [yaw[189]] * 81)['passed']
++    assert not turn_result(trace, [2*a for a in yaw])['passed']
++    yaw[-1] += .1
++    assert not turn_result(trace, yaw)['passed']
++    with pytest.raises(ValueError, match='Incomplete'):
++        turn_result(trace, yaw[:-1])
++
++
++@pytest.mark.parametrize('sign', [-1., 1.])
++def test_pivot_trim_is_bounded_and_cannot_restart_a_stopped_base(sign):
++    pivot = (0., 0., sign*.15)
++    trim = 0.
++    for _ in range(100):
++        trim = turn_trim(pivot, sign*.1, .02, trim)
++    assert trim == pytest.approx(sign*.06)
++    assert turn_trim(pivot, sign*.25, .02, trim) == pytest.approx(sign*.058)
++    assert turn_trim((0., 0., sign*.01), 0., .02, trim) == pytest.approx(sign*.004)
++    assert turn_trim((0., 0., -sign*.15), 0., .02, trim) == pytest.approx(-sign*.003)
++    for command in [(0., 0., 0.), (.1, 0., .15), (0., .1, .15)]:
++        assert turn_trim(command, 0., .02, trim) == 0.
+diff --git a/src/robot_lab_adapter/robot_lab_adapter/gz_f100_control.py b/src/robot_lab_adapter/robot_lab_adapter/gz_f100_control.py
+index 8ba9d59e..ae1cdedb 100644
+--- a/src/robot_lab_adapter/robot_lab_adapter/gz_f100_control.py
++++ b/src/robot_lab_adapter/robot_lab_adapter/gz_f100_control.py
+@@ -29,6 +29,19 @@ ARM_DRIVE_DEFLECTION_RAD = .05
+ GRIP_DRIVE_DEFLECTION_RAD = .008
+ 
+ 
++def turn_trim(command, measured_yaw_rate, dt, previous):
++    """Integrate lost yaw during in-place turns on the workcell rollers."""
++    vx, vy, wz = command
++    if vx or vy or not wz or dt <= 0.:
++        return 0.
++    # Discard the old turn on reversal. Bound the extra wheel demand even
++    # if blocked, and shrink the bound during the final docking ramp.
++    sign = math.copysign(1., wz)
++    lost = sign * (wz - measured_yaw_rate)
++    trim = max(0., sign * previous) + dt * lost
++    return sign * min(.06, .4 * abs(wz), max(0., trim))
++
++
+ class F100Control(Node):
+     def __init__(self, model, description, profile, body_topics=None, pad_config=None, *, compensate_gravity=False):
+         super().__init__('harmonic_f100_control')
+@@ -65,6 +78,8 @@ class F100Control(Node):
+         self.sent_truth = None
+         self.drive_cmd = None
+         self.drive_hold = None
++        self.correct_turns = bool(pad_config and pad_config['world'] == 'mobile_fetch_lab_f100')
++        self.turn_trim = 0.
+         self.stale = True
+         self.double = Double
+         self.gz = GazeboNode()
+@@ -208,6 +223,7 @@ class F100Control(Node):
+ 
+     def stop_wheels(self):
+         self.drive_cmd = None
++        self.turn_trim = 0.
+         self.mecanum.reset()
+         self.wheels.publish(Float64MultiArray(data=[0.] * len(self.mecanum.wheel_joints)))
+ 
+@@ -275,6 +291,9 @@ class F100Control(Node):
+             self.stop_wheels()
+         elif advance:
+             vx, vy, wz = command[1]
++            if self.correct_turns:
++                self.turn_trim = turn_trim(command[1], velocity[2], dt, self.turn_trim)
++                wz += self.turn_trim
+             targets = self.mecanum.targets(vx, wz, dt=dt, vy=vy).velocity
+             self.wheels.publish(Float64MultiArray(data=[targets[name] for name in self.mecanum.wheel_joints]))
+ 
+diff --git a/src/robot_lab_adapter/robot_lab_adapter/gz_f100_display.py b/src/robot_lab_adapter/robot_lab_adapter/gz_f100_display.py
+index c3fb172f..960af302 100644
+--- a/src/robot_lab_adapter/robot_lab_adapter/gz_f100_display.py
++++ b/src/robot_lab_adapter/robot_lab_adapter/gz_f100_display.py
+@@ -11,6 +11,7 @@ from launch.actions import EmitEvent, ExecuteProcess
+ from launch.events import Shutdown
+ from launch_ros.actions import Node
+ from launch_ros.parameter_descriptions import ParameterValue
++from robot_lab_utils.robot_description import resolve_relative_assets
+ 
+ from .prepare_f100_harmonic import prepare, stage_display_world
+ 
+@@ -59,9 +60,13 @@ def display_actions(source, world, spawn, gui, use_sim_time, environment, profil
+                         ('LD_LIBRARY_PATH', overlay / 'lib'), ('AMENT_PREFIX_PATH', overlay)):
+         server_env[key] = os.pathsep.join(filter(None, (str(prefix), environment.get(key))))
+ 
++    # Gazebo reads native mesh paths from the staged SDF. RViz receives
++    # only a string from robot_state_publisher and needs explicit file URIs.
++    description = output / 'robot.urdf'
++    rviz_description = resolve_relative_assets(description.read_text(), description)
+     actions = [
+         Node(package='robot_state_publisher', executable='robot_state_publisher', output='screen',
+-             parameters=[{'robot_description': ParameterValue((output / 'robot.urdf').read_text(), value_type=str),
++             parameters=[{'robot_description': ParameterValue(rviz_description, value_type=str),
+                           'use_sim_time': use_sim_time}],
+              additional_env=scoped),
+         ExecuteProcess(cmd=['gz', 'sim', '-s', '-r', '-v', '3', '--physics-engine',
+diff --git a/src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py b/src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py
+index 9d876740..d6e0d5f2 100644
+--- a/src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py
++++ b/src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py
+@@ -234,12 +234,12 @@ def set_roller_traction(model):
+                 Path(collision.findtext('geometry/mesh/uri', '')).name != 'roller_collision.stl' or
+                 friction is None or friction.find('bullet') is not None):
+             raise ValueError(f'Unexpected F100 roller contact or axis on {name}')
+-        # Featherstone ignores ODE mu/mu2. Bullet friction sets both
+-        # the scalar and the local X multiplier along the roller axle.
+-        # Keep the transverse multiplier at unity to limit dock drift.
++        # Featherstone ignores ODE mu/mu2. Keep the Bullet scalar and
++        # the local X multiplier along the roller axle at unity. Lower
++        # transverse friction to allow the loaded chassis to turn.
+         bullet = ET.SubElement(friction, 'bullet')
+-        element(bullet, 'friction', 1.3)
+-        element(bullet, 'friction2', 1.)
++        element(bullet, 'friction', 1.)
++        element(bullet, 'friction2', .2)
+ 
+ 
+ def stage_display_world(source_world, robot_sdf, output, spawn, *, physics_hz=1000):
+diff --git a/src/robot_lab_adapter/test/test_f100_harmonic_pads.py b/src/robot_lab_adapter/test/test_f100_harmonic_pads.py
+index 851b3915..a98c0304 100644
+--- a/src/robot_lab_adapter/test/test_f100_harmonic_pads.py
++++ b/src/robot_lab_adapter/test/test_f100_harmonic_pads.py
+@@ -87,7 +87,7 @@ def test_housing_margin_is_scoped_to_the_harmonic_fetch_world(world, tmp_path, m
+     housing, pad = scene.findall(".//link[@name='flange']/collision/geometry/mesh")
+     materials = scene.findall('.//collision/surface/friction/bullet')
+     assert len(materials) == (60 if world == 'mobile_fetch_lab_f100' else 0)
+-    assert all(float(m.findtext('friction')) == 1.3 and float(m.findtext('friction2')) == 1.
++    assert all(float(m.findtext('friction')) == 1. and float(m.findtext('friction2')) == .2
+                for m in materials)
+     assert len(scene.findall('.//friction/ode/mu')) == 60
+     assert housing.get('optimization') == ('convex_hull' if world == 'mobile_fetch_lab_f100' else None)
+diff --git a/src/robot_lab_bringup/scripts/urdf_pick_place.py b/src/robot_lab_bringup/scripts/urdf_pick_place.py
+index 2a436b91..91d575e7 100755
+--- a/src/robot_lab_bringup/scripts/urdf_pick_place.py
++++ b/src/robot_lab_bringup/scripts/urdf_pick_place.py
+@@ -1249,13 +1249,24 @@ class PickPlace(Node):
+         else:
+             samples.clear()
+         elapsed = now-task.setdefault('grasp_alignment_started', now)
++        timeout = elapsed > GRASP_ALIGN_TIMEOUT_S
++        if self.steady_command_timer:
++            # A loaded Harmonic simulation can run at 0.2x. Give a moving
++            # wrist the full settling interval, but never wait indefinitely
++            # on a paused clock or extend the deadline for missing feedback.
++            sim = self._sim_seconds()
++            started = task.setdefault('grasp_alignment_sim_start', sim)
++            if sim < started:
++                return dict(passed=False, reason='simulation clock reset during grasp alignment')
++            if samples:
++                timeout = sim-started > GRASP_ALIGN_TIMEOUT_S or elapsed > 10 * GRASP_ALIGN_TIMEOUT_S
+         if (len(samples) < PAD_SETTLE_SAMPLES or now-min(samples[0][0]) > 3 * GRASP_ALIGN_FEEDBACK_AGE_S
+                 or max(np.linalg.norm(offset-samples[-1][1]) for _, offset in samples) > .001):
+             return (dict(passed=False, reason='no stable measured tool alignment', alignment_samples=len(samples),
+                          tool_feedback_age_s=(round(now-self.link_poses_at, 3)
+                                               if math.isfinite(self.link_poses_at) else None),
+                          base_twist=list(self.base_twist))
+-                    if elapsed > GRASP_ALIGN_TIMEOUT_S else None)
++                    if timeout else None)
+         shift = np.median([offset for _, offset in samples], axis=0)
+         error = float(np.linalg.norm(shift))
+         tolerance = self.mobile.get('grasp_alignment_tolerance_m', GRASP_ALIGN_TOLERANCE_M)
+@@ -1276,6 +1287,7 @@ class PickPlace(Node):
+             return dict(passed=False, reason=str(exc), **checks)
+         task.update(grasp_alignment_corrections=corrections + 1, grasp_alignment_previous_error=error)
+         task.pop('grasp_alignment_started')
++        task.pop('grasp_alignment_sim_start', None)
+         samples.clear()
+         return dict(passed=True, align=True, alignment_correction=corrections + 1,
+                     alignment_path=task.get('grasp_alignment_path'), **checks)
+@@ -1386,7 +1398,11 @@ class PickPlace(Node):
+                 or now-self.truth_at > PAD_SETTLE_MAX_GAP):
+             task.pop('pregrasp_still_since', None)
+             return None
+-        if now-task.setdefault('pregrasp_still_since', now) < .5:
++        # With a slow Nav2 graph two consecutive waypoints can already
++        # span half a wall second. Allow the wheels and arm to settle for
++        # half a simulated second before spending a limited replan.
++        settle_time = self._sim_seconds() if self.steady_command_timer and task.get('transit') == 'nav2' else now
++        if settle_time-task.setdefault('pregrasp_still_since', settle_time) < .5:
+             return None
+         planned = task['scene'].base
+         actual = self.base_pose
+diff --git a/src/robot_lab_bringup/test/test_pick_place_nav2.py b/src/robot_lab_bringup/test/test_pick_place_nav2.py
+index 5e6c2206..8a61a917 100644
+--- a/src/robot_lab_bringup/test/test_pick_place_nav2.py
++++ b/src/robot_lab_bringup/test/test_pick_place_nav2.py
+@@ -148,6 +148,22 @@ def test_live_alignment_checks_distinct_samples_and_refuses_remaining_offset(pic
+     assert check('align_grasp', 3.75)['passed'] is False
+     node._plan_grasp_alignment.assert_called_once()
+ 
++    task = dict(object='payload', table='pickup', pose_source='truth')
++    node.steady_command_timer = True
++    node._sim_seconds = Mock(side_effect=[10., 11., 11.1, 11.2])
++    assert check('down_to_grasp', 4.) is None
++    assert check('down_to_grasp', 9.) is None  # five wall seconds, one simulated
++    node._tcp_truth.return_value = np.array([1., 0., .57])
++    assert check('down_to_grasp', 9.5) is None
++    assert check('down_to_grasp', 10.) is None  # still includes the earlier 4 mm offset
++    node._sim_seconds = Mock(return_value=11.3)
++    assert check('down_to_grasp', 10.5)['passed']
++
++    task = dict(object='payload', table='pickup', pose_source='truth')
++    node._tcp_truth.return_value = None
++    assert check('down_to_grasp', 11.) is None
++    assert check('down_to_grasp', 16.)['passed'] is False
++
+ 
+ def test_pick_place_uses_authored_collision_pose_from_measured_model_pose(pick_place, tmp_path):
+     node = object.__new__(pick_place.PickPlace)
+@@ -373,6 +389,16 @@ def test_pregrasp_anchor_catches_heading_drift_after_base_stops(pick_place, monk
+     node.base_twist = (.05, .0)
+     assert node._check_pregrasp_anchor(task, [1.361, 0., .60]) is None
+ 
++    node.steady_command_timer = True
++    task['transit'] = 'nav2'
++    node.base_twist = (0., 0.)
++    node._sim_seconds = Mock(side_effect=[1., 1.1, 1.51])
++    assert node._check_pregrasp_anchor(task, [1.361, 0., .60]) is None
++    node.base_at = node.truth_at = 11.
++    monkeypatch.setattr(pick_place, '_now', lambda: 11.)
++    assert node._check_pregrasp_anchor(task, [1.361, 0., .60]) is None
++    assert node._check_pregrasp_anchor(task, [1.361, 0., .60])['passed']
++
+ 
+ def test_holonomic_dock_corrects_the_measured_pose_after_settling(pick_place, monkeypatch):
+     node = object.__new__(pick_place.PickPlace)
+diff --git a/src/robot_lab_robots/config/installed_overlays.yaml b/src/robot_lab_robots/config/installed_overlays.yaml
+index d93af23a..5a468abf 100644
+--- a/src/robot_lab_robots/config/installed_overlays.yaml
++++ b/src/robot_lab_robots/config/installed_overlays.yaml
+@@ -84,15 +84,15 @@ robots:
+           - backend: gazebo
+             mode: display
+             maps: [mobile_fetch_lab_f100]
+-            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-gui-fetch-2026-12-17.json]
++            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-roller-traction-2026-12-19.json]
+             model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
+-            task: F100 delivery with the December 17 roller settings
++            task: F100 unloaded strafe over 290 mm twice, loaded turn under review
+           - backend: gazebo
+             mode: display
+             maps: [mobile_fetch_lab_f100]
+-            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-roller-traction-2026-12-20.json]
++            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-gui-fetch-2026-12-17.json]
+             model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
+-            task: F100 unloaded strafe twice above 190 mm (Harmonic, 1000 Hz)
++            task: F100 delivery with the December 17 roller settings
+         harmonic_f100_worlds: ['none', nav_empty, mobile_fetch_lab_f100]
+         pick_place_maps: [mobile_fetch_lab_f100]
+         pick_place:

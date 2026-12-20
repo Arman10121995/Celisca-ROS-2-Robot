@@ -131,4 +131,13 @@ python3 scripts/arm_pick_place_check.py --robot asset_hello_stretch3 --object fe
 This passed 3/3 on PyBullet (128-141 s) and 3/3 on Isaac (about 160 s).
 The fetch waits until Nav2 reports active, and the loaded leg first backs
 off 1.0 m along the table (`mobile.nav2_back_off`) so Nav2 starts clear of
-it. Camera object poses and other objects are not measured yet.
+it.
+
+For the block pose from the head camera instead of the simulator, add
+`--pose-source rgbd` (or choose the camera source in the GUI's pick
+controls). After docking, the head turns to the profile's `look` pose and
+the grasp waits for three RGB-D fits within 10 mm of their median. This passed 3/3
+on PyBullet and 3/3 on Isaac, and once on each with Nav2 in the walled lab.
+The estimate was within 2.2 mm of the block. Placement can be up to 10 mm
+off the plan, because the block in the jaws is not re-measured. Other
+objects are not measured yet.

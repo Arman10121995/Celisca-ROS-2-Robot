@@ -208,8 +208,70 @@ two tables to match, and the drifted estimate puts the base inside a
 table's inflation. A longer run-up (1.0 m, tried and reverted) did not
 help. The open lab stays unchanged for the TIAGo and F100 evidence.
 
+## Camera object poses: 3/3 PyBullet, 3/3 Isaac, and with Nav2 on each ([results/fetch-rgbd](results/fetch-rgbd/))
+
+December 20. The same fetch with `--pose-source rgbd`: after docking, a
+`look` phase points the head D435i at the pickup table and fits the block in
+three consecutive RGB-D frames (`rgbd_boxes.yaml` of the fetch lab). The
+grasp is planned from that estimate and the place from the grasp-time
+offset carried by the measured arm. Truth still picks the table and
+standoff and judges every stage. The only profile change is the head pose,
+`look: {joint_head_pan: -1.62, joint_head_tilt: -0.99}`, solved on the URDF
+so the colour frame's axis points within 0.1 deg of a docked object 0.84 m
+away. [Queue](rgbd_queue.sh), [runner](run_fetch_rgbd.sh).
+
+| Run | Camera error | Spread of 3 | Frames (rejected) | Look | Placed vs plan | Task |
+|---|---|---|---|---|---|---|
+| PyBullet 1 | 0.5 mm | 0.05 mm | 3 (0) | 10.3 s | 1.4 mm | 266 s |
+| PyBullet 2 | 0.5 mm | 0.05 mm | 3 (0) | 10.0 s | 2.2 mm | 264 s |
+| PyBullet 3 | 1.4 mm | 0.06 mm | 3 (0) | 9.9 s | 10.2 mm | 280 s |
+| Isaac 1 | 1.2 mm | 1.08 mm | 7 (2) | 8.4 s | 1.5 mm | 153 s |
+| Isaac 2 | 2.1 mm | 0.87 mm | 6 (3) | 7.5 s | 1.8 mm | 148 s |
+| Isaac 3 | 2.1 mm | 2.81 mm | 4 (1) | 9.2 s | 1.9 mm | 152 s |
+| PyBullet, walled lab, Nav2 | 1.2 mm | 0.06 mm | 3 (0) | 11.4 s | 7.7 mm | 340 s |
+| Isaac, walled lab, Nav2 | 1.2 mm | 1.17 mm | 18 (5) | 12.3 s | 2.2 mm | 171 s |
+
+Every run kept the base still in arm phases (at most 0.014 m/s; up to 5
+drive ticks overlapped a measured articulation move on Isaac), refused
+`cmd_vel` while the arm moved and an arm target during the loaded carry,
+and verified withdrawal. Isaac rejected some frames ("visible rectangle
+does not match known box dimensions") before three agreed.
+
+- **Placement.** Camera mode does not re-measure the block in the jaws.
+  In PyBullet 3 and the walled PyBullet run the block sat 7-10 mm off the
+  tool along the base's forward axis at the place, so it landed that far
+  from the plan, well inside the table. Truth-pose fetches stay within
+  6 mm.
+- **The Isaac block slides as the jaws close** (17-28 mm in the table
+  plane, here and in every truth-pose Isaac fetch; under 1 mm on
+  PyBullet). The grip holds it and the measured-arm place absorbs it.
+- **Rendering halved PyBullet's speed.** PyBullet and Isaac render the
+  camera only for subscribers, and the pick node subscribed for its whole
+  life once a profile had a `look` pose. Every PyBullet Stretch fetch,
+  camera or truth, ran 2.3x slower (the table's 264-340 s). The node now
+  subscribes only during a look phase (`c325905f`). On that node: PyBullet
+  camera fetch 124 s (0.6 mm, placed 1.9 mm), Isaac 149 s (2.2 mm, 2.3 mm)
+  and a truth-pose PyBullet fetch 113.5 s, the same as before the look pose
+  ([lazy-camera](results/fetch-rgbd/lazy-camera/)).
+
+**Source identity.** Codex edited the pick node while these ran. Each run
+records the node file's sha256; every change outside the Stretch's own is
+gated on F100-only keys (`steady_nav_timer`, `align_live_grasp`) or tightens
+a tool-pose validity check.
+
+- PyBullet 1: node `41c7651f` (HEAD `24e3f71b`), with the look line not yet
+  committed.
+- PyBullet 2: node `5a6ebb08` (HEAD `e0a6cb07`, node clean).
+- The other six: node `360d2bb1`, which is `e0a6cb07` plus Codex's staged
+  change ([diff](results/fetch-rgbd/pick-node-360d2bb1-vs-e0a6cb07.diff)).
+  The runner's `git diff` did not see staged changes. It now records
+  `git diff HEAD`.
+- The lazy-camera runs: node `5106c536`, which is `c325905f` plus the same
+  staged change (`pick-node-vs-head.diff` in each).
+
 ## Remaining
 
-Nav2 transit in the open fetch lab (localization), camera object poses (the
-gripper and head D435 frames exist), other objects and widths away from
-40 mm, and the native MuJoCo Stretch on the same task.
+Nav2 transit in the open fetch lab (localization), re-measuring the carried
+block before the place in camera mode (the gripper D405 frame exists), other
+objects and widths away from 40 mm, and the native MuJoCo Stretch on the
+same task.

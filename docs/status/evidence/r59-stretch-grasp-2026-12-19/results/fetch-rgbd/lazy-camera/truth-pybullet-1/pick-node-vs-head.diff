@@ -1,0 +1,51 @@
+diff --git a/src/robot_lab_bringup/scripts/urdf_pick_place.py b/src/robot_lab_bringup/scripts/urdf_pick_place.py
+index 2a436b91..91d575e7 100755
+--- a/src/robot_lab_bringup/scripts/urdf_pick_place.py
++++ b/src/robot_lab_bringup/scripts/urdf_pick_place.py
+@@ -1249,13 +1249,24 @@ class PickPlace(Node):
+         else:
+             samples.clear()
+         elapsed = now-task.setdefault('grasp_alignment_started', now)
++        timeout = elapsed > GRASP_ALIGN_TIMEOUT_S
++        if self.steady_command_timer:
++            # A loaded Harmonic simulation can run at 0.2x. Give a moving
++            # wrist the full settling interval, but never wait indefinitely
++            # on a paused clock or extend the deadline for missing feedback.
++            sim = self._sim_seconds()
++            started = task.setdefault('grasp_alignment_sim_start', sim)
++            if sim < started:
++                return dict(passed=False, reason='simulation clock reset during grasp alignment')
++            if samples:
++                timeout = sim-started > GRASP_ALIGN_TIMEOUT_S or elapsed > 10 * GRASP_ALIGN_TIMEOUT_S
+         if (len(samples) < PAD_SETTLE_SAMPLES or now-min(samples[0][0]) > 3 * GRASP_ALIGN_FEEDBACK_AGE_S
+                 or max(np.linalg.norm(offset-samples[-1][1]) for _, offset in samples) > .001):
+             return (dict(passed=False, reason='no stable measured tool alignment', alignment_samples=len(samples),
+                          tool_feedback_age_s=(round(now-self.link_poses_at, 3)
+                                               if math.isfinite(self.link_poses_at) else None),
+                          base_twist=list(self.base_twist))
+-                    if elapsed > GRASP_ALIGN_TIMEOUT_S else None)
++                    if timeout else None)
+         shift = np.median([offset for _, offset in samples], axis=0)
+         error = float(np.linalg.norm(shift))
+         tolerance = self.mobile.get('grasp_alignment_tolerance_m', GRASP_ALIGN_TOLERANCE_M)
+@@ -1276,6 +1287,7 @@ class PickPlace(Node):
+             return dict(passed=False, reason=str(exc), **checks)
+         task.update(grasp_alignment_corrections=corrections + 1, grasp_alignment_previous_error=error)
+         task.pop('grasp_alignment_started')
++        task.pop('grasp_alignment_sim_start', None)
+         samples.clear()
+         return dict(passed=True, align=True, alignment_correction=corrections + 1,
+                     alignment_path=task.get('grasp_alignment_path'), **checks)
+@@ -1386,7 +1398,11 @@ class PickPlace(Node):
+                 or now-self.truth_at > PAD_SETTLE_MAX_GAP):
+             task.pop('pregrasp_still_since', None)
+             return None
+-        if now-task.setdefault('pregrasp_still_since', now) < .5:
++        # With a slow Nav2 graph two consecutive waypoints can already
++        # span half a wall second. Allow the wheels and arm to settle for
++        # half a simulated second before spending a limited replan.
++        settle_time = self._sim_seconds() if self.steady_command_timer and task.get('transit') == 'nav2' else now
++        if settle_time-task.setdefault('pregrasp_still_since', settle_time) < .5:
+             return None
+         planned = task['scene'].base
+         actual = self.base_pose
