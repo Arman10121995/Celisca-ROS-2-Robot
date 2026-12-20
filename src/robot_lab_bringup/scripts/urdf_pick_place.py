@@ -578,7 +578,9 @@ class PickPlace(Node):
     def _tcp_truth(self):
         """World TCP from the tool link's true pose and the spec's tcp_offset, or None."""
         pose = self.link_poses.get(self.spec.tool_body) if _now() - self.link_poses_at < 1.0 else None
-        if not pose:
+        if (not isinstance(pose, list) or len(pose) != 7
+                or not all(type(v) in (float, int) and math.isfinite(v) for v in pose)
+                or not .99 <= math.hypot(*pose[3:]) <= 1.01):
             return None
         w, x, y, z = pose[3:7]
         rotation = np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
@@ -622,7 +624,7 @@ class PickPlace(Node):
     def measured(self):
         return {c['name']: c['measured'] for c in self.state.get('channels', []) if c.get('measured') is not None}
 
-    def _feedback_blocker(self):
+    def _feedback_blocker(self, pose_source=None):
         now = _now()
         if self.scene_error:
             return self.scene_error
@@ -635,6 +637,10 @@ class PickPlace(Node):
             return 'Waiting for measured grasp pad contact feedback'
         if self.mobile and (self.base_pose is None or now-self.base_at > STATE_STALE):
             return 'Waiting for measured base pose on /odom/ground_truth'
+        if (self.mobile and self.mobile.get('align_live_grasp') and self.spec.pad_geoms
+                and (pose_source == 'truth' or (pose_source is None and not self.rgbd_enabled))
+                and (now-self.link_poses_at > GRASP_ALIGN_FEEDBACK_AGE_S or self._tcp_truth() is None)):
+            return f'Waiting for measured {self.spec.tool_body} pose on /simulation/link_poses'
         return ''
 
     def _publish_state(self):
@@ -715,7 +721,7 @@ class PickPlace(Node):
             raise ValueError('no fresh truth for object %r' % name)
         if support_name not in self.supports:
             raise ValueError('unknown support %r (have %s)' % (support_name, sorted(self.supports)))
-        if blocker := self._feedback_blocker():
+        if blocker := self._feedback_blocker(request.get('pose_source', 'truth')):
             raise ValueError(blocker)
         measured = self.measured()
         missing = [n for n in self.spec.arm_joints + self.spec.finger_joints if n not in measured]
@@ -1230,7 +1236,8 @@ class PickPlace(Node):
         if (len(samples) < PAD_SETTLE_SAMPLES or now-min(samples[0][0]) > 3 * GRASP_ALIGN_FEEDBACK_AGE_S
                 or max(np.linalg.norm(offset-samples[-1][1]) for _, offset in samples) > .001):
             return (dict(passed=False, reason='no stable measured tool alignment', alignment_samples=len(samples),
-                         tool_feedback_age_s=round(now-self.link_poses_at, 3),
+                         tool_feedback_age_s=(round(now-self.link_poses_at, 3)
+                                              if math.isfinite(self.link_poses_at) else None),
                          base_twist=list(self.base_twist))
                     if elapsed > GRASP_ALIGN_TIMEOUT_S else None)
         shift = np.median([offset for _, offset in samples], axis=0)

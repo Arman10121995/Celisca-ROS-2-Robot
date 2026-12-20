@@ -92,6 +92,31 @@ def test_loaded_direct_drive_slows_and_ramps_without_delaying_stop(pick_place, m
     assert node._twist.call_args.args == (-.15, .30)
 
 
+def test_live_alignment_requires_tool_feedback_before_departure(pick_place, monkeypatch):
+    node = object.__new__(pick_place.PickPlace)
+    node.scene_error, node.compound_shapes = '', {}
+    node.state = {'initialized': True, 'grip_contacts': {}}
+    node.spec = SimpleNamespace(pad_geoms=('left', 'right'), tool_body='flange', tcp_offset=[0., 0., 0.])
+    node.mobile = {'align_live_grasp': True}
+    node.rgbd_enabled = False
+    node.base_pose = [0.] * 4
+    node.base_at = node.state_at = 10.
+    node.link_poses_at = -math.inf
+    node.link_poses = {}
+    monkeypatch.setattr(pick_place, '_now', lambda: 10.)
+    assert '/simulation/link_poses' in node._feedback_blocker()
+    assert not node._feedback_blocker('rgbd')
+    node.link_poses_at = 10.
+    node.link_poses['flange'] = [0.] * 7
+    assert '/simulation/link_poses' in node._feedback_blocker('truth')
+    node.link_poses['flange'][3] = 1.
+    assert not node._feedback_blocker('truth')
+    node.link_poses_at = 8.
+    assert '/simulation/link_poses' in node._feedback_blocker('truth')
+    node.mobile = {'reach': .5}
+    assert not node._feedback_blocker()
+
+
 def test_live_alignment_checks_distinct_samples_and_refuses_remaining_offset(pick_place, monkeypatch):
     import numpy as np
 
@@ -491,7 +516,7 @@ def test_fixed_arm_starts_with_camera_and_plans_from_its_estimate(pick_place, mo
     node.rgbd_enabled = True
     node.rgbd_bindings = {'cube': object()}
     node.spec = SimpleNamespace(arm_joints=('arm',), finger_joints=('jaw',))
-    node._feedback_blocker = lambda: None
+    node._feedback_blocker = lambda pose_source=None: None
     node.measured = lambda: {'arm': 0., 'jaw': 0.}
     node._plan_arm = Mock()
     task = node._plan({'object': 'cube', 'support': 'drop', 'pose_source': 'rgbd'})

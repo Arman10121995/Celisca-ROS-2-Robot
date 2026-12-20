@@ -81,12 +81,22 @@ def test_f100_backend_options_are_opt_in_and_keep_source_controls():
     overlays = ROOT / 'src/robot_lab_robots/config/installed_overlays.yaml'
     profile = yaml.safe_load(overlays.read_text())['robots']['asset_elephant_myagv_pro_pro630_f100']
     profile['experimental_asset_options'] = {'pick_place': {'mobile': {'dock_position_tolerance': .005}}}
+    profile['supported_modes_by_simulator'] = {'pybullet': ['display'], 'isaac': ['display']}
     profile['drive'] = {'type': 'mecanum'}
     profile['articulation']['joints'] = {'pro630_gripper_controller': {'effort': .8}}
     assert 'pick_place' not in experimental_asset_profile(profile, False, 'pybullet')
     bullet = experimental_asset_profile(profile, True, 'pybullet')
     isaac = experimental_asset_profile(profile, True, 'isaac')
     mujoco = experimental_asset_profile(profile, True, 'mujoco')
+    gazebo = experimental_asset_profile(profile, True, 'gazebo')
+    assert 'nav' not in experimental_asset_profile(profile, False, 'pybullet')['supported_modes_by_simulator']['pybullet']
+    assert bullet['supported_modes_by_simulator']['pybullet'] == ['display', 'nav']
+    assert bullet['pick_place']['steady_nav_timer'] is True
+    assert 'steady_nav_timer' not in isaac['pick_place']
+    assert 'steady_nav_timer' not in mujoco['pick_place']
+    assert gazebo['supported_modes_by_simulator']['gazebo'] == ['display']
+    assert gazebo['pick_place']['mobile']['align_live_grasp'] is True
+    assert gazebo['pick_place_maps'] == ['mobile_fetch_lab_f100']
     assert bullet['drive'] == {'type': 'mecanum', 'pybullet_solver_iterations': 100,
                                'pybullet_noncontact_iterations': 4}
     assert bullet['articulation']['joints'] == profile['articulation']['joints']

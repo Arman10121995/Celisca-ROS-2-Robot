@@ -168,6 +168,13 @@ the owned action stops and the base settles. Keep **Enable experimental
 robot workflows** on to use the Fetch panel.
 [Measured Navigation fetch](../status/evidence/r143-pro630-f100-2026-11-20/README.md#complete-gui-navigation-fetch).
 
+**PyBullet → Navigation** is available with experimental workflows enabled.
+The GUI fills in A*, DWB, AMCL and the holonomic controller. Wait for
+Nav2 activation before pressing **Run fetch**. The first
+[Navigation run](../status/evidence/r143-pro630-f100-2026-11-20/pybullet-navigation-lift-2026-12-20.json)
+stopped at pickup. Use **PyBullet → Display** to reproduce the
+[direct delivery](../status/evidence/r143-pro630-f100-2026-11-20/bullet-gui-fetch-repeat-2026-12-19.json).
+
 To repeat the loaded Isaac experiment from a sourced workspace, run the
 same GUI workflow with its qualifier. The output directory must be new.
 Use the SSD runtime directory and run one physics trial at a time.
@@ -204,6 +211,13 @@ stops and strafes through the same keyboard mux as the GUI. Compare
 must exceed it. The `wheels` section estimates travel without slip from
 the measured hub rotations. Compare it with chassis motion to see how
 much traction is lost. Keep the default 1000 Hz physics rate.
+
+The [December 20 roller settings](../status/evidence/r143-pro630-f100-2026-11-20/README.md#december-20-workcell-trials)
+apply only in this workcell. Before departure the fetch checks for a
+fresh `pro630_link6` pose on `/simulation/link_poses`. Before closure,
+the arm can correct the measured tool position while the jaws are open.
+A missing or stale pose blocks alignment. After an adapter upgrade,
+rebuild `robot_lab_adapter` and source the new install before launching.
 
 For **Mobile fetch lab → Short block for F100**, **Mobile arm** also offers
 experimental **Run fetch** with `fetch_block` and `drop_table`. The mounted

@@ -1,0 +1,314 @@
+{
+  "robot": "asset_elephant_myagv_pro_pro630_f100",
+  "backend": "Gazebo Harmonic / Bullet Featherstone",
+  "map": "mobile_fetch_lab_f100",
+  "mode": "display",
+  "date": "2026-12-20",
+  "scope": "Keyboard mux 0.1 m/s forward at [2,6) then sideways at [7,11) in simulated seconds. Sampling chassis and block truth independently. Both runs apply the 11 s release gate. The source checkout for the second run already had unbuilt alignment changes. Installed controller hashes were captured before rebuilding. Wheel estimates are diagnostic only.",
+  "trials": {
+    "tread-drive1": {
+      "description": "Installed tread, 1000 Hz",
+      "base_revision": "55210b88ae217241afcb45633939deb581331cd1",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/tread-drive1",
+      "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-_70q979r",
+      "physics_hz": 1000,
+      "roller_count": 60,
+      "bullet_friction": "1.3",
+      "bullet_friction2": "1.0",
+      "source_world_sha256": "79a169bd5c0dc05f8ec1a7d2f744df8b05cd4b24f5642d3af77cd4bb4448e7f9",
+      "source_description_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+      "staged_world_sha256": "cfb9bb424da61debccc5291b8638a6723ad80d68bde7f1b83db10a2d3f5803af",
+      "sha256": {
+        "report.json": "aeb3eeffc3d92512fd47307aa2068ecb2ce116e84243218dd8ee2ee549b60c40",
+        "launch.log": "fb8fb315d3904bd3ce1ac81d843652ba8a2678d7a077da4d3444d929cc2ed03a",
+        "sources": "09ae60c747f40d355761a2760282ab94541c1055a3c719dd12c3498089651d43",
+        "session.json": "063a1af568788ffb6e212f6fe19327398cba941c3e02e9914a0f99329ed5a62e"
+      },
+      "samples": 651,
+      "measurements": {
+        "wheels": {
+          "joints": [
+            "left_front_wheel_joint",
+            "left_rear_wheel_joint",
+            "right_front_wheel_joint",
+            "right_rear_wheel_joint"
+          ],
+          "radius_m": 0.0762,
+          "forward": {
+            "rotation_rad": [
+              5.034471995430067,
+              5.0428473961073905,
+              5.033853813278256,
+              5.040703074075282
+            ],
+            "ideal_x_m": 0.3838932431128735,
+            "ideal_y_m": 2.907296471967129e-05
+          },
+          "strafe": {
+            "rotation_rad": [
+              -4.843554139137268,
+              4.784959316253662,
+              4.902667045593262,
+              -4.905878469347954
+            ],
+            "ideal_x_m": -0.0011774089984595776,
+            "ideal_y_m": 0.3702759733848274
+          }
+        },
+        "forward_x_m": 0.433883017805994,
+        "lateral_at_release_m": 0.19252197079031774,
+        "lateral_y_m": 0.19511906496690962,
+        "strafe_x_drift_m": -0.03705798886477929,
+        "halt_drift_m": 0.00029944345297754386,
+        "max_block_displacement_m": 0.0,
+        "passed": true
+      },
+      "sources": {
+        "src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py": "0efd666cf353f87d89510023b3e6b73b8f1295a257c6c5f6efab3437ee6202b0",
+        "src/robot_lab_adapter/robot_lab_adapter/gz_f100_display.py": "be7b3cfed45a5c668c080553b94bfd5a0a6efc5e6513ee7bdf2732f2395b03ef",
+        "src/robot_lab_adapter/robot_lab_adapter/gz_f100_control.py": "16b5c1a06a492c0cba6f2aa3cc794a42ccca35c44e7c788a1e91463b1d51d9bc",
+        "scripts/run_with_launch.py": "2ffcec7d7da3526d939c23e2ff8b78a73a7a08224c6195c9bd4d853b30cd1b9e",
+        "scripts/check_f100_workcell_drive.py": "9543c483724f91a5c66a70060af12f19e0728eb34b77da76c32d68c6845ef1a6",
+        "src/robot_lab_utils/robot_lab_utils/drive_kinematics.py": "a5c689583902e8c1596b63b46341b0ae9afe49e6c1a35e8e121df9cd924b7d14",
+        "src/robot_lab_utils/robot_lab_utils/urdf_articulation.py": "9740f4885ceb70514811ef3ce5fe9dbce7f5d18474da3c049936dfaa2bb6acd9"
+      },
+      "installed_adapter_sha256": {
+        "prepare_f100_harmonic.py": "0efd666cf353f87d89510023b3e6b73b8f1295a257c6c5f6efab3437ee6202b0",
+        "gz_f100_display.py": "be7b3cfed45a5c668c080553b94bfd5a0a6efc5e6513ee7bdf2732f2395b03ef",
+        "gz_f100_control.py": "16b5c1a06a492c0cba6f2aa3cc794a42ccca35c44e7c788a1e91463b1d51d9bc"
+      },
+      "checkpoints": [
+        [
+          2.0,
+          [
+            0.0008052386019752715,
+            0.00044539513628302053,
+            0.007023187664897151
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          6.0,
+          [
+            0.42778123498496173,
+            0.005750777900415028,
+            0.007569892002324566
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          7.0,
+          [
+            0.43468825640796926,
+            0.006316589606420001,
+            0.007016619526693496
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          11.0,
+          [
+            0.3987723974835744,
+            0.19883856039673775,
+            0.007092416214983049
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          12.0,
+          [
+            0.39763026754319,
+            0.20143565457332963,
+            0.007243264054001566
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          13.0,
+          [
+            0.39791366388539123,
+            0.20133894420802134,
+            0.007245966134457896
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ]
+      ]
+    },
+    "tread-drive2": {
+      "description": "Installed tread repeat, 1000 Hz",
+      "base_revision": "55210b88ae217241afcb45633939deb581331cd1",
+      "raw_directory": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/tread-drive2",
+      "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-9_no4qda",
+      "physics_hz": 1000,
+      "roller_count": 60,
+      "bullet_friction": "1.3",
+      "bullet_friction2": "1.0",
+      "source_world_sha256": "79a169bd5c0dc05f8ec1a7d2f744df8b05cd4b24f5642d3af77cd4bb4448e7f9",
+      "source_description_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+      "staged_world_sha256": "c08cceb028e6b58f1a3de2128c6ee23fc61ac4ca0bd6a20eecff145c6cea7c25",
+      "sha256": {
+        "report.json": "61d60a4e21509d0310f8e0c97d0e983d600daa422bd355e562830a8c17053a91",
+        "launch.log": "8960692c74d6bcc04a407246c104efc8d75a21d7029065ecefc92968176fb9af",
+        "sources": "a06803baa570a6687be32b64af41235312baaed019ade5f221a1c6a98fe61f60",
+        "session.json": "9989124b5a3cbab6f14bf1a60d7295d9ed0df74abe88d4a5c6c7c27e4cf356eb"
+      },
+      "samples": 651,
+      "measurements": {
+        "wheels": {
+          "joints": [
+            "left_front_wheel_joint",
+            "left_rear_wheel_joint",
+            "right_front_wheel_joint",
+            "right_rear_wheel_joint"
+          ],
+          "radius_m": 0.0762,
+          "forward": {
+            "rotation_rad": [
+              5.027482447098009,
+              5.024269858840853,
+              5.024754842974289,
+              5.028020165278576
+            ],
+            "ideal_x_m": 0.38299124533535245,
+            "ideal_y_m": -0.0001234041961954972
+          },
+          "strafe": {
+            "rotation_rad": [
+              -4.858315467834473,
+              4.805479049682617,
+              4.895817756652832,
+              -4.881165757775307
+            ],
+            "ideal_x_m": -0.0007274131871759892,
+            "ideal_y_m": 0.37034682150855663
+          }
+        },
+        "forward_x_m": 0.43265937179575126,
+        "lateral_at_release_m": 0.19185154572049384,
+        "lateral_y_m": 0.19385926802380973,
+        "strafe_x_drift_m": -0.017636536493320476,
+        "halt_drift_m": 0.0002507579699317955,
+        "max_block_displacement_m": 0.0,
+        "passed": true
+      },
+      "sources": {
+        "src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py": "0efd666cf353f87d89510023b3e6b73b8f1295a257c6c5f6efab3437ee6202b0",
+        "src/robot_lab_adapter/robot_lab_adapter/gz_f100_display.py": "83859cb4e4ac1bfd9bb912ca2ce547c020fc12998a6ad7177dec6ed2e6f17b74",
+        "src/robot_lab_adapter/robot_lab_adapter/gz_f100_control.py": "17b2f3f5a3d3c58e0d1a022ead6b676113cee1e8517145b0c4aaab08d7b56343",
+        "scripts/run_with_launch.py": "2ffcec7d7da3526d939c23e2ff8b78a73a7a08224c6195c9bd4d853b30cd1b9e",
+        "scripts/check_f100_workcell_drive.py": "9543c483724f91a5c66a70060af12f19e0728eb34b77da76c32d68c6845ef1a6",
+        "src/robot_lab_utils/robot_lab_utils/drive_kinematics.py": "a5c689583902e8c1596b63b46341b0ae9afe49e6c1a35e8e121df9cd924b7d14",
+        "src/robot_lab_utils/robot_lab_utils/urdf_articulation.py": "9740f4885ceb70514811ef3ce5fe9dbce7f5d18474da3c049936dfaa2bb6acd9"
+      },
+      "installed_adapter_sha256": {
+        "prepare_f100_harmonic.py": "0efd666cf353f87d89510023b3e6b73b8f1295a257c6c5f6efab3437ee6202b0",
+        "gz_f100_display.py": "be7b3cfed45a5c668c080553b94bfd5a0a6efc5e6513ee7bdf2732f2395b03ef",
+        "gz_f100_control.py": "16b5c1a06a492c0cba6f2aa3cc794a42ccca35c44e7c788a1e91463b1d51d9bc"
+      },
+      "checkpoints": [
+        [
+          2.0,
+          [
+            0.001370457743338294,
+            0.0005566622478680282,
+            0.007067545601655137
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          6.0,
+          [
+            0.42925234881892377,
+            0.0024538339757656687,
+            0.007555765838323042
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          7.0,
+          [
+            0.43402982953908953,
+            0.002257399395669734,
+            0.006934730763420147
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          11.0,
+          [
+            0.4174042090626407,
+            0.19410894511616358,
+            0.0070902141807166336
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          12.0,
+          [
+            0.41639329304576905,
+            0.19611666741947947,
+            0.007249595300085648
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ],
+        [
+          13.0,
+          [
+            0.41664261738972597,
+            0.19608989185235626,
+            0.00724563296174352
+          ],
+          [
+            1.3600000143051147,
+            3.985667048136965e-13,
+            0.5450000166893005
+          ]
+        ]
+      ]
+    }
+  }
+}

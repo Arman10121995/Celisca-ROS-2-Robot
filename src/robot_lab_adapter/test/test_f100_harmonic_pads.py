@@ -6,7 +6,62 @@ import pytest
 
 from robot_lab_adapter.gz_f100_contacts import PadNormalForces
 from robot_lab_adapter.gz_f100_gravity import ArmGravity
-from robot_lab_adapter.prepare_f100_harmonic import add_finger_contact_sensors
+from robot_lab_adapter.gz_f100_poses import ToolPose
+from robot_lab_adapter.prepare_f100_harmonic import add_finger_contact_sensors, set_roller_traction
+
+
+def test_measured_tool_uses_one_scene_snapshot_and_never_replays_stale_frames(monkeypatch):
+    from robot_lab_adapter import gz_f100_poses
+
+    monkeypatch.setattr(gz_f100_poses.time, 'monotonic', lambda: 10.)
+    reader = ToolPose('robot', 'flange')
+    half = math.sqrt(.5)
+    base = SimpleNamespace(name='robot', position=SimpleNamespace(x=1., y=2., z=3.),
+                           orientation=SimpleNamespace(x=0., y=0., z=half, w=half))
+    tool = SimpleNamespace(name='flange', position=SimpleNamespace(x=.4, y=0., z=.3),
+                           orientation=SimpleNamespace(x=half, y=0., z=0., w=half))
+    message = SimpleNamespace(header=SimpleNamespace(stamp=SimpleNamespace(sec=3, nsec=500000000)),
+                              pose=[tool, SimpleNamespace(name='fetch_block'), base])
+    reader.receive(message)
+    assert reader.take(10., 3.) is None
+    assert reader.take(10., 3.51)['flange'] == pytest.approx([1., 2.4, 3.3, .5, .5, .5, .5])
+    reader.receive(message)
+    assert reader.take(10., 3.52) is None
+    reader.clear()
+    assert reader.take(10., 3.5) is None
+    reader.receive(message)
+    assert reader.take(10.4, 3.5) is None
+    for frames in ([base], [tool], [base, tool, tool]):
+        message.pose = frames
+        reader.receive(message)
+        assert reader.take(10., 3.5) is None
+    message.pose = [base, tool]
+    tool.orientation.w = math.nan
+    reader.receive(message)
+    assert reader.take(10., 3.5) is None
+
+
+def roller_model():
+    model = ET.Element('model', name='f100')
+    for i in range(60):
+        name = f'wheel_{i // 15}_lab_roller_{i % 15 + 1}'
+        model.append(ET.fromstring(f'''<link name="{name}"><collision>
+            <geometry><mesh><uri>roller_collision.stl</uri></mesh></geometry>
+            <surface><friction><ode><mu>0.8</mu></ode></friction></surface>
+        </collision></link>'''))
+        model.append(ET.fromstring(f'''<joint name="{name}_joint" type="revolute">
+            <child>{name}</child><axis><xyz>1 0 0</xyz></axis></joint>'''))
+    return model
+
+
+def test_roller_material_requires_the_reviewed_contact_geometry():
+    model = roller_model()
+    model.find('joint/axis/xyz').text = '0 1 0'
+    with pytest.raises(ValueError, match='roller contact'):
+        set_roller_traction(model)
+    model.remove(model.find('link'))
+    with pytest.raises(ValueError, match='fifteen'):
+        set_roller_traction(model)
 
 
 @pytest.mark.parametrize('world', ['mobile_fetch_lab_f100', 'nav_empty'])
@@ -17,14 +72,24 @@ def test_housing_margin_is_scoped_to_the_harmonic_fetch_world(world, tmp_path, m
     source = tmp_path / 'source.world'
     source.write_text(f'<sdf><world name="{world}"/></sdf>')
     robot = tmp_path / 'robot.sdf'
-    robot.write_text('''<sdf><model name="f100"><link name="flange">
+    root = ET.Element('sdf')
+    model = roller_model()
+    root.append(model)
+    model.append(ET.fromstring('''<link name="flange">
         <collision><geometry><mesh><uri>pro_gripper_base_exact.stl</uri></mesh></geometry></collision>
         <collision><geometry><mesh><uri>finger_pad.stl</uri></mesh></geometry></collision>
-    </link></model></sdf>''')
+    </link>'''))
+    ET.ElementTree(root).write(robot)
     staged = tmp_path / 'workcell.sdf'
     harmonic.stage_display_world(source, robot, staged, (0.,) * 6)
     assert ET.parse(staged).findtext('.//physics/max_step_size') == '0.001'
-    housing, pad = ET.parse(staged).findall('.//collision/geometry/mesh')
+    scene = ET.parse(staged)
+    housing, pad = scene.findall(".//link[@name='flange']/collision/geometry/mesh")
+    materials = scene.findall('.//collision/surface/friction/bullet')
+    assert len(materials) == (60 if world == 'mobile_fetch_lab_f100' else 0)
+    assert all(float(m.findtext('friction')) == 1.3 and float(m.findtext('friction2')) == 1.
+               for m in materials)
+    assert len(scene.findall('.//friction/ode/mu')) == 60
     assert housing.get('optimization') == ('convex_hull' if world == 'mobile_fetch_lab_f100' else None)
     assert pad.get('optimization') is None
     for hz in (400, 500, 2000):

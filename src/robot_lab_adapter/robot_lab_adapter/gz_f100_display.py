@@ -41,6 +41,8 @@ def display_actions(source, world, spawn, gui, use_sim_time, environment, profil
     if pick_place:
         pads = json.loads((output / 'adaptations.json').read_text())['dedicated_pad_sensors']
         pad_config = dict(world=world_name, pads=pads, payloads=collisions)
+        if pick_place.get('mobile', {}).get('align_live_grasp'):
+            pad_config['tool_body'] = pick_place['tool_body']
         control += ['--pad-config', json.dumps(pad_config, sort_keys=True), '--arm-gravity-compensation']
     (output / 'session.json').write_text(json.dumps({
         'source_world': str(Path(world).resolve()), 'source_world_sha256': sha256(Path(world).read_bytes()).hexdigest(),

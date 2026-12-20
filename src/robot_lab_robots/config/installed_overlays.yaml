@@ -76,6 +76,7 @@ robots:
     # The measured Display presets and MuJoCo fetch keep their own profiles.
     experimental_modes_by_simulator:
       gazebo: [display]
+      pybullet: [display, nav]
     experimental_backend_options:
       gazebo:
         supported_simulators: [mujoco, pybullet, isaac, gazebo]
@@ -85,7 +86,13 @@ robots:
             maps: [mobile_fetch_lab_f100]
             reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-gui-fetch-2026-12-17.json]
             model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
-            task: F100 pickup, carry, supported release and clearance (Harmonic, 1000 Hz)
+            task: F100 delivery with the December 17 roller settings
+          - backend: gazebo
+            mode: display
+            maps: [mobile_fetch_lab_f100]
+            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-roller-traction-2026-12-20.json]
+            model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
+            task: F100 unloaded strafe twice above 190 mm (Harmonic, 1000 Hz)
         harmonic_f100_worlds: ['none', nav_empty, mobile_fetch_lab_f100]
         pick_place_maps: [mobile_fetch_lab_f100]
         pick_place:
@@ -93,6 +100,8 @@ robots:
           retry_shifted_grasp: true
           mobile:
             hold_arm_on_fetch_start: true
+            align_live_grasp: true
+            grasp_alignment_tolerance_m: 0.00125
             holonomic_docking: true
             reanchor_before_descent: true
             carry_drive_speed_scale: 0.5
@@ -125,6 +134,7 @@ robots:
             pro630_gripper_right3_to_gripper_right1: 0.00015
           pybullet_gear_erp: 0.35
         pick_place:
+          steady_nav_timer: true
           retry_shifted_grasp: true
           mobile:
             holonomic_docking: true

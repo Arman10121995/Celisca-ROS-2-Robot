@@ -219,6 +219,29 @@ def prepare(source_urdf, output, arm_control='effort', *, split_pads=False):
     return target
 
 
+def set_roller_traction(model):
+    """Set the lab tread material on the sixty passive FUJI rollers only."""
+    rollers = [link for link in model.findall('link') if '_lab_roller_' in link.get('name')]
+    if len(rollers) != 60:
+        raise ValueError('Expected four F100 wheels with fifteen passive rollers each.')
+    for link in rollers:
+        name = link.get('name')
+        joint = model.find(f"joint[@name='{name}_joint']")
+        collision, = link.findall('collision')
+        friction = collision.find('surface/friction')
+        if (joint is None or joint.findtext('child') != name or
+                tuple(map(float, joint.findtext('axis/xyz', '').split())) != (1., 0., 0.) or
+                Path(collision.findtext('geometry/mesh/uri', '')).name != 'roller_collision.stl' or
+                friction is None or friction.find('bullet') is not None):
+            raise ValueError(f'Unexpected F100 roller contact or axis on {name}')
+        # Featherstone ignores ODE mu/mu2. Bullet friction sets both
+        # the scalar and the local X multiplier along the roller axle.
+        # Keep the transverse multiplier at unity to limit dock drift.
+        bullet = ET.SubElement(friction, 'bullet')
+        element(bullet, 'friction', 1.3)
+        element(bullet, 'friction2', 1.)
+
+
 def stage_display_world(source_world, robot_sdf, output, spawn, *, physics_hz=1000):
     """Mount the prepared robot in the selected self-contained workcell."""
     # Keep a whole number of steps per 100 Hz wheel-control cycle. These
@@ -272,6 +295,7 @@ def stage_display_world(source_world, robot_sdf, output, spawn, *, physics_hz=10
         if len(housings) != 1:
             raise ValueError('Expected the single F100 gripper housing collision mesh.')
         housings[0].set('optimization', 'convex_hull')
+        set_roller_traction(robot)
     robot_name = robot.get('name')
     if world.find(f"model[@name='{robot_name}']") is not None:
         raise ValueError(f'The workcell already declares {robot_name}.')

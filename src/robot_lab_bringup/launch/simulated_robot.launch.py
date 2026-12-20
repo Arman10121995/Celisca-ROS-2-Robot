@@ -1365,8 +1365,13 @@ def _build_simulation_actions(context):
         # through the spawner's articulation contract, and only on an explicit
         # /pick_place/request.
         if robot_config.get('pick_place') and robot_config.get('articulation') and not robot_free:
+            # A loaded Nav2 graph can take over 0.5 wall seconds per 0.1 s
+            # simulated waypoint. Service the lease independently of waypoint
+            # advancement for profiles that have opted into the steady timer.
+            steady_nav = mode_name == 'nav' and robot_config['pick_place'].get('steady_nav_timer') is True
             actions.append(Node(package='robot_lab_bringup', executable='urdf_pick_place.py', output='screen',
                 parameters=[{'use_sim_time': _as_bool(use_sim_time, True), 'model_path': model_path,
+                             'steady_command_timer': steady_nav,
                              'articulation_config': json.dumps(robot_config['articulation'], sort_keys=True),
                              'pick_place_config': json.dumps(robot_config['pick_place'], sort_keys=True),
                              'rgbd_simulator': simulator,

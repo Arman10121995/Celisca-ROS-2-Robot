@@ -34,6 +34,10 @@ class F100Control(Node):
         super().__init__('harmonic_f100_control')
         from gz.msgs10.double_pb2 import Double
         from gz.msgs10.odometry_pb2 import Odometry
+        # Load the generated Python descriptors before libgz-transport.
+        # Otherwise the Humble/Harmonic binding can parse Pose_V but fails
+        # to resolve the nested gz.msgs.Pose on the callback thread.
+        from gz.msgs10.pose_v_pb2 import Pose_V
         from gz.transport13 import Node as GazeboNode
 
         config = profile['articulation']
@@ -65,9 +69,19 @@ class F100Control(Node):
         self.double = Double
         self.gz = GazeboNode()
         self.pad_contacts = None
+        self.tool_pose = None
         if pad_config:
             self.pad_contacts = PadNormalForces(self.gz, pad_config['world'], pad_config['pads'], pad_config['payloads'])
             self.articulation.grip_contacts = self.grip_contacts
+            if pad_config.get('tool_body'):
+                from .gz_f100_poses import ToolPose
+
+                Pose_V().pose.add()  # Fail at startup if nested poses cannot be decoded.
+                self.tool_pose = ToolPose(model, pad_config['tool_body'])
+                self.tool_pub = self.create_publisher(String, '/simulation/link_poses', 1)
+                topic = f"/world/{pad_config['world']}/dynamic_pose/info"
+                if not self.gz.subscribe(Pose_V, topic, self.tool_pose.receive):
+                    raise RuntimeError('Cannot subscribe to the Harmonic tool pose')
         self.arm = {name: self.gz.advertise(f'/model/{model}/joint/{name}/0/cmd_pos', Double)
                     for name in self.articulation.contract.masters}
         self.gz_topic = f'/model/{model}/odometry_truth'
@@ -161,6 +175,10 @@ class F100Control(Node):
                 payloads = {name: pose for name, (received, sim, pose) in self.payload_samples.copy().items()
                             if now - received < .35 and abs(sim - body[1]) < .12}
                 self.payloads_pub.publish(String(data=json.dumps(payloads, allow_nan=False)))
+                if self.tool_pose is not None:
+                    tool = self.tool_pose.take(now, body[1])
+                    if tool is not None:
+                        self.tool_pub.publish(String(data=json.dumps(tool, allow_nan=False)))
 
     def reset_control(self, _request, response):
         self.reset_plant('Control reset; drive and arm ownership revoked')
@@ -204,6 +222,8 @@ class F100Control(Node):
         self.articulation.reset()
         if self.pad_contacts is not None:
             self.pad_contacts.clear()
+        if self.tool_pose is not None:
+            self.tool_pose.clear()
         self.articulation.base_moving = True
         self.joint_sample, self.last_sim = None, None
         self.stale = True

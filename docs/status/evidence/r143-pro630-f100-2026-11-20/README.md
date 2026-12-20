@@ -370,6 +370,44 @@ After release the base withdrew 569 mm. The independent block pose showed
 no measurable shift during withdrawal. This was Display with direct drive
 and simulator object poses.
 
+### December 20 workcell trials
+
+Harmonic now stages the FUJI roller contacts on the short-block map with
+Bullet `friction=1.3` and `friction2=1`. The plugin applies the first value
+to both the friction scalar and the multiplier along the roller axle.
+These are lab simulation settings. The wheel meshes, all 60 passive joints,
+arm limits, 1000 Hz step and gripper linkage are unchanged. The other
+Harmonic maps keep their original materials.
+
+| Installed run | Forward | Strafe at release | Settled strafe | X drift | Stop drift |
+|---|---:|---:|---:|---:|---:|
+| 1 | 434 mm | 192.5 mm | 195.1 mm | −37.1 mm | 0.30 mm |
+| 2 | 433 mm | 191.9 mm | 193.9 mm | −17.6 mm | 0.25 mm |
+
+[Independent odometry and wheel rotations](gazebo-harmonic-roller-traction-2026-12-20.json)
+show zero block motion during both drives. The first
+[GUI fetch](gazebo-harmonic-tread-lift-2026-12-20.json) closed with
+1.44 and 1.66 N on the pads. One pad lost contact during lift and the
+controller stopped.
+
+For the next trial, the bridge combined the chassis world pose and
+model-relative flange pose from each SceneBroadcaster snapshot. The
+[first alignment run](gazebo-harmonic-tool-decoder-2026-12-20.json)
+stopped before closure because Gazebo transport loaded before the Python
+pose descriptors. The fix loads the descriptors first and checks that
+the nested pose is accessible at startup. The fetch waits for fresh
+tool feedback before leaving the start. Only distinct timestamps can
+supply the three samples used for alignment.
+
+The [PyBullet Navigation trial](pybullet-navigation-lift-2026-12-20.json)
+used the normal GUI with AMCL, A* and DWB. The block rose 31.9 mm.
+Both pads still reported contact, but the 50 mm lift request requires
+more than 40 mm of measured rise. The run stopped before Nav2 transit.
+The next PyBullet Navigation profile services the command heartbeat on
+a steady clock while advancing arm waypoints on simulation time. This
+keeps slow simulation steps from consuming the 0.5 s ownership lease.
+The Display profile retains its original clock.
+
 ### Reproduce the workcell drive check
 
 Use an idle Jetson with the Harmonic controller provisioned, the ROS
