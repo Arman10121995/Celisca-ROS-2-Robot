@@ -1,5 +1,6 @@
 """Exercise command autofill through real Tk controls (run with xvfb-run)."""
 
+import hashlib
 import os
 from pathlib import Path
 import shlex
@@ -25,6 +26,27 @@ pytestmark = [
     pytest.mark.integration,
     pytest.mark.skipif(not os.environ.get("DISPLAY"), reason="Requires Xvfb or a display"),
 ]
+
+
+def test_experimental_status_only_shows_matching_task(tmp_path):
+    model = tmp_path / 'drive.urdf'
+    model.write_bytes(b'original')
+    screen = dict(backend='pybullet', mode='display', maps=['workcell'], task='Block delivery',
+                  model_sha256=hashlib.sha256(model.read_bytes()).hexdigest())
+    config = dict(xacro=str(model), runtime_screens=[screen])
+
+    def status(backend='pybullet', mode='display', world='workcell'):
+        return launcher.experimental_status(config, backend, mode, world)
+
+    assert 'Block delivery' in status()
+    for text in (status(backend='isaac'), status(mode='nav'), status(world='nav_empty')):
+        assert 'No matching run' in text
+    model.write_bytes(b'new')
+    assert 'No matching run' in status()
+    model.unlink()
+    assert 'No matching run' in status()
+    config['qualification_recheck'] = [{'reason': 'controller changed'}]
+    assert 'Source changes' in status()
 
 
 def test_named_map_spawn_is_visible_in_command_and_does_not_leak_to_other_map(app):

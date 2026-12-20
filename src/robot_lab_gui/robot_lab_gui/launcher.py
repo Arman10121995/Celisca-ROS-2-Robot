@@ -355,6 +355,29 @@ def bool_value(value):
     return str(value).lower() in ("1", "true", "yes", "on")
 
 
+def backend_screens(config, simulator):
+    """Keep task descriptions tied to the selected backend and installed model."""
+    screens = [row for row in config.get('runtime_screens', []) if row['backend'] == simulator]
+    if any(row.get('model_sha256') for row in screens):
+        try:
+            digest = hashlib.sha256(Path(config['xacro']).read_bytes()).hexdigest()
+        except (KeyError, OSError, TypeError):
+            digest = ''
+        screens = [row for row in screens if not row.get('model_sha256') or row['model_sha256'] == digest]
+    return screens
+
+
+def experimental_status(config, simulator, mode, world):
+    if config.get('qualification_recheck') or config.get('qualification_state') == 'source_changed':
+        return 'Experimental · Source changes require a new check'
+    matches = [row for row in backend_screens(config, simulator)
+               if row.get('mode') == mode and world in row.get('maps', ())]
+    if not matches:
+        return 'Experimental · No matching run listed for this simulator, mode and map'
+    task = next((row['task'] for row in matches if row.get('task')), None)
+    return 'Experimental · Recorded run · ' + (task or 'See the robot details for scope')
+
+
 def subprocess_env():
     env = os.environ.copy()
     if not env.get("ROS_LOG_DIR"):
@@ -2205,8 +2228,8 @@ class SimulationLauncherGui(tk.Tk):
         self._update_reset_button()
         if self._experimental_assets_enabled():
             reason = self._mode_reasons().get(self.mode_var.get(), '')
-            self.validation_var.set(('Unavailable: '+reason) if reason else
-                'Experimental workflow: historical source certificate requires recheck')
+            self.validation_var.set(('Unavailable: '+reason) if reason else experimental_status(
+                self._robot_config(), self.simulator_var.get(), self.mode_var.get(), self.map_var.get()))
             self._set_command([] if reason else self._legacy_command())
             return
         if not COMPOSITION_AVAILABLE or self.composition_registry is None:
@@ -2836,14 +2859,7 @@ class SimulationLauncherGui(tk.Tk):
         if config.get('drive_in_display'):
             lines.append('Drive/WASD: physical wheel control in Display with bounded speed and timeout. '
                          'Vendor docking/hazards remain pending.')
-            screens = [screen for screen in config.get('runtime_screens', [])
-                       if screen['backend'] == self.simulator_var.get()]
-            if any(screen.get('model_sha256') for screen in screens):
-                try:
-                    model_hash = hashlib.sha256(Path(config['xacro']).read_bytes()).hexdigest()
-                except (KeyError, OSError):
-                    model_hash = ''
-                screens = [screen for screen in screens if screen.get('model_sha256', model_hash) == model_hash]
+            screens = backend_screens(config, self.simulator_var.get())
             if screens:
                 lines.append('Recorded in this backend: '+ '; '.join(
                     (screen.get('task') or MODE_LABELS.get(screen['mode'], screen['mode'])) + ' on ' + ', '.join(screen['maps'])
