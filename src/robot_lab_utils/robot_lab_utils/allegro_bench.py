@@ -52,4 +52,19 @@ GRASP_STAGES = (
      'joint_9_0': 1.57, 'joint_10_0': .6, 'joint_11_0': .6},
     {'joint_12_0': .8, 'joint_13_0': .6, 'joint_14_0': 1.5, 'joint_15_0': 1.5})
 GRASP = {name: value for stage in GRASP_STAGES for name, value in stage.items()}
+# PyBullet grasp (2026-12-20): the flatter hold found offline on 2026-12-19 - finger middle and distal 0.4, thumb
+# 0.8/0.4/1.2/1.2 - held the block at 0.075 rad in the lab on PyBullet 3/3 (GRASP_STAGES 0.12-0.14, limit 0.15) and
+# 10 of 15 offline placements (GRASP_STAGES 6), but failed on Isaac 0/3, so Isaac keeps GRASP_STAGES. See
+# docs/status/evidence/r58-allegro-grasp-margin-2026-12-19 and r58-isaac-self-collision-2026-12-20.
+BACKEND_GRASP_STAGES = {'pybullet': (
+    {'joint_1_0': 1.57, 'joint_2_0': .4, 'joint_3_0': .4, 'joint_5_0': 1.57, 'joint_6_0': .4, 'joint_7_0': .4,
+     'joint_9_0': 1.57, 'joint_10_0': .4, 'joint_11_0': .4},
+    {'joint_12_0': .8, 'joint_13_0': .4, 'joint_14_0': 1.2, 'joint_15_0': 1.2})}
+
+
+def grasp_stages(simulator):
+    """The bench grasp's close stages on *simulator*: its own declared grasp, else GRASP_STAGES."""
+    return BACKEND_GRASP_STAGES.get(simulator, GRASP_STAGES)
+
+
 GRASP_LIFT = 0.

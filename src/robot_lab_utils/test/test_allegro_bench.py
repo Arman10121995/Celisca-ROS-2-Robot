@@ -60,6 +60,12 @@ def test_bench_anchors_the_unchanged_hand_and_bounds_the_contract(tmp_path):
     assert contract['home'][LIFT] == contract['joints'][LIFT]['upper']
     assert contract['home']['joint_12_0'] == pytest.approx(.263)   # thumb rotation range excludes zero
     assert all(contract['joints'][n]['lower'] <= v <= contract['joints'][n]['upper'] for n, v in GRASP.items())
+    from robot_lab_utils.allegro_bench import GRASP_STAGES, grasp_stages
+    pybullet = grasp_stages('pybullet')
+    assert [set(stage) for stage in pybullet] == [set(stage) for stage in GRASP_STAGES]
+    assert all(contract['joints'][n]['lower'] <= v <= contract['joints'][n]['upper']
+               for stage in pybullet for n, v in stage.items())
+    assert grasp_stages('isaac') is GRASP_STAGES
 
 
 def test_bench_refuses_an_unexpected_source(tmp_path):

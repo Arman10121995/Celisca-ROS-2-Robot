@@ -67,6 +67,10 @@ needed. This corrects the LEAP receipt's explanation, not its measurements.
 block into the thumb, closed on the block by a probe that was not in the air. Isaac imports the hands without
 self-collision ([receipt](../r58-isaac-self-collision-2026-12-20/README.md)). The Allegro was not re-examined.
 
+**Adopted for PyBullet (2026-12-20).** This grasp is now PyBullet's declared Allegro grasp; Isaac keeps the
+December grasp. Both passed 3/3 again
+([receipt](../r58-isaac-self-collision-2026-12-20/README.md#allegro-a-pybullet-grasp-with-margin)).
+
 ## Remaining
 
 The Allegro's PyBullet tilt margin stays 0.12–0.14 rad (limit 0.15). A grasp

@@ -519,3 +519,4 @@ choices.
 | 12-20 | R5.8 | Declared a separate Isaac grasp for the LEAP bench instead of one grasp for both backends | No common grasp held with margin: any thumb roll drops the block on PyBullet, and roll 0 at MCP 1.72 or more pins the Isaac thumb on its stop |
 | 12-20 | R5.8 | Diagnosed in the lab on Isaac, not offline on PyBullet | PyBullet never showed the push; the lab probe with block truth showed the in-air probe had closed on the block |
 | 12-20 | R5.8 | Did not change Isaac self-collision | As imported, PhysX self-collision is off, as the importer intends; forcing it on did not move the thumb |
+| 12-20 | R5.8 | Adopted the 12-19 flatter Allegro grasp for PyBullet only | Per-backend grasps were now the LEAP's pattern; it widens the PyBullet tilt margin from 0.01-0.03 to 0.07 rad, and Isaac keeps the grasp that passes there |

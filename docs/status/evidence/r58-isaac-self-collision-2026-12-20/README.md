@@ -1,6 +1,7 @@
 # R5.8 / I8: the LEAP hand's Isaac failure, diagnosed, and an Isaac grasp (December 20, 2026)
 
-**Status: implemented, experimental. Isaac 3/3, PyBullet 3/3.** The LEAP bench grasp now passes on both backends.
+**Status: implemented, experimental. LEAP Isaac 3/3, PyBullet 3/3; Allegro PyBullet 3/3 with margin, Isaac 3/3.** The
+LEAP bench grasp now passes on both backends.
 Isaac gets its own declared grasp (`leap_bench.BACKEND_GRASP_STAGES['isaac']`, chosen with `grasp_stages()`);
 PyBullet keeps the December 17 grasp unchanged. December 17 had Isaac at 2/3, with the thumb roll pushed onto its
 stop in every run.
@@ -119,10 +120,30 @@ installed `leap_bench.py` equals the source (`results/round-leap-bench.sha256`).
 - Now the shift is 1.2 mm, the release motion 0.3-0.5 mm, and the thumb stays where it is commanded.
 - PyBullet repeats its December 17 numbers on the current tree.
 
+## Allegro: a PyBullet grasp with margin
+
+**What changed.** The same per-backend pattern now serves the Allegro bench.
+
+- **PyBullet** now uses the December 19 flatter grasp (`allegro_bench.BACKEND_GRASP_STAGES['pybullet']`): finger middle
+  and distal 0.4, thumb 0.8/0.4/1.2/1.2. Offline it held 10 of 15 placements, against 6 for the December 10 grasp.
+- **Isaac** keeps the December 10 grasp; the flatter grasp had failed there 0/3.
+
+**The round** (`run_allegro_round.sh`). Three cycles per backend from the installed module (`grasp_stages`;
+`results/allegro-round-bench.sha256`), through `hand_cycle.py`, which adds the settled-release check the December
+10 `allegro_cycle.py` did not have.
+
+| Runs | Grasp | Rise | Hold slip | Hold tilt | Shift while closing | Release motion | Result |
+|---|---|---|---|---|---|---|---|
+| PyBullet 1-3 | PyBullet | 49.8-50.0 mm | 0.0 mm | 0.076-0.079 rad | 4.9-5.0 mm | 1.7 mm | **3/3** |
+| Isaac 1-3 | December 10 | 49.9-50.1 mm | 0.0 mm | 0.051-0.054 rad | 5.7 mm | 1.8-1.9 mm | **3/3** |
+
+**Margin.** The PyBullet hold tilt was 0.12-0.14 rad with the December grasp, against the 0.15 limit.
+
 ## Source identity
 
 - **Revision.** HEAD `3e9ca09c` plus a worktree diff (`round-worktree.diff` on the SSD, hashed in
-  `runtime-sha256.txt`).
+  `runtime-sha256.txt`). The Allegro round ran at `b3613027` plus the `allegro_bench.py` change and the same Codex
+  worktree (`allegro-round-worktree.diff`).
 - **My changes.** `leap_bench.py` and `test_leap_bench.py`.
 - **Codex's uncommitted F100 work** in the adapter, bringup, GUI and map files. It includes `simulated_robot.launch.py`,
   which is symlink-installed and so was live. Its hunks change only the Harmonic F100 display maps and the
@@ -137,7 +158,8 @@ installed `leap_bench.py` equals the source (`results/round-leap-bench.sha256`).
 - **Not a common grasp.** Each backend runs its own declared grasp.
 - **A narrow PyBullet margin around the bench grasp.** Small changes to it drop the block on PyBullet.
 - **The standalone probe is not the lab.** It is a diagnostic only.
-- **Allegro not rechecked.** The Allegro's Isaac differences (December 19) were not re-examined with this method.
+- **Allegro.** Its Isaac differences (December 19) were not re-examined in the lab probe; the Allegro also runs one
+  grasp per backend.
 
 ## Files
 
@@ -146,7 +168,7 @@ installed `leap_bench.py` equals the source (`results/round-leap-bench.sha256`).
   - `lab_thumb_block_probe.py` and `run_lab_probe.sh`: the lab probe with block truth, and the screen.
   - `cycle_candidate.py` and `run_cycle.sh`: full cycles with a candidate grasp; `cycle_candidate.py --simulator
     <isaac|pybullet>` runs the bench's declared grasp for that backend.
-  - `run_round.sh`: the final round.
+  - `run_round.sh`: the LEAP final round; `run_allegro_round.sh`: the Allegro round (`HAND=allegro run_cycle.sh`).
   - `queues/`: every queue as run.
 - **Results.**
   - `results/`: probes and the screen.

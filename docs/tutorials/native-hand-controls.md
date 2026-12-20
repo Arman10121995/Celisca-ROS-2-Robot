@@ -283,8 +283,14 @@ python3 docs/status/evidence/r58-allegro-urdf-2026-12-10/allegro_cycle.py
   (`allegro_bench.GRASP_STAGES`), lifts the block 5 cm, holds it, sets it
   down and releases it, judged by simulator truth.
 - **Results.** PyBullet 3/3 and Isaac 3/3.
+- **One grasp per backend (December 20).** `allegro_bench.grasp_stages(simulator)`: PyBullet closes a flatter grasp
+  (finger middle and distal 0.4, thumb 0.8/0.4/1.2/1.2), holding at 0.08 rad against the 0.15 limit; it fails on
+  Isaac, which keeps the December 10 grasp. `allegro_cycle.py` closes the December 10 grasp on both; for each
+  backend's own grasp run
+  `docs/status/evidence/r58-isaac-self-collision-2026-12-20/cycle_candidate.py --module allegro_bench --simulator <sim>`.
 - **Limit.** The grasp tolerates only a few millimetres of placement error.
-- **Details:** [receipt](../status/evidence/r58-allegro-urdf-2026-12-10/README.md).
+- **Details:** [receipt](../status/evidence/r58-allegro-urdf-2026-12-10/README.md),
+  [December 20](../status/evidence/r58-isaac-self-collision-2026-12-20/README.md#allegro-a-pybullet-grasp-with-margin).
 
 ## The LEAP hand on PyBullet and Isaac (bench, URDF)
 
