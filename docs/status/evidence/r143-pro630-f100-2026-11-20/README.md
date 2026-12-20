@@ -459,6 +459,15 @@ the non-pad portion of the right jaw. The controller canceled Nav2
 and retained the footprint. A jaw measurement cannot satisfy the
 right pad check.
 
+The [slower PyBullet Nav2 run](pybullet-navigation-handoff-2026-12-20.json)
+kept both pads loaded. The live controller reported 0.075 m/s maximum
+translation and 0.15 rad/s maximum rotation. Nav2 returned status 5
+after a requested handoff at 95.27 s. Docking error later grew to
+27.2 mm and we stopped the simulation. The same small corrections
+reached both command topics. Loaded scaling had halved the 0.014 m/s
+docking floor. The next revision preserves that floor during direct
+docking after Nav2, subject to the loaded speed cap and slew limits.
+
 ### Reproduce the workcell drive check
 
 Use an idle Jetson with the Harmonic controller provisioned, the ROS

@@ -6,13 +6,46 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 import pytest
+import yaml
 
 from robot_lab_utils import myagv_pro630
+from robot_lab_utils.fetch_receipt import loaded_nav2_outcome, withdrawal_verified
 from robot_lab_utils.urdf_articulation import (
     URDFArticulation, add_mujoco_articulation_actuators, base_motion_limits, DEFAULT_BASE_MOTION_LIMITS)
 
 REVISION = 'd42ff61a78122c79246623391540d75738b03b23'
 F100_REVISION = 'b8176c264e583b073e1c4293c2edb1241b20e1aa'
+
+
+def test_f100_experimental_delivery_screens_match_their_gui_reports():
+    repo = Path(__file__).resolve().parents[3]
+    robot = 'asset_elephant_myagv_pro_pro630_f100'
+    overlays = yaml.safe_load((repo / 'src/robot_lab_robots/config/installed_overlays.yaml').read_text())
+    profiles = overlays['robots'][robot]['experimental_backend_options']
+    verified = set()
+    for backend, profile in profiles.items():
+        for screen in profile.get('runtime_screens', []):
+            if 'mobile_fetch_lab_f100' not in screen['maps']:
+                continue
+            mode = screen['mode']
+            assert screen['backend'] == backend
+            assert screen['reports']
+            for path in screen['reports']:
+                report = json.loads((repo / path).read_text())
+                result = report['result'] if 'result' in report else report['pick_place']['result']
+                assert report['robot'] == robot and report['simulator'] == backend
+                assert report['mode'] == mode and [report['map']] == screen['maps']
+                assert result['model_sha256'] == report['model_sha256'] == screen['model_sha256']
+                assert result['object'] == 'fetch_block' and result['support'] == 'drop_table'
+                assert report['passed'] is True and result['passed'] is True
+                if mode == 'nav':
+                    assert loaded_nav2_outcome(result) in ('handoff', 'arrived')
+                    assert withdrawal_verified(result)
+                if withdrawal_verified(result):
+                    verified.add((backend, mode))
+    # Older receipts predate continuous post-release observation. Require
+    # a full withdrawal record for each backend advertised in Display.
+    assert {(name, 'display') for name in ('gazebo', 'isaac', 'pybullet')} <= verified
 
 
 def test_f100_display_badge_requires_matching_measured_release(monkeypatch, tmp_path):

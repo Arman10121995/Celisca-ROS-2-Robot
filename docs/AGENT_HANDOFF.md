@@ -1,5 +1,16 @@
 # Agent Handoff Protocol
 
+December 20 F100 follow-up. [Harmonic and Isaac](status/evidence/r143-pro630-f100-2026-11-20/README.md#december-20-deliveries)
+completed the GUI delivery on `mobile_fetch_lab_f100`. Keep the 1000 Hz
+Harmonic step, low transverse roller friction, measured flange alignment
+and limited yaw correction with an extended arm. After rebuilding the
+adapter check that RViz receives file URIs. For PyBullet Navigation,
+source the workspace and confirm `FollowPath.max_speed_xy` is 0.075
+and `FollowPath.max_vel_theta` is 0.15 on `/controller_server`.
+Check both dedicated pads through transit. A handoff needs the matching
+action result and a measured dock. Require the block to stay supported
+while the chassis backs away before recording delivery.
+
 December 19 cylinder follow-up. For [TIAGo can deliveries](status/evidence/r57-workcell-rgbd-2026-12-18/README.md#tiago-upright-cylinder)
 keep the 180 mm Isaac cylinder approach and intersect the planning
 limits with the source articulation. Attempt 5 explains why a rounded

@@ -1726,14 +1726,20 @@ class PickPlace(Node):
             if clearance < self.mobile['base_radius'] and not self._can_recover_dock(boxes, target):
                 return self._finish('failed', f'Precision docking blocked by {obstacle}')
             yaw_error = _wrap(target['yaw'] - yaw)
-            if distance > position_tolerance or abs(yaw_error) > YAW_TOLERANCE:
+            yaw_tolerance = getattr(self, 'dock_yaw_tolerance', YAW_TOLERANCE)
+            if distance > position_tolerance or abs(yaw_error) > yaw_tolerance:
                 self.message = 'Docking for %s. Position error %.1f mm, heading error %.1f°.' % (
                     phase['name'].replace('_', ' '), 1000.0 * distance, math.degrees(yaw_error))
                 speed_floor = self.mobile.get('dock_linear_speed_floor_mps', 0.)
+                if phase.get('carrying') and task.get('transit') == 'nav2':
+                    # The floor describes the chassis speed needed to move
+                    # after handoff. Compensate for _drive_twist scaling
+                    # before applying the cap and the loaded slew limiter.
+                    speed_floor /= self.mobile.get('carry_drive_speed_scale', 1.)
                 scale = (min(HOLONOMIC_DOCK_SPEED_MPS, max(speed_floor, .8 * distance)) / distance
                          if distance > position_tolerance else 0.)
                 c, s = math.cos(yaw), math.sin(yaw)
-                if speed_floor and abs(yaw_error) <= YAW_TOLERANCE:
+                if speed_floor and abs(yaw_error) <= yaw_tolerance:
                     yaw_error = 0.0
                 wz = max(-HOLONOMIC_DOCK_TURN_RPS, min(HOLONOMIC_DOCK_TURN_RPS, 1.5*yaw_error))
                 return self._drive_twist(phase, scale*(c*dx+s*dy), wz, vy=scale*(-s*dx+c*dy))

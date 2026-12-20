@@ -434,6 +434,39 @@ def test_holonomic_dock_corrects_the_measured_pose_after_settling(pick_place, mo
     assert task['log'][0]['dock_recaptures'] == 1
 
 
+def test_loaded_nav2_dock_preserves_minimum_speed_and_heading_limit(pick_place, monkeypatch):
+    node = object.__new__(pick_place.PickPlace)
+    node.base_pose = (.468, 1.515, -.002, math.pi / 2)
+    node.base_at = node.truth_at = 10.
+    node.base_twist, node.state, node.drive_obstacles = (0., 0.), {}, []
+    node.mobile = dict(holonomic_docking=True, base_radius=.37, dock_linear_speed_floor_mps=.014,
+                       carry_drive_speed_scale=.5)
+    node.dock_tolerance, node.dock_yaw_tolerance = .005, .01
+    node.spec = SimpleNamespace(pad_geoms={})
+    node.truth = {'block': [.45, 1.99, .59]}
+    node._twist = Mock()
+    monkeypatch.setattr(pick_place, '_now', lambda: 10.)
+    task = dict(interlock={'drive_ticks': 0}, log=[], object='block', transit='nav2')
+    goal = dict(x=.45, y=1.515, yaw=math.pi / 2)
+    phase = dict(name='carry', started=9., waypoints=[goal], waypoint=0, carrying=True)
+
+    def command():
+        phase['reference'] = node._in_base(node.truth['block'])
+        node._drive(task, phase)
+        args, kwargs = node._twist.call_args
+        return math.hypot(args[0], kwargs['vy']), args[1]
+
+    assert command() == pytest.approx((.014, 0.))
+    task['transit'] = 'straight'
+    assert command()[0] == pytest.approx(.0072)
+    task['transit'] = 'nav2'
+    node.mobile['carry_drive_speed_scale'] = .2
+    assert command()[0] == pytest.approx(.2 * pick_place.HOLONOMIC_DOCK_SPEED_MPS)
+    node.base_pose = (.45, 1.515, -.002, math.pi / 2 + .02)
+    speed, yaw_rate = command()
+    assert speed == 0. and yaw_rate < 0.
+
+
 def test_dock_recovery_keeps_the_oriented_base_and_target_clear(pick_place):
     pytest.importorskip('shapely')
     from robot_lab_mujoco.arm_pick_place import Box
