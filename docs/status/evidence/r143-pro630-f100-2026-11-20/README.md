@@ -434,6 +434,31 @@ stopped before descent. The base shift projected to 4.71 mm of tool
 drift after two replans. Navigation now requires half a simulated
 second at rest before reassessing the original 4 mm limit.
 
+### December 20 deliveries
+
+These normal GUI runs used the F100 variant on `mobile_fetch_lab_f100`,
+simulator object poses, `fetch_block` and `drop_table`. Each receipt
+records the starting revision and source hashes, including uncommitted
+changes. Times cover the task after the GUI request.
+
+| Run | Lift | Peak carry drift | Task time | Outcome |
+|---|---:|---:|---:|---|
+| [Gazebo Harmonic Display](gazebo-harmonic-gui-fetch-2026-12-20.json) | 46.2 mm | 22.1 mm | 541.25 s | Placed and withdrew |
+| [Isaac Display repeat](isaac-gui-fetch-repeat-2026-12-20.json) | 47.7 mm | 16.0 mm | 776.93 s | Placed and withdrew |
+| [PyBullet Navigation](pybullet-navigation-pad-loss-2026-12-20.json) | 45.7 mm | — | 251.68 s | Stopped on the loaded Nav2 leg |
+
+The Harmonic run used 1000 Hz, low transverse friction and bounded
+yaw correction. Two raised alignment moves reduced the error from
+6.52 to 1.13 mm. RViz received file URIs and logged zero mesh retrieval
+errors. Isaac corrected 7.74 to 0.51 mm. Neither block translated
+measurably during withdrawal.
+
+Both PyBullet costmaps accepted the loaded footprint. The last sample
+measured 2.70 N on the left pad, zero on the right pad and 2.73 N on
+the non-pad portion of the right jaw. The controller canceled Nav2
+and retained the footprint. A jaw measurement cannot satisfy the
+right pad check.
+
 ### Reproduce the workcell drive check
 
 Use an idle Jetson with the Harmonic controller provisioned, the ROS

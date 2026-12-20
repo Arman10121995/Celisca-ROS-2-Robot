@@ -264,6 +264,13 @@ def test_holonomic_payload_overlay_provides_explicit_dwb_limits():
     assert limits['FollowPath.max_vel_x'] == limits['FollowPath.max_speed_xy'] == .15
     assert limits['FollowPath.max_vel_y'] == .10
     assert limits['FollowPath.acc_lim_y'] == .20
+    scaled = dict(parameter.evaluate(LaunchContext()) for parameter in
+                  navigation._dwb_profile_parameters(overlay, motion_scale=.5))
+    for key, value in limits.items():
+        assert scaled[key] == (value if key.endswith('_samples') else value / 2)
+    for invalid in [0., -.1, 1.01, float('nan')]:
+        with pytest.raises(ValueError, match='DWB motion scale'):
+            navigation._dwb_profile_parameters(overlay, motion_scale=invalid)
 
 
 def test_stretch_dwb_overlay_can_override_footprint_critic_and_speed():

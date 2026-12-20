@@ -2066,6 +2066,7 @@ def _build_simulation_actions(context):
             "global_planner_plugin": global_plugin,
             "local_planner_plugin": local_plugin,
             "motion_model": motion_model,
+            "omni_dwb_motion_scale": str(robot_config.get("omni_dwb_motion_scale", 1.0)),
             # A robot that cannot turn on the spot in this backend backs up
             # instead of running Nav2's Spin recovery.
             "spin_recovery": "false" if _no_spin_in_place(context, robot_config) else "true",

@@ -124,7 +124,7 @@ Work top to bottom. Each line links to its task.
 | Order | Task | Remaining implementation (short) | State |
 |---|---|---|---|
 | I0 | [R14.2](#r142--elephant-robotics-myagv-pro) myAGV Pro | Done: Gazebo source variant plus portable roller variant driving in MuJoCo, PyBullet and Isaac; Nav2 measured in Gazebo and PyBullet | implemented |
-| I0a | [R14.3](#r143--elephant-myagv-pro-mobile-manipulator) Elephant mobile manipulator | F100 short-block GUI delivery measured in Display on all four simulators and Navigation on MuJoCo. On December 17 Gazebo Harmonic completed pickup, carry, supported release and clearance in 576.91 s. PyBullet delivery repeated. Harmonic strafe passed twice at 1000 Hz. Loaded lift with the new tread, PyBullet Nav2 transit, the Isaac repeat and broader coverage remain ([results](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#normal-gui-fetch-december-17)) | partial |
+| I0a | [R14.3](#r143--elephant-myagv-pro-mobile-manipulator) Elephant mobile manipulator | F100 short-block GUI delivery measured in Display on all four simulators and Navigation on MuJoCo. Gazebo completed delivery with the revised rollers. PyBullet and Isaac repeated Display. PyBullet Nav2 lost right pad contact on the loaded leg ([results](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#december-20-deliveries)) | partial |
 | I0b | [R14.4](#r144--contributor-integration-course) Integration guide chapters | Done 2026-11-13: beginner course part 2 (chapters 9–12) in docs/learn and the GUI docs library; clean-host walkthrough remains | implemented |
 | I1 | [R13.2](#r132--vacuum-carpets-and-mopping) Vacuum carpets and mopping | Done 2026-11-10 (Gazebo mop + rug run passes) | implemented |
 | I2 | [R13.3](#r133--vacuum-camera-obstacle-recognition) Vacuum camera obstacles | Done-when met (ideal and learned). 11-17 retrain 3 installed (fewer pet/cable false positives, pet recall 54 → 60 %); learned zone job passes again (0 contacts, 0.286 m). 12-07: the remaining sock false positives were part boxes of real socks (localisation, none phantom); a compact-class part-box rule cuts them 6 → 1 and 17 → 6 on held-out sets, learned mission 2/2 ([round](docs/status/evidence/r133-part-boxes-2026-12-07/README.md)); repeats/held-out room are V1 | implemented |
@@ -2140,10 +2140,12 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   stalled. The workcell now uses lower transverse friction and bounded
   yaw correction. The PyBullet Nav2 approach now times the pregrasp
   stop in simulated seconds after a 4.71 mm drift rejection.
-- **Remaining implementation:** complete a loaded Harmonic delivery with
-  the revised tread and a PyBullet delivery through Nav2 handoff.
-  Repeat the scoped Isaac screen with its declared settings
-  before expanding supported maps, objects and navigation modes.
+- **December 20 deliveries.** [The revised Harmonic workcell and Isaac](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#december-20-deliveries)
+  completed the short-block fetch including withdrawal in 541.25 s
+  and 776.93 s. PyBullet Navigation lifted 45.7 mm, updated both
+  costmaps and lost right pad contact during the Nav2 turn.
+- **Remaining implementation:** complete PyBullet delivery through the
+  Nav2 handoff. Expand supported maps, objects and navigation modes.
 - **How to do it:** preserve the vendor flange and follower transforms, one
   shaft effort budget and the real measured linkage. Build on the existing
   source planner and R5.9 grasp/release contract.

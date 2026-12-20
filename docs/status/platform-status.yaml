@@ -2357,6 +2357,7 @@ tasks:
         next_action: 'Implemented 2026-11-13 (claude, on the user''s request): Gazebo source variant plus the portable roller variant measured driving in MuJoCo, PyBullet and Isaac; Nav2 measured in Gazebo (nav_empty) and PyBullet. Validation: other maps, SLAM, MuJoCo/Isaac navigation.'
         evidence: [docs/status/evidence/myagv-pro-2026-11-12/README.md, docs/tutorials/myagv-pro.md]
       R14.3:
+        deliveries_20261220: 'F100 Display on mobile_fetch_lab_f100 passed with the revised Harmonic rollers and repeated on Isaac. PyBullet Navigation stopped on right pad loss after both costmaps accepted the payload. docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#december-20-deliveries'
         harmonic_loaded_turn_20261220: 'F100 on mobile_fetch_lab_f100 lifted after measured alignment but stalled on the loaded turn. Restored low transverse friction, added bounded pivot correction and timed wrist settling on the simulation clock. PyBullet Nav2 rejected 4.71 mm projected drift. See docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#turning-with-the-block-and-settling-the-wrist'
         harmonic_traction_20261220: 'F100 Display on mobile_fetch_lab_f100 with Bullet friction 1.3 and friction2 1 moved 192.5 and 191.9 mm laterally at release at 1000 Hz. One pad lost contact during loaded lift. The measured flange alignment follow-up exposed a Gazebo nested message registration issue. docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#december-20-workcell-trials'
         pybullet_nav_20261220: 'F100 PyBullet Navigation is selectable experimentally. The GUI trial on mobile_fetch_lab_f100 reached 31.9 mm rise and stopped before the loaded Nav2 leg. docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-navigation-lift-2026-12-20.json'
@@ -2418,7 +2419,7 @@ tasks:
         owner: codex
         active_scope: 'Evaluate the Gazebo Harmonic F100 linkage and preserve the completed short-block GUI missions on MuJoCo, PyBullet and Isaac. Keep the shaft effort, pad contact, articulation ownership and footprint gates.'
         state: partial
-        updated: '2026-11-28'
+        updated: '2026-12-20'
         title: Official myAGV Pro plus myCobot Pro630 mobile manipulator
         bullet_loaded_owner_20261121: 'Codex measured the PyBullet F100 short-block GUI run through docking and descent. The left pad measured zero throughout closure, the block moved 18.8 mm and the close timed out. Pad-link friction anchors and explicit force/skew timeout diagnostics are implemented. A private non-contact solver trial is pending.'
         grasp_reapproach_owner_20261121: 'Codex implemented an optional one-time calibrated grasp reapproach for a truth-steered object that shifted 5–50 mm and remains on its pickup support. The planner checks opening and vertical withdrawal before replanning from the new collision position. A private replay of the measured Bullet failure produces the full route. Live reapproach remains pending.'
@@ -2444,7 +2445,7 @@ tasks:
         pybullet_fixed_base_20261121: 'The Bullet fixture measured open, close and calibrated 54 mm aperture travel with all five passive followers, under 0.0004 rad maximum skew and 0.241 Nm peak motor effort. PyBullet Display is available through experimental opt-in. Loaded Bullet custody remains open.'
         pybullet_display_20261121: 'Uninterrupted free-base PyBullet exposed GUI lease interruptions during an open request. Rendering only for RGB-D consumers restored the normal nav_empty Display jaw screen. Both presets reached, all five followers tracked to 0.084 mrad, and a 54 mm request measured 53.997 mm. Both launch attempts exited 0. Only the unloaded Display control screen is measured.'
         gui_badge_20261121: 'The F100 MuJoCo Display badge refers to the short-block run 11 receipt. It requires the installed model hash, exact command scope, lift and bilateral loads, bounded carry drift, supported release and base clearance. An overlapping amphibious simulator run interrupted both the next Nav2 launch and the free-base Bullet open trial.'
-        next_action: 'Qualify Gazebo F100 linkage torque transfer, both pad contacts and a complete fetch in the normal GUI. Repeat the short-block Display fetches on PyBullet and Isaac, and extend Navigation beyond the measured MuJoCo workflow.'
+        next_action: 'Finish PyBullet Nav2 delivery with bilateral grip through handoff, then expand the measured workcell scope.'
         evidence: [docs/status/evidence/myagv-pro-2026-11-12/README.md, docs/status/evidence/r143-pro630-f100-2026-11-20/README.md, docs/tutorials/myagv-pro.md]
       R14.4:
         acceptance_ref: ROADMAP.md R14.4

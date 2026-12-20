@@ -423,15 +423,23 @@ def _with_base_frame(path, base_frame):
                          convert_types=True) if base_frame else path
 
 
-def _dwb_profile_parameters(overlay, additional=()):
+def _dwb_profile_parameters(overlay, additional=(), *, motion_scale=1.0):
     """Explicit robot limits take precedence over generated ROS parameter files."""
     with open(overlay, encoding='utf-8') as stream:
         data = yaml.safe_load(stream) or {}
     follow = data.get('controller_server', {}).get('ros__parameters', {}).get('FollowPath', {})
-    names = ('min_vel_x', 'max_vel_x', 'min_vel_y', 'max_vel_y', 'max_vel_theta',
-             'min_speed_xy', 'max_speed_xy', 'min_speed_theta',
-             'acc_lim_x', 'acc_lim_y', 'acc_lim_theta', 'decel_lim_x', 'decel_lim_y', 'decel_lim_theta',
-             'vx_samples', 'vy_samples', 'vtheta_samples') + additional
+    motion = ('min_vel_x', 'max_vel_x', 'min_vel_y', 'max_vel_y', 'max_vel_theta',
+              'min_speed_xy', 'max_speed_xy', 'min_speed_theta',
+              'acc_lim_x', 'acc_lim_y', 'acc_lim_theta', 'decel_lim_x', 'decel_lim_y', 'decel_lim_theta')
+    if not 0. < motion_scale <= 1.:
+        raise ValueError('DWB motion scale must be in (0, 1]')
+    # Keep DWB's sampled twists and braking model consistent. Clipping
+    # commands after planning would invalidate the rollout trajectories.
+    if motion_scale != 1.:
+        for key in motion:
+            if key in follow:
+                follow[key] *= motion_scale
+    names = motion + ('vx_samples', 'vy_samples', 'vtheta_samples') + additional
     return [Parameter(f'FollowPath.{name}', follow[name]) for name in names if name in follow]
 
 
@@ -470,7 +478,8 @@ def _setup(context, *args, **kwargs):
                 'critics', 'ObstacleFootprint.scale', 'xy_goal_tolerance',
                 'trans_stopped_velocity', 'linear_granularity'))
         elif motion_model == 'omni':
-            dwb_params = _dwb_profile_parameters(overlay)
+            scale = float(LaunchConfiguration('omni_dwb_motion_scale', default='1.0').perform(context))
+            dwb_params = _dwb_profile_parameters(overlay, motion_scale=scale)
     rpp_goal_latch = LaunchConfiguration("rpp_goal_latch").perform(context).strip().lower()
     mppi_goal_latch = LaunchConfiguration("mppi_goal_latch").perform(context).strip().lower()
     arrival = _uses_arrival_controller(
@@ -596,6 +605,8 @@ def _setup(context, *args, **kwargs):
 def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument("use_sim_time", default_value="true"),
+        DeclareLaunchArgument("omni_dwb_motion_scale", default_value="1.0",
+                              description="Scale explicit omnidirectional DWB velocity and acceleration limits"),
         DeclareLaunchArgument("base_frame", default_value="",
                              description="Selected URDF root; empty retains per-robot YAML frames"),
         DeclareLaunchArgument(

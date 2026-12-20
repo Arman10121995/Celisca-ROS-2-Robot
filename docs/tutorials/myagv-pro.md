@@ -157,6 +157,8 @@ recovery. Its complete run lifted 44.3 mm and backed away 0.571 m after
 release. Isaac uses stopped open-jaw alignment and bounded actual-pose
 gravity compensation. Its complete run aligned to 0.96 mm, lifted 47.5 mm,
 released onto the drop table and cleared it by 0.577 m in 894.03 seconds.
+The [Isaac repeat](../status/evidence/r143-pro630-f100-2026-11-20/isaac-gui-fetch-repeat-2026-12-20.json)
+completed in 776.93 s, including withdrawal. Allow 15–25 minutes on the Jetson.
 [PyBullet full fetch](../status/evidence/r143-pro630-f100-2026-11-20/bullet-gui-full-fetch-2026-11-27.json) · [Isaac full fetch](../status/evidence/r143-pro630-f100-2026-11-20/isaac-gui-full-fetch-2026-11-28.json).
 
 To try Nav2 transport, keep the same experimental profile and map and
@@ -170,9 +172,14 @@ robot workflows** on to use the Fetch panel.
 
 **PyBullet → Navigation** is available with experimental workflows enabled.
 The GUI fills in A*, DWB, AMCL and the holonomic controller. Wait for
-Nav2 activation before pressing **Run fetch**. The first
-[Navigation run](../status/evidence/r143-pro630-f100-2026-11-20/pybullet-navigation-lift-2026-12-20.json)
-stopped at pickup. Use **PyBullet → Display** to reproduce the
+Nav2 activation before pressing **Run fetch**. Both costmaps must confirm
+the loaded footprint. Watch the two pad loads during the turn. In the
+[first loaded Nav2 leg](../status/evidence/r143-pro630-f100-2026-11-20/pybullet-navigation-pad-loss-2026-12-20.json)
+the right jaw took the load and the pad lost contact, so the robot stopped.
+The experimental PyBullet planner now limits translation to 0.075 m/s
+and rotation to 0.15 rad/s. If the panel reports a retained loaded
+footprint, restart the simulation before retrying.
+Use **PyBullet → Display** to reproduce the
 [direct delivery](../status/evidence/r143-pro630-f100-2026-11-20/bullet-gui-fetch-repeat-2026-12-19.json).
 
 To repeat the loaded Isaac experiment from a sourced workspace, run the
@@ -230,12 +237,11 @@ test observed both pad loads and stopped the loaded drive on follower
 deviation. In the GUI workcell the gripper slows its closure and holds
 the current shaft command when both pads report at least 0.7 N on the
 selected block. It checks three independent contact samples, object
-stability and follower alignment before lift. The December 17 GUI run
-lifted the block 42.2 mm, carried it to the delivery table, released it
-and drove clear. Allow about ten minutes on this Jetson. The run used
-simulator object poses, direct drive and the original roller settings.
-Navigation on this backend and
-other payloads remain unqualified.
+stability and follower alignment before lift. The [December 20 GUI run](../status/evidence/r143-pro630-f100-2026-11-20/gazebo-harmonic-gui-fetch-2026-12-20.json)
+lifted the block 46.2 mm, turned, delivered it to the table and drove
+clear. Allow about ten minutes on this Jetson. The run used simulator
+object poses and direct drive. Navigation on this backend and other
+payloads remain unqualified.
 [Setup and measured results](../status/evidence/r143-pro630-f100-2026-11-20/README.md#mounted-harmonic-test).
 
 ## How control and sensing connect

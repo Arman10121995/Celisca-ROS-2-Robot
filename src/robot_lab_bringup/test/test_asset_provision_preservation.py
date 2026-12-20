@@ -92,6 +92,8 @@ def test_f100_backend_options_are_opt_in_and_keep_source_controls():
     assert 'nav' not in experimental_asset_profile(profile, False, 'pybullet')['supported_modes_by_simulator']['pybullet']
     assert bullet['supported_modes_by_simulator']['pybullet'] == ['display', 'nav']
     assert bullet['pick_place']['steady_nav_timer'] is True
+    assert bullet['omni_dwb_motion_scale'] == .5
+    assert all('omni_dwb_motion_scale' not in other for other in (isaac, mujoco, gazebo))
     assert 'steady_nav_timer' not in isaac['pick_place']
     assert 'steady_nav_timer' not in mujoco['pick_place']
     assert gazebo['supported_modes_by_simulator']['gazebo'] == ['display']
