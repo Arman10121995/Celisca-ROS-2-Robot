@@ -516,3 +516,6 @@ choices.
 | 12-20 | R5.9 | Subscribe to the RGB-D streams only during a look phase | The simulators render only for subscribers; a permanent subscription halved PyBullet's speed for every fetch, camera or not |
 | 12-20 | R5.9 | Kept the eight runs measured on the always-subscribed node as the main evidence, plus three runs on the new node | The subscription change does not alter what the look phase receives; the new runs confirm the look and the restored speed |
 | 12-20 | R5.9 | Ran against Codex's staged pick-node change instead of waiting for it to be committed | Its changes are gated on F100-only keys; each run records the node's sha256 and the exact diff is kept |
+| 12-20 | R5.8 | Declared a separate Isaac grasp for the LEAP bench instead of one grasp for both backends | No common grasp held with margin: any thumb roll drops the block on PyBullet, and roll 0 at MCP 1.72 or more pins the Isaac thumb on its stop |
+| 12-20 | R5.8 | Diagnosed in the lab on Isaac, not offline on PyBullet | PyBullet never showed the push; the lab probe with block truth showed the in-air probe had closed on the block |
+| 12-20 | R5.8 | Did not change Isaac self-collision | As imported, PhysX self-collision is off, as the importer intends; forcing it on did not move the thumb |

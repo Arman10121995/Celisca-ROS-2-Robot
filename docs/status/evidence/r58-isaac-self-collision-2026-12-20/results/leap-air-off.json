@@ -1,0 +1,257 @@
+{
+ "variant": {
+  "self_collision": false,
+  "stages": [
+   [
+    {
+     "joint_12": 1.57,
+     "joint_14": 0.25,
+     "joint_15": 0.0
+    },
+    6
+   ],
+   [
+    {
+     "joint_1": 1.85,
+     "joint_2": 0,
+     "joint_3": 0,
+     "joint_5": 1.85,
+     "joint_6": 0,
+     "joint_7": 0,
+     "joint_9": 1.85,
+     "joint_10": 0,
+     "joint_11": 0
+    },
+    7
+   ]
+  ]
+ },
+ "authored": {
+  "root": "/World/hand/Geometry/world",
+  "physx_api": false,
+  "physx_self_collisions": null,
+  "newton_self_collision": false
+ },
+ "root_body": "bench_post",
+ "start": {
+  "measured": {
+   "hand_lift": 0.1
+  },
+  "links": {
+   "hand_carriage": [
+    0.0,
+    0.0,
+    0.42
+   ],
+   "palm_lower": [
+    0.108,
+    0.038,
+    0.42
+   ],
+   "fingertip": [
+    0.1902,
+    0.0606,
+    0.4005
+   ],
+   "fingertip_2": [
+    0.1901,
+    0.0152,
+    0.4005
+   ],
+   "thumb_fingertip": [
+    0.0257,
+    0.1147,
+    0.4131
+   ],
+   "thumb_dip": [
+    0.0257,
+    0.0681,
+    0.4129
+   ]
+  }
+ },
+ "stages": [
+  {
+   "goal": {},
+   "seconds": 2.0,
+   "measured": {
+    "hand_lift": 0.0976,
+    "joint_1": 0.0029,
+    "joint_5": 0.0048,
+    "joint_9": 0.0066,
+    "joint_12": 0.0013,
+    "joint_0": -0.0,
+    "joint_4": 0.0,
+    "joint_8": 0.0,
+    "joint_13": 0.0,
+    "joint_2": 0.0053,
+    "joint_6": 0.0035,
+    "joint_10": 0.0018,
+    "joint_14": 0.0,
+    "joint_3": 0.0002,
+    "joint_7": 0.0001,
+    "joint_11": 0.0001,
+    "joint_15": 0.0
+   },
+   "links": {
+    "hand_carriage": [
+     0.0,
+     0.0,
+     0.4176
+    ],
+    "palm_lower": [
+     0.108,
+     0.038,
+     0.4176
+    ],
+    "fingertip": [
+     0.1902,
+     0.0606,
+     0.3977
+    ],
+    "fingertip_2": [
+     0.1901,
+     0.0152,
+     0.3976
+    ],
+    "thumb_fingertip": [
+     0.0257,
+     0.1147,
+     0.4106
+    ],
+    "thumb_dip": [
+     0.0257,
+     0.0681,
+     0.4105
+    ]
+   },
+   "contacts": {}
+  },
+  {
+   "goal": {
+    "joint_12": 1.57,
+    "joint_14": 0.25,
+    "joint_15": 0.0
+   },
+   "seconds": 6,
+   "measured": {
+    "hand_lift": 0.0976,
+    "joint_1": 0.0047,
+    "joint_5": 0.0064,
+    "joint_9": 0.0081,
+    "joint_12": 1.571,
+    "joint_0": 0.0,
+    "joint_4": 0.0,
+    "joint_8": 0.0001,
+    "joint_13": -0.0046,
+    "joint_2": 0.0036,
+    "joint_6": 0.002,
+    "joint_10": 0.0003,
+    "joint_14": 0.2499,
+    "joint_3": 0.0001,
+    "joint_7": 0.0001,
+    "joint_11": 0.0,
+    "joint_15": 0.0
+   },
+   "links": {
+    "hand_carriage": [
+     0.0,
+     0.0,
+     0.4176
+    ],
+    "palm_lower": [
+     0.108,
+     0.038,
+     0.4176
+    ],
+    "fingertip": [
+     0.1902,
+     0.0606,
+     0.3976
+    ],
+    "fingertip_2": [
+     0.1901,
+     0.0152,
+     0.3975
+    ],
+    "thumb_fingertip": [
+     0.0372,
+     0.0515,
+     0.3196
+    ],
+    "thumb_dip": [
+     0.0256,
+     0.0513,
+     0.3647
+    ]
+   },
+   "contacts": {}
+  },
+  {
+   "goal": {
+    "joint_1": 1.85,
+    "joint_2": 0,
+    "joint_3": 0,
+    "joint_5": 1.85,
+    "joint_6": 0,
+    "joint_7": 0,
+    "joint_9": 1.85,
+    "joint_10": 0,
+    "joint_11": 0
+   },
+   "seconds": 7,
+   "measured": {
+    "hand_lift": 0.0977,
+    "joint_1": 1.848,
+    "joint_5": 1.8479,
+    "joint_9": 1.8479,
+    "joint_12": 1.571,
+    "joint_0": -0.0001,
+    "joint_4": -0.0,
+    "joint_8": 0.0001,
+    "joint_13": -0.0046,
+    "joint_2": -0.0001,
+    "joint_6": -0.0001,
+    "joint_10": -0.0,
+    "joint_14": 0.2499,
+    "joint_3": -0.0,
+    "joint_7": -0.0,
+    "joint_11": -0.0,
+    "joint_15": 0.0
+   },
+   "links": {
+    "hand_carriage": [
+     0.0,
+     0.0,
+     0.4177
+    ],
+    "palm_lower": [
+     0.108,
+     0.038,
+     0.4177
+    ],
+    "fingertip": [
+     0.0758,
+     0.0606,
+     0.3134
+    ],
+    "fingertip_2": [
+     0.0757,
+     0.0152,
+     0.3134
+    ],
+    "thumb_fingertip": [
+     0.0372,
+     0.0515,
+     0.3196
+    ],
+    "thumb_dip": [
+     0.0256,
+     0.0513,
+     0.3647
+    ]
+   },
+   "contacts": {}
+  }
+ ]
+}

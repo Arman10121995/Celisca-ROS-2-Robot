@@ -294,7 +294,8 @@ The open-source LEAP right hand (dex-urdf, MIT) uses the same bench (`asset_leap
 python3 scripts/provision_hand_bench.py leap --download    # pinned dex-urdf; MIT
 ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_leap_bench \
     simulator:=pybullet mode:=display map_name:=leap_bench        # or simulator:=isaac
-python3 docs/status/evidence/r58-leap-urdf-2026-12-17/hand_cycle.py leap_bench
+python3 docs/status/evidence/r58-leap-urdf-2026-12-17/hand_cycle.py leap_bench          # PyBullet grasp
+python3 docs/status/evidence/r58-isaac-self-collision-2026-12-20/cycle_candidate.py --simulator isaac
 ```
 
 - **Shared bench.** The two hands share one bench (`robot_lab_utils/hand_bench.py`) and one provisioner:
@@ -304,6 +305,12 @@ python3 docs/status/evidence/r58-leap-urdf-2026-12-17/hand_cycle.py leap_bench
 - **The cycle script.** It works for either hand: `hand_cycle.py leap_bench` or `hand_cycle.py allegro_bench`.
 - **The LEAP grasp.** A 40 mm block: the thumb closes, then the fingers. The release opens the fingers while
   holding the thumb, then the thumb.
-- **Results.** PyBullet 3/3, Isaac 2/3.
-- **Isaac.** The fingers press on the thumb, and one run stopped on the articulation bound of the thumb roll.
-- **Details:** [receipt](../status/evidence/r58-leap-urdf-2026-12-17/README.md).
+- **One grasp per backend (December 20).** `leap_bench.grasp_stages(simulator)` gives each backend's grasp:
+  - **PyBullet** keeps the December 17 grasp: fingers fold to 1.85.
+  - **Isaac** has its own: fingers fold to 1.7, thumb rolled 0.3. On Isaac the 1.85 grasp drives the block into the
+    thumb and pushes the thumb roll onto its stop.
+  - The `--simulator isaac` command above closes the Isaac grasp.
+- **Results.** December 20: PyBullet 3/3, Isaac 3/3, the thumb staying where it is commanded. December 17 was Isaac
+  2/3: one run stopped on the thumb roll's articulation bound.
+- **Details:** [December 20 receipt](../status/evidence/r58-isaac-self-collision-2026-12-20/README.md),
+  [December 17 receipt](../status/evidence/r58-leap-urdf-2026-12-17/README.md).

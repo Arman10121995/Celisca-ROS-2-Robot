@@ -8,6 +8,13 @@ hand: the lab had no LEAP hand on any backend before.
 roll past its source bound. **On Isaac, folding the fingers presses on the thumb in every run**, including in the
 air. PyBullet, where the grasp was designed, does not reproduce that contact. See [Isaac](#isaac-the-fingers-press-on-the-thumb).
 
+**Correction (2026-12-20).** The thumb probe below did not run "in the air". The lab spawns the hand at lift 0.0,
+the grasp height, and holds it there until a lift command; `thumb_probe.py` sent none, so it closed on the block.
+Isaac also imports this hand without self-collision. The Isaac thumb push is therefore the grasp itself: the
+fingers drive the block into the thumb. It is not finger-thumb contact. Isaac now has its own grasp, 3/3
+([receipt](../r58-isaac-self-collision-2026-12-20/README.md)). The measurements below stand; their explanation does
+not.
+
 ## Source and licence
 
 | Part | Source | Licence |

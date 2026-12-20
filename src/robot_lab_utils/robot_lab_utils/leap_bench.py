@@ -56,6 +56,21 @@ GRASP_STAGES = (
      'joint_9': 1.85, 'joint_10': 0., 'joint_11': 0.})
 GRASP_SECONDS = (6., 7.)
 GRASP = {name: value for stage in GRASP_STAGES for name, value in stage.items()}
+# Isaac grasp, designed with Isaac in the loop on the lab bench (2026-12-20). On Isaac the three fingers folding to
+# 1.85 drive the block 6-7 mm in -y into the thumb and force its swing to 1.9 and its roll onto the -0.47 stop (the
+# articulation fault of 2026-12-17); it is the grasp, not finger-thumb contact (Isaac imports without self-collision).
+# Folding to 1.7 with the thumb rolled 0.3 leaves the thumb where it is commanded and held 3 of 3 cycles; on PyBullet
+# any thumb roll drops the block, so PyBullet keeps GRASP_STAGES. See
+# docs/status/evidence/r58-isaac-self-collision-2026-12-20.
+BACKEND_GRASP_STAGES = {'isaac': (
+    {'joint_12': 1.57, 'joint_13': .3, 'joint_14': .25, 'joint_15': 0.},
+    {'joint_1': 1.7, 'joint_2': 0., 'joint_3': 0., 'joint_5': 1.7, 'joint_6': 0., 'joint_7': 0.,
+     'joint_9': 1.7, 'joint_10': 0., 'joint_11': 0.})}
+
+
+def grasp_stages(simulator):
+    """The bench grasp's close stages on *simulator*: its own declared grasp, else GRASP_STAGES."""
+    return BACKEND_GRASP_STAGES.get(simulator, GRASP_STAGES)
 GRASP_LIFT = 0.
 # Release groups, opened to Home in order: the fingers, then the thumb's flexion, then its swing. While the fingers
 # open, the thumb flexion is held at its measured angle (RELEASE_HOLD): it still backs the block, which keeps a block

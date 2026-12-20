@@ -63,6 +63,10 @@ Contact behaviour (solver, contact offsets, self-collision filtering, drive
 response) is the remaining suspect; designing on Isaac itself would be
 needed. This corrects the LEAP receipt's explanation, not its measurements.
 
+**Correction (2026-12-20).** For the LEAP the suspect was neither: its Isaac thumb push was the grasp driving the
+block into the thumb, closed on the block by a probe that was not in the air. Isaac imports the hands without
+self-collision ([receipt](../r58-isaac-self-collision-2026-12-20/README.md)). The Allegro was not re-examined.
+
 ## Remaining
 
 The Allegro's PyBullet tilt margin stays 0.12–0.14 rad (limit 0.15). A grasp
