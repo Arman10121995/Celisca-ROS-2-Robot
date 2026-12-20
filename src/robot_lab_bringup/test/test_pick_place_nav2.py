@@ -519,14 +519,32 @@ def test_fixed_arm_starts_with_camera_and_plans_from_its_estimate(pick_place, mo
     node._feedback_blocker = lambda pose_source=None: None
     node.measured = lambda: {'arm': 0., 'jaw': 0.}
     node._plan_arm = Mock()
+    node._camera_stream = Mock()
     task = node._plan({'object': 'cube', 'support': 'drop', 'pose_source': 'rgbd'})
     look, arm = task['phases']
     assert look['kind'] == 'look' and look['targets'] == {}
     node._plan_arm.assert_not_called()
+    node._camera_stream.assert_called_once_with(True)
     task['perceived'] = {'position': [.501, -.25, .32], 'orientation_wxyz': [1., 0., 0., 0.]}
     assert node._object_pose(task, arm) == [.501, -.25, .32, 1., 0., 0., 0.]
     node._next_phase(task)
     node._plan_arm.assert_called_once_with(task, arm)
+    node._camera_stream.assert_called_with(False)
+
+
+def test_camera_streams_exist_only_during_a_look(pick_place):
+    # The simulators render only for subscribers; the node subscribes per look.
+    node = object.__new__(pick_place.PickPlace)
+    created, destroyed = [], []
+    node.create_subscription = lambda kind, topic, callback, qos: created.append(topic) or topic
+    node.destroy_subscription = destroyed.append
+    node.camera, node.camera_subs, node.camera_qos = {'rgb': 'stale'}, [], 'qos'
+    node.camera_topics = (('rgb', '/rgb', object), ('depth', '/depth', object))
+    node._camera_stream(True)
+    node._camera_stream(True)
+    assert created == ['/rgb', '/depth'] and node.camera == {}
+    node._camera_stream(False)
+    assert destroyed == ['/rgb', '/depth'] and node.camera_subs == []
 
 
 def test_stop_waits_for_late_nav2_acceptance_and_terminal_cancel(pick_place):

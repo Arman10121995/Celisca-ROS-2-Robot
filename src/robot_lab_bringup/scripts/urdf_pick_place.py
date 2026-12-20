@@ -74,6 +74,9 @@ or, for the grasp of a mobile fetch, from the robot's RGB-D camera
 - Simulator truth still chooses the table and standoff (the "go to that
   table" hint) and judges every stage. The receipt records the estimate's
   error against truth.
+- The node subscribes to the RGB-D streams only during a look phase. The
+  PyBullet and Isaac cameras render only for subscribers, and rendering
+  halves PyBullet's speed for the rest of the task.
 
 **Stopping and receipts**
 
@@ -331,10 +334,9 @@ class PickPlace(Node):
             from tf2_ros import Buffer, TransformListener
             self.tf = Buffer()
             self.tf_listener = TransformListener(self.tf, self)
-            for key, topic, kind in (('rgb', OAKD['rgb_topic'], Image), ('depth', OAKD['depth_topic'], Image),
-                                     ('info', OAKD['info_topic'], CameraInfo)):
-                self.create_subscription(kind, topic, lambda m, key=key: self.camera.__setitem__(key, (m, _now())),
-                                         qos_profile_sensor_data)
+            self.camera_qos, self.camera_subs = qos_profile_sensor_data, []
+            self.camera_topics = (('rgb', OAKD['rgb_topic'], Image), ('depth', OAKD['depth_topic'], Image),
+                                  ('info', OAKD['info_topic'], CameraInfo))
         self.create_subscription(String, '/simulation/free_bodies', self._on_truth, 10)
         # Optional truth for the tool and finger links (Isaac: trace_links).
         self.link_poses, self.link_poses_at = {}, -math.inf
@@ -879,6 +881,8 @@ class PickPlace(Node):
         phase['started'] = _now()
         phase['started_sim'] = self._drive_clock()
         task['stage'] = phase['name']
+        if getattr(self, 'rgbd_enabled', False):
+            self._camera_stream(phase['kind'] == 'look')
         self.message = 'Phase %s' % phase['name']
         if phase['kind'] == 'arm':
             self._plan_arm(task, phase)
@@ -984,6 +988,18 @@ class PickPlace(Node):
         task['log'].append(dict(phase='look', seconds=round(_now() - phase['started'], 2), head=dict(phase['targets']),
                                 rejected=phase['rejected'], **{k: v for k, v in perceived.items()}))
         self._next_phase(task)
+
+    def _camera_stream(self, on):
+        """Subscribe to the RGB-D streams for a look phase and drop them after it."""
+        if on and not self.camera_subs:
+            self.camera.clear()
+            self.camera_subs = [self.create_subscription(
+                kind, topic, lambda m, key=key: self.camera.__setitem__(key, (m, _now())), self.camera_qos)
+                for key, topic, kind in self.camera_topics]
+        elif not on:
+            for sub in self.camera_subs:
+                self.destroy_subscription(sub)
+            self.camera_subs = []
 
     def _save_look_frame(self, task):
         """Keep the last RGB frame of a failed look next to the receipts, for the operator."""
@@ -2149,6 +2165,8 @@ class PickPlace(Node):
 
     def _finish(self, outcome, message):
         task, self.task = self.task, None
+        if getattr(self, 'rgbd_enabled', False):
+            self._camera_stream(False)
         if self.mobile:
             phase = task['phases'][min(task['phase_index'], len(task['phases']) - 1)] if task else {}
             nav = phase.get('nav_goal')
