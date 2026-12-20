@@ -148,6 +148,22 @@ def test_live_alignment_checks_distinct_samples_and_refuses_remaining_offset(pic
     assert check('align_grasp', 3.75)['passed'] is False
     node._plan_grasp_alignment.assert_called_once()
 
+    task = dict(object='payload', table='pickup', pose_source='truth')
+    node.steady_command_timer = True
+    node._sim_seconds = Mock(side_effect=[10., 11., 11.1, 11.2])
+    assert check('down_to_grasp', 4.) is None
+    assert check('down_to_grasp', 9.) is None  # five wall seconds, one simulated
+    node._tcp_truth.return_value = np.array([1., 0., .57])
+    assert check('down_to_grasp', 9.5) is None
+    assert check('down_to_grasp', 10.) is None  # still includes the earlier 4 mm offset
+    node._sim_seconds = Mock(return_value=11.3)
+    assert check('down_to_grasp', 10.5)['passed']
+
+    task = dict(object='payload', table='pickup', pose_source='truth')
+    node._tcp_truth.return_value = None
+    assert check('down_to_grasp', 11.) is None
+    assert check('down_to_grasp', 16.)['passed'] is False
+
 
 def test_pick_place_uses_authored_collision_pose_from_measured_model_pose(pick_place, tmp_path):
     node = object.__new__(pick_place.PickPlace)
@@ -372,6 +388,16 @@ def test_pregrasp_anchor_catches_heading_drift_after_base_stops(pick_place, monk
     assert second['passed'] and not second['replan']
     node.base_twist = (.05, .0)
     assert node._check_pregrasp_anchor(task, [1.361, 0., .60]) is None
+
+    node.steady_command_timer = True
+    task['transit'] = 'nav2'
+    node.base_twist = (0., 0.)
+    node._sim_seconds = Mock(side_effect=[1., 1.1, 1.51])
+    assert node._check_pregrasp_anchor(task, [1.361, 0., .60]) is None
+    node.base_at = node.truth_at = 11.
+    monkeypatch.setattr(pick_place, '_now', lambda: 11.)
+    assert node._check_pregrasp_anchor(task, [1.361, 0., .60]) is None
+    assert node._check_pregrasp_anchor(task, [1.361, 0., .60])['passed']
 
 
 def test_holonomic_dock_corrects_the_measured_pose_after_settling(pick_place, monkeypatch):

@@ -29,6 +29,19 @@ ARM_DRIVE_DEFLECTION_RAD = .05
 GRIP_DRIVE_DEFLECTION_RAD = .008
 
 
+def turn_trim(command, measured_yaw_rate, dt, previous):
+    """Integrate lost yaw during in-place turns on the workcell rollers."""
+    vx, vy, wz = command
+    if vx or vy or not wz or dt <= 0.:
+        return 0.
+    # Discard the old turn on reversal. Bound the extra wheel demand even
+    # if blocked, and shrink the bound during the final docking ramp.
+    sign = math.copysign(1., wz)
+    lost = sign * (wz - measured_yaw_rate)
+    trim = max(0., sign * previous) + dt * lost
+    return sign * min(.06, .4 * abs(wz), max(0., trim))
+
+
 class F100Control(Node):
     def __init__(self, model, description, profile, body_topics=None, pad_config=None, *, compensate_gravity=False):
         super().__init__('harmonic_f100_control')
@@ -65,6 +78,8 @@ class F100Control(Node):
         self.sent_truth = None
         self.drive_cmd = None
         self.drive_hold = None
+        self.correct_turns = bool(pad_config and pad_config['world'] == 'mobile_fetch_lab_f100')
+        self.turn_trim = 0.
         self.stale = True
         self.double = Double
         self.gz = GazeboNode()
@@ -208,6 +223,7 @@ class F100Control(Node):
 
     def stop_wheels(self):
         self.drive_cmd = None
+        self.turn_trim = 0.
         self.mecanum.reset()
         self.wheels.publish(Float64MultiArray(data=[0.] * len(self.mecanum.wheel_joints)))
 
@@ -275,6 +291,9 @@ class F100Control(Node):
             self.stop_wheels()
         elif advance:
             vx, vy, wz = command[1]
+            if self.correct_turns:
+                self.turn_trim = turn_trim(command[1], velocity[2], dt, self.turn_trim)
+                wz += self.turn_trim
             targets = self.mecanum.targets(vx, wz, dt=dt, vy=vy).velocity
             self.wheels.publish(Float64MultiArray(data=[targets[name] for name in self.mecanum.wheel_joints]))
 

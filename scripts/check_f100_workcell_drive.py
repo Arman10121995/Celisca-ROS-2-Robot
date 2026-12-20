@@ -65,15 +65,42 @@ def summarize(trace):
                 passed=travel > .20 and min(at_release, lateral) > .15 and drift < .04 and block_motion < .008)
 
 
+def turn_result(trace, headings):
+    """Measure a quarter turn at the loaded controller's 0.15 rad/s command."""
+    if not trace or trace[-1][0] < 27. or len(trace) != len(headings):
+        raise ValueError('Incomplete turn trace')
+    if not all(map(math.isfinite, headings)):
+        raise ValueError('Invalid turn heading')
+    yaw = [0.]
+    for a, b in zip(headings, headings[1:]):
+        yaw.append(yaw[-1] + math.remainder(b-a, math.tau))
+
+    def at(t):
+        return min(range(len(trace)), key=lambda i: abs(t - trace[i][0]))
+
+    start, release, stop, final = map(at, (13., 25., 26., 27.))
+    angle = yaw[release] - yaw[start]
+    drift = math.dist(trace[stop][1][:2], trace[final][1][:2])
+    rotation = abs(yaw[final] - yaw[stop])
+    target = .15 * 12.
+    # Allow equal under- and overshoot. A spinning chassis must fail too.
+    return dict(angle_rad=angle, target_rad=target, halt_drift_m=drift, halt_rotation_rad=rotation,
+                passed=math.pi/2 <= angle <= 2*target-math.pi/2 and drift < .04 and rotation < .04)
+
+
 def measure(node):
     chassis, block, arm, trace = {}, {}, {}, []
-    wheels = []
+    wheels, headings = [], []
     pub = node.create_publisher(Twist, '/key_vel', 1)
 
     def odom(msg):
         stamp = msg.header.stamp
         p = msg.pose.pose.position
-        chassis.update(t=stamp.sec + stamp.nanosec * 1e-9, xyz=[p.x, p.y, p.z], at=time.monotonic())
+        q = msg.pose.pose.orientation
+        if not .99 <= math.hypot(q.x, q.y, q.z, q.w) <= 1.01:
+            raise ValueError('Invalid odometry orientation')
+        yaw = math.atan2(2*(q.w*q.z + q.x*q.y), 1-2*(q.y*q.y + q.z*q.z))
+        chassis.update(t=stamp.sec + stamp.nanosec * 1e-9, xyz=[p.x, p.y, p.z], yaw=yaw, at=time.monotonic())
 
     def bodies(msg):
         pose = json.loads(msg.data).get('fetch_block')
@@ -115,13 +142,20 @@ def measure(node):
                 raise ValueError('Simulation clock reset')
             if not trace or elapsed > trace[-1][0]:
                 trace.append([elapsed, chassis['xyz'], block['xyz']])
-            if elapsed >= 13.:
-                return dict(trace=trace, wheels=wheel_travel(wheels), **summarize(trace))
+                headings.append(chassis['yaw'])
+            if elapsed >= 27.:
+                result = summarize(trace)
+                turn = turn_result(trace, headings)
+                result['translation_passed'] = result['passed']
+                result['passed'] = result['translation_passed'] and turn['passed']
+                return dict(trace=trace, headings_rad=headings, turn=turn, wheels=wheel_travel(wheels), **result)
             msg = Twist()
             if 2. <= elapsed < 6.:
                 msg.linear.x = .1
             if 7. <= elapsed < 11.:
                 msg.linear.y = .1
+            if 13. <= elapsed < 25.:
+                msg.angular.z = .15
             pub.publish(msg)
         raise ValueError('Timed out waiting for the F100 workcell or drive feedback')
     except ValueError as exc:

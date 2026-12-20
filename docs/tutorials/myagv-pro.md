@@ -210,9 +210,12 @@ stops and strafes through the same keyboard mux as the GUI. Compare
 `lateral_at_release_m` and `lateral_y_m` with the 0.15 m target. Both
 must exceed it. The `wheels` section estimates travel without slip from
 the measured hub rotations. Compare it with chassis motion to see how
-much traction is lost. Keep the default 1000 Hz physics rate.
+much traction is lost. After the strafe the robot pivots for 12 seconds
+at 0.15 rad/s, then stops. Inspect `turn.angle_rad` against the requested
+1.8 rad and `turn.halt_rotation_rad` for drift. A translation pass alone
+does not qualify the turn. Keep the default 1000 Hz physics rate.
 
-The [December 20 roller settings](../status/evidence/r143-pro630-f100-2026-11-20/README.md#december-20-workcell-trials)
+The [roller settings and yaw correction](../status/evidence/r143-pro630-f100-2026-11-20/README.md#turning-with-the-block-and-settling-the-wrist)
 apply only in this workcell. Before departure the fetch checks for a
 fresh `pro630_link6` pose on `/simulation/link_poses`. Before closure,
 the arm can correct the measured tool position while the jaws are open.
@@ -230,7 +233,8 @@ selected block. It checks three independent contact samples, object
 stability and follower alignment before lift. The December 17 GUI run
 lifted the block 42.2 mm, carried it to the delivery table, released it
 and drove clear. Allow about ten minutes on this Jetson. The run used
-simulator object poses and direct drive. Navigation on this backend and
+simulator object poses, direct drive and the original roller settings.
+Navigation on this backend and
 other payloads remain unqualified.
 [Setup and measured results](../status/evidence/r143-pro630-f100-2026-11-20/README.md#mounted-harmonic-test).
 

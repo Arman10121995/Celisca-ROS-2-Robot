@@ -4,7 +4,8 @@ import math
 import pytest
 
 pytest.importorskip('rclpy')
-from check_f100_workcell_drive import summarize, wheel_travel
+from check_f100_workcell_drive import summarize, turn_result, wheel_travel
+from robot_lab_adapter.gz_f100_control import turn_trim
 
 
 def samples():
@@ -62,3 +63,31 @@ def test_incomplete_or_discontinuous_odometry_is_rejected():
     trace[40][1][2] = float('nan')
     with pytest.raises(ValueError, match='Invalid'):
         summarize(trace)
+
+
+def test_turn_crosses_pi_and_rejects_stalled_or_coasting_chassis():
+    trace = samples()
+    trace.extend([[i/10, *trace[-1][1:]] for i in range(131, 271)])
+    yaw = [math.remainder(2.8 + .15*min(12., max(0., t-13.)), math.tau) for t, *_ in trace]
+    result = turn_result(trace, yaw)
+    assert result['passed'] and result['angle_rad'] == pytest.approx(1.8)
+    assert not turn_result(trace, yaw[:190] + [yaw[189]] * 81)['passed']
+    assert not turn_result(trace, [2*a for a in yaw])['passed']
+    yaw[-1] += .1
+    assert not turn_result(trace, yaw)['passed']
+    with pytest.raises(ValueError, match='Incomplete'):
+        turn_result(trace, yaw[:-1])
+
+
+@pytest.mark.parametrize('sign', [-1., 1.])
+def test_pivot_trim_is_bounded_and_cannot_restart_a_stopped_base(sign):
+    pivot = (0., 0., sign*.15)
+    trim = 0.
+    for _ in range(100):
+        trim = turn_trim(pivot, sign*.1, .02, trim)
+    assert trim == pytest.approx(sign*.06)
+    assert turn_trim(pivot, sign*.25, .02, trim) == pytest.approx(sign*.058)
+    assert turn_trim((0., 0., sign*.01), 0., .02, trim) == pytest.approx(sign*.004)
+    assert turn_trim((0., 0., -sign*.15), 0., .02, trim) == pytest.approx(-sign*.003)
+    for command in [(0., 0., 0.), (.1, 0., .15), (0., .1, .15)]:
+        assert turn_trim(command, 0., .02, trim) == 0.

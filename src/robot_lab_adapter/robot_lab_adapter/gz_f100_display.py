@@ -11,6 +11,7 @@ from launch.actions import EmitEvent, ExecuteProcess
 from launch.events import Shutdown
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
+from robot_lab_utils.robot_description import resolve_relative_assets
 
 from .prepare_f100_harmonic import prepare, stage_display_world
 
@@ -59,9 +60,13 @@ def display_actions(source, world, spawn, gui, use_sim_time, environment, profil
                         ('LD_LIBRARY_PATH', overlay / 'lib'), ('AMENT_PREFIX_PATH', overlay)):
         server_env[key] = os.pathsep.join(filter(None, (str(prefix), environment.get(key))))
 
+    # Gazebo reads native mesh paths from the staged SDF. RViz receives
+    # only a string from robot_state_publisher and needs explicit file URIs.
+    description = output / 'robot.urdf'
+    rviz_description = resolve_relative_assets(description.read_text(), description)
     actions = [
         Node(package='robot_state_publisher', executable='robot_state_publisher', output='screen',
-             parameters=[{'robot_description': ParameterValue((output / 'robot.urdf').read_text(), value_type=str),
+             parameters=[{'robot_description': ParameterValue(rviz_description, value_type=str),
                           'use_sim_time': use_sim_time}],
              additional_env=scoped),
         ExecuteProcess(cmd=['gz', 'sim', '-s', '-r', '-v', '3', '--physics-engine',

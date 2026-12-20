@@ -1,0 +1,695 @@
+{
+  "robot": "asset_elephant_myagv_pro_pro630_f100",
+  "simulator": "gazebo",
+  "mode": "display",
+  "map": "mobile_fetch_lab_f100",
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=display map_name:=mobile_fetch_lab_f100 robot_model:=asset_elephant_myagv_pro_pro630_f100 simulator:=gazebo gui:=false perception:=none allow_experimental_assets:=true",
+  "model_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+  "launch_profile_sha256": "33844dd7564361f73f75839e8aaf26a9c371d06b64139c10f4a687254d6330dd",
+  "page_selected": true,
+  "passed": false,
+  "launch_returncode": 0,
+  "request": {
+    "object": "fetch_block",
+    "support": "drop_table",
+    "pose_source": "truth",
+    "wall_timeout_s": 820.0
+  },
+  "withdrawal_verified": false,
+  "date": "2026-12-20",
+  "base_revision": "24e3f71bfa9206a4da101705717c00f2a1ce4c77",
+  "raw_report": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/align2/report.json",
+  "raw_sha256": "a45974ef4215bd3da8b7f0a196699879ec247a7ef695f7bcc68639a087d18d93",
+  "launch_profile": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/align2/launch-profile.json",
+  "observed_stage_file": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/align2/task-stages.jsonl",
+  "stages_sha256": "81615209094f6716edce5d168ec99c49d9dace96ae948b029edaa2a26d5851d2",
+  "sources": {
+    "src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py": "0efd666cf353f87d89510023b3e6b73b8f1295a257c6c5f6efab3437ee6202b0",
+    "src/robot_lab_adapter/robot_lab_adapter/gz_f100_display.py": "83859cb4e4ac1bfd9bb912ca2ce547c020fc12998a6ad7177dec6ed2e6f17b74",
+    "src/robot_lab_adapter/robot_lab_adapter/gz_f100_control.py": "6cc83d1335a0c9cff14b195e1970ab777d1d49cf90458ec52c2f99c98a25324b",
+    "src/robot_lab_adapter/robot_lab_adapter/gz_f100_poses.py": "e27bf11c38c9f63a15dd962f0dcb3e6327bf3eb087facbae97f96a44fdbab145",
+    "scripts/qualify_urdf_arm_gui.py": "e7fe6e60b3d6ed9c4ef2b11f98a0a49d5bd7c06648e9ddbc897147e61217dc1b",
+    "scripts/pick_place_receipt.py": "817eb35875ad5b6b117bc3ee1c5f2d9074106e040c60c29bfb2505ca4d80c3b0",
+    "src/robot_lab_bringup/scripts/urdf_pick_place.py": "5a6ebb088a437f135ee9797776e09d5c33fb1733a7d0dd0c34a22ab89ed5a686",
+    "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "60a07ca6c5f46820452e4f85cd9e9d53977c06bcf10b98dc0940302ce9e5232a",
+    "src/robot_lab_robots/config/installed_overlays.yaml": "8baad755183cde4df0c6afbe0746c2a2e12739ffc4f2a900f01fb9e0d760f4ca"
+  },
+  "result": {
+    "schema": "robot_lab.pick_place_result.v1",
+    "outcome": "stopped",
+    "passed": false,
+    "object_pose_reference": "source_collision_center",
+    "message": "Stopped by request. Loaded footprint retained. Restart the simulation before another fetch.",
+    "request": {
+      "object": "fetch_block",
+      "support": "drop_table",
+      "lift": 0.05,
+      "pose_source": "truth"
+    },
+    "object": "fetch_block",
+    "support": "drop_table",
+    "object_start": [
+      1.3600000143051147,
+      3.985667048136965e-13,
+      0.5450000166893005
+    ],
+    "plan": {
+      "transit": "straight",
+      "pick_base": [
+        0.89,
+        0.0,
+        0.0
+      ],
+      "place_base": [
+        0.45,
+        1.515,
+        1.571
+      ],
+      "place_xy": [
+        0.45,
+        1.96
+      ],
+      "grasp_width_m": 0.04,
+      "pick_base_measured": [
+        0.8843,
+        0.0025,
+        0.0073,
+        0.0042
+      ],
+      "carry_direct_drive": {
+        "speed_scale": 0.5,
+        "ramp_seconds": 2.0
+      }
+    },
+    "stages": [
+      {
+        "phase": "to_object_arrived",
+        "final_pose": [
+          0.8863,
+          0.0018,
+          0.0071,
+          0.0061
+        ],
+        "dock_recaptures": 0
+      },
+      {
+        "phase": "to_object",
+        "seconds": 45.04
+      },
+      {
+        "stage": "open",
+        "seconds": 27.7,
+        "object_truth": [
+          1.36,
+          0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          0.8826,
+          0.287,
+          1.0819
+        ],
+        "passed": true
+      },
+      {
+        "stage": "above_object",
+        "seconds": 43.3,
+        "object_truth": [
+          1.36,
+          0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          1.3605,
+          -0.0005,
+          0.5987
+        ],
+        "passed": true,
+        "replan": true,
+        "pregrasp_base": [
+          0.8843428102024458,
+          0.0025260820601053107,
+          0.007256043042888835,
+          0.004184024568863944
+        ],
+        "projected_tool_drift_m": 0.00201,
+        "payload_drift_m": 0.0
+      },
+      {
+        "stage": "open",
+        "seconds": 5.78,
+        "object_truth": [
+          1.36,
+          0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          1.3583,
+          -0.0017,
+          0.6009
+        ],
+        "passed": true
+      },
+      {
+        "stage": "above_object",
+        "seconds": 2.3,
+        "object_truth": [
+          1.36,
+          0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          1.3589,
+          0.0007,
+          0.6053
+        ],
+        "passed": true,
+        "replan": false,
+        "pregrasp_base": [
+          0.8844785659217922,
+          0.002636670433544178,
+          0.0072757392322471415,
+          0.00336229067755486
+        ],
+        "projected_tool_drift_m": 0.00031,
+        "payload_drift_m": 0.0
+      },
+      {
+        "stage": "down_to_grasp",
+        "seconds": 8.18,
+        "object_truth": [
+          1.36,
+          -0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          1.3612,
+          0.0017,
+          0.5801
+        ],
+        "passed": true,
+        "align": true,
+        "alignment_correction": 1,
+        "alignment_path": "raised",
+        "live_grasp_error_m": 0.00702,
+        "measured_tool_xyz_m": [
+          1.3669064335615335,
+          0.0014420713428392698,
+          0.575458897968653
+        ],
+        "correction_xy_m": [
+          -0.006868510702341624,
+          -0.001429160749353584
+        ],
+        "grasp_alignment_tolerance_m": 0.00125
+      },
+      {
+        "stage": "align_grasp",
+        "seconds": 12.42,
+        "object_truth": [
+          1.36,
+          -0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          1.3602,
+          -0.0002,
+          0.58
+        ],
+        "passed": true,
+        "live_grasp_error_m": 0.00039,
+        "measured_tool_xyz_m": [
+          1.3604162022306932,
+          -0.0001815421268621667,
+          0.5752136005388364
+        ],
+        "correction_xy_m": [
+          -0.0003741070463669782,
+          9.187735025120056e-05
+        ],
+        "grasp_alignment_tolerance_m": 0.00125
+      },
+      {
+        "stage": "close",
+        "seconds": 30.5,
+        "object_truth": [
+          1.3603,
+          0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          1.3601,
+          -0.0003,
+          0.5808
+        ],
+        "finger_positions": [
+          0.5124238133430481,
+          0.5124210715293884,
+          0.508924126625061,
+          0.5126659870147705,
+          0.5124257206916809,
+          0.5100167393684387
+        ],
+        "passed": true,
+        "pad_normal_force_n": {
+          "left": 0.8989084539159673,
+          "right": 0.8298186409406048
+        },
+        "reason": "",
+        "loaded_grip": {
+          "pro630_gripper_controller": 0.4971401691436763
+        }
+      },
+      {
+        "stage": "lift",
+        "seconds": 13.8,
+        "object_truth": [
+          1.3593,
+          -0.0019,
+          0.591
+        ],
+        "tcp_estimate": [
+          1.3594,
+          -0.0008,
+          0.6266
+        ],
+        "passed": true,
+        "rise_m": 0.046,
+        "hold_drift_m": 0.0004,
+        "reason": "",
+        "pad_normal_force_n": {
+          "left": 0.9644242392637941,
+          "right": 0.9131924309183932
+        }
+      },
+      {
+        "phase": "pick",
+        "seconds": 145.69
+      }
+    ],
+    "mobile": true,
+    "interlock": {
+      "max_base_speed_in_arm_phases": 0.001662301472586004,
+      "max_base_turn_in_arm_phases": 0.008687567433286362,
+      "drive_ticks_with_articulation_active": 8,
+      "drive_ticks": 4161
+    },
+    "transit": "straight",
+    "pose_source": "truth",
+    "perceived": null,
+    "phase": "carry",
+    "seconds": 561.67,
+    "plant_id": "c36ae2722afe41f3a4190122441d4174",
+    "model_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+    "finished": "2026-12-20T06:58:59",
+    "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261220T065859_fetch_block.json"
+  },
+  "trace_samples": 997,
+  "last_sample": {
+    "t": 561.53,
+    "stage": "carry",
+    "object": [
+      0.6697,
+      0.347,
+      0.5884,
+      0.9162,
+      0.002,
+      0.007,
+      0.4007
+    ],
+    "fingers": [
+      0.5119,
+      0.5119,
+      0.508,
+      0.5123,
+      0.5119,
+      0.5091
+    ],
+    "finger_references": [
+      0.4971,
+      0.512,
+      0.5078,
+      0.5123,
+      0.512,
+      0.5099
+    ],
+    "pad_normal_force_n": {
+      "left": 0.8732939995071406,
+      "right": 0.9199239484956372
+    },
+    "arm_joints": {
+      "pro630_joint1_to_base": -0.20145,
+      "pro630_joint2_to_joint1": 1.01439,
+      "pro630_joint3_to_joint2": -0.47189,
+      "pro630_joint4_to_joint3": 1.03126,
+      "pro630_joint5_to_joint4": -1.56525,
+      "pro630_joint6_to_joint5": 2.16219
+    },
+    "tcp_truth": [
+      0.6693,
+      0.3477,
+      0.6198
+    ],
+    "finger_links": {},
+    "base": [
+      0.3439,
+      0.0018,
+      0.0072,
+      0.8255
+    ],
+    "object_in_base": [
+      0.4746,
+      -0.0053,
+      0.5812
+    ]
+  },
+  "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-rlzlzpv7",
+  "physics_hz": 1000,
+  "staged_world_sha256": "ba605a362c3b5d3124ddba83af1ffc1d1768d5a14b05239637add201caa40f52",
+  "roller_count": 60,
+  "bullet_friction": "1.3",
+  "bullet_friction2": "1.0",
+  "scope": "Normal GUI run stopped with /pick_place/stop after the loaded turn stalled. The second waypoint remained 0.92 m away. The block was still held. No placement or withdrawal.",
+  "carry_samples": [
+    {
+      "t": 190.94,
+      "stage": "carry",
+      "object": [
+        1.3593,
+        -0.002,
+        0.591,
+        1.0,
+        0.0016,
+        0.0052,
+        -0.0006
+      ],
+      "fingers": [
+        0.512,
+        0.512,
+        0.5078,
+        0.5123,
+        0.512,
+        0.51
+      ],
+      "finger_references": [
+        0.4971,
+        0.512,
+        0.5078,
+        0.5123,
+        0.512,
+        0.5099
+      ],
+      "pad_normal_force_n": {
+        "left": 0.8627973718676802,
+        "right": 0.9068884159847681
+      },
+      "arm_joints": {
+        "pro630_joint1_to_base": -0.20132,
+        "pro630_joint2_to_joint1": 1.01201,
+        "pro630_joint3_to_joint2": -0.47406,
+        "pro630_joint4_to_joint3": 1.02653,
+        "pro630_joint5_to_joint4": -1.56533,
+        "pro630_joint6_to_joint5": 2.16167
+      },
+      "tcp_truth": [
+        1.3595,
+        -0.0009,
+        0.622
+      ],
+      "finger_links": {},
+      "base": [
+        0.8841,
+        0.0034,
+        0.0072,
+        0.0014
+      ],
+      "object_in_base": [
+        0.4751,
+        -0.0061,
+        0.5837
+      ]
+    },
+    {
+      "t": 292.13,
+      "stage": "carry",
+      "object": [
+        0.6798,
+        0.3397,
+        0.584,
+        0.9271,
+        -0.0083,
+        0.0084,
+        0.3747
+      ],
+      "fingers": [
+        0.5116,
+        0.5116,
+        0.5077,
+        0.5119,
+        0.5116,
+        0.5085
+      ],
+      "finger_references": [
+        0.4971,
+        0.512,
+        0.5078,
+        0.5123,
+        0.512,
+        0.5099
+      ],
+      "pad_normal_force_n": {
+        "left": 1.0785386272623454,
+        "right": 1.109037231323375
+      },
+      "arm_joints": {
+        "pro630_joint1_to_base": -0.21123,
+        "pro630_joint2_to_joint1": 1.02091,
+        "pro630_joint3_to_joint2": -0.46706,
+        "pro630_joint4_to_joint3": 1.02887,
+        "pro630_joint5_to_joint4": -1.57899,
+        "pro630_joint6_to_joint5": 2.15347
+      },
+      "tcp_truth": [
+        0.6788,
+        0.3411,
+        0.6158
+      ],
+      "finger_links": {},
+      "base": [
+        0.3339,
+        0.0136,
+        0.007,
+        0.7838
+      ],
+      "object_in_base": [
+        0.4752,
+        -0.0133,
+        0.5769
+      ]
+    },
+    {
+      "t": 394.13,
+      "stage": "carry",
+      "object": [
+        0.6698,
+        0.3469,
+        0.5881,
+        0.9161,
+        0.0,
+        0.0059,
+        0.401
+      ],
+      "fingers": [
+        0.5119,
+        0.5119,
+        0.5081,
+        0.5123,
+        0.5119,
+        0.5092
+      ],
+      "finger_references": [
+        0.4971,
+        0.512,
+        0.5078,
+        0.5123,
+        0.512,
+        0.5099
+      ],
+      "pad_normal_force_n": {
+        "left": 0.8951757940855707,
+        "right": 0.9497937775816505
+      },
+      "arm_joints": {
+        "pro630_joint1_to_base": -0.20134,
+        "pro630_joint2_to_joint1": 1.01443,
+        "pro630_joint3_to_joint2": -0.47181,
+        "pro630_joint4_to_joint3": 1.03075,
+        "pro630_joint5_to_joint4": -1.5652,
+        "pro630_joint6_to_joint5": 2.16229
+      },
+      "tcp_truth": [
+        0.6694,
+        0.3478,
+        0.6199
+      ],
+      "finger_links": {},
+      "base": [
+        0.3439,
+        0.0017,
+        0.0072,
+        0.8255
+      ],
+      "object_in_base": [
+        0.4748,
+        -0.0054,
+        0.581
+      ]
+    },
+    {
+      "t": 494.93,
+      "stage": "carry",
+      "object": [
+        0.6698,
+        0.347,
+        0.5883,
+        0.9161,
+        0.0011,
+        0.0064,
+        0.4009
+      ],
+      "fingers": [
+        0.512,
+        0.512,
+        0.5081,
+        0.5123,
+        0.512,
+        0.5092
+      ],
+      "finger_references": [
+        0.4971,
+        0.512,
+        0.5078,
+        0.5123,
+        0.512,
+        0.5099
+      ],
+      "pad_normal_force_n": {
+        "left": 0.9190431907957648,
+        "right": 0.9421494700337221
+      },
+      "arm_joints": {
+        "pro630_joint1_to_base": -0.20144,
+        "pro630_joint2_to_joint1": 1.01449,
+        "pro630_joint3_to_joint2": -0.47178,
+        "pro630_joint4_to_joint3": 1.03066,
+        "pro630_joint5_to_joint4": -1.56525,
+        "pro630_joint6_to_joint5": 2.16208
+      },
+      "tcp_truth": [
+        0.6694,
+        0.3478,
+        0.6198
+      ],
+      "finger_links": {},
+      "base": [
+        0.3439,
+        0.0018,
+        0.0072,
+        0.8255
+      ],
+      "object_in_base": [
+        0.4748,
+        -0.0054,
+        0.5811
+      ]
+    },
+    {
+      "t": 561.53,
+      "stage": "carry",
+      "object": [
+        0.6697,
+        0.347,
+        0.5884,
+        0.9162,
+        0.002,
+        0.007,
+        0.4007
+      ],
+      "fingers": [
+        0.5119,
+        0.5119,
+        0.508,
+        0.5123,
+        0.5119,
+        0.5091
+      ],
+      "finger_references": [
+        0.4971,
+        0.512,
+        0.5078,
+        0.5123,
+        0.512,
+        0.5099
+      ],
+      "pad_normal_force_n": {
+        "left": 0.8732939995071406,
+        "right": 0.9199239484956372
+      },
+      "arm_joints": {
+        "pro630_joint1_to_base": -0.20145,
+        "pro630_joint2_to_joint1": 1.01439,
+        "pro630_joint3_to_joint2": -0.47189,
+        "pro630_joint4_to_joint3": 1.03126,
+        "pro630_joint5_to_joint4": -1.56525,
+        "pro630_joint6_to_joint5": 2.16219
+      },
+      "tcp_truth": [
+        0.6693,
+        0.3477,
+        0.6198
+      ],
+      "finger_links": {},
+      "base": [
+        0.3439,
+        0.0018,
+        0.0072,
+        0.8255
+      ],
+      "object_in_base": [
+        0.4746,
+        -0.0053,
+        0.5812
+      ]
+    }
+  ],
+  "command_observation": {
+    "raw": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/align2/stalled-command.txt",
+    "sha256": "311d96385b8e6ddf63279ced54ccd381d1061f6e38f1b275ddd42cc212a53257",
+    "scope": "Latest samples over a three-second ROS observation of joint_states, mecanum_wheel_controller/commands, robot_lab_controller/cmd_vel_unstamped, pick_place/state and molar/articulation/state. Unordered hub velocities in rad/s.",
+    "joints": [
+      0.003,
+      0.00306,
+      0.00314,
+      0.0029
+    ],
+    "message": "Carry at waypoint 2 of 3. 0.92 m remaining to this waypoint.",
+    "stage": "carry",
+    "feedback_blocker": "",
+    "max_carry_drift_m": 0.02340771448988029,
+    "command": [
+      0.0,
+      0.0,
+      0.15
+    ],
+    "status": "stopped; holding measured positions",
+    "fault": "",
+    "base_inhibited": false,
+    "holding": true,
+    "wheels": [
+      -0.6462130708661417,
+      0.6462130708661417,
+      -0.6462130708661417,
+      0.6462130708661417
+    ]
+  }
+}

@@ -372,7 +372,7 @@ and simulator object poses.
 
 ### December 20 workcell trials
 
-Harmonic now stages the FUJI roller contacts on the short-block map with
+The first Harmonic trials staged the FUJI roller contacts on the short-block map with
 Bullet `friction=1.3` and `friction2=1`. The plugin applies the first value
 to both the friction scalar and the multiplier along the roller axle.
 These are lab simulation settings. The wheel meshes, all 60 passive joints,
@@ -408,6 +408,32 @@ a steady clock while advancing arm waypoints on simulation time. This
 keeps slow simulation steps from consuming the 0.5 s ownership lease.
 The Display profile retains its original clock.
 
+### Turning with the block and settling the wrist
+
+The [next loaded run](gazebo-harmonic-loaded-turn-2026-12-20.json)
+corrected the open-jaw offset from 7.02 mm to 0.39 mm and lifted the
+block 46 mm. The chassis stalled mid-turn near 0.826 rad despite a
+0.15 rad/s command. We stopped the run with the loaded footprint active.
+The workcell now uses the December 19 low transverse friction setting
+(`friction=1`, `friction2=0.2`). In the [next approach](gazebo-harmonic-tool-settling-2026-12-20.json)
+the tool reported three fresh poses but the wrist was still moving
+when the four wall seconds ran out. Alignment now waits up to four
+simulated seconds with fresh samples and a 40 s wall limit. Missing
+feedback still times out after four wall seconds.
+
+The [unloaded turn check](gazebo-harmonic-drive-turn-2026-12-20.json)
+measured 295 mm lateral travel at release and 297 mm after settling.
+Open-loop wheel commands turned the chassis only 1.154 rad in 12 s.
+During pure pivots the bridge now integrates the difference between
+commanded and measured yaw rate. The extra wheel demand is limited to
+40% of the command and 0.06 rad/s of equivalent chassis rotation. Stop,
+translation and direction reversal discard accumulated error.
+
+The [PyBullet approach with a steady heartbeat](pybullet-navigation-approach-2026-12-20.json)
+stopped before descent. The base shift projected to 4.71 mm of tool
+drift after two replans. Navigation now requires half a simulated
+second at rest before reassessing the original 4 mm limit.
+
 ### Reproduce the workcell drive check
 
 Use an idle Jetson with the Harmonic controller provisioned, the ROS
@@ -419,7 +445,11 @@ The trace includes the stop interval and all sampled block positions.
 Both `lateral_at_release_m` (11 s) and `lateral_y_m` (12 s) must exceed
 0.15 m. The checker separately integrates measured wheel rotations from
 `/joint_states`. Its ideal travel estimate helps identify slip. Only chassis
-and block odometry determine the travel result.
+and block odometry determine the travel result. From 13 to 25 s a
+0.15 rad/s in-place turn targets 1.8 rad. The measured turn must fall
+between 1.571 and 2.029 rad, with less than 40 mm of translation and
+0.04 rad of rotation over the last second of the two-second stop. Check
+`translation_passed` and `turn.passed` separately.
 
 ```bash
 source scripts/ssd_env.sh

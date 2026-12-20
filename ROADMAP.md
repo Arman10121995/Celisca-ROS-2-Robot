@@ -2135,6 +2135,11 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   Loaded lift lost one pad. The Harmonic bridge now supplies the measured
   tool pose for alignment. The separate PyBullet Navigation GUI trial
   reached 31.9 mm lift and stopped before the loaded Nav2 leg.
+- **December 20 loaded turn.** [The measured flange correction](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#turning-with-the-block-and-settling-the-wrist)
+  reduced the grasp error to 0.39 mm and allowed lift. The loaded turn
+  stalled. The workcell now uses lower transverse friction and bounded
+  yaw correction. The PyBullet Nav2 approach now times the pregrasp
+  stop in simulated seconds after a 4.71 mm drift rejection.
 - **Remaining implementation:** complete a loaded Harmonic delivery with
   the revised tread and a PyBullet delivery through Nav2 handoff.
   Repeat the scoped Isaac screen with its declared settings

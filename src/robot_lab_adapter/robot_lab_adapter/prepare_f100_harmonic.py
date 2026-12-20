@@ -234,12 +234,12 @@ def set_roller_traction(model):
                 Path(collision.findtext('geometry/mesh/uri', '')).name != 'roller_collision.stl' or
                 friction is None or friction.find('bullet') is not None):
             raise ValueError(f'Unexpected F100 roller contact or axis on {name}')
-        # Featherstone ignores ODE mu/mu2. Bullet friction sets both
-        # the scalar and the local X multiplier along the roller axle.
-        # Keep the transverse multiplier at unity to limit dock drift.
+        # Featherstone ignores ODE mu/mu2. Keep the Bullet scalar and
+        # the local X multiplier along the roller axle at unity. Lower
+        # transverse friction to allow the loaded chassis to turn.
         bullet = ET.SubElement(friction, 'bullet')
-        element(bullet, 'friction', 1.3)
-        element(bullet, 'friction2', 1.)
+        element(bullet, 'friction', 1.)
+        element(bullet, 'friction2', .2)
 
 
 def stage_display_world(source_world, robot_sdf, output, spawn, *, physics_hz=1000):

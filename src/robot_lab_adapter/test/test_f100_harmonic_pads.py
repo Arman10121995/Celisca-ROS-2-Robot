@@ -87,7 +87,7 @@ def test_housing_margin_is_scoped_to_the_harmonic_fetch_world(world, tmp_path, m
     housing, pad = scene.findall(".//link[@name='flange']/collision/geometry/mesh")
     materials = scene.findall('.//collision/surface/friction/bullet')
     assert len(materials) == (60 if world == 'mobile_fetch_lab_f100' else 0)
-    assert all(float(m.findtext('friction')) == 1.3 and float(m.findtext('friction2')) == 1.
+    assert all(float(m.findtext('friction')) == 1. and float(m.findtext('friction2')) == .2
                for m in materials)
     assert len(scene.findall('.//friction/ode/mu')) == 60
     assert housing.get('optimization') == ('convex_hull' if world == 'mobile_fetch_lab_f100' else None)
