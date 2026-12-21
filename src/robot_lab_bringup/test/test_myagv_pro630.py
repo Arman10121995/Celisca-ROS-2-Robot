@@ -31,6 +31,7 @@ def test_f100_experimental_workcell_screens_match_their_reports():
             mode = screen['mode']
             assert screen['backend'] == backend
             assert screen['reports']
+            beam_recorded = False
             for path in screen['reports']:
                 report = json.loads((repo / path).read_text())
                 if 'trials' in report:
@@ -52,20 +53,25 @@ def test_f100_experimental_workcell_screens_match_their_reports():
                 assert result['model_sha256'] == report['model_sha256'] == screen['model_sha256']
                 assert result['object'] == 'fetch_block' and result['support'] == 'drop_table'
                 assert report['passed'] is True and result['passed'] is True
-                if screen in profile.get('additional_runtime_screens', []):
+                if 'RGB-D' in screen.get('task', ''):
                     assert result['pose_source'] == 'rgbd'
                     assert result['perceived']['frames_used'] >= 3
                     assert withdrawal_verified(result)
+                if backend == 'mujoco' and result.get('pose_source') == 'rgbd':
                     views = report['camera_sample']['frames']
                     for kind in ('rgb', 'depth', 'info'):
                         assert views['base_' + kind]['frame'] == 'oakd_rgb_camera_optical_frame'
                         assert views['overhead_' + kind]['frame'] == result['perceived']['camera_frame']
                     assert views['overhead_rgb']['sha256'] != views['base_rgb']['sha256']
+                parameters = report.get('observer', {}).get('amcl_parameters', {})
+                beam_recorded |= parameters.get('laser_model_type') == 'beam'
                 if mode == 'nav':
                     assert loaded_nav2_outcome(result) in ('handoff', 'arrived')
                     assert withdrawal_verified(result)
                 if withdrawal_verified(result):
                     verified.add((backend, mode))
+            if 'beam AMCL' in screen.get('task', ''):
+                assert beam_recorded
     # Older receipts predate continuous post-release observation. Require
     # a full withdrawal record for each backend advertised in Display.
     assert {(name, 'display') for name in ('gazebo', 'isaac', 'pybullet', 'mujoco')} <= verified

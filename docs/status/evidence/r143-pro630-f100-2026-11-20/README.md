@@ -709,6 +709,23 @@ had used wall time, so it could run faster than intended in a slow
 simulation. The follow-up uses simulation time for the ramp on the
 steady-timer Nav2 workflow. Stops and the pad-loss limit are unchanged.
 
+#### PyBullet open-room delivery
+
+The [rerun on 5890a518](pybullet-rgbd-nav-open9-2026-12-21.json)
+completed pickup, loaded transit, direct docking, placement and
+withdrawal in 511.91 s. The controller used the two-second ramp in
+simulation time and a speed scale of 0.5. Three overhead frames
+supplied the pickup estimate. The block rose 46.8 mm. Both costmaps
+acknowledged the payload. Over 72 matched carry estimates the median
+AMCL error was 5.4 mm and the maximum was 14.0 mm. The median lidar
+return count was 166/640. Handoff error was 8.0 mm and the base moved
+another 6.4 mm from scan to stop. Peak release shift during withdrawal
+was 0.00 mm and 0.01° at GUI precision.
+
+This is one delivery with the revised controller. The starting grasp
+and path varied across attempts. It does not establish repeatability
+or prove the ramp alone prevented contact loss.
+
 ### Overhead pickup in Isaac
 
 The [first open-room Display attempt](isaac-rgbd-display-open1-2026-12-21.json)

@@ -21,6 +21,9 @@ The first camera-guided run stopped at 39.0 mm of lift. The
 [retry](evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-pybullet)
 required 1 N on each pad before lift and completed the walled-room
 delivery and withdrawal in 518.96 s.
+The [open-room camera delivery](evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-open-room-delivery)
+completed in 511.91 s after the object feedback and acceleration fixes.
+AMCL error at the handoff scan was 8.0 mm with the beam model.
 
 December 20 F100. [Gazebo Harmonic and Isaac](evidence/r143-pro630-f100-2026-11-20/README.md#december-20-deliveries)
 completed the experimental short-block GUI delivery using direct drive

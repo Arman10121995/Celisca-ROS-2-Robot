@@ -371,8 +371,10 @@ and try `MUJOCO_GL=egl` for headless rendering.
 
 The [PyBullet walled-room Navigation run](../status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-pybullet)
 used three frames, lifted the block 47 mm, delivered it and backed away.
-Allow about nine minutes on this Jetson. PyBullet still needs live
-checks of the open-room camera option and Display camera delivery.
+The [open room](../status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-open-room-delivery)
+also completed a camera-guided delivery, with 8.0 mm of AMCL error
+at handoff. Allow about nine minutes on this Jetson. PyBullet Display
+camera delivery still needs a live check.
 
 ### Regenerate the workcells
 

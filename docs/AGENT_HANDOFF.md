@@ -19,7 +19,9 @@ workflows and see the [room comparison](status/evidence/r143-pro630-f100-2026-11
 Both short-block rooms passed with simulator object poses. The
 [overhead pickup](status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-pybullet)
 also passed in the walled room on `506396de`. Preserve the 1 N minimum
-on each pad at closure. Repeat with the open room for comparison. Keep the
+on each pad at closure. The [open-room camera delivery](status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-open-room-delivery)
+passed on `5890a518` with an 8.0 mm handoff error. Preserve the object
+pose update per odometry tick and the simulation-time ramp. Keep the
 455 mm pickup distance, steady command timer and 60 passive roller
 contact anchors scoped to PyBullet Navigation. To measure a camera
 run use `scripts/qualify_urdf_arm_gui.py` with `--pose-source rgbd`,
