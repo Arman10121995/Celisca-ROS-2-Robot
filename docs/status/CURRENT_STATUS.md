@@ -4,7 +4,10 @@ December 21 F100 update. [Laser docking](evidence/r143-pro630-f100-2026-11-20/RE
 now steers the final 12 cm in experimental MuJoCo and PyBullet Navigation.
 MuJoCo completed the open-room route in 235.93 s, with 0.72 mm pickup
 and 2.44 mm delivery differences between the laser estimate and simulator
-at rest. Earlier runs below used simulator-assisted docking.
+at rest. In the [walled room](evidence/r143-pro630-f100-2026-11-20/README.md#walled-approach-and-reverse-travel)
+MuJoCo began tracking each edge over 60 cm from the goal and reversed
+using the laser after pickup and placement. Both runs verified withdrawal.
+Earlier runs below used simulator-assisted docking.
 [Gazebo Harmonic Display](evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-gazebo-harmonic)
 completed the open-room camera delivery in 558.25 s after the controller
 limited shaft deflection and waited for the flange to settle. The

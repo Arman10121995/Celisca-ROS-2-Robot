@@ -93,9 +93,11 @@ robots:
           - backend: mujoco
             mode: nav
             maps: [mobile_fetch_lab_f100_walled]
-            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/mujoco-rgbd-nav-walled1-2026-12-21.json]
+            reports:
+              - docs/status/evidence/r143-pro630-f100-2026-11-20/mujoco-laser-nav-walled1-2026-12-21.json
+              - docs/status/evidence/r143-pro630-f100-2026-11-20/mujoco-rgbd-nav-walled1-2026-12-21.json
             model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
-            task: F100 overhead RGB-D pickup, loaded Nav2 handoff, direct docking and withdrawal
+            task: F100 RGB-D pickup, loaded Nav2 handoff, laser docking and laser-guided reversal
           - backend: mujoco
             mode: nav
             maps: [mobile_fetch_lab_f100]

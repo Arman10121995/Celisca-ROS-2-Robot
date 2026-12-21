@@ -31,7 +31,7 @@ def test_f100_experimental_workcell_screens_match_their_reports():
             mode = screen['mode']
             assert screen['backend'] == backend
             assert screen['reports']
-            beam_recorded = dual_recorded = laser_recorded = False
+            beam_recorded = dual_recorded = laser_recorded = reverse_recorded = False
             for path in screen['reports']:
                 report = json.loads((repo / path).read_text())
                 if 'trials' in report:
@@ -70,6 +70,15 @@ def test_f100_experimental_workcell_screens_match_their_reports():
                         assert math.dist(fit['pose'][:2], row['final_pose'][:2]) == pytest.approx(
                             row['laser_error_m'], abs=.0001)
                     laser_recorded = True
+                    reverse = [row for row in result['stages'] if row.get('reverse_alignment')]
+                    if reverse:
+                        assert [row['phase'] for row in reverse] == ['carry_laser_backoff', 'clear_laser_backoff']
+                        for row, dock in zip(reverse, docks):
+                            fit = row['reverse_alignment']
+                            assert fit['support'] == dock['laser_alignment']['support']
+                            assert fit['stamp'] > dock['laser_alignment']['stamp']
+                            assert fit['scans'] >= 2 and fit['beams'] >= 30
+                        reverse_recorded = True
                 if backend == 'mujoco' and result.get('pose_source') == 'rgbd' and not docks:
                     views = report['camera_sample']['frames']
                     for kind in ('rgb', 'depth', 'info'):
@@ -88,6 +97,8 @@ def test_f100_experimental_workcell_screens_match_their_reports():
                 assert dual_recorded
             if 'laser docking' in screen.get('task', ''):
                 assert laser_recorded
+            if 'laser-guided reversal' in screen.get('task', ''):
+                assert reverse_recorded
             if 'beam AMCL' in screen.get('task', ''):
                 assert beam_recorded
     # Older receipts predate continuous post-release observation. Require

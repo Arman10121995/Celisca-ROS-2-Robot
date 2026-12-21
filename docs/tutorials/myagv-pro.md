@@ -178,9 +178,11 @@ the loaded footprint. Watch the two pad loads during the turn. In the
 the right jaw took the load and the pad lost contact, so the robot stopped.
 The experimental PyBullet planner now limits translation to 0.075 m/s
 and rotation to 0.15 rad/s. The [full Navigation delivery](../status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-navigation-delivery)
-finished in about nine minutes. Select **Simulator truth**, `fetch_block`
-and `drop_table`. Nav2 steers the loaded transit leg, then the robot
-docks using simulator feedback. Watch for **Loaded Nav2 goal handed off
+finished in about nine minutes using simulator feedback for docking.
+Select **Simulator truth**, `fetch_block` and `drop_table` for the same
+pickup request. Nav2 steers the loaded transit leg. The current controller
+then uses [laser docking](#check-table-alignment-in-navigation), which
+still needs a full PyBullet run. Watch for **Loaded Nav2 goal handed off
 to direct docking** and check peak movement during withdrawal.
 If the panel reports a retained loaded
 footprint, restart the simulation before retrying.
@@ -404,7 +406,6 @@ the same laser docking controller.
    simulator** compare the stopped base estimate with simulation feedback.
    These values measure estimation error. The live position error during
    approach measures remaining distance to the target.
-
 5. While reversing, the robot reacquires the same edge and measures
    its distance from the table. Watch **Table edge** again as the robot
    backs away after lift and after release. A lost edge stops the base.
@@ -414,7 +415,9 @@ simulator feedback. Display uses direct driving throughout.
 
 In [MuJoCo Navigation](../status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-mujoco)
 the robot completed a camera-guided delivery in each room. Allow about
-four minutes on this Jetson. The overhead camera shares the onboard
+four minutes on this Jetson. In the [walled laser run](../status/evidence/r143-pro630-f100-2026-11-20/README.md#walled-approach-and-reverse-travel)
+the controller acquired the table edges over 60 cm from each goal. Check
+the two reverse legs separately in the result. The overhead camera shares the onboard
 camera's simulation timestamp. MuJoCo highlights make the red top
 appear paler, so the object detector uses a separate saturation range
 for this renderer. If the preview is blank, check the OpenGL context

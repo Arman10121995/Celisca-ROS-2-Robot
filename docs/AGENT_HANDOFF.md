@@ -6,7 +6,11 @@ use `scripts/qualify_urdf_arm_gui.py` with `--experimental --simulator mujoco
 --pose-source rgbd --pick-place fetch_block drop_table --task-timeout 840`
 and a fresh SSD output directory. Both arrival records must have distinct
 laser scans, a matching table name and a measured error. Check the loaded
-Nav2 handoff and withdrawal separately. For Gazebo use Display, one
+Nav2 handoff and withdrawal separately. To check the extended controller,
+use `mobile_fetch_lab_f100_walled` and compare the two `start_distance_m`
+fields and the separate `carry_laser_backoff` and `clear_laser_backoff`
+records with the [walled run](status/evidence/r143-pro630-f100-2026-11-20/README.md#walled-approach-and-reverse-travel).
+For Gazebo use Display, one
 Sensors system and the system Python protobuf bindings via `python3 -s`.
 Keep the follower interlock when adjusting contact control.
 

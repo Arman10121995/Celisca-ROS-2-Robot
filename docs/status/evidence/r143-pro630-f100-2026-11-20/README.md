@@ -1274,3 +1274,21 @@ still depend on simulator feedback. The camera measured the pickup
 block. This run did not independently sample the onboard image stream.
 The [earlier dual-camera run](mujoco-rgbd-nav-open2-2026-12-21.json)
 contains the simultaneous camera measurements for this configuration.
+
+### Walled approach and reverse travel
+
+[MuJoCo walled room](mujoco-laser-nav-walled1-2026-12-21.json),
+revision `f268a96e`. The GUI used the same RGB-D Navigation request on
+`mobile_fetch_lab_f100_walled`. With the extended controller the first
+accepted scan came 0.6311 m from the pickup goal and 0.6492 m from
+the delivery goal. The measured stationary estimates differed from
+simulator positions by 3.61 and 2.40 mm, respectively. The 46.5 mm
+lift, loaded Nav2 handoff, placement and withdrawal took 248.19 s.
+AMCL error at the matched handoff scan was 36.6 mm. Peak block movement
+after release was zero at the resolution of the receipt.
+
+The reverse from pickup used 63 distinct fitted scans, and the reverse
+after release used 37. The last fitted table edges spanned 0.990 m
+and 0.989 m. See `carry_laser_backoff` and `clear_laser_backoff` for
+the separate observations. The GUI controller still uses simulated base
+feedback before it can acquire an edge and to check motion and clearance.
