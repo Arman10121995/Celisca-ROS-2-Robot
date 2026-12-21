@@ -314,6 +314,9 @@ def test_camera_pose_source_is_offered_only_when_the_node_has_it(panel, model):
     panel.update_pick_place()
     assert panel.pick_run_button.instate(['!disabled'])
     assert 'head camera' in panel.pick_status.get()
+    panel.pick_state['workcell_rgbd'] = True
+    panel.update_pick_place()
+    assert 'overhead pickup camera' in panel.pick_status.get()
     panel.pick_lift_entry.delete(0, 'end')
     assert not panel.run_pick_place()
     panel.pick_lift.set(.10)

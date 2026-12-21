@@ -1,0 +1,655 @@
+{
+  "robot": "asset_elephant_myagv_pro_pro630_f100",
+  "simulator": "pybullet",
+  "mode": "nav",
+  "map": "mobile_fetch_lab_f100_walled",
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=nav map_name:=mobile_fetch_lab_f100_walled robot_model:=asset_elephant_myagv_pro_pro630_f100 simulator:=pybullet gui:=false global_planning:=a_star_planner local_planning:=dwb_local_planner control:=native_holonomic_controller localization:=amcl state_estimation:=ekf_localization_node sensor_fusion:=wheel_imu_fusion allow_experimental_assets:=true",
+  "model_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+  "launch_profile_sha256": "fa85078781511952aaa649a2159430a972953deb205abc8d8acbf8a3947a04b5",
+  "page_selected": true,
+  "passed": true,
+  "launch_returncode": 0,
+  "request": {
+    "object": "fetch_block",
+    "support": "drop_table",
+    "pose_source": "truth",
+    "wall_timeout_s": 840.0
+  },
+  "withdrawal_verified": true,
+  "loaded_nav2_outcome": "handoff",
+  "date": "2026-12-21",
+  "base_revision": "1dd703961eabef382b8985995616bb84c4672aca",
+  "raw_report": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/room-walled3/report.json",
+  "raw_sha256": "a6114c31e8df29512a171df6a6d101d257fc50cbcf3ce3fa5f0cd4407e0f809d",
+  "launch_profile": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/room-walled3/launch-profile.json",
+  "observed_stage_file": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/room-walled3/task-stages.jsonl",
+  "stages_sha256": "effd231ff724c7ba25e5bbfd631e2d07b55d7aef4b6f57c0c612f938323d7de7",
+  "sources": {
+    "install/robot_lab_pybullet/lib/python3.10/site-packages/robot_lab_pybullet/pybullet_spawner.py": "fc16efeca74f81f4171d5a8d29fee479f6fa3d23233fe34454aa6abe459a6792",
+    "src/robot_lab_maps/maps/mobile_fetch_lab_f100_walled/worlds/mobile_fetch_lab_f100_walled.world": "ff0a11cb475a68164d45b0bd97ee935c84c62f7018e6bd237932ee3b2c4abb36",
+    "src/robot_lab_maps/maps/mobile_fetch_lab_walled/maps/map.pgm": "b2db8866f5c0b3d11464546015c05852a35cab308cd7ed9da583245f111a1409",
+    "src/robot_lab_maps/maps/mobile_fetch_lab_walled/maps/map.yaml": "aca7fbd63867bc77a69e13c9696fcdccade7b22cc801ef1dc91ebe6ddcc79f04",
+    "src/robot_lab_localization/config/amcl.yaml": "bcd02f19213db3c0443a2902ace59e77e1387015653f9886c5562898df1344df",
+    "src/robot_lab_localization/launch/global_localization.launch.py": "206cc37c8c36fee6411f042486e6712494f77c3656b21171f043285c3d726b4d",
+    "src/robot_lab_bringup/config/sim_maps.yaml": "e1cf8624ba821d107257dd9a20679944717681d84c531fbc757009f233af640a",
+    "src/robot_lab_navigation/launch/navigation.launch.py": "61561251d71ac41e5ea0add55742c5bad0d0568be724c25b56c2b6fb4baf90b0",
+    "src/robot_lab_navigation/config/robots/asset_elephant_myagv_pro_pro630_f100.yaml": "355dcc012a5834528c353acf41b6fd52c60543cb4227fd203dbc9fa5a46c4b1e",
+    "src/robot_lab_bringup/launch/simulated_robot.launch.py": "5ea391d323d91b258fdffd3b17e912cdb0aeb72252f5f84d4fa60251ab6c7352",
+    "install/robot_lab_gui/lib/python3.10/site-packages/robot_lab_gui/urdf_arm_controls.py": "ae0f51933b5e5c9cbfe4a1786e7c571824f7ced6c96e41e9815e8bd11812a3bd",
+    "install/robot_lab_bringup/lib/robot_lab_bringup/urdf_pick_place.py": "a4b9170007b1e6ea502f5b6a9eeeec821c884f41a28a40bcb71f4ded78162797",
+    "install/robot_lab_utils/lib/python3.10/site-packages/robot_lab_utils/fetch_receipt.py": "5329b8b4788f62036ea6803669a6e408e9f67f5ea6151a392e74a53e141cdc7f",
+    "install/robot_lab_utils/lib/python3.10/site-packages/robot_lab_utils/urdf_articulation.py": "9740f4885ceb70514811ef3ce5fe9dbce7f5d18474da3c049936dfaa2bb6acd9",
+    "scripts/qualify_urdf_arm_gui.py": "e7fe6e60b3d6ed9c4ef2b11f98a0a49d5bd7c06648e9ddbc897147e61217dc1b",
+    "scripts/pick_place_receipt.py": "817eb35875ad5b6b117bc3ee1c5f2d9074106e040c60c29bfb2505ca4d80c3b0",
+    "src/robot_lab_robots/config/installed_overlays.yaml": "89deea7c9b2135d34d06abd1469243d88106deddcd5e1a95edbba21d57a00ecd"
+  },
+  "result": {
+    "schema": "robot_lab.pick_place_result.v1",
+    "outcome": "succeeded",
+    "passed": true,
+    "object_pose_reference": "source_collision_center",
+    "message": "Placed fetch_block on drop_table",
+    "request": {
+      "object": "fetch_block",
+      "support": "drop_table",
+      "lift": 0.05,
+      "pose_source": "truth",
+      "transit": "nav2"
+    },
+    "object": "fetch_block",
+    "support": "drop_table",
+    "object_start": [
+      1.3600005143206488,
+      -7.63895633069596e-06,
+      0.5449869916935125
+    ],
+    "plan": {
+      "transit": "nav2",
+      "pick_base": [
+        0.905,
+        -0.0,
+        0.0
+      ],
+      "place_base": [
+        0.45,
+        1.515,
+        1.571
+      ],
+      "place_xy": [
+        0.45,
+        1.96
+      ],
+      "grasp_width_m": 0.04,
+      "pick_base_measured": [
+        0.9012,
+        -0.0003,
+        -0.0018,
+        -0.0101
+      ],
+      "carry_direct_drive": {
+        "speed_scale": 0.5,
+        "ramp_seconds": 2.0
+      },
+      "place_base_measured": [
+        0.449,
+        1.5105,
+        -0.0019,
+        1.5432
+      ],
+      "release_retreat_m": 0.06,
+      "place_centre": [
+        0.45,
+        1.96,
+        0.5452807253181489
+      ],
+      "place_orientation": [
+        0.71328795878862,
+        -0.0027210413391761798,
+        0.005038959704939394,
+        0.7008476957701198
+      ]
+    },
+    "stages": [
+      {
+        "phase": "to_object_arrived",
+        "final_pose": [
+          0.9012,
+          -0.0003,
+          -0.0018,
+          -0.0101
+        ],
+        "dock_recaptures": 0
+      },
+      {
+        "phase": "to_object",
+        "seconds": 48.01
+      },
+      {
+        "stage": "open",
+        "seconds": 14.13,
+        "object_truth": [
+          1.36,
+          -0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          0.9043,
+          0.285,
+          1.073
+        ],
+        "passed": true
+      },
+      {
+        "stage": "above_object",
+        "seconds": 31.6,
+        "object_truth": [
+          1.36,
+          -0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          1.3599,
+          -0.0003,
+          0.605
+        ],
+        "passed": true,
+        "replan": false,
+        "pregrasp_base": [
+          0.900918185710907,
+          -0.0002955811214633286,
+          -0.0020682711619883776,
+          -0.010493562552867396
+        ],
+        "projected_tool_drift_m": 0.00045,
+        "payload_drift_m": 1e-05
+      },
+      {
+        "stage": "down_to_grasp",
+        "seconds": 5.1,
+        "object_truth": [
+          1.3589,
+          0.0001,
+          0.5454
+        ],
+        "tcp_estimate": [
+          1.3604,
+          0.0,
+          0.5759
+        ],
+        "passed": true
+      },
+      {
+        "stage": "close",
+        "seconds": 51.7,
+        "object_truth": [
+          1.3604,
+          0.0001,
+          0.5452
+        ],
+        "tcp_estimate": [
+          1.3604,
+          0.0,
+          0.5755
+        ],
+        "finger_positions": [
+          0.3593692933595159,
+          0.3594966948927525,
+          0.3599263420264316,
+          0.3618920940153144,
+          0.3597409114745816,
+          0.3602043329139587
+        ],
+        "passed": true,
+        "pad_normal_force_n": {
+          "left": 2.5740841160371906,
+          "right": 6.430423260796049
+        },
+        "reason": ""
+      },
+      {
+        "stage": "lift",
+        "seconds": 16.5,
+        "object_truth": [
+          1.3643,
+          0.0018,
+          0.5914
+        ],
+        "tcp_estimate": [
+          1.3596,
+          -0.0,
+          0.6245
+        ],
+        "passed": true,
+        "rise_m": 0.0464,
+        "hold_drift_m": 0.0001,
+        "reason": "",
+        "pad_normal_force_n": {
+          "left": 5.152118577387903,
+          "right": 5.131359333978738
+        }
+      },
+      {
+        "phase": "pick",
+        "seconds": 120.42
+      },
+      {
+        "phase": "carry_footprint_ready",
+        "consumers": [
+          "global",
+          "local"
+        ],
+        "sim_s": 47.916666666000005
+      },
+      {
+        "phase": "carry_nav2",
+        "status": 5,
+        "handed_over": true,
+        "seconds": 94.2,
+        "goal": [
+          0.45,
+          0.915,
+          1.571
+        ],
+        "truth": [
+          0.3773,
+          0.8416,
+          0.6203
+        ],
+        "goal_error_m": 0.1033,
+        "goal_yaw_error_rad": 0.9505,
+        "localization_error_m": 0.0198,
+        "localization_yaw_error_rad": -0.0207,
+        "localization_age_s": 1.95,
+        "localization_at_sample": {
+          "stamp_s": 65.3875,
+          "truth_gap_s": 0.020833,
+          "age_at_stop_s": 0.383333,
+          "amcl": [
+            0.36500587122310874,
+            0.8261093209060334,
+            0.599635830447738
+          ],
+          "truth": [
+            0.37674219012319005,
+            0.8418236970897197,
+            0.5863166519955357
+          ],
+          "error_m": 0.0196,
+          "yaw_error_rad": 0.0133,
+          "travel_to_stop_m": 0.0006
+        }
+      },
+      {
+        "phase": "carry_arrived",
+        "final_pose": [
+          0.449,
+          1.5105,
+          -0.0019,
+          1.5432
+        ],
+        "dock_recaptures": 0,
+        "max_carry_drift_m": 0.011
+      },
+      {
+        "phase": "carry",
+        "seconds": 249.67
+      },
+      {
+        "stage": "over_support",
+        "seconds": 4.9,
+        "object_truth": [
+          0.4506,
+          1.9606,
+          0.5965
+        ],
+        "tcp_estimate": [
+          0.449,
+          1.9543,
+          0.6299
+        ],
+        "passed": true
+      },
+      {
+        "stage": "lower",
+        "seconds": 12.3,
+        "object_truth": [
+          0.4504,
+          1.9591,
+          0.5465
+        ],
+        "tcp_estimate": [
+          0.4488,
+          1.9535,
+          0.5795
+        ],
+        "passed": true
+      },
+      {
+        "stage": "release",
+        "seconds": 17.3,
+        "object_truth": [
+          0.4502,
+          1.9594,
+          0.545
+        ],
+        "tcp_estimate": [
+          0.4488,
+          1.9535,
+          0.5795
+        ],
+        "passed": true
+      },
+      {
+        "stage": "retreat",
+        "seconds": 12.7,
+        "object_truth": [
+          0.4502,
+          1.9594,
+          0.545
+        ],
+        "tcp_estimate": [
+          0.4488,
+          1.9529,
+          0.6386
+        ],
+        "passed": true,
+        "final_pose": [
+          0.4502,
+          1.9594,
+          0.545
+        ],
+        "height_error_m": -0.0,
+        "inside_support": true,
+        "orientation_aligned": true,
+        "moved_last_s_m": 0.0,
+        "reason": "",
+        "rotation_moved_last_s_rad": 0.0
+      },
+      {
+        "phase": "place",
+        "seconds": 48.3
+      },
+      {
+        "phase": "clear_arrived",
+        "final_pose": [
+          0.4327,
+          0.9378,
+          -0.0019,
+          1.4969
+        ],
+        "passed": true,
+        "object_final_pose": [
+          0.45019,
+          1.95935,
+          0.54499,
+          0.71409,
+          -4e-05,
+          -5e-05,
+          0.70005
+        ],
+        "max_release_shift_m": 0.0,
+        "max_release_rotation_rad": 0.0
+      },
+      {
+        "phase": "clear",
+        "seconds": 27.1
+      }
+    ],
+    "mobile": true,
+    "interlock": {
+      "max_base_speed_in_arm_phases": 0.021589121189917217,
+      "max_base_turn_in_arm_phases": 0.0366055965053151,
+      "drive_ticks_with_articulation_active": 0,
+      "drive_ticks": 3249
+    },
+    "transit": "nav2",
+    "pose_source": "truth",
+    "perceived": null,
+    "phase": "clear",
+    "seconds": 493.51,
+    "plant_id": "2d40b0af02624a0da17822a31e55d1ff",
+    "model_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+    "finished": "2026-12-21T01:16:15",
+    "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261221T011615_fetch_block.json"
+  },
+  "trace_samples": 876,
+  "last_sample": {
+    "t": 493.3,
+    "stage": "clear",
+    "object": [
+      0.4502,
+      1.9594,
+      0.545,
+      0.7141,
+      -0.0,
+      -0.0,
+      0.7001
+    ],
+    "fingers": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "finger_references": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "pad_normal_force_n": {
+      "left": 0.0,
+      "right": 0.0
+    },
+    "non_pad_jaw_normal_force_n": {
+      "left": 0.0,
+      "right": 0.0
+    },
+    "arm_joints": {
+      "pro630_joint1_to_base": -0.17237,
+      "pro630_joint2_to_joint1": 0.95887,
+      "pro630_joint3_to_joint2": -0.49761,
+      "pro630_joint4_to_joint3": 1.10899,
+      "pro630_joint5_to_joint4": -1.57075,
+      "pro630_joint6_to_joint5": -0.99568
+    },
+    "base": [
+      0.4327,
+      0.9378,
+      -0.0019,
+      1.4969
+    ],
+    "object_in_base": [
+      1.02,
+      0.058,
+      0.5469
+    ]
+  },
+  "pickup_reach_m": 0.455,
+  "observer": {
+    "raw_path": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/room-walled3-observations.jsonl",
+    "raw_sha256": "48b8f79e7f646ea453534a43027a6616a751160553b037d73f83f2b7ac7afa6e",
+    "run": "room-walled3",
+    "revision": "1dd703961eabef382b8985995616bb84c4672aca",
+    "observations": {
+      "truth": 4850,
+      "amcl": 39,
+      "matched": 39
+    },
+    "phases": {
+      "to_object": {
+        "scans": 53,
+        "median_returns": 640,
+        "amcl_samples": 7,
+        "median_error_m": 0.006667403294621852,
+        "max_error_m": 0.018429884643904815
+      },
+      "carry": {
+        "scans": 236,
+        "median_returns": 640.0,
+        "amcl_samples": 26,
+        "median_error_m": 0.017585751657020567,
+        "max_error_m": 0.05066307438040286
+      },
+      "clear": {
+        "scans": 27,
+        "median_returns": 639,
+        "amcl_samples": 5,
+        "median_error_m": 0.03811188287612425,
+        "max_error_m": 0.05121690368623257
+      },
+      "all": {
+        "scans": 497,
+        "median_returns": 640,
+        "amcl_samples": 39,
+        "median_error_m": 0.017529142806800083,
+        "max_error_m": 0.05121690368623257
+      }
+    },
+    "parameters": {
+      "steady_command_timer": true,
+      "use_sim_time": true
+    },
+    "method": "Passive subscribers on /scan, /amcl_pose, /odom/ground_truth and /pick_place/state. Return count is finite ranges inside [range_min,range_max). Latest reported stage at callback. Interpolate truth across at most 150 ms with wrapped yaw. No extrapolation.",
+    "script_sha256": "9cb2afec6c6f19d1592e17a64db887d2b53ccfdb16b7b23699fb7471d97c161d",
+    "selected_samples": [
+      {
+        "stamp_s": 0.4,
+        "phase": "idle",
+        "estimated_xy_yaw": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "truth_xy_yaw": [
+          0.0006754501240066951,
+          0.0007590995152840139,
+          -0.0002720712559009622
+        ],
+        "error_m": 0.0010161028216303133,
+        "yaw_error_rad": 0.0002720712559009622
+      },
+      {
+        "stamp_s": 7.09166667,
+        "phase": "to_object",
+        "estimated_xy_yaw": [
+          0.5730863080891098,
+          -0.006784314203493369,
+          -0.00690370228432636
+        ],
+        "truth_xy_yaw": [
+          0.5826585656658629,
+          0.0016084402221757405,
+          -0.003724012815413442
+        ],
+        "error_m": 0.012730531880691277,
+        "yaw_error_rad": -0.0031796894689129175
+      },
+      {
+        "stamp_s": 43.65416667,
+        "phase": "carry",
+        "estimated_xy_yaw": [
+          0.49393142299070775,
+          0.0018062169822030856,
+          -0.0051311796822380825
+        ],
+        "truth_xy_yaw": [
+          0.48814206694102474,
+          0.00979644674496901,
+          -0.002846408267146942
+        ],
+        "error_m": 0.00986713814293646,
+        "yaw_error_rad": -0.0022847714150911404
+      },
+      {
+        "stamp_s": 56.65416667,
+        "phase": "carry",
+        "estimated_xy_yaw": [
+          0.3225745748856871,
+          0.4201566688233931,
+          0.04709913837382356
+        ],
+        "truth_xy_yaw": [
+          0.32949611541381835,
+          0.4261651756437836,
+          0.049624344817866824
+        ],
+        "error_m": 0.009165690235505605,
+        "yaw_error_rad": -0.0025252064440432626
+      },
+      {
+        "stamp_s": 65.3875,
+        "phase": "carry",
+        "estimated_xy_yaw": [
+          0.36500587122310874,
+          0.8261093209060334,
+          0.599635830447738
+        ],
+        "truth_xy_yaw": [
+          0.3767421901284609,
+          0.8418236970858574,
+          0.5863166522730086
+        ],
+        "error_m": 0.019613332204629203,
+        "yaw_error_rad": 0.013319178174729496
+      },
+      {
+        "stamp_s": 69.85416667,
+        "phase": "carry",
+        "estimated_xy_yaw": [
+          0.36337383918516686,
+          0.8289514007409756,
+          1.195314068734289
+        ],
+        "truth_xy_yaw": [
+          0.37612348794937134,
+          0.8411456346511841,
+          1.181846421638325
+        ],
+        "error_m": 0.017642360507241054,
+        "yaw_error_rad": 0.01346764709596382
+      },
+      {
+        "stamp_s": 76.15,
+        "phase": "carry",
+        "estimated_xy_yaw": [
+          0.39813074708202145,
+          1.1590599159957646,
+          1.502318593131643
+        ],
+        "truth_xy_yaw": [
+          0.4203891814029866,
+          1.1829598428321688,
+          1.4740647697608538
+        ],
+        "error_m": 0.03265952236647363,
+        "yaw_error_rad": 0.02825382337078919
+      },
+      {
+        "stamp_s": 97.275,
+        "phase": "clear",
+        "estimated_xy_yaw": [
+          0.39091583193224394,
+          1.2525871203583843,
+          1.5699685114459048
+        ],
+        "truth_xy_yaw": [
+          0.44067383408914373,
+          1.262258171726169,
+          1.5454943923109994
+        ],
+        "error_m": 0.05068913111510567,
+        "yaw_error_rad": 0.02447411913490538
+      }
+    ]
+  },
+  "roller_contacts": {
+    "log_path": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/room-walled3/gui-output.log",
+    "log_sha256": "7f04b62d553d190df7a44b7c2d2845952cd46153f18b491f59059595cb4b24a0",
+    "friction_anchor_links": 60
+  }
+}

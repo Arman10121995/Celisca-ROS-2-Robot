@@ -386,6 +386,9 @@ def test_pregrasp_anchor_catches_heading_drift_after_base_stops(pick_place, monk
     task['scene'].base = node.base_pose
     second = node._check_pregrasp_anchor(task, [1.361, 0., .60])
     assert second['passed'] and not second['replan']
+    task.update(pose_source='rgbd', object_start=list(node.truth['block']))
+    task['obj'].position = [1.357, 0., .545]  # 3 mm camera bias, stationary object
+    assert node._check_pregrasp_anchor(task, [1.361, 0., .60])['payload_drift_m'] == 0.
     node.base_twist = (.05, .0)
     assert node._check_pregrasp_anchor(task, [1.361, 0., .60]) is None
 
@@ -999,6 +1002,12 @@ def test_mobile_camera_fetch_measures_the_held_object_with_the_wrist_camera(pick
     assert task['phases'][4]['camera'] == 'wrist' and 'wrist camera' in task['plan']['pose_sources']['place']
     node.held_look = {}
     assert 'held_look' not in [phase['name'] for phase in node._plan(request)['phases']]
+    node.look, node.workcell_rgbd = {}, True
+    task = node._plan(request)
+    assert task['phases'][1] == dict(kind='look', name='look', camera='pickup')
+    assert task['plan']['pose_sources']['grasp'] == 'rgbd: overhead pickup camera estimate'
+    task['perceived'] = dict(position=[1.451, 0., .575], orientation_wxyz=[1., 0., 0., 0.])
+    assert node._object_pose(task, task['phases'][2])[0] == 1.451
 
 
 def test_held_look_replaces_the_grasp_offset_unless_it_moved_too_far(pick_place, monkeypatch):

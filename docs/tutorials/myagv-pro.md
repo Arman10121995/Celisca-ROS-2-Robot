@@ -297,6 +297,23 @@ An empty match set gives exit code 1. Replay a recording offline with
 `python3 scripts/observe_fetch_localization.py --replay "$run_dir/poses.jsonl"`.
 Use the fetch result itself to check delivery and withdrawal.
 
+#### Measure the pickup with the overhead camera
+
+In either **Short block for F100** room, choose the experimental F100
+profile and **PyBullet → Navigation** or **PyBullet → Display**.
+Select **Object pose → RGB-D camera** in **Mobile arm**. Choose
+`fetch_block` and `drop_table`, then **Run fetch**. Keep the red top
+surface visible. Once the robot docks, the task waits for consecutive
+RGB and depth samples and checks the measured block dimensions. A missing
+or unstable observation stops the task. The camera estimate supplies the
+grasp pose. The place pose uses the grasp offset and measured tool motion.
+
+This camera looks down at the pickup table from 0.97 m above the floor.
+Use `/pickup_camera/rgb/image_raw`, `/pickup_camera/depth/image_raw` and
+`/pickup_camera/rgb/camera_info` for inspection. The base camera stays
+on `/oakd`. The table approach, final docking and task checks still use
+simulator feedback. The camera measures the block at pickup only.
+
 To regenerate the two walled fixtures from source and refresh the installed
 map files, run these commands from the sourced workspace.
 

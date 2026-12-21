@@ -38,6 +38,13 @@ WRIST_RGBD = {
     "info_topic": "/wrist_camera/rgb/camera_info",
 }
 
+# World-fixed pickup view for mobile arms. Keep the vehicle camera on /oakd.
+PICKUP_RGBD = {
+    "rgb_topic": "/pickup_camera/rgb/image_raw",
+    "depth_topic": "/pickup_camera/depth/image_raw",
+    "info_topic": "/pickup_camera/rgb/camera_info",
+}
+
 # Scalar-first rotation from the camera link (x forward, y left, z up) to an
 # OpenGL-style camera frame (x right, y up, looking along -z).
 LINK_TO_OPENGL_CAMERA = (0.5, 0.5, -0.5, -0.5)

@@ -129,6 +129,12 @@ robots:
             task: F100 short-block delivery repeated with verified withdrawal (direct drive)
           - backend: pybullet
             mode: nav
+            maps: [mobile_fetch_lab_f100_walled]
+            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-room-walled3-2026-12-21.json]
+            model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
+            task: F100 walled-room delivery using simulator poses, Nav2 handoff and verified withdrawal
+          - backend: pybullet
+            mode: nav
             maps: [mobile_fetch_lab_f100]
             reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-navigation-delivery-2026-12-20.json]
             model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
@@ -150,6 +156,7 @@ robots:
           pybullet_gear_erp: 0.35
         pick_place:
           steady_nav_timer: true
+          overhead_pickup: true
           retry_shifted_grasp: true
           mobile:
             # Leave 15 mm of reach for chassis drift while the arm unfolds.

@@ -503,7 +503,8 @@ class UrdfArmControls(MolarControls):
                             if pads.get('bilateral') is False:
                                 text += '\nWaiting for both pads to hold the object.'
             elif idle and camera_selected and not state.get('restart_required'):
-                text += ('\nThe head camera looks after docking.' if mobile else
+                text += ('\nThe overhead pickup camera looks after docking.' if mobile and state.get('workcell_rgbd') else
+                         '\nThe head camera looks after docking.' if mobile else
                          '\nThe overhead camera needs a clear view of the top of the part.')
             self.pick_status.set(text)
 

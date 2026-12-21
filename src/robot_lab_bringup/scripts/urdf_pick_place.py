@@ -218,6 +218,7 @@ def _drive_footprint(obstacle):
 
 class PickPlace(Node):
     steady_command_timer = False
+    workcell_rgbd = False
 
     def __init__(self):
         super().__init__('urdf_pick_place')
@@ -338,12 +339,14 @@ class PickPlace(Node):
         if set(self.held_look) - {'grasp_raise_m'} or not 0. <= float(self.held_look.get('grasp_raise_m', 0.)) <= .1:
             raise ValueError('held_look takes grasp_raise_m within 0-0.1 m')
         self.rgbd_bindings = self._rgbd_bindings()
-        self.workcell_rgbd = not self.mobile and self.get_parameter('workcell_rgbd').value
+        self.workcell_rgbd = self.get_parameter('workcell_rgbd').value
+        if self.workcell_rgbd and self.mobile and (not self.config.get('overhead_pickup') or self.look or self.held_look):
+            raise ValueError('Mobile overhead pickup requires a dedicated profile without head or wrist moves')
         self.rgbd_enabled = bool(self.rgbd_bindings and (self.workcell_rgbd or (self.mobile and self.look)))
         self.camera = {}
         if self.rgbd_enabled:
             from rclpy.qos import qos_profile_sensor_data
-            from robot_lab_utils.camera_model import OAKD, WRIST_RGBD
+            from robot_lab_utils.camera_model import OAKD, PICKUP_RGBD, WRIST_RGBD
             from sensor_msgs.msg import CameraInfo, Image
             from tf2_ros import Buffer, TransformListener
             self.tf = Buffer()
@@ -351,7 +354,7 @@ class PickPlace(Node):
             self.camera_qos, self.camera_subs, self.camera_kind = qos_profile_sensor_data, [], None
             self.camera_topics = {kind: (('rgb', topics['rgb_topic'], Image), ('depth', topics['depth_topic'], Image),
                                          ('info', topics['info_topic'], CameraInfo))
-                                  for kind, topics in (('head', OAKD), ('wrist', WRIST_RGBD))}
+                                  for kind, topics in (('head', OAKD), ('wrist', WRIST_RGBD), ('pickup', PICKUP_RGBD))}
         self.create_subscription(String, '/simulation/free_bodies', self._on_truth, 10)
         # Optional truth for the tool and finger links (Isaac: trace_links).
         self.link_poses, self.link_poses_at = {}, -math.inf
@@ -717,6 +720,7 @@ class PickPlace(Node):
             mobile=bool(self.mobile), pose_sources=['truth'] + (['rgbd'] if self.rgbd_enabled else []),
             nav2_available=bool(self.mobile and self._nav2_ready()),
             rgbd_objects=sorted(self.rgbd_bindings), pose_source=task.get('pose_source'),
+            workcell_rgbd=self.workcell_rgbd,
             drive_phase=current.get('name'), max_carry_drift_m=current.get('max_drift'),
             carry_pads=pads,
             restart_required=not task and self.carried_footprint is not None,
@@ -844,9 +848,11 @@ class PickPlace(Node):
                           dict(kind='drive', name='carry', carrying=True), dict(kind='arm', name='place'),
                           dict(kind='drive', name='clear')]
         if pose_source == 'rgbd':
-            task['phases'].insert(1, dict(kind='look', name='look'))
+            camera = 'pickup' if self.workcell_rgbd else 'head'
+            task['phases'].insert(1, dict(kind='look', name='look', camera=camera))
             task['plan']['pose_sources'] = dict(
-                navigation='truth: the object table and standoff', grasp='rgbd: head camera estimate',
+                navigation='truth: the object table and standoff',
+                grasp='rgbd: overhead pickup camera estimate' if self.workcell_rgbd else 'rgbd: head camera estimate',
                 place='rgbd: grasp-time object offset carried by the measured arm', judged_by='truth')
             if self.held_look:
                 place = next(i for i, phase in enumerate(task['phases']) if phase['name'] == 'place')
@@ -1015,10 +1021,12 @@ class PickPlace(Node):
             phase['estimates'].clear()
             self.message = 'Aiming the head camera at the pickup table.'
             return self._send(dict(phase['targets']))
-        if phase.get('name') == 'held_look' and max(self.base_twist) >= STILL_SPEED:
+        if (phase.get('name') == 'held_look' or phase.get('camera') == 'pickup') and max(self.base_twist) >= STILL_SPEED:
             phase['settled'] = None
             phase['estimates'].clear()
-            self.message = 'Waiting for the base to stop before measuring the held object.'
+            self.message = ('Waiting for the base to stop before measuring the pickup block.'
+                            if phase.get('camera') == 'pickup' else
+                            'Waiting for the base to stop before measuring the held object.')
             return
         phase['settled'] = phase['settled'] or _now()
         if _now() - phase['settled'] < LOOK_SETTLE or not all(k in self.camera for k in ('rgb', 'depth', 'info')):
@@ -1526,7 +1534,10 @@ class PickPlace(Node):
         c, s = math.cos(yaw), math.sin(yaw)
         transformed = np.asarray(actual[:3])+[c*offset[0]-s*offset[1], s*offset[0]+c*offset[1], offset[2]]
         tool_drift = float(np.linalg.norm(transformed-tcp))
-        payload_drift = math.dist(self.truth[task['object']][:3], task['obj'].position)
+        # A camera's fitting error is not displacement. Keep its pose for
+        # planning and use simulator samples only to reject a disturbed target.
+        reference = task['object_start'] if task.get('pose_source') == 'rgbd' else task['obj'].position
+        payload_drift = math.dist(self.truth[task['object']][:3], reference)
         drift = max(tool_drift, payload_drift)
         diagnostics = dict(pregrasp_base=list(actual), projected_tool_drift_m=round(tool_drift, 5),
                            payload_drift_m=round(payload_drift, 5))
@@ -1629,11 +1640,13 @@ class PickPlace(Node):
         if check is None:
             return                              # still waiting on a timed observation
         tcp = self._tcp(task)[0]
-        if (self.mobile and stage['name'] == 'above_object' and phase['name'] == 'pick'
-                and self.mobile.get('reanchor_before_descent') is True and task['pose_source'] == 'truth'):
-            check = self._check_pregrasp_anchor(task, tcp)
-            if check is None:
+        if (check.get('passed') and self.mobile and stage['name'] == 'above_object' and phase['name'] == 'pick'
+                and self.mobile.get('reanchor_before_descent') is True
+                and (task['pose_source'] == 'truth' or self.workcell_rgbd)):
+            anchor = self._check_pregrasp_anchor(task, tcp)
+            if anchor is None:
                 return
+            check.update(anchor)
         elif check.get('passed') and phase['name'] == 'pick' and stage['name'] in ('down_to_grasp', 'align_grasp'):
             check = self._check_grasp_alignment(task, stage['name'], tcp)
             if check is None:

@@ -554,6 +554,29 @@ samples and the approach statistics. A phase label is the most recently
 received task stage. Ground truth is interpolated at the AMCL timestamp
 with shortest-angle yaw and a maximum bracketing gap of 150 ms.
 
+### December 21 PyBullet Navigation
+
+The PyBullet F100 Navigation profile now uses contact friction anchors
+on the 60 passive rollers. These resist creep while the arm moves.
+The roller axles remain free. The timer, 455 mm pickup distance, contact
+requirements, loaded DWB limits and 5 mm dock tolerance match the second
+pair above.
+
+The [walled-room GUI delivery](pybullet-room-walled3-2026-12-21.json)
+completed in 493.51 s. Projected shift at the tool was 0.45 mm before
+descent. The arm lifted the block 46.4 mm and both costmaps accepted the
+loaded footprint. The controller canceled its Nav2 goal near the standoff,
+waited for the action to terminate and took over for direct docking.
+Maximum carry drift was 11.0 mm. The release remained stable while the
+base backed away. The block pose came from the simulator.
+
+AMCL was 19.6 mm from ground truth at the last scan before handoff.
+The base moved another 0.6 mm before stopping. Comparing the estimate
+with that stop gave 19.8 mm. The remaining distance to the Nav2 goal
+was 103.3 mm, a different measurement. The final dock used simulator
+odometry. The launch started from `1dd70396` plus the recorded source
+changes. The pickup and contact changes are committed in `246f9cb8`.
+
 ### Reproduce the workcell drive check
 
 Use an idle Jetson with the Harmonic controller provisioned, the ROS

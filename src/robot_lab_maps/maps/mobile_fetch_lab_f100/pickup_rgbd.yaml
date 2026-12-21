@@ -1,0 +1,8 @@
+# Both F100 rooms use the same red block and pickup table.
+schema: robot_lab.rgbd_boxes.v1
+boxes:
+  - object: fetch_block
+    size_m: [0.04, 0.04, 0.09]
+    hsv_low: [0, 150, 40]
+    hsv_high: [10, 255, 255]
+    depth_noise_m: 0.001

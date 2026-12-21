@@ -392,6 +392,7 @@ class PyBulletSpawner(Node):
         # Gazebo sensor's intrinsics; 0 Hz disables it.
         self.declare_parameter("camera_rate", 5.0)
         self.declare_parameter('workcell_rgbd_pose', '')
+        self.declare_parameter('pickup_rgbd_pose', '')
         self.declare_parameter("camera_link_name", camera_model.OAKD["link"])
         self.declare_parameter("camera_optical_frame",
                                camera_model.OAKD["optical_frame"])
@@ -1139,6 +1140,18 @@ class PyBulletSpawner(Node):
                             for link in applied))
         self._camera = self._camera_setup()
         self._wrist_camera = self._wrist_camera_setup()
+        self._pickup_camera = None
+        pickup_pose = self.get_parameter('pickup_rgbd_pose').value
+        if pickup_pose:
+            if not self._camera or self._camera.get('workcell_pose'):
+                raise ValueError('The auxiliary pickup camera requires an onboard RGB-D camera')
+            pickup = dict(self._camera, link=-1)
+            self._set_workcell_pose(pickup, pickup_pose)
+            topics = camera_model.PICKUP_RGBD
+            pickup['pubs'] = (self.create_publisher(Image, topics['rgb_topic'], 5),
+                              self.create_publisher(Image, topics['depth_topic'], 5),
+                              self.create_publisher(CameraInfo, topics['info_topic'], 5))
+            self._pickup_camera = pickup
         if self.get_parameter("laser_link_name").value not in self._link_idx:
             # The scan is cast from above the root link; give it that frame.
             self._scan_frame_tf = publish_fallback_scan_frame(
@@ -1875,6 +1888,23 @@ class PyBulletSpawner(Node):
         msg.ranges = ranges
         self._scan_pub.publish(msg)
 
+    def _set_workcell_pose(self, camera, workcell):
+        from tf2_ros import StaticTransformBroadcaster
+
+        pose = np.asarray(json.loads(workcell), dtype=float)
+        if pose.shape != (7,) or not np.isfinite(pose).all() or not np.isclose(np.linalg.norm(pose[3:]), 1.):
+            raise ValueError('Workcell camera needs an XYZ position and a unit WXYZ optical quaternion')
+        px, py, pz, w, x, y, z = map(float, pose)
+        camera['frame'] = camera_model.WORKCELL_RGBD_FRAME
+        camera['workcell_pose'] = ((px, py, pz), (x, y, z, w))
+        optical = TransformStamped()
+        optical.header.frame_id = 'world'
+        optical.child_frame_id = camera['frame']
+        optical.transform.translation = Vector3(x=px, y=py, z=pz)
+        optical.transform.rotation = Quaternion(w=w, x=x, y=y, z=z)
+        self._workcell_camera_tf = StaticTransformBroadcaster(self)
+        self._workcell_camera_tf.sendTransform(optical)
+
     def _camera_setup(self):
         """Camera settings and publishers, or None when not applicable."""
         rate = float(self.get_parameter("camera_rate").value)
@@ -1898,21 +1928,7 @@ class PyBulletSpawner(Node):
             "far": float(self.get_parameter("camera_far").value),
         }
         if workcell:
-            from tf2_ros import StaticTransformBroadcaster
-
-            pose = np.asarray(json.loads(workcell), dtype=float)
-            if pose.shape != (7,) or not np.isfinite(pose).all() or not np.isclose(np.linalg.norm(pose[3:]), 1.):
-                raise ValueError('Workcell camera needs an XYZ position and a unit WXYZ optical quaternion')
-            px, py, pz, w, x, y, z = map(float, pose)
-            camera['frame'] = camera_model.WORKCELL_RGBD_FRAME
-            camera['workcell_pose'] = ((px, py, pz), (x, y, z, w))
-            optical = TransformStamped()
-            optical.header.frame_id = 'world'
-            optical.child_frame_id = camera['frame']
-            optical.transform.translation = Vector3(x=px, y=py, z=pz)
-            optical.transform.rotation = Quaternion(w=w, x=x, y=y, z=z)
-            self._workcell_camera_tf = StaticTransformBroadcaster(self)
-            self._workcell_camera_tf.sendTransform(optical)
+            self._set_workcell_pose(camera, workcell)
             link = camera['frame']
         self._rgb_pub = self.create_publisher(
             Image, camera_model.OAKD["rgb_topic"], 5)
@@ -1973,6 +1989,9 @@ class PyBulletSpawner(Node):
         if self._wrist_camera is not None:
             views.append(dict(camera=self._wrist_camera, pose=lambda: self._wrist_cam_pose,
                               pubs=self._wrist_camera["pubs"]))
+        if self._pickup_camera is not None:
+            views.append(dict(camera=self._pickup_camera, pose=lambda: self._pickup_camera['workcell_pose'],
+                              pubs=self._pickup_camera['pubs']))
         for view in views:
             view["dt"] = 1.0 / max(view["camera"]["rate"], 0.1)
             view["last"] = -view["dt"]

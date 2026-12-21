@@ -273,6 +273,10 @@ def test_f100_nav_timing_and_roller_settings_are_scoped_to_navigation(mode):
     args = {_text(context, k): _text(context, v) for k, v in simulator.launch_arguments}
     drive = json.loads(args['drive_config'])
     assert drive.get('pybullet_roller_anchors', False) is (mode == 'nav')
+    assert json.loads(args['pickup_rgbd_pose']) == [1.36, 0., .97, 0., 1., 0., 0.]
+    assert not args.get('workcell_rgbd_pose')
+    assert params['workcell_rgbd'] is True
+    assert os.path.isfile(params['rgbd_bindings'].splitlines()[0])
     assert params['world_path'].splitlines()[0].endswith('/mobile_fetch_lab_f100_walled.world')
 
 

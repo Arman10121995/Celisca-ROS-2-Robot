@@ -2159,12 +2159,16 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   reached 92.8° and 97.1° in 12 s and moved 286 and 301 mm sideways before
   release. The extended arm keeps the loaded turn limits. Navigation
   receipts now compare AMCL with time-matched simulator odometry when available.
-- **Remaining implementation:** reduce the 141 mm AMCL position error at
-  handoff before relying on localization for final docking. Expand the
-  measured map, object, sensing and navigation coverage.
-- **In progress:** compare PyBullet AMCL on the original short-block map
-  and a walled variant using the same tables, block and delivery request.
-  Record time-matched localization, lidar returns and delivery outcomes.
+- **December 21 walled delivery.** [The PyBullet GUI](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#december-21-pybullet-navigation)
+  completed the F100 fetch on `mobile_fetch_lab_f100_walled` in 493.51 s.
+  Ground-contact friction anchors kept the rollers free to rotate. The
+  scan-time AMCL error was 19.6 mm at handoff. Docking still uses simulator
+  feedback. The open and walled fixtures share the same pickup geometry.
+- **In progress:** measure both rooms with the same controller. PyBullet
+  Display and Navigation can also use an independent overhead RGB-D stream
+  for the pickup. Check the camera fit, loaded transit and withdrawal.
+- **Remaining implementation:** improve open-room localization before
+  relying on AMCL for docking. Extend object, camera and backend coverage.
 - **How to do it:** preserve the vendor flange and follower transforms, one
   shaft effort budget and the real measured linkage. Build on the existing
   source planner and R5.9 grasp/release contract.

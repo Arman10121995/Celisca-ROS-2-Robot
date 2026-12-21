@@ -941,6 +941,16 @@ def _build_simulation_actions(context):
     drive_args = {key: str(value) for key, value in drive_config.items()
                   if key in _DIFF_DRIVE_KEYS}
     drive_args["drive_config"] = json.dumps(drive_config, sort_keys=True)
+    # A mobile pickup camera is a second, world-fixed stream. Neither the
+    # robot camera nor the existing fixed-base workcell stream is replaced.
+    pickup_params = {}
+    pick = robot_config.get('pick_place') or {}
+    pickup = map_config.get('pickup_rgbd')
+    if (pickup and pick.get('mobile') and pick.get('overhead_pickup') is True
+            and mode_name in ('display', 'nav') and _launch_value(context, 'simulator') == 'pybullet'):
+        drive_args['pickup_rgbd_pose'] = json.dumps(pickup['pose'])
+        pickup_params = dict(workcell_rgbd=True, rgbd_bindings=_package_file(
+            map_config['gazebo']['world_package'], pickup['bindings']))
     # Empty for robots without an articulation: the spawners treat any
     # non-empty string, even "{}", as a configuration to load.
     articulation = robot_config.get('articulation')
@@ -1373,7 +1383,7 @@ def _build_simulation_actions(context):
                              'articulation_config': json.dumps(robot_config['articulation'], sort_keys=True),
                              'pick_place_config': json.dumps(robot_config['pick_place'], sort_keys=True),
                              'rgbd_simulator': simulator,
-                             'workcell_rgbd': bool(workcell_pose),
+                             'workcell_rgbd': bool(workcell_pose), **pickup_params,
                              'world_path': world_path or '', 'base_x': float(spawn_x), 'base_y': float(spawn_y),
                              'base_z': float(spawn_z), 'base_yaw': float(spawn_yaw)}]))
         # Owned articulation for Gazebo only (line ~1046, provisioned): Gazebo has
@@ -1787,7 +1797,7 @@ def _build_simulation_actions(context):
             steady_nav = mode_name == 'nav' and robot_config['pick_place'].get('steady_nav_timer') is True
             actions.append(Node(package='robot_lab_bringup', executable='urdf_pick_place.py', output='screen',
                 parameters=[{'use_sim_time': _as_bool(use_sim_time, True), 'model_path': model_path,
-                             'steady_command_timer': steady_nav,
+                             'steady_command_timer': steady_nav, **pickup_params,
                              'articulation_config': json.dumps(robot_config['articulation'], sort_keys=True),
                              'pick_place_config': json.dumps(robot_config['pick_place'], sort_keys=True),
                              'rgbd_simulator': simulator,
