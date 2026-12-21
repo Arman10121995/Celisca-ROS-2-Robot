@@ -2162,6 +2162,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **Remaining implementation:** reduce the 141 mm AMCL position error at
   handoff before relying on localization for final docking. Expand the
   measured map, object, sensing and navigation coverage.
+- **In progress:** compare PyBullet AMCL on the original short-block map
+  and a walled variant using the same tables, block and delivery request.
+  Record time-matched localization, lidar returns and delivery outcomes.
 - **How to do it:** preserve the vendor flange and follower transforms, one
   shaft effort budget and the real measured linkage. Build on the existing
   source planner and R5.9 grasp/release contract.

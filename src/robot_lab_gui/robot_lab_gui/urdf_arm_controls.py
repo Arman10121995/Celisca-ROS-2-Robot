@@ -444,6 +444,16 @@ class UrdfArmControls(MolarControls):
                     text = 'Placement reported · object stability during withdrawal is unverified.'
                 elif result.get('outcome'):
                     text = result['outcome'].capitalize() + ' · ' + text
+                if mobile and result.get('passed') is False:
+                    stopped = next((s for s in reversed(result.get('stages') or [])
+                                    if isinstance(s, dict) and s.get('passed') is False), {})
+                    if stopped.get('stage') == 'above_object':
+                        tool = stopped.get('projected_tool_drift_m')
+                        payload = stopped.get('payload_drift_m')
+                        if all(type(v) in (float, int) and math.isfinite(v) and v >= 0.
+                               for v in (tool, payload)):
+                            text += ('\nBefore descent · projected tool shift %.1f mm · object shift %.1f mm' %
+                                     (1000 * tool, 1000 * payload))
                 if mobile and result.get('transit') == 'nav2':
                     transit = loaded_nav2_outcome(result)
                     if transit == 'handoff':
@@ -454,6 +464,17 @@ class UrdfArmControls(MolarControls):
                         text += '\nNo confirmed loaded Nav2 leg.'
                     if transit:
                         text += ' Both costmaps confirmed the payload.'
+                        goal = next(s for s in result['stages']
+                                    if isinstance(s, dict) and s.get('phase') == 'carry_nav2')
+                        sample = goal.get('localization_at_sample')
+                        if isinstance(sample, dict):
+                            error = sample.get('error_m')
+                            travel = sample.get('travel_to_stop_m')
+                            if all(type(v) in (float, int) and math.isfinite(v) and v >= 0.
+                                   for v in (error, travel)):
+                                text += ('\nAMCL error at scan · %.1f mm'
+                                         '\nBase movement from scan to stop · %.1f mm' %
+                                         (1000 * error, 1000 * travel))
                 if mobile and measured:
                     text += '\nPeak object movement while backing away · %.2f mm · %.2f°' % (
                         1000 * shift, math.degrees(turn))

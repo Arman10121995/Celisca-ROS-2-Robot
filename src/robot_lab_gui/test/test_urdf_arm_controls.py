@@ -408,12 +408,23 @@ def test_fetch_shows_measured_lift_and_distinguishes_nav2_handoff(panel, model):
                    max_release_rotation_rad=.01, object_final_pose=[0., 0., .575, 1., 0., 0., 0.])]
     state.update(phase='idle', last_result=dict(outcome='succeeded', passed=True, transit='nav2', stages=stages))
     assert 'handed off' in show() and 'Both costmaps' in show()
+    goal.update(localization_error_m=.141)
+    assert 'AMCL error at scan' not in show()
+    goal.update(localization_at_sample=dict(error_m=.0123, travel_to_stop_m=.032))
+    assert 'AMCL error at scan · 12.3 mm' in show() and 'scan to stop · 32.0 mm' in show()
+    goal['localization_at_sample']['error_m'] = float('nan')
+    assert 'AMCL error at scan' not in show()
     goal.update(status=4, handed_over=False)
     assert 'goal reached' in show()
     goal.update(status=5)
     assert 'No confirmed loaded Nav2 leg' in show()
     stages[-1]['max_release_shift_m'] = .1
     assert 'unverified' in show()
+    stopped = dict(stage='above_object', passed=False, projected_tool_drift_m=.02323, payload_drift_m=0.)
+    state['last_result'].update(outcome='failed', passed=False, stages=[stopped])
+    assert 'projected tool shift 23.2 mm · object shift 0.0 mm' in show()
+    stopped.pop('payload_drift_m')
+    assert 'projected tool shift' not in show()
 
 
 def test_gripper_presets_are_explicit_and_held_joints_are_excluded_from_plans(panel, model):

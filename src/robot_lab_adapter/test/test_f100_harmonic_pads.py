@@ -64,7 +64,7 @@ def test_roller_material_requires_the_reviewed_contact_geometry():
         set_roller_traction(model)
 
 
-@pytest.mark.parametrize('world', ['mobile_fetch_lab_f100', 'nav_empty'])
+@pytest.mark.parametrize('world', ['mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled', 'nav_empty'])
 def test_housing_margin_is_scoped_to_the_harmonic_fetch_world(world, tmp_path, monkeypatch):
     from robot_lab_adapter import prepare_f100_harmonic as harmonic
 
@@ -86,11 +86,11 @@ def test_housing_margin_is_scoped_to_the_harmonic_fetch_world(world, tmp_path, m
     scene = ET.parse(staged)
     housing, pad = scene.findall(".//link[@name='flange']/collision/geometry/mesh")
     materials = scene.findall('.//collision/surface/friction/bullet')
-    assert len(materials) == (60 if world == 'mobile_fetch_lab_f100' else 0)
+    assert len(materials) == (60 if world != 'nav_empty' else 0)
     assert all(float(m.findtext('friction')) == 1. and float(m.findtext('friction2')) == .2
                for m in materials)
     assert len(scene.findall('.//friction/ode/mu')) == 60
-    assert housing.get('optimization') == ('convex_hull' if world == 'mobile_fetch_lab_f100' else None)
+    assert housing.get('optimization') == ('convex_hull' if world != 'nav_empty' else None)
     assert pad.get('optimization') is None
     for hz in (400, 500, 2000):
         harmonic.stage_display_world(source, robot, staged, (0.,) * 6, physics_hz=hz)

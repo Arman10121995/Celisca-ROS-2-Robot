@@ -1604,7 +1604,7 @@ class SimulationLauncherGui(tk.Tk):
                 continue
             harmonic_worlds = robot_config.get('harmonic_f100_worlds')
             if mode == 'display' and harmonic_worlds and not map_free and self.map_var.get() not in harmonic_worlds:
-                reasons[mode] = 'Harmonic F100 Display supports no map, Navigation Empty and Mobile fetch lab Short block for F100'
+                reasons[mode] = 'Choose no map, Navigation Empty or either Short block for F100 room in Mobile fetch lab'
                 continue
             # Robot-free / map-free runs only make sense for visualization.
             if (robot_free or map_free) and mode != "display":

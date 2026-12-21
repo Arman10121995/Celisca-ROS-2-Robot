@@ -403,10 +403,10 @@ The [PyBullet Navigation trial](pybullet-navigation-lift-2026-12-20.json)
 used the normal GUI with AMCL, A* and DWB. The block rose 31.9 mm.
 Both pads still reported contact, but the 50 mm lift request requires
 more than 40 mm of measured rise. The run stopped before Nav2 transit.
-The next PyBullet Navigation profile services the command heartbeat on
-a steady clock while advancing arm waypoints on simulation time. This
-keeps slow simulation steps from consuming the 0.5 s ownership lease.
-The Display profile retains its original clock.
+The next profile requested a steady heartbeat. The initial launch
+change read that option only in Display, where the Navigation condition
+could never hold. The later [room comparison](#short-block-room-comparison)
+confirmed this on the live node and led to a launch correction.
 
 ### Turning with the block and settling the wrist
 
@@ -449,10 +449,10 @@ was 0.00103 and 0.000012 rad. The 1.8 rad target corresponds to 103.1°,
 so both turns remained below the ideal command despite passing the
 90° minimum.
 
-The [PyBullet approach with a steady heartbeat](pybullet-navigation-approach-2026-12-20.json)
+The [next PyBullet approach](pybullet-navigation-approach-2026-12-20.json)
 stopped before descent. The base shift projected to 4.71 mm of tool
-drift after two replans. Navigation now requires half a simulated
-second at rest before reassessing the original 4 mm limit.
+drift after two replans. These early Navigation trials used the default
+timer, including the 549.48 s delivery below.
 
 ### December 20 deliveries
 
@@ -514,6 +514,45 @@ simulator odometry brackets the AMCL timestamp within 150 ms. Its
 `error_m` compares the two poses at the same time and
 `travel_to_stop_m` measures subsequent displacement. These fields
 were unavailable in this run.
+
+### Short-block room comparison
+
+The open room contains only two tables above the floor. The new
+`mobile_fetch_lab_f100_walled` keeps those tables, the block and the
+spawn unchanged. It shares the static occupancy grid of
+`mobile_fetch_lab_walled`. Its perimeter, pillar and cabinet provide
+lidar landmarks. See [generation and use](../../../tutorials/myagv-pro.md#compare-the-open-and-walled-rooms).
+
+Both preliminary PyBullet Navigation runs used a 470 mm pickup distance,
+the original AMCL settings and the default simulation timer. At startup
+the [open room](pybullet-room-open1-2026-12-20.json) returned a median
+138 of 640 beams. The [walled room](pybullet-room-walled1-2026-12-20.json)
+returned 640. During the approach, median timestamp-matched AMCL position
+errors were 10.8 and 9.5 mm respectively across eight estimates each.
+Neither run reached the loaded leg. The open-room base shifted out of
+reach and the walled run rejected 31.3 mm projected tool drift.
+
+The node's parameter service reported `steady_command_timer=false`
+on both runs. The launch now sets it on the actual Navigation node.
+The command heartbeat uses wall time while arm waypoints advance in
+simulation time. The PyBullet Nav2 pickup now aims 455 mm from the block
+to allow for chassis motion. The 370 mm clearance requirement, 5 mm
+docking tolerance and pregrasp drift checks remain in force.
+
+The [second open](pybullet-room-open2-2026-12-20.json) and
+[second walled](pybullet-room-walled2-2026-12-20.json) runs confirmed
+`steady_command_timer=true` on the running node. The open-room approach
+stopped at 4.98 mm projected tool displacement after one replan. The
+walled run stopped at 23.23 mm after two replans. The block remained on
+the pickup support. The median approach errors were 18.2 and 11.2 mm
+respectively across eight matched estimates each. None of the four
+attempts measured localization during loaded transit.
+
+The [observer](../../../../scripts/observe_fetch_localization.py) replays
+the four raw JSONL streams on the SSD. It reproduced all 36 matched
+samples and the approach statistics. A phase label is the most recently
+received task stage. Ground truth is interpolated at the AMCL timestamp
+with shortest-angle yaw and a maximum bracketing gap of 150 ms.
 
 ### Reproduce the workcell drive check
 

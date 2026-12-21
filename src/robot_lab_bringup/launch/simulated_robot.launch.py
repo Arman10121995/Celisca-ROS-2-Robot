@@ -928,6 +928,9 @@ def _build_simulation_actions(context):
     # and the whole drive block (a car's steering too) as JSON; see
     # robot_lab_utils.drive_kinematics.
     drive_config = robot_config.get("drive", {}) or {}
+    if (mode_name == 'nav' and _launch_value(context, 'simulator') == 'pybullet'
+            and robot_config.get('pybullet_nav_roller_anchors') is True):
+        drive_config = dict(drive_config, pybullet_roller_anchors=True)
     # Optional per-launch steering-pattern override for the four-wheel-
     # steered base (R5.6): ackermann (opposite-phase), in_phase, crab or
     # pivot.  Empty keeps the profile default from robots.yaml.
@@ -1135,7 +1138,7 @@ def _build_simulation_actions(context):
             harmonic_worlds = robot_config.get('harmonic_f100_worlds')
             if harmonic_worlds:
                 if ('none' if map_free else map_name) not in harmonic_worlds:
-                    raise ValueError('Experimental Harmonic F100 Display supports no map, nav_empty or mobile_fetch_lab_f100.')
+                    raise ValueError('Experimental Harmonic F100 Display supports ' + ', '.join(harmonic_worlds))
                 from robot_lab_adapter.gz_f100_display import display_actions
                 return actions + display_actions(
                     model_path, world_path, tuple(map(float, (spawn_x, spawn_y, spawn_z, spawn_roll, spawn_pitch, spawn_yaw))),
@@ -1365,13 +1368,8 @@ def _build_simulation_actions(context):
         # through the spawner's articulation contract, and only on an explicit
         # /pick_place/request.
         if robot_config.get('pick_place') and robot_config.get('articulation') and not robot_free:
-            # A loaded Nav2 graph can take over 0.5 wall seconds per 0.1 s
-            # simulated waypoint. Service the lease independently of waypoint
-            # advancement for profiles that have opted into the steady timer.
-            steady_nav = mode_name == 'nav' and robot_config['pick_place'].get('steady_nav_timer') is True
             actions.append(Node(package='robot_lab_bringup', executable='urdf_pick_place.py', output='screen',
                 parameters=[{'use_sim_time': _as_bool(use_sim_time, True), 'model_path': model_path,
-                             'steady_command_timer': steady_nav,
                              'articulation_config': json.dumps(robot_config['articulation'], sort_keys=True),
                              'pick_place_config': json.dumps(robot_config['pick_place'], sort_keys=True),
                              'rgbd_simulator': simulator,
@@ -1783,8 +1781,13 @@ def _build_simulation_actions(context):
         # transit legs in these modes (R5.9); Display keeps the straight legs.
         if (simulator != "gazebo" and robot_config.get('pick_place') and robot_config.get('articulation')
                 and not robot_free):
+            # A loaded Nav2 graph can take over 0.5 wall seconds per 0.1 s
+            # simulated waypoint. Service the lease independently of waypoint
+            # advancement for profiles that have opted into the steady timer.
+            steady_nav = mode_name == 'nav' and robot_config['pick_place'].get('steady_nav_timer') is True
             actions.append(Node(package='robot_lab_bringup', executable='urdf_pick_place.py', output='screen',
                 parameters=[{'use_sim_time': _as_bool(use_sim_time, True), 'model_path': model_path,
+                             'steady_command_timer': steady_nav,
                              'articulation_config': json.dumps(robot_config['articulation'], sort_keys=True),
                              'pick_place_config': json.dumps(robot_config['pick_place'], sort_keys=True),
                              'rgbd_simulator': simulator,

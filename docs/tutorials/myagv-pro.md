@@ -252,6 +252,62 @@ object poses and direct drive. Navigation on this backend and other
 payloads remain unqualified.
 [Setup and measured results](../status/evidence/r143-pro630-f100-2026-11-20/README.md#mounted-harmonic-test).
 
+#### Compare the open and walled rooms
+
+In **Launch**, select **Mobile fetch lab**, then choose either
+**Short block for F100** or **Short block for F100 · walled room**.
+Both put the same 40 g block on the pickup table. The walled room adds
+four walls, a cabinet and a pillar. It uses the same static grid as the
+tall-block walled room. The loose block belongs only in the physics scene.
+
+For a comparison, use **PyBullet → Navigation**, enable experimental
+workflows and keep **Simulator truth** as the object pose source. Use
+the same request in a fresh simulation for each room. After the loaded
+handoff and docking, compare **AMCL error at scan** with **Base movement
+from scan to stop**. The first value compares the estimated pose and
+simulator pose at one timestamp. The second reports how far the robot
+moved afterwards. Both are omitted when simulator poses cannot bracket
+the reading. A missing result is not a zero error.
+
+If the arm stops above the block, check **projected tool shift** and
+**object shift**. The first is the effect of base motion on the tool
+position. The second is movement of the block on the pickup table.
+The PyBullet Navigation profile leaves 15 mm of spare reach and
+uses friction anchors at the passive rollers' ground contacts.
+The rollers are still free to turn.
+
+To measure each phase, open a second terminal in the same ROS domain
+before launching the GUI session. Source ROS and the workspace there,
+then run the observer once per room. It listens to `/scan`, `/amcl_pose`,
+`/odom/ground_truth` and `/pick_place/state`. It exits when the first
+task returns to idle or the time limit expires.
+
+```bash
+source scripts/ssd_env.sh
+run_dir=$(mktemp -d "$ROBOT_LAB_RUNTIME_ROOT/fetch-observations.XXXXXXXX")
+python3 scripts/observe_fetch_localization.py --record "$run_dir/poses.jsonl" --seconds 1200 > "$run_dir/comparison.json"
+python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["phases"])' "$run_dir/comparison.json"
+```
+
+Compare `to_object` and `carry` separately. Check the sample counts,
+median lidar returns and median error in metres. Only estimates with
+matching simulator timestamps or a bracketing interval of 150 ms or
+less are included. Phase labels follow the most recent task message.
+An empty match set gives exit code 1. Replay a recording offline with
+`python3 scripts/observe_fetch_localization.py --replay "$run_dir/poses.jsonl"`.
+Use the fetch result itself to check delivery and withdrawal.
+
+To regenerate the two walled fixtures from source and refresh the installed
+map files, run these commands from the sourced workspace.
+
+```bash
+source scripts/ssd_env.sh
+python3 scripts/generate_mobile_fetch_lab_walled.py
+python3 src/robot_lab_maps/tools/gen_mjcf_worlds.py --map mobile_fetch_lab_walled --map mobile_fetch_lab_f100_walled
+colcon build --symlink-install --packages-select robot_lab_maps robot_lab_registry robot_lab_adapter robot_lab_bringup robot_lab_gui robot_lab_pybullet robot_lab_robots
+source install/setup.bash
+```
+
 #### Read the carry feedback
 
 On **Mobile arm**, watch **Measured lift** when the robot leaves the

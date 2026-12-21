@@ -23,7 +23,8 @@ NATIVE_ARM_GAINS = {
     'pro630_gripper_controller': (6., .10),
 }
 
-HARMONIC_DISPLAY_WORLDS = frozenset({'empty_world', 'nav_empty', 'mobile_fetch_lab_f100'})
+F100_FETCH_WORLDS = frozenset({'mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled'})
+HARMONIC_DISPLAY_WORLDS = F100_FETCH_WORLDS | {'empty_world', 'nav_empty'}
 
 
 def element(parent, tag, text):
@@ -286,7 +287,7 @@ def stage_display_world(source_world, robot_sdf, output, spawn, *, physics_hz=10
         body_topics[body_name] = topic
 
     robot = ET.parse(robot_sdf).find('model')
-    if name == 'mobile_fetch_lab_f100':
+    if name in F100_FETCH_WORLDS:
         # The source housing is a convex, twelve-triangle solid. Featherstone
         # gives triangle meshes a 10 mm margin, greater than the 2.7 mm of
         # planned clearance above the block. Its hull path uses 1 mm.

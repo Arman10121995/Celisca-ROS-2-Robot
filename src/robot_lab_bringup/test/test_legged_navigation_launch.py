@@ -250,6 +250,32 @@ def test_parallel_steering_samples_backward_translation():
     assert 'robot_lab_controller::ParallelSteeringCritic' in follow['FollowPath.critics']
 
 
+@pytest.mark.integration
+@pytest.mark.parametrize('mode', ['nav', 'display'])
+def test_f100_nav_timing_and_roller_settings_are_scoped_to_navigation(mode):
+    import json
+    from launch.actions import IncludeLaunchDescription
+    from launch_ros.actions import Node
+
+    robot = 'asset_elephant_myagv_pro_pro630_f100'
+    runtime = os.environ.get('ROBOT_LAB_RUNTIME_ROOT', '/workspace/molar/robot_lab_runtime')
+    if not os.path.isdir(os.path.join(runtime, 'external_assets', 'models', robot)):
+        pytest.skip('installed F100 fixture required')
+    context, actions = _build(robot_model=robot, mode=mode, simulator='pybullet',
+                              map_name='mobile_fetch_lab_f100_walled', allow_experimental_assets='true')
+    node, = [a for a in _walk(actions) if isinstance(a, Node)
+             and a._Node__node_executable == 'urdf_pick_place.py']
+    params = _parameters(context, node)
+    assert params.get('steady_command_timer', False) is (mode == 'nav')
+    simulator, = [a for a in _walk(actions) if isinstance(a, IncludeLaunchDescription)
+                  and _text(context, a.launch_description_source._LaunchDescriptionSource__location)
+                  .endswith('pybullet_simulator.launch.py')]
+    args = {_text(context, k): _text(context, v) for k, v in simulator.launch_arguments}
+    drive = json.loads(args['drive_config'])
+    assert drive.get('pybullet_roller_anchors', False) is (mode == 'nav')
+    assert params['world_path'].splitlines()[0].endswith('/mobile_fetch_lab_f100_walled.world')
+
+
 def test_holonomic_payload_overlay_provides_explicit_dwb_limits():
     import importlib.util
     from pathlib import Path

@@ -22,7 +22,7 @@ from robot_lab_utils.drive_kinematics import drive_from_config
 from robot_lab_utils.urdf_articulation import ArticulationROS, DEFAULT_BASE_MOTION_LIMITS
 
 from .gz_f100_contacts import PadNormalForces
-from .prepare_f100_harmonic import NATIVE_ARM_GAINS
+from .prepare_f100_harmonic import F100_FETCH_WORLDS, NATIVE_ARM_GAINS
 
 
 ARM_DRIVE_DEFLECTION_RAD = .05
@@ -82,7 +82,7 @@ class F100Control(Node):
         self.sent_truth = None
         self.drive_cmd = None
         self.drive_hold = None
-        self.correct_turns = bool(pad_config and pad_config['world'] == 'mobile_fetch_lab_f100')
+        self.correct_turns = bool(pad_config and pad_config['world'] in F100_FETCH_WORLDS)
         self.arm_axes = set(joints) - {leader}
         self.turn_trim = 0.
         self.stale = True

@@ -89,12 +89,26 @@ def test_dataset_static_and_dynamic_sources_share_the_installed_room_identity():
         assert groups.members(family, selectable=True) == [family, family+'_world_dynamic']
 
 
-def test_f100_fetch_fixture_shares_static_occupancy_with_the_tall_block():
+@pytest.mark.parametrize('suffix', ['', '_walled'])
+def test_f100_fetch_fixture_shares_static_occupancy_with_the_tall_block(suffix):
+    import yaml
     from robot_lab_utils.sdf_world import extract_dynamic_bodies, extract_static_shapes
 
     maps = Path(__file__).resolve().parents[2]/'robot_lab_maps/maps'
+    config = Path(__file__).resolve().parents[1]/'config'
+    profiles = yaml.safe_load((config / 'sim_maps.yaml').read_text())['maps']
+    tall_id, short_id = 'mobile_fetch_lab' + suffix, 'mobile_fetch_lab_f100' + suffix
+    assert profiles[tall_id]['map'] == profiles[short_id]['map']
+    assert (maps.parent / profiles[short_id]['map']['path']).is_file()
+    assert (maps.parent / profiles[short_id]['mujoco']['xml_path']).is_file()
+    registry = maps.parents[1] / 'robot_lab/robot_lab_registry/config/environments.yaml'
+    entry, = [e for e in yaml.safe_load(registry.read_text()) if e['id'] == short_id]
+    assert entry['occupancy_yaml'] == profiles[short_id]['map']['path']
+    assert entry['world_file'] == 'robot_lab_maps/' + profiles[short_id]['gazebo']['world_path']
+    groups = AssetGroups('maps', profiles, load_group_definitions(config / 'asset_groups.yaml'))
+    assert short_id in groups.members('mobile_fetch_lab', selectable=True)
     original, short = [maps/name/'worlds'/f'{name}.world' for name in
-                       ('mobile_fetch_lab', 'mobile_fetch_lab_f100')]
+                       (tall_id, short_id)]
     first, _ = extract_static_shapes(str(original), lambda uri, base: '', exclude_dynamic=True)
     second, _ = extract_static_shapes(str(short), lambda uri, base: '', exclude_dynamic=True)
     assert first == second

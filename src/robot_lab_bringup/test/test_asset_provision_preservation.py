@@ -98,7 +98,8 @@ def test_f100_backend_options_are_opt_in_and_keep_source_controls():
     assert 'steady_nav_timer' not in mujoco['pick_place']
     assert gazebo['supported_modes_by_simulator']['gazebo'] == ['display']
     assert gazebo['pick_place']['mobile']['align_live_grasp'] is True
-    assert gazebo['pick_place_maps'] == ['mobile_fetch_lab_f100']
+    assert gazebo['pick_place_maps'] == ['mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled']
+    assert set(gazebo['pick_place_maps']) <= set(gazebo['harmonic_f100_worlds'])
     assert bullet['drive'] == {'type': 'mecanum', 'pybullet_solver_iterations': 100,
                                'pybullet_noncontact_iterations': 4}
     assert bullet['articulation']['joints'] == profile['articulation']['joints']

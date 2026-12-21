@@ -34,6 +34,15 @@ def test_parent_models_are_unchanged():
     assert set(walled) - set(parent) == {'wall_south', 'wall_north', 'wall_west', 'wall_east', 'pillar', 'cabinet'}
 
 
+def test_walled_f100_keeps_short_block_and_identical_landmarks():
+    parent = _models(MAPS / 'mobile_fetch_lab_f100')
+    walled = _models(MAPS / 'mobile_fetch_lab_f100_walled')
+    assert {name: walled[name] for name in parent} == parent
+    tall = _models(WALLED)
+    assert set(walled) == set(tall)
+    assert {name for name in walled if walled[name] != tall[name]} == {'fetch_block'}
+
+
 def test_grid_keeps_parent_cells_and_maps_the_room():
     parent, meta = _grid(PARENT)
     walled, walled_meta = _grid(WALLED)

@@ -531,6 +531,30 @@ def test_dock_recovery_keeps_the_oriented_base_and_target_clear(pick_place):
     assert not node._can_recover_dock([desk], goal)
 
 
+def test_pickup_margin_is_scoped_to_nav2_and_preserves_table_clearance(pick_place):
+    from robot_lab_mujoco.arm_pick_place import Box
+
+    node = object.__new__(pick_place.PickPlace)
+    node.mobile = dict(pick_place.MOBILE_DEFAULTS, reach=.47, nav_pick_reach=.455, base_radius=.37)
+    node.base_pose = (0., 0., 0., 0.)
+    node.truth = {'block': (1.36, 0., .545)}
+    table = Box('pickup', (1.6, 0., .25), (1., 0., 0., 0.), (.6, 1., .5))
+    node.supports = {'pickup': table}
+    node.drive_obstacles = [table]
+    task = dict(object='block', table='pickup', transit='straight')
+    assert node._pick_standoff(task)[0] == pytest.approx(.89)
+    task['transit'] = 'nav2'
+    stop = node._pick_standoff(task)
+    assert stop[0] == pytest.approx(.905)
+    assert node._route(task, stop, node.base_pose, 0., .37)
+    node.mobile['nav_pick_reach'] = .40
+    with pytest.raises(ValueError, match='clear of pickup'):
+        node._route(task, node._pick_standoff(task), node.base_pose, 0., .37)
+    node.mobile['nav_pick_reach'] = float('nan')
+    with pytest.raises(ValueError, match='nominal reach'):
+        node._pick_standoff(task)
+
+
 def test_direct_mobile_legs_check_primitive_obstacles_and_keep_nav2_transit(pick_place):
     from robot_lab_mujoco.arm_pick_place import Box
 

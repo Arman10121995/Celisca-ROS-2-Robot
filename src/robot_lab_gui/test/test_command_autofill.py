@@ -1217,6 +1217,8 @@ def test_px4_preserves_every_installed_world_and_autofills_flight(app):
         assert 'world_name:='+world_name in app.command_var.get()
         if world == 'mobile_fetch_lab_can':
             assert 'map_yaml:=maps/mobile_fetch_lab/maps/map.yaml' in app.command_var.get()
+        if world == 'mobile_fetch_lab_f100_walled':
+            assert 'map_yaml:=maps/mobile_fetch_lab_walled/maps/map.yaml' in app.command_var.get()
         assert 'mode:=flight' in app.command_var.get()
 
 

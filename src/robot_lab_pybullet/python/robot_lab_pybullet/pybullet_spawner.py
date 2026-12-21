@@ -1323,6 +1323,15 @@ class PyBulletSpawner(Node):
         # numbers in robot_lab_utils.urdf_joints).
         self._driven_assembly_joints = driven_assembly_joints(
             urdf, self._drive.wheel_joints)
+        if self._drive.kind == 'mecanum' and wheel_config.get('pybullet_roller_anchors') is True:
+            # Resist tangential contact creep while the arm is extended. A
+            # friction anchor acts on the contact patch, never the roller axle.
+            rollers = [self._joint_idx[name] for name in sorted(self._driven_assembly_joints)
+                       if name in self._joint_idx and
+                       p.getJointInfo(self._robot_id, self._joint_idx[name])[2] == p.JOINT_REVOLUTE]
+            for index in rollers:
+                p.changeDynamics(self._robot_id, index, frictionAnchor=True)
+            self.get_logger().info('Passive roller friction anchors: %d' % len(rollers))
         if self._hold_joints:
             self._hold_pose = {}
             for jn in self._joint_names:

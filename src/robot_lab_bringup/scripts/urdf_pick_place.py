@@ -868,7 +868,12 @@ class PickPlace(Node):
     def _pick_standoff(self, task):
         from robot_lab_mujoco.arm_pick_place import standoff
         table = self.supports[task['table']]
-        x, y, yaw, depth = standoff(table, self.truth[task['object']][:2], self.mobile['reach'], self.base_pose[:2])
+        reach = self.mobile['reach']
+        if task.get('transit') == 'nav2' and 'nav_pick_reach' in self.mobile:
+            reach = float(self.mobile['nav_pick_reach'])
+            if not 0. < reach <= self.mobile['reach']:
+                raise ValueError('Nav2 pickup distance must be positive and within the nominal reach')
+        x, y, yaw, depth = standoff(table, self.truth[task['object']][:2], reach, self.base_pose[:2])
         if depth > self.mobile['max_depth']:
             raise ValueError('object %.2f m inside the table edge; out of reach (%.2f m)' % (depth, self.mobile['max_depth']))
         return self._mounted((x, y, yaw))

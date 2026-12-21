@@ -26,7 +26,7 @@ def test_f100_experimental_workcell_screens_match_their_reports():
     verified = set()
     for backend, profile in profiles.items():
         for screen in profile.get('runtime_screens', []):
-            if 'mobile_fetch_lab_f100' not in screen['maps']:
+            if not {'mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled'}.intersection(screen['maps']):
                 continue
             mode = screen['mode']
             assert screen['backend'] == backend
