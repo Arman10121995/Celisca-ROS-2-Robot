@@ -2164,9 +2164,12 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   Ground-contact friction anchors kept the rollers free to rotate. The
   scan-time AMCL error was 19.6 mm at handoff. Docking still uses simulator
   feedback. The open and walled fixtures share the same pickup geometry.
-- **In progress:** measure both rooms with the same controller. PyBullet
-  Display and Navigation can also use an independent overhead RGB-D stream
-  for the pickup. Check the camera fit, loaded transit and withdrawal.
+- **Open room comparison.** The same controller delivered and withdrew
+  in 488.67 s. During carry, median lidar returns were 166/640 in the
+  open room and 640/640 in the walled room. AMCL error at the handoff
+  scan was 128.7 mm in the open room.
+- **In progress:** PyBullet Display and Navigation can use an independent
+  overhead RGB-D stream for pickup. Check camera-guided delivery and withdrawal.
 - **Remaining implementation:** improve open-room localization before
   relying on AMCL for docking. Extend object, camera and backend coverage.
 - **How to do it:** preserve the vendor flange and follower transforms, one

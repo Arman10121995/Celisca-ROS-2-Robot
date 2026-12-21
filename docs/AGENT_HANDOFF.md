@@ -1,5 +1,19 @@
 # Agent Handoff Protocol
 
+December 21 F100 follow-up. Start in **PyBullet → Navigation → Mobile
+fetch lab → Short block for F100 · walled room**. Enable experimental
+workflows and see the [room comparison](status/evidence/r143-pro630-f100-2026-11-20/README.md#december-21-pybullet-navigation).
+Both short-block rooms passed with simulator object poses. Keep the
+455 mm pickup distance, steady command timer and 60 passive roller
+contact anchors scoped to PyBullet Navigation. To measure a camera
+run use `scripts/qualify_urdf_arm_gui.py` with `--pose-source rgbd`,
+`--experimental --mode nav --simulator pybullet`, the F100 robot,
+`--map mobile_fetch_lab_f100_walled --pick-place fetch_block drop_table`,
+`--task-timeout 840` and a fresh SSD output folder. Inspect the fitted
+pose, both pad forces at close, measured rise, loaded action and withdrawal.
+The independent [observer](tutorials/myagv-pro.md#compare-the-open-and-walled-rooms)
+can run on the same isolated ROS domain before launch.
+
 December 20 F100 follow-up. [Harmonic and Isaac](status/evidence/r143-pro630-f100-2026-11-20/README.md#december-20-deliveries)
 completed the GUI delivery on `mobile_fetch_lab_f100`. Keep the 1000 Hz
 Harmonic step, low transverse roller friction, measured flange alignment

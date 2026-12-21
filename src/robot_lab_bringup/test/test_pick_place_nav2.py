@@ -284,6 +284,23 @@ def test_world_loads_scaled_mesh_parts_as_obstacles_and_reports_missing_meshes(p
     assert node.drive_obstacles[0].size[:2] == pytest.approx([.2, .4])
 
 
+def test_preload_requires_three_strong_samples_but_does_not_change_hold_threshold(pick_place, monkeypatch):
+    node = object.__new__(pick_place.PickPlace)
+    node.task = {'object': 'block'}
+    node.min_pad_force, node.min_close_pad_force = .1, 1.
+    node.truth, node.truth_at = {'block': [0., 0., .5]}, 10.
+    monkeypatch.setattr(pick_place, '_now', lambda: 10.)
+    stage = dict(name='close')
+    loads = {'left': .14, 'right': 4.77}
+    contacts = {'normal_force_n': {'block': loads}}
+    node.state = {'grip_contacts': contacts}
+    for i, load in enumerate((2., 2., .14, 2., 2., 2.)):
+        contacts['sim_time_s'] = 1. + i/10
+        loads['left'] = load
+        assert node._pad_check('block')['passed']
+        assert node._pads_settled(stage) == (i == 5)
+
+
 def test_pad_settling_needs_independent_bilateral_load_and_stable_payload(pick_place, monkeypatch):
     node = object.__new__(pick_place.PickPlace)
     node.task = {'object': 'block'}

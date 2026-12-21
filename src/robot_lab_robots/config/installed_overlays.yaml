@@ -129,6 +129,12 @@ robots:
             task: F100 short-block delivery repeated with verified withdrawal (direct drive)
           - backend: pybullet
             mode: nav
+            maps: [mobile_fetch_lab_f100]
+            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-room-open3-2026-12-21.json]
+            model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
+            task: F100 Nav2 delivery with simulator poses. Try the walled room for more lidar landmarks
+          - backend: pybullet
+            mode: nav
             maps: [mobile_fetch_lab_f100_walled]
             reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-room-walled3-2026-12-21.json]
             model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
@@ -157,6 +163,8 @@ robots:
         pick_place:
           steady_nav_timer: true
           overhead_pickup: true
+          # Before lift require three samples above the weak 0.14 N pinch.
+          min_close_pad_force_n: 1.0
           retry_shifted_grasp: true
           mobile:
             # Leave 15 mm of reach for chassis drift while the arm unfolds.

@@ -1,5 +1,13 @@
 # Current Robot Lab status
 
+December 21 F100. Both [PyBullet Navigation deliveries](evidence/r143-pro630-f100-2026-11-20/README.md#december-21-pybullet-navigation)
+using simulator object poses completed with verified withdrawal. The
+walled variant reduced AMCL error at the handoff scan from 128.7 to
+19.6 mm in this pair. Final docking used simulator feedback. The
+[overhead camera](../tutorials/myagv-pro.md#measure-the-pickup-with-the-overhead-camera)
+has a live preview and a separate stream from the onboard camera.
+The first camera-guided run stopped at 39.0 mm of lift.
+
 December 20 F100. [Gazebo Harmonic and Isaac](evidence/r143-pro630-f100-2026-11-20/README.md#december-20-deliveries)
 completed the experimental short-block GUI delivery using direct drive
 and simulator poses. Both blocks stayed on the support through withdrawal.

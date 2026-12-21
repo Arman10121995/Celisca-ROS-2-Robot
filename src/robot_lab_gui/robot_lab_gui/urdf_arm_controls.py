@@ -18,6 +18,7 @@ from robot_lab_utils.urdf_articulation import grip_aperture_interpolate, grip_ap
 
 from .molar_controls import BACKENDS, MODES, SCHEMA, MolarControls, finite, validate_identity
 from . import molar_controls
+from .pickup_preview import PickupPreview
 from .workspace_ui import ScrollPanel
 
 try:
@@ -320,6 +321,10 @@ class UrdfArmControls(MolarControls):
         ttk.Label(frame, textvariable=self.pick_status, wraplength=290, justify='left').grid(
             row=5, column=0, columnspan=2, sticky='ew')
 
+        self.pickup_preview = PickupPreview(frame)
+        self.pickup_preview.grid(row=6, column=0, columnspan=2, sticky='ew')
+        self.pickup_preview.grid_remove()
+
     def pick_supported(self):
         profile = self.app._robot_config()
         maps = profile.get('pick_place_maps')
@@ -393,6 +398,8 @@ class UrdfArmControls(MolarControls):
     def update_pick_place(self):
         fresh = self.pick_fresh()
         state = self.pick_state if fresh else {}
+        overhead = state.get('mobile') and state.get('workcell_rgbd') and self.owned()
+        self.pickup_preview.bind_camera(self.node if overhead else None)
         for box, variable, values in ((self.pick_object_box, self.pick_object, state.get('objects', [])),
                                       (self.pick_support_box, self.pick_support, state.get('supports', []))):
             if list(box['values']) != list(values):
@@ -482,6 +489,9 @@ class UrdfArmControls(MolarControls):
                 if perceived.get('frames_used') and isinstance(perceived.get('spread_m'), (float, int)):
                     text += '\nRGB-D · %d frames · %.1f mm spread' % (
                         perceived['frames_used'], 1000 * perceived['spread_m'])
+                    error = perceived.get('error_m')
+                    if type(error) in (float, int) and math.isfinite(error) and error >= 0.:
+                        text += '\nPickup estimate vs simulator · %.1f mm' % (1000 * error)
                 if result.get('receipt'):
                     text += '\n' + result['receipt']
             elif mobile and state.get('phase') == 'executing':
@@ -703,6 +713,7 @@ class UrdfArmControls(MolarControls):
 
     def stop(self, reason='Stop requested; holding measured arm and revoking its plan.'):
         self.plan_request = ''
+        self.pickup_preview.bind_camera(None)
         return super().stop(reason)
 
     def jog(self, name, sign):

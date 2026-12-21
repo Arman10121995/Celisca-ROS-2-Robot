@@ -256,6 +256,10 @@ payloads remain unqualified.
 
 In **Launch**, select **Mobile fetch lab**, then choose either
 **Short block for F100** or **Short block for F100 · walled room**.
+Start with the **walled room**. In [one PyBullet comparison](../status/evidence/r143-pro630-f100-2026-11-20/README.md#december-21-pybullet-navigation)
+both deliveries passed, with 19.6 mm of AMCL error at the handoff scan
+in the walled room and 128.7 mm in the open room.
+
 Both put the same 40 g block on the pickup table. The walled room adds
 four walls, a cabinet and a pillar. It uses the same static grid as the
 tall-block walled room. The loose block belongs only in the physics scene.
@@ -297,7 +301,7 @@ An empty match set gives exit code 1. Replay a recording offline with
 `python3 scripts/observe_fetch_localization.py --replay "$run_dir/poses.jsonl"`.
 Use the fetch result itself to check delivery and withdrawal.
 
-#### Measure the pickup with the overhead camera
+### Measure the pickup with the overhead camera
 
 In either **Short block for F100** room, choose the experimental F100
 profile and **PyBullet → Navigation** or **PyBullet → Display**.
@@ -308,11 +312,24 @@ RGB and depth samples and checks the measured block dimensions. A missing
 or unstable observation stops the task. The camera estimate supplies the
 grasp pose. The place pose uses the grasp offset and measured tool motion.
 
+Enable **Show overhead pickup camera** to see the table in the panel.
+The arm can obscure the block during closure. The pose is measured
+before the arm reaches across the table. Hide the preview to stop its
+image subscription. The fetch still requests images when needed.
+
+Check the frame spread and the difference between the estimate and
+simulator feedback in the result. A stable fit alone does not prove a
+secure grasp. The PyBullet F100 waits for at least 1 N of load on each
+pad over three samples before lifting. For the default 50 mm lift the
+block must rise more than 40 mm.
+
 This camera looks down at the pickup table from 0.97 m above the floor.
 Use `/pickup_camera/rgb/image_raw`, `/pickup_camera/depth/image_raw` and
 `/pickup_camera/rgb/camera_info` for inspection. The base camera stays
 on `/oakd`. The table approach, final docking and task checks still use
 simulator feedback. The camera measures the block at pickup only.
+
+### Regenerate the workcells
 
 To regenerate the two walled fixtures from source and refresh the installed
 map files, run these commands from the sourced workspace.

@@ -577,6 +577,43 @@ was 103.3 mm, a different measurement. The final dock used simulator
 odometry. The launch started from `1dd70396` plus the recorded source
 changes. The pickup and contact changes are committed in `246f9cb8`.
 
+The [open-room GUI delivery](pybullet-room-open3-2026-12-21.json) also
+completed with the same drive, gripper, timer and docking settings.
+Both used the default AMCL parameters, simulator poses for the object
+and the same block and tables. Each row represents one complete run.
+The two GUI builds differ in feedback shown on failed approaches.
+
+| Room | Median returns during carry | Matched carry samples | Median carry error | AMCL error at handoff scan | Travel from scan to stop | Lift | Duration |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Open | 166 / 640 | 27 | 128.7 mm | 128.7 mm | 0.3 mm | 46.7 mm | 488.67 s |
+| Walled | 640 / 640 | 26 | 17.6 mm | 19.6 mm | 0.6 mm | 46.4 mm | 493.51 s |
+
+The open-room offset was already present at scan time. The short delay
+while the base stopped explains little of the difference. Use the walled
+room to start learning the task. Use the open room to study how the
+filter behaves with sparse landmarks. Both runs used simulator odometry
+for direct docking and measured zero release shift at recorded precision.
+
+### Overhead pickup in PyBullet
+
+[First Navigation attempt](pybullet-room-walled4-2026-12-21.json) on
+`mobile_fetch_lab_f100_walled`, revision `c9977f81`. The fitted centre
+from three RGB-D samples matched the simulator centre to the recorded
+0.1 mm precision. The optical frame was `workcell_rgbd_optical_frame`.
+The base had moved during the arm approach. The planner reused the
+camera estimate and updated the base transform once. The closing check
+accepted 0.143 N on the left pad and 4.773 N on the right. Lift reached
+39.0 mm of the 50 mm request and the task stopped before transit.
+
+The PyBullet F100 profile now requires at least 1 N on **each** pad
+through three distinct contact samples before lifting. The earlier
+successful open and walled runs ended closure with at least 1.92 N and
+2.57 N respectively. This is a simulator setting. The existing carry,
+stability and lift requirements are unchanged. The GUI's optional
+preview received a live 260 × 195 view of the pickup table during the
+lift and unsubscribed on close. A visible image alone does not establish
+a successful grasp.
+
 ### Reproduce the workcell drive check
 
 Use an idle Jetson with the Harmonic controller provisioned, the ROS

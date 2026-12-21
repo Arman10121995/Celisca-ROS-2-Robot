@@ -326,6 +326,11 @@ def test_camera_pose_source_is_offered_only_when_the_node_has_it(panel, model):
     panel.receive_pick_place(SimpleNamespace(data=json.dumps(state)))
     panel.update_pick_place()
     assert '4 frames · 1.2 mm spread' in panel.pick_status.get()
+    assert 'Pickup estimate' not in panel.pick_status.get()
+    state['last_result']['perceived']['error_m'] = .0003
+    panel.receive_pick_place(SimpleNamespace(data=json.dumps(state)))
+    panel.update_pick_place()
+    assert 'Pickup estimate vs simulator · 0.3 mm' in panel.pick_status.get()
 
 
 def test_mobile_node_labels_the_section_as_fetch(panel, model):
@@ -451,3 +456,31 @@ def test_gripper_presets_are_explicit_and_held_joints_are_excluded_from_plans(pa
     opening.set(61.)
     button.invoke()
     panel.pub.publish.assert_not_called()
+
+
+def test_pickup_preview_is_opt_in_and_drops_stale_frames(panel, model):
+    pytest.importorskip('sensor_msgs.msg')
+    pytest.importorskip('PIL.ImageTk')
+    profile = {'articulation': CONFIG, 'pick_place': {'arm_joints': [J1, J2], 'mobile': {}}}
+    panel.app._robot_config = lambda: profile
+    activate(panel, model)
+    state = dict(schema='robot_lab.pick_place_state.v1', phase='idle', mobile=True,
+                 workcell_rgbd=True, objects=['fetch_block'], supports=['drop_table'])
+    panel.receive_pick_place(SimpleNamespace(data=json.dumps(state)))
+    panel.update_pick_place()
+    view = panel.pickup_preview
+    assert view.node is panel.node and view.subscription is None
+    view.toggle.invoke()
+    assert panel.node.create_subscription.call_args.args[1] == '/pickup_camera/rgb/image_raw'
+    frame = SimpleNamespace(encoding='rgb8', width=2, height=2, step=8, data=bytes(16))
+    view.receive(frame)
+    assert view.photo.width() == view.photo.height() == 2
+    view.last_frame -= 4.
+    panel.update_pick_place()
+    assert view.photo is None
+    view.receive(frame)
+    subscription = view.subscription
+    panel.pick_received -= 3.
+    panel.update_pick_place()
+    panel.node.destroy_subscription.assert_called_once_with(subscription)
+    assert not view.enabled.get() and view.photo is None and view.subscription is None
