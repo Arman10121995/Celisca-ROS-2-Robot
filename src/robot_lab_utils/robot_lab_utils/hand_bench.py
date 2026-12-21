@@ -58,8 +58,9 @@ def _box(link, size, xyz, colour):
     ET.SubElement(material, 'color', rgba=colour)
 
 
-def bench_description(hand, source_urdf, mesh_root, name):
-    """Source hand URDF text -> bench URDF text with absolute mesh paths."""
+def prepared_hand(hand, source_urdf, mesh_root):
+    """Source hand URDF text -> its <robot> element with identifier names and absolute mesh paths, the source's own
+    world link dropped (shared by the bench and the arm mount, hand_arm)."""
     source = ET.fromstring(source_urdf)
     if hand.source_world_joint:
         joint = next((j for j in source.findall('joint') if j.get('name') == hand.source_world_joint), None)
@@ -93,6 +94,24 @@ def bench_description(hand, source_urdf, mesh_root, name):
         if filename.startswith(('/', 'package://', 'file://')) or '..' in filename:
             raise ValueError('Unexpected %s mesh path: %s' % (hand.label, filename))
         mesh.set('filename', str(mesh_root/filename))
+    return source
+
+
+def friction_blocks(hand, source):
+    """The hand's declared link friction as Gazebo <mu1>/<mu2> blocks, read by the PyBullet and Isaac bridges."""
+    blocks = []
+    for link in source.findall('link'):
+        if link.find('collision') is not None:
+            gazebo = ET.Element('gazebo', reference=link.get('name'))
+            for tag in ('mu1', 'mu2'):
+                ET.SubElement(gazebo, tag).text = '%g' % hand.friction
+            blocks.append(gazebo)
+    return blocks
+
+
+def bench_description(hand, source_urdf, mesh_root, name):
+    """Source hand URDF text -> bench URDF text with absolute mesh paths."""
+    source = prepared_hand(hand, source_urdf, mesh_root)
     robot = ET.Element('robot', name=name)
     world = ET.SubElement(robot, 'link', name='world')
     post = ET.SubElement(robot, 'link', name='bench_post')
@@ -111,13 +130,9 @@ def bench_description(hand, source_urdf, mesh_root, name):
     ET.SubElement(joint, 'limit', lower='%g' % LIFT_RANGE[0], upper='%g' % LIFT_RANGE[1],
                   effort='%g' % LIFT_EFFORT, velocity='%g' % LIFT_VELOCITY)
     ET.SubElement(joint, 'dynamics', damping='0', friction='0')
-    for element in source:
+    blocks = friction_blocks(hand, source)
+    for element in (*source, *blocks):
         robot.append(element)
-    for link in source.findall('link'):
-        if link.find('collision') is not None:
-            gazebo = ET.SubElement(robot, 'gazebo', reference=link.get('name'))
-            for tag in ('mu1', 'mu2'):
-                ET.SubElement(gazebo, tag).text = '%g' % hand.friction
     joint = ET.SubElement(robot, 'joint', name='hand_mount', type='fixed')
     ET.SubElement(joint, 'parent', link='hand_carriage'); ET.SubElement(joint, 'child', link=hand.root_link)
     ET.SubElement(joint, 'origin', xyz='%g %g %g' % hand.mount_xyz, rpy='%g %g %g' % hand.mount_rpy)
@@ -130,17 +145,31 @@ def servo(effort, velocity):
                 kp=40.*float(effort), kd=round(8.*math.sqrt(float(effort)), 6))
 
 
-def articulation(hand, description):
-    """robot_lab.urdf_articulation.v1 contract over the bench lift and the hand's source finger joints."""
+def hand_servos(hand, description):
+    """The declared lab servos of the hand's source finger joints, with their source limits."""
     joints = {j.get('name'): j for j in ET.fromstring(description).findall('joint')}
     entries = {}
     declared = dict(hand.efforts)
-    for name in (LIFT, *hand.finger_joints):
+    for name in hand.finger_joints:
         limit = joints[name].find('limit')
-        effort = float(limit.get('effort')) if name == LIFT else min(declared.get(name, hand.effort), float(limit.get('effort')))
+        effort = min(declared.get(name, hand.effort), float(limit.get('effort')))
         entries[name] = dict(servo(effort, limit.get('velocity')),
                              lower=float(limit.get('lower')), upper=float(limit.get('upper')))
-    home = {name: min(max(0., spec['lower']), spec['upper']) for name, spec in entries.items()}
+    return entries
+
+
+def hand_home(entries):
+    """Home of the hand joints: zero, or the nearest bound when the source range excludes zero."""
+    return {name: min(max(0., spec['lower']), spec['upper']) for name, spec in entries.items()}
+
+
+def articulation(hand, description):
+    """robot_lab.urdf_articulation.v1 contract over the bench lift and the hand's source finger joints."""
+    limit = next(j for j in ET.fromstring(description).findall('joint') if j.get('name') == LIFT).find('limit')
+    entries = {LIFT: dict(servo(float(limit.get('effort')), limit.get('velocity')),
+                          lower=float(limit.get('lower')), upper=float(limit.get('upper')))}
+    entries.update(hand_servos(hand, description))
+    home = hand_home(entries)
     home[LIFT] = LIFT_RANGE[1]
     return dict(schema='robot_lab.urdf_articulation.v1', panel='arm', home=home, joints=entries, couplings={},
                 grip_joints=list(hand.grip))

@@ -1,0 +1,119 @@
+"""Arm transport planning for a bench hand on a URDF arm (R5.8, hand_transport.py, 2026-12-21)."""
+import glob
+import json
+import math
+import os
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+import numpy as np
+import pytest
+
+mujoco = pytest.importorskip("mujoco")
+
+from robot_lab_mujoco import hand_transport  # noqa: E402
+from robot_lab_mujoco.arm_pick_place import ArmScene, Box, PlanningError  # noqa: E402
+
+WORLD = Path(__file__).resolve().parents[2]/'robot_lab_maps/maps/allegro_fer_transport/worlds/allegro_fer_transport.world'
+MODELS = '/workspace/molar/robot_lab_runtime/external_assets/models/asset_allegro_fer/*/robot.urdf'
+# Measured closed Allegro angles from the PyBullet round (results/pybullet-*.json): the middle finger's middle joint
+# stopped by the post at -0.014 against its 0.4 target.
+CLOSED = dict(joint_1_0=1.569, joint_2_0=.4, joint_3_0=.398, joint_5_0=1.566, joint_6_0=-.014, joint_7_0=.395,
+              joint_9_0=1.567, joint_10_0=.4, joint_11_0=.396, joint_12_0=.8, joint_13_0=.405, joint_14_0=1.184,
+              joint_15_0=1.15)
+
+
+def test_tool_frame_follows_fixed_joints_into_the_merged_body():
+    robot = ET.Element('robot', name='r')
+    for name in ('base', 'flange', 'plate'):
+        ET.SubElement(robot, 'link', name=name)
+    for name, parent, child, xyz, rpy in (('f', 'base', 'flange', '0 0 0.107', '0 0 0'),
+                                          ('p', 'flange', 'plate', '0 0 0.01', '%r 0 0' % math.pi)):
+        joint = ET.SubElement(robot, 'joint', name=name, type='fixed')
+        ET.SubElement(joint, 'parent', link=parent); ET.SubElement(joint, 'child', link=child)
+        ET.SubElement(joint, 'origin', xyz=xyz, rpy=rpy)
+    body, offset, quat = hand_transport.tool_frame(ET.tostring(robot, encoding='unicode'), {'base'}, 'plate')
+    assert body == 'base' and offset == pytest.approx((0., 0., .117))
+    assert np.abs(quat) == pytest.approx((0., 1., 0., 0.), abs=1e-9)
+    with pytest.raises(ValueError, match='not fixed'):
+        hand_transport.tool_frame(ET.tostring(robot, encoding='unicode').replace('type="fixed"', 'type="revolute"', 1),
+                                  {'nothing'}, 'plate')
+
+
+@pytest.fixture(scope='module')
+def scene_parts():
+    found = sorted(glob.glob(MODELS), key=os.path.getmtime)
+    if not found:
+        pytest.skip('the provisioned asset_allegro_fer is needed (scripts/provision_hand_arm.py allegro)')
+    try:
+        from robot_lab_mujoco.mujoco_spawner import _build_mjcf_from_urdf
+        from robot_lab_utils import allegro_bench, hand_arm
+    except Exception:  # noqa: BLE001
+        pytest.skip('the installed packages are needed')
+    description = Path(found[-1]).read_text()
+    contract = json.loads((Path(found[-1]).parent/'integration.json').read_text())['articulation']
+    mjcf = _build_mjcf_from_urdf(description, {}, robot_name='hand_transport_robot')
+    model = mujoco.MjModel.from_xml_string(mjcf)
+    tool, offset, quat = hand_transport.tool_frame(description, {model.body(i).name for i in range(model.nbody)},
+                                                   hand_arm.ADAPTER)
+    spec = hand_transport.arm_spec(contract, hand_arm.FER.joints, allegro_bench.FINGER_JOINTS, tool, offset, quat)
+    return mjcf, spec, contract
+
+
+def scene_for(scene_parts):
+    mjcf, spec, _contract = scene_parts
+    boxes = {}
+    for model in ET.parse(WORLD).getroot().iter('model'):
+        size = model.find('.//collision/geometry/box/size')
+        if size is not None:
+            boxes[model.get('name')] = ([float(v) for v in model.findtext('pose').split()[:3]], [float(v) for v in size.text.split()])
+    obstacles = [hand_transport.support_box(n, *boxes[n]) for n in ('pick_post', 'place_post')]
+    obstacles.append(Box('ground_plane', *boxes['ground_plane'][:1], [1., 0., 0., 0.], boxes['ground_plane'][1], floor=True))
+    return ArmScene(mjcf, spec, obstacles, Box('grasp_block', boxes['grasp_block'][0], [1., 0., 0., 0.], boxes['grasp_block'][1]))
+
+
+def test_the_transport_plans_from_the_measured_grasp(scene_parts):
+    _mjcf, spec, contract = scene_parts
+    scene = scene_for(scene_parts)
+    home = {n: contract['home'][n] for n in spec.arm_joints}
+    opened = {n: contract['home'][n] for n in spec.finger_joints}
+    block = np.array([.45, -.15, .225])
+    offset = np.array((-.028, 0., .0694))
+    plan = hand_transport.plan_approach(scene, home, home, opened, block+offset)
+    grasp = plan['down_to_grasp'][-1]
+    scene.set_joints(dict(grasp, **opened))
+    assert scene.tcp()[0] == pytest.approx(block+offset, abs=.003)
+    fingers = dict(opened, **CLOSED)
+    assert hand_transport.support_fingers(scene, grasp, fingers, 'pick_post') >= {'joint_6_0'}
+    lift = hand_transport.plan_lift(scene, grasp, fingers, 'pick_post')['lift']
+    scene.set_joints(dict(lift[-1], **fingers))
+    assert scene.tcp()[0][2] == pytest.approx(block[2]+offset[2]+.05, abs=.003)
+    # Planned at the closing target, the middle finger's tip would come down on the place post's edge; the set-down
+    # moves until the hand keeps PLACE_CLEARANCE_M from it and the block's centre stays over the post.
+    grip = dict(fingers, joint_6_0=CLOSED['joint_6_0']+.05)
+    transfer = hand_transport.plan_transfer(scene, lift[-1], grip, np.array([.45, .15, .225])+offset, 'pick_post', 'place_post')
+    dx, dy = transfer['place_offset']
+    assert math.hypot(dx, dy) <= hand_transport.PLACE_SEARCH_M + 1e-9 and abs(dx) <= .015-hand_transport.SUPPORT_INSET_M
+    assert hand_transport._support_gap(scene, transfer['lower'], grip, 'place_post') >= hand_transport.PLACE_CLEARANCE_M
+    departure = hand_transport.plan_departure(scene, transfer['lower'][-1], home, opened, 'place_post')
+    assert departure['return_home'][-1] == home
+
+
+def test_an_open_hand_may_not_sweep_through_the_released_block(scene_parts):
+    _mjcf, spec, contract = scene_parts
+    scene = scene_for(scene_parts)
+    home = {n: contract['home'][n] for n in spec.arm_joints}
+    opened = {n: contract['home'][n] for n in spec.finger_joints}
+    plan = hand_transport.plan_approach(scene, home, home, opened, np.array([.45, -.15, .225])+(-.028, 0., .0694))
+    grasp = plan['down_to_grasp'][-1]
+    # The released block where the open middle finger is: a collision unless the hand holds it (the December 21 home
+    # move tilted the open hand through the block it had just set down).
+    scene.set_joints(dict(grasp, **opened))
+    m = scene.model
+    body = int(m.jnt_bodyid[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, 'joint_6_0')])
+    finger = next(g for g in scene.finger_geoms if int(m.geom_bodyid[g]) == body)
+    scene.move_object(scene.data.geom_xpos[finger].copy(), [1., 0., 0., 0.])
+    assert hand_transport._hits(scene, object_clearance=False)
+    assert not hand_transport._hits(scene, object_clearance=False, holding=True)
+    with pytest.raises(PlanningError):
+        hand_transport._segment(scene, grasp, home, opened)

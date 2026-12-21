@@ -181,6 +181,23 @@
   size: {x: 4.0, y: 4.0, z: 0.31}
   seed: 1
   world_file: robot_lab_maps/maps/allegro_bench/worlds/allegro_bench.world
+- id: allegro_fer_transport
+  name: Allegro arm transport
+  description: Franka FER arm with the bench Allegro hand (R5.8 arm transport) - a loose 50 mm, 100 g cube on a 30 mm post at (0.45, -0.15), carried to a second 30 mm post at (0.45, 0.15)
+  dimension: 3D
+  dynamics: {dynamic_obstacles: false, static_obstacles: true}
+  ground_truth_available: true
+  ros_package: robot_lab_maps
+  simulator: pybullet
+  simulators: [pybullet, isaac]
+  source: {license: Apache-2.0, repository: internal}
+  status: available
+  supported_robot_classes: [manipulator]
+  tags: [manipulation, hand, grasp, transport, tabletop, experimental]
+  version: 0.1.0
+  size: {x: 4.0, y: 4.0, z: 0.25}
+  seed: 1
+  world_file: robot_lab_maps/maps/allegro_fer_transport/worlds/allegro_fer_transport.world
 - id: leap_bench
   name: LEAP hand bench
   description: Bench-mounted LEAP hand fixture (R5.8) - hand at the origin palm down, a loose 40 mm, 100 g cube on a 12 mm post at (0.063, 0.02)

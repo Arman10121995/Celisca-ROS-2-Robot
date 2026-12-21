@@ -174,7 +174,8 @@ start** in the existing Hand page. Add the free-object fixture before Run,
 establish measured opposing contacts with Grasp object, wait for the source
 axis to settle, then explicitly request a 2–15 cm lift. This commands the
 original vertical position motor at its original bounded rate and keeps the
-finger preload. Other fixed-mount hands require an arm transport adapter.
+finger preload. Other fixed-mount hands require an arm transport adapter: the URDF bench hands have one on the
+Franka FER ([below](#a-bench-hand-on-an-arm-pybullet-urdf)).
 
 Completion requires measured object height, low speed, no environmental
 support, retained opposing contacts and bounded finger-relative translation
@@ -349,3 +350,29 @@ python3 docs/status/evidence/r58-isaac-self-collision-2026-12-20/cycle_candidate
   2.8-3.0 mm).
 - **Details:** [PyBullet round](../status/evidence/r58-shadow-urdf-2026-12-21/README.md),
   [Isaac round](../status/evidence/r58-shadow-isaac-hold-2026-12-21/README.md).
+
+## A bench hand on an arm (PyBullet, URDF)
+
+The bench Allegro rides on the Franka FER arm (`asset_allegro_fer`, December 21, 2026), which carries the bench
+block 0.3 m from one post to another (`allegro_fer_transport`). It passes on PyBullet; on Isaac it lifts and carries
+but cannot set down yet.
+
+```bash
+python3 scripts/provision_hand_arm.py allegro --download   # dex-urdf (as the bench) and franka_description 2.9.0 (Apache-2.0)
+ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_allegro_fer \
+    simulator:=pybullet mode:=display map_name:=allegro_fer_transport
+python3 scripts/hand_transport_cycle.py allegro_bench --simulator pybullet \
+    --description /workspace/molar/robot_lab_runtime/external_assets/models/asset_allegro_fer/<identity>/robot.urdf
+```
+
+- **The arm.** The FER is written from franka_description's own YAML (kinematics, limits, inertials) and meshes,
+  without its gripper; servos follow the lab rule from the source limits and home is Franka's `ready` pose.
+- **The mount.** A 10 mm adapter plate on the flange holds the hand palm down in its bench orientation, so the bench
+  grasp (`allegro_bench.grasp_stages`) keeps its pose to the block. A bench module declares `ARM_MOUNT_XYZ` (its root
+  under the plate) and `BENCH_BLOCK` to be mountable; so far only the Allegro does.
+- **The cycle.** Approach, straight descent, the bench close, lift 50 mm and hold 3 s, clear to 120 mm, carry, lower,
+  the bench release, raise, home, judged by truth (grasp, lift, hold, carry, placed, release, home). The set-down
+  may move up to 10 mm across the place post so the hand stays 3 mm off it; the report gives the offset.
+- **Results.** PyBullet 3/3 (placed 1.1-1.2 mm from target, release 1.8-2.0 mm). Isaac 0/1: the Isaac grasp's middle
+  finger hooks below the block against the post, and no set-down clears it.
+- **Details:** [round](../status/evidence/r58-arm-transport-2026-12-21/README.md).

@@ -338,10 +338,12 @@ def test_bumperbot_mode_map_matrix(mode_name, mode_config, map_name, map_config)
     # These terrain fixtures exercise stair and step traversal without an
     # authored 2D occupancy grid, just like the ungridded display worlds
     # (allegro_bench, leap_bench, shadow_bench: the bench-mounted hands' grasp
-    # fixtures; stretch_side_reach: the Stretch 3 fixed-base side-reach bench).
+    # fixtures; allegro_fer_transport: the arm-mounted Allegro's transport
+    # fixture; stretch_side_reach: the Stretch 3 fixed-base side-reach bench).
     if map_name in {"simple_box", "empty", "terrain_stairs_flight",
                     "terrain_stairs_over", "terrain_step_wide", "allegro_bench",
-                    "leap_bench", "shadow_bench", "stretch_side_reach"}:
+                    "leap_bench", "shadow_bench", "allegro_fer_transport",
+                    "stretch_side_reach"}:
         assert compatible == (mode_name not in {"loc", "nav"})
     else:
         assert compatible

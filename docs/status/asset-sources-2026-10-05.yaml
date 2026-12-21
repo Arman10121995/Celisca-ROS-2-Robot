@@ -172,6 +172,13 @@ sources:
   status: installed
   license_note: Repository MIT; the Allegro hand directory carries its own BSD-3-Clause LICENSE (Copyright (c) 2016, SimLab). Wonik Allegro right hand as URDF (16 revolute joints, effort 10, velocity 3.14, box/primitive collisions). Installed as asset_allegro_bench, a lab bench wrapper with a lift joint, for the URDF backends (R5.8 other backends). The LEAP hand directory carries its own MIT LICENSE.txt (Copyright 2023 Ananye Agarwal); LEAP right hand as URDF (16 revolute joints named 0-15, effort 0.95, velocity 8.48, box collisions and tip meshes), installed as asset_leap_bench on the same bench (2026-12-17). The Shadow Hand directory carries its own Apache-2.0 LICENSE; Shadow Hand E3M5 right as URDF (24 revolute joints including the two wrist joints, finger effort 2, primitive and mesh collisions, J1 and J2 independent), installed as asset_shadow_bench on the same bench (2026-12-21).
   entries: [robots/hands/allegro_hand, robots/hands/leap_hand, robots/hands/shadow_hand, LICENSE]
+- id: franka_description
+  kind: robot
+  repository: https://github.com/frankaemika/franka_description
+  revision: 7aeeddc449edf8d62b594f9e36a81da53e7796f9
+  status: integration_implemented
+  license_note: Apache-2.0 (LICENSE and NOTICE, Copyright 2023 Franka Robotics GmbH; package.xml Apache 2.0), tag 2.9.0. Official Franka Emika Robot (FER, the Panda) kinematics, joint limits, inertials and meshes, read as data by robot_lab_utils.franka_fer (the xacro is not executed). Its collision meshes are byte-identical to the robot-assets Panda's; the robot-assets copy has older inertials and joint 4 upper +0.0698 rad. Carries the bench hands for arm transport (R5.8, 2026-12-21, experimental).
+  entries: [robots/fer, meshes/robots/fer, LICENSE, NOTICE, package.xml]
 - id: hello_robot_stretch_urdf
   kind: robot
   repository: https://github.com/hello-robot/stretch_urdf

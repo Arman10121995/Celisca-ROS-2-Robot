@@ -1,0 +1,83 @@
+<?xml version="1.0" ?>
+<!-- Allegro arm transport (R5.8 arm transport, 2026-12-21). The Franka FER arm carrying the bench Allegro hand
+     (asset_allegro_fer) is welded at the origin. Two 30 x 30 mm posts 0.2 m tall stand 0.3 m apart at
+     (0.45, -0.15) and (0.45, 0.15): pick_post carries grasp_block, the bench's loose 50 mm, 100 g cube, and the arm
+     carries it to place_post. The posts are narrower than the block so the fingers can wrap below its edges, as on
+     allegro_bench; the closing middle finger stops against the post's side, which the Allegro grasp needs (a slotted
+     two-rail support let it hook under the block, and the thumb shoved the block off, Isaac 2026-12-21). The block
+     is the only dynamic model (free body on PyBullet and Isaac, truth on /simulation/free_bodies). Lab fixture, not a
+     calibrated workcell. -->
+<sdf version="1.7">
+  <world name="allegro_fer_transport">
+    <physics type="ode">
+      <max_step_size>0.002</max_step_size>
+    </physics>
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <direction>-0.3 0.2 -1</direction>
+    </light>
+    <model name="ground_plane">
+      <static>true</static>
+      <pose>0 0 -0.05 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>4.0 4.0 0.1</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>4.0 4.0 0.1</size></box></geometry>
+          <material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pick_post">
+      <static>true</static>
+      <pose>0.45 -0.15 0.1 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.03 0.03 0.2</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.03 0.03 0.2</size></box></geometry>
+          <material><ambient>0.4 0.4 0.42 1</ambient><diffuse>0.4 0.4 0.42 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="place_post">
+      <static>true</static>
+      <pose>0.45 0.15 0.1 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.03 0.03 0.2</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.03 0.03 0.2</size></box></geometry>
+          <material><ambient>0.4 0.4 0.42 1</ambient><diffuse>0.4 0.4 0.42 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="grasp_block">
+      <static>false</static>
+      <pose>0.45 -0.15 0.225 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.1</mass>
+          <inertia><ixx>4.1667e-05</ixx><iyy>4.1667e-05</iyy><izz>4.1667e-05</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.05 0.05 0.05</size></box></geometry>
+          <material><ambient>0.85 0.3 0.15 1</ambient><diffuse>0.85 0.3 0.15 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

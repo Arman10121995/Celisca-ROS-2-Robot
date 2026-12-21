@@ -68,3 +68,8 @@ def grasp_stages(simulator):
 
 
 GRASP_LIFT = 0.
+# The allegro_bench block centre (worlds/allegro_bench.world), against which GRASP_STAGES were designed.
+BENCH_BLOCK = (.075, 0., .2813)
+# Hand root under the arm adapter plate (hand_arm), in the level adapter frame: the palm's back (base_link -x face,
+# x -0.0297; its boxes span z -0.0952 to -0.0006 and y +-0.056) centred on the plate, 1 mm below it.
+ARM_MOUNT_XYZ = (.048, 0., -.0307)

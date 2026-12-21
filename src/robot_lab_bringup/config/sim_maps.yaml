@@ -989,6 +989,15 @@ maps:
       has_2d_map: false
     spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
     notes: Allegro hand bench (R5.8, 2026-12-10) - the bench-mounted Allegro (asset_allegro_bench) at the origin, palm down, fingers along +x; a loose 50 mm, 100 g cube on a 30 mm post at (0.075, 0), top 2 mm under the palm at the lowest lift. Free body on PyBullet and Isaac. Lab fixture, not a calibrated workcell.
+  allegro_fer_transport:
+    gazebo:
+      world_name: allegro_fer_transport
+      world_package: robot_lab_maps
+      world_path: maps/allegro_fer_transport/worlds/allegro_fer_transport.world
+    map:
+      has_2d_map: false
+    spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
+    notes: Allegro arm transport (R5.8, 2026-12-21) - the Franka FER arm carrying the bench Allegro hand (asset_allegro_fer) at the origin; a loose 50 mm, 100 g cube on a 30 mm post at (0.45, -0.15) and an empty post at (0.45, 0.15), both 0.2 m tall. Free body on PyBullet and Isaac. Lab fixture, not a calibrated workcell.
   leap_bench:
     gazebo:
       world_name: leap_bench
