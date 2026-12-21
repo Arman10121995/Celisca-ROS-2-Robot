@@ -692,6 +692,23 @@ The spawner gated free-object reports at 100 ms of simulator time.
 The F100 pickup scenes now publish fresh poses on every odometry tick.
 The controller's one-second wall-clock deadline is unchanged.
 
+The [next open-room run](pybullet-rgbd-nav-open8-2026-12-21.json)
+with this change started on `b70bda17`. Over the first 69.7 s of
+observations the passive subscriber received 712 block poses and 713
+odometry samples. The longest gap between block poses was 718 ms.
+Pickup used three frames and the block rose 46.0 mm. The median
+carry error was 12.3 mm across 49 matched AMCL samples, with 6.5 mm
+at handoff. The three recorded panel readings agreed with independent
+odometry interpolation within 0.05 mm.
+
+The task stopped during direct docking, before placement. The final
+trace reported zero left pad force, 2.75 N elsewhere on the left
+jaw and 2.52 N on the right pad. The controller retained the loaded
+footprint. The two-second acceleration ramp for direct loaded driving
+had used wall time, so it could run faster than intended in a slow
+simulation. The follow-up uses simulation time for the ramp on the
+steady-timer Nav2 workflow. Stops and the pad-loss limit are unchanged.
+
 ### Reproduce the workcell drive check
 
 Use an idle Jetson with the Harmonic controller provisioned, the ROS

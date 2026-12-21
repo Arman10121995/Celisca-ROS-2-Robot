@@ -2199,6 +2199,11 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   render slot to the fixed pickup camera on both F100 tables. The bridge
   routes the frames and camera calibration to `/pickup_camera`. The
   original robot camera and the separate wrist profiles remain available.
+- **PyBullet open-room camera.** Publishing the block pose at the
+  odometry rate cleared the stale feedback failure. The [loaded handoff](docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-rgbd-nav-open8-2026-12-21.json)
+  measured 6.5 mm of AMCL error. The robot stopped on loss of left
+  pad contact during docking. Loaded acceleration now follows the
+  simulator clock while commands renew on the steady clock.
 - **Remaining implementation:** improve open-room localization before
   relying on AMCL for docking. Extend object, camera and backend coverage.
 - **How to do it:** preserve the vendor flange and follower transforms, one

@@ -74,6 +74,21 @@ def test_compound_release_accepts_a_settled_heading_but_rejects_rotation(pick_pl
     assert node._check(task, 'retreat')['passed'] is False
 
 
+def test_loaded_steady_timer_renews_without_accelerating_on_a_paused_clock(pick_place):
+    node = object.__new__(pick_place.PickPlace)
+    node.mobile = {'carry_drive_speed_scale': .5, 'carry_drive_ramp_seconds': 2.}
+    node._drive_clock = Mock(side_effect=[1., 1.02, 1.02, 1.04, .5])
+    node._twist = Mock()
+    phase = dict(carrying=True, sim_ramp=True)
+    for speed in [0., .00075, .00075, .0015]:
+        node._drive_twist(phase, 0., .30, vy=.15)
+        assert node._twist.call_args.kwargs['vy'] == pytest.approx(speed)
+        assert node._twist.call_args.args[1] == pytest.approx(2 * speed)
+    node._drive_twist(phase, .15, .30)
+    assert node._twist.call_args.args == (0., 0.)
+    assert 'carry_drive_command' not in phase
+
+
 def test_loaded_direct_drive_slows_and_ramps_without_delaying_stop(pick_place, monkeypatch):
     node = object.__new__(pick_place.PickPlace)
     node.mobile = {'carry_drive_speed_scale': .5, 'carry_drive_ramp_seconds': 2.}

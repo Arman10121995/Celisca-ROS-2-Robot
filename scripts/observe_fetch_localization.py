@@ -18,6 +18,7 @@ import time
 def compare(rows):
     """Match by ROS stamp, even if an estimate arrived before its odometry."""
     truth, stamps, estimates = [], [], []
+    live = {}
     scans = defaultdict(list)
     for row in rows:
         kind, stamp, *values = row
@@ -31,6 +32,9 @@ def compare(rows):
         elif kind == 'scan':
             total, hits, phase = values
             scans[phase].append((total, hits))
+        elif kind == 'nav2_scan':
+            # Keep only the first panel update for each laser timestamp.
+            live.setdefault(round(stamp * 1e9), values)
 
     matched = []
     errors = defaultdict(list)
@@ -63,8 +67,20 @@ def compare(rows):
         if offsets:
             result.update(median_error_m=statistics.median(offsets), max_error_m=max(offsets))
         phases[phase] = result
-    return dict(observations=dict(truth=len(truth), amcl=len(estimates), matched=len(matched)),
-                phases=phases, matched=matched)
+    report = dict(observations=dict(truth=len(truth), amcl=len(estimates), matched=len(matched)),
+                  phases=phases, matched=matched)
+    if live:
+        aligned = {round(row['stamp_s'] * 1e9): row for row in matched}
+        differences = []
+        for key, (error, age) in live.items():
+            row = aligned.get(key)
+            if row is not None:
+                row.update(panel_error_m=error, panel_age_s=age)
+                differences.append(abs(error - row['error_m']))
+        report['panel'] = dict(readings=len(live), matched=len(differences))
+        if differences:
+            report['panel']['max_difference_m'] = max(differences)
+    return report
 
 
 def observe(stream, seconds):
@@ -76,6 +92,7 @@ def observe(stream, seconds):
     from std_msgs.msg import String
 
     phase, started, done = 'startup', False, False
+    last_scan = None
 
     def write(*row):
         print(json.dumps(row, allow_nan=False), file=stream, flush=True)
@@ -95,8 +112,15 @@ def observe(stream, seconds):
         write('scan', stamp(message), len(message.ranges), hits, phase)
 
     def state(message):
-        nonlocal phase, started, done
+        nonlocal phase, started, done, last_scan
         status = json.loads(message.data)
+        reading = status.get('nav2_scan')
+        if isinstance(reading, dict):
+            stamp, error, age = (reading.get(k) for k in ('stamp_s', 'error_m', 'age_s'))
+            if (all(type(v) in (float, int) and math.isfinite(v) and v >= 0. for v in (stamp, error, age))
+                    and stamp > 0. and stamp != last_scan):
+                last_scan = stamp
+                write('nav2_scan', stamp, error, age)
         started |= status.get('phase') == 'executing'
         done = started and status.get('phase') == 'idle'
         current = status.get('stage') or status.get('phase') or 'unknown'

@@ -997,7 +997,10 @@ class PickPlace(Node):
         elif phase['name'] == 'carry':
             goal, xy = self._place_standoff(task, pose[:2])
             task['plan']['place_xy'] = [round(v, 3) for v in xy]
+            phase['sim_ramp'] = bool(self.steady_command_timer and task.get('transit') == 'nav2'
+                                     and phase['started_sim'] > 0.)
             task['plan']['carry_direct_drive'] = dict(
+                ramp_clock='simulation' if phase['sim_ramp'] else 'wall',
                 speed_scale=self.mobile.get('carry_drive_speed_scale', 1.0),
                 ramp_seconds=self.mobile.get('carry_drive_ramp_seconds', 0.0))
             # A side-reach arm backs off along the table edge, so Nav2 may need
@@ -1957,8 +1960,15 @@ class PickPlace(Node):
         ramp = self.mobile.get('carry_drive_ramp_seconds', 0.0)
         if ramp == 0.:
             return self._twist(scale * linear, scale * angular, vy=scale * vy)
-        now = _now()
-        previous_time, previous = phase.get('carry_drive_command', (now-PERIOD, (0., 0., 0.)))
+        # Renew commands on the steady timer but bound acceleration by
+        # physics time. Paused physics must not build up a velocity jump.
+        use_sim = phase.get('sim_ramp', False)
+        now = self._drive_clock() if use_sim else _now()
+        start = now if use_sim else now - PERIOD
+        previous_time, previous = phase.get('carry_drive_command', (start, (0., 0., 0.)))
+        if now < previous_time:
+            phase.pop('carry_drive_command', None)
+            return self._twist(0., 0.)
         fraction = min(PERIOD, now - previous_time) / ramp
         dx, dy, dw = (target * scale - current for target, current in zip((linear, vy, angular), previous))
         # Limit the vector change so a diagonal move has the same acceleration.

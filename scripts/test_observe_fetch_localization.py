@@ -36,3 +36,13 @@ def test_never_extrapolate_or_interpolate_across_missing_feedback():
 def test_reject_restarted_simulation():
     with pytest.raises(ValueError, match='clock reset'):
         compare([['truth', stamp, 0., 0., 0., 'idle'] for stamp in (10., .1)])
+
+
+def test_panel_comparison_counts_only_matching_scan_times():
+    rows = [['nav2_scan', 1., .021, .04], ['nav2_scan', 1., .021, .16],
+            ['nav2_scan', 2., .016, .12]]
+    assert compare(rows)['panel'] == dict(readings=2, matched=0)
+    report = compare(rows + [['amcl', 1., .02104, 0., 0., 'carry'],
+                             ['truth', 1., 0., 0., 0., 'carry']])
+    assert report['panel'] == dict(readings=2, matched=1, max_difference_m=pytest.approx(.00004))
+    assert report['matched'][0]['panel_age_s'] == .04

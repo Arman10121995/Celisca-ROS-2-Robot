@@ -275,6 +275,10 @@ simulator pose at one timestamp. The second reports how far the robot
 moved afterwards. Both are omitted when simulator poses cannot bracket
 the reading. A missing result is not a zero error.
 
+For the PyBullet Navigation profile, the controller keeps sending
+drive commands while the simulator is slow. The loaded speed ramp
+advances with physics time. A stop command still takes effect immediately.
+
 The open F100 room now uses a beam model to compare ranges to the
 first face of each table. In [one MuJoCo comparison](../status/evidence/r143-pro630-f100-2026-11-20/README.md#open-room-laser-model),
 handoff error fell from 123.0 mm to 6.2 mm. Verify the active setting
@@ -311,6 +315,10 @@ matching simulator timestamps or a bracketing interval of 150 ms or
 less are included. Phase labels follow the most recent task message.
 An empty match set gives exit code 1. Replay a recording offline with
 `python3 scripts/observe_fetch_localization.py --replay "$run_dir/poses.jsonl"`.
+If the run includes live panel updates, the report also lists
+`panel.readings` and `panel.matched`. Compare `panel.max_difference_m`
+with the display precision of 0.1 mm. This measures agreement between
+the panel and the observer, separate from the robot's localization error.
 Use the fetch result itself to check delivery and withdrawal.
 
 ### Measure the pickup with the overhead camera
