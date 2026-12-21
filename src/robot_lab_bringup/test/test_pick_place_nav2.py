@@ -138,6 +138,30 @@ def test_live_alignment_requires_tool_feedback_before_departure(pick_place, monk
     assert '/simulation/free_bodies' in node._feedback_blocker()
 
 
+def test_overhead_alignment_corrects_to_camera_instead_of_simulated_object(pick_place, monkeypatch):
+    import numpy as np
+
+    node = object.__new__(pick_place.PickPlace)
+    node.mobile = {'align_live_grasp': True}
+    node.workcell_rgbd = True
+    node.spec = SimpleNamespace(pad_geoms=('left', 'right'))
+    node._table_under = Mock(return_value=SimpleNamespace(name='pickup'))
+    node._plan_grasp_alignment = Mock()
+    node._tcp_truth = Mock(return_value=np.array([1.004, 0., .57]))
+    node.truth = {'payload': [1.004, 0., .54, 1., 0., 0., 0.]}
+    node.base_twist = (0., 0.)
+    task = dict(object='payload', table='pickup', pose_source='rgbd',
+                perceived=dict(position=[1.001, 0., .54], orientation_wxyz=[1., 0., 0., 0.]))
+    monkeypatch.setattr(pick_place, '_now', lambda: node.base_at)
+    for t in (1., 1.1, 1.2):
+        node.link_poses_at = node.truth_at = node.base_at = t
+        result = node._check_grasp_alignment(task, 'down_to_grasp', np.array([1., 0., .57]))
+    assert result['align'] and result['alignment_target_source'] == 'rgbd'
+    assert node._plan_grasp_alignment.call_args.args[3] == pytest.approx([-.003, 0.])
+    node.workcell_rgbd = False
+    assert node._check_grasp_alignment(task, 'down_to_grasp', None) == {'passed': True}
+
+
 def test_live_alignment_checks_distinct_samples_and_refuses_remaining_offset(pick_place, monkeypatch):
     import numpy as np
 

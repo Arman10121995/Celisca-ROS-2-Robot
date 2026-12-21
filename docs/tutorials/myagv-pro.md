@@ -329,6 +329,9 @@ Isaac offers this option in **Display** only. The table view uses its
 second camera slot, so a custom profile cannot request a wrist camera
 at the same time. Close the preview when you finish inspecting the
 table to avoid rendering extra frames during the carry.
+On Isaac the controller checks tool alignment before closing. A
+correction uses the same camera estimate. If the object has moved,
+restart with a clear view of the pickup table.
 Select **Object pose → RGB-D camera** in **Mobile arm**. Choose
 `fetch_block` and `drop_table`, then **Run fetch**. Keep the red top
 surface visible. Once the robot docks, the task waits for consecutive

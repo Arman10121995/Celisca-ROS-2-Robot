@@ -2199,6 +2199,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   render slot to the fixed pickup camera on both F100 tables. The bridge
   routes the frames and camera calibration to `/pickup_camera`. The
   original robot camera and the separate wrist profiles remain available.
+  The [first Isaac pickup](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-isaac)
+  stopped before lift with only one pad loaded. Final alignment now
+  compares measured tool feedback with the overhead estimate.
 - **PyBullet open-room camera.** Publishing the block pose at the
   odometry rate cleared the stale feedback failure. The [loaded handoff](docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-rgbd-nav-open8-2026-12-21.json)
   measured 6.5 mm of AMCL error. The robot stopped on loss of left

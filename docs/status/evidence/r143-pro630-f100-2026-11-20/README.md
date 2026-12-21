@@ -709,6 +709,22 @@ had used wall time, so it could run faster than intended in a slow
 simulation. The follow-up uses simulation time for the ramp on the
 steady-timer Nav2 workflow. Stops and the pad-loss limit are unchanged.
 
+### Overhead pickup in Isaac
+
+The [first open-room Display attempt](isaac-rgbd-display-open1-2026-12-21.json)
+on `e69ccc79` received three pickup frames. The estimate was 0.9 mm
+from the simulated block centre with 1.7 mm spread. The left pad
+reported zero load at closure timeout, while the right reported
+3.787 N. The controller stopped before lift. The recorded render
+product named `robot_lab_wrist_rgbd` occupies the second Isaac camera
+slot. Its fixed world mount publishes as the overhead camera on ROS.
+
+The next controller revision uses the camera estimate for both the
+original grasp and any alignment correction. It compares the measured
+tool position with that same estimate before closing. Support and
+payload checks still use the simulator. The collision planner uses
+the camera pose when checking the corrected approach and lift.
+
 ### Reproduce the workcell drive check
 
 Use an idle Jetson with the Harmonic controller provisioned, the ROS

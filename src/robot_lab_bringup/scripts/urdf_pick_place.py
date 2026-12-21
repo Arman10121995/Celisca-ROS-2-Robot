@@ -1372,7 +1372,7 @@ class PickPlace(Node):
     def _check_grasp_alignment(self, task, stage, tcp):
         """Measure tool/payload alignment with the jaws open and the base held."""
         if (not self.mobile or self.mobile.get('align_live_grasp') is not True
-                or not self.spec.pad_geoms or task['pose_source'] != 'truth'
+                or not self.spec.pad_geoms or (task['pose_source'] != 'truth' and not self.workcell_rgbd)
                 or stage not in ('down_to_grasp', 'align_grasp')):
             return dict(passed=True)
         now = _now()
@@ -1386,7 +1386,10 @@ class PickPlace(Node):
         if (actual_tcp is not None and now-min(*stamps, self.base_at) <= GRASP_ALIGN_FEEDBACK_AGE_S
                 and max(self.base_twist) < STILL_SPEED):
             if not samples or all(new > previous for new, previous in zip(stamps, samples[-1][0])):
-                offset = np.asarray(self.truth[name][:2]) - actual_tcp[:2]
+                # The support check uses simulator feedback. Keep the
+                # target at the observed centre in overhead-camera mode.
+                target = self._object_pose(task, {'name': 'pick'})
+                offset = np.asarray(target[:2]) - actual_tcp[:2]
                 if np.isfinite(offset).all():
                     samples.append((stamps, offset))
                     del samples[:-PAD_SETTLE_SAMPLES]
@@ -1414,7 +1417,8 @@ class PickPlace(Node):
         shift = np.median([offset for _, offset in samples], axis=0)
         error = float(np.linalg.norm(shift))
         tolerance = self.mobile.get('grasp_alignment_tolerance_m', GRASP_ALIGN_TOLERANCE_M)
-        checks = dict(live_grasp_error_m=round(error, 5), measured_tool_xyz_m=actual_tcp.tolist(),
+        checks = dict(live_grasp_error_m=round(error, 5), alignment_target_source=task['pose_source'],
+                      measured_tool_xyz_m=actual_tcp.tolist(),
                       correction_xy_m=shift.tolist(), grasp_alignment_tolerance_m=tolerance)
         if error <= tolerance:
             return dict(passed=True, **checks)
@@ -1444,7 +1448,7 @@ class PickPlace(Node):
         current = {name: measured[name] for name in self.spec.arm_joints}
         opened = dict.fromkeys(self.spec.finger_joints, self.spec.finger_open)
         obj = task['obj']
-        pose = self.truth[task['object']]
+        pose = self._object_pose(task, {'name': 'pick'})
         obj = Box(obj.name, pose[:3], pose[3:], obj.size, obj.shape)
         # The live TCP can be displaced from the frozen kinematic scene by
         # base compliance. Shift only the private planning root so collision
