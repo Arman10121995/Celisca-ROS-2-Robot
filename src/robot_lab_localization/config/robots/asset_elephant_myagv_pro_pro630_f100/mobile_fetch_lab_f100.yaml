@@ -1,0 +1,9 @@
+# Two solid tables supply nearly all the returns. Compare first-hit ranges
+# so endpoints deep inside a tabletop don't score as well as its front face.
+amcl:
+  ros__parameters:
+    laser_model_type: "beam"
+    sigma_hit: 0.06
+    max_beams: 96
+    update_min_d: 0.04
+    update_min_a: 0.05

@@ -213,10 +213,7 @@ def test_lattice_planner_falls_back_to_2d_near_the_goal():
     assert near[1].get('planner_id') == 'NearGoal'
 
 
-def test_amcl_recovery_is_opt_in():
-    """V9: AMCL's random-particle recovery stays off unless requested."""
-    import importlib.util
-    from launch.actions import DeclareLaunchArgument
+def _localization_launch():
     spec = importlib.util.spec_from_file_location('robot_lab_global_localization_launch', os.path.join(
         _BRINGUP, '..', 'robot_lab_localization', 'launch', 'global_localization.launch.py'))
     localization = importlib.util.module_from_spec(spec)
@@ -224,6 +221,30 @@ def test_amcl_recovery_is_opt_in():
         spec.loader.exec_module(localization)
     except Exception as exc:  # pragma: no cover - workspace not installed
         pytest.skip('localization launch needs ROS: %s' % exc)
+    return localization
+
+
+def test_amcl_overlays_are_specific_to_robot_and_room(tmp_path):
+    resolve = _localization_launch().amcl_overlays
+    robot = 'asset_elephant_myagv_pro_pro630_f100'
+    room = 'mobile_fetch_lab_f100'
+    config = os.path.join(_BRINGUP, '..', 'robot_lab_localization', 'config')
+    assert resolve(config, robot, room) == [os.path.join(config, 'robots', robot, room + '.yaml')]
+    assert resolve(config, robot, room + '_walled') == []
+    assert resolve(config, 'other_robot', room) == []
+    base = tmp_path / 'robots' / 'lab.yaml'
+    override = tmp_path / 'robots' / 'lab' / 'room.yaml'
+    override.parent.mkdir(parents=True)
+    base.touch()
+    override.touch()
+    assert resolve(tmp_path, 'lab', 'room') == [str(base), str(override)]
+    assert resolve(tmp_path, 'lab', '../lab/room') == [str(base)]
+
+
+def test_amcl_recovery_is_opt_in():
+    """V9: AMCL's random-particle recovery stays off unless requested."""
+    from launch.actions import DeclareLaunchArgument
+    localization = _localization_launch()
     arguments = {action.name: action for action in localization.generate_launch_description().entities
                  if isinstance(action, DeclareLaunchArgument)}
     assert arguments['amcl_recovery'].default_value[0].text == 'false'
@@ -252,7 +273,8 @@ def test_parallel_steering_samples_backward_translation():
 
 @pytest.mark.integration
 @pytest.mark.parametrize('mode', ['nav', 'display'])
-def test_f100_nav_timing_and_roller_settings_are_scoped_to_navigation(mode):
+@pytest.mark.parametrize('backend', ['pybullet', 'mujoco'])
+def test_f100_pickup_keeps_the_onboard_camera_and_backend_specific_drive(mode, backend):
     import json
     from launch.actions import IncludeLaunchDescription
     from launch_ros.actions import Node
@@ -261,18 +283,18 @@ def test_f100_nav_timing_and_roller_settings_are_scoped_to_navigation(mode):
     runtime = os.environ.get('ROBOT_LAB_RUNTIME_ROOT', '/workspace/molar/robot_lab_runtime')
     if not os.path.isdir(os.path.join(runtime, 'external_assets', 'models', robot)):
         pytest.skip('installed F100 fixture required')
-    context, actions = _build(robot_model=robot, mode=mode, simulator='pybullet',
+    context, actions = _build(robot_model=robot, mode=mode, simulator=backend,
                               map_name='mobile_fetch_lab_f100_walled', allow_experimental_assets='true')
     node, = [a for a in _walk(actions) if isinstance(a, Node)
              and a._Node__node_executable == 'urdf_pick_place.py']
     params = _parameters(context, node)
-    assert params.get('steady_command_timer', False) is (mode == 'nav')
+    assert params.get('steady_command_timer', False) is (backend == 'pybullet' and mode == 'nav')
     simulator, = [a for a in _walk(actions) if isinstance(a, IncludeLaunchDescription)
                   and _text(context, a.launch_description_source._LaunchDescriptionSource__location)
-                  .endswith('pybullet_simulator.launch.py')]
+                  .endswith(f'{backend}_simulator.launch.py')]
     args = {_text(context, k): _text(context, v) for k, v in simulator.launch_arguments}
     drive = json.loads(args['drive_config'])
-    assert drive.get('pybullet_roller_anchors', False) is (mode == 'nav')
+    assert drive.get('pybullet_roller_anchors', False) is (backend == 'pybullet' and mode == 'nav')
     assert json.loads(args['pickup_rgbd_pose']) == [1.36, 0., .97, 0., 1., 0., 0.]
     assert not args.get('workcell_rgbd_pose')
     assert params['workcell_rgbd'] is True

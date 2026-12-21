@@ -69,6 +69,12 @@ def experimental_asset_profile(profile, enabled=False, simulator=None):
     if backend_options:
         from .installed_assets import _deep_merge
         result = _deep_merge(result, backend_options)
+        # A new workcell receipt can supplement the provisioner's model-
+        # checked records. Ordinary runtime_screens still replaces the list.
+        extra = result.pop('additional_runtime_screens', ())
+        if extra:
+            inherited = result.get('runtime_screens', [])
+            result['runtime_screens'] = [*extra, *(row for row in inherited if row not in extra)]
     return result
 
 from .qualification import navigation_acceptance

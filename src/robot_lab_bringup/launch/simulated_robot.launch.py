@@ -947,7 +947,7 @@ def _build_simulation_actions(context):
     pick = robot_config.get('pick_place') or {}
     pickup = map_config.get('pickup_rgbd')
     if (pickup and pick.get('mobile') and pick.get('overhead_pickup') is True
-            and mode_name in ('display', 'nav') and _launch_value(context, 'simulator') == 'pybullet'):
+            and mode_name in ('display', 'nav') and _launch_value(context, 'simulator') in ('pybullet', 'mujoco')):
         drive_args['pickup_rgbd_pose'] = json.dumps(pickup['pose'])
         pickup_params = dict(workcell_rgbd=True, rgbd_bindings=_package_file(
             map_config['gazebo']['world_package'], pickup['bindings']))

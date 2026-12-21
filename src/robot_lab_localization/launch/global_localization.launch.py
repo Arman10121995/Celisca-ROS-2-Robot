@@ -14,6 +14,16 @@ def amcl_recovery_enabled(value):
     return str(value).strip().lower() in ("true", "1", "yes")
 
 
+def amcl_overlays(config_dir, robot, world):
+    """Apply robot defaults first, then a calibration for this particular room."""
+    if not robot or robot in ('.', '..') or os.path.basename(robot) != robot:
+        return []
+    paths = [os.path.join(config_dir, 'robots', robot + '.yaml')]
+    if world and world not in ('.', '..') and os.path.basename(world) == world:
+        paths.append(os.path.join(config_dir, 'robots', robot, world + '.yaml'))
+    return [path for path in paths if os.path.isfile(path)]
+
+
 def generate_launch_description():
     map_name = LaunchConfiguration("map_name")
     map_yaml = LaunchConfiguration("map_yaml")
@@ -114,14 +124,8 @@ def generate_launch_description():
                 "initial_pose.yaw": initial_pose_yaw,
             },
         ]
-        # Per-robot overlay (frames/topics) merged over the base amcl config.
-        robot_model_val = robot_model.perform(context)
-        overlay = os.path.join(
-            get_package_share_directory("robot_lab_localization"),
-            "config", "robots", f"{robot_model_val}.yaml",
-        )
-        if os.path.exists(overlay):
-            amcl_parameters.insert(1, overlay)
+        config_dir = os.path.join(get_package_share_directory("robot_lab_localization"), "config")
+        amcl_parameters[1:1] = amcl_overlays(config_dir, robot_model.perform(context), map_name.perform(context))
         # The robot's root link, when the caller knows it, wins over the
         # overlay default (robots without an overlay used base_footprint,
         # a frame most of them do not have).

@@ -495,6 +495,11 @@ class UrdfArmControls(MolarControls):
                 if result.get('receipt'):
                     text += '\n' + result['receipt']
             elif mobile and state.get('phase') == 'executing':
+                scan = state.get('nav2_scan')
+                if isinstance(scan, dict):
+                    error, age = scan.get('error_m'), scan.get('age_s')
+                    if all(type(v) in (float, int) and math.isfinite(v) and v >= 0. for v in (error, age)):
+                        text += '\nAMCL error at scan · %.1f mm · %.1f sim s ago' % (error * 1000, age)
                 if state.get('drive_phase') == 'clear':
                     text += '\nChecking that the object stays in place until the base stops.'
                 elif state.get('drive_phase') == 'carry':

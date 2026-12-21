@@ -1,6 +1,19 @@
 # Agent Handoff Protocol
 
-December 21 F100 follow-up. Start in **PyBullet → Navigation → Mobile
+December 21 F100 MuJoCo. The [dual camera runs](status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-mujoco)
+completed Navigation in both short-block rooms and Display in the
+walled room. Use the same qualification command below with
+`--simulator mujoco` and `MUJOCO_GL=egl`. Check the two optical
+frames, the three-frame estimate, loaded action and withdrawal.
+Keep the saturation override specific to MuJoCo. The GUI appends
+these measurements to the provisioned Display and Navigation runs.
+The open F100 room now has a robot-specific AMCL overlay in
+`src/robot_lab_localization/config/robots/asset_elephant_myagv_pro_pro630_f100/`.
+Rebuild that package, confirm `/amcl` uses `beam`, and compare matched
+samples during carry separately from handoff. The MuJoCo rerun
+measured 11.1 mm median during carry and 6.2 mm at handoff.
+
+December 21 F100 PyBullet. Start in **PyBullet → Navigation → Mobile
 fetch lab → Short block for F100 · walled room**. Enable experimental
 workflows and see the [room comparison](status/evidence/r143-pro630-f100-2026-11-20/README.md#december-21-pybullet-navigation).
 Both short-block rooms passed with simulator object poses. The

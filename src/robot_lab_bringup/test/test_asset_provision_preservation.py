@@ -75,6 +75,22 @@ def test_changed_robot_geometry_gets_no_experimental_modes():
     assert not result.get('experimental_modes_by_simulator')
 
 
+def test_additional_backend_runs_keep_provisioned_records():
+    from robot_lab_utils.asset_support import experimental_asset_profile
+
+    original = {'backend': 'mujoco', 'mode': 'nav', 'maps': ['open']}
+    camera = {'backend': 'mujoco', 'mode': 'nav', 'maps': ['walled']}
+    profile = dict(runtime_screens=[original], experimental_backend_options={
+        'mujoco': {'additional_runtime_screens': [camera]},
+        'isaac': {'runtime_screens': []}})
+    assert experimental_asset_profile(profile, False, 'mujoco')['runtime_screens'] == [original]
+    enabled = experimental_asset_profile(profile, True, 'mujoco')
+    assert enabled['runtime_screens'] == [camera, original]
+    assert experimental_asset_profile(enabled, True, 'mujoco')['runtime_screens'] == [camera, original]
+    assert experimental_asset_profile(profile, True, 'isaac')['runtime_screens'] == []
+    assert profile['runtime_screens'] == [original]
+
+
 def test_f100_backend_options_are_opt_in_and_keep_source_controls():
     from robot_lab_utils.asset_support import experimental_asset_profile
 
@@ -96,6 +112,10 @@ def test_f100_backend_options_are_opt_in_and_keep_source_controls():
     assert all('omni_dwb_motion_scale' not in other for other in (isaac, mujoco, gazebo))
     assert 'steady_nav_timer' not in isaac['pick_place']
     assert 'steady_nav_timer' not in mujoco['pick_place']
+    for profile_with_camera in (bullet, mujoco):
+        assert profile_with_camera['pick_place']['overhead_pickup'] is True
+    for other in (isaac, gazebo):
+        assert 'overhead_pickup' not in other['pick_place']
     assert gazebo['supported_modes_by_simulator']['gazebo'] == ['display']
     assert gazebo['pick_place']['mobile']['align_live_grasp'] is True
     assert gazebo['pick_place_maps'] == ['mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled']

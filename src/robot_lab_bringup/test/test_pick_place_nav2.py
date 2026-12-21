@@ -95,6 +95,7 @@ def test_loaded_direct_drive_slows_and_ramps_without_delaying_stop(pick_place, m
 def test_live_alignment_requires_tool_feedback_before_departure(pick_place, monkeypatch):
     node = object.__new__(pick_place.PickPlace)
     node.scene_error, node.compound_shapes = '', {}
+    node.task, node.truth, node.truth_at = None, {'block': [0.] * 7}, 10.
     node.state = {'initialized': True, 'grip_contacts': {}}
     node.spec = SimpleNamespace(pad_geoms=('left', 'right'), tool_body='flange', tcp_offset=[0., 0., 0.])
     node.mobile = {'align_live_grasp': True}
@@ -115,6 +116,11 @@ def test_live_alignment_requires_tool_feedback_before_departure(pick_place, monk
     assert '/simulation/link_poses' in node._feedback_blocker('truth')
     node.mobile = {'reach': .5}
     assert not node._feedback_blocker()
+    node.truth_at = 9.3
+    assert '/simulation/free_bodies' in node._feedback_blocker()
+    node.truth_at = 10.
+    node.truth.clear()
+    assert '/simulation/free_bodies' in node._feedback_blocker()
 
 
 def test_live_alignment_checks_distinct_samples_and_refuses_remaining_offset(pick_place, monkeypatch):
@@ -483,6 +489,29 @@ def test_handoff_compares_amcl_at_the_scan_stamp_without_extrapolation(pick_plac
     assert node._localization_at_sample()['error_m'] == .05
     node._on_odom(pose(pick_place.Odometry(), 0, 0., 0.))
     assert not node.odom_history and node._localization_at_sample() is None
+
+
+def test_live_amcl_readout_is_scoped_to_the_current_goal(pick_place):
+    phase = dict(name='carry', nav_goal=dict(sent=10.))
+    node = SimpleNamespace(
+        task=dict(phase='executing', phases=[phase]), _feedback_blocker=lambda: None,
+        _localization_at_sample=Mock(return_value=dict(stamp_s=7., age_at_stop_s=.3, error_m=.02)),
+        amcl_at=9., state_pub=Mock(), stopping_nav=False, message='Carrying',
+        truth={}, supports={}, mobile=True, rgbd_enabled=False, _nav2_ready=lambda: True,
+        rgbd_bindings={}, workcell_rgbd=False, last_result=None)
+
+    def scan():
+        pick_place.PickPlace._publish_state(node)
+        return json.loads(node.state_pub.publish.call_args.args[0].data)['nav2_scan']
+
+    assert scan() is None
+    node.amcl_at = 11.
+    assert scan() == dict(stamp_s=7., age_s=.3, error_m=.02)
+    node._localization_at_sample.return_value = None
+    assert scan() is None
+    phase['nav_goal'] = None
+    assert scan() is None
+    assert node._localization_at_sample.call_count == 2
 
 
 def test_carry_pad_readout_distinguishes_zero_from_missing_feedback(pick_place):

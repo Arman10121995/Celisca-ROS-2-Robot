@@ -266,12 +266,24 @@ tall-block walled room. The loose block belongs only in the physics scene.
 
 For a comparison, use **PyBullet → Navigation**, enable experimental
 workflows and keep **Simulator truth** as the object pose source. Use
-the same request in a fresh simulation for each room. After the loaded
+the same request in a fresh simulation for each room. While Nav2 owns
+the goal, **Mobile arm** shows the last matched scan error and how
+many simulation seconds have elapsed since that reading. After the loaded
 handoff and docking, compare **AMCL error at scan** with **Base movement
 from scan to stop**. The first value compares the estimated pose and
 simulator pose at one timestamp. The second reports how far the robot
 moved afterwards. Both are omitted when simulator poses cannot bracket
 the reading. A missing result is not a zero error.
+
+The open F100 room now uses a beam model to compare ranges to the
+first face of each table. In [one MuJoCo comparison](../status/evidence/r143-pro630-f100-2026-11-20/README.md#open-room-laser-model),
+handoff error fell from 123.0 mm to 6.2 mm. Verify the active setting
+with `ros2 param get /amcl laser_model_type`. Expect `beam` for the
+open F100 room and `likelihood_field` for its walled variant.
+Room settings live in `robot_lab_localization/config/robots/<robot>/<map>.yaml`.
+They override the robot defaults before launch applies the initial pose,
+base frame and motion model. Rebuild `robot_lab_localization` after
+adding a file.
 
 If the arm stops above the block, check **projected tool shift** and
 **object shift**. The first is the effect of base motion on the tool
@@ -304,13 +316,18 @@ Use the fetch result itself to check delivery and withdrawal.
 ### Measure the pickup with the overhead camera
 
 In either **Short block for F100** room, choose the experimental F100
-profile and **PyBullet → Navigation** or **PyBullet → Display**.
+profile, then **MuJoCo** or **PyBullet** and **Navigation** or **Display**.
 Select **Object pose → RGB-D camera** in **Mobile arm**. Choose
 `fetch_block` and `drop_table`, then **Run fetch**. Keep the red top
 surface visible. Once the robot docks, the task waits for consecutive
 RGB and depth samples and checks the measured block dimensions. A missing
 or unstable observation stops the task. The camera estimate supplies the
 grasp pose. The place pose uses the grasp offset and measured tool motion.
+
+If **Run fetch** is disabled while waiting for an object pose, check
+`ros2 topic hz /simulation/free_bodies`. The start button needs a
+sample from the last half second. Even a camera-guided fetch uses
+simulator feedback to check movement of the block.
 
 Enable **Show overhead pickup camera** to see the table in the panel.
 The arm can obscure the block during closure. The pose is measured
@@ -329,10 +346,18 @@ Use `/pickup_camera/rgb/image_raw`, `/pickup_camera/depth/image_raw` and
 on `/oakd`. The table approach, final docking and task checks still use
 simulator feedback. The camera measures the block at pickup only.
 
-The [walled-room Navigation run](../status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-pybullet)
+In [MuJoCo Navigation](../status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-mujoco)
+the robot completed a camera-guided delivery in each room. Allow about
+four minutes on this Jetson. The overhead camera shares the onboard
+camera's simulation timestamp. MuJoCo highlights make the red top
+appear paler, so the object detector uses a separate saturation range
+for this renderer. If the preview is blank, check the OpenGL context
+and try `MUJOCO_GL=egl` for headless rendering.
+
+The [PyBullet walled-room Navigation run](../status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-pybullet)
 used three frames, lifted the block 47 mm, delivered it and backed away.
-Allow about nine minutes on this Jetson. The open-room camera option
-and Display camera delivery are experimental and still need live checks.
+Allow about nine minutes on this Jetson. PyBullet still needs live
+checks of the open-room camera option and Display camera delivery.
 
 ### Regenerate the workcells
 
@@ -343,7 +368,7 @@ map files, run these commands from the sourced workspace.
 source scripts/ssd_env.sh
 python3 scripts/generate_mobile_fetch_lab_walled.py
 python3 src/robot_lab_maps/tools/gen_mjcf_worlds.py --map mobile_fetch_lab_walled --map mobile_fetch_lab_f100_walled
-colcon build --symlink-install --packages-select robot_lab_maps robot_lab_registry robot_lab_adapter robot_lab_bringup robot_lab_gui robot_lab_pybullet robot_lab_robots
+colcon build --symlink-install --packages-select robot_lab_maps robot_lab_registry robot_lab_adapter robot_lab_bringup robot_lab_gui robot_lab_pybullet robot_lab_mujoco robot_lab_robots robot_lab_utils robot_lab_localization
 source install/setup.bash
 ```
 

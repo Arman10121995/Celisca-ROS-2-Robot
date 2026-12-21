@@ -1,6 +1,14 @@
 # Current Robot Lab status
 
-December 21 F100. Both [PyBullet Navigation deliveries](evidence/r143-pro630-f100-2026-11-20/README.md#december-21-pybullet-navigation)
+December 21 F100. [MuJoCo overhead pickup](evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-mujoco)
+completed both Navigation rooms and the walled Display route with
+verified withdrawal. The GUI can preview the overhead view while the
+base camera stays live. With the original AMCL settings the handoff
+scan error was 4.9 mm in the walled room and 123.0 mm in the open
+room. With the new open-room beam profile, the [MuJoCo rerun](evidence/r143-pro630-f100-2026-11-20/README.md#open-room-laser-model)
+measured 6.2 mm at handoff. Final docking still uses simulator feedback.
+
+Both [PyBullet Navigation deliveries](evidence/r143-pro630-f100-2026-11-20/README.md#december-21-pybullet-navigation)
 using simulator object poses completed with verified withdrawal. The
 walled variant reduced AMCL error at the handoff scan from 128.7 to
 19.6 mm in this pair. Final docking used simulator feedback. The

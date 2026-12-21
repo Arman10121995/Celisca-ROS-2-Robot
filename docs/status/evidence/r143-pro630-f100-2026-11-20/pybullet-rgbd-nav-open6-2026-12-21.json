@@ -1,0 +1,123 @@
+{
+  "robot": "asset_elephant_myagv_pro_pro630_f100",
+  "simulator": "pybullet",
+  "map": "mobile_fetch_lab_f100",
+  "mode": "nav",
+  "experimental": true,
+  "steps": [
+    {
+      "pressed": "Home (direct)",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "home",
+      "targets": {
+        "pro630_joint1_to_base": 0.0,
+        "pro630_joint2_to_joint1": 0.0,
+        "pro630_joint3_to_joint2": 0.0,
+        "pro630_joint4_to_joint3": 0.0,
+        "pro630_joint5_to_joint4": 0.0,
+        "pro630_joint6_to_joint5": 0.0,
+        "pro630_gripper_controller": 0.0
+      },
+      "settled_s": 0.0,
+      "measured": {
+        "pro630_gripper_controller": 0.0,
+        "pro630_joint1_to_base": -0.0,
+        "pro630_joint2_to_joint1": -0.0,
+        "pro630_joint3_to_joint2": -0.0,
+        "pro630_joint4_to_joint3": -0.0,
+        "pro630_joint5_to_joint4": 0.0,
+        "pro630_joint6_to_joint5": 0.0,
+        "pro630_gripper_base_to_gripper_left2": -0.0,
+        "pro630_gripper_base_to_gripper_right2": 0.0,
+        "pro630_gripper_base_to_gripper_right3": 0.0,
+        "pro630_gripper_left3_to_gripper_left1": 0.0,
+        "pro630_gripper_right3_to_gripper_right1": 0.0
+      }
+    },
+    {
+      "pressed": "Run fetch",
+      "button_state": "()",
+      "page_status": "stopped; holding measured positions"
+    }
+  ],
+  "passed": false,
+  "request": {
+    "object": "fetch_block",
+    "support": "drop_table",
+    "pose_source": "rgbd",
+    "wall_timeout_s": 840.0
+  },
+  "task_stages": [
+    {
+      "phase": "idle",
+      "stage": null,
+      "drive_phase": null,
+      "wall_seconds": 6.45,
+      "message": "Select an object and a support, then request a pick and place.",
+      "last_completed": null
+    }
+  ],
+  "page_selected": true,
+  "rows": [
+    "J1 \u00b7 joint1_to_base",
+    "J2 \u00b7 joint2_to_joint1",
+    "J3 \u00b7 joint3_to_joint2",
+    "J4 \u00b7 joint4_to_joint3",
+    "J5 \u00b7 joint5_to_joint4",
+    "J6 \u00b7 joint6_to_joint5",
+    "Gripper"
+  ],
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=nav map_name:=mobile_fetch_lab_f100 robot_model:=asset_elephant_myagv_pro_pro630_f100 simulator:=pybullet gui:=false global_planning:=a_star_planner local_planning:=dwb_local_planner control:=native_holonomic_controller localization:=amcl state_estimation:=ekf_localization_node sensor_fusion:=wheel_imu_fusion allow_experimental_assets:=true",
+  "launch_profile_sha256": "3ae0ad3343a149f2866938f0ebe26e5e6629fa6ade705456898e79ff54e9ad2f",
+  "model_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+  "pick_place": {
+    "result": {
+      "passed": false,
+      "error": "no fresh truth for object 'fetch_block'",
+      "request": "{\"object\": \"fetch_block\", \"support\": \"drop_table\", \"lift\": 0.05, \"pose_source\": \"rgbd\", \"transit\": \"nav2\"}"
+    },
+    "page_status": "Not started: no fresh truth for object 'fetch_block'"
+  },
+  "launch_returncode": 0,
+  "raw_report": "/workspace/molar/robot_lab_runtime/f100-lateral-20261219/pb-open6/report.json",
+  "raw_sha256": "bbba98d0bc273ebba4163efdedb36cde4b7c85d166e2b0690be24198925b8391",
+  "base_revision": "e28bf39216062d231929fdf21fb01b0cd7bbb78d",
+  "sources": {
+    "install/robot_lab_gui/lib/python3.10/site-packages/robot_lab_gui/pickup_preview.py": "ff8cf3aafb043a28c6de4721aaa54dccd64fb108135f81ca327845d579d0e33f",
+    "src/robot_lab_utils/robot_lab_utils/camera_model.py": "ca0edac5919cb78dfbd5e461f883a3baf63b408fe70559849f288afd3bcfb182",
+    "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "b571b65ef21bbea1f552e4bcfda7ca1ec28ca69c42729145cabd4f1af11074b6",
+    "src/robot_lab_utils/robot_lab_utils/rgbd_object_pose.py": "509b537c4aa98b91cd2cc1f8edf50e965e3db66a999c0023d9dbb1ef2e5a1c07",
+    "src/robot_lab_maps/maps/mobile_fetch_lab_f100/pickup_rgbd.yaml": "64d3c362c720b2ca3d1e9c8280304ee0fe2a02fcd06cd46fa58a82b98f58fc74",
+    "src/robot_lab_pybullet/launch/pybullet_simulator.launch.py": "cda6683fc0068782c4b9fb603fb132f832d4a60b58e6a97748e60c25b2c576e5",
+    "install/robot_lab_pybullet/lib/python3.10/site-packages/robot_lab_pybullet/pybullet_spawner.py": "87554af0bc925152545d1b35a3fd5603910ebd081ffd5585e8ff28b19caa51ae",
+    "src/robot_lab_maps/maps/mobile_fetch_lab_f100/worlds/mobile_fetch_lab_f100.world": "79a169bd5c0dc05f8ec1a7d2f744df8b05cd4b24f5642d3af77cd4bb4448e7f9",
+    "src/robot_lab_maps/maps/mobile_fetch_lab/maps/map.pgm": "b89d2b70ce99f5f607da3baf82059c7463df87cfd0310617a9b9c452b1f4510f",
+    "src/robot_lab_maps/maps/mobile_fetch_lab/maps/map.yaml": "ca0a19fb8323b7205fb5bed5b0b6d82b26f9e1ce3032d85a98b37960e217a1aa",
+    "src/robot_lab_localization/config/amcl.yaml": "bcd02f19213db3c0443a2902ace59e77e1387015653f9886c5562898df1344df",
+    "src/robot_lab_localization/launch/global_localization.launch.py": "84762b7a9288527428a27e50bf562155f5e61bc43df45cd8dbb45de9cf4c9ecf",
+    "src/robot_lab_bringup/config/sim_maps.yaml": "9edf1e0ea4f29e465103f56cc43bbef30290bacd5304a8f741dccdfadd49c270",
+    "src/robot_lab_navigation/launch/navigation.launch.py": "61561251d71ac41e5ea0add55742c5bad0d0568be724c25b56c2b6fb4baf90b0",
+    "src/robot_lab_navigation/config/robots/asset_elephant_myagv_pro_pro630_f100.yaml": "355dcc012a5834528c353acf41b6fd52c60543cb4227fd203dbc9fa5a46c4b1e",
+    "src/robot_lab_bringup/launch/simulated_robot.launch.py": "bb5b84a64f82ad9a449fa1e988d6df76e93877ee875d4cbfa7978f9bd141e40a",
+    "install/robot_lab_gui/lib/python3.10/site-packages/robot_lab_gui/urdf_arm_controls.py": "54f5d9c8751ecf719efd3d1f69bdf7f46f1ef65e5dc3ad0ca85b9ce0e9e4ba4d",
+    "install/robot_lab_bringup/lib/robot_lab_bringup/urdf_pick_place.py": "4356d48b6605cfb04d72397d8c270d4acbc9613663b70c7437cf656b53989228",
+    "install/robot_lab_utils/lib/python3.10/site-packages/robot_lab_utils/fetch_receipt.py": "5329b8b4788f62036ea6803669a6e408e9f67f5ea6151a392e74a53e141cdc7f",
+    "install/robot_lab_utils/lib/python3.10/site-packages/robot_lab_utils/urdf_articulation.py": "9740f4885ceb70514811ef3ce5fe9dbce7f5d18474da3c049936dfaa2bb6acd9",
+    "scripts/qualify_urdf_arm_gui.py": "e7fe6e60b3d6ed9c4ef2b11f98a0a49d5bd7c06648e9ddbc897147e61217dc1b",
+    "scripts/pick_place_receipt.py": "817eb35875ad5b6b117bc3ee1c5f2d9074106e040c60c29bfb2505ca4d80c3b0",
+    "src/robot_lab_robots/config/installed_overlays.yaml": "e35c29c9d1a33d5b740dc5cc1e5bb50abf025f66a347e9bad2b755aacb5f9d06",
+    "src/robot_lab_localization/config/robots/asset_elephant_myagv_pro_pro630_f100/mobile_fetch_lab_f100.yaml": "493a0bc0fb2055e5afeb08a7bd57910283f7b22095137a7b982c1d1a14b9727b"
+  },
+  "amcl_parameters": {
+    "robot_model_type": "nav2_amcl::OmniMotionModel",
+    "laser_model_type": "beam",
+    "sigma_hit": 0.06,
+    "max_beams": 96,
+    "update_min_d": 0.04,
+    "update_min_a": 0.05,
+    "use_sim_time": true
+  }
+}

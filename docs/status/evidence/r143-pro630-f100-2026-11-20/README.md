@@ -632,6 +632,60 @@ Table selection, standoffs, direct docking and verification still used
 simulator feedback. This records one successful camera run in the walled
 room. Open-room camera delivery and repeatability remain unmeasured.
 
+### Overhead pickup in MuJoCo
+
+On December 21, the experimental Pro630 + F100 used three overhead
+RGB-D frames after docking to plan each pickup. The open and walled
+Navigation runs used the local dual-camera changes on `2b8510d8`.
+The receipts list the source hashes, including the installed bridge.
+Each captured one matching timestamp for RGB, depth and intrinsics from
+both cameras. The onboard frame was `oakd_rgb_camera_optical_frame` and
+the table frame was `workcell_rgbd_optical_frame`. The two images had
+different hashes. Only the table camera used the pickup detector.
+
+| Navigation room | Task time | Lift | Median lidar hits during carry | Median AMCL position error during carry | Handoff error |
+|---|---:|---:|---:|---:|---:|
+| [Walled](mujoco-rgbd-nav-walled1-2026-12-21.json) | 234.18 s | 46.7 mm | 640/640 | 16.6 mm (27 estimates) | 4.9 mm |
+| [Open](mujoco-rgbd-nav-open1-2026-12-21.json) | 221.08 s | 46.7 mm | 162/640 | 107.6 mm (24 estimates) | 123.0 mm |
+
+These are individual GUI fetches using the original likelihood field
+settings. Task times come from the controller result. Both costmaps
+acknowledged the payload, Nav2 handed over to direct docking and the
+block remained on the table during withdrawal. The base moved only
+0.3 and 0.4 mm respectively between the handoff scan and stopping.
+The successful open-room delivery depended on simulator feedback for
+final alignment. The camera supplies the block pose at pickup only.
+
+The [walled Display run](mujoco-rgbd-display-walled1-2026-12-21.json)
+on `e28bf392` used the same camera changes. The controller completed
+the direct route in 198.88 s, lifted the block 46.7 mm and measured
+no shift during withdrawal. Display skips Nav2 and AMCL.
+
+#### Open-room laser model
+
+The open room contains two solid tables. A likelihood field can award
+a high score to a lidar endpoint anywhere inside an occupied table.
+The new room profile instead compares measured ranges with the first
+obstacle along each beam. It also narrows the hit spread to 60 mm,
+samples up to 96 beams and updates after 40 mm or 0.05 radians of
+motion. The robot's omnidirectional motion model is unchanged.
+
+The [open-room rerun](mujoco-rgbd-nav-open2-2026-12-21.json) on
+`e28bf392` with the local changes completed in 228.36 s. The running
+AMCL node confirmed the profile. Median carry error was 11.1 mm
+across 56 matched estimates, with a 39.1 mm maximum and 165/640
+median returns. Handoff error was 6.2 mm. The robot lifted the block
+46.5 mm and withdrew after placement. This comparison covers one
+run per configuration, with different trajectories and update rates.
+It does not isolate the effect of any single parameter.
+
+The [first PyBullet open-room camera request](pybullet-rgbd-nav-open6-2026-12-21.json)
+with this calibration stopped before driving. The GUI had allowed a
+request while the free-object feedback was aging. The controller
+rejected the stale pose. The idle readiness check now requires an
+object sample within half of the one-second deadline to leave time
+for GUI delivery. The planner still checks freshness on receipt.
+
 ### Reproduce the workcell drive check
 
 Use an idle Jetson with the Harmonic controller provisioned, the ROS

@@ -25,7 +25,7 @@ def test_f100_experimental_workcell_screens_match_their_reports():
     profiles = overlays['robots'][robot]['experimental_backend_options']
     verified = set()
     for backend, profile in profiles.items():
-        for screen in profile.get('runtime_screens', []):
+        for screen in [*profile.get('runtime_screens', []), *profile.get('additional_runtime_screens', [])]:
             if not {'mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled'}.intersection(screen['maps']):
                 continue
             mode = screen['mode']
@@ -52,6 +52,15 @@ def test_f100_experimental_workcell_screens_match_their_reports():
                 assert result['model_sha256'] == report['model_sha256'] == screen['model_sha256']
                 assert result['object'] == 'fetch_block' and result['support'] == 'drop_table'
                 assert report['passed'] is True and result['passed'] is True
+                if screen in profile.get('additional_runtime_screens', []):
+                    assert result['pose_source'] == 'rgbd'
+                    assert result['perceived']['frames_used'] >= 3
+                    assert withdrawal_verified(result)
+                    views = report['camera_sample']['frames']
+                    for kind in ('rgb', 'depth', 'info'):
+                        assert views['base_' + kind]['frame'] == 'oakd_rgb_camera_optical_frame'
+                        assert views['overhead_' + kind]['frame'] == result['perceived']['camera_frame']
+                    assert views['overhead_rgb']['sha256'] != views['base_rgb']['sha256']
                 if mode == 'nav':
                     assert loaded_nav2_outcome(result) in ('handoff', 'arrived')
                     assert withdrawal_verified(result)
@@ -59,8 +68,8 @@ def test_f100_experimental_workcell_screens_match_their_reports():
                     verified.add((backend, mode))
     # Older receipts predate continuous post-release observation. Require
     # a full withdrawal record for each backend advertised in Display.
-    assert {(name, 'display') for name in ('gazebo', 'isaac', 'pybullet')} <= verified
-    assert ('pybullet', 'nav') in verified
+    assert {(name, 'display') for name in ('gazebo', 'isaac', 'pybullet', 'mujoco')} <= verified
+    assert {('pybullet', 'nav'), ('mujoco', 'nav')} <= verified
 
 
 def test_f100_display_badge_requires_matching_measured_release(monkeypatch, tmp_path):

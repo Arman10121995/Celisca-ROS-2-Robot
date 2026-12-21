@@ -6,3 +6,6 @@ boxes:
     hsv_low: [0, 150, 40]
     hsv_high: [10, 255, 255]
     depth_noise_m: 0.001
+    # MuJoCo highlights lower the red lid saturation to about 109.
+    appearance:
+      mujoco: {hsv_low: [0, 80, 40], hsv_high: [12, 255, 255]}

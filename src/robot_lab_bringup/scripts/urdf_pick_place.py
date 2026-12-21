@@ -695,6 +695,11 @@ class PickPlace(Node):
         if self.compound_shapes and (now-self.truth_at > STATE_STALE or
                                      self.compound_shapes.keys() - self.compound_poses.keys()):
             return 'Waiting for measured poses of loose compound obstacles'
+        # Leave time for the GUI round trip before the one-second plan
+        # deadline. Even a camera pickup needs fresh simulator checks.
+        if pose_source is None and not self.task and (
+                not self.truth or now - self.truth_at > STATE_STALE / 2):
+            return 'Waiting for a fresh object pose on /simulation/free_bodies'
         if not self.state.get('initialized') or self.state.get('fault') or now-self.state_at > STATE_STALE:
             return 'Waiting for fresh articulation feedback'
         if self.spec.pad_geoms and 'grip_contacts' not in self.state:
@@ -717,6 +722,15 @@ class PickPlace(Node):
         pads = None
         if current.get('carrying') and self.spec.pad_geoms and not blocker:
             pads = self._carry_pads(task['object'])
+        # Only report estimates bracketed by simulator odometry during the
+        # active Nav2 leg. The robot can move substantially between scans.
+        scan = None
+        goal = current.get('nav_goal')
+        if goal and not blocker and self.amcl_at >= goal['sent']:
+            sample = self._localization_at_sample()
+            if sample:
+                scan = dict(stamp_s=sample['stamp_s'], age_s=sample['age_at_stop_s'],
+                            error_m=sample['error_m'])
         self.state_pub.publish(String(data=json.dumps(dict(
             schema='robot_lab.pick_place_state.v1',
             phase='stopping' if self.stopping_nav else task.get('phase', 'idle'), stage=task.get('stage'),
@@ -726,7 +740,7 @@ class PickPlace(Node):
             rgbd_objects=sorted(self.rgbd_bindings), pose_source=task.get('pose_source'),
             workcell_rgbd=self.workcell_rgbd,
             drive_phase=current.get('name'), max_carry_drift_m=current.get('max_drift'),
-            carry_pads=pads,
+            carry_pads=pads, nav2_scan=scan,
             restart_required=not task and self.carried_footprint is not None,
             ready=not blocker, feedback_blocker=blocker,
             last_completed=last_completed,

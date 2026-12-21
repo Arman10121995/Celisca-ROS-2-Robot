@@ -2185,15 +2185,25 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   stopped at 39 mm of lift. Requiring 1 N on each pad before lifting
   yielded a 47 mm lift and verified delivery and withdrawal in 518.96 s.
   The onboard stream stays available alongside the optional GUI preview.
+- **December 21 MuJoCo camera deliveries.** [The GUI fetch](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-mujoco)
+  used overhead RGB-D in both Navigation rooms and walled Display.
+  Each lifted the block 46.7 mm and withdrew after placement. With
+  the original AMCL configuration, handoff scan errors were 4.9 mm
+  (walled) and 123.0 mm (open). Direct docking used simulator feedback.
+- **December 21 open-room localization.** The new robot and room
+  calibration uses the AMCL beam model. [One MuJoCo rerun](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#open-room-laser-model)
+  reduced the median carry error from 107.6 to 11.1 mm and the handoff
+  error from 123.0 to 6.2 mm. The Mobile arm panel shows the matched
+  error and scan age during a Nav2 leg.
 - **Remaining implementation:** improve open-room localization before
   relying on AMCL for docking. Extend object, camera and backend coverage.
 - **How to do it:** preserve the vendor flange and follower transforms, one
   shaft effort budget and the real measured linkage. Build on the existing
   source planner and R5.9 grasp/release contract.
 - **Done when:** met for the composed robot and bounded arm control. Gripper and planning are follow-ups under R5.8/R5.9.
-- **Validation later:** repeat the walled camera fetch and check the
-  open-room camera option and Display. Qualify additional maps, releases
-  and backend missions.
+- **Validation later:** repeat the walled camera fetch, check MuJoCo
+  open-room Display and check PyBullet open-room Navigation and both
+  Display rooms with RGB-D. Qualify additional maps and backend missions.
 
 ### R14.4 — Contributor integration course
 

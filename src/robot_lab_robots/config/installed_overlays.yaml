@@ -78,6 +78,30 @@ robots:
       gazebo: [display]
       pybullet: [display, nav]
     experimental_backend_options:
+      mujoco:
+        pick_place:
+          overhead_pickup: true
+        additional_runtime_screens:
+          - backend: mujoco
+            mode: display
+            maps: [mobile_fetch_lab_f100_walled]
+            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/mujoco-rgbd-display-walled1-2026-12-21.json]
+            model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
+            task: F100 overhead RGB-D pickup, direct carry, placement and withdrawal
+          - backend: mujoco
+            mode: nav
+            maps: [mobile_fetch_lab_f100_walled]
+            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/mujoco-rgbd-nav-walled1-2026-12-21.json]
+            model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
+            task: F100 overhead RGB-D pickup, loaded Nav2 handoff, direct docking and withdrawal
+          - backend: mujoco
+            mode: nav
+            maps: [mobile_fetch_lab_f100]
+            reports:
+              - docs/status/evidence/r143-pro630-f100-2026-11-20/mujoco-rgbd-nav-open1-2026-12-21.json
+              - docs/status/evidence/r143-pro630-f100-2026-11-20/mujoco-rgbd-nav-open2-2026-12-21.json
+            model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
+            task: F100 overhead RGB-D delivery with beam AMCL, loaded Nav2 handoff and direct docking
       gazebo:
         supported_simulators: [mujoco, pybullet, isaac, gazebo]
         runtime_screens:

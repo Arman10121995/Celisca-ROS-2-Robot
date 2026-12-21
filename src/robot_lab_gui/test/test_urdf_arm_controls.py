@@ -402,6 +402,12 @@ def test_fetch_shows_measured_lift_and_distinguishes_nav2_handoff(panel, model):
         return panel.pick_status.get()
 
     assert '99.1 mm' in show() and '4.9 mm' in show()
+    state['nav2_scan'] = dict(error_m=.0215, age_s=.58)
+    assert 'AMCL error at scan · 21.5 mm · 0.6 sim s ago' in show()
+    state['nav2_scan']['age_s'] = -1.
+    assert 'AMCL error at scan' not in show()
+    state['nav2_scan'] = None
+    assert 'AMCL error at scan' not in show()
     state['carry_pads'] = dict(normal_force_n=dict(left=2.7, right=0.), bilateral=False)
     assert 'left 2.70 N' in show() and 'right 0.00 N' in show() and 'both pads' in show()
     state['carry_pads'].update(normal_force_n=dict(left=2.7, right=2.3), bilateral=True)
