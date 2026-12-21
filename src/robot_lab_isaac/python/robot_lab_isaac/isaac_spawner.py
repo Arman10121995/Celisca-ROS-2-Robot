@@ -173,6 +173,24 @@ def _portable_description(urdf_text, packages):
     return _strip_gazebo_tags(_rewrite_package_uris(urdf_text, packages)), springs
 
 
+def _world_camera_pose(node, workcell):
+    """Use one calibrated transform for both the USD mount and ROS TF."""
+    from tf2_ros import StaticTransformBroadcaster
+
+    pose = np.asarray(json.loads(workcell), dtype=float)
+    if pose.shape != (7,) or not np.isfinite(pose).all() or not np.isclose(np.linalg.norm(pose[3:]), 1.):
+        raise ValueError('Workcell camera needs an XYZ position and a unit WXYZ optical quaternion')
+    px, py, pz, w, x, y, z = pose.tolist()
+    optical = TransformStamped()
+    optical.header.frame_id = 'world'
+    optical.child_frame_id = camera_model.WORKCELL_RGBD_FRAME
+    optical.transform.translation = Vector3(x=px, y=py, z=pz)
+    optical.transform.rotation = Quaternion(w=w, x=x, y=y, z=z)
+    node._workcell_camera_tf = StaticTransformBroadcaster(node)
+    node._workcell_camera_tf.sendTransform(optical)
+    return pose.tolist()
+
+
 def decode_rgbd_event(event):
     """``(t, rgb, depth)`` arrays from a runtime ``rgbd`` event.
 
@@ -373,6 +391,7 @@ class IsaacSpawner(Node):
         # 0 Hz disables it.
         self.declare_parameter("camera_rate", 5.0)
         self.declare_parameter('workcell_rgbd_pose', '')
+        self.declare_parameter('pickup_rgbd_pose', '')
         self.declare_parameter("camera_link_name", camera_model.OAKD["link"])
         self.declare_parameter("camera_optical_frame",
                                camera_model.OAKD["optical_frame"])
@@ -1033,7 +1052,9 @@ class IsaacSpawner(Node):
                 self.get_parameter("collision_from_visuals").value),
             "scan": self._scan_config(urdf),
             "camera": self._camera_config(urdf),
-            "wrist_camera": self._wrist_camera_config(urdf),
+            # The runtime names its second, subscriber-driven slot "wrist".
+            # It supports either a link mount or a fixed world pose.
+            "wrist_camera": self._secondary_camera_config(urdf),
         }
         # The world is parsed here, on the ROS side, and handed over as plain
         # records: the runtime's interpreter has no ROS package index, and its
@@ -1140,20 +1161,7 @@ class IsaacSpawner(Node):
             "rigid_carriers": list(offsets),
         }
         if rate > 0 and workcell:
-            from tf2_ros import StaticTransformBroadcaster
-
-            pose = np.asarray(json.loads(workcell), dtype=float)
-            if pose.shape != (7,) or not np.isfinite(pose).all() or not np.isclose(np.linalg.norm(pose[3:]), 1.):
-                raise ValueError('Workcell camera needs an XYZ position and a unit WXYZ optical quaternion')
-            px, py, pz, w, x, y, z = pose.tolist()
-            config['workcell_pose'] = pose.tolist()
-            optical = TransformStamped()
-            optical.header.frame_id = 'world'
-            optical.child_frame_id = camera_model.WORKCELL_RGBD_FRAME
-            optical.transform.translation = Vector3(x=px, y=py, z=pz)
-            optical.transform.rotation = Quaternion(w=w, x=x, y=y, z=z)
-            self._workcell_camera_tf = StaticTransformBroadcaster(self)
-            self._workcell_camera_tf.sendTransform(optical)
+            config['workcell_pose'] = _world_camera_pose(self, workcell)
         elif rate > 0 and not offsets:
             self.get_logger().info(
                 "Robot has no '%s' link; no RGB-D camera is published." % link)
@@ -1167,14 +1175,25 @@ class IsaacSpawner(Node):
         self._camera = config if config["rate"] > 0 else None
         return config
 
-    def _wrist_camera_config(self, urdf_text):
-        """The optional wrist camera for the runtime; creates its publishers.
-
-        Mounted like the main camera (rigid carriers of its link); the runtime
-        renders it only while the spawner reports subscribers.
-        """
+    def _secondary_camera_config(self, urdf_text):
+        """Publish the second camera on the topics belonging to its mount."""
         link = self.get_parameter("wrist_camera_link_name").value
         rate = float(self.get_parameter("wrist_camera_rate").value)
+        pickup = self.get_parameter('pickup_rgbd_pose').value
+        if pickup:
+            if self._camera is None or 'workcell_pose' in self._camera:
+                raise ValueError('The pickup camera requires an onboard RGB-D camera')
+            if link and rate > 0.:
+                raise ValueError('The second Isaac camera can be wrist or overhead, not both')
+            config = {k: self._camera[k] for k in ('rate', 'width', 'height', 'horizontal_fov', 'near', 'far')}
+            config['workcell_pose'] = _world_camera_pose(self, pickup)
+            if self._wrist_camera is None:
+                topics = camera_model.PICKUP_RGBD
+                self._wrist_pubs = (self.create_publisher(Image, topics['rgb_topic'], 5),
+                                    self.create_publisher(Image, topics['depth_topic'], 5),
+                                    self.create_publisher(CameraInfo, topics['info_topic'], 5))
+            self._wrist_camera = config
+            return config
         if not link or rate <= 0.0:
             return None
         from robot_lab_utils.sim_frames import rigid_sensor_offsets
@@ -1603,8 +1622,8 @@ class IsaacSpawner(Node):
             return
         t, rgb, depth = frame
         stamp = Time(sec=int(t), nanosec=int((t - int(t)) * 1e9))
-        optical = (self.get_parameter("wrist_camera_optical_frame").value if wrist
-                   else camera_model.WORKCELL_RGBD_FRAME if 'workcell_pose' in camera
+        optical = (camera_model.WORKCELL_RGBD_FRAME if 'workcell_pose' in camera
+                   else self.get_parameter("wrist_camera_optical_frame").value if wrist
                    else self.get_parameter("camera_optical_frame").value)
         rgb_pub, depth_pub, info_pub = (self._wrist_pubs if wrist else
                                         (self._rgb_pub, self._depth_pub, self._camera_info_pub))

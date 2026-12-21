@@ -1640,7 +1640,12 @@ class PyBulletSpawner(Node):
                     self._pub_odom()
                     if self._tracks is not None:self._pub_track_odom()
                     if self._amphibious is not None:self._pub_amphibious()
-                    if self._free_bodies and self._sim_t - self._free_bodies_t + 1e-9 >= 0.1:
+                    # Loaded mobile pickup can run below 0.1x real time.
+                    # Send its measured block pose with every odometry tick
+                    # so a 100 ms simulation interval can't exhaust the
+                    # task's one-second wall-clock feedback deadline.
+                    if self._free_bodies and (self._pickup_camera is not None
+                                              or self._sim_t - self._free_bodies_t + 1e-9 >= 0.1):
                         self._free_bodies_t = self._sim_t
                         self._pub_free_bodies()
                     if self._gait_plant is not None:

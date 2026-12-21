@@ -272,8 +272,9 @@ def test_parallel_steering_samples_backward_translation():
 
 
 @pytest.mark.integration
-@pytest.mark.parametrize('mode', ['nav', 'display'])
-@pytest.mark.parametrize('backend', ['pybullet', 'mujoco'])
+@pytest.mark.parametrize('mode,backend', [
+    ('nav', 'pybullet'), ('display', 'pybullet'), ('nav', 'mujoco'),
+    ('display', 'mujoco'), ('display', 'isaac')])
 def test_f100_pickup_keeps_the_onboard_camera_and_backend_specific_drive(mode, backend):
     import json
     from launch.actions import IncludeLaunchDescription

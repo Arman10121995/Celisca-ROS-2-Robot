@@ -686,6 +686,12 @@ rejected the stale pose. The idle readiness check now requires an
 object sample within half of the one-second deadline to leave time
 for GUI delivery. The planner still checks freshness on receipt.
 
+The [next PyBullet attempt](pybullet-rgbd-nav-open7-2026-12-21.json)
+started driving and stopped after 2.82 s with stale block feedback.
+The spawner gated free-object reports at 100 ms of simulator time.
+The F100 pickup scenes now publish fresh poses on every odometry tick.
+The controller's one-second wall-clock deadline is unchanged.
+
 ### Reproduce the workcell drive check
 
 Use an idle Jetson with the Harmonic controller provisioned, the ROS

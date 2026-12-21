@@ -317,6 +317,10 @@ Use the fetch result itself to check delivery and withdrawal.
 
 In either **Short block for F100** room, choose the experimental F100
 profile, then **MuJoCo** or **PyBullet** and **Navigation** or **Display**.
+Isaac offers this option in **Display** only. The table view uses its
+second camera slot, so a custom profile cannot request a wrist camera
+at the same time. Close the preview when you finish inspecting the
+table to avoid rendering extra frames during the carry.
 Select **Object pose → RGB-D camera** in **Mobile arm**. Choose
 `fetch_block` and `drop_table`, then **Run fetch**. Keep the red top
 surface visible. Once the robot docks, the task waits for consecutive
@@ -368,7 +372,7 @@ map files, run these commands from the sourced workspace.
 source scripts/ssd_env.sh
 python3 scripts/generate_mobile_fetch_lab_walled.py
 python3 src/robot_lab_maps/tools/gen_mjcf_worlds.py --map mobile_fetch_lab_walled --map mobile_fetch_lab_f100_walled
-colcon build --symlink-install --packages-select robot_lab_maps robot_lab_registry robot_lab_adapter robot_lab_bringup robot_lab_gui robot_lab_pybullet robot_lab_mujoco robot_lab_robots robot_lab_utils robot_lab_localization
+colcon build --symlink-install --packages-select robot_lab_maps robot_lab_registry robot_lab_adapter robot_lab_bringup robot_lab_gui robot_lab_pybullet robot_lab_mujoco robot_lab_isaac robot_lab_robots robot_lab_utils robot_lab_localization
 source install/setup.bash
 ```
 

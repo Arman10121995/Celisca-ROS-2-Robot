@@ -2195,6 +2195,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   reduced the median carry error from 107.6 to 11.1 mm and the handoff
   error from 123.0 to 6.2 mm. The Mobile arm panel shows the matched
   error and scan age during a Nav2 leg.
+- **Isaac overhead camera.** Experimental Display now maps the second
+  render slot to the fixed pickup camera on both F100 tables. The bridge
+  routes the frames and camera calibration to `/pickup_camera`. The
+  original robot camera and the separate wrist profiles remain available.
 - **Remaining implementation:** improve open-room localization before
   relying on AMCL for docking. Extend object, camera and backend coverage.
 - **How to do it:** preserve the vendor flange and follower transforms, one

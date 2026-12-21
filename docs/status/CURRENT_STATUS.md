@@ -7,6 +7,9 @@ base camera stays live. With the original AMCL settings the handoff
 scan error was 4.9 mm in the walled room and 123.0 mm in the open
 room. With the new open-room beam profile, the [MuJoCo rerun](evidence/r143-pro630-f100-2026-11-20/README.md#open-room-laser-model)
 measured 6.2 mm at handoff. Final docking still uses simulator feedback.
+Isaac exposes the same overhead option in experimental Display.
+The [F100 guide](../tutorials/myagv-pro.md#measure-the-pickup-with-the-overhead-camera)
+explains its camera slot and topic names.
 
 Both [PyBullet Navigation deliveries](evidence/r143-pro630-f100-2026-11-20/README.md#december-21-pybullet-navigation)
 using simulator object poses completed with verified withdrawal. The

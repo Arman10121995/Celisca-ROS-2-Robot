@@ -652,6 +652,59 @@ class IsaacCameraTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'unit WXYZ'):
                 IsaacSpawner._camera_config(node, '')
 
+    def test_secondary_world_camera_preserves_main_and_routes_the_runtime_frame(self):
+        from unittest.mock import Mock, patch
+        import numpy as np
+        from robot_lab_isaac.isaac_spawner import IsaacSpawner
+        from robot_lab_utils.camera_model import PICKUP_RGBD, WORKCELL_RGBD_FRAME
+
+        pose = [1.36, 0., .97, 0., 1., 0., 0.]
+        params = dict(wrist_camera_link_name='', wrist_camera_rate=0., pickup_rgbd_pose=json.dumps(pose))
+        main = dict(rate=5., width=3, height=2, horizontal_fov=1.25, near=.1, far=8., link='oakd')
+        node = Mock(_camera=main, _wrist_camera=None)
+        node.get_parameter.side_effect = lambda name: Mock(value=params[name])
+        pubs = {}
+        node.create_publisher.side_effect = lambda kind, topic, depth: pubs.setdefault(topic, Mock())
+        with patch('tf2_ros.StaticTransformBroadcaster') as tf:
+            config = IsaacSpawner._secondary_camera_config(node, '')
+            msg = tf.return_value.sendTransform.call_args.args[0]
+            self.assertEqual(WORKCELL_RGBD_FRAME, msg.child_frame_id)
+        self.assertEqual(config['workcell_pose'], pose)
+        self.assertNotIn('workcell_pose', main)
+        self.assertIs(node._camera, main)
+        self.assertEqual(set(pubs), set(PICKUP_RGBD.values()))
+        frame = self.runtime._encode_rgbd(np.zeros((2, 3, 4), dtype=np.uint8),
+                                          np.ones((2, 3), dtype=np.float32), 3, 2, 8.)
+        IsaacSpawner._publish_rgbd(node, dict(frame, camera='wrist', t=1.25))
+        for pub in pubs.values():
+            header = pub.publish.call_args.args[0].header
+            self.assertEqual(WORKCELL_RGBD_FRAME, header.frame_id)
+            self.assertEqual(250000000, header.stamp.nanosec)
+        node._rgb_pub.publish.assert_not_called()
+        params.update(wrist_camera_link_name='tool', wrist_camera_rate=5.)
+        with self.assertRaisesRegex(ValueError, 'second Isaac camera'):
+            IsaacSpawner._secondary_camera_config(node, '')
+        params.update(pickup_rgbd_pose='', wrist_camera_link_name='', wrist_camera_rate=0.)
+        self.assertIsNone(IsaacSpawner._secondary_camera_config(node, ''))
+
+    def test_secondary_wrist_keeps_its_link_and_topics(self):
+        from unittest.mock import Mock, patch
+        from robot_lab_isaac.isaac_spawner import IsaacSpawner
+        from robot_lab_utils.camera_model import WRIST_RGBD
+
+        params = dict(wrist_camera_link_name='tool', wrist_camera_rate=5., pickup_rgbd_pose='',
+                      wrist_camera_width=320, wrist_camera_height=240, wrist_camera_horizontal_fov=1.25,
+                      wrist_camera_near=.1, wrist_camera_far=8.)
+        node = Mock(_camera={'link': 'head'}, _wrist_camera=None)
+        node.get_parameter.side_effect = lambda name: Mock(value=params[name])
+        offsets = {'tool': ([0., 0., 0.], [1., 0., 0., 0.])}
+        with patch('robot_lab_utils.sim_frames.rigid_sensor_offsets', return_value=offsets):
+            config = IsaacSpawner._secondary_camera_config(node, '')
+        self.assertEqual(config['rigid_carriers'], ['tool'])
+        self.assertNotIn('workcell_pose', config)
+        self.assertEqual({call.args[1] for call in node.create_publisher.call_args_list},
+                         set(WRIST_RGBD.values()))
+
     def test_frames_round_trip_to_the_spawner(self):
         try:
             import numpy as np
