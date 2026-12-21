@@ -112,9 +112,8 @@ def test_f100_backend_options_are_opt_in_and_keep_source_controls():
     assert all('omni_dwb_motion_scale' not in other for other in (isaac, mujoco, gazebo))
     assert 'steady_nav_timer' not in isaac['pick_place']
     assert 'steady_nav_timer' not in mujoco['pick_place']
-    for profile_with_camera in (bullet, mujoco, isaac):
+    for profile_with_camera in (bullet, mujoco, isaac, gazebo):
         assert profile_with_camera['pick_place']['overhead_pickup'] is True
-    assert 'overhead_pickup' not in gazebo['pick_place']
     assert gazebo['supported_modes_by_simulator']['gazebo'] == ['display']
     assert gazebo['pick_place']['mobile']['align_live_grasp'] is True
     assert gazebo['pick_place_maps'] == ['mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled']

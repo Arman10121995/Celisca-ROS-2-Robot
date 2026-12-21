@@ -948,7 +948,8 @@ def _build_simulation_actions(context):
     pickup = map_config.get('pickup_rgbd')
     if (pickup and pick.get('mobile') and pick.get('overhead_pickup') is True
             and mode_name in ('display', 'nav')
-            and _launch_value(context, 'simulator') in ('pybullet', 'mujoco', 'isaac')):
+            and (_launch_value(context, 'simulator') in ('pybullet', 'mujoco', 'isaac')
+                 or (_launch_value(context, 'simulator') == 'gazebo' and robot_config.get('harmonic_f100_worlds')))):
         drive_args['pickup_rgbd_pose'] = json.dumps(pickup['pose'])
         pickup_params = dict(workcell_rgbd=True, rgbd_bindings=_package_file(
             map_config['gazebo']['world_package'], pickup['bindings']))
@@ -1153,7 +1154,8 @@ def _build_simulation_actions(context):
                 from robot_lab_adapter.gz_f100_display import display_actions
                 return actions + display_actions(
                     model_path, world_path, tuple(map(float, (spawn_x, spawn_y, spawn_z, spawn_roll, spawn_pitch, spawn_yaw))),
-                    _as_bool(gui_value), _as_bool(use_sim_time, True), context.environment, robot_config)
+                    _as_bool(gui_value), _as_bool(use_sim_time, True), context.environment, robot_config,
+                    pickup_pose=pickup['pose'] if pickup_params else None, pickup_params=pickup_params)
             gazebo_args = {
                 "world_name": world_name,
                 "world_package": world_package,

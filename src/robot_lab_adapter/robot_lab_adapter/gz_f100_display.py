@@ -16,7 +16,8 @@ from robot_lab_utils.robot_description import resolve_relative_assets
 from .prepare_f100_harmonic import prepare, stage_display_world
 
 
-def display_actions(source, world, spawn, gui, use_sim_time, environment, profile):
+def display_actions(source, world, spawn, gui, use_sim_time, environment, profile, *,
+                    pickup_pose=None, pickup_params=None):
     root = Path(environment.get('ROBOT_LAB_RUNTIME_ROOT', '/workspace/molar/robot_lab_runtime')).resolve(strict=True)
     if root.stat().st_dev == Path('/').stat().st_dev:
         raise ValueError('Harmonic F100 sessions require the Robot Lab runtime on the mounted SSD.')
@@ -31,11 +32,13 @@ def display_actions(source, world, spawn, gui, use_sim_time, environment, profil
     source = Path(source).resolve(strict=True)
     world = Path(world).resolve(strict=True)
     pick_place = profile.get('pick_place') if world.stem in profile.get('pick_place_maps', ()) else None
+    if (pickup_pose is not None) != bool(pickup_params) or (pickup_params and not pick_place):
+        raise ValueError('A pickup camera requires a calibrated pose, target bindings and a fetch profile.')
     prepared = prepare(source, output, arm_control='native', split_pads=bool(pick_place))
     stage = output / 'world.sdf'
     physics_hz = int(environment.get('ROBOT_LAB_F100_EXPERIMENT_HZ', '1000'))
     world_name, model, topics, collisions = stage_display_world(
-        world, prepared, stage, spawn, physics_hz=physics_hz)
+        world, prepared, stage, spawn, physics_hz=physics_hz, pickup_pose=pickup_pose)
     control = [sys.executable, '-s', '-m', 'robot_lab_adapter.gz_f100_control', '--model', model,
                '--asset-receipt', str(source.with_name('integration.json')), '--body-topics', json.dumps(topics, sort_keys=True)]
     pad_config = None
@@ -50,7 +53,7 @@ def display_actions(source, world, spawn, gui, use_sim_time, environment, profil
         'staged_world_sha256': sha256(stage.read_bytes()).hexdigest(),
         'source_description_sha256': sha256(source.read_bytes()).hexdigest(),
         'prepared_model_sha256': sha256(prepared.read_bytes()).hexdigest(),
-        'spawn': spawn, 'object_topics': topics, 'pad_contacts': pad_config, 'physics_hz': physics_hz,
+        'pickup_rgbd_pose': pickup_pose, 'spawn': spawn, 'object_topics': topics, 'pad_contacts': pad_config, 'physics_hz': physics_hz,
     }, indent=2) + '\n')
     scoped = dict(GZ_PARTITION='robot_lab_f100_' + uuid.uuid4().hex,
                   GZ_DISCOVERY_MSG_PORT='10427', GZ_DISCOVERY_SRV_PORT='10428',
@@ -69,7 +72,8 @@ def display_actions(source, world, spawn, gui, use_sim_time, environment, profil
              parameters=[{'robot_description': ParameterValue(rviz_description, value_type=str),
                           'use_sim_time': use_sim_time}],
              additional_env=scoped),
-        ExecuteProcess(cmd=['gz', 'sim', '-s', '-r', '-v', '3', '--physics-engine',
+        ExecuteProcess(cmd=['gz', 'sim', '-s', '-r', '-v', '3',
+                            *(['--headless-rendering'] if pickup_params else []), '--physics-engine',
                             'gz-physics-bullet-featherstone-plugin', str(stage)], output='screen',
                        additional_env=server_env, on_exit=[EmitEvent(event=Shutdown(reason='Harmonic server exited'))]),
         Node(package='controller_manager', executable='spawner', output='screen',
@@ -78,10 +82,23 @@ def display_actions(source, world, spawn, gui, use_sim_time, environment, profil
         ExecuteProcess(cmd=control, output='screen',
                        additional_env=scoped, on_exit=[EmitEvent(event=Shutdown(reason='Harmonic control exited'))]),
     ]
+    if pickup_params:
+        from robot_lab_utils.camera_model import WORKCELL_RGBD_FRAME
+        x, y, z, qw, qx, qy, qz = map(str, pickup_pose)
+        actions.extend([
+            Node(package='tf2_ros', executable='static_transform_publisher', name='workcell_rgbd_transform',
+                 arguments=['--frame-id', 'world', '--child-frame-id', WORKCELL_RGBD_FRAME,
+                            '--x', x, '--y', y, '--z', z, '--qw', qw, '--qx', qx, '--qy', qy, '--qz', qz],
+                 additional_env=scoped),
+            ExecuteProcess(cmd=[sys.executable, '-s', '-m', 'robot_lab_adapter.gz_f100_camera'],
+                           output='screen', additional_env=scoped,
+                           on_exit=[EmitEvent(event=Shutdown(reason='Harmonic camera bridge exited'))]),
+        ])
     if pick_place:
         actions.append(Node(package='robot_lab_bringup', executable='urdf_pick_place.py', output='screen',
                             additional_env=scoped, parameters=[{
                                 'use_sim_time': use_sim_time, 'steady_command_timer': True,
+                                'rgbd_simulator': 'gazebo', **(pickup_params or {}),
                                 'model_path': str(source), 'world_path': str(world),
                                 'articulation_config': json.dumps(profile['articulation'], sort_keys=True),
                                 'pick_place_config': json.dumps(pick_place, sort_keys=True),

@@ -325,7 +325,14 @@ Use the fetch result itself to check delivery and withdrawal.
 
 In either **Short block for F100** room, choose the experimental F100
 profile, then **MuJoCo** or **PyBullet** and **Navigation** or **Display**.
-Isaac offers this option in **Display** only. The table view uses its
+For **Gazebo Harmonic** and **Isaac**, choose **Display**. In Gazebo
+the pickup camera starts streaming when you open the preview or the
+robot reaches the table. The isolated server uses Ogre2 with EGL even
+when the Gazebo window is closed. To check the bridge while the preview
+is open, run `ros2 topic hz /pickup_camera/depth/image_raw` in the
+same ROS domain. The sensor rate is 5 Hz in simulation time.
+
+On Isaac, the table view uses its
 second camera slot, so a custom profile cannot request a wrist camera
 at the same time. Close the preview when you finish inspecting the
 table to avoid rendering extra frames during the carry.

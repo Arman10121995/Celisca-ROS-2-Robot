@@ -147,8 +147,8 @@ def stage_mesh_collisions(world_file, runtime_root=None):
     return str(target)
 
 
-def stage_workcell_camera(world_file, optical_pose, runtime_root=None):
-    """Add the overhead RGB-D fixture after loading Fortress's default systems."""
+def add_workcell_sensor(world, optical_pose):
+    """Mount a calibrated RGB-D fixture in a world with a Sensors system."""
     import warnings
     import numpy as np
     from scipy.spatial.transform import Rotation
@@ -157,14 +157,6 @@ def stage_workcell_camera(world_file, optical_pose, runtime_root=None):
     pose = np.asarray(optical_pose, dtype=float)
     if pose.shape != (7,) or not np.isfinite(pose).all() or not np.isclose(np.linalg.norm(pose[3:]), 1.):
         raise ValueError('Workcell camera needs an XYZ position and a unit WXYZ optical quaternion')
-    root = ET.parse(world_file).getroot()
-    world = root.find('world')
-    if world is None or not world.findall('plugin'):
-        raise ValueError('Prepare the world systems before adding the workcell sensor')
-    if not any(p.get('name', '').endswith('::Sensors') for p in world.findall('plugin')):
-        system = ET.SubElement(world, 'plugin', filename='ignition-gazebo-sensors-system',
-                               name='ignition::gazebo::systems::Sensors')
-        ET.SubElement(system, 'render_engine').text = 'ogre2'
     # Gazebo renders along link X with Z up. Optical +Z is forward, -Y is up.
     optical = Rotation.from_quat(np.roll(pose[3:], -1))
     mount = optical * Rotation.from_matrix([[0., -1., 0.], [0., 0., -1.], [1., 0., 0.]])
@@ -187,6 +179,19 @@ def stage_workcell_camera(world_file, optical_pose, runtime_root=None):
         element = ET.SubElement(camera, group)
         for field in fields:
             ET.SubElement(element, field).text = str(OAKD[field])
+
+
+def stage_workcell_camera(world_file, optical_pose, runtime_root=None):
+    """Add the overhead RGB-D fixture after loading Fortress's default systems."""
+    root = ET.parse(world_file).getroot()
+    world = root.find('world')
+    if world is None or not world.findall('plugin'):
+        raise ValueError('Prepare the world systems before adding the workcell sensor')
+    if not any(p.get('name', '').endswith('::Sensors') for p in world.findall('plugin')):
+        system = ET.SubElement(world, 'plugin', filename='ignition-gazebo-sensors-system',
+                               name='ignition::gazebo::systems::Sensors')
+        ET.SubElement(system, 'render_engine').text = 'ogre2'
+    add_workcell_sensor(world, optical_pose)
     # Match the single red finish of these loose bodies in the other engines.
     # Keep both the original visual meshes and all physics properties.
     for part in world.findall('model'):

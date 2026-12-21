@@ -8,6 +8,8 @@ boxes:
     depth_noise_m: 0.001
     # MuJoCo highlights lower the red lid saturation to about 109.
     appearance:
+      # Harmonic Ogre2 renders the red lid at HSV (4, 140, 207).
+      gazebo: {hsv_low: [0, 110, 40], hsv_high: [10, 255, 255]}
       mujoco: {hsv_low: [0, 80, 40], hsv_high: [12, 255, 255]}
       # Use the same RTX red-lid filter as the tall mobile fetch block.
       isaac: {hsv_low: [0, 40, 35], hsv_high: [12, 255, 255], median_rgb: true}

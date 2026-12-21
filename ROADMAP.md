@@ -2223,6 +2223,11 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   simulator clock while commands renew on the steady clock.
   The [open-room retry](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-open-room-delivery)
   delivered and withdrew in 511.91 s with 8.0 mm handoff error.
+- **Harmonic overhead camera.** Both F100 Display rooms now have
+  on-demand pickup RGB-D, with a single renderer and a separate ROS
+  bridge. The [first camera check](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-gazebo-harmonic)
+  exposed a saturation mismatch. The Gazebo binding now accepts the
+  measured lid color.
 - **Remaining implementation:** replace simulator-assisted final docking
   with measured local alignment. Extend object, camera and backend coverage.
 - **How to do it:** preserve the vendor flange and follower transforms, one

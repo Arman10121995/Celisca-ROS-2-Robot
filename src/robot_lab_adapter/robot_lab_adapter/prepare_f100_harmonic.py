@@ -243,7 +243,7 @@ def set_roller_traction(model):
         element(bullet, 'friction2', .2)
 
 
-def stage_display_world(source_world, robot_sdf, output, spawn, *, physics_hz=1000):
+def stage_display_world(source_world, robot_sdf, output, spawn, *, physics_hz=1000, pickup_pose=None):
     """Mount the prepared robot in the selected self-contained workcell."""
     # Keep a whole number of steps per 100 Hz wheel-control cycle. These
     # are the rates exercised in the workcell timestep comparisons.
@@ -265,6 +265,14 @@ def stage_display_world(source_world, robot_sdf, output, spawn, *, physics_hz=10
     for stem, system in (('physics', 'Physics'), ('user-commands', 'UserCommands'),
                          ('scene-broadcaster', 'SceneBroadcaster'), ('contact', 'Contact')):
         ET.SubElement(world, 'plugin', filename=f'gz-sim-{stem}-system', name=f'gz::sim::systems::{system}')
+    if pickup_pose is not None:
+        from robot_lab_utils.gazebo_physics_world import add_workcell_sensor
+        if name not in F100_FETCH_WORLDS:
+            raise ValueError('The pickup camera requires an F100 fetch workcell.')
+        sensors = ET.SubElement(world, 'plugin', filename='gz-sim-sensors-system',
+                                name='gz::sim::systems::Sensors')
+        element(sensors, 'render_engine', 'ogre2')
+        add_workcell_sensor(world, pickup_pose)
 
     body_topics = {}
     payload_collisions = {}
@@ -287,6 +295,12 @@ def stage_display_world(source_world, robot_sdf, output, spawn, *, physics_hz=10
         body_topics[body_name] = topic
 
     robot = ET.parse(robot_sdf).find('model')
+    if pickup_pose is not None:
+        # The drive URDF embeds a Fortress renderer. Harmonic loads it as
+        # an alias, so a second renderer would initialise Ogre twice.
+        for plugin in robot.findall('plugin'):
+            if plugin.get('name', '').endswith('::Sensors'):
+                robot.remove(plugin)
     if name in F100_FETCH_WORLDS:
         # The source housing is a convex, twelve-triangle solid. Featherstone
         # gives triangle meshes a 10 mm margin, greater than the 2.7 mm of

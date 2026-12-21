@@ -92,6 +92,22 @@ def test_housing_margin_is_scoped_to_the_harmonic_fetch_world(world, tmp_path, m
     assert len(scene.findall('.//friction/ode/mu')) == 60
     assert housing.get('optimization') == ('convex_hull' if world != 'nav_empty' else None)
     assert pad.get('optimization') is None
+    assert scene.find(".//sensor[@type='rgbd_camera']") is None
+    pose = (1.36, 0., .97, 0., 1., 0., 0.)
+    if world == 'nav_empty':
+        with pytest.raises(ValueError, match='pickup camera'):
+            harmonic.stage_display_world(source, robot, staged, (0.,) * 6, pickup_pose=pose)
+    else:
+        ET.SubElement(model, 'plugin', name='ignition::gazebo::systems::Sensors')
+        ET.SubElement(model, 'plugin', name='ignition::gazebo::systems::Imu')
+        ET.ElementTree(root).write(robot)
+        harmonic.stage_display_world(source, robot, staged, (0.,) * 6, pickup_pose=pose)
+        camera_scene = ET.parse(staged)
+        renderers = [p for p in camera_scene.findall('.//plugin') if p.get('name').endswith('::Sensors')]
+        assert len(renderers) == 1 and renderers[0].get('filename') == 'gz-sim-sensors-system'
+        assert camera_scene.find(".//plugin[@name='ignition::gazebo::systems::Imu']") is not None
+        assert camera_scene.findtext(".//sensor[@type='rgbd_camera']/topic") == '/robot_lab/workcell'
+        assert len(camera_scene.findall('.//collision/surface/friction/bullet')) == 60
     for hz in (400, 500, 2000):
         harmonic.stage_display_world(source, robot, staged, (0.,) * 6, physics_hz=hz)
         assert float(ET.parse(staged).findtext('.//physics/max_step_size')) == 1. / hz

@@ -1203,3 +1203,20 @@ and a lift. The remaining blockers:
   limit;
 - place has not been reached.
 
+
+## Overhead pickup in Gazebo Harmonic
+
+Run the experimental F100 in **Gazebo → Display** with the short-block
+room. The isolated Harmonic server needs one Sensors system. Loading the
+URDF's Fortress alias and the world renderer together caused an Ogre
+duplicate datablock exception on the first attempt. Only the staged
+robot loses the duplicate plugin.
+
+The [next run](gazebo-rgbd-display-open2-2026-12-21.json) reached
+the table, then rejected 23 frames in 30 seconds. The rendered lid at
+the optical centre was RGB (207, 107, 93), HSV (4, 140, 207) in OpenCV.
+The shared saturation threshold was 150. With the Gazebo threshold of
+110, replaying the docked frame fitted 576 top points, a 39.41 mm square
+and a centre at (1.36, 0, 0.545) m. The 40 mm size and depth checks
+remain in force. Raw diagnostics are on the SSD under
+`f100-harmonic-camera-20261221` in the Robot Lab runtime directory.
