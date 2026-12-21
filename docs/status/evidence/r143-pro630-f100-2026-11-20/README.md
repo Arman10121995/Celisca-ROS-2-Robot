@@ -1230,6 +1230,26 @@ The next version caps shaft command lead at 0.026 rad while metering
 the close and takes up free travel faster above 0.62 rad. The 0.01 rad
 follower limit and the independent bilateral load checks stay in place.
 
+[The fourth attempt](gazebo-rgbd-display-open4-2026-12-21.json)
+stopped before closure. The initial error was 6.51 mm. After two raised
+corrections it fell to 2.22 mm then increased to 3.11 mm. The flange
+crossed the target while the mount was still moving. Harmonic now waits
+at least one simulated second and checks five fresh samples after the
+move. The controller still rejects a non-improving correction and retains
+the 1.25 mm alignment tolerance.
+
+[Open-room Display delivery](gazebo-rgbd-display-open5-2026-12-21.json),
+base revision `7d37f0cb` with the local settling change. The isolated
+Harmonic server ran Bullet Featherstone at a 1 ms step. Three overhead
+frames located the block. The correction reduced tool error from 5.28
+to 0.53 mm. The jaws lifted the block 45.2 mm with 1.01 N and 1.00 N
+on the two pads. Maximum relative payload movement during travel was
+17.1 mm. The robot placed the block, opened the jaws and backed away.
+Peak translation and rotation after release were both zero at the
+recorded precision. The GUI reported 558.25 s for the task. This was
+direct drive in Display on `mobile_fetch_lab_f100`, with simulation
+feedback for the base and tool. The walled room is a separate trial.
+
 ## Laser docking in Navigation
 
 [MuJoCo open room, December 21](mujoco-laser-nav-open1-2026-12-21.json).
@@ -1254,11 +1274,3 @@ still depend on simulator feedback. The camera measured the pickup
 block. This run did not independently sample the onboard image stream.
 The [earlier dual-camera run](mujoco-rgbd-nav-open2-2026-12-21.json)
 contains the simultaneous camera measurements for this configuration.
-
-[The fourth attempt](gazebo-rgbd-display-open4-2026-12-21.json)
-stopped before closure. The initial error was 6.51 mm. After two raised
-corrections it fell to 2.22 mm then increased to 3.11 mm. The flange
-crossed the target while the mount was still moving. Harmonic now waits
-at least one simulated second and checks five fresh samples after the
-move. The controller still rejects a non-improving correction and retains
-the 1.25 mm alignment tolerance.

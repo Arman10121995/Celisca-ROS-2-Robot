@@ -57,7 +57,7 @@ def test_f100_experimental_workcell_screens_match_their_reports():
                     assert result['pose_source'] == 'rgbd'
                     assert result['perceived']['frames_used'] >= 3
                     assert withdrawal_verified(result)
-                    if backend == 'isaac':
+                    if backend in ('isaac', 'gazebo'):
                         aligned = [s for s in result['stages'] if s.get('alignment_target_source') == 'rgbd']
                         assert aligned and aligned[-1]['live_grasp_error_m'] <= aligned[-1]['grasp_alignment_tolerance_m']
                 docks = [row for row in result['stages'] if row.get('laser_alignment')]

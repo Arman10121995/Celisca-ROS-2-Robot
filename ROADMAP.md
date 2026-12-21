@@ -2241,7 +2241,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   reverse leg and stops if tracking fails. Mobile arm shows beam count
   and span. The [fourth Gazebo attempt](docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-rgbd-display-open4-2026-12-21.json)
   exposed flange oscillation after raised corrections. Harmonic now waits
-  a simulated second and checks five measurements.
+  a simulated second and checks five measurements. The [open-room retry](docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-rgbd-display-open5-2026-12-21.json)
+  reduced error from 5.28 to 0.53 mm and completed camera-guided Display
+  delivery with verified withdrawal in 558.25 s.
 - **Remaining implementation:** replace simulated approach feedback
   before the laser sees a complete edge. Extend object, camera and
   backend coverage.
@@ -2250,7 +2252,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   source planner and R5.9 grasp/release contract.
 - **Done when:** met for the composed robot and bounded arm control. Gripper and planning are follow-ups under R5.8/R5.9.
 - **Validation later:** repeat the walled camera fetch, check MuJoCo
-  open-room Display, Isaac walled Display and both PyBullet Display rooms with RGB-D. Repeat
+  open-room Display, Isaac and Gazebo walled Display and both PyBullet Display rooms with RGB-D. Repeat
   the open-room beam runs before relying on AMCL for docking.
 
 ### R14.4 — Contributor integration course

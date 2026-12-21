@@ -332,6 +332,12 @@ when the Gazebo window is closed. To check the bridge while the preview
 is open, run `ros2 topic hz /pickup_camera/depth/image_raw` in the
 same ROS domain. The sensor rate is 5 Hz in simulation time.
 
+Start with the open room on Gazebo. The [recorded run](../status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-gazebo-harmonic)
+took about nine minutes on this Jetson. During **align_grasp** the wrist
+can rise and shift before descending. Allow time for five stable samples.
+If the follower interlock stops the task, inspect both pad forces and
+the reported follower error before retrying in a fresh session.
+
 On Isaac, the table view uses its
 second camera slot, so a custom profile cannot request a wrist camera
 at the same time. Close the preview when you finish inspecting the
