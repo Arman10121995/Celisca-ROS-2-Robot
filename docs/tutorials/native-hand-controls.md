@@ -321,16 +321,18 @@ python3 docs/status/evidence/r58-isaac-self-collision-2026-12-20/cycle_candidate
 - **Details:** [December 20 receipt](../status/evidence/r58-isaac-self-collision-2026-12-20/README.md),
   [December 17 receipt](../status/evidence/r58-leap-urdf-2026-12-17/README.md).
 
-## The Shadow Hand on PyBullet (bench, URDF)
+## The Shadow Hand on PyBullet and Isaac (bench, URDF)
 
 The open-source Shadow Hand E3M5 right (dex-urdf, Apache-2.0) uses the same bench (`asset_shadow_bench`, December 21,
-2026). It passes on PyBullet; on Isaac the grasp closes but does not lift the block.
+2026). It passes on PyBullet and Isaac, each with its own declared grasp.
 
 ```bash
 python3 scripts/provision_hand_bench.py shadow --download    # pinned dex-urdf; Apache-2.0 (the hand directory's LICENSE)
 ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_shadow_bench \
     simulator:=pybullet mode:=display map_name:=shadow_bench
 python3 docs/status/evidence/r58-leap-urdf-2026-12-17/hand_cycle.py shadow_bench
+# On Isaac (simulator:=isaac), its own grasp (shadow_bench.grasp_stages('isaac')):
+python3 docs/status/evidence/r58-isaac-self-collision-2026-12-20/cycle_candidate.py --module shadow_bench --simulator isaac
 ```
 
 - **Joints.** The 24 source joints keep their names: the wrist (WRJ2, WRJ1), FF/MF/RF J4–J1, LFJ5–J1 and THJ5–THJ1.
@@ -340,6 +342,10 @@ python3 docs/status/evidence/r58-leap-urdf-2026-12-17/hand_cycle.py shadow_bench
   middle fingertips and the thumb squeeze together. The release opens every grasp joint at once.
 - **PyBullet settings.** The profile asks for 400 solver iterations. At the default 50 the light finger chain cannot
   hold its pose.
-- **Results.** PyBullet 3/3 (hold tilt 0.049-0.061 rad, release 3.8-4.1 mm against 5 mm). Isaac 0/3: the block
-  never rises. The finger servos sag there and the thumb does not load the block, so an Isaac grasp remains.
-- **Details:** [receipt](../status/evidence/r58-shadow-urdf-2026-12-21/README.md).
+- **Isaac settings.** The contract declares joint armature (`isaac_joint_armature`, the MuJoCo Menagerie Shadow's
+  0.0002 kg m² on every hand joint). Without it PhysX held the 17 g middle links 0.25 rad below Home. On Isaac the
+  squeeze flexes the thumb tip (THJ1) to 0.05; the bench grasp's extended thumb tip does not reach the block there.
+- **Results.** PyBullet 3/3 (hold tilt 0.055-0.073 rad, release 3.5-4.0 mm against 5 mm). Isaac 3/3 (0.039-0.042 rad,
+  2.8-3.0 mm).
+- **Details:** [PyBullet round](../status/evidence/r58-shadow-urdf-2026-12-21/README.md),
+  [Isaac round](../status/evidence/r58-shadow-isaac-hold-2026-12-21/README.md).

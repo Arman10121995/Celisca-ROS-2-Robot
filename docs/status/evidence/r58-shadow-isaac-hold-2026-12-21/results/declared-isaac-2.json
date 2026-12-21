@@ -1,0 +1,140 @@
+{
+ "phases": {
+  "lower": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "close_0": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "close_1": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "lift": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "return": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "open_0": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "raise": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  }
+ },
+ "samples": {
+  "start": {
+   "x": 0.3609994649887085,
+   "y": 0.019999060779809952,
+   "z": 0.2316998839378357,
+   "tilt": 4.9029412755094e-05
+  },
+  "close_0": {
+   "x": 0.3609994351863861,
+   "y": 0.0199990626424551,
+   "z": 0.2316998839378357,
+   "tilt": 4.9025232490713576e-05
+  },
+  "close_1": {
+   "x": 0.3610627055168152,
+   "y": 0.019243616610765457,
+   "z": 0.2319536656141281,
+   "tilt": 0.03954878243877794
+  },
+  "closed": {
+   "x": 0.3610627055168152,
+   "y": 0.019243616610765457,
+   "z": 0.2319536656141281,
+   "tilt": 0.03954878243877794
+  },
+  "lifted": {
+   "x": 0.36079949140548706,
+   "y": 0.01927885040640831,
+   "z": 0.28082749247550964,
+   "tilt": 0.03925229616162802
+  },
+  "held": {
+   "x": 0.3607996106147766,
+   "y": 0.019278867170214653,
+   "z": 0.28082695603370667,
+   "tilt": 0.03925185226730612
+  },
+  "returned": {
+   "x": 0.36092230677604675,
+   "y": 0.019360847771167755,
+   "z": 0.2319190502166748,
+   "tilt": 0.035135428572033285
+  },
+  "open_0": {
+   "x": 0.3628613352775574,
+   "y": 0.02164200134575367,
+   "z": 0.23170027136802673,
+   "tilt": 0.00013152323534224876
+  },
+  "released": {
+   "x": 0.36285966634750366,
+   "y": 0.02164062112569809,
+   "z": 0.2317003756761551,
+   "tilt": 0.00022322223858506842
+  },
+  "settled": {
+   "x": 0.3628613352775574,
+   "y": 0.02164200134575367,
+   "z": 0.23170027136802673,
+   "tilt": 0.0001317884248036529
+  }
+ },
+ "closed_joints": {
+  "FFJ1": 0.1,
+  "FFJ2": 0.568,
+  "FFJ3": 0.88,
+  "FFJ4": 0.124,
+  "LFJ1": -0.0,
+  "LFJ2": -0.0,
+  "LFJ3": 0.001,
+  "LFJ4": -0.003,
+  "LFJ5": 0.011,
+  "MFJ1": 0.101,
+  "MFJ2": 0.593,
+  "MFJ3": 0.929,
+  "MFJ4": -0.022,
+  "RFJ1": -0.0,
+  "RFJ2": -0.0,
+  "RFJ3": -0.009,
+  "RFJ4": -0.003,
+  "THJ1": 0.047,
+  "THJ2": -0.607,
+  "THJ3": 0.084,
+  "THJ4": 1.137,
+  "THJ5": 0.91,
+  "WRJ1": 0.007,
+  "WRJ2": 0.0,
+  "hand_lift": 0.001
+ },
+ "checks": {
+  "grasp": true,
+  "lift": true,
+  "hold": true,
+  "returned": true,
+  "release": true
+ },
+ "passed": true,
+ "lift_measured": [
+  0.0005419082008302212,
+  0.04970814287662506
+ ],
+ "rise_m": 0.0491,
+ "hold_slip_m": 0.0,
+ "hold_max_tilt_rad": 0.0393,
+ "release_motion_m": 0.003,
+ "final_offset_from_start_m": 0.0025,
+ "grasp_shift_m": 0.0008,
+ "faults": []
+}

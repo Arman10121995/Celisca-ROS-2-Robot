@@ -535,3 +535,8 @@ choices.
 | 12-21 | R5.8 | Reverted the bench spawn at Home | It rested on the wrong diagnosis (a thumb overlap); the free-falling root explained both failures |
 | 12-21 | R5.8 | Reverted the 10× Isaac finger gain scale | It halved the sag but no candidate passed with it; the round measured the contract without it |
 | 12-21 | R5.8 | Recorded Isaac 0/3 instead of searching further now | 13 Isaac candidates failed; the thumb is at its reach limit in this design, so an Isaac grasp needs its own placement or thumb pose, designed in the lab on Isaac |
+| 12-21 | R5.8 | Diagnosed the Isaac Shadow sag in the air before designing another grasp | It was static and not stiffness-proportional; a probe without the world separates contact, self-collision, gravity and solver causes in minutes |
+| 12-21 | R5.8 | Added `isaac_joint_armature` and declared the Menagerie Shadow's 0.0002 kg m² | Armature fixed the hold at 0.0002-0.001; the sourced value holds within 0.014 rad, and a sourced rotor inertia beats a tuned one |
+| 12-21 | R5.8 | Armature on Isaac only | PyBullet already passes with 400 solver iterations; changing it would void its measured cycle |
+| 12-21 | R5.8 | Screened Isaac grasps without ROS (`grasp_probe.py`) before lab cycles | 50 candidates in two runs instead of 50 lab cycles; the probe reproduced the lab's failed bench grasp first |
+| 12-21 | R5.8 | Isaac grasp flexes only the thumb tip (THJ1 0.05) | Flexing THJ1 alone lifted the block; moving the thumb swing or rotation knocked it off in four cases; 0 and 0.05 released 5/5 within 3.1 mm, 0.05 is mid-range |

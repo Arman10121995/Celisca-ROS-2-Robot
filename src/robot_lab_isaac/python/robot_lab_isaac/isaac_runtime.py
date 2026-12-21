@@ -853,9 +853,13 @@ def _load_stl(path):
     return verts, tris
 
 
-def _author_articulation_drives(stage, joints):
-    """Optional bounded linear/angular drives; preserve passive caster joints."""
-    from pxr import Usd, UsdPhysics
+def _author_articulation_drives(stage, joints, armature=None):
+    """Optional bounded linear/angular drives; preserve passive caster joints.
+
+    ``armature`` ({joint: kg m^2}, isaac_joint_armature) adds declared rotor inertia: without it PhysX left the
+    Shadow Hand's 17 g middle links 0.25 rad under their Home targets at 32 solver iterations (2026-12-21)."""
+    from pxr import PhysxSchema, Usd, UsdPhysics
+    armature = armature or {}
     found = set()
     for prim in stage.Traverse(Usd.TraverseInstanceProxies()):
         name = prim.GetName()
@@ -874,6 +878,8 @@ def _author_articulation_drives(stage, joints):
         (drive.GetMaxForceAttr() or drive.CreateMaxForceAttr()).Set(spec['effort'])
         (drive.GetTargetPositionAttr() or drive.CreateTargetPositionAttr()).Set(0.)
         (drive.GetTargetVelocityAttr() or drive.CreateTargetVelocityAttr()).Set(0.)
+        if name in armature:
+            PhysxSchema.PhysxJointAPI.Apply(prim).CreateArmatureAttr().Set(float(armature[name]))
         found.add(name)
     if set(joints)-found:
         raise ValueError('Imported articulation joints missing: '+str(sorted(set(joints)-found)))
@@ -2312,7 +2318,7 @@ def _run_stage(app, reader, cfg, state):
         articulation_joints = {name: spec for name, spec in cfg.get('articulation_joints', {}).items()
                                if name not in passive_couplings}
         if articulation_joints:
-            _author_articulation_drives(stage_obj, articulation_joints)
+            _author_articulation_drives(stage_obj, articulation_joints, cfg.get('articulation_armature') or {})
             if passive_couplings:
                 followers = _author_passive_rotary_couplings(stage_obj, passive_couplings, dt)
                 _emit({'event': 'log', 'msg': 'Passive rotary joint followers: '+str(followers)})

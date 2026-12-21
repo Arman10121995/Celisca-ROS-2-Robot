@@ -59,6 +59,8 @@ def test_the_bench_replaces_the_source_world_link_and_declares_wrist_servos(tmp_
         assert spec['kd'] == pytest.approx(8*math.sqrt(effort), abs=1e-6) and spec['max_velocity'] == .35
     assert contract['home'][LIFT] == contract['joints'][LIFT]['upper']
     assert all(contract['home'][name] == 0. for name in FINGER_JOINTS)
+    # Isaac only: the Menagerie Shadow joint armature on every hand joint, never on the bench lift.
+    assert contract['isaac_joint_armature'] == {name: 2e-4 for name in FINGER_JOINTS}
 
 
 def test_bench_refuses_a_source_world_link_it_cannot_drop(tmp_path):
@@ -83,6 +85,15 @@ def test_pinned_source_builds_a_valid_contract(tmp_path):
     from robot_lab_utils.shadow_bench import GRASP, GRASP_STAGES
     assert GRASP == {name: value for stage in GRASP_STAGES for name, value in stage.items()}
     # Each grasp target keeps 0.1 rad inside the source limits: a pad loaded at a stop pushes past the bound.
+    from robot_lab_utils.shadow_bench import grasp_stages
     assert all(contract['joints'][n]['lower']+.099 <= v <= contract['joints'][n]['upper']-.099
-               for stage in GRASP_STAGES for n, v in stage.items())
+               for simulator in ('pybullet', 'isaac') for stage in grasp_stages(simulator) for n, v in stage.items())
     assert not set(GRASP) & {*WRIST_JOINTS, *(n for n in FINGER_JOINTS if n[:2] in ('RF', 'LF'))}
+
+
+def test_isaac_declares_its_own_thumb_tip_flexion():
+    from robot_lab_utils.shadow_bench import GRASP_STAGES, grasp_stages
+    assert grasp_stages('pybullet') is GRASP_STAGES and grasp_stages('mujoco') is GRASP_STAGES
+    isaac = grasp_stages('isaac')
+    assert isaac[0] == GRASP_STAGES[0] and isaac[1]['THJ1'] == .05
+    assert {k: v for k, v in isaac[1].items() if k != 'THJ1'} == {k: v for k, v in GRASP_STAGES[1].items() if k != 'THJ1'}

@@ -77,6 +77,10 @@ joint moves more than 0.01 rad.
 
 ## Isaac findings (not fixed)
 
+**Resolved later the same day** ([armature round](../r58-shadow-isaac-hold-2026-12-21/README.md)): the sag was PhysX
+not converging on the light finger chain, fixed by a declared joint armature (the Menagerie Shadow's 0.0002 kg m²),
+and Isaac takes its own grasp with the thumb tip flexed to 0.05: Isaac 3/3. The findings below are kept as measured.
+
 `results/traces/`: joints and block truth every 0.2 s through the close and lift, with the bench grasp.
 
 - **Servo sag on Isaac.** Before any command, J2 of each finger sits 0.27–0.29 rad flexed and THJ4 0.25 rad;

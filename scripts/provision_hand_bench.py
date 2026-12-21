@@ -64,11 +64,12 @@ HANDS = dict(
             'Grip channels (bounded squeeze across Stop): %s',
             'J1 and J2 servoed independently as in the source URDF (the real hand couples them through one tendon)',
             'PyBullet solves this bench with 400 solver iterations (at the default 50 the 2 Nm servos let the 120 g fingertips sag up to 0.9 rad) and gives the frame-only ee_link and imu zero mass',
+            'Isaac adds the MuJoCo Menagerie Shadow Hand joint armature (0.0002 kg m^2) on every hand joint: without it PhysX held the 17 g middle links 0.25 rad under Home',
             'No MuJoCo world for this bench; the native Menagerie Shadow Hand remains the MuJoCo hand'],
         drive=dict(pybullet_solver_iterations=400, pybullet_explicit_massless_frames=True),
         notes=('Shadow Hand E3M5 right from dex-urdf (MIT; hand files Apache-2.0) on a lab bench lift for PyBullet and Isaac. '
                'Source hand mechanics kept; declared lab servos (fingers 2 Nm, wrist 10 Nm), J1/J2 independent as in the URDF, '
-               'PyBullet with 400 solver iterations. Grasp cycle on the shadow_bench fixture: docs/status/evidence/r58-shadow-urdf-2026-12-21/README.md. '
+               'PyBullet with 400 solver iterations, Isaac with the Menagerie joint armature. Grasp cycle on the shadow_bench fixture: docs/status/evidence/r58-shadow-urdf-2026-12-21/README.md. '
                'The MuJoCo Shadow Hand is the separate native Menagerie hand.')),
 )
 

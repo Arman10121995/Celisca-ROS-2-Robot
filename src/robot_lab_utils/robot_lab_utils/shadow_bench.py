@@ -28,6 +28,11 @@ FINGER_EFFORT = 2.
 WRIST_EFFORT = 10.
 # Declared contact friction of the hand's links; the source declares none. The same value as the other bench hands.
 HAND_FRICTION = 1.
+# Isaac rotor inertia on every hand joint (kg m^2): the MuJoCo Menagerie Shadow Hand's joint armature (right_hand.xml,
+# class right_hand). Without it PhysX held the 17 g middle links 0.25 rad under Home at 32 solver iterations; with
+# it every joint holds Home within 0.014 rad (docs/status/evidence/r58-shadow-isaac-hold-2026-12-21). PyBullet,
+# which passes with its solver iterations, keeps the source joints.
+ISAAC_ARMATURE = 2e-4
 # Flexion channels that hold the object (grip_joints: they keep a bounded squeeze across Stop); the wrist, the
 # finger abductions (J4, LFJ5) and the thumb's rotation (THJ5) position only.
 GRIP = (*('%sJ%d' % (finger, k) for finger in ('FF', 'MF', 'RF', 'LF') for k in (3, 2, 1)), 'THJ4', 'THJ3', 'THJ2', 'THJ1')
@@ -52,7 +57,19 @@ GRASP_STAGES = (
 )
 GRASP_SECONDS = (6., 4.)
 GRASP = {name: value for stage in GRASP_STAGES for name, value in stage.items()}
+# Isaac grasp, designed with Isaac in the loop once the armature held the fingers at their targets (2026-12-21). On
+# Isaac the bench grasp's thumb tip, extended to -0.161, does not load the block (0.02 N): the fingers push it 1.5 mm
+# toward the thumb and it never rises. Flexing the thumb tip (THJ1) to 0.05 in the squeeze presses the block at 3-4 N.
+# Offline on Isaac it held and released the block at the world pose and 1 mm off in x and y, 5 of 5, with THJ1 from 0
+# to 0.1; at 0.2 the release moved the block over 5 mm. PyBullet keeps GRASP_STAGES. See
+# docs/status/evidence/r58-shadow-isaac-hold-2026-12-21/README.md.
+BACKEND_GRASP_STAGES = {'isaac': (GRASP_STAGES[0], dict(GRASP_STAGES[1], THJ1=.05))}
 GRASP_LIFT = 0.
+
+
+def grasp_stages(simulator):
+    """The bench grasp's close stages on *simulator*: its own declared grasp, else GRASP_STAGES."""
+    return BACKEND_GRASP_STAGES.get(simulator, GRASP_STAGES)
 
 
 def bench_description(source_urdf, mesh_root, name='asset_shadow_bench'):
@@ -62,4 +79,5 @@ def bench_description(source_urdf, mesh_root, name='asset_shadow_bench'):
 
 def articulation(description):
     """robot_lab.urdf_articulation.v1 contract over the bench lift, the wrist and the finger and thumb joints."""
-    return hand_bench.articulation(HAND, description)
+    return dict(hand_bench.articulation(HAND, description),
+                isaac_joint_armature={name: ISAAC_ARMATURE for name in FINGER_JOINTS})

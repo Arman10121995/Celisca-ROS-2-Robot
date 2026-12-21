@@ -1,0 +1,1628 @@
+{
+ "variant": {
+  "self_collision": true
+ },
+ "authored_root": {
+  "newton:selfCollisionEnabled": "False"
+ },
+ "authored_joints": {
+  "WRJ2": {
+   "drive:angular:physics:damping": "0.10000000149011612",
+   "drive:angular:physics:maxForce": "10.0",
+   "drive:angular:physics:type": "force",
+   "physics:axis": "Y",
+   "physics:lowerLimit": "-30.0",
+   "physics:upperLimit": "10.0",
+   "physxJoint:maxJointVelocity": "114.59156036376953",
+   "urdf:dynamics:damping": "0.10000000149011612",
+   "urdf:dynamics:friction": "0.0",
+   "urdf:limit:effort": "10.0",
+   "urdf:limit:velocity": "2.0"
+  },
+  "WRJ1": {
+   "drive:angular:physics:damping": "0.10000000149011612",
+   "drive:angular:physics:maxForce": "30.0",
+   "drive:angular:physics:type": "force",
+   "physics:axis": "X",
+   "physics:lowerLimit": "-40.0",
+   "physics:upperLimit": "28.0",
+   "physxJoint:maxJointVelocity": "114.59156036376953",
+   "urdf:dynamics:damping": "0.10000000149011612",
+   "urdf:dynamics:friction": "0.0",
+   "urdf:limit:effort": "30.0",
+   "urdf:limit:velocity": "2.0"
+  },
+  "FFJ3": {
+   "drive:angular:physics:damping": "0.10000000149011612",
+   "drive:angular:physics:maxForce": "2.0",
+   "drive:angular:physics:type": "force",
+   "physics:axis": "X",
+   "physics:lowerLimit": "-15.0",
+   "physics:upperLimit": "90.0",
+   "physxJoint:maxJointVelocity": "114.59156036376953",
+   "urdf:dynamics:damping": "0.10000000149011612",
+   "urdf:dynamics:friction": "0.0",
+   "urdf:limit:effort": "2.0",
+   "urdf:limit:velocity": "2.0"
+  },
+  "FFJ2": {
+   "drive:angular:physics:damping": "0.10000000149011612",
+   "drive:angular:physics:maxForce": "2.0",
+   "drive:angular:physics:type": "force",
+   "physics:axis": "X",
+   "physics:lowerLimit": "0.0",
+   "physics:upperLimit": "90.0",
+   "physxJoint:maxJointVelocity": "114.59156036376953",
+   "urdf:dynamics:damping": "0.10000000149011612",
+   "urdf:dynamics:friction": "0.0",
+   "urdf:limit:effort": "2.0",
+   "urdf:limit:velocity": "2.0"
+  },
+  "FFJ1": {
+   "drive:angular:physics:damping": "0.10000000149011612",
+   "drive:angular:physics:maxForce": "2.0",
+   "drive:angular:physics:type": "force",
+   "physics:axis": "X",
+   "physics:lowerLimit": "0.0",
+   "physics:upperLimit": "90.0",
+   "physxJoint:maxJointVelocity": "114.59156036376953",
+   "urdf:dynamics:damping": "0.10000000149011612",
+   "urdf:dynamics:friction": "0.0",
+   "urdf:limit:effort": "2.0",
+   "urdf:limit:velocity": "2.0"
+  },
+  "MFJ2": {
+   "drive:angular:physics:damping": "0.10000000149011612",
+   "drive:angular:physics:maxForce": "2.0",
+   "drive:angular:physics:type": "force",
+   "physics:axis": "X",
+   "physics:lowerLimit": "0.0",
+   "physics:upperLimit": "90.0",
+   "physxJoint:maxJointVelocity": "114.59156036376953",
+   "urdf:dynamics:damping": "0.10000000149011612",
+   "urdf:dynamics:friction": "0.0",
+   "urdf:limit:effort": "2.0",
+   "urdf:limit:velocity": "2.0"
+  },
+  "LFJ5": {
+   "drive:angular:physics:damping": "0.10000000149011612",
+   "drive:angular:physics:maxForce": "2.0",
+   "drive:angular:physics:type": "force",
+   "physics:axis": "X",
+   "physics:lowerLimit": "0.0",
+   "physics:upperLimit": "45.0",
+   "physxJoint:maxJointVelocity": "114.59156036376953",
+   "urdf:dynamics:damping": "0.10000000149011612",
+   "urdf:dynamics:friction": "0.0",
+   "urdf:limit:effort": "2.0",
+   "urdf:limit:velocity": "2.0"
+  },
+  "LFJ3": {
+   "drive:angular:physics:damping": "0.10000000149011612",
+   "drive:angular:physics:maxForce": "2.0",
+   "drive:angular:physics:type": "force",
+   "physics:axis": "X",
+   "physics:lowerLimit": "-15.0",
+   "physics:upperLimit": "90.0",
+   "physxJoint:maxJointVelocity": "114.59156036376953",
+   "urdf:dynamics:damping": "0.10000000149011612",
+   "urdf:dynamics:friction": "0.0",
+   "urdf:limit:effort": "2.0",
+   "urdf:limit:velocity": "2.0"
+  },
+  "THJ4": {
+   "drive:angular:physics:damping": "0.20000000298023224",
+   "drive:angular:physics:maxForce": "3.0",
+   "drive:angular:physics:type": "force",
+   "physics:axis": "Y",
+   "physics:lowerLimit": "0.0",
+   "physics:upperLimit": "70.0",
+   "physxJoint:maxJointVelocity": "229.18312072753906",
+   "urdf:dynamics:damping": "0.20000000298023224",
+   "urdf:dynamics:friction": "0.0",
+   "urdf:limit:effort": "3.0",
+   "urdf:limit:velocity": "4.0"
+  },
+  "THJ1": {
+   "drive:angular:physics:damping": "0.20000000298023224",
+   "drive:angular:physics:maxForce": "1.0",
+   "drive:angular:physics:type": "force",
+   "physics:axis": "X",
+   "physics:lowerLimit": "-15.0",
+   "physics:upperLimit": "90.0",
+   "physxJoint:maxJointVelocity": "229.18312072753906",
+   "urdf:dynamics:damping": "0.20000000298023224",
+   "urdf:dynamics:friction": "0.0",
+   "urdf:limit:effort": "1.0",
+   "urdf:limit:velocity": "4.0"
+  }
+ },
+ "authored_links": {
+  "palm": {
+   "physics:centerOfMass": "(0, 0, 0.035)",
+   "physics:diagonalInertia": "(0.000191, 0.0003581, 0.0005287)",
+   "physics:mass": "0.30000001192092896"
+  },
+  "ffproximal": {
+   "physics:centerOfMass": "(0, 0, 0.0225)",
+   "physics:diagonalInertia": "(0.0000018, 0.0000098, 0.00001)",
+   "physics:mass": "0.029999999329447746"
+  },
+  "ffmiddle": {
+   "physics:centerOfMass": "(0, 0, 0.0125)",
+   "physics:diagonalInertia": "(8.7e-7, 0.0000026, 0.0000027)",
+   "physics:mass": "0.017000000923871994"
+  },
+  "ffdistal": {
+   "physics:centerOfMass": "(0, 0, 0.012)",
+   "physics:diagonalInertia": "(0.0000053, 0.0000094, 0.000011)",
+   "physics:mass": "0.11999999731779099"
+  },
+  "thdistal": {
+   "physics:centerOfMass": "(0, 0, 0.01375)",
+   "physics:diagonalInertia": "(0.00001, 0.000021, 0.000022)",
+   "physics:mass": "0.1599999964237213"
+  }
+ },
+ "authored_root_after": {
+  "physxArticulation:enabledSelfCollisions": "True"
+ },
+ "view": {
+  "stiffness": {
+   "WRJ2": 400.0,
+   "WRJ1": 400.0,
+   "LFJ5": 80.0,
+   "FFJ3": 80.0,
+   "THJ4": 80.0,
+   "FFJ2": 80.0,
+   "MFJ2": 80.0,
+   "LFJ3": 80.0,
+   "FFJ1": 80.0,
+   "THJ1": 40.0
+  },
+  "damping": {
+   "WRJ2": 25.298222,
+   "WRJ1": 25.298222,
+   "LFJ5": 11.313708,
+   "FFJ3": 11.313708,
+   "THJ4": 11.313708,
+   "FFJ2": 11.313708,
+   "MFJ2": 11.313708,
+   "LFJ3": 11.313708,
+   "FFJ1": 11.313708,
+   "THJ1": 8.0
+  },
+  "max_efforts": {
+   "WRJ2": 10.0,
+   "WRJ1": 10.0,
+   "LFJ5": 2.0,
+   "FFJ3": 2.0,
+   "THJ4": 2.0,
+   "FFJ2": 2.0,
+   "MFJ2": 2.0,
+   "LFJ3": 2.0,
+   "FFJ1": 2.0,
+   "THJ1": 1.0
+  },
+  "armatures": {
+   "WRJ2": 0.0,
+   "WRJ1": 0.0,
+   "LFJ5": 0.0,
+   "FFJ3": 0.0,
+   "THJ4": 0.0,
+   "FFJ2": 0.0,
+   "MFJ2": 0.0,
+   "LFJ3": 0.0,
+   "FFJ1": 0.0,
+   "THJ1": 0.0
+  },
+  "friction": {
+   "WRJ2": 0.0,
+   "WRJ1": 0.0,
+   "LFJ5": 0.0,
+   "FFJ3": 0.0,
+   "THJ4": 0.0,
+   "FFJ2": 0.0,
+   "MFJ2": 0.0,
+   "LFJ3": 0.0,
+   "FFJ1": 0.0,
+   "THJ1": 0.0
+  },
+  "max_velocities": {
+   "WRJ2": 2.0,
+   "WRJ1": 2.0,
+   "LFJ5": 2.0,
+   "FFJ3": 2.0,
+   "THJ4": 4.0,
+   "FFJ2": 2.0,
+   "MFJ2": 2.0,
+   "LFJ3": 2.0,
+   "FFJ1": 2.0,
+   "THJ1": 4.0
+  },
+  "masses": {
+   "palm": 0.3,
+   "ffproximal": 0.03,
+   "ffmiddle": 0.017,
+   "ffdistal": 0.12,
+   "thdistal": 0.16
+  },
+  "solver": {
+   "position": 32.0,
+   "velocity": 1.0
+  }
+ },
+ "view_errors": {},
+ "samples": [
+  {
+   "t": 0.017,
+   "q": {
+    "FFJ1": -0.0,
+    "FFJ2": 0.004,
+    "FFJ3": 0.0007,
+    "MFJ2": 0.0033,
+    "LFJ3": 0.0019,
+    "LFJ5": 0.001,
+    "THJ4": 0.0035,
+    "THJ1": 0.0,
+    "WRJ1": 0.001,
+    "WRJ2": -0.0
+   },
+   "effort": {
+    "FFJ1": -0.0014,
+    "FFJ2": -0.0059,
+    "FFJ3": -0.0168,
+    "MFJ2": -0.0054,
+    "LFJ3": -0.0097,
+    "LFJ5": -0.0156,
+    "THJ4": -0.0235,
+    "THJ1": -0.0001,
+    "WRJ1": -0.2312,
+    "WRJ2": 0.001
+   }
+  },
+  {
+   "t": 0.033,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.0174,
+    "FFJ3": 0.0032,
+    "MFJ2": 0.0147,
+    "LFJ3": 0.0094,
+    "LFJ5": 0.0044,
+    "THJ4": 0.0144,
+    "THJ1": 0.0,
+    "WRJ1": 0.0038,
+    "WRJ2": -0.0
+   },
+   "effort": {
+    "FFJ1": -0.0055,
+    "FFJ2": -0.0196,
+    "FFJ3": -0.0517,
+    "MFJ2": -0.0186,
+    "LFJ3": -0.0349,
+    "LFJ5": -0.0485,
+    "THJ4": -0.0724,
+    "THJ1": -0.0001,
+    "WRJ1": -0.6518,
+    "WRJ2": 0.0016
+   }
+  },
+  {
+   "t": 0.05,
+   "q": {
+    "FFJ1": -0.0002,
+    "FFJ2": 0.0414,
+    "FFJ3": 0.0077,
+    "MFJ2": 0.0357,
+    "LFJ3": 0.0243,
+    "LFJ5": 0.0108,
+    "THJ4": 0.033,
+    "THJ1": 0.0,
+    "WRJ1": 0.0083,
+    "WRJ2": -0.0
+   },
+   "effort": {
+    "FFJ1": -0.0107,
+    "FFJ2": -0.0362,
+    "FFJ3": -0.0923,
+    "MFJ2": -0.0349,
+    "LFJ3": -0.0689,
+    "LFJ5": -0.09,
+    "THJ4": -0.1271,
+    "THJ1": -0.0002,
+    "WRJ1": -1.1268,
+    "WRJ2": 0.0024
+   }
+  },
+  {
+   "t": 0.1,
+   "q": {
+    "FFJ1": -0.0003,
+    "FFJ2": 0.1462,
+    "FFJ3": 0.0235,
+    "MFJ2": 0.1295,
+    "LFJ3": 0.1001,
+    "LFJ5": 0.0426,
+    "THJ4": 0.1087,
+    "THJ1": 0.0,
+    "WRJ1": 0.0247,
+    "WRJ2": -0.0
+   },
+   "effort": {
+    "FFJ1": -0.0207,
+    "FFJ2": -0.0665,
+    "FFJ3": -0.1649,
+    "MFJ2": -0.0657,
+    "LFJ3": -0.1486,
+    "LFJ5": -0.1815,
+    "THJ4": -0.2132,
+    "THJ1": -0.0005,
+    "WRJ1": -1.9668,
+    "WRJ2": 0.002
+   }
+  },
+  {
+   "t": 0.2,
+   "q": {
+    "FFJ1": -0.0002,
+    "FFJ2": 0.2413,
+    "FFJ3": 0.0152,
+    "MFJ2": 0.2217,
+    "LFJ3": 0.2028,
+    "LFJ5": 0.0828,
+    "THJ4": 0.1828,
+    "THJ1": 0.0,
+    "WRJ1": 0.0319,
+    "WRJ2": -0.0
+   },
+   "effort": {
+    "FFJ1": -0.0131,
+    "FFJ2": -0.0418,
+    "FFJ3": -0.1047,
+    "MFJ2": -0.0425,
+    "LFJ3": -0.1186,
+    "LFJ5": -0.1426,
+    "THJ4": -0.1433,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3406,
+    "WRJ2": -0.0023
+   }
+  },
+  {
+   "t": 0.3,
+   "q": {
+    "FFJ1": -0.0002,
+    "FFJ2": 0.2428,
+    "FFJ3": 0.0061,
+    "MFJ2": 0.2246,
+    "LFJ3": 0.2064,
+    "LFJ5": 0.0836,
+    "THJ4": 0.1944,
+    "THJ1": 0.0,
+    "WRJ1": 0.0285,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0137,
+    "FFJ2": -0.0442,
+    "FFJ3": -0.1116,
+    "MFJ2": -0.0438,
+    "LFJ3": -0.104,
+    "LFJ5": -0.1296,
+    "THJ4": -0.1495,
+    "THJ1": -0.0004,
+    "WRJ1": -1.3769,
+    "WRJ2": 0.0009
+   }
+  },
+  {
+   "t": 0.4,
+   "q": {
+    "FFJ1": -0.0002,
+    "FFJ2": 0.2532,
+    "FFJ3": 0.0016,
+    "MFJ2": 0.2352,
+    "LFJ3": 0.2143,
+    "LFJ5": 0.0863,
+    "THJ4": 0.2085,
+    "THJ1": 0.0,
+    "WRJ1": 0.0294,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.014,
+    "FFJ2": -0.0448,
+    "FFJ3": -0.113,
+    "MFJ2": -0.0446,
+    "LFJ3": -0.1085,
+    "LFJ5": -0.1344,
+    "THJ4": -0.1508,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3983,
+    "WRJ2": -0.0002
+   }
+  },
+  {
+   "t": 0.5,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2526,
+    "FFJ3": -0.0012,
+    "MFJ2": 0.2352,
+    "LFJ3": 0.2147,
+    "LFJ5": 0.0863,
+    "THJ4": 0.2115,
+    "THJ1": 0.0,
+    "WRJ1": 0.0289,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0137,
+    "FFJ2": -0.0439,
+    "FFJ3": -0.1109,
+    "MFJ2": -0.0436,
+    "LFJ3": -0.1049,
+    "LFJ5": -0.1306,
+    "THJ4": -0.1475,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3696,
+    "WRJ2": 0.0002
+   }
+  },
+  {
+   "t": 0.6,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2532,
+    "FFJ3": -0.0023,
+    "MFJ2": 0.236,
+    "LFJ3": 0.215,
+    "LFJ5": 0.0864,
+    "THJ4": 0.2136,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0139,
+    "FFJ2": -0.0445,
+    "FFJ3": -0.1122,
+    "MFJ2": -0.0442,
+    "LFJ3": -0.1061,
+    "LFJ5": -0.132,
+    "THJ4": -0.1487,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3835,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 0.7,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2532,
+    "FFJ3": -0.0029,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2153,
+    "LFJ5": 0.0865,
+    "THJ4": 0.2144,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0443,
+    "FFJ3": -0.1117,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1057,
+    "LFJ5": -0.1316,
+    "THJ4": -0.148,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3782,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 0.8,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2532,
+    "FFJ3": -0.0031,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2153,
+    "LFJ5": 0.0864,
+    "THJ4": 0.2147,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1482,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3797,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 0.9,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2532,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.2149,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 1.0,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.2149,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 1.1,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 1.2,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 1.3,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 1.4,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 1.5,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 1.6,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 1.7,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 1.8,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 1.9,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 2.0,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 2.1,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 2.2,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 2.3,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 2.4,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 2.5,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 2.6,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 2.7,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 2.8,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 2.9,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 3.0,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 3.1,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 3.2,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 3.3,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 3.4,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 3.5,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 3.6,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 3.7,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 3.8,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 3.9,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  },
+  {
+   "t": 4.0,
+   "q": {
+    "FFJ1": -0.0001,
+    "FFJ2": 0.2531,
+    "FFJ3": -0.0032,
+    "MFJ2": 0.2361,
+    "LFJ3": 0.2154,
+    "LFJ5": 0.0865,
+    "THJ4": 0.215,
+    "THJ1": 0.0,
+    "WRJ1": 0.029,
+    "WRJ2": -0.0001
+   },
+   "effort": {
+    "FFJ1": -0.0138,
+    "FFJ2": -0.0444,
+    "FFJ3": -0.1119,
+    "MFJ2": -0.044,
+    "LFJ3": -0.1058,
+    "LFJ5": -0.1317,
+    "THJ4": -0.1481,
+    "THJ1": -0.0003,
+    "WRJ1": -1.3795,
+    "WRJ2": 0.0
+   }
+  }
+ ],
+ "contacts": {
+  "mfdistal|rfdistal": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "ffdistal|mfdistal": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "mfmiddle|rfdistal": {
+   "first_s": 0.017,
+   "steps": 482,
+   "peak_n": 0.0
+  },
+  "ffdistal|mfmiddle": {
+   "first_s": 0.017,
+   "steps": 482,
+   "peak_n": 0.0
+  },
+  "lfdistal|rfdistal": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "mfdistal|rfmiddle": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "mfmiddle|rfmiddle": {
+   "first_s": 0.017,
+   "steps": 1687,
+   "peak_n": 0.0
+  },
+  "lfdistal|rfmiddle": {
+   "first_s": 0.017,
+   "steps": 30,
+   "peak_n": 0.0
+  },
+  "ffmiddle|mfdistal": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "ffmiddle|mfmiddle": {
+   "first_s": 0.017,
+   "steps": 1687,
+   "peak_n": 0.0
+  },
+  "lfmiddle|rfmiddle": {
+   "first_s": 0.017,
+   "steps": 72,
+   "peak_n": 0.0
+  },
+  "mfproximal|rfmiddle": {
+   "first_s": 0.017,
+   "steps": 482,
+   "peak_n": 0.0
+  },
+  "ffmiddle|mfproximal": {
+   "first_s": 0.017,
+   "steps": 482,
+   "peak_n": 0.0
+  },
+  "mfmiddle|rfproximal": {
+   "first_s": 0.017,
+   "steps": 482,
+   "peak_n": 0.0
+  },
+  "lfmiddle|rfproximal": {
+   "first_s": 0.017,
+   "steps": 66,
+   "peak_n": 0.0
+  },
+  "mfproximal|rfproximal": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "ffproximal|mfmiddle": {
+   "first_s": 0.017,
+   "steps": 482,
+   "peak_n": 0.0
+  },
+  "ffproximal|mfproximal": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "lfproximal|rfmiddle": {
+   "first_s": 0.017,
+   "steps": 9,
+   "peak_n": 0.0
+  },
+  "lfproximal|rfproximal": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "mfknuckle|rfproximal": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "ffproximal|mfknuckle": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "mfproximal|rfknuckle": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "lfproximal|rfknuckle": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "mfknuckle|rfknuckle": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "ffknuckle|mfproximal": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "ffknuckle|mfknuckle": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "palm|rfproximal": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "ffproximal|palm": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "lfknuckle|rfproximal": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "lfknuckle|rfknuckle": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "palm|thproximal": {
+   "first_s": 0.017,
+   "steps": 1454,
+   "peak_n": 0.0
+  },
+  "lfproximal|palm": {
+   "first_s": 0.017,
+   "steps": 482,
+   "peak_n": 0.0
+  },
+  "lfknuckle|palm": {
+   "first_s": 0.017,
+   "steps": 482,
+   "peak_n": 0.0
+  },
+  "thbase|wrist": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  },
+  "thproximal|wrist": {
+   "first_s": 0.017,
+   "steps": 241,
+   "peak_n": 0.0
+  }
+ },
+ "final": {
+  "hand_lift": 0.0887,
+  "WRJ2": -0.0001,
+  "WRJ1": 0.029,
+  "FFJ4": -0.0021,
+  "MFJ4": -0.0018,
+  "RFJ4": 0.0015,
+  "LFJ5": 0.0865,
+  "THJ5": 0.0062,
+  "FFJ3": -0.0032,
+  "MFJ3": 0.0376,
+  "RFJ3": 0.087,
+  "LFJ4": -0.0157,
+  "THJ4": 0.215,
+  "FFJ2": 0.2531,
+  "MFJ2": 0.2361,
+  "RFJ2": 0.2089,
+  "LFJ3": 0.2154,
+  "THJ3": 0.0009,
+  "FFJ1": -0.0001,
+  "MFJ1": -0.0002,
+  "RFJ1": -0.0001,
+  "LFJ2": 0.1625,
+  "THJ2": 0.0007,
+  "LFJ1": -0.0,
+  "THJ1": 0.0
+ }
+}

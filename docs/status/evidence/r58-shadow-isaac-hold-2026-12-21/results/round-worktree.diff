@@ -1,0 +1,141 @@
+e057ce1932fc3c5b56be116e5fed0d0bf01f412d
+diff --git a/scripts/provision_hand_bench.py b/scripts/provision_hand_bench.py
+index d510e5c6..492d862f 100644
+--- a/scripts/provision_hand_bench.py
++++ b/scripts/provision_hand_bench.py
+@@ -64,11 +64,12 @@ HANDS = dict(
+             'Grip channels (bounded squeeze across Stop): %s',
+             'J1 and J2 servoed independently as in the source URDF (the real hand couples them through one tendon)',
+             'PyBullet solves this bench with 400 solver iterations (at the default 50 the 2 Nm servos let the 120 g fingertips sag up to 0.9 rad) and gives the frame-only ee_link and imu zero mass',
++            'Isaac adds the MuJoCo Menagerie Shadow Hand joint armature (0.0002 kg m^2) on every hand joint: without it PhysX held the 17 g middle links 0.25 rad under Home',
+             'No MuJoCo world for this bench; the native Menagerie Shadow Hand remains the MuJoCo hand'],
+         drive=dict(pybullet_solver_iterations=400, pybullet_explicit_massless_frames=True),
+         notes=('Shadow Hand E3M5 right from dex-urdf (MIT; hand files Apache-2.0) on a lab bench lift for PyBullet and Isaac. '
+                'Source hand mechanics kept; declared lab servos (fingers 2 Nm, wrist 10 Nm), J1/J2 independent as in the URDF, '
+-               'PyBullet with 400 solver iterations. Grasp cycle on the shadow_bench fixture: docs/status/evidence/r58-shadow-urdf-2026-12-21/README.md. '
++               'PyBullet with 400 solver iterations, Isaac with the Menagerie joint armature. Grasp cycle on the shadow_bench fixture: docs/status/evidence/r58-shadow-urdf-2026-12-21/README.md. '
+                'The MuJoCo Shadow Hand is the separate native Menagerie hand.')),
+ )
+ 
+diff --git a/src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py b/src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
+index fc2ce922..b69da3a9 100644
+--- a/src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
++++ b/src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
+@@ -853,9 +853,13 @@ def _load_stl(path):
+     return verts, tris
+ 
+ 
+-def _author_articulation_drives(stage, joints):
+-    """Optional bounded linear/angular drives; preserve passive caster joints."""
+-    from pxr import Usd, UsdPhysics
++def _author_articulation_drives(stage, joints, armature=None):
++    """Optional bounded linear/angular drives; preserve passive caster joints.
++
++    ``armature`` ({joint: kg m^2}, isaac_joint_armature) adds declared rotor inertia: without it PhysX left the
++    Shadow Hand's 17 g middle links 0.25 rad under their Home targets at 32 solver iterations (2026-12-21)."""
++    from pxr import PhysxSchema, Usd, UsdPhysics
++    armature = armature or {}
+     found = set()
+     for prim in stage.Traverse(Usd.TraverseInstanceProxies()):
+         name = prim.GetName()
+@@ -874,6 +878,8 @@ def _author_articulation_drives(stage, joints):
+         (drive.GetMaxForceAttr() or drive.CreateMaxForceAttr()).Set(spec['effort'])
+         (drive.GetTargetPositionAttr() or drive.CreateTargetPositionAttr()).Set(0.)
+         (drive.GetTargetVelocityAttr() or drive.CreateTargetVelocityAttr()).Set(0.)
++        if name in armature:
++            PhysxSchema.PhysxJointAPI.Apply(prim).CreateArmatureAttr().Set(float(armature[name]))
+         found.add(name)
+     if set(joints)-found:
+         raise ValueError('Imported articulation joints missing: '+str(sorted(set(joints)-found)))
+@@ -2312,7 +2318,7 @@ def _run_stage(app, reader, cfg, state):
+         articulation_joints = {name: spec for name, spec in cfg.get('articulation_joints', {}).items()
+                                if name not in passive_couplings}
+         if articulation_joints:
+-            _author_articulation_drives(stage_obj, articulation_joints)
++            _author_articulation_drives(stage_obj, articulation_joints, cfg.get('articulation_armature') or {})
+             if passive_couplings:
+                 followers = _author_passive_rotary_couplings(stage_obj, passive_couplings, dt)
+                 _emit({'event': 'log', 'msg': 'Passive rotary joint followers: '+str(followers)})
+diff --git a/src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py b/src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py
+index 7788a01b..32f203e6 100644
+--- a/src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py
++++ b/src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py
+@@ -92,6 +92,18 @@ def _scale_position_drives(config):
+         spec['kd'] *= math.sqrt(scale)
+ 
+ 
++def _isaac_joint_armature(config):
++    """Declared PhysX joint armature (kg m^2) for configured articulation joints, as mujoco_joint_armature."""
++    armature = config.get('isaac_joint_armature', {})
++    if not isinstance(armature, dict):
++        raise ValueError('isaac_joint_armature must map configured joints to values')
++    for name, value in armature.items():
++        if (name not in config['joints'] or type(value) not in (int, float) or not math.isfinite(value)
++                or not 0. <= value <= .01):
++            raise ValueError(f'Invalid Isaac joint armature for {name}')
++    return {name: float(value) for name, value in armature.items()}
++
++
+ class PolicyTargets:
+     """Latest learned-policy joint targets, falling back to the default pose.
+ 
+@@ -370,6 +382,7 @@ class IsaacSpawner(Node):
+         self._link_poses_pub = None
+         self._articulation = None
+         self._articulation_loads = {}
++        self._articulation_armature = {}
+         self._base_history = []
+         self._articulation_sim_time = None
+         self._articulation_feedback_wall = -math.inf
+@@ -948,6 +961,7 @@ class IsaacSpawner(Node):
+                 from robot_lab_utils.urdf_articulation import ArticulationROS, URDFArticulation, gravity_loads
+                 config = json.loads(articulation_config)
+                 _scale_position_drives(config)
++                self._articulation_armature = _isaac_joint_armature(config)
+                 park_wheels = config.get('isaac_park_wheels', False)
+                 if not isinstance(park_wheels, bool) or (park_wheels and len(self._drive.wheel_joints) != 2):
+                     raise ValueError('isaac_park_wheels requires a boolean and a two-wheel drive')
+@@ -1011,6 +1025,7 @@ class IsaacSpawner(Node):
+             "gait_floor_reference":self.get_parameter('gait_floor_reference').value,
+             "gait_terrain_helper":str(__import__('robot_lab_utils.gait_terrain',fromlist=['__file__']).__file__),
+             "articulation_joints": self._articulation.contract.joints if self._articulation else {},
++            "articulation_armature": self._articulation_armature,
+             "articulation_spawn_positions": self._articulation.contract.spawn_positions if self._articulation else {},
+             "grip_contact_geoms": self._articulation.contract.config.get('grip_contact_geoms') if self._articulation else None,
+             "articulation_passive_couplings": {
+diff --git a/src/robot_lab_utils/robot_lab_utils/shadow_bench.py b/src/robot_lab_utils/robot_lab_utils/shadow_bench.py
+index 631b3a22..372b7f45 100644
+--- a/src/robot_lab_utils/robot_lab_utils/shadow_bench.py
++++ b/src/robot_lab_utils/robot_lab_utils/shadow_bench.py
+@@ -28,6 +28,11 @@ FINGER_EFFORT = 2.
+ WRIST_EFFORT = 10.
+ # Declared contact friction of the hand's links; the source declares none. The same value as the other bench hands.
+ HAND_FRICTION = 1.
++# Isaac rotor inertia on every hand joint (kg m^2): the MuJoCo Menagerie Shadow Hand's joint armature (right_hand.xml,
++# class right_hand). Without it PhysX held the 17 g middle links 0.25 rad under Home at 32 solver iterations; with
++# it every joint holds Home within 0.014 rad (docs/status/evidence/r58-shadow-isaac-hold-2026-12-21). PyBullet,
++# which passes with its solver iterations, keeps the source joints.
++ISAAC_ARMATURE = 2e-4
+ # Flexion channels that hold the object (grip_joints: they keep a bounded squeeze across Stop); the wrist, the
+ # finger abductions (J4, LFJ5) and the thumb's rotation (THJ5) position only.
+ GRIP = (*('%sJ%d' % (finger, k) for finger in ('FF', 'MF', 'RF', 'LF') for k in (3, 2, 1)), 'THJ4', 'THJ3', 'THJ2', 'THJ1')
+@@ -62,4 +67,5 @@ def bench_description(source_urdf, mesh_root, name='asset_shadow_bench'):
+ 
+ def articulation(description):
+     """robot_lab.urdf_articulation.v1 contract over the bench lift, the wrist and the finger and thumb joints."""
+-    return hand_bench.articulation(HAND, description)
++    return dict(hand_bench.articulation(HAND, description),
++                isaac_joint_armature={name: ISAAC_ARMATURE for name in FINGER_JOINTS})
+diff --git a/src/robot_lab_utils/test/test_shadow_bench.py b/src/robot_lab_utils/test/test_shadow_bench.py
+index 4eaf4e5b..90a509be 100644
+--- a/src/robot_lab_utils/test/test_shadow_bench.py
++++ b/src/robot_lab_utils/test/test_shadow_bench.py
+@@ -59,6 +59,8 @@ def test_the_bench_replaces_the_source_world_link_and_declares_wrist_servos(tmp_
+         assert spec['kd'] == pytest.approx(8*math.sqrt(effort), abs=1e-6) and spec['max_velocity'] == .35
+     assert contract['home'][LIFT] == contract['joints'][LIFT]['upper']
+     assert all(contract['home'][name] == 0. for name in FINGER_JOINTS)
++    # Isaac only: the Menagerie Shadow joint armature on every hand joint, never on the bench lift.
++    assert contract['isaac_joint_armature'] == {name: 2e-4 for name in FINGER_JOINTS}
+ 
+ 
+ def test_bench_refuses_a_source_world_link_it_cannot_drop(tmp_path):

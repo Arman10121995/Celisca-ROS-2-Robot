@@ -92,6 +92,18 @@ def _scale_position_drives(config):
         spec['kd'] *= math.sqrt(scale)
 
 
+def _isaac_joint_armature(config):
+    """Declared PhysX joint armature (kg m^2) for configured articulation joints, as mujoco_joint_armature."""
+    armature = config.get('isaac_joint_armature', {})
+    if not isinstance(armature, dict):
+        raise ValueError('isaac_joint_armature must map configured joints to values')
+    for name, value in armature.items():
+        if (name not in config['joints'] or type(value) not in (int, float) or not math.isfinite(value)
+                or not 0. <= value <= .01):
+            raise ValueError(f'Invalid Isaac joint armature for {name}')
+    return {name: float(value) for name, value in armature.items()}
+
+
 class PolicyTargets:
     """Latest learned-policy joint targets, falling back to the default pose.
 
@@ -370,6 +382,7 @@ class IsaacSpawner(Node):
         self._link_poses_pub = None
         self._articulation = None
         self._articulation_loads = {}
+        self._articulation_armature = {}
         self._base_history = []
         self._articulation_sim_time = None
         self._articulation_feedback_wall = -math.inf
@@ -948,6 +961,7 @@ class IsaacSpawner(Node):
                 from robot_lab_utils.urdf_articulation import ArticulationROS, URDFArticulation, gravity_loads
                 config = json.loads(articulation_config)
                 _scale_position_drives(config)
+                self._articulation_armature = _isaac_joint_armature(config)
                 park_wheels = config.get('isaac_park_wheels', False)
                 if not isinstance(park_wheels, bool) or (park_wheels and len(self._drive.wheel_joints) != 2):
                     raise ValueError('isaac_park_wheels requires a boolean and a two-wheel drive')
@@ -1011,6 +1025,7 @@ class IsaacSpawner(Node):
             "gait_floor_reference":self.get_parameter('gait_floor_reference').value,
             "gait_terrain_helper":str(__import__('robot_lab_utils.gait_terrain',fromlist=['__file__']).__file__),
             "articulation_joints": self._articulation.contract.joints if self._articulation else {},
+            "articulation_armature": self._articulation_armature,
             "articulation_spawn_positions": self._articulation.contract.spawn_positions if self._articulation else {},
             "grip_contact_geoms": self._articulation.contract.config.get('grip_contact_geoms') if self._articulation else None,
             "articulation_passive_couplings": {
