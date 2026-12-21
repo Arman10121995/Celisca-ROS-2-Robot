@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install a pinned dex-urdf hand on the lab bench lift for the URDF backends (R5.8): allegro or leap."""
+"""Install a pinned dex-urdf hand on the lab bench lift for the URDF backends (R5.8): allegro, leap or shadow."""
 import argparse
 import fcntl
 import hashlib
@@ -51,6 +51,25 @@ HANDS = dict(
         notes=('LEAP right hand from dex-urdf (MIT) on a lab bench lift for PyBullet and Isaac. '
                'Source hand mechanics unchanged, joints renamed joint_0-joint_15; declared lab finger servos at the source 0.95 Nm and a lab lift. '
                'Grasp cycle on the leap_bench fixture: docs/status/evidence/r58-leap-urdf-2026-12-17/README.md.')),
+    shadow=dict(
+        module='shadow_bench', name='asset_shadow_bench', entry='robots/hands/shadow_hand/shadow_hand_right.urdf',
+        license_file='robots/hands/shadow_hand/LICENSE', license_phrases=('Apache License', 'Version 2.0, January 2004'),
+        license='MIT repository; hand directory Apache-2.0 (Shadow Robot Company)',
+        entity_license='MIT (dex-urdf); Shadow Hand files Apache-2.0', date='2026-12-21',
+        title='Shadow Hand (bench, URDF)',
+        changes=[
+            'Source Shadow Hand E3M5 right kept: forearm, two wrist and twenty-two finger and thumb joints, limits, inertias, primitive and mesh collisions; its own world link and world_joint dropped',
+            'Lab bench: a fixed post anchored to world and one prismatic lift (0-0.10 m, 100 N, 0.1 m/s), the forearm along +x and the hand palm down',
+            'Finger and thumb servos declare at most %.2f Nm (the source finger limit; THJ1 keeps its 1 Nm), the wrist 10 Nm, kp 40 x effort, kd 8 x sqrt(effort), 0.35 rad/s',
+            'Grip channels (bounded squeeze across Stop): %s',
+            'J1 and J2 servoed independently as in the source URDF (the real hand couples them through one tendon)',
+            'PyBullet solves this bench with 400 solver iterations (at the default 50 the 2 Nm servos let the 120 g fingertips sag up to 0.9 rad) and gives the frame-only ee_link and imu zero mass',
+            'No MuJoCo world for this bench; the native Menagerie Shadow Hand remains the MuJoCo hand'],
+        drive=dict(pybullet_solver_iterations=400, pybullet_explicit_massless_frames=True),
+        notes=('Shadow Hand E3M5 right from dex-urdf (MIT; hand files Apache-2.0) on a lab bench lift for PyBullet and Isaac. '
+               'Source hand mechanics kept; declared lab servos (fingers 2 Nm, wrist 10 Nm), J1/J2 independent as in the URDF, '
+               'PyBullet with 400 solver iterations. Grasp cycle on the shadow_bench fixture: docs/status/evidence/r58-shadow-urdf-2026-12-21/README.md. '
+               'The MuJoCo Shadow Hand is the separate native Menagerie hand.')),
 )
 
 
@@ -107,7 +126,7 @@ def provision(store, hand, download=False):
         asset_origin='extension', source_id=source['id'], source_revision=source['revision'], source_entry=spec['entry'],
         articulation=contract, supported_simulators=['pybullet', 'isaac'], supported_modes=['display'],
         # Isaac applies the description's <mu1> link friction only when the contract asks for it.
-        drive=dict(isaac_source_friction=True),
+        drive=dict(isaac_source_friction=True, **spec.get('drive', {})),
         default_mode='display', default_map=spec['module'], features=['articulated_arm', 'joint_control'],
         implementation_state='experimental', validation_state='pending', qualification_state='experimental_unqualified',
         notes=spec['notes'])

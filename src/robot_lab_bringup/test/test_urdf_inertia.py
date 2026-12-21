@@ -19,6 +19,17 @@ def test_bullet_empty_frames_retain_names_and_real_source_inertias():
     assert ET.canonicalize(ET.tostring(before.find("link[@name='body']/inertial"),encoding='unicode'),strip_text=True)==ET.canonicalize(ET.tostring(after.find("link[@name='body']/inertial"),encoding='unicode'),strip_text=True)
 
 
+def test_bullet_world_anchor_root_stays_static():
+    source='''<robot name="bench"><link name="world"/><link name="post">
+      <inertial><mass value="1"/><inertia ixx=".1" iyy=".1" izz=".1"/></inertial></link>
+      <link name="ee_link"/><joint name="mount" type="fixed"><parent link="world"/><child link="post"/></joint>
+      <joint name="frame" type="fixed"><parent link="post"/><child link="ee_link"/></joint></robot>'''
+    after=ET.fromstring(bullet_frame_inertials(source))
+    # Bullet loads an empty 'world' root as a static anchor; a positive mass would set the welded robot free.
+    assert after.find("link[@name='world']/inertial") is None
+    assert float(after.find("link[@name='ee_link']/inertial/mass").get('value'))==0.
+
+
 def test_bullet_missing_geometry_inertia_is_not_silently_invented():
     with pytest.raises(ValueError,match='geometry'):
         bullet_frame_inertials('<robot><link name="body"><collision/></link></robot>')

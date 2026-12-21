@@ -1,0 +1,29 @@
+F............................                                            [100%]
+=================================== FAILURES ===================================
+___ test_the_bench_replaces_the_source_world_link_and_declares_wrist_servos ____
+
+tmp_path = PosixPath('/workspace/molar/robot_lab_runtime/tmp/pytest-of-molar1/pytest-889/test_the_bench_replaces_the_so0')
+
+    def test_the_bench_replaces_the_source_world_link_and_declares_wrist_servos(tmp_path):
+        source = synthetic_hand()
+        description = bench_description(source, tmp_path)
+        assert fixed_to_world(description)
+        document = ET.fromstring(description)
+        joints = {j.get('name'): j for j in document.findall('joint')}
+        assert [link.get('name') for link in document.findall('link')].count('world') == 1
+        assert 'world_joint' not in joints and joints['hand_mount'].find('child').get('link') == 'forearm'
+        for joint in ET.fromstring(source).findall('joint'):
+            if joint.get('name') != 'world_joint':
+                assert ET.tostring(joint.find('limit')) == ET.tostring(joints[joint.get('name')].find('limit'))
+        contract = articulation(description)
+        model = tmp_path/'robot.urdf'; model.write_text(description)
+        adapter = URDFArticulation(contract, description, model)
+        assert set(adapter.masters) == {LIFT, *FINGER_JOINTS} and set(adapter.grip) == set(GRIP)
+>       assert not set(GRIP) & {*WRIST_JOINTS, 'THJ5', *(n for n in FINGER_JOINTS if n.endswith('J4')), 'LFJ5'}
+E       AssertionError: assert not ({'FFJ1', 'FFJ2', 'FFJ3', 'LFJ1', 'LFJ2', 'LFJ3', ...} & {'FFJ4', 'LFJ4', 'LFJ5', 'MFJ4', 'RFJ4', 'THJ4', ...})
+E        +  where {'FFJ1', 'FFJ2', 'FFJ3', 'LFJ1', 'LFJ2', 'LFJ3', ...} = set(('FFJ3', 'FFJ2', 'FFJ1', 'MFJ3', 'MFJ2', 'MFJ1', ...))
+
+src/robot_lab_utils/test/test_shadow_bench.py:54: AssertionError
+=========================== short test summary info ============================
+FAILED src/robot_lab_utils/test/test_shadow_bench.py::test_the_bench_replaces_the_source_world_link_and_declares_wrist_servos
+1 failed, 28 passed in 0.29s

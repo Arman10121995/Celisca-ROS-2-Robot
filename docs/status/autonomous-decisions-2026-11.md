@@ -524,3 +524,14 @@ choices.
 | 12-20 | R5.9 | Completed a finger-hidden top edge instead of rejecting it | Two PyBullet Nav2 fetches lost 5-6 mm of the face to a finger; the open edge and the known size still locate it, and an ambiguous side is refused |
 | 12-20 | R5.9 | Left Nav2 in the open fetch lab open | 513 of 640 lidar beams return nothing there; the walled lab covers Nav2 transit |
 | 12-20 | R5.8 | Adopted the 12-19 flatter Allegro grasp for PyBullet only | Per-backend grasps were now the LEAP's pattern; it widens the PyBullet tilt margin from 0.01-0.03 to 0.07 rad, and Isaac keeps the grasp that passes there |
+| 12-21 | R5.8 | Ported the dex-urdf Shadow Hand (Apache-2.0) as the third bench hand | Open source, already in the pinned dex-urdf checkout beside the Allegro and LEAP, and the lab's native MuJoCo Shadow gives a reference |
+| 12-21 | R5.8 | Dropped the source's own `world` link and `world_joint`, refusing any other shape | The bench post is the hand's world anchor; a second world link would collide with it |
+| 12-21 | R5.8 | Kept J1 and J2 independent as the URDF has them | The URDF has no mimic or tendon; coupling them would change the source model, and the grasp can command both |
+| 12-21 | R5.8 | Declared the wrist at 10 N·m (the source WRJ2 limit) instead of the 2 N·m finger effort | The wrist carries the palm and the held block |
+| 12-21 | R5.8 | Raised PyBullet solver iterations to 400 through the existing drive key, not a new step-rate key | 200 iterations already held every joint within 0.006 rad, while 480 Hz still sagged 0.44 rad; the key already existed |
+| 12-21 | R5.8 | Pre-shape, then squeeze all digits together | Fingers first pushed the block off its narrow post (s9, 0/64); thumb first tipped it |
+| 12-21 | R5.8 | Placed the block 1 mm toward the fingers from the designed contacts | Offline, 0 to +2 mm passed 5/6 and -2 mm failed 3/3; the shift centres the measured window |
+| 12-21 | R5.8 | Kept an empty `world` root static in `bullet_frame_inertials` | Its positive root mass set the welded bench free at spawn; Bullet already treats an empty `world` root as static, and the other users have floating roots |
+| 12-21 | R5.8 | Reverted the bench spawn at Home | It rested on the wrong diagnosis (a thumb overlap); the free-falling root explained both failures |
+| 12-21 | R5.8 | Reverted the 10× Isaac finger gain scale | It halved the sag but no candidate passed with it; the round measured the contract without it |
+| 12-21 | R5.8 | Recorded Isaac 0/3 instead of searching further now | 13 Isaac candidates failed; the thumb is at its reach limit in this design, so an Isaac grasp needs its own placement or thumb pose, designed in the lab on Isaac |

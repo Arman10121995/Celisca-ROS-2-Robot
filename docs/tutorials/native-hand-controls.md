@@ -320,3 +320,26 @@ python3 docs/status/evidence/r58-isaac-self-collision-2026-12-20/cycle_candidate
   2/3: one run stopped on the thumb roll's articulation bound.
 - **Details:** [December 20 receipt](../status/evidence/r58-isaac-self-collision-2026-12-20/README.md),
   [December 17 receipt](../status/evidence/r58-leap-urdf-2026-12-17/README.md).
+
+## The Shadow Hand on PyBullet (bench, URDF)
+
+The open-source Shadow Hand E3M5 right (dex-urdf, Apache-2.0) uses the same bench (`asset_shadow_bench`, December 21,
+2026). It passes on PyBullet; on Isaac the grasp closes but does not lift the block.
+
+```bash
+python3 scripts/provision_hand_bench.py shadow --download    # pinned dex-urdf; Apache-2.0 (the hand directory's LICENSE)
+ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_shadow_bench \
+    simulator:=pybullet mode:=display map_name:=shadow_bench
+python3 docs/status/evidence/r58-leap-urdf-2026-12-17/hand_cycle.py shadow_bench
+```
+
+- **Joints.** The 24 source joints keep their names: the wrist (WRJ2, WRJ1), FF/MF/RF J4–J1, LFJ5–J1 and THJ5–THJ1.
+  J1 and J2 of each finger are independent channels, as in the URDF. The lab's native MuJoCo Shadow couples them
+  through its J0 tendon. The finger servos keep the source 2 N·m, the wrist 10 N·m.
+- **The grasp.** A 30 mm, 100 g block: every digit takes a pre-shape 10 mm outside the faces, then the first and
+  middle fingertips and the thumb squeeze together. The release opens every grasp joint at once.
+- **PyBullet settings.** The profile asks for 400 solver iterations. At the default 50 the light finger chain cannot
+  hold its pose.
+- **Results.** PyBullet 3/3 (hold tilt 0.049-0.061 rad, release 3.8-4.1 mm against 5 mm). Isaac 0/3: the block
+  never rises. The finger servos sag there and the thumb does not load the block, so an Isaac grasp remains.
+- **Details:** [receipt](../status/evidence/r58-shadow-urdf-2026-12-21/README.md).

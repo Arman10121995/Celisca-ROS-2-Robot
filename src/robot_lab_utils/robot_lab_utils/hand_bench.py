@@ -1,8 +1,10 @@
-"""Source robot hands on a lab bench lift, for the URDF backends (R5.8; Allegro 2026-12-10, LEAP 2026-12-17).
+"""Source robot hands on a lab bench lift, for the URDF backends (R5.8; Allegro 2026-12-10, LEAP 2026-12-17,
+Shadow 2026-12-21).
 
 The source hand is unchanged apart from its names: its revolute joints, limits, inertias and collisions are kept,
 and its link and joint names are made valid identifiers (Isaac's URDF importer renames dotted or numeric names and
-USD prim and material paths refuse them, 2026-12-10). The lab adds a fixed post anchored to 'world' (so every
+USD prim and material paths refuse them, 2026-12-10). A source that welds itself to its own 'world' link (the
+Shadow Hand) loses that link and joint, and its child becomes the hand root. The lab adds a fixed post anchored to 'world' (so every
 bridge welds it, urdf_base.fixed_to_world) and one prismatic lift joint that carries the hand palm-down with its
 fingers along world +x, so it can take an object from a pedestal from above and lift it. The lift and the finger
 servos are declared lab adapters (urdf_lab_servos rule: kp 40 x effort, kd 8 x sqrt(effort), rate at most
@@ -31,6 +33,8 @@ class Hand:
     effort: float          # declared finger servo effort, at most the source limit
     friction: float        # declared contact friction of the hand's collision links (Gazebo <mu1>/<mu2>)
     numeric_prefix: str = ''   # prefix for purely numeric source names (LEAP joints '0'..'15')
+    efforts: tuple = ()        # (joint, effort) pairs declared instead of `effort`, each at most the source limit
+    source_world_joint: str = ''   # the source's fixed joint from its own 'world' link to the hand root, dropped
 
     def identifier(self, name):
         """A source link/joint name as a valid identifier."""
@@ -57,6 +61,14 @@ def _box(link, size, xyz, colour):
 def bench_description(hand, source_urdf, mesh_root, name):
     """Source hand URDF text -> bench URDF text with absolute mesh paths."""
     source = ET.fromstring(source_urdf)
+    if hand.source_world_joint:
+        joint = next((j for j in source.findall('joint') if j.get('name') == hand.source_world_joint), None)
+        if joint is None or joint.get('type') != 'fixed' or joint.find('parent').get('link') != 'world':
+            raise ValueError('%s source joint %s is not a fixed joint from world' % (hand.label, hand.source_world_joint))
+        world = next(link for link in source.findall('link') if link.get('name') == 'world')
+        if len(world):
+            raise ValueError('%s source world link carries geometry or inertia' % hand.label)
+        source.remove(joint); source.remove(world)
     names = [element.get('name') for element in (*source.findall('link'), *source.findall('joint'))]
     if len({hand.identifier(n) for n in names}) != len(names):
         raise ValueError('%s source names collide once made identifiers' % hand.label)
@@ -122,9 +134,10 @@ def articulation(hand, description):
     """robot_lab.urdf_articulation.v1 contract over the bench lift and the hand's source finger joints."""
     joints = {j.get('name'): j for j in ET.fromstring(description).findall('joint')}
     entries = {}
+    declared = dict(hand.efforts)
     for name in (LIFT, *hand.finger_joints):
         limit = joints[name].find('limit')
-        effort = float(limit.get('effort')) if name == LIFT else min(hand.effort, float(limit.get('effort')))
+        effort = float(limit.get('effort')) if name == LIFT else min(declared.get(name, hand.effort), float(limit.get('effort')))
         entries[name] = dict(servo(effort, limit.get('velocity')),
                              lower=float(limit.get('lower')), upper=float(limit.get('upper')))
     home = {name: min(max(0., spec['lower']), spec['upper']) for name, spec in entries.items()}

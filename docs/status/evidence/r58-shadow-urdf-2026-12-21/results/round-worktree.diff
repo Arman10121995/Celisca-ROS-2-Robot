@@ -1,0 +1,544 @@
+2b8510d8f5a2d658a9ecbb009c9130717ca53ec3
+diff --git a/docs/status/asset-sources-2026-10-05.yaml b/docs/status/asset-sources-2026-10-05.yaml
+index 4ee7b8125..00eb68698 100644
+--- a/docs/status/asset-sources-2026-10-05.yaml
++++ b/docs/status/asset-sources-2026-10-05.yaml
+@@ -170,8 +170,8 @@ sources:
+   repository: https://github.com/dexsuite/dex-urdf
+   revision: f5e7132f22108164577fea4c25ef99b5cc0e1900
+   status: installed
+-  license_note: Repository MIT; the Allegro hand directory carries its own BSD-3-Clause LICENSE (Copyright (c) 2016, SimLab). Wonik Allegro right hand as URDF (16 revolute joints, effort 10, velocity 3.14, box/primitive collisions). Installed as asset_allegro_bench, a lab bench wrapper with a lift joint, for the URDF backends (R5.8 other backends). The LEAP hand directory carries its own MIT LICENSE.txt (Copyright 2023 Ananye Agarwal); LEAP right hand as URDF (16 revolute joints named 0-15, effort 0.95, velocity 8.48, box collisions and tip meshes), installed as asset_leap_bench on the same bench (2026-12-17).
+-  entries: [robots/hands/allegro_hand, robots/hands/leap_hand, LICENSE]
++  license_note: Repository MIT; the Allegro hand directory carries its own BSD-3-Clause LICENSE (Copyright (c) 2016, SimLab). Wonik Allegro right hand as URDF (16 revolute joints, effort 10, velocity 3.14, box/primitive collisions). Installed as asset_allegro_bench, a lab bench wrapper with a lift joint, for the URDF backends (R5.8 other backends). The LEAP hand directory carries its own MIT LICENSE.txt (Copyright 2023 Ananye Agarwal); LEAP right hand as URDF (16 revolute joints named 0-15, effort 0.95, velocity 8.48, box collisions and tip meshes), installed as asset_leap_bench on the same bench (2026-12-17). The Shadow Hand directory carries its own Apache-2.0 LICENSE; Shadow Hand E3M5 right as URDF (24 revolute joints including the two wrist joints, finger effort 2, primitive and mesh collisions, J1 and J2 independent), installed as asset_shadow_bench on the same bench (2026-12-21).
++  entries: [robots/hands/allegro_hand, robots/hands/leap_hand, robots/hands/shadow_hand, LICENSE]
+ - id: hello_robot_stretch_urdf
+   kind: robot
+   repository: https://github.com/hello-robot/stretch_urdf
+diff --git a/docs/status/platform-status.yaml b/docs/status/platform-status.yaml
+index 85a26fe80..2206f29ac 100644
+--- a/docs/status/platform-status.yaml
++++ b/docs/status/platform-status.yaml
+@@ -2357,6 +2357,7 @@ tasks:
+         next_action: 'Implemented 2026-11-13 (claude, on the user''s request): Gazebo source variant plus the portable roller variant measured driving in MuJoCo, PyBullet and Isaac; Nav2 measured in Gazebo (nav_empty) and PyBullet. Validation: other maps, SLAM, MuJoCo/Isaac navigation.'
+         evidence: [docs/status/evidence/myagv-pro-2026-11-12/README.md, docs/tutorials/myagv-pro.md]
+       R14.3:
++        mujoco_camera_owner_20261221: 'Codex owns R14.3 MuJoCo F100 overhead pickup and RGB-D GUI integration. Keep the original onboard camera and compare actual mission results separately by room and mode.'
+         pybullet_camera_delivery_20261221: 'Revision 506396de, experimental PyBullet Navigation, mobile_fetch_lab_f100_walled. Three-frame overhead RGB-D grasp, 47.0 mm lift, loaded handoff, direct docking and verified withdrawal in 518.96 s. Simulator-assisted approach and docking. See docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-room-walled5-2026-12-21.json.'
+         pybullet_camera_20261221: 'PyBullet F100 Navigation on mobile_fetch_lab_f100_walled. Three frames accepted from the overhead camera. First lift stopped at 39.0 mm. The panel now offers a live pickup preview. The profile now requires 1 N per pad before lift. See docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-room-walled4-2026-12-21.json.'
+         pybullet_open_delivery_20261221: 'PyBullet Navigation, mobile_fetch_lab_f100, experimental F100. GUI truth-guided delivery and withdrawal in 488.67 s. Matched AMCL error 128.7 mm at handoff, subsequent movement 0.3 mm. See docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-room-open3-2026-12-21.json.'
+diff --git a/scripts/provision_hand_bench.py b/scripts/provision_hand_bench.py
+index b0f42843c..d510e5c69 100644
+--- a/scripts/provision_hand_bench.py
++++ b/scripts/provision_hand_bench.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Install a pinned dex-urdf hand on the lab bench lift for the URDF backends (R5.8): allegro or leap."""
++"""Install a pinned dex-urdf hand on the lab bench lift for the URDF backends (R5.8): allegro, leap or shadow."""
+ import argparse
+ import fcntl
+ import hashlib
+@@ -51,6 +51,25 @@ HANDS = dict(
+         notes=('LEAP right hand from dex-urdf (MIT) on a lab bench lift for PyBullet and Isaac. '
+                'Source hand mechanics unchanged, joints renamed joint_0-joint_15; declared lab finger servos at the source 0.95 Nm and a lab lift. '
+                'Grasp cycle on the leap_bench fixture: docs/status/evidence/r58-leap-urdf-2026-12-17/README.md.')),
++    shadow=dict(
++        module='shadow_bench', name='asset_shadow_bench', entry='robots/hands/shadow_hand/shadow_hand_right.urdf',
++        license_file='robots/hands/shadow_hand/LICENSE', license_phrases=('Apache License', 'Version 2.0, January 2004'),
++        license='MIT repository; hand directory Apache-2.0 (Shadow Robot Company)',
++        entity_license='MIT (dex-urdf); Shadow Hand files Apache-2.0', date='2026-12-21',
++        title='Shadow Hand (bench, URDF)',
++        changes=[
++            'Source Shadow Hand E3M5 right kept: forearm, two wrist and twenty-two finger and thumb joints, limits, inertias, primitive and mesh collisions; its own world link and world_joint dropped',
++            'Lab bench: a fixed post anchored to world and one prismatic lift (0-0.10 m, 100 N, 0.1 m/s), the forearm along +x and the hand palm down',
++            'Finger and thumb servos declare at most %.2f Nm (the source finger limit; THJ1 keeps its 1 Nm), the wrist 10 Nm, kp 40 x effort, kd 8 x sqrt(effort), 0.35 rad/s',
++            'Grip channels (bounded squeeze across Stop): %s',
++            'J1 and J2 servoed independently as in the source URDF (the real hand couples them through one tendon)',
++            'PyBullet solves this bench with 400 solver iterations (at the default 50 the 2 Nm servos let the 120 g fingertips sag up to 0.9 rad) and gives the frame-only ee_link and imu zero mass',
++            'No MuJoCo world for this bench; the native Menagerie Shadow Hand remains the MuJoCo hand'],
++        drive=dict(pybullet_solver_iterations=400, pybullet_explicit_massless_frames=True),
++        notes=('Shadow Hand E3M5 right from dex-urdf (MIT; hand files Apache-2.0) on a lab bench lift for PyBullet and Isaac. '
++               'Source hand mechanics kept; declared lab servos (fingers 2 Nm, wrist 10 Nm), J1/J2 independent as in the URDF, '
++               'PyBullet with 400 solver iterations. Grasp cycle on the shadow_bench fixture: docs/status/evidence/r58-shadow-urdf-2026-12-21/README.md. '
++               'The MuJoCo Shadow Hand is the separate native Menagerie hand.')),
+ )
+ 
+ 
+@@ -107,7 +126,7 @@ def provision(store, hand, download=False):
+         asset_origin='extension', source_id=source['id'], source_revision=source['revision'], source_entry=spec['entry'],
+         articulation=contract, supported_simulators=['pybullet', 'isaac'], supported_modes=['display'],
+         # Isaac applies the description's <mu1> link friction only when the contract asks for it.
+-        drive=dict(isaac_source_friction=True),
++        drive=dict(isaac_source_friction=True, **spec.get('drive', {})),
+         default_mode='display', default_map=spec['module'], features=['articulated_arm', 'joint_control'],
+         implementation_state='experimental', validation_state='pending', qualification_state='experimental_unqualified',
+         notes=spec['notes'])
+diff --git a/src/robot_lab/robot_lab_registry/config/environments.yaml b/src/robot_lab/robot_lab_registry/config/environments.yaml
+index 254c0a22e..af426daf8 100644
+--- a/src/robot_lab/robot_lab_registry/config/environments.yaml
++++ b/src/robot_lab/robot_lab_registry/config/environments.yaml
+@@ -198,6 +198,23 @@
+   size: {x: 4.0, y: 4.0, z: 0.29}
+   seed: 1
+   world_file: robot_lab_maps/maps/leap_bench/worlds/leap_bench.world
++- id: shadow_bench
++  name: Shadow hand bench
++  description: Bench-mounted Shadow Hand fixture (R5.8) - hand at the origin palm down, a loose 30 mm, 100 g cube on a 12 mm post at (0.361, 0.02)
++  dimension: 3D
++  dynamics: {dynamic_obstacles: false, static_obstacles: true}
++  ground_truth_available: true
++  ros_package: robot_lab_maps
++  simulator: pybullet
++  simulators: [pybullet, isaac]
++  source: {license: Apache-2.0, repository: internal}
++  status: available
++  supported_robot_classes: [manipulator]
++  tags: [manipulation, hand, grasp, tabletop, experimental]
++  version: 0.1.0
++  size: {x: 4.0, y: 4.0, z: 0.29}
++  seed: 1
++  world_file: robot_lab_maps/maps/shadow_bench/worlds/shadow_bench.world
+ - id: stretch_side_reach
+   name: Stretch side-reach pick and place
+   description: Side-reach fixture (R5.9) - a mobile manipulator at the origin reaching along -y, two 0.6 m tables at y -0.40 and -0.58 in the plane x = -0.02 m, a loose 40 mm, 50 g cube
+diff --git a/src/robot_lab_bringup/config/sim_maps.yaml b/src/robot_lab_bringup/config/sim_maps.yaml
+index 0216abf9c..61fad2b37 100644
+--- a/src/robot_lab_bringup/config/sim_maps.yaml
++++ b/src/robot_lab_bringup/config/sim_maps.yaml
+@@ -998,6 +998,15 @@ maps:
+       has_2d_map: false
+     spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
+     notes: LEAP hand bench (R5.8, 2026-12-17) - the bench-mounted LEAP hand (asset_leap_bench) at the origin, palm down, fingers along +x; a loose 40 mm, 100 g cube on a 12 mm post at (0.063, 0.02), top 5.2 mm under the palm at the lowest lift. Free body on PyBullet and Isaac. Lab fixture, not a calibrated workcell.
++  shadow_bench:
++    gazebo:
++      world_name: shadow_bench
++      world_package: robot_lab_maps
++      world_path: maps/shadow_bench/worlds/shadow_bench.world
++    map:
++      has_2d_map: false
++    spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
++    notes: Shadow hand bench (R5.8, 2026-12-21) - the bench-mounted Shadow Hand (asset_shadow_bench) at the origin, palm down, fingers along +x, thumb toward +y; a loose 30 mm, 100 g cube on a 12 mm post at (0.361, 0.02), top 40 mm under the palm at the lowest lift. Free body on PyBullet and Isaac. Lab fixture, not a calibrated workcell.
+   stretch_side_reach:
+     gazebo:
+       world_name: stretch_side_reach
+diff --git a/src/robot_lab_bringup/launch/simulated_robot.launch.py b/src/robot_lab_bringup/launch/simulated_robot.launch.py
+index d59e55767..c1173dcda 100644
+--- a/src/robot_lab_bringup/launch/simulated_robot.launch.py
++++ b/src/robot_lab_bringup/launch/simulated_robot.launch.py
+@@ -947,7 +947,7 @@ def _build_simulation_actions(context):
+     pick = robot_config.get('pick_place') or {}
+     pickup = map_config.get('pickup_rgbd')
+     if (pickup and pick.get('mobile') and pick.get('overhead_pickup') is True
+-            and mode_name in ('display', 'nav') and _launch_value(context, 'simulator') == 'pybullet'):
++            and mode_name in ('display', 'nav') and _launch_value(context, 'simulator') in ('pybullet', 'mujoco')):
+         drive_args['pickup_rgbd_pose'] = json.dumps(pickup['pose'])
+         pickup_params = dict(workcell_rgbd=True, rgbd_bindings=_package_file(
+             map_config['gazebo']['world_package'], pickup['bindings']))
+diff --git a/src/robot_lab_bringup/test/test_asset_provision_preservation.py b/src/robot_lab_bringup/test/test_asset_provision_preservation.py
+index 5e949efc7..eecce2c8f 100644
+--- a/src/robot_lab_bringup/test/test_asset_provision_preservation.py
++++ b/src/robot_lab_bringup/test/test_asset_provision_preservation.py
+@@ -75,6 +75,22 @@ def test_changed_robot_geometry_gets_no_experimental_modes():
+     assert not result.get('experimental_modes_by_simulator')
+ 
+ 
++def test_additional_backend_runs_keep_provisioned_records():
++    from robot_lab_utils.asset_support import experimental_asset_profile
++
++    original = {'backend': 'mujoco', 'mode': 'nav', 'maps': ['open']}
++    camera = {'backend': 'mujoco', 'mode': 'nav', 'maps': ['walled']}
++    profile = dict(runtime_screens=[original], experimental_backend_options={
++        'mujoco': {'additional_runtime_screens': [camera]},
++        'isaac': {'runtime_screens': []}})
++    assert experimental_asset_profile(profile, False, 'mujoco')['runtime_screens'] == [original]
++    enabled = experimental_asset_profile(profile, True, 'mujoco')
++    assert enabled['runtime_screens'] == [camera, original]
++    assert experimental_asset_profile(enabled, True, 'mujoco')['runtime_screens'] == [camera, original]
++    assert experimental_asset_profile(profile, True, 'isaac')['runtime_screens'] == []
++    assert profile['runtime_screens'] == [original]
++
++
+ def test_f100_backend_options_are_opt_in_and_keep_source_controls():
+     from robot_lab_utils.asset_support import experimental_asset_profile
+ 
+@@ -96,6 +112,10 @@ def test_f100_backend_options_are_opt_in_and_keep_source_controls():
+     assert all('omni_dwb_motion_scale' not in other for other in (isaac, mujoco, gazebo))
+     assert 'steady_nav_timer' not in isaac['pick_place']
+     assert 'steady_nav_timer' not in mujoco['pick_place']
++    for profile_with_camera in (bullet, mujoco):
++        assert profile_with_camera['pick_place']['overhead_pickup'] is True
++    for other in (isaac, gazebo):
++        assert 'overhead_pickup' not in other['pick_place']
+     assert gazebo['supported_modes_by_simulator']['gazebo'] == ['display']
+     assert gazebo['pick_place']['mobile']['align_live_grasp'] is True
+     assert gazebo['pick_place_maps'] == ['mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled']
+diff --git a/src/robot_lab_bringup/test/test_legged_navigation_launch.py b/src/robot_lab_bringup/test/test_legged_navigation_launch.py
+index f5e2d4d19..f1d91569d 100644
+--- a/src/robot_lab_bringup/test/test_legged_navigation_launch.py
++++ b/src/robot_lab_bringup/test/test_legged_navigation_launch.py
+@@ -252,7 +252,8 @@ def test_parallel_steering_samples_backward_translation():
+ 
+ @pytest.mark.integration
+ @pytest.mark.parametrize('mode', ['nav', 'display'])
+-def test_f100_nav_timing_and_roller_settings_are_scoped_to_navigation(mode):
++@pytest.mark.parametrize('backend', ['pybullet', 'mujoco'])
++def test_f100_pickup_keeps_the_onboard_camera_and_backend_specific_drive(mode, backend):
+     import json
+     from launch.actions import IncludeLaunchDescription
+     from launch_ros.actions import Node
+@@ -261,18 +262,18 @@ def test_f100_nav_timing_and_roller_settings_are_scoped_to_navigation(mode):
+     runtime = os.environ.get('ROBOT_LAB_RUNTIME_ROOT', '/workspace/molar/robot_lab_runtime')
+     if not os.path.isdir(os.path.join(runtime, 'external_assets', 'models', robot)):
+         pytest.skip('installed F100 fixture required')
+-    context, actions = _build(robot_model=robot, mode=mode, simulator='pybullet',
++    context, actions = _build(robot_model=robot, mode=mode, simulator=backend,
+                               map_name='mobile_fetch_lab_f100_walled', allow_experimental_assets='true')
+     node, = [a for a in _walk(actions) if isinstance(a, Node)
+              and a._Node__node_executable == 'urdf_pick_place.py']
+     params = _parameters(context, node)
+-    assert params.get('steady_command_timer', False) is (mode == 'nav')
++    assert params.get('steady_command_timer', False) is (backend == 'pybullet' and mode == 'nav')
+     simulator, = [a for a in _walk(actions) if isinstance(a, IncludeLaunchDescription)
+                   and _text(context, a.launch_description_source._LaunchDescriptionSource__location)
+-                  .endswith('pybullet_simulator.launch.py')]
++                  .endswith(f'{backend}_simulator.launch.py')]
+     args = {_text(context, k): _text(context, v) for k, v in simulator.launch_arguments}
+     drive = json.loads(args['drive_config'])
+-    assert drive.get('pybullet_roller_anchors', False) is (mode == 'nav')
++    assert drive.get('pybullet_roller_anchors', False) is (backend == 'pybullet' and mode == 'nav')
+     assert json.loads(args['pickup_rgbd_pose']) == [1.36, 0., .97, 0., 1., 0., 0.]
+     assert not args.get('workcell_rgbd_pose')
+     assert params['workcell_rgbd'] is True
+diff --git a/src/robot_lab_bringup/test/test_myagv_pro630.py b/src/robot_lab_bringup/test/test_myagv_pro630.py
+index 67e004247..08ff12742 100644
+--- a/src/robot_lab_bringup/test/test_myagv_pro630.py
++++ b/src/robot_lab_bringup/test/test_myagv_pro630.py
+@@ -25,7 +25,7 @@ def test_f100_experimental_workcell_screens_match_their_reports():
+     profiles = overlays['robots'][robot]['experimental_backend_options']
+     verified = set()
+     for backend, profile in profiles.items():
+-        for screen in profile.get('runtime_screens', []):
++        for screen in [*profile.get('runtime_screens', []), *profile.get('additional_runtime_screens', [])]:
+             if not {'mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled'}.intersection(screen['maps']):
+                 continue
+             mode = screen['mode']
+diff --git a/src/robot_lab_bringup/test/test_sim_profiles.py b/src/robot_lab_bringup/test/test_sim_profiles.py
+index b5312647e..3f7dbe0a0 100644
+--- a/src/robot_lab_bringup/test/test_sim_profiles.py
++++ b/src/robot_lab_bringup/test/test_sim_profiles.py
+@@ -337,11 +337,11 @@ def test_bumperbot_mode_map_matrix(mode_name, mode_config, map_name, map_config)
+     compatible = not mode_config.get("requires_2d_map", False) or has_2d_map
+     # These terrain fixtures exercise stair and step traversal without an
+     # authored 2D occupancy grid, just like the ungridded display worlds
+-    # (allegro_bench, leap_bench: the bench-mounted hands' grasp fixtures;
+-    # stretch_side_reach: the Stretch 3 fixed-base side-reach bench).
++    # (allegro_bench, leap_bench, shadow_bench: the bench-mounted hands' grasp
++    # fixtures; stretch_side_reach: the Stretch 3 fixed-base side-reach bench).
+     if map_name in {"simple_box", "empty", "terrain_stairs_flight",
+                     "terrain_stairs_over", "terrain_step_wide", "allegro_bench",
+-                    "leap_bench", "stretch_side_reach"}:
++                    "leap_bench", "shadow_bench", "stretch_side_reach"}:
+         assert compatible == (mode_name not in {"loc", "nav"})
+     else:
+         assert compatible
+diff --git a/src/robot_lab_bringup/test/test_urdf_inertia.py b/src/robot_lab_bringup/test/test_urdf_inertia.py
+index 5651779fe..e381d621f 100644
+--- a/src/robot_lab_bringup/test/test_urdf_inertia.py
++++ b/src/robot_lab_bringup/test/test_urdf_inertia.py
+@@ -19,6 +19,17 @@ def test_bullet_empty_frames_retain_names_and_real_source_inertias():
+     assert ET.canonicalize(ET.tostring(before.find("link[@name='body']/inertial"),encoding='unicode'),strip_text=True)==ET.canonicalize(ET.tostring(after.find("link[@name='body']/inertial"),encoding='unicode'),strip_text=True)
+ 
+ 
++def test_bullet_world_anchor_root_stays_static():
++    source='''<robot name="bench"><link name="world"/><link name="post">
++      <inertial><mass value="1"/><inertia ixx=".1" iyy=".1" izz=".1"/></inertial></link>
++      <link name="ee_link"/><joint name="mount" type="fixed"><parent link="world"/><child link="post"/></joint>
++      <joint name="frame" type="fixed"><parent link="post"/><child link="ee_link"/></joint></robot>'''
++    after=ET.fromstring(bullet_frame_inertials(source))
++    # Bullet loads an empty 'world' root as a static anchor; a positive mass would set the welded robot free.
++    assert after.find("link[@name='world']/inertial") is None
++    assert float(after.find("link[@name='ee_link']/inertial/mass").get('value'))==0.
++
++
+ def test_bullet_missing_geometry_inertia_is_not_silently_invented():
+     with pytest.raises(ValueError,match='geometry'):
+         bullet_frame_inertials('<robot><link name="body"><collision/></link></robot>')
+diff --git a/src/robot_lab_maps/maps/mobile_fetch_lab_f100/pickup_rgbd.yaml b/src/robot_lab_maps/maps/mobile_fetch_lab_f100/pickup_rgbd.yaml
+index a20d5ff4f..cbf74d8e2 100644
+--- a/src/robot_lab_maps/maps/mobile_fetch_lab_f100/pickup_rgbd.yaml
++++ b/src/robot_lab_maps/maps/mobile_fetch_lab_f100/pickup_rgbd.yaml
+@@ -6,3 +6,6 @@ boxes:
+     hsv_low: [0, 150, 40]
+     hsv_high: [10, 255, 255]
+     depth_noise_m: 0.001
++    # MuJoCo highlights lower the red lid saturation to about 109.
++    appearance:
++      mujoco: {hsv_low: [0, 80, 40], hsv_high: [12, 255, 255]}
+diff --git a/src/robot_lab_mujoco/launch/mujoco_simulator.launch.py b/src/robot_lab_mujoco/launch/mujoco_simulator.launch.py
+index cddf1be29..894269e5c 100644
+--- a/src/robot_lab_mujoco/launch/mujoco_simulator.launch.py
++++ b/src/robot_lab_mujoco/launch/mujoco_simulator.launch.py
+@@ -154,6 +154,7 @@ def _build_mujoco_actions(context):
+         "actor_world": LaunchConfiguration("world_path"),
+         "actor_collisions": ParameterValue(LaunchConfiguration("actor_collisions"), value_type=bool),
+         "noslip_iterations": ParameterValue(LaunchConfiguration('noslip_iterations'), value_type=int),
++        "pickup_rgbd_pose": ParameterValue(LaunchConfiguration('pickup_rgbd_pose'), value_type=str),
+         "workcell_rgbd_pose": ParameterValue(LaunchConfiguration('workcell_rgbd_pose'), value_type=str),
+         "robot_name": robot_name,
+         "robot_package": robot_package,
+@@ -243,6 +244,7 @@ def generate_launch_description():
+         DeclareLaunchArgument('articulation_config', default_value=''),
+         DeclareLaunchArgument('sensor_config', default_value=''),
+         DeclareLaunchArgument('workcell_rgbd_pose', default_value=''),
++        DeclareLaunchArgument('pickup_rgbd_pose', default_value=''),
+         DeclareLaunchArgument('noslip_iterations', default_value='-1'),
+         DeclareLaunchArgument("world_name", default_value="empty"),
+         DeclareLaunchArgument("world_package", default_value="robot_lab_maps"),
+diff --git a/src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py b/src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py
+index 831b365bb..196206c54 100644
+--- a/src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py
++++ b/src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py
+@@ -63,6 +63,7 @@ from robot_lab_utils.sim_frames import (
+ from robot_lab_utils.go2_support import GO2_SUPPORT_GEOM_NAMES
+ 
+ _CAMERA_NAME = "robot_lab_rgbd"
++_PICKUP_CAMERA_NAME = "robot_lab_pickup_rgbd"
+ 
+ # TF is published by the EKF (odom→base_footprint), not by the simulator spawner.
+ GRASP_IMPRATIO = 10.0   # friction-to-normal impedance ratio for robots with grip_joints
+@@ -1151,12 +1152,12 @@ def _add_camera_to_base(mjcf_text, name, offset, fovy_degrees, urdf=None, link=N
+     return ET.tostring(root, encoding="unicode")
+ 
+ 
+-def _add_workcell_camera(mjcf_text, optical_pose, fovy_degrees):
++def _add_workcell_camera(mjcf_text, optical_pose, fovy_degrees, name=_CAMERA_NAME):
+     """Place a static world camera from the fixture's calibrated optical pose."""
+     root = ET.fromstring(mjcf_text)
+     position, orientation = compose((optical_pose[:3], optical_pose[3:]),
+                                     ((0., 0., 0.), (0., 1., 0., 0.)))
+-    ET.SubElement(root.find('worldbody'), 'camera', name=_CAMERA_NAME, mode='fixed',
++    ET.SubElement(root.find('worldbody'), 'camera', name=name, mode='fixed',
+                   pos=' '.join(map(str, position)), quat=' '.join(map(str, orientation)),
+                   fovy=str(fovy_degrees))
+     return ET.tostring(root, encoding='unicode')
+@@ -1611,9 +1612,14 @@ class MuJoCoSpawner(Node):
+         # OpenGL context (GLFW with a display here).
+         self.declare_parameter("camera_rate", 5.0)
+         self.declare_parameter('workcell_rgbd_pose', '')
++        self.declare_parameter('pickup_rgbd_pose', '')
+         self.declare_parameter('noslip_iterations', -1)
++        self._aux_pickup = bool(self.get_parameter('pickup_rgbd_pose').value)
++        fixed_pose = self.get_parameter('workcell_rgbd_pose').value
++        if fixed_pose and self._aux_pickup:
++            raise ValueError('Choose either a fixed workcell camera or an auxiliary pickup camera')
+         self._workcell_camera = None
+-        if camera_pose := self.get_parameter('workcell_rgbd_pose').value:
++        if camera_pose := fixed_pose or self.get_parameter('pickup_rgbd_pose').value:
+             pose = np.asarray(json.loads(camera_pose), dtype=float)
+             if pose.shape != (7,) or not np.isfinite(pose).all() or not np.isclose(np.linalg.norm(pose[3:]), 1.):
+                 raise ValueError('Workcell camera needs an XYZ position and a unit WXYZ optical quaternion')
+@@ -1978,7 +1984,7 @@ class MuJoCoSpawner(Node):
+                     robot_mjcf = _add_mechanical_couplings(robot_mjcf, articulation_contract)
+                 camera_offset = offset_from_root(
+                     urdf, self.get_parameter("camera_link_name").value)
+-                if self._workcell_camera is None and camera_offset is not None \
++                if (self._workcell_camera is None or self._aux_pickup) and camera_offset is not None \
+                         and self.get_parameter("camera_rate").value > 0:
+                     robot_mjcf = _add_camera_to_base(
+                         robot_mjcf, _CAMERA_NAME, camera_offset,
+@@ -2011,7 +2017,8 @@ class MuJoCoSpawner(Node):
+         if self._workcell_camera is not None:
+             world_mjcf = _add_workcell_camera(world_mjcf, self._workcell_camera,
+                 math.degrees(camera_model.vertical_fov(self.get_parameter('camera_horizontal_fov').value,
+-                    self.get_parameter('camera_width').value, self.get_parameter('camera_height').value)))
++                    self.get_parameter('camera_width').value, self.get_parameter('camera_height').value)),
++                name=_PICKUP_CAMERA_NAME if self._aux_pickup else _CAMERA_NAME)
+ 
+         # --- build model ---
+         # Diagnostics: the exact scene this bridge compiles, for offline
+@@ -3203,27 +3210,31 @@ class MuJoCoSpawner(Node):
+         if self._workcell_camera is not None:
+             from tf2_ros import StaticTransformBroadcaster
+ 
+-            camera['frame'] = camera_model.WORKCELL_RGBD_FRAME
++            if not self._aux_pickup:
++                camera['frame'] = camera_model.WORKCELL_RGBD_FRAME
++                link = camera['frame']
+             position, orientation = self._workcell_camera[:3], self._workcell_camera[3:]
+             optical = TransformStamped()
+             optical.header.frame_id = 'world'
+-            optical.child_frame_id = camera['frame']
++            optical.child_frame_id = camera_model.WORKCELL_RGBD_FRAME
+             optical.transform.translation = Vector3(x=position[0], y=position[1], z=position[2])
+             w, x, y, z = orientation
+             optical.transform.rotation = Quaternion(w=w, x=x, y=y, z=z)
+             self._workcell_camera_tf = StaticTransformBroadcaster(self)
+             self._workcell_camera_tf.sendTransform(optical)
+-            link = camera['frame']
+         # Clip planes are global in MuJoCo, as fractions of the model extent.
+         extent = max(float(self._model.stat.extent), 1e-6)
+         self._model.vis.map.znear = camera["near"] / extent
+         self._model.vis.map.zfar = camera["far"] / extent
+-        self._rgb_pub = self.create_publisher(
+-            Image, camera_model.OAKD["rgb_topic"], 5)
+-        self._depth_pub = self.create_publisher(
+-            Image, camera_model.OAKD["depth_topic"], 5)
+-        self._camera_info_pub = self.create_publisher(
+-            CameraInfo, camera_model.OAKD["info_topic"], 5)
++        def publishers(topics):
++            return (self.create_publisher(Image, topics["rgb_topic"], 5),
++                    self.create_publisher(Image, topics["depth_topic"], 5),
++                    self.create_publisher(CameraInfo, topics["info_topic"], 5))
++
++        camera["views"] = [(_CAMERA_NAME, camera["frame"], publishers(camera_model.OAKD))]
++        if self._aux_pickup:
++            camera["views"].append((_PICKUP_CAMERA_NAME, camera_model.WORKCELL_RGBD_FRAME,
++                                    publishers(camera_model.PICKUP_RGBD)))
+         self.get_logger().info(
+             "RGB-D camera on '%s': %dx%d at %.1f Hz"
+             % (link, camera["width"], camera["height"], camera["rate"]))
+@@ -3249,21 +3260,24 @@ class MuJoCoSpawner(Node):
+                     % exc)
+                 self._camera = None
+                 return
+-        renderer = camera["renderer"]
+-        renderer.update_scene(data, camera=_CAMERA_NAME)
+-        rgb = renderer.render()
+-        depth_renderer = camera["depth_renderer"]
+-        depth_renderer.enable_depth_rendering()
+-        depth_renderer.update_scene(data, camera=_CAMERA_NAME)
+-        depth = depth_renderer.render().astype(np.float32)
+-        depth[depth >= camera["far"] * (1.0 - 1e-6)] = np.inf
++        # Both views share the same immutable snapshot, stamp, optics and
++        # rendering thread. The pickup view costs no render when unused.
+         stamp = self._stamp() if stamp is None else stamp
+-        self._rgb_pub.publish(image_msg(stamp, camera["frame"], rgb, "rgb8"))
+-        self._depth_pub.publish(
+-            image_msg(stamp, camera["frame"], depth, "32FC1"))
+-        self._camera_info_pub.publish(camera_info_msg(
+-            stamp, camera["frame"], camera["width"], camera["height"],
+-            camera["horizontal_fov"]))
++        for name, frame, pubs in camera["views"]:
++            if name == _PICKUP_CAMERA_NAME and not any(pub.get_subscription_count() for pub in pubs):
++                continue
++            rgb_pub, depth_pub, info_pub = pubs
++            renderer = camera["renderer"]
++            renderer.update_scene(data, camera=name)
++            rgb_pub.publish(image_msg(stamp, frame, renderer.render(), "rgb8"))
++            depth_renderer = camera["depth_renderer"]
++            depth_renderer.enable_depth_rendering()
++            depth_renderer.update_scene(data, camera=name)
++            depth = depth_renderer.render().astype(np.float32)
++            depth[depth >= camera["far"] * (1.0 - 1e-6)] = np.inf
++            depth_pub.publish(image_msg(stamp, frame, depth, "32FC1"))
++            info_pub.publish(camera_info_msg(
++                stamp, frame, camera["width"], camera["height"], camera["horizontal_fov"]))
+ 
+     def destroy_node(self):
+         self._running = False
+diff --git a/src/robot_lab_robots/config/installed_overlays.yaml b/src/robot_lab_robots/config/installed_overlays.yaml
+index 4e4f1ec7d..845e15fd3 100644
+--- a/src/robot_lab_robots/config/installed_overlays.yaml
++++ b/src/robot_lab_robots/config/installed_overlays.yaml
+@@ -78,6 +78,9 @@ robots:
+       gazebo: [display]
+       pybullet: [display, nav]
+     experimental_backend_options:
++      mujoco:
++        pick_place:
++          overhead_pickup: true
+       gazebo:
+         supported_simulators: [mujoco, pybullet, isaac, gazebo]
+         runtime_screens:
+diff --git a/src/robot_lab_utils/robot_lab_utils/asset_support.py b/src/robot_lab_utils/robot_lab_utils/asset_support.py
+index 5cd743d5d..fb5499429 100644
+--- a/src/robot_lab_utils/robot_lab_utils/asset_support.py
++++ b/src/robot_lab_utils/robot_lab_utils/asset_support.py
+@@ -69,6 +69,12 @@ def experimental_asset_profile(profile, enabled=False, simulator=None):
+     if backend_options:
+         from .installed_assets import _deep_merge
+         result = _deep_merge(result, backend_options)
++        # A new workcell receipt can supplement the provisioner's model-
++        # checked records. Ordinary runtime_screens still replaces the list.
++        extra = result.pop('additional_runtime_screens', ())
++        if extra:
++            inherited = result.get('runtime_screens', [])
++            result['runtime_screens'] = [*extra, *(row for row in inherited if row not in extra)]
+     return result
+ 
+ from .qualification import navigation_acceptance
+diff --git a/src/robot_lab_utils/robot_lab_utils/hand_bench.py b/src/robot_lab_utils/robot_lab_utils/hand_bench.py
+index a1b6aa340..a9995d335 100644
+--- a/src/robot_lab_utils/robot_lab_utils/hand_bench.py
++++ b/src/robot_lab_utils/robot_lab_utils/hand_bench.py
+@@ -1,8 +1,10 @@
+-"""Source robot hands on a lab bench lift, for the URDF backends (R5.8; Allegro 2026-12-10, LEAP 2026-12-17).
++"""Source robot hands on a lab bench lift, for the URDF backends (R5.8; Allegro 2026-12-10, LEAP 2026-12-17,
++Shadow 2026-12-21).
+ 
+ The source hand is unchanged apart from its names: its revolute joints, limits, inertias and collisions are kept,
+ and its link and joint names are made valid identifiers (Isaac's URDF importer renames dotted or numeric names and
+-USD prim and material paths refuse them, 2026-12-10). The lab adds a fixed post anchored to 'world' (so every
++USD prim and material paths refuse them, 2026-12-10). A source that welds itself to its own 'world' link (the
++Shadow Hand) loses that link and joint, and its child becomes the hand root. The lab adds a fixed post anchored to 'world' (so every
+ bridge welds it, urdf_base.fixed_to_world) and one prismatic lift joint that carries the hand palm-down with its
+ fingers along world +x, so it can take an object from a pedestal from above and lift it. The lift and the finger
+ servos are declared lab adapters (urdf_lab_servos rule: kp 40 x effort, kd 8 x sqrt(effort), rate at most
+@@ -31,6 +33,8 @@ class Hand:
+     effort: float          # declared finger servo effort, at most the source limit
+     friction: float        # declared contact friction of the hand's collision links (Gazebo <mu1>/<mu2>)
+     numeric_prefix: str = ''   # prefix for purely numeric source names (LEAP joints '0'..'15')
++    efforts: tuple = ()        # (joint, effort) pairs declared instead of `effort`, each at most the source limit
++    source_world_joint: str = ''   # the source's fixed joint from its own 'world' link to the hand root, dropped
+ 
+     def identifier(self, name):
+         """A source link/joint name as a valid identifier."""
+@@ -57,6 +61,14 @@ def _box(link, size, xyz, colour):
+ def bench_description(hand, source_urdf, mesh_root, name):
+     """Source hand URDF text -> bench URDF text with absolute mesh paths."""
+     source = ET.fromstring(source_urdf)
++    if hand.source_world_joint:
++        joint = next((j for j in source.findall('joint') if j.get('name') == hand.source_world_joint), None)
++        if joint is None or joint.get('type') != 'fixed' or joint.find('parent').get('link') != 'world':
++            raise ValueError('%s source joint %s is not a fixed joint from world' % (hand.label, hand.source_world_joint))
++        world = next(link for link in source.findall('link') if link.get('name') == 'world')
++        if len(world):
++            raise ValueError('%s source world link carries geometry or inertia' % hand.label)
++        source.remove(joint); source.remove(world)
+     names = [element.get('name') for element in (*source.findall('link'), *source.findall('joint'))]
+     if len({hand.identifier(n) for n in names}) != len(names):
+         raise ValueError('%s source names collide once made identifiers' % hand.label)
+@@ -122,9 +134,10 @@ def articulation(hand, description):
+     """robot_lab.urdf_articulation.v1 contract over the bench lift and the hand's source finger joints."""
+     joints = {j.get('name'): j for j in ET.fromstring(description).findall('joint')}
+     entries = {}
++    declared = dict(hand.efforts)
+     for name in (LIFT, *hand.finger_joints):
+         limit = joints[name].find('limit')
+-        effort = float(limit.get('effort')) if name == LIFT else min(hand.effort, float(limit.get('effort')))
++        effort = float(limit.get('effort')) if name == LIFT else min(declared.get(name, hand.effort), float(limit.get('effort')))
+         entries[name] = dict(servo(effort, limit.get('velocity')),
+                              lower=float(limit.get('lower')), upper=float(limit.get('upper')))
+     home = {name: min(max(0., spec['lower']), spec['upper']) for name, spec in entries.items()}
+diff --git a/src/robot_lab_utils/robot_lab_utils/urdf_inertia.py b/src/robot_lab_utils/robot_lab_utils/urdf_inertia.py
+index 681fb2168..37af4f665 100644
+--- a/src/robot_lab_utils/robot_lab_utils/urdf_inertia.py
++++ b/src/robot_lab_utils/robot_lab_utils/urdf_inertia.py
+@@ -10,6 +10,9 @@ def bullet_frame_inertials(urdf, root_mass=1e-6):
+ 
+     Fixed geometry-free frames get explicit zero inertia. An otherwise empty
+     floating root needs a small positive inertia to remain dynamic in Bullet.
++    An empty root named 'world' is the description's fixed anchor, which Bullet
++    already loads static; it stays as it is (with a positive inertia the bench
++    hands' base fell freely, 2026-12-21).
+     Never synthesize inertia for geometry or a movable non-root link.
+     """
+     import math
+@@ -27,6 +30,8 @@ def bullet_frame_inertials(urdf, root_mass=1e-6):
+         if link.find('visual') is not None or link.find('collision') is not None:
+             raise ValueError('Missing source inertia on geometry link: ' + name)
+         is_root = name in roots
++        if is_root and name == 'world':
++            continue
+         if not is_root and parents[name].get('type') != 'fixed':
+             raise ValueError('Missing source inertia on movable link: ' + name)
+         inertial = ET.SubElement(link, 'inertial')

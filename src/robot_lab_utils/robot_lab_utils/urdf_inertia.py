@@ -10,6 +10,9 @@ def bullet_frame_inertials(urdf, root_mass=1e-6):
 
     Fixed geometry-free frames get explicit zero inertia. An otherwise empty
     floating root needs a small positive inertia to remain dynamic in Bullet.
+    An empty root named 'world' is the description's fixed anchor, which Bullet
+    already loads static; it stays as it is (with a positive inertia the bench
+    hands' base fell freely, 2026-12-21).
     Never synthesize inertia for geometry or a movable non-root link.
     """
     import math
@@ -27,6 +30,8 @@ def bullet_frame_inertials(urdf, root_mass=1e-6):
         if link.find('visual') is not None or link.find('collision') is not None:
             raise ValueError('Missing source inertia on geometry link: ' + name)
         is_root = name in roots
+        if is_root and name == 'world':
+            continue
         if not is_root and parents[name].get('type') != 'fixed':
             raise ValueError('Missing source inertia on movable link: ' + name)
         inertial = ET.SubElement(link, 'inertial')

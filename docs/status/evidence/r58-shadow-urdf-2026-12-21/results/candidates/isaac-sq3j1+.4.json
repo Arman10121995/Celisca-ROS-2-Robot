@@ -1,0 +1,143 @@
+{
+ "phases": {
+  "lower": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "close_0": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "close_1": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "lift": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "return": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "open_0": {
+   "status": "fault; holding last finite measured articulation",
+   "fault": "Measured articulation outside source bounds: MFJ2"
+  },
+  "raise": {
+   "status": "rejected: Requires current plant, fresh heartbeat and stopped base",
+   "fault": "Measured articulation outside source bounds: MFJ2"
+  }
+ },
+ "samples": {
+  "start": {
+   "x": 0.3609994351863861,
+   "y": 0.0199990626424551,
+   "z": 0.2316998839378357,
+   "tilt": 4.914843696942413e-05
+  },
+  "close_0": {
+   "x": 0.3609994351863861,
+   "y": 0.0199990626424551,
+   "z": 0.2316998988389969,
+   "tilt": 4.9145674234723084e-05
+  },
+  "close_1": {
+   "x": 0.3551085293292999,
+   "y": 0.020485224202275276,
+   "z": 0.2317541390657425,
+   "tilt": 0.07660317782500438
+  },
+  "closed": {
+   "x": 0.3551085293292999,
+   "y": 0.020485224202275276,
+   "z": 0.2317541390657425,
+   "tilt": 0.07660317782500438
+  },
+  "lifted": {
+   "x": 0.3562595546245575,
+   "y": 0.020474683493375778,
+   "z": 0.23169973492622375,
+   "tilt": 9.27300063592635e-05
+  },
+  "held": {
+   "x": 0.3562600910663605,
+   "y": 0.020476121455430984,
+   "z": 0.23169992864131927,
+   "tilt": 7.463890199720104e-05
+  },
+  "returned": {
+   "x": 0.35621771216392517,
+   "y": 0.0207535270601511,
+   "z": 0.23171770572662354,
+   "tilt": 0.011732382028516298
+  },
+  "open_0": {
+   "x": 0.35641157627105713,
+   "y": 0.02068330906331539,
+   "z": 0.23170027136802673,
+   "tilt": 0.0001908114087476711
+  },
+  "released": {
+   "x": 0.3564116358757019,
+   "y": 0.02068330906331539,
+   "z": 0.23170027136802673,
+   "tilt": 0.00019056553974204394
+  },
+  "settled": {
+   "x": 0.3564116358757019,
+   "y": 0.02068330906331539,
+   "z": 0.23170027136802673,
+   "tilt": 0.00019070138074891952
+  }
+ },
+ "closed_joints": {
+  "FFJ1": 0.425,
+  "FFJ2": 0.65,
+  "FFJ3": 0.81,
+  "FFJ4": 0.123,
+  "LFJ1": -0.0,
+  "LFJ2": 0.176,
+  "LFJ3": 0.239,
+  "LFJ4": -0.02,
+  "LFJ5": 0.1,
+  "MFJ1": 0.431,
+  "MFJ2": 0.652,
+  "MFJ3": 0.857,
+  "MFJ4": -0.02,
+  "RFJ1": -0.0,
+  "RFJ2": 0.222,
+  "RFJ3": 0.116,
+  "RFJ4": -0.002,
+  "THJ1": -0.162,
+  "THJ2": -0.601,
+  "THJ3": 0.075,
+  "THJ4": 1.16,
+  "THJ5": 0.917,
+  "WRJ1": 0.025,
+  "WRJ2": -0.0,
+  "hand_lift": 0.0
+ },
+ "checks": {
+  "grasp": true,
+  "lift": false,
+  "hold": true,
+  "returned": true,
+  "release": true
+ },
+ "passed": false,
+ "lift_measured": [
+  2.1677544282283634e-05,
+  0.04993782192468643
+ ],
+ "rise_m": -0.0,
+ "hold_slip_m": 0.0,
+ "hold_max_tilt_rad": 0.0001,
+ "release_motion_m": 0.0002,
+ "final_offset_from_start_m": 0.0046,
+ "grasp_shift_m": 0.0059,
+ "faults": [
+  "Measured articulation outside source bounds: MFJ2",
+  "Measured articulation outside source bounds: MFJ2"
+ ]
+}
