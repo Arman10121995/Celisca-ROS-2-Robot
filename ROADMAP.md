@@ -2168,16 +2168,20 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   in 488.67 s. During carry, median lidar returns were 166/640 in the
   open room and 640/640 in the walled room. AMCL error at the handoff
   scan was 128.7 mm in the open room.
-- **In progress:** PyBullet Display and Navigation can use an independent
-  overhead RGB-D stream for pickup. Check camera-guided delivery and withdrawal.
+- **December 21 camera delivery.** [The PyBullet walled-room run](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-pybullet)
+  used three overhead RGB-D frames to plan pickup. The first attempt
+  stopped at 39 mm of lift. Requiring 1 N on each pad before lifting
+  yielded a 47 mm lift and verified delivery and withdrawal in 518.96 s.
+  The onboard stream stays available alongside the optional GUI preview.
 - **Remaining implementation:** improve open-room localization before
   relying on AMCL for docking. Extend object, camera and backend coverage.
 - **How to do it:** preserve the vendor flange and follower transforms, one
   shaft effort budget and the real measured linkage. Build on the existing
   source planner and R5.9 grasp/release contract.
 - **Done when:** met for the composed robot and bounded arm control. Gripper and planning are follow-ups under R5.8/R5.9.
-- **Validation later:** repeat the measured Navigation fetch and qualify
-  additional maps, releases and backend missions.
+- **Validation later:** repeat the walled camera fetch and check the
+  open-room camera option and Display. Qualify additional maps, releases
+  and backend missions.
 
 ### R14.4 — Contributor integration course
 

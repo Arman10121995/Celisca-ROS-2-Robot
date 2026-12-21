@@ -6,7 +6,10 @@ walled variant reduced AMCL error at the handoff scan from 128.7 to
 19.6 mm in this pair. Final docking used simulator feedback. The
 [overhead camera](../tutorials/myagv-pro.md#measure-the-pickup-with-the-overhead-camera)
 has a live preview and a separate stream from the onboard camera.
-The first camera-guided run stopped at 39.0 mm of lift.
+The first camera-guided run stopped at 39.0 mm of lift. The
+[retry](evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-pybullet)
+required 1 N on each pad before lift and completed the walled-room
+delivery and withdrawal in 518.96 s.
 
 December 20 F100. [Gazebo Harmonic and Isaac](evidence/r143-pro630-f100-2026-11-20/README.md#december-20-deliveries)
 completed the experimental short-block GUI delivery using direct drive

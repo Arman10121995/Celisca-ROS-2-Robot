@@ -329,6 +329,11 @@ Use `/pickup_camera/rgb/image_raw`, `/pickup_camera/depth/image_raw` and
 on `/oakd`. The table approach, final docking and task checks still use
 simulator feedback. The camera measures the block at pickup only.
 
+The [walled-room Navigation run](../status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-pybullet)
+used three frames, lifted the block 47 mm, delivered it and backed away.
+Allow about nine minutes on this Jetson. The open-room camera option
+and Display camera delivery are experimental and still need live checks.
+
 ### Regenerate the workcells
 
 To regenerate the two walled fixtures from source and refresh the installed

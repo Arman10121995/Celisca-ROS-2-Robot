@@ -3,7 +3,10 @@
 December 21 F100 follow-up. Start in **PyBullet → Navigation → Mobile
 fetch lab → Short block for F100 · walled room**. Enable experimental
 workflows and see the [room comparison](status/evidence/r143-pro630-f100-2026-11-20/README.md#december-21-pybullet-navigation).
-Both short-block rooms passed with simulator object poses. Keep the
+Both short-block rooms passed with simulator object poses. The
+[overhead pickup](status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-pybullet)
+also passed in the walled room on `506396de`. Preserve the 1 N minimum
+on each pad at closure. Repeat with the open room for comparison. Keep the
 455 mm pickup distance, steady command timer and 60 passive roller
 contact anchors scoped to PyBullet Navigation. To measure a camera
 run use `scripts/qualify_urdf_arm_gui.py` with `--pose-source rgbd`,

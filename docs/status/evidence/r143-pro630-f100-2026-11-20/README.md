@@ -614,6 +614,24 @@ preview received a live 260 × 195 view of the pickup table during the
 lift and unsubscribed on close. A visible image alone does not establish
 a successful grasp.
 
+The [camera-guided delivery](pybullet-room-walled5-2026-12-21.json)
+on revision `506396de` completed in 518.96 s with the new preload check.
+The three overhead frames agreed at the recorded precision. The fit
+reported a 7.6 mm position uncertainty bound. The planner reused this
+estimate after base motion required one replan. Projected tool shift
+dropped from 10.12 to 0.16 mm. At closure the pad loads were 4.97 N and
+5.84 N. The block rose 47.0 mm and stayed within 10.8 mm of its initial
+offset from the base during transit.
+
+Both costmaps confirmed the loaded footprint. The Nav2 leg ran for
+92.8 s before the requested handoff. The matched AMCL error was 11.3 mm
+and subsequent travel to the stop was 7.1 mm. After direct docking and
+release the base backed away 0.576 m. The block stayed on the table with
+zero recorded shift or rotation. The camera supplied the pickup pose.
+Table selection, standoffs, direct docking and verification still used
+simulator feedback. This records one successful camera run in the walled
+room. Open-room camera delivery and repeatability remain unmeasured.
+
 ### Reproduce the workcell drive check
 
 Use an idle Jetson with the Harmonic controller provisioned, the ROS
