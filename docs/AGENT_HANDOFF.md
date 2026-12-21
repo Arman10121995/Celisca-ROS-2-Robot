@@ -1,5 +1,15 @@
 # Agent Handoff Protocol
 
+December 21 F100. For the [laser docking run](status/evidence/r143-pro630-f100-2026-11-20/README.md#laser-docking-in-navigation)
+use `scripts/qualify_urdf_arm_gui.py` with `--experimental --simulator mujoco
+--mode nav --map mobile_fetch_lab_f100 --robot asset_elephant_myagv_pro_pro630_f100
+--pose-source rgbd --pick-place fetch_block drop_table --task-timeout 840`
+and a fresh SSD output directory. Both arrival records must have distinct
+laser scans, a matching table name and a measured error. Check the loaded
+Nav2 handoff and withdrawal separately. For Gazebo use Display, one
+Sensors system and the system Python protobuf bindings via `python3 -s`.
+Keep the follower interlock when adjusting contact control.
+
 December 21 F100 Isaac. For [overhead Display pickup](status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-isaac)
 use the open room, `--pose-source rgbd --simulator isaac --mode display`
 and `--task-timeout 1500` with the GUI command below. The successful

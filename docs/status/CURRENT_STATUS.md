@@ -1,5 +1,14 @@
 # Current Robot Lab status
 
+December 21 F100 update. [Laser docking](evidence/r143-pro630-f100-2026-11-20/README.md#laser-docking-in-navigation)
+now steers the final 12 cm in experimental MuJoCo and PyBullet Navigation.
+MuJoCo completed the open-room route in 235.93 s, with 0.72 mm pickup
+and 2.44 mm delivery differences between the laser estimate and simulator
+at rest. Earlier runs below used simulator-assisted docking. The
+[Gazebo camera](evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-gazebo-harmonic)
+measured the block, but follower deviation prevented lift on the first
+color-corrected run.
+
 December 21 F100. [MuJoCo overhead pickup](evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-mujoco)
 completed both Navigation rooms and the walled Display route with
 verified withdrawal. The GUI can preview the overhead view while the

@@ -45,7 +45,8 @@ or, for the grasp of a mobile fetch, from the robot's RGB-D camera
   the straight legs with ``"transit": "straight"``.
 - **Docking legs** are always short straight segments steered by truth: the
   final ``approach_run`` into each table, and the back-off away from it.
-  The arm is planned from the same truth pose, as the objects are.
+  F100 Navigation uses the mounted laser for the last 12 cm and the
+  stopped-pose check. Arm planning still uses the simulated base pose.
 - While Nav2 carries the object, the costmap footprint is the convex hull
   of the base circle and a strip out to the held object, so the controller
   checks the arm and object too; afterwards it returns to the base circle. The receipt records, at each Nav2 arrival, the pose error
@@ -220,6 +221,7 @@ class PickPlace(Node):
     steady_command_timer = False
     workcell_rgbd = False
     min_close_pad_force = 0.
+    close_max_deflection = None
 
     def __init__(self):
         super().__init__('urdf_pick_place')
@@ -275,6 +277,9 @@ class PickPlace(Node):
             if (not self.spec.pad_geoms or not math.isfinite(self.close_pad_force)
                     or self.close_pad_force < self.min_close_pad_force):
                 raise ValueError('Force-limited closure needs calibrated pads and a load at least as high as the hold threshold')
+        self.close_max_deflection = limit = self.config.get('close_max_deflection_rad')
+        if limit is not None and (self.close_pad_force is None or not 0. < limit <= .05):
+            raise ValueError('Shaft deflection limiting requires force-limited closure and 0–0.05 rad')
         self.base = tuple(float(self.get_parameter(k).value) for k in ('base_x', 'base_y', 'base_z', 'base_yaw'))
         self.object_shapes = {}
         self.object_collision_frames = {}
@@ -337,6 +342,14 @@ class PickPlace(Node):
             self.amcl_stamp = None
             self.odom_history = deque(maxlen=512)
             self.create_subscription(PoseWithCovarianceStamped, '/amcl_pose', self._on_amcl, 10)
+            if self.mobile.get('nav_table_laser'):
+                from sensor_msgs.msg import LaserScan
+                from robot_lab_utils.sim_frames import offset_from_root
+                self.dock_mount = offset_from_root(urdf, self.mobile['nav_table_laser'])
+                if self.dock_mount is None:
+                    raise ValueError('Table docking requires a mounted laser')
+                self.dock_scan = None
+                self.create_subscription(LaserScan, '/scan', self._on_dock_scan, qos_profile_sensor_data)
         self.base_frame = None
         self.look = dict(self.config.get('look') or {})
         self.held_look = dict(self.config.get('held_look') or {})
@@ -626,6 +639,30 @@ class PickPlace(Node):
             self.amcl_pose, self.amcl_at, self.amcl_stamp = None, -math.inf, None
         if stamp > 0. and (not self.odom_history or stamp > self.odom_history[-1][0]):
             self.odom_history.append((stamp, p.x, p.y, yaw))
+
+    def _on_dock_scan(self, message):
+        if message.header.frame_id != self.mobile['nav_table_laser']:
+            return
+        stamp = message.header.stamp.sec + message.header.stamp.nanosec * 1e-9
+        self.dock_scan = (message, stamp, _now())
+
+    def _table_alignment(self, task, phase, target):
+        from robot_lab_utils.table_docking import table_pose
+
+        if self.dock_scan is None:
+            raise ValueError('waiting for the table laser')
+        scan, stamp, received = self.dock_scan
+        if stamp <= 0 or not -.05 <= self._drive_clock() - stamp <= .45 or _now() - received > 2.:
+            raise ValueError('table scan stale')
+        if stamp <= phase.get('stop_scan_stamp', 0.):
+            raise ValueError('waiting for a new scan at rest')
+        previous = phase.get('laser_alignment')
+        if previous is None or stamp != previous['stamp']:
+            support = task['table'] if phase['name'] == 'to_object' else task['support']
+            fit = table_pose(scan, self.dock_mount, self.supports[support], target)
+            phase['laser_alignment'] = dict(fit, stamp=stamp, support=support,
+                                             scans=1 if previous is None else previous['scans'] + 1)
+        return phase['laser_alignment']['pose']
 
     def _on_amcl(self, message):
         p, q = message.pose.pose.position, message.pose.pose.orientation
@@ -1348,6 +1385,7 @@ class PickPlace(Node):
             stage['metered_close'] = {name: min(high, max(low, measured[name])) for name in goals}
         reference = stage['metered_close']
         name, = goals
+        limit = self.close_max_deflection
         if self.close_pad_force is not None:
             # A mesh contact margin can stop the jaws well before the nominal
             # aperture. Hold the last command as soon as both named pads load.
@@ -1359,7 +1397,17 @@ class PickPlace(Node):
                 return reference
         error = goals[name]-reference[name]
         step = CALIBRATED_CLOSE_RATE * PERIOD
-        reference[name] = goals[name] if abs(error) <= step else reference[name]+math.copysign(step, error)
+        if limit is not None:
+            # Harmonic's F100 makes first contact near 0.52 rad. Take up
+            # free travel at most at the native shaft rate, then meter.
+            if reference[name] > .62 and not any(reading['pad_normal_force_n'].values()):
+                step = min(.20, self.rate_caps[name]) * PERIOD
+        target = goals[name] if abs(error) <= step else reference[name]+math.copysign(step, error)
+        if limit is not None:
+            # A unilateral contact can stall the shaft well before the
+            # nominal aperture. Do not wind up the servo against one pad.
+            target = max(target, self.measured()[name] - limit)
+        reference[name] = target
         return reference
 
     def _tcp(self, task):
@@ -1831,6 +1879,24 @@ class PickPlace(Node):
             self.message = f'{phase_label} using the owned Nav2 goal.'
             phase.pop('carry_drive_command', None)
             return self._nav2_leg(task, phase, phase['waypoints'][phase['waypoint']])
+        # Keep the existing transit until the final 12 cm. Once acquired,
+        # only a fresh fit to the selected table can steer or confirm a stop.
+        last = phase['waypoints'][-1] if phase['waypoints'] else {}
+        if (self.mobile.get('nav_table_laser') and task.get('transit') == 'nav2'
+                and phase['waypoint'] == len(phase['waypoints']) - 1 and 'yaw' in last
+                and math.hypot(last['x'] - x, last['y'] - y) <= HOLONOMIC_DOCK_CAPTURE_M):
+            phase['laser_dock'] = True
+        if phase.get('laser_dock'):
+            try:
+                x, y, yaw = self._table_alignment(task, phase, last)
+            except ValueError as exc:
+                phase.pop('carry_drive_command', None)
+                phase.pop('still', None)
+                self.message = f'Table docking stopped. {exc}'
+                if _now() - phase.setdefault('laser_wait', _now()) > 12.:
+                    return self._finish('failed', self.message)
+                return self._twist(0., 0.)
+            phase.pop('laser_wait', None)
         if phase['waypoint'] >= len(phase['waypoints']):
             phase.pop('carry_drive_command', None)
             self._twist(0.0, 0.0)
@@ -1846,6 +1912,9 @@ class PickPlace(Node):
                         phase['dock_recaptures'] = phase.get('dock_recaptures', 0) + 1
                         return
                     entry = dict(final_pose=[round(v, 4) for v in self.base_pose])
+                    if phase.get('laser_dock'):
+                        entry['laser_alignment'] = phase['laser_alignment']
+                        entry['laser_error_m'] = round(math.hypot(self.base_pose[0]-x, self.base_pose[1]-y), 5)
                     if release is not None:
                         entry.update(release)
                     if dock:
@@ -1867,22 +1936,23 @@ class PickPlace(Node):
                         f'{distance:.2f} m remaining to this waypoint.')
         reverse = target.get('reverse', False)
         position_tolerance = self.dock_tolerance if 'yaw' in target else POSITION_TOLERANCE
-        precision = (self.mobile.get('holonomic_docking') is True and 'yaw' in target
+        precision = ((phase.get('laser_dock') or self.mobile.get('holonomic_docking') is True) and 'yaw' in target
                      and phase['waypoint'] == len(phase['waypoints'])-1)
         if precision:
             phase['precision_dock'] = target
-        if precision and distance <= HOLONOMIC_DOCK_CAPTURE_M:
+        if precision and (phase.get('laser_dock') or distance <= HOLONOMIC_DOCK_CAPTURE_M):
             from robot_lab_mujoco.arm_pick_place import segment_clearance
 
             boxes = task.get('drive_obstacles', self.drive_obstacles)
             clearance, obstacle = segment_clearance(boxes, (x, y), (target['x'], target['y']))
-            if clearance < self.mobile['base_radius'] and not self._can_recover_dock(boxes, target):
+            if clearance < self.mobile['base_radius'] and not self._can_recover_dock(boxes, target, (x, y, yaw)):
                 return self._finish('failed', f'Precision docking blocked by {obstacle}')
             yaw_error = _wrap(target['yaw'] - yaw)
             yaw_tolerance = getattr(self, 'dock_yaw_tolerance', YAW_TOLERANCE)
             if distance > position_tolerance or abs(yaw_error) > yaw_tolerance:
-                self.message = 'Docking for %s. Position error %.1f mm, heading error %.1f°.' % (
-                    phase['name'].replace('_', ' '), 1000.0 * distance, math.degrees(yaw_error))
+                source = 'Laser docking' if phase.get('laser_dock') else 'Docking'
+                self.message = '%s for %s. Position error %.1f mm, heading error %.1f°.' % (
+                    source, phase['name'].replace('_', ' '), 1000.0 * distance, math.degrees(yaw_error))
                 speed_floor = self.mobile.get('dock_linear_speed_floor_mps', 0.)
                 if phase.get('carrying') and task.get('transit') == 'nav2':
                     # The floor describes the chassis speed needed to move
@@ -1917,17 +1987,19 @@ class PickPlace(Node):
                              if phase['waypoint'] == len(phase['waypoints']) - 1 else YAW_TOLERANCE):
                 angular = max(-TURN_SPEED, min(TURN_SPEED, max(0.08, 1.5 * abs(error)) * math.copysign(1, error)))
                 return self._drive_twist(phase, 0.0, angular)
+        if phase.get('laser_dock'):
+            phase['stop_scan_stamp'] = phase['laser_alignment']['stamp']
         phase['waypoint'] += 1
         phase['rolling'] = phase['at_point'] = False
         self._drive_twist(phase, 0.0, 0.0)
 
-    def _can_recover_dock(self, boxes, target):
+    def _can_recover_dock(self, boxes, target, measured=None):
         """Permit a short retreat after an overshoot using the oriented base outline."""
         from robot_lab_mujoco.arm_pick_place import segment_clearance, yaw_of
         from shapely.geometry import MultiPoint, Polygon
 
         outline = self.mobile.get('nav_base_footprint')
-        x, y, _, yaw = self.base_pose
+        x, y, yaw = measured or (self.base_pose[0], self.base_pose[1], self.base_pose[3])
         end = (target['x'], target['y'])
         if not outline or abs(_wrap(target['yaw'] - yaw)) > YAW_TOLERANCE:
             return False

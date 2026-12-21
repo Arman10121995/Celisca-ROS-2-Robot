@@ -1181,3 +1181,65 @@ def test_stepped_camera_target_derives_local_offsets_from_declared_colliders(pic
         node._rgbd_bindings()
     node.compound_payloads.clear()
     assert node._rgbd_bindings() == {}
+
+
+def test_one_sided_stall_does_not_wind_up_the_f100_shaft(pick_place):
+    node = object.__new__(pick_place.PickPlace)
+    node.close_pad_force, node.min_pad_force = .7, .1
+    node.close_max_deflection = .026
+    node.spec = SimpleNamespace(aperture=[(0., 0.), (1., .10)])
+    node.measured = lambda: {'shaft': .52}
+    node.task = {'object': 'block'}
+    pads = {'left': .0, 'right': 1.6}
+    node.state = {'grip_contacts': {'normal_force_n': {'block': pads}}}
+    stage = dict(name='close', fingers={'shaft': .31})
+    for _ in range(25):
+        assert node._stage_fingers(stage)['shaft'] >= .494
+    assert stage['fingers'] == {'shaft': .31}
+    pads['left'] = .8
+    assert node._stage_fingers(stage)['shaft'] == pytest.approx(.494)
+    assert stage['fingers']['shaft'] == pytest.approx(.494)
+
+
+def test_laser_dock_latches_and_observes_a_fresh_stop(pick_place, monkeypatch):
+    from robot_lab_utils import table_docking
+
+    node = object.__new__(pick_place.PickPlace)
+    node.base_pose, node.base_at = (.89, 0., 0., 0.), 10.
+    node.base_twist, node.state = (0., 0.), {}
+    node.drive_obstacles, node.mobile = [], {'nav_table_laser': 'laser_link', 'base_radius': .37}
+    node.supports, node.dock_mount = {'pickup': Mock()}, Mock()
+    node.dock_tolerance, node.dock_scan = .005, None
+    node._twist, node._next_phase = Mock(), Mock()
+    node._drive_clock = lambda: 10.
+    monkeypatch.setattr(pick_place, '_now', lambda: 10.)
+    task = dict(interlock={'drive_ticks': 0}, log=[], transit='nav2', table='pickup')
+    goal = dict(x=.89, y=0., yaw=0.)
+    phase = dict(name='to_object', started=9., waypoints=[goal], waypoint=0)
+    node._drive(task, phase)
+    node._twist.assert_called_with(0., 0.)
+    assert phase['laser_dock'] and phase['waypoint'] == 0
+    observed = Mock(side_effect=[dict(pose=[.86, .02, 0.]), dict(pose=[.889, 0., 0.]), dict(pose=[.889, 0., 0.])])
+    monkeypatch.setattr(table_docking, 'table_pose', observed)
+    for stamp in (8., 10.1):
+        node.dock_scan = (Mock(), stamp, 10.)
+        node._drive(task, phase)
+        node._twist.assert_called_with(0., 0.)
+    observed.assert_not_called()
+    node.dock_scan = (Mock(), 9.6, 10.)
+    node._drive(task, phase)
+    # Ground truth already reads exactly on target. Only the scan
+    # requires forward and rightward corrections.
+    assert node._twist.call_args.args[0] > 0. and node._twist.call_args.kwargs['vy'] < 0.
+    node.dock_scan = (Mock(), 9.8, 10.)
+    node._drive(task, phase)
+    assert phase['waypoint'] == 1
+    node._drive(task, phase)
+    assert 'new scan' in node.message
+    node._next_phase.assert_not_called()
+    node.dock_scan = (Mock(), 10., 10.)
+    phase['still'] = 9.
+    node._drive(task, phase)
+    node._next_phase.assert_called_once_with(task)
+    assert task['log'][0]['laser_alignment']['scans'] == 3
+    assert task['log'][0]['laser_error_m'] == pytest.approx(.001)

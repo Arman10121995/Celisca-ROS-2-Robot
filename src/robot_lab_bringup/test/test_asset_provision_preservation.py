@@ -126,4 +126,9 @@ def test_f100_backend_options_are_opt_in_and_keep_source_controls():
     assert 'align_live_grasp' not in bullet['pick_place']['mobile']
     assert isaac['pick_place']['mobile']['align_live_grasp'] is True
     assert 'pybullet_added_link_inertia' not in isaac['articulation']
-    assert mujoco['pick_place']['mobile'] == {'dock_position_tolerance': .005}
+    assert mujoco['pick_place']['mobile']['dock_position_tolerance'] == .005
+    for laser in (mujoco, bullet):
+        assert laser['pick_place']['mobile']['nav_table_laser'] == 'laser_link'
+    assert bullet['pick_place']['mobile']['holonomic_docking'] is True
+    for direct in (isaac, gazebo):
+        assert 'nav_table_laser' not in direct['pick_place']['mobile']

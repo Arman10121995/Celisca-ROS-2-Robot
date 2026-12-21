@@ -31,7 +31,7 @@ def test_f100_experimental_workcell_screens_match_their_reports():
             mode = screen['mode']
             assert screen['backend'] == backend
             assert screen['reports']
-            beam_recorded = False
+            beam_recorded = dual_recorded = laser_recorded = False
             for path in screen['reports']:
                 report = json.loads((repo / path).read_text())
                 if 'trials' in report:
@@ -60,12 +60,23 @@ def test_f100_experimental_workcell_screens_match_their_reports():
                     if backend == 'isaac':
                         aligned = [s for s in result['stages'] if s.get('alignment_target_source') == 'rgbd']
                         assert aligned and aligned[-1]['live_grasp_error_m'] <= aligned[-1]['grasp_alignment_tolerance_m']
-                if backend == 'mujoco' and result.get('pose_source') == 'rgbd':
+                docks = [row for row in result['stages'] if row.get('laser_alignment')]
+                if docks:
+                    assert mode == 'nav' and withdrawal_verified(result)
+                    assert [row['phase'] for row in docks] == ['to_object_arrived', 'carry_arrived']
+                    for row, name in zip(docks, ('pickup_table', 'drop_table')):
+                        fit = row['laser_alignment']
+                        assert fit['support'] == name and fit['scans'] >= 2 and fit['beams'] >= 30
+                        assert math.dist(fit['pose'][:2], row['final_pose'][:2]) == pytest.approx(
+                            row['laser_error_m'], abs=.0001)
+                    laser_recorded = True
+                if backend == 'mujoco' and result.get('pose_source') == 'rgbd' and not docks:
                     views = report['camera_sample']['frames']
                     for kind in ('rgb', 'depth', 'info'):
                         assert views['base_' + kind]['frame'] == 'oakd_rgb_camera_optical_frame'
                         assert views['overhead_' + kind]['frame'] == result['perceived']['camera_frame']
                     assert views['overhead_rgb']['sha256'] != views['base_rgb']['sha256']
+                    dual_recorded = True
                 parameters = report.get('observer', {}).get('amcl_parameters', {})
                 beam_recorded |= parameters.get('laser_model_type') == 'beam'
                 if mode == 'nav':
@@ -73,6 +84,10 @@ def test_f100_experimental_workcell_screens_match_their_reports():
                     assert withdrawal_verified(result)
                 if withdrawal_verified(result):
                     verified.add((backend, mode))
+            if backend == 'mujoco' and 'RGB-D' in screen.get('task', ''):
+                assert dual_recorded
+            if 'laser docking' in screen.get('task', ''):
+                assert laser_recorded
             if 'beam AMCL' in screen.get('task', ''):
                 assert beam_recorded
     # Older receipts predate continuous post-release observation. Require

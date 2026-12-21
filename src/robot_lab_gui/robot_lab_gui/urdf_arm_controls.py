@@ -482,6 +482,13 @@ class UrdfArmControls(MolarControls):
                                 text += ('\nAMCL error at scan · %.1f mm'
                                          '\nBase movement from scan to stop · %.1f mm' %
                                          (1000 * error, 1000 * travel))
+                    for stage in result.get('stages') or []:
+                        if not isinstance(stage, dict) or not isinstance(stage.get('laser_alignment'), dict):
+                            continue
+                        label = {'to_object_arrived': 'Pickup', 'carry_arrived': 'Delivery'}.get(stage.get('phase'))
+                        error = stage.get('laser_error_m')
+                        if label and type(error) in (float, int) and math.isfinite(error) and error >= 0.:
+                            text += '\n%s laser dock vs simulator · %.1f mm' % (label, 1000 * error)
                 if mobile and measured:
                     text += '\nPeak object movement while backing away · %.2f mm · %.2f°' % (
                         1000 * shift, math.degrees(turn))

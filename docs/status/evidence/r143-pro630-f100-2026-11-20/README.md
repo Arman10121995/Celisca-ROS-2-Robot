@@ -1220,3 +1220,37 @@ The shared saturation threshold was 150. With the Gazebo threshold of
 and a centre at (1.36, 0, 0.545) m. The 40 mm size and depth checks
 remain in force. Raw diagnostics are on the SSD under
 `f100-harmonic-camera-20261221` in the Robot Lab runtime directory.
+
+The [color-filter retry](gazebo-rgbd-display-open3-2026-12-21.json)
+accepted three frames and aligned the tool to 0.32 mm. The right pad
+loaded first. With the shaft stalled near 0.51 rad the controller kept
+requesting 0.312 rad. Both pads eventually loaded, but the follower
+error was 0.0179 rad at timeout and the coupling interlock blocked lift.
+The next version caps shaft command lead at 0.026 rad while metering
+the close and takes up free travel faster above 0.62 rad. The 0.01 rad
+follower limit and the independent bilateral load checks stay in place.
+
+## Laser docking in Navigation
+
+[MuJoCo open room, December 21](mujoco-laser-nav-open1-2026-12-21.json).
+The GUI used the experimental F100, Navigation, `mobile_fetch_lab_f100`,
+RGB-D, `fetch_block` and `drop_table`. Base revision `9e3b45ab` plus the
+local changes identified by the report's source hashes. The GUI finished
+the task in 235.93 s. The block rose 46.5 mm. Both costmaps confirmed the
+payload and the loaded Nav2 goal handed off to direct drive. At the last
+matched localization scan the AMCL error was 6.0 mm. The released block
+remained still through withdrawal at the resolution of the receipt.
+
+| Stop | Unique fitted scans | Last face returns | Laser estimate vs simulator |
+| --- | ---: | ---: | ---: |
+| Pickup | 24 | 231 | 0.72 mm |
+| Delivery | 32 | 162 | 2.44 mm |
+
+The last column compares the stop estimate with the current simulator
+pose, including scan delay. It is separate from target distance and AMCL
+error. The laser drives the last 12 cm and confirms the stop. The
+approach to that region, arm planning, safety checks and reverse travel
+still depend on simulator feedback. The camera measured the pickup
+block. This run did not independently sample the onboard image stream.
+The [earlier dual-camera run](mujoco-rgbd-nav-open2-2026-12-21.json)
+contains the simultaneous camera measurements for this configuration.

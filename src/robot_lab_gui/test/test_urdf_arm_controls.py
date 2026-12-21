@@ -422,6 +422,10 @@ def test_fetch_shows_measured_lift_and_distinguishes_nav2_handoff(panel, model):
                    max_release_rotation_rad=.01, object_final_pose=[0., 0., .575, 1., 0., 0., 0.])]
     state.update(phase='idle', last_result=dict(outcome='succeeded', passed=True, transit='nav2', stages=stages))
     assert 'handed off' in show() and 'Both costmaps' in show()
+    stages[2].update(laser_alignment={'scans': 10}, laser_error_m=.0014)
+    assert 'Delivery laser dock vs simulator · 1.4 mm' in show()
+    stages[2]['laser_error_m'] = float('nan')
+    assert 'laser dock' not in show()
     goal.update(localization_error_m=.141)
     assert 'AMCL error at scan' not in show()
     goal.update(localization_at_sample=dict(error_m=.0123, travel_to_stop_m=.032))
