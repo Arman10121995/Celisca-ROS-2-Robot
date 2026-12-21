@@ -2236,9 +2236,15 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   full table edge in `/scan`. The [MuJoCo open-room run](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#laser-docking-in-navigation)
   completed RGB-D pickup, loaded Nav2 handoff, placement and withdrawal.
   The two stopped estimates differed from simulation by 0.72 and 2.44 mm.
-- **Remaining implementation:** extend local alignment beyond the final
-  12 cm. Replace simulated base feedback during approach and retreat.
-  Extend object, camera and backend coverage.
+- **Earlier laser acquisition and reverse travel.** F100 Navigation now
+  acquires the edge during run-up when visible, rechecks it for each
+  reverse leg and stops if tracking fails. Mobile arm shows beam count
+  and span. The [fourth Gazebo attempt](docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-rgbd-display-open4-2026-12-21.json)
+  exposed flange oscillation after raised corrections. Harmonic now waits
+  a simulated second and checks five measurements.
+- **Remaining implementation:** replace simulated approach feedback
+  before the laser sees a complete edge. Extend object, camera and
+  backend coverage.
 - **How to do it:** preserve the vendor flange and follower transforms, one
   shaft effort budget and the real measured linkage. Build on the existing
   source planner and R5.9 grasp/release contract.

@@ -402,6 +402,10 @@ def test_fetch_shows_measured_lift_and_distinguishes_nav2_handoff(panel, model):
         return panel.pick_status.get()
 
     assert '99.1 mm' in show() and '4.9 mm' in show()
+    state['table_scan'] = dict(beams=162, span_m=.99682)
+    assert 'Table edge · 162 laser returns · 0.997 m visible' in show()
+    state['table_scan']['span_m'] = float('inf')
+    assert 'Table edge' not in show()
     state['nav2_scan'] = dict(error_m=.0215, age_s=.58)
     assert 'AMCL error at scan · 21.5 mm · 0.6 sim s ago' in show()
     state['nav2_scan']['age_s'] = -1.

@@ -1254,3 +1254,11 @@ still depend on simulator feedback. The camera measured the pickup
 block. This run did not independently sample the onboard image stream.
 The [earlier dual-camera run](mujoco-rgbd-nav-open2-2026-12-21.json)
 contains the simultaneous camera measurements for this configuration.
+
+[The fourth attempt](gazebo-rgbd-display-open4-2026-12-21.json)
+stopped before closure. The initial error was 6.51 mm. After two raised
+corrections it fell to 2.22 mm then increased to 3.11 mm. The flange
+crossed the target while the mount was still moving. Harmonic now waits
+at least one simulated second and checks five fresh samples after the
+move. The controller still rejects a non-improving correction and retains
+the 1.25 mm alignment tolerance.

@@ -6,7 +6,7 @@ import numpy as np
 from .sim_frames import yaw_of
 
 
-def table_pose(scan, mount, table, goal):
+def table_pose(scan, mount, table, goal, *, radius=.18):
     """Match the two ends of the requested edge. No base odometry is used.
 
     The expected facing direction disambiguates the four edges of the box.
@@ -61,7 +61,11 @@ def table_pose(scan, mount, table, goal):
         offset = np.asarray(mount[0][:2])
         position = center - normal * (distance + offset @ toward) - tangent * ((lo + hi)/2 + offset @ along)
         yaw = heading - math.atan2(toward[1], toward[0])
-        if math.dist(position, (goal['x'], goal['y'])) > .18:
+        delta = position - (goal['x'], goal['y'])
+        # Wider search along the normal during run-up and retreat only.
+        # Keep the lateral gate narrow to reject neighbouring tables.
+        if (np.linalg.norm(delta) > radius or abs(delta @ tangent) > .18
+                or delta @ normal > .08 or toward[0] < .65):
             continue
         matches.append(dict(pose=[*map(float, position), math.atan2(math.sin(yaw), math.cos(yaw))],
                             beams=len(group), span_m=round(float(last - first), 5),

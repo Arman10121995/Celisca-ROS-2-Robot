@@ -57,3 +57,16 @@ def test_reject_partial_wrong_width_and_missing_edges():
             scan.ranges[:] = np.inf
         with pytest.raises(ValueError, match='complete'):
             table_pose(scan, MOUNT, table, goal)
+
+
+@pytest.mark.parametrize('drop', [True, False])
+def test_run_up_and_reverse_remain_inside_the_selected_lane(drop):
+    for distance in np.linspace(.0, .72, 31):
+        scan, table, goal, actual = scene(drop, distance, .004, .02)
+        fit = table_pose(scan, MOUNT, table, goal, radius=.85)
+        assert fit['pose'][:2] == pytest.approx(actual[:2], abs=.009)
+    with pytest.raises(ValueError, match='complete'):
+        table_pose(scan, MOUNT, table, goal)
+    goal['y' if not drop else 'x'] += .22
+    with pytest.raises(ValueError, match='complete'):
+        table_pose(scan, MOUNT, table, goal, radius=.85)

@@ -209,6 +209,20 @@ def test_live_alignment_checks_distinct_samples_and_refuses_remaining_offset(pic
     assert check('down_to_grasp', 11.) is None
     assert check('down_to_grasp', 16.)['passed'] is False
 
+    # On a compliant mount an apparently stationary flange can be at
+    # either turning point of the oscillation just after a raised move.
+    task = dict(object='payload', table='pickup', pose_source='truth')
+    node.close_max_deflection = .026
+    node._sim_seconds = Mock(side_effect=[20., 20.1, 20.2, 20.3, 20.4, 20.7, 21.1, 21.2, 21.3, 21.4])
+    node._tcp_truth.return_value = np.array([1.003, 0., .57])
+    for t in (17., 17.1, 17.2, 17.3, 17.4):
+        assert check('align_grasp', t) is None
+    node._tcp_truth.return_value = np.array([1., 0., .57])
+    for t in (17.7, 18.1, 18.2, 18.3):
+        assert check('align_grasp', t) is None
+    assert check('align_grasp', 18.4)['passed']
+    node._plan_grasp_alignment.assert_called_once()
+
 
 def test_pick_place_uses_authored_collision_pose_from_measured_model_pose(pick_place, tmp_path):
     node = object.__new__(pick_place.PickPlace)
@@ -1243,3 +1257,34 @@ def test_laser_dock_latches_and_observes_a_fresh_stop(pick_place, monkeypatch):
     node._next_phase.assert_called_once_with(task)
     assert task['log'][0]['laser_alignment']['scans'] == 3
     assert task['log'][0]['laser_error_m'] == pytest.approx(.001)
+
+
+def test_reverse_reacquires_previous_table_before_driving(pick_place, monkeypatch):
+    from robot_lab_utils import table_docking
+
+    node = object.__new__(pick_place.PickPlace)
+    node.base_pose, node.base_at = (.45, 1.51, 0., math.pi/2), 10.
+    node.base_twist, node.state = (0., 0.), {}
+    node.drive_obstacles, node.mobile = [], {'nav_table_laser': 'laser_link', 'base_radius': .37}
+    node.supports, node.dock_mount = {'drop': Mock()}, Mock()
+    node.dock_tolerance, node.dock_scan = .005, None
+    node._twist = Mock()
+    node._check_clearance = Mock(return_value={'passed': True})
+    node._drive_clock = lambda: 10.
+    monkeypatch.setattr(pick_place, '_now', lambda: 10.)
+    task = dict(interlock={'drive_ticks': 0}, log=[], transit='nav2', support='drop')
+    phase = dict(name='clear', started=9., waypoints=[dict(x=.45, y=.91, reverse=True)], waypoint=0,
+                 laser_retreat=dict(x=.45, y=1.515, yaw=math.pi/2, support='drop'))
+    node._drive(task, phase)
+    node._twist.assert_called_with(0., 0.)
+    observed = Mock(side_effect=[dict(pose=[.45, 1.51, math.pi/2]), ValueError('lost edge'),
+                                 dict(pose=[.45, .92, math.pi/2])])
+    monkeypatch.setattr(table_docking, 'table_pose', observed)
+    for stamp, moving in [(9.6, True), (9.8, False), (10., False)]:
+        node.dock_scan = (Mock(), stamp, 10.)
+        node._drive(task, phase)
+        assert observed.call_args.args[2] is node.supports['drop']
+        assert (node._twist.call_args.args[0] < 0.) == moving
+    assert phase['waypoint'] == 1 and 'laser_retreat' not in phase
+    assert task['log'][0]['phase'] == 'clear_laser_backoff'
+    assert task['log'][0]['reverse_alignment']['scans'] == 2

@@ -382,11 +382,14 @@ status as the base approaches each table. The sensor is independent of
 the **Object pose** menu. You can compare the two pickup options with
 the same laser docking controller.
 
-1. Nav2 handles longer transit legs. The robot still uses simulated base
-   feedback to approach the final 12 cm of each docking maneuver.
-2. **Laser docking** fits the front face of the selected table in `/scan`.
-   It checks the width against the map, then uses both ends of the edge
-   to estimate sideways error. It can strafe while correcting heading.
+1. Nav2 handles longer transit legs. After handoff, the robot may need
+   to turn before it can see the full face of the next table. It still
+   uses simulated base feedback until the laser acquires that face.
+2. **Table edge** shows the number of laser returns and visible span.
+   Both tables are 1 m wide on the approach side. The controller checks
+   the measured width against the map and uses the ends to estimate
+   sideways error. **Laser docking** can strafe while correcting heading.
+   A complete edge is mandatory for the last 12 cm.
 3. Before moving the arm, the controller stops and waits for another
    scan. If it loses the edge or the scan goes stale, the base stops.
    After 12 seconds without a usable scan the task fails. Check for an
@@ -396,8 +399,12 @@ the same laser docking controller.
    These values measure estimation error. The live position error during
    approach measures remaining distance to the target.
 
-The arm planner, retreat and safety checks still use simulator feedback.
-Display uses direct driving throughout.
+5. While reversing, the robot reacquires the same edge and measures
+   its distance from the table. Watch **Table edge** again as the robot
+   backs away after lift and after release. A lost edge stops the base.
+
+The arm planner, initial route, payload and safety checks still use
+simulator feedback. Display uses direct driving throughout.
 
 In [MuJoCo Navigation](../status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-mujoco)
 the robot completed a camera-guided delivery in each room. Allow about

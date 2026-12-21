@@ -502,6 +502,12 @@ class UrdfArmControls(MolarControls):
                 if result.get('receipt'):
                     text += '\n' + result['receipt']
             elif mobile and state.get('phase') == 'executing':
+                edge = state.get('table_scan')
+                if isinstance(edge, dict):
+                    beams, span = edge.get('beams'), edge.get('span_m')
+                    if (type(beams) is int and beams > 0 and type(span) in (float, int)
+                            and math.isfinite(span) and span > 0.):
+                        text += '\nTable edge · %d laser returns · %.3f m visible' % (beams, span)
                 scan = state.get('nav2_scan')
                 if isinstance(scan, dict):
                     error, age = scan.get('error_m'), scan.get('age_s')
