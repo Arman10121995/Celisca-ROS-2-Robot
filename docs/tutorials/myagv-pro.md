@@ -332,6 +332,13 @@ table to avoid rendering extra frames during the carry.
 On Isaac the controller checks tool alignment before closing. A
 correction uses the same camera estimate. If the object has moved,
 restart with a clear view of the pickup table.
+
+Start with the open room on Isaac. The [measured Display run](../status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-isaac)
+took about 17 minutes on this Jetson. The jaws rose and shifted before
+closing. Look for `align_grasp` in the result to see the corrected
+error. This route uses direct drive. The walled Isaac option is still
+experimental and awaits a live camera delivery.
+
 Select **Object pose → RGB-D camera** in **Mobile arm**. Choose
 `fetch_block` and `drop_table`, then **Run fetch**. Keep the red top
 surface visible. Once the robot docks, the task waits for consecutive

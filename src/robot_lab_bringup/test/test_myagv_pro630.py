@@ -57,6 +57,9 @@ def test_f100_experimental_workcell_screens_match_their_reports():
                     assert result['pose_source'] == 'rgbd'
                     assert result['perceived']['frames_used'] >= 3
                     assert withdrawal_verified(result)
+                    if backend == 'isaac':
+                        aligned = [s for s in result['stages'] if s.get('alignment_target_source') == 'rgbd']
+                        assert aligned and aligned[-1]['live_grasp_error_m'] <= aligned[-1]['grasp_alignment_tolerance_m']
                 if backend == 'mujoco' and result.get('pose_source') == 'rgbd':
                     views = report['camera_sample']['frames']
                     for kind in ('rgb', 'depth', 'info'):

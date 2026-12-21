@@ -1,5 +1,14 @@
 # Agent Handoff Protocol
 
+December 21 F100 Isaac. For [overhead Display pickup](status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-isaac)
+use the open room, `--pose-source rgbd --simulator isaac --mode display`
+and `--task-timeout 1500` with the GUI command below. The successful
+run on `e057ce19` took 1,029.18 s. Check that the alignment stages
+use `alignment_target_source: rgbd`. The ROS bridge reuses the second
+Isaac render slot for `/pickup_camera`. The wrist and overhead profiles
+are mutually exclusive. Preserve the separate primary camera and keep
+the aligned collision plan tied to the observed pose.
+
 December 21 F100 MuJoCo. The [dual camera runs](status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-mujoco)
 completed Navigation in both short-block rooms and Display in the
 walled room. Use the same qualification command below with

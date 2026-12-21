@@ -219,6 +219,12 @@ robots:
           - backend: isaac
             mode: display
             maps: [mobile_fetch_lab_f100]
+            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/isaac-rgbd-display-open2-2026-12-21.json]
+            model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
+            task: F100 overhead RGB-D pickup with tool alignment, direct carry and verified withdrawal
+          - backend: isaac
+            mode: display
+            maps: [mobile_fetch_lab_f100]
             reports:
               - docs/status/evidence/r143-pro630-f100-2026-11-20/isaac-gui-full-fetch-2026-11-28.json
               - docs/status/evidence/r143-pro630-f100-2026-11-20/isaac-gui-fetch-repeat-2026-12-20.json

@@ -742,6 +742,17 @@ tool position with that same estimate before closing. Support and
 payload checks still use the simulator. The collision planner uses
 the camera pose when checking the corrected approach and lift.
 
+The [open-room Display retry](isaac-rgbd-display-open2-2026-12-21.json)
+on `e057ce19` finished in 1,029.18 s. Three overhead frames had
+1.2 mm spread. The tool started 6.66 mm from the estimated centre.
+The arm lifted the open jaws, shifted and descended again, leaving
+1.02 mm error against a 1.25 mm tolerance. The pads measured 3.40 N
+and 1.62 N at closure. The block rose 47.4 mm and moved at most
+16.8 mm relative to the base during direct carry. It landed inside
+the delivery support and showed no movement at the recorded precision
+during withdrawal. This was one Display run on the open fixture.
+Isaac Nav2 and camera pickup in the walled room remain unverified.
+
 ### Reproduce the workcell drive check
 
 Use an idle Jetson with the Harmonic controller provisioned, the ROS

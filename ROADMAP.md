@@ -2202,6 +2202,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   The [first Isaac pickup](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-isaac)
   stopped before lift with only one pad loaded. Final alignment now
   compares measured tool feedback with the overhead estimate.
+  The [open-room Display retry](docs/status/evidence/r143-pro630-f100-2026-11-20/isaac-rgbd-display-open2-2026-12-21.json)
+  corrected 6.66 mm of error to 1.02 mm, lifted 47.4 mm and completed
+  direct delivery and withdrawal in 1,029.18 s.
 - **PyBullet open-room camera.** Publishing the block pose at the
   odometry rate cleared the stale feedback failure. The [loaded handoff](docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-rgbd-nav-open8-2026-12-21.json)
   measured 6.5 mm of AMCL error. The robot stopped on loss of left
@@ -2216,7 +2219,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   source planner and R5.9 grasp/release contract.
 - **Done when:** met for the composed robot and bounded arm control. Gripper and planning are follow-ups under R5.8/R5.9.
 - **Validation later:** repeat the walled camera fetch, check MuJoCo
-  open-room Display and both PyBullet Display rooms with RGB-D. Repeat
+  open-room Display, Isaac walled Display and both PyBullet Display rooms with RGB-D. Repeat
   the open-room beam runs before relying on AMCL for docking.
 
 ### R14.4 — Contributor integration course
