@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Install a pinned dex-urdf bench hand on the Franka FER arm for arm transport on the URDF backends (R5.8, 2026-12-21).
+"""Install a pinned dex-urdf bench hand on its arm for arm transport on the URDF backends (R5.8, 2026-12-21).
 
 The hand is prepared as on the bench (provision_hand_bench.py): the same source pin, licence checks, names and
-declared servos. The arm is franka_description's FER built from its own YAML data (robot_lab_utils.franka_fer), with
-the lab servo rule and its ready pose. A 10 mm lab adapter plate on the flange carries the hand palm down in its bench
+declared servos. The arm is the one its bench module names (hand_arm.arm_name): franka_description's FER at its ready
+pose (robot_lab_utils.franka_fer) or ur_description's UR10e (robot_lab_utils.ur10e), each built from its own YAML data,
+with the lab servo rule. A 10 mm lab adapter plate on the flange carries the hand palm down in its bench
 orientation (robot_lab_utils.hand_arm). Only hands whose bench module declares ARM_MOUNT_XYZ are offered.
 """
 import argparse
@@ -19,17 +20,31 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'src/robot_lab_utils'))
-from robot_lab_utils import franka_fer, hand_arm
+from robot_lab_utils import franka_fer, hand_arm, hand_bench, ur10e
 from robot_lab_utils.urdf_articulation import URDFArticulation
 from robot_lab_utils.urdf_base import fixed_to_world
 from catalog_external_assets import checkout, digest, load_source
 from provision_extension_assets import checkpoint_robots, robot_entity, write_json
 from provision_hand_bench import HANDS, SOURCE as HAND_SOURCE
 
-ARM_SOURCE = 'franka_description'
-ARM_LICENSES = {'LICENSE': ('Apache License', 'Version 2.0, January 2004'),
-                'NOTICE': ('Copyright 2023 Franka Robotics GmbH', 'Apache License, Version 2.0')}
-DATE = '2026-12-21'
+ARMS = dict(
+    fer=dict(source='franka_description', build=franka_fer.fer_description, meshes='meshes/robots/fer',
+             licenses={'LICENSE': ('Apache License', 'Version 2.0, January 2004'),
+                       'NOTICE': ('Copyright 2023 Franka Robotics GmbH', 'Apache License, Version 2.0')},
+             license='Apache-2.0 (Franka Robotics GmbH)', entity_license='Franka FER Apache-2.0 (franka_description)',
+             notes='Franka FER arm from franka_description (Apache-2.0)', title='Franka FER',
+             changes=['Franka FER arm from franka_description 2.9.0 robots/fer YAML (kinematics, joint limits, inertials, URDF damping and friction) and meshes, no gripper; the xacro is not executed',
+                      'Arm servos: kp 40 x effort, kd 8 x sqrt(effort), 0.35 rad/s from the source limits (the installed Panda servos); home is the source ready pose']),
+    ur10e=dict(source='ur_description', build=ur10e.ur10e_description, meshes='meshes/ur10e',
+               licenses={'LICENSE': ('Redistribution and use in source and binary forms',)},
+               license='BSD-3-Clause (LICENSE; the UR10e meshes are not under the UR graphical documentation terms)',
+               entity_license='Universal Robots UR10e BSD-3-Clause (ur_description)',
+               notes='Universal Robots UR10e arm from ur_description (BSD-3-Clause)', title='Universal Robots UR10e',
+               changes=['Universal Robots UR10e arm from ur_description config/ur10e YAML (kinematics, joint limits, inertials) and meshes, no gripper; the xacro is not executed',
+                        'Arm servos: kp 40 x effort, kd 8 x sqrt(effort), 0.35 rad/s from the source limits; home is a lab pose, forearm level and the flange straight down (the source initial pose stands the arm up)']))
+# First arm mount of each hand: provisioning date and the evidence folder of its transport round.
+ROUNDS = {'allegro': ('2026-12-21', 'r58-arm-transport-2026-12-21'), 'leap': ('2026-12-23', 'r58-leap-arm-transport-2026-12-23'),
+          'shadow': ('2026-12-23', 'r58-shadow-arm-transport-2026-12-23')}
 
 
 def _pinned(store, source_id, download):
@@ -57,24 +72,27 @@ def provision(store, hand, download=False):
     bench = importlib.import_module('robot_lab_utils.'+spec['module'])
     if not hasattr(bench, 'ARM_MOUNT_XYZ'):
         raise ValueError('%s declares no arm mount' % spec['module'])
-    name = 'asset_%s_fer' % hand
+    arm_id = hand_arm.arm_name(bench)
+    arm, spec_arm = hand_arm.ARMS[arm_id], ARMS[arm_id]
+    name = 'asset_%s_%s' % (hand, arm_id)
+    date, evidence_folder = ROUNDS[hand]
     hand_source, hand_path = _pinned(store, HAND_SOURCE, download)
-    arm_source, arm_path = _pinned(store, ARM_SOURCE, download)
+    arm_source, arm_path = _pinned(store, spec_arm['source'], download)
     hand_licenses = {'LICENSE': ('MIT License',), spec['license_file']: spec['license_phrases']}
     _licensed(hand_path, hand_licenses)
-    _licensed(arm_path, ARM_LICENSES)
+    _licensed(arm_path, spec_arm['licenses'])
     folder = hand_path/Path(spec['entry']).parent
     hand_text = (hand_path/spec['entry']).read_text()
-    description = hand_arm.arm_description(hand_arm.FER, franka_fer.fer_description(arm_path), bench.HAND, hand_text,
-                                           folder, bench.ARM_MOUNT_XYZ, name)
+    description = hand_arm.arm_description(arm, spec_arm['build'](arm_path), bench.HAND, hand_text, folder,
+                                           bench.ARM_MOUNT_XYZ, name)
     if not fixed_to_world(description):
         raise ValueError('The arm must be welded to world')
-    contract = hand_arm.articulation(hand_arm.FER, bench.HAND, description,
+    contract = hand_arm.articulation(arm, bench.HAND, description,
                                      bench.articulation(bench.bench_description(hand_text, folder)).get('isaac_joint_armature'))
     resources = {}
     for mesh in ET.fromstring(description).iter('mesh'):
         mesh_path = Path(mesh.get('filename')).resolve(strict=True)
-        for root in (folder, arm_path/'meshes/robots/fer'):
+        for root in (folder, arm_path/spec_arm['meshes']):
             if mesh_path.is_relative_to(root.resolve()):
                 break
         else:
@@ -91,42 +109,45 @@ def provision(store, hand, download=False):
     URDFArticulation(contract, description, model)
     for relative in hand_licenses:
         (target/('LICENSE-hand-'+relative.replace('/', '_'))).write_bytes((hand_path/relative).read_bytes())
-    for relative in ARM_LICENSES:
+    for relative in spec_arm['licenses']:
         (target/('LICENSE-arm-'+relative)).write_bytes((arm_path/relative).read_bytes())
     changes = [
-        'Franka FER arm from franka_description 2.9.0 robots/fer YAML (kinematics, joint limits, inertials, URDF damping and friction) and meshes, no gripper; the xacro is not executed',
-        'Arm servos: kp 40 x effort, kd 8 x sqrt(effort), 0.35 rad/s from the source limits (the installed Panda servos); home is the source ready pose',
-        'A 10 mm, 0.2 kg lab adapter plate on fer_link8, its frame turned half a turn about x, carries the %s palm down in its bench orientation (hand root at %s under the plate)' % (bench.HAND.label, bench.ARM_MOUNT_XYZ),
+        *spec_arm['changes'],
+        'A 10 mm, 0.2 kg lab adapter plate on %s, its frame turned half a turn about x, carries the %s palm down in its bench orientation (hand root at %s under the plate)' % (arm.flange_link, bench.HAND.label, bench.ARM_MOUNT_XYZ),
         '%s source hand prepared as on its bench (names, link friction %g, finger servos %.2f Nm)' % (bench.HAND.label, bench.HAND.friction, bench.FINGER_EFFORT),
-        'Grip channels (bounded squeeze across Stop): %s' % ', '.join(bench.GRIP)]
+        'Grip channels (bounded squeeze across Stop): %s' % ', '.join(bench.GRIP),
+        'PyBullet keeps the source mass: links without an inertial weigh nothing instead of Bullet\'s 1 kg']
+    if contract.get('spawn_at_home'):
+        changes.append('Starts and resets at its home: at zero the %s lies stretched out just above the floor' % arm.label)
     if contract.get('isaac_joint_armature'):
         changes.append('Isaac adds the bench joint armature on every hand joint')
     receipt = dict(schema='robot_lab.source_adapter.v1', robot=name, source_id=hand_source['id'], source_entry=spec['entry'],
         sources=[dict(id=hand_source['id'], repository=hand_source['repository'], revision=hand_source['revision'],
                       license=spec['license'], license_sha256={r: digest(hand_path/r) for r in hand_licenses}),
                  dict(id=arm_source['id'], repository=arm_source['repository'], revision=arm_source['revision'],
-                      license='Apache-2.0 (Franka Robotics GmbH)', license_sha256={r: digest(arm_path/r) for r in ARM_LICENSES})],
+                      license=spec_arm['license'], license_sha256={r: digest(arm_path/r) for r in spec_arm['licenses']})],
         source_sha256=digest(hand_path/spec['entry']), description=str(model), description_sha256=digest(model),
         resources=resources, articulation=contract, lab_changes=changes, runtime_mission_qualified=False)
     evidence = target/'integration.json'
     write_json(evidence, receipt)
-    notes = ('%s hand from dex-urdf (%s) on the Franka FER arm from franka_description (Apache-2.0) through a lab adapter plate, '
+    notes = ('%s hand from dex-urdf (%s) on the %s through a lab adapter plate, '
              'for arm transport on PyBullet and Isaac. Hand as on its bench; arm with the lab servo rule. Transport cycle on the '
-             'allegro_fer_transport fixture: docs/status/evidence/r58-arm-transport-2026-12-21/README.md.' % (bench.HAND.label, spec['entity_license']))
+             '%s_%s_transport fixture: docs/status/evidence/%s/README.md.' % (bench.HAND.label, spec['entity_license'], spec_arm['notes'],
+                                                                             hand, arm_id, evidence_folder))
     profile = dict(package='robot_lab_robots', name=name, xacro=str(model), type='arm', external_asset=True,
         asset_origin='extension', source_id=hand_source['id'], source_revision=hand_source['revision'], source_entry=spec['entry'],
         articulation=contract, supported_simulators=['pybullet', 'isaac'], supported_modes=['display'],
-        drive=dict(isaac_source_friction=True, **spec.get('drive', {})),
-        default_mode='display', default_map='%s_fer_transport' % hand, features=['articulated_arm', 'joint_control'],
+        drive={'isaac_source_friction': True, **spec.get('drive', {}), **hand_bench.pybullet_masses(description)},
+        default_mode='display', default_map='%s_%s_transport' % (hand, arm_id), features=['articulated_arm', 'joint_control'],
         implementation_state='experimental', validation_state='pending', qualification_state='experimental_unqualified',
         notes=notes)
     entity = robot_entity(name, profile, hand_source, spec['entry'], evidence)
-    entity.update(name='%s on Franka FER (URDF)' % spec['title'].split(' (')[0], robot_class='manipulator',
+    entity.update(name='%s on %s (URDF)' % (spec['title'].split(' (')[0], spec_arm['title']), robot_class='manipulator',
                   tags=['extension', 'hand', 'dexterous_hand', 'arm', 'experimental_control'],
                   capabilities=['display', 'joint_control', 'manipulation'])
-    entity['source']['license'] = spec['entity_license'] + '; Franka FER Apache-2.0 (franka_description)'
+    entity['source']['license'] = spec['entity_license'] + '; ' + spec_arm['entity_license']
     for item in entity['evidence']:
-        item['date'] = DATE
+        item['date'] = date
     checkpoint_robots(store, {name: profile}, [entity], [dict(source_id=hand_source['id'], revision=hand_source['revision'],
         entry=spec['entry'], status='installed', check=str(evidence),
         profiles=[dict(id=name, kind='robot', support='Experimental arm-mounted hand adapter', notes=notes)])])

@@ -139,6 +139,13 @@ def bench_description(hand, source_urdf, mesh_root, name):
     return ET.tostring(robot, encoding='unicode')
 
 
+def pybullet_masses(description):
+    """Drive keys that keep the description's own mass in PyBullet. Bullet gives every link without an inertial 1 kg:
+    the LEAP's four fingertip frames weighed 4 kg, and with the flange frame the FER could not hold them (2026-12-23)."""
+    mass = sum(float(m.get('value')) for m in ET.fromstring(description).iterfind('link/inertial/mass'))
+    return dict(pybullet_explicit_massless_frames=True, pybullet_expected_mass_kg=round(mass, 6))
+
+
 def servo(effort, velocity):
     """The declared lab servo for a source joint limit (urdf_lab_servos rule)."""
     return dict(mode='position', effort=float(effort), max_velocity=min(.35, float(velocity)),

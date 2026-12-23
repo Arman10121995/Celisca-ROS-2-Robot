@@ -78,16 +78,11 @@ def test_pinned_source_builds_a_valid_contract(tmp_path):
     assert all(Path(m.get('filename')).is_file() for m in ET.fromstring(description).iter('mesh'))
     assert GRASP == {name: value for stage in GRASP_STAGES for name, value in stage.items()}
     assert all(contract['joints'][n]['lower'] <= v <= contract['joints'][n]['upper'] for n, v in GRASP.items())
-    from robot_lab_utils.leap_bench import grasp_stages
-    isaac = grasp_stages('isaac')
-    # The same joints close in each stage; Isaac also sets the thumb roll, which RELEASE_STAGES opens with the swing.
-    assert [set(stage)-{'joint_13'} for stage in isaac] == [set(stage) for stage in GRASP_STAGES]
-    assert all(contract['joints'][n]['lower'] <= v <= contract['joints'][n]['upper']
-               for stage in isaac for n, v in stage.items())
 
 
-def test_isaac_declares_its_own_grasp_and_other_backends_keep_the_bench_grasp():
-    from robot_lab_utils.leap_bench import GRASP_STAGES, grasp_stages
-    assert grasp_stages('pybullet') is GRASP_STAGES and grasp_stages('mujoco') is GRASP_STAGES
-    assert grasp_stages('isaac') != GRASP_STAGES
-    assert grasp_stages('isaac')[1]['joint_1'] == 1.7 and grasp_stages('isaac')[0]['joint_13'] == .3
+def test_one_grasp_closes_the_thumb_last_on_every_backend():
+    from robot_lab_utils.leap_bench import GRASP_SECONDS, GRASP_STAGES, grasp_stages
+    assert all(grasp_stages(simulator) is GRASP_STAGES for simulator in ('pybullet', 'isaac', 'mujoco'))
+    assert len(GRASP_SECONDS) == len(GRASP_STAGES)
+    # The thumb swings in unflexed and flexes only after the fingers have folded.
+    assert GRASP_STAGES[0]['joint_14'] == 0. and set(GRASP_STAGES[-1]) == {'joint_14'}

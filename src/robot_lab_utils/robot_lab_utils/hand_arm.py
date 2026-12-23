@@ -14,7 +14,7 @@ from dataclasses import dataclass
 import math
 import xml.etree.ElementTree as ET
 
-from robot_lab_utils import franka_fer, hand_bench
+from robot_lab_utils import franka_fer, hand_bench, ur10e
 
 ADAPTER = 'hand_adapter'
 ADAPTER_THICKNESS = .01
@@ -30,12 +30,24 @@ class Arm:
     flange_link: str       # the frame the adapter plate is fixed to
     home: tuple            # (joint, position) pairs: the source's own ready pose
     dropped_links: tuple = ()   # a source gripper (and frames on it) removed for the hand
+    spawn_at_home: bool = False   # start at home: the all-zero pose would put the hand in the floor or the fixture
 
 
 # Franka Emika Robot (the Panda) from franka_description, without its hand (franka_fer): the flange is fer_link8,
 # 0.107 m along fer_link7 z.
 FER = Arm(label='Franka FER', joints=franka_fer.JOINTS, flange_link=franka_fer.FLANGE,
           home=tuple(franka_fer.READY.items()))
+# Universal Robots UR10e from ur_description, without a gripper (ur10e): 12.5 kg payload, for the hands above the FER's
+# 3 kg. At zero it lies stretched out 0.18 m above the floor, where the posts caught the Shadow's thumb on the way home
+# (2026-12-23), so it starts at home.
+UR10E = Arm(label='Universal Robots UR10e', joints=ur10e.JOINTS, flange_link=ur10e.FLANGE, home=tuple(ur10e.HOME.items()),
+            spawn_at_home=True)
+ARMS = dict(fer=FER, ur10e=UR10E)
+
+
+def arm_name(bench):
+    """The ARMS name of the arm that carries a bench module's hand: its ARM, else the FER."""
+    return getattr(bench, 'ARM', 'fer')
 
 
 def _adapter(robot, arm):
@@ -117,6 +129,8 @@ def articulation(arm, hand, description, isaac_joint_armature=None):
     home.update(hand_bench.hand_home(hand_entries))
     contract = dict(schema='robot_lab.urdf_articulation.v1', panel='arm', home=home, joints=entries, couplings={},
                     grip_joints=list(hand.grip))
+    if arm.spawn_at_home:
+        contract['spawn_at_home'] = True
     if isaac_joint_armature:
         contract['isaac_joint_armature'] = dict(isaac_joint_armature)
     return contract

@@ -20,6 +20,11 @@ Stages (adapter positions, adapter frame kept level):
   return_home    joint move back to the arm's home (else: straight up to home's adapter height first, else also
                  straight across to over home's adapter position)
 
+With a declared side exit (a horizontal hand motion) the closed hand leaves and enters its supports sideways: the
+lift rises SIDE_RISE_M, slides by the exit and rises on; the carry ends over the place plus the exit, and the lower
+descends there to SIDE_RISE_M, slides back and sets down. A hand whose closed fingertips hang below the object, inside
+its footprint (the LEAP, 82 mm), cannot pass a plate under the object vertically (2026-12-23).
+
 The lift is planned from the measured finger angles once the hand has closed, the transfer from the measured hand
 and object once the lifted object has been held, and the departure from the measured object once the hand has
 opened. Collision rules are ArmScene's, with three differences for a dexterous hand: of the contacts between two robot
@@ -128,6 +133,14 @@ def _line(scene, start, end_position, fingers, **allow):
     return path
 
 
+def _lines(scene, start, points, fingers, **allow):
+    """Consecutive straight adapter lines through ``points``."""
+    path = []
+    for point in points:
+        path += _line(scene, path[-1] if path else start, point, fingers, **allow)
+    return path
+
+
 def _segment(scene, start, end, fingers, **allow):
     """Collision-checked linear joint interpolation; returns [end]."""
     names = scene.spec.arm_joints
@@ -181,6 +194,9 @@ PLACE_SEARCH_M = .010
 SUPPORT_INSET_M = .005       # the set-down keeps the object's centre this far inside the support's top edges
 
 
+SIDE_RISE_M = .006           # a side exit slides the object this far above its support
+
+
 def _parts(support):
     """A support's obstacle names: one name, or a sequence (a slotted support of several boxes)."""
     return (support,) if isinstance(support, str) else tuple(support)
@@ -221,18 +237,23 @@ def _support_gap(scene, path, fingers, support):
 
 
 def plan_lift(scene: ArmScene, grasp: Dict[str, float], held_fingers: Dict[str, float], pick_support, *,
-              lift=.05):
-    """{lift}: straight up by ``lift`` from the closed grasp with the measured finger angles, the object at its
-    measured pose in the scene, which the hand then holds. The hand may drag along the pick support."""
+              lift=.05, side_exit=None):
+    """{lift}: straight up by ``lift`` from the closed grasp with the measured finger angles, the object at its measured
+    pose in the scene, which the hand then holds. The hand may drag along the pick support. With ``side_exit`` =
+    (dx, dy) it goes up SIDE_RISE_M, sideways, then on up."""
     scene.set_joints(dict(grasp, **held_fingers))
     scene.attach()
     begin = scene.tcp()[0]
-    return dict(lift=_line(scene, grasp, begin + [0., 0., lift], held_fingers, allow_supports=_parts(pick_support),
-                           touching=_parts(pick_support), holding=True))
+    points = [begin + [0., 0., lift]]
+    if side_exit is not None:
+        points = [begin + [0., 0., SIDE_RISE_M], begin + [*side_exit, SIDE_RISE_M], begin + [*side_exit, lift]]
+    return dict(lift=_lines(scene, grasp, points, held_fingers, allow_supports=_parts(pick_support),
+                            touching=_parts(pick_support), holding=True))
 
 
 def plan_transfer(scene: ArmScene, lifted: Dict[str, float], carry_fingers: Dict[str, float], place: Sequence[float],
-                  pick_support, place_support, *, carry_height=.12, search=PLACE_SEARCH_M, place_contact=False):
+                  pick_support, place_support, *, carry_height=.12, search=PLACE_SEARCH_M, place_contact=False,
+                  side_exit=None):
     """{clear, carry, lower} and the chosen ``place_offset``: from the held lift, the object held where it is in the
     scene, to the adapter place position ``place``: on up to ``carry_height`` above it (fingers that wrap below the
     object hang beside its post), across, and down. Leaves the object attached at the place pose.
@@ -242,8 +263,9 @@ def plan_transfer(scene: ArmScene, lifted: Dict[str, float], carry_fingers: Dict
     moves up to ``search`` across the support, in PLACE_SEARCH_STEP_M steps, nearest first, to a point where it is
     clear and the object's centre stays SUPPORT_INSET_M inside the support's top (a post may be narrower than the
     object; a slotted support's top is the bounding box of its parts). With ``place_contact`` the hand may touch the
-    place support on the way down, as the bench lowered its grasp back onto its post. A grasp that wraps below the object and was stopped by the pick support's side would otherwise land on
-    the place support's edge (2026-12-21)."""
+    place support on the way down, as the bench lowered its grasp back onto its post. A grasp that wraps below the
+    object and was stopped by the pick support's side would otherwise land on the place support's edge (2026-12-21).
+    With ``side_exit`` the carry ends over the place plus the exit and the lower slides in from there."""
     place = np.asarray(place, dtype=float)
     scene.set_joints(dict(lifted, **carry_fingers))
     begin = scene.tcp()[0]
@@ -265,11 +287,15 @@ def plan_transfer(scene: ArmScene, lifted: Dict[str, float], carry_fingers: Dict
         if math.hypot(dx, dy) > search + 1e-9:
             continue
         target = place + [dx, dy, 0.]
+        entry, points = target, [target]
+        if side_exit is not None:
+            entry = target + [*side_exit, 0.]
+            points = [entry + [0., 0., SIDE_RISE_M], target + [0., 0., SIDE_RISE_M], target]
         try:
-            carry = _line(scene, plan['clear'][-1], [target[0], target[1], max(height, begin[2])], carry_fingers,
+            carry = _line(scene, plan['clear'][-1], [entry[0], entry[1], max(height, begin[2])], carry_fingers,
                           holding=True)
-            lower = _line(scene, carry[-1], target, carry_fingers, allow_supports=_parts(place_support), holding=True,
-                          touching=_parts(place_support) if place_contact else ())
+            lower = _lines(scene, carry[-1], points, carry_fingers, allow_supports=_parts(place_support), holding=True,
+                           touching=_parts(place_support) if place_contact else ())
         except PlanningError as error:
             failures.append(str(error))
             continue

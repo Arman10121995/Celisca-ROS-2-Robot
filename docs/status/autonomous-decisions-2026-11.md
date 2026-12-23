@@ -546,3 +546,9 @@ choices.
 | 12-21 | R5.8 | Plan the transfer from the measured hand and block after the hold | Planned finger targets lie inside the block; a finger stopped by the post crept under the block during a long carry and came down on the place post |
 | 12-21 | R5.8 | A finger resting on the pick post squeezes at most 0.05 rad past its angle measured after the hold | Freezing it took away the Isaac middle finger's squeeze and the block fell; 0.05 rad still saturates a 0.7 Nm servo |
 | 12-21 | R5.8 | Kept the 30 mm posts; recorded Isaac 0/1 | 12 mm posts and a slotted two-rail support both failed on Isaac: the Allegro grasp needs its middle finger stopped by the post's side; an Isaac transport grasp is the next step |
+| 12-23 | R5.8 | Carry the Shadow with a UR10e, not the FER | The Shadow weighs 4.67 kg and the FER's payload is 3 kg; the UR10e carries 12.5 kg and Universal Robots' description is BSD-3-Clause |
+| 12-23 | R5.8 | Declare and check the source mass of every bench hand on PyBullet, and repeat the affected rounds | Bullet adds 1 kg per link without an inertial; old numbers stay, with a dated correction |
+| 12-23 | R5.8 | One three-stage LEAP grasp for both backends | At the source mass the old PyBullet grasp shoved the block; the new one held 18 of 18 offline variants and passes on both |
+| 12-23 | R5.8 | Move the LEAP sideways off its support instead of straight up | Its closed fingertips hang below the block, inside its footprint |
+| 12-23 | R5.8 | Spawn the UR10e robot at home | From the stretched zero pose the thumb caught a post on both backends |
+| 12-23 | R5.8 | Wait for the arm to stand still instead of widening a limit | A failed Isaac place and release was traced to an arm still swinging; the passing transports were repeated on the fixed runner |

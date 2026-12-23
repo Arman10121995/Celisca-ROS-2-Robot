@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'src/robot_lab_utils'))
+from robot_lab_utils import hand_bench
 from robot_lab_utils.urdf_articulation import URDFArticulation
 from robot_lab_utils.urdf_base import fixed_to_world
 from catalog_external_assets import checkout, digest, load_source
@@ -66,7 +67,7 @@ HANDS = dict(
             'PyBullet solves this bench with 400 solver iterations (at the default 50 the 2 Nm servos let the 120 g fingertips sag up to 0.9 rad) and gives the frame-only ee_link and imu zero mass',
             'Isaac adds the MuJoCo Menagerie Shadow Hand joint armature (0.0002 kg m^2) on every hand joint: without it PhysX held the 17 g middle links 0.25 rad under Home',
             'No MuJoCo world for this bench; the native Menagerie Shadow Hand remains the MuJoCo hand'],
-        drive=dict(pybullet_solver_iterations=400, pybullet_explicit_massless_frames=True),
+        drive=dict(pybullet_solver_iterations=400),
         notes=('Shadow Hand E3M5 right from dex-urdf (MIT; hand files Apache-2.0) on a lab bench lift for PyBullet and Isaac. '
                'Source hand mechanics kept; declared lab servos (fingers 2 Nm, wrist 10 Nm), J1/J2 independent as in the URDF, '
                'PyBullet with 400 solver iterations, Isaac with the Menagerie joint armature. Grasp cycle on the shadow_bench fixture: docs/status/evidence/r58-shadow-urdf-2026-12-21/README.md. '
@@ -115,6 +116,7 @@ def provision(store, hand, download=False):
     changes = list(spec['changes'])
     changes[2] %= bench.FINGER_EFFORT
     changes[3] %= ', '.join(bench.GRIP)
+    changes.append('PyBullet keeps the source mass: links without an inertial weigh nothing instead of Bullet\'s 1 kg')
     receipt = dict(schema='robot_lab.source_adapter.v1', robot=spec['name'], source_id=source['id'], source_entry=spec['entry'],
         sources=[dict(id=source['id'], repository=source['repository'], revision=source['revision'],
                       license=spec['license'],
@@ -127,7 +129,7 @@ def provision(store, hand, download=False):
         asset_origin='extension', source_id=source['id'], source_revision=source['revision'], source_entry=spec['entry'],
         articulation=contract, supported_simulators=['pybullet', 'isaac'], supported_modes=['display'],
         # Isaac applies the description's <mu1> link friction only when the contract asks for it.
-        drive=dict(isaac_source_friction=True, **spec.get('drive', {})),
+        drive={'isaac_source_friction': True, **spec.get('drive', {}), **hand_bench.pybullet_masses(description)},
         default_mode='display', default_map=spec['module'], features=['articulated_arm', 'joint_control'],
         implementation_state='experimental', validation_state='pending', qualification_state='experimental_unqualified',
         notes=spec['notes'])

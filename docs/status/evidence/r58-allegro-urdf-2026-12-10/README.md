@@ -10,6 +10,11 @@ on two more backends: **PyBullet 3/3 and Isaac 3/3**. On each it:
 Until now every lab hand ran on MuJoCo only. The Menagerie hands are MJCF
 models and use MuJoCo-only actuation.
 
+**Correction (2026-12-23).** PyBullet gave this robot 2 kg too much: Bullet assigns 1 kg to every link without an
+`<inertial>`, and two bench links have none. The numbers below stand as measured on that heavier robot. At the source
+mass PyBullet still passes 3/3, with the grasp declared since December 20 ([source-mass round](../r58-hand-source-mass-2026-12-23/README.md)). Isaac is not
+affected.
+
 ## Source and licence
 
 | Part | Source | Licence |

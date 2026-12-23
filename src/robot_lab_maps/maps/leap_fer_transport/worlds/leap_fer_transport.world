@@ -1,0 +1,112 @@
+<?xml version="1.0" ?>
+<!-- LEAP arm transport (R5.8 arm transport, 2026-12-23). The Franka FER arm carrying the bench LEAP hand
+     (asset_leap_fer) is welded at the origin. Two pedestals 0.2 m tall stand 0.3 m apart at (0.45, -0.15) and
+     (0.45, 0.15): a 24 x 24 x 5 mm plate on a 6 mm stem set 3 mm back and 8 mm to -y. The plate lies inside the
+     block's footprint, above the closed fingers; the stem runs between the thumb, whose tip crosses under the block's
+     centre, and the middle finger. The closed fingertips hang 82 mm below the block inside its footprint, so the hand
+     leaves and enters the pedestals sideways (leap_bench.SIDE_EXIT), the stem passing out between those fingers. The
+     leap_bench 12 mm post touches the closed thumb, so nothing could set the block down clear of it. pick_plate carries grasp_block, the bench's loose 40 mm, 100 g cube, and the arm carries it to
+     place_plate. The block is the only dynamic model (free body on PyBullet and Isaac, truth on
+     /simulation/free_bodies). Lab fixture, not a calibrated workcell. -->
+<sdf version="1.7">
+  <world name="leap_fer_transport">
+    <physics type="ode">
+      <max_step_size>0.002</max_step_size>
+    </physics>
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <direction>-0.3 0.2 -1</direction>
+    </light>
+    <model name="ground_plane">
+      <static>true</static>
+      <pose>0 0 -0.05 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>4.0 4.0 0.1</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>4.0 4.0 0.1</size></box></geometry>
+          <material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pick_plate">
+      <static>true</static>
+      <pose>0.45 -0.15 0.1975 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.024 0.024 0.005</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.024 0.024 0.005</size></box></geometry>
+          <material><ambient>0.4 0.4 0.42 1</ambient><diffuse>0.4 0.4 0.42 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="pick_stem">
+      <static>true</static>
+      <pose>0.447 -0.158 0.0975 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.006 0.006 0.195</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.006 0.006 0.195</size></box></geometry>
+          <material><ambient>0.4 0.4 0.42 1</ambient><diffuse>0.4 0.4 0.42 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="place_plate">
+      <static>true</static>
+      <pose>0.45 0.15 0.1975 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.024 0.024 0.005</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.024 0.024 0.005</size></box></geometry>
+          <material><ambient>0.4 0.4 0.42 1</ambient><diffuse>0.4 0.4 0.42 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="place_stem">
+      <static>true</static>
+      <pose>0.447 0.142 0.0975 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.006 0.006 0.195</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.006 0.006 0.195</size></box></geometry>
+          <material><ambient>0.4 0.4 0.42 1</ambient><diffuse>0.4 0.4 0.42 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="grasp_block">
+      <static>false</static>
+      <pose>0.45 -0.15 0.22 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.1</mass>
+          <inertia><ixx>2.6667e-05</ixx><iyy>2.6667e-05</iyy><izz>2.6667e-05</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.04 0.04 0.04</size></box></geometry>
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.04 0.04 0.04</size></box></geometry>
+          <material><ambient>0.85 0.3 0.15 1</ambient><diffuse>0.85 0.3 0.15 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

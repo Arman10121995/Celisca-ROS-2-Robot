@@ -179,6 +179,13 @@ sources:
   status: integration_implemented
   license_note: Apache-2.0 (LICENSE and NOTICE, Copyright 2023 Franka Robotics GmbH; package.xml Apache 2.0), tag 2.9.0. Official Franka Emika Robot (FER, the Panda) kinematics, joint limits, inertials and meshes, read as data by robot_lab_utils.franka_fer (the xacro is not executed). Its collision meshes are byte-identical to the robot-assets Panda's; the robot-assets copy has older inertials and joint 4 upper +0.0698 rad. Carries the bench hands for arm transport (R5.8, 2026-12-21, experimental).
   entries: [robots/fer, meshes/robots/fer, LICENSE, NOTICE, package.xml]
+- id: ur_description
+  kind: robot
+  repository: https://github.com/UniversalRobots/Universal_Robots_ROS2_Description
+  revision: b8de82c3158ee0054d13e33bf4419806996674a1
+  status: integration_implemented
+  license_note: BSD-3-Clause (LICENSE, package.xml), humble branch. The UR10e meshes are under it; the UR graphical documentation terms cover the meshes of other models only (ur8long, ur15, ur18, ur20, ur30 and the g series) and none of those is fetched. Official UR10e kinematics, joint limits, inertials and meshes, read as data by robot_lab_utils.ur10e (the xacro is not executed). Carries the Shadow Hand for arm transport (R5.8, 2026-12-23, experimental).
+  entries: [config/ur10e, meshes/ur10e, LICENSE, package.xml]
 - id: hello_robot_stretch_urdf
   kind: robot
   repository: https://github.com/hello-robot/stretch_urdf

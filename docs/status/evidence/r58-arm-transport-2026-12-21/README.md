@@ -9,6 +9,15 @@ an Isaac transport grasp remains.
 Implemented, experimental; no physical qualification. The provisioned robot is `asset_allegro_fer`, identity
 `9ab6d74a`.
 
+**Correction (2026-12-23).** Two faults in how this round was measured; its numbers stand as recorded.
+
+- PyBullet gave the robot 3 kg too much (Bullet's 1 kg for each of three links without an `<inertial>`), and the
+  planning model used visual instead of collision meshes for 9 links. Repeated without either fault
+  ([source-mass round](../r58-hand-source-mass-2026-12-23/README.md)).
+- The runner took the arm for settled as soon as it was within 3 mrad of its target, even while it still swung through
+  it. It now waits until the arm stands still
+  ([finding](../r58-shadow-arm-transport-2026-12-23/README.md#the-arm-was-sampled-while-it-still-swung)).
+
 ## What was built
 
 - **The arm, from Franka's own data.** `robot_lab_utils/franka_fer.py` writes the FER URDF from the pinned

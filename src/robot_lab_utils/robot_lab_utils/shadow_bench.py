@@ -65,6 +65,12 @@ GRASP = {name: value for stage in GRASP_STAGES for name, value in stage.items()}
 # docs/status/evidence/r58-shadow-isaac-hold-2026-12-21/README.md.
 BACKEND_GRASP_STAGES = {'isaac': (GRASP_STAGES[0], dict(GRASP_STAGES[1], THJ1=.05))}
 GRASP_LIFT = 0.
+# The block's place in the shadow_bench world, the reference of the grasp (hand_arm.adapter_offset).
+BENCH_BLOCK = (.361, .02, .2317)
+# Carried by an arm (hand_arm): the 4.7 kg hand exceeds the FER's 3 kg payload, so the UR10e (12.5 kg) carries it, with
+# the adapter plate on the forearm's back, over its centre.
+ARM = 'ur10e'
+ARM_MOUNT_XYZ = (-.114, 0., -.0675)
 
 
 def grasp_stages(simulator):

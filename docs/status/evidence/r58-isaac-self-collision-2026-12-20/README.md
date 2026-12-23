@@ -6,6 +6,11 @@ Isaac gets its own declared grasp (`leap_bench.BACKEND_GRASP_STAGES['isaac']`, c
 PyBullet keeps the December 17 grasp unchanged. December 17 had Isaac at 2/3, with the thumb roll pushed onto its
 stop in every run.
 
+**Correction (2026-12-23).** The PyBullet cycles here ran with Bullet's 1 kg for every link without an `<inertial>`:
+5 kg too much on the LEAP bench, 2 kg on the Allegro bench. Both pass 3/3 again at the source mass
+([source-mass round](../r58-hand-source-mass-2026-12-23/README.md)). The LEAP now has one grasp for both backends. The Isaac
+results are not affected.
+
 **What was wrong.** The December 17 receipt explained the Isaac thumb push as "the fingers press on the thumb",
 seen "in the air". **Both are wrong:**
 

@@ -15,6 +15,10 @@ fingers drive the block into the thumb. It is not finger-thumb contact. Isaac no
 ([receipt](../r58-isaac-self-collision-2026-12-20/README.md)). The measurements below stand; their explanation does
 not.
 
+**Correction (2026-12-23).** PyBullet gave this robot 5 kg too much (Bullet assigns 1 kg to every link without an
+`<inertial>`). The PyBullet numbers below stand as measured on that heavier robot. At the source mass PyBullet passes
+3/3 with a new grasp common to both backends ([source-mass round](../r58-hand-source-mass-2026-12-23/README.md)).
+
 ## Source and licence
 
 | Part | Source | Licence |

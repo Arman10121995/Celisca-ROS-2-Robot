@@ -19,8 +19,8 @@ Pass (the bench checks, plus the carry and the place):
   grasp    - the block moves less than 10 mm while the hand closes
   lift     - the block rises 50 mm +- 10 mm, off its post
   hold     - over 3 s held still the block moves less than 10 mm and tilts less than 0.15 rad
-  carry    - over the place post (after a clear to 120 mm) the block is still lifted (40 mm or more) and within
-             15 mm of the carried position
+  carry    - over the place post, or over the start of a side exit's slide onto it (after a clear to 120 mm), the
+             block is still lifted (40 mm or more) and within 15 mm of the carried position
   placed   - lowered, the block is within 5 mm of its start height and 10 mm of its place position (the requested
              one moved by the planner's clear set-down offset, at most 10 mm)
   release  - opening and raising the hand moves the block less than 5 mm and leaves it upright (0.15 rad), and it
@@ -50,7 +50,9 @@ from robot_lab_utils import hand_arm, hand_bench
 
 PERIOD, RATE = .1, .3          # s between arm targets, rad/s (below the 0.35 rad/s servo cap), as urdf_pick_place
 SETTLE_RAD, SETTLE_S = .003, 5.   # about 2 mm at the hand
+REST_S, REST_RAD = .5, .001    # at rest: no arm joint moves more than this over this simulated time
 CORRECTIONS, CORRECTION_RAD = 4, .05
+HOME_RAD, HOME_S = .05, 60.     # the start: every joint this near its home target, within this simulated time
 GRIP_SQUEEZE_RAD = .05         # a finger resting on the pick post squeezes at most this past its measured angles
 
 
@@ -118,8 +120,22 @@ class Cycle:
         for n in final:
             self.bias[n] = max(-CORRECTION_RAD, min(CORRECTION_RAD, self.bias.get(n, 0.)+final[n]-measured[n]))
 
+    def rest(self):
+        """Wait (at most SETTLE_S) until the arm stands still; returns (seconds waited, joint spread over REST_S).
+
+        Being near the target is not enough: Isaac's UR10e swings through it for about 0.6 s after a stage, and a
+        sample or a release taken in that swing put the block up to 9 mm off (Shadow, 2026-12-23)."""
+        start, window = self.sim, []
+        while True:
+            measured = self.measured()
+            window = [(t, m) for t, m in window if t >= self.sim-REST_S-.05]+[(self.sim, measured)]
+            spread = max(max(m[n] for _t, m in window)-min(m[n] for _t, m in window) for n in self.args_arm)
+            if (self.sim-window[0][0] >= REST_S and spread <= REST_RAD) or self.sim-start >= SETTLE_S:
+                return self.sim-start, spread
+            self.spin(.05)
+
     def move(self, waypoints, fingers):
-        """Stream the arm waypoints at PERIOD with the hand held, then wait for the arm to settle.
+        """Stream the arm waypoints at PERIOD with the hand held, then wait for the arm to come to rest.
 
         Steady-state bias: a servo that holds short of its target under the hand's weight (Isaac's arm, 3.5-7 mrad,
         several millimetres at the hand, so the palm met the block on the way down) gets every streamed target moved
@@ -140,16 +156,16 @@ class Cycle:
                 strayed = dict(step=number, arm={n: round(measured[n], 4) for n in arm},
                                hand={n: round(measured[n], 3) for n, v in fingers.items() if abs(measured[n]-v) > .1})
         final = targets[-1]
-        waited = 0.
-        while waited < SETTLE_S and max(abs(self.measured()[n]-final[n]) for n in arm) > SETTLE_RAD:
-            self.spin(.1); waited += .1
+        waited, spread = self.rest()
         error, rounds = max(abs(self.measured()[n]-final[n]) for n in arm), 0
         while error > SETTLE_RAD and rounds < CORRECTIONS:
             self._correct(final)
             self.send(dict(self._biased(final), **fingers))
             self.spin(1.); rounds += 1
+            more, spread = self.rest(); waited += more
             error = max(abs(self.measured()[n]-final[n]) for n in arm)
         return dict(self.status(), extremes=extremes, strayed=strayed, targets=len(targets), settle_s=round(waited, 1),
+                    rest_spread_rad=round(spread, 5),
                     corrections=rounds, bias_rad=round(max(abs(v) for v in self.bias.values()), 4),
                     error_rad=round(error, 4))
 
@@ -200,14 +216,27 @@ class Cycle:
             report.update(passed=False, error='no articulation state or block truth', state=self.state.get('status'))
             return report
         self.spin(2.)
+        # A robot still on its way home from the spawn pose would plan from a passing pose, and a hand joint a support
+        # had caught would start pushed off its target (LEAP on the FER, 2026-12-23).
+        waited = 0.
+        while waited < HOME_S and self._off_home() > HOME_RAD:
+            self.spin(.5); waited += .5
+        report['homing'] = dict(waited_s=waited, error_rad=round(self._off_home(), 4), off_home={
+            c['name']: round(c['measured']-c['target'], 4) for c in self.state['channels']
+            if abs(c['target']-c['measured']) > HOME_RAD})
+        if self._off_home() > HOME_RAD:
+            report.update(passed=False, error='the robot did not reach its home before the cycle'); return report
         # The provisioned contract, beside the description (provision_hand_arm.py).
         self.contract = json.loads((Path(self.args.description).parent/'integration.json').read_text())['articulation']
         return self._cycle(report)
 
+    def _off_home(self):
+        return max(abs(c['target']-c['measured']) for c in self.state['channels'])
+
     def _cycle(self, report):
         args, bench = self.args, self.bench
         home = {c['name']: c['target'] for c in self.state['channels']}
-        self.args_arm = [n for n in hand_arm.FER.joints if n in home]
+        self.args_arm = [n for n in hand_arm.ARMS[hand_arm.arm_name(bench)].joints if n in home]
         # The steady-state bias starts from the arm's residual at home, where it has stood since the launch.
         self.bias = {}
         self._correct({n: home[n] for n in self.args_arm})
@@ -255,8 +284,11 @@ class Cycle:
         grasp = {n: measured[n] for n in self.args_arm}
         resting = hand_transport.support_fingers(scene, grasp, held, self.pick)
         report['resting_on_post'] = sorted(resting)
+        # A bench's declared sideways way off and onto the supports (hand_transport), or None.
+        side_exit = getattr(bench, 'SIDE_EXIT', None)
+        report['side_exit_m'] = side_exit
         try:
-            lift = hand_transport.plan_lift(scene, grasp, held, self.pick)
+            lift = hand_transport.plan_lift(scene, grasp, held, self.pick, side_exit=side_exit)
         except PlanningError as error:
             report.update(passed=False, error='lift: %s' % error); return report
         report['phases']['lift'] = self.move(lift['lift'], closing)
@@ -278,7 +310,7 @@ class Cycle:
         t = time.monotonic()
         try:
             carry = hand_transport.plan_transfer(scene, arm_now, grip, target-block_in_hand, self.pick, self.place,
-                                                 place_contact=args.place_contact)
+                                                 place_contact=args.place_contact, side_exit=side_exit)
         except PlanningError as error:
             report.update(passed=False, error='transfer: %s' % error); return report
         report['plan_seconds']['transfer'] = round(time.monotonic()-t, 2)
@@ -313,7 +345,7 @@ class Cycle:
 
         def point(b):
             return (b['x'], b['y'], b['z'])
-        carried_target = here + np.subtract(target, here)*[1, 1, 0]
+        carried_target = here + np.subtract(target, here)*[1, 1, 0] + [*(side_exit or (0., 0.)), 0.]
         motion = [math.dist(point(b), point(lifted)) for b in holds]
         checks = dict(
             grasp=math.dist(point(closed), point(start)) < .010,
@@ -344,7 +376,7 @@ def main():
     parser.add_argument('bench', help='bench hand module, e.g. allegro_bench')
     parser.add_argument('--simulator', required=True, choices=('pybullet', 'isaac', 'mujoco', 'gazebo'))
     parser.add_argument('--description', required=True, help='the provisioned robot.urdf')
-    parser.add_argument('--world', default=None, help='SDF world (default: the bench hand\'s <hand>_fer_transport)')
+    parser.add_argument('--world', default=None, help='SDF world (default: the bench hand\'s <hand>_<arm>_transport)')
     parser.add_argument('--carry-grip', choices=('resting', 'closing'), default='resting',
                         help='resting: fingers on the pick post squeeze at most 0.05 rad past their measured angles '
                              'through the transfer; closing: every joint keeps its closing target (the bench cycle)')
@@ -355,7 +387,8 @@ def main():
     parser.add_argument('--place-support', default='place_', help='name prefix of the place support\'s world boxes')
     args = parser.parse_args()
     if args.world is None:
-        name = args.bench.replace('_bench', '')+'_fer_transport'
+        bench = importlib.import_module('robot_lab_utils.'+args.bench)
+        name = '%s_%s_transport' % (args.bench.replace('_bench', ''), hand_arm.arm_name(bench))
         args.world = str(ROOT/'src/robot_lab_maps/maps'/name/'worlds'/(name+'.world'))
     report = Cycle(args).run()
     print(json.dumps(report, indent=1, default=lambda value: value.item() if hasattr(value, 'item') else str(value)))

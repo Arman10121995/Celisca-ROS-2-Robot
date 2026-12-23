@@ -174,7 +174,9 @@ def _stage_meshes(urdf_text, pkg_map, cache_dir, base_dir=""):
     - Collada (.dae) meshes are converted to binary STL (MuJoCo only reads
       STL/OBJ/MSH) using the built-in minimal Collada parser;
     - meshes that are missing or unconvertible get a small placeholder box
-      so the robot still loads and stays visible.
+      so the robot still loads and stays visible;
+    - different source files with one name (visual/x.obj and collision/x.obj)
+      get distinct staged names, or the first would stand in for the others.
 
     Returns (staged_urdf_text, notes, placeholder_count).
     """
@@ -185,6 +187,9 @@ def _stage_meshes(urdf_text, pkg_map, cache_dir, base_dir=""):
     except ET.ParseError as exc:
         return urdf_text, ["URDF XML parse error: %s" % exc], 0
 
+    # MuJoCo names a mesh by its file name without the extension, so the stem
+    # must be unique.  The first source keeps the plain name.
+    owners = {}
     for mesh_elem in root.iter("mesh"):
         uri = mesh_elem.get("filename") or ""
         source = _resolve_mesh_source(uri, pkg_map, base_dir=base_dir)
@@ -193,12 +198,15 @@ def _stage_meshes(urdf_text, pkg_map, cache_dir, base_dir=""):
         ext = os.path.splitext(uri)[1].lower()
         staged = ""
         if source and os.path.isfile(source):
+            real = os.path.realpath(source)
+            if owners.setdefault(stem, real) != real:
+                stem += "_" + hashlib.sha256(real.encode()).hexdigest()[:8]
             if ext == ".stl":
                 staged = os.path.join(cache_dir, stem + ".stl")
                 if not os.path.exists(staged):
                     staged = _stage_stl(source, staged, notes, uri)
             elif ext in (".obj", ".msh"):
-                staged = os.path.join(cache_dir, os.path.basename(source))
+                staged = os.path.join(cache_dir, stem + ext)
                 if not os.path.exists(staged):
                     try:
                         shutil.copyfile(source, staged)

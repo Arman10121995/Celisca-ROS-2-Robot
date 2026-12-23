@@ -6,6 +6,14 @@ fails on Isaac (0/3). The December 10 grasp, which passes both backends
 3/3, stays in `allegro_bench.py`. This round adds measurements, not a
 change.
 
+**Correction (December 23, 2026).** The PyBullet runs and the offline
+search below carried 2 kg too much: Bullet gives a link without
+`<inertial>` a mass of 1 kg, and this bench has two such frames. The Isaac
+runs are not affected. The flatter grasp was measured again at the source
+mass, 3/3 at a hold tilt of 0.076-0.079 rad:
+[source mass round](../r58-hand-source-mass-2026-12-23/README.md). The
+numbers below stay as they were measured.
+
 ## Offline search ([design/](design/summary.txt))
 
 The December 10 harness (`design/design.py`: bare PyBullet with the lab's
