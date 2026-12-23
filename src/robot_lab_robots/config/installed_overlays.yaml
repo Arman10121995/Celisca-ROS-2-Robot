@@ -84,6 +84,8 @@ robots:
           # The round can slipped during lift after closing at 1.82 N on one pad.
           min_close_pad_force_by_object_n: {fetch_can: 2.0}
           mobile:
+            # Prefer the measured elbow configuration of the 46.5 mm lift.
+            cylinder_wrist_yaw_rad: 1.5707963267948966
             nav_table_laser: laser_link
         additional_runtime_screens:
           - backend: mujoco

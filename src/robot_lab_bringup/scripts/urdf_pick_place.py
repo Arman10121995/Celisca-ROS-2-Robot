@@ -1396,6 +1396,8 @@ class PickPlace(Node):
             task['plan'].update(grasp_width_m=planned['grasp_width_m'], place_centre=planned['place_centre'],
                                 place_orientation=planned['place_orientation'])
         elif phase['name'] == 'pick':
+            if obj.shape == 'cylinder' and 'cylinder_wrist_yaw_rad' in self.mobile:
+                options['preferred_tool_yaw'] = base[3] + float(self.mobile['cylinder_wrist_yaw_rad'])
             if obj.shape == 'cylinder' and self.mobile.get('cylinder_approach_m'):
                 # The wrist turns as the arm extends. On Isaac the open TIAGo
                 # fingers swept through the lid before the vertical descent.
@@ -1410,6 +1412,8 @@ class PickPlace(Node):
                 options['grasp_raise'] = float(self.held_look['grasp_raise_m'])
                 task['plan']['grasp_raise_m'] = options['grasp_raise']
             planned = plan_pick(scene, start, obj, **options)
+            if 'preferred_tool_yaw' in options:
+                task['plan']['pick_tool_yaw_rad'] = float(planned['tool_yaw'])
             if self.mobile.get('carry_posture'):
                 # Fold the held object in before the carry (Stretch 3: the telescope retracts),
                 # so the carried arm stays inside mobile.carry_radius.

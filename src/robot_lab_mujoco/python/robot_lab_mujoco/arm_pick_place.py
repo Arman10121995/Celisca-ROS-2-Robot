@@ -711,7 +711,7 @@ def plan_grasp_retraction(scene: ArmScene, current, measured_fingers, approach_h
 
 
 def plan_pick(scene: ArmScene, current: Dict[str, float], obj: Box, *, approach=0.10, lift=0.10,
-              seeds: Sequence[Dict[str, float]] = (), grasp_raise=0.0):
+              seeds: Sequence[Dict[str, float]] = (), grasp_raise=0.0, preferred_tool_yaw=None):
     """Stages open -> above the object -> down to the grasp -> close -> lift.
 
     The object is grasped top-down at its centre, or *grasp_raise* metres
@@ -747,13 +747,20 @@ def plan_pick(scene: ArmScene, current: Dict[str, float], obj: Box, *, approach=
     current_rotation = scene.tcp()[1]
     current_yaw = math.atan2(current_rotation[1, 0], current_rotation[0, 0])
 
-    def turn_from_wrist(yaw):
-        return abs(math.atan2(math.sin(yaw - current_yaw), math.cos(yaw - current_yaw)))
+    # A nearly symmetric wrist turn can select opposite IK branches from
+    # tiny differences at docking. Rank equivalent grasps using a measured
+    # preference when supplied. Each still goes through the full planner.
+    reference = current_yaw if preferred_tool_yaw is None else float(preferred_tool_yaw)
+    if not math.isfinite(reference):
+        raise PlanningError('Grasp orientation must be finite')
+
+    def turn_from_reference(yaw):
+        return abs(math.atan2(math.sin(yaw - reference), math.cos(yaw - reference)))
     candidates = []
     for rank, (width, turn) in enumerate(sides):
         base_yaw = object_yaw + turn + math.pi / 2 + spec.tool_yaw_offset
         candidates += sorted(((rank, width, yaw) for yaw in (base_yaw, base_yaw + math.pi)),
-                             key=lambda c: turn_from_wrist(c[2]))
+                             key=lambda c: turn_from_reference(c[2]))
     errors = []
     for _rank, width, candidate in candidates:
         try:
