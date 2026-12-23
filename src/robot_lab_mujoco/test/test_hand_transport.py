@@ -169,3 +169,26 @@ def test_the_allegro_transport_grasp_lifts_straight_off_its_post():
     lift = hand_transport.plan_lift(scene, grasp, fingers, 'pick_post')['lift']
     transfer = hand_transport.plan_transfer(scene, lift[-1], fingers, block+offset+[0., .3, 0.], 'pick_post', 'place_post')
     assert hand_transport._support_gap(scene, transfer['lower'], fingers, 'place_post') >= hand_transport.PLACE_CLEARANCE_M
+
+
+def test_a_coupled_gripper_plans_with_its_followers_closed():
+    from robot_lab_utils import hand_arm, hand_bench, robotiq_bench
+    parts = robot_parts(robotiq_bench)
+    _mjcf, spec, contract = parts
+    assert spec.couplings == {name: (robotiq_bench.KNUCKLE, 1.) for name in robotiq_bench.FOLLOWERS}
+    scene = scene_for(parts, WORLD.parents[2]/'robotiq_fer_transport/worlds/robotiq_fer_transport.world')
+    home = {n: contract['home'][n] for n in spec.arm_joints}
+    opened = {n: contract['home'][n] for n in spec.finger_joints}
+    root = np.add((0., 0., hand_bench.MOUNT_HEIGHT+robotiq_bench.GRASP_LIFT), robotiq_bench.HAND.mount_xyz)
+    offset = np.array(hand_arm.adapter_offset(root, robotiq_bench.BENCH_BLOCK, robotiq_bench.ARM_MOUNT_XYZ))
+    block = np.array([.45, -.15, .22])
+    grasp = hand_transport.plan_approach(scene, home, home, opened, block+offset)['down_to_grasp'][-1]
+    # Pads on the block's faces: the measured knuckle angle of the bench rounds.
+    closed = {robotiq_bench.KNUCKLE: .45}
+    scene.set_joints(dict(grasp, **closed))
+    m = scene.model
+    for name in robotiq_bench.FOLLOWERS:
+        assert scene.data.qpos[m.jnt_qposadr[m.joint(name).id]] == pytest.approx(.45)
+    lift = hand_transport.plan_lift(scene, grasp, closed, 'pick_post')['lift']
+    transfer = hand_transport.plan_transfer(scene, lift[-1], closed, block+offset+[0., .3, 0.], 'pick_post', 'place_post')
+    assert hand_transport._support_gap(scene, transfer['lower'], closed, 'place_post') >= hand_transport.PLACE_CLEARANCE_M

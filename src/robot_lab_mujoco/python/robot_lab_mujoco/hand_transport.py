@@ -51,8 +51,9 @@ def arm_spec(contract, arm_joints, hand_joints, tool_body, tcp_offset, tcp_quat)
     missing = [n for n in (*arm_joints, *hand_joints) if n not in contract['joints']]
     if missing:
         raise ValueError('contract lacks joints: %s' % missing)
+    couplings = {follower: (c['joint'], c['multiplier']) for follower, c in contract.get('couplings', {}).items()}
     return ArmSpec(arm_joints=list(arm_joints), finger_joints=list(hand_joints), tool_body=tool_body,
-                   tcp_offset=tuple(tcp_offset), tcp_quat=tuple(tcp_quat), tool_yaw_offset=0.)
+                   tcp_offset=tuple(tcp_offset), tcp_quat=tuple(tcp_quat), tool_yaw_offset=0., couplings=couplings)
 
 
 def tool_frame(urdf_text, bodies, link):

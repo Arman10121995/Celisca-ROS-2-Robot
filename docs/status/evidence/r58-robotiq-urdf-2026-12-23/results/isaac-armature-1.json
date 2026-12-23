@@ -1,0 +1,122 @@
+{
+ "phases": {
+  "lower": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "close_0": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "close_1": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "lift": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "return": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "open_0": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  },
+  "raise": {
+   "status": "executing bounded articulation targets",
+   "fault": ""
+  }
+ },
+ "samples": {
+  "start": {
+   "x": 0.03200148046016693,
+   "y": -4.918715603707824e-07,
+   "z": 0.17499983310699463,
+   "tilt": 5.861918141609052e-05
+  },
+  "close_0": {
+   "x": 0.03200092166662216,
+   "y": -1.2219683185321628e-06,
+   "z": 0.17499974370002747,
+   "tilt": 5.501224566972638e-05
+  },
+  "close_1": {
+   "x": 0.03204445540904999,
+   "y": -0.0007520540384575725,
+   "z": 0.17504487931728363,
+   "tilt": 0.00802355232454425
+  },
+  "closed": {
+   "x": 0.03204445540904999,
+   "y": -0.0007520540384575725,
+   "z": 0.17504487931728363,
+   "tilt": 0.00802355232454425
+  },
+  "lifted": {
+   "x": 0.032043784856796265,
+   "y": -0.0007346811471506953,
+   "z": 0.22439798712730408,
+   "tilt": 0.007284754424471582
+  },
+  "held": {
+   "x": 0.03204376623034477,
+   "y": -0.0007344646728597581,
+   "z": 0.22439821064472198,
+   "tilt": 0.007278353469910988
+  },
+  "returned": {
+   "x": 0.032048583030700684,
+   "y": -0.0007619825773872435,
+   "z": 0.1750440001487732,
+   "tilt": 0.007570062502265829
+  },
+  "open_0": {
+   "x": 0.03199494257569313,
+   "y": -7.05110069247894e-05,
+   "z": 0.1750020980834961,
+   "tilt": 0.0003071734326030825
+  },
+  "released": {
+   "x": 0.031994953751564026,
+   "y": -7.051144348224625e-05,
+   "z": 0.17500214278697968,
+   "tilt": 0.00030689702239936577
+  },
+  "settled": {
+   "x": 0.03199495002627373,
+   "y": -7.051724969642237e-05,
+   "z": 0.1750021129846573,
+   "tilt": 0.000307132243943781
+  }
+ },
+ "closed_joints": {
+  "hand_lift": 0.001,
+  "robotiq_85_left_knuckle_joint": 0.467,
+  "robotiq_85_left_finger_tip_joint": 0.467,
+  "robotiq_85_left_inner_knuckle_joint": 0.466,
+  "robotiq_85_right_finger_tip_joint": 0.469,
+  "robotiq_85_right_inner_knuckle_joint": 0.466,
+  "robotiq_85_right_knuckle_joint": 0.464
+ },
+ "checks": {
+  "grasp": true,
+  "lift": true,
+  "hold": true,
+  "returned": true,
+  "release": true
+ },
+ "passed": true,
+ "lift_measured": [
+  0.0005210418603383005,
+  0.04981829226016998
+ ],
+ "rise_m": 0.0494,
+ "hold_slip_m": 0.0,
+ "hold_max_tilt_rad": 0.0073,
+ "release_motion_m": 0.0007,
+ "final_offset_from_start_m": 0.0001,
+ "grasp_shift_m": 0.0008,
+ "faults": []
+}

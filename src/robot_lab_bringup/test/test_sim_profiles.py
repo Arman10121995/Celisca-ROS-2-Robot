@@ -337,12 +337,13 @@ def test_bumperbot_mode_map_matrix(mode_name, mode_config, map_name, map_config)
     compatible = not mode_config.get("requires_2d_map", False) or has_2d_map
     # These terrain fixtures exercise stair and step traversal without an
     # authored 2D occupancy grid, just like the ungridded display worlds
-    # (allegro_bench, leap_bench, shadow_bench: the bench-mounted hands' grasp
-    # fixtures; allegro_fer_transport, leap_fer_transport, shadow_ur10e_transport: the arm-mounted hands' transport
-    # fixtures; stretch_side_reach: the Stretch 3 fixed-base side-reach bench).
+    # (allegro_bench, leap_bench, shadow_bench, robotiq_bench: the bench-mounted hands' grasp
+    # fixtures; allegro_fer_transport, leap_fer_transport, robotiq_fer_transport,
+    # shadow_ur10e_transport: the arm-mounted hands' transport fixtures; stretch_side_reach: the Stretch 3 fixed-base side-reach bench).
     if map_name in {"simple_box", "empty", "terrain_stairs_flight",
                     "terrain_stairs_over", "terrain_step_wide", "allegro_bench",
-                    "leap_bench", "shadow_bench", "allegro_fer_transport", "leap_fer_transport",
+                    "leap_bench", "shadow_bench", "robotiq_bench", "allegro_fer_transport",
+                    "leap_fer_transport", "robotiq_fer_transport",
                     "shadow_ur10e_transport",
                     "stretch_side_reach"}:
         assert compatible == (mode_name not in {"loc", "nav"})

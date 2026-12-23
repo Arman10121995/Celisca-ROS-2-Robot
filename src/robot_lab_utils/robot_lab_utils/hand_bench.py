@@ -35,6 +35,8 @@ class Hand:
     numeric_prefix: str = ''   # prefix for purely numeric source names (LEAP joints '0'..'15')
     efforts: tuple = ()        # (joint, effort) pairs declared instead of `effort`, each at most the source limit
     source_world_joint: str = ''   # the source's fixed joint from its own 'world' link to the hand root, dropped
+    couplings: tuple = ()      # (follower, master) joints one motor drives through the source's own unit <mimic>
+    gear_erp: float = .1       # PyBullet gear stiffness of the couplings (its default; .9 is close to a rigid linkage)
 
     def identifier(self, name):
         """A source link/joint name as a valid identifier."""
@@ -165,6 +167,15 @@ def hand_servos(hand, description):
     return entries
 
 
+def hand_couplings(hand):
+    """Contract entries of the joints one motor drives through the source's own mimic."""
+    entries = dict(couplings={follower: dict(joint=master, multiplier=1., mechanical=True)
+                              for follower, master in hand.couplings})
+    if hand.couplings:
+        entries.update(isaac_mechanical_mimic=True, pybullet_gear_erp=hand.gear_erp)
+    return entries
+
+
 def hand_home(entries):
     """Home of the hand joints: zero, or the nearest bound when the source range excludes zero."""
     return {name: min(max(0., spec['lower']), spec['upper']) for name, spec in entries.items()}
@@ -178,5 +189,5 @@ def articulation(hand, description):
     entries.update(hand_servos(hand, description))
     home = hand_home(entries)
     home[LIFT] = LIFT_RANGE[1]
-    return dict(schema='robot_lab.urdf_articulation.v1', panel='arm', home=home, joints=entries, couplings={},
-                grip_joints=list(hand.grip))
+    return dict(schema='robot_lab.urdf_articulation.v1', panel='arm', home=home, joints=entries,
+                **hand_couplings(hand), grip_joints=list(hand.grip))

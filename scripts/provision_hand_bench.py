@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install a pinned dex-urdf hand on the lab bench lift for the URDF backends (R5.8): allegro, leap or shadow."""
+"""Install a pinned hand on the lab bench lift for the URDF backends (R5.8): allegro, leap, shadow or robotiq."""
 import argparse
 import fcntl
 import hashlib
@@ -72,13 +72,41 @@ HANDS = dict(
                'Source hand mechanics kept; declared lab servos (fingers 2 Nm, wrist 10 Nm), J1/J2 independent as in the URDF, '
                'PyBullet with 400 solver iterations, Isaac with the Menagerie joint armature. Grasp cycle on the shadow_bench fixture: docs/status/evidence/r58-shadow-urdf-2026-12-21/README.md. '
                'The MuJoCo Shadow Hand is the separate native Menagerie hand.')),
+    robotiq=dict(
+        module='robotiq_bench', name='asset_robotiq_bench', source='robotiq_ros',
+        entry='grippers/robotiq_description/urdf/robotiq_2f_85_macro.urdf.xacro', mesh_folder='grippers/robotiq_description',
+        license_file='grippers/LICENSE', license_phrases=('Copyright (c) 2022, PickNik Robotics', 'Redistribution and use'),
+        repository_license={}, license='BSD-3-Clause (grippers directory, PickNik Robotics)',
+        entity_license='BSD-3-Clause (robotiq-ros grippers, PickNik Robotics)', date='2026-12-23',
+        title='Robotiq 2F-85 gripper (bench, URDF)',
+        changes=[
+            'Source Robotiq 2F-85 links, joints, limits, inertias and meshes, read from the xacro macro as data; the ros2_control block, the caller\'s base joint and the fingertips\' Gazebo surface blocks (friction 100000) left out',
+            'Lab bench: a fixed post anchored to world and one prismatic lift (0-0.10 m, 100 N, 0.1 m/s), gripper pointing down and opening along world y',
+            'The one knuckle servo declares %.2f Nm (the source limit is 50 Nm), kp 40 x effort, kd 8 x sqrt(effort), 0.35 rad/s',
+            'Grip channels (bounded squeeze across Stop): %s',
+            'The five mimic joints follow the left knuckle through a mechanical coupling; the three with multiplier -1 are written about the opposite axis with multiplier 1, the same motion',
+            'Isaac adds the MuJoCo Menagerie 2F-85 joint armature (0.005 kg m^2 on the knuckles, 0.001 on the other linkage joints): a PhysX mimic is only as stiff as the joints are heavy, and the bare linkage gave way by up to 0.24 rad',
+            'No MuJoCo world for this bench'],
+        notes=('Robotiq 2F-85 from Robotiq\'s robotiq-ros (BSD-3-Clause) on a lab bench lift for PyBullet and Isaac. '
+               'Source links, limits, inertias and meshes; one declared lab knuckle servo drives the five mimic joints. '
+               'Grasp cycle on the robotiq_bench fixture: docs/status/evidence/r58-robotiq-urdf-2026-12-23/README.md.')),
 )
+
+
+def hand_licenses(spec):
+    """{file: phrases} of the repository's licence (dex-urdf unless the hand says otherwise) and the hand's own."""
+    return {**spec.get('repository_license', {'LICENSE': ('MIT License',)}), spec['license_file']: spec['license_phrases']}
+
+
+def mesh_folder(spec):
+    """Directory the hand's mesh paths start from: its description's own unless the hand says otherwise."""
+    return spec.get('mesh_folder', str(Path(spec['entry']).parent))
 
 
 def provision(store, hand, download=False):
     spec = HANDS[hand]
     bench = importlib.import_module('robot_lab_utils.'+spec['module'])
-    source = load_source(SOURCE)
+    source = load_source(spec.get('source', SOURCE))
     if download:
         for entry in source['entries']:
             checkout(source, entry, store)
@@ -87,8 +115,8 @@ def provision(store, hand, download=False):
         raise ValueError('Unexpected source revision: '+source['id'])
     if subprocess.check_output(['git', 'status', '--porcelain'], cwd=path, text=True):
         raise ValueError('Preserve edited source before provisioning: '+source['id'])
-    folder = path/Path(spec['entry']).parent
-    licenses = {'LICENSE': ('MIT License',), spec['license_file']: spec['license_phrases']}
+    folder = path/mesh_folder(spec)
+    licenses = hand_licenses(spec)
     for relative, phrases in licenses.items():
         text = (path/relative).read_text()
         if not all(phrase in text for phrase in phrases):

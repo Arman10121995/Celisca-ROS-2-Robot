@@ -93,12 +93,14 @@ def _scale_position_drives(config):
 
 
 def _isaac_joint_armature(config):
-    """Declared PhysX joint armature (kg m^2) for configured articulation joints, as mujoco_joint_armature."""
+    """Declared PhysX joint armature (kg m^2) for configured articulation joints and their coupled followers, as
+    mujoco_joint_armature."""
     armature = config.get('isaac_joint_armature', {})
     if not isinstance(armature, dict):
         raise ValueError('isaac_joint_armature must map configured joints to values')
+    names = {*config['joints'], *config.get('couplings', {})}
     for name, value in armature.items():
-        if (name not in config['joints'] or type(value) not in (int, float) or not math.isfinite(value)
+        if (name not in names or type(value) not in (int, float) or not math.isfinite(value)
                 or not 0. <= value <= .01):
             raise ValueError(f'Invalid Isaac joint armature for {name}')
     return {name: float(value) for name, value in armature.items()}

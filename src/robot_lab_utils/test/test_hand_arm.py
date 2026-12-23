@@ -97,6 +97,16 @@ def test_the_contract_declares_lab_servos_from_the_source_limits(tmp_path):
                               allegro_bench.HAND, description)
 
 
+def test_the_arm_contract_keeps_a_grippers_own_couplings():
+    coupled = hand_bench.Hand(label='Test gripper', finger_joints=('master',), root_link='palm', grip=('master',),
+                              mount_xyz=(0., 0., 0.), mount_rpy=(0., 0., 0.), effort=1., friction=1.,
+                              couplings=(('follower', 'master'),), gear_erp=.9)
+    assert hand_bench.hand_couplings(coupled) == dict(
+        couplings=dict(follower=dict(joint='master', multiplier=1., mechanical=True)),
+        isaac_mechanical_mimic=True, pybullet_gear_erp=.9)
+    assert hand_bench.hand_couplings(allegro_bench.HAND) == dict(couplings={})
+
+
 def test_the_adapter_takes_the_bench_hand_pose_over_the_block():
     root = [0., 0., hand_bench.MOUNT_HEIGHT+allegro_bench.GRASP_LIFT]
     root = [r+m for r, m in zip(root, allegro_bench.HAND.mount_xyz)]

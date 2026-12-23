@@ -127,7 +127,7 @@ def articulation(arm, hand, description, isaac_joint_armature=None):
             raise ValueError('%s home %s is outside its source range' % (arm.label, name))
         home[name] = float(value)
     home.update(hand_bench.hand_home(hand_entries))
-    contract = dict(schema='robot_lab.urdf_articulation.v1', panel='arm', home=home, joints=entries, couplings={},
+    contract = dict(schema='robot_lab.urdf_articulation.v1', panel='arm', home=home, joints=entries, **hand_bench.hand_couplings(hand),
                     grip_joints=list(hand.grip))
     if arm.spawn_at_home:
         contract['spawn_at_home'] = True

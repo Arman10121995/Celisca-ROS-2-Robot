@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install a pinned dex-urdf bench hand on its arm for arm transport on the URDF backends (R5.8, 2026-12-21).
+"""Install a pinned bench hand on its arm for arm transport on the URDF backends (R5.8, 2026-12-21).
 
 The hand is prepared as on the bench (provision_hand_bench.py): the same source pin, licence checks, names and
 declared servos. The arm is the one its bench module names (hand_arm.arm_name): franka_description's FER at its ready
@@ -25,7 +25,7 @@ from robot_lab_utils.urdf_articulation import URDFArticulation
 from robot_lab_utils.urdf_base import fixed_to_world
 from catalog_external_assets import checkout, digest, load_source
 from provision_extension_assets import checkpoint_robots, robot_entity, write_json
-from provision_hand_bench import HANDS, SOURCE as HAND_SOURCE
+from provision_hand_bench import HANDS, SOURCE as HAND_SOURCE, hand_licenses, mesh_folder
 
 ARMS = dict(
     fer=dict(source='franka_description', build=franka_fer.fer_description, meshes='meshes/robots/fer',
@@ -44,7 +44,8 @@ ARMS = dict(
                         'Arm servos: kp 40 x effort, kd 8 x sqrt(effort), 0.35 rad/s from the source limits; home is a lab pose, forearm level and the flange straight down (the source initial pose stands the arm up)']))
 # First arm mount of each hand: provisioning date and the evidence folder of its transport round.
 ROUNDS = {'allegro': ('2026-12-21', 'r58-arm-transport-2026-12-21'), 'leap': ('2026-12-23', 'r58-leap-arm-transport-2026-12-23'),
-          'shadow': ('2026-12-23', 'r58-shadow-arm-transport-2026-12-23')}
+          'shadow': ('2026-12-23', 'r58-shadow-arm-transport-2026-12-23'),
+          'robotiq': ('2026-12-23', 'r58-robotiq-arm-transport-2026-12-23')}
 
 
 def _pinned(store, source_id, download):
@@ -76,14 +77,16 @@ def provision(store, hand, download=False):
     arm, spec_arm = hand_arm.ARMS[arm_id], ARMS[arm_id]
     name = 'asset_%s_%s' % (hand, arm_id)
     date, evidence_folder = ROUNDS[hand]
-    hand_source, hand_path = _pinned(store, HAND_SOURCE, download)
+    hand_source, hand_path = _pinned(store, spec.get('source', HAND_SOURCE), download)
     arm_source, arm_path = _pinned(store, spec_arm['source'], download)
-    hand_licenses = {'LICENSE': ('MIT License',), spec['license_file']: spec['license_phrases']}
-    _licensed(hand_path, hand_licenses)
+    licenses = hand_licenses(spec)
+    _licensed(hand_path, licenses)
     _licensed(arm_path, spec_arm['licenses'])
-    folder = hand_path/Path(spec['entry']).parent
+    folder = hand_path/mesh_folder(spec)
     hand_text = (hand_path/spec['entry']).read_text()
-    description = hand_arm.arm_description(arm, spec_arm['build'](arm_path), bench.HAND, hand_text, folder,
+    # A hand published as xacro is read as data by its bench module; the others are plain URDF.
+    source_urdf = getattr(bench, 'source_urdf', str)
+    description = hand_arm.arm_description(arm, spec_arm['build'](arm_path), bench.HAND, source_urdf(hand_text), folder,
                                            bench.ARM_MOUNT_XYZ, name)
     if not fixed_to_world(description):
         raise ValueError('The arm must be welded to world')
@@ -107,7 +110,7 @@ def provision(store, hand, download=False):
     model.write_text(description)
     (target/'source_hand.urdf').write_text(hand_text)
     URDFArticulation(contract, description, model)
-    for relative in hand_licenses:
+    for relative in licenses:
         (target/('LICENSE-hand-'+relative.replace('/', '_'))).write_bytes((hand_path/relative).read_bytes())
     for relative in spec_arm['licenses']:
         (target/('LICENSE-arm-'+relative)).write_bytes((arm_path/relative).read_bytes())
@@ -117,22 +120,24 @@ def provision(store, hand, download=False):
         '%s source hand prepared as on its bench (names, link friction %g, finger servos %.2f Nm)' % (bench.HAND.label, bench.HAND.friction, bench.FINGER_EFFORT),
         'Grip channels (bounded squeeze across Stop): %s' % ', '.join(bench.GRIP),
         'PyBullet keeps the source mass: links without an inertial weigh nothing instead of Bullet\'s 1 kg']
+    if contract['couplings']:
+        changes.append('The mimic joints follow their source master through a mechanical coupling, as on the bench: %s' % ', '.join(contract['couplings']))
     if contract.get('spawn_at_home'):
         changes.append('Starts and resets at its home: at zero the %s lies stretched out just above the floor' % arm.label)
     if contract.get('isaac_joint_armature'):
         changes.append('Isaac adds the bench joint armature on every hand joint')
     receipt = dict(schema='robot_lab.source_adapter.v1', robot=name, source_id=hand_source['id'], source_entry=spec['entry'],
         sources=[dict(id=hand_source['id'], repository=hand_source['repository'], revision=hand_source['revision'],
-                      license=spec['license'], license_sha256={r: digest(hand_path/r) for r in hand_licenses}),
+                      license=spec['license'], license_sha256={r: digest(hand_path/r) for r in licenses}),
                  dict(id=arm_source['id'], repository=arm_source['repository'], revision=arm_source['revision'],
                       license=spec_arm['license'], license_sha256={r: digest(arm_path/r) for r in spec_arm['licenses']})],
         source_sha256=digest(hand_path/spec['entry']), description=str(model), description_sha256=digest(model),
         resources=resources, articulation=contract, lab_changes=changes, runtime_mission_qualified=False)
     evidence = target/'integration.json'
     write_json(evidence, receipt)
-    notes = ('%s hand from dex-urdf (%s) on the %s through a lab adapter plate, '
+    notes = ('%s from %s (%s) on the %s through a lab adapter plate, '
              'for arm transport on PyBullet and Isaac. Hand as on its bench; arm with the lab servo rule. Transport cycle on the '
-             '%s_%s_transport fixture: docs/status/evidence/%s/README.md.' % (bench.HAND.label, spec['entity_license'], spec_arm['notes'],
+             '%s_%s_transport fixture: docs/status/evidence/%s/README.md.' % (bench.HAND.label, hand_source['id'], spec['entity_license'], spec_arm['notes'],
                                                                              hand, arm_id, evidence_folder))
     profile = dict(package='robot_lab_robots', name=name, xacro=str(model), type='arm', external_asset=True,
         asset_origin='extension', source_id=hand_source['id'], source_revision=hand_source['revision'], source_entry=spec['entry'],

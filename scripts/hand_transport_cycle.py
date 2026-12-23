@@ -423,7 +423,7 @@ def main():
     args = parser.parse_args()
     if args.world is None:
         bench = importlib.import_module('robot_lab_utils.'+args.bench)
-        name = '%s_%s_transport' % (bench.HAND.label.lower(), hand_arm.arm_name(bench))
+        name = '%s_%s_transport' % (bench.HAND.label.split()[0].lower(), hand_arm.arm_name(bench))
         args.world = str(ROOT/'src/robot_lab_maps/maps'/name/'worlds'/(name+'.world'))
     report = Cycle(args).run()
     print(json.dumps(report, indent=1, default=lambda value: value.item() if hasattr(value, 'item') else str(value)))

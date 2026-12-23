@@ -561,3 +561,6 @@ choices.
 | 12-23 | R5.8 | Keep the heartbeat during planning instead of lengthening the 0.5 s watchdog | The watchdog is a safety stop; the runner was the one that went silent while a block hung in the hand |
 | 12-23 | P9 | Give massless links 1e-4 kg on Isaac, not zero | PhysX reads an authored zero as "no mass given" and invents one again |
 | 12-23 | R5.2 | Keep `go2_himloco` as the Go2 default; offer `go2_walk_r3` as a launch option | r3 turns in place but drifts sideways and passed Nav2 only 1/3 on Isaac |
+| 12-23 | R5.8 | Take the Robotiq 2F-85 from Robotiq's own ROS 2 description and read its xacro as data | It is the maker's file under BSD-3-Clause; the lab does not run code from a download |
+| 12-23 | R5.8 | Declare 2 N·m at the Robotiq knuckle instead of the source's 50 | 50 N·m is about 880 N at a pad; the real gripper is specified at 20-235 N |
+| 12-23 | R5.8 | Stiffen the Isaac linkage with the Menagerie model's joint armature, not with changed limits | PhysX scales a coupling's stiffness with the joints' inertia; the pass limits stay as they were |

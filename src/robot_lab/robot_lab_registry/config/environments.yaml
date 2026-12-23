@@ -234,6 +234,23 @@
   size: {x: 4.0, y: 4.0, z: 0.25}
   seed: 1
   world_file: robot_lab_maps/maps/leap_fer_transport/worlds/leap_fer_transport.world
+- id: robotiq_fer_transport
+  name: Robotiq arm transport
+  description: Franka FER arm with the bench Robotiq 2F-85 gripper (R5.8 arm transport) - a loose 40 mm, 100 g cube on a 30 mm post at (0.45, -0.15), carried to a second one at (0.45, 0.15)
+  dimension: 3D
+  dynamics: {dynamic_obstacles: false, static_obstacles: true}
+  ground_truth_available: true
+  ros_package: robot_lab_maps
+  simulator: pybullet
+  simulators: [pybullet, isaac]
+  source: {license: Apache-2.0, repository: internal}
+  status: available
+  supported_robot_classes: [manipulator]
+  tags: [manipulation, hand, grasp, transport, tabletop, experimental]
+  version: 0.1.0
+  size: {x: 4.0, y: 4.0, z: 0.25}
+  seed: 1
+  world_file: robot_lab_maps/maps/robotiq_fer_transport/worlds/robotiq_fer_transport.world
 - id: shadow_ur10e_transport
   name: Shadow arm transport
   description: Universal Robots UR10e with the bench Shadow Hand (R5.8 arm transport) - a loose 30 mm, 100 g cube on a 12 mm post at (0.85, -0.15), carried to a second one at (0.85, 0.15)
@@ -268,6 +285,23 @@
   size: {x: 4.0, y: 4.0, z: 0.29}
   seed: 1
   world_file: robot_lab_maps/maps/leap_bench/worlds/leap_bench.world
+- id: robotiq_bench
+  name: Robotiq 2F-85 bench
+  description: Bench-mounted Robotiq 2F-85 fixture (R5.8) - gripper at the origin pointing down, a loose 40 mm, 100 g cube on a 12 mm post at (0.032, 0)
+  dimension: 3D
+  dynamics: {dynamic_obstacles: false, static_obstacles: true}
+  ground_truth_available: true
+  ros_package: robot_lab_maps
+  simulator: pybullet
+  simulators: [pybullet, isaac]
+  source: {license: Apache-2.0, repository: internal}
+  status: available
+  supported_robot_classes: [manipulator]
+  tags: [manipulation, hand, grasp, tabletop, experimental]
+  version: 0.1.0
+  size: {x: 4.0, y: 4.0, z: 0.2}
+  seed: 1
+  world_file: robot_lab_maps/maps/robotiq_bench/worlds/robotiq_bench.world
 - id: shadow_bench
   name: Shadow hand bench
   description: Bench-mounted Shadow Hand fixture (R5.8) - hand at the origin palm down, a loose 30 mm, 100 g cube on a 12 mm post at (0.361, 0.02)

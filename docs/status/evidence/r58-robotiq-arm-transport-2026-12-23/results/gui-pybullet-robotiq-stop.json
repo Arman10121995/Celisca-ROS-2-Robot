@@ -1,0 +1,36 @@
+{
+ "robot": "asset_robotiq_fer",
+ "simulator": "pybullet",
+ "map": "robotiq_fer_transport",
+ "stop_at": "carry",
+ "steps": [
+  {
+   "reached": "Run transport enabled",
+   "wall_s": 5.68
+  },
+  {
+   "reached": "cycle started",
+   "wall_s": 8.73
+  },
+  {
+   "reached": "carry",
+   "wall_s": 37.56
+  },
+  {
+   "pressed": "Stop transport",
+   "stage": "carry",
+   "wall_s": 37.63
+  },
+  {
+   "reached": "shutdown",
+   "wall_s": 47.1
+  }
+ ],
+ "passed": true,
+ "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_robotiq_fer simulator:=pybullet use_sim_time:=true map_name:=robotiq_fer_transport world_package:=robot_lab_maps world_name:=robotiq_fer_transport world_path:=maps/robotiq_fer_transport/worlds/robotiq_fer_transport.world map_yaml:=maps/robotiq_fer_transport/maps/map.yaml mode:=display gui:=false perception:=none",
+ "cycle_directory": "/workspace/molar/robot_lab_runtime/hand_transport/asset_robotiq_fer-pybullet-20261223-155533",
+ "joint_change_rad": 6.661338147750939e-16,
+ "cycle_ended": true,
+ "status": "Stopped \u00b7 carry\n/workspace/molar/robot_lab_runtime/hand_transport/asset_robotiq_fer-pybullet-20261223-155533",
+ "launch_returncode": 0
+}

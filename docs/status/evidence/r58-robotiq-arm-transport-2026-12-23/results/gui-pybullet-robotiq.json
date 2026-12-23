@@ -1,0 +1,48 @@
+{
+ "robot": "asset_robotiq_fer",
+ "simulator": "pybullet",
+ "map": "robotiq_fer_transport",
+ "stop_at": "",
+ "steps": [
+  {
+   "reached": "Run transport enabled",
+   "wall_s": 5.53
+  },
+  {
+   "reached": "cycle started",
+   "wall_s": 8.61
+  },
+  {
+   "reached": "cycle finished",
+   "wall_s": 63.46
+  },
+  {
+   "reached": "shutdown",
+   "wall_s": 64.11
+  }
+ ],
+ "passed": true,
+ "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_robotiq_fer simulator:=pybullet use_sim_time:=true map_name:=robotiq_fer_transport world_package:=robot_lab_maps world_name:=robotiq_fer_transport world_path:=maps/robotiq_fer_transport/worlds/robotiq_fer_transport.world map_yaml:=maps/robotiq_fer_transport/maps/map.yaml mode:=display gui:=false perception:=none",
+ "cycle_directory": "/workspace/molar/robot_lab_runtime/hand_transport/asset_robotiq_fer-pybullet-20261223-155408",
+ "stages": [
+  "starting",
+  "waiting for home",
+  "plan approach",
+  "above object",
+  "down to grasp",
+  "close 0",
+  "close 1",
+  "lift",
+  "hold",
+  "plan transfer",
+  "clear",
+  "carry",
+  "lower",
+  "open 0",
+  "raise",
+  "return home"
+ ],
+ "second_run_blocked": true,
+ "status": "Passed \u00b7 block moved 300 mm, set down 0.4 mm from its target.\n/workspace/molar/robot_lab_runtime/hand_transport/asset_robotiq_fer-pybullet-20261223-155408",
+ "launch_returncode": 0
+}
