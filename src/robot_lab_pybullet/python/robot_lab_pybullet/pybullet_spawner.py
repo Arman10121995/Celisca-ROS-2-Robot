@@ -154,16 +154,17 @@ def _cap_joint_damping(robot_id, dt):
     return capped
 
 
-def _scan_max_passes(config):
-    passes = config.get('pybullet_scan_max_passes', 4)
-    if type(passes) is not int or not 1 <= passes <= 16:
-        raise ValueError('pybullet_scan_max_passes must be an integer from 1 to 16')
-    return passes
+def _scan_angle_min(config, samples):
+    """Optionally centre the 360° samples in their bins to avoid axial self-hits."""
+    centered = config.get('pybullet_center_scan_bins', False)
+    if type(centered) is not bool:
+        raise ValueError('pybullet_center_scan_bins must be a boolean')
+    return -math.pi + (math.pi / samples if centered else 0.)
 
 
 def _planar_scan(ray_batch, origin, yaw, samples, range_min, range_max,
-                 robot_id, max_passes=4):
-    """Ranges of a 360-degree planar scan; angles run from -pi about *yaw*.
+                 robot_id, max_passes=4, angle_min=-math.pi):
+    """Ranges of a 360-degree planar scan; angles run from *angle_min* about *yaw*.
 
     *ray_batch* is ``pybullet.rayTestBatch``, whose hits are
     ``(body, link, hit_fraction, hit_position, hit_normal)``.  The scan used
@@ -172,8 +173,8 @@ def _planar_scan(ray_batch, origin, yaw, samples, range_min, range_max,
     """
     samples = max(int(samples), 1)
     increment = 2.0 * math.pi / samples
-    directions = [(math.cos(yaw - math.pi + i * increment),
-                   math.sin(yaw - math.pi + i * increment))
+    directions = [(math.cos(yaw + angle_min + i * increment),
+                   math.sin(yaw + angle_min + i * increment))
                   for i in range(samples)]
     ranges = [float("inf")] * samples
     starts = [0.0] * samples
@@ -981,7 +982,7 @@ class PyBulletSpawner(Node):
         tmp = None
         link_friction = {}
         native_config = parse_drive_config(self.get_parameter('drive_config').value)
-        self._scan_max_passes = _scan_max_passes(native_config)
+        self._scan_angle_min = _scan_angle_min(native_config, int(self.get_parameter('scan_samples').value))
         # Bullet turns URDF cylinders into faceted convex hulls unless asked for
         # true cylinders.  The Stretch's 0.0508 m wheels rolled on the facets and
         # yawed 19 deg over 0.76 m of straight drive; with true cylinders, 0.3 deg.
@@ -1887,13 +1888,13 @@ class PyBulletSpawner(Node):
         ax = self.get_parameter("scan_range_max").value
         ai = 2.0 * math.pi / n
         ranges = _planar_scan(p.rayTestBatch, lp, byaw, n, am, ax,
-                              self._robot_id, max_passes=self._scan_max_passes)
+                              self._robot_id, angle_min=self._scan_angle_min)
         msg = LaserScan()
         msg.header.stamp = self._stamp()
         msg.header.frame_id = ln
-        msg.angle_min = -math.pi
+        msg.angle_min = self._scan_angle_min
         # n samples span n - 1 increments; angle_max = pi claimed n + 1.
-        msg.angle_max = -math.pi + (n - 1) * ai
+        msg.angle_max = msg.angle_min + (n - 1) * ai
         msg.angle_increment = ai
         msg.scan_time = 1.0 / max(self.get_parameter("scan_rate").value, 0.1)
         msg.range_min = am

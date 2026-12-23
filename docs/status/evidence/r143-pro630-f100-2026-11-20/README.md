@@ -1292,3 +1292,34 @@ after release used 37. The last fitted table edges spanned 0.990 m
 and 0.989 m. See `carry_laser_backoff` and `clear_laser_backoff` for
 the separate observations. The GUI controller still uses simulated base
 feedback before it can acquire an edge and to check motion and clearance.
+
+### PyBullet centerline dropout
+
+[December 21](pybullet-laser-nav-open1-2026-12-21.json) and
+[December 23](pybullet-laser-nav-open1-2026-12-23.json) were failed
+open-room GUI fetches with the Pro630 F100, overhead RGB-D and Nav2.
+Both stopped near the delivery table with the loaded footprint retained.
+The second used the scanner from `6330fb31`, including 16 passes to
+get beyond self-hits. Of 448 captured scans, 33 had an infinite return
+at index 320 between two returns under 1.6 m. The final frames split
+the face into beams 309–319 and 321–457. The complete-edge check
+correctly refused to continue. The second receipt includes the SSD scan
+file, binary format and checksum under `observer.scan_capture`.
+
+For diagnosis we reconstructed the carry poses beyond y = 1 m from
+`/odom/ground_truth` in PyBullet DIRECT. We used the launch profile's
+full URDF, the last measured arm joints, a level base and both collision
+tables. This approximates the motion. It cannot reproduce the live
+roll, pitch and joint changes. Each entry counts rejected table fits.
+
+| Recorded trajectory | Poses | Original rays, 4 passes | Original rays, 16 passes | Half-bin offset, 4 passes |
+| --- | ---: | ---: | ---: | ---: |
+| December 21 | 489 | 19 | 0 | 0 |
+| December 23 | 730 | 42 | 0 | 0 |
+
+The 16-pass result shows why reconstructed poses alone cannot establish
+a fix. The F100 now keeps four passes and samples the centers of the
+640 angular bins. This places two real rays around zero and publishes
+the corresponding `angle_min` and `angle_max`. No gaps are filled and
+the laser fitter still rejects an incomplete face. Replay scripts and
+logs are under `$ROBOT_LAB_RUNTIME_ROOT/f100-laser-20261223/phase.{py,log}`.

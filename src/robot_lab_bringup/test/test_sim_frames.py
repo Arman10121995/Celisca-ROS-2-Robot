@@ -339,34 +339,26 @@ class PybulletScanTests(unittest.TestCase):
         except Exception as exc:  # pragma: no cover - environment dependent
             raise unittest.SkipTest("pybullet spawner unavailable: %s" % exc)
         cls.scan = staticmethod(pybullet_spawner._planar_scan)
-        cls.scan_limit = staticmethod(pybullet_spawner._scan_max_passes)
+        cls.angle_min = staticmethod(pybullet_spawner._scan_angle_min)
 
-    def test_only_self_hits_consume_the_extra_f100_passes(self):
-        batches = []
+    def test_centered_f100_beams_straddle_forward_and_match_the_scan_metadata(self):
+        self.assertEqual(self.angle_min({}, 640), -math.pi)
+        with self.assertRaises(ValueError):
+            self.angle_min({'pybullet_center_scan_bins': 'false'}, 640)
+        first = self.angle_min({'pybullet_center_scan_bins': True}, 640)
+        increment = math.tau / 640
+        self.assertAlmostEqual(first, -math.pi + increment / 2)
+        self.assertAlmostEqual(first + 639 * increment, -first)
 
         def batch(froms, tos):
-            batches.append(len(froms))
-            if len(batches) == 1:
-                # First ray reaches an obstacle immediately. Only the second
-                # grazes the robot five times before reaching the table.
-                return [(2, -1, .1), (1, 2, 0.)]
-            return [(1, 2, 0.)] if len(batches) <= 5 else [(3, -1, .5)]
+            for i in (0, 319, 320, 639):
+                x, y, _ = tos[i]
+                self.assertAlmostEqual(math.atan2(y, x), first + i * increment)
+            self.assertLess(tos[319][1], 0.)
+            self.assertGreater(tos[320][1], 0.)
+            return [(-1, -1, 1.)] * len(froms)
 
-        def cast(config):
-            batches.clear()
-            return self.scan(batch, (0, 0, 0), 0., 2, .12, 10., 1, self.scan_limit(config))
-
-        self.assertEqual(cast({}), [1., math.inf])
-        self.assertEqual(batches, [2, 1, 1, 1])
-        first, second = cast({'pybullet_scan_max_passes': 16})
-        self.assertEqual(batches, [2, 1, 1, 1, 1, 1])
-        self.assertEqual(first, 1.)
-        self.assertAlmostEqual(second, .005 + (10. - .005) / 2)
-
-    def test_scan_passes_are_bounded(self):
-        for invalid in (False, True, 0, -1, 1.5, '4', 17):
-            with self.assertRaises(ValueError):
-                self.scan_limit({'pybullet_scan_max_passes': invalid})
+        self.scan(batch, (0., 0., 0.), 0., 640, .1, 15., 1, angle_min=first)
 
     def test_hit_fraction_becomes_a_range(self):
         def batch(froms, tos):
