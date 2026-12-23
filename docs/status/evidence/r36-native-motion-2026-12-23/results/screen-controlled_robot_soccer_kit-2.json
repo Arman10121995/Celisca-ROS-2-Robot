@@ -1,0 +1,149 @@
+{
+  "command": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=controlled_robot_soccer_kit",
+    "simulator:=mujoco",
+    "mode:=display",
+    "map_name:=none",
+    "enable_native_locomotion:=true",
+    "gui:=false",
+    "start_rviz:=false"
+  ],
+  "phases": [
+    {
+      "name": "startup",
+      "requested": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sim_s": 3.0199999999998868,
+      "wall_s": 3.0,
+      "displacement_world_m": [
+        5.015866563906759e-06,
+        -1.227330769022994e-06,
+        -0.010525029850976086
+      ],
+      "heading_change_rad": 2.8227913684651493e-05,
+      "final_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "forward",
+      "requested": [
+        0.12,
+        0.0,
+        0.0
+      ],
+      "sim_s": 5.999999999999801,
+      "wall_s": 6.0,
+      "displacement_world_m": [
+        0.7029844073416367,
+        -0.013254976174970215,
+        -3.7132700397794066e-05
+      ],
+      "heading_change_rad": -0.036686122358696234,
+      "final_command": [
+        0.12,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "neutral",
+      "requested": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sim_s": 3.000000000001002,
+      "wall_s": 3.0,
+      "displacement_world_m": [
+        0.008656550857338963,
+        -0.00030024275518084065,
+        3.70261772021617e-05
+      ],
+      "heading_change_rad": 0.00017363850785770407,
+      "final_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "reverse",
+      "requested": [
+        -0.12,
+        0.0,
+        0.0
+      ],
+      "sim_s": 6.00000000000019,
+      "wall_s": 6.0,
+      "displacement_world_m": [
+        -0.7030152118967,
+        0.012480557168473303,
+        -3.5475113842081685e-05
+      ],
+      "heading_change_rad": 0.036444775714624664,
+      "final_command": [
+        -0.12,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "turn",
+      "requested": [
+        0.0,
+        0.0,
+        0.25
+      ],
+      "sim_s": 6.019999999996664,
+      "wall_s": 6.0,
+      "displacement_world_m": [
+        -0.011095495965309975,
+        -1.5995033380194644e-05,
+        -5.442009265514691e-05
+      ],
+      "heading_change_rad": 1.4159324481486868,
+      "final_command": [
+        0.0,
+        0.0,
+        0.25
+      ]
+    },
+    {
+      "name": "publisher_loss",
+      "requested": [
+        null,
+        0.0,
+        null
+      ],
+      "sim_s": 2.9999999999983373,
+      "wall_s": 3.0,
+      "displacement_world_m": [
+        -2.9908687881893305e-05,
+        9.268453985513021e-06,
+        6.453045326498125e-05
+      ],
+      "heading_change_rad": 0.12370233260554353,
+      "final_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "error": "",
+  "scope": "One experimental source-native locomotion screen; no terrain/mission qualification",
+  "wall_s": 32.22102946205996,
+  "state_count": 1353,
+  "joint_count": 242,
+  "transform_count": 1352
+}

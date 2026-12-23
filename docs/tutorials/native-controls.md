@@ -42,7 +42,7 @@ separate from the new policy models.
 ## Unitree policy models
 
 Select Unitree G1/H1 → RL Gym policy variant (G1/H1/H1 v2) → MuJoCo → Display.
-Enable **Native walking policy (experimental)** under advanced options before
+Enable **Native locomotion (experimental)** under advanced options before
 Run. The preview includes `enable_native_locomotion:=true`. With the option
 off, normal Display retains its passive authored pose.
 
@@ -61,6 +61,22 @@ ros2 launch robot_lab_bringup simulated_robot.launch.py \
 The adapter follows the pinned [Unitree RL Gym deployment contract](https://github.com/unitreerobotics/unitree_rl_gym/blob/276801e46c5d433564f24658bac64f254b7d2d4b/deploy/deploy_mujoco/deploy_mujoco.py)
 with distinct checkpoints, actuator orders, gains and timing. These policies
 cannot be substituted into arbitrary full-DOF descriptions.
+
+## Soccer robot and drones
+
+These are lab controllers, not learned policies. Install them once with
+`python3 scripts/provision_native_motion.py --robot all --download`, then
+start them with **Native locomotion (experimental)** like the robots above.
+
+- **`controlled_robot_soccer_kit`** drives in any direction, up to 0.35 m/s.
+  The kicker stays still.
+- **`controlled_skydio_x2`** and **`controlled_crazyflie_2`** fly. Drive/WASD
+  moves them, and the vertical command on `/key_vel` (`linear.z`) climbs and
+  lands. A drone that loses its commands hovers.
+
+The flight controller reads the simulator's true pose. There is no wind,
+estimator or PX4, so use `px4_x500` for missions.
+[Receipt](../status/evidence/r36-native-motion-2026-12-23/README.md).
 
 ## Native arm/hand joints
 

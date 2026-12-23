@@ -443,6 +443,42 @@ def test_drone_altitude_buttons_ramp_both_directions_and_stop(app):
         assert not app.drive_altitude_buttons
 
 
+@pytest.mark.parametrize('flies', [True, False])
+def test_vertical_drive_follows_the_native_flight_controller(app, flies):
+    profile = dict(app.robot_profiles['bumperbot'])
+    profile.update(source_id='external_fixture', drive={}, locomotion_policy_config='/fixture/locomotion.yaml',
+                   features=['display', 'native_locomotion'] + (['native_flight'] if flies else []),
+                   supported_simulators=['mujoco'], supported_modes=['display'],
+                   supported_mode_simulators={'mujoco': ['display']})
+    app.robot_profiles['native_quadrotor_fixture'] = profile
+    app.robot_var.set('native_quadrotor_fixture')
+    app.simulator_var.set('mujoco')
+    app.mode_var.set('display')
+    app._update_from_selection()
+    up = app.drive_altitude_widgets[1.0]
+    assert up.instate(['disabled'])
+    app._start_altitude(1.0)
+    assert not app.drive_altitude_buttons
+
+    app.native_policy_var.set(True)
+    app._update_from_selection()
+    assert app._vertical_drive_selectable() is flies
+    # Take-off and landing services exist only on PX4.
+    assert all(button.instate(['disabled']) for button in app.flight_buttons)
+    if not flies:
+        assert up.instate(['disabled'])
+        return
+    assert all(button.instate(['!disabled']) for button in app.drone_drive_widgets.values())
+    with patch.object(app, '_publish_drive') as publish:
+        up.invoke()
+        app._repeat_drive()
+        assert publish.call_args.args[3] > 0
+        app.native_policy_var.set(False)
+        app._update_from_selection()
+        assert up.instate(['disabled'])
+        assert not app.drive_altitude_buttons
+
+
 def test_drone_seven_directions_share_drive_state_stop_and_gentle_yaw(app):
     app.robot_var.set('px4_x500'); app.mode_var.set('flight')
     app.simulator_var.set('gazebo'); app._update_from_selection()

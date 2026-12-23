@@ -125,6 +125,36 @@ robots:
     members:
       - {id: menagerie_berkeley_humanoid, label: Menagerie source model}
       - {id: policy_playground_berkeley_humanoid, label: MuJoCo Playground policy model (experimental), role: source_alternative}
+  - id: pndbotics_adam_lite
+    name: PNDbotics Adam Lite
+    members:
+      - {id: menagerie_pndbotics_adam_lite, label: Menagerie source model}
+      - {id: policy_pnd_adam_lite, label: pnd_rl_gym legs with vendor policy (experimental), role: source_alternative}
+  - id: fourier_n1
+    name: Fourier N1
+    members:
+      - {id: menagerie_fourier_n1, label: Menagerie source model}
+      - {id: policy_fourier_n1, label: Vendor model with vendor policy (experimental), role: source_alternative}
+  - id: robot_soccer_kit
+    name: Robot Soccer Kit
+    members:
+      - {id: menagerie_robot_soccer_kit, label: Menagerie source model}
+      - {id: controlled_robot_soccer_kit, label: Omnidirectional velocity drive (experimental), role: source_alternative}
+  - id: skydio_x2
+    name: Skydio X2
+    members:
+      - {id: menagerie_skydio_x2, label: Menagerie source model}
+      - {id: controlled_skydio_x2, label: Velocity flight controller (experimental), role: source_alternative}
+  - id: crazyflie_2
+    name: Bitcraze Crazyflie 2
+    members:
+      - {id: menagerie_bitcraze_crazyflie_2, label: Menagerie source model}
+      - {id: controlled_crazyflie_2, label: Velocity flight controller (experimental), role: source_alternative}
+  - id: boston_dynamics_spot
+    name: Boston Dynamics Spot
+    members:
+      - {id: menagerie_boston_dynamics_spot, label: Menagerie source model}
+      - {id: policy_isaaclab_spot, label: Isaac Lab policy model (experimental), role: source_alternative}
   - id: unitree_z1
     name: Unitree Z1
     members:
@@ -155,6 +185,8 @@ robots:
     members:
       - {id: menagerie_anybotics_anymal_b, label: ANYmal B native source}
       - {id: menagerie_anybotics_anymal_c, label: ANYmal C native source}
+      - {id: policy_isaaclab_anymal_b, label: ANYmal B with Isaac Lab policy (experimental), role: source_alternative}
+      - {id: policy_isaaclab_anymal_c, label: ANYmal C with Isaac Lab policy (experimental), role: source_alternative}
       - {id: asset_anymal, label: URDF source variant, role: source_alternative}
   - id: universal_robots_ur5
     name: Universal Robots UR5

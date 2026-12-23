@@ -1150,7 +1150,7 @@ class SimulationLauncherGui(tk.Tk):
         reverse_button.grid(row=2, column=1, sticky="ew", padx=2, pady=2)
         self._bind_drive_button(reverse_button, -1.0, 0.0)
 
-        ttk.Label(self.drone_actions_host, text='Check takeoff clearance, then Takeoff.\nClick a direction to latch it on; click again to release and slow to a hold. The button stays highlighted. Stop/Space clears every direction.', wraplength=310).grid(row=0, column=0, columnspan=3, sticky='w', pady=(0, 8))
+        ttk.Label(self.drone_actions_host, text='PX4: check takeoff clearance, then Takeoff. Native MuJoCo quadrotor: Altitude Up takes off.\nClick a direction to latch it on; click again to release and slow to a hold. The button stays highlighted. Stop/Space clears every direction.', wraplength=310).grid(row=0, column=0, columnspan=3, sticky='w', pady=(0, 8))
         drone_drive = ttk.Frame(self.drone_actions_host)
         drone_drive.grid(row=1, column=0, columnspan=3, sticky='ew', pady=(0, 8))
         self.drone_drive_widgets = {}
@@ -1186,7 +1186,6 @@ class SimulationLauncherGui(tk.Tk):
             button.grid(row=0,column=column,sticky='ew',padx=2,pady=2)
             self.drive_altitude_widgets[sign] = button
             self._configure_latch_button(button)
-            self.flight_buttons.append(button)
             add_tooltip(button,'Click to climb or descend; click again to slow to a hover. Stop/Space stops altitude changes.')
 
         speed_frame = ttk.Frame(self.drive_limits_host)
@@ -2500,6 +2499,12 @@ class SimulationLauncherGui(tk.Tk):
                 and self.simulator_var.get() in self._robot_config().get('supported_simulators',('mujoco',))
                 and self.simulator_var.get() in ('mujoco','pybullet','isaac','gazebo') and self.launch_kind_var.get() == 'simulation')
 
+    def _vertical_drive_selectable(self):
+        """PX4 flight, or a quadrotor flown by its native MuJoCo velocity controller."""
+        return (self._flight_selectable() or
+                (self._native_policy_selectable() and self.native_policy_var.get()
+                 and 'native_flight' in (self._robot_config().get('features') or [])))
+
     def _flight_action(self, action):
         if not self._flight_selectable():
             return
@@ -2756,11 +2761,13 @@ class SimulationLauncherGui(tk.Tk):
                 ["!disabled"] if self._lateral_drive_selectable() else ["disabled"])
         for button in self.flight_buttons:
             button.state(['!disabled'] if self._flight_selectable() else ['disabled'])
+        for button in self.drive_altitude_widgets.values():
+            button.state(['!disabled'] if self._vertical_drive_selectable() else ['disabled'])
         drive_unavailable = self._extension_drive_unavailable()
         for button in self._drive_widgets():
             button.state(['disabled'] if drive_unavailable else ['!disabled'])
         for button in self.drone_drive_widgets.values():
-            button.state(['!disabled'] if self._flight_selectable() else ['disabled'])
+            button.state(['!disabled'] if self._vertical_drive_selectable() else ['disabled'])
         self.drive_input_checkbox.state(['disabled'] if drive_unavailable else ['!disabled'])
         if drive_unavailable:
             if self.drive_input_enabled.get() or self.drive_repeat_job is not None:
@@ -2768,6 +2775,8 @@ class SimulationLauncherGui(tk.Tk):
             self.drive_status_var.set('Base Drive controller pending for this imported model')
         if not self._lateral_drive_selectable():
             self.drive_strafe_buttons.clear()
+        if not self._vertical_drive_selectable():
+            self.drive_altitude_buttons.clear()
 
         # Clear cached compatibility results (robot/mode/map changed)
         self._compat_cache.clear()
@@ -3452,7 +3461,7 @@ class SimulationLauncherGui(tk.Tk):
         self._schedule_drive()
 
     def _start_altitude(self, sign):
-        if not self._flight_selectable():
+        if not self._vertical_drive_selectable():
             return
         self.drive_stop_latched = False
         if sign in self.drive_altitude_buttons:
@@ -3521,7 +3530,7 @@ class SimulationLauncherGui(tk.Tk):
             msg = Twist()
             msg.linear.x = float(linear)
             msg.linear.y = float(lateral)
-            msg.linear.z = float(vertical) if self._flight_selectable() else 0.0
+            msg.linear.z = float(vertical) if self._vertical_drive_selectable() else 0.0
             msg.angular.z = float(angular)
             try:
                 self.cmd_vel_pub.publish(msg)
@@ -3539,7 +3548,7 @@ class SimulationLauncherGui(tk.Tk):
             "/key_vel",
             "geometry_msgs/msg/Twist",
             f"{{linear: {{x: {float(linear):.3f}, y: {float(lateral):.3f}, "
-            f"z: {float(vertical) if self._flight_selectable() else 0.0:.3f}}}, "
+            f"z: {float(vertical) if self._vertical_drive_selectable() else 0.0:.3f}}}, "
             f"angular: {{z: {float(angular):.3f}}}}}",
         ]
         subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=subprocess_env())
@@ -3628,7 +3637,7 @@ class SimulationLauncherGui(tk.Tk):
         # disabled otherwise, so this also covers a stale latch.
         strafe_input = (sum(self.drive_strafe_buttons)
                         if self._lateral_drive_selectable() else 0.0)
-        vertical_input = sum(self.drive_altitude_buttons) if self._flight_selectable() else 0.0
+        vertical_input = sum(self.drive_altitude_buttons) if self._vertical_drive_selectable() else 0.0
         if self.drive_input_enabled.get():
             linear_input += int("w" in self.drive_keys) - int("s" in self.drive_keys)
             angular_input += int("a" in self.drive_keys) - int("d" in self.drive_keys)

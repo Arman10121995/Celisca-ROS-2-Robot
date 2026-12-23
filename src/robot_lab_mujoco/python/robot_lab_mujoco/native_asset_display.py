@@ -326,6 +326,14 @@ class NativeAssetDisplay(Node):
                 from robot_lab_mujoco.booster_policy import NativeBoosterPolicy as Locomotion
             elif kind == 'playground':
                 from robot_lab_mujoco.playground_policy import NativePlaygroundPolicy as Locomotion
+            elif kind == 'fourier':
+                from robot_lab_mujoco.fourier_policy import NativeFourierPolicy as Locomotion
+            elif kind == 'isaaclab':
+                from robot_lab_mujoco.isaaclab_policy import NativeIsaacLabPolicy as Locomotion
+            elif kind == 'omni_drive':
+                from robot_lab_mujoco.omni_drive import NativeOmniDrive as Locomotion
+            elif kind == 'flight':
+                from robot_lab_mujoco.native_flight import NativeFlight as Locomotion
             else:
                 raise ValueError('Unknown native locomotion controller: '+kind)
             self.locomotion = Locomotion(self.model, self.data, policy_config,
@@ -333,8 +341,10 @@ class NativeAssetDisplay(Node):
             # Initial/reset pose only: subsequent movement uses native actuators.
             self.data.qpos[self.locomotion.qpos] = self.locomotion.nominal
             mujoco.mj_forward(self.model, self.data)
+            vertical = getattr(self.locomotion, 'accepts_vertical', False)
             self.create_subscription(Twist, '/robot_lab_controller/cmd_vel_unstamped',
-                lambda msg: self.locomotion.receive(msg.linear.x, msg.linear.y, msg.angular.z), 1)
+                lambda msg: self.locomotion.receive(msg.linear.x, msg.linear.y, msg.angular.z,
+                                                    *([msg.linear.z] if vertical else [])), 1)
             self.create_service(Trigger, '/robot_lab/reset', self.reset)
             self.locomotion_pub = self.create_publisher(String, '/robot_lab/locomotion/state', 10)
             self.hold = False

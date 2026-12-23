@@ -31,6 +31,12 @@ def catalog():
     ('asset_fetch', 'Mobile manipulators', 'Single arm on mobile base'),
     ('asset_pr2', 'Mobile manipulators', 'Dual arm on mobile base'),
     ('px4_x500', 'Drones', 'Quadrotor'),
+    ('controlled_skydio_x2', 'Drones', 'Quadrotor'),
+    ('controlled_crazyflie_2', 'Drones', 'Quadrotor'),
+    ('policy_fourier_n1', 'Legged robots', 'Two legs'),
+    ('policy_pnd_adam_lite', 'Legged robots', 'Two legs'),
+    ('policy_isaaclab_spot', 'Legged robots', 'Four legs'),
+    ('policy_isaaclab_anymal_c', 'Legged robots', 'Four legs'),
 ])
 def test_reviewed_families_have_specific_structural_labels(catalog, model, category, subtype):
     taxonomy, _profiles = catalog
@@ -38,6 +44,13 @@ def test_reviewed_families_have_specific_structural_labels(catalog, model, categ
     assert (labels['category'], labels['subtype']) == (category, subtype)
     assert taxonomy.matches(model, category, subtype)
     assert not taxonomy.matches(model, 'Unclassified', subtype)
+
+
+def test_every_grouped_variant_is_classified(catalog):
+    taxonomy, _profiles = catalog
+    grouped = [name for family in taxonomy.groups.groups for name in taxonomy.groups.members(family)]
+    unclassified = {name for name in grouped if taxonomy.classify(name)['category'] == 'Unclassified'}
+    assert grouped and unclassified <= {'new_unreviewed_robot'}
 
 
 def test_partial_robot_is_a_component_and_does_not_inherit_parent_locomotion(catalog):

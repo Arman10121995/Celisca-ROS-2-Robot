@@ -575,3 +575,7 @@ choices.
 | 12-23 | R5.3 | Accept the done-when with one fall in 17 walk starts on record | The long holds pass 3/3 and the fall is reported wherever the result is; its cause was not found |
 | 12-23 | R3.6 | Take the published MuJoCo Playground policies for five robots, and keep them in MuJoCo Display | They run on the exact training models; they read true base velocity, so SLAM and Nav2 claims would not carry over |
 | 12-23 | R3.6 | Keep the G1 drift and the Go1 dead zone as measured instead of adding a correction | Both also appear in the untouched upstream scene, and the limits are stated where the robots are documented |
+| 12-23 | R3.6 | Write small lab controllers for the soccer kit and the two Menagerie drones, on true simulator state | Their models ship no controller, and PX4 already covers the drones used for missions |
+| 12-23 | R3.6 | Use NVIDIA's Isaac Lab checkpoints for Spot and ANYmal B/C, download-only | No other published policy fits these models. The files have no licence of their own, so the lab does not redistribute them |
+| 12-23 | R3.6 | Replace Menagerie's soft foot contact with the MuJoCo default for these three | The policies were trained on rigid contact; with the soft feet the shins dragged on the floor |
+| 12-23 | R3.6 | Leave Cassie display-only | NVIDIA's policy drives the tarsus joints, which passive springs move on the real robot and in the model |

@@ -84,11 +84,11 @@ classes:
   - category: Mobile robots
     subtype: Omnidirectional base
     tags: [Robot soccer]
-    members: [menagerie_robot_soccer_kit]
+    members: [robot_soccer_kit]
   - category: Legged robots
     subtype: Four legs
     tags: [Quadruped]
-    members: [unitree_a1, unitree_aliengo, unitree_b1, unitree_b2, unitree_go1, unitree_go2, anymal, barkour, menagerie_boston_dynamics_spot]
+    members: [unitree_a1, unitree_aliengo, unitree_b1, unitree_b2, unitree_go1, unitree_go2, anymal, barkour, boston_dynamics_spot]
   - category: Legged robots
     subtype: Four legs and wheels
     tags: [Quadruped, Wheeled legs]
@@ -96,7 +96,7 @@ classes:
   - category: Legged robots
     subtype: Two legs
     tags: [Humanoid]
-    members: [bhl, unitree_g1, unitree_h1, nasa_r2, nasa_valkyrie, toddlerbot, menagerie_apptronik_apollo, menagerie_berkeley_humanoid, menagerie_booster_t1, menagerie_fourier_n1, menagerie_pndbotics_adam_lite, menagerie_robotis_op3, asset_ginger_robot_gingerurdf]
+    members: [bhl, unitree_g1, unitree_h1, nasa_r2, nasa_valkyrie, toddlerbot, apptronik_apollo, berkeley_humanoid, booster_t1, fourier_n1, pndbotics_adam_lite, menagerie_robotis_op3, asset_ginger_robot_gingerurdf]
   - category: Legged robots
     subtype: Two legs
     tags: [Biped]
@@ -106,13 +106,17 @@ classes:
     tags: [Robot arm]
     members: [franka_panda, franka_fr3, kuka_iiwa, kinova_arms, universal_robots_ur5, universal_robots_ur10, flexiv_rizon, unitree_z1, menagerie_agilex_piper, menagerie_arx_l5, menagerie_dynamixel_2r, menagerie_i2rt_yam, menagerie_low_cost_robot_arm, menagerie_rethink_robotics_sawyer, menagerie_robotis_omy_3m, menagerie_robotstudio_so101, menagerie_seeed_rebot_devarm, menagerie_trossen_vx300s, menagerie_trossen_wx250s, menagerie_trossen_wxai, menagerie_trs_so_arm100, menagerie_ufactory_lite6, menagerie_ufactory_xarm7]
   - category: Manipulators
+    subtype: Single arm
+    tags: [Robot arm, Robot hand]
+    members: [asset_allegro_fer, asset_leap_fer, asset_robotiq_fer, asset_umi_fer, asset_shadow_ur10e, asset_dexee_ur10e]
+  - category: Manipulators
     subtype: Dual arm
     tags: [Two manipulators, Bimanual]
     members: [asset_yumi, menagerie_aloha]
   - category: Mobile manipulators
     subtype: Single arm on mobile base
     tags: [Mobile base, Robot arm]
-    members: [asset_fetch, stretch, menagerie_google_robot, menagerie_stanford_tidybot]
+    members: [asset_fetch, asset_hello_stretch3, pal_tiago, stretch, menagerie_google_robot, menagerie_stanford_tidybot]
   - category: Mobile manipulators
     subtype: Arm on omnidirectional base
     tags: [Elephant Robotics, Mecanum base, Six-axis arm, Official CAD, Declared arm estimates, Experimental control]
@@ -124,11 +128,11 @@ classes:
   - category: Hands and components
     subtype: Dexterous hand
     tags: [Robot hand]
-    members: [menagerie_shadow_dexee, menagerie_wonik_allegro, menagerie_shadow_hand]
+    members: [menagerie_shadow_dexee, menagerie_wonik_allegro, menagerie_shadow_hand, asset_allegro_bench, asset_leap_bench, asset_shadow_bench, asset_dexee_bench]
   - category: Hands and components
     subtype: Gripper
     tags: [Component]
-    members: [menagerie_robotiq_2f85, menagerie_robotiq_2f85_v4, menagerie_umi_gripper]
+    members: [menagerie_robotiq_2f85, menagerie_robotiq_2f85_v4, menagerie_umi_gripper, asset_robotiq_bench, asset_umi_bench]
   - category: Hands and components
     subtype: Foot component
     tags: [Component]
@@ -136,7 +140,7 @@ classes:
   - category: Drones
     subtype: Quadrotor
     tags: [Aerial]
-    members: [px4_x500, px4_iris, quadrotor_sitl, menagerie_bitcraze_crazyflie_2, menagerie_skydio_x2]
+    members: [px4_x500, px4_iris, quadrotor_sitl, crazyflie_2, skydio_x2]
   - category: Reference models
     subtype: Biological reference
     tags: [Reference only]

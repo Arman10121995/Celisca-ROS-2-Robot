@@ -77,7 +77,7 @@ visible on the right. Panels scroll to keep limits and options accessible.
      Use the [X500 guide](px4_x500.md) for the measured Flight workflow.
 
 October 9 adds explicit experimental options under Launch's advanced setup:
-**Native walking policy**, **Native joint controls** and **Native mobile
+**Native locomotion**, **Native joint controls** and **Native mobile
 controls / Native workflow**. The run command autofills their controller flags.
 They expose implemented candidates with pending validation; they do not
 promote measured support or enable a robot without a compatible controller.

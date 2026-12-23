@@ -238,6 +238,48 @@ sources:
   entries:
   - rss2025/mujoco_playground/experimental/sim2sim
   - rss2025/mujoco_playground/_src/locomotion
+- id: pnd_rl_gym
+  kind: robot
+  repository: https://github.com/pndbotics/pnd_rl_gym
+  revision: 002c1a499c84419d14c05164b123aeac79c596bd
+  status: integration_implemented
+  license_note: BSD-3-Clause root license retained; vendor Adam Lite 12-DOF model, deploy config and TorchScript walking policy (deploy/pre_train/adam_lite_12dof/confirm.pt), native torque control, experimental
+  entries:
+  - deploy
+  - resources/robots/adam_lite
+  - LICENSE
+- id: fourier_n1_mujoco
+  kind: robot
+  repository: https://github.com/FFTAI/Wiki-GRx-Mujoco
+  revision: 5c30ece8683a3fe48f903adfa5bb355f6bfb2c9c
+  status: integration_implemented
+  license_note: LGPL-3.0 root license retained and files left unmodified on the SSD (branch FourierN1); vendor N1 model and TorchScript walking policy, controller values read from its mjsim.py, experimental
+  entries:
+  - robots/N1
+  - src/wiki_grx_mujoco
+  - LICENSE
+- id: isaaclab
+  kind: robot
+  repository: https://github.com/isaac-sim/IsaacLab
+  revision: 3c6e67bb5c7ada942a6d1884ab69338f57596f77
+  status: integration_implemented
+  license_note: Isaac Lab v2.3.0 configs are BSD-3-Clause. The velocity checkpoints and the ANYdrive actuator network are NVIDIA Isaac Sim assets without a licence file of their own; downloaded by checksum to the SSD, never redistributed here. Used for the Menagerie Spot, ANYmal B and ANYmal C, experimental
+  entries:
+  - source/isaaclab_assets/isaaclab_assets/robots
+  - source/isaaclab_tasks/isaaclab_tasks/manager_based/locomotion/velocity
+  files:
+  - id: Anymal-B
+    url: https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/IsaacLab/PretrainedCheckpoints/rsl_rl/Isaac-Velocity-Flat-Anymal-B-v0/checkpoint.pt
+    sha256: fc9800cb94e7344022e5fda5d22e1ee8d7528ca21e31977b8bb4dcd26fa52795
+  - id: Anymal-C
+    url: https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/IsaacLab/PretrainedCheckpoints/rsl_rl/Isaac-Velocity-Flat-Anymal-C-v0/checkpoint.pt
+    sha256: 0a390f3cff1691c44d52d3fd78d6e36cad712d39c9c935a205f79173bfbac304
+  - id: Spot
+    url: https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/IsaacLab/PretrainedCheckpoints/rsl_rl/Isaac-Velocity-Flat-Spot-v0/checkpoint.pt
+    sha256: 70eeec9665a6db0383dc2e573faf0c6cac7ccc8e3517e68c904f24f9c81ff9db
+  - id: anydrive_3_lstm
+    url: https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/IsaacLab/ActuatorNets/ANYbotics/anydrive_3_lstm_jit.pt
+    sha256: 21e596737788d7328f28513643e88775a62ef60bf31bdbd0b8fc796928bdb135
 - id: turtlebot3_simulation_vendor
   kind: robot_dependency
   repository: https://github.com/ROBOTIS-GIT/turtlebot3_simulations

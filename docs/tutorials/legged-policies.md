@@ -373,6 +373,40 @@ The policies read the simulator's true base velocity, which a real robot cannot.
 been tested with SLAM, Nav2, terrain or pushes.
 [Receipt](../status/evidence/r36-playground-policies-2026-12-23/README.md).
 
+## Adam Lite and Fourier N1 with their vendors' policies (MuJoCo, Display)
+
+```bash
+python3 scripts/provision_native_motion.py --robot all --download
+```
+
+This installs `policy_pnd_adam_lite` and `policy_fourier_n1`. It also installs a driving soccer
+robot and two flying drones, which [native controls](native-controls.md#soccer-robot-and-drones)
+describes. Start them like the Playground robots above.
+
+- **Adam Lite** steps about half a metre forward when it starts, walks at 60 to 70 % of the
+  commanded speed and turns at about half.
+- **Fourier N1** follows forward commands closely and turns slightly slower than asked.
+
+[Receipt](../status/evidence/r36-native-motion-2026-12-23/README.md).
+
+## Spot and ANYmal B/C with NVIDIA's policies (MuJoCo, Display)
+
+```bash
+python3 scripts/provision_isaaclab_locomotion.py --robot all --download
+```
+
+This installs `policy_isaaclab_spot`, `policy_isaaclab_anymal_b` and `policy_isaaclab_anymal_c`.
+The policy files are downloaded from NVIDIA and have no licence file of their own, so do not
+redistribute them. Start the robots like the Playground robots above.
+
+- **ANYmal C** follows commands best.
+- **ANYmal B** hardly turns on the spot. Turn while walking.
+- **Spot** ignores sideways commands and speeds around 0.12 m/s. Use 0.25 m/s or more. It drifts
+  to the left while walking.
+- Both ANYmals spawn facing −x.
+
+[Receipt](../status/evidence/r36-isaaclab-policies-2026-12-23/README.md).
+
 ## Limits (read before trusting it)
 
 The walks above are flat-ground velocity screens; the navigation results

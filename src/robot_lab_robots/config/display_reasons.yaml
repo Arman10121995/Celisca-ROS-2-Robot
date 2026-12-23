@@ -712,6 +712,8 @@ menagerie_agility_cassie:
 menagerie_anybotics_anymal_b:
   code: needs_locomotion_policy
   controllable_variants:
+  - policy_isaaclab_anymal_b
+  - policy_isaaclab_anymal_c
   - asset_anymal
   facts:
     actuators:
@@ -726,10 +728,13 @@ menagerie_anybotics_anymal_b:
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
     for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
-    this family (a different source model): URDF source variant (asset_anymal).'
+    this family (a different source model): ANYmal B with Isaac Lab policy (experimental) (policy_isaaclab_anymal_b),
+    ANYmal C with Isaac Lab policy (experimental) (policy_isaaclab_anymal_c), URDF source variant (asset_anymal).'
 menagerie_anybotics_anymal_c:
   code: needs_locomotion_policy
   controllable_variants:
+  - policy_isaaclab_anymal_b
+  - policy_isaaclab_anymal_c
   - asset_anymal
   facts:
     actuators:
@@ -744,7 +749,8 @@ menagerie_anybotics_anymal_c:
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
     for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
-    this family (a different source model): URDF source variant (asset_anymal).'
+    this family (a different source model): ANYmal B with Isaac Lab policy (experimental) (policy_isaaclab_anymal_b),
+    ANYmal C with Isaac Lab policy (experimental) (policy_isaaclab_anymal_c), URDF source variant (asset_anymal).'
 menagerie_apptronik_apollo:
   code: needs_locomotion_policy
   controllable_variants:
@@ -783,6 +789,8 @@ menagerie_berkeley_humanoid:
     source model): MuJoCo Playground policy model (experimental) (policy_playground_berkeley_humanoid).'
 menagerie_bitcraze_crazyflie_2:
   code: needs_flight_controller
+  controllable_variants:
+  - controlled_crazyflie_2
   facts:
     actuators:
       motor: 4
@@ -795,7 +803,8 @@ menagerie_bitcraze_crazyflie_2:
     transmissions: 0
     wheels: 0
   reason: 'A free-flying vehicle with 4 thrust actuators: it needs a flight controller and state estimate (PX4 or
-    the vendor''s); none is provisioned for this model.'
+    the vendor''s); none is provisioned for this model. Controllable variant in this family (a different source
+    model): Velocity flight controller (experimental) (controlled_crazyflie_2).'
 menagerie_booster_t1:
   code: needs_locomotion_policy
   controllable_variants:
@@ -818,6 +827,8 @@ menagerie_booster_t1:
     MuJoCo Playground policy model (experimental) (policy_playground_booster_t1).'
 menagerie_boston_dynamics_spot:
   code: needs_locomotion_policy
+  controllable_variants:
+  - policy_isaaclab_spot
   facts:
     actuators:
       position: 12
@@ -830,7 +841,8 @@ menagerie_boston_dynamics_spot:
     transmissions: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Isaac Lab policy model (experimental) (policy_isaaclab_spot).'
 menagerie_flybody:
   code: needs_base_controller
   facts:
@@ -849,6 +861,8 @@ menagerie_flybody:
     a balance/base controller for this model, which is not provisioned.'
 menagerie_fourier_n1:
   code: needs_locomotion_policy
+  controllable_variants:
+  - policy_fourier_n1
   facts:
     actuators:
       motor: 23
@@ -861,7 +875,8 @@ menagerie_fourier_n1:
     transmissions: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Vendor model with vendor policy (experimental) (policy_fourier_n1).'
 menagerie_google_barkour_v0:
   code: needs_locomotion_policy
   facts:
@@ -928,6 +943,8 @@ menagerie_ms_human_700:
     (gravity compensation, impedance), not position jogging.
 menagerie_pndbotics_adam_lite:
   code: needs_locomotion_policy
+  controllable_variants:
+  - policy_pnd_adam_lite
   facts:
     actuators:
       motor: 25
@@ -940,9 +957,12 @@ menagerie_pndbotics_adam_lite:
     transmissions: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): pnd_rl_gym legs with vendor policy (experimental) (policy_pnd_adam_lite).'
 menagerie_robot_soccer_kit:
   code: needs_base_controller
+  controllable_variants:
+  - controlled_robot_soccer_kit
   facts:
     actuators:
       position: 1
@@ -956,7 +976,8 @@ menagerie_robot_soccer_kit:
     transmissions: 0
     wheels: 3
   reason: 'A floating-base model with 65 joints: its servos alone cannot keep it upright or move its base; it needs
-    a balance/base controller for this model, which is not provisioned.'
+    a balance/base controller for this model, which is not provisioned. Controllable variant in this family (a different
+    source model): Omnidirectional velocity drive (experimental) (controlled_robot_soccer_kit).'
 menagerie_robotis_op3:
   code: needs_locomotion_policy
   facts:
@@ -974,6 +995,8 @@ menagerie_robotis_op3:
     for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
 menagerie_skydio_x2:
   code: needs_flight_controller
+  controllable_variants:
+  - controlled_skydio_x2
   facts:
     actuators:
       motor: 4
@@ -986,7 +1009,8 @@ menagerie_skydio_x2:
     transmissions: 0
     wheels: 0
   reason: 'A free-flying vehicle with 4 thrust actuators: it needs a flight controller and state estimate (PX4 or
-    the vendor''s); none is provisioned for this model.'
+    the vendor''s); none is provisioned for this model. Controllable variant in this family (a different source
+    model): Velocity flight controller (experimental) (controlled_skydio_x2).'
 menagerie_toddlerbot_2xc:
   code: needs_locomotion_policy
   facts:
