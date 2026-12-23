@@ -372,7 +372,8 @@ For the Allegro the module is `allegro_transport`, for the Shadow `shadow_bench`
   **Block transport**. **Run transport** starts the same cycle and shows its current stage, then the verdict and the
   placing error; the report and log go to `hand_transport/` in the runtime folder. While it runs the page's other motion
   controls are off. Stop, leaving the page, a changed selection or lost feedback ends the cycle first and then holds the
-  measured joints. Each launch allows one run, because the block has moved afterwards: restart the simulation for another.
+  measured joints. Each launch allows one run, because the block has moved afterwards: restart the simulation for another. A stopped
+  hand may drop the block. `scripts/qualify_hand_transport_gui.py` repeats this on a virtual display.
 - **The arm.** The FER is written from franka_description's own YAML (kinematics, limits, inertials) and meshes,
   without its gripper; servos follow the lab rule from the source limits and home is Franka's `ready` pose. The UR10e
   is written the same way from Universal Robots' `ur_description` (BSD-3-Clause). It carries the Shadow, which is

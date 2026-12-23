@@ -49,6 +49,22 @@ The LEAP and Shadow transports were repeated once per backend on this runner and
 ([LEAP](../r58-leap-arm-transport-2026-12-23/README.md#recheck-with-the-heartbeat-kept-during-planning),
 [Shadow](../r58-shadow-arm-transport-2026-12-23/README.md#recheck-with-the-heartbeat-kept-during-planning)).
 
+## From the GUI
+
+`scripts/qualify_hand_transport_gui.py` opens the real window on a virtual display, selects the robot, its map and
+Display, presses Run and then **Run transport** (`run_gui.sh`). One run each:
+
+| Run | Result |
+|---|---|
+| Allegro, PyBullet | pass: block moved 306 mm, set down 0.6 mm from its target |
+| Allegro, Isaac | pass: 303 mm, 2.7 mm |
+| LEAP, PyBullet | pass: 302 mm, 0.5 mm |
+| Shadow, PyBullet | pass: 304 mm, 0.5 mm |
+| Allegro, PyBullet, **Stop transport** during the carry | pass: the cycle ended and no joint moved more than 0.00005 rad afterwards |
+
+After each full cycle the panel refused a second run, as intended. The LEAP and Shadow were not run from the GUI on
+Isaac. The stop run judges the arm only: a stopped hand holds its measured angles, so it may drop the block.
+
 ## Limits
 
 - One block, one pair of posts, one speed.
@@ -57,6 +73,7 @@ The LEAP and Shadow transports were repeated once per backend on this runner and
 
 ## Files
 
-- `run_case.sh <simulator> <tag> [cycle options]`, `results/`, `progress.txt`, `design/`.
+- `run_case.sh <simulator> <tag> [cycle options]`, `run_gui.sh`, `results/` (`gui-*` from the window),
+  `progress.txt`, `design/`.
 - `--trace FILE` on `scripts/hand_transport_cycle.py` records the block and every joint at each step.
 - Logs: `/workspace/molar/robot_lab_runtime/r58-allegro-transport-20261223/lab/`.

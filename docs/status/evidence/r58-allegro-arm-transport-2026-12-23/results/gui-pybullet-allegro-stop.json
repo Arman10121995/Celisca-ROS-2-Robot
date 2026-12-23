@@ -1,0 +1,36 @@
+{
+ "robot": "asset_allegro_fer",
+ "simulator": "pybullet",
+ "map": "allegro_fer_transport",
+ "stop_at": "carry",
+ "steps": [
+  {
+   "reached": "Run transport enabled",
+   "wall_s": 5.56
+  },
+  {
+   "reached": "cycle started",
+   "wall_s": 8.65
+  },
+  {
+   "reached": "carry",
+   "wall_s": 63.45
+  },
+  {
+   "pressed": "Stop transport",
+   "stage": "carry",
+   "wall_s": 63.57
+  },
+  {
+   "reached": "shutdown",
+   "wall_s": 73.13
+  }
+ ],
+ "passed": true,
+ "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_allegro_fer simulator:=pybullet use_sim_time:=true map_name:=allegro_fer_transport world_package:=robot_lab_maps world_name:=allegro_fer_transport world_path:=maps/allegro_fer_transport/worlds/allegro_fer_transport.world map_yaml:=maps/allegro_fer_transport/maps/map.yaml mode:=display gui:=false perception:=none",
+ "cycle_directory": "/workspace/molar/robot_lab_runtime/hand_transport/asset_allegro_fer-pybullet-20261223-143814",
+ "joint_change_rad": 4.522666324422342e-05,
+ "cycle_ended": true,
+ "status": "Stopped \u00b7 carry\n/workspace/molar/robot_lab_runtime/hand_transport/asset_allegro_fer-pybullet-20261223-143814",
+ "launch_returncode": 0
+}
