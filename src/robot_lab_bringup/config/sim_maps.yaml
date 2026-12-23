@@ -1032,6 +1032,15 @@ maps:
       has_2d_map: false
     spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
     notes: Robotiq arm transport (R5.8, 2026-12-23) - the Franka FER arm carrying the bench Robotiq 2F-85 (asset_robotiq_fer) at the origin; a loose 40 mm, 100 g cube on a 30 mm post at (0.45, -0.15) and an empty post at (0.45, 0.15), both 0.2 m tall. Free body on PyBullet and Isaac. Lab fixture, not a calibrated workcell.
+  umi_fer_transport:
+    gazebo:
+      world_name: umi_fer_transport
+      world_package: robot_lab_maps
+      world_path: maps/umi_fer_transport/worlds/umi_fer_transport.world
+    map:
+      has_2d_map: false
+    spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
+    notes: UMI arm transport (R5.8, 2026-12-23) - the Franka FER arm carrying the bench UMI gripper (asset_umi_fer) at the origin; a loose 40 mm, 100 g cube on a 12 mm post at (0.45, -0.15) and an empty post at (0.45, 0.15), both 0.2 m tall. Free body on PyBullet and Isaac. Lab fixture, not a calibrated workcell.
   shadow_ur10e_transport:
     gazebo:
       world_name: shadow_ur10e_transport
@@ -1068,6 +1077,15 @@ maps:
       has_2d_map: false
     spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
     notes: Robotiq 2F-85 bench (R5.8, 2026-12-23) - the bench-mounted gripper (asset_robotiq_bench) at the origin, fingers down, opening along y; a loose 40 mm, 100 g cube on a 12 mm post at (0.032, 0), its centre 145 mm under the gripper root at the lowest lift. Free body on PyBullet and Isaac. Lab fixture, not a calibrated workcell.
+  umi_bench:
+    gazebo:
+      world_name: umi_bench
+      world_package: robot_lab_maps
+      world_path: maps/umi_bench/worlds/umi_bench.world
+    map:
+      has_2d_map: false
+    spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
+    notes: UMI gripper bench (R5.8, 2026-12-23) - the bench-mounted gripper (asset_umi_bench) at the origin, fingers down, opening along y; a loose 40 mm, 100 g cube on a 12 mm post at (0.118, 0), its centre 175 mm under the gripper root at the lowest lift. Free body on PyBullet and Isaac. Lab fixture, not a calibrated workcell.
   stretch_side_reach:
     gazebo:
       world_name: stretch_side_reach

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install a pinned hand on the lab bench lift for the URDF backends (R5.8): allegro, leap, shadow or robotiq."""
+"""Install a pinned hand on the lab bench lift for the URDF backends (R5.8): allegro, leap, shadow, robotiq or umi."""
 import argparse
 import fcntl
 import hashlib
@@ -90,6 +90,23 @@ HANDS = dict(
         notes=('Robotiq 2F-85 from Robotiq\'s robotiq-ros (BSD-3-Clause) on a lab bench lift for PyBullet and Isaac. '
                'Source links, limits, inertias and meshes; one declared lab knuckle servo drives the five mimic joints. '
                'Grasp cycle on the robotiq_bench fixture: docs/status/evidence/r58-robotiq-urdf-2026-12-23/README.md.')),
+    umi=dict(
+        module='umi_bench', name='asset_umi_bench', source='mujoco_menagerie', entry='umi_gripper/umi_gripper.xml',
+        license_file='umi_gripper/LICENSE', license_phrases=('Copyright (c) 2023 Columbia Artificial Intelligence and Robotics Lab', 'Permission is hereby granted'),
+        repository_license={}, license='MIT (umi_gripper directory, Columbia Artificial Intelligence and Robotics Lab)',
+        entity_license='MIT (MuJoCo Menagerie umi_gripper, Columbia Artificial Intelligence and Robotics Lab)', date='2026-12-23',
+        title='UMI gripper (bench, URDF)',
+        changes=[
+            'Source UMI gripper base, finger holders, slides, ranges, damping, finger inertias and collision meshes, read from the Menagerie MJCF as data; its six free positioning joints, screws, mirrors, markers and the 100 N/m slide springs left out, the base inertia taken from the compiled model',
+            'Lab bench: a fixed post anchored to world and one prismatic lift (0-0.10 m, 100 N, 0.1 m/s), gripper pointing down and opening along world y',
+            'Each finger slide servo declares %.2f N (the source declares none), kp 40 x effort, kd 8 x sqrt(effort), 0.05 m/s; the source drives both slides equally through one tendon',
+            'Grip channels (bounded squeeze across Stop): %s',
+            'Isaac adds the source joint armature (0.1 kg) on both slides',
+            'No MuJoCo world for this bench; the native Menagerie UMI gripper remains the MuJoCo hand'],
+        notes=('UMI gripper from MuJoCo Menagerie (MIT) on a lab bench lift for PyBullet and Isaac. '
+               'Source links, slides, inertias and collision meshes; two equal declared lab slide servos. '
+               'Grasp cycle on the umi_bench fixture: docs/status/evidence/r58-umi-urdf-2026-12-23/README.md. '
+               'The MuJoCo UMI gripper is the separate native Menagerie hand.')),
 )
 
 

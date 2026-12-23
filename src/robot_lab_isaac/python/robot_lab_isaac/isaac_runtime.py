@@ -856,7 +856,7 @@ def _load_stl(path):
 def _author_articulation_drives(stage, joints, armature=None):
     """Optional bounded linear/angular drives; preserve passive caster joints.
 
-    ``armature`` ({joint: kg m^2}, isaac_joint_armature) adds declared rotor inertia: without it PhysX left the
+    ``armature`` ({joint: kg m^2, or kg on a slide}, isaac_joint_armature) adds declared rotor inertia: without it PhysX left the
     Shadow Hand's 17 g middle links 0.25 rad under their Home targets at 32 solver iterations (2026-12-21)."""
     from pxr import PhysxSchema, Usd, UsdPhysics
     armature = armature or {}

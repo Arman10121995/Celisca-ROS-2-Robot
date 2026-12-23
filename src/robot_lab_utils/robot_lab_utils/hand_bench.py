@@ -1,7 +1,7 @@
 """Source robot hands on a lab bench lift, for the URDF backends (R5.8; Allegro 2026-12-10, LEAP 2026-12-17,
 Shadow 2026-12-21).
 
-The source hand is unchanged apart from its names: its revolute joints, limits, inertias and collisions are kept,
+The source hand is unchanged apart from its names: its joints, limits, inertias and collisions are kept,
 and its link and joint names are made valid identifiers (Isaac's URDF importer renames dotted or numeric names and
 USD prim and material paths refuse them, 2026-12-10). A source that welds itself to its own 'world' link (the
 Shadow Hand) loses that link and joint, and its child becomes the hand root. The lab adds a fixed post anchored to 'world' (so every
@@ -36,6 +36,8 @@ class Hand:
     efforts: tuple = ()        # (joint, effort) pairs declared instead of `effort`, each at most the source limit
     source_world_joint: str = ''   # the source's fixed joint from its own 'world' link to the hand root, dropped
     couplings: tuple = ()      # (follower, master) joints one motor drives through the source's own unit <mimic>
+    home: tuple = ()           # (joint, position) pairs that differ from zero at home
+    spawn_at_home: bool = False   # start at home: the all-zero fingers would close into the object
     gear_erp: float = .1       # PyBullet gear stiffness of the couplings (its default; .9 is close to a rigid linkage)
 
     def identifier(self, name):
@@ -84,7 +86,7 @@ def prepared_hand(hand, source_urdf, mesh_root):
         if mimic is not None:
             mimic.set('joint', hand.identifier(mimic.get('joint')))
     joints = {j.get('name'): j for j in source.findall('joint')}
-    missing = [j for j in hand.finger_joints if j not in joints or joints[j].get('type') != 'revolute']
+    missing = [j for j in hand.finger_joints if j not in joints or joints[j].get('type') not in ('revolute', 'prismatic')]
     if missing:
         raise ValueError('%s source joints missing: %s' % (hand.label, missing))
     children = {j.find('child').get('link') for j in source.findall('joint')}
@@ -176,9 +178,15 @@ def hand_couplings(hand):
     return entries
 
 
-def hand_home(entries):
-    """Home of the hand joints: zero, or the nearest bound when the source range excludes zero."""
-    return {name: min(max(0., spec['lower']), spec['upper']) for name, spec in entries.items()}
+def hand_home(entries, declared=()):
+    """Home of the hand joints: the declared (joint, position) pairs, else zero, or the nearest bound when the source
+    range excludes zero."""
+    home = {name: min(max(0., spec['lower']), spec['upper']) for name, spec in entries.items()}
+    for name, value in declared:
+        if not entries[name]['lower'] <= value <= entries[name]['upper']:
+            raise ValueError('Home of %s is outside its source range' % name)
+        home[name] = float(value)
+    return home
 
 
 def articulation(hand, description):
@@ -187,7 +195,7 @@ def articulation(hand, description):
     entries = {LIFT: dict(servo(float(limit.get('effort')), limit.get('velocity')),
                           lower=float(limit.get('lower')), upper=float(limit.get('upper')))}
     entries.update(hand_servos(hand, description))
-    home = hand_home(entries)
+    home = hand_home(entries, hand.home)
     home[LIFT] = LIFT_RANGE[1]
     return dict(schema='robot_lab.urdf_articulation.v1', panel='arm', home=home, joints=entries,
-                **hand_couplings(hand), grip_joints=list(hand.grip))
+                **hand_couplings(hand), **(dict(spawn_at_home=True) if hand.spawn_at_home else {}), grip_joints=list(hand.grip))

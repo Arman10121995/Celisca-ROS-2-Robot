@@ -31,6 +31,7 @@ import subprocess
 import tempfile
 import threading
 import time
+import xml.etree.ElementTree as ET
 
 import rclpy
 
@@ -92,16 +93,18 @@ def _scale_position_drives(config):
         spec['kd'] *= math.sqrt(scale)
 
 
-def _isaac_joint_armature(config):
-    """Declared PhysX joint armature (kg m^2) for configured articulation joints and their coupled followers, as
-    mujoco_joint_armature."""
+def _isaac_joint_armature(config, urdf):
+    """Declared PhysX joint armature for configured articulation joints and their coupled followers, as
+    mujoco_joint_armature: at most 0.01 kg m^2 on a rotary joint, and 1 kg on a slide (the UMI fingers' source
+    0.1 kg, 2026-12-23)."""
     armature = config.get('isaac_joint_armature', {})
     if not isinstance(armature, dict):
         raise ValueError('isaac_joint_armature must map configured joints to values')
     names = {*config['joints'], *config.get('couplings', {})}
+    slides = {joint.get('name') for joint in ET.fromstring(urdf).findall('joint') if joint.get('type') == 'prismatic'}
     for name, value in armature.items():
         if (name not in names or type(value) not in (int, float) or not math.isfinite(value)
-                or not 0. <= value <= .01):
+                or not 0. <= value <= (1. if name in slides else .01)):
             raise ValueError(f'Invalid Isaac joint armature for {name}')
     return {name: float(value) for name, value in armature.items()}
 
@@ -965,7 +968,7 @@ class IsaacSpawner(Node):
                 from robot_lab_utils.urdf_articulation import ArticulationROS, URDFArticulation, gravity_loads
                 config = json.loads(articulation_config)
                 _scale_position_drives(config)
-                self._articulation_armature = _isaac_joint_armature(config)
+                self._articulation_armature = _isaac_joint_armature(config, urdf)
                 park_wheels = config.get('isaac_park_wheels', False)
                 if not isinstance(park_wheels, bool) or (park_wheels and len(self._drive.wheel_joints) != 2):
                     raise ValueError('isaac_park_wheels requires a boolean and a two-wheel drive')

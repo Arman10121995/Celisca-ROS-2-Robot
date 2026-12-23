@@ -45,7 +45,8 @@ ARMS = dict(
 # First arm mount of each hand: provisioning date and the evidence folder of its transport round.
 ROUNDS = {'allegro': ('2026-12-21', 'r58-arm-transport-2026-12-21'), 'leap': ('2026-12-23', 'r58-leap-arm-transport-2026-12-23'),
           'shadow': ('2026-12-23', 'r58-shadow-arm-transport-2026-12-23'),
-          'robotiq': ('2026-12-23', 'r58-robotiq-arm-transport-2026-12-23')}
+          'robotiq': ('2026-12-23', 'r58-robotiq-arm-transport-2026-12-23'),
+          'umi': ('2026-12-23', 'r58-umi-arm-transport-2026-12-23')}
 
 
 def _pinned(store, source_id, download):
@@ -117,7 +118,7 @@ def provision(store, hand, download=False):
     changes = [
         *spec_arm['changes'],
         'A 10 mm, 0.2 kg lab adapter plate on %s, its frame turned half a turn about x, carries the %s palm down in its bench orientation (hand root at %s under the plate)' % (arm.flange_link, bench.HAND.label, bench.ARM_MOUNT_XYZ),
-        '%s source hand prepared as on its bench (names, link friction %g, finger servos %.2f Nm)' % (bench.HAND.label, bench.HAND.friction, bench.FINGER_EFFORT),
+        '%s source hand prepared as on its bench (names, link friction %g, finger servos %.2f %s)' % (bench.HAND.label, bench.HAND.friction, bench.FINGER_EFFORT, getattr(bench, 'EFFORT_UNIT', 'Nm')),
         'Grip channels (bounded squeeze across Stop): %s' % ', '.join(bench.GRIP),
         'PyBullet keeps the source mass: links without an inertial weigh nothing instead of Bullet\'s 1 kg']
     if contract['couplings']:

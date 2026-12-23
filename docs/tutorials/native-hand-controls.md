@@ -368,6 +368,25 @@ python3 docs/status/evidence/r58-isaac-self-collision-2026-12-20/cycle_candidate
 - **Results.** PyBullet 3/3 (hold tilt 0.03 rad, release 0.5 mm), Isaac 3/3 (0.008 rad, 0.7-0.8 mm).
 - **Details:** [receipt](../status/evidence/r58-robotiq-urdf-2026-12-23/README.md).
 
+## The UMI gripper on PyBullet and Isaac (bench, URDF)
+
+MuJoCo Menagerie's `umi_gripper` (MIT), converted to URDF, on the same bench (`asset_umi_bench`, December 23, 2026):
+
+```bash
+python3 scripts/provision_hand_bench.py umi --download    # pinned mujoco_menagerie; MIT
+ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_umi_bench \
+    simulator:=pybullet mode:=display map_name:=umi_bench        # or simulator:=isaac
+python3 docs/status/evidence/r58-isaac-self-collision-2026-12-20/cycle_candidate.py --module umi_bench --simulator pybullet
+```
+
+- **Joints.** Two slides, `left_finger_joint` and `right_finger_joint` (metres; 0 is open). Command both alike: the
+  source pulls them with one tendon.
+- **The grasp.** A 40 mm, 100 g block: both slides go to 19 mm, then to 30 mm, which is past the block, so the servos
+  squeeze with 6 to 8 N.
+- **What the URDF leaves out.** The spring that opens each finger, and the six joints that position the native model.
+- **Results.** PyBullet 3/3 and Isaac 3/3; the block moves less than 0.1 mm at grasp and release.
+- **Details:** [receipt](../status/evidence/r58-umi-urdf-2026-12-23/README.md).
+
 ## A bench hand on an arm (PyBullet and Isaac, URDF)
 
 A bench hand rides on an arm, which carries the bench block 0.3 m from one support to another (December 23, 2026):
@@ -378,16 +397,18 @@ A bench hand rides on an arm, which carries the bench block 0.3 m from one suppo
 | Shadow | Universal Robots UR10e | `asset_shadow_ur10e` | `shadow_ur10e_transport` | 3/3 | 7/7 |
 | Allegro | Franka FER | `asset_allegro_fer` | `allegro_fer_transport` | 3/3 | 3/3 |
 | Robotiq 2F-85 | Franka FER | `asset_robotiq_fer` | `robotiq_fer_transport` | 3/3 | 3/3 |
+| UMI gripper | Franka FER | `asset_umi_fer` | `umi_fer_transport` | 3/3 | 3/3 |
 
 ```bash
-python3 scripts/provision_hand_arm.py leap --download   # or allegro, shadow, robotiq; the hand's source and the arm maker's description
+python3 scripts/provision_hand_arm.py leap --download   # or allegro, shadow, robotiq, umi; the hand's source and the arm maker's description
 ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_leap_fer \
     simulator:=pybullet mode:=display map_name:=leap_fer_transport        # or simulator:=isaac
 python3 scripts/hand_transport_cycle.py leap_bench --simulator pybullet \
     --description /workspace/molar/robot_lab_runtime/external_assets/models/asset_leap_fer/<identity>/robot.urdf
 ```
 
-For the Allegro the module is `allegro_transport`, for the Shadow `shadow_bench`, for the Robotiq `robotiq_bench`.
+For the Allegro the module is `allegro_transport`, for the Shadow `shadow_bench`, for the Robotiq
+`robotiq_bench`, for the UMI `umi_bench`.
 
 - **From the GUI.** Choose the robot, its map and PyBullet or Isaac, then Run. The **Mobile arm** page then shows
   **Block transport**. **Run transport** starts the same cycle and shows its current stage, then the verdict and the
@@ -409,9 +430,10 @@ For the Allegro the module is `allegro_transport`, for the Shadow `shadow_bench`
   After every arm stage the runner waits until the arm stands still.
 - **The LEAP's side exit.** Its closed fingertips hang below the block, so the hand slides sideways off its support
   as it lifts, and onto the next one as it lowers.
-- **Results.** Distance of the placed block from its target: Robotiq within 0.5 mm, LEAP 1.7 mm, Shadow 3.6 mm,
-  Allegro 4.2 mm. The Shadow's release moves the block 3.9-4.7 mm on Isaac, close to the 5 mm limit.
+- **Results.** Distance of the placed block from its target: Robotiq within 0.5 mm, UMI 0.8 mm, LEAP 1.7 mm,
+  Shadow 3.6 mm, Allegro 4.2 mm. The Shadow's release moves the block 3.9-4.7 mm on Isaac, close to the 5 mm limit.
 - **Details:** [LEAP](../status/evidence/r58-leap-arm-transport-2026-12-23/README.md),
   [Shadow](../status/evidence/r58-shadow-arm-transport-2026-12-23/README.md),
   [Allegro](../status/evidence/r58-allegro-arm-transport-2026-12-23/README.md),
-  [Robotiq](../status/evidence/r58-robotiq-arm-transport-2026-12-23/README.md).
+  [Robotiq](../status/evidence/r58-robotiq-arm-transport-2026-12-23/README.md),
+  [UMI](../status/evidence/r58-umi-arm-transport-2026-12-23/README.md).
