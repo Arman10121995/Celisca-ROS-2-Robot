@@ -180,9 +180,11 @@ def _strip_gazebo_tags(urdf_text):
 def _portable_description(urdf_text, packages):
     # Passive physics lives in Gazebo extensions too. Extract it before the
     # SDK import derivative removes ROS/Gazebo plugins and sensor declarations.
+    from robot_lab_utils.urdf_inertia import isaac_source_mass
     from robot_lab_utils.urdf_springs import joint_springs
     springs = joint_springs(urdf_text)
-    return _strip_gazebo_tags(_rewrite_package_uris(urdf_text, packages)), springs
+    # PhysX invents a mass for a link with shapes but no <inertial>.
+    return isaac_source_mass(_strip_gazebo_tags(_rewrite_package_uris(urdf_text, packages))), springs
 
 
 def _world_camera_pose(node, workcell):

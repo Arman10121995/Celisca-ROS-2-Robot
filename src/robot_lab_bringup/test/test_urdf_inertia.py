@@ -3,7 +3,7 @@ import math
 
 import pytest
 from robot_lab_utils.urdf_inertia import fixed_root_inertial
-from robot_lab_utils.urdf_inertia import bullet_frame_inertials, bullet_source_mass
+from robot_lab_utils.urdf_inertia import bullet_frame_inertials, bullet_source_mass, isaac_source_mass
 import xml.etree.ElementTree as ET
 
 
@@ -52,6 +52,15 @@ def test_source_mass_default_zeroes_fixed_links_and_reports_movable_ones():
     # Without any authored mass on the root's component the root keeps Bullet's default.
     bare='<robot name="r"><link name="root"/><link name="arm"/><joint name="j" type="revolute"><parent link="root"/><child link="arm"/></joint></robot>'
     assert bullet_source_mass(bare)==(bare,['root','arm'])
+
+
+def test_isaac_source_mass_weighs_only_the_fixed_links_physx_would_invent():
+    shaped=MIXED.replace('<link name="root"/>','<link name="root"><visual><geometry><box size=".1 .1 .1"/></geometry></visual></link>')
+    links={e.get('name'):e.find('inertial/mass') for e in ET.fromstring(isaac_source_mass(shaped)).findall('link')}
+    assert [float(links[n].get('value')) for n in ('root','body','cover')]==[1e-4,2.,1e-4]
+    assert links['finger'] is None
+    # Without shapes Isaac makes no body, so an inertial would add one.
+    assert ET.fromstring(isaac_source_mass(MIXED)).find("link[@name='root']/inertial") is None
 
 
 def test_a_massless_fixed_cover_still_carries_the_robot_in_bullet(tmp_path):

@@ -38,6 +38,9 @@ ROS:
 The MuJoCo column was measured before MuJoCo loaded robots at their source mass.
 Since December 23 the A1 walks about 2 % slower there and the Go2 turns on the
 spot less ([round](../status/evidence/p9-mujoco-source-mass-2026-12-23/README.md)).
+Isaac loads the source mass since the same day: the A1, Go2 and B2 move within about
+4 % of before, and ANYmal (`anymal_walk_r2`), which had not moved there, walks
+at 0.31 m/s ([round](../status/evidence/p9-isaac-source-mass-2026-12-23/README.md)).
 
 Each cell is the forward speed for a 0.4 m/s command, then the yaw rate
 for a 1.0 rad/s turn on the spot. Simulator truth, flat map.

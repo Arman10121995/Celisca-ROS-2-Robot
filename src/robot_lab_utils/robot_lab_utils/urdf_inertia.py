@@ -94,28 +94,16 @@ def bullet_source_mass(urdf, root_mass=1e-6):
     return ET.tostring(document, encoding='unicode'), kept
 
 
-def mujoco_source_mass(urdf, mass=1e-4):
-    """The URDF with every fixed link that has geometry but no <inertial> made practically massless.
-
-    MuJoCo's importer infers a missing inertia from the link's shapes at 1000
-    kg/m3 and fuses it into the moving parent. ``mass`` is the importer's own
-    lower bound. The links welded to the root need nothing here: their inertia
-    is dropped and restored from fixed_root_inertial.
-    """
+def _weigh_fixed_shapes(urdf, mass, chosen):
+    """The URDF with *mass* on every link with geometry but no <inertial> that chosen(name, welds, moving) accepts."""
     document = ET.fromstring(urdf)
+    joints = document.findall('joint')
     welds = {joint.find('child').get('link'): joint.find('parent').get('link')
-             for joint in document.findall('joint') if joint.get('type') == 'fixed'}
-    moving = {joint.find('child').get('link') for joint in document.findall('joint') if joint.get('type') != 'fixed'}
-
-    def carrier(name):
-        while name in welds:
-            name = welds[name]
-        return name
-
+             for joint in joints if joint.get('type') == 'fixed'}
+    moving = {joint.find('child').get('link') for joint in joints if joint.get('type') != 'fixed'}
     changed = False
     for link in document.findall('link'):
-        name = link.get('name')
-        if name not in welds or carrier(name) not in moving or link.find('inertial') is not None:
+        if link.find('inertial') is not None or not chosen(link.get('name'), welds, moving):
             continue
         if link.find('visual') is None and link.find('collision') is None:
             continue
@@ -126,6 +114,37 @@ def mujoco_source_mass(urdf, mass=1e-4):
                       ixy='0', ixz='0', iyz='0')
         changed = True
     return ET.tostring(document, encoding='unicode') if changed else urdf
+
+
+def mujoco_source_mass(urdf, mass=1e-4):
+    """The URDF with every fixed link that has geometry but no <inertial> made practically massless.
+
+    MuJoCo's importer infers a missing inertia from the link's shapes at 1000
+    kg/m3 and fuses it into the moving parent. ``mass`` is the importer's own
+    lower bound. The links welded to the root need nothing here: their inertia
+    is dropped and restored from fixed_root_inertial.
+    """
+    def carried_by_a_moving_link(name, welds, moving):
+        if name not in welds:
+            return False
+        while name in welds:
+            name = welds[name]
+        return name in moving
+    return _weigh_fixed_shapes(urdf, mass, carried_by_a_moving_link)
+
+
+def isaac_source_mass(urdf, mass=1e-4):
+    """The URDF with every link Isaac would otherwise weigh by itself made practically massless.
+
+    Isaac's importer makes a body of each link with geometry and writes no
+    mass where the description has no <inertial>. PhysX then takes the
+    colliders' volume at 1000 kg/m3, or 1 kg without a collider, and it reads
+    an authored zero the same way, hence the small ``mass``. A movable link
+    keeps PhysX's choice, and so does a root with nothing welded to it.
+    """
+    def fixed_or_carrying_root(name, welds, moving):
+        return name in welds or (name not in moving and name in welds.values())
+    return _weigh_fixed_shapes(urdf, mass, fixed_or_carrying_root)
 
 
 def fixed_root_inertial(urdf):
