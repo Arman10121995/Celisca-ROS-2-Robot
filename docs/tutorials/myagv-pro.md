@@ -457,6 +457,15 @@ camera delivery still needs a live check.
    check the withdrawal measurement and make sure the can remains
    upright on the table. The block receipts only cover `fetch_block`.
 
+The [MuJoCo Navigation delivery](../status/evidence/r143-pro630-f100-2026-11-20/README.md#short-can-in-the-walled-room)
+took about four minutes on this Jetson. Look for three frames before
+driving, a fresh observation after docking, a lift over 40 mm and
+a verified withdrawal. The measured lift was 46.8 mm. During transport,
+watch **Peak movement relative to base**. The can reached 24 mm of the
+30 mm limit. Report a stopped run separately if the gripper slips.
+The MuJoCo profile tries a +90° wrist angle first and waits for three
+contact samples at or above 2 N per pad before lifting the can.
+
 The 40 g can is 40 mm across and 90 mm tall. Its round lid is fitted
 as a circle. The tables and walls match the walled block room, so both
 use the same occupancy grid. The movable objects stay out of that grid.

@@ -5,8 +5,11 @@ transform during approach, then the table laser. The [two interrupted
 PyBullet runs](evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-centerline-dropout)
 led to a change in the F100 scan angles. The [open-room retry](evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-localized-delivery)
 completed loaded Nav2 handoff, laser docking at both tables and verified
-withdrawal in 513.11 s. The later camera survey before driving and
-the [short can](../tutorials/myagv-pro.md#try-the-short-can) are separate from that run.
+withdrawal in 513.11 s. In a separate [MuJoCo can delivery](evidence/r143-pro630-f100-2026-11-20/README.md#short-can-in-the-walled-room),
+the robot measured the can before driving and again after docking.
+It lifted 46.8 mm and completed delivery and withdrawal in 232.39 s.
+Peak movement relative to the chassis reached 24 mm during transport.
+Three earlier attempts stopped before delivery.
 
 December 21 F100 update. [Laser docking](evidence/r143-pro630-f100-2026-11-20/README.md#laser-docking-in-navigation)
 now steers the final 12 cm in experimental MuJoCo and PyBullet Navigation.

@@ -1372,3 +1372,34 @@ the can rose 32.8 mm. The controller refused to drive with a lift
 below 40 mm. The next revision requires at least 2 N per pad on
 three independent contact samples for the MuJoCo can. The block
 profile and the continuous contact threshold during travel stay unchanged.
+
+[Third attempt](mujoco-nav-can3-2026-12-23.json), `dd4779f5`. The pads
+reached 2.07 and 2.72 N before lift, yet the can rose only 33.3 mm.
+The force check alone did not prevent slipping. We computed the wrist
+orientation from the recorded arm joints, source URDF and configured
+TCP transform at closure. The first run lifted at +90° with joint 3
+near −0.75 rad. The next two used −90° with joint 3 near +0.75 rad.
+The MuJoCo F100 profile now prefers +90° relative to the base when
+ranking equivalent cylinder grasps. Collision and reach checks still
+apply to every candidate.
+
+[Fourth attempt](mujoco-nav-can4-2026-12-23.json), `8cab9553`, passed
+in 232.39 s. The F100 used the preferred wrist orientation and three
+overhead frames for each measurement, at simulation times 4.004 and
+16.804 s. Both cameras published color, depth and calibration with a
+common timestamp. Closing forces were 2.78 and 2.15 N. The lift was
+46.8 mm. Both costmaps acknowledged the loaded outline before Nav2
+transit. At handoff AMCL differed from the simulator by 23.1 mm.
+
+| Measurement | Pickup | Delivery |
+| --- | ---: | ---: |
+| First frontal edge fit from target | 630.9 mm | 547.5 mm |
+| Laser position difference from simulator at rest | 5.68 mm | 2.25 mm |
+| Scans during reversal | 59 | 54 |
+
+The can remained upright at (0.4540, 1.9650, 0.5449) m. Peak shift
+during withdrawal was 0.0 mm at the recorded precision, with 0.00003 rad
+of rotation. During transport, peak object movement relative to the
+base was **24 mm** against the 30 mm limit. This includes arm and base
+motion as well as any slip. The three earlier attempts used different
+controllers. This is a single measured delivery on the fourth revision.

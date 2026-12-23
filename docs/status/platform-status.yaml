@@ -2357,6 +2357,7 @@ tasks:
         next_action: 'Implemented 2026-11-13 (claude, on the user''s request): Gazebo source variant plus the portable roller variant measured driving in MuJoCo, PyBullet and Isaac; Nav2 measured in Gazebo (nav_empty) and PyBullet. Validation: other maps, SLAM, MuJoCo/Isaac navigation.'
         evidence: [docs/status/evidence/myagv-pro-2026-11-12/README.md, docs/tutorials/myagv-pro.md]
       R14.3:
+        can_delivery_20261223: '8cab9553, MuJoCo F100 Navigation mobile_fetch_lab_f100_can_walled. Three RGB-D frames before driving and three at the pickup, 46.8 mm lift, loaded handoff, two laser stops and verified withdrawal in 232.39 s. Peak carry drift 24 mm of the 30 mm limit. See docs/status/evidence/r143-pro630-f100-2026-11-20/mujoco-nav-can4-2026-12-23.json.'
         pybullet_laser_owner_20261223: "Codex owns the PyBullet F100 drop-table scan loss, measured delivery, localized approach and short-can workcell integration."
         pybullet_laser_delivery_20261223: '2453527e, PyBullet F100 Navigation mobile_fetch_lab_f100, RGB-D block pickup, 47.2 mm lift, loaded handoff, localized approaches, laser docking and both reverse legs, verified withdrawal in 513.11 s. See docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-laser-nav-open2-2026-12-23.json.'
         pickup_survey_20261223: 'c3029b04 adds a second camera measurement. In Navigation plan the pickup standoff from a stationary overhead survey, then require fresh frames at the table.'
@@ -2479,7 +2480,7 @@ tasks:
         pybullet_fixed_base_20261121: 'The Bullet fixture measured open, close and calibrated 54 mm aperture travel with all five passive followers, under 0.0004 rad maximum skew and 0.241 Nm peak motor effort. PyBullet Display is available through experimental opt-in. Loaded Bullet custody remains open.'
         pybullet_display_20261121: 'Uninterrupted free-base PyBullet exposed GUI lease interruptions during an open request. Rendering only for RGB-D consumers restored the normal nav_empty Display jaw screen. Both presets reached, all five followers tracked to 0.084 mrad, and a 54 mm request measured 53.997 mm. Both launch attempts exited 0. Only the unloaded Display control screen is measured.'
         gui_badge_20261121: 'The F100 MuJoCo Display badge refers to the short-block run 11 receipt. It requires the installed model hash, exact command scope, lift and bilateral loads, bounded carry drift, supported release and base clearance. An overlapping amphibious simulator run interrupted both the next Nav2 launch and the free-base Bullet open trial.'
-        next_action: 'Measure the new F100 overhead survey and short-can pickup. Keep the two camera observations and both laser stops distinct.'
+        next_action: 'Extend the F100 short-can workflow to PyBullet, Gazebo and Isaac. Check peak drift and reduce dependence on simulator feedback during carry.'
         evidence: [docs/status/evidence/myagv-pro-2026-11-12/README.md, docs/status/evidence/r143-pro630-f100-2026-11-20/README.md, docs/tutorials/myagv-pro.md]
       R14.4:
         acceptance_ref: ROADMAP.md R14.4

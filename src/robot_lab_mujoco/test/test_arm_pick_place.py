@@ -422,3 +422,27 @@ def test_synchronised_slows_only_joints_capped_below_the_rate():
     capped = synchronised([{'lift': 0.3, 'arm': 0.3}], start, rate=0.3, period=0.1, caps={'lift': 0.1, 'arm': 0.35})
     assert len(capped) == 34
     assert synchronised([{'lift': 0.3, 'arm': 0.3}], start, rate=0.3, period=0.1, caps={'arm': 0.35}) == plain
+
+
+def test_cylinder_prefers_measured_wrist_branch_but_still_checks_the_alternative(monkeypatch):
+    from types import SimpleNamespace
+    from robot_lab_mujoco import arm_pick_place as planner
+
+    spec = SimpleNamespace(finger_joints=[], min_object_width=.035, max_object_width=.048, tool_yaw_offset=0.)
+    scene = SimpleNamespace(spec=spec, set_joints=lambda joints: None,
+                            tcp=lambda: (None, planner.top_down_rotation(-math.pi/2)))
+    obj = Box('can', (1.36, 0., .545), (1., 0., 0., 0.), (.04, .04, .09), 'cylinder')
+    attempted = []
+
+    def solve(scene, current, obj, yaw, *args):
+        attempted.append(yaw)
+        if len(attempted) == 1:
+            raise PlanningError('blocked')
+        return dict(tool_yaw=yaw)
+
+    monkeypatch.setattr(planner, '_plan_pick_at', solve)
+    result = planner.plan_pick(scene, {}, obj, preferred_tool_yaw=math.pi/2)
+    assert attempted == pytest.approx([math.pi/2, 3*math.pi/2])
+    assert result['tool_yaw'] == attempted[-1]
+    with pytest.raises(PlanningError, match='finite'):
+        planner.plan_pick(scene, {}, obj, preferred_tool_yaw=math.nan)
