@@ -1,5 +1,12 @@
 # Current Robot Lab status
 
+December 23 F100 update. MuJoCo and PyBullet Navigation use the map
+transform during approach, then the table laser. The [two interrupted
+PyBullet runs](evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-centerline-dropout)
+led to a change in the F100 scan angles. The [short can](../tutorials/myagv-pro.md#try-the-short-can)
+has its own walled fixture and RGB-D binding. Existing block delivery
+results do not cover the can.
+
 December 21 F100 update. [Laser docking](evidence/r143-pro630-f100-2026-11-20/README.md#laser-docking-in-navigation)
 now steers the final 12 cm in experimental MuJoCo and PyBullet Navigation.
 MuJoCo completed the open-room route in 235.93 s, with 0.72 mm pickup

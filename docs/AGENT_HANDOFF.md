@@ -1,5 +1,13 @@
 # Agent Handoff Protocol
 
+December 23 F100. For the [short can](tutorials/myagv-pro.md#try-the-short-can)
+use the command below with `--map mobile_fetch_lab_f100_can_walled` and
+`--pick-place fetch_can drop_table`. Keep separate evidence per payload.
+Look for `approach_tf` on arrivals, followed by `laser_alignment`. In
+PyBullet check that the first angle is `-pi + pi/640` and the forward
+beams straddle zero. [Two runs with an axial beam](status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-centerline-dropout)
+lost the complete drop-table edge. Do not interpolate absent returns.
+
 December 21 F100. For the [laser docking run](status/evidence/r143-pro630-f100-2026-11-20/README.md#laser-docking-in-navigation)
 use `scripts/qualify_urdf_arm_gui.py` with `--experimental --simulator mujoco
 --mode nav --map mobile_fetch_lab_f100 --robot asset_elephant_myagv_pro_pro630_f100

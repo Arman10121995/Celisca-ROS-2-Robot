@@ -181,8 +181,9 @@ and rotation to 0.15 rad/s. The [full Navigation delivery](../status/evidence/r1
 finished in about nine minutes using simulator feedback for docking.
 Select **Simulator truth**, `fetch_block` and `drop_table` for the same
 pickup request. Nav2 steers the loaded transit leg. The current controller
-then uses [laser docking](#check-table-alignment-in-navigation), which
-still needs a full PyBullet run. Watch for **Loaded Nav2 goal handed off
+then uses [laser docking](#check-table-alignment-in-navigation). The
+[first two laser runs](../status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-centerline-dropout)
+stopped when the laser lost the delivery edge. Watch for **Loaded Nav2 goal handed off
 to direct docking** and check peak movement during withdrawal.
 If the panel reports a retained loaded
 footprint, restart the simulation before retrying.
@@ -390,9 +391,12 @@ status as the base approaches each table. The sensor is independent of
 the **Object pose** menu. You can compare the two pickup options with
 the same laser docking controller.
 
-1. Nav2 handles longer transit legs. After handoff, the robot may need
-   to turn before it can see the full face of the next table. It still
-   uses simulated base feedback until the laser acquires that face.
+1. Nav2 handles longer transit legs. **Map approach** shows how old
+   the latest transform from `map` to the base is, in simulation time.
+   The base uses it to turn and approach until it sees the whole table
+   edge. A missing transform or one over 450 ms old stops the approach.
+   Check **TF** in RViz for the chain from `map` through `odom` to
+   `base_footprint`. After 12 seconds without recovery the request fails.
 2. **Table edge** shows the number of laser returns and visible span.
    Both tables are 1 m wide on the approach side. The controller checks
    the measured width against the map and uses the ends to estimate
@@ -410,8 +414,8 @@ the same laser docking controller.
    its distance from the table. Watch **Table edge** again as the robot
    backs away after lift and after release. A lost edge stops the base.
 
-The arm planner, initial route, payload and safety checks still use
-simulator feedback. Display uses direct driving throughout.
+The arm planner, initial object location, payload and safety checks
+still use simulator feedback. Display uses direct driving throughout.
 
 In [MuJoCo Navigation](../status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-mujoco)
 the robot completed a camera-guided delivery in each room. Allow about
@@ -430,15 +434,34 @@ also completed a camera-guided delivery, with 8.0 mm of AMCL error
 at handoff. Allow about nine minutes on this Jetson. PyBullet Display
 camera delivery still needs a live check.
 
+### Try the short can
+
+1. Select the Pro630 with F100, enable experimental assets and choose
+   **Mobile fetch lab → Short can for F100 · walled room**. The map ID
+   is `mobile_fetch_lab_f100_can_walled`. Use **MuJoCo** or **PyBullet**
+   for Navigation. The Harmonic and Isaac integrations use Display.
+2. Start the session. In **Mobile arm** select `fetch_can`, `drop_table`
+   and the overhead RGB-D option. Check that the red lid is visible
+   in the pickup preview. Wait for navigation to become ready before
+   pressing **Run fetch**.
+3. Check both pad contacts during lift and transport. After release,
+   check the withdrawal measurement and make sure the can remains
+   upright on the table. The block receipts only cover `fetch_block`.
+
+The 40 g can is 40 mm across and 90 mm tall. Its round lid is fitted
+as a circle. The tables and walls match the walled block room, so both
+use the same occupancy grid. The movable objects stay out of that grid.
+
 ### Regenerate the workcells
 
-To regenerate the two walled fixtures from source and refresh the installed
+To regenerate the three walled fixtures from source and refresh the installed
 map files, run these commands from the sourced workspace.
 
 ```bash
 source scripts/ssd_env.sh
 python3 scripts/generate_mobile_fetch_lab_walled.py
-python3 src/robot_lab_maps/tools/gen_mjcf_worlds.py --map mobile_fetch_lab_walled --map mobile_fetch_lab_f100_walled
+python3 src/robot_lab_maps/tools/gen_mjcf_worlds.py --map mobile_fetch_lab_walled \
+  --map mobile_fetch_lab_f100_walled --map mobile_fetch_lab_f100_can_walled
 colcon build --symlink-install --packages-select robot_lab_maps robot_lab_registry robot_lab_adapter robot_lab_bringup robot_lab_gui robot_lab_pybullet robot_lab_mujoco robot_lab_isaac robot_lab_robots robot_lab_utils robot_lab_localization
 source install/setup.bash
 ```

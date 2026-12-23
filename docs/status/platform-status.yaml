@@ -2357,6 +2357,9 @@ tasks:
         next_action: 'Implemented 2026-11-13 (claude, on the user''s request): Gazebo source variant plus the portable roller variant measured driving in MuJoCo, PyBullet and Isaac; Nav2 measured in Gazebo (nav_empty) and PyBullet. Validation: other maps, SLAM, MuJoCo/Isaac navigation.'
         evidence: [docs/status/evidence/myagv-pro-2026-11-12/README.md, docs/tutorials/myagv-pro.md]
       R14.3:
+        pybullet_laser_owner_20261223: "Codex owns the PyBullet F100 drop-table scan loss, measured delivery, localized approach and short-can workcell integration."
+        approach_20261223: '5e49dbc7 uses fresh map-to-base transforms before laser tracking. 02d74062 centers the PyBullet F100 rays after two incomplete edge stops. See docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-centerline-dropout.'
+        short_can_20261223: 'e99f2915 adds mobile_fetch_lab_f100_can_walled with a 40 g upright cylinder, matching RGB-D binding and the existing walled occupancy grid. Separate task from the block runs.'
         walled_scan_routes_20261221: 'Revision f268a96e, MuJoCo F100 Navigation on mobile_fetch_lab_f100_walled. Laser tracking began 0.6311 and 0.6492 m from target. Both reverse legs, RGB-D pickup, loaded Nav2 handoff and withdrawal measured in 248.19 s. See docs/status/evidence/r143-pro630-f100-2026-11-20/mujoco-laser-nav-walled1-2026-12-21.json.'
         harmonic_camera_delivery_20261221: 'Gazebo Harmonic F100 Display in mobile_fetch_lab_f100, base 7d37f0cb with settling adjustment. Three camera frames, 5.28 to 0.53 mm alignment, 45.2 mm lift, direct delivery and verified withdrawal in 558.25 s. See docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-rgbd-display-open5-2026-12-21.json.'
         laser_routes_20261221: 'In experimental F100 Navigation track the selected edge during approach and both reverse legs, with live beam count and span in Mobile arm. The earlier 235.93 s run measured the final 12 cm only. Harmonic Display now checks five flange samples after a settling interval. See docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-rgbd-display-open4-2026-12-21.json.'
@@ -2446,9 +2449,9 @@ tasks:
         measured_reapproach_owner_20261122: 'Codex implemented two-stage F100 recovery. Open and retract first, then remeasure three fresh stable object samples on the same support and confirm the stopped base before replanning. PyBullet precision dock passed at 7.6 mm error, but 34/34 bilateral closure samples exceeded 0.01 rad follower error and retract shifted the object 17.9 mm. Isaac loaded closure measured 5.89 N right and zero left. Both trials stopped before lift. The revised physical recovery remains pending.'
         acceptance_ref: ROADMAP.md R14.3
         owner: codex
-        active_scope: 'Evaluate the Gazebo Harmonic F100 linkage and preserve the completed short-block GUI missions on MuJoCo, PyBullet and Isaac. Keep the shaft effort, pad contact, articulation ownership and footprint gates.'
+        active_scope: 'F100 localized approaches, laser docking and RGB-D pickup of the short block and can. Preserve pad, arm, loaded footprint and withdrawal checks.'
         state: partial
-        updated: '2026-12-20'
+        updated: '2026-12-23'
         title: Official myAGV Pro plus myCobot Pro630 mobile manipulator
         bullet_loaded_owner_20261121: 'Codex measured the PyBullet F100 short-block GUI run through docking and descent. The left pad measured zero throughout closure, the block moved 18.8 mm and the close timed out. Pad-link friction anchors and explicit force/skew timeout diagnostics are implemented. A private non-contact solver trial is pending.'
         grasp_reapproach_owner_20261121: 'Codex implemented an optional one-time calibrated grasp reapproach for a truth-steered object that shifted 5–50 mm and remains on its pickup support. The planner checks opening and vertical withdrawal before replanning from the new collision position. A private replay of the measured Bullet failure produces the full route. Live reapproach remains pending.'
@@ -2474,7 +2477,7 @@ tasks:
         pybullet_fixed_base_20261121: 'The Bullet fixture measured open, close and calibrated 54 mm aperture travel with all five passive followers, under 0.0004 rad maximum skew and 0.241 Nm peak motor effort. PyBullet Display is available through experimental opt-in. Loaded Bullet custody remains open.'
         pybullet_display_20261121: 'Uninterrupted free-base PyBullet exposed GUI lease interruptions during an open request. Rendering only for RGB-D consumers restored the normal nav_empty Display jaw screen. Both presets reached, all five followers tracked to 0.084 mrad, and a 54 mm request measured 53.997 mm. Both launch attempts exited 0. Only the unloaded Display control screen is measured.'
         gui_badge_20261121: 'The F100 MuJoCo Display badge refers to the short-block run 11 receipt. It requires the installed model hash, exact command scope, lift and bilateral loads, bounded carry drift, supported release and base clearance. An overlapping amphibious simulator run interrupted both the next Nav2 launch and the free-base Bullet open trial.'
-        next_action: 'Expand F100 workcell coverage beyond the short block and simulator poses. Reduce the 141 mm AMCL position error at PyBullet handoff before relying on localization for final alignment.'
+        next_action: 'Measure F100 deliveries on mobile_fetch_lab_f100 and mobile_fetch_lab_f100_can_walled with the new map approach. Record both laser stops, reverse travel and withdrawal separately.'
         evidence: [docs/status/evidence/myagv-pro-2026-11-12/README.md, docs/status/evidence/r143-pro630-f100-2026-11-20/README.md, docs/tutorials/myagv-pro.md]
       R14.4:
         acceptance_ref: ROADMAP.md R14.4
