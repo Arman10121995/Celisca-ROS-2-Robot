@@ -81,6 +81,8 @@ robots:
       mujoco:
         pick_place:
           overhead_pickup: true
+          # The round can slipped during lift after closing at 1.82 N on one pad.
+          min_close_pad_force_by_object_n: {fetch_can: 2.0}
           mobile:
             nav_table_laser: laser_link
         additional_runtime_screens:

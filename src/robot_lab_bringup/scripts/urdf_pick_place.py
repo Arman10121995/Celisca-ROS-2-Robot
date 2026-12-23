@@ -223,6 +223,7 @@ class PickPlace(Node):
     steady_command_timer = False
     workcell_rgbd = False
     min_close_pad_force = 0.
+    close_preloads = None
     close_max_deflection = None
 
     def __init__(self):
@@ -273,11 +274,15 @@ class PickPlace(Node):
         self.min_close_pad_force = float(self.config.get('min_close_pad_force_n', self.min_pad_force))
         if not math.isfinite(self.min_close_pad_force) or self.min_close_pad_force < self.min_pad_force:
             raise ValueError('Pre-lift pad load must be finite and at least the hold threshold')
+        self.close_preloads = {name: float(value) for name, value in
+                               self.config.get('min_close_pad_force_by_object_n', {}).items()}
+        if any(not math.isfinite(v) or v < self.min_close_pad_force for v in self.close_preloads.values()):
+            raise ValueError('Object preloads must be finite and at least the configured pre-lift pad load')
         self.close_pad_force = self.config.get('close_pad_force_n')
         if self.close_pad_force is not None:
             self.close_pad_force = float(self.close_pad_force)
             if (not self.spec.pad_geoms or not math.isfinite(self.close_pad_force)
-                    or self.close_pad_force < self.min_close_pad_force):
+                    or self.close_pad_force < max(self.close_preloads.values(), default=self.min_close_pad_force)):
                 raise ValueError('Force-limited closure needs calibrated pads and a load at least as high as the hold threshold')
         self.close_max_deflection = limit = self.config.get('close_max_deflection_rad')
         if limit is not None and (self.close_pad_force is None or not 0. < limit <= .05):
@@ -2413,10 +2418,11 @@ class PickPlace(Node):
         # A weak one-sided pinch can slip during lift. Require both jaws
         # to reach the profile's preload for the whole settling window.
         reading = self._pad_check(name)
+        preload = (self.close_preloads or {}).get(name, self.min_close_pad_force)
         if (pose is None or _now()-self.truth_at > PAD_SETTLE_MAX_GAP or self.state.get('coupling_inhibited')
                 or not isinstance(stamp, (int, float)) or not math.isfinite(stamp)
                 or not reading['passed'] or (stage.get('name') == 'close'
-                    and min(reading['pad_normal_force_n'].values()) < self.min_close_pad_force)):
+                    and min(reading['pad_normal_force_n'].values()) < preload)):
             samples.clear()
             return False
         if not samples or stamp != samples[-1][0]:
