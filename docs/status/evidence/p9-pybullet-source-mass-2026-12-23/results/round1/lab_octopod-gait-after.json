@@ -1,0 +1,51 @@
+[
+ {
+  "robot": "lab_octopod",
+  "map": "nav_empty",
+  "spawn": null,
+  "simulator": "pybullet",
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/p9-source-mass-20261223/lab_octopod-gait-after/runs/e1562df0d8be45b99ef9120bd30762f3",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/lab_octopod-lc06o6gy/saved_maps/map-d1283a0320/map.yaml",
+   "known_cells": 37255,
+   "start": [
+    -0.27965760231018066,
+    -0.49990710616111755,
+    -0.0014257621095427157
+   ]
+  },
+  "navigation": {
+   "run": "/workspace/molar/robot_lab_runtime/p9-source-mass-20261223/lab_octopod-gait-after/runs/16f62db5368e4d18aa975c87a8e5b166",
+   "goal": [
+    0.22034188949050715,
+    -0.5006199869743652,
+    -0.0014257621095427157
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      0.22034188949050715,
+      -0.5006199869743652,
+      -0.0014257621095427157
+     ],
+     "physical_pose": [
+      0.12113922834396362,
+      -0.48435652256011963,
+      0.012922730026802505
+     ],
+     "linear_m_s": 1.6660003853562735e-06,
+     "angular_rad_s": 2.7475628061895293e-06,
+     "settled_sim_s": 1.0170000009999995,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,51 @@
+[
+ {
+  "robot": "hexapod_ros2",
+  "map": "nav_empty",
+  "spawn": null,
+  "simulator": "pybullet",
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/p9-source-mass-20261223/repeat3/hexapod_ros2-gait-before/runs/20a75e34751346338e9c9f705c0bcf7f",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/hexapod_ros2-6s3yemu4/saved_maps/map-9c4f39c4af/map.yaml",
+   "known_cells": 37651,
+   "start": [
+    -0.2766912281513214,
+    -0.5001025199890137,
+    0.001223779470718389
+   ]
+  },
+  "navigation": {
+   "run": "/workspace/molar/robot_lab_runtime/p9-source-mass-20261223/repeat3/hexapod_ros2-gait-before/runs/7c4d0cd1a67441f5983395a34bb9318a",
+   "goal": [
+    0.22330839743967706,
+    -0.49949063040638586,
+    0.001223779470718389
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      0.22330839743967706,
+      -0.49949063040638586,
+      0.001223779470718389
+     ],
+     "physical_pose": [
+      0.07527156919240952,
+      -0.49793729186058044,
+      -0.017736754726913828
+     ],
+     "linear_m_s": 0.0012077574679807417,
+     "angular_rad_s": -0.004838435191530481,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ }
+]

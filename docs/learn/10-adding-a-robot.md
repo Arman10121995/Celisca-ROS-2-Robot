@@ -279,7 +279,7 @@ as in `docs/status/evidence/myagv-pro-2026-11-12/`.
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | robot explodes or jitters at spawn | zero/tiny inertias, overlapping collisions, spawn inside the floor | real inertias or declared estimates; check `spawn.z` |
-| PyBullet mass is several kg too high | empty TF frames get Bullet's default 1 kg | `pybullet_explicit_massless_frames: true` and `pybullet_expected_mass_kg` |
+| PyBullet mass is 1 kg or more too high | a movable link has no `<inertial>`, so Bullet gives it 1 kg; the launch log warns and names it (fixed links are set to zero mass for you) | give the link its real inertial, and declare `pybullet_expected_mass_kg`; `scripts/pybullet_mass_scan.py <robot>` compares the masses |
 | drives in Gazebo, not elsewhere | contact model exists only in Gazebo | a portable variant (the myAGV roller variant) |
 | arm commands refused, "fault/ownership/watchdog hold" | the base counts as moving (arm reaction rocks a light base) | raise `base_motion_limits` within the 0.15 m/s / 0.3 rad/s cap |
 | drive does nothing just after spawn | an articulation is still settling and inhibits the base | wait for *Base Drive available*; the drive screen waits automatically |

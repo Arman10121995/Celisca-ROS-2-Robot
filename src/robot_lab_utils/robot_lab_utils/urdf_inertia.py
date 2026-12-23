@@ -44,6 +44,90 @@ def bullet_frame_inertials(urdf, root_mass=1e-6):
     return ET.tostring(document, encoding='unicode')
 
 
+def bullet_source_mass(urdf, root_mass=1e-6):
+    """(URDF, links left alone): any description loaded in Bullet at the mass its source authors.
+
+    The tolerant form of bullet_frame_inertials for descriptions nobody has
+    reviewed. A fixed link without <inertial> is massless in URDF, with or
+    without geometry, so it gets an explicit zero; so does an empty floating
+    root, with a small positive inertia. Where zero mass cannot be simulated
+    (a movable link, or a root welded to no authored mass) Bullet's default
+    1 kg stays and the link is reported.
+    """
+    document = ET.fromstring(urdf)
+    links = {link.get('name'): link for link in document.findall('link')}
+    joints = document.findall('joint')
+    parents = {joint.find('child').get('link'): joint for joint in joints}
+    welded = {}
+    for joint in joints:
+        if joint.get('type') == 'fixed':
+            welded.setdefault(joint.find('parent').get('link'), []).append(joint.find('child').get('link'))
+
+    def authored(name):
+        mass = links[name].find('inertial/mass')
+        return mass is not None and float(mass.get('value')) > 0
+
+    def supported(name):
+        return authored(name) or any(supported(child) for child in welded.get(name, ()))
+
+    kept = []
+    changed = False
+    for name, link in links.items():
+        if link.find('inertial') is not None:
+            continue
+        is_root = name not in parents
+        if is_root and name == 'world':
+            continue
+        if not supported(name) if is_root else parents[name].get('type') != 'fixed':
+            kept.append(name)
+            continue
+        inertial = ET.SubElement(link, 'inertial')
+        ET.SubElement(inertial, 'mass', value=str(root_mass if is_root else 0.))
+        diagonal = str(root_mass * 1e-3 if is_root else 0.)
+        ET.SubElement(inertial, 'inertia', ixx=diagonal, iyy=diagonal, izz=diagonal,
+                      ixy='0', ixz='0', iyz='0')
+        changed = True
+    if not changed:
+        return urdf, kept
+    # Bullet's tinyxml parser can reject a large generated URDF on one line.
+    ET.indent(document)
+    return ET.tostring(document, encoding='unicode'), kept
+
+
+def mujoco_source_mass(urdf, mass=1e-4):
+    """The URDF with every fixed link that has geometry but no <inertial> made practically massless.
+
+    MuJoCo's importer infers a missing inertia from the link's shapes at 1000
+    kg/m3 and fuses it into the moving parent. ``mass`` is the importer's own
+    lower bound. The links welded to the root need nothing here: their inertia
+    is dropped and restored from fixed_root_inertial.
+    """
+    document = ET.fromstring(urdf)
+    welds = {joint.find('child').get('link'): joint.find('parent').get('link')
+             for joint in document.findall('joint') if joint.get('type') == 'fixed'}
+    moving = {joint.find('child').get('link') for joint in document.findall('joint') if joint.get('type') != 'fixed'}
+
+    def carrier(name):
+        while name in welds:
+            name = welds[name]
+        return name
+
+    changed = False
+    for link in document.findall('link'):
+        name = link.get('name')
+        if name not in welds or carrier(name) not in moving or link.find('inertial') is not None:
+            continue
+        if link.find('visual') is None and link.find('collision') is None:
+            continue
+        inertial = ET.SubElement(link, 'inertial')
+        ET.SubElement(inertial, 'mass', value=str(mass))
+        diagonal = str(mass * 1e-4)
+        ET.SubElement(inertial, 'inertia', ixx=diagonal, iyy=diagonal, izz=diagonal,
+                      ixy='0', ixz='0', iyz='0')
+        changed = True
+    return ET.tostring(document, encoding='unicode') if changed else urdf
+
+
 def fixed_root_inertial(urdf):
     root=ET.fromstring(urdf)
     links={e.get('name'):e for e in root.findall('link')}

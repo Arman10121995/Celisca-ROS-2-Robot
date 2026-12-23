@@ -1,0 +1,126 @@
+{
+ "odom": "/odom/ground_truth",
+ "cmd_topic": "/cmd_vel",
+ "phase_clock": "sim",
+ "phases": [
+  {
+   "phase": "straight",
+   "command": [
+    0.4,
+    0.0
+   ],
+   "lateral_command": 0.0,
+   "measured": {
+    "vx": 0.39,
+    "vy": -0.002,
+    "wz": 0.023,
+    "distance": 1.17,
+    "measured_sim_s": 3.0,
+    "wall_s": 4.63,
+    "steering_positions_rad": {}
+   }
+  },
+  {
+   "phase": "left_arc",
+   "command": [
+    0.4,
+    0.5
+   ],
+   "lateral_command": 0.0,
+   "measured": {
+    "vx": 0.361,
+    "vy": -0.028,
+    "wz": 0.383,
+    "distance": 1.443,
+    "measured_sim_s": 3.979,
+    "wall_s": 5.738,
+    "steering_positions_rad": {}
+   }
+  },
+  {
+   "phase": "right_arc",
+   "command": [
+    0.4,
+    -0.5
+   ],
+   "lateral_command": 0.0,
+   "measured": {
+    "vx": 0.372,
+    "vy": 0.051,
+    "wz": -0.299,
+    "distance": 1.501,
+    "measured_sim_s": 4.0,
+    "wall_s": 5.839,
+    "steering_positions_rad": {}
+   }
+  },
+  {
+   "phase": "reverse_left",
+   "command": [
+    -0.3,
+    0.3
+   ],
+   "lateral_command": 0.0,
+   "measured": {
+    "vx": -0.293,
+    "vy": 0.027,
+    "wz": 0.114,
+    "distance": 0.884,
+    "measured_sim_s": 3.0,
+    "wall_s": 4.533,
+    "steering_positions_rad": {}
+   }
+  },
+  {
+   "phase": "tight_left",
+   "command": [
+    0.3,
+    1.5
+   ],
+   "lateral_command": 0.0,
+   "measured": {
+    "vx": 0.212,
+    "vy": -0.04,
+    "wz": 0.951,
+    "distance": 0.647,
+    "measured_sim_s": 3.0,
+    "wall_s": 4.632,
+    "steering_positions_rad": {}
+   }
+  },
+  {
+   "phase": "spin_in_place",
+   "command": [
+    0.0,
+    1.0
+   ],
+   "lateral_command": 0.0,
+   "measured": {
+    "vx": 0.002,
+    "vy": -0.006,
+    "wz": 0.913,
+    "distance": 0.012,
+    "measured_sim_s": 2.0,
+    "wall_s": 3.524,
+    "steering_positions_rad": {}
+   }
+  },
+  {
+   "phase": "stop",
+   "command": [
+    0.0,
+    0.0
+   ],
+   "lateral_command": 0.0,
+   "measured": {
+    "vx": -0.006,
+    "vy": 0.001,
+    "wz": 0.303,
+    "distance": 0.006,
+    "measured_sim_s": 1.0,
+    "wall_s": 2.417,
+    "steering_positions_rad": {}
+   }
+  }
+ ]
+}

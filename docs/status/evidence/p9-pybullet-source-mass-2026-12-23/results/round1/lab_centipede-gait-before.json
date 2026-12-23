@@ -1,0 +1,51 @@
+[
+ {
+  "robot": "lab_centipede",
+  "map": "nav_empty",
+  "spawn": null,
+  "simulator": "pybullet",
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/p9-source-mass-20261223/lab_centipede-gait-before/runs/293f4aedde124a829c410780ec381e0d",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/lab_centipede-741t2fyw/saved_maps/map-b9b948909f/map.yaml",
+   "known_cells": 37600,
+   "start": [
+    -0.2782214283943176,
+    -0.5282394289970398,
+    -0.06542041351808255
+   ]
+  },
+  "navigation": {
+   "run": "/workspace/molar/robot_lab_runtime/p9-source-mass-20261223/lab_centipede-gait-before/runs/fb51b783c5bf4c5089a2f39aefb60857",
+   "goal": [
+    0.22070899552813472,
+    -0.5609263083917142,
+    -0.06542041351808255
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      0.22070899552813472,
+      -0.5609263083917142,
+      -0.06542041351808255
+     ],
+     "physical_pose": [
+      0.16431190073490143,
+      -0.508720338344574,
+      -0.21068795945862162
+     ],
+     "linear_m_s": 0.004599893106340079,
+     "angular_rad_s": 0.004619193764611164,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ }
+]

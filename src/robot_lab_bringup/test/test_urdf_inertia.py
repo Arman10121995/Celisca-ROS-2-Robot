@@ -3,7 +3,7 @@ import math
 
 import pytest
 from robot_lab_utils.urdf_inertia import fixed_root_inertial
-from robot_lab_utils.urdf_inertia import bullet_frame_inertials
+from robot_lab_utils.urdf_inertia import bullet_frame_inertials, bullet_source_mass
 import xml.etree.ElementTree as ET
 
 
@@ -33,6 +33,44 @@ def test_bullet_world_anchor_root_stays_static():
 def test_bullet_missing_geometry_inertia_is_not_silently_invented():
     with pytest.raises(ValueError,match='geometry'):
         bullet_frame_inertials('<robot><link name="body"><collision/></link></robot>')
+
+
+MIXED='''<robot name="mixed"><link name="root"/><link name="body">
+      <inertial><mass value="2"/><inertia ixx=".1" iyy=".2" izz=".3"/></inertial></link>
+      <link name="cover"><collision><geometry><box size=".2 .2 .1"/></geometry></collision></link>
+      <link name="finger"><visual><geometry><box size=".1 .1 .1"/></geometry></visual></link>
+      <joint name="mount" type="fixed"><parent link="root"/><child link="body"/></joint>
+      <joint name="screws" type="fixed"><parent link="body"/><child link="cover"/><origin xyz="0 0 -.1"/></joint>
+      <joint name="hinge" type="continuous"><parent link="body"/><child link="finger"/><axis xyz="0 0 1"/></joint></robot>'''
+
+
+def test_source_mass_default_zeroes_fixed_links_and_reports_movable_ones():
+    text,kept=bullet_source_mass(MIXED)
+    mass={e.get('name'):e.find('inertial/mass') for e in ET.fromstring(text).findall('link')}
+    assert float(mass['root'].get('value'))==1e-6 and float(mass['cover'].get('value'))==0.
+    assert kept==['finger'] and mass['finger'] is None
+    # Without any authored mass on the root's component the root keeps Bullet's default.
+    bare='<robot name="r"><link name="root"/><link name="arm"/><joint name="j" type="revolute"><parent link="root"/><child link="arm"/></joint></robot>'
+    assert bullet_source_mass(bare)==(bare,['root','arm'])
+
+
+def test_a_massless_fixed_cover_still_carries_the_robot_in_bullet(tmp_path):
+    p=pytest.importorskip('pybullet')
+    path=tmp_path/'mixed.urdf';path.write_text(bullet_source_mass(MIXED)[0])
+    client=p.connect(p.DIRECT)
+    try:
+        ground=p.createMultiBody(0,p.createCollisionShape(p.GEOM_BOX,halfExtents=[1,1,.1],physicsClientId=client),
+                                 basePosition=[0,0,-.1],physicsClientId=client)
+        robot=p.loadURDF(str(path),[0,0,.16],flags=p.URDF_USE_INERTIA_FROM_FILE,physicsClientId=client)
+        p.setGravity(0,0,-9.81,physicsClientId=client)
+        total=sum(p.getDynamicsInfo(robot,i,physicsClientId=client)[0] for i in range(-1,p.getNumJoints(robot,physicsClientId=client)))
+        assert total==pytest.approx(3.,abs=1e-5)
+        for _ in range(480):p.stepSimulation(physicsClientId=client)
+        assert p.getBasePositionAndOrientation(robot,physicsClientId=client)[0][2]==pytest.approx(.15,abs=.003)
+        force=sum(c[9] for c in p.getContactPoints(robot,ground,physicsClientId=client))
+        assert force==pytest.approx(3*9.81,rel=.05)
+    finally:
+        p.disconnect(client)
 
 
 def test_rotated_fixed_child_and_parallel_axis_preserve_root_component_only():

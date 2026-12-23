@@ -1,5 +1,12 @@
 # R3.6: Kinova Jaco 2 controllable with lab servos (November 18, 2026)
 
+> **Correction, December 23, 2026.** Joint 4's PyBullet overshoot was the
+> suspected default mass: Bullet gave the end-effector link, which has no
+> inertial, 1 kg. At the source mass the screen passes 3/3 with joint 4
+> within 0.028 rad; with Bullet's masses it still fails 0/3
+> ([P9 round](../p9-pybullet-source-mass-2026-12-23/README.md)).
+> The text below is as measured.
+
 **Status: implemented, experimental.** It passes the arm screen on MuJoCo.
 On PyBullet, five of six joints pass; joint 4 does not. Display-only
 profiles drop from 65 to 64.

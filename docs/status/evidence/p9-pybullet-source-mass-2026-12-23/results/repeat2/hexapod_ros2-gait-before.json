@@ -1,0 +1,31 @@
+[
+ {
+  "robot": "hexapod_ros2",
+  "map": "nav_empty",
+  "spawn": null,
+  "simulator": "pybullet",
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/p9-source-mass-20261223/repeat2/hexapod_ros2-gait-before/runs/472e796c3a44409fa9ec019056fe2374",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/hexapod_ros2-z9kl7pv4/saved_maps/map-99c6780fb6/map.yaml",
+   "known_cells": 37449,
+   "start": [
+    -0.2741367220878601,
+    -0.5012495517730713,
+    -0.0022113525305134107
+   ]
+  },
+  "navigation": {
+   "run": "/workspace/molar/robot_lab_runtime/p9-source-mass-20261223/repeat2/hexapod_ros2-gait-before/runs/5bda2ff96d064022bf629950dd4b46de",
+   "goal": [
+    0.22586205539263454,
+    -0.5023552271371873,
+    -0.0022113525305134107
+   ],
+   "success": false,
+   "reason": "Measured extension workload timed out",
+   "measurements": []
+  }
+ }
+]

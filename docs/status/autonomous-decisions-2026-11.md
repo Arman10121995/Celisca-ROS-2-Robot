@@ -552,3 +552,5 @@ choices.
 | 12-23 | R5.8 | Move the LEAP sideways off its support instead of straight up | Its closed fingertips hang below the block, inside its footprint |
 | 12-23 | R5.8 | Spawn the UR10e robot at home | From the stretched zero pose the thumb caught a post on both backends |
 | 12-23 | R5.8 | Wait for the arm to stand still instead of widening a limit | A failed Isaac place and release was traced to an arm still swinging; the passing transports were repeated on the fixed runner |
+| 12-23 | P9 | Make the PyBullet source mass the default instead of a per-robot flag | 59 profiles were too heavy without anyone declaring it; `pybullet_explicit_massless_frames: false` still gives Bullet's handling for comparisons |
+| 12-23 | P9 | Keep PyBullet results from before December 23 as recorded | They were measured at the heavier mass; the round lists which robots changed |

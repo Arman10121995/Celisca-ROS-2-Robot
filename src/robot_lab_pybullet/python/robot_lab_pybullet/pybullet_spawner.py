@@ -1017,9 +1017,19 @@ class PyBulletSpawner(Node):
             if native_config.get('pybullet_preserve_passive_springs', False):
                 from robot_lab_utils.urdf_springs import joint_springs
                 source_springs = joint_springs(urdf)
-            if native_config.get('pybullet_explicit_massless_frames', False):
+            # Bullet gives a link without <inertial> 1 kg (a TurtleBot 4 weighed
+            # 13.4 kg instead of 5.4). true: strict, every such link must be a
+            # frame; false: Bullet's own behaviour, for comparisons.
+            massless_frames = native_config.get('pybullet_explicit_massless_frames')
+            if massless_frames:
                 from robot_lab_utils.urdf_inertia import bullet_frame_inertials
                 urdf = bullet_frame_inertials(urdf)
+            elif massless_frames is None:
+                from robot_lab_utils.urdf_inertia import bullet_source_mass
+                urdf, kept = bullet_source_mass(urdf)
+                if kept:
+                    self.get_logger().warn(
+                        'Links without a source inertial keep Bullet\'s default 1 kg: ' + ', '.join(kept))
             urdf = _strip_gazebo_tags(urdf)
 
             tmp = tempfile.NamedTemporaryFile(suffix=".urdf", delete=False, mode="w")
