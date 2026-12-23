@@ -1,0 +1,48 @@
+{
+ "robot": "asset_dexee_ur10e",
+ "simulator": "pybullet",
+ "map": "dexee_ur10e_transport",
+ "stop_at": "",
+ "steps": [
+  {
+   "reached": "Run transport enabled",
+   "wall_s": 5.92
+  },
+  {
+   "reached": "cycle started",
+   "wall_s": 8.98
+  },
+  {
+   "reached": "cycle finished",
+   "wall_s": 72.55
+  },
+  {
+   "reached": "shutdown",
+   "wall_s": 73.15
+  }
+ ],
+ "passed": true,
+ "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_dexee_ur10e simulator:=pybullet use_sim_time:=true map_name:=dexee_ur10e_transport world_package:=robot_lab_maps world_name:=dexee_ur10e_transport world_path:=maps/dexee_ur10e_transport/worlds/dexee_ur10e_transport.world map_yaml:=maps/dexee_ur10e_transport/maps/map.yaml mode:=display gui:=false perception:=none",
+ "cycle_directory": "/workspace/molar/robot_lab_runtime/hand_transport/asset_dexee_ur10e-pybullet-20261223-193426",
+ "stages": [
+  "starting",
+  "waiting for home",
+  "plan approach",
+  "above object",
+  "down to grasp",
+  "close 0",
+  "close 1",
+  "lift",
+  "hold",
+  "plan transfer",
+  "clear",
+  "carry",
+  "lower",
+  "open 0",
+  "raise",
+  "return home"
+ ],
+ "second_run_blocked": true,
+ "status": "Passed \u00b7 block moved 301 mm, set down 0.6 mm from its target.\n/workspace/molar/robot_lab_runtime/hand_transport/asset_dexee_ur10e-pybullet-20261223-193426",
+ "launch_returncode": 0
+}

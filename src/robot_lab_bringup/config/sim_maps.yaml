@@ -1050,6 +1050,15 @@ maps:
       has_2d_map: false
     spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
     notes: Shadow arm transport (R5.8, 2026-12-23) - the Universal Robots UR10e carrying the bench Shadow Hand (asset_shadow_ur10e) at the origin; a loose 30 mm, 100 g cube on a 12 mm post at (0.85, -0.15) and an empty post at (0.85, 0.15), both 0.217 m tall. Free body on PyBullet and Isaac. Lab fixture, not a calibrated workcell.
+  dexee_ur10e_transport:
+    gazebo:
+      world_name: dexee_ur10e_transport
+      world_package: robot_lab_maps
+      world_path: maps/dexee_ur10e_transport/worlds/dexee_ur10e_transport.world
+    map:
+      has_2d_map: false
+    spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
+    notes: DEX-EE arm transport (R5.8, 2026-12-23) - the Universal Robots UR10e carrying the bench Shadow DEX-EE hand (asset_dexee_ur10e) at the origin; a loose 40 mm, 100 g cube on a 12 mm post at (0.85, -0.15) and an empty post at (0.85, 0.15), both 0.2 m tall. Free body on PyBullet and Isaac. Lab fixture, not a calibrated workcell.
   leap_bench:
     gazebo:
       world_name: leap_bench
@@ -1086,6 +1095,15 @@ maps:
       has_2d_map: false
     spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
     notes: UMI gripper bench (R5.8, 2026-12-23) - the bench-mounted gripper (asset_umi_bench) at the origin, fingers down, opening along y; a loose 40 mm, 100 g cube on a 12 mm post at (0.118, 0), its centre 175 mm under the gripper root at the lowest lift. Free body on PyBullet and Isaac. Lab fixture, not a calibrated workcell.
+  dexee_bench:
+    gazebo:
+      world_name: dexee_bench
+      world_package: robot_lab_maps
+      world_path: maps/dexee_bench/worlds/dexee_bench.world
+    map:
+      has_2d_map: false
+    spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
+    notes: DEX-EE bench (R5.8, 2026-12-23) - the bench-mounted Shadow DEX-EE hand (asset_dexee_bench) at the origin, fingers down, thumb toward -y; a loose 40 mm, 100 g cube on a 12 mm post at (0.115, -0.025), its centre 315 mm under the hand root at the lowest lift. Free body on PyBullet and Isaac. Lab fixture, not a calibrated workcell.
   stretch_side_reach:
     gazebo:
       world_name: stretch_side_reach

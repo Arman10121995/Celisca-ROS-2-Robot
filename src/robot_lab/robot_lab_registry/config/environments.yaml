@@ -285,6 +285,23 @@
   size: {x: 4.0, y: 4.0, z: 0.25}
   seed: 1
   world_file: robot_lab_maps/maps/shadow_ur10e_transport/worlds/shadow_ur10e_transport.world
+- id: dexee_ur10e_transport
+  name: DEX-EE arm transport
+  description: Universal Robots UR10e with the bench Shadow DEX-EE hand (R5.8 arm transport) - a loose 40 mm, 100 g cube on a 12 mm post at (0.85, -0.15), carried to a second one at (0.85, 0.15)
+  dimension: 3D
+  dynamics: {dynamic_obstacles: false, static_obstacles: true}
+  ground_truth_available: true
+  ros_package: robot_lab_maps
+  simulator: pybullet
+  simulators: [pybullet, isaac]
+  source: {license: Apache-2.0, repository: internal}
+  status: available
+  supported_robot_classes: [manipulator]
+  tags: [manipulation, hand, grasp, transport, tabletop, experimental]
+  version: 0.1.0
+  size: {x: 4.0, y: 4.0, z: 0.25}
+  seed: 1
+  world_file: robot_lab_maps/maps/dexee_ur10e_transport/worlds/dexee_ur10e_transport.world
 - id: leap_bench
   name: LEAP hand bench
   description: Bench-mounted LEAP hand fixture (R5.8) - hand at the origin palm down, a loose 40 mm, 100 g cube on a 12 mm post at (0.063, 0.02)
@@ -336,6 +353,23 @@
   size: {x: 4.0, y: 4.0, z: 0.17}
   seed: 1
   world_file: robot_lab_maps/maps/umi_bench/worlds/umi_bench.world
+- id: dexee_bench
+  name: DEX-EE hand bench
+  description: Bench-mounted Shadow DEX-EE fixture (R5.8) - hand at the origin pointing down, a loose 40 mm, 100 g cube on a 12 mm post at (0.115, -0.025)
+  dimension: 3D
+  dynamics: {dynamic_obstacles: false, static_obstacles: true}
+  ground_truth_available: true
+  ros_package: robot_lab_maps
+  simulator: pybullet
+  simulators: [pybullet, isaac]
+  source: {license: Apache-2.0, repository: internal}
+  status: available
+  supported_robot_classes: [manipulator]
+  tags: [manipulation, hand, grasp, tabletop, experimental]
+  version: 0.1.0
+  size: {x: 4.0, y: 4.0, z: 0.17}
+  seed: 1
+  world_file: robot_lab_maps/maps/dexee_bench/worlds/dexee_bench.world
 - id: shadow_bench
   name: Shadow hand bench
   description: Bench-mounted Shadow Hand fixture (R5.8) - hand at the origin palm down, a loose 30 mm, 100 g cube on a 12 mm post at (0.361, 0.02)

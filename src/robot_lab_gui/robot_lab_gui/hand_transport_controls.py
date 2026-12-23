@@ -16,7 +16,7 @@ SCRIPT = 'scripts/hand_transport_cycle.py'
 CASES = {'asset_%s_%s' % (hand, arm): (module, '%s_%s_transport' % (hand, arm))
          for module, hand, arm in (('leap_bench', 'leap', 'fer'), ('allegro_transport', 'allegro', 'fer'),
                                    ('shadow_bench', 'shadow', 'ur10e'), ('robotiq_bench', 'robotiq', 'fer'),
-                                   ('umi_bench', 'umi', 'fer'))}
+                                   ('umi_bench', 'umi', 'fer'), ('dexee_bench', 'dexee', 'ur10e'))}
 SIMULATORS = ('pybullet', 'isaac')
 CHECKS = ('grasp', 'lift', 'hold', 'carry', 'placed', 'release', 'home')
 

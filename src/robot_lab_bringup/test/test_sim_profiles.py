@@ -191,6 +191,16 @@ def test_bhl_policy_launch_flag_defaults_on_and_gates_the_node():
     assert launch_text.count("humanoid-policy-controller") == 1
 
 
+def test_bhl_policy_and_yaw_servo_default_to_the_packaged_pair():
+    """The packaged policy brings its own yaw servo setting; the upstream checkpoint stays selectable."""
+    launch_text = (PACKAGE_DIR / "launch" / "simulated_robot.launch.py").read_text(
+        encoding="utf-8")
+    assert '"bhl_policy_dir", default_value="auto"' in launch_text
+    assert '"bhl_enable_yaw_servo", default_value="auto"' in launch_text
+    assert '"policies", "bhl_firefighter_f3"' in launch_text
+    assert '-1.0 if bhl_yaw_servo == "auto"' in launch_text
+
+
 def test_go2_reverse_command_map_launch_flag_is_opt_in():
     launch_text = (PACKAGE_DIR / "launch" / "simulated_robot.launch.py").read_text(
         encoding="utf-8")
@@ -337,14 +347,14 @@ def test_bumperbot_mode_map_matrix(mode_name, mode_config, map_name, map_config)
     compatible = not mode_config.get("requires_2d_map", False) or has_2d_map
     # These terrain fixtures exercise stair and step traversal without an
     # authored 2D occupancy grid, just like the ungridded display worlds
-    # (allegro_bench, leap_bench, shadow_bench, robotiq_bench, umi_bench: the bench-mounted hands' grasp
+    # (allegro_bench, leap_bench, shadow_bench, robotiq_bench, umi_bench, dexee_bench: the bench-mounted hands' grasp
     # fixtures; allegro_fer_transport, leap_fer_transport, robotiq_fer_transport, umi_fer_transport,
-    # shadow_ur10e_transport: the arm-mounted hands' transport fixtures; stretch_side_reach: the Stretch 3 fixed-base side-reach bench).
+    # shadow_ur10e_transport, dexee_ur10e_transport: the arm-mounted hands' transport fixtures; stretch_side_reach: the Stretch 3 fixed-base side-reach bench).
     if map_name in {"simple_box", "empty", "terrain_stairs_flight",
                     "terrain_stairs_over", "terrain_step_wide", "allegro_bench",
-                    "leap_bench", "shadow_bench", "robotiq_bench", "umi_bench", "allegro_fer_transport",
+                    "leap_bench", "shadow_bench", "robotiq_bench", "umi_bench", "dexee_bench", "allegro_fer_transport",
                     "leap_fer_transport", "robotiq_fer_transport", "umi_fer_transport",
-                    "shadow_ur10e_transport",
+                    "shadow_ur10e_transport", "dexee_ur10e_transport",
                     "stretch_side_reach"}:
         assert compatible == (mode_name not in {"loc", "nav"})
     else:

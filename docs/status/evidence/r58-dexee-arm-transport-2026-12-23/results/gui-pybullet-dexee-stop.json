@@ -1,0 +1,36 @@
+{
+ "robot": "asset_dexee_ur10e",
+ "simulator": "pybullet",
+ "map": "dexee_ur10e_transport",
+ "stop_at": "carry",
+ "steps": [
+  {
+   "reached": "Run transport enabled",
+   "wall_s": 5.84
+  },
+  {
+   "reached": "cycle started",
+   "wall_s": 8.93
+  },
+  {
+   "reached": "carry",
+   "wall_s": 41.81
+  },
+  {
+   "pressed": "Stop transport",
+   "stage": "carry",
+   "wall_s": 41.93
+  },
+  {
+   "reached": "shutdown",
+   "wall_s": 51.49
+  }
+ ],
+ "passed": true,
+ "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_dexee_ur10e simulator:=pybullet use_sim_time:=true map_name:=dexee_ur10e_transport world_package:=robot_lab_maps world_name:=dexee_ur10e_transport world_path:=maps/dexee_ur10e_transport/worlds/dexee_ur10e_transport.world map_yaml:=maps/dexee_ur10e_transport/maps/map.yaml mode:=display gui:=false perception:=none",
+ "cycle_directory": "/workspace/molar/robot_lab_runtime/hand_transport/asset_dexee_ur10e-pybullet-20261223-194029",
+ "joint_change_rad": 0.0003362714713324999,
+ "cycle_ended": true,
+ "status": "Stopped \u00b7 carry\n/workspace/molar/robot_lab_runtime/hand_transport/asset_dexee_ur10e-pybullet-20261223-194029",
+ "launch_returncode": 0
+}

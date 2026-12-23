@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Install a pinned hand on the lab bench lift for the URDF backends (R5.8): allegro, leap, shadow, robotiq or umi."""
+"""Install a pinned hand on the lab bench lift for the URDF backends (R5.8): allegro, leap, shadow, robotiq, umi or
+dexee."""
 import argparse
 import fcntl
 import hashlib
@@ -107,6 +108,26 @@ HANDS = dict(
                'Source links, slides, inertias and collision meshes; two equal declared lab slide servos. '
                'Grasp cycle on the umi_bench fixture: docs/status/evidence/r58-umi-urdf-2026-12-23/README.md. '
                'The MuJoCo UMI gripper is the separate native Menagerie hand.')),
+    dexee=dict(
+        module='dexee_bench', name='asset_dexee_bench', source='mujoco_menagerie', entry='shadow_dexee/shadow_dexee.xml',
+        license_file='shadow_dexee/LICENSE', license_phrases=('Apache License', 'Version 2.0, January 2004'),
+        repository_license={}, license='Apache-2.0 (shadow_dexee directory, Shadow Robot Company)',
+        entity_license='Apache-2.0 (MuJoCo Menagerie shadow_dexee, Shadow Robot Company)', date='2026-12-23',
+        title='Shadow DEX-EE hand (bench, URDF)',
+        changes=[
+            'Source DEX-EE base, three four-joint fingers, ranges, damping, friction loss, masses, visual and collision meshes, read from the Menagerie MJCF as data; inertias taken from the compiled model; the authored PID servos and gravity compensation left out',
+            'Lab bench: a fixed post anchored to world and one prismatic lift (0-0.10 m, 100 N, 0.1 m/s), the fingers pointing down and the thumb toward world -y',
+            'Finger servos declare each joint\'s smaller source force limit (0.30 to %.2f Nm), kp 40 x effort, kd 8 x sqrt(effort), 0.35 rad/s',
+            'Grip channels (bounded squeeze across Stop): %s',
+            'Starts and resets with the fingers open: at zero the fingertips meet inside the object',
+            'PyBullet solves this bench with 400 solver iterations, as for the Shadow Hand',
+            'Isaac adds the source joint armature (8e-5 kg m^2) on every finger joint',
+            'No MuJoCo world for this bench; the native Menagerie DEX-EE remains the MuJoCo hand'],
+        drive=dict(pybullet_solver_iterations=400),
+        notes=('Shadow DEX-EE from MuJoCo Menagerie (Apache-2.0) on a lab bench lift for PyBullet and Isaac. '
+               'Source links, joints, masses and collision meshes; declared lab servos at the source force limits. '
+               'Grasp cycle on the dexee_bench fixture: docs/status/evidence/r58-dexee-urdf-2026-12-23/README.md. '
+               'The MuJoCo DEX-EE is the separate native Menagerie hand.')),
 )
 
 

@@ -46,7 +46,8 @@ ARMS = dict(
 ROUNDS = {'allegro': ('2026-12-21', 'r58-arm-transport-2026-12-21'), 'leap': ('2026-12-23', 'r58-leap-arm-transport-2026-12-23'),
           'shadow': ('2026-12-23', 'r58-shadow-arm-transport-2026-12-23'),
           'robotiq': ('2026-12-23', 'r58-robotiq-arm-transport-2026-12-23'),
-          'umi': ('2026-12-23', 'r58-umi-arm-transport-2026-12-23')}
+          'umi': ('2026-12-23', 'r58-umi-arm-transport-2026-12-23'),
+          'dexee': ('2026-12-23', 'r58-dexee-arm-transport-2026-12-23')}
 
 
 def _pinned(store, source_id, download):
