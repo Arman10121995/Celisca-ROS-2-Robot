@@ -2332,7 +2332,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 | P6 mecanum | partial | repeats (R5.6) | V3 |
 | P7 legged/humanoid policies | partial | model-specific contracts (R5.2, R5.3, R12) | I13 |
 | P8 PX4 drone | partial | other maps, moving obstacles (R5.10, R5.11) | I5 / V5 |
-| P9 source mass on every backend | partial | PyBullet done 2026-12-23: 59 profiles were up to 9 kg too heavy, all now load at their authored mass ([round](docs/status/evidence/p9-pybullet-source-mass-2026-12-23/README.md)). MuJoCo inferred the base mass of about 47 profiles; fix written, before/after round and missions running. Isaac: `scripts/isaac_mass_scan.py` to say which mass PhysX gives links without `<inertial>` | I8 |
+| P9 source mass on every backend | partial | PyBullet done 2026-12-23: 59 profiles were up to 9 kg too heavy, all now load at their authored mass ([round](docs/status/evidence/p9-pybullet-source-mass-2026-12-23/README.md)). MuJoCo done 2026-12-23: 54 profiles ran at a wrong mass, all 149 free-moving ones now match their source; Husky also gets its authored tyre friction. ANYmal walks better; the A1 now sits on its 0.70 forward limit (1/3) and the Go2 turns less in place ([round](docs/status/evidence/p9-mujoco-source-mass-2026-12-23/README.md)). Isaac: `scripts/isaac_mass_scan.py` to say which mass PhysX gives links without `<inertial>` | I8 |
 
 #### P4 — MuJoCo large-world speed
 

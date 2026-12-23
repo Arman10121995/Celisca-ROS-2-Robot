@@ -943,7 +943,7 @@ def _apply_contact_geoms(mjcf_text, friction):
 
 
 def _build_mjcf_from_urdf(urdf_text, pkg_map, logger=None, robot_name="",
-                          base_dir="", preserve_fixed_root=False):
+                          base_dir="", preserve_fixed_root=None):
     """Convert a prepared URDF into MJCF via MuJoCo's URDF importer.
 
     Mesh staging (package:// resolution, DAE->STL conversion) happens first
@@ -951,6 +951,14 @@ def _build_mjcf_from_urdf(urdf_text, pkg_map, logger=None, robot_name="",
     with the real MuJoCo error; the generic diff-drive template is a loud
     last resort, never a silent substitution (which previously made most
     robots appear as a box in the viewer).
+
+    The importer drops the inertia of the root link and of everything fixed
+    to it. ``preserve_fixed_root`` None restores what the URDF authors there;
+    True also refuses a description that authors none; False restores the root
+    link alone, as before December 23, 2026 (an empty base_footprint root then
+    weighs what its collision shapes would at 1000 kg/m3), for comparisons.
+    Unless False, a fixed link without <inertial> on a moving link is massless
+    as well instead of getting such an inferred mass (mujoco_source_mass).
     """
 
 
@@ -966,6 +974,9 @@ def _build_mjcf_from_urdf(urdf_text, pkg_map, logger=None, robot_name="",
             urdf_text, pkg_map, cache_dir, base_dir=base_dir)
         for note in notes:
             _emit_log(logger, "warning", "MuJoCo mesh staging: " + note)
+        if preserve_fixed_root is not False:
+            from robot_lab_utils.urdf_inertia import mujoco_source_mass
+            urdf_text = mujoco_source_mass(urdf_text)
         repaired = urdf_text
         urdf_text = _repair_urdf_inertias(urdf_text)
         if urdf_text != repaired:
@@ -984,6 +995,13 @@ def _build_mjcf_from_urdf(urdf_text, pkg_map, logger=None, robot_name="",
         if preserve_fixed_root:
             from robot_lab_utils.urdf_inertia import fixed_root_inertial
             root_inertia=fixed_root_inertial(urdf_text)
+        elif preserve_fixed_root is None and not _urdf_fixed_to_world(urdf_text):
+            from robot_lab_utils.urdf_inertia import fixed_root_inertial
+            try:
+                root_inertia=fixed_root_inertial(urdf_text)
+            except (ValueError, AttributeError, KeyError) as exc:
+                _emit_log(logger, "warning", "Base inertia not restored from the source: %s" % exc)
+                root_inertia=_urdf_root_inertial(urdf_text)
         else:
             root_inertia=_urdf_root_inertial(urdf_text)
         if _urdf_fixed_to_world(urdf_text):
@@ -1679,6 +1697,7 @@ class MuJoCoSpawner(Node):
         self._height_scan_pub = None
         self._gait_contacts = self._gait_contact_pub = None
         self._tracks = None
+        self._tires = None
         self._actor_tracks = []
         self._amphibious = None
         self._go2_trunk_pub = None
@@ -1914,8 +1933,8 @@ class MuJoCoSpawner(Node):
                 self._scan_frame_tf = publish_fallback_scan_frame(
                     self, self._base_frame, self.get_parameter("laser_link_name").value)
             preserve_fixed_root=parse_drive_config(self.get_parameter('drive_config').value).get(
-                'mujoco_preserve_fixed_root_inertia',False)
-            if not isinstance(preserve_fixed_root,bool):
+                'mujoco_preserve_fixed_root_inertia')
+            if preserve_fixed_root is not None and not isinstance(preserve_fixed_root,bool):
                 raise ValueError('mujoco_preserve_fixed_root_inertia must be a boolean')
             robot_mjcf = _build_mjcf_from_urdf(
                 urdf, pkg_map, logger=self.get_logger(),
@@ -2203,6 +2222,13 @@ class MuJoCoSpawner(Node):
                 self.create_subscription(Float64, "/tracked/flippers/%s/target" % name,
                                          lambda msg, servo=servo: servo.command(msg.data), 10)
             self.get_logger().info("MuJoCo tracks on %d collision geoms" % len(self._tracks.geoms))
+        if self._drive is not None and not self._robot_free:
+            from robot_lab_utils.skid_steer import wheel_friction_axes
+            friction_axes = wheel_friction_axes(parse_drive_config(self.get_parameter('drive_config').value))
+            if friction_axes is not None:
+                from robot_lab_mujoco.tire_friction import TireFriction
+                self._tires = TireFriction(self._model, self._data, self._drive.wheel_joints, friction_axes)
+                self.get_logger().info("MuJoCo tyres: %g of the rolling friction along the axle" % self._tires.ratio)
         amphibious_config = self.get_parameter("amphibious_config").value
         if amphibious_config:
             from robot_lab_mujoco.amphibious_plant import AmphibiousPlant
@@ -2817,7 +2843,10 @@ class MuJoCoSpawner(Node):
                     self._tracks.step(float(self._data.time), float(self._model.opt.timestep))
                 if self._amphibious is not None:
                     self._amphibious.step(float(self._data.time))
-                mujoco.mj_step(self._model, self._data)
+                if self._tires is not None:
+                    self._tires.step()
+                else:
+                    mujoco.mj_step(self._model, self._data)
         self._sim_step += 1
         self._read_physics_state()
 

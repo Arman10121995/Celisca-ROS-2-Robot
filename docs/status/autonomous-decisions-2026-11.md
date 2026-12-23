@@ -554,3 +554,7 @@ choices.
 | 12-23 | R5.8 | Wait for the arm to stand still instead of widening a limit | A failed Isaac place and release was traced to an arm still swinging; the passing transports were repeated on the fixed runner |
 | 12-23 | P9 | Make the PyBullet source mass the default instead of a per-robot flag | 59 profiles were too heavy without anyone declaring it; `pybullet_explicit_massless_frames: false` still gives Bullet's handling for comparisons |
 | 12-23 | P9 | Keep PyBullet results from before December 23 as recorded | They were measured at the heavier mass; the round lists which robots changed |
+| 12-23 | P9 | Make the source mass the default on MuJoCo too | 54 profiles were wrong, some far too light (Husky 10.6 kg instead of 56.6); `mujoco_preserve_fixed_root_inertia: false` still gives the old handling |
+| 12-23 | P9 | Apply Husky's source tyre friction on MuJoCo instead of raising its feedback gain | At the true mass it could not turn on the spot; its description authors half the grip along the axle, which the lab ignored |
+| 12-23 | P9 | Test tyre friction by the side force that breaks a resting wheel loose | The first test kicked a light wheel, which hopped and lost contact, so it measured the hop |
+| 12-23 | P9 | Keep the MuJoCo source mass although the A1 then passes its walk screen only 1/3 | The policy result at a wrong mass was not a result for this robot; the 0.70 limit stays and the loss is recorded |

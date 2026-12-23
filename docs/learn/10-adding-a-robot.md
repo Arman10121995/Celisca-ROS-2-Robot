@@ -280,6 +280,8 @@ as in `docs/status/evidence/myagv-pro-2026-11-12/`.
 |---|---|---|
 | robot explodes or jitters at spawn | zero/tiny inertias, overlapping collisions, spawn inside the floor | real inertias or declared estimates; check `spawn.z` |
 | PyBullet mass is 1 kg or more too high | a movable link has no `<inertial>`, so Bullet gives it 1 kg; the launch log warns and names it (fixed links are set to zero mass for you) | give the link its real inertial, and declare `pybullet_expected_mass_kg`; `scripts/pybullet_mass_scan.py <robot>` compares the masses |
+| MuJoCo or Isaac mass differs from the URDF | results from before December 23, 2026: MuJoCo guessed the base mass from its collision shapes, and PhysX invents one for every link without `<inertial>`; both spawners now use the authored masses | compare with `scripts/mujoco_mass_scan.py <robot>` or `scripts/isaac_mass_scan.py <robot>`; give every moving link a real inertial |
+| A skid-steer robot turns poorly on MuJoCo | its tyres grip as hard sideways as forwards | declare `pybullet_anisotropic_wheel_friction` in `drive`, from the source's `mu1`/`mu2`; despite the name, MuJoCo applies it too |
 | drives in Gazebo, not elsewhere | contact model exists only in Gazebo | a portable variant (the myAGV roller variant) |
 | arm commands refused, "fault/ownership/watchdog hold" | the base counts as moving (arm reaction rocks a light base) | raise `base_motion_limits` within the 0.15 m/s / 0.3 rad/s cap |
 | drive does nothing just after spawn | an articulation is still settling and inhibits the base | wait for *Base Drive available*; the drive screen waits automatically |

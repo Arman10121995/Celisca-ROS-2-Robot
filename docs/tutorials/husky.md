@@ -28,8 +28,9 @@ The four fixed axles use skid steering: both wheels on each side receive
 separate motor targets. Translation is capped at 0.4 m/s, rotation at 1 rad/s,
 with 0.5 m/s² and 1.5 rad/s² acceleration limits. The lab motor envelope is
 50 N·m / 10 rad/s. MuJoCo and Isaac use bounded body-rate feedback to
-compensate skid slip; Bullet retains the source tires' lower axial friction
-with explicitly declared independent friction constraints. Driving never
+compensate skid slip. Bullet and, since December 23, MuJoCo keep the source
+tires' lower axial friction ([measurement](../status/evidence/p9-mujoco-source-mass-2026-12-23/README.md)).
+Driving never
 writes the base pose or anchors the chassis.
 
 The default source has no enabled lidar/camera. The **lab kit** adds a 360-ray

@@ -27,6 +27,12 @@ Every dock heading error is within 4.3°. Reports are in `runs/` and
 
 ## What held the robot
 
+*Correction, December 23, 2026: the robot's description weighs 3.58 kg. The
+MuJoCo import gave its empty base link 6.17 kg from the shapes' volume, so the
+9.75 kg and the contact forces below describe that model, not the robot. Both
+fixes stay, and the three jobs passed again at 3.58 kg
+([P9 MuJoCo source mass](../p9-mujoco-source-mass-2026-12-23/README.md)).*
+
 A temporary contact dump was added to the installed MuJoCo spawner copy,
 then removed. It logged every robot contact whenever a command was active
 and the base had not moved for 5 s, and periodically otherwise

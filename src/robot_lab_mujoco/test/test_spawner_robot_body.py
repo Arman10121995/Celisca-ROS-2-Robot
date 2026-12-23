@@ -54,3 +54,34 @@ def test_a_welded_robot_takes_no_free_joint():
     s._fixed_base = True
     MuJoCoSpawner._find_body_and_joints(s)
     assert s._body_id == 0 and s._free_joint_qpos_adr == -1
+
+
+ROVER = """<robot name="r"><link name="base_footprint"/>
+  <link name="hubcap"><collision><geometry><box size=".1 .02 .1"/></geometry></collision></link>
+  <joint name="h" type="fixed"><parent link="wheel"/><child link="hubcap"/></joint>
+  <link name="base_link"><inertial><origin xyz="0.02 0 0"/><mass value="3"/>
+    <inertia ixx=".02" iyy=".02" izz=".04" ixy="0" ixz="0" iyz="0"/></inertial>
+    <collision><geometry><box size=".3 .3 .1"/></geometry></collision></link>
+  <link name="tray"><inertial><mass value="1"/>
+    <inertia ixx=".01" iyy=".01" izz=".01" ixy="0" ixz="0" iyz="0"/></inertial></link>
+  <link name="wheel"><inertial><mass value=".5"/>
+    <inertia ixx=".001" iyy=".001" izz=".001" ixy="0" ixz="0" iyz="0"/></inertial>
+    <collision><geometry><sphere radius=".05"/></geometry></collision></link>
+  <joint name="b" type="fixed"><parent link="base_footprint"/><child link="base_link"/><origin xyz="0 0 .1"/></joint>
+  <joint name="t" type="fixed"><parent link="base_link"/><child link="tray"/><origin xyz="0 0 .1"/></joint>
+  <joint name="w" type="continuous"><parent link="base_link"/><child link="wheel"/><axis xyz="0 1 0"/></joint></robot>"""
+
+
+def test_a_floating_base_weighs_what_its_welded_links_author():
+    """An empty base_footprint root weighed what its shapes would at water density (oomwoo 9.75 kg for 3.58, P9)."""
+    from robot_lab_mujoco.mujoco_spawner import _build_mjcf_from_urdf
+
+    def base(**options):
+        model = mujoco.MjModel.from_xml_string(_build_mjcf_from_urdf(ROVER, {}, robot_name='rover', **options))
+        return model, model.body('rover_base')
+    model, body = base()
+    assert body.mass[0] == pytest.approx(4.) and sum(model.body_mass) == pytest.approx(4.5, abs=2e-4)
+    assert body.ipos == pytest.approx([.015, 0., .125])
+    legacy, body = base(preserve_fixed_root=False)
+    assert body.mass[0] == pytest.approx(9.)                   # .3 x .3 x .1 m at 1000 kg/m3
+    assert sum(legacy.body_mass) == pytest.approx(9.+.5+.2)    # the hubcap likewise
