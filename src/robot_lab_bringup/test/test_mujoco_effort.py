@@ -162,6 +162,10 @@ def test_grip_contact_forces_measure_both_pads_for_the_same_free_object():
     assert contacts['normal_force_n'].keys() == {'target'}
     left, right = (contacts['normal_force_n']['target'][side] for side in ('left', 'right'))
     assert left > 0. and right == pytest.approx(left, rel=.01)
+    assert set(contacts['pad_center_m']) == {'target'}
+    centers = contacts['pad_center_m']['target']
+    assert centers['left'][0] == pytest.approx(.009, abs=1e-5)
+    assert centers['right'][0] == pytest.approx(-.009, abs=1e-5)
 
 
 def test_trunk_contact_telemetry_is_zero_in_free_fall():

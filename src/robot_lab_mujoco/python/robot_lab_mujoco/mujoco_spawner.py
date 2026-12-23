@@ -1284,6 +1284,9 @@ def _world_normal_contact_force(model, data, geom_ids):
 
 def _grip_contact_forces(model, data, pads, object_roots):
     """Normal loads for each jaw against identified free objects."""
+    from robot_lab_utils.urdf_contact import pad_centers
+
+    samples = []
     objects = {}
     force = np.zeros(6)
     for index, contact in enumerate(data.contact[:data.ncon]):
@@ -1300,7 +1303,9 @@ def _grip_contact_forces(model, data, pads, object_roots):
             if math.isfinite(force[0]) and force[0] > 0.:
                 reading = objects.setdefault(name, dict.fromkeys(pads.values(), 0.))
                 reading[pads[pad]] += float(force[0])
-    return dict(sim_time_s=float(data.time), normal_force_n=objects)
+                local = data.geom_xmat[pad].reshape(3, 3).T @ (contact.pos - data.geom_xpos[pad])
+                samples.append((name, pads[pad], float(force[0]), local))
+    return dict(sim_time_s=float(data.time), normal_force_n=objects, pad_center_m=pad_centers(samples))
 
 
 def _world_contact_forces(model, data, geom_ids):

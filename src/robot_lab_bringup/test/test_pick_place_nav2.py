@@ -602,6 +602,32 @@ def test_live_amcl_readout_is_scoped_to_the_current_goal(pick_place):
     assert state['nav2_available'] and state['approach_tf'] == phase['approach_tf']
 
 
+def test_contact_motion_uses_distinct_bilateral_samples_in_the_selected_pads(pick_place):
+    node = object.__new__(pick_place.PickPlace)
+    node.min_pad_force = .1
+    phase = dict(carrying=True)
+    forces = dict(left=1., right=1.)
+    contacts = dict(normal_force_n={'can': forces}, sim_time_s=10.)
+    node.state = dict(grip_contacts=contacts)
+    assert not node._pads_lost(phase, 'can')
+    assert 'pad_motion' not in phase
+    contacts['pad_center_m'] = {'can': dict(left=[0., 0., 0.], right=[0., 0., 0.])}
+    node._pads_lost(phase, 'can')
+    contacts['pad_center_m'] = {'can': dict(left=[.003, .004, 0.], right=[0., 0., .002])}
+    node._pads_lost(phase, 'can')
+    assert phase['pad_motion']['samples'] == 1
+    contacts['sim_time_s'] += .1
+    forces['left'] = 0.
+    node._pads_lost(phase, 'can')
+    assert phase['pad_motion']['samples'] == 1
+    forces['left'] = 1.
+    node._pads_lost(phase, 'can')
+    assert phase['pad_motion']['peak_shift_m'] == pytest.approx(dict(left=.005, right=.002))
+    contacts['sim_time_s'] = 1.
+    node._pads_lost(phase, 'can')
+    assert phase['pad_motion']['samples'] == 1 and not any(phase['pad_motion']['peak_shift_m'].values())
+
+
 def test_carry_pad_readout_distinguishes_zero_from_missing_feedback(pick_place):
     node = object.__new__(pick_place.PickPlace)
     node.min_pad_force = .7

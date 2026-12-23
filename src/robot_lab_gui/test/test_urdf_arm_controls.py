@@ -419,6 +419,10 @@ def test_fetch_shows_measured_lift_and_distinguishes_nav2_handoff(panel, model):
     assert 'left 2.70 N' in show() and 'right 0.00 N' in show() and 'both pads' in show()
     state['carry_pads'].update(normal_force_n=dict(left=2.7, right=2.3), bilateral=True)
     assert 'right 2.30 N' in show() and 'both pads' not in show()
+    state['pad_motion'] = dict(samples=2, peak_shift_m=dict(left=.0031, right=.0012))
+    assert 'Peak contact shift · left 3.1 mm · right 1.2 mm' in show()
+    state['pad_motion']['samples'] = 1
+    assert 'Peak contact shift' not in show()
     state['carry_pads']['normal_force_n'].pop('right')
     assert 'Pad force' not in show()
     goal = dict(phase='carry_nav2', status=5, handed_over=True,

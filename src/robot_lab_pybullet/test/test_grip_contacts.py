@@ -38,8 +38,17 @@ def test_force_reader_distinguishes_pad_points_from_the_same_links_hull(tmp_path
         contact(8, 3, (1.001, 2., .5), 2.), contact(12, 3, (1.001, 2., .5), 30.),
         contact(9, 1, (1., 2., .5), 10.),
     ]
-    assert reader.measure({'block': 8, 'other': 9}, 3.5) == {
+    measurement = reader.measure({'block': 8, 'other': 9}, 3.5)
+    centers = measurement.pop('pad_center_m')
+    assert set(centers) == {'block'}
+    assert centers['block']['right'] == pytest.approx([.001, 0., 0.], abs=1e-6)
+    # A stronger contact on the jaw hull must not shift the pad reading.
+    assert sorted(map(abs, centers['block']['left'])) == pytest.approx([0., .001, .008], abs=1e-6)
+    assert measurement == {
         'sim_time_s': 3.5,
         'normal_force_n': {'block': {'left': 1.5, 'right': 2.}, 'other': {'left': 0., 'right': 0.}},
         'non_pad_jaw_normal_force_n': {'block': {'left': 12., 'right': 0.}, 'other': {'left': 0., 'right': 0.}},
     }
+    plant.getContactPoints.return_value.append(contact(8, 3, (1.001, 2.008, .5), 6.))
+    center = reader.measure({'block': 8}, 3.6)['pad_center_m']['block']['right']
+    assert center == pytest.approx([.001, .006, 0.], abs=1e-6)

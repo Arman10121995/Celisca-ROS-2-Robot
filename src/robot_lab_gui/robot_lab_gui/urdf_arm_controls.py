@@ -538,8 +538,16 @@ class UrdfArmControls(MolarControls):
                             text += '\nPad force · left %.2f N · right %.2f N' % tuple(loads)
                             if pads.get('bilateral') is False:
                                 text += '\nWaiting for both pads to hold the object.'
+                    motion = state.get('pad_motion')
+                    if (isinstance(motion, dict) and isinstance(motion.get('peak_shift_m'), dict)
+                            and type(motion.get('samples')) is int and motion['samples'] > 1):
+                        shifts = [motion['peak_shift_m'].get(side) for side in ('left', 'right')]
+                        if all(type(v) in (float, int) and math.isfinite(v) and v >= 0. for v in shifts):
+                            text += '\nPeak contact shift · left %.1f mm · right %.1f mm' % tuple(v * 1000 for v in shifts)
             elif idle and camera_selected and not state.get('restart_required'):
-                text += ('\nThe overhead pickup camera looks after docking.' if mobile and state.get('workcell_rgbd') else
+                text += ('\nThe overhead camera measures before driving and again after docking.'
+                         if mobile and state.get('workcell_rgbd') and self._pick_uses_nav2()
+                         else '\nThe overhead pickup camera looks after docking.' if mobile and state.get('workcell_rgbd') else
                          '\nThe head camera looks after docking.' if mobile else
                          '\nThe overhead camera needs a clear view of the top of the part.')
             self.pick_status.set(text)

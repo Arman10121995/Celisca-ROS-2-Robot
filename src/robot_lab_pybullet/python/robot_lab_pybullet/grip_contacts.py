@@ -5,6 +5,8 @@ from urllib.parse import unquote
 
 import numpy as np
 
+from robot_lab_utils.urdf_contact import pad_centers
+
 
 # Bullet identifies a contact's link, but not the compound collision child.
 # Allow for the convex contact margin when comparing the point on the robot
@@ -56,6 +58,7 @@ class GripContacts:
             self.pads[link_index] = (side, to_bounds @ np.linalg.inv(link_from_geom), bounds * 0.5)
 
     def measure(self, bodies, sim_time):
+        samples = []
         forces = {name: dict.fromkeys((pad[0] for pad in self.pads.values()), 0.) for name in bodies}
         non_pad = {name: dict.fromkeys(loads, 0.) for name, loads in forces.items()}
         objects = {uid: name for name, uid in bodies.items()}
@@ -73,7 +76,9 @@ class GripContacts:
                 local = to_bounds[:3, :3] @ point + to_bounds[:3, 3]
                 if np.all(np.abs(local) <= half + PAD_POINT_MARGIN_M):
                     forces[obj][side] += float(contact[9])
+                    samples.append((obj, side, float(contact[9]), local))
                 else:
                     non_pad[obj][side] += float(contact[9])
         return {'sim_time_s': float(sim_time), 'normal_force_n': forces,
+                'pad_center_m': pad_centers(samples),
                 'non_pad_jaw_normal_force_n': non_pad}

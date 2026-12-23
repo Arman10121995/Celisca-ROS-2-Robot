@@ -2357,6 +2357,7 @@ tasks:
         next_action: 'Implemented 2026-11-13 (claude, on the user''s request): Gazebo source variant plus the portable roller variant measured driving in MuJoCo, PyBullet and Isaac; Nav2 measured in Gazebo (nav_empty) and PyBullet. Validation: other maps, SLAM, MuJoCo/Isaac navigation.'
         evidence: [docs/status/evidence/myagv-pro-2026-11-12/README.md, docs/tutorials/myagv-pro.md]
       R14.3:
+        pad_center_owner_20261223: "Codex owns pad contact position feedback on MuJoCo and PyBullet and the PyBullet short-can handoff."
         can_delivery_20261223: '8cab9553, MuJoCo F100 Navigation mobile_fetch_lab_f100_can_walled. Three RGB-D frames before driving and three at the pickup, 46.8 mm lift, loaded handoff, two laser stops and verified withdrawal in 232.39 s. Peak carry drift 24 mm of the 30 mm limit. See docs/status/evidence/r143-pro630-f100-2026-11-20/mujoco-nav-can4-2026-12-23.json.'
         pybullet_laser_owner_20261223: "Codex owns the PyBullet F100 drop-table scan loss, measured delivery, localized approach and short-can workcell integration."
         pybullet_laser_delivery_20261223: '2453527e, PyBullet F100 Navigation mobile_fetch_lab_f100, RGB-D block pickup, 47.2 mm lift, loaded handoff, localized approaches, laser docking and both reverse legs, verified withdrawal in 513.11 s. See docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-laser-nav-open2-2026-12-23.json.'

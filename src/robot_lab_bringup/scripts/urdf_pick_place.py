@@ -824,6 +824,7 @@ class PickPlace(Node):
             workcell_rgbd=self.workcell_rgbd,
             drive_phase=current.get('name'), max_carry_drift_m=current.get('max_drift'),
             carry_pads=pads, nav2_scan=scan, table_scan=table_scan,
+            pad_motion=current.get('pad_motion') if pads and pads['bilateral'] else None,
             approach_tf=(current.get('approach_tf') if not blocker and not table_scan
                          and not goal and not current.get('approach_wait') else None),
             restart_required=not task and self.carried_footprint is not None,
@@ -2052,6 +2053,8 @@ class PickPlace(Node):
                         entry['dock_recaptures'] = phase.get('dock_recaptures', 0)
                     if phase.get('carrying'):
                         entry['max_carry_drift_m'] = round(phase.get('max_drift', 0.0), 4)
+                        if phase.get('pad_motion'):
+                            entry['pad_motion'] = phase['pad_motion']
                     task['log'].append(dict(phase=phase['name'] + '_arrived', **entry))
                     return self._next_phase(task)
             else:
@@ -2454,9 +2457,36 @@ class PickPlace(Node):
         reading = self._pad_check(name)
         return dict(normal_force_n=reading['pad_normal_force_n'], bilateral=reading['passed'])
 
+    def _track_pad_motion(self, motion, name):
+        """Track contact redistribution in each moving pad's frame, without object truth."""
+        contacts = self.state.get('grip_contacts') or {}
+        stamp = contacts.get('sim_time_s')
+        points = contacts.get('pad_center_m', {}).get(name, {})
+        if type(stamp) not in (int, float) or not math.isfinite(stamp) or stamp < 0:
+            return
+        for side in ('left', 'right'):
+            point = points.get(side)
+            if (not isinstance(point, list) or len(point) != 3 or
+                    not all(type(v) in (float, int) and math.isfinite(v) for v in point)):
+                return
+        record = motion.get('pad_motion')
+        if not record or stamp < record['last_stamp_s']:
+            motion['pad_motion'] = dict(first_stamp_s=stamp, last_stamp_s=stamp, samples=1,
+                                        reference_m=points, peak_shift_m=dict(left=0., right=0.))
+            return
+        if stamp == record['last_stamp_s']:
+            return
+        record['samples'] += 1
+        record['last_stamp_s'] = stamp
+        for side in ('left', 'right'):
+            distance = math.dist(points[side], record['reference_m'][side])
+            record['peak_shift_m'][side] = max(distance, record['peak_shift_m'][side])
+
     def _pads_lost(self, motion, name):
         if self._pad_check(name)['passed']:
             motion.pop('pads_lost_at', None)
+            if motion.get('carrying'):
+                self._track_pad_motion(motion, name)
             return False
         now = _now()
         return now-motion.setdefault('pads_lost_at', now) >= PAD_LOSS_TIMEOUT
