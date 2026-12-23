@@ -31,7 +31,7 @@ def test_f100_experimental_workcell_screens_match_their_reports():
             mode = screen['mode']
             assert screen['backend'] == backend
             assert screen['reports']
-            beam_recorded = dual_recorded = laser_recorded = reverse_recorded = False
+            beam_recorded = dual_recorded = laser_recorded = reverse_recorded = approach_recorded = False
             for path in screen['reports']:
                 report = json.loads((repo / path).read_text())
                 if 'trials' in report:
@@ -79,6 +79,13 @@ def test_f100_experimental_workcell_screens_match_their_reports():
                             assert fit['stamp'] > dock['laser_alignment']['stamp']
                             assert fit['scans'] >= 2 and fit['beams'] >= 30
                         reverse_recorded = True
+                        if all(row.get('approach_tf') for row in docks):
+                            for row in docks:
+                                transform = row['approach_tf']
+                                assert transform['frame'] == 'base_footprint' and transform['samples'] > 0
+                                assert 0. <= transform['max_age_s'] <= .45
+                                assert 0. < transform['stamp'] < row['laser_alignment']['stamp']
+                            approach_recorded = True
                 if backend == 'mujoco' and result.get('pose_source') == 'rgbd' and not docks:
                     views = report['camera_sample']['frames']
                     for kind in ('rgb', 'depth', 'info'):
@@ -99,6 +106,8 @@ def test_f100_experimental_workcell_screens_match_their_reports():
                 assert laser_recorded
             if 'laser-guided reversal' in screen.get('task', ''):
                 assert reverse_recorded
+            if 'map approach' in screen.get('task', ''):
+                assert approach_recorded
             if 'beam AMCL' in screen.get('task', ''):
                 assert beam_recorded
     # Older receipts predate continuous post-release observation. Require

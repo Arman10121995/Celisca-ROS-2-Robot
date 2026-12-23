@@ -124,7 +124,7 @@ Work top to bottom. Each line links to its task.
 | Order | Task | Remaining implementation (short) | State |
 |---|---|---|---|
 | I0 | [R14.2](#r142--elephant-robotics-myagv-pro) myAGV Pro | Done: Gazebo source variant plus portable roller variant driving in MuJoCo, PyBullet and Isaac; Nav2 measured in Gazebo and PyBullet | implemented |
-| I0a | [R14.3](#r143--elephant-myagv-pro-mobile-manipulator) Elephant mobile manipulator | F100 short-block GUI delivery measured in Display on all four simulators and Navigation on MuJoCo and PyBullet. Both Navigation workflows hand off to direct docking. Both open-room camera deliveries used beam AMCL. MuJoCo laser docking completed in both rooms with verified withdrawal. Map-based approach and a short-can room are implemented. Measure loaded docking and expand workcell coverage ([results](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-navigation-delivery)) | partial |
+| I0a | [R14.3](#r143--elephant-myagv-pro-mobile-manipulator) Elephant mobile manipulator | F100 short-block GUI delivery measured in Display on all four simulators and Navigation on MuJoCo and PyBullet. Both Navigation workflows hand off to direct docking. Both open-room camera deliveries used beam AMCL. MuJoCo laser docking completed in both rooms with verified withdrawal. PyBullet delivered in the open room with map approach and laser docking. Expand short-can coverage ([results](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-navigation-delivery)) | partial |
 | I0b | [R14.4](#r144--contributor-integration-course) Integration guide chapters | Done 2026-11-13: beginner course part 2 (chapters 9–12) in docs/learn and the GUI docs library; clean-host walkthrough remains | implemented |
 | I1 | [R13.2](#r132--vacuum-carpets-and-mopping) Vacuum carpets and mopping | Done 2026-11-10 (Gazebo mop + rug run passes) | implemented |
 | I2 | [R13.3](#r133--vacuum-camera-obstacle-recognition) Vacuum camera obstacles | Done-when met (ideal and learned). 11-17 retrain 3 installed (fewer pet/cable false positives, pet recall 54 → 60 %); learned zone job passes again (0 contacts, 0.286 m). 12-07: the remaining sock false positives were part boxes of real socks (localisation, none phantom); a compact-class part-box rule cuts them 6 → 1 and 17 → 6 on held-out sets, learned mission 2/2 ([round](docs/status/evidence/r133-part-boxes-2026-12-07/README.md)); repeats/held-out room are V1 | implemented |
@@ -2265,7 +2265,11 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   transform stops the approach. Mobile arm shows transform age, then
   the measured edge. The [first two PyBullet laser attempts](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-centerline-dropout)
   stopped with the payload still held. The scanner now centers the
-  640 bins around the missing axial return.
+  640 bins around the missing axial return. The [open-room retry](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-localized-delivery)
+  delivered the block and verified withdrawal in 513.11 s.
+- **Overhead survey.** For Navigation with RGB-D, use three overhead
+  frames to plan the pickup standoff, then acquire fresh frames after
+  docking. Mobile arm shows how far the two estimates differ.
 - **Short can.** [The walled variant](docs/tutorials/myagv-pro.md#try-the-short-can)
   adds a 40 g cylinder with its own inertia, collider and overhead
   RGB-D profile. It shares the block room's static occupancy grid.

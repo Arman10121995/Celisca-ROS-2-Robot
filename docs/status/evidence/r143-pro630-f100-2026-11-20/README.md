@@ -1323,3 +1323,26 @@ a fix. The F100 now keeps four passes and samples the centers of the
 the corresponding `angle_min` and `angle_max`. No gaps are filled and
 the laser fitter still rejects an incomplete face. Replay scripts and
 logs are under `$ROBOT_LAB_RUNTIME_ROOT/f100-laser-20261223/phase.{py,log}`.
+
+### PyBullet localized delivery
+
+[Open-room retry](pybullet-laser-nav-open2-2026-12-23.json), revision
+`2453527e`. The GUI launched `asset_elephant_myagv_pro_pro630_f100` on
+`mobile_fetch_lab_f100` in PyBullet Navigation with the overhead RGB-D
+pickup. The run lasted 513.11 s. In 511 captured scans, index 320
+never had an infinite return between two neighbors under 1.6 m.
+The robot completed the mission without relaxing the laser fit.
+
+| Measurement | Pickup | Delivery |
+| --- | ---: | ---: |
+| Distinct map-to-base transforms before edge lock | 72 | 82 |
+| Oldest transform in simulation time | 41.7 ms | 41.7 ms |
+| First edge fit from target | 629.1 mm | 691.0 mm |
+| Stopped laser position difference from simulator | 2.73 mm | 2.37 mm |
+| Scans during reversal | 54 | 26 |
+
+The arm lifted the block 47.2 mm. AMCL position differed by 3.2 mm at
+the handoff scan. Peak carry drift was 4.5 mm. The receipt verified
+withdrawal with 0.0 mm of reported shift and 0.00006 rad of rotation.
+This run predates the extra RGB-D measurement before driving. The
+three frames here were taken at the pickup table.

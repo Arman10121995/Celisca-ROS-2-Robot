@@ -183,7 +183,8 @@ Select **Simulator truth**, `fetch_block` and `drop_table` for the same
 pickup request. Nav2 steers the loaded transit leg. The current controller
 then uses [laser docking](#check-table-alignment-in-navigation). The
 [first two laser runs](../status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-centerline-dropout)
-stopped when the laser lost the delivery edge. Watch for **Loaded Nav2 goal handed off
+stopped when the laser lost the delivery edge. The [open-room retry](../status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-localized-delivery)
+with centered rays completed the delivery in 513 s. Watch for **Loaded Nav2 goal handed off
 to direct docking** and check peak movement during withdrawal.
 If the panel reports a retained loaded
 footprint, restart the simulation before retrying.
