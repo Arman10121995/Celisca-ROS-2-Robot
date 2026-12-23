@@ -691,7 +691,8 @@ class PickPlace(Node):
             support = (retreat['support'] if retreat else
                        task['table'] if phase['name'] == 'to_object' else task['support'])
             fit = table_pose(scan, self.dock_mount, self.supports[support], target,
-                             radius=.18 if phase.get('precision_scan') else .85)
+                             radius=.18 if phase.get('precision_scan') else .85,
+                             require_frontal=(previous is None and not retreat))
             first = (previous['start_distance_m'] if previous else
                      math.dist(fit['pose'][:2], (target['x'], target['y'])))
             phase[key] = dict(fit, stamp=stamp, support=support, start_distance_m=round(first, 4),

@@ -6,7 +6,7 @@ import numpy as np
 from .sim_frames import yaw_of
 
 
-def table_pose(scan, mount, table, goal, *, radius=.18):
+def table_pose(scan, mount, table, goal, *, radius=.18, require_frontal=False):
     """Match the two ends of the requested edge. No base odometry is used.
 
     The expected facing direction disambiguates the four edges of the box.
@@ -52,6 +52,12 @@ def table_pose(scan, mount, table, goal, *, radius=.18):
         # ray. Intersect the two possible centre intervals. Near a corner
         # the near endpoint constrains lateral position far better.
         first, last = points[[0, -1]] @ along
+        # During the handoff turn the laser can still be beyond a corner.
+        # A few isolated views then separate the front from the side, but
+        # the next scan can merge them again. Acquire only when the laser's
+        # perpendicular projection falls between the two measured ends.
+        if require_frontal and not first <= 0. <= last:
+            continue
         left = distance * math.tan(math.atan2(first, distance) - scan.angle_increment)
         right = distance * math.tan(math.atan2(last, distance) + scan.angle_increment)
         lo = max(left + width/2, last - width/2)

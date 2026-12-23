@@ -70,3 +70,19 @@ def test_run_up_and_reverse_remain_inside_the_selected_lane(drop):
     goal['y' if not drop else 'x'] += .22
     with pytest.raises(ValueError, match='complete'):
         table_pose(scan, MOUNT, table, goal, radius=.85)
+
+
+def test_handoff_turn_cannot_lock_while_the_laser_is_beyond_the_corner():
+    scan, table, goal, _ = scene(drop=True, forward=.65, side=.039, angle=-.52)
+    # Isolate a clean front face, as with a range jump to the side face.
+    rays = scan.angle_min + np.arange(640) * scan.angle_increment + goal['yaw'] - .52
+    y0 = goal['y'] - .65 + MOUNT[0][0] * math.sin(goal['yaw'] - .52)
+    front = table.position[1] - table.size[1]/2
+    with np.errstate(invalid='ignore'):
+        scan.ranges[np.abs(y0 + np.sin(rays)*scan.ranges - front) > .001] = np.inf
+    assert table_pose(scan, MOUNT, table, goal, radius=.85)['beams'] >= 30
+    with pytest.raises(ValueError, match='complete'):
+        table_pose(scan, MOUNT, table, goal, radius=.85, require_frontal=True)
+    scan, table, goal, actual = scene(drop=True, forward=.65, side=.039, angle=.04)
+    fit = table_pose(scan, MOUNT, table, goal, radius=.85, require_frontal=True)
+    assert fit['pose'][:2] == pytest.approx(actual[:2], abs=.009)
