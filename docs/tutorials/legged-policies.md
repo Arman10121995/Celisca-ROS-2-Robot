@@ -142,6 +142,13 @@ speed each gait actually walks at, and no turn ramp (a gait that ignores
 0.1 rad/s would never start turning). Go2 does not rotate to the goal
 heading, because himloco cannot turn on the spot in MuJoCo or Gazebo.
 
+To make the Go2 turn on the spot, select the lab-trained policy with
+`legged_policy:=$PWD/docs/status/evidence/training-2026-10-19/go2_walk_r3/policy
+spin_in_place:=true`. It turns at 0.85-0.97 rad/s on all three simulators but
+drifts sideways at about 0.11 m/s meanwhile. The nav_obstacle mission passed
+3/3 on MuJoCo and Gazebo and 1/3 on Isaac, so himloco stays the default
+([round](../status/evidence/r52-go2-policy-2026-12-23/README.md)).
+
 Where a robot cannot turn on the spot (Go2 in MuJoCo and Gazebo), or is
 too long to turn beside walls (B2 in MuJoCo), its profile selects
 `motion_model:=forward_arc`:

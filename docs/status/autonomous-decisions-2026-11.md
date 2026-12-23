@@ -560,3 +560,4 @@ choices.
 | 12-23 | P9 | Keep the MuJoCo source mass although the A1 then passes its walk screen only 1/3 | The policy result at a wrong mass was not a result for this robot; the 0.70 limit stays and the loss is recorded |
 | 12-23 | R5.8 | Keep the heartbeat during planning instead of lengthening the 0.5 s watchdog | The watchdog is a safety stop; the runner was the one that went silent while a block hung in the hand |
 | 12-23 | P9 | Give massless links 1e-4 kg on Isaac, not zero | PhysX reads an authored zero as "no mass given" and invents one again |
+| 12-23 | R5.2 | Keep `go2_himloco` as the Go2 default; offer `go2_walk_r3` as a launch option | r3 turns in place but drifts sideways and passed Nav2 only 1/3 on Isaac |
