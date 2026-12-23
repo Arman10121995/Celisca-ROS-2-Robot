@@ -26,7 +26,8 @@ def test_f100_experimental_workcell_screens_match_their_reports():
     verified = set()
     for backend, profile in profiles.items():
         for screen in [*profile.get('runtime_screens', []), *profile.get('additional_runtime_screens', [])]:
-            if not {'mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled'}.intersection(screen['maps']):
+            can = screen['maps'] == ['mobile_fetch_lab_f100_can_walled']
+            if not can and not {'mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled'}.intersection(screen['maps']):
                 continue
             mode = screen['mode']
             assert screen['backend'] == backend
@@ -51,7 +52,7 @@ def test_f100_experimental_workcell_screens_match_their_reports():
                 assert report['robot'] == robot and report['simulator'] == backend
                 assert report['mode'] == mode and [report['map']] == screen['maps']
                 assert result['model_sha256'] == report['model_sha256'] == screen['model_sha256']
-                assert result['object'] == 'fetch_block' and result['support'] == 'drop_table'
+                assert result['object'] == ('fetch_can' if can else 'fetch_block') and result['support'] == 'drop_table'
                 assert report['passed'] is True and result['passed'] is True
                 if 'RGB-D' in screen.get('task', ''):
                     assert result['pose_source'] == 'rgbd'
@@ -86,7 +87,12 @@ def test_f100_experimental_workcell_screens_match_their_reports():
                                 assert 0. <= transform['max_age_s'] <= .45
                                 assert 0. < transform['stamp'] < row['laser_alignment']['stamp']
                             approach_recorded = True
-                if backend == 'mujoco' and result.get('pose_source') == 'rgbd' and not docks:
+                if 'survey' in screen.get('task', ''):
+                    survey, = [s for s in result['stages'] if s.get('phase') == 'survey' and s.get('frames_used')]
+                    grasp = result['perceived']
+                    assert survey['frames_used'] >= 3 and survey['stamp_s'] < grasp['stamp_s']
+                    assert grasp['survey_delta_m'] == pytest.approx(math.dist(survey['position'], grasp['position']))
+                if backend == 'mujoco' and result.get('pose_source') == 'rgbd' and (not docks or can):
                     views = report['camera_sample']['frames']
                     for kind in ('rgb', 'depth', 'info'):
                         assert views['base_' + kind]['frame'] == 'oakd_rgb_camera_optical_frame'

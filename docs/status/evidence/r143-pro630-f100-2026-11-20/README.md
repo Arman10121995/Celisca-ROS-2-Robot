@@ -1346,3 +1346,29 @@ the handoff scan. Peak carry drift was 4.5 mm. The receipt verified
 withdrawal with 0.0 mm of reported shift and 0.00006 rad of rotation.
 This run predates the extra RGB-D measurement before driving. The
 three frames here were taken at the pickup table.
+
+### Short can in the walled room
+
+[First Navigation attempt](mujoco-nav-can1-2026-12-23.json), MuJoCo,
+`4df381b7`, `mobile_fetch_lab_f100_can_walled`. The F100 took three
+overhead frames before driving and three fresh frames at the pickup
+table. Both estimates put the can at (1.3600, 0.0000, 0.5449) m.
+After a 46.5 mm lift and laser reversal the loaded Nav2 goal handed
+over. At a simulated 200.404 s, the fitted base was at (0.4882, 0.8664) m
+with yaw 1.0458 rad. This puts the laser 0.078 m outside the right end
+of the delivery face. The side and front occasionally separated in
+range. When they merged the controller lost the fit, stopped and kept
+the loaded footprint. No delivery or withdrawal was recorded.
+
+The revised controller requires the perpendicular from the laser to
+fall within the measured front edge before acquiring it. This keeps
+the turn under map guidance until the scanner faces the table. The
+final 12 cm still require a full laser fit.
+
+[Second attempt](mujoco-nav-can2-2026-12-23.json), `ba213113`. The two
+camera observations agreed, but the can slipped on lift. The gripper
+closed with 1.82 and 3.01 N on its pads. The tool rose 47.8 mm while
+the can rose 32.8 mm. The controller refused to drive with a lift
+below 40 mm. The next revision requires at least 2 N per pad on
+three independent contact samples for the MuJoCo can. The block
+profile and the continuous contact threshold during travel stay unchanged.

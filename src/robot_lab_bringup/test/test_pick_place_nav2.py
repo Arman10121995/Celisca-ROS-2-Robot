@@ -360,6 +360,29 @@ def test_preload_requires_three_strong_samples_but_does_not_change_hold_threshol
         assert node._pads_settled(stage) == (i == 5)
 
 
+def test_can_preload_applies_only_to_the_named_payload_before_lift(pick_place, monkeypatch):
+    node = object.__new__(pick_place.PickPlace)
+    node.close_preloads = {'fetch_can': 2.}
+    node.min_pad_force = node.min_close_pad_force = .1
+    node.truth_at = 10.
+    monkeypatch.setattr(pick_place, '_now', lambda: 10.)
+    for name, stage, ready in (('fetch_can', 'close', False), ('fetch_block', 'close', True),
+                               ('fetch_can', 'lift', True)):
+        node.task = dict(object=name)
+        node.truth = {name: [1.36, 0., .545]}
+        loads = dict(left=1.82, right=3.)
+        node.state = dict(grip_contacts=dict(normal_force_n={name: loads}))
+        phase = dict(name=stage)
+        for i in range(3):
+            node.state['grip_contacts']['sim_time_s'] = 1. + i/10
+            assert node._pads_settled(phase) == (ready and i == 2)
+        if not ready:
+            loads['left'] = 2.
+            for i in range(3):
+                node.state['grip_contacts']['sim_time_s'] = 1.3 + i/10
+                assert node._pads_settled(phase) == (i == 2)
+
+
 def test_pad_settling_needs_independent_bilateral_load_and_stable_payload(pick_place, monkeypatch):
     node = object.__new__(pick_place.PickPlace)
     node.task = {'object': 'block'}
