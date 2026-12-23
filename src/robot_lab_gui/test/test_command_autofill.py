@@ -777,7 +777,7 @@ def test_legged_policy_opt_in_autofills_per_robot(app):
     app.mode_buttons["loc"].invoke()
     assert app.legged_policy_checkbox.instate(["!disabled"])
     app.legged_policy_checkbox.invoke()
-    assert "legged_policy:=go2_himloco" in displayed_command(app)
+    assert "legged_policy:=go2_moe_cts" in displayed_command(app)
     # Another bound robot carries its own exact-model policy.
     select(app, app.robot_combo, "unitree_go2w")
     assert "legged_policy:=go2w_robot_lab" in displayed_command(app)
@@ -789,9 +789,9 @@ def test_legged_policy_opt_in_autofills_per_robot(app):
     select(app, app.robot_combo, "unitree_go2")
     select(app, app.simulator_combo, "isaac")
     assert app.legged_policy_checkbox.instate(["disabled"])
-    assert "legged_policy:=go2_himloco" in displayed_command(app)
+    assert "legged_policy:=go2_moe_cts" in displayed_command(app)
     select(app, app.simulator_combo, "gazebo")
-    assert "legged_policy:=go2_himloco" in displayed_command(app)
+    assert "legged_policy:=go2_moe_cts" in displayed_command(app)
     select(app, app.robot_combo, "unitree_a1")
     assert "legged_policy" not in displayed_command(app)
     select(app, app.robot_combo, "unitree_go2")
@@ -1242,9 +1242,9 @@ def test_walking_robots_get_their_policy_for_mapping_and_navigation(app):
     select(app, app.robot_combo, "unitree_go2")
     select(app, app.simulator_combo, "mujoco")
     app.mode_buttons["nav"].invoke()
-    assert "legged_policy:=go2_himloco" in displayed_command(app)
+    assert "legged_policy:=go2_moe_cts" in displayed_command(app)
     app.mode_buttons["slam"].invoke()
-    assert "legged_policy:=go2_himloco" in displayed_command(app)
+    assert "legged_policy:=go2_moe_cts" in displayed_command(app)
 
 
 def test_live_monitor_shows_localization_health(app):

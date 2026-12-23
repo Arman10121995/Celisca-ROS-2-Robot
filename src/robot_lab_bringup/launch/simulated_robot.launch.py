@@ -326,7 +326,8 @@ def _no_spin_in_place(context, robot_config):
     """Whether navigation must treat the robot as unable to turn on the spot.
 
     robots.yaml ``no_spin_in_place`` lists the backends where the robot's
-    default controller cannot (Go2 with the rl_sar go2_himloco policy).
+    default controller cannot, and ``no_spin_policies`` the legged policies
+    that cannot on any backend (the Go2's go2_himloco).
     ``spin_in_place:=true`` overrides it for a controller measured to turn
     in place there (a trained policy, R12); ``false`` forces forward arcs.
     """
@@ -335,6 +336,9 @@ def _no_spin_in_place(context, robot_config):
         raise ValueError("spin_in_place must be auto, true or false, not %r" % choice)
     if choice != "auto":
         return choice == "false"
+    policy = os.path.basename(str(_launch_value(context, "legged_policy") or "").rstrip("/"))
+    if policy in ((robot_config or {}).get("no_spin_policies") or []):
+        return True
     return _launch_value(context, "simulator") in ((robot_config or {}).get("no_spin_in_place") or [])
 
 
@@ -1517,9 +1521,11 @@ def _build_simulation_actions(context):
         # Gazebo have no other stance for a dog (Isaac's pose hold let them
         # drift and tip, 2026-09-23), and mapping/navigation need the robot
         # to walk on /cmd_vel, so there the robot's provisioned policy is
-        # selected unless legged_policy:=none.
+        # selected unless legged_policy:=none.  A get-up policy has nothing
+        # to hand back to without one, so naming it selects the walk too.
         legged_policy_name = _launch_value(context, "legged_policy").strip()
         if not legged_policy_name and (
+                _launch_value(context, "legged_recovery_policy").strip() or
                 (simulator in ("isaac", "gazebo") and mode_name == "loc")
                 or (simulator in _LEGGED_POLICY_SIMULATORS
                     and mode_name in _LEGGED_WALKING_MODES)):
@@ -1527,6 +1533,11 @@ def _build_simulation_actions(context):
             legged_policy_name = default_policy_for(robot_model)
         if _is_none(legged_policy_name) or legged_policy_name.lower() == "none":
             legged_policy_name = ""
+        if _launch_value(context, "legged_recovery_policy").strip() and not legged_policy_name:
+            raise RuntimeError(
+                "legged_recovery_policy needs a walk policy to hand back to: "
+                "name one with legged_policy:= (robot_model:=%s has none selected)"
+                % robot_model)
         legged_policy_dir = ""
         legged_pd_config = ""
         legged_height_scan = ""
@@ -1625,6 +1636,13 @@ def _build_simulation_actions(context):
                                 ("calf", -1.8 if go2_policy_path else -1.45))
         }) if go2_mujoco else ""
         if bhl_policy_active:
+            bhl_policy_dir = _launch_value(context, "bhl_policy_dir")
+            if bhl_policy_dir == "auto":
+                bhl_policy_dir = os.path.join(get_package_share_directory("robot_lab_adapter"),
+                                              "policies", "bhl_firefighter_f3")
+            elif bhl_policy_dir == "vendor":
+                bhl_policy_dir = ""
+            bhl_yaw_servo = _launch_value(context, "bhl_enable_yaw_servo")
             actions.append(
                 Node(
                     package="robot_lab_adapter",
@@ -1633,13 +1651,13 @@ def _build_simulation_actions(context):
                     parameters=[{
                         "use_sim_time": _as_bool(use_sim_time, True),
                         "cmd_vel_topic": "/robot_lab_controller/cmd_vel_unstamped",
+                        # -1: the policy directory's lab_adapter.yaml decides.
                         "yaw_servo_gain": (
-                            4.0 if _as_bool(
-                                _launch_value(context, "bhl_enable_yaw_servo"))
-                            else 0.0),
+                            -1.0 if bhl_yaw_servo == "auto"
+                            else 4.0 if _as_bool(bhl_yaw_servo) else 0.0),
                         "torque_filter_enabled": _as_bool(
                             _launch_value(context, "bhl_enable_torque_filter")),
-                        "policy_dir": _launch_value(context, "bhl_policy_dir"),
+                        "policy_dir": bhl_policy_dir,
                     }],
                 )
             )
@@ -2199,11 +2217,12 @@ def generate_launch_description():
                         "integrated GUI-drive path). 'false' keeps the "
                         "passive spawn-stance hold with no policy node."),
         DeclareLaunchArgument(
-            "bhl_enable_yaw_servo", default_value="false",
-            description="Opt-in boost-only closed-loop yaw servo for the BHL "
+            "bhl_enable_yaw_servo", default_value="auto",
+            description="Boost-only closed-loop yaw servo for the BHL "
                         "policy controller: raises the commanded yaw rate "
                         "toward the training limit while the measured body "
-                        "yaw rate falls short. Unqualified experiment."),
+                        "yaw rate falls short. auto follows the policy's own "
+                        "lab_adapter.yaml, true/false overrides it."),
         DeclareLaunchArgument(
             "bhl_enable_torque_filter", default_value="false",
             description="Opt-in BHL Recoil torque EMA. Uses the pinned motor "
@@ -2212,10 +2231,10 @@ def generate_launch_description():
                         "Experimental; matched live A/B did not revive the "
                         "sustained turn."),
         DeclareLaunchArgument(
-            "bhl_policy_dir", default_value="",
+            "bhl_policy_dir", default_value="auto",
             description="BHL policy directory with configs/policy_humanoid.yaml and its "
-                        "checkpoint, e.g. a legged-train export's bhl/ folder; empty uses "
-                        "the vendored upstream checkpoint."),
+                        "checkpoint, e.g. a legged-train export's bhl/ folder; auto uses the "
+                        "packaged bhl_firefighter_f3, vendor the vendored upstream checkpoint."),
         DeclareLaunchArgument(
             "bhl_physics_timestep", default_value="0.0",
             description="Optional BHL MuJoCo physics timestep in seconds; "
@@ -2296,7 +2315,8 @@ def generate_launch_description():
             description="Model-matched rl_sar legged policy (loc mode, "
                         "MuJoCo or Isaac): a provisioned policy name under "
                         "robot_lab_adapter/policies/rl_sar (a1_legged_gym, "
-                        "b2_robot_lab, go2_himloco, go2w_robot_lab) or an "
+                        "b2_robot_lab, go2_moe_cts (the Go2's default), go2_himloco, "
+                        "go2w_robot_lab, g1_robomimic_locomotion) or an "
                         "absolute policy directory. Empty keeps the robot's "
                         "default controller in MuJoCo and selects the "
                         "robot's provisioned policy in Isaac; 'none' turns "
@@ -2314,7 +2334,8 @@ def generate_launch_description():
             "legged_recovery_policy", default_value="",
             description="Get-up policy (name or directory) that takes over from "
                         "legged_policy after a fall and hands back once upright "
-                        "(R5.2). Empty: a fall latches SAFE_STOP."),
+                        "(R5.2); without legged_policy it selects the robot's "
+                        "provisioned walk. Empty: a fall latches SAFE_STOP."),
         DeclareLaunchArgument(
             "legged_policy_fall_tilt_rad", default_value="1.0",
             description="Trunk tilt [rad] beyond which the legged policy "

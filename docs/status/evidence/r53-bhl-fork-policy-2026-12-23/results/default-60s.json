@@ -1,0 +1,50 @@
+{
+ "policy_dir": "launch default",
+ "start_t": 3.0,
+ "launch_args": [],
+ "stop_t": 63.0,
+ "cases": {
+  "walk": {
+   "command": [
+    0.25,
+    0.0
+   ],
+   "forward_m": 0.151,
+   "yaw_change_rad": -2.597,
+   "yaw_rate_rad_s": -0.043,
+   "late_yaw_rate_rad_s": 0.001,
+   "peak_tilt_rad": 1.862,
+   "end_tilt_rad": 1.659,
+   "upright": false,
+   "mux_messages": 3272
+  },
+  "turn_pos": {
+   "command": [
+    0.0,
+    0.3
+   ],
+   "forward_m": 0.333,
+   "yaw_change_rad": 21.148,
+   "yaw_rate_rad_s": 0.352,
+   "late_yaw_rate_rad_s": 0.337,
+   "peak_tilt_rad": 0.329,
+   "end_tilt_rad": 0.115,
+   "upright": true,
+   "mux_messages": 3437
+  },
+  "turn_neg": {
+   "command": [
+    0.0,
+    -0.3
+   ],
+   "forward_m": 0.396,
+   "yaw_change_rad": -20.281,
+   "yaw_rate_rad_s": -0.338,
+   "late_yaw_rate_rad_s": -0.296,
+   "peak_tilt_rad": 0.281,
+   "end_tilt_rad": 0.062,
+   "upright": true,
+   "mux_messages": 3550
+  }
+ }
+}

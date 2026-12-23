@@ -44,6 +44,8 @@ from robot_lab_adapter.bhl_balance import POSITION_LIMITS, TILT_FALL_RAD  # noqa
 from robot_lab_adapter.bhl_policy import (  # noqa: E402
     BhlPolicyController,
     BhlTorqueFilter,
+    COMMAND_LIMITS,
+    LabAdapter,
     MOTOR_TORQUE_FILTER_ALPHA,
     StartupSettle,
     YAW_COMMAND_LIMIT,
@@ -51,6 +53,7 @@ from robot_lab_adapter.bhl_policy import (  # noqa: E402
     action_to_targets,
     build_observation,
     clamp_command,
+    load_lab_adapter,
     load_motor_torque_filter_alpha,
     load_policy_config,
     quaternion_gravity,
@@ -677,3 +680,39 @@ def test_torque_filter_resets_on_invalid_state_and_rejects_bad_alpha():
     with pytest.raises(ValueError):
         torque_filter_alpha_for_rate(0.5, 0.0)
 
+
+
+# --- lab settings a policy directory declares -------------------------------
+
+FORK_DIR = Path(__file__).resolve().parents[1] / "policies" / "bhl_firefighter_f3"
+
+
+def test_packaged_fork_policy_declares_its_lab_settings():
+    adapter = load_lab_adapter(FORK_DIR)
+    assert (adapter.yaw_servo_gain, adapter.forward_command_scale) == (4.0, 1.4)
+    config = load_policy_config(upstream=FORK_DIR, name="policy_humanoid")
+    assert (config.num_observations, len(config.action_indices)) == (45, 12)
+
+
+def test_lab_settings_are_neutral_without_a_file(tmp_path):
+    for directory in (None, "", tmp_path):
+        assert load_lab_adapter(directory) == LabAdapter()
+    assert LabAdapter().forward_command(0.25) == 0.25
+
+
+def test_forward_scale_raises_only_forward_commands_inside_the_training_range():
+    adapter = LabAdapter(forward_command_scale=1.4)
+    assert adapter.forward_command(0.25) == pytest.approx(0.35)
+    assert adapter.forward_command(0.9) == COMMAND_LIMITS[0]
+    assert adapter.forward_command(1.2) == 1.2  # clamped later, never raised here
+    assert adapter.forward_command(0.0) == 0.0
+    assert adapter.forward_command(-0.25) == -0.25
+    assert math.isnan(adapter.forward_command(math.nan))
+
+
+@pytest.mark.parametrize("text", [
+    "yaw_servo_gain: -1", "forward_command_scale: 0.5", "forward_command_scale: .nan", "forward_scale: 1.4"])
+def test_lab_settings_reject_bad_values(tmp_path, text):
+    (tmp_path / "lab_adapter.yaml").write_text(text)
+    with pytest.raises(ValueError):
+        load_lab_adapter(tmp_path)

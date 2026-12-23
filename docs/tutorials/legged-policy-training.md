@@ -68,7 +68,9 @@ velocity.
   `configs/policy_humanoid.yaml` (22 joints, unscaled observations, 250 Hz PD step, 25 Hz
   decisions). Export also writes `<policy>/bhl/`, an ONNX in BHL's commands-first order plus
   the unchanged upstream config. Run it with
-  `robot_model:=berkeley_humanoid_lite_sim bhl_policy_dir:=<policy>/bhl`. Where the root frame
+  `robot_model:=berkeley_humanoid_lite_sim bhl_policy_dir:=<policy>/bhl`. Without `bhl_policy_dir`
+  the launch runs a published fine-tune that turns
+  ([Berkeley Humanoid Lite](legged-policies.md#berkeley-humanoid-lite-mujoco)). Where the root frame
   sits at the soles (this model), the trainer measures height at the root body's centre of mass.
 - **G1:** implemented; `g1_walk_r1` did not track commands (2026-11-05).
 

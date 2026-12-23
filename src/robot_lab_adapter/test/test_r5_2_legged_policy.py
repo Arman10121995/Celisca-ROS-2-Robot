@@ -75,7 +75,7 @@ def _state(contract, offset=0.05):
 def test_every_provisioned_policy_loads_and_matches_its_profile():
     assert set(PROVISIONED_POLICIES) == set(POLICY_PROFILES) == {
         'a1_legged_gym', 'b2_robot_lab', 'go2_himloco', 'go2w_robot_lab',
-        'g1_robomimic_locomotion'}
+        'g1_robomimic_locomotion', 'go2_moe_cts'}
     for name in PROVISIONED_POLICIES:
         directory = POLICY_ROOT / name
         source = json.loads((directory / 'source.json').read_text())
@@ -84,7 +84,7 @@ def test_every_provisioned_policy_loads_and_matches_its_profile():
         # ever paired with the exact model it was trained for.
         assert source['profile'] == POLICY_PROFILES[name]
         assert contract.source['profile'] == POLICY_PROFILES[name]
-        assert default_policy_for(POLICY_PROFILES[name]) == name
+        assert default_policy_for(POLICY_PROFILES[name]) == ('go2_moe_cts' if name == 'go2_himloco' else name)
         dofs = contract.num_dofs
         assert sorted(contract.joint_mapping) == list(range(dofs))
         for vector in (contract.default_dof_pos, contract.action_scale,
@@ -155,6 +155,24 @@ def test_himloco_observation_order_and_history():
                                contract.default_dof_pos[0] + 0.25 * contract.action_scale[0])
     np.testing.assert_allclose(obs[0, 45:90], first_frame, rtol=1e-6)
     np.testing.assert_allclose(obs[0, 90:], 0.0)
+
+
+def test_moe_cts_observation_is_a_term_history_oldest_first():
+    contract = _load('go2_moe_cts')
+    session = Session(np.full((1, 12), 0.5, dtype=np.float32), obs_width=450)
+    policy = LeggedPolicy(contract, session=session)
+    policy.step(_state(contract), (0.4, -0.2, 0.5))
+    policy.step(_state(contract, offset=0.1), (0.4, -0.2, 0.5))
+    obs = session.observation
+    assert obs.shape == (1, 450)
+    # Ten frames per term, the newest last: ang_vel, gravity_vec, commands, dof_pos, dof_vel, actions
+    np.testing.assert_allclose(obs[0, 24:30], np.tile(np.array([0.1, 0.2, 0.3]) * 0.25, 2), rtol=1e-6)
+    np.testing.assert_allclose(obs[0, :24], 0.0)
+    np.testing.assert_allclose(obs[0, 57:60], [0.0, 0.0, -1.0])
+    np.testing.assert_allclose(obs[0, 87:90], np.array([0.4, -0.2, 0.5]) * contract.commands_scale, rtol=1e-6)
+    np.testing.assert_allclose(obs[0, 186:198], 0.05, atol=1e-6)
+    np.testing.assert_allclose(obs[0, 198:210], 0.1, atol=1e-6)
+    np.testing.assert_allclose(obs[0, 438:450], 0.5)
 
 
 def test_go2w_wheels_are_velocity_joints_with_zero_position_target():
@@ -364,8 +382,9 @@ def test_gui_policy_mapping_matches_the_adapter():
                 for target in node.targets):
             # The GUI table is robot->policy; the adapter's is policy->robot.
             gui_mapping = ast.literal_eval(node.value)
-            assert gui_mapping == {profile: name
-                                   for name, profile in POLICY_PROFILES.items()}
+            # A robot may have several policies; the GUI starts its default.
+            assert gui_mapping == {profile: default_policy_for(profile)
+                                   for profile in POLICY_PROFILES.values()}
             break
     else:
         raise AssertionError('launcher.py lacks LEGGED_POLICY_PROFILES')
@@ -374,16 +393,44 @@ def test_gui_policy_mapping_matches_the_adapter():
 
 
 
-def test_recovery_policy_must_be_a_get_up_task_with_the_same_pd_law():
-    """Walk -> get-up handover (R5.2, 2026-11-17): one simulator PD law serves both policies."""
+def test_recovery_policy_must_be_a_get_up_task_with_the_same_joints_and_timing():
+    """Walk -> get-up handover (R5.2, 2026-11-17; other gains 2026-12-23)."""
     pytest.importorskip('trajectory_msgs')
     import dataclasses
-    from robot_lab_adapter.legged_policy_controller import recovery_mismatch
+    from robot_lab_adapter.legged_policy_controller import recovery_mismatch, same_pd_law
     walking = _load('go2_himloco')
     get_up = dataclasses.replace(walking, observations=list(walking.observations[1:3]) + ['commands']
                                  + list(walking.observations[3:]), history=[],
                                  source=dict(walking.source, task='get_up_roll'))
-    assert recovery_mismatch(walking, get_up) == ''
+    assert recovery_mismatch(walking, get_up) == '' and same_pd_law(walking, get_up)
     assert 'not a get-up task' in recovery_mismatch(walking, dataclasses.replace(get_up, source=dict(task='walk')))
+    assert 'dt differs' in recovery_mismatch(walking, dataclasses.replace(get_up, dt=walking.dt * 2))
+    other = [name.replace('FL_', 'XX_') for name in get_up.robot_joint_names]
+    assert 'joints differ' in recovery_mismatch(walking, dataclasses.replace(get_up, robot_joint_names=other))
     stiffer = dataclasses.replace(get_up, rl_kp=walking.rl_kp * 2)
-    assert 'rl_kp differs' in recovery_mismatch(walking, stiffer)
+    assert recovery_mismatch(walking, stiffer) == '' and not same_pd_law(walking, stiffer)
+    assert 'wheeled' in recovery_mismatch(walking, dataclasses.replace(stiffer, wheel_indices=[0]))
+    # The default walk policy has softer gains.
+    softer = _load('go2_moe_cts')
+    assert recovery_mismatch(softer, get_up) == '' and not same_pd_law(softer, get_up)
+
+
+def test_matched_targets_give_the_recovery_policy_its_own_torque():
+    """The simulator's softer law reproduces the get-up policy's torque at the measured state."""
+    pytest.importorskip('trajectory_msgs')
+    from robot_lab_adapter.legged_policy import LeggedPolicy
+    from robot_lab_adapter.legged_policy_controller import matched_targets
+    main, own = _load('go2_moe_cts'), _load('go2_himloco')
+    policy = LeggedPolicy(own, model_path=str(POLICY_ROOT / 'go2_himloco' / 'policy.onnx'))
+    policy.actions = np.linspace(-1., 1., 12)
+    targets, names = policy.targets(), main.training_joint_names()[::-1]
+    rng = np.random.default_rng(1)
+    q, dq = rng.uniform(-1., 1., 12), rng.uniform(-5., 5., 12)
+    sent = matched_targets(targets, names, main.rl_kp, main.rl_kd, q, dq)
+    index = [targets.names.index(name) for name in names]
+    assert sent.names == names
+    applied = main.rl_kp*(sent.position-q)-main.rl_kd*dq
+    np.testing.assert_allclose(applied, own.rl_kp[index]*(targets.position[index]-q)-own.rl_kd[index]*dq)
+    # Equal gains leave the targets alone, reordered only.
+    np.testing.assert_array_equal(
+        matched_targets(targets, names, own.rl_kp, own.rl_kd, q, dq).position, targets.position[index])

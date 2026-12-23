@@ -9,10 +9,12 @@ standard MuJoCo ROS route. It is a controlled evidence walkthrough, not a
 claim that Go2 terrain traversal, navigation or the GUI velocity-base mode is
 qualified.
 
-The newer model-matched rl_sar policies (`legged_policy:=go2_himloco` and the
+The newer model-matched policies (`legged_policy:=go2_moe_cts`, `go2_himloco` and the
 Go2W/A1/B2 variants) are a separate experimental path; see
 [legged-policies](legged-policies.md). They do not replace the measured
-evidence below.
+evidence below. Since December 23, 2026 one of them, `go2_moe_cts`, climbs the
+18 cm stairs that the policy of this tutorial failed
+([Stairs](legged-policies.md#stairs-go2-experimental-2026-12-23)).
 
 The recorded evidence is under
 [`docs/status/evidence/r52-go2-policy-2026-09-25/`](../status/evidence/r52-go2-policy-2026-09-25/README.md).
@@ -146,7 +148,8 @@ It starts at the recorded first-ledge spawn, commands +0.5 m/s from 1–8 s, and
 records 0.115 m drive displacement, a 0.35 rad tilt-warning crossing at 3.212 s,
 0.527 rad peak tilt and 35.55 N.m maximum effort. The controller later reports
 attitude recovery and the process exits cleanly, but the task fails at the first
-ledge. Do not relabel this as a successful terrain traversal.
+ledge. Do not relabel this as a successful terrain traversal. To climb these stairs, use
+`go2_moe_cts` instead ([12 of 12 on MuJoCo, also measured on Isaac and Gazebo](../status/evidence/go2-stairs-moe-cts-2026-12-23/README.md)).
 
 Bounded perturbation recovery is now measured. A diagnostic body-frame force
 pulse is opt-in through `go2_perturbation_force_n`, `go2_perturbation_start_s`,

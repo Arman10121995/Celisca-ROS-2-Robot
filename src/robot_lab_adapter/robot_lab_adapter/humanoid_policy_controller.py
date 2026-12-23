@@ -12,7 +12,8 @@ A thin ROS2 wrapper around the pure-logic policy adapter
   in the observation (projected gravity) and the latched tilt safety monitor.
 - Subscribes to ``cmd_vel`` (geometry_msgs/Twist) for the base-velocity
   command; the policy clamps it to the training command ranges. With
-  ``yaw_servo_gain`` > 0 (off by default) the yaw part of that command is
+  ``yaw_servo_gain`` > 0 (a negative value takes the policy directory's own
+  ``lab_adapter.yaml`` setting) the yaw part of that command is
   additionally closed in the loop on the measured body yaw rate: a held
   pure-turn command was measured to collapse the policy's stepping limit
   cycle, and the boost-only servo (``bhl_policy.YawRateBoost``) raises the
@@ -87,6 +88,7 @@ from robot_lab_adapter.bhl_policy import (
     StartupSettle,
     YAW_COMMAND_LIMIT,
     YawRateBoost,
+    load_lab_adapter,
     load_motor_torque_filter_alpha,
     load_policy_config,
     quaternion_tilt,
@@ -104,6 +106,7 @@ class HumanoidPolicyController(Node):
         yaw_servo_gain: Optional[float] = None,
         torque_filter_enabled: Optional[bool] = None,
         torque_filter_alpha: Optional[float] = None,
+        policy_dir: Optional[str] = None,
     ):
         super().__init__("humanoid_policy_controller")
         self.declare_parameter("command_topic", "/bhl_standing_controller/commands")
@@ -117,6 +120,7 @@ class HumanoidPolicyController(Node):
         self.declare_parameter("policy_dir", "")
         self.declare_parameter("command_rate_hz", POLICY_RATE_HZ)
         self.declare_parameter("settle_duration_s", 2.0)
+        # Negative: the policy directory's own lab_adapter.yaml decides (0 without one).
         self.declare_parameter("yaw_servo_gain", 0.0)
         self.declare_parameter("yaw_servo_limit", YAW_COMMAND_LIMIT)
         self.declare_parameter("yaw_servo_filter_tau_s", 0.08)
@@ -147,11 +151,13 @@ class HumanoidPolicyController(Node):
                 f"unknown command_interface '{interface}'; falling back to effort")
             interface = "effort"
         self._interface = interface
-        policy_dir = str(self.get_parameter("policy_dir").value or "")
+        if policy_dir is None:
+            policy_dir = str(self.get_parameter("policy_dir").value or "")
         self._controller = BhlPolicyController(load_policy_config(
             upstream=policy_dir or None, name=policy_name))
         self.get_logger().info("BHL policy %s from %s" % (
             policy_name, policy_dir or "the vendored upstream checkpoints"))
+        self._lab_adapter = load_lab_adapter(policy_dir)
         config = self._controller.config
         self._pd = dict(zip(config.joints, zip(config.kp, config.kd, config.effort_limits)))
         effort_rate = float(self.get_parameter("effort_rate_hz").value)
@@ -176,9 +182,12 @@ class HumanoidPolicyController(Node):
             {joint: BhlTorqueFilter(effective_filter_alpha)
              for joint in BHL_JOINT_NAMES}
             if filter_enabled and interface == "effort" else None)
+        servo_gain = float(self.get_parameter("yaw_servo_gain").value
+                           if yaw_servo_gain is None else yaw_servo_gain)
+        if servo_gain < 0:
+            servo_gain = self._lab_adapter.yaw_servo_gain
         self._yaw_servo = YawRateBoost(
-            gain=(float(self.get_parameter("yaw_servo_gain").value)
-                  if yaw_servo_gain is None else float(yaw_servo_gain)),
+            gain=servo_gain,
             limit=float(self.get_parameter("yaw_servo_limit").value),
             filter_tau_s=float(
                 self.get_parameter("yaw_servo_filter_tau_s").value))
@@ -264,15 +273,15 @@ class HumanoidPolicyController(Node):
         self._commanded = True
 
     def _policy_command(self):
-        """Command for this policy cycle, with the opt-in yaw servo applied.
+        """Command for this policy cycle, with the policy's forward scale and the yaw servo applied.
 
         The servo reads the same body-frame yaw rate the policy observation
         uses (``self._gyro[2]``), so no second measurement source is
         introduced. With ``yaw_servo_gain`` at its 0 default, and whenever
-        the operator's yaw reference is zero, this is the operator's command
-        unchanged.
+        the operator's yaw reference is zero, the yaw command is unchanged;
+        the forward command changes only when the policy declares a scale.
         """
-        return [self._command[0], self._command[1],
+        return [self._lab_adapter.forward_command(self._command[0]), self._command[1],
                 self._yaw_servo.command(
                     self._command[2], self._gyro[2], self._dt)]
 

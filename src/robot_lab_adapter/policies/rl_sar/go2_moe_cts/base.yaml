@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Tianyang Wu
+# SPDX-License-Identifier: MIT
+# From https://github.com/wty-yy/go2_rl_lab 6c95d9feef4814c25eb6536e61bb38e1d1d718d4
+
+go2:
+  dt: 0.005
+  decimation: 4
+  num_of_dofs: 12
+  wheel_indices: []
+  joint_names: ["FL_hip_joint", "FL_thigh_joint", "FL_calf_joint",
+                "FR_hip_joint", "FR_thigh_joint", "FR_calf_joint",
+                "RL_hip_joint", "RL_thigh_joint", "RL_calf_joint",
+                "RR_hip_joint", "RR_thigh_joint", "RR_calf_joint"]
+  joint_mapping: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]

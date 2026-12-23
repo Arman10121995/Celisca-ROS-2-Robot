@@ -1,0 +1,43 @@
+{
+ "stand_height_m": 0.32,
+ "samples": 344,
+ "passed": false,
+ "controller": {
+  "state": "recovering",
+  "policy": "go2/moe_cts",
+  "recovery_policy": "lab_get_up_roll_go2_get_up_roll_r2",
+  "switches": [
+   {
+    "t": 10.304,
+    "to": "recovery",
+    "tilt_rad": 1.1
+   }
+  ]
+ },
+ "start": {
+  "t": 0.004,
+  "up_z": 1.0,
+  "height": 0.3222,
+  "xy": [
+   -0.5,
+   -5.0
+  ]
+ },
+ "end": {
+  "t": 40.084,
+  "up_z": -0.6016,
+  "height": 0.1339,
+  "xy": [
+   -0.378,
+   5.337
+  ]
+ },
+ "fell": true,
+ "min_up_z": -0.9677,
+ "min_height_m": 0.1006,
+ "fell_at_s": 10.324,
+ "got_up": false,
+ "upright_at_end": false,
+ "walked_m": null,
+ "drive_note": "never handed back to the main policy, or drive unfinished"
+}

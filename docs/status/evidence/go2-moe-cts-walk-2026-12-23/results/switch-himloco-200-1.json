@@ -1,0 +1,35 @@
+{
+ "stand_height_m": 0.32,
+ "samples": 344,
+ "passed": false,
+ "controller": {
+  "state": "running",
+  "policy": "go2/himloco",
+  "recovery_policy": "lab_get_up_roll_go2_get_up_roll_r2",
+  "switches": []
+ },
+ "start": {
+  "t": 0.004,
+  "up_z": 1.0,
+  "height": 0.3222,
+  "xy": [
+   -0.5,
+   -0.5
+  ]
+ },
+ "end": {
+  "t": 40.084,
+  "up_z": 0.9999,
+  "height": 0.2499,
+  "xy": [
+   -0.432,
+   1.271
+  ]
+ },
+ "fell": false,
+ "min_up_z": 0.6417,
+ "min_height_m": 0.2286,
+ "note": "never fell",
+ "walked_m": null,
+ "drive_note": "never handed back to the main policy, or drive unfinished"
+}

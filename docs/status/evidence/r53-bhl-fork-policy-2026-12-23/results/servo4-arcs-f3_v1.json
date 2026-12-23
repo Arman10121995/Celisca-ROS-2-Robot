@@ -1,0 +1,66 @@
+{
+ "policy_dir": "/workspace/molar/robot_lab_runtime/bhl-fork-policy/f3_v1",
+ "start_t": 3.0,
+ "launch_args": [
+  "bhl_enable_yaw_servo:=true"
+ ],
+ "stop_t": 13.0,
+ "cases": {
+  "arc_l": {
+   "command": [
+    0.25,
+    0.3
+   ],
+   "forward_m": 1.092,
+   "yaw_change_rad": 3.695,
+   "yaw_rate_rad_s": 0.369,
+   "late_yaw_rate_rad_s": 0.354,
+   "peak_tilt_rad": 0.227,
+   "end_tilt_rad": 0.14,
+   "upright": true,
+   "mux_messages": 889
+  },
+  "arc_r": {
+   "command": [
+    0.25,
+    -0.3
+   ],
+   "forward_m": 1.069,
+   "yaw_change_rad": -3.574,
+   "yaw_rate_rad_s": -0.357,
+   "late_yaw_rate_rad_s": -0.34,
+   "peak_tilt_rad": 0.228,
+   "end_tilt_rad": 0.155,
+   "upright": true,
+   "mux_messages": 860
+  },
+  "p50": {
+   "command": [
+    0.0,
+    0.5
+   ],
+   "forward_m": 0.178,
+   "yaw_change_rad": 5.324,
+   "yaw_rate_rad_s": 0.532,
+   "late_yaw_rate_rad_s": 0.505,
+   "peak_tilt_rad": 0.23,
+   "end_tilt_rad": 0.06,
+   "upright": true,
+   "mux_messages": 885
+  },
+  "n50": {
+   "command": [
+    0.0,
+    -0.5
+   ],
+   "forward_m": 0.107,
+   "yaw_change_rad": -5.365,
+   "yaw_rate_rad_s": -0.536,
+   "late_yaw_rate_rad_s": -0.51,
+   "peak_tilt_rad": 0.252,
+   "end_tilt_rad": 0.059,
+   "upright": true,
+   "mux_messages": 888
+  }
+ }
+}

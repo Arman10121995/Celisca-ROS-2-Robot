@@ -1107,8 +1107,9 @@
   name: Humanoid ONNX Policy Controller
   description: >-
     ONNX velocity-policy locomotion controller for the Berkeley Humanoid Lite;
-    runs the vendored upstream checkpoints (75-dim feed-forward observation over
-    onboard IMU + joint states, 25 Hz) and publishes Float64MultiArray values
+    runs a published leg-policy fine-tune by default (firefighter f3_v1, 45-dim)
+    or the vendored upstream checkpoints (45- or 75-dim feed-forward observation
+    over onboard IMU + joint states, 25 Hz) and publishes Float64MultiArray values
     that an effort_controllers/JointGroupEffortController forwards to the
     joints: on the default effort interface the node converts its position
     targets into joint-space PD efforts (tau = Kp*(q* - q) + Kd*(0 - qdot),

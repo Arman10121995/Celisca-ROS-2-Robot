@@ -96,7 +96,7 @@ def test_tab_lists_runs_plots_progress_and_hands_the_policy_to_launch(app, tmp_p
         app.trained_policy_clear.invoke()
         app.update()
         select(app, app.robot_combo, 'unitree_go2')
-        assert 'legged_policy:=go2_himloco' in displayed_command(app)
+        assert 'legged_policy:=go2_moe_cts' in displayed_command(app)
         # Results of export/evaluate threads reach the page on the Tk thread.
         tab.tool_results.append((0, lambda: 'Exported somewhere'))
         tab.tool_results.append((2, lambda: 'never shown'))

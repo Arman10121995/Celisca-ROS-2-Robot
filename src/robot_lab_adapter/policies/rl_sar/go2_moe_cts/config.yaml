@@ -1,0 +1,25 @@
+# Copyright (c) 2026 Tianyang Wu
+# SPDX-License-Identifier: MIT
+# From https://github.com/wty-yy/go2_rl_lab 6c95d9feef4814c25eb6536e61bb38e1d1d718d4
+
+go2/moe_cts:
+  model_name: "policy.pt"
+  num_observations: 45
+  observations: ["ang_vel", "gravity_vec", "commands", "dof_pos", "dof_vel", "actions"]
+  observations_history: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]  # 0 is the latest observation
+  observations_history_priority: "term"
+  clip_obs: 100.0
+  clip_actions_lower: [-100.0]
+  clip_actions_upper: [100.0]
+  rl_kp: [25.0]
+  rl_kd: [0.5]
+  action_scale: [0.25]
+  ang_vel_scale: 0.25
+  dof_pos_scale: 1.0
+  dof_vel_scale: 0.05
+  commands_scale: [0.5, 1.0, 1.0]
+  torque_limits: [23.4]
+  default_dof_pos: [ 0.1, 0.8, -1.5,
+                    -0.1, 0.8, -1.5,
+                     0.1, 1.0, -1.5,
+                    -0.1, 1.0, -1.5]

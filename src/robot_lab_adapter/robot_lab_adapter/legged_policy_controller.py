@@ -23,12 +23,15 @@ entry in ``legged_policy.YAW_RATE_TRIM``, else off), the yaw command handed
 to the policy is trimmed by integral feedback from the measured world yaw
 rate, within the command limit (``YawRateTrim``); status reports it.
 
-Fall recovery: with ``recovery_policy`` (a get-up policy sharing the main
-policy's joints, timing and PD gains, so the simulator's one PD law serves
-both), a tilt beyond ``fall_tilt_rad`` hands control to it instead of
+Fall recovery: with ``recovery_policy`` (a get-up policy with the main
+policy's joints and timing), a tilt beyond ``fall_tilt_rad`` hands control to it instead of
 SAFE_STOP. Once the body has stayed within ``recovered_tilt_rad`` for
 ``recovered_hold_s`` of sim time, the main policy resumes from a reset
 history. ``/legged_policy/status`` reports the active policy and switches.
+The simulator keeps the main policy's PD gains and torque limits throughout.
+If the get-up policy was trained with other gains, its targets are shifted
+from the measured joint state so the simulator's law gives the trained
+torque (``matched_targets``), refreshed with every joint state.
 """
 import json
 import math
@@ -46,23 +49,58 @@ from std_srvs.srv import Trigger
 
 # Training tasks whose policies start from fallen poses (legged_training.py).
 GET_UP_TASKS = ('get_up', 'get_up_roll')
-# Contract fields two policies must share for one simulator PD law to serve both.
-SHARED_PD_FIELDS = ('robot_joint_names', 'joint_mapping', 'dt', 'decimation', 'rl_kp', 'rl_kd',
-                    'torque_limits', 'wheel_indices')
+# Contract fields two policies must share for one to take over from the other.
+SHARED_FIELDS = ('dt', 'decimation')
 
 
 def recovery_mismatch(main, recovery):
     """Why ``recovery`` cannot take over from ``main`` (a reason string), or ''."""
     if recovery.source.get('task') not in GET_UP_TASKS:
         return 'recovery policy task %r is not a get-up task' % recovery.source.get('task')
-    for name in SHARED_PD_FIELDS:
+    for name in SHARED_FIELDS:
         if not np.array_equal(np.asarray(getattr(main, name)), np.asarray(getattr(recovery, name))):
             return 'recovery policy %s differs from the main policy' % name
+    if sorted(main.training_joint_names()) != sorted(recovery.training_joint_names()):
+        return 'recovery policy joints differ from the main policy'
+    if not same_pd_law(main, recovery):
+        if len(main.wheel_indices) or len(recovery.wheel_indices):
+            return 'recovery policy gains differ from the main policy on a wheeled robot'
+        if not np.all(np.asarray(main.rl_kp) > 0):
+            return 'the main policy has a joint without a position gain'
     return ''
+
+
+def _by_joint(contract, values):
+    return dict(zip(contract.training_joint_names(), np.asarray(values, float)))
+
+
+def same_pd_law(main, recovery):
+    """Whether both policies were trained with the same gains and wheels, joint by joint."""
+    wheels = [{c.training_joint_names()[i] for i in c.wheel_indices} for c in (main, recovery)]
+    return wheels[0] == wheels[1] and all(
+        _by_joint(main, getattr(main, name)) == _by_joint(recovery, getattr(recovery, name))
+        for name in ('rl_kp', 'rl_kd'))
+
+
+def matched_targets(targets, names, kp, kd, q, dq):
+    """``targets`` in ``names`` order, for a simulator that runs gains ``kp``/``kd``.
+
+    The simulator applies kp (target - q) - kd dq. Where the policy's own gains differ, its
+    position target is shifted so that this equals the policy's torque at the measured q, dq.
+    """
+    index = [targets.names.index(name) for name in names]
+    position, velocity, own_kp, own_kd = (
+        np.asarray(values, float)[index]
+        for values in (targets.position, targets.velocity, targets.kp, targets.kd))
+    kp, kd, q, dq = (np.asarray(values, float) for values in (kp, kd, q, dq))
+    same = (own_kp == kp) & (own_kd == kd)
+    shifted = q+(own_kp*(position-q)-(own_kd-kd)*dq)/np.where(same, 1.0, kp)
+    return JointTargets(list(names), np.where(same, position, shifted), velocity, kp, kd,
+                        np.asarray(targets.torque_limit, float)[index])
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 
 from robot_lab_adapter.legged_policy import (
-    YAW_RATE_TRIM, LeggedPolicy, LeggedState, PolicyContract, YawRateTrim, clamp_command, mujoco_pd_config,
+    YAW_RATE_TRIM, JointTargets, LeggedPolicy, LeggedState, PolicyContract, YawRateTrim, clamp_command, mujoco_pd_config,
     world_yaw_rate,
 )
 
@@ -126,6 +164,8 @@ class LeggedPolicyController(Node):
             self.recovery = LeggedPolicy(recovery_contract,
                                          model_path=os.path.join(recovery_directory, 'policy.onnx'))
             self.recovery_name = recovery_contract.source.get('variant', recovery_name)
+            self.recovery_matched = not same_pd_law(self.contract, recovery_contract)
+            self.recovery_targets = None
         self.limits = [float(v) for v in self.get_parameter('command_limits').value]
         gain = float(self.get_parameter('yaw_rate_trim_gain').value)
         if gain < 0.0:
@@ -173,6 +213,9 @@ class LeggedPolicyController(Node):
         self.joints[0].update(positions)
         self.joints[1].update({name: velocities.get(name, 0.0) for name in positions})
         self.joint_time = self.now()
+        if self.recovery is not None and self.state == 'recovering' and self.recovery_matched \
+                and self.recovery_targets is not None:
+            self.publish_recovery()
 
     def on_imu(self, message):
         q, w = message.orientation, message.angular_velocity
@@ -201,6 +244,12 @@ class LeggedPolicyController(Node):
         if self.trajectory_pub is not None:
             self.trajectory_pub.publish(trajectory_message(
                 self.policy.names, targets.position, targets.velocity, velocity_joint))
+
+    def publish_recovery(self):
+        names = self.policy.names
+        self.publish(matched_targets(
+            self.recovery_targets, names, self.contract.rl_kp, self.contract.rl_kd,
+            [self.joints[0][name] for name in names], [self.joints[1][name] for name in names]))
 
     def _modes(self):
         wheels = set(self.contract.wheel_indices)
@@ -238,6 +287,7 @@ class LeggedPolicyController(Node):
             if fallen and not self.recovering:
                 self.recovering, self.upright_since = True, None
                 self.recovery.reset()
+                self.recovery_targets = None
                 self.switches.append(dict(t=round(now, 3), to='recovery', tilt_rad=round(tilt, 3)))
                 self.get_logger().warn('Fall (tilt %.2f rad): %s takes over' % (tilt, self.recovery_name))
             elif self.recovering:
@@ -269,7 +319,11 @@ class LeggedPolicyController(Node):
             return
         self.state = 'recovering' if self.recovering else 'running'
         self.steps += 1
-        self.publish(targets)
+        if self.recovering:
+            self.recovery_targets = targets
+            self.publish_recovery()
+        else:
+            self.publish(targets)
 
     def report(self):
         self.status_pub.publish(String(data=json.dumps(dict(

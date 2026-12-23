@@ -44,8 +44,9 @@ Honest scope:
   tracking that follows is real, not hidden.
 - Body tilt at or beyond the fall threshold (0.70 rad, shared with the
   balance core) latches SAFE_STOP; recovery requires an explicit ``reset()``.
-- The opt-in boost-only yaw servo (:class:`YawRateBoost`) lives here too: it
-  is the node's ``yaw_servo_gain > 0`` path, is off by default, and its class
+- The boost-only yaw servo (:class:`YawRateBoost`) lives here too: it is the
+  node's ``yaw_servo_gain > 0`` path. A negative gain leaves it to the policy
+  directory's ``lab_adapter.yaml`` (:func:`load_lab_adapter`), and its class
   docstring carries the measured defect (a held pure-turn command collapsing
   the policy's stepping limit cycle) and its honest scope.
 - :class:`BhlTorqueFilter` reproduces the pinned Recoil torque EMA. It is also
@@ -233,6 +234,40 @@ def load_policy_config(
         num_observations=int(cfg["num_observations"]),
         default_base_position=np.asarray(cfg["default_base_position"], dtype=float),
     )
+
+
+@dataclass(frozen=True)
+class LabAdapter:
+    """Lab settings a policy directory declares next to its network (``lab_adapter.yaml``)."""
+
+    #: Gain of the boost-only yaw servo (0 disables it).
+    yaw_servo_gain: float = 0.0
+    #: Multiplies a forward command before the policy sees it (1 passes it through).
+    forward_command_scale: float = 1.0
+
+    def __post_init__(self):
+        if not math.isfinite(self.yaw_servo_gain) or self.yaw_servo_gain < 0:
+            raise ValueError("yaw_servo_gain must be finite and non-negative")
+        if not math.isfinite(self.forward_command_scale) or self.forward_command_scale < 1:
+            raise ValueError("forward_command_scale must be finite and at least 1")
+
+    def forward_command(self, vx: float) -> float:
+        """Forward command for the policy; reverse, zero and non-finite commands pass unchanged."""
+        if not math.isfinite(vx) or vx <= 0:
+            return float(vx)
+        return max(float(vx), min(COMMAND_LIMITS[0], vx * self.forward_command_scale))
+
+
+def load_lab_adapter(policy_dir=None) -> LabAdapter:
+    """The policy directory's ``lab_adapter.yaml``, or the neutral settings when it has none."""
+    path = Path(policy_dir) / "lab_adapter.yaml" if policy_dir else None
+    if path is None or not path.is_file():
+        return LabAdapter()
+    settings = yaml.safe_load(path.read_text()) or {}
+    unknown = set(settings) - {"yaw_servo_gain", "forward_command_scale"}
+    if unknown:
+        raise ValueError(f"{path}: unknown settings {sorted(unknown)}")
+    return LabAdapter(**{name: float(value) for name, value in settings.items()})
 
 
 def load_motor_torque_filter_alpha(path=None) -> float:

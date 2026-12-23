@@ -1,0 +1,36 @@
+{
+ "policy_dir": "vendor",
+ "start_t": 3.0,
+ "launch_args": [],
+ "stop_t": 13.0,
+ "cases": {
+  "walk": {
+   "command": [
+    0.25,
+    0.0
+   ],
+   "forward_m": 2.173,
+   "yaw_change_rad": 0.171,
+   "yaw_rate_rad_s": 0.017,
+   "late_yaw_rate_rad_s": 0.024,
+   "peak_tilt_rad": 0.143,
+   "end_tilt_rad": 0.119,
+   "upright": true,
+   "mux_messages": 840
+  },
+  "back25": {
+   "command": [
+    -0.25,
+    0.0
+   ],
+   "forward_m": 2.642,
+   "yaw_change_rad": 0.801,
+   "yaw_rate_rad_s": 0.08,
+   "late_yaw_rate_rad_s": 0.073,
+   "peak_tilt_rad": 0.193,
+   "end_tilt_rad": 0.125,
+   "upright": true,
+   "mux_messages": 863
+  }
+ }
+}

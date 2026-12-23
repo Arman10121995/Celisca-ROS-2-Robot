@@ -1,0 +1,64 @@
+{
+ "policy_dir": "launch default",
+ "start_t": 3.0,
+ "launch_args": [],
+ "stop_t": 13.0,
+ "cases": {
+  "arc_l": {
+   "command": [
+    0.25,
+    0.3
+   ],
+   "forward_m": 1.433,
+   "yaw_change_rad": 3.635,
+   "yaw_rate_rad_s": 0.363,
+   "late_yaw_rate_rad_s": 0.342,
+   "peak_tilt_rad": 0.217,
+   "end_tilt_rad": 0.127,
+   "upright": true,
+   "mux_messages": 857
+  },
+  "arc_r": {
+   "command": [
+    0.25,
+    -0.3
+   ],
+   "forward_m": 1.724,
+   "yaw_change_rad": -2.955,
+   "yaw_rate_rad_s": -0.295,
+   "late_yaw_rate_rad_s": -0.273,
+   "peak_tilt_rad": 0.24,
+   "end_tilt_rad": 0.113,
+   "upright": true,
+   "mux_messages": 851
+  },
+  "v15": {
+   "command": [
+    0.15,
+    0.0
+   ],
+   "forward_m": 1.48,
+   "yaw_change_rad": -0.031,
+   "yaw_rate_rad_s": -0.003,
+   "late_yaw_rate_rad_s": 0.002,
+   "peak_tilt_rad": 0.212,
+   "end_tilt_rad": 0.136,
+   "upright": true,
+   "mux_messages": 863
+  },
+  "v35": {
+   "command": [
+    0.35,
+    0.0
+   ],
+   "forward_m": 2.905,
+   "yaw_change_rad": 0.681,
+   "yaw_rate_rad_s": 0.068,
+   "late_yaw_rate_rad_s": 0.069,
+   "peak_tilt_rad": 0.292,
+   "end_tilt_rad": 0.176,
+   "upright": true,
+   "mux_messages": 879
+  }
+ }
+}

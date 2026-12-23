@@ -1,0 +1,5 @@
+# Lab settings for this policy, not part of the source network (docs/status/evidence/r53-bhl-fork-policy-2026-12-23).
+# The network does not turn at 0.3 rad/s; the boost-only yaw servo raises the command until it does.
+yaw_servo_gain: 4.0
+# It walks at about 70 % of a 0.25-0.35 m/s command.
+forward_command_scale: 1.4

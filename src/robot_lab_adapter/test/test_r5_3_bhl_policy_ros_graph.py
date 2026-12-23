@@ -513,3 +513,23 @@ def test_yaw_servo_wiring_is_opt_in_and_boost_only():
         assert on._policy_command()[2] < 0
     finally:
         on.destroy_node()
+
+
+def test_packaged_policy_settings_apply_only_when_the_servo_is_left_to_them():
+    """A negative gain hands the servo to the policy's lab_adapter.yaml; the forward scale is always the policy's."""
+    from robot_lab_adapter.humanoid_policy_controller import HumanoidPolicyController
+    try:
+        rclpy.init()
+    except RuntimeError:
+        pass  # already initialized
+    fork = str(Path(__file__).resolve().parents[1] / "policies" / "bhl_firefighter_f3")
+    for policy_dir, gain, servo, forward in (
+            (fork, -1.0, True, 0.35), (fork, 0.0, False, 0.35), ("", -1.0, False, 0.25)):
+        node = HumanoidPolicyController(
+            settle_duration_s=0.05, yaw_servo_gain=gain, policy_dir=policy_dir)
+        try:
+            assert node._yaw_servo.enabled is servo
+            node._command = [0.25, 0.0, 0.0]
+            assert node._policy_command()[0] == pytest.approx(forward)
+        finally:
+            node.destroy_node()

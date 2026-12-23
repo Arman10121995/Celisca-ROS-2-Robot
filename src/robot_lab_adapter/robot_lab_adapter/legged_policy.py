@@ -36,16 +36,17 @@ from typing import Dict, List, Optional, Sequence
 import numpy as np
 
 # Installed rl_sar policy directories (robot_lab_adapter/setup.py installs
-# exactly these; scripts/provision_rl_sar_policies.py produced them).
+# exactly these; scripts/provision_rl_sar_policies.py produced them, and
+# scripts/provision_go2_rl_lab_policy.py go2_moe_cts).
 PROVISIONED_POLICIES = ('a1_legged_gym', 'b2_robot_lab', 'go2_himloco',
-                        'go2w_robot_lab', 'g1_robomimic_locomotion')
+                        'go2w_robot_lab', 'g1_robomimic_locomotion', 'go2_moe_cts')
 
 # Lab robot profile each provisioned policy was trained for.  A policy is
 # only ever paired with its own model: the observation/PD contract is
 # exact-model, not a family default (each source.json carries the same
-# binding as 'profile').
+# binding as 'profile'). The first policy of a profile is its default.
 POLICY_PROFILES = {'a1_legged_gym': 'unitree_a1', 'b2_robot_lab': 'unitree_b2',
-                   'go2_himloco': 'unitree_go2', 'go2w_robot_lab': 'unitree_go2w',
+                   'go2_moe_cts': 'unitree_go2', 'go2_himloco': 'unitree_go2', 'go2w_robot_lab': 'unitree_go2w',
                    'g1_robomimic_locomotion': 'unitree_g1_29dof'}
 
 _TERMS_WITH_DOFS = ("dof_pos", "dof_vel", "actions")
@@ -398,7 +399,7 @@ class YawRateTrim:
 
 
 def default_policy_for(robot_model):
-    """Provisioned policy name for a lab robot profile, or '' if there is none."""
+    """Default provisioned policy name for a lab robot profile, or '' if there is none."""
     for name, profile in POLICY_PROFILES.items():
         if profile == robot_model:
             return name

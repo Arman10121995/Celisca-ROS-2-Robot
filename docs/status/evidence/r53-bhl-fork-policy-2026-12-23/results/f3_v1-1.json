@@ -1,0 +1,49 @@
+{
+ "policy_dir": "/workspace/molar/robot_lab_runtime/bhl-fork-policy/f3_v1",
+ "start_t": 3.0,
+ "stop_t": 13.0,
+ "cases": {
+  "walk": {
+   "command": [
+    0.25,
+    0.0
+   ],
+   "forward_m": 1.692,
+   "yaw_change_rad": 0.202,
+   "yaw_rate_rad_s": 0.02,
+   "late_yaw_rate_rad_s": 0.025,
+   "peak_tilt_rad": 0.263,
+   "end_tilt_rad": 0.134,
+   "upright": true,
+   "mux_messages": 681
+  },
+  "turn_pos": {
+   "command": [
+    0.0,
+    0.3
+   ],
+   "forward_m": 0.085,
+   "yaw_change_rad": -0.051,
+   "yaw_rate_rad_s": -0.005,
+   "late_yaw_rate_rad_s": -0.002,
+   "peak_tilt_rad": 0.201,
+   "end_tilt_rad": 0.082,
+   "upright": true,
+   "mux_messages": 860
+  },
+  "turn_neg": {
+   "command": [
+    0.0,
+    -0.3
+   ],
+   "forward_m": 0.354,
+   "yaw_change_rad": -0.321,
+   "yaw_rate_rad_s": -0.032,
+   "late_yaw_rate_rad_s": -0.008,
+   "peak_tilt_rad": 0.292,
+   "end_tilt_rad": 0.12,
+   "upright": true,
+   "mux_messages": 886
+  }
+ }
+}

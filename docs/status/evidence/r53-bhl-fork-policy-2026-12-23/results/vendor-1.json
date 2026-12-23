@@ -1,0 +1,50 @@
+{
+ "policy_dir": "vendored upstream policy_humanoid",
+ "start_t": 3.0,
+ "launch_args": [],
+ "stop_t": 13.0,
+ "cases": {
+  "walk": {
+   "command": [
+    0.25,
+    0.0
+   ],
+   "forward_m": 2.117,
+   "yaw_change_rad": 0.257,
+   "yaw_rate_rad_s": 0.026,
+   "late_yaw_rate_rad_s": 0.022,
+   "peak_tilt_rad": 0.162,
+   "end_tilt_rad": 0.123,
+   "upright": true,
+   "mux_messages": 828
+  },
+  "turn_pos": {
+   "command": [
+    0.0,
+    0.3
+   ],
+   "forward_m": 0.116,
+   "yaw_change_rad": 0.587,
+   "yaw_rate_rad_s": 0.059,
+   "late_yaw_rate_rad_s": 0.001,
+   "peak_tilt_rad": 0.151,
+   "end_tilt_rad": 0.125,
+   "upright": true,
+   "mux_messages": 802
+  },
+  "turn_neg": {
+   "command": [
+    0.0,
+    -0.3
+   ],
+   "forward_m": 0.064,
+   "yaw_change_rad": -0.272,
+   "yaw_rate_rad_s": -0.027,
+   "late_yaw_rate_rad_s": -0.001,
+   "peak_tilt_rad": 0.147,
+   "end_tilt_rad": 0.126,
+   "upright": true,
+   "mux_messages": 868
+  }
+ }
+}
