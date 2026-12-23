@@ -200,6 +200,8 @@ robots:
         drive:
           pybullet_solver_iterations: 100
           pybullet_noncontact_iterations: 4
+          # Grazing rays can hit the F100 assembly repeatedly before exiting.
+          pybullet_scan_max_passes: 16
         articulation:
           pybullet_added_link_inertia:
             pro630_gripper_controller: 0.003

@@ -119,7 +119,8 @@ def test_f100_backend_options_are_opt_in_and_keep_source_controls():
     assert gazebo['pick_place_maps'] == ['mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled']
     assert set(gazebo['pick_place_maps']) <= set(gazebo['harmonic_f100_worlds'])
     assert bullet['drive'] == {'type': 'mecanum', 'pybullet_solver_iterations': 100,
-                               'pybullet_noncontact_iterations': 4}
+                               'pybullet_noncontact_iterations': 4,
+                               'pybullet_scan_max_passes': 16}
     assert bullet['articulation']['joints'] == profile['articulation']['joints']
     assert bullet['pick_place']['mobile']['dock_position_tolerance'] == .005
     assert bullet['pick_place']['mobile']['carry_drive_speed_scale'] == .5

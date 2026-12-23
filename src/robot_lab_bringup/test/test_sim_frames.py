@@ -339,6 +339,34 @@ class PybulletScanTests(unittest.TestCase):
         except Exception as exc:  # pragma: no cover - environment dependent
             raise unittest.SkipTest("pybullet spawner unavailable: %s" % exc)
         cls.scan = staticmethod(pybullet_spawner._planar_scan)
+        cls.scan_limit = staticmethod(pybullet_spawner._scan_max_passes)
+
+    def test_only_self_hits_consume_the_extra_f100_passes(self):
+        batches = []
+
+        def batch(froms, tos):
+            batches.append(len(froms))
+            if len(batches) == 1:
+                # First ray reaches an obstacle immediately. Only the second
+                # grazes the robot five times before reaching the table.
+                return [(2, -1, .1), (1, 2, 0.)]
+            return [(1, 2, 0.)] if len(batches) <= 5 else [(3, -1, .5)]
+
+        def cast(config):
+            batches.clear()
+            return self.scan(batch, (0, 0, 0), 0., 2, .12, 10., 1, self.scan_limit(config))
+
+        self.assertEqual(cast({}), [1., math.inf])
+        self.assertEqual(batches, [2, 1, 1, 1])
+        first, second = cast({'pybullet_scan_max_passes': 16})
+        self.assertEqual(batches, [2, 1, 1, 1, 1, 1])
+        self.assertEqual(first, 1.)
+        self.assertAlmostEqual(second, .005 + (10. - .005) / 2)
+
+    def test_scan_passes_are_bounded(self):
+        for invalid in (False, True, 0, -1, 1.5, '4', 17):
+            with self.assertRaises(ValueError):
+                self.scan_limit({'pybullet_scan_max_passes': invalid})
 
     def test_hit_fraction_becomes_a_range(self):
         def batch(froms, tos):

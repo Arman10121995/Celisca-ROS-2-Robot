@@ -154,6 +154,13 @@ def _cap_joint_damping(robot_id, dt):
     return capped
 
 
+def _scan_max_passes(config):
+    passes = config.get('pybullet_scan_max_passes', 4)
+    if type(passes) is not int or not 1 <= passes <= 16:
+        raise ValueError('pybullet_scan_max_passes must be an integer from 1 to 16')
+    return passes
+
+
 def _planar_scan(ray_batch, origin, yaw, samples, range_min, range_max,
                  robot_id, max_passes=4):
     """Ranges of a 360-degree planar scan; angles run from -pi about *yaw*.
@@ -974,6 +981,7 @@ class PyBulletSpawner(Node):
         tmp = None
         link_friction = {}
         native_config = parse_drive_config(self.get_parameter('drive_config').value)
+        self._scan_max_passes = _scan_max_passes(native_config)
         # Bullet turns URDF cylinders into faceted convex hulls unless asked for
         # true cylinders.  The Stretch's 0.0508 m wheels rolled on the facets and
         # yawed 19 deg over 0.76 m of straight drive; with true cylinders, 0.3 deg.
@@ -1879,7 +1887,7 @@ class PyBulletSpawner(Node):
         ax = self.get_parameter("scan_range_max").value
         ai = 2.0 * math.pi / n
         ranges = _planar_scan(p.rayTestBatch, lp, byaw, n, am, ax,
-                              self._robot_id)
+                              self._robot_id, max_passes=self._scan_max_passes)
         msg = LaserScan()
         msg.header.stamp = self._stamp()
         msg.header.frame_id = ln
