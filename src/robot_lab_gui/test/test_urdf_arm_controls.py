@@ -507,3 +507,114 @@ def test_pickup_preview_is_opt_in_and_drops_stale_frames(panel, model):
     panel.update_pick_place()
     panel.node.destroy_subscription.assert_called_once_with(subscription)
     assert not view.enabled.get() and view.photo is None and view.subscription is None
+
+
+def transport_ready(panel, model, monkeypatch, tmp_path, script):
+    """The LEAP-on-FER case selected and owned, with a stand-in for the cycle script."""
+    from robot_lab_gui import hand_transport_controls
+    app = panel.app
+    app.robot_var.set('asset_leap_fer')
+    app.simulator_var.set('pybullet')
+    app.map_var.set('leap_fer_transport')
+    activate(panel, model)
+    app.process.args = ['ros2', 'launch', 'robot_lab_bringup', 'simulated_robot.launch.py',
+                        'robot_model:=asset_leap_fer', 'simulator:=pybullet', 'mode:=display',
+                        'map_name:=leap_fer_transport']
+    panel.receive(SimpleNamespace(data=json.dumps(contract_state(model))),
+                  SimpleNamespace(source_timestamp=time.time_ns(), publisher_gid=b'arm-gid'))
+    fake = tmp_path / 'cycle.py'
+    fake.write_text(script)
+    monkeypatch.setattr(hand_transport_controls, 'SCRIPT', str(fake))
+    monkeypatch.setenv('ROBOT_LAB_RUNTIME_ROOT', str(tmp_path / 'runtime'))
+    assert panel.ready()
+    return panel.hand_transport
+
+
+def refreshed(panel, model):
+    panel.receive(SimpleNamespace(data=json.dumps(contract_state(model))),
+                  SimpleNamespace(source_timestamp=time.time_ns(), publisher_gid=b'arm-gid'))
+    panel.update_buttons()
+
+
+def test_transport_is_offered_only_for_its_robot_map_and_simulator(panel, model, monkeypatch, tmp_path):
+    transport = panel.hand_transport
+    panel.update_buttons()
+    assert not transport.winfo_manager()
+    transport_ready(panel, model, monkeypatch, tmp_path, '')
+    panel.update_buttons()
+    assert transport.winfo_manager() == 'grid' and not transport.run_button.instate(['disabled'])
+    panel.app.map_var.set('nav_empty')
+    panel.update_buttons()
+    assert transport.run_button.instate(['disabled']) and 'leap_fer_transport' in transport.status.get()
+    assert not transport.run()
+    panel.app.simulator_var.set('mujoco')
+    panel.update_buttons()
+    assert 'PyBullet or Isaac' in transport.status.get()
+
+
+def test_transport_reports_its_stages_and_runs_once_per_launch(panel, model, monkeypatch, tmp_path):
+    from robot_lab_gui import hand_transport_controls
+    go = tmp_path / 'go'
+    transport = transport_ready(panel, model, monkeypatch, tmp_path, '''import json, os, sys, time
+print('stage: close_1', file=sys.stderr, flush=True)
+while not os.path.exists(%r):
+    time.sleep(.01)
+print(json.dumps(dict(argv=sys.argv[1:], passed=True, transport_m=.3, place_error_m=.004,
+                      checks={n: True for n in %r})))
+''' % (str(go), hand_transport_controls.CHECKS))
+    assert transport.run() and not transport.run()
+    deadline = time.monotonic() + 10.
+    while transport.stage() != 'close 1' and time.monotonic() < deadline:
+        time.sleep(.01)
+    refreshed(panel, model)
+    assert transport.status.get() == 'Running · close 1'
+    # Nothing else may command the joints meanwhile.
+    panel.pub.publish.reset_mock()
+    assert panel.home_button.instate(['disabled']) and not panel.home() and not panel.jog(J1, 1)
+    panel.pub.publish.assert_not_called()
+    go.touch()
+    transport.process.wait(timeout=10.)
+    refreshed(panel, model)
+    assert 'Passed · block moved 300 mm, set down 4.0 mm' in transport.status.get()
+    report = json.loads((transport.out/'report.json').read_text())
+    assert report['argv'] == ['leap_bench', '--simulator', 'pybullet', '--description', str(model)]
+    assert panel.home() and transport.run_button.instate(['disabled']) and not transport.run()
+    panel.app.process = Mock(args=panel.app.process.args)
+    panel.app.process.poll.return_value = None
+    refreshed(panel, model)
+    assert not transport.run_button.instate(['disabled'])
+
+
+@pytest.mark.parametrize('end', ('stop', 'selection', 'close'))
+def test_stop_ends_the_transport_before_the_joints_are_held(panel, model, monkeypatch, tmp_path, end):
+    transport = transport_ready(panel, model, monkeypatch, tmp_path, 'import time\ntime.sleep(60)\n')
+    assert transport.run()
+    process = transport.process
+    alive = []
+    panel.stop_client.call_async.side_effect = lambda _request: alive.append(process.poll() is None)
+    if end == 'stop':
+        transport.stop_button.invoke()
+    elif end == 'selection':
+        panel.app.map_var.set('nav_empty')
+    else:
+        panel.close()
+    assert process.poll() is not None and not transport.running()
+    assert alive and not any(alive)
+
+
+def test_transport_summaries_never_call_an_incomplete_report_a_pass():
+    from robot_lab_gui.hand_transport_controls import CASES, CHECKS, last_stage, summary
+    checks = {name: True for name in CHECKS}
+    assert summary(dict(passed=True, checks=dict(checks, home=False), transport_m=.3, place_error_m=0.)) == (
+        'Not passed · checks not met: home.')
+    assert summary(dict(passed=False, checks={}, error='no plan')) == 'Not passed · no plan.'
+    assert summary({}) == 'Not passed · incomplete report.'
+    assert last_stage('stage: lift\nwarning\nstage: return_home\n') == 'return home'
+    sys.path.insert(0, str(ROOT / 'src/robot_lab_utils'))
+    import importlib
+    from robot_lab_utils import hand_arm
+    for robot, (module, world) in CASES.items():
+        hand = module.replace('_bench', '').replace('_transport', '')
+        arm = hand_arm.arm_name(importlib.import_module('robot_lab_utils.' + module))
+        assert (robot, world) == ('asset_%s_%s' % (hand, arm), '%s_%s_transport' % (hand, arm))
+        assert (ROOT / 'src/robot_lab_maps/maps' / world).is_dir()

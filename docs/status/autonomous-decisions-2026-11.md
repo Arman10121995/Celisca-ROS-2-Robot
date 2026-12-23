@@ -558,3 +558,4 @@ choices.
 | 12-23 | P9 | Apply Husky's source tyre friction on MuJoCo instead of raising its feedback gain | At the true mass it could not turn on the spot; its description authors half the grip along the axle, which the lab ignored |
 | 12-23 | P9 | Test tyre friction by the side force that breaks a resting wheel loose | The first test kicked a light wheel, which hopped and lost contact, so it measured the hop |
 | 12-23 | P9 | Keep the MuJoCo source mass although the A1 then passes its walk screen only 1/3 | The policy result at a wrong mass was not a result for this robot; the 0.70 limit stays and the loss is recorded |
+| 12-23 | R5.8 | Keep the heartbeat during planning instead of lengthening the 0.5 s watchdog | The watchdog is a safety stop; the runner was the one that went silent while a block hung in the hand |

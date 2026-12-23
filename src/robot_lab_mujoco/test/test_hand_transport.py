@@ -47,7 +47,7 @@ def robot_parts(bench):
         from robot_lab_utils import hand_arm
     except Exception:  # noqa: BLE001
         pytest.skip('the installed packages are needed')
-    hand = bench.__name__.rsplit('.', 1)[-1].replace('_bench', '')
+    hand = bench.__name__.rsplit('.', 1)[-1].replace('_bench', '').replace('_transport', '')
     found = sorted(glob.glob(MODELS % (hand, hand_arm.arm_name(bench))), key=os.path.getmtime)
     if not found:
         pytest.skip('the provisioned robot is needed (scripts/provision_hand_arm.py %s)' % hand)
@@ -149,3 +149,23 @@ def test_a_hand_closed_under_the_block_leaves_and_enters_its_pedestals_sideways(
     # Straight down, the fingertips under the block would meet the plate.
     with pytest.raises(PlanningError):
         hand_transport.plan_transfer(scene, lift[-1], fingers, block+offset+[0., .3, 0.], pick, place)
+
+
+def test_the_allegro_transport_grasp_lifts_straight_off_its_post():
+    from robot_lab_utils import allegro_transport, hand_arm, hand_bench
+    parts = robot_parts(allegro_transport)
+    _mjcf, spec, contract = parts
+    scene = scene_for(parts)
+    home = {n: contract['home'][n] for n in spec.arm_joints}
+    opened = {n: contract['home'][n] for n in spec.finger_joints}
+    fingers = dict(opened, **allegro_transport.GRASP)
+    root = np.add((0., 0., hand_bench.MOUNT_HEIGHT+allegro_transport.GRASP_LIFT), allegro_transport.HAND.mount_xyz)
+    offset = np.array(hand_arm.adapter_offset(root, allegro_transport.BENCH_BLOCK, allegro_transport.ARM_MOUNT_XYZ))
+    block = np.array([.45, -.15, .225])
+    grasp = hand_transport.plan_approach(scene, home, home, opened, block+offset)['down_to_grasp'][-1]
+    # The bench grasp rests its middle finger on the post; this one may touch it with the thumb tip only.
+    assert hand_transport.support_fingers(scene, grasp, fingers, 'pick_post') <= {
+        'joint_12_0', 'joint_13_0', 'joint_14_0', 'joint_15_0'}
+    lift = hand_transport.plan_lift(scene, grasp, fingers, 'pick_post')['lift']
+    transfer = hand_transport.plan_transfer(scene, lift[-1], fingers, block+offset+[0., .3, 0.], 'pick_post', 'place_post')
+    assert hand_transport._support_gap(scene, transfer['lower'], fingers, 'place_post') >= hand_transport.PLACE_CLEARANCE_M

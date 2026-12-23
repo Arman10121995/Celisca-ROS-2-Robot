@@ -29,6 +29,7 @@ Pass (the bench checks, plus the carry and the place):
 Prints the report as JSON. usage: hand_transport_cycle.py <bench module> --simulator S --description robot.urdf
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import importlib
 import json
 import math
@@ -75,6 +76,7 @@ class Cycle:
         rclpy.init()
         self.node = rclpy.create_node('hand_transport_cycle')
         self.state, self.bodies, self.sim = {}, {}, None
+        self.stage, self.trace = None, open(args.trace, 'w') if args.trace else None
         self.node.create_subscription(String, '/molar/articulation/state', lambda m: self.state.update(json.loads(m.data)), 10)
         self.node.create_subscription(String, '/simulation/free_bodies', lambda m: self.bodies.update(json.loads(m.data)), 10)
         self.node.create_subscription(Clock, '/clock', self._clock, 10)
@@ -92,6 +94,18 @@ class Cycle:
         while self.sim < end:
             rclpy.spin_once(self.node, timeout_sec=.02)
 
+    def plan(self, planner, *args, **kwargs):
+        """Run a hand_transport planner on a worker thread while this one keeps the heartbeat.
+
+        A plan takes up to 3 s, and after 0.5 s without a heartbeat the articulation holds every joint at its measured
+        angle. That took the squeeze from a block already in the hand: the Allegro, which has no finger under the
+        block, dropped it on Isaac before the arm moved (2026-12-23)."""
+        with ThreadPoolExecutor(1) as worker:
+            result = worker.submit(planner, *args, **kwargs)
+            while not result.done():
+                rclpy.spin_once(self.node, timeout_sec=.02)
+        return result.result()
+
     def block(self):
         name = self.args.block
         for key, pose in self.bodies.items():
@@ -105,6 +119,11 @@ class Cycle:
 
     def send(self, targets):
         self.command.publish(String(data=json.dumps(dict(plant_id=self.state['plant_id'], targets=targets))))
+
+    def announce(self, stage):
+        """Name the stage that starts, on stderr (the GUI shows it); stdout keeps the report alone."""
+        self.stage = stage
+        print('stage: '+stage, file=sys.stderr, flush=True)
 
     def status(self):
         return dict(status=self.state.get('status'), fault=self.state.get('fault'))
@@ -175,6 +194,8 @@ class Cycle:
             value = round(self.measured()[name], 3)
             low, high = extremes.get(name, (value, value))
             extremes[name] = [min(low, value), max(high, value)]
+        if self.trace:
+            self.trace.write(json.dumps(dict(t=self.sim, stage=self.stage, block=self.block(), joints=self.measured()))+'\n')
 
     def hand(self, targets, seconds):
         """Send the hand targets and wait; reports the extremes each hand joint measured meanwhile."""
@@ -209,6 +230,7 @@ class Cycle:
 
     def run(self):
         args, bench, report = self.args, self.bench, dict(phases={}, samples={})
+        self.announce('waiting_for_home')
         deadline = time.monotonic()+180
         while time.monotonic() < deadline and not (self.state.get('initialized') and self.block()):
             rclpy.spin_once(self.node, timeout_sec=.2)
@@ -255,17 +277,20 @@ class Cycle:
         target = here + np.subtract(place_post, pick_post)
         report['plan_inputs'] = dict(adapter_offset=offset.round(4).tolist(), place_block=target.round(4).tolist())
         t = time.monotonic()
+        self.announce('plan_approach')
         try:
-            plan = hand_transport.plan_approach(scene, self.measured(), home, open_fingers, here+offset)
+            plan = self.plan(hand_transport.plan_approach, scene, self.measured(), home, open_fingers, here+offset)
         except PlanningError as error:
             report.update(passed=False, error='approach: %s' % error); return report
         report['plan_seconds'] = dict(approach=round(time.monotonic()-t, 2))
         for stage in ('above_object', 'down_to_grasp'):
+            self.announce(stage)
             report['phases'][stage] = self.move(plan[stage], open_fingers)
         report['samples']['at_grasp'] = self.block()
         stages = bench.grasp_stages(args.simulator) if hasattr(bench, 'grasp_stages') else bench.GRASP_STAGES
         seconds = getattr(bench, 'GRASP_SECONDS', (5., 4.))
         for number, (stage, duration) in enumerate(zip(stages, seconds)):
+            self.announce('close_%d' % number)
             report['phases']['close_%d' % number] = self.hand(stage, duration)
             report['samples']['close_%d' % number] = self.block()
         closed = self.block(); report['samples']['closed'] = closed
@@ -288,12 +313,14 @@ class Cycle:
         side_exit = getattr(bench, 'SIDE_EXIT', None)
         report['side_exit_m'] = side_exit
         try:
-            lift = hand_transport.plan_lift(scene, grasp, held, self.pick, side_exit=side_exit)
+            lift = self.plan(hand_transport.plan_lift, scene, grasp, held, self.pick, side_exit=side_exit)
         except PlanningError as error:
             report.update(passed=False, error='lift: %s' % error); return report
+        self.announce('lift')
         report['phases']['lift'] = self.move(lift['lift'], closing)
         lifted = self.block(); report['samples']['lifted'] = lifted
         holds = []
+        self.announce('hold')
         for _ in range(30):
             self.spin(.1); holds.append(self.block())
         held_block = self.block(); report['samples']['held'] = held_block
@@ -308,37 +335,44 @@ class Cycle:
         adapter_now = scene.tcp()[0]
         block_in_hand = np.array([held_block['x'], held_block['y'], held_block['z']])-adapter_now
         t = time.monotonic()
+        self.announce('plan_transfer')
         try:
-            carry = hand_transport.plan_transfer(scene, arm_now, grip, target-block_in_hand, self.pick, self.place,
-                                                 place_contact=args.place_contact, side_exit=side_exit)
+            carry = self.plan(hand_transport.plan_transfer, scene, arm_now, grip, target-block_in_hand, self.pick,
+                              self.place, place_contact=args.place_contact, side_exit=side_exit)
         except PlanningError as error:
             report.update(passed=False, error='transfer: %s' % error); return report
         report['plan_seconds']['transfer'] = round(time.monotonic()-t, 2)
         # The set-down point the planner chose on the place post.
         report['place_offset_m'] = [round(v, 4) for v in carry['place_offset']]
         target = target + [*carry['place_offset'], 0.]
+        self.announce('clear')
         report['phases']['clear'] = self.move(carry['clear'], grip)
+        self.announce('carry')
         report['phases']['carry'] = self.move(carry['carry'], grip)
         carried = self.block(); report['samples']['carried'] = carried
+        self.announce('lower')
         report['phases']['lower'] = self.move(carry['lower'], grip)
         placed = self.block(); report['samples']['placed'] = placed
         for number, (group, duration, hold) in enumerate(zip(getattr(bench, 'RELEASE_STAGES', (tuple(grip),)),
                                                              getattr(bench, 'RELEASE_SECONDS', (6.,)),
                                                              getattr(bench, 'RELEASE_HOLD', ((),)))):
             targets = dict({k: home[k] for k in group}, **{k: self.measured()[k] for k in hold})
+            self.announce('open_%d' % number)
             report['phases']['open_%d' % number] = self.hand(targets, duration)
             report['samples']['open_%d' % number] = self.block()
         opened = self.block()
         scene.move_object([opened['x'], opened['y'], opened['z']], opened['quat'])
         measured = self.measured()
         try:
-            departure = hand_transport.plan_departure(scene, {n: measured[n] for n in self.args_arm}, home,
-                                                      open_fingers, self.place)
+            departure = self.plan(hand_transport.plan_departure, scene, {n: measured[n] for n in self.args_arm}, home,
+                                  open_fingers, self.place)
         except PlanningError as error:
             report.update(passed=False, error='departure: %s' % error); return report
+        self.announce('raise')
         report['phases']['raise'] = self.move(departure['raise'], open_fingers)
         released = self.block(); report['samples']['released'] = released
         self.spin(3.); settled = self.block(); report['samples']['settled'] = settled
+        self.announce('return_home')
         report['phases']['return_home'] = self.move(departure['return_home'], open_fingers)
         measured = self.measured()
         home_error = max(abs(measured[n]-home[n]) for n in self.args_arm)
@@ -383,12 +417,13 @@ def main():
     parser.add_argument('--place-contact', action='store_true',
                         help='let the hand touch the place support on the way down (the bench return onto its post)')
     parser.add_argument('--block', default='grasp_block')
+    parser.add_argument('--trace', help='write the block and every joint at each commanded step to this JSON-lines file')
     parser.add_argument('--pick-support', default='pick_', help='name prefix of the pick support\'s world boxes')
     parser.add_argument('--place-support', default='place_', help='name prefix of the place support\'s world boxes')
     args = parser.parse_args()
     if args.world is None:
         bench = importlib.import_module('robot_lab_utils.'+args.bench)
-        name = '%s_%s_transport' % (args.bench.replace('_bench', ''), hand_arm.arm_name(bench))
+        name = '%s_%s_transport' % (bench.HAND.label.lower(), hand_arm.arm_name(bench))
         args.world = str(ROOT/'src/robot_lab_maps/maps'/name/'worlds'/(name+'.world'))
     report = Cycle(args).run()
     print(json.dumps(report, indent=1, default=lambda value: value.item() if hasattr(value, 'item') else str(value)))

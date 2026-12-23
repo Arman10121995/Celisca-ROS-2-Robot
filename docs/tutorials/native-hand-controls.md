@@ -356,7 +356,7 @@ A bench hand rides on an arm, which carries the bench block 0.3 m from one suppo
 |---|---|---|---|---|---|
 | LEAP | Franka FER | `asset_leap_fer` | `leap_fer_transport` | 3/3 | 6/6 |
 | Shadow | Universal Robots UR10e | `asset_shadow_ur10e` | `shadow_ur10e_transport` | 3/3 | 7/7 |
-| Allegro | Franka FER | `asset_allegro_fer` | `allegro_fer_transport` | 3/3 | 0/1: lifts and carries, cannot set down |
+| Allegro | Franka FER | `asset_allegro_fer` | `allegro_fer_transport` | 3/3 | 3/3 |
 
 ```bash
 python3 scripts/provision_hand_arm.py leap --download   # or allegro, shadow; dex-urdf and the arm maker's description
@@ -366,6 +366,13 @@ python3 scripts/hand_transport_cycle.py leap_bench --simulator pybullet \
     --description /workspace/molar/robot_lab_runtime/external_assets/models/asset_leap_fer/<identity>/robot.urdf
 ```
 
+For the Allegro the module is `allegro_transport`, for the Shadow `shadow_bench`.
+
+- **From the GUI.** Choose the robot, its map and PyBullet or Isaac, then Run. The **Mobile arm** page then shows
+  **Block transport**. **Run transport** starts the same cycle and shows its current stage, then the verdict and the
+  placing error; the report and log go to `hand_transport/` in the runtime folder. While it runs the page's other motion
+  controls are off. Stop, leaving the page, a changed selection or lost feedback ends the cycle first and then holds the
+  measured joints. Each launch allows one run, because the block has moved afterwards: restart the simulation for another.
 - **The arm.** The FER is written from franka_description's own YAML (kinematics, limits, inertials) and meshes,
   without its gripper; servos follow the lab rule from the source limits and home is Franka's `ready` pose. The UR10e
   is written the same way from Universal Robots' `ur_description` (BSD-3-Clause). It carries the Shadow, which is

@@ -53,6 +53,17 @@ No articulation fault; home within 0.1 mrad; no set-down offset was needed.
 - **Isaac lowers the block 1.8-3.6 mm too high** (check: 5 mm), so it drops that far when the hand opens. The cause was
   not looked into.
 
+## Recheck with the heartbeat kept during planning
+
+The runner used to go silent while it planned, so the watchdog held the fingers at their measured angles
+([Allegro round](../r58-allegro-arm-transport-2026-12-23/README.md#the-runner-dropped-the-block)). One run per backend on
+the fixed runner:
+
+| Run | Grasp shift | Rise | Hold tilt | Carry error | Placed error | Release motion | Result |
+|---|---|---|---|---|---|---|---|
+| heartbeat-isaac-1 | 0.5 mm | 50.3 mm | 0.032 rad | 0.6 mm | 1.5 mm | 3.9 mm | pass |
+| heartbeat-pybullet-1 | 1.4 mm | 50.1 mm | 0.059 rad | 0.1 mm | 0.5 mm | 4.1 mm | pass |
+
 ## The arm was sampled while it still swung
 
 The first round ran on a runner that took the arm for settled at the first sample within 3 mrad of its target:

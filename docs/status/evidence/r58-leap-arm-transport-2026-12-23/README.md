@@ -47,6 +47,17 @@ The first round (`results/{pybullet,isaac}-*`) also passed, 3/3 on each backend,
 the arm to [stand still](../r58-shadow-arm-transport-2026-12-23/README.md#the-arm-was-sampled-while-it-still-swung).
 Its numbers are close to these (hold motion up to 0.5 mm on Isaac).
 
+## Recheck with the heartbeat kept during planning
+
+The runner used to go silent while it planned, so the watchdog held the fingers at their measured angles
+([Allegro round](../r58-allegro-arm-transport-2026-12-23/README.md#the-runner-dropped-the-block)). One run per backend on
+the fixed runner:
+
+| Run | Grasp shift | Rise | Hold tilt | Carry error | Placed error | Release motion | Result |
+|---|---|---|---|---|---|---|---|
+| heartbeat-isaac-1 | 1.5 mm | 50.1 mm | 0.033 rad | 0.6 mm | 0.8 mm | 0.9 mm | pass |
+| heartbeat-pybullet-1 | 0.6 mm | 50.1 mm | 0.017 rad | 0.2 mm | 0.6 mm | 0.6 mm | pass |
+
 ## Development cycles (`results/try-*.json`)
 
 | Try | Found | Change |

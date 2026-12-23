@@ -18,6 +18,7 @@ from robot_lab_utils.urdf_articulation import grip_aperture_interpolate, grip_ap
 
 from .molar_controls import BACKENDS, MODES, SCHEMA, MolarControls, finite, validate_identity
 from . import molar_controls
+from .hand_transport_controls import HandTransportControls
 from .pickup_preview import PickupPreview
 from .workspace_ui import ScrollPanel
 
@@ -128,10 +129,10 @@ class UrdfArmControls(MolarControls):
         ttk.Label(body, textvariable=self.status, wraplength=295).grid(row=1, column=0, sticky='ew', pady=6)
         ttk.Label(body, textvariable=self.feedback, wraplength=295, justify='left').grid(row=2, column=0, sticky='ew', pady=6)
         self.joint_frame = ttk.Frame(body)
-        self.joint_frame.grid(row=6, column=0, sticky='ew')
+        self.joint_frame.grid(row=7, column=0, sticky='ew')
         self.joint_frame.columnconfigure(0, weight=1)
         step = ttk.Frame(body)
-        step.grid(row=7, column=0, sticky='ew', pady=4)
+        step.grid(row=8, column=0, sticky='ew', pady=4)
         ttk.Label(step, text='Jog step (rad or m)').grid(row=0, column=0, sticky='w')
         self.step_entry = ttk.Entry(step, textvariable=self.step, width=8)
         self.step_entry.grid(row=0, column=1, sticky='w', padx=4)
@@ -144,10 +145,12 @@ class UrdfArmControls(MolarControls):
         self.home_button.grid(row=0, column=1, sticky='ew', padx=2)
         self.stop_button = ttk.Button(actions, text='Stop / hold', command=self.stop, style='Danger.TButton')
         self.stop_button.grid(row=0, column=2, sticky='ew', padx=2)
+        self.hand_transport = HandTransportControls(body, self)
+        self.hand_transport.grid(row=4, column=0, sticky='ew', pady=5)
         self._build_pick_place(body)
         self._build_cartesian(body)
         planning = ttk.LabelFrame(body, text='Plan and execute', padding=4)
-        planning.grid(row=5, column=0, sticky='ew', pady=5)
+        planning.grid(row=6, column=0, sticky='ew', pady=5)
         planning.columnconfigure((0, 1, 2), weight=1)
         self.plan_button = ttk.Button(planning, text='Plan targets', command=self.plan_targets)
         self.plan_button.grid(row=0, column=0, sticky='ew', padx=2)
@@ -165,7 +168,7 @@ class UrdfArmControls(MolarControls):
                   'moves is refused and holds the arm.\n'
                   'Stop, heartbeat loss, leaving this page or a selection change hold the measured joints.\n'
                   'Experimental simulator controls; masses and limits are declared estimates where '
-                  'the vendor publishes none.', wraplength=295, justify='left').grid(row=9, column=0, sticky='ew', pady=6)
+                  'the vendor publishes none.', wraplength=295, justify='left').grid(row=10, column=0, sticky='ew', pady=6)
         selection = (app.robot_var, app.simulator_var, app.mode_var, app.launch_kind_var, app.map_var,
                      getattr(app, 'experimental_assets_var', None))
         self.traces = [(var, var.trace_add('write', self.selection_changed)) for var in selection if var is not None]
@@ -177,7 +180,7 @@ class UrdfArmControls(MolarControls):
 
     def _build_cartesian(self, body):
         self.tool_frame = frame = ttk.LabelFrame(body, text='Tool pose in robot base', padding=4)
-        frame.grid(row=4, column=0, sticky='ew', pady=5)
+        frame.grid(row=5, column=0, sticky='ew', pady=5)
         frame.columnconfigure(1, weight=1)
         self.tool_feedback = tk.StringVar(value='Waiting for measured tool pose.')
         ttk.Label(frame, textvariable=self.tool_feedback, wraplength=285).grid(
@@ -287,7 +290,7 @@ class UrdfArmControls(MolarControls):
     def _build_pick_place(self, body):
         """Object pick and place for profiles with a pick_place description."""
         frame = ttk.LabelFrame(body, text='Pick / place', padding=4)
-        frame.grid(row=8, column=0, sticky='ew', pady=5)
+        frame.grid(row=9, column=0, sticky='ew', pady=5)
         frame.columnconfigure(1, weight=1)
         self.pick_frame = frame
         self.pick_state, self.pick_received = {}, -math.inf
@@ -355,7 +358,7 @@ class UrdfArmControls(MolarControls):
 
     def run_pick_place(self):
         """Explicitly start one pick and place; the node plans, executes and judges it."""
-        if not (self.ready() and self.pick_fresh()) or self.pick_state.get('phase') != 'idle':
+        if not (self.commandable() and self.pick_fresh()) or self.pick_state.get('phase') != 'idle':
             return False
         if self.pick_state.get('restart_required'):
             self.pick_status.set(self.pick_state['message'])
@@ -679,7 +682,7 @@ class UrdfArmControls(MolarControls):
 
     def planning_enabled(self):
         configured = (self.arm() or {}).get('planning', {})
-        return (self.ready() and self.planning().get('available') is True
+        return (self.commandable() and self.planning().get('available') is True
                 and configured.get('schema') == 'robot_lab.articulation_plan.v1'
                 and configured.get('backend') == self.app.simulator_var.get())
 
@@ -741,13 +744,21 @@ class UrdfArmControls(MolarControls):
             return False
         return self.planning_command('execute_plan', plan_id=self.planning()['plan_id'])
 
+    def commandable(self):
+        """Ready, and no transport cycle commanding the joints."""
+        return self.ready() and not self.hand_transport.running()
+
     def send(self, targets):
+        if self.hand_transport.running():
+            self.status.set('Stop the transport before commanding a joint.')
+            return False
         self.plan_request = ''
         return super().send(targets)
 
     def stop(self, reason='Stop requested; holding measured arm and revoking its plan.'):
         self.plan_request = ''
         self.pickup_preview.bind_camera(None)
+        self.hand_transport.stop()
         return super().stop(reason)
 
     def jog(self, name, sign):
@@ -796,7 +807,8 @@ class UrdfArmControls(MolarControls):
 
     def update_buttons(self):
         self.update_pick_place()
-        enabled = self.ready()
+        self.hand_transport.refresh()
+        enabled = self.commandable()
         for widget in [*self.apply_buttons.values(), *self.jog_buttons.values(), *self.grip_buttons, *self.fields,
                        self.use_measured_button, self.home_button]:
             widget.state(['!disabled'] if enabled else ['disabled'])
