@@ -499,6 +499,9 @@ class UrdfArmControls(MolarControls):
                     error = perceived.get('error_m')
                     if type(error) in (float, int) and math.isfinite(error) and error >= 0.:
                         text += '\nPickup estimate vs simulator · %.1f mm' % (1000 * error)
+                    delta = perceived.get('survey_delta_m')
+                    if type(delta) in (float, int) and math.isfinite(delta) and delta >= 0.:
+                        text += '\nRGB-D before drive vs at pickup · %.1f mm' % (1000 * delta)
                 if result.get('receipt'):
                     text += '\n' + result['receipt']
             elif mobile and state.get('phase') == 'executing':

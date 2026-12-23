@@ -551,6 +551,7 @@ def test_live_amcl_readout_is_scoped_to_the_current_goal(pick_place):
         _localization_at_sample=Mock(return_value=dict(stamp_s=7., age_at_stop_s=.3, error_m=.02)),
         amcl_at=9., state_pub=Mock(), stopping_nav=False, message='Carrying',
         truth={}, supports={}, mobile=True, rgbd_enabled=False, _nav2_ready=lambda: True,
+        _approach_ready=Mock(return_value=True),
         rgbd_bindings={}, workcell_rgbd=False, last_result=None)
 
     def scan():
@@ -565,6 +566,17 @@ def test_live_amcl_readout_is_scoped_to_the_current_goal(pick_place):
     phase['nav_goal'] = None
     assert scan() is None
     assert node._localization_at_sample.call_count == 2
+    phase['approach_tf'] = dict(frame='base_footprint', samples=1, age_s=.02)
+    node._approach_ready.return_value = False
+    phase['approach_wait'] = 12.
+    scan()
+    state = json.loads(node.state_pub.publish.call_args.args[0].data)
+    assert not state['nav2_available'] and state['approach_tf'] is None
+    node._approach_ready.return_value = True
+    phase.pop('approach_wait')
+    scan()
+    state = json.loads(node.state_pub.publish.call_args.args[0].data)
+    assert state['nav2_available'] and state['approach_tf'] == phase['approach_tf']
 
 
 def test_carry_pad_readout_distinguishes_zero_from_missing_feedback(pick_place):
@@ -1107,6 +1119,65 @@ def test_mobile_camera_fetch_measures_the_held_object_with_the_wrist_camera(pick
     assert task['plan']['pose_sources']['grasp'] == 'rgbd: overhead pickup camera estimate'
     task['perceived'] = dict(position=[1.451, 0., .575], orientation_wxyz=[1., 0., 0., 0.])
     assert node._object_pose(task, task['phases'][2])[0] == 1.451
+    node.mobile['nav_table_laser'] = 'laser_link'
+    node.nav_client = Mock()
+    node._nav2_ready = lambda: True
+    node._plan_stops = Mock()
+    task = node._plan(dict(request, transit='nav2'))
+    assert [p['name'] for p in task['phases'][:4]] == ['survey', 'to_object', 'look', 'pick']
+    assert task['phases'][0]['camera'] == task['phases'][2]['camera'] == 'pickup'
+    node._plan_stops.assert_not_called()
+
+
+@pytest.mark.parametrize('measured_x', [1.36, 1.12])
+def test_survey_steers_to_the_measured_object_or_refuses_to_move(pick_place, monkeypatch, measured_x):
+    from robot_lab_mujoco.arm_pick_place import Box
+
+    node = object.__new__(pick_place.PickPlace)
+    monkeypatch.setattr(pick_place, '_now', lambda: 10.)
+    node.measured = lambda: {}
+    node._finish, node._next_phase = Mock(), Mock()
+    node.base_twist, node.base_pose = (0., 0.), (0., 0., 0., 0.)
+    node.mobile = dict(pick_place.MOBILE_DEFAULTS, nav_table_laser='laser_link',
+                       nav_pick_reach=.455, reach=.47, max_depth=.10)
+    node._approach_pose = Mock(return_value=(.01, 0., .02))
+    node._place_standoff = lambda task, xy: ((0., 1., 0.), (0., 1.5))
+    node.object_sizes, node.object_shapes = {'can': [.04, .04, .09]}, {'can': 'cylinder'}
+    node.supports = {'pickup': Box('pickup', (1.6, 0., .25), (1., 0., 0., 0.), (.6, 1., .5))}
+    node.truth = {'can': [1.37, 0., .545, 1., 0., 0., 0.]}
+    fit = dict(position=[measured_x, .015, .545], orientation_wxyz=[1., 0., 0., 0.],
+               camera_frame='pickup', position_std_bound_m=.003)
+    node._rgbd_estimate = Mock(side_effect=[dict(fit, stamp_s=float(i)) for i in range(1, 4)])
+    task = dict(object='can', transit='nav2', table='pickup', log=[], plan={})
+    phase = dict(name='survey', camera='pickup', started=9., settled=8., frames_used=0,
+                 estimates=[], targets={}, rejected=[])
+    for i in range(3):
+        node._next_phase.assert_not_called()
+        node.camera = {key: (None, 9. + .1*i) for key in ('rgb', 'depth', 'info')}
+        node._look(task, phase)
+    if measured_x < 1.3:
+        node._finish.assert_called_once()
+        node._next_phase.assert_not_called()
+        assert 'pick_base' not in task['plan']
+    else:
+        node._next_phase.assert_called_once()
+        node._finish.assert_not_called()
+        assert task['plan']['pick_base'][:2] == pytest.approx((.905, .015))
+        assert task['log'][0]['phase'] == 'survey' and 'perceived' not in task
+        assert task['survey']['stamp_s'] == 3.
+        phase = dict(name='look', kind='look', camera='pickup')
+        task.update(phases=[phase], phase_index=0)
+        node.look = {}
+        node._start_phase(task)
+        assert phase['last_stamp_s'] == 3.
+        phase['settled'] = 8.
+        node._rgbd_estimate.side_effect = [
+            dict(fit, stamp_s=float(i), position=[1.36, .014, .545]) for i in range(3, 7)]
+        for i in range(4):
+            node.camera = {key: (None, 9. + .1*i) for key in ('rgb', 'depth', 'info')}
+            node._look(task, phase)
+        assert len(phase['rejected']) == 1
+        assert task['perceived']['survey_delta_m'] == pytest.approx(.001)
 
 
 def test_held_look_replaces_the_grasp_offset_unless_it_moved_too_far(pick_place, monkeypatch):

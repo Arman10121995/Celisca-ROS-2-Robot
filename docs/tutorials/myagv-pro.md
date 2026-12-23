@@ -386,10 +386,17 @@ pickup only. MuJoCo, PyBullet and Isaac keep the onboard view on `/oakd`.
 ### Check table alignment in Navigation
 
 In **MuJoCo** or **PyBullet**, run the experimental F100 in **Navigation**
-and use **Run fetch** in either short-block room. Watch the **Mobile arm**
+and use **Run fetch** in a short-block or short-can room. Watch the **Mobile arm**
 status as the base approaches each table. The sensor is independent of
 the **Object pose** menu. You can compare the two pickup options with
 the same laser docking controller.
+
+With overhead RGB-D the robot now looks twice. It stays still for
+three consistent estimates before planning where to park. A detection
+off the expected table stops the request. After docking it requires
+new images for the grasp. **RGB-D before drive vs at pickup** shows
+the distance between those two estimates. Camera uncertainty and
+object motion can both contribute to that difference.
 
 1. Nav2 handles longer transit legs. **Map approach** shows how old
    the latest transform from `map` to the base is, in simulation time.
@@ -414,8 +421,9 @@ the same laser docking controller.
    its distance from the table. Watch **Table edge** again as the robot
    backs away after lift and after release. A lost edge stops the base.
 
-The arm planner, initial object location, payload and safety checks
-still use simulator feedback. Display uses direct driving throughout.
+The arm planner still uses the simulated base pose. Simulator feedback
+also checks the initial support, payload and safety limits. Display
+uses direct driving throughout.
 
 In [MuJoCo Navigation](../status/evidence/r143-pro630-f100-2026-11-20/README.md#overhead-pickup-in-mujoco)
 the robot completed a camera-guided delivery in each room. Allow about

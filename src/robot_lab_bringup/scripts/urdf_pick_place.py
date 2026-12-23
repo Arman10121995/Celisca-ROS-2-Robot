@@ -61,6 +61,8 @@ or, for the grasp of a mobile fetch, from the robot's RGB-D camera
 **Camera object pose** (``"pose_source": "rgbd"``, mobile profiles with a
 ``pick_place.look`` head pose)
 
+- In F100 Navigation the overhead camera first locates the pickup for
+  route planning, then measures it again after docking for the grasp.
 - A ``look`` phase after the drive to the object points the head at the
   table (``look`` joint targets), waits ``LOOK_SETTLE`` s after the head
   settles, then fits the object in RGB-D frames with
@@ -942,14 +944,9 @@ class PickPlace(Node):
             raise ValueError('Nav2 is still starting; wait until its navigation nodes are active')
         task['transit'] = 'nav2' if nav2 else 'straight'
         task['plan']['transit'] = task['transit']
-        if nav2 and self.mobile.get('nav_table_laser'):
-            x, y, yaw = self._approach_pose(None)
-            task['approach_start'] = (x, y, self.base_pose[2], yaw)
-        # Check both stops now so that a bad request is refused before moving.
-        pick_stop = self._pick_standoff(task)
-        place_stop = self._place_standoff(task, pick_stop[:2])
-        task['plan'].update(pick_base=[round(v, 3) for v in pick_stop], place_base=[round(v, 3) for v in place_stop[0]],
-                            place_xy=[round(v, 3) for v in place_stop[1]])
+        survey = nav2 and self.mobile.get('nav_table_laser') and pose_source == 'rgbd' and self.workcell_rgbd
+        if not survey:
+            self._plan_stops(task)
         task['phases'] = [dict(kind='drive', name='to_object'), dict(kind='arm', name='pick'),
                           dict(kind='drive', name='carry', carrying=True), dict(kind='arm', name='place'),
                           dict(kind='drive', name='clear')]
@@ -960,6 +957,9 @@ class PickPlace(Node):
                 navigation='truth: the object table and standoff',
                 grasp='rgbd: overhead pickup camera estimate' if self.workcell_rgbd else 'rgbd: head camera estimate',
                 place='rgbd: grasp-time object offset carried by the measured arm', judged_by='truth')
+            if survey:
+                task['phases'].insert(0, dict(kind='look', name='survey', camera='pickup'))
+                task['plan']['pose_sources']['navigation'] = 'rgbd: overhead survey and localized base'
             if self.held_look:
                 place = next(i for i, phase in enumerate(task['phases']) if phase['name'] == 'place')
                 task['phases'].insert(place, dict(kind='look', name='held_look', camera='wrist'))
@@ -968,9 +968,20 @@ class PickPlace(Node):
         self._start_phase(task)
         return task
 
-    def _table_under(self, name):
+    def _plan_stops(self, task):
+        """Check both stops before allowing any drive command."""
+        if task['transit'] == 'nav2' and self.mobile.get('nav_table_laser'):
+            x, y, yaw = self._approach_pose(None)
+            task['approach_start'] = (x, y, self.base_pose[2], yaw)
+        pick_stop = self._pick_standoff(task)
+        place_stop, xy = self._place_standoff(task, pick_stop[:2])
+        task['plan'].update(pick_base=[round(v, 3) for v in pick_stop], place_base=[round(v, 3) for v in place_stop],
+                            place_xy=[round(v, 3) for v in xy])
+
+    def _table_under(self, name, pose=None):
         from robot_lab_mujoco.arm_pick_place import Box
-        pose = self.truth[name]
+        if pose is None:
+            pose = self.truth[name]
         obj = Box(name, pose[:3], pose[3:], self.object_sizes[name], self.object_shapes.get(name, 'box'))
         for box in self.supports.values():
             if obj.rests_on(box, height_tolerance=.02):
@@ -986,7 +997,8 @@ class PickPlace(Node):
             if not 0. < reach <= self.mobile['reach']:
                 raise ValueError('Nav2 pickup distance must be positive and within the nominal reach')
         start = task.get('approach_start', self.base_pose)
-        x, y, yaw, depth = standoff(table, self.truth[task['object']][:2], reach, start[:2])
+        location = task['survey']['position'] if 'survey' in task else self.truth[task['object']]
+        x, y, yaw, depth = standoff(table, location[:2], reach, start[:2])
         if depth > self.mobile['max_depth']:
             raise ValueError('object %.2f m inside the table edge; out of reach (%.2f m)' % (depth, self.mobile['max_depth']))
         return self._mounted((x, y, yaw))
@@ -1077,8 +1089,12 @@ class PickPlace(Node):
             targets = {n: float(v) for n, v in self.look.items()} if self.mobile and phase['name'] == 'look' else {}
             self._rejected_frame = None
             self.message = 'Waiting for the camera to settle and send aligned RGB-D frames.'
+            if phase['name'] == 'survey':
+                self.message = 'Locating the pickup with the overhead camera before driving.'
             phase.update(targets=targets, estimates=[], rejected=[],
                          settled=None, frames_used=0)
+            if phase['name'] == 'look' and 'survey' in task:
+                phase['last_stamp_s'] = task['survey']['stamp_s']
             return
         pose = self.base_pose
         if phase['name'] in ('carry', 'clear') and task.get('last_table_dock'):
@@ -1141,7 +1157,7 @@ class PickPlace(Node):
         if (phase.get('name') == 'held_look' or phase.get('camera') == 'pickup') and max(self.base_twist) >= STILL_SPEED:
             phase['settled'] = None
             phase['estimates'].clear()
-            self.message = ('Waiting for the base to stop before measuring the pickup block.'
+            self.message = ('Waiting for the base to stop before measuring the pickup object.'
                             if phase.get('camera') == 'pickup' else
                             'Waiting for the base to stop before measuring the held object.')
             return
@@ -1190,10 +1206,25 @@ class PickPlace(Node):
             perceived['truth'] = [round(v, 4) for v in truth[:3]]
             perceived['error_m'] = round(float(np.linalg.norm(centre - np.asarray(truth[:3]))), 4)
             perceived['error_xyz_m'] = [round(float(v), 4) for v in centre - np.asarray(truth[:3])]
-        if phase.get('name') == 'held_look':
+        if phase.get('name') == 'survey':
+            # Keep the second observation independent. Never substitute
+            # simulator coordinates if the object is absent or off the table.
+            support = self._table_under(task['object'], perceived['position'] + perceived['orientation_wxyz'])
+            if support is None or support.name != task['table']:
+                return self._finish('failed', 'Overhead survey did not locate the object on the pickup table')
+            perceived['stamp_s'] = last['stamp_s']
+            task['survey'] = perceived
+            try:
+                self._plan_stops(task)
+            except ValueError as exc:
+                return self._finish('failed', f'Cannot plan the camera-guided approach. {exc}')
+        elif phase.get('name') == 'held_look':
             if (failure := self._remeasure_held(task, perceived)):
                 return self._finish('failed', failure)
         else:
+            if 'survey' in task:
+                perceived['stamp_s'] = last['stamp_s']
+                perceived['survey_delta_m'] = math.dist(task['survey']['position'], perceived['position'])
             task['perceived'] = perceived
         self._rejected_frame = None
         task['log'].append(dict(phase=phase.get('name', 'look'), seconds=round(_now() - phase['started'], 2),
