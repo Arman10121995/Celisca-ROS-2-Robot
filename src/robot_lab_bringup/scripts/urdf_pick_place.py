@@ -43,9 +43,9 @@ or, for the grasp of a mobile fetch, from the robot's RGB-D camera
   ground-truth base pose (``/odom/ground_truth``), and must keep their
   clearance to every table, or the request is refused. A request can force
   the straight legs with ``"transit": "straight"``.
-- **Docking legs** normally use the simulated base pose. In F100
-  Navigation the mounted laser takes over when the whole table edge is
-  visible. It is required for the final 12 cm, the stopped-pose check
+- **Docking legs** normally use the simulated base pose. F100 Navigation
+  uses the map-to-base transform until the laser sees the whole table
+  edge. The laser is required for the final 12 cm, the stopped-pose check
   and both reverse legs. Arm planning still uses the simulated base pose.
 - While Nav2 carries the object, the costmap footprint is the convex hull
   of the base circle and a strip out to the held object, so the controller
@@ -361,13 +361,14 @@ class PickPlace(Node):
             raise ValueError('Mobile overhead pickup requires a dedicated profile without head or wrist moves')
         self.rgbd_enabled = bool(self.rgbd_bindings and (self.workcell_rgbd or (self.mobile and self.look)))
         self.camera = {}
+        if self.rgbd_enabled or (self.mobile and self.mobile.get('nav_table_laser')):
+            from tf2_ros import Buffer, TransformListener
+            self.tf = Buffer()
+            self.tf_listener = TransformListener(self.tf, self)
         if self.rgbd_enabled:
             from rclpy.qos import qos_profile_sensor_data
             from robot_lab_utils.camera_model import OAKD, PICKUP_RGBD, WRIST_RGBD
             from sensor_msgs.msg import CameraInfo, Image
-            from tf2_ros import Buffer, TransformListener
-            self.tf = Buffer()
-            self.tf_listener = TransformListener(self.tf, self)
             self.camera_qos, self.camera_subs, self.camera_kind = qos_profile_sensor_data, [], None
             self.camera_topics = {kind: (('rgb', topics['rgb_topic'], Image), ('depth', topics['depth_topic'], Image),
                                          ('info', topics['info_topic'], CameraInfo))
@@ -646,6 +647,31 @@ class PickPlace(Node):
         stamp = message.header.stamp.sec + message.header.stamp.nanosec * 1e-9
         self.dock_scan = (message, stamp, _now())
 
+    def _approach_pose(self, phase):
+        """Use the same localized frame as Nav2, including motion since the AMCL scan."""
+        from tf2_ros import TransformException
+
+        if not self.base_frame:
+            raise ValueError('waiting for the base frame')
+        try:
+            sample = self.tf.lookup_transform('map', self.base_frame, rclpy.time.Time())
+        except TransformException as exc:
+            raise ValueError('waiting for map to %s' % self.base_frame) from exc
+        stamp = sample.header.stamp.sec + sample.header.stamp.nanosec * 1e-9
+        age = self._drive_clock() - stamp
+        if stamp <= 0. or not -.05 <= age <= .45:
+            raise ValueError('map to %s transform stale' % self.base_frame)
+        p, q = sample.transform.translation, sample.transform.rotation
+        if not (math.isfinite(p.x) and math.isfinite(p.y) and .99 <= math.hypot(q.x, q.y, q.z, q.w) <= 1.01):
+            raise ValueError('invalid localized base pose')
+        yaw = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
+        if phase is not None:
+            record = phase.setdefault('approach_tf', dict(frame=self.base_frame, samples=0, max_age_s=0.))
+            if stamp != record.get('stamp'):
+                record['samples'] += 1
+            record.update(stamp=stamp, age_s=round(age, 4), max_age_s=max(record['max_age_s'], round(age, 4)))
+        return p.x, p.y, yaw
+
     def _table_alignment(self, task, phase, target):
         from robot_lab_utils.table_docking import table_pose
 
@@ -785,16 +811,26 @@ class PickPlace(Node):
             phase='stopping' if self.stopping_nav else task.get('phase', 'idle'), stage=task.get('stage'),
             message=self.message, objects=sorted(self.truth), supports=sorted(self.supports),
             mobile=bool(self.mobile), pose_sources=['truth'] + (['rgbd'] if self.rgbd_enabled else []),
-            nav2_available=bool(self.mobile and self._nav2_ready()),
+            nav2_available=bool(self.mobile and self._nav2_ready() and self._approach_ready()),
             rgbd_objects=sorted(self.rgbd_bindings), pose_source=task.get('pose_source'),
             workcell_rgbd=self.workcell_rgbd,
             drive_phase=current.get('name'), max_carry_drift_m=current.get('max_drift'),
             carry_pads=pads, nav2_scan=scan, table_scan=table_scan,
+            approach_tf=(current.get('approach_tf') if not blocker and not table_scan
+                         and not goal and not current.get('approach_wait') else None),
             restart_required=not task and self.carried_footprint is not None,
             ready=not blocker, feedback_blocker=blocker,
             last_completed=last_completed,
             last_result=self.last_result, truth_age_s=round(_now() - self.truth_at, 2) if self.truth else None),
             default=_plain)))
+
+    def _approach_ready(self):
+        if self.mobile.get('nav_table_laser'):
+            try:
+                self._approach_pose(None)
+            except ValueError:
+                return False
+        return True
 
     def _nav2_ready(self):
         """Nav2 accepts goals once its lifecycle manager reports every node active.
@@ -906,6 +942,9 @@ class PickPlace(Node):
             raise ValueError('Nav2 is still starting; wait until its navigation nodes are active')
         task['transit'] = 'nav2' if nav2 else 'straight'
         task['plan']['transit'] = task['transit']
+        if nav2 and self.mobile.get('nav_table_laser'):
+            x, y, yaw = self._approach_pose(None)
+            task['approach_start'] = (x, y, self.base_pose[2], yaw)
         # Check both stops now so that a bad request is refused before moving.
         pick_stop = self._pick_standoff(task)
         place_stop = self._place_standoff(task, pick_stop[:2])
@@ -946,7 +985,8 @@ class PickPlace(Node):
             reach = float(self.mobile['nav_pick_reach'])
             if not 0. < reach <= self.mobile['reach']:
                 raise ValueError('Nav2 pickup distance must be positive and within the nominal reach')
-        x, y, yaw, depth = standoff(table, self.truth[task['object']][:2], reach, self.base_pose[:2])
+        start = task.get('approach_start', self.base_pose)
+        x, y, yaw, depth = standoff(table, self.truth[task['object']][:2], reach, start[:2])
         if depth > self.mobile['max_depth']:
             raise ValueError('object %.2f m inside the table edge; out of reach (%.2f m)' % (depth, self.mobile['max_depth']))
         return self._mounted((x, y, yaw))
@@ -1048,6 +1088,7 @@ class PickPlace(Node):
             phase['laser_retreat'] = dock
             pose = (*dock['pose'][:2], pose[2], dock['pose'][2])
         if phase['name'] == 'to_object':
+            pose = task.get('approach_start', pose)
             phase['waypoints'] = self._route(task, self._pick_standoff(task), pose, 0.0, self.mobile['base_radius'])
         elif phase['name'] == 'carry':
             goal, xy = self._place_standoff(task, pose[:2])
@@ -1907,11 +1948,22 @@ class PickPlace(Node):
             return self._nav2_leg(task, phase, phase['waypoints'][phase['waypoint']])
         # A Nav2 handoff can leave the laser looking at a side face.
         # Acquire the front edge once fully visible, mandatorily by
-        # 12 cm. Never switch back to simulated steering after locking.
+        # 12 cm. Never switch back to map steering after locking.
         last = phase['waypoints'][-1] if phase['waypoints'] else {}
         retreat = phase.get('laser_retreat')
-        seek = (self.mobile.get('nav_table_laser') and task.get('transit') == 'nav2'
-                and phase['waypoint'] == len(phase['waypoints']) - 1 and 'yaw' in last)
+        localized = self.mobile.get('nav_table_laser') and task.get('transit') == 'nav2'
+        seek = localized and phase['waypoint'] == len(phase['waypoints']) - 1 and 'yaw' in last
+        if (localized and not retreat and not phase.get('laser_dock')
+                and phase['waypoint'] < len(phase['waypoints'])):
+            try:
+                x, y, yaw = self._approach_pose(phase)
+            except ValueError as exc:
+                phase.pop('carry_drive_command', None)
+                self.message = f'Approach stopped. {exc}'
+                if _now() - phase.setdefault('approach_wait', _now()) > 12.:
+                    return self._finish('failed', self.message)
+                return self._twist(0., 0.)
+            phase.pop('approach_wait', None)
         if seek and math.hypot(last['x'] - x, last['y'] - y) <= HOLONOMIC_DOCK_CAPTURE_M:
             phase['laser_dock'] = True
         if retreat or seek or phase.get('laser_dock'):
@@ -1946,6 +1998,8 @@ class PickPlace(Node):
                         phase['dock_recaptures'] = phase.get('dock_recaptures', 0) + 1
                         return
                     entry = dict(final_pose=[round(v, 4) for v in self.base_pose])
+                    if phase.get('approach_tf'):
+                        entry['approach_tf'] = phase['approach_tf']
                     if phase.get('laser_dock'):
                         entry['laser_alignment'] = phase['laser_alignment']
                         task['last_table_dock'] = dict(last, support=phase['laser_alignment']['support'],

@@ -1215,6 +1215,58 @@ def test_one_sided_stall_does_not_wind_up_the_f100_shaft(pick_place):
     assert stage['fingers']['shaft'] == pytest.approx(.494)
 
 
+def test_map_approach_rejects_bad_transforms_and_counts_unique_samples(pick_place):
+    from geometry_msgs.msg import TransformStamped
+    from tf2_ros import TransformException
+
+    node = object.__new__(pick_place.PickPlace)
+    node.base_frame, node.tf, node.mobile = 'base_footprint', Mock(), {'nav_table_laser': 'laser_link'}
+    node._drive_clock = lambda: 10.
+    node.tf.lookup_transform.side_effect = TransformException('missing')
+    assert not node._approach_ready()
+    node.tf.lookup_transform.side_effect = None
+    tf = node.tf.lookup_transform.return_value = TransformStamped()
+    tf.transform.translation.x = .33
+    tf.transform.rotation.z = tf.transform.rotation.w = math.sqrt(.5)
+    phase = {}
+    for tf.header.stamp.sec in (0, 9, 11):
+        assert not node._approach_ready()
+    tf.header.stamp.sec = 10
+    assert node._approach_ready()
+    for _ in range(2):
+        assert node._approach_pose(phase) == pytest.approx((.33, 0., math.pi / 2))
+    assert node.tf.lookup_transform.call_args.args[:2] == ('map', 'base_footprint')
+    assert phase['approach_tf']['samples'] == 1
+    tf.transform.translation.x = math.nan
+    assert not node._approach_ready()
+    tf.transform.translation.x = 0.
+    tf.transform.rotation.w = 0.
+    assert not node._approach_ready()
+
+
+def test_map_approach_never_steers_from_truth_on_tf_loss(pick_place, monkeypatch):
+    node = object.__new__(pick_place.PickPlace)
+    node.base_pose, node.base_at = (.89, 0., 0., 0.), 10.
+    node.base_twist, node.state = (0., 0.), {}
+    node.drive_obstacles, node.mobile = [], {'nav_table_laser': 'laser_link', 'base_radius': .37}
+    node.dock_tolerance, node.dock_scan = .005, None
+    node._twist, node._finish = Mock(), Mock()
+    node._drive_clock = lambda: 10.
+    node._approach_pose = Mock(side_effect=[(.3, 0., 0.), ValueError('stale'), ValueError('stale')])
+    monkeypatch.setattr(pick_place, '_now', lambda: 10.)
+    task = dict(interlock={'drive_ticks': 0}, log=[], transit='nav2', table='pickup')
+    phase = dict(name='to_object', started=9., waypoints=[dict(x=.89, y=0., yaw=0.)], waypoint=0)
+    node._drive(task, phase)
+    # Ground truth says arrived. The navigation transform says drive forward.
+    assert node._twist.call_args.args[0] > 0. and not phase.get('laser_dock')
+    node._drive(task, phase)
+    node._twist.assert_called_with(0., 0.)
+    assert 'Approach stopped' in node.message
+    phase['approach_wait'] -= 13.
+    node._drive(task, phase)
+    node._finish.assert_called_once_with('failed', node.message)
+
+
 def test_laser_dock_latches_and_observes_a_fresh_stop(pick_place, monkeypatch):
     from robot_lab_utils import table_docking
 
@@ -1225,6 +1277,7 @@ def test_laser_dock_latches_and_observes_a_fresh_stop(pick_place, monkeypatch):
     node.supports, node.dock_mount = {'pickup': Mock()}, Mock()
     node.dock_tolerance, node.dock_scan = .005, None
     node._twist, node._next_phase = Mock(), Mock()
+    node._approach_pose = Mock(return_value=(.89, 0., 0.))
     node._drive_clock = lambda: 10.
     monkeypatch.setattr(pick_place, '_now', lambda: 10.)
     task = dict(interlock={'drive_ticks': 0}, log=[], transit='nav2', table='pickup')
@@ -1257,6 +1310,7 @@ def test_laser_dock_latches_and_observes_a_fresh_stop(pick_place, monkeypatch):
     node._next_phase.assert_called_once_with(task)
     assert task['log'][0]['laser_alignment']['scans'] == 3
     assert task['log'][0]['laser_error_m'] == pytest.approx(.001)
+    node._approach_pose.assert_called_once()
 
 
 def test_reverse_reacquires_previous_table_before_driving(pick_place, monkeypatch):

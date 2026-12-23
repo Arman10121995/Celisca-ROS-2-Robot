@@ -503,6 +503,11 @@ class UrdfArmControls(MolarControls):
                     text += '\n' + result['receipt']
             elif mobile and state.get('phase') == 'executing':
                 edge = state.get('table_scan')
+                approach = state.get('approach_tf')
+                if isinstance(approach, dict) and not edge:
+                    age = approach.get('age_s')
+                    if type(age) in (float, int) and -.05 <= age <= .45:
+                        text += '\nMap approach · base transform %.0f ms old' % (1000 * max(0., age))
                 if isinstance(edge, dict):
                     beams, span = edge.get('beams'), edge.get('span_m')
                     if (type(beams) is int and beams > 0 and type(span) in (float, int)
