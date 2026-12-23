@@ -89,7 +89,7 @@ def test_dataset_static_and_dynamic_sources_share_the_installed_room_identity():
         assert groups.members(family, selectable=True) == [family, family+'_world_dynamic']
 
 
-@pytest.mark.parametrize('suffix', ['', '_walled'])
+@pytest.mark.parametrize('suffix', ['', '_walled', '_can_walled'])
 def test_f100_fetch_fixture_shares_static_occupancy_with_the_tall_block(suffix):
     import yaml
     from robot_lab_utils.sdf_world import extract_dynamic_bodies, extract_static_shapes
@@ -97,7 +97,8 @@ def test_f100_fetch_fixture_shares_static_occupancy_with_the_tall_block(suffix):
     maps = Path(__file__).resolve().parents[2]/'robot_lab_maps/maps'
     config = Path(__file__).resolve().parents[1]/'config'
     profiles = yaml.safe_load((config / 'sim_maps.yaml').read_text())['maps']
-    tall_id, short_id = 'mobile_fetch_lab' + suffix, 'mobile_fetch_lab_f100' + suffix
+    tall_id = 'mobile_fetch_lab' + suffix.removeprefix('_can')
+    short_id = 'mobile_fetch_lab_f100' + suffix
     assert profiles[tall_id]['map'] == profiles[short_id]['map']
     assert (maps.parent / profiles[short_id]['map']['path']).is_file()
     assert (maps.parent / profiles[short_id]['mujoco']['xml_path']).is_file()
@@ -112,6 +113,10 @@ def test_f100_fetch_fixture_shares_static_occupancy_with_the_tall_block(suffix):
     first, _ = extract_static_shapes(str(original), lambda uri, base: '', exclude_dynamic=True)
     second, _ = extract_static_shapes(str(short), lambda uri, base: '', exclude_dynamic=True)
     assert first == second
-    cube, = extract_dynamic_bodies(str(short))
-    assert cube['name'] == 'fetch_block'
-    assert cube['shape']['size'] == pytest.approx([.04, .04, .09])
+    payload, = extract_dynamic_bodies(str(short))
+    if suffix == '_can_walled':
+        assert payload['name'] == 'fetch_can' and payload['shape']['type'] == 'cylinder'
+        assert payload['shape']['size'] == pytest.approx([.02, .09])
+    else:
+        assert payload['name'] == 'fetch_block'
+        assert payload['shape']['size'] == pytest.approx([.04, .04, .09])

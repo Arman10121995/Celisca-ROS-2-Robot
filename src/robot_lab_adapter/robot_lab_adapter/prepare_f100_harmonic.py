@@ -23,7 +23,12 @@ NATIVE_ARM_GAINS = {
     'pro630_gripper_controller': (6., .10),
 }
 
-F100_FETCH_WORLDS = frozenset({'mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled'})
+F100_PAYLOADS = {
+    'mobile_fetch_lab_f100': ('fetch_block', 'box'),
+    'mobile_fetch_lab_f100_walled': ('fetch_block', 'box'),
+    'mobile_fetch_lab_f100_can_walled': ('fetch_can', 'cylinder'),
+}
+F100_FETCH_WORLDS = frozenset(F100_PAYLOADS)
 HARMONIC_DISPLAY_WORLDS = F100_FETCH_WORLDS | {'empty_world', 'nav_empty'}
 
 
@@ -280,12 +285,13 @@ def stage_display_world(source_world, robot_sdf, output, spawn, *, physics_hz=10
         if body.findtext('static', 'false').strip().lower() in ('true', '1'):
             continue
         body_name = body.get('name')
-        if body_name != 'fetch_block' or len(body.findall('link')) != 1:
+        expected, shape = F100_PAYLOADS.get(name, (None, None))
+        if not expected or body_name != expected or len(body.findall('link')) != 1:
             raise ValueError(f'Unsupported loose body in the Harmonic F100 workcell: {body_name}')
         link, = body.findall('link')
         collision, = link.findall('collision')
-        if collision.find('geometry/box') is None or not link.get('name') or not collision.get('name'):
-            raise ValueError('Harmonic F100 Fetch requires the named source block collider.')
+        if collision.find('geometry/' + shape) is None or not link.get('name') or not collision.get('name'):
+            raise ValueError(f'Harmonic F100 Fetch requires the named {shape} collider for {expected}.')
         payload_collisions[body_name] = f'{body_name}::{link.get("name")}::{collision.get("name")}'
         topic = f'/model/{body_name}/odometry_truth'
         odom = ET.SubElement(body, 'plugin', filename='gz-sim-odometry-publisher-system',

@@ -126,6 +126,25 @@
   world_file: robot_lab_maps/maps/mobile_fetch_lab_f100_walled/worlds/mobile_fetch_lab_f100_walled.world
   occupancy_map: robot_lab_maps/maps/mobile_fetch_lab_walled/maps/map.pgm
   occupancy_yaml: maps/mobile_fetch_lab_walled/maps/map.yaml
+- id: mobile_fetch_lab_f100_can_walled
+  name: Walled mobile fetch lab with short can
+  description: F100 pickup and delivery with the 40 mm diameter, 90 mm tall can, two tables and fixed lidar landmarks
+  dimension: 3D
+  dynamics: {dynamic_obstacles: false, static_obstacles: true}
+  ground_truth_available: true
+  ros_package: robot_lab_maps
+  simulator: mujoco
+  simulators: [gazebo, mujoco, pybullet, isaac]
+  source: {license: Apache-2.0, repository: internal}
+  status: available
+  supported_robot_classes: [mobile, manipulator, aerial]
+  tags: [manipulation, mobile_manipulation, pick_and_place, navigation, experimental]
+  version: 0.1.0
+  size: {x: 8.0, y: 8.0, z: 1.0}
+  seed: 1
+  world_file: robot_lab_maps/maps/mobile_fetch_lab_f100_can_walled/worlds/mobile_fetch_lab_f100_can_walled.world
+  occupancy_map: robot_lab_maps/maps/mobile_fetch_lab_walled/maps/map.pgm
+  occupancy_yaml: maps/mobile_fetch_lab_walled/maps/map.yaml
 - id: mobile_fetch_lab_can
   name: Mobile fetch lab with upright cylinder
   description: Mobile pickup fixture with an upright 40 mm diameter cylinder, RGB-D binding and the original fetch lab tables

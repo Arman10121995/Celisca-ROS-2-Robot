@@ -15,13 +15,15 @@ from robot_lab_utils import camera_model
 from robot_lab_utils.rgbd_boxes import bindings, estimate_primitive
 
 
-@pytest.mark.parametrize('world', ['mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled'])
-def test_pickup_optics_recover_short_block_top(world):
+@pytest.mark.parametrize('world', ['mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled',
+                                   'mobile_fetch_lab_f100_can_walled'])
+def test_pickup_optics_recover_short_payload_top(world):
     src = Path(__file__).resolve().parents[2]
     maps = src / 'robot_lab_maps'
     profile = yaml.safe_load((src / 'robot_lab_bringup/config/sim_maps.yaml').read_text())['maps'][world]
     pickup = profile['pickup_rgbd']
-    target = bindings(yaml.safe_load((maps / pickup['bindings']).read_text()))['fetch_block']
+    payload = 'fetch_can' if 'can_walled' in world else 'fetch_block'
+    target = bindings(yaml.safe_load((maps / pickup['bindings']).read_text()), allow_primitives=True)[payload]
     sdf = ET.parse(maps / profile['gazebo']['world_path'])
     camera = dict(camera_model.OAKD, near=.1, far=8., workcell_pose=pickup['pose'])
     x, y, z, qw, qx, qy, qz = pickup['pose']
@@ -31,13 +33,19 @@ def test_pickup_optics_recover_short_block_top(world):
     transform[:3, 3] = [x, y, z]
     client = p.connect(p.DIRECT)
     try:
-        for name in ('pickup_table', 'fetch_block'):
+        for name in ('pickup_table', payload):
             model = sdf.find(f".//model[@name='{name}']")
             centre = [float(v) for v in model.findtext('pose').split()[:3]]
             visual = model.find('link/visual')
-            half = [float(v)/2 for v in visual.findtext('geometry/box/size').split()]
+            cylinder = visual.find('geometry/cylinder')
+            if cylinder is not None:
+                geometry = dict(shapeType=p.GEOM_CYLINDER, radius=float(cylinder.findtext('radius')),
+                                length=float(cylinder.findtext('length')))
+            else:
+                half = [float(v)/2 for v in visual.findtext('geometry/box/size').split()]
+                geometry = dict(shapeType=p.GEOM_BOX, halfExtents=half)
             rgba = [float(v) for v in visual.findtext('material/diffuse').split()]
-            shape = p.createVisualShape(p.GEOM_BOX, halfExtents=half, rgbaColor=rgba, physicsClientId=client)
+            shape = p.createVisualShape(**geometry, rgbaColor=rgba, physicsClientId=client)
             p.createMultiBody(baseVisualShapeIndex=shape, basePosition=centre, physicsClientId=client)
         rgb, depth = _render_rgbd([x, y, z], quaternion, camera, client)
     finally:

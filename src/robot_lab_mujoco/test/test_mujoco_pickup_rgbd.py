@@ -10,8 +10,9 @@ import pytest
 import yaml
 
 
-@pytest.mark.parametrize('room', ['mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled'])
-def test_fetch_block_in_second_camera(room, monkeypatch):
+@pytest.mark.parametrize('room', ['mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled',
+                                   'mobile_fetch_lab_f100_can_walled'])
+def test_fetch_payload_in_second_camera(room, monkeypatch):
     os.environ.setdefault('MUJOCO_GL', 'egl')
     mj = pytest.importorskip('mujoco')
     pytest.importorskip('rclpy')
@@ -29,7 +30,9 @@ def test_fetch_block_in_second_camera(room, monkeypatch):
     maps = src / 'robot_lab_maps'
     profile = yaml.safe_load((src / 'robot_lab_bringup/config/sim_maps.yaml').read_text())['maps'][room]
     pose = profile['pickup_rgbd']['pose']
-    target = bindings(yaml.safe_load((maps / profile['pickup_rgbd']['bindings']).read_text()), simulator='mujoco')['fetch_block']
+    payload = 'fetch_can' if 'can_walled' in room else 'fetch_block'
+    target = bindings(yaml.safe_load((maps / profile['pickup_rgbd']['bindings']).read_text()),
+                      allow_primitives=True, simulator='mujoco')[payload]
     world = (maps / profile['mujoco']['xml_path']).read_text()
     fovy = math.degrees(vertical_fov(1.25, 320, 240))
     # Put a primary camera over an empty patch of floor to expose stream swaps.
@@ -73,7 +76,7 @@ def test_fetch_block_in_second_camera(room, monkeypatch):
         transform[:3, 3] = pose[:3]
         fit = estimate_primitive(pixels(rgb), pixels(depth, True), np.asarray(info.k).reshape(3, 3),
                                  np.asarray(info.d), transform, target)
-        assert fit['position'] == pytest.approx(data.body('fetch_block').xpos, abs=.002)
+        assert fit['position'] == pytest.approx(data.body(payload).xpos, abs=.002)
     finally:
         for key in ('renderer', 'depth_renderer'):
             if camera.get(key) is not None:

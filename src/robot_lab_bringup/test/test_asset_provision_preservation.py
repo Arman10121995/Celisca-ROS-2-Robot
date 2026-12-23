@@ -116,7 +116,7 @@ def test_f100_backend_options_are_opt_in_and_keep_source_controls():
         assert profile_with_camera['pick_place']['overhead_pickup'] is True
     assert gazebo['supported_modes_by_simulator']['gazebo'] == ['display']
     assert gazebo['pick_place']['mobile']['align_live_grasp'] is True
-    assert gazebo['pick_place_maps'] == ['mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled']
+    assert gazebo['pick_place_maps'] == ['mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled', 'mobile_fetch_lab_f100_can_walled']
     assert set(gazebo['pick_place_maps']) <= set(gazebo['harmonic_f100_worlds'])
     assert bullet['drive'] == {'type': 'mecanum', 'pybullet_solver_iterations': 100,
                                'pybullet_noncontact_iterations': 4,

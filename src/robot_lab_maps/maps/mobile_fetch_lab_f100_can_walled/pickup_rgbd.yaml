@@ -1,0 +1,15 @@
+schema: robot_lab.rgbd_primitives.v1
+objects:
+  - object: fetch_can
+    shape: cylinder
+    size_m: [0.04, 0.04, 0.09]
+    hsv_low: [0, 150, 40]
+    hsv_high: [10, 255, 255]
+    depth_noise_m: 0.001
+    # Use the red block calibration for the same material.
+    appearance:
+      # Harmonic Ogre2 renders the block of the same colour at HSV (4, 140, 207).
+      gazebo: {hsv_low: [0, 110, 40], hsv_high: [10, 255, 255]}
+      mujoco: {hsv_low: [0, 80, 40], hsv_high: [12, 255, 255]}
+      # Use the same RTX red-lid filter as the tall mobile fetch block.
+      isaac: {hsv_low: [0, 40, 35], hsv_high: [12, 255, 255], median_rgb: true}
