@@ -600,6 +600,164 @@ def install_booster_policies(store, download):
     return profiles, entities, records
 
 
+# What each sim2sim/play_*_joystick.py script passes to its ONNX actor. The
+# command limits are the training ranges of _src/locomotion/<folder>/joystick.py.
+BIPED_OBSERVATION = ['linvel', 'gyro', 'gravity', 'command', 'joint_pos', 'joint_vel', 'action', 'phase']
+PELVIS_SENSORS = dict(linvel='local_linvel_pelvis', gyro='gyro_pelvis', imu_site='imu_in_pelvis')
+PLAYGROUND_POLICIES = {
+    'apollo': dict(title='Apptronik Apollo', folder='apollo', menagerie='apptronik_apollo', onnx='apollo',
+        keyframe='knees_bent', simulation_dt=.005, action_scale=.5, command_limits=[1.5, .8, 1.5],
+        gait=dict(base_hz=1.25, speed_hz=.5, speed_max=1.5, stands_at_zero_command=True),
+        feet=['collision_l_sole', 'collision_r_sole']),
+    'berkeley_humanoid': dict(title='Berkeley Humanoid', folder='berkeley_humanoid', menagerie='berkeley_humanoid',
+        onnx='bh', keyframe='home', simulation_dt=.002, action_scale=.5, command_limits=[1., 1., 1.],
+        gait=dict(base_hz=1.5), feet=['l_foot1', 'l_foot2', 'r_foot1', 'r_foot2']),
+    'go1': dict(title='Unitree Go1', folder='go1', menagerie='unitree_go1', onnx='go1',
+        keyframe='home', simulation_dt=.004, action_scale=.5, command_limits=[1.5, .8, 1.2],
+        observation=['linvel', 'gyro', 'gravity', 'joint_pos', 'joint_vel', 'action', 'command'],
+        feet=['FR', 'FL', 'RR', 'RL']),
+    'g1': dict(title='Unitree G1', folder='g1', menagerie='unitree_g1', onnx='g1',
+        keyframe='knees_bent', simulation_dt=.002, action_scale=.5, command_limits=[1., .5, 1.],
+        gait=dict(base_hz=1.5), sensors=PELVIS_SENSORS, feet=['left_foot', 'right_foot']),
+    'booster_t1': dict(title='Booster T1', folder='t1', menagerie='booster_t1', onnx='t1',
+        keyframe='home', simulation_dt=.002, action_scale=1., command_limits=[1., .8, 1.],
+        gait=dict(base_hz=1.5, stands_at_zero_command=True), masked=2,
+        feet=['%s_foot_%d' % (side, i) for side in ('left', 'right') for i in range(1, 5)]),
+}
+
+
+def playground_model(xmls, folder, assets, keyframe, feet):
+    """The trained robot MJCF without the scene's floor, with its own meshes, sensors and start pose."""
+    path = xmls/(folder+'_mjx_feetonly.xml')
+    scene = ET.parse(xmls/'scene_mjx_feetonly_flat_terrain.xml').getroot()
+    root = ET.parse(path).getroot()
+    compiler = root.find('compiler')
+    for name in ('meshdir', 'texturedir'):
+        compiler.attrib.pop(name, None)
+    for element in root.findall('asset/*[@file]'):
+        # The files point at a Menagerie checkout beside the Playground one.
+        resource = assets/element.get('file').split('/assets/')[-1]
+        if not resource.is_file():
+            raise ValueError('Missing Menagerie resource: '+str(resource))
+        element.set('file', str(resource.resolve()))
+    includes = [xmls/item.get('file') for item in scene.findall('include') if item.get('file') != path.name]
+    sensors = root.find('sensor')
+    if sensors is None:
+        sensors = ET.SubElement(root, 'sensor')
+    for include in includes:
+        for block in ET.parse(include).getroot().iter('sensor'):
+            sensors.extend(list(block))
+    for block in root.findall('sensor'):
+        for item in list(block):
+            # Reward terms (foot-floor contact), not observations.
+            if item.tag == 'contact' or 'floor' in item.attrib.values():
+                block.remove(item)
+    pairs = 0
+    for block in root.findall('contact'):
+        for item in list(block):
+            if 'floor' in (item.get('geom1'), item.get('geom2')):
+                block.remove(item)
+                pairs += 1
+    # Priority 1 makes the feet decide: the training contact on any lab floor.
+    found = {geom.get('name'): geom for geom in root.iter('geom') if geom.get('name') in feet}
+    if set(found) != set(feet):
+        raise ValueError('Missing foot geometry: '+', '.join(sorted(set(feet) - set(found))))
+    for geom in found.values():
+        geom.attrib.update(priority='1', friction='0.6', condim='3')
+        if pairs:
+            geom.attrib.update(contype='0', conaffinity='1')
+    keys = {key.get('name'): key for key in list(scene.iter('key')) + list(root.iter('key'))}
+    for block in root.findall('keyframe'):
+        root.remove(block)
+    pose = keys[keyframe]
+    pose.set('name', 'home')
+    ET.SubElement(root, 'keyframe').append(pose)
+    return root, [path, xmls/'scene_mjx_feetonly_flat_terrain.xml', *includes]
+
+
+def install_playground_policies(store, download):
+    """Joystick policies MuJoCo Playground publishes as ONNX, on the models they were trained on."""
+    import mujoco
+    from robot_lab_utils.native_mjcf_assets import export_display_urdf
+
+    source, menagerie = load_source('mujoco_playground'), load_source('mujoco_menagerie')
+    checkout_root = source_checkout(source, store, download)
+    menagerie_root = source_checkout(menagerie, store, download)
+    base = checkout_root/'rss2025/mujoco_playground'
+    profiles, entities, records = {}, [], []
+    for robot, spec in PLAYGROUND_POLICIES.items():
+        name = 'policy_playground_'+robot
+        assets = menagerie_root/spec['menagerie']/'assets'
+        xmls = base/'_src/locomotion'/spec['folder']/'xmls'
+        checkpoint = base/'experimental/sim2sim/onnx'/(spec['onnx']+'_policy.onnx')
+        script = base/'experimental/sim2sim'/('play_%s_joystick.py' % spec['onnx'])
+        output = store/'models'/name/source['revision']
+        output.mkdir(parents=True, exist_ok=True)
+        root, vendor_files = playground_model(xmls, spec['folder'], assets, spec['keyframe'], spec['feet'])
+        native = output/(robot+'_robot.xml')
+        ET.ElementTree(root).write(native)
+        model = mujoco.MjModel.from_xml_path(str(native))
+        if model.nq != 7 + model.nu:
+            raise ValueError('Policy/model action dimensions differ: '+robot)
+        joints = [mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_JOINT, j) for j in range(1, model.njnt)]
+        actuators = [mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_ACTUATOR, a) for a in range(model.nu)]
+        if [int(j) - 1 for j in model.actuator_trnid[:, 0]] != list(range(model.nu)):
+            raise ValueError('The policy needs actuators in joint order: '+robot)
+        description = output/'display.urdf'
+        geometry = export_display_urdf(model, description)
+        manifest = output/'locomotion.yaml'
+        meshes = [Path(item.get('file')) for item in root.findall('asset/*[@file]')]
+        resources = [native, checkpoint, script, *vendor_files, *meshes, checkout_root/'LICENSE',
+                     menagerie_root/spec['menagerie']/'LICENSE']
+        contract = dict(schema_version=1, controller='playground', robot=robot, repository=source['repository'],
+            revision=source['revision'], native_model=str(native.resolve()), vendor_model=str(vendor_files[0].resolve()),
+            checkpoint=str(checkpoint.resolve()), joint_names=joints, actuator_names=actuators,
+            nominal=[float(value) for value in model.key_qpos[0][7:]],
+            observation=spec.get('observation', BIPED_OBSERVATION), masked_joints=joints[:spec.get('masked', 0)],
+            sensors=dict(spec.get('sensors', dict(linvel='local_linvel', gyro='gyro', imu_site='imu'))),
+            simulation_dt=spec['simulation_dt'], control_dt=.02, action_scale=spec['action_scale'],
+            command_limits=spec['command_limits'], command_timeout_s=.5, max_tilt_rad=.9,
+            resources=[dict(path=str(path), sha256=digest(path))
+                       for path in sorted({resource.resolve() for resource in resources})],
+            lab_changes=['scene floor, lights and foot-floor contact sensors left out; the selected world owns the floor',
+                         "the training floor's friction (0.6) and condim (3) set on the feet, which decide the contact",
+                         'mesh paths made absolute to the pinned Menagerie checkout (same files as the upstream pin)',
+                         'start pose %s embedded as the home keyframe' % spec['keyframe'],
+                         'operator command watchdog; latched finite-state/fall stop; explicit reset'],
+            privileged_observations=['base linear velocity from the simulator'],
+            qualification='implemented experimental controller; physical walking/SLAM/navigation validation pending')
+        if 'gait' in spec:
+            contract['gait'] = dict(spec['gait'])
+        write_yaml(manifest, contract)
+        profile = dict(package='robot_lab_robots', xacro=str(description),
+            native_mjcf=str(native.resolve()), name=name, source_id=source['id'],
+            source_entry=str(vendor_files[0].relative_to(checkout_root)), supported_simulators=['mujoco'],
+            supported_modes=['display'], supported_modes_by_simulator={'mujoco': ['display']},
+            default_mode='display', spawn={'z': '0.0'}, features=['native_locomotion'],
+            locomotion_policy_config=str(manifest),
+            locomotion_drive_limits=dict(max_speed=.5, max_angular_speed=.6, max_accel=.5, max_angular_accel=.8),
+            implementation_state='implemented', validation_state='pending',
+            notes='%s with the MuJoCo Playground joystick policy (sim2sim/onnx/%s) on the model it was trained on. '
+                  'The policy observes the true base velocity of the simulator. MuJoCo Display stays passive until '
+                  'Native walking policy is enabled before Run. Drive/WASD, Stop, command watchdog and Reset are '
+                  'implemented; terrain, sensors, SLAM and navigation validation is deferred.'
+                  % (spec['title'], checkpoint.name))
+        evidence = store/'installed/checks'/(name+'.json')
+        write_json(evidence, dict(source_id=source['id'], revision=source['revision'], geometry=geometry,
+            native_model_sha256=digest(native), vendor_model_sha256=digest(vendor_files[0]),
+            contract=str(manifest), contract_sha256=digest(manifest), checkpoint_sha256=digest(checkpoint),
+            controller='robot_lab_mujoco.playground_policy', implementation_state='implemented',
+            runtime_mission_qualified=False))
+        profiles[name] = profile
+        entities.append(robot_entity(name, profile, source, profile['source_entry'], evidence))
+        records.append(dict(source_id=source['id'], revision=source['revision'], entry=robot, status='installed',
+                            check=str(evidence), profiles=[dict(id=name, kind='robot',
+                            support='MuJoCo Display; explicit experimental locomotion', notes=profile['notes'])]))
+        print(source['id'], robot, 'implemented; validation pending', flush=True)
+    checkpoint_robots(store, profiles, entities, records)
+    return profiles, entities, records
+
+
 def install_robots(store, download, selected_source=None, selected_entry=None):
     from robot_lab_utils.native_mjcf_assets import export_display_urdf
     import mujoco
@@ -623,6 +781,16 @@ def install_robots(store, download, selected_source=None, selected_entry=None):
             records.append(dict(source_id='booster_gym', entry='T1', status='needs integration repair',
                                 reason=str(exc), profiles=[]))
             print('booster_gym', str(exc), flush=True)
+    if selected_source in (None, 'mujoco_playground'):
+        try:
+            more = install_playground_policies(store, download)
+            profiles.update(more[0]); entities.extend(more[1]); records.extend(more[2])
+        except Exception as exc:
+            if selected_source == 'mujoco_playground':
+                raise
+            records.append(dict(source_id='mujoco_playground', entry='joystick policies',
+                status='needs integration repair', reason=str(exc), profiles=[]))
+            print('mujoco_playground', str(exc), flush=True)
     for source in yaml.safe_load(CATALOG.read_text())['sources']:
         if source['id'] not in ('robot_assets', 'mujoco_menagerie','turtlebot3_vendor','husky_vendor',
                                'turtlebot4_vendor') or selected_source and source['id'] != selected_source:

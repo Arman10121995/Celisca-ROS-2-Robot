@@ -566,3 +566,12 @@ choices.
 | 12-23 | R5.8 | Stiffen the Isaac linkage with the Menagerie model's joint armature, not with changed limits | PhysX scales a coupling's stiffness with the joints' inertia; the pass limits stay as they were |
 | 12-23 | R5.8 | Convert the UMI gripper from Menagerie's MJCF and declare MuJoCo's own base mass, 1.56 kg | The source authors no base inertia; this is the value its native model already runs with |
 | 12-23 | R5.8 | Bound Isaac joint armature by joint type: 0.01 kg m² on a hinge, 1 kg on a slide | One number cannot bound two units; the hinge limit is unchanged |
+| 12-23 | R5.8 | Carry the DEX-EE on the UR10e, not on the FER | The hand weighs 4.1 kg and the FER's payload is 3 kg |
+| 12-23 | R5.8 | Let the DEX-EE's servos carry the finger weight and limit each to the smaller side of its source force range | A URDF has no gravity compensation, and its effort limit is one symmetric number |
+| 12-23 | R5.2 | Use the published `go2_moe_cts` policy for stairs instead of a seventh training run | It is MIT, blind and passed on the first screens; six own runs did not climb |
+| 12-23 | R5.2 | Make `go2_moe_cts` the Go2's default walk policy | Nav2 9/9, turns on the spot on three simulators and climbs stairs; himloco does neither of the last two |
+| 12-23 | R5.2 | Shift the get-up targets to reproduce its trained torque instead of retraining it for the new gains | The get-up policy was trained at kp 40 / kd 1, the walk uses 25 / 0.5; 15 of 18 falls recovered in MuJoCo |
+| 12-23 | R5.3 | Use a published fine-tune of the BHL policy (`f3_v1`, MIT) as the default instead of a sixth training run | It turns both ways past its dead zone; a yaw servo and a 1.4 forward scale cover the rest. Own runs did not pass |
+| 12-23 | R5.3 | Accept the done-when with one fall in 17 walk starts on record | The long holds pass 3/3 and the fall is reported wherever the result is; its cause was not found |
+| 12-23 | R3.6 | Take the published MuJoCo Playground policies for five robots, and keep them in MuJoCo Display | They run on the exact training models; they read true base velocity, so SLAM and Nav2 claims would not carry over |
+| 12-23 | R3.6 | Keep the G1 drift and the Go1 dead zone as measured instead of adding a correction | Both also appear in the untouched upstream scene, and the limits are stated where the robots are documented |

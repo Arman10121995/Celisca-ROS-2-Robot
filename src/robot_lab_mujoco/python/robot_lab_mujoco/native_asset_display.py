@@ -324,6 +324,8 @@ class NativeAssetDisplay(Node):
                 from robot_lab_mujoco.unitree_policy import NativeUnitreePolicy as Locomotion
             elif kind == 'booster':
                 from robot_lab_mujoco.booster_policy import NativeBoosterPolicy as Locomotion
+            elif kind == 'playground':
+                from robot_lab_mujoco.playground_policy import NativePlaygroundPolicy as Locomotion
             else:
                 raise ValueError('Unknown native locomotion controller: '+kind)
             self.locomotion = Locomotion(self.model, self.data, policy_config,

@@ -1,12 +1,14 @@
 # Model-matched legged policies (rl_sar): implementation and limits
 
-Documentation updated October 13, 2026 against master. Read
+Documentation updated December 23, 2026 against master. Read
 [current status](../status/CURRENT_STATUS.md) first. This tutorial
 describes an **experimental** operator path. Flat-ground walks on
 `/cmd_vel` are measured for each robot and backend listed below
 ([evidence](../status/evidence/p7-rl-sar-mujoco-walk-2026-10-12/README.md)).
 Navigation and slam mapping are measured on one obstacle world per robot
-and backend (2026-10-13). Terrain and push recovery are not qualified.
+and backend (2026-10-13). The Go2 climbs and descends stairs on MuJoCo, Isaac and
+Gazebo ([Stairs](#stairs-go2-experimental-2026-12-23)); other terrain and push
+recovery are not qualified.
 
 The lab runs selected locomotion policies from
 [rl_sar](https://github.com/fan-ziqi/rl_sar)
@@ -27,7 +29,8 @@ ROS:
 
 | Policy | Robot model | Joints | Input | Notes |
 |---|---|---|---|---|
-| `go2_himloco` | `unitree_go2` | 12 | 270 (6-frame history) | Flat-ground velocity policy |
+| `go2_himloco` | `unitree_go2` | 12 | 270 (6-frame history) | Flat-ground velocity policy; the default until December 23. Select it by name |
+| `go2_moe_cts` | `unitree_go2` | 12 | 450 (10-frame history) | Climbs stairs; from [go2_rl_lab](https://github.com/wty-yy/go2_rl_lab) (MIT), not rl_sar. **The Go2's default** |
 | `go2w_robot_lab` | `unitree_go2w` | 16 (4 wheel) | 57 | Legs position, wheels velocity |
 | `a1_legged_gym` | `unitree_a1` | 12 | 270 | Flat-ground velocity policy |
 | `b2_robot_lab` | `unitree_b2` | 12 | 45 | Flat-ground velocity policy |
@@ -48,6 +51,7 @@ for a 1.0 rad/s turn on the spot. Simulator truth, flat map.
 | Robot / policy | MuJoCo | Isaac | Gazebo |
 |---|---|---|---|
 | Go2 / go2_himloco | 0.355; no spin (0.014) | 0.385; 0.43 | 0.374; no spin (0.020) |
+| Go2 / go2_moe_cts (2026-12-23) | 0.351; 0.99 | 0.359; 0.99 | 0.370; 0.99 |
 | A1 / a1_legged_gym | 0.359; 0.93 | 0.386; 0.91 | not available |
 | B2 / b2_robot_lab | 0.258; 0.89 | **0.651, still drifting 0.16 m/s after stop** | not available |
 | Go2W / go2w_robot_lab | 0.292; 0.90 | 0.280; 0.88 | not available |
@@ -59,7 +63,8 @@ and the exact robot profile the checkpoint was trained for. A policy is
 only ever paired with that model: `legged_policy:=` for a different
 `robot_model` fails at launch with the binding printed, and there is no
 "closest robot" fallback. Re-export or add policies with
-`scripts/provision_rl_sar_policies.py`.
+`scripts/provision_rl_sar_policies.py`, or
+`scripts/provision_go2_rl_lab_policy.py` for `go2_moe_cts`.
 
 ## Run
 
@@ -70,7 +75,7 @@ source /opt/ros/humble/setup.bash && source install/setup.bash
 export ROS_DOMAIN_ID=42   # unused domain; see the Go2 tutorial
 ros2 launch robot_lab_bringup simulated_robot.launch.py \
     mode:=loc simulator:=mujoco map_name:=nav_empty \
-    robot_model:=unitree_go2 legged_policy:=go2_himloco gui:=false
+    robot_model:=unitree_go2 legged_policy:=go2_moe_cts gui:=false
 ```
 
 In Isaac (all five robots) and Gazebo (Go2), the robot's policy is
@@ -139,17 +144,18 @@ On a 9 m walk the leg odometry ends 1.3-7.1% of the distance from truth.
 `/cmd_vel`. The per-robot overlays in
 `src/robot_lab_navigation/config/robots/` set the footprints, a minimum
 speed each gait actually walks at, and no turn ramp (a gait that ignores
-0.1 rad/s would never start turning). Go2 does not rotate to the goal
-heading, because himloco cannot turn on the spot in MuJoCo or Gazebo.
+0.1 rad/s would never start turning). The Go2's goals check position only,
+not heading.
 
-To make the Go2 turn on the spot, select the lab-trained policy with
-`legged_policy:=$PWD/docs/status/evidence/training-2026-10-19/go2_walk_r3/policy
-spin_in_place:=true`. It turns at 0.85-0.97 rad/s on all three simulators but
-drifts sideways at about 0.11 m/s meanwhile. The nav_obstacle mission passed
-3/3 on MuJoCo and Gazebo and 1/3 on Isaac, so himloco stays the default
+**Go2 policies.** The default `go2_moe_cts` turns on the spot at 0.99 rad/s on all
+three simulators, so it plans and recovers like a robot that can spin
+([round](../status/evidence/go2-moe-cts-walk-2026-12-23/README.md)). With
+`legged_policy:=go2_himloco`, which cannot, the launch switches to forward curves by
+itself. The lab-trained `go2_walk_r3` also turns, but drifts sideways and passed the
+mission only 1/3 on Isaac
 ([round](../status/evidence/r52-go2-policy-2026-12-23/README.md)).
 
-Where a robot cannot turn on the spot (Go2 in MuJoCo and Gazebo), or is
+Where a robot cannot turn on the spot (Go2 with `go2_himloco`), or is
 too long to turn beside walls (B2 in MuJoCo), its profile selects
 `motion_model:=forward_arc`:
 
@@ -171,6 +177,7 @@ goal; [evidence](../status/evidence/p7-legged-navigation-2026-10-13/README.md)):
 | Robot | MuJoCo | Isaac | Gazebo |
 |---|---|---|---|
 | Go2 | **3/3** (forward_arc) | 2/3 | **3/3** (forward_arc) |
+| Go2 with go2_moe_cts (2026-12-23) | **3/3** | **3/3** | **3/3** |
 | A1 | **3/3** | **3/3** | not available |
 | B2 | 2/3 (forward_arc; the miss is 4 mm over the 0.30 m test) | not run (drifts) | not available |
 | G1 | **3/3** | **3/3** (wider inflation, 2026-10-16; 2/3 before) | not available |
@@ -229,6 +236,41 @@ Measured on `generated_hills_legged`: Go2 7/9 (Isaac, MuJoCo, Gazebo), A1
 5/6, G1 1/6 (it falls on the hills), B2 0/3 (its planner finds no path
 beside blocked patches). [Round](../status/evidence/v4-terrain-nav-2026-12-18/README.md).
 
+## Stairs (Go2, experimental, 2026-12-23)
+
+The Go2's default policy, `go2_moe_cts`, climbs a straight flight of five 18 cm
+steps and walks down the other side. It uses no camera, lidar or height map: it
+feels the steps through its joints and IMU. `go2_himloco` does not climb these steps.
+
+```bash
+python3 scripts/run_with_launch.py --log run.log --warmup 25 --launch \
+  "robot_model:=unitree_go2 simulator:=mujoco mode:=loc map_name:=terrain_stairs \
+   spawn_x:=-7.5 spawn_y:=-4.0" \
+  -- python3 scripts/screen_stairs.py --hold-line --rise 0.18 --speed 0.6 --stop-x 0.4 --out stairs.json
+```
+
+- **Stop on the deck.** The top deck ends in a 0.9 m drop. `--stop-x` commands
+  zero there; without it the robot walks off the end.
+- **The check** reads the robot's true pose: all five steps climbed, no fall, and
+  still standing at the end. It also records joint effort and foot contact.
+- **Use a world with a 2D map** in `loc` mode, such as `terrain_stairs` (18 cm)
+  or `terrain_stairs_low` (10 cm).
+- **Up and down again:** `map_name:=terrain_stairs_over mode:=slam spawn_x:=-7.3`, and the
+  screen options `--over --stop-x 5.9 --seconds 50`.
+
+Measured, 18 cm steps at 0.6 m/s
+([round](../status/evidence/go2-stairs-backends-2026-12-23/README.md)):
+
+| Course | MuJoCo | Isaac | Gazebo |
+|---|---|---|---|
+| Up, then stop on the deck | 3/3 | 3/3 | 3/3 |
+| Up and over | 3/3 | 3/3 | 3/3 |
+
+On MuJoCo it also climbs at 0.4 and 0.8 m/s, and 10 cm steps
+([round](../status/evidence/go2-stairs-moe-cts-2026-12-23/README.md)). The calf
+joints reach their 23.4 N·m limit on the 18 cm steps, so a payload or a steeper
+flight may fail.
+
 ## Safety contract
 
 - Command timeout (0.5 s): commands expire to zero velocity; the policy
@@ -249,15 +291,14 @@ A policy trained on a get-up task (`get_up`, `get_up_roll` in its
 starting state, so the tilt safe-stop does not apply; stale state still
 stops it.
 
-To recover from falls while walking, give the walking policy a get-up
-policy:
+To recover from falls while walking, name a get-up policy. The Go2 then walks
+with its default policy, or with the one you name in `legged_policy`:
 
 ```bash
 python3 scripts/run_with_launch.py --log run.log --warmup 3 --launch \
   "robot_model:=unitree_go2 simulator:=mujoco mode:=loc map_name:=nav_empty \
-   legged_policy:=go2_himloco \
    legged_recovery_policy:=/workspace/molar/robot_lab_runtime/training/go2_get_up_roll_r2/policy \
-   go2_perturbation_force_n:=200 go2_perturbation_start_s:=10 go2_perturbation_duration_s:=0.2" \
+   spawn_y:=-5.0 go2_perturbation_force_n:=600 go2_perturbation_start_s:=10 go2_perturbation_duration_s:=0.2" \
   -- python3 scripts/screen_get_up.py --stand-height 0.32 --seconds 40 --drive 0.3
 ```
 
@@ -267,15 +308,70 @@ What happens:
   over.
 - **Hand-back:** after 1 s within 0.35 rad of upright, the walking policy
   resumes. `/legged_policy/status` lists each switch.
-- **Compatibility:** the two policies must share joints, timing and PD
-  gains, or the controller refuses to start.
+- **Compatibility:** the two policies must share joints and timing, or the
+  controller refuses to start. Their PD gains may differ, except on wheeled
+  robots. The simulator then keeps the walking policy's gains, and the
+  controller shifts the get-up targets so the joint torque is the one the
+  get-up policy was trained with.
 - **The screen:** `screen_get_up.py` judges fall and get-up from
   `/odom/ground_truth`. `--drive` then checks that the robot walks again.
 
-[Measured runs](../status/evidence/go2-get-up-roll-r2-2026-11-17/README.md):
+Measured with the default walk (2026-12-23): it stayed up under 200 N and 400 N
+pushes. After 600 N and 800 N pushes it got up 11 times out of 12, and from
+its back 4 times out of 6. It walked again after all 15. In the other three runs it stayed
+down. With `legged_policy:=go2_himloco` it got up in all 5 falls.
+[Receipt](../status/evidence/go2-moe-cts-walk-2026-12-23/README.md).
 
-- up again in 2.7 s after 200 N and 400 N pushes;
-- placed side and back starts: up in 0.5 s and 1.4 s.
+## Berkeley Humanoid Lite (MuJoCo)
+
+The Berkeley Humanoid Lite walks with its own controller, in MuJoCo `loc` mode only:
+
+```bash
+ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=loc simulator:=mujoco \
+  map_name:=nav_empty robot_model:=berkeley_humanoid_lite_sim
+```
+
+Drive it from the GUI Drive panel or on `/key_vel`.
+
+- **The default policy** is `bhl_firefighter_f3`, an open-source fine-tune (MIT) of the
+  upstream checkpoint. It turns on the spot both ways; the upstream one stops turning after
+  about two seconds.
+- **`lab_adapter.yaml`** in the policy directory holds the lab's command corrections: a yaw
+  servo, because the network ignores turns below about 0.35 rad/s, and a 1.4 × forward scale,
+  because it walks at about 70 % of the command.
+- **Another policy:** `bhl_policy_dir:=<directory>`, or `bhl_policy_dir:=vendor` for the
+  upstream checkpoint.
+
+Measured in MuJoCo (2026-12-23): it held ±0.3 rad/s turns for 60 s and three 0.25 m/s
+walks for 40 s. It fell once in 17 walk starts, curves left by about 0.05 rad/s on a straight
+walk, and barely moves backwards. Use `bhl_policy_dir:=vendor` if you need reverse.
+[Receipt](../status/evidence/r53-bhl-fork-policy-2026-12-23/README.md).
+
+## MuJoCo Playground robots (MuJoCo, Display)
+
+Five robots walk with the joystick policies that MuJoCo Playground publishes:
+`policy_playground_apollo`, `policy_playground_berkeley_humanoid`, `policy_playground_go1`,
+`policy_playground_g1` and `policy_playground_booster_t1`. Install them once:
+
+```bash
+python3 scripts/provision_extension_assets.py --kind robots --source mujoco_playground
+```
+
+Then start one, and drive it from the GUI Drive panel or on `/key_vel`:
+
+```bash
+ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=display simulator:=mujoco \
+  map_name:=none robot_model:=policy_playground_booster_t1 enable_native_locomotion:=true
+```
+
+- **Best at walking slowly:** Booster T1, Apollo and Berkeley Humanoid.
+- **Apollo** steps about 0.8 m forward when it starts. Keep that space free.
+- **G1** drifts forward at 0.13 m/s with no command.
+- **Go1** needs about 0.25 m/s or more, and turns well only while walking.
+
+The policies read the simulator's true base velocity, which a real robot cannot. They have not
+been tested with SLAM, Nav2, terrain or pushes.
+[Receipt](../status/evidence/r36-playground-policies-2026-12-23/README.md).
 
 ## Limits (read before trusting it)
 
@@ -283,14 +379,14 @@ The walks above are flat-ground velocity screens; the navigation results
 are one seeded mission per cell on one flat map. These remain unqualified
 (task ledger R5.2 and R3.6):
 
-- terrain; fall recovery beyond the MuJoCo Go2 runs above;
+- terrain other than the measured flights; fall recovery beyond the MuJoCo Go2 runs above;
 - mapping beyond the one measured loop;
 - navigation beyond the cells measured above.
 
 Known limits:
 
-- Go2 himloco does not turn on the spot in MuJoCo or Gazebo. A
-  navigation stack that needs in-place rotation would stall there.
+- `go2_himloco` does not turn on the spot, so the launch gives Nav2 forward curves with it.
+- Get-ups can fail: with the default walk, 3 of 18 runs stayed on the ground.
 - B2 overshoots and drifts in Isaac.
 - Only Go2's description has the ros2_control block Gazebo needs.
 - PyBullet and hardware have no actuation path for these policies; the

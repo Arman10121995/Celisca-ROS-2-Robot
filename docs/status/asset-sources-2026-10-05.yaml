@@ -229,6 +229,15 @@ sources:
   - deploy
   - envs
   - play_mujoco.py
+- id: mujoco_playground
+  kind: robot
+  repository: https://github.com/google-deepmind/mujoco_playground
+  revision: 2ad34e5f1bf59aab6b3019afdfcd128e7c299f57
+  status: integration_implemented
+  license_note: Apache-2.0 root license retained; ONNX joystick policies of the RSS 2025 sim-to-sim demos and the models they were trained on (meshes from the pinned Menagerie, each under its own license); flat-ground walking screens 15/15 on 2026-12-23, experimental
+  entries:
+  - rss2025/mujoco_playground/experimental/sim2sim
+  - rss2025/mujoco_playground/_src/locomotion
 - id: turtlebot3_simulation_vendor
   kind: robot_dependency
   repository: https://github.com/ROBOTIS-GIT/turtlebot3_simulations

@@ -747,6 +747,8 @@ menagerie_anybotics_anymal_c:
     this family (a different source model): URDF source variant (asset_anymal).'
 menagerie_apptronik_apollo:
   code: needs_locomotion_policy
+  controllable_variants:
+  - policy_playground_apollo
   facts:
     actuators:
       position: 32
@@ -759,9 +761,12 @@ menagerie_apptronik_apollo:
     transmissions: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): MuJoCo Playground policy model (experimental) (policy_playground_apollo).'
 menagerie_berkeley_humanoid:
   code: needs_base_controller
+  controllable_variants:
+  - policy_playground_berkeley_humanoid
   facts:
     actuators:
       position: 12
@@ -774,7 +779,8 @@ menagerie_berkeley_humanoid:
     transmissions: 0
     wheels: 0
   reason: 'A floating-base model with 18 joints: its servos alone cannot keep it upright or move its base; it needs
-    a balance/base controller for this model, which is not provisioned.'
+    a balance/base controller for this model, which is not provisioned. Controllable variant in this family (a different
+    source model): MuJoCo Playground policy model (experimental) (policy_playground_berkeley_humanoid).'
 menagerie_bitcraze_crazyflie_2:
   code: needs_flight_controller
   facts:
@@ -794,6 +800,7 @@ menagerie_booster_t1:
   code: needs_locomotion_policy
   controllable_variants:
   - policy_booster_t1
+  - policy_playground_booster_t1
   facts:
     actuators:
       position: 23
@@ -807,7 +814,8 @@ menagerie_booster_t1:
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
     for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
-    this family (a different source model): booster_gym legs with vendor policy (experimental) (policy_booster_t1).'
+    this family (a different source model): booster_gym legs with vendor policy (experimental) (policy_booster_t1),
+    MuJoCo Playground policy model (experimental) (policy_playground_booster_t1).'
 menagerie_boston_dynamics_spot:
   code: needs_locomotion_policy
   facts:
@@ -1033,6 +1041,7 @@ menagerie_unitree_g1:
   - unitree_g1
   - unitree_g1_29dof
   - policy_unitree_g1
+  - policy_playground_g1
   facts:
     actuators:
       position: 29
@@ -1047,11 +1056,13 @@ menagerie_unitree_g1:
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
     for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
     this family (a different source model): ROS description (unitree_g1), 29 DOF description (unitree_g1_29dof),
-    RL Gym 12 DOF policy model (experimental) (policy_unitree_g1).'
+    RL Gym 12 DOF policy model (experimental) (policy_unitree_g1), MuJoCo Playground 29 DOF policy model (experimental)
+    (policy_playground_g1).'
 menagerie_unitree_go1:
   code: needs_locomotion_policy
   controllable_variants:
   - unitree_go1
+  - policy_playground_go1
   facts:
     actuators:
       position: 12
@@ -1065,7 +1076,8 @@ menagerie_unitree_go1:
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
     for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
-    this family (a different source model): ROS description (unitree_go1).'
+    this family (a different source model): ROS description (unitree_go1), MuJoCo Playground policy model (experimental)
+    (policy_playground_go1).'
 menagerie_unitree_go2:
   code: needs_locomotion_policy
   controllable_variants:
