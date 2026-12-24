@@ -1530,6 +1530,23 @@ def _author_offset_free_body(stage, path, body, materials):
             materials[shape.get('mu', 1.)], UsdShade.Tokens.strongerThanDescendants, 'physics')
 
 
+def _rolling_damping(body, speed=.02, gravity=9.81):
+    """Angular damping (1/s) standing in for a loose body's rolling resistance.
+
+    PhysX has no rolling friction. The damping gives the declared resistance
+    torque (coefficient times weight) at a roll of `speed` m/s: less below
+    it, more above. 0 when the world declares none.
+    """
+    damping = 0.
+    for shape in body['shapes']:
+        rolling = shape.get('rolling_friction', 0.)
+        if rolling and shape['type'] in ('cylinder', 'sphere'):
+            radius = float(shape['size'][0])
+            share = .5 if shape['type'] == 'cylinder' else .4   # of m r^2, about the rolling axis
+            damping = max(damping, rolling * gravity / (share * radius * speed))
+    return damping
+
+
 def _add_free_bodies(world, bodies):
     """Loose primitive bodies from ``sdf_world.extract_dynamic_bodies``.
 
@@ -1542,7 +1559,7 @@ def _add_free_bodies(world, bodies):
     from isaacsim.core.api.objects import DynamicCuboid, DynamicCylinder
     from isaacsim.core.prims import SingleRigidPrim
     from isaacsim.core.utils.stage import get_current_stage
-    from pxr import UsdShade
+    from pxr import PhysxSchema, UsdShade
 
     created = {}
     for body in bodies:
@@ -1574,6 +1591,9 @@ def _add_free_bodies(world, bodies):
         else:
             obj = DynamicCuboid(scale=list(shape['size']), size=1.,
                                 physics_material=materials[shape.get('mu', 1.)], **params)
+        damping = _rolling_damping(body)
+        if damping:
+            PhysxSchema.PhysxRigidBodyAPI.Apply(obj.prim).CreateAngularDampingAttr(damping)
         world.scene.add(obj)
         created[str(body['name'])] = obj
     if created:

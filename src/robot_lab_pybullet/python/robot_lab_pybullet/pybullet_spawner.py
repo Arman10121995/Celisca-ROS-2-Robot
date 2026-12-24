@@ -612,6 +612,9 @@ class PyBulletSpawner(Node):
                 dynamics["localInertiaDiagonal"] = body["inertia"]
             if body.get("mu") is not None:
                 dynamics["lateralFriction"] = float(body["mu"])
+            rolling = max((shape.get("rolling_friction", 0.0) for shape in body["shapes"]), default=0.0)
+            if rolling:
+                dynamics["rollingFriction"] = float(rolling)
             # Bullet friction anchors stop slow sliding creep: a block held
             # in TIAGo's grip yawed 0.5 rad as the base turned (2026-11-17).
             dynamics["frictionAnchor"] = True

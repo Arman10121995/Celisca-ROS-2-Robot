@@ -1,6 +1,7 @@
 """Published descriptions must remain loadable away from their source folder."""
 from pathlib import Path
 import sys
+import json
 import xml.etree.ElementTree as ET
 from urllib.parse import unquote, urlparse
 
@@ -9,7 +10,7 @@ import pytest
 SRC = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(SRC / 'robot_lab_utils'))
 from robot_lab_utils.robot_description import load_description, resolve_relative_assets
-from robot_lab_utils.gazebo_display import add_display_plugins, hold_command_topic
+from robot_lab_utils.gazebo_display import add_display_plugins, hold_command_topic, mechanical_groups
 
 
 def test_h1_resources_are_absolute_and_exist():
@@ -56,3 +57,25 @@ def test_display_hold_topics_are_bridgeable_and_cover_mimic_joints():
     plain = ET.fromstring(add_display_plugins(urdf, hold=True)).findall('gazebo/plugin')
     assert [p.findtext('joint_name') for p in plain if p.findtext('joint_name')] == ['finger1']
     assert all(p.find('topic') is None for p in plain)
+
+
+def test_mechanically_coupled_joints_share_one_gazebo_servo():
+    urdf = ('<robot name="test"><link name="base"/><link name="a"/><link name="b"/><link name="c"/>'
+            '<joint name="arm" type="revolute"><parent link="base"/><child link="c"/></joint>'
+            '<joint name="f1" type="prismatic"><parent link="c"/><child link="a"/></joint>'
+            '<joint name="f2" type="prismatic"><parent link="c"/><child link="b"/></joint></robot>')
+    contract = dict(joints=dict(arm=dict(max_velocity=.3), f1=dict(max_velocity=.025)),
+                    couplings=dict(f2=dict(joint='f1', multiplier=-1., offset=.01, mechanical=True)))
+    assert mechanical_groups(contract) == {}  # opt-in
+    groups = mechanical_groups(dict(contract, gazebo_mechanical_coupling=True))
+    assert groups == dict(f1=dict(max_speed=.05, followers=dict(f2=(-1., .01))))
+    # The launch passes the groups as JSON.
+    held = ET.fromstring(add_display_plugins(urdf, hold=True, model_name='arm', groups=json.loads(json.dumps(groups)),
+                                             coupled_library='/lib/coupled.so')).findall('gazebo/plugin')
+    servos = [p.findtext('joint_name') for p in held if p.get('name').endswith('JointPositionController')]
+    assert servos == ['arm']
+    coupled = [p for p in held if p.get('name') == 'robot_lab::CoupledJoints']
+    assert len(coupled) == 1 and coupled[0].findtext('topic') == hold_command_topic('arm', 'f1')
+    assert coupled[0].findtext('follower/joint_name') == 'f2' and float(coupled[0].findtext('follower/multiplier')) == -1.
+    with pytest.raises(ValueError, match='library'):
+        add_display_plugins(urdf, hold=True, model_name='arm', groups=groups)

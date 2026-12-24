@@ -33,6 +33,14 @@ def _source_worlds():
     return worlds
 
 
+def test_rolling_resistance_uses_all_contact_dimensions():
+    geoms = {name: ET.parse(os.path.join(_MJCF_DIR, name + ".xml")).find(".//body/geom")
+             for name in ("arm_pick_place_can_side", "arm_pick_place_can")}
+    assert geoms["arm_pick_place_can_side"].get("condim") == "6"
+    assert geoms["arm_pick_place_can_side"].get("friction") == "1 0.005 0.0005"
+    assert geoms["arm_pick_place_can"].get("condim") is None
+
+
 def test_compound_has_one_free_joint_and_keeps_all_collision_frames(tmp_path):
     from robot_lab_utils.sdf_world import extract_dynamic_bodies, extract_static_shapes
 

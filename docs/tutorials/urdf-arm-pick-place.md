@@ -233,8 +233,9 @@ remains pending.
 **Coupled fingers.** The Panda's second finger is coupled *mechanically*,
 like the real one-motor hand. PyBullet uses a gear constraint and MuJoCo a
 joint equality. Independent fingers lost the cube. Gazebo ignores `<mimic>`,
-so there the second finger has its own hold controller and the contract
-drives it as a coupling.
+so there `robot_lab::CoupledJoints` drives both fingers from one command
+(`gazebo_mechanical_coupling: true` in the overlay). Without that setting the
+second finger has its own hold controller and can carry the part sideways.
 
 **Gazebo.** URDF arms without `<ros2_control>` get one JointPositionController
 per joint (the display hold, on `/model/<robot>/joint/<joint>/cmd_pos`).
@@ -252,7 +253,13 @@ Launch the URDF Franka Panda in **Display**, press **Home (direct)**, then choos
 horizontal axis from the measured simulator pose, closes across the diameter
 and checks the full projected cylinder against the support. It checks the
 measured resting axis and height after release. The scene and private Panda
-plans are checked. A physical side-lying run remains experimental.
+plans are checked. Direct runs without the GUI pass 3/3 on each of the four
+simulators ([receipt](../status/evidence/r57-can-side-2026-12-24/README.md)).
+
+The can has a rolling resistance in the world file. Without one it rolls off
+the table after release. For your own lying cylinder, copy both
+the `rolling_friction` setting and the Hydrodynamics plugin from this world:
+Gazebo ignores the first and needs the second.
 
 ## Fetch with TIAGo (mobile manipulation)
 

@@ -167,3 +167,20 @@ def test_gazebo_mesh_payload_pose_expires_when_the_world_stream_stops(monkeypatc
     now.return_value += module.POSE_TIMEOUT_S + .01
     node.publish()
     assert json.loads(node.pub.publish.call_args.args[0].data) == {}
+
+
+def test_declared_rolling_resistance_reaches_the_importers():
+    from robot_lab_utils.sdf_world import extract_dynamic_bodies
+    side, = extract_dynamic_bodies(_world('arm_pick_place_can_side'))
+    upright, = extract_dynamic_bodies(_world('arm_pick_place_can'))
+    assert side['shape']['rolling_friction'] == 0.0005 and side['mu'] == 1.0
+    assert 'rolling_friction' not in upright['shape']
+
+
+def test_isaac_damping_matches_the_declared_rolling_torque():
+    sys.path.insert(0, os.path.join(_SRC, "robot_lab_isaac", "python"))
+    from robot_lab_isaac.isaac_runtime import _rolling_damping
+    can = dict(shapes=[dict(type='cylinder', size=[.025, .09], rolling_friction=.0005)])
+    # damping x inertia x roll rate = coefficient x weight, per unit mass
+    assert abs(_rolling_damping(can) * .5 * .025**2 * (.02 / .025) - .0005 * 9.81) < 1e-9
+    assert _rolling_damping(dict(shapes=[dict(type='cylinder', size=[.025, .09])])) == 0.

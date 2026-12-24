@@ -2188,7 +2188,7 @@ class MuJoCoSpawner(Node):
             # and its motion kept the base inhibited (2026-10-16).  The
             # robot MJCF's <option> is not carried into a merged world.
             self._model.opt.integrator = int(mujoco.mjtIntegrator.mjINT_IMPLICITFAST)
-            if articulation_contract.grip:
+            if articulation_contract.grip or articulation_contract.config.get('mujoco_grasp_contacts'):
                 # A robot that holds objects: MuJoCo's grasping contacts
                 # (elliptic cone, impratio 10). With the default pyramidal
                 # cone a 100 g block crept 1.7 mm/s down TIAGo's fingers

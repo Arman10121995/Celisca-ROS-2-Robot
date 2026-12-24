@@ -2396,7 +2396,12 @@ class PickPlace(Node):
             history.pop(0)
         spans = [max(v[k] for _t, v in history) - min(v[k] for _t, v in history) for k in range(len(self.spec.finger_joints))]
         stopped = len(history) >= 3 and max(spans) < FINGER_STILL_SPAN
-        return on_target or (stopped and now - started > 1.0)
+        # Fingers that never left their open position have not closed on anything
+        # (Gazebo, 2026-12-24: 1.2 s of closing commands before the first motion).
+        opened = stage.setdefault('fingers_at_start', history[-1][1])
+        moved = stage['name'] != 'close' or any(
+            abs(value - start) > FINGER_STILL_SPAN for value, start in zip(history[-1][1], opened))
+        return on_target or (stopped and moved and now - started > 1.0)
 
     def _arm_stopped(self, final):
         """The arm has held still within GRASP_ALIGN_STOPPED_TOLERANCE of its align

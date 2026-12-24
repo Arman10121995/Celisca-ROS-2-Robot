@@ -11,10 +11,9 @@
     <body name="pickup_can" pos="0.5 -0.25 0.325" quat="0.707107 0 0.707107 0">
       <freejoint name="pickup_can_free" />
       <inertial pos="0 0 0" mass="0.06" diaginertia="4.988e-05 4.988e-05 1.875e-05" />
-      <geom pos="0 0 0" quat="1 0 0 0" rgba="0.85 0.2 0.15 1" type="cylinder" size="0.025 0.045" friction="1 0.005 0.0001" />
+      <geom pos="0 0 0" quat="1 0 0 0" rgba="0.85 0.2 0.15 1" type="cylinder" size="0.025 0.045" friction="1 0.005 0.0005" condim="6" />
     </body>
     <light diffuse="0.8 0.8 0.8" pos="0 0 10" dir="0 0 -1" castshadow="true" />
     <light diffuse="0.3 0.3 0.3" pos="0 -6 6" dir="0 1 -1" />
   </worldbody>
 </mujoco>
-

@@ -1,0 +1,1288 @@
+{
+ "object": "pickup_stepped",
+ "support": "place_table",
+ "home_reached": true,
+ "result": {
+  "schema": "robot_lab.pick_place_result.v1",
+  "outcome": "succeeded",
+  "passed": true,
+  "object_pose_reference": "compound_model_origin",
+  "message": "Placed pickup_stepped on place_table",
+  "request": {
+   "object": "pickup_stepped",
+   "support": "place_table",
+   "lift": 0.1,
+   "transit": "auto",
+   "pose_source": "truth"
+  },
+  "object": "pickup_stepped",
+  "support": "place_table",
+  "object_start": [
+   0.5000000000000018,
+   -0.2500000000000002,
+   0.32189224458156546
+  ],
+  "plan": {
+   "compound_obstacles": [],
+   "grasp_width_m": 0.04,
+   "place_centre": [
+    0.5,
+    0.25,
+    0.3220062442085037
+   ],
+   "place_orientation": [
+    0.999999986175291,
+    8.053326128553682e-05,
+    -1.9578891519123493e-05,
+    0.00014415435727308255
+   ]
+  },
+  "stages": [
+   {
+    "stage": "open",
+    "seconds": 0.08,
+    "object_truth": [
+     0.5,
+     -0.25,
+     0.3219
+    ],
+    "tcp_estimate": [
+     0.307,
+     -0.0,
+     0.4869
+    ],
+    "passed": true
+   },
+   {
+    "stage": "above_object",
+    "seconds": 8.57,
+    "object_truth": [
+     0.5,
+     -0.25,
+     0.3219
+    ],
+    "tcp_estimate": [
+     0.4986,
+     -0.2488,
+     0.4522
+    ],
+    "passed": true
+   },
+   {
+    "stage": "down_to_grasp",
+    "seconds": 1.22,
+    "object_truth": [
+     0.5,
+     -0.25,
+     0.3219
+    ],
+    "tcp_estimate": [
+     0.4992,
+     -0.2494,
+     0.3527
+    ],
+    "passed": true
+   },
+   {
+    "stage": "close",
+    "seconds": 2.14,
+    "object_truth": [
+     0.5004,
+     -0.25,
+     0.3218
+    ],
+    "tcp_estimate": [
+     0.4996,
+     -0.2501,
+     0.353
+    ],
+    "passed": true,
+    "finger_positions": [
+     0.0162,
+     0.0165
+    ],
+    "reason": ""
+   },
+   {
+    "stage": "lift",
+    "seconds": 3.67,
+    "object_truth": [
+     0.5006,
+     -0.2499,
+     0.4214
+    ],
+    "tcp_estimate": [
+     0.4997,
+     -0.2499,
+     0.4527
+    ],
+    "passed": true,
+    "rise_m": 0.0995,
+    "hold_drift_m": 0.0003,
+    "reason": ""
+   },
+   {
+    "stage": "over_support",
+    "seconds": 4.61,
+    "object_truth": [
+     0.4988,
+     0.2439,
+     0.4188
+    ],
+    "tcp_estimate": [
+     0.4998,
+     0.2498,
+     0.4529
+    ],
+    "passed": true
+   },
+   {
+    "stage": "lower",
+    "seconds": 1.44,
+    "object_truth": [
+     0.4962,
+     0.2471,
+     0.3206
+    ],
+    "tcp_estimate": [
+     0.4987,
+     0.25,
+     0.3542
+    ],
+    "passed": true
+   },
+   {
+    "stage": "release",
+    "seconds": 1.85,
+    "object_truth": [
+     0.4961,
+     0.2465,
+     0.3219
+    ],
+    "tcp_estimate": [
+     0.4997,
+     0.2499,
+     0.3533
+    ],
+    "passed": true
+   },
+   {
+    "stage": "retreat",
+    "seconds": 2.24,
+    "object_truth": [
+     0.4961,
+     0.2465,
+     0.3219
+    ],
+    "tcp_estimate": [
+     0.4995,
+     0.2499,
+     0.453
+    ],
+    "passed": true,
+    "final_pose": [
+     0.4961,
+     0.2465,
+     0.3219
+    ],
+    "height_error_m": -0.0001,
+    "inside_support": true,
+    "orientation_aligned": true,
+    "moved_last_s_m": 0.0,
+    "reason": "",
+    "rotation_moved_last_s_rad": 0.0
+   },
+   {
+    "phase": "pick_place",
+    "seconds": 26.29
+   }
+  ],
+  "mobile": false,
+  "interlock": null,
+  "transit": null,
+  "pose_source": "truth",
+  "perceived": null,
+  "trace": [
+   {
+    "t": 0.47,
+    "stage": "open",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.04,
+     0.04
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 1.06,
+    "stage": "above_object",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.0399,
+     0.04
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 1.57,
+    "stage": "above_object",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     -0.0,
+     0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.04,
+     0.04
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 2.08,
+    "stage": "above_object",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.04,
+     0.04
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 2.59,
+    "stage": "above_object",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.04,
+     0.04
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 3.1,
+    "stage": "above_object",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.04,
+     0.04
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 3.61,
+    "stage": "above_object",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.04,
+     0.0399
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 4.12,
+    "stage": "above_object",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     -0.0,
+     0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.04,
+     0.0399
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 4.63,
+    "stage": "above_object",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     -0.0,
+     0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.04,
+     0.0398
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 5.13,
+    "stage": "above_object",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.04,
+     0.0398
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 5.65,
+    "stage": "above_object",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.04,
+     0.0398
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 6.16,
+    "stage": "above_object",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.04,
+     0.0398
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 6.67,
+    "stage": "above_object",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.04,
+     0.0398
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 7.18,
+    "stage": "above_object",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.04,
+     0.0398
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 7.69,
+    "stage": "above_object",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.04,
+     0.0399
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 8.2,
+    "stage": "above_object",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.04,
+     0.0396
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 8.71,
+    "stage": "above_object",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.04,
+     0.0396
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 9.22,
+    "stage": "down_to_grasp",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.0399,
+     0.04
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 9.73,
+    "stage": "down_to_grasp",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.04,
+     0.0396
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 10.23,
+    "stage": "down_to_grasp",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     -0.0,
+     0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.04,
+     0.0395
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 10.74,
+    "stage": "close",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.034,
+     0.0341
+    ],
+    "finger_references": [
+     0.0334,
+     0.0334
+    ]
+   },
+   {
+    "t": 11.25,
+    "stage": "close",
+    "object": [
+     0.5,
+     -0.25,
+     0.3219,
+     1.0,
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.0216,
+     0.0216
+    ],
+    "finger_references": [
+     0.0209,
+     0.0209
+    ]
+   },
+   {
+    "t": 11.76,
+    "stage": "close",
+    "object": [
+     0.4999,
+     -0.25,
+     0.3219,
+     1.0,
+     -0.0001,
+     -0.0012,
+     0.0001
+    ],
+    "fingers": [
+     0.0188,
+     0.0186
+    ],
+    "finger_references": [
+     0.0084,
+     0.0084
+    ]
+   },
+   {
+    "t": 12.27,
+    "stage": "close",
+    "object": [
+     0.5004,
+     -0.25,
+     0.3218,
+     1.0,
+     0.0003,
+     -0.0009,
+     -0.0001
+    ],
+    "fingers": [
+     0.0161,
+     0.0164
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 12.78,
+    "stage": "lift",
+    "object": [
+     0.5031,
+     -0.25,
+     0.3436,
+     0.9999,
+     0.009,
+     -0.0051,
+     0.0009
+    ],
+    "fingers": [
+     0.0179,
+     0.0186
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 13.29,
+    "stage": "lift",
+    "object": [
+     0.5025,
+     -0.2496,
+     0.3926,
+     0.9999,
+     0.0158,
+     -0.0035,
+     0.005
+    ],
+    "fingers": [
+     0.018,
+     0.0186
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 13.8,
+    "stage": "lift",
+    "object": [
+     0.4998,
+     -0.2498,
+     0.4214,
+     1.0,
+     0.0009,
+     -0.0005,
+     -0.0004
+    ],
+    "fingers": [
+     0.0175,
+     0.0174
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 14.31,
+    "stage": "lift",
+    "object": [
+     0.5008,
+     -0.2497,
+     0.4214,
+     1.0,
+     0.0048,
+     -0.0004,
+     -0.0006
+    ],
+    "fingers": [
+     0.0165,
+     0.0165
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 14.82,
+    "stage": "lift",
+    "object": [
+     0.5001,
+     -0.25,
+     0.4214,
+     1.0,
+     -0.001,
+     -0.0005,
+     -0.0006
+    ],
+    "fingers": [
+     0.0161,
+     0.0161
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 15.33,
+    "stage": "lift",
+    "object": [
+     0.5003,
+     -0.2499,
+     0.4214,
+     1.0,
+     0.0001,
+     -0.0005,
+     -0.0007
+    ],
+    "fingers": [
+     0.0163,
+     0.0163
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 15.84,
+    "stage": "lift",
+    "object": [
+     0.5006,
+     -0.2499,
+     0.4214,
+     1.0,
+     0.0003,
+     -0.0005,
+     -0.0009
+    ],
+    "fingers": [
+     0.0166,
+     0.0166
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 16.35,
+    "stage": "over_support",
+    "object": [
+     0.5092,
+     -0.2324,
+     0.4262,
+     0.9999,
+     0.0084,
+     -0.0019,
+     -0.0113
+    ],
+    "fingers": [
+     0.0172,
+     0.0175
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 16.86,
+    "stage": "over_support",
+    "object": [
+     0.5404,
+     -0.1473,
+     0.4459,
+     0.9935,
+     0.1125,
+     -0.0,
+     -0.0157
+    ],
+    "fingers": [
+     0.0181,
+     0.0182
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 17.37,
+    "stage": "over_support",
+    "object": [
+     0.558,
+     -0.0613,
+     0.4642,
+     0.99,
+     0.1399,
+     -0.0,
+     -0.017
+    ],
+    "fingers": [
+     0.0182,
+     0.0185
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 17.89,
+    "stage": "over_support",
+    "object": [
+     0.562,
+     0.0257,
+     0.4811,
+     0.9896,
+     0.1425,
+     -0.0004,
+     -0.0175
+    ],
+    "fingers": [
+     0.0181,
+     0.0184
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 18.4,
+    "stage": "over_support",
+    "object": [
+     0.5518,
+     0.1123,
+     0.497,
+     0.9893,
+     0.1448,
+     0.0002,
+     -0.018
+    ],
+    "fingers": [
+     0.018,
+     0.0185
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 18.92,
+    "stage": "over_support",
+    "object": [
+     0.5281,
+     0.1954,
+     0.512,
+     0.9888,
+     0.1478,
+     0.0018,
+     -0.0188
+    ],
+    "fingers": [
+     0.018,
+     0.0185
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 19.43,
+    "stage": "over_support",
+    "object": [
+     0.4996,
+     0.2571,
+     0.516,
+     0.9875,
+     0.1569,
+     0.0062,
+     -0.0097
+    ],
+    "fingers": [
+     0.0187,
+     0.0178
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 19.94,
+    "stage": "over_support",
+    "object": [
+     0.5012,
+     0.2556,
+     0.4689,
+     0.9934,
+     0.1123,
+     0.0125,
+     -0.0214
+    ],
+    "fingers": [
+     0.0178,
+     0.0177
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 20.45,
+    "stage": "over_support",
+    "object": [
+     0.4976,
+     0.2569,
+     0.422,
+     0.9907,
+     0.1348,
+     0.016,
+     -0.0129
+    ],
+    "fingers": [
+     0.0181,
+     0.018
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 20.96,
+    "stage": "lower",
+    "object": [
+     0.4973,
+     0.2482,
+     0.409,
+     0.9983,
+     0.0131,
+     0.0209,
+     -0.0532
+    ],
+    "fingers": [
+     0.0188,
+     0.0182
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 21.48,
+    "stage": "lower",
+    "object": [
+     0.4962,
+     0.2486,
+     0.3573,
+     0.9982,
+     0.0213,
+     0.0235,
+     -0.05
+    ],
+    "fingers": [
+     0.0184,
+     0.0182
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 21.99,
+    "stage": "lower",
+    "object": [
+     0.4962,
+     0.247,
+     0.3206,
+     0.9981,
+     -0.0117,
+     0.0024,
+     -0.0613
+    ],
+    "fingers": [
+     0.0172,
+     0.0195
+    ],
+    "finger_references": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "t": 22.5,
+    "stage": "release",
+    "object": [
+     0.4962,
+     0.2471,
+     0.3206,
+     0.998,
+     -0.0121,
+     0.0037,
+     -0.0613
+    ],
+    "fingers": [
+     0.0173,
+     0.0197
+    ],
+    "finger_references": [
+     0.0032,
+     0.0032
+    ]
+   },
+   {
+    "t": 23.03,
+    "stage": "release",
+    "object": [
+     0.4965,
+     0.2469,
+     0.3215,
+     0.9981,
+     -0.0082,
+     0.0097,
+     -0.0599
+    ],
+    "fingers": [
+     0.0191,
+     0.0206
+    ],
+    "finger_references": [
+     0.0155,
+     0.0155
+    ]
+   },
+   {
+    "t": 23.54,
+    "stage": "release",
+    "object": [
+     0.4961,
+     0.2465,
+     0.3219,
+     0.9982,
+     -0.0,
+     0.0,
+     -0.0599
+    ],
+    "fingers": [
+     0.0273,
+     0.0274
+    ],
+    "finger_references": [
+     0.028,
+     0.028
+    ]
+   },
+   {
+    "t": 24.05,
+    "stage": "release",
+    "object": [
+     0.4961,
+     0.2465,
+     0.3219,
+     0.9982,
+     0.0,
+     -0.0,
+     -0.0599
+    ],
+    "fingers": [
+     0.0398,
+     0.0398
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 24.56,
+    "stage": "retreat",
+    "object": [
+     0.4961,
+     0.2465,
+     0.3219,
+     0.9982,
+     -0.0,
+     -0.0,
+     -0.0599
+    ],
+    "fingers": [
+     0.0399,
+     0.0399
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 25.07,
+    "stage": "retreat",
+    "object": [
+     0.4961,
+     0.2465,
+     0.3219,
+     0.9982,
+     -0.0,
+     -0.0,
+     -0.0599
+    ],
+    "fingers": [
+     0.04,
+     0.0398
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 25.58,
+    "stage": "retreat",
+    "object": [
+     0.4961,
+     0.2465,
+     0.3219,
+     0.9982,
+     0.0,
+     -0.0,
+     -0.0599
+    ],
+    "fingers": [
+     0.04,
+     0.04
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   },
+   {
+    "t": 26.09,
+    "stage": "retreat",
+    "object": [
+     0.4961,
+     0.2465,
+     0.3219,
+     0.9982,
+     0.0,
+     0.0,
+     -0.0599
+    ],
+    "fingers": [
+     0.04,
+     0.04
+    ],
+    "finger_references": [
+     0.04,
+     0.04
+    ]
+   }
+  ],
+  "phase": "pick_place",
+  "seconds": 26.29,
+  "plant_id": "d573c06e7b9042509ddfb67f0ca1e951",
+  "model_sha256": "1685e99c9fa5ab60efe1b05d5b84ee2adacc7db7f2de83ca9aa976e00d8b8fc0",
+  "finished": "2026-12-24T15:01:24",
+  "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261224T150124_pickup_stepped.json"
+ },
+ "final_message": "Placed pickup_stepped on place_table",
+ "fresh_result": true,
+ "passed": true
+}

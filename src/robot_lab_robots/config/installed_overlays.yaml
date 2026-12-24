@@ -289,6 +289,22 @@ robots:
     implementation_state: experimental
     validation_state: pending
     measured_screens:
+      - simulator: mujoco
+        mode: display
+        map: arm_pick_place_can_side
+        evidence: docs/status/evidence/r57-can-side-2026-12-24/results/mujoco-3.json
+      - simulator: pybullet
+        mode: display
+        map: arm_pick_place_can_side
+        evidence: docs/status/evidence/r57-can-side-2026-12-24/results/pybullet-3.json
+      - simulator: isaac
+        mode: display
+        map: arm_pick_place_can_side
+        evidence: docs/status/evidence/r57-can-side-2026-12-24/results/isaac-3.json
+      - simulator: gazebo
+        mode: display
+        map: arm_pick_place_can_side
+        evidence: docs/status/evidence/r57-can-side-2026-12-24/results/gazebo-3.json
       - simulator: gazebo
         mode: display
         map: arm_pick_place_compound_mesh
@@ -381,6 +397,11 @@ robots:
       # aside and lost it in transfer (2026-11-17).
       couplings:
         panda_finger_joint2: {joint: panda_finger_joint1, multiplier: 1.0, offset: 0.0, mechanical: true}
+      # Gazebo: robot_lab::CoupledJoints. MuJoCo: the elliptic cone and
+      # impratio of robots with grip_joints; the default pyramidal cone let a
+      # lying can slide 100 mm down the fingers (2026-12-24).
+      gazebo_mechanical_coupling: true
+      mujoco_grasp_contacts: true
       joints:
         panda_joint1: {mode: position, lower: -2.8973, upper: 2.8973, effort: 87.0, max_velocity: 0.35, kp: 3480.0, kd: 74.619032}
         panda_joint2: {mode: position, lower: -1.7628, upper: 1.7628, effort: 87.0, max_velocity: 0.35, kp: 3480.0, kd: 74.619032}

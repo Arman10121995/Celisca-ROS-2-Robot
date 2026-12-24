@@ -16,7 +16,10 @@ adds, by editing the URDF text before it is spawned:
   ``hold_command_topic(model, joint)``, a name ROS can bridge (Gazebo's
   default ``.../joint/<j>/0/cmd_pos`` has a token starting with a digit),
   and mimic joints get a controller too: Gazebo does not enforce
-  ``<mimic>``, so the URDF articulation relay drives them as couplings.
+  ``<mimic>``, so the URDF articulation relay drives them as couplings;
+* ``robot_lab::CoupledJoints`` instead of those controllers for joints one
+  motor drives together (``mechanical_groups``), so opposed fingers cannot
+  carry a held object sideways.
 
 Pure Python; the plugin blocks are inserted as text so the rest of the
 description is passed through byte for byte.
@@ -32,6 +35,7 @@ JOINT_STATE_PUBLISHER = (
 # is gain * (target - angle), applied within the joint's effort limit.
 HOLD_GAIN = 20.0
 HOLD_MAX_SPEED = 5.0  # rad/s
+COUPLED_SPEED_FACTOR = 2.0  # coupled servo speed limit over the contract's rate limit
 
 
 def joint_state_topic(world_name, model_name):
@@ -65,7 +69,25 @@ def holdable_joints(urdf_text, include_mimic=False):
             and (include_mimic or joint.find("mimic") is None) and joint.get("name")]
 
 
-def add_display_plugins(urdf_text, hold=False, model_name=''):
+def mechanical_groups(articulation):
+    """Joints one motor drives together: ``{driver: dict(max_speed, followers={joint: (multiplier, offset)})}``.
+
+    Only for contracts that ask for it (``gazebo_mechanical_coupling``); the
+    speed limit leaves the contract's own rate limit in charge.
+    """
+    if not (articulation or {}).get('gazebo_mechanical_coupling'):
+        return {}
+    groups = {}
+    for name, coupling in (articulation.get('couplings') or {}).items():
+        if coupling.get('mechanical') and not coupling.get('passive'):
+            driver = coupling['joint']
+            group = groups.setdefault(driver, dict(
+                max_speed=COUPLED_SPEED_FACTOR * float(articulation['joints'][driver]['max_velocity']), followers={}))
+            group['followers'][name] = (float(coupling.get('multiplier', 1.)), float(coupling.get('offset', 0.)))
+    return groups
+
+
+def add_display_plugins(urdf_text, hold=False, model_name='', groups=None, coupled_library=''):
     """URDF text with the systems a display run needs; see the module doc.
 
     Returns *urdf_text* unchanged for robots that already carry
@@ -83,7 +105,25 @@ def add_display_plugins(urdf_text, hold=False, model_name=''):
             block = ET.Element('gazebo', reference=link.get('name'))
             ET.SubElement(block, 'gravity').text = 'false'
             blocks.append(ET.tostring(block, encoding='unicode'))
+        groups = groups or {}
+        if groups and not (model_name and coupled_library):
+            raise ValueError('Coupled joints need the model name and the CoupledJoints library')
+        for driver, group in groups.items():
+            plugin = ET.Element('plugin', filename=coupled_library, name='robot_lab::CoupledJoints')
+            ET.SubElement(plugin, 'joint_name').text = driver
+            ET.SubElement(plugin, 'topic').text = hold_command_topic(model_name, driver)
+            ET.SubElement(plugin, 'p_gain').text = '%g' % HOLD_GAIN
+            ET.SubElement(plugin, 'max_speed').text = '%g' % group['max_speed']
+            for follower, (multiplier, offset) in group['followers'].items():
+                entry = ET.SubElement(plugin, 'follower')
+                for key, value in (('joint_name', follower), ('multiplier', '%.10g' % multiplier),
+                                   ('offset', '%.10g' % offset)):
+                    ET.SubElement(entry, key).text = value
+            blocks.append('<gazebo>%s</gazebo>' % ET.tostring(plugin, encoding='unicode'))
+        coupled = {name for driver, group in groups.items() for name in (driver, *group['followers'])}
         for name in holdable_joints(urdf_text, include_mimic=bool(model_name)):
+            if name in coupled:
+                continue
             topic = ('<topic>%s</topic>' % hold_command_topic(model_name, name)
                      if model_name else '')
             blocks.append(

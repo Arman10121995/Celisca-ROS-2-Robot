@@ -50,6 +50,11 @@ if(ignition-gazebo6_FOUND)
   target_compile_features(robot_lab_force_pulse PRIVATE cxx_std_17)
   target_link_libraries(robot_lab_force_pulse ignition-gazebo6::ignition-gazebo6 ignition-plugin1::ignition-plugin1)
   install(TARGETS robot_lab_force_pulse LIBRARY DESTINATION lib)
+  add_library(robot_lab_coupled_joints SHARED systems/coupled_joints.cc)
+  target_compile_features(robot_lab_coupled_joints PRIVATE cxx_std_17)
+  target_link_libraries(robot_lab_coupled_joints ignition-gazebo6::ignition-gazebo6
+    ignition-plugin1::ignition-plugin1 ignition-transport11::ignition-transport11 ignition-msgs8::ignition-msgs8)
+  install(TARGETS robot_lab_coupled_joints LIBRARY DESTINATION lib)
   add_library(robot_lab_amphibious_drive SHARED systems/amphibious_drive.cc)
   target_compile_features(robot_lab_amphibious_drive PRIVATE cxx_std_17)
   target_link_libraries(robot_lab_amphibious_drive ignition-gazebo6::ignition-gazebo6

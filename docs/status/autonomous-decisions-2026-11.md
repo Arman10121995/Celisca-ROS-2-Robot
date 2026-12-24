@@ -588,3 +588,6 @@ choices.
 | 12-24 | R5.2 | Add a lab-made retry pose to the G1 policy | From its front the policy alone never got up (0 of 6 probes) |
 | 12-24 | R5.2 | Repeat the G1's Isaac walking screens after fixing its missing collision shapes | Earlier G1 results on Isaac were measured without most of them |
 | 12-24 | R5.9 | Fix the Stretch 3's open-lab localization with an AMCL overlay for that robot and map, not with walls or wider limits | The map stays as it was for the TIAGo and F100 evidence. The beam model had already helped the F100 in its open lab |
+| 12-24 | R5.7 | Give the lying can a rolling resistance of 0.5 mm in the world file | Without one it rolls off the table on release; the value is chosen, not measured |
+| 12-24 | R5.7 | Write a small Gazebo system that drives coupled fingers from one command, opt-in per robot | Fortress has no mimic constraint, and two free servos carried held parts sideways. Only the Panda was re-measured, so only the Panda opts in |
+| 12-24 | R5.7 | Require measured finger travel before a close counts as finished | Gazebo fingers started about a second late and the arm lifted with an open hand |

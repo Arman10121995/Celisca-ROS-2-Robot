@@ -55,6 +55,15 @@
       </link>
     </model>
     <model name="pickup_can">
+      <!-- Gazebo's DART engine ignores rolling_friction. This angular damping alone (every other
+           term is 0) gives the same torque at a 20 mm/s roll: 0.0005 m x 0.06 kg x 9.81 / 0.8 rad/s. -->
+      <plugin filename="ignition-gazebo-hydrodynamics-system" name="ignition::gazebo::systems::Hydrodynamics">
+        <link_name>link</link_name>
+        <xDotU>0</xDotU><yDotV>0</yDotV><zDotW>0</zDotW><kDotP>0</kDotP><mDotQ>0</mDotQ><nDotR>0</nDotR>
+        <xU>0</xU><xUU>0</xUU><yV>0</yV><yVV>0</yVV><zW>0</zW><zWW>0</zWW>
+        <kP>0</kP><kPP>0</kPP><mQ>0</mQ><mQQ>0</mQQ><nRR>0</nRR>
+        <nR>-0.000368</nR>
+      </plugin>
       <static>false</static>
       <pose>0.5 -0.25 0.325 0 1.5707963267948966 0</pose>
       <link name="link">
@@ -64,7 +73,8 @@
         </inertial>
         <collision name="collision">
           <geometry><cylinder><radius>0.025</radius><length>0.09</length></cylinder></geometry>
-          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
+          <!-- 0.5 mm rolling resistance: without one, a can on its side never comes to rest. -->
+          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode><bullet><rolling_friction>0.0005</rolling_friction></bullet></friction></surface>
         </collision>
         <visual name="visual">
           <geometry><cylinder><radius>0.025</radius><length>0.09</length></cylinder></geometry>

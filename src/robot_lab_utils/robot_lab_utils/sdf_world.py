@@ -369,11 +369,15 @@ def _dynamic_body(model, base_dir='', resolve_mesh=None):
             return None
         if len(collisions) > 1:
             shape['collision_name'] = collision.get('name', '')
-        ode = _child(_child(_child(collision, "surface"), "friction"), "ode")
+        friction = _child(_child(collision, "surface"), "friction")
+        ode = _child(friction, "ode")
         if _text(ode, "mu"):
             mu = _floats(_text(ode, "mu"), 1, 0.0)[0]
             if math.isfinite(mu) and mu >= 0.0:
                 shape["mu"] = mu
+        rolling = _floats(_text(_child(friction, "bullet"), "rolling_friction"), 1, 0.0)[0]
+        if math.isfinite(rolling) and rolling > 0.0:
+            shape["rolling_friction"] = rolling
         shapes.append(shape)
     inertia = _child(inertial, "inertia")
     diagonal = [_floats(_text(inertia, key), 1, 0.0)[0] for key in ("ixx", "iyy", "izz")]
@@ -402,7 +406,8 @@ def extract_dynamic_bodies(world_path, *, resolve_mesh=None):
 
     Each has a model pose, a mass, and a list of collision shapes in the
     model frame. `shape` aliases the sole collider for single primitives.
-    Each collider can carry `mu`. The common `mu` is the lowest declared
+    Each collider can carry `mu`, and `rolling_friction` (m, SDF's Bullet
+    element) when the world declares a rolling resistance. The common `mu` is the lowest declared
     coefficient, for backends with one material per body. `inertia` is a
     model-frame diagonal when available. Importers building free bodies call
     extract_static_shapes(..., exclude_dynamic=True) for everything else.

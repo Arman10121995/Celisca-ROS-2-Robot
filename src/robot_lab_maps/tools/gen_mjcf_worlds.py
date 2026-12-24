@@ -306,6 +306,10 @@ def convert_world(world_path, name=None, asset_dir=None, *, asset_reference_dir=
                 geom["rgba"] = "0.85 0.2 0.15 1"
                 if "mu" in shape:
                     geom["friction"] = "%.6g 0.005 0.0001" % shape["mu"]
+                if "rolling_friction" in shape:
+                    # Rolling resistance only acts with all six contact dimensions.
+                    geom["friction"] = "%.6g 0.005 %.6g" % (shape.get("mu", 1.0), shape["rolling_friction"])
+                    geom["condim"] = "6"
                 ET.SubElement(element, "geom", geom)
     ET.SubElement(worldbody, "light",
                   {"diffuse": "0.8 0.8 0.8", "pos": "0 0 10",

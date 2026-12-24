@@ -398,13 +398,21 @@ def generate_launch_description():
                              "use_sim_time": use_sim_time}])]
         from robot_lab_utils.gazebo_display import (
             add_display_plugins, has_ros2_control, joint_state_topic)
+        groups = json.loads(LaunchConfiguration("coupled_joints").perform(context) or "{}")
+        coupled_library = ""
+        if groups:
+            from ament_index_python.packages import get_package_prefix
+            coupled_library = os.path.join(get_package_prefix("robot_lab_maps"), "lib", "librobot_lab_coupled_joints.so")
+            if not os.path.isfile(coupled_library):
+                raise RuntimeError("Build robot_lab_maps with the ignition-gazebo6 SDK for the coupled joints system")
         actions = [Node(
             package="robot_state_publisher",
             executable="robot_state_publisher",
             parameters=[{
                 "robot_description": add_display_plugins(
                     urdf, hold=_truthy("display_hold", context),
-                    model_name=LaunchConfiguration("robot_name").perform(context)),
+                    model_name=LaunchConfiguration("robot_name").perform(context),
+                    groups=groups, coupled_library=coupled_library),
                 "use_sim_time": use_sim_time}])]
         if not has_ros2_control(urdf):
             topic = joint_state_topic(
@@ -878,6 +886,8 @@ def generate_launch_description():
         spawn_robot_arg,
         scan_topic_arg,
         DeclareLaunchArgument('workcell_rgbd_pose', default_value=''),
+        DeclareLaunchArgument('coupled_joints', default_value='',
+                              description='JSON of robot_lab_utils.gazebo_display.mechanical_groups'),
         world_name_arg,
         sensor_faults_arg,
         sim_seed_arg,

@@ -1,5 +1,13 @@
 # Current Robot Lab status
 
+December 24 Panda update. The URDF Panda picks up a [can lying on its
+side](evidence/r57-can-side-2026-12-24/README.md) and places it 3/3 on MuJoCo,
+PyBullet, Isaac and Gazebo, within 3.5 mm of the table centre. This needed a
+rolling resistance for the can, grasp contacts in MuJoCo, and one shared
+drive for both fingers in Gazebo. Ten regression runs with the Panda's other
+parts passed on Gazebo and MuJoCo. In Gazebo the can still rolls 6-15 mm
+when the open hand arrives; the cause is unknown.
+
 December 23 F100 update. MuJoCo and PyBullet Navigation use the map
 transform during approach, then the table laser. The [two interrupted
 PyBullet runs](evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-centerline-dropout)
@@ -504,7 +512,7 @@ November 20 Codex: Arm pick-and-place now has a **Cylinder on its side**
 variant in the existing GUI map family. The planner closes across the
 measured cylinder axis and checks the whole object footprint on the table.
 Private Panda plans pass in both orientations. Isaac has a free-cylinder
-adapter. Live side-lying pick and place remains pending.
+adapter. Live side-lying pick and place was measured on December 24.
 [Pick-and-place guide](../tutorials/urdf-arm-pick-place.md).
 
 November 20 Codex: direct tracked and Fleet launches now tag their children

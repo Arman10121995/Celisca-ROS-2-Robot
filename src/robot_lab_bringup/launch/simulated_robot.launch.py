@@ -318,6 +318,13 @@ def _launch_value(context, name):
     return LaunchConfiguration(name).perform(context)
 
 
+def _coupled_joints(robot_config):
+    """gazebo.launch.py ``coupled_joints``: the groups one motor drives together, or empty."""
+    from robot_lab_utils.gazebo_display import mechanical_groups
+    groups = mechanical_groups(robot_config.get("articulation"))
+    return json.dumps(groups, sort_keys=True) if groups else ""
+
+
 def _is_auto(value):
     return str(value).strip().lower() in ("", "auto")
 
@@ -1187,6 +1194,7 @@ def _build_simulation_actions(context):
                     # controllers own their joints).
                     "display_plugins": "true",
                     "display_hold": "false" if hold == "false" else "true",
+                    "coupled_joints": _coupled_joints(robot_config),
                     "model": model_path,
                     "robot_package": robot_package,
                     "robot_xacro": robot_xacro,
