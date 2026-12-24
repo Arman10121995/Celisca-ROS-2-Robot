@@ -47,7 +47,8 @@ def _template(robot):
 
 def test_trainable_robots_and_their_contracts():
     assert set(TRAINABLE) == {'unitree_a1', 'unitree_b2', 'unitree_go2', 'unitree_go2w', 'unitree_g1_29dof',
-                              'berkeley_humanoid_lite_sim', 'asset_anymal'}
+                              'berkeley_humanoid_lite_sim', 'asset_anymal', 'menagerie_google_barkour_vb',
+                              'menagerie_google_barkour_v0', 'menagerie_robotis_op3'}
     for robot, name in TRAINABLE.items():
         contract = PolicyContract.load(_template(robot))
         # A deployed template may now use history (the current Go2 export
@@ -69,6 +70,8 @@ def test_trainable_robots_and_their_contracts():
             assert contract.num_dofs == 29 and not list(contract.wheel_indices)
         elif robot == 'berkeley_humanoid_lite_sim':
             assert contract.num_dofs == 22 and not list(contract.wheel_indices)
+        elif robot == 'menagerie_robotis_op3':
+            assert contract.num_dofs == 20 and not list(contract.wheel_indices)
         else:
             assert contract.num_dofs == 12 and not list(contract.wheel_indices)
     assert set(TASKS) == {'walk', 'wheeled_walk', 'turn_in_place', 'stand', 'push_recovery', 'get_up', 'get_up_roll', 'humanoid_walk'}
@@ -514,3 +517,125 @@ def test_the_deployed_height_scan_sees_the_floor_under_the_robot(go2_env):
     base = data.xpos[model.jnt_bodyid[free]]
     ground = height_scan(model, data, height_scan_world(base[:2], 0.), base[2] + 1.0, root)
     np.testing.assert_allclose(ground, 0.0, atol=.01)
+
+
+NATIVE = """
+<mujoco>
+  <compiler angle="radian" meshdir="assets"/>
+  <option iterations="1"/>
+  <default><default class="visual"><geom contype="0" conaffinity="0"/></default><default class="foot"/></default>
+  <asset><mesh name="shell" file="shell.stl"/></asset>
+  <worldbody>
+    <light pos="0 0 1"/>
+    <body name="torso"><freejoint/><light pos="0 0 1"/>
+      <geom class="shell" type="box" size=".1 .1 .1"/>
+      <body name="leg"><joint name="hip"/><geom class="foot" size=".02"/></body>
+    </body>
+  </worldbody>
+  <actuator><position name="hip" joint="hip" kp="3"/></actuator>
+  <keyframe><key qpos="0 0 0 1 0 0 0 0"/></keyframe>
+</mujoco>"""
+
+
+def test_a_native_plant_keeps_the_robot_and_replaces_its_actuators(tmp_path):
+    import types
+    import xml.etree.ElementTree as ET
+    from robot_lab_adapter.legged_native import SENSORS, native_plant
+    path = tmp_path / 'robot.xml'
+    path.write_text(NATIVE)
+    contract = types.SimpleNamespace(
+        dt=.004, decimation=5, num_dofs=1, wheel_indices=[], rl_kp=[20.], rl_kd=[.5], torque_limits=[5.],
+        default_dof_pos=[.1], training_joint_names=lambda: ['hip'])
+    root = ET.fromstring(native_plant(path, contract, '^foot$'))
+    actuators = list(root.find('actuator'))
+    assert [a.get('name') for a in actuators] == ['hip_pd']
+    assert not list(root.iter('light')) and root.find('keyframe') is None
+    assert root.find('option').get('iterations') is None and root.find('option').get('timestep') == '0.004'
+    assert root.find('asset/mesh').get('file') == str((tmp_path / 'assets/shell.stl').resolve())
+    shell, foot = (next(g for g in root.iter('geom') if g.get('class') == name) for name in ('shell', 'foot'))
+    assert (shell.get('contype'), shell.get('conaffinity'), foot.get('contype')) == ('0', '0', None)
+    assert {s.get('name') for s in root.find('sensor')} == {SENSORS['linvel'], SENSORS['gyro']}
+    with pytest.raises(ValueError, match='No geom class'):
+        native_plant(path, contract, '^sole$')
+
+
+def test_the_training_floor_collides_when_the_native_default_does_not(monkeypatch, tmp_path):
+    import types
+    import xml.etree.ElementTree as ET
+    import robot_lab_adapter.legged_training as training
+    from robot_lab_adapter.legged_templates import TEMPLATES
+    # Menagerie's Barkour v0 switches contacts off in the unnamed default class: r1 fell through the floor.
+    silent = '<default><geom contype="0" conaffinity="0"/><default'
+    (tmp_path / 'robot.xml').write_text(NATIVE.replace('<default><default', silent, 1))
+    monkeypatch.setattr(training, 'robot_profiles', lambda: {'bot': dict(native_mjcf=str(tmp_path / 'scene.xml'))})
+    monkeypatch.setitem(TEMPLATES, 'bot', dict(native=dict(model='robot.xml')))
+    contract = types.SimpleNamespace(
+        dt=.004, decimation=5, num_dofs=1, wheel_indices=[], rl_kp=[20.], rl_kd=[.5], torque_limits=[5.],
+        default_dof_pos=[.1], training_joint_names=lambda: ['hip'])
+    root = ET.fromstring(training.build_model_xml('bot', contract))
+    floor = root.find(".//geom[@name='training_floor']")
+    assert (floor.get('contype'), floor.get('conaffinity')) == ('1', '1')
+
+
+def test_initial_action_noise_reaches_the_actor():
+    agent = PPO(6, 2, 4, 4, hidden=(8,), init_std=.4)
+    np.testing.assert_allclose(agent.model.log_std.exp().detach().numpy(), .4, rtol=1e-5)
+
+
+def test_single_axis_commands_and_a_narrow_tolerance(go2_env):
+    import dataclasses
+    from robot_lab_adapter.legged_training import LeggedTrainingEnv
+    env = LeggedTrainingEnv('unitree_go2', 'walk', num_envs=1, seed=0, threads=1, episode_s=2.0)
+    task = env.task
+    counts = {}
+    for share in (0., 1.):
+        env.task = dataclasses.replace(task, single_axis=share)
+        counts[share] = set()
+        for _ in range(60):
+            env._sample_commands(np.arange(1))
+            counts[share].add(int(np.count_nonzero(env.commands)))
+    assert 3 in counts[0.] and max(counts[1.]) == 1
+    env.task = dataclasses.replace(task, slow_share=1.)
+    for _ in range(60):
+        env._sample_commands(np.arange(1))
+        assert abs(env.commands[0, 0]) <= .5 * max(np.abs(task.lin_vel_x))
+    env.commands[:] = [.25, 0., 0.]
+    touch, weight, earned = np.zeros((1, env.num_feet)), task.rewards['tracking_lin_vel'] * env.dt, {}
+    for variance in (.25, .04):
+        env.task = dataclasses.replace(task, tracking_variance=variance)
+        earned[variance] = env._rewards(touch)[1]['tracking_lin_vel'] / weight
+    assert earned[.25] < 1. and earned[.04] == pytest.approx(earned[.25] ** 6.25)
+
+
+def test_the_gait_clock_is_observed_paid_and_exported(monkeypatch):
+    _env('unitree_go2')                               # skips without the installed packages
+    import dataclasses
+    from robot_lab_adapter import legged_training as training
+    from robot_lab_adapter.legged_policy import PolicyContract
+    task = training.TASKS['humanoid_walk']
+    task = dataclasses.replace(task, gait_hz=1.5, rewards=dict(task.rewards, gait_contact=1.0))
+    monkeypatch.setitem(training.TASKS, 'humanoid_walk', task)
+    env = training.LeggedTrainingEnv('berkeley_humanoid_lite_sim', 'humanoid_walk', num_envs=3, seed=0, threads=1, episode_s=2.0)
+    obs = env.reset_all()
+    assert obs.shape[1] == env.obs_dim == 3 + 3 + 3 + 3 * env.contract.num_dofs + 4
+    env.commands[:] = [[.5, 0, 0], [.5, 0, 0], [0, 0, 0]]
+    env.clock[:] = [0., np.pi, 0.]
+    np.testing.assert_allclose(env.observations()[:, -4:], [[1, -1, 0, 0], [-1, 1, 0, 0], [-1, -1, 0, 0]], atol=1e-12)
+    # Foot 0 up, foot 1 down: right for the first copy, both wrong for the second, one of two for the standing one.
+    _, terms, _ = env._rewards(np.array([[0., 10.]] * 3), np.zeros((3, 2)))
+    assert terms['gait_contact'] == pytest.approx((2 + 0 + 1) * env.dt / 3)
+    env.step(np.zeros((3, env.act_dim)))
+    assert env.clock[0] == pytest.approx(2 * np.pi * 1.5 * env.dt)
+    base = {'bhl': dict(joint_names=env.contract.robot_joint_names)}
+    config = training.policy_config(env.contract, 'bhl', 'walk', gait_hz=1.5)
+    contract = PolicyContract.from_rl_sar(base, config, 'bhl', 'walk')
+    assert contract.gait_hz == 1.5 and contract.observations[-1] == 'phase'
+    assert contract.num_observations == env.obs_dim
+
+
+def test_op3_moves_only_its_legs(tmp_path):
+    from robot_lab_adapter.legged_policy import PolicyContract
+    from robot_lab_adapter.legged_templates import write_template
+    contract = PolicyContract.load(write_template('menagerie_robotis_op3', tmp_path / 'lab_op3'))
+    moving = {name for name, scale in zip(contract.training_joint_names(), contract.action_scale) if scale}
+    assert len(moving) == 12 and not any('sho' in name or 'el' in name or 'head' in name for name in moving)

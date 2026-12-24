@@ -40,7 +40,7 @@ ROBOTS = {
 def pinned_file(store, source, name, download):
     """A checksum-pinned file of the source, downloaded once."""
     entry = next(item for item in source['files'] if item['id'] == name)
-    path = store/'downloads'/source['id']/name/Path(entry['url']).name
+    path = store/'downloads'/source['id']/name/Path(entry.get('filename', entry['url'])).name
     if not path.is_file():
         if not download:
             raise FileNotFoundError('Run with --download first: ' + str(path))

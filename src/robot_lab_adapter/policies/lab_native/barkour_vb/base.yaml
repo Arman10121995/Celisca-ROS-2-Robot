@@ -1,0 +1,83 @@
+barkour_vb:
+  dt: 0.004
+  decimation: 5
+  num_of_dofs: 12
+  wheel_indices: []
+  fixed_kp:
+  - 50.0
+  - 50.0
+  - 50.0
+  - 50.0
+  - 50.0
+  - 50.0
+  - 50.0
+  - 50.0
+  - 50.0
+  - 50.0
+  - 50.0
+  - 50.0
+  fixed_kd:
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  torque_limits:
+  - 18.0
+  - 18.0
+  - 18.0
+  - 18.0
+  - 18.0
+  - 18.0
+  - 18.0
+  - 18.0
+  - 18.0
+  - 18.0
+  - 18.0
+  - 18.0
+  default_dof_pos:
+  - 0.0
+  - 0.5
+  - 1.0
+  - 0.0
+  - 0.5
+  - 1.0
+  - 0.0
+  - 0.5
+  - 1.0
+  - 0.0
+  - 0.5
+  - 1.0
+  joint_names:
+  - abduction_front_left
+  - hip_front_left
+  - knee_front_left
+  - abduction_hind_left
+  - hip_hind_left
+  - knee_hind_left
+  - abduction_front_right
+  - hip_front_right
+  - knee_front_right
+  - abduction_hind_right
+  - hip_hind_right
+  - knee_hind_right
+  joint_mapping:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11

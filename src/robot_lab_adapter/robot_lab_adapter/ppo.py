@@ -73,12 +73,12 @@ class PPO:
     def __init__(self, obs_dim, act_dim, num_envs, steps, device='cpu', learning_rate=1e-3,
                  gamma=0.99, lam=0.95, clip=0.2, epochs=5, minibatches=4, entropy=0.01,
                  value_coef=1.0, max_grad_norm=1.0, desired_kl=0.01, hidden=(512, 256, 128),
-                 normalize=True):
+                 normalize=True, init_std=1.0):
         self.device = torch.device(device)
         # normalize=False keeps the identity normaliser (a warm start from a
         # network that expects raw observations).
         self.normalize = normalize
-        self.model = ActorCritic(obs_dim, act_dim, hidden).to(self.device)
+        self.model = ActorCritic(obs_dim, act_dim, hidden, init_std).to(self.device)
         self.optimizer = torch.optim.Adam(self.model.parameters(), lr=learning_rate)
         self.lr = learning_rate
         self.gamma, self.lam, self.clip = gamma, lam, clip

@@ -18,6 +18,7 @@ line per iteration), ``checkpoints/`` and, when it finishes, is interrupted
 achieved velocities per command.
 """
 import argparse
+import dataclasses
 import json
 import math
 import os
@@ -61,7 +62,8 @@ def export_policy(checkpoint, out_dir):
     shutil.copyfile(Path(template) / 'base.yaml', out / 'base.yaml')
     (out / 'config.yaml').write_text(
         '# Trained by robot_lab_adapter.legged_train in the contract of %s.\n' % Path(template).name
-        + yaml.safe_dump(policy_config(contract, robot_key, variant, height_scan=run.get('height_scan', False)),
+        + yaml.safe_dump(policy_config(contract, robot_key, variant, height_scan=run.get('height_scan', False),
+                                       gait_hz=run.get('gait_hz', 0.0)),
                          sort_keys=False))
     export_onnx(model, str(out / 'policy.onnx'))
     import hashlib
@@ -89,6 +91,7 @@ def export_policy(checkpoint, out_dir):
 
 def train(args):
     import torch
+    from .legged_templates import TEMPLATES
     from .legged_training import LeggedTrainingEnv, Randomization
     from .ppo import PPO
     torch.set_num_threads(args.torch_threads or max(1, (os.cpu_count() or 2) - 2))
@@ -96,13 +99,19 @@ def train(args):
     out = Path(args.out)
     (out / 'checkpoints').mkdir(parents=True, exist_ok=True)
     name = out.name.replace(' ', '_')
+    randomization = TEMPLATES.get(args.robot, {}).get('randomization', {})
     env = LeggedTrainingEnv(args.robot, args.task, args.envs, seed=args.seed, threads=args.threads,
                             episode_s=args.episode_s,
-                            randomization=Randomization() if args.randomize else None,
+                            randomization=Randomization(**randomization) if args.randomize else None,
                             terrain=args.terrain, roughness=args.roughness, obs_noise=args.obs_noise,
                             latency_s=args.latency_ms / 1000.0, height_scan=args.height_scan,
                             riser_start=args.riser_start)
+    tracking = {key: value for key, value in (('tracking_variance', args.tracking_variance),
+                                              ('single_axis', args.single_axis),
+                                              ('slow_share', args.slow_share)) if value is not None}
+    env.task = dataclasses.replace(env.task, **tracking)
     hidden = (512, 256, 128)
+    init_std = args.init_std or (0.3 if args.init_onnx else 1.0)
     init_layers = None
     if args.init_onnx:
         # Warm start from a deployed actor (e.g. the vendored BHL checkpoint):
@@ -113,20 +122,22 @@ def train(args):
         hidden = tuple(int(w.shape[0]) for w, _ in init_layers[:-1])
     agent = PPO(env.obs_dim, env.act_dim, args.envs, args.steps, device=args.device,
                 learning_rate=args.learning_rate, hidden=hidden, entropy=args.entropy, desired_kl=args.desired_kl,
-                normalize=init_layers is None)
+                normalize=init_layers is None, init_std=init_std)
     if init_layers is not None:
         permutation = None
         if args.robot == 'berkeley_humanoid_lite_sim':
             from .bhl_training import input_permutation
             permutation = input_permutation(env.act_dim)
-        agent.init_actor(init_layers, permutation, std=args.init_std)
+        agent.init_actor(init_layers, permutation, std=init_std)
     run = dict(robot=args.robot, task=args.task, envs=args.envs, steps=args.steps,
                iterations=args.iterations, learning_rate=args.learning_rate, desired_kl=args.desired_kl, seed=args.seed,
                episode_s=args.episode_s, randomize=bool(args.randomize), terrain=args.terrain,
                roughness=args.roughness, obs_noise=args.obs_noise, latency_ms=args.latency_ms, obs_dim=env.obs_dim, act_dim=env.act_dim, hidden=list(hidden),
                height_scan=bool(args.height_scan), riser_start=args.riser_start,
                name=name, revision=_revision(), template=env.template, policy_period_s=env.dt,
-               init_onnx=args.init_onnx or None, init_std=args.init_std if args.init_onnx else None,
+               init_onnx=args.init_onnx or None, init_std=init_std,
+               tracking_variance=env.task.tracking_variance, single_axis=env.task.single_axis,
+               slow_share=env.task.slow_share, gait_hz=env.task.gait_hz,
                critic_warmup=args.critic_warmup, normalize=init_layers is None,
                stand_height_m=env.stand_height, feet=env.num_feet, started=time.strftime('%Y-%m-%dT%H:%M:%S'),
                pid=os.getpid())
@@ -138,6 +149,7 @@ def train(args):
         start_iteration = int(data.get('iteration', 0))
         steps_done = int(data.get('environment_steps', 0))
         run['resumed_from'] = str(args.resume)
+        run['init_std'] = None      # the checkpoint's own
     (out / 'run.json').write_text(json.dumps(run, indent=1) + '\n')
     stop = {'requested': False}
 
@@ -297,7 +309,14 @@ def main(argv=None):
                    help='largest actuation delay, drawn per episode (at most one policy step)')
     t.add_argument('--checkpoint-every', type=int, default=50)
     t.add_argument('--init-onnx', default='', help='warm-start the actor from this Gemm/Elu ONNX (raw observations)')
-    t.add_argument('--init-std', type=float, default=0.3, help='initial action noise with --init-onnx')
+    t.add_argument('--init-std', type=float, default=None,
+                   help='initial action noise (default 1, or 0.3 with --init-onnx)')
+    t.add_argument('--tracking-variance', type=float, default=None,
+                   help='tolerance of the velocity tracking rewards (default 0.25; smaller: slow commands count)')
+    t.add_argument('--single-axis', type=float, default=None,
+                   help='share of walk commands on one axis only: pure turns, sideways or straight (default 0)')
+    t.add_argument('--slow-share', type=float, default=None,
+                   help='share of walk commands scaled to 15-50 %% of their value (default 0)')
     t.add_argument('--critic-warmup', type=int, default=0,
                    help='iterations at the start during which only the critic learns')
     t.add_argument('--height-scan', action='store_true',

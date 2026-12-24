@@ -579,3 +579,7 @@ choices.
 | 12-23 | R3.6 | Use NVIDIA's Isaac Lab checkpoints for Spot and ANYmal B/C, download-only | No other published policy fits these models. The files have no licence of their own, so the lab does not redistribute them |
 | 12-23 | R3.6 | Replace Menagerie's soft foot contact with the MuJoCo default for these three | The policies were trained on rigid contact; with the soft feet the shins dragged on the floor |
 | 12-23 | R3.6 | Leave Cassie display-only | NVIDIA's policy drives the tarsus joints, which passive springs move on the real robot and in the model |
+| 12-24 | R3.6 | Train the Barkours and the OP3 in the lab from MuJoCo Playground's published configuration | No published checkpoint was found for them, and the trainer (R12) can train on the Menagerie model itself |
+| 12-24 | R3.6 | Give the OP3 a gait clock and let only its legs move | Three runs without it learned only to stand |
+| 12-24 | R3.6 | Accept the remaining slow-speed and sideways gaps of these policies and document them | More fine-tuning brings little for a Display profile; nothing falls, and the limits are stated where the robots are documented |
+| 12-24 | R3.6 | Use ToddlerBot's checkpoint from the project's public Google Drive folder, download-only | It has no licence file of its own, so the lab does not redistribute it |

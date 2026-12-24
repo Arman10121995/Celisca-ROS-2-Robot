@@ -1,0 +1,18 @@
+{
+ "robot": "op3",
+ "variant": "lab_walk_op3_walk_r4",
+ "profile": "menagerie_robotis_op3",
+ "upstream": "robot_lab_adapter.legged_train",
+ "revision": "6d73bcaa",
+ "onnx_sha256": "65e9ff82ce37cd9295c2903d9ff0718e747ade3ceb3496fc00df47f8b1efb57c",
+ "input_width": 73,
+ "trained_by": "robot_lab_adapter.legged_train",
+ "template_policy": "lab_op3",
+ "task": "walk",
+ "iteration": 1500,
+ "environment_steps": 18432000,
+ "source_revision": "6d73bcaa",
+ "checkpoint": "/workspace/molar/robot_lab_runtime/training/op3_walk_r4/checkpoints/latest.pt",
+ "exported": "2026-12-24T04:47:11",
+ "qualification": "trained in the MuJoCo training environment; runtime evidence pending"
+}

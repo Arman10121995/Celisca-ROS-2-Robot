@@ -407,6 +407,25 @@ redistribute them. Start the robots like the Playground robots above.
 
 [Receipt](../status/evidence/r36-isaaclab-policies-2026-12-23/README.md).
 
+## Barkour, OP3 and ToddlerBot (MuJoCo, Display)
+
+```bash
+python3 scripts/provision_lab_locomotion.py --robot all --download
+python3 scripts/provision_toddlerbot_locomotion.py --download
+```
+
+The first command installs `policy_lab_barkour_v0`, `policy_lab_barkour_vb` and `policy_lab_op3`.
+Their policies were trained in this lab and are in the repository. The second installs
+`policy_toddlerbot_2xc`. Its policy is downloaded from the ToddlerBot project and has no licence
+file of its own, so do not redistribute it. Start the robots like the Playground robots above.
+
+- **Barkour v0 and vB** follow walking, sideways and turning commands. Use 0.25 m/s or more: at
+  0.12 m/s v0 stands still and vB hardly reverses.
+- **OP3** walks up to about 0.5 m/s and turns. It hardly moves sideways.
+- **ToddlerBot 2XC** walks at up to 0.1 m/s and curves to the right. Walk or turn, not both.
+
+[Receipt](../status/evidence/r36-last-walkers-2026-12-24/README.md).
+
 ## Limits (read before trusting it)
 
 The walks above are flat-ground velocity screens; the navigation results

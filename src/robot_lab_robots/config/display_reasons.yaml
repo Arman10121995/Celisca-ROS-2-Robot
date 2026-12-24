@@ -879,6 +879,9 @@ menagerie_fourier_n1:
     this family (a different source model): Vendor model with vendor policy (experimental) (policy_fourier_n1).'
 menagerie_google_barkour_v0:
   code: needs_locomotion_policy
+  controllable_variants:
+  - policy_lab_barkour_v0
+  - policy_lab_barkour_vb
   facts:
     actuators:
       general: 12
@@ -891,9 +894,14 @@ menagerie_google_barkour_v0:
     transmissions: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): v0 with lab-trained policy (experimental) (policy_lab_barkour_v0), vB
+    with lab-trained policy (experimental) (policy_lab_barkour_vb).'
 menagerie_google_barkour_vb:
   code: needs_locomotion_policy
+  controllable_variants:
+  - policy_lab_barkour_v0
+  - policy_lab_barkour_vb
   facts:
     actuators:
       general: 12
@@ -906,7 +914,9 @@ menagerie_google_barkour_vb:
     transmissions: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): v0 with lab-trained policy (experimental) (policy_lab_barkour_v0), vB
+    with lab-trained policy (experimental) (policy_lab_barkour_vb).'
 menagerie_iit_softfoot:
   code: no_source_actuators
   controllable_variants:
@@ -980,6 +990,8 @@ menagerie_robot_soccer_kit:
     source model): Omnidirectional velocity drive (experimental) (controlled_robot_soccer_kit).'
 menagerie_robotis_op3:
   code: needs_locomotion_policy
+  controllable_variants:
+  - policy_lab_op3
   facts:
     actuators:
       position: 20
@@ -992,7 +1004,8 @@ menagerie_robotis_op3:
     transmissions: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): OP3 with lab-trained policy (experimental) (policy_lab_op3).'
 menagerie_skydio_x2:
   code: needs_flight_controller
   controllable_variants:
@@ -1013,6 +1026,8 @@ menagerie_skydio_x2:
     model): Velocity flight controller (experimental) (controlled_skydio_x2).'
 menagerie_toddlerbot_2xc:
   code: needs_locomotion_policy
+  controllable_variants:
+  - policy_toddlerbot_2xc
   facts:
     actuators:
       motor: 30
@@ -1025,9 +1040,12 @@ menagerie_toddlerbot_2xc:
     transmissions: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): 2XC with the project''s walking policy (experimental) (policy_toddlerbot_2xc).'
 menagerie_toddlerbot_2xm:
   code: needs_locomotion_policy
+  controllable_variants:
+  - policy_toddlerbot_2xc
   facts:
     actuators:
       motor: 30
@@ -1040,7 +1058,8 @@ menagerie_toddlerbot_2xm:
     transmissions: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): 2XC with the project''s walking policy (experimental) (policy_toddlerbot_2xc).'
 menagerie_unitree_a1:
   code: needs_locomotion_policy
   controllable_variants:

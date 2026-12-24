@@ -270,16 +270,24 @@ robots:
     members:
       - {id: menagerie_google_barkour_v0, label: v0}
       - {id: menagerie_google_barkour_vb, label: vB}
+      - {id: policy_lab_barkour_v0, label: v0 with lab-trained policy (experimental), role: source_alternative}
+      - {id: policy_lab_barkour_vb, label: vB with lab-trained policy (experimental), role: source_alternative}
   - id: stretch
     name: Hello Robot Stretch
     members:
       - {id: menagerie_hello_robot_stretch, label: Original}
       - {id: menagerie_hello_robot_stretch_3, label: Stretch 3}
+  - id: robotis_op3
+    name: ROBOTIS OP3
+    members:
+      - {id: menagerie_robotis_op3, label: OP3}
+      - {id: policy_lab_op3, label: OP3 with lab-trained policy (experimental), role: source_alternative}
   - id: toddlerbot
     name: ToddlerBot
     members:
       - {id: menagerie_toddlerbot_2xc, label: 2XC}
       - {id: menagerie_toddlerbot_2xm, label: 2XM}
+      - {id: policy_toddlerbot_2xc, label: 2XC with the project's walking policy (experimental), role: source_alternative}
   - id: component_library
     name: Unattached components
     complete: false

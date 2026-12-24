@@ -110,6 +110,8 @@ default:
 | Rough terrain | `--terrain rough` (`--roughness 0.03`) | A smooth random heightfield of ±3 cm bumps (0.3-1.2 m wavelengths), flat within 1 m of the spawn |
 | Observation noise | `--obs-noise 1` | legged_gym's uniform noise on angular velocity, gravity, joint positions and velocities |
 | Stairs curriculum | `--terrain stairs --curriculum` (GUI: **Stairs curriculum**) | Pyramid stairs with 0.3 m treads, ten steps up and then down, starting 1 m from a flat spawn. Every 10 iterations, the rise goes up 10 % of the 2–18 cm range when the robots' mean finishing distance from the spawn exceeds 3 m, and down 5 % when it is under 1.5 m (legged_gym's terrain curriculum) |
+| Quieter start (flag only) | `--init-std 0.4` | Initial action noise. The default is 1. The Barkours did not learn with the default |
+| Slow commands (flags only) | `--tracking-variance 0.04 --single-axis 0.4 --slow-share 0.5` | With the default tolerance of 0.25, a robot that stands still under a 0.25 m/s command still earns 78 % of the tracking reward, so it may not move. Use a small tolerance as a second stage, with `--resume` from a policy that already walks. `--single-axis` is the share of commands on one axis: pure turns, sideways or straight. `--slow-share` is the share of commands scaled down to 15 to 50 %. Add `--entropy 0`, so that the exploration noise shrinks and does not do the stepping for the policy |
 
 `--curriculum` with rough terrain now really scales the heightfield with
 training progress. Earlier it changed only the `roughness` number and left
@@ -123,6 +125,14 @@ relief throughout.
   mesh staging and in-step PD actuators that the MuJoCo bridge uses
   (`robot_lab_mujoco`), on a flat floor. The policy therefore trains on the
   plant it will run on in MuJoCo.
+  Robots that exist only as a MuJoCo model (Barkour, OP3) train on that
+  model instead (`legged_native.py`), with its actuators replaced by the
+  same PD actuators.
+- **Gait clock (bipeds, optional).** A template can set `gait_hz`. The policy
+  then observes a clock with the two feet half a cycle apart, and the
+  `gait_contact` reward pays for each foot that is in the air or on the
+  ground when the clock says so. With no command both feet should be down.
+  The OP3 template uses it.
 - **Learning.** PPO (`robot_lab_adapter/ppo.py`, torch on the CPU):
   - generalised advantage estimation;
   - clipped surrogate and value losses;

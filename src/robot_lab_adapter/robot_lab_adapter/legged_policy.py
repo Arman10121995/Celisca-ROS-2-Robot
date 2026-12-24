@@ -12,7 +12,8 @@ checkpoints run on the lab's own robot models:
   (x commands_scale), ``dof_pos`` (minus default pose, wheels zeroed, x
   dof_pos_scale), ``dof_vel`` (x dof_vel_scale), ``actions`` (previous raw
   actions), ``lin_vel`` (x lin_vel_scale), ``height_scan`` (lab-trained
-  policies only, see HEIGHT_SCAN); clipped to +/-clip_obs;
+  policies only, see HEIGHT_SCAN), ``phase`` (lab-trained bipeds only, see
+  gait_phase); clipped to +/-clip_obs;
 * optional history of whole observation frames, newest first, flattened
   by time ("time") or by term ("term");
 * actions clipped, scaled by action_scale; leg joints track
@@ -59,6 +60,17 @@ _TERMS_WITH_DOFS = ("dof_pos", "dof_vel", "actions")
 # x-major order (legged_gym's meshgrid(x, y, indexing='ij')).
 HEIGHT_SCAN = dict(x=[-0.8, 0.8, 17], y=[-0.5, 0.5, 11], offset=0.5, scale=5.0)
 HEIGHT_SCAN_TOPIC = '/legged/height_scan'
+
+
+def gait_phase(clock, commands, standing=.01):
+    """MuJoCo Playground's gait clock term, cos and sin for two feet half a cycle apart.
+
+    A foot is highest at 0 and on the ground at pi; with no command both see pi.
+    clock: (n,) angle of the first foot, commands: (n, 3).
+    """
+    phase = np.stack([clock, clock + np.pi], axis=1)
+    phase[np.linalg.norm(commands, axis=1) < standing] = np.pi
+    return np.concatenate([np.cos(phase), np.sin(phase)], axis=1)
 
 
 def height_scan_points(spec=None):
@@ -126,6 +138,7 @@ class PolicyContract:
     clip_obs: float = 100.0
     num_observations: int = 0
     height_scan: Optional[dict] = None    # the HEIGHT_SCAN spec, when observed
+    gait_hz: float = 0.0                  # frequency of the gait clock, when 'phase' is observed
     model_name: str = ''
     source: Dict[str, str] = field(default_factory=dict)
 
@@ -157,7 +170,8 @@ class PolicyContract:
         if priority not in ('time', 'term'):
             raise ValueError('observations_history_priority must be time or term')
         observations = list(merged['observations'])
-        known = {'lin_vel', 'ang_vel', 'gravity_vec', 'commands', 'dof_pos', 'dof_vel', 'actions', 'height_scan'}
+        known = {'lin_vel', 'ang_vel', 'gravity_vec', 'commands', 'dof_pos', 'dof_vel', 'actions', 'height_scan',
+                 'phase'}
         unknown = [term for term in observations if term not in known]
         if unknown:
             raise ValueError('unsupported observation terms: %s' % unknown)
@@ -180,6 +194,7 @@ class PolicyContract:
             clip_obs=float(merged.get('clip_obs', 100.0)),
             num_observations=int(merged.get('num_observations', 0)),
             height_scan=dict(merged['height_scan']) if 'height_scan' in observations else None,
+            gait_hz=float(merged['gait_hz']) if 'phase' in observations else 0.0,
             model_name=str(merged.get('model_name', '')),
             source=dict(source or {}))
         if contract.dt <= 0 or contract.decimation < 1:
@@ -253,6 +268,7 @@ class LeggedPolicy:
         self.reset_state()
         self.names = contract.training_joint_names()
         self.actions = np.zeros(contract.num_dofs)
+        self.clock = 0.0
         self.history_length = (max(contract.history) + 1) if contract.history else 0
         self._history: List[np.ndarray] = []
         self._dims: List[int] = []
@@ -269,6 +285,7 @@ class LeggedPolicy:
 
     def reset(self):
         self.actions[:] = 0.0
+        self.clock = 0.0
         self._history = []
         self.reset_state()
 
@@ -299,6 +316,8 @@ class LeggedPolicy:
                 if state.height_scan is None or len(state.height_scan) != expected:
                     raise ValueError('height_scan needs %d terrain heights' % expected)
                 terms.append(height_scan_term(state.height_scan, c.height_scan))
+            elif term == 'phase':
+                terms.append(gait_phase(np.array([self.clock]), np.asarray(command, float)[None])[0])
         return terms
 
     def observation(self, state: LeggedState, command) -> np.ndarray:
@@ -325,6 +344,7 @@ class LeggedPolicy:
     def step(self, state: LeggedState, command) -> JointTargets:
         c = self.contract
         observation = self.observation(state, command).astype(np.float32)[None, :]
+        self.clock = (self.clock + 2 * np.pi * c.gait_hz * c.policy_period) % (2 * np.pi)
         feeds = {self.input_name: observation}
         feeds.update(self._state)
         outputs = self.session.run(None, feeds)

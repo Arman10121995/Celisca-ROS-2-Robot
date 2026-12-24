@@ -326,6 +326,10 @@ class NativeAssetDisplay(Node):
                 from robot_lab_mujoco.booster_policy import NativeBoosterPolicy as Locomotion
             elif kind == 'playground':
                 from robot_lab_mujoco.playground_policy import NativePlaygroundPolicy as Locomotion
+            elif kind == 'lab':
+                from robot_lab_mujoco.lab_policy import NativeLabPolicy as Locomotion
+            elif kind == 'toddlerbot':
+                from robot_lab_mujoco.toddlerbot_policy import NativeToddlerBotPolicy as Locomotion
             elif kind == 'fourier':
                 from robot_lab_mujoco.fourier_policy import NativeFourierPolicy as Locomotion
             elif kind == 'isaaclab':

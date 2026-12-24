@@ -47,8 +47,8 @@ from typing import Dict, List, Optional
 
 import numpy as np
 
-from .legged_policy import (HEIGHT_SCAN, POLICY_PROFILES, PolicyContract, default_policy_for, height_scan_points,
-                            height_scan_term, height_scan_world, mujoco_pd_config)
+from .legged_policy import (HEIGHT_SCAN, POLICY_PROFILES, PolicyContract, default_policy_for, gait_phase,
+                            height_scan_points, height_scan_term, height_scan_world, mujoco_pd_config)
 
 # Robots with a provisioned template policy that this trainer supports: the
 # quadrupeds, the wheel-legged Go2W (wheel joints take velocity targets, as
@@ -83,7 +83,7 @@ def robot_profiles():
 
 # Leaf bodies with these names are the feet (the Go2W wheels, the G1 ankle
 # roll links); without any, the leaf bodies with a collision sphere are.
-FOOT_NAME = re.compile(r'foot$|ankle', re.IGNORECASE)
+FOOT_NAME = re.compile(r'foot$|ankle|ank_roll', re.IGNORECASE)
 DEVIATION_JOINT = re.compile(r'hip_yaw|hip_roll|ankle_roll|shoulder|elbow')
 BIPED_AIR_TIME_S = 0.5
 
@@ -105,6 +105,13 @@ class Task:
     rewards: Dict[str, float] = field(default_factory=dict)
     reset: str = 'standing'          # 'fallen': start from settled collapsed poses
     terminate_on_fall: bool = True
+    air_time_target_s: float = 0.5   # feet_air_time pays for swings longer than this
+    tracking_variance: float = 0.25  # legged_gym's tracking_sigma: standing at 0.25 m/s still earns 78 %
+    single_axis: float = 0.0         # share of walk commands reduced to one axis (pure turns, sideways)
+    slow_share: float = 0.0          # share of walk commands scaled to 15-50 %, against a dead band
+    # Gait clock of a biped: observed as 'phase', and gait_contact pays for each foot
+    # that is in the air during its GAIT_SWING share of the cycle and down otherwise.
+    gait_hz: float = 0.0
     # legged_gym's only_positive_rewards: the per-step sum of every term but
     # termination is clipped at zero, so ending an episode early never pays.
     only_positive: bool = True
@@ -161,6 +168,7 @@ TASKS = {
 FALLEN_POOL = 256                  # settled collapsed states drawn by get_up resets
 FALLEN_SETTLE_S = 1.5
 STAIR_TREAD_M = .3
+GAIT_SWING = .45                   # unitree_rl_gym's G1: stance for 0.55 of the cycle
 STAIR_MAX_RISE_M = .18
 STAIR_STEPS = 10
 
@@ -255,18 +263,25 @@ def build_model_xml(robot, contract, armature=0.01, terrain='flat', roughness=0.
 
     The URDF import, mesh staging and PD actuators are the MuJoCo bridge's
     own (robot_lab_mujoco.mujoco_spawner / joint_pd); foot touch sensors are
-    added at each leg's lowest collision sphere.
+    added at each leg's lowest collision sphere. A template with a ``native``
+    model trains on that MJCF instead (legged_native.native_plant).
     """
     import yaml
     from ament_index_python.packages import get_package_share_directory
     from robot_lab_mujoco.joint_pd import JointPDCommand
     from robot_lab_mujoco.mujoco_spawner import _build_mjcf_from_urdf, _xacro_to_urdf
     profile = robot_profiles()[robot]
-    urdf = _xacro_to_urdf(os.path.join(get_package_share_directory(profile['package']), profile['xacro']))
-    mjcf = _build_mjcf_from_urdf(urdf, _package_map(urdf), robot_name=robot)
-    if 'fallback_robot' in mjcf:
-        raise RuntimeError('MuJoCo could not import %s' % robot)
-    mjcf = JointPDCommand(mujoco_pd_config(contract)).add_actuators(mjcf, armature)
+    native = _TEMPLATES.get(robot, {}).get('native')
+    if native:
+        from .legged_native import native_plant
+        mjcf = native_plant(os.path.join(os.path.dirname(profile['native_mjcf']), native['model']), contract,
+                            native.get('colliding'))
+    else:
+        urdf = _xacro_to_urdf(os.path.join(get_package_share_directory(profile['package']), profile['xacro']))
+        mjcf = _build_mjcf_from_urdf(urdf, _package_map(urdf), robot_name=robot)
+        if 'fallback_robot' in mjcf:
+            raise RuntimeError('MuJoCo could not import %s' % robot)
+        mjcf = JointPDCommand(mujoco_pd_config(contract)).add_actuators(mjcf, armature)
     root = ET.fromstring(mjcf)
     option = root.find('option')
     if option is None:
@@ -299,6 +314,8 @@ def build_model_xml(robot, contract, armature=0.01, terrain='flat', roughness=0.
                       friction='1 0.005 0.0001')
     else:
         raise ValueError('terrain must be flat, rough or stairs, not %r' % terrain)
+    # A native model's default class may switch contacts off for every geom without a class.
+    worldbody.find("geom[@name='training_floor']").attrib.update(contype='1', conaffinity='1')
     return ET.tostring(root, encoding='unicode')
 
 
@@ -399,10 +416,12 @@ class LeggedTrainingEnv:
         # A template from a published configuration brings that configuration's
         # reward weights for the walk tasks (legged_gym ANYmal: its 30 kg robot
         # would otherwise drown in the Go2-sized torque penalty, 2026-11-18).
-        overrides = _TEMPLATES.get(robot, {}).get('walk_rewards')
-        if overrides and task == 'walk':
+        template = _TEMPLATES.get(robot, {})
+        if task == 'walk':
             import dataclasses
-            self.task = dataclasses.replace(self.task, rewards=dict(self.task.rewards, **overrides))
+            # walk_rewards adjusts the trainer's weights; walk_task replaces whole fields of the task.
+            rewards = dict(self.task.rewards, **template.get('walk_rewards', {}))
+            self.task = dataclasses.replace(self.task, **dict(dict(rewards=rewards), **template.get('walk_task', {})))
         self.template = template_directory(robot)
         self.contract = PolicyContract.load(self.template)
         self.terrain, self.roughness, self.obs_noise = terrain, float(roughness), float(obs_noise)
@@ -473,7 +492,9 @@ class LeggedTrainingEnv:
         self.height_scan = bool(height_scan)
         self.riser_start = float(riser_start)
         self.scan_points = len(height_scan_points()) if self.height_scan else 0
-        self.obs_dim = 3 + 3 + 3 + 3 * c.num_dofs + self.scan_points
+        self.obs_dim = 3 + 3 + 3 + 3 * c.num_dofs + self.scan_points + (4 if self.task.gait_hz else 0)
+        if self.task.gait_hz and self.num_feet != 2:
+            raise ValueError('The gait clock is for robots with two feet, not %d' % self.num_feet)
         self.act_dim = c.num_dofs
         n = self.num_envs
         self.state = np.zeros((n, self.state_size))
@@ -486,6 +507,7 @@ class LeggedTrainingEnv:
         self.episode_step = np.zeros(n, dtype=np.int64)
         self.feet_air = np.zeros((n, self.num_feet))
         self.feet_contact = np.zeros((n, self.num_feet))
+        self.clock = np.zeros(n)
         self.home = np.zeros((n, 2))
         self.episode_return = np.zeros(n)
         # Distance the commands asked for this episode (|commanded xy velocity| x time).
@@ -631,6 +653,12 @@ class LeggedTrainingEnv:
             sign = np.where(self.rng.random(k) < 0.5, -1.0, 1.0)
             commands[:, 2] = sign * np.maximum(np.abs(commands[:, 2]), task.min_ang_vel_z)
         elif task.name == 'walk':
+            if task.slow_share > 0:
+                slow = self.rng.random(k) < task.slow_share
+                commands[slow] *= self.rng.uniform(.15, .5, (int(slow.sum()), 1))
+            if task.single_axis > 0:
+                keep = np.eye(3, dtype=bool)[self.rng.integers(3, size=k)]
+                commands[(self.rng.random(k) < task.single_axis)[:, None] & ~keep] = 0.0
             # A share of standing commands keeps the policy able to stop.
             commands[self.rng.random(k) < 0.1] = 0.0
         self.commands[index] = commands
@@ -657,6 +685,8 @@ class LeggedTrainingEnv:
         self.episode_step[index] = 0
         self.feet_air[index] = 0.0
         self.feet_contact[index] = 0.0
+        if self.task.gait_hz:
+            self.clock[index] = self.rng.uniform(0.0, 2 * np.pi, len(index))
         self.episode_return[index] = 0.0
         self.commanded_distance[index] = 0.0
         self.walked_distance[index] = 0.0
@@ -683,6 +713,8 @@ class LeggedTrainingEnv:
                      for term, scale in zip(terms, scales)]
         if self.height_scan:
             terms.append(self.scan_observation(qpos))
+        if self.task.gait_hz:
+            terms.append(gait_phase(self.clock, self.commands))
         obs = np.concatenate(terms, axis=1)
         return np.clip(obs, -c.clip_obs, c.clip_obs).astype(np.float32)
 
@@ -731,6 +763,7 @@ class LeggedTrainingEnv:
         foot_speed = (np.linalg.norm(sensors[:, -1, :][:, self.sensor_foot_velocity], axis=2)
                       if self.num_feet else np.zeros((self.num_envs, 0)))
         self.episode_step += 1
+        self.clock = (self.clock + 2 * np.pi * self.task.gait_hz * self.dt) % (2 * np.pi)
         reward, terms, fallen = self._rewards(touch, foot_speed)
         timeout = self.episode_step >= self.max_steps
         if self.heights is not None:
@@ -772,7 +805,7 @@ class LeggedTrainingEnv:
         first_contact = (self.feet_air > 0) & contact
         self.feet_air += dt
         moving = np.linalg.norm(cmd[:, :2], axis=1) + np.abs(cmd[:, 2]) > 0.1
-        air_time = np.sum((self.feet_air - 0.5) * first_contact, axis=1) * moving
+        air_time = np.sum((self.feet_air - task.air_time_target_s) * first_contact, axis=1) * moving
         # Isaac Lab's feet_air_time_positive_biped: while exactly one foot is
         # down, the shorter of each foot's current contact/air time, capped.
         self.feet_contact = np.where(contact, self.feet_contact + dt, 0.0)
@@ -784,9 +817,14 @@ class LeggedTrainingEnv:
         self.feet_air[contact] = 0.0
         slide = (np.sum(foot_speed * contact, axis=1) if foot_speed is not None and self.num_feet
                  else np.zeros(self.num_envs))
+        gait_contact = np.zeros(self.num_envs)
+        if task.gait_hz:
+            swing = gait_phase(self.clock, cmd)[:, :2] > np.cos(np.pi * GAIT_SWING)
+            gait_contact = np.sum(contact != swing, axis=1)
         values = dict(
-            tracking_lin_vel=np.exp(-np.sum((cmd[:, :2] - lin_vel[:, :2]) ** 2, axis=1) / 0.25),
-            tracking_ang_vel=np.exp(-(cmd[:, 2] - ang_vel[:, 2]) ** 2 / 0.25),
+            gait_contact=gait_contact,
+            tracking_lin_vel=np.exp(-np.sum((cmd[:, :2] - lin_vel[:, :2]) ** 2, axis=1) / task.tracking_variance),
+            tracking_ang_vel=np.exp(-(cmd[:, 2] - ang_vel[:, 2]) ** 2 / task.tracking_variance),
             lin_vel_z=lin_vel[:, 2] ** 2,
             ang_vel_xy=np.sum(ang_vel[:, :2] ** 2, axis=1),
             orientation=np.sum(gravity[:, :2] ** 2, axis=1),
@@ -842,15 +880,19 @@ class LeggedTrainingEnv:
         return np.clip(torque, -c.torque_limits, c.torque_limits)
 
 
-def policy_config(contract, robot_key, variant, height_scan=False):
+def policy_config(contract, robot_key, variant, height_scan=False, gait_hz=0.0):
     """config.yaml section (rl_sar layout) for a policy trained here."""
     c = contract
     vec = lambda values: [float(v) for v in values]  # noqa: E731
-    scan = dict(height_scan=dict(HEIGHT_SCAN)) if height_scan else {}
+    observations, extra, size = list(OBSERVATIONS), {}, 3 + 3 + 3 + 3 * c.num_dofs
+    if height_scan:
+        observations, size = observations + ['height_scan'], size + len(height_scan_points())
+        extra['height_scan'] = dict(HEIGHT_SCAN)
+    if gait_hz:
+        observations, size = observations + ['phase'], size + 4
+        extra['gait_hz'] = float(gait_hz)
     return {robot_key + '/' + variant: dict(
-        model_name='policy.onnx',
-        num_observations=3 + 3 + 3 + 3 * c.num_dofs + (len(height_scan_points()) if height_scan else 0),
-        observations=list(OBSERVATIONS) + (['height_scan'] if height_scan else []), **scan, observations_history=[],
+        model_name='policy.onnx', num_observations=size, observations=observations, **extra, observations_history=[],
         observations_history_priority='time', default_commands=[0.0, 0.0, 0.0],
         clip_obs=float(c.clip_obs), clip_actions_lower=vec(c.clip_actions_lower),
         clip_actions_upper=vec(c.clip_actions_upper), rl_kp=vec(c.rl_kp), rl_kd=vec(c.rl_kd),

@@ -50,14 +50,19 @@ def observed_phase(gait, phase, speed):
 class NativePlaygroundPolicy(NativeUnitreePolicy):
     """Decimated ONNX inference commanding the source model's position actuators."""
 
+    controller = 'playground'      # the contract's key
+    terms_known = TERMS
+    output = 'continuous_actions'  # the actor's ONNX output
+    actuation = 'position'
+
     def __init__(self, model, data, manifest_path, native_path):  # noqa: D107 - see the module docstring
         import mujoco
         import onnxruntime
 
         self.mj, self.model, self.data = mujoco, model, data
         manifest = yaml.safe_load(Path(manifest_path).read_text())
-        if manifest.get('schema_version') != 1 or manifest.get('controller') != 'playground':
-            raise ValueError('Not a MuJoCo Playground native locomotion contract')
+        if manifest.get('schema_version') != 1 or manifest.get('controller') != self.controller:
+            raise ValueError('Not a %s native locomotion contract' % self.controller)
         if Path(native_path).resolve() != Path(manifest['native_model']).resolve():
             raise ValueError('Policy must use its exact upstream native robot model')
         for resource in manifest['resources']:
@@ -76,10 +81,8 @@ class NativePlaygroundPolicy(NativeUnitreePolicy):
                     or model.actuator_trntype[actuator] != mujoco.mjtTrn.mjTRN_JOINT
                     or model.actuator_trnid[actuator, 0] != joint
                     or model.actuator_gaintype[actuator] != mujoco.mjtGain.mjGAIN_FIXED
-                    or model.actuator_biastype[actuator] != mujoco.mjtBias.mjBIAS_AFFINE
-                    or model.actuator_gainprm[actuator, 0] <= 0
-                    or model.actuator_biasprm[actuator, 1] != -model.actuator_gainprm[actuator, 0]):
-                raise ValueError('Policy requires the original position actuators')
+                    or not self.original_actuator(actuator)):
+                raise ValueError('Policy requires the original %s actuators' % self.actuation)
         self.actuators = np.array(actuators, dtype=int)
         free = [j for j in range(model.njnt) if model.jnt_type[j] == mujoco.mjtJoint.mjJNT_FREE]
         if not free:
@@ -90,8 +93,8 @@ class NativePlaygroundPolicy(NativeUnitreePolicy):
         self.nominal = self.vector(manifest['nominal'], 'nominal')
         self.observed = np.array([name not in manifest.get('masked_joints', []) for name in self.names])
         self.terms = list(manifest['observation'])
-        if len(set(self.terms)) != len(self.terms) or not set(self.terms) <= set(TERMS):
-            raise ValueError('Unsupported Playground observation layout')
+        if len(set(self.terms)) != len(self.terms) or not set(self.terms) <= set(self.terms_known):
+            raise ValueError('Unsupported %s observation layout' % self.controller)
         self.gait = manifest.get('gait')
         if ('phase' in self.terms) != bool(self.gait):
             raise ValueError('The gait clock and the phase observation belong together')
@@ -99,10 +102,11 @@ class NativePlaygroundPolicy(NativeUnitreePolicy):
         if (self.command_limits.shape != (3,) or not np.all(np.isfinite(self.command_limits))
                 or np.any(self.command_limits <= 0)):
             raise ValueError('Invalid velocity command contract')
-        self.action_scale = float(manifest['action_scale'])
+        self.action_scale = np.asarray(manifest['action_scale'], dtype=float)    # one, or one per joint
         self.dt = float(manifest['simulation_dt'])
         self.decimation = int(round(manifest['control_dt'] / self.dt))
-        if (self.action_scale <= 0 or not 0 < self.dt < .01 or self.decimation < 1
+        if (self.action_scale.shape not in ((), (self.count,)) or np.any(self.action_scale < 0)
+                or not np.any(self.action_scale > 0) or not 0 < self.dt < .01 or self.decimation < 1
                 or not math.isclose(self.decimation * self.dt, manifest['control_dt'])):
             raise ValueError('Invalid native policy cadence or action scale')
         self.model.opt.timestep = self.dt
@@ -110,8 +114,7 @@ class NativePlaygroundPolicy(NativeUnitreePolicy):
         self.max_tilt = float(manifest.get('max_tilt_rad', .9))
         if not 0 < self.timeout <= 2 or not 0 < self.max_tilt < math.pi / 2:
             raise ValueError('Invalid watchdog or fall threshold')
-        self.linvel, self.gyro = (model.sensor(manifest['sensors'][key]).id for key in ('linvel', 'gyro'))
-        self.imu = model.site(manifest['sensors']['imu_site']).id
+        self.find_sensors(manifest)
         options = onnxruntime.SessionOptions()
         options.intra_op_num_threads = options.inter_op_num_threads = 1
         self.policy = onnxruntime.InferenceSession(manifest['checkpoint'], options,
@@ -122,6 +125,16 @@ class NativePlaygroundPolicy(NativeUnitreePolicy):
         if self.observe(np.zeros(3)).size != width:
             raise ValueError('The policy expects %s observations, the contract gives %d'
                              % (width, self.observe(np.zeros(3)).size))
+
+    def original_actuator(self, actuator):
+        gain, bias = self.model.actuator_gainprm[actuator, 0], self.model.actuator_biasprm[actuator, 1]
+        return (self.model.actuator_biastype[actuator] == self.mj.mjtBias.mjBIAS_AFFINE
+                and gain > 0 and bias == -gain)
+
+    def find_sensors(self, manifest):
+        sensors = manifest['sensors']
+        self.linvel, self.gyro = (self.model.sensor(sensors[key]).id for key in ('linvel', 'gyro'))
+        self.imu = self.model.site(sensors['imu_site']).id
 
     def reset(self):
         super().reset()
@@ -176,7 +189,7 @@ class NativePlaygroundPolicy(NativeUnitreePolicy):
             obs = self.observe(command)
             if not np.all(np.isfinite(obs)):
                 raise ValueError('Non-finite observation')
-            output = self.policy.run(['continuous_actions'], {'obs': obs[None]})[0]
+            output = self.policy.run([self.output], {'obs': obs[None]})[0]
             self.action = self.vector(output.reshape(-1), 'policy action')
             self.target = self.nominal + self.action * self.action_scale
         except Exception as exc:

@@ -37,6 +37,9 @@ def catalog():
     ('policy_pnd_adam_lite', 'Legged robots', 'Two legs'),
     ('policy_isaaclab_spot', 'Legged robots', 'Four legs'),
     ('policy_isaaclab_anymal_c', 'Legged robots', 'Four legs'),
+    ('policy_lab_barkour_vb', 'Legged robots', 'Four legs'),
+    ('policy_lab_op3', 'Legged robots', 'Two legs'),
+    ('policy_toddlerbot_2xc', 'Legged robots', 'Two legs'),
 ])
 def test_reviewed_families_have_specific_structural_labels(catalog, model, category, subtype):
     taxonomy, _profiles = catalog
