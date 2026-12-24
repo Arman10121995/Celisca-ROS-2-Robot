@@ -1728,10 +1728,9 @@ def _build_simulation_actions(context):
                     "spawn_y": spawn_y,
                     "spawn_z": spawn_z,
                     "spawn_yaw": spawn_yaw,
-                    # Placed-fallen-pose spawn attitude; MuJoCo-only, since the
-                    # other backends spawn blind and never place a tilted root.
+                    # Placed-fallen-pose spawn attitude; PyBullet takes yaw only.
                     **({"spawn_pitch": spawn_pitch, "spawn_roll": spawn_roll}
-                       if simulator == "mujoco" else {}),
+                       if simulator != "pybullet" else {}),
                     # Gazebo + legged policy: start paused and step only once
                     # the PD controller is configured (no limp fall at spawn).
                     **({"paused": "true", "unpause_when_active": "legged_pd_controller"}
@@ -1792,9 +1791,9 @@ def _build_simulation_actions(context):
                              context, "go2_perturbation_duration_s"),
                          "perturbation_axis": _launch_value(
                              context, "go2_perturbation_axis")}
-                       # Also for a trained legged policy on MuJoCo (the
-                       # R5.2 get-up screen's 60 N collapse).
-                       if go2_controller_active or (legged_active and simulator == "mujoco") else {}),
+                       # Also for a trained legged policy (the R5.2 get-up
+                       # screen's pushes).
+                       if go2_controller_active or (legged_active and simulator != "pybullet") else {}),
                     **({"physics_timestep": _launch_value(
                         context, "bhl_physics_timestep")}
                        if bhl_policy_active else {}),
@@ -2262,8 +2261,8 @@ def generate_launch_description():
                         "R5.2 sweep-fitted candidate and remains experimental."),
         DeclareLaunchArgument(
             "go2_perturbation_force_n", default_value="0.0",
-            description="Opt-in Go2 MuJoCo body-frame force pulse in newtons; "
-                        "0.0 disables the diagnostic perturbation."),
+            description="Force pulse on the base of the Go2 or of a robot on a legged policy, in newtons "
+                        "(MuJoCo, Isaac, Gazebo); 0.0 disables it."),
         DeclareLaunchArgument(
             "go2_perturbation_start_s", default_value="0.0",
             description="Simulation-time start of the Go2 force pulse in seconds."),
@@ -2272,7 +2271,7 @@ def generate_launch_description():
             description="Duration of the Go2 force pulse in seconds; 0.0 disables it."),
         DeclareLaunchArgument(
             "go2_perturbation_axis", default_value="1",
-            description="Go2 body-frame force axis: 0=x, 1=y, 2=z."),
+            description="World axis of the force pulse: 0=x, 1=y, 2=z."),
         DeclareLaunchArgument(
             "enable_fall_recovery", default_value="false",
             description="Opt-in experimental Go2 re-stand attempt after a "
@@ -2568,13 +2567,13 @@ def generate_launch_description():
             "spawn_pitch",
             default_value="0.0",
             description="Initial spawn pitch (rad) about body y. Nonzero places "
-                        "a settled fallen pose for get-up tests (MuJoCo).",
+                        "a settled fallen pose for get-up tests (not PyBullet).",
         ),
         DeclareLaunchArgument(
             "spawn_roll",
             default_value="0.0",
             description="Initial spawn roll (rad) about body x. Nonzero places "
-                        "a settled fallen pose for get-up tests (MuJoCo).",
+                        "a settled fallen pose for get-up tests (not PyBullet).",
         ),
         DeclareLaunchArgument(
             "initial_pose_x",

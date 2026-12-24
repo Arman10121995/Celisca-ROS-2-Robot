@@ -103,3 +103,44 @@ def test_scripted_actors_get_one_moving_collider_each(tmp_path, monkeypatch):
     plain = tmp_path / 'plain.world'
     plain.write_text('<sdf version="1.9"><world name="w"/></sdf>')
     assert load_launch().world_with_actor_colliders(str(plain)) == (str(plain), [])
+
+
+def test_force_pulse_world_names_the_model_and_keeps_the_default_systems(tmp_path, monkeypatch):
+    import xml.etree.ElementTree as ET
+    import ament_index_python.packages as packages
+    import pytest
+    (tmp_path / 'prefix/lib').mkdir(parents=True)
+    (tmp_path / 'prefix/lib/librobot_lab_force_pulse.so').touch()
+    monkeypatch.setattr(packages, 'get_package_prefix', lambda _name: str(tmp_path / 'prefix'))
+    world = tmp_path / 'plain.world'
+    world.write_text('<sdf version="1.9"><world name="plain"/></sdf>')
+    push = load_launch().world_with_force_pulse
+    plugins = ET.parse(push(str(world), 'go2', 600., 10., .2, 1)).getroot().findall('world/plugin')
+    assert [p.get('name') for p in plugins][-1] == 'robot_lab::ForcePulse' and len(plugins) == 4
+    assert {c.tag: c.text for c in plugins[-1]} == dict(model='go2', force='0 600 0', start='10', duration='0.2')
+    with pytest.raises(ValueError, match='perturbation_axis'):
+        push(str(world), 'go2', 600., 10., .2, 3)
+
+
+def test_go2_imu_reports_world_attitude():
+    """Fortress otherwise reports it relative to the spawn attitude: a Go2 spawned on its back read level."""
+    import xml.etree.ElementTree as ET
+    path = Path(__file__).resolve().parents[2] / 'robot_lab_robots/unitree/go2_description/xacro/go2_ros2_control.xacro'
+    imus = [sensor for sensor in ET.parse(path).iter('sensor') if sensor.get('type') == 'imu']
+    assert imus
+    for sensor in imus:
+        assert sensor.findtext('imu/orientation_reference_frame/localization') == 'ENU'
+
+
+def test_gazebo_unpause_is_repeated_when_a_step_batch_pauses_the_world_again():
+    path = (Path(__file__).resolve().parents[2] / 'robot_lab_description/scripts/gazebo_unpause_when_ready.py')
+    spec = importlib.util.spec_from_file_location('gazebo_unpause_when_ready', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    requests, seen = [], iter([4, 10, 260])   # still stepping; paused at the 10 requested; running
+
+    def control(world, request):
+        requests.append((world, request))
+    assert module.unpause('w', 10, control, lambda world: next(seen), wait_s=0.) == (True, 3)
+    assert requests == [('w', 'pause: false')] * 3
+    assert module.unpause('w', 10, control, lambda world: 10, tries=2, wait_s=0.) == (False, 2)

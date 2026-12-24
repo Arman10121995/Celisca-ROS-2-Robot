@@ -1,0 +1,52 @@
+{
+ "robot": "g1",
+ "variant": "get_up_v8",
+ "profile": "unitree_g1_29dof",
+ "upstream": "https://github.com/ovc24/g1-getup-rl",
+ "revision": "8f820f0c6b7d6b6ce35c8c27c06b248582e6c6ed",
+ "license": "MIT",
+ "upstream_path": "policy/getup_v8/exported/policy.onnx",
+ "onnx_sha256": "65f1025237422371fe4c52390db72e82035efa8ac12a8a40f7c2599dc29025de",
+ "input_width": 375,
+ "task": "get_up",
+ "settle": {
+  "still_s": 0.5,
+  "max_s": 3.0,
+  "max_gyro": 0.5,
+  "max_joint_velocity": 1.0
+ },
+ "ready": {
+  "max_gyro": 0.8,
+  "max_joint_error": 0.5,
+  "joints": [
+   "hip",
+   "knee",
+   "ankle"
+  ]
+ },
+ "retry_pose": {
+  "left_hip_pitch_joint": -1.46,
+  "left_hip_roll_joint": 1.99,
+  "left_hip_yaw_joint": 0.33,
+  "left_knee_joint": 0.66,
+  "left_ankle_pitch_joint": -0.53,
+  "left_ankle_roll_joint": 0.1,
+  "right_hip_pitch_joint": -1.7,
+  "right_hip_roll_joint": -1.93,
+  "right_hip_yaw_joint": -1.15,
+  "right_knee_joint": 1.16,
+  "right_ankle_pitch_joint": -0.36,
+  "right_ankle_roll_joint": -0.12,
+  "waist_yaw_joint": 0.03,
+  "left_shoulder_pitch_joint": -1.14,
+  "left_shoulder_roll_joint": 0.42,
+  "left_shoulder_yaw_joint": 0.53,
+  "left_elbow_joint": -0.27,
+  "left_wrist_roll_joint": -1.57,
+  "right_shoulder_pitch_joint": -0.76,
+  "right_shoulder_roll_joint": 0.83,
+  "right_shoulder_yaw_joint": 2.52,
+  "right_elbow_joint": 0.11,
+  "right_wrist_roll_joint": -0.51
+ }
+}

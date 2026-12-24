@@ -12,7 +12,7 @@ The screen records ``up_z`` and height at 10 Hz of sim time for
 ``--seconds``. It reports whether the robot fell, whether it then got up and
 stayed upright for ``--hold`` s, and how long that took. Use it with a
 launch that knocks the robot over (``go2_perturbation_force_n:=60``) or
-spawns it fallen (``spawn_roll:=1.57`` on MuJoCo):
+spawns it fallen (``spawn_roll:=1.57``; MuJoCo, Isaac or Gazebo):
 
   python3 scripts/run_with_launch.py --log run.log --warmup 30 --launch \\
     "robot_model:=unitree_go2 simulator:=mujoco mode:=loc map_name:=nav_empty legged_policy:=<dir> \\

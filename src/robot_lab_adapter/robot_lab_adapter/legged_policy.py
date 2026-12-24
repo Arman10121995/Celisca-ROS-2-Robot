@@ -50,6 +50,10 @@ POLICY_PROFILES = {'a1_legged_gym': 'unitree_a1', 'b2_robot_lab': 'unitree_b2',
                    'go2_moe_cts': 'unitree_go2', 'go2_himloco': 'unitree_go2', 'go2w_robot_lab': 'unitree_go2w',
                    'g1_robomimic_locomotion': 'unitree_g1_29dof'}
 
+# Installed get-up policies, for legged_recovery_policy (or alone as
+# legged_policy). They cannot walk, so they are nobody's default.
+GET_UP_POLICIES = {'go2_get_up': 'unitree_go2', 'g1_get_up': 'unitree_g1_29dof'}
+
 _TERMS_WITH_DOFS = ("dof_pos", "dof_vel", "actions")
 
 # Terrain heights around the base, as legged_gym's rough-terrain policies
@@ -139,6 +143,7 @@ class PolicyContract:
     num_observations: int = 0
     height_scan: Optional[dict] = None    # the HEIGHT_SCAN spec, when observed
     gait_hz: float = 0.0                  # frequency of the gait clock, when 'phase' is observed
+    history_fill: str = 'zero'            # history before the first observation: zeros, or that observation
     model_name: str = ''
     source: Dict[str, str] = field(default_factory=dict)
 
@@ -169,6 +174,9 @@ class PolicyContract:
         priority = str(merged.get('observations_history_priority', 'time'))
         if priority not in ('time', 'term'):
             raise ValueError('observations_history_priority must be time or term')
+        fill = str(merged.get('observations_history_fill', 'zero'))
+        if fill not in ('zero', 'first'):
+            raise ValueError('observations_history_fill must be zero or first')
         observations = list(merged['observations'])
         known = {'lin_vel', 'ang_vel', 'gravity_vec', 'commands', 'dof_pos', 'dof_vel', 'actions', 'height_scan',
                  'phase'}
@@ -195,6 +203,7 @@ class PolicyContract:
             num_observations=int(merged.get('num_observations', 0)),
             height_scan=dict(merged['height_scan']) if 'height_scan' in observations else None,
             gait_hz=float(merged['gait_hz']) if 'phase' in observations else 0.0,
+            history_fill=fill,
             model_name=str(merged.get('model_name', '')),
             source=dict(source or {}))
         if contract.dt <= 0 or contract.decimation < 1:
@@ -329,8 +338,9 @@ class LeggedPolicy:
         if not c.history:
             return frame
         if not self._history:
-            # rl_sar starts from a zeroed buffer; we match it.
-            self._history = [np.zeros_like(frame) for _ in range(self.history_length)]
+            # rl_sar starts from a zeroed buffer; Isaac Lab and mjlab repeat the first frame.
+            first = frame if c.history_fill == 'first' else np.zeros_like(frame)
+            self._history = [first for _ in range(self.history_length)]
         self._history = [frame] + self._history[:-1]
         if c.history_priority == 'time':
             return np.concatenate([self._history[step] for step in c.history])

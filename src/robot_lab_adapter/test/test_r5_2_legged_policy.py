@@ -9,6 +9,7 @@ checkpoint and requires ONNX Runtime (installed by both CI workflows).
 """
 
 import json
+import math
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -393,7 +394,7 @@ def test_gui_policy_mapping_matches_the_adapter():
 
 
 
-def test_recovery_policy_must_be_a_get_up_task_with_the_same_joints_and_timing():
+def test_recovery_policy_must_be_a_get_up_task_with_known_joints_and_the_same_timing():
     """Walk -> get-up handover (R5.2, 2026-11-17; other gains 2026-12-23)."""
     pytest.importorskip('trajectory_msgs')
     import dataclasses
@@ -413,6 +414,146 @@ def test_recovery_policy_must_be_a_get_up_task_with_the_same_joints_and_timing()
     # The default walk policy has softer gains.
     softer = _load('go2_moe_cts')
     assert recovery_mismatch(softer, get_up) == '' and not same_pd_law(softer, get_up)
+
+
+def test_bundled_get_up_policy_is_a_recovery_policy_and_no_default():
+    pytest.importorskip('trajectory_msgs')
+    from robot_lab_adapter.legged_policy import GET_UP_POLICIES
+    from robot_lab_adapter.legged_policy_controller import recovery_mismatch
+    for name, profile in GET_UP_POLICIES.items():
+        contract = _load(name)
+        assert contract.source['profile'] == profile and name not in POLICY_PROFILES
+        assert default_policy_for(profile) != name
+        assert recovery_mismatch(_load(default_policy_for(profile)), contract) == ''
+
+
+def test_a_stuck_get_up_takes_the_retry_pose_and_starts_again():
+    """A policy can lie motionless on its side (2026-12-24); after 5 s the legs move back for 0.8 s."""
+    pytest.importorskip('trajectory_msgs')
+    from types import SimpleNamespace
+    from robot_lab_adapter.legged_policy import LeggedPolicy
+    from robot_lab_adapter.legged_policy_controller import LeggedPolicyController, retry_pose_targets
+    policy = LeggedPolicy(_load('go2_get_up'), model_path=str(POLICY_ROOT / 'go2_get_up' / 'policy.onnx'))
+    pose = dict(zip(*(lambda t: (t.names, t.position))(retry_pose_targets(policy))))
+    assert pose['FL_thigh_joint'] == 2.6 and pose['RR_calf_joint'] == -2.6 and pose['FR_hip_joint'] == 0.
+    policy.contract.source.pop('retry_pose')
+    np.testing.assert_allclose(retry_pose_targets(policy).position, policy.targets().position)
+
+    resets, parameters = [], dict(get_up_retry_s=5.0, get_up_retry_pose_s=0.8)
+    node = SimpleNamespace(
+        attempt_since=10., pose_until=None, switches=[], recovery=SimpleNamespace(reset=lambda: resets.append(1)),
+        get_parameter=lambda name: SimpleNamespace(value=parameters[name]),
+        get_logger=lambda: SimpleNamespace(warn=lambda _text: None))
+    posing = []
+    for step in range(1300):
+        now = 10.+step*0.02
+        LeggedPolicyController.retry_get_up(node, now, 1.4)
+        posing.append(node.pose_until is not None)
+    starts = [round(10.+i*0.02, 2) for i in range(1, 1300) if posing[i] and not posing[i-1]]
+    assert starts[0] == pytest.approx(15., abs=0.03)
+    assert np.diff(starts) == pytest.approx([5.8]*(len(starts)-1), abs=0.05)
+    assert [s['to'] for s in node.switches] == ['retry']*len(starts) and len(resets) in (2*len(starts), 2*len(starts)-1)
+
+
+def test_a_robot_that_got_up_and_wobbles_gets_a_full_attempt(monkeypatch):
+    """The attempt clock runs from the last upright moment (2026-12-24); before, a wobble met the retry pose at once."""
+    rclpy = pytest.importorskip('rclpy')
+    from robot_lab_adapter.legged_policy_controller import LeggedPolicyController
+    clock = [0.]
+    monkeypatch.setattr(LeggedPolicyController, 'now', lambda self: clock[0])
+    rclpy.init(args=['--ros-args', '-p', 'recovery_policy:=go2_get_up', '-p', 'policy:=go2_moe_cts'])
+    node = LeggedPolicyController()
+    try:
+        monkeypatch.setattr(node, 'publish', lambda targets: None)
+        names = node.policy.names
+        for step in range(700):                # down until 4.5 s, up for 0.5 s, then down again
+            clock[0] = step*.02
+            roll = 0. if 4.5 <= clock[0] < 5. else 1.5
+            node.on_joints(SimpleNamespace(name=names, position=list(node.contract.default_dof_pos), velocity=[0.]*len(names)))
+            node.on_imu(SimpleNamespace(
+                orientation=SimpleNamespace(w=math.cos(roll/2), x=math.sin(roll/2), y=0., z=0.),
+                angular_velocity=SimpleNamespace(x=0., y=0., z=0.)))
+            node.tick()
+        retries = [s['t'] for s in node.switches if s['to'] == 'retry']
+        assert retries and retries[0] == pytest.approx(10., abs=.1)
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()
+
+
+def test_g1_retry_pose_names_only_the_policys_joints_and_swings_the_legs_forward():
+    """The pose rolls the robot from its face onto its back, from where the policy gets up (2026-12-24)."""
+    contract = _load('g1_get_up')
+    pose = contract.source['retry_pose']
+    assert set(pose) == set(contract.training_joint_names())
+    assert pose['left_hip_pitch_joint'] < -1. and pose['right_hip_pitch_joint'] < -1.
+    assert pose['left_hip_roll_joint'] > 1. and pose['right_hip_roll_joint'] < -1.
+
+
+def test_g1_get_up_leaves_the_other_joints_to_the_walk_policy():
+    """The published 23-joint policy on the 29-joint G1 (2026-12-24)."""
+    pytest.importorskip('trajectory_msgs')
+    from robot_lab_adapter.legged_policy import LeggedPolicy
+    from robot_lab_adapter.legged_policy_controller import limp_targets, matched_targets, with_held_joints
+    main, own = _load('g1_robomimic_locomotion'), _load('g1_get_up')
+    policy = LeggedPolicy(own, model_path=str(POLICY_ROOT / 'g1_get_up' / 'policy.onnx'))
+    names = main.training_joint_names()
+    full = with_held_joints(policy.targets(), main)
+    held = set(names) - set(own.training_joint_names())
+    assert held == {'waist_roll_joint', 'waist_pitch_joint'} | {
+        '%s_wrist_%s_joint' % (side, axis) for side in ('left', 'right') for axis in ('pitch', 'yaw')}
+    assert sorted(full.names) == sorted(names) and full.names[:23] == own.training_joint_names()
+    rng = np.random.default_rng(1)
+    q, dq = rng.uniform(-1., 1., 29), rng.uniform(-5., 5., 29)
+    sent = matched_targets(full, names, main.rl_kp, main.rl_kd, q, dq)
+    for i, name in enumerate(names):
+        if name in held:
+            assert sent.position[i] == main.default_dof_pos[i]
+    limp = matched_targets(with_held_joints(limp_targets(policy), main), names, main.rl_kp, main.rl_kd, q, dq)
+    torque = dict(zip(names, main.rl_kp*(limp.position-q)-main.rl_kd*dq))
+    for name, kd in zip(own.training_joint_names(), own.rl_kd):
+        assert torque[name] == pytest.approx(-kd*dq[names.index(name)])
+
+
+def test_g1_get_up_history_starts_with_the_first_observation():
+    from robot_lab_adapter.legged_policy import LeggedPolicy, LeggedState
+    contract = _load('g1_get_up')
+    policy = LeggedPolicy(contract, model_path=str(POLICY_ROOT / 'g1_get_up' / 'policy.onnx'))
+    q = dict(zip(contract.training_joint_names(), contract.default_dof_pos))
+    state = LeggedState(q, dict.fromkeys(q, 0.), (1., 0., 0., 0.), (.1, .2, .3))
+    first = policy.observation(state, (0., 0., 0.))
+    assert first.shape == (375,)
+    np.testing.assert_allclose(first[:15], [.1, .2, .3]*5)
+    np.testing.assert_allclose(first[15:30], [0., 0., -1.]*5, atol=1e-9)
+    state.angular_velocity_body = (.4, .5, .6)
+    np.testing.assert_allclose(policy.observation(state, (0., 0., 0.))[:15], [.1, .2, .3]*4 + [.4, .5, .6])
+
+
+def test_g1_get_up_waits_for_a_still_robot_and_hands_back_near_the_default_pose():
+    pytest.importorskip('trajectory_msgs')
+    from types import SimpleNamespace
+    from robot_lab_adapter.legged_policy_controller import LeggedPolicyController, is_ready
+    contract = _load('g1_get_up')
+    names = contract.training_joint_names()
+    recovery = SimpleNamespace(contract=contract, names=names)
+
+    def attempt_after(moving_s):
+        node = SimpleNamespace(recovery=recovery, settle_since=0., still_since=None, attempt_since=0., switches=[])
+        for step in range(400):
+            node.joints = ({}, dict.fromkeys(names, 2. if step*.02 < moving_s else 0.))
+            LeggedPolicyController.settle(node, step*.02, (0., 0., 0.))
+            if node.settle_since is None:
+                return node.attempt_since
+    assert attempt_after(0.) == pytest.approx(.5, abs=.03)
+    assert attempt_after(1.) == pytest.approx(1.5, abs=.03)
+    assert attempt_after(100.) == pytest.approx(3., abs=.03)
+
+    pose = dict(zip(names, contract.default_dof_pos))
+    assert is_ready(recovery, (0., 0., 0.), pose)
+    assert not is_ready(recovery, (0., 1., 0.), pose)
+    assert not is_ready(recovery, (0., 0., 0.), dict(pose, left_knee_joint=1.5))
+    assert is_ready(recovery, (0., 0., 0.), dict(pose, left_elbow_joint=0.))
+    assert is_ready(SimpleNamespace(contract=_load('go2_get_up')), (0., 9., 0.), {})
 
 
 def test_matched_targets_give_the_recovery_policy_its_own_torque():

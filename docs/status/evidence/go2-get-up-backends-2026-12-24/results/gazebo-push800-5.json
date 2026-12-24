@@ -1,0 +1,70 @@
+{
+ "stand_height_m": 0.32,
+ "samples": 362,
+ "passed": true,
+ "controller": {
+  "state": "running",
+  "policy": "go2/moe_cts",
+  "recovery_policy": "lab_get_up_roll_go2_get_up_roll_r2",
+  "switches": [
+   {
+    "t": 10.24,
+    "to": "recovery",
+    "tilt_rad": 1.137
+   },
+   {
+    "t": 13.52,
+    "to": "main",
+    "tilt_rad": 0.038
+   }
+  ]
+ },
+ "start": {
+  "t": 0.02,
+  "up_z": 1.0,
+  "height": 0.4458,
+  "xy": [
+   -0.5,
+   -4.5
+  ]
+ },
+ "end": {
+  "t": 40.02,
+  "up_z": 0.9948,
+  "height": 0.347,
+  "xy": [
+   -1.728,
+   5.705
+  ]
+ },
+ "fell": true,
+ "min_up_z": -0.935,
+ "min_height_m": 0.1186,
+ "fell_at_s": 10.34,
+ "got_up": true,
+ "upright_at_s": 12.54,
+ "time_to_get_up_s": 2.2,
+ "upright_at_end": true,
+ "walked_m": 1.323,
+ "drive": {
+  "command_mps": 0.3,
+  "start": {
+   "t": 13.92,
+   "up_z": 0.9954,
+   "height": 0.3299,
+   "xy": [
+    -0.553,
+    5.031
+   ]
+  },
+  "end": {
+   "t": 18.98,
+   "up_z": 0.991,
+   "height": 0.3476,
+   "xy": [
+    -1.704,
+    5.683
+   ]
+  }
+ }
+}

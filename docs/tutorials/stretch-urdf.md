@@ -118,8 +118,7 @@ Measured on the final model ([receipt](../status/evidence/r59-stretch-grasp-2026
 `/cmd_vel` and arm commands refused, and once from the GUI on each.
 
 With Nav2 for both drive legs (Navigation mode), use the walled variant of
-the lab. In the open lab most lidar beams hit nothing and AMCL drifts
-about 0.3 m:
+the lab or the open one:
 
 ```bash
 ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_hello_stretch3 \
@@ -132,6 +131,13 @@ This passed 3/3 on PyBullet (128-141 s) and 3/3 on Isaac (about 160 s).
 The fetch waits until Nav2 reports active, and the loaded leg first backs
 off 1.0 m along the table (`mobile.nav2_back_off`) so Nav2 starts clear of
 it.
+
+For the open lab use `map_name:=mobile_fetch_lab`. Most lidar beams hit
+nothing there, so AMCL loads its own settings for this robot and map
+(`robot_lab_localization/config/robots/asset_hello_stretch3/mobile_fetch_lab.yaml`).
+With camera poses (below) this passed 3/3 on PyBullet (139-142 s) and 3/3
+on Isaac (164-169 s), with AMCL within 53 mm. Docking at the tables steers by the
+simulator's pose in both labs.
 
 For the block pose from the head camera instead of the simulator, add
 `--pose-source rgbd` (or choose the camera source in the GUI's pick

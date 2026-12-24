@@ -103,6 +103,26 @@ def _isaac_quat_from_yaw(yaw):
     return (math.cos(yaw / 2.0), 0.0, 0.0, math.sin(yaw / 2.0))
 
 
+def _spawn_quaternion(cfg):
+    """Scalar-first spawn attitude: Rz(yaw) * Ry(pitch) * Rx(roll), as on MuJoCo."""
+    pitch, roll = (float(cfg.get("spawn_" + key, 0.0)) for key in ("pitch", "roll"))
+    quaternion = _isaac_quat_from_yaw(float(cfg.get("spawn_yaw", 0.0)))
+    if pitch:
+        quaternion = _multiply_wxyz(quaternion, (math.cos(pitch / 2.0), 0.0, math.sin(pitch / 2.0), 0.0))
+    if roll:
+        quaternion = _multiply_wxyz(quaternion, (math.cos(roll / 2.0), math.sin(roll / 2.0), 0.0, 0.0))
+    return quaternion
+
+
+def _perturbation_force(perturbation, now):
+    """World-frame force of the configured pulse at sim time *now*, or None outside it."""
+    force, start, duration = (float(perturbation.get(key, 0.0)) for key in ("force_n", "start_s", "duration_s"))
+    if not (force > 0.0 and duration > 0.0 and start <= now < start + duration):
+        return None
+    axis = int(perturbation.get("axis", 1))
+    return [force if index == axis else 0.0 for index in range(3)]
+
+
 def _ros_quat_from_isaac(quaternion):
     """Isaac's scalar-first (w, x, y, z) as ROS (x, y, z, w).
 
@@ -199,12 +219,46 @@ def _articulation_root_body(robot):
 def _spawn_body_pose(cfg, root_body):
     """Translate the requested URDF-root pose to PhysX's root rigid body."""
     position = [float(cfg.get("spawn_" + axis, 0.0)) for axis in "xyz"]
-    quaternion = _isaac_quat_from_yaw(float(cfg.get("spawn_yaw", 0.0)))
+    quaternion = _spawn_quaternion(cfg)
     offset = cfg.get("root_offsets", {}).get(root_body)
     if offset is not None:
         position, _ = _mounted_origin_and_yaw(position, quaternion, offset)
         quaternion = _multiply_wxyz(quaternion, offset[1])
     return position, quaternion
+
+
+def _prepare_perturbation(cfg, robot, stage):
+    """A function applying the configured force pulse to the root body before a step, or None."""
+    perturbation = cfg.get("perturbation") or {}
+    if robot is None or not (float(perturbation.get("force_n", 0.0)) > 0.0
+                             and float(perturbation.get("duration_s", 0.0)) > 0.0):
+        return None
+    import carb
+    import numpy as np
+    from omni.physx import get_physx_simulation_interface
+    from pxr import PhysicsSchemaTools, UsdPhysics, UsdUtils
+    name = _articulation_root_body(robot)
+    prims = [prim for prim in stage.Traverse()
+             if prim.GetName() == name and prim.HasAPI(UsdPhysics.RigidBodyAPI)]
+    if not prims:
+        raise RuntimeError("No rigid body %r for the force pulse" % name)
+    body = PhysicsSchemaTools.sdfPathToInt(prims[0].GetPath())
+    stage_id = UsdUtils.StageCache.Get().GetId(stage).ToLongInt()
+    simulation = get_physx_simulation_interface()
+    view = robot._articulation_view
+    coms, _ = view.get_body_coms(body_indices=np.array([view.get_body_index(name)]))
+    com = [[float(v) for v in np.asarray(coms, dtype=float).reshape(-1, 3)[0]], (1.0, 0.0, 0.0, 0.0)]
+    _emit({"event": "log", "msg": "Force pulse on %s: %s" % (name, json.dumps(perturbation))})
+
+    def step(now):
+        force = _perturbation_force(perturbation, now)
+        if force is None:
+            return
+        position, quaternion = robot.get_world_pose()
+        point, _ = _mounted_origin_and_yaw(position, quaternion, com)
+        simulation.apply_force_at_pos(stage_id, body, carb.Float3(*force), carb.Float3(*point), "Force")
+
+    return step
 
 
 def _prepare_scan(cfg, dt, robot, stage):
@@ -2343,8 +2397,7 @@ def _run_stage(app, reader, cfg, state):
                    % (1.0 / dt, armature, "explicit DC motor" if explicit else "implicit", pd_joints)})
 
         from isaacsim.core.api.robots import Robot
-        syaw = float(cfg.get("spawn_yaw", 0.0))
-        orn = _isaac_quat_from_yaw(syaw)
+        orn = _spawn_quaternion(cfg)
         robot = Robot(
             prim_path=str(root_prim.GetPath()), name=robot_name,
             position=(float(cfg.get("spawn_x", 0.0)),
@@ -2481,6 +2534,7 @@ def _run_stage(app, reader, cfg, state):
                    % (len(dc_motor), sorted({round(j[5], 2) for j in dc_motor}))})
     if articulation_joints:
         hold_joints = False  # articulated servos hold selected joints; casters stay free
+    perturb = None if robot_free else _prepare_perturbation(cfg, robot, stage_utils.get_current_stage())
     articulation_watchdog_hold = None
     parking = ParkedWheelHold(cfg['drive_wheel_joints'], dof_names) if cfg.get('park_wheels') else None
     hold_pose = None
@@ -2632,6 +2686,8 @@ def _run_stage(app, reader, cfg, state):
             grip_contacts.begin_step()
         if actors:
             _move_actors(actors, sim_step * dt)
+        if perturb is not None:
+            perturb(sim_step * dt)
         camera_active = camera is not None and (not on_demand or reader.camera_demand)
         camera_due = camera_active and (sim_step + 1) % camera['every'] == 0
         wrist_due = False

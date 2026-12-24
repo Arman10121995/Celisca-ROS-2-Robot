@@ -277,8 +277,10 @@ def build_model_xml(robot, contract, armature=0.01, terrain='flat', roughness=0.
         mjcf = native_plant(os.path.join(os.path.dirname(profile['native_mjcf']), native['model']), contract,
                             native.get('colliding'))
     else:
-        urdf = _xacro_to_urdf(os.path.join(get_package_share_directory(profile['package']), profile['xacro']))
-        mjcf = _build_mjcf_from_urdf(urdf, _package_map(urdf), robot_name=robot)
+        model = os.path.join(get_package_share_directory(profile['package']), profile['xacro'])
+        urdf = _xacro_to_urdf(model)
+        # Relative mesh names (the G1's) resolve against the URDF's own directory, as in the bridge.
+        mjcf = _build_mjcf_from_urdf(urdf, _package_map(urdf), robot_name=robot, base_dir=os.path.dirname(model))
         if 'fallback_robot' in mjcf:
             raise RuntimeError('MuJoCo could not import %s' % robot)
         mjcf = JointPDCommand(mujoco_pd_config(contract)).add_actuators(mjcf, armature)

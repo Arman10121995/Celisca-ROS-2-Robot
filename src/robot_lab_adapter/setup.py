@@ -27,10 +27,12 @@ setup(
          ['policies/rl_sar/%s/%s' % (name, item)
           for item in ('base.yaml', 'config.yaml', 'policy.onnx', 'source.json')])
         for name in ('a1_legged_gym', 'b2_robot_lab', 'go2w_robot_lab', 'go2_himloco',
-                     'g1_robomimic_locomotion', 'go2_moe_cts')
+                     'g1_robomimic_locomotion', 'go2_moe_cts', 'go2_get_up', 'g1_get_up')
     ] + [
         ('share/' + package_name + '/policies/rl_sar/go2_moe_cts',
          ['policies/rl_sar/go2_moe_cts/LICENSE']),
+        ('share/' + package_name + '/policies/rl_sar/g1_get_up',
+         ['policies/rl_sar/g1_get_up/LICENSE']),
         ('share/' + package_name + '/policies/bhl_firefighter_f3', [
             'policies/bhl_firefighter_f3/LICENSE',
             'policies/bhl_firefighter_f3/SOURCE.md',

@@ -94,6 +94,13 @@
         <always_on>true</always_on>
         <update_rate>200</update_rate>
         <topic>imu</topic>
+        <!-- World attitude; by default Gazebo reports it relative to the spawn attitude,
+             so a robot spawned on its back would read level. -->
+        <imu>
+          <orientation_reference_frame>
+            <localization>ENU</localization>
+          </orientation_reference_frame>
+        </imu>
       </sensor>
     </gazebo>
 

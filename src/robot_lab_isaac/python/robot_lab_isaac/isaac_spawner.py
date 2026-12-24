@@ -182,12 +182,28 @@ def _strip_gazebo_tags(urdf_text):
     return urdf_text
 
 
-def _portable_description(urdf_text, packages):
+def _absolutize_mesh_paths(urdf_text, base_dir):
+    """Anchor relative mesh names (Unitree's ``meshes/pelvis.STL``) to the model's directory.
+
+    The import copy is written to a temporary directory, where they name nothing
+    and the link is left without its shape.
+    """
+    def _repl(m):
+        path = m.group(2)
+        if not path or os.path.isabs(path) or re.match(r"[a-z]+://", path):
+            return m.group(0)
+        return m.group(1) + os.path.normpath(os.path.join(base_dir, path)) + m.group(3)
+    return re.sub(r'(<mesh\b[^>]*?\bfilename=")([^"]*)(")', _repl, urdf_text)
+
+
+def _portable_description(urdf_text, packages, base_dir=""):
     # Passive physics lives in Gazebo extensions too. Extract it before the
     # SDK import derivative removes ROS/Gazebo plugins and sensor declarations.
     from robot_lab_utils.urdf_inertia import isaac_source_mass
     from robot_lab_utils.urdf_springs import joint_springs
     springs = joint_springs(urdf_text)
+    if base_dir:
+        urdf_text = _absolutize_mesh_paths(urdf_text, base_dir)
     # PhysX invents a mass for a link with shapes but no <inertial>.
     return isaac_source_mass(_strip_gazebo_tags(_rewrite_package_uris(urdf_text, packages))), springs
 
@@ -339,6 +355,14 @@ class IsaacSpawner(Node):
         self.declare_parameter("spawn_y", 0.0)
         self.declare_parameter("spawn_z", 0.0)
         self.declare_parameter("spawn_yaw", 0.0)
+        # A placed fallen pose and one force pulse on the root body along a
+        # world axis (get-up tests), as on MuJoCo.
+        self.declare_parameter("spawn_pitch", 0.0)
+        self.declare_parameter("spawn_roll", 0.0)
+        self.declare_parameter("perturbation_force_n", 0.0)
+        self.declare_parameter("perturbation_start_s", 0.0)
+        self.declare_parameter("perturbation_duration_s", 0.0)
+        self.declare_parameter("perturbation_axis", 1)
         self.declare_parameter("gui", True)
         self.declare_parameter("hold_position", "false")
         # Learned-policy PD bridge (robot_lab_adapter.legged_policy): JSON
@@ -959,7 +983,8 @@ class IsaacSpawner(Node):
             rp = self.get_parameter("robot_package").value
             if rp and rp not in pkg_map:
                 pkg_map[rp] = get_package_share_directory(rp)
-            urdf, springs = _portable_description(urdf_text, pkg_map)
+            urdf, springs = _portable_description(
+                urdf_text, pkg_map, os.path.dirname(os.path.abspath(str(model))))
             self._urdf_text = urdf
             articulation_config = self.get_parameter('articulation_config').value
             if articulation_config:
@@ -1025,6 +1050,10 @@ class IsaacSpawner(Node):
             "spawn_y": float(self.get_parameter("spawn_y").value),
             "spawn_z": float(self.get_parameter("spawn_z").value),
             "spawn_yaw": float(self.get_parameter("spawn_yaw").value),
+            "spawn_pitch": float(self.get_parameter("spawn_pitch").value),
+            "spawn_roll": float(self.get_parameter("spawn_roll").value),
+            "perturbation": {key: self.get_parameter("perturbation_" + key).value
+                             for key in ("force_n", "start_s", "duration_s", "axis")},
             "gui": bool(gui and os.environ.get("DISPLAY")),
             "physics_rate": float(self.get_parameter("physics_rate").value),
             "joint_pd": self._policy_targets.config if self._policy_targets else None,

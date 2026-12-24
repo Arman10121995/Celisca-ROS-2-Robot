@@ -106,6 +106,39 @@ def world_with_seed(path, seed):
     return out
 
 
+def world_with_force_pulse(path, model, force_n, start_s, duration_s, axis):
+    """A copy of the world that pushes the model's base link once, along a world axis (R5.2 fall tests)."""
+    from ament_index_python.packages import get_package_prefix
+    library = os.path.join(get_package_prefix('robot_lab_maps'), 'lib', 'librobot_lab_force_pulse.so')
+    if not os.path.isfile(library):
+        raise RuntimeError('Build robot_lab_maps with the ignition-gazebo6 SDK for the force pulse system')
+    if int(axis) not in (0, 1, 2):
+        raise ValueError('perturbation_axis must be 0, 1 or 2')
+    root = ET.parse(path).getroot()
+    world = root.find('world')
+    if world is None:
+        raise ValueError('No <world> in ' + str(path))
+    if not world.findall('plugin'):
+        for filename, plugin_name in _DEFAULT_SYSTEMS:
+            ET.SubElement(world, 'plugin', filename=filename, name=plugin_name)
+    plugin = ET.SubElement(world, 'plugin', filename=library, name='robot_lab::ForcePulse')
+    ET.SubElement(plugin, 'model').text = str(model)
+    ET.SubElement(plugin, 'force').text = ' '.join('%g' % (float(force_n) if i == int(axis) else 0.) for i in range(3))
+    ET.SubElement(plugin, 'start').text = '%g' % float(start_s)
+    ET.SubElement(plugin, 'duration').text = '%g' % float(duration_s)
+    base = os.path.dirname(os.path.abspath(path))
+    for element in [*root.iter('uri'), *root.iter('filename')]:
+        value = (element.text or '').strip()
+        if value and not value.startswith('/') and not re.match(r'^[A-Za-z][A-Za-z0-9+.-]*:', value):
+            element.text = os.path.join(base, value)
+    text = ET.tostring(root, encoding='unicode')
+    out = os.path.join(tempfile.gettempdir(), 'robot_lab_world_push_%s_%s' % (
+        hashlib.sha256(text.encode('utf-8')).hexdigest()[:12], os.path.basename(path)))
+    if not os.path.exists(out):
+        Path(out).write_text(text, encoding='utf-8')
+    return out
+
+
 def world_with_actor_colliders(path):
     """A copy of the world where every scripted actor has a moving collision body (R6.2).
 
@@ -212,6 +245,15 @@ def generate_launch_description():
     spawn_y_arg = DeclareLaunchArgument(name="spawn_y", default_value="0.0")
     spawn_z_arg = DeclareLaunchArgument(name="spawn_z", default_value="0.0")
     spawn_yaw_arg = DeclareLaunchArgument(name="spawn_yaw", default_value="0.0")
+    spawn_pitch_arg = DeclareLaunchArgument(name="spawn_pitch", default_value="0.0")
+    spawn_roll_arg = DeclareLaunchArgument(name="spawn_roll", default_value="0.0")
+    perturbation_args = [
+        DeclareLaunchArgument("perturbation_force_n", default_value="0.0",
+                              description="Force pulse on the robot's base link in newtons; 0.0 disables it."),
+        DeclareLaunchArgument("perturbation_start_s", default_value="0.0"),
+        DeclareLaunchArgument("perturbation_duration_s", default_value="0.0"),
+        DeclareLaunchArgument("perturbation_axis", default_value="1", description="World axis: 0=x, 1=y, 2=z."),
+    ]
     robot_name_arg = DeclareLaunchArgument(
         name="robot_name", default_value="bumperbot",
         description="Name to use for the spawned Gazebo model and for sensor bridge prefixes"
@@ -636,6 +678,11 @@ def generate_launch_description():
             w, colliders = world_with_actor_colliders(w)
             print('[gazebo.launch] actor colliders: %s' % (', '.join(colliders) or 'none (no scripted actors)'))
 
+        push = {key: float(LaunchConfiguration('perturbation_' + key).perform(context))
+                for key in ('force_n', 'start_s', 'duration_s', 'axis')}
+        if push['force_n'] > 0. and push['duration_s'] > 0.:
+            w = world_with_force_pulse(w, LaunchConfiguration('robot_name').perform(context), **push)
+
         # Build GZ_SIM_RESOURCE_PATH (only executed for actual simulation)
         try:
             gazebo_models_share = get_package_share_directory("robot_lab_models")
@@ -812,6 +859,8 @@ def generate_launch_description():
                        "-x", LaunchConfiguration("spawn_x"),
                        "-y", LaunchConfiguration("spawn_y"),
                        "-z", LaunchConfiguration("spawn_z"),
+                       "-R", LaunchConfiguration("spawn_roll"),
+                       "-P", LaunchConfiguration("spawn_pitch"),
                        "-Y", LaunchConfiguration("spawn_yaw")],
             parameters=[{"use_sim_time": use_sim_time}]
         )]
@@ -839,6 +888,9 @@ def generate_launch_description():
         spawn_y_arg,
         spawn_z_arg,
         spawn_yaw_arg,
+        spawn_pitch_arg,
+        spawn_roll_arg,
+        *perturbation_args,
         robot_name_arg,
         robot_package_arg,
         gui_arg,

@@ -1,0 +1,35 @@
+{
+ "stand_height_m": 0.76,
+ "samples": 437,
+ "passed": false,
+ "controller": {
+  "state": "running",
+  "policy": "g1/robomimic/locomotion",
+  "recovery_policy": "get_up_v8",
+  "switches": []
+ },
+ "start": {
+  "t": 0.004,
+  "up_z": 1.0,
+  "height": 0.7804,
+  "xy": [
+   -0.5,
+   -3.0
+  ]
+ },
+ "end": {
+  "t": 50.064,
+  "up_z": 0.9999,
+  "height": 0.7601,
+  "xy": [
+   -0.159,
+   2.754
+  ]
+ },
+ "fell": false,
+ "min_up_z": 0.8487,
+ "min_height_m": 0.6388,
+ "note": "never fell",
+ "walked_m": null,
+ "drive_note": "never handed back to the main policy, or drive unfinished"
+}

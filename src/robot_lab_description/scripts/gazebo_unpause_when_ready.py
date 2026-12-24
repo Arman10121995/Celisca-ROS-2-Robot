@@ -18,7 +18,15 @@ paused, the spawners timed out and the Go2 never got its controller
 (2026-10-13).  So while it waits, the node steps the paused world by
 ``step_iterations`` at a time (a few milliseconds of simulated time per
 poll): the switches complete and the robot hardly moves.
+
+Gazebo pauses the world again when a requested batch of steps ends, so an
+unpause that arrives while the last batch still runs (the first camera
+render can hold it for a second) is lost although the service answers
+true: a Go2 world stayed at 0.02 s for its whole run (2026-12-24).  The
+node therefore repeats the unpause until the world has passed the steps
+it asked for.
 """
+import re
 import subprocess
 import time
 
@@ -33,6 +41,26 @@ def _world_control(world, request):
                '--timeout', '5000', '--req', request]
     done = subprocess.run(command, capture_output=True, text=True)
     return (done.stdout or done.stderr).strip()
+
+
+def _iterations(world):
+    done = subprocess.run(['ign', 'topic', '-e', '-n', '1', '-t', '/world/%s/stats' % world],
+                          capture_output=True, text=True, timeout=10.)
+    found = re.search(r'\biterations: (\d+)', done.stdout)
+    return int(found.group(1)) if found else 0
+
+
+def unpause(world, stepped, control=_world_control, iterations=_iterations, tries=30, wait_s=0.5):
+    """Unpause until the world runs past the ``stepped`` iterations requested; (running, unpause requests)."""
+    for attempt in range(1, tries + 1):
+        control(world, 'pause: false')
+        time.sleep(wait_s)
+        try:
+            if iterations(world) > stepped:
+                return True, attempt
+        except subprocess.TimeoutExpired:
+            pass
+    return False, tries
 
 
 def main():
@@ -64,9 +92,13 @@ def main():
                 reason = '%s is %s' % (controller, states[controller])
                 break
         time.sleep(0.2)
-    reply = _world_control(world, 'pause: false')
-    node.get_logger().info('unpaused world %s (%s, %d iterations stepped while waiting): %s' % (
-        world, reason, stepped, reply))
+    running, requests = unpause(world, stepped)
+    text = 'world %s (%s, %d iterations stepped while waiting, %d unpause request(s))' % (
+        world, reason, stepped, requests)
+    if running:
+        node.get_logger().info('unpaused ' + text)
+    else:
+        node.get_logger().error('still paused: ' + text)
     node.destroy_node()
     rclpy.shutdown()
 

@@ -48,3 +48,18 @@ def test_isaac_does_not_discard_malformed_physics_with_plugins():
     from robot_lab_isaac.isaac_spawner import _portable_description
     with pytest.raises(ValueError):
         _portable_description(URDF.replace('>450<', '>nan<'), {})
+
+
+@pytest.mark.integration
+def test_isaac_import_copy_names_the_models_own_meshes():
+    # The copy lives in a temporary directory; the G1 names its meshes relative to its URDF.
+    import re
+    from pathlib import Path
+    from robot_lab_isaac.isaac_spawner import _portable_description
+    model = Path(__file__).resolve().parents[2]/'robot_lab_robots/unitree/g1_description/g1_29dof.urdf'
+    imported, _ = _portable_description(model.read_text(), {}, str(model.parent))
+    meshes = re.findall(r'<mesh\b[^>]*filename="([^"]+)"', imported)
+    assert meshes and all(Path(m).is_absolute() and Path(m).is_file() for m in meshes)
+    kept = '<robot name="r"><mesh filename="file:///a/b.stl"/><mesh filename="/c/d.stl"/></robot>'
+    imported, _ = _portable_description(kept, {}, '/base')
+    assert 'file:///a/b.stl' in imported and '"/c/d.stl"' in imported

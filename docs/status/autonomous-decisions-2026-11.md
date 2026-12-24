@@ -583,3 +583,8 @@ choices.
 | 12-24 | R3.6 | Give the OP3 a gait clock and let only its legs move | Three runs without it learned only to stand |
 | 12-24 | R3.6 | Accept the remaining slow-speed and sideways gaps of these policies and document them | More fine-tuning brings little for a Display profile; nothing falls, and the limits are stated where the robots are documented |
 | 12-24 | R3.6 | Use ToddlerBot's checkpoint from the project's public Google Drive folder, download-only | It has no licence file of its own, so the lab does not redistribute it |
+| 12-24 | R5.2 | Retry a failed get-up from a different pose after 5 s, without a limit on the number of attempts | A robot on the ground loses nothing by trying again; the three failed December 23 runs stopped after one attempt |
+| 12-24 | R5.2 | Use g1-getup-rl's `getup_v8` (MIT) for the G1 | Published, MIT, small and in a contract the adapter can express. NVIDIA's Metatron-v1 needs staged goals and is 400 MB under NVIDIA's licence; HoST has no released checkpoint |
+| 12-24 | R5.2 | Add a lab-made retry pose to the G1 policy | From its front the policy alone never got up (0 of 6 probes) |
+| 12-24 | R5.2 | Repeat the G1's Isaac walking screens after fixing its missing collision shapes | Earlier G1 results on Isaac were measured without most of them |
+| 12-24 | R5.9 | Fix the Stretch 3's open-lab localization with an AMCL overlay for that robot and map, not with walls or wider limits | The map stays as it was for the TIAGo and F100 evidence. The beam model had already helped the F100 in its open lab |

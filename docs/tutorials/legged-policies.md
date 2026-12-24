@@ -284,43 +284,60 @@ flight may fail.
   value.
 - Stop/Space in the GUI still clears input state through the shared path.
 
-## Getting up after a fall (Go2, MuJoCo, experimental)
+## Getting up after a fall (Go2 and G1, experimental)
 
-A policy trained on a get-up task (`get_up`, `get_up_roll` in its
-`source.json`) acts at any tilt. For it, lying on its side or back is the
+A get-up policy acts at any tilt. For it, lying on its side or back is the
 starting state, so the tilt safe-stop does not apply; stale state still
 stops it.
 
-To recover from falls while walking, name a get-up policy. The Go2 then walks
-with its default policy, or with the one you name in `legged_policy`:
+To recover from falls while walking, name a get-up policy in
+`legged_recovery_policy`. Two are installed:
+
+| Robot | Get-up policy | Walking policy it was tested with | Simulators |
+|---|---|---|---|
+| Go2 | `go2_get_up` (trained in the lab) | `go2_moe_cts` (the default) | MuJoCo, Isaac, Gazebo |
+| G1 | `g1_get_up` ([g1-getup-rl](https://github.com/ovc24/g1-getup-rl), MIT) | `g1_robomimic_locomotion` | MuJoCo, Isaac |
+
+This run knocks the Go2 over and checks that it gets up and walks again:
 
 ```bash
 python3 scripts/run_with_launch.py --log run.log --warmup 3 --launch \
   "robot_model:=unitree_go2 simulator:=mujoco mode:=loc map_name:=nav_empty \
-   legged_recovery_policy:=/workspace/molar/robot_lab_runtime/training/go2_get_up_roll_r2/policy \
-   spawn_y:=-5.0 go2_perturbation_force_n:=600 go2_perturbation_start_s:=10 go2_perturbation_duration_s:=0.2" \
+   legged_recovery_policy:=go2_get_up spawn_y:=-4.5 \
+   go2_perturbation_force_n:=800 go2_perturbation_start_s:=10 go2_perturbation_duration_s:=0.2" \
   -- python3 scripts/screen_get_up.py --stand-height 0.32 --seconds 40 --drive 0.3
 ```
+
+For the G1, use `robot_model:=unitree_g1_29dof
+legged_policy:=g1_robomimic_locomotion legged_recovery_policy:=g1_get_up`,
+`--stand-height 0.76` and `--seconds 50`. To start on the ground instead of
+pushing, set the force to 0 and add `spawn_roll:=3.0` (Go2, on its back) or
+`spawn_pitch:=1.5` (G1, on its front). The `go2_perturbation_*` arguments
+push any robot on a legged policy.
 
 What happens:
 
 - **Fall:** past `legged_policy_fall_tilt_rad`, the get-up policy takes
-  over.
+  over. The G1 first goes limp until it lies still.
 - **Hand-back:** after 1 s within 0.35 rad of upright, the walking policy
-  resumes. `/legged_policy/status` lists each switch.
-- **Compatibility:** the two policies must share joints and timing, or the
-  controller refuses to start. Their PD gains may differ, except on wheeled
-  robots. The simulator then keeps the walking policy's gains, and the
-  controller shifts the get-up targets so the joint torque is the one the
-  get-up policy was trained with.
+  resumes. The G1's legs must also be close to their standing pose.
+- **Retry:** if the robot is still down after 5 s, the controller moves it to
+  a retry pose for 0.8 s and the get-up policy starts again. This repeats
+  until the robot is up. `/legged_policy/status` lists each switch and retry.
+- **Your own get-up policy:** give its directory instead of a name. It must
+  use the walking policy's timing and may drive fewer joints; the others hold
+  the walking pose. The controller refuses to start if the two do not
+  match. PD gains may differ, except on wheeled robots.
 - **The screen:** `screen_get_up.py` judges fall and get-up from
   `/odom/ground_truth`. `--drive` then checks that the robot walks again.
 
-Measured with the default walk (2026-12-23): it stayed up under 200 N and 400 N
-pushes. After 600 N and 800 N pushes it got up 11 times out of 12, and from
-its back 4 times out of 6. It walked again after all 15. In the other three runs it stayed
-down. With `legged_policy:=go2_himloco` it got up in all 5 falls.
-[Receipt](../status/evidence/go2-moe-cts-walk-2026-12-23/README.md).
+Measured on a flat, empty floor (2026-12-24):
+
+- **Go2:** up in all 18 falls, six per simulator, in 1.2–6.8 s, and walked
+  again each time ([receipt](../status/evidence/go2-get-up-backends-2026-12-24/README.md)).
+- **G1:** up in all 22 falls, in 3.5–21.8 s, and walked again each time. From
+  its front it always needs one to three retries
+  ([receipt](../status/evidence/g1-get-up-2026-12-24/README.md)).
 
 ## Berkeley Humanoid Lite (MuJoCo)
 
@@ -432,14 +449,15 @@ The walks above are flat-ground velocity screens; the navigation results
 are one seeded mission per cell on one flat map. These remain unqualified
 (task ledger R5.2 and R3.6):
 
-- terrain other than the measured flights; fall recovery beyond the MuJoCo Go2 runs above;
+- terrain other than the measured flights; fall recovery beyond the flat-floor Go2 and G1 runs above;
 - mapping beyond the one measured loop;
 - navigation beyond the cells measured above.
 
 Known limits:
 
 - `go2_himloco` does not turn on the spot, so the launch gives Nav2 forward curves with it.
-- Get-ups can fail: with the default walk, 3 of 18 runs stayed on the ground.
+- Getting up can take several attempts, up to 22 s for the G1. Falls against a wall, on stairs or
+  on a slope were not tested.
 - B2 overshoots and drifts in Isaac.
 - Only Go2's description has the ros2_control block Gazebo needs.
 - PyBullet and hardware have no actuation path for these policies; the

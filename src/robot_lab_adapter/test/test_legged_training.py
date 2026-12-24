@@ -21,7 +21,7 @@ if str(pkg) not in sys.path:
 
 from robot_lab_adapter.legged_policy import LeggedPolicy, LeggedState, PolicyContract  # noqa: E402
 from robot_lab_adapter.legged_training import (  # noqa: E402
-    OBSERVATIONS, TASKS, TRAINABLE, _quat_rotate_inverse, policy_config)
+    OBSERVATIONS, TASKS, TRAINABLE, _quat_rotate_inverse, build_model_xml, policy_config)
 from robot_lab_adapter.ppo import PPO, ActorCritic, export_onnx  # noqa: E402
 
 POLICY_ROOT = pkg / 'policies' / 'rl_sar'
@@ -339,6 +339,14 @@ def test_wheeled_walk_rewards_tracking_not_steps_and_holds_the_pose_only_without
     _, terms, _ = env._rewards(np.ones((2, env.num_feet)) * 10.)
     deviation = 0.2 * 12 * -2.0 * env.dt
     assert terms['stand_still_without_cmd'] == pytest.approx(deviation / 2)   # only the zero-command copy pays
+
+
+@pytest.mark.parametrize('robot', sorted(TRAINABLE))
+def test_training_model_has_the_robots_own_meshes(robot):
+    """The G1's relative mesh names were not found until 2026-12-24, and it trained with 25 mm boxes."""
+    pytest.importorskip('robot_lab_mujoco')
+    env = _env(robot)
+    assert 'placeholder_box' not in build_model_xml(robot, env.contract)
 
 
 def test_g1_humanoid_model_has_two_feet_and_its_contract_widths():

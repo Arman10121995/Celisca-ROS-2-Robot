@@ -1,0 +1,9 @@
+# The open fetch lab has no walls: 513 of 640 beams return nothing and two solid
+# tables supply the rest. First-hit ranges keep the pose off the tabletop's inside.
+amcl:
+  ros__parameters:
+    laser_model_type: "beam"
+    sigma_hit: 0.06
+    max_beams: 160
+    update_min_d: 0.04
+    update_min_a: 0.05

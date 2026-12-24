@@ -301,6 +301,22 @@ class IsaacQuaternionOrderTests(unittest.TestCase):
         self.assertEqual((1.0, 0.0, 0.0, 0.0),
                          self.runtime._isaac_quat_from_yaw(0.0))
 
+    def test_spawn_attitude_is_yaw_pitch_roll(self):
+        import numpy as np
+        from scipy.spatial.transform import Rotation
+        for yaw, pitch, roll in ((0., 0., 3.0), (0.7, -0.4, 1.57), (-2.5, 0.9, 0.)):
+            w, x, y, z = self.runtime._spawn_quaternion(dict(spawn_yaw=yaw, spawn_pitch=pitch, spawn_roll=roll))
+            np.testing.assert_allclose(Rotation.from_quat([x, y, z, w]).as_matrix(),
+                                       Rotation.from_euler("ZYX", [yaw, pitch, roll]).as_matrix(), atol=1e-12)
+        self.assertEqual(self.runtime._isaac_quat_from_yaw(0.7), self.runtime._spawn_quaternion(dict(spawn_yaw=0.7)))
+
+    def test_force_pulse_acts_along_its_axis_only_inside_its_window(self):
+        push = dict(force_n=600., start_s=10., duration_s=0.2, axis=1)
+        self.assertEqual([0., 600., 0.], self.runtime._perturbation_force(push, 10.0))
+        self.assertIsNone(self.runtime._perturbation_force(push, 9.99))
+        self.assertIsNone(self.runtime._perturbation_force(push, 10.2))
+        self.assertIsNone(self.runtime._perturbation_force({}, 0.0))
+
     def test_yaw_survives_the_round_trip_to_ros_order(self):
         import math
         for yaw in (0.0, 0.7, -2.5, math.pi / 2):

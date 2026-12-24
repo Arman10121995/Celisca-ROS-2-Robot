@@ -24,10 +24,16 @@ to the policy is trimmed by integral feedback from the measured world yaw
 rate, within the command limit (``YawRateTrim``); status reports it.
 
 Fall recovery: with ``recovery_policy`` (a get-up policy with the main
-policy's joints and timing), a tilt beyond ``fall_tilt_rad`` hands control to it instead of
+policy's timing, for all or some of its joints), a tilt beyond ``fall_tilt_rad`` hands control to it instead of
 SAFE_STOP. Once the body has stayed within ``recovered_tilt_rad`` for
 ``recovered_hold_s`` of sim time, the main policy resumes from a reset
-history. ``/legged_policy/status`` reports the active policy and switches.
+history. An attempt still down after ``get_up_retry_s`` is stuck: the legs
+take the policy's retry pose for ``get_up_retry_pose_s`` and it starts over
+(``retry_pose_targets``). ``/legged_policy/status`` reports the active policy and switches.
+The get-up policy's ``source.json`` can ask for more: ``settle`` (limp legs until the
+robot lies still, for a policy trained from robots at rest) and ``ready`` (hand back only
+once the body is slow and its joints are near the default pose). A joint that it does not
+drive holds the main policy's default pose (``with_held_joints``).
 The simulator keeps the main policy's PD gains and torque limits throughout.
 If the get-up policy was trained with other gains, its targets are shifted
 from the measured joint state so the simulator's law gives the trained
@@ -60,7 +66,7 @@ def recovery_mismatch(main, recovery):
     for name in SHARED_FIELDS:
         if not np.array_equal(np.asarray(getattr(main, name)), np.asarray(getattr(recovery, name))):
             return 'recovery policy %s differs from the main policy' % name
-    if sorted(main.training_joint_names()) != sorted(recovery.training_joint_names()):
+    if set(recovery.training_joint_names()) - set(main.training_joint_names()):
         return 'recovery policy joints differ from the main policy'
     if not same_pd_law(main, recovery):
         if len(main.wheel_indices) or len(recovery.wheel_indices):
@@ -82,6 +88,41 @@ def same_pd_law(main, recovery):
         for name in ('rl_kp', 'rl_kd'))
 
 
+def with_held_joints(targets, main):
+    """``targets`` plus the main policy's default pose and gains for each joint they lack."""
+    missing = [i for i, name in enumerate(main.training_joint_names()) if name not in targets.names]
+    if not missing:
+        return targets
+    names = main.training_joint_names()
+    return JointTargets(
+        targets.names + [names[i] for i in missing],
+        *(np.concatenate([own, np.asarray(held, float)[missing]]) for own, held in (
+            (targets.position, main.default_dof_pos), (targets.velocity, np.zeros(len(names))),
+            (targets.kp, main.rl_kp), (targets.kd, main.rl_kd), (targets.torque_limit, main.torque_limits))))
+
+
+def limp_targets(policy):
+    """No position gain, only the policy's damping."""
+    targets = policy.targets()
+    targets.kp = np.zeros_like(targets.kp)
+    return targets
+
+
+def is_still(settle, gyro, velocities):
+    """Whether the robot lies still, by a ``settle`` entry's ``max_gyro`` and ``max_joint_velocity``."""
+    return math.hypot(*gyro) < settle['max_gyro'] and max(map(abs, velocities)) < settle['max_joint_velocity']
+
+
+def is_ready(policy, gyro, positions):
+    """Whether the main policy can take over, by ``ready`` in the get-up policy's source.json, if any."""
+    ready = policy.contract.source.get('ready')
+    if not ready:
+        return True
+    off = [abs(positions[name]-default) for name, default in zip(policy.names, policy.contract.default_dof_pos)
+           if any(part in name for part in ready['joints'])]
+    return math.hypot(*gyro) < ready['max_gyro'] and max(off) < ready['max_joint_error']
+
+
 def matched_targets(targets, names, kp, kd, q, dq):
     """``targets`` in ``names`` order, for a simulator that runs gains ``kp``/``kd``.
 
@@ -97,6 +138,19 @@ def matched_targets(targets, names, kp, kd, q, dq):
     shifted = q+(own_kp*(position-q)-(own_kd-kd)*dq)/np.where(same, 1.0, kp)
     return JointTargets(list(names), np.where(same, position, shifted), velocity, kp, kd,
                         np.asarray(targets.torque_limit, float)[index])
+
+
+def retry_pose_targets(policy):
+    """Targets of the pose taken between two get-up attempts, with the get-up policy's gains.
+
+    ``retry_pose`` in the policy's source.json, by joint; the default pose for any other joint.
+    A policy can settle in a motionless pose on its side, and only another pose gets it out.
+    """
+    targets, pose = policy.targets(), policy.contract.source.get('retry_pose') or {}
+    targets.position = np.array([pose.get(name, value) for name, value in zip(targets.names, targets.position)], float)
+    return targets
+
+
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 
 from robot_lab_adapter.legged_policy import (
@@ -148,12 +202,17 @@ class LeggedPolicyController(Node):
         self.declare_parameter('recovery_policy', '')
         self.declare_parameter('recovered_tilt_rad', 0.35)
         self.declare_parameter('recovered_hold_s', 1.0)
+        # Successful get-ups took under 4 s (2026-12-23); a longer attempt is stuck.
+        self.declare_parameter('get_up_retry_s', 5.0)
+        self.declare_parameter('get_up_retry_pose_s', 0.8)
         self.declare_parameter('yaw_rate_trim_gain', -1.0)
         directory = policy_directory(self.get_parameter('policy').value)
         self.contract = PolicyContract.load(directory)
         self.policy = LeggedPolicy(self.contract, model_path=os.path.join(directory, 'policy.onnx'))
         self.get_up = self.contract.source.get('task') in GET_UP_TASKS
         self.recovery, self.recovering, self.upright_since, self.switches = None, False, None, []
+        self.attempt_since, self.pose_until = None, None
+        self.settle_since, self.still_since = None, None
         recovery_name = str(self.get_parameter('recovery_policy').value or '')
         if recovery_name and not self.get_up:
             recovery_directory = policy_directory(recovery_name)
@@ -251,6 +310,27 @@ class LeggedPolicyController(Node):
             self.recovery_targets, names, self.contract.rl_kp, self.contract.rl_kd,
             [self.joints[0][name] for name in names], [self.joints[1][name] for name in names]))
 
+    def retry_get_up(self, now, tilt):
+        """After an attempt of get_up_retry_s: the retry pose for a moment, then a fresh attempt."""
+        if self.pose_until is not None:
+            if now >= self.pose_until:
+                self.attempt_since, self.pose_until = now, None
+                self.recovery.reset()
+        elif now - self.attempt_since >= float(self.get_parameter('get_up_retry_s').value):
+            self.pose_until = now + float(self.get_parameter('get_up_retry_pose_s').value)
+            self.recovery.reset()
+            self.switches.append(dict(t=round(now, 3), to='retry', tilt_rad=round(tilt, 3)))
+            self.get_logger().warn('Still down (tilt %.2f rad): moving the legs and trying again' % tilt)
+
+    def settle(self, now, gyro):
+        """Limp until the robot has lain still for ``still_s``, or for ``max_s`` in all; then the attempt starts."""
+        settle = self.recovery.contract.source['settle']
+        still = is_still(settle, gyro, [self.joints[1][name] for name in self.recovery.names])
+        self.still_since = (now if self.still_since is None else self.still_since) if still else None
+        if (still and now - self.still_since >= settle['still_s']) or now - self.settle_since >= settle['max_s']:
+            self.settle_since, self.attempt_since = None, now
+            self.switches.append(dict(t=round(now, 3), to='attempt'))
+
     def _modes(self):
         wheels = set(self.contract.wheel_indices)
         return ['velocity' if i in wheels else 'position' for i in range(self.contract.num_dofs)]
@@ -286,13 +366,21 @@ class LeggedPolicyController(Node):
         if self.recovery is not None:
             if fallen and not self.recovering:
                 self.recovering, self.upright_since = True, None
+                self.attempt_since, self.pose_until = now, None
+                self.settle_since = now if self.recovery.contract.source.get('settle') else None
+                self.still_since = None
                 self.recovery.reset()
                 self.recovery_targets = None
                 self.switches.append(dict(t=round(now, 3), to='recovery', tilt_rad=round(tilt, 3)))
                 self.get_logger().warn('Fall (tilt %.2f rad): %s takes over' % (tilt, self.recovery_name))
+            elif self.recovering and self.settle_since is not None:
+                self.settle(now, gyro)
             elif self.recovering:
-                if tilt < float(self.get_parameter('recovered_tilt_rad').value):
+                if tilt < float(self.get_parameter('recovered_tilt_rad').value) \
+                        and is_ready(self.recovery, gyro, self.joints[0]):
                     self.upright_since = now if self.upright_since is None else self.upright_since
+                    # A robot that got up and wobbles gets a full attempt, not the retry pose at once.
+                    self.attempt_since, self.pose_until = now, None
                     if now - self.upright_since >= float(self.get_parameter('recovered_hold_s').value):
                         self.recovering = False
                         self.policy.reset()
@@ -300,6 +388,7 @@ class LeggedPolicyController(Node):
                         self.get_logger().info('Upright again: main policy resumes')
                 else:
                     self.upright_since = None
+                    self.retry_get_up(now, tilt)
         elif not self.get_up and fallen:
             self.state, self.reason = 'safe_stop', 'tilt %.2f rad exceeds the fall limit' % tilt
             self.standing()
@@ -312,7 +401,12 @@ class LeggedPolicyController(Node):
                                                      self.contract.policy_period)
         state = LeggedState(self.joints[0], self.joints[1], quaternion, gyro, height_scan=self.scan)
         try:
-            targets = (self.recovery if self.recovering else self.policy).step(state, command)
+            if self.recovering and self.settle_since is not None:
+                targets = limp_targets(self.recovery)
+            elif self.recovering and self.pose_until is not None:
+                targets = retry_pose_targets(self.recovery)
+            else:
+                targets = (self.recovery if self.recovering else self.policy).step(state, command)
         except (ValueError, RuntimeError) as exc:
             self.state, self.reason = 'safe_stop', 'policy failure: %s' % exc
             self.standing()
@@ -320,7 +414,7 @@ class LeggedPolicyController(Node):
         self.state = 'recovering' if self.recovering else 'running'
         self.steps += 1
         if self.recovering:
-            self.recovery_targets = targets
+            self.recovery_targets = with_held_joints(targets, self.contract)
             self.publish_recovery()
         else:
             self.publish(targets)

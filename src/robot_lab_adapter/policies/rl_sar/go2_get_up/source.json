@@ -1,0 +1,32 @@
+{
+ "robot": "go2",
+ "variant": "lab_get_up_roll_go2_get_up_roll_r2",
+ "profile": "unitree_go2",
+ "upstream": "robot_lab_adapter.legged_train",
+ "revision": "9c0df3d3",
+ "onnx_sha256": "74addce2bec345f7962b5f138e420a3ad974244659dba54b1653abd9c0c17f62",
+ "input_width": 45,
+ "trained_by": "robot_lab_adapter.legged_train",
+ "template_policy": "go2_himloco",
+ "task": "get_up_roll",
+ "iteration": 6000,
+ "environment_steps": 73728000,
+ "source_revision": "9c0df3d3",
+ "checkpoint": "training/go2_get_up_roll_r2/checkpoints/latest.pt (runtime directory)",
+ "exported": "2026-11-17T21:28:34",
+ "qualification": "trained in the MuJoCo training environment; launch evidence in docs/status/evidence/go2-get-up-backends-2026-12-24",
+ "retry_pose": {
+  "FL_hip_joint": 0.0,
+  "FL_thigh_joint": 2.6,
+  "FL_calf_joint": -2.6,
+  "FR_hip_joint": 0.0,
+  "FR_thigh_joint": 2.6,
+  "FR_calf_joint": -2.6,
+  "RL_hip_joint": 0.0,
+  "RL_thigh_joint": 2.6,
+  "RL_calf_joint": -2.6,
+  "RR_hip_joint": 0.0,
+  "RR_thigh_joint": 2.6,
+  "RR_calf_joint": -2.6
+ }
+}
