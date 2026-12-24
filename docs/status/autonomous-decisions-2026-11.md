@@ -597,3 +597,4 @@ choices.
 | 12-24 | R5.7 | Plan linkage grips from a measured table of gap and pad advance (`pad_reach`) | The 2F-85's pads move 14 mm along the tool while closing; the planner assumed they do not |
 | 12-24 | R5.7 | Use MuJoCo Menagerie's 2F-85 finger inertias and stiff couplings, only for this robot | The source URDF has none, and the cube slid up the pads. The values are Menagerie's, not measured |
 | 12-24 | R5.7 | Record the open finger position before the first closing command, for every robot | Taken later, a metered close had already ended on the object and Gazebo waited until the stage timed out |
+| 12-24 | R5.7 | Turn on Isaac's gravity compensation for the URDF Panda | Franka's controller compensates gravity. The sag had cost up to 6.7 mm and kept Home from settling |

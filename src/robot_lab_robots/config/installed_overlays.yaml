@@ -428,6 +428,9 @@ robots:
       # jumps to each 50 Hz reference within one step, which shook the same
       # part 14-24 degrees in the hand (2026-12-24).
       gazebo_smooth_servo: true
+      # Franka's controller carries the arm's weight. Without this the arm sags
+      # below its references on Isaac.
+      isaac_native_gravity_compensation: true
       joints:
         panda_joint1: {mode: position, lower: -2.8973, upper: 2.8973, effort: 87.0, max_velocity: 0.35, kp: 3480.0, kd: 74.619032}
         panda_joint2: {mode: position, lower: -1.7628, upper: 1.7628, effort: 87.0, max_velocity: 0.35, kp: 3480.0, kd: 74.619032}

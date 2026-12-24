@@ -474,6 +474,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 
 - **State:** partial · **Priority:** I7 · **Depends on:** R3.6, R2.2, R3.4
 - **Goal:** arms jog, plan (MoveIt) and pick/place real objects on every backend.
+- **2026-12-24:** the URDF Panda carries its own weight on Isaac. Its worst
+  placement error over 20 moves fell from 6.7 to 0.6 mm.
+  [Measured runs](docs/status/evidence/r57-panda-isaac-gravity-2026-12-24/README.md).
 - **2026-12-24:** the Robotiq 2F-85 on the FER, a linkage gripper, moved the
   cube to ten random targets on all four simulators, 40/40 within 2 mm. The
   planner now follows pads that travel on an arc.
