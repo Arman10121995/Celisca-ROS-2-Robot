@@ -435,9 +435,11 @@ def _add_mechanical_couplings(mjcf_text, contract):
     for follower, coupling in couplings.items():
         attrs = {"joint1": follower, "joint2": coupling["joint"],
                  "polycoef": "%.10g %.10g 0 0 0" % (coupling["offset"], coupling["multiplier"])}
-        if coupling.get('passive'):
+        if coupling.get('passive') or contract.config.get('mujoco_stiff_couplings'):
             # The unpowered followers must transmit the driver's force. The
             # default soft equality leaves these light links far behind it.
+            # It also let the Robotiq 2F-85's pads lean 1.6 degrees under
+            # their own squeeze, so they held a cube by one edge (2026-12-24).
             attrs.update(solref='0.004 1', solimp='0.9999 0.9999 0.001')
         ET.SubElement(equality, "joint", attrs)
     return ET.tostring(root, encoding="unicode")

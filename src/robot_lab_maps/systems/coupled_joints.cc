@@ -14,6 +14,8 @@
 // Without a <follower> it is a plain position servo with a finite gain:
 // Fortress's JointPositionController ignores p_gain with use_velocity_commands
 // and jumps to every new command within one step.
+// With <initial_position> (of the driver) the group starts there instead of at
+// zero, which lies outside some joints' ranges (the Franka FER's fourth).
 // With <grip_torsion> two prismatic fingers also get the torsional friction of
 // their grip while they squeeze; see grip_torsion.hh.
 #include <algorithm>
@@ -32,6 +34,7 @@
 #include <ignition/gazebo/components/ChildLinkName.hh>
 #include <ignition/gazebo/components/JointAxis.hh>
 #include <ignition/gazebo/components/JointPosition.hh>
+#include <ignition/gazebo/components/JointPositionReset.hh>
 #include <ignition/gazebo/components/JointType.hh>
 #include <ignition/gazebo/components/JointVelocityCmd.hh>
 #include <ignition/gazebo/components/Pose.hh>
@@ -71,6 +74,11 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
       add(follower->Get<std::string>("joint_name"), follower->Get<double>("multiplier", 1.0).first,
           follower->Get<double>("offset", 0.0).first);
     if (!(this->lower <= this->upper)) throw std::runtime_error("robot_lab::CoupledJoints: limits leave no room");
+    if (sdf->HasElement("initial_position")) {
+      this->initial = sdf->Get<double>("initial_position");
+      if (!(*this->initial >= this->lower && *this->initial <= this->upper))
+        throw std::runtime_error("robot_lab::CoupledJoints: initial_position outside the limits");
+    }
     this->gain = sdf->Get<double>("p_gain", this->gain).first;
     this->coupling = sdf->Get<double>("coupling_gain", this->coupling).first;
     this->speed = sdf->Get<double>("max_speed", 0.0).first;
@@ -86,6 +94,13 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
 
   void PreUpdate(const gz::UpdateInfo &info, gz::EntityComponentManager &ecm) override {
     if (info.paused) return;
+    if (this->initial) {
+      for (const auto &joint : this->joints)
+        ecm.SetComponentData<gz::components::JointPositionReset>(
+            joint.entity, {joint.offset + joint.multiplier * *this->initial});
+      this->initial.reset();
+      return;
+    }
     // Common coordinate: the least-squares driver position over the group.
     double sum = 0.0, weight = 0.0;
     std::vector<double> measured;
@@ -160,6 +175,7 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
   ignition::transport::Node node;
   std::mutex mutex;
   std::optional<double> target;
+  std::optional<double> initial;
   double gain{20.0};
   double coupling{200.0};
   double speed{0.0};

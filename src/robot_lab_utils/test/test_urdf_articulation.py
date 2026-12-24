@@ -490,3 +490,18 @@ def test_a_declared_coupling_tolerance_replaces_the_default(tmp_path):
     config['couplings'][follower]['tolerance'] = .2
     with pytest.raises(ValueError, match='tolerance'):
         URDFArticulation(config, URDF, model)
+
+
+def test_a_jaw_that_closes_with_its_shaft_angle_reads_narrowest_gap_first():
+    from robot_lab_utils.urdf_articulation import grip_aperture_interpolate, grip_aperture_samples
+    config = dict(joints=dict(knuckle=dict(lower=0., upper=.8)), grip_joints=['knuckle'],
+                  grip_aperture=dict(knuckle=[[0., .085], [.4, .045], [.8, .001]]))
+    samples = grip_aperture_samples(config, 'knuckle')
+    assert samples == ((.8, .001), (.4, .045), (0., .085))
+    assert grip_aperture_interpolate(.065, samples, by_gap=True) == pytest.approx(.2)
+    assert grip_aperture_interpolate(.2, samples) == pytest.approx(.065)
+    with pytest.raises(ValueError, match='calibrated grip stroke'):
+        grip_aperture_interpolate(.09, samples, by_gap=True)
+    config['grip_aperture']['knuckle'][1][1] = .09     # opens, then closes
+    with pytest.raises(ValueError, match='steadily'):
+        grip_aperture_samples(config, 'knuckle')

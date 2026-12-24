@@ -248,7 +248,7 @@ per joint (the display hold, on `/model/<robot>/joint/<joint>/cmd_pos`).
 That controller ignores its gain here and jumps to every new reference in one
 physics step, which shakes a held part. With `gazebo_smooth_servo: true` in
 the overlay the joints use the lab's own servo on the same topics. Only the
-Panda sets it so far.
+Panda and the FER with the 2F-85 set it so far.
 `urdf_gazebo_articulation.py` runs the same contract on them, and
 `gazebo_free_bodies.py` publishes the object truth. Mount arms above the
 floor: the UR10 lying at its zero pose chattered on floor contact.
@@ -288,6 +288,30 @@ It draws ten random targets and turns, and checks each resting pose against
 simulator truth (10 mm, 5 degrees). Use `--object pickup_cube --spread 0.08` on the
 **arm_pick_place_lab** map. Each part passed 10/10 on each of the four
 simulators ([receipt](../status/evidence/r57-repeat-offcentre-2026-12-24/README.md)).
+
+## Use a linkage gripper (Robotiq 2F-85 on the FER)
+
+`asset_robotiq_fer` is the FER arm with a 2F-85. Launch it in **Display** on
+**arm_pick_place_lab** with experimental profiles enabled, then pick and place
+as with the Panda. For repeated moves:
+
+```bash
+python3 scripts/arm_pick_place_repeat.py --robot asset_robotiq_fer --object pickup_cube --seed 1 --spread 0.08
+```
+
+It passed 10/10 on each of the four simulators
+([receipt](../status/evidence/r57-robotiq-pick-place-2026-12-24/README.md)).
+The GUI route is available but was not measured.
+
+To set up another gripper whose pads travel on an arc, copy these overlay
+settings from `asset_robotiq_fer`:
+
+- `grip_aperture`: driven joint angle and the gap between the pads.
+- `pad_reach`: gap and how far the pads have moved along the tool. Grasps are
+  planned at the gap that holds the object.
+- `mujoco_joint_armature` and `mujoco_stiff_couplings`: use them when the
+  source gives the finger joints no motor inertia. Without them a held cube
+  slid up the pads on MuJoCo.
 
 ## Fetch with TIAGo (mobile manipulation)
 

@@ -481,6 +481,19 @@ def test_gripper_presets_are_explicit_and_held_joints_are_excluded_from_plans(pa
     panel.pub.publish.assert_not_called()
 
 
+def test_gripper_opening_follows_a_jaw_that_closes_with_its_shaft_angle(panel, model):
+    config = dict(CONFIG, planning={'joints': [J1]}, grip_joints=[J2], grip_aperture={J2: [[0., .06], [.3, 0.]]})
+    panel.app._robot_config = lambda: {'articulation': config}
+    panel.joint_names = ()
+    panel.rebuild()
+    activate(panel, model)
+    opening, _feedback, _aperture, button = panel.grip_openings[J2]
+    panel.update_buttons()
+    opening.set(20.)
+    button.invoke()
+    assert json.loads(panel.pub.publish.call_args.args[0].data)['targets'][J2] == pytest.approx(.2)
+
+
 def test_pickup_preview_is_opt_in_and_drops_stale_frames(panel, model):
     pytest.importorskip('sensor_msgs.msg')
     pytest.importorskip('PIL.ImageTk')

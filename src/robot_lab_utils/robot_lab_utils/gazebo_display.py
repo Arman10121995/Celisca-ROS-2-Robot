@@ -23,11 +23,15 @@ adds, by editing the URDF text before it is spawned:
   and for every position joint of contracts that ask for it
   (``gazebo_smooth_servo``).
 
+``balance_inertias`` repairs link inertias Gazebo would refuse.
+
 Pure Python; the plugin blocks are inserted as text so the rest of the
 description is passed through byte for byte.
 """
 import re
 import xml.etree.ElementTree as ET
+
+import numpy as np
 
 JOINT_STATE_PUBLISHER = (
     '<gazebo><plugin filename="ignition-gazebo-joint-state-publisher-system" '
@@ -38,6 +42,7 @@ JOINT_STATE_PUBLISHER = (
 HOLD_GAIN = 20.0
 HOLD_MAX_SPEED = 5.0  # rad/s
 COUPLED_SPEED_FACTOR = 2.0  # coupled servo speed limit over the contract's rate limit
+INERTIA_MARGIN = 1e-8  # relative: a repaired inertia stays valid after rounding
 COUPLED_STOP_MARGIN = 0.0005  # m or rad: coupled joints are not commanded onto their stops
 
 
@@ -85,6 +90,9 @@ def mechanical_groups(articulation):
 
     ``gazebo_grip_torsion`` (m) gives a pair of coupled fingers the torsional
     friction DART's contacts lack; see ``systems/grip_torsion.hh``.
+
+    A driver the contract does not start at zero (``URDFArticulation.
+    spawn_positions``) gets its ``initial`` position.
     """
     articulation = articulation or {}
     groups = {}
@@ -105,7 +113,41 @@ def mechanical_groups(articulation):
         for name, spec in articulation['joints'].items():
             if name not in driven and spec['mode'] == 'position':
                 groups[name] = dict(max_speed=COUPLED_SPEED_FACTOR * float(spec['max_velocity']), followers={})
+    home = articulation.get('home') or {}
+    for name, group in groups.items():
+        lower, upper = (float(articulation['joints'][name].get(k, 0.)) for k in ('lower', 'upper'))
+        if not lower <= 0. <= upper or (articulation.get('spawn_at_home') and name in home):
+            group['initial'] = min(max(float(home.get(name, lower)), lower), upper)
     return groups
+
+
+def balance_inertias(urdf_text):
+    """``(urdf_text, {link: added kg m^2})`` with inertias no rigid body can have made valid.
+
+    Gazebo refuses a whole robot when one link's principal moments break the
+    triangle inequality, as the published Franka FER's fer_link4 does by 9 %.
+    The same moment is added about every axis, the least that satisfies it.
+    Text without such a link is returned unchanged.
+    """
+    try:
+        root = ET.fromstring(urdf_text)
+    except ET.ParseError:
+        return urdf_text, {}
+    added = {}
+    for link in root.findall('link'):
+        inertia = link.find('inertial/inertia')
+        if inertia is None:
+            continue
+        xx, yy, zz, xy, xz, yz = (float(inertia.get(k, 0.)) for k in ('ixx', 'iyy', 'izz', 'ixy', 'ixz', 'iyz'))
+        low, middle, high = np.linalg.eigvalsh([[xx, xy, xz], [xy, yy, yz], [xz, yz, zz]])
+        lack = high - low - middle
+        if low <= 0. or lack <= 1e-12 * high:
+            continue
+        lack += INERTIA_MARGIN * high
+        for key, value in (('ixx', xx), ('iyy', yy), ('izz', zz)):
+            inertia.set(key, '%.10g' % (value + lack))
+        added[link.get('name')] = float(lack)
+    return (ET.tostring(root, encoding='unicode') if added else urdf_text), added
 
 
 def add_display_plugins(urdf_text, hold=False, model_name='', groups=None, coupled_library=''):
@@ -137,6 +179,8 @@ def add_display_plugins(urdf_text, hold=False, model_name='', groups=None, coupl
             ET.SubElement(plugin, 'max_speed').text = '%g' % group['max_speed']
             if group['followers']:
                 ET.SubElement(plugin, 'stop_margin').text = '%g' % COUPLED_STOP_MARGIN
+            if group.get('initial') is not None:
+                ET.SubElement(plugin, 'initial_position').text = '%.10g' % group['initial']
             if group.get('grip_torsion'):
                 ET.SubElement(plugin, 'grip_torsion').text = '%g' % group['grip_torsion']
             for follower, (multiplier, offset) in group['followers'].items():

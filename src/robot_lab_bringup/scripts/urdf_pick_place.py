@@ -1491,7 +1491,7 @@ class PickPlace(Node):
         if not self.spec.aperture or stage['name'] != 'close':
             return goals
         if 'metered_close' not in stage:
-            low, high = self.spec.aperture[0][0], self.spec.aperture[-1][0]
+            low, high = sorted((self.spec.aperture[0][0], self.spec.aperture[-1][0]))
             measured = self.measured()
             stage['metered_close'] = {name: min(high, max(low, measured[name])) for name in goals}
         reference = stage['metered_close']
@@ -1773,7 +1773,9 @@ class PickPlace(Node):
                 return self._finish('failed', 'The base or payload moved while planning the arm route')
             task.pop('arm_plan_feedback')
         if _now() - self.state_at > STATE_STALE or self.state.get('fault'):
-            return self._finish('failed', 'articulation state stale or faulted: %s' % self.state.get('status'))
+            # A latched fault rejects every later command, so the status no longer names it.
+            return self._finish('failed', 'articulation state stale or faulted: %s' % (
+                self.state.get('fault') or self.state.get('status')))
         if _now() - self.truth_at > STATE_STALE or task['object'] not in self.truth:
             return self._finish('failed', 'Selected object pose is unavailable or stale')
         if obstacle := self._moved_compound(task):
@@ -1817,6 +1819,11 @@ class PickPlace(Node):
                 details += ' (pad loads left %.3f N, right %.3f N; maximum follower error %.4f rad)' % (
                     loads['left'], loads['right'], skew)
             return self._finish('failed', 'stage %s timed out%s' % (stage['name'], details))
+        if stage['name'] == 'close':
+            # Before the first closing command: a metered close only reaches
+            # _settled with the fingers already on the part.
+            measured = self.measured()
+            stage.setdefault('fingers_at_start', [measured[n] for n in self.spec.finger_joints])
         fingers = self._stage_fingers(stage)
         if task['step'] < len(stage['targets']):
             self._send(dict(stage['targets'][task['step']], **fingers))
@@ -2374,7 +2381,9 @@ class PickPlace(Node):
         self.cmd_pub.publish(message)
 
     def _settle_clock(self):
-        if self.steady_command_timer:
+        # The clock of the ticks and the stage deadline: in wall time a slow
+        # simulator (Gazebo at 0.4 of real time) fits fewer ticks into the still window.
+        if self.steady_command_timer or self.task.get('stage_started_sim', 0.) > 0.:
             return self._sim_seconds(), self.task['stage_started_sim']
         return _now(), self.task['stage_started']
 
@@ -2405,13 +2414,23 @@ class PickPlace(Node):
         while history and history[0][0] < now - FINGER_STILL_WINDOW:
             history.pop(0)
         spans = [max(v[k] for _t, v in history) - min(v[k] for _t, v in history) for k in range(len(self.spec.finger_joints))]
-        stopped = len(history) >= 3 and max(spans) < FINGER_STILL_SPAN
+        still = self._finger_still_span()
+        stopped = len(history) >= 3 and max(spans) < still
         # Fingers that never left their open position have not closed on anything
         # (Gazebo, 2026-12-24: 1.2 s of closing commands before the first motion).
         opened = stage.setdefault('fingers_at_start', history[-1][1])
         moved = stage['name'] != 'close' or any(
-            abs(value - start) > FINGER_STILL_SPAN for value, start in zip(history[-1][1], opened))
+            abs(value - start) > still for value, start in zip(history[-1][1], opened))
         return on_target or (stopped and moved and now - started > 1.0)
+
+    def _finger_still_span(self):
+        """FINGER_STILL_SPAN is a finger travel in metres. On a linkage it becomes
+        the shaft angle that changes the pad gap by as much at the steepest part
+        of the measured curve (Robotiq 2F-85: 4.4 mrad)."""
+        if not self.spec.pad_reach:
+            return FINGER_STILL_SPAN
+        curve = self.spec.aperture
+        return FINGER_STILL_SPAN / max(abs((b[1] - a[1]) / (b[0] - a[0])) for a, b in zip(curve, curve[1:]))
 
     def _arm_stopped(self, final):
         """The arm has held still within GRASP_ALIGN_STOPPED_TOLERANCE of its align
@@ -2553,7 +2572,11 @@ class PickPlace(Node):
             if self.spec.aperture:
                 # A width-targeted close stops at its target only when nothing is held.
                 target = self.spec.closing_targets(width)
-                gripping = all(measured[n] > target[n] + .003 for n in self.spec.finger_joints)
+                opening = 1. if self.spec.aperture[-1][0] > self.spec.aperture[0][0] else -1.
+                # On a linkage only the motor's shaft tells: its unloaded links
+                # reach their own targets while the pads hold the object.
+                fingers = self.finger_masters if self.spec.pad_reach else self.spec.finger_joints
+                gripping = all((measured[n] - target[n]) * opening > .003 for n in fingers)
             return dict(passed=gripping, finger_positions=[round(g, 4) for g in gaps],
                         reason='fingers closed past the object' if not gripping else '')
         if stage in ('lift', 'stow_for_carry'):

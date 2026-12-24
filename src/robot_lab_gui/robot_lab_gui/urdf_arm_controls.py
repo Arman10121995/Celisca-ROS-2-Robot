@@ -816,7 +816,8 @@ class UrdfArmControls(MolarControls):
             channels = self.channels() if enabled else {}
             for name, (_opening, feedback, aperture, _button) in self.grip_openings.items():
                 if name in channels:
-                    angle = max(aperture[0][0], min(aperture[-1][0], channels[name]['measured']))
+                    low, high = sorted((aperture[0][0], aperture[-1][0]))
+                    angle = max(low, min(high, channels[name]['measured']))
                     width = max(0., grip_aperture_interpolate(angle, aperture))*1000.
                     text = f'Estimated opening {width:.1f} mm'
                     contacts = self.state.get('grip_contacts', {}).get('normal_force_n', {})

@@ -80,7 +80,11 @@ def effort_budget(feedforward, limit):
 
 
 def grip_aperture_samples(config, joint):
-    """Validate one measured/CAD-mapped rotary jaw stroke, in radians and metres."""
+    """Validate one measured/CAD-mapped rotary jaw stroke, in radians and metres.
+
+    The samples follow the shaft angle; the gap may open or close with it (the
+    Robotiq 2F-85 closes). Returned narrowest gap first.
+    """
     calibration = config.get('grip_aperture', {})
     if not isinstance(calibration, dict):
         raise ValueError('Gripper aperture calibration must be keyed by the grip joint')
@@ -93,11 +97,12 @@ def grip_aperture_samples(config, joint):
                           or not math.isfinite(value) for value in pair) for pair in samples)):
         raise ValueError('Gripper aperture needs finite shaft and gap samples')
     spec = config['joints'][joint]
+    opening = 1. if samples[-1][1] > samples[0][1] else -1.
     if (joint not in config.get('grip_joints', ()) or samples[0][0] < spec['lower']
-            or samples[-1][0] > spec['upper'] or samples[-1][1] <= 0.
-            or any(a[0] >= b[0] or a[1] >= b[1] for a, b in zip(samples, samples[1:]))):
-        raise ValueError('Gripper aperture must increase within the declared grip joint stroke')
-    return tuple(tuple(pair) for pair in samples)
+            or samples[-1][0] > spec['upper'] or max(gap for _angle, gap in samples) <= 0.
+            or any(a[0] >= b[0] or (b[1] - a[1]) * opening <= 0. for a, b in zip(samples, samples[1:]))):
+        raise ValueError('Gripper aperture must rise or fall steadily within the declared grip joint stroke')
+    return tuple(tuple(pair) for pair in samples[::int(opening)])
 
 
 def grip_aperture_interpolate(value, samples, *, by_gap=False):
@@ -105,7 +110,7 @@ def grip_aperture_interpolate(value, samples, *, by_gap=False):
     index = int(by_gap)
     for start, end in zip(samples, samples[1:]):
         low, high = start[index], end[index]
-        if low <= value <= high:
+        if min(low, high) <= value <= max(low, high):
             ratio = (value-low)/(high-low)
             return start[1-index] + ratio*(end[1-index]-start[1-index])
     raise ValueError('Opening must stay within the calibrated grip stroke.')

@@ -998,7 +998,7 @@ def test_slow_fetch_retains_settling_samples_on_the_waypoint_clock(pick_place, m
     node.steady_command_timer = True
     node.task = {'stage_started': 8., 'stage_started_sim': 3.}
     node.measured = lambda: {'arm': .011, 'finger': .99}
-    node.spec = SimpleNamespace(pad_geoms=(), finger_joints=('finger',))
+    node.spec = SimpleNamespace(pad_geoms=(), finger_joints=('finger',), pad_reach=())
     stage = {'name': 'open', 'targets': [{'arm': .011}], 'finger_goal': {'finger': 1.}}
     node._sim_seconds = Mock(side_effect=[4.2, 4.3, 4.4, 4.2, 4.3, 4.4])
     assert [node._settled(stage) for _ in range(3)] == [False, False, True]

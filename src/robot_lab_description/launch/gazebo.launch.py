@@ -11,7 +11,7 @@ from pathlib import Path
 from ament_index_python.packages import get_package_share_directory
 
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction, SetEnvironmentVariable, TimerAction
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, LogInfo, OpaqueFunction, SetEnvironmentVariable, TimerAction
 from launch.conditions import IfCondition
 from launch.substitutions import Command, LaunchConfiguration, PathJoinSubstitution, PythonExpression
 from launch.launch_description_sources import PythonLaunchDescriptionSource
@@ -397,7 +397,8 @@ def generate_launch_description():
                 parameters=[{"robot_description": ParameterValue(urdf, value_type=str),
                              "use_sim_time": use_sim_time}])]
         from robot_lab_utils.gazebo_display import (
-            add_display_plugins, has_ros2_control, joint_state_topic)
+            add_display_plugins, balance_inertias, has_ros2_control, joint_state_topic)
+        urdf, balanced = balance_inertias(urdf)
         groups = json.loads(LaunchConfiguration("coupled_joints").perform(context) or "{}")
         coupled_library = ""
         if groups:
@@ -405,7 +406,9 @@ def generate_launch_description():
             coupled_library = os.path.join(get_package_prefix("robot_lab_maps"), "lib", "librobot_lab_coupled_joints.so")
             if not os.path.isfile(coupled_library):
                 raise RuntimeError("Build robot_lab_maps with the ignition-gazebo6 SDK for the coupled joints system")
-        actions = [Node(
+        actions = [LogInfo(msg="Gazebo needs a valid inertia: added %.3g kg m^2 about each axis of %s" % (added, link))
+                   for link, added in balanced.items()]
+        actions += [Node(
             package="robot_state_publisher",
             executable="robot_state_publisher",
             parameters=[{

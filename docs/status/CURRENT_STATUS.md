@@ -13,6 +13,9 @@ ten with the cube and ten with an off-centre part on each of the four
 simulators. All 80 ended within 10 mm and 5 degrees (the worst was 7.9 mm, on
 PyBullet). One round and one seed per case.
 
+A second gripper type works too: the [Robotiq 2F-85 on the FER](evidence/r57-robotiq-pick-place-2026-12-24/README.md)
+made the same ten cube moves on each simulator, 40 of 40 within 2 mm.
+
 December 23 F100 update. MuJoCo and PyBullet Navigation use the map
 transform during approach, then the table laser. The [two interrupted
 PyBullet runs](evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-centerline-dropout)
@@ -73,7 +76,9 @@ completed a 549.48 s delivery with a loaded Nav2 handoff and direct
 docking. AMCL position error was 141 mm at handoff. The final alignment
 used simulator feedback.
 
-December 24 Claude, latest: **R5.7 the Panda repeats placements to random targets and handles an off-centre part (implemented, experimental).** 80/80 moves within 10 mm and 5 degrees across MuJoCo, PyBullet, Isaac and Gazebo, Display mode. Gazebo first dropped or swung the part. Its joint controller jumps to each reference in one step, and its contacts have no torsional friction. The Panda now uses a lab servo and an added grip friction there; its MuJoCo finger pads are firmer. Six earlier Panda scenes still pass on Gazebo and MuJoCo. [Receipt](evidence/r57-repeat-offcentre-2026-12-24/README.md).
+December 24 Claude, latest: **R5.7 the Robotiq 2F-85 on the FER picks and places on all four simulators (implemented, experimental).** 40/40 cube moves to random targets, at most 2.0 mm off, Display mode. Its pads travel on an arc, so grasps are now planned at the gap that holds the object. Three earlier sets of rounds had failures. The fixes were in the pick-place node (when a close counts as finished), Isaac gravity compensation for this arm, and finger inertia and stiff couplings on MuJoCo. One MuJoCo joint fault is unexplained and has not recurred. The Panda, TIAGo and Stretch 3 passed rechecks with the changed node. [Receipt](evidence/r57-robotiq-pick-place-2026-12-24/README.md).
+
+December 24 Claude: **R5.7 the Panda repeats placements to random targets and handles an off-centre part (implemented, experimental).** 80/80 moves within 10 mm and 5 degrees across MuJoCo, PyBullet, Isaac and Gazebo, Display mode. Gazebo first dropped or swung the part. Its joint controller jumps to each reference in one step, and its contacts have no torsional friction. The Panda now uses a lab servo and an added grip friction there; its MuJoCo finger pads are firmer. Six earlier Panda scenes still pass on Gazebo and MuJoCo. [Receipt](evidence/r57-repeat-offcentre-2026-12-24/README.md).
 
 December 24 Claude: **R5.9 the Stretch 3 fetch passes with Nav2 in the open fetch lab (implemented, experimental).** 3/3 on PyBullet and 3/3 on Isaac: camera pickup, loaded Nav2 leg, placement 0.2-5.8 mm from the plan and withdrawal in `mobile_fetch_lab`, which has no walls. A beam-model AMCL overlay for this robot and map keeps the estimate within 53 mm of truth; before it was 0.3 m off and Nav2 refused to plan. Docking and withdrawal still steer by the simulator's pose. [Receipt](evidence/r59-stretch-open-nav2-2026-12-24/README.md).
 

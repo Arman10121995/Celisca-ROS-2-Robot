@@ -11,7 +11,7 @@ SRC = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(SRC / 'robot_lab_utils'))
 from robot_lab_utils.robot_description import load_description, resolve_relative_assets
 from robot_lab_utils.gazebo_display import (
-    add_display_plugins, hold_command_topic, mechanical_groups)
+    add_display_plugins, balance_inertias, hold_command_topic, mechanical_groups)
 
 
 def test_h1_resources_are_absolute_and_exist():
@@ -112,3 +112,30 @@ def test_grip_torsion_is_an_opt_in_of_one_coupled_finger_pair():
     for wrong in (dict(contract, gazebo_grip_torsion=0.), dict(contract, gazebo_grip_torsion=.005, couplings={})):
         with pytest.raises(ValueError, match='gazebo_grip_torsion'):
             mechanical_groups(wrong)
+
+
+def test_only_impossible_inertias_are_made_valid_for_gazebo():
+    import numpy as np
+    link = '<link name="%s"><inertial><mass value="1"/><inertia ixx="%g" iyy="%g" izz="%g" ixy="%g" ixz="0" iyz="0"/></inertial></link>'
+    sound = '<robot name="arm">%s</robot>' % (link % ('box', .01, .02, .025, .001))
+    assert balance_inertias(sound) == (sound, {})
+    # The published fer_link4: 0.00368 + 0.00796 < 0.01274.
+    urdf, added = balance_inertias(sound.replace('</robot>', link % ('fer_link4', .00368, .00796, .01274, 0.) + '</robot>'))
+    assert added == {'fer_link4': pytest.approx(.0011, rel=1e-4)}
+    root = ET.fromstring(urdf)
+    values = {l.get('name'): [float(l.find('inertial/inertia').get(k)) for k in ('ixx', 'iyy', 'izz')] for l in root}
+    assert values['box'] == [.01, .02, .025]
+    assert values['fer_link4'][0] + values['fer_link4'][1] > values['fer_link4'][2]
+    np.testing.assert_allclose(np.subtract(values['fer_link4'], [.00368, .00796, .01274]), .0011, rtol=1e-4)
+
+
+def test_a_joint_whose_range_excludes_zero_starts_at_its_home_in_gazebo():
+    contract = dict(joints=dict(elbow=dict(mode='position', lower=-3.07, upper=-.07, max_velocity=.35),
+                                wrist=dict(mode='position', lower=-2., upper=2., max_velocity=.35)),
+                    home=dict(elbow=-2.356, wrist=.785), gazebo_smooth_servo=True)
+    groups = mechanical_groups(contract)
+    assert groups['elbow']['initial'] == -2.356 and 'initial' not in groups['wrist']
+    assert mechanical_groups(dict(contract, spawn_at_home=True))['wrist']['initial'] == .785
+    held = ET.fromstring(add_display_plugins('<robot name="test"></robot>', hold=True, model_name='arm', groups=groups,
+                                             coupled_library='/lib/coupled.so'))
+    assert [float(e.text) for e in held.iter('initial_position')] == [-2.356]

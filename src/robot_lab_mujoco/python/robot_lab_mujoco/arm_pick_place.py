@@ -65,6 +65,14 @@ def _route_clearance(value):
     return value
 
 
+def _pad_reach(samples):
+    samples = tuple(tuple(map(float, pair)) for pair in samples)
+    if samples and (len(samples) < 2 or any(len(pair) != 2 or not all(map(math.isfinite, pair)) for pair in samples)
+                    or any(a[0] >= b[0] for a, b in zip(samples, samples[1:]))):
+        raise ValueError('pad_reach needs finite (gap, reach) samples with rising gaps')
+    return samples
+
+
 def _rotation_step(value):
     if value not in ('cross', 'exact'):
         raise ValueError("ik_rotation_step must be 'cross' or 'exact'")
@@ -104,6 +112,10 @@ class ArmSpec:
     # while its wrist pitches down, and a 1.7 mm plan swept its fingers
     # through the pickup table (2026-12-19).
     route_clearance_m: float = 0.
+    # (gap m, reach m) samples of fingers on a linkage, narrowest gap first:
+    # how far beyond tcp_offset the pads stand at that gap. The Robotiq
+    # 2F-85's pads advance 14 mm along the tool while they close.
+    pad_reach: Sequence[Sequence[float]] = ()
 
     @classmethod
     def from_config(cls, config):
@@ -119,7 +131,14 @@ class ArmSpec:
                    couplings=_couplings(config.get('couplings', {}), config['arm_joints'], config['finger_joints']),
                    exclude_rest_contacts=bool(config.get('exclude_rest_contacts', False)),
                    exclude_contacts=tuple(tuple(map(str, pair)) for pair in config.get('exclude_contacts', ())),
-                   route_clearance_m=_route_clearance(config.get('route_clearance_m', 0.)))
+                   route_clearance_m=_route_clearance(config.get('route_clearance_m', 0.)),
+                   pad_reach=_pad_reach(config.get('pad_reach', ())))
+
+    def reach_at(self, width):
+        """Pad travel along the tool beyond ``tcp_offset`` when holding ``width``."""
+        if not self.pad_reach:
+            return 0.
+        return float(np.interp(width, *zip(*self.pad_reach)))
 
     def closing_targets(self, width, squeeze=.004):
         """Position-servo references. F100 targets a small calibrated squeeze."""
@@ -779,7 +798,10 @@ def _plan_pick_at(scene, current, obj, tool_yaw, width, approach, lift, seeds, g
     half = primitive.half_extent((0., 0., 1.))
     if not 0. <= grasp_raise <= half - GRASP_RAISE_STEP_M:
         raise PlanningError('grasp raise %.3f m outside 0-%.3f m for this object' % (grasp_raise, half - GRASP_RAISE_STEP_M))
-    grasp_point = centre + [0, 0, grasp_raise]   # TCP at the object's centre unless raised
+    # TCP at the object's centre unless raised. Pads on a linkage advance
+    # while closing, so the tool stops that much higher.
+    centre = centre + [0, 0, spec.reach_at(width)]
+    grasp_point = centre + [0, 0, grasp_raise]
     above_object = centre + [0, 0, approach]
     stages = []
     scene.detach()
@@ -809,6 +831,11 @@ def _plan_pick_at(scene, current, obj, tool_yaw, width, approach, lift, seeds, g
     while True:
         try:
             down = scene.straight_line(above, grasp_point, rotation, open_f, allow_fingers=True)
+            if spec.pad_reach:
+                scene.set_joints(dict(down[-1], **spec.closing_targets(width, squeeze=0.)))
+                hits = scene.collisions(allow_fingers=True)
+                if hits:
+                    raise PlanningError('closing fingers would collide: %s' % hits[:3])
             break
         except PlanningError:
             raise_m += GRASP_RAISE_STEP_M

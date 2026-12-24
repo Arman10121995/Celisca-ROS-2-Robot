@@ -898,3 +898,51 @@ robots:
         # The side-mounted arm backs off along the table edge. Nav2 starts the
         # loaded leg 1.0 m back, clear of the table for its footprint and turn.
         nav2_back_off: 1.0
+
+  # Robotiq 2F-85 on the Franka FER: table pick and place (R5.7). One driven
+  # knuckle, five followers; the pads travel on an arc, 14 mm further along the
+  # tool when closed. Gaps and pad positions measured on the source collision
+  # meshes (docs/status/evidence/r57-robotiq-pick-place-2026-12-24).
+  asset_robotiq_fer:
+    supported_simulators: [pybullet, isaac, mujoco, gazebo]
+    articulation:
+      gazebo_mechanical_coupling: true
+      gazebo_smooth_servo: true
+      mujoco_grasp_contacts: true
+      # The FER's own controller carries the arm's weight. Without this it sagged
+      # 10 mrad at the shoulder under the 2F-85 on Isaac.
+      isaac_native_gravity_compensation: true
+      mujoco_firm_pads: [robotiq_85_left_finger_tip_link, robotiq_85_right_finger_tip_link]
+      # MuJoCo Menagerie's 2F-85 (driver 0.005, other links 0.001 kg m^2). The
+      # source URDF has none, and a held cube then slid up the pads as they closed.
+      mujoco_joint_armature:
+        robotiq_85_left_knuckle_joint: 0.005
+        robotiq_85_right_knuckle_joint: 0.005
+        robotiq_85_left_inner_knuckle_joint: 0.001
+        robotiq_85_right_inner_knuckle_joint: 0.001
+        robotiq_85_left_finger_tip_joint: 0.001
+        robotiq_85_right_finger_tip_joint: 0.001
+      mujoco_stiff_couplings: true
+      # Knuckle angle (rad) and gap between the pads (m).
+      grip_aperture:
+        robotiq_85_left_knuckle_joint:
+          [[0.0, 0.0850], [0.1, 0.07596], [0.2, 0.06627], [0.3, 0.05602], [0.4, 0.04532],
+           [0.5, 0.03427], [0.6, 0.02298], [0.7, 0.01158], [0.8, 0.00016]]
+    pick_place:
+      arm_joints: [fer_joint1, fer_joint2, fer_joint3, fer_joint4, fer_joint5, fer_joint6, fer_joint7]
+      finger_joints: [robotiq_85_left_knuckle_joint, robotiq_85_right_knuckle_joint,
+                      robotiq_85_left_inner_knuckle_joint, robotiq_85_right_inner_knuckle_joint,
+                      robotiq_85_left_finger_tip_joint, robotiq_85_right_finger_tip_joint]
+      tool_body: fer_link7
+      # Flange 0.107 m, adapter plate 0.0144 m, open pads' centre 0.1303 m,
+      # and 5 mm towards the tips to keep them off the table.
+      tcp_offset: [0.0, 0.0, 0.2567]
+      tool_yaw_offset: 0.0
+      finger_open: 0.0
+      finger_closed: 0.8
+      min_object_width: 0.01
+      max_object_width: 0.075
+      grip_aperture_close: true
+      # Gap (m) and how far the pads have advanced past tcp_offset (m).
+      pad_reach: [[0.00016, 0.0135], [0.01158, 0.0138], [0.02298, 0.0134], [0.03427, 0.0125], [0.04532, 0.0111],
+                  [0.05602, 0.0091], [0.06627, 0.0066], [0.07596, 0.0035], [0.0850, 0.0]]
