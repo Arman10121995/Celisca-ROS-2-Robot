@@ -8,9 +8,18 @@
 // velocity servo within its own effort limit, as before; the group's common
 // coordinate follows the position command and each joint is held to it:
 //   follower = offset + multiplier * driver
+// With <stop_margin> the command stays that far inside every joint's limits.
+// Held exactly on their stops, the Panda's open fingers jammed there or were
+// thrown inwards by DART's limit constraint (2026-12-24).
+// Without a <follower> it is a plain position servo with a finite gain:
+// Fortress's JointPositionController ignores p_gain with use_velocity_commands
+// and jumps to every new command within one step.
+// With <grip_torsion> two prismatic fingers also get the torsional friction of
+// their grip while they squeeze; see grip_torsion.hh.
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <limits>
 #include <mutex>
 #include <optional>
 #include <stdexcept>
@@ -20,11 +29,17 @@
 #include <ignition/common/Console.hh>
 #include <ignition/gazebo/Model.hh>
 #include <ignition/gazebo/System.hh>
+#include <ignition/gazebo/components/ChildLinkName.hh>
+#include <ignition/gazebo/components/JointAxis.hh>
 #include <ignition/gazebo/components/JointPosition.hh>
+#include <ignition/gazebo/components/JointType.hh>
 #include <ignition/gazebo/components/JointVelocityCmd.hh>
+#include <ignition/gazebo/components/Pose.hh>
 #include <ignition/msgs/double.pb.h>
 #include <ignition/plugin/Register.hh>
 #include <ignition/transport/Node.hh>
+
+#include "grip_torsion.hh"
 
 namespace robot_lab {
 namespace gz = ignition::gazebo;
@@ -34,12 +49,20 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
   void Configure(const gz::Entity &entity, const std::shared_ptr<const sdf::Element> &sdf,
                  gz::EntityComponentManager &ecm, gz::EventManager &) override {
     gz::Model model(entity);
+    const double margin = sdf->Get<double>("stop_margin", 0.0).first;
+    if (!(margin >= 0)) throw std::runtime_error("robot_lab::CoupledJoints needs a stop_margin >= 0");
     const auto add = [&](const std::string &name, double multiplier, double offset) {
       const auto joint = model.JointByName(ecm, name);
       if (joint == gz::kNullEntity) throw std::runtime_error("robot_lab::CoupledJoints: no joint " + name);
       if (!ecm.Component<gz::components::JointPosition>(joint))
         ecm.CreateComponent(joint, gz::components::JointPosition());
       this->joints.push_back({joint, multiplier, offset});
+      const auto axis = ecm.Component<gz::components::JointAxis>(joint);
+      if (!(margin > 0) || !axis || multiplier == 0) return;
+      const double first = (axis->Data().Lower() + margin - offset) / multiplier;
+      const double second = (axis->Data().Upper() - margin - offset) / multiplier;
+      this->lower = std::max(this->lower, std::min(first, second));
+      this->upper = std::min(this->upper, std::max(first, second));
     };
     add(sdf->Get<std::string>("joint_name"), 1.0, 0.0);
     // The const element API has no typed iteration, so read a clone.
@@ -47,14 +70,17 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
     for (auto follower = copy->FindElement("follower"); follower; follower = follower->GetNextElement("follower"))
       add(follower->Get<std::string>("joint_name"), follower->Get<double>("multiplier", 1.0).first,
           follower->Get<double>("offset", 0.0).first);
+    if (!(this->lower <= this->upper)) throw std::runtime_error("robot_lab::CoupledJoints: limits leave no room");
     this->gain = sdf->Get<double>("p_gain", this->gain).first;
     this->coupling = sdf->Get<double>("coupling_gain", this->coupling).first;
     this->speed = sdf->Get<double>("max_speed", 0.0).first;
     const auto topic = sdf->Get<std::string>("topic", "").first;
-    if (this->joints.size() < 2 || topic.empty() || !(this->speed > 0) || !(this->gain > 0) || !(this->coupling > 0))
-      throw std::runtime_error("robot_lab::CoupledJoints needs a follower, a topic, max_speed > 0 and gains > 0");
+    if (topic.empty() || !(this->speed > 0) || !(this->gain > 0) || !(this->coupling > 0))
+      throw std::runtime_error("robot_lab::CoupledJoints needs a topic, max_speed > 0 and gains > 0");
     if (!this->node.Subscribe(topic, &CoupledJoints::OnCommand, this))
       throw std::runtime_error("robot_lab::CoupledJoints cannot subscribe to " + topic);
+    if (const double torsion = sdf->Get<double>("grip_torsion", 0.0).first; torsion != 0.0)
+      this->ConfigureTorsion(model, ecm, torsion);
     ignmsg << "Robot Lab coupled joints: " << this->joints.size() << " joints on " << topic << std::endl;
   }
 
@@ -76,7 +102,7 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
       std::lock_guard<std::mutex> lock(this->mutex);
       // Before the first command the group holds the position it started in.
       if (!this->target) this->target = common;
-      target = *this->target;
+      target = std::clamp(*this->target, this->lower, this->upper);
     }
     const double drive = std::clamp(this->gain * (target - common), -this->speed, this->speed);
     // A correction must not overshoot within one step.
@@ -87,6 +113,8 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
       const double velocity = joint.multiplier * drive + hold * (joint.offset + joint.multiplier * common - measured[i]);
       ecm.SetComponentData<gz::components::JointVelocityCmd>(joint.entity, {velocity});
     }
+    // Fingers close towards zero; blocked short of the command they press with their full effort.
+    if (this->torsion) this->torsion->Update(ecm, dt, common - target > SQUEEZE);
   }
 
  private:
@@ -95,6 +123,32 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
     double multiplier;
     double offset;
   };
+
+  static constexpr double SQUEEZE = 0.001;  // m between the command and blocked fingers
+
+  void ConfigureTorsion(gz::Model &model, gz::EntityComponentManager &ecm, double coefficient) {
+    std::vector<gz::Entity> links;
+    ignition::math::Vector3d axis;
+    double effort = std::numeric_limits<double>::infinity();
+    for (const auto &joint : this->joints) {
+      const auto type = ecm.Component<gz::components::JointType>(joint.entity);
+      const auto data = ecm.Component<gz::components::JointAxis>(joint.entity);
+      const auto child = ecm.Component<gz::components::ChildLinkName>(joint.entity);
+      if (!type || type->Data() != sdf::JointType::PRISMATIC || !data || !child)
+        throw std::runtime_error("robot_lab::CoupledJoints: grip_torsion needs prismatic fingers");
+      links.push_back(model.LinkByName(ecm, child->Data()));
+      if (links.back() == gz::kNullEntity) throw std::runtime_error("robot_lab::CoupledJoints: no link " + child->Data());
+      if (links.size() == 1) {
+        const auto pose = ecm.Component<gz::components::Pose>(joint.entity);
+        axis = (pose ? pose->Data().Rot() : ignition::math::Quaterniond::Identity).RotateVector(data->Data().Xyz());
+      }
+      effort = std::min(effort, data->Data().Effort());
+    }
+    if (!(coefficient > 0) || !std::isfinite(effort))
+      throw std::runtime_error("robot_lab::CoupledJoints: grip_torsion needs a coefficient > 0 and finite finger efforts");
+    this->torsion.emplace();
+    this->torsion->Configure(ecm, links, axis, coefficient * effort);
+  }
 
   void OnCommand(const ignition::msgs::Double &message) {
     if (!std::isfinite(message.data())) return;
@@ -109,6 +163,9 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
   double gain{20.0};
   double coupling{200.0};
   double speed{0.0};
+  std::optional<GripTorsion> torsion;
+  double lower{-std::numeric_limits<double>::infinity()};  // of the driver, from every joint's limits
+  double upper{std::numeric_limits<double>::infinity()};
 };
 }  // namespace robot_lab
 

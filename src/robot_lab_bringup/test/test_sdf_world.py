@@ -184,3 +184,17 @@ def test_isaac_damping_matches_the_declared_rolling_torque():
     # damping x inertia x roll rate = coefficient x weight, per unit mass
     assert abs(_rolling_damping(can) * .5 * .025**2 * (.02 / .025) - .0005 * 9.81) < 1e-9
     assert _rolling_damping(dict(shapes=[dict(type='cylinder', size=[.025, .09])])) == 0.
+
+
+def test_offset_inertia_gives_the_centre_of_mass_and_principal_axes():
+    import numpy as np
+    import pytest
+    from robot_lab_utils.sdf_world import _rotate, extract_dynamic_bodies
+    body, = extract_dynamic_bodies(_world('arm_pick_place_offset'))
+    assert body['com'] == pytest.approx([.01667, 0., .00233])
+    axes = np.array([_rotate(axis, body['inertia_orientation']) for axis in np.eye(3)]).T
+    tensor = axes @ np.diag(body['inertia']) @ axes.T
+    assert tensor == pytest.approx(np.array([[4.81e-5, 0, 1.43e-5], [0, 8.44e-5, 0], [1.43e-5, 0, 6.51e-5]]), abs=1e-12)
+    # A tensor given in the model axes at the model origin is passed on as it is.
+    can, = extract_dynamic_bodies(_world('arm_pick_place_can'))
+    assert can['com'] == [0., 0., 0.] and can['inertia_orientation'] == [1., 0., 0., 0.]

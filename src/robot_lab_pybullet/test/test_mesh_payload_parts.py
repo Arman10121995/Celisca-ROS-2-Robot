@@ -49,3 +49,40 @@ def test_concave_mesh_body_straddles_a_post_with_its_parts(tmp_path):
     assert len(parts) >= 3 and all(part['mesh'] != shape['mesh'] for part in parts)
     assert _drop(parts) == pytest.approx(.010, abs=.003)          # on the floor, the post inside the notch
     assert _drop([shape]) > .015                                  # one hull rests on the post
+
+
+def test_offset_centre_of_mass_is_simulated_but_poses_are_of_the_model_frame():
+    from types import SimpleNamespace
+
+    from robot_lab_utils.sdf_world import extract_dynamic_bodies
+    world = os.path.join(_ARCH, '..', '..', 'arm_pick_place_offset', 'worlds', 'arm_pick_place_offset.world')
+    body, = extract_dynamic_bodies(world)
+    turn = p.getQuaternionFromEuler((0., 0., .7))
+    body.update(position=[.2, .1, .022], orientation=[turn[3], *turn[:3]])
+    client = p.connect(p.DIRECT)
+    assert client == 0                                            # the spawner's physics client
+    try:
+        p.setGravity(0, 0, -9.81)
+        p.setTimeStep(1. / 500.)
+        ground = p.createCollisionShape(p.GEOM_BOX, halfExtents=[1, 1, .05])
+        p.createMultiBody(0, ground, basePosition=[0, 0, -.05])
+        node = SimpleNamespace(_free_bodies={}, _free_bodies_pub=object(), get_logger=None,
+                               _free_body_shape=PyBulletSpawner._free_body_shape)
+        PyBulletSpawner._create_dynamic_body(node, body)
+        uid = node._free_bodies['pickup_offset']
+        assert p.getDynamicsInfo(uid, -1)[2] == pytest.approx(body['inertia'])
+        position, orientation = PyBulletSpawner._free_body_pose(uid)
+        assert position == pytest.approx([.2, .1, .022], abs=1e-6) and orientation == pytest.approx(turn, abs=1e-6)
+        centre, _ = p.multiplyTransforms(position, orientation, body['com'], (0, 0, 0, 1))
+        assert p.getBasePositionAndOrientation(uid)[0] == pytest.approx(centre, abs=1e-6)
+        for _ in range(500):
+            p.stepSimulation()
+        # The colliders are where the model frame says: rays from above meet the post's and the foot's tops.
+        position, orientation = PyBulletSpawner._free_body_pose(uid)
+        assert position == pytest.approx([.2, .1, .022], abs=1e-3)
+        for x, top in ((0., .087), (.07, .020)):
+            (px, py, _), _ = p.multiplyTransforms(position, orientation, (x, 0., 0.), (0, 0, 0, 1))
+            hit, = p.rayTest([px, py, 1.], [px, py, -.01])
+            assert hit[0] == uid and hit[3][2] == pytest.approx(top, abs=2e-3)
+    finally:
+        p.disconnect(client)

@@ -12,6 +12,7 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
+import numpy as np
 import pytest
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -111,6 +112,18 @@ def test_mesh_payload_keeps_declared_inertia_and_one_free_body(tmp_path):
     for _ in range(50):
         mujoco.mj_step(model, data)
     assert data.qpos[2] < .46
+
+
+def test_off_centre_part_keeps_its_centre_of_mass_and_full_inertia():
+    mujoco = pytest.importorskip('mujoco')
+    model = mujoco.MjModel.from_xml_path(os.path.join(_PACKAGE, 'mjcf', 'arm_pick_place_offset.xml'))
+    part = model.body('pickup_offset')
+    assert part.ipos == pytest.approx([.01667, 0., .00233])
+    axes = np.zeros(9)
+    mujoco.mju_quat2Mat(axes, part.iquat)
+    axes = axes.reshape(3, 3)
+    tensor = axes @ np.diag(part.inertia) @ axes.T
+    assert tensor == pytest.approx(np.array([[4.81e-5, 0, 1.43e-5], [0, 8.44e-5, 0], [1.43e-5, 0, 6.51e-5]]), abs=1e-9)
 
 
 _ARCH_WORLD = """<sdf version="1.7"><world name="arch_drop">

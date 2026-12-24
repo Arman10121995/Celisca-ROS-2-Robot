@@ -291,6 +291,22 @@ robots:
     measured_screens:
       - simulator: mujoco
         mode: display
+        map: arm_pick_place_offset
+        evidence: docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/offset-mujoco.json
+      - simulator: pybullet
+        mode: display
+        map: arm_pick_place_offset
+        evidence: docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/offset-pybullet.json
+      - simulator: isaac
+        mode: display
+        map: arm_pick_place_offset
+        evidence: docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/offset-isaac.json
+      - simulator: gazebo
+        mode: display
+        map: arm_pick_place_offset
+        evidence: docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/offset-gazebo.json
+      - simulator: mujoco
+        mode: display
         map: arm_pick_place_can_side
         evidence: docs/status/evidence/r57-can-side-2026-12-24/results/mujoco-3.json
       - simulator: pybullet
@@ -402,6 +418,16 @@ robots:
       # lying can slide 100 mm down the fingers (2026-12-24).
       gazebo_mechanical_coupling: true
       mujoco_grasp_contacts: true
+      # Firm finger contacts with torsional friction: a part held beside its
+      # centre of mass tipped between the soft pads (2026-12-24).
+      mujoco_firm_pads: [panda_leftfinger, panda_rightfinger]
+      # Gazebo: the same torsional friction as MuJoCo's default (m). DART has
+      # none, so the same part swung 15 degrees in the hand (2026-12-24).
+      gazebo_grip_torsion: 0.005
+      # Gazebo: a servo with a finite gain on the arm joints. The stock one
+      # jumps to each 50 Hz reference within one step, which shook the same
+      # part 14-24 degrees in the hand (2026-12-24).
+      gazebo_smooth_servo: true
       joints:
         panda_joint1: {mode: position, lower: -2.8973, upper: 2.8973, effort: 87.0, max_velocity: 0.35, kp: 3480.0, kd: 74.619032}
         panda_joint2: {mode: position, lower: -1.7628, upper: 1.7628, effort: 87.0, max_velocity: 0.35, kp: 3480.0, kd: 74.619032}
@@ -427,6 +453,7 @@ robots:
         pickup_stepped: pinch_post
         pickup_stepped_mesh: pinch_post
         pickup_stepped_arch: pinch_post
+        pickup_offset: pinch_post
   # Official PAL TIAGo (ROADMAP R5.9): fetch an object with the mobile base
   # and the parallel gripper. The grasp frame is gripper_grasping_frame,
   # 0.1931 m along arm_7_link z (fixed links merge into arm_7_link); the

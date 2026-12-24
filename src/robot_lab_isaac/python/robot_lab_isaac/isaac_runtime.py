@@ -1481,6 +1481,12 @@ def _off_ground_plane(verts, tris, shape, tolerance=0.005):
     return [tri for tri, flat in zip(tris, on_plane) if not flat], int(on_plane.sum())
 
 
+def _offset_inertia(body):
+    """True when a loose body's inertial frame is not its model frame."""
+    return bool(body['inertia']) and (any(body.get('com', ()))
+                                      or list(body.get('inertia_orientation', (1., 0., 0., 0.))) != [1., 0., 0., 0.])
+
+
 def _author_offset_free_body(stage, path, body, materials):
     """Author a rigid model frame with individually transformed colliders."""
     from pxr import Gf, UsdGeom, UsdPhysics, UsdShade
@@ -1496,10 +1502,11 @@ def _author_offset_free_body(stage, path, body, materials):
     mass = UsdPhysics.MassAPI.Apply(model.GetPrim())
     mass.CreateMassAttr(float(body['mass']))
     shapes = body['shapes']
-    if len(shapes) > 1 and body['inertia']:
-        mass.CreateCenterOfMassAttr(Gf.Vec3f(0.))
+    if (len(shapes) > 1 or _offset_inertia(body)) and body['inertia']:
+        w, x, y, z = body.get('inertia_orientation', (1., 0., 0., 0.))
+        mass.CreateCenterOfMassAttr(Gf.Vec3f(*body.get('com', (0., 0., 0.))))
         mass.CreateDiagonalInertiaAttr(Gf.Vec3f(*body['inertia']))
-        mass.CreatePrincipalAxesAttr(Gf.Quatf(1., Gf.Vec3f(0.)))
+        mass.CreatePrincipalAxesAttr(Gf.Quatf(w, Gf.Vec3f(x, y, z)))
     for index, shape in enumerate(shapes):
         collider_path = path + ('/collision' if len(shapes) == 1 else f'/collision_{index}')
         if shape['type'] == 'cylinder':
@@ -1576,7 +1583,7 @@ def _add_free_bodies(world, bodies):
                       position=[float(v) for v in body['position']],
                       orientation=[float(v) for v in body['orientation']],   # w, x, y, z
                       mass=float(body['mass']), color=np.array([.85, .2, .15]))
-        if (shape is None or shape['type'] in ('sphere', 'mesh')
+        if (shape is None or shape['type'] in ('sphere', 'mesh') or _offset_inertia(body)
                 or not np.allclose(shape['position'], (0., 0., 0.))
                 or not np.allclose(shape['orientation'], (1., 0., 0., 0.))):
             stage = get_current_stage()

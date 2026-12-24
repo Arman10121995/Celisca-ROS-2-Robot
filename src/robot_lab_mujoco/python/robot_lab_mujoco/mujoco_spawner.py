@@ -67,6 +67,7 @@ _PICKUP_CAMERA_NAME = "robot_lab_pickup_rgbd"
 
 # TF is published by the EKF (odom→base_footprint), not by the simulator spawner.
 GRASP_IMPRATIO = 10.0   # friction-to-normal impedance ratio for robots with grip_joints
+PAD_TIME_CONSTANT = 0.004  # s, contact time constant of the links in mujoco_firm_pads
 
 
 # ---------------------------------------------------------------------------
@@ -1289,6 +1290,26 @@ def _tick_pacing(period, timestep):
     return substeps, substeps * float(timestep)
 
 
+def _firm_pads(model, links):
+    """Firm contacts with torsional friction on a gripper's pad links.
+
+    MuJoCo scales contact stiffness by the bodies' inertia: at the default time
+    constant the Panda's 0.1 kg fingers sank 2-3 mm into a held part, which
+    then lagged the hand by 3 mm. Three-dimensional contacts let a part held
+    beside its centre of mass tip 14 degrees about the pad axis (2026-12-24).
+    The geoms' friction coefficients are unchanged; the solver mix weights
+    the pad's time constant over the object's."""
+    for link in links:
+        body = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, link)
+        geoms = [g for g in range(model.ngeom) if model.geom_bodyid[g] == body and model.geom_contype[g]]
+        if body < 0 or not geoms:
+            raise ValueError('mujoco_firm_pads needs links with collision geometry: %s' % link)
+        for geom in geoms:
+            model.geom_condim[geom] = max(4, model.geom_condim[geom])
+            model.geom_solref[geom] = (PAD_TIME_CONSTANT, 1.)
+            model.geom_solmix[geom] = 1000.
+
+
 def _world_normal_contact_force(model, data, geom_ids):
     """Total normal contact force [N] for named geoms against the world.
 
@@ -2195,6 +2216,7 @@ class MuJoCoSpawner(Node):
                 # at the 16 N source limit (2026-11-17).
                 self._model.opt.cone = int(mujoco.mjtCone.mjCONE_ELLIPTIC)
                 self._model.opt.impratio = GRASP_IMPRATIO
+            _firm_pads(self._model, articulation_contract.config.get('mujoco_firm_pads', ()))
             from robot_lab_utils.urdf_articulation import ArticulationROS
             self._articulation = ArticulationROS(self, articulation_contract, urdf, str(model))
             planning = articulation_contract.config.get('planning')

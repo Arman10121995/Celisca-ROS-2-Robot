@@ -10,7 +10,8 @@ import pytest
 SRC = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(SRC / 'robot_lab_utils'))
 from robot_lab_utils.robot_description import load_description, resolve_relative_assets
-from robot_lab_utils.gazebo_display import add_display_plugins, hold_command_topic, mechanical_groups
+from robot_lab_utils.gazebo_display import (
+    add_display_plugins, hold_command_topic, mechanical_groups)
 
 
 def test_h1_resources_are_absolute_and_exist():
@@ -76,6 +77,38 @@ def test_mechanically_coupled_joints_share_one_gazebo_servo():
     assert servos == ['arm']
     coupled = [p for p in held if p.get('name') == 'robot_lab::CoupledJoints']
     assert len(coupled) == 1 and coupled[0].findtext('topic') == hold_command_topic('arm', 'f1')
+    assert float(coupled[0].findtext('stop_margin')) == .0005  # held off the joint stops
     assert coupled[0].findtext('follower/joint_name') == 'f2' and float(coupled[0].findtext('follower/multiplier')) == -1.
     with pytest.raises(ValueError, match='library'):
         add_display_plugins(urdf, hold=True, model_name='arm', groups=groups)
+
+
+def test_smooth_servo_contracts_drive_every_position_joint_with_a_finite_gain():
+    urdf = ('<robot name="test"><link name="base"/><link name="a"/><link name="b"/>'
+            '<joint name="arm" type="revolute"><parent link="base"/><child link="a"/></joint>'
+            '<joint name="f1" type="prismatic"><parent link="a"/><child link="b"/></joint></robot>')
+    contract = dict(joints=dict(arm=dict(mode='position', max_velocity=.35), f1=dict(mode='position', max_velocity=.025),
+                                wheel=dict(mode='velocity', max_velocity=1.)))
+    assert mechanical_groups(contract) == {}  # opt-in
+    groups = mechanical_groups(dict(contract, gazebo_smooth_servo=True))
+    assert groups == dict(arm=dict(max_speed=.7, followers={}), f1=dict(max_speed=.05, followers={}))
+    held = ET.fromstring(add_display_plugins(urdf, hold=True, model_name='arm', groups=groups,
+                                             coupled_library='/lib/coupled.so')).findall('gazebo/plugin')
+    assert not [p for p in held if p.get('name').endswith('JointPositionController')]
+    servos = [p for p in held if p.get('name') == 'robot_lab::CoupledJoints']
+    assert [p.findtext('topic') for p in servos] == [hold_command_topic('arm', name) for name in ('arm', 'f1')]
+    assert all(float(p.findtext('p_gain')) == 20. and p.find('stop_margin') is None for p in servos)
+
+
+def test_grip_torsion_is_an_opt_in_of_one_coupled_finger_pair():
+    contract = dict(joints=dict(f1=dict(mode='position', max_velocity=.025)), gazebo_mechanical_coupling=True,
+                    couplings=dict(f2=dict(joint='f1', mechanical=True)))
+    assert 'grip_torsion' not in mechanical_groups(contract)['f1']
+    groups = mechanical_groups(dict(contract, gazebo_grip_torsion=.005))
+    assert groups['f1']['grip_torsion'] == .005
+    held = ET.fromstring(add_display_plugins('<robot name="test"></robot>', hold=True, model_name='arm', groups=groups,
+                                             coupled_library='/lib/coupled.so'))
+    assert float(held.findtext('.//plugin/grip_torsion')) == .005
+    for wrong in (dict(contract, gazebo_grip_torsion=0.), dict(contract, gazebo_grip_torsion=.005, couplings={})):
+        with pytest.raises(ValueError, match='gazebo_grip_torsion'):
+            mechanical_groups(wrong)

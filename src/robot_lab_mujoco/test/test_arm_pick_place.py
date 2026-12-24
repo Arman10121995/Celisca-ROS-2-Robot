@@ -101,6 +101,21 @@ def test_compound_grasp_uses_the_post_and_places_the_whole_stepped_part(panda, t
     assert not any(part == 'object_part_1' and obstacle == 'obstacle_stop' for part, obstacle, _ in hits)
 
 
+def test_place_offset_and_turn_move_and_turn_the_placed_object(panda):
+    from robot_lab_mujoco.arm_pick_place import from_box_frame, yaw_of
+
+    scene, spec, obstacles, obj, profile = scene_for(panda)
+    home = {name: profile['articulation']['home'][name] for name in spec.arm_joints}
+    support = next(box for box in obstacles if box.name == 'place_table')
+    straight = plan_pick_place(scene, home, obj, support, seeds=[home])
+    scene, _, _, _, _ = scene_for(panda)
+    target = from_box_frame(support, (.05, -.04))
+    turned = plan_pick_place(scene, home, obj, support, seeds=[home], place_xy=target, turn=.6)
+    assert turned['place_centre'][:2] == pytest.approx([support.position[0] + .05, support.position[1] - .04], abs=1e-6)
+    change = yaw_of(turned['place_orientation']) - yaw_of(straight['place_orientation'])
+    assert math.atan2(math.sin(change), math.cos(change)) == pytest.approx(.6, abs=.01)
+
+
 def test_pick_lift_exempts_only_the_payloads_starting_support(panda, monkeypatch):
     from robot_lab_mujoco.arm_pick_place import plan_pick
 

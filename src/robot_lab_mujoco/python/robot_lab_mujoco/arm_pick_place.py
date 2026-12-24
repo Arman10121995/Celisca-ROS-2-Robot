@@ -837,7 +837,7 @@ def plan_pick_lift(scene, grasp, obj, grasp_point, rotation, width, lift):
     return up, closed
 
 
-def plan_place(scene: ArmScene, current: Dict[str, float], obj: Box, support: Box, *, place_xy=None,
+def plan_place(scene: ArmScene, current: Dict[str, float], obj: Box, support: Box, *, place_xy=None, turn=0.,
                approach=0.10, lift=0.10, seeds: Sequence[Dict[str, float]] = (), grasp_width=0.,
                measured_fingers: Optional[Dict[str, float]] = None):
     """Stages over the support -> down to the place height -> open -> retreat up.
@@ -845,7 +845,8 @@ def plan_place(scene: ArmScene, current: Dict[str, float], obj: Box, support: Bo
     The scene must already hold the object (``ArmScene.attach``) at the arm
     pose ``current``. The object is set down at ``place_xy`` (default: the
     support's centre) on the support's top, keeping its pose relative to the
-    tool; the tool stays pointing straight down.
+    tool; the tool stays pointing straight down, turned by ``turn`` rad about
+    the vertical from its heading at ``current``.
 
     A calibrated jaw may stop against the object before reaching its commanded
     angle. Plan the loaded motion at the measured geometry while retaining the
@@ -862,7 +863,7 @@ def plan_place(scene: ArmScene, current: Dict[str, float], obj: Box, support: Bo
     scene.set_joints(dict(current, **holding_f))
     _, tool_rotation = scene.tcp()
     tool_yaw = math.atan2(tool_rotation[1, 0], tool_rotation[0, 0])
-    rotation = top_down_rotation(tool_yaw)
+    rotation = top_down_rotation(tool_yaw + turn)
     xy = support.position[:2] if place_xy is None else place_xy
     orientation = Rotation.from_matrix(rotation @ scene.attached[1]).as_quat()[[3, 0, 1, 2]]
     placed = obj.at_pose([float(xy[0]), float(xy[1]), 0.], orientation)
@@ -912,12 +913,12 @@ def _seeds(current, seeds):
 
 
 def plan_pick_place(scene: ArmScene, current: Dict[str, float], obj: Box, support: Box, *,
-                    approach=0.10, lift=0.10, seeds: Sequence[Dict[str, float]] = ()):
+                    approach=0.10, lift=0.10, seeds: Sequence[Dict[str, float]] = (), place_xy=None, turn=0.):
     """Stage list [{stage, waypoints (arm joints), fingers}] for one pick and place
-    from a fixed base: ``plan_pick`` then ``plan_place`` at the support's centre."""
+    from a fixed base: ``plan_pick`` then ``plan_place`` (default: at the support's centre)."""
     pick = plan_pick(scene, current, obj, approach=approach, lift=lift, seeds=seeds)
     place = plan_place(scene, pick['stages'][-1]['waypoints'][-1], obj, support, approach=approach, lift=lift,
-                       seeds=seeds, grasp_width=pick['grasp_width_m'])
+                       seeds=seeds, grasp_width=pick['grasp_width_m'], place_xy=place_xy, turn=turn)
     return dict(stages=pick['stages'] + place['stages'], grasp_width_m=pick['grasp_width_m'],
                 tool_yaw=pick['tool_yaw'], place_centre=place['place_centre'],
                 place_orientation=place['place_orientation'], grasp_point=pick['grasp_point'])
@@ -930,7 +931,7 @@ def _local(box: Box, point):
     return np.array([math.cos(yaw) * dx + math.sin(yaw) * dy, -math.sin(yaw) * dx + math.cos(yaw) * dy])
 
 
-def _world(box: Box, local):
+def from_box_frame(box: Box, local):
     yaw = yaw_of(box.quaternion)
     c, s = math.cos(yaw), math.sin(yaw)
     return np.array([box.position[0] + c * local[0] - s * local[1], box.position[1] + s * local[0] + c * local[1]])
@@ -967,7 +968,7 @@ def standoff(box: Box, target_xy, reach: float, robot_xy=None):
     _key, normal, depth = best
     base_local = local + normal * reach
     yaw = yaw_of(box.quaternion) + math.atan2(-normal[1], -normal[0])
-    xy = _world(box, base_local)
+    xy = from_box_frame(box, base_local)
     return float(xy[0]), float(xy[1]), math.atan2(math.sin(yaw), math.cos(yaw)), float(depth)
 
 
@@ -988,8 +989,8 @@ def place_standoff(box: Box, robot_xy, inset: float, reach: float, margin: float
     tangent = np.array([-normal[1], normal[0]])
     offset = max(-(along - margin), min(along - margin, float(tangent @ robot)))
     local = normal * (across - inset) + tangent * offset
-    place = _world(box, local)
-    base = _world(box, local + normal * reach)
+    place = from_box_frame(box, local)
+    base = from_box_frame(box, local + normal * reach)
     yaw = yaw_of(box.quaternion) + math.atan2(-normal[1], -normal[0])
     return (float(base[0]), float(base[1]), math.atan2(math.sin(yaw), math.cos(yaw))), (float(place[0]), float(place[1]))
 

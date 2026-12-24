@@ -13,6 +13,9 @@ or, for the grasp of a mobile fetch, from the robot's RGB-D camera
 
 - ``/pick_place/request`` (String JSON ``{object, support, lift, approach}``)
   starts one task. A task is only ever started by an explicit request.
+  A fixed-base arm also takes ``place_offset`` ([dx, dy] m from the
+  support's centre, in the support's frame) and ``place_turn`` (rad, about
+  the vertical, relative to the heading the object is held at).
 - ``/pick_place/stop`` (Trigger) stops the task and the articulation.
 - ``/pick_place/state`` (String JSON, 2 Hz) reports the phase, stage,
   message, the objects and supports, and the last result.
@@ -908,6 +911,12 @@ class PickPlace(Node):
         approach = float(request.get('approach', self.config.get('default_approach', .10)))
         if not 0.03 <= lift <= 0.25 or not 0.03 <= approach <= 0.25:
             raise ValueError('lift and approach must be 0.03-0.25 m')
+        offset, turn = request.get('place_offset'), float(request.get('place_turn', 0.))
+        if self.mobile and (offset is not None or turn):
+            raise ValueError('place_offset and place_turn need a fixed-base arm')
+        offset = [float(v) for v in offset or (0., 0.)]
+        if len(offset) != 2 or not np.isfinite(offset + [turn]).all():
+            raise ValueError('place_offset must be two finite numbers and place_turn one')
         pose_source = request.get('pose_source', 'truth')
         if pose_source not in POSE_SOURCES:
             raise ValueError('pose_source must be one of %s' % (POSE_SOURCES,))
@@ -924,7 +933,7 @@ class PickPlace(Node):
                                  % self.camera_topics['wrist'][0][1])
         task = dict(phase='executing', request=request, object=name, support=support_name, lift=lift,
                     approach=approach, started=_now(), log=[], plan={}, phase_index=0, pose_source=pose_source,
-                    object_start=list(self.truth[name][:3]),
+                    object_start=list(self.truth[name][:3]), place_offset=offset, place_turn=turn,
                     interlock=dict(max_base_speed_in_arm_phases=0.0, max_base_turn_in_arm_phases=0.0,
                                    drive_ticks_with_articulation_active=0, drive_ticks=0))
         if self.compound_shapes:
@@ -1371,7 +1380,7 @@ class PickPlace(Node):
     def _plan_arm(self, task, phase, *, reapproach=False):
         """Plan an arm phase from the measured arm, base and object."""
         from robot_lab_mujoco.arm_pick_place import (
-            ArmScene, Box, plan_grasp_retraction, plan_pick, plan_pick_place, plan_place, synchronised)
+            ArmScene, Box, from_box_frame, plan_grasp_retraction, plan_pick, plan_pick_place, plan_place, synchronised)
         measured = self.measured()
         name = task['object']
         pose = self._object_pose(task, phase)
@@ -1393,7 +1402,8 @@ class PickPlace(Node):
             planned = dict(stages=plan_grasp_retraction(scene, start,
                 {n: measured[n] for n in self.spec.finger_joints}, obj.position[2] + task['approach']))
         elif phase['name'] == 'pick_place':
-            planned = plan_pick_place(scene, start, obj, support, **options)
+            planned = plan_pick_place(scene, start, obj, support, place_xy=from_box_frame(support, task['place_offset']),
+                                      turn=task['place_turn'], **options)
             task['plan'].update(grasp_width_m=planned['grasp_width_m'], place_centre=planned['place_centre'],
                                 place_orientation=planned['place_orientation'])
         elif phase['name'] == 'pick':
@@ -2606,7 +2616,8 @@ class PickPlace(Node):
                 rotation_settled = rotation_change <= math.radians(3.)
                 orientation_receipt['rotation_moved_last_s_rad'] = round(rotation_change, 4)
             passed = bool(on_top and inside and aligned and rotation_settled and speed < 0.005)
-            return dict(passed=passed, final_pose=[round(v, 4) for v in pose], height_error_m=round(pose[2] - support.top - half, 4),
+            return dict(passed=passed, final_pose=[round(v, 4) for v in pose],
+                        final_orientation=[round(v, 4) for v in actual.quaternion], height_error_m=round(pose[2] - support.top - half, 4),
                         inside_support=inside, orientation_aligned=aligned, moved_last_s_m=round(speed, 4),
                         reason='' if passed else 'object not resting on %s' % support.name,
                         **orientation_receipt)

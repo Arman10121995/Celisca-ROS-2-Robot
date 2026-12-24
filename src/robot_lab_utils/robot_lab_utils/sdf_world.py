@@ -339,6 +339,34 @@ def _walk_model(model, frame, base_dir, resolve, shapes, skipped,
                     model_name, depth + 1, collision_only, prefer_visual)
 
 
+def _principal_inertia(inertia, frame):
+    """(principal moments, orientation) of an SDF <inertia> given in `frame`; (None, identity) if unusable.
+
+    A tensor that is already diagonal in the model axes keeps its order.
+    """
+    ixx, iyy, izz = moments = [_floats(_text(inertia, key), 1, 0.0)[0] for key in ("ixx", "iyy", "izz")]
+    ixy, ixz, iyz = products = [_floats(_text(inertia, key), 1, 0.0)[0] for key in ("ixy", "ixz", "iyz")]
+    if not all(math.isfinite(v) for v in moments + products) or min(moments) <= 0.0:
+        return None, _IDENTITY[1]
+    if not any(products):
+        return moments, frame[1]
+    import numpy as np
+    values, axes = np.linalg.eigh([[ixx, ixy, ixz], [ixy, iyy, iyz], [ixz, iyz, izz]])
+    if values[0] <= 0.0:
+        return None, _IDENTITY[1]
+    if np.linalg.det(axes) < 0.0:
+        axes[:, 2] *= -1.0
+    # The largest of the four quaternion components keeps the conversion well conditioned.
+    trace = [1 + axes[0, 0] + axes[1, 1] + axes[2, 2], 1 + axes[0, 0] - axes[1, 1] - axes[2, 2],
+             1 - axes[0, 0] + axes[1, 1] - axes[2, 2], 1 - axes[0, 0] - axes[1, 1] + axes[2, 2]]
+    k = int(np.argmax(trace))
+    a, b, c = axes[2, 1] - axes[1, 2], axes[0, 2] - axes[2, 0], axes[1, 0] - axes[0, 1]
+    d, e, f = axes[0, 1] + axes[1, 0], axes[0, 2] + axes[2, 0], axes[1, 2] + axes[2, 1]
+    row = [(trace[0], a, b, c), (a, trace[1], d, e), (b, d, trace[2], f), (c, e, f, trace[3])][k]
+    quaternion = tuple(float(v) / (2.0 * math.sqrt(trace[k])) for v in row)
+    return [float(v) for v in values], _multiply(frame[1], quaternion)
+
+
 def _dynamic_body(model, base_dir='', resolve_mesh=None):
     """A loose single-link body with positive mass and supported colliders."""
     if _text(model, "static").strip().lower() not in ("false", "0"):
@@ -380,15 +408,10 @@ def _dynamic_body(model, base_dir='', resolve_mesh=None):
             shape["rolling_friction"] = rolling
         shapes.append(shape)
     inertia = _child(inertial, "inertia")
-    diagonal = [_floats(_text(inertia, key), 1, 0.0)[0] for key in ("ixx", "iyy", "izz")]
-    if not all(math.isfinite(v) and v > 0 for v in diagonal):
-        diagonal = None
-    elif len(shapes) > 1 or shapes[0]['type'] == 'mesh':
-        # These adapters share a diagonal in model coordinates. A general
-        # tensor or offset COM requires a separate inertial frame.
-        products = [_floats(_text(inertia, key), 1, 0.0)[0] for key in ("ixy", "ixz", "iyz")]
-        if any(products) or compose(link_frame, frame_of(inertial)) != _IDENTITY:
-            diagonal = None
+    inertial_frame = compose(link_frame, frame_of(inertial))
+    diagonal, principal = _principal_inertia(inertia, inertial_frame)
+    # Without a usable inertia the importers derive the centre of mass from the colliders too.
+    com = list(inertial_frame[0]) if diagonal else [0.0, 0.0, 0.0]
     # Do not infer the mass distribution of an unreviewed mesh hull.
     if any(shape['type'] == 'mesh' for shape in shapes):
         frames = (model, link, inertial, *collisions)
@@ -398,6 +421,7 @@ def _dynamic_body(model, base_dir='', resolve_mesh=None):
     position, orientation = frame_of(model)
     return dict(name=name, position=list(position), orientation=list(orientation), shapes=shapes,
                 shape=shapes[0] if len(shapes) == 1 else None, mass=mass, inertia=diagonal,
+                com=com, inertia_orientation=list(principal),
                 mu=min((shape["mu"] for shape in shapes if "mu" in shape), default=None))
 
 
@@ -408,8 +432,9 @@ def extract_dynamic_bodies(world_path, *, resolve_mesh=None):
     model frame. `shape` aliases the sole collider for single primitives.
     Each collider can carry `mu`, and `rolling_friction` (m, SDF's Bullet
     element) when the world declares a rolling resistance. The common `mu` is the lowest declared
-    coefficient, for backends with one material per body. `inertia` is a
-    model-frame diagonal when available. Importers building free bodies call
+    coefficient, for backends with one material per body. `inertia` holds
+    the principal moments when available, about `com` (m) and along the axes
+    `inertia_orientation` (w, x, y, z), both in the model frame. Importers building free bodies call
     extract_static_shapes(..., exclude_dynamic=True) for everything else.
     Pass the world URI resolver to accept mesh parts with explicit inertia.
     """

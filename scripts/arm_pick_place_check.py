@@ -121,6 +121,29 @@ class Probe:
                     and arm and arm['fresh'] and arm.get('rejected') and arm['peak_rad'] < .01)
 
 
+def move_home(node, robot, heartbeat, arm=None, command=None):
+    """Send the arm Home through the articulation contract, as an operator would; True once it is there."""
+    from robot_lab_utils.installed_assets import installed_profiles
+    home = installed_profiles('robots')[robot]['articulation']['home']
+    if arm is None:
+        arm = {}
+        node.create_subscription(String, '/molar/articulation/state', lambda m: arm.update(json.loads(m.data)), 10)
+    command = command or node.create_publisher(String, '/molar/articulation/command', 1)
+    end = time.monotonic() + 60.0
+    sent = False
+    while time.monotonic() < end:
+        heartbeat.publish(Empty())
+        rclpy.spin_once(node, timeout_sec=0.1)
+        channels = {c['name']: c for c in arm.get('channels', [])}
+        if not sent and arm.get('plant_id') and channels and home:
+            command.publish(String(data=json.dumps(dict(plant_id=arm['plant_id'], targets=home))))
+            sent = True
+        elif sent and all(abs((channels[n]['measured'] or 0.) - v) < 0.02 for n, v in home.items() if n in channels) \
+                and not arm.get('active'):
+            break
+    return bool(sent and not arm.get('active'))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--robot', default='asset_franka_panda_panda', help='profile whose articulation Home is used')
@@ -149,27 +172,11 @@ def main():
         report.update(passed=False, error='object never seen', state=state)
         print(json.dumps(report, indent=1))
         return 1
-    # Home first through the articulation contract, as an operator would.
-    from robot_lab_utils.installed_assets import installed_profiles
-    home_pose = installed_profiles('robots')[args.robot]['articulation']['home']
     arm = {}
     node.create_subscription(String, '/molar/articulation/state', lambda m: arm.update(json.loads(m.data)), 10)
     command = node.create_publisher(String, '/molar/articulation/command', 1)
     heartbeat = node.create_publisher(Empty, '/molar/articulation/heartbeat', 1)
-    end = time.monotonic() + 60.0
-    sent = False
-    while time.monotonic() < end:
-        heartbeat.publish(Empty())
-        rclpy.spin_once(node, timeout_sec=0.1)
-        channels = {c['name']: c for c in arm.get('channels', [])}
-        home = home_pose
-        if not sent and arm.get('plant_id') and channels and home:
-            command.publish(String(data=json.dumps(dict(plant_id=arm['plant_id'], targets=home))))
-            sent = True
-        elif sent and all(abs((channels[n]['measured'] or 0.) - v) < 0.02 for n, v in home.items() if n in channels) \
-                and not arm.get('active'):
-            break
-    report['home_reached'] = bool(sent and not arm.get('active'))
+    report['home_reached'] = move_home(node, args.robot, heartbeat, arm, command)
     if args.transit == 'nav2':
         # The pick node refuses a Nav2 fetch until every navigation node is active.
         end = time.monotonic() + args.ready_timeout

@@ -290,9 +290,11 @@ def convert_world(world_path, name=None, asset_dir=None, *, asset_reference_dir=
             "quat": "%.6g %.6g %.6g %.6g" % tuple(body["orientation"])})
         ET.SubElement(element, "freejoint", {"name": body["name"] + "_free"})
         if body["inertia"]:
-            ET.SubElement(element, "inertial", {
-                "pos": "0 0 0", "mass": "%.6g" % body["mass"],
+            inertial = ET.SubElement(element, "inertial", {
+                "pos": "%.6g %.6g %.6g" % tuple(body["com"]), "mass": "%.6g" % body["mass"],
                 "diaginertia": " ".join("%.6g" % v for v in body["inertia"])})
+            if tuple(body["inertia_orientation"]) != (1.0, 0.0, 0.0, 0.0):
+                inertial.set("quat", "%.6g %.6g %.6g %.6g" % tuple(body["inertia_orientation"]))
         else:
             volumes = [_primitive_volume(shape) for shape in body['shapes']]
             total_volume = sum(volumes)

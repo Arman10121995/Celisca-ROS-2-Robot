@@ -237,8 +237,18 @@ so there `robot_lab::CoupledJoints` drives both fingers from one command
 (`gazebo_mechanical_coupling: true` in the overlay). Without that setting the
 second finger has its own hold controller and can carry the part sideways.
 
+**Parts that swing in the hand.** Gazebo's contacts have no torsional
+friction, so a part held beside its centre of mass can swing. The Panda sets
+`gazebo_grip_torsion: 0.005` (metres, times the finger force) in the overlay.
+It needs `gazebo_mechanical_coupling` and exactly two sliding fingers. On
+MuJoCo, `mujoco_firm_pads` does the same job.
+
 **Gazebo.** URDF arms without `<ros2_control>` get one JointPositionController
 per joint (the display hold, on `/model/<robot>/joint/<joint>/cmd_pos`).
+That controller ignores its gain here and jumps to every new reference in one
+physics step, which shakes a held part. With `gazebo_smooth_servo: true` in
+the overlay the joints use the lab's own servo on the same topics. Only the
+Panda sets it so far.
 `urdf_gazebo_articulation.py` runs the same contract on them, and
 `gazebo_free_bodies.py` publishes the object truth. Mount arms above the
 floor: the UR10 lying at its zero pose chattered on floor contact.
@@ -260,6 +270,24 @@ The can has a rolling resistance in the world file. Without one it rolls off
 the table after release. For your own lying cylinder, copy both
 the `rolling_friction` setting and the Hydrodynamics plugin from this world:
 Gazebo ignores the first and needs the second.
+
+## Pick an off-centre part, and repeat moves
+
+Choose **Arm pick-and-place lab → Off-centre part**, then `pickup_offset` and
+`place_table` in **Pick / place**. The part's centre of mass is 17 mm beside
+the post the hand grips.
+
+To move an object back and forth between the tables, start the Panda in
+**Display** on that map and run this in a second terminal:
+
+```bash
+python3 scripts/arm_pick_place_repeat.py --object pickup_offset --seed 1 --spread 0.05
+```
+
+It draws ten random targets and turns, and checks each resting pose against
+simulator truth (10 mm, 5 degrees). Use `--object pickup_cube --spread 0.08` on the
+**arm_pick_place_lab** map. Each part passed 10/10 on each of the four
+simulators ([receipt](../status/evidence/r57-repeat-offcentre-2026-12-24/README.md)).
 
 ## Fetch with TIAGo (mobile manipulation)
 

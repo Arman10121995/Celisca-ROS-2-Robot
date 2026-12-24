@@ -8,6 +8,11 @@ drive for both fingers in Gazebo. Ten regression runs with the Panda's other
 parts passed on Gazebo and MuJoCo. In Gazebo the can still rolls 6-15 mm
 when the open hand arrives; the cause is unknown.
 
+The Panda also [repeats moves to random targets](evidence/r57-repeat-offcentre-2026-12-24/README.md):
+ten with the cube and ten with an off-centre part on each of the four
+simulators. All 80 ended within 10 mm and 5 degrees (the worst was 7.9 mm, on
+PyBullet). One round and one seed per case.
+
 December 23 F100 update. MuJoCo and PyBullet Navigation use the map
 transform during approach, then the table laser. The [two interrupted
 PyBullet runs](evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-centerline-dropout)
@@ -68,7 +73,9 @@ completed a 549.48 s delivery with a loaded Nav2 handoff and direct
 docking. AMCL position error was 141 mm at handoff. The final alignment
 used simulator feedback.
 
-December 24 Claude, latest: **R5.9 the Stretch 3 fetch passes with Nav2 in the open fetch lab (implemented, experimental).** 3/3 on PyBullet and 3/3 on Isaac: camera pickup, loaded Nav2 leg, placement 0.2-5.8 mm from the plan and withdrawal in `mobile_fetch_lab`, which has no walls. A beam-model AMCL overlay for this robot and map keeps the estimate within 53 mm of truth; before it was 0.3 m off and Nav2 refused to plan. Docking and withdrawal still steer by the simulator's pose. [Receipt](evidence/r59-stretch-open-nav2-2026-12-24/README.md).
+December 24 Claude, latest: **R5.7 the Panda repeats placements to random targets and handles an off-centre part (implemented, experimental).** 80/80 moves within 10 mm and 5 degrees across MuJoCo, PyBullet, Isaac and Gazebo, Display mode. Gazebo first dropped or swung the part. Its joint controller jumps to each reference in one step, and its contacts have no torsional friction. The Panda now uses a lab servo and an added grip friction there; its MuJoCo finger pads are firmer. Six earlier Panda scenes still pass on Gazebo and MuJoCo. [Receipt](evidence/r57-repeat-offcentre-2026-12-24/README.md).
+
+December 24 Claude: **R5.9 the Stretch 3 fetch passes with Nav2 in the open fetch lab (implemented, experimental).** 3/3 on PyBullet and 3/3 on Isaac: camera pickup, loaded Nav2 leg, placement 0.2-5.8 mm from the plan and withdrawal in `mobile_fetch_lab`, which has no walls. A beam-model AMCL overlay for this robot and map keeps the estimate within 53 mm of truth; before it was 0.3 m off and Nav2 refused to plan. Docking and withdrawal still steer by the simulator's pose. [Receipt](evidence/r59-stretch-open-nav2-2026-12-24/README.md).
 
 December 24 Claude: **R5.2 the Go2 and the G1 get up after a fall and walk on (implemented, experimental).** The Go2 got up in all 18 falls on MuJoCo, Isaac and Gazebo; on December 23 three of 18 MuJoCo falls ended on the ground. The G1 got up in all 22 falls on MuJoCo and Isaac, using an open-source policy (g1-getup-rl, MIT). The controller now tries again after 5 s on the ground; from its front the G1 always needs that. All runs were on a flat, empty floor. The work also showed that Isaac had been running the G1 without most of its collision shapes, because its mesh paths were relative; that is fixed. [Go2 receipt](evidence/go2-get-up-backends-2026-12-24/README.md), [G1 receipt](evidence/g1-get-up-2026-12-24/README.md)
 

@@ -591,3 +591,6 @@ choices.
 | 12-24 | R5.7 | Give the lying can a rolling resistance of 0.5 mm in the world file | Without one it rolls off the table on release; the value is chosen, not measured |
 | 12-24 | R5.7 | Write a small Gazebo system that drives coupled fingers from one command, opt-in per robot | Fortress has no mimic constraint, and two free servos carried held parts sideways. Only the Panda was re-measured, so only the Panda opts in |
 | 12-24 | R5.7 | Require measured finger travel before a close counts as finished | Gazebo fingers started about a second late and the arm lifted with an open hand |
+| 12-24 | R5.7 | Add torsional grip friction to Gazebo with a small torque model (0.005 m times the finger force) instead of changing the collision detector or finger shapes | Four detectors, three pad shapes and a smaller step all left some seeds swinging 10-35 degrees. The coefficient is MuJoCo's default, not a measured Panda value |
+| 12-24 | R5.7 | Replace Gazebo's joint controller only for the Panda | The stock controller closes each error in one step on every display-mode robot, but only the Panda was measured with the new servo |
+| 12-24 | R5.7 | Reduce the off-centre part's target spread from 80 to 50 mm after the first MuJoCo round | At 80 mm its foot can hang over the table edge, and the planner correctly refused one target. The cube keeps 80 mm |

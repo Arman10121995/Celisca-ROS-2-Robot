@@ -604,9 +604,14 @@ class PyBulletSpawner(Node):
             visual = self._free_body_shape(body["shapes"], visual=True, client=0)
             if min(collision, visual) < 0:
                 raise ValueError("could not create both collision and visual shapes")
+            inertial = (body.get("com", [0., 0., 0.]), _xyzw(body.get("inertia_orientation", [1., 0., 0., 0.])))
             uid = p.createMultiBody(baseMass=float(body["mass"]), baseCollisionShapeIndex=collision,
                                     baseVisualShapeIndex=visual, basePosition=body["position"],
-                                    baseOrientation=_xyzw(body["orientation"]))
+                                    baseOrientation=_xyzw(body["orientation"]),
+                                    baseInertialFramePosition=inertial[0], baseInertialFrameOrientation=inertial[1])
+            # The base pose of a body is that of its inertial frame.
+            p.resetBasePositionAndOrientation(uid, *p.multiplyTransforms(
+                body["position"], _xyzw(body["orientation"]), *inertial))
             dynamics = {}
             if body.get("inertia"):
                 dynamics["localInertiaDiagonal"] = body["inertia"]
@@ -723,10 +728,16 @@ class PyBulletSpawner(Node):
             return p.createVisualShapeArray(rgbaColors=[DYNAMIC_BODY_COLOUR] * len(shapes), **params)
         return p.createCollisionShapeArray(**params)
 
+    @staticmethod
+    def _free_body_pose(uid):
+        """World (position, x y z w) of a loose body's model frame, not of its centre of mass."""
+        info = p.getDynamicsInfo(uid, -1)
+        return p.multiplyTransforms(*p.getBasePositionAndOrientation(uid), *p.invertTransform(info[3], info[4]))
+
     def _pub_free_bodies(self):
         poses = {}
         for name, uid in self._free_bodies.items():
-            position, orientation = p.getBasePositionAndOrientation(uid)
+            position, orientation = self._free_body_pose(uid)
             poses[name] = [float(v) for v in position] + [float(orientation[3]), float(orientation[0]),
                                                           float(orientation[1]), float(orientation[2])]
         self._free_bodies_pub.publish(String(data=json.dumps(poses)))
@@ -1643,7 +1654,7 @@ class PyBulletSpawner(Node):
                 if self._wrist_camera is not None:
                     state = p.getLinkState(self._robot_id, self._wrist_camera['link'], computeForwardKinematics=True)
                     self._wrist_cam_pose = (list(state[4]), list(state[5]))
-                self._free_poses = {name: p.getBasePositionAndOrientation(uid)
+                self._free_poses = {name: self._free_body_pose(uid)
                                     for name, uid in self._free_bodies.items()}
                 self._free_poses.update({'actor__' + track.actor['name']: p.getBasePositionAndOrientation(uid)
                                          for track, uid in self._actor_bodies})
