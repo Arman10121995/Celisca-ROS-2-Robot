@@ -181,7 +181,7 @@ goal; [evidence](../status/evidence/p7-legged-navigation-2026-10-13/README.md)):
 | Go2 | **3/3** (forward_arc) | 2/3 | **3/3** (forward_arc) |
 | Go2 with go2_moe_cts (2026-12-23) | **3/3** | **3/3** | **3/3** |
 | A1 | **3/3** | **3/3** | not available |
-| B2 | 2/3 (forward_arc; the miss is 4 mm over the 0.30 m test) | not run (drifts) | not available |
+| B2 | 2/3 (forward_arc; the miss is 4 mm over the 0.30 m test) | 2/3 (2026-12-25) | not available |
 | G1 | **3/3** | **3/3** (wider inflation, 2026-10-16; 2/3 before) | not available |
 
 December 3, 2026, with the backing-away recovery: Go2 3/3 on each backend.
@@ -251,11 +251,12 @@ point.
 |---|---|---|
 | Go2 | 28/32 at tight goals, 6/6 at its own | 5/6 |
 | A1 | 1/6 | 5/9 (Isaac 3/3, MuJoCo 2/6) |
-| B2 (MuJoCo only) | 7/9 | not measured |
+| B2 | MuJoCo 7/9, Isaac 2/6 | not measured |
 | G1 | 7/12 | 5/6 |
 
 On MuJoCo the Go2 can stop up to 0.65 m from a goal about 0.3 m beside a blocked
-slope; choose one with more room.
+slope; choose one with more room. The B2 can slide back after it stops on a
+slope, mostly on Isaac; give it goals on level ground.
 [Round](../status/evidence/v4-terrain-nav-moe-2026-12-25/README.md).
 
 ## Stairs (Go2, experimental, 2026-12-23)
@@ -480,7 +481,8 @@ Known limits:
 - `go2_himloco` does not turn on the spot, so the launch gives Nav2 forward curves with it.
 - Getting up can take several attempts, up to 22 s for the G1. Falls against a wall, on stairs or
   on a slope were not tested.
-- B2 overshoots and drifts in Isaac.
+- B2 can slide back after it stops on a slope, mostly in Isaac. On flat ground it stands
+  (2026-12-25; in October it kept drifting there).
 - Only Go2's description has the ros2_control block Gazebo needs.
 - PyBullet and hardware have no actuation path for these policies; the
   launch rejects them.

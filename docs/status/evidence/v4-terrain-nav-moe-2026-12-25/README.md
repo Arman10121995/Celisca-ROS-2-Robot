@@ -3,7 +3,8 @@
 **Status: implemented, experimental. The navigation map of every generated terrain was mirrored north–south until
 this round; it is now correct. On the corrected 25° map the Go2 passes 28/32 missions to eight tight goal pairs
 (11/16 before the last planner fix) and 6/6 at goals of its own. The A1 and G1 stall on that map's steep slopes and need
-the 15° one: G1 5/6, A1 5/9 with forward curves. The B2 passes 7/9 on MuJoCo at goals its body fits.**
+the 15° one: G1 5/6, A1 5/9 with forward curves. The B2 passes 7/9 on MuJoCo at goals its body fits, but only 2/6 on
+Isaac, where it can slide back after it stops on a slope.**
 
 A mission sends the robot to goal A, cancels, sends it again, then sends it to goal B close to a blocked slope. It
 passes when the robot stops within 0.30 m of each goal in simulator truth. The heading is not checked.
@@ -115,6 +116,31 @@ The G1 plans as a circle with Nav2's 2D planner, so the check above does not app
 - **Steep slopes.** In the failed Isaac run of round 32 it was commanded 0.35 m/s uphill and moved 0.03–0.08 m/s, then
   slid sideways towards a blocked slope. On the 15° map no mission was aborted; the one failure stopped 0.318 m away.
 
+## The B2 on Isaac
+
+| Round | Map and goals | Passed | Failures |
+|---|---|---|---|
+| 35 | 25°, its own goals | 1/3 | one ended 0.367 m off after Nav2 reported success, one aborted for "collision ahead" |
+| 36 | 25°, the goals of round 35 seed 1, three times | 1/3 | 0.319 m and 0.311 m off after Nav2 reported success |
+| 35 | flat `nav_obstacle` | 2/3 | one aborted for "collision ahead", 0.391 m from goal B |
+
+In all three failures after a reported success, the robot had come closer to the goal and then moved backward at
+0.1–0.2 m/s with no command.
+
+`stop_screen.py` tests this without Nav2: twelve short walks, each followed by 6 s without a command. A robot stands if
+it moves slower than 0.02 m/s over the last 2 s. One run each:
+
+| Robot | Flat ground | 25° map |
+|---|---|---|
+| B2, Isaac | stands 12/12 | stands 9/12; slid back 0.18 m and 0.45 m, nose uphill on 5–7° |
+| B2, MuJoCo | stands 12/12 | stands 12/12, but creeps at up to 0.017 m/s and once slid 1.3 m before it stood |
+| Go2, Isaac | stands 12/12 | stands 11/12; the other at 0.027 m/s |
+
+The robots stopped at different places, so the columns compare robots only roughly. The B2's walking policy does not
+hold its position on a slope, and it does not walk at commands below 0.4 m/s, so Nav2 cannot correct a small error.
+No setting was changed for this. The October finding that the B2 keeps drifting after a stop on flat ground in Isaac did
+not recur.
+
 ## What changed
 
 - **Planner.** On generated terrain the Go2 and A1 now plan forward curves with their whole body, as the B2 does. The
@@ -153,7 +179,7 @@ B2 run the peak error grew from 0.535 m to 0.744 m.
 - **MuJoCo, tight goals:** the Go2 can report a goal as reached 0.36–0.54 m from it (goal pairs 1 and 3). By
   its own estimate it was 0.07–0.30 m nearer than it really was.
 - **Slipping:** a robot sliding on a slope can report a goal as reached and then slide back.
-- **B2** was measured on MuJoCo only.
+- **B2:** it can slide back after stopping on a slope, mostly on Isaac (2/6). Give it goals on level ground.
 
 ## Rounds on the mirrored map (history)
 
@@ -171,6 +197,7 @@ B2 run the peak error grew from 0.535 m to 0.744 m.
 ## Files
 
 - `run_round.sh`: runs a round. `GOALS="--goal-a X Y --goal-b X Y"` fixes the goals.
+- `stop_screen.py`: the stop test; its reports are in `results/stops/`.
 - `results/`: one JSON file per mission. In rounds 25, 27 and 30 the "seed" is the number of the goal pair. Rounds 26 and
   28 also hold Go2 runs made with intermediate settings.
 - Bags and logs: `/workspace/molar/robot_lab_runtime/v4-terrain-nav-moe-20261225/`.
