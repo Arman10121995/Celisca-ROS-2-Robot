@@ -240,7 +240,9 @@ second finger has its own hold controller and can carry the part sideways.
 **Parts that swing in the hand.** Gazebo's contacts have no torsional
 friction, so a part held beside its centre of mass can swing. The Panda sets
 `gazebo_grip_torsion: 0.005` (metres, times the finger force) in the overlay.
-It needs `gazebo_mechanical_coupling` and grippers of two sliding fingers each. On
+It needs grippers of two sliding fingers each, joined by
+`gazebo_mechanical_coupling` or `gazebo_symmetric_grip`. Add
+`gazebo_grip_closes_up: true` if the fingers close towards higher positions. On
 MuJoCo, `mujoco_firm_pads` does the same job.
 
 **Gazebo.** URDF arms without `<ros2_control>` get one JointPositionController
@@ -248,7 +250,7 @@ per joint (the display hold, on `/model/<robot>/joint/<joint>/cmd_pos`).
 That controller ignores its gain here and jumps to every new reference in one
 physics step, which shakes a held part. With `gazebo_smooth_servo: true` in
 the overlay the joints use the lab's own servo on the same topics. Only the
-Panda, the FER with the 2F-85 and the YuMi set it so far.
+Panda, the FER with the 2F-85 or the UMI gripper, and the YuMi set it so far.
 `urdf_gazebo_articulation.py` runs the same contract on them, and
 `gazebo_free_bodies.py` publishes the object truth. Mount arms above the
 floor: the UR10 lying at its zero pose chattered on floor contact.
@@ -337,6 +339,29 @@ Settings to copy for a similar robot:
 - `mujoco_base_contact_exclusions`: arm links that may overlap the fixed body.
   Use it when the body's convex hull encloses the shoulders. List the same
   links under `exclude_base_contacts` in `pick_place`.
+
+## Use two independent slides as one gripper (UMI on the FER)
+
+`asset_umi_fer` has two finger joints without a `<mimic>` between them. Its
+profile moves them as a pair:
+
+```bash
+ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_umi_fer \
+    simulator:=pybullet mode:=display map_name:=arm_pick_place_lab allow_experimental_assets:=true
+python3 scripts/arm_pick_place_repeat.py --robot asset_umi_fer --object pickup_cube --seed 1 --spread 0.08
+```
+
+With these settings it passed all 70 moves on the four simulators
+([receipt](../status/evidence/r57-umi-pick-place-2026-12-25/README.md)).
+On Gazebo the cube slips a few millimetres in the hand during the carry. The
+GUI route was not measured.
+
+Settings to copy for a similar gripper:
+
+- `grip_joints`, with `pybullet_symmetric_grip`, `isaac_symmetric_grip` and
+  `gazebo_symmetric_grip`: keep the two fingers level.
+- `spawn_at_home`: start at Home. Use it when the path from the all-zero pose
+  would drive the gripper into the arm.
 
 ## Fetch with TIAGo (mobile manipulation)
 

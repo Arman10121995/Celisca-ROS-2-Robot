@@ -982,3 +982,40 @@ robots:
       # Gap (m) and how far the pads have advanced past tcp_offset (m).
       pad_reach: [[0.00016, 0.0135], [0.01158, 0.0138], [0.02298, 0.0134], [0.03427, 0.0125], [0.04532, 0.0111],
                   [0.05602, 0.0091], [0.06627, 0.0066], [0.07596, 0.0035], [0.0850, 0.0]]
+
+  # UMI gripper on the Franka FER: table pick and place (R5.7). Two slides that
+  # one actuator closes; the contract keeps them as two channels for the arm
+  # transport (R5.8), and each backend keeps the pair level.
+  asset_umi_fer:
+    supported_simulators: [pybullet, isaac, mujoco, gazebo]
+    articulation:
+      # The straight joint path from the all-zero pose to Home drives the long
+      # gripper into the shoulder.
+      spawn_at_home: true
+      pybullet_symmetric_grip: true
+      isaac_symmetric_grip: true
+      gazebo_symmetric_grip: true
+      gazebo_smooth_servo: true
+      gazebo_grip_torsion: 0.005
+      gazebo_grip_closes_up: true
+      # 1136 triangles per soft finger and 2400 per holder; the flat pad lies in the box face.
+      gazebo_box_collisions: [left_finger_holder, right_finger_holder]
+      grip_hold_squeeze: 0.02
+      isaac_native_gravity_compensation: true
+      mujoco_grasp_contacts: true
+      mujoco_firm_pads: [left_finger_holder, right_finger_holder]
+      # The source model's own value (kg).
+      mujoco_joint_armature: {left_finger_joint: 0.1, right_finger_joint: 0.1}
+    pick_place:
+      arm_joints: [fer_joint1, fer_joint2, fer_joint3, fer_joint4, fer_joint5, fer_joint6, fer_joint7]
+      finger_joints: [left_finger_joint, right_finger_joint]
+      tool_body: fer_link7
+      # Measured on the finger meshes: the 26 mm wide pads are centred 3 mm
+      # beside the flange axis and end 0.3464 m along it. 15 mm short of the
+      # tips keeps them 5 mm off the table around a 40 mm cube.
+      tcp_offset: [0.003, 0.0, 0.3314]
+      tool_yaw_offset: 0.0
+      # The pads start 83.4 mm apart and meet at 41.7 mm of travel each.
+      finger_open: 0.0
+      finger_closed: 0.0417
+      max_object_width: 0.075

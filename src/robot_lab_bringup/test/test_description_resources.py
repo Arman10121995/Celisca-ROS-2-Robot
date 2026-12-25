@@ -110,6 +110,12 @@ def test_grip_torsion_is_an_opt_in_of_coupled_finger_pairs():
     held = ET.fromstring(add_display_plugins('<robot name="test"></robot>', hold=True, model_name='arm', groups=groups,
                                              coupled_library='/lib/coupled.so'))
     assert float(held.findtext('.//plugin/grip_torsion')) == .005
+    assert held.find('.//plugin/grip_closing') is None
+    # The UMI's slides close towards higher positions.
+    up = mechanical_groups(dict(contract, gazebo_grip_torsion=.005, gazebo_grip_closes_up=True))
+    held = ET.fromstring(add_display_plugins('<robot name="test"></robot>', hold=True, model_name='arm', groups=up,
+                                             coupled_library='/lib/coupled.so'))
+    assert float(held.findtext('.//plugin/grip_closing')) == 1.
     # A two-armed robot's grippers each get it (the YuMi).
     both = dict(contract, gazebo_grip_torsion=.005, joints=dict(contract['joints'], g1=contract['joints']['f1']),
                 couplings=dict(contract['couplings'], g2=dict(joint='g1', mechanical=True)))
@@ -118,6 +124,18 @@ def test_grip_torsion_is_an_opt_in_of_coupled_finger_pairs():
                   dict(both, couplings=dict(both['couplings'], f3=dict(joint='f1', mechanical=True)))):
         with pytest.raises(ValueError, match='gazebo_grip_torsion'):
             mechanical_groups(wrong)
+
+
+def test_symmetric_grip_moves_two_separate_channels_as_one_group():
+    finger = dict(mode='position', lower=0., upper=.05, max_velocity=.05)
+    contract = dict(joints=dict(left=finger, right=dict(finger)), grip_joints=['left', 'right'], gazebo_smooth_servo=True)
+    assert mechanical_groups(contract)['right']['followers'] == {}  # opt-in
+    assert mechanical_groups(dict(contract, gazebo_symmetric_grip=True)) == dict(
+        left=dict(max_speed=.1, followers=dict(right=(1., 0.))))
+    for wrong in (dict(grip_joints=['left']), dict(grip_joints=['left', 'left']),
+                  dict(joints=dict(left=finger, right=dict(finger, upper=.04)))):
+        with pytest.raises(ValueError, match='gazebo_symmetric_grip'):
+            mechanical_groups(dict(contract, gazebo_symmetric_grip=True, **wrong))
 
 
 def test_only_impossible_inertias_are_made_valid_for_gazebo():

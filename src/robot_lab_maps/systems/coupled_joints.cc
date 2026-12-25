@@ -21,7 +21,8 @@
 // With <initial_position> (of the driver) the group starts there instead of at
 // zero, which lies outside some joints' ranges (the Franka FER's fourth).
 // With <grip_torsion> two prismatic fingers also get the torsional friction of
-// their grip while they squeeze; see grip_torsion.hh.
+// their grip while they squeeze; see grip_torsion.hh. They close towards lower
+// positions, or with <grip_closing> 1 towards higher ones.
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -100,6 +101,8 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
       throw std::runtime_error("robot_lab::CoupledJoints cannot subscribe to " + topic);
     if (const double torsion = sdf->Get<double>("grip_torsion", 0.0).first; torsion != 0.0)
       this->ConfigureTorsion(model, ecm, torsion);
+    this->closing = sdf->Get<double>("grip_closing", this->closing).first;
+    if (std::abs(this->closing) != 1.0) throw std::runtime_error("robot_lab::CoupledJoints: grip_closing is 1 or -1");
     ignmsg << "Robot Lab coupled joints: " << this->joints.size() << " joints on " << topic << std::endl;
   }
 
@@ -145,8 +148,8 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
       const double velocity = joint.multiplier * drive + hold * (joint.offset + joint.multiplier * common - measured[i]);
       ecm.SetComponentData<gz::components::JointVelocityCmd>(joint.entity, {velocity});
     }
-    // Fingers close towards zero; blocked short of the command they press with their full effort.
-    if (this->torsion) this->torsion->Update(ecm, dt, common - target > SQUEEZE);
+    // Fingers blocked short of a closing command press with their full effort.
+    if (this->torsion) this->torsion->Update(ecm, dt, this->closing * (target - common) > SQUEEZE);
   }
 
  private:
@@ -199,6 +202,7 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
   double coupling{200.0};
   double speed{0.0};
   std::optional<GripTorsion> torsion;
+  double closing{-1.0};  // sign of the finger motion that closes the grip
   double lower{-std::numeric_limits<double>::infinity()};  // of the driver, from every joint's limits
   double upper{std::numeric_limits<double>::infinity()};
 };

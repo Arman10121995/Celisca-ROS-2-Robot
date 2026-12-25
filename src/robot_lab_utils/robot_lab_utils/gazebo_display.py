@@ -83,6 +83,9 @@ def mechanical_groups(articulation):
 
     Only for contracts that ask for it (``gazebo_mechanical_coupling``); the
     speed limit leaves the contract's own rate limit in charge.
+    ``gazebo_symmetric_grip`` does the same for two ``grip_joints`` that stay
+    separate channels of the contract, as on PyBullet and Isaac: the group
+    follows the first one's reference.
 
     ``gazebo_smooth_servo`` adds the other position joints as groups of one.
     Fortress's JointPositionController ignores its gains with
@@ -90,7 +93,8 @@ def mechanical_groups(articulation):
     references at 50 Hz kick the arm 50 times a second and shake a held part.
 
     ``gazebo_grip_torsion`` (m) gives each pair of coupled fingers the torsional
-    friction DART's contacts lack; see ``systems/grip_torsion.hh``.
+    friction DART's contacts lack; see ``systems/grip_torsion.hh``. Fingers close
+    towards lower positions unless ``gazebo_grip_closes_up`` says otherwise.
 
     A driver the contract does not start at zero (``URDFArticulation.
     spawn_positions``) gets its ``initial`` position.
@@ -104,12 +108,21 @@ def mechanical_groups(articulation):
             group = groups.setdefault(driver, dict(
                 max_speed=COUPLED_SPEED_FACTOR * float(articulation['joints'][driver]['max_velocity']), followers={}))
             group['followers'][name] = (float(coupling.get('multiplier', 1.)), float(coupling.get('offset', 0.)))
+    if articulation.get('gazebo_symmetric_grip'):
+        grip = articulation.get('grip_joints') or ()
+        if (len(set(grip)) != 2 or len(grip) != 2 or articulation['joints'][grip[0]] != articulation['joints'][grip[1]]
+                or any(name in groups or name in couplings for name in grip)):
+            raise ValueError('gazebo_symmetric_grip needs two matching, uncoupled grip_joints')
+        groups[grip[0]] = dict(max_speed=COUPLED_SPEED_FACTOR * float(articulation['joints'][grip[0]]['max_velocity']),
+                               followers={grip[1]: (1., 0.)})
     if articulation.get('gazebo_grip_torsion') is not None:
         torsion = float(articulation['gazebo_grip_torsion'])
         if not 0. < torsion < .1 or {len(group['followers']) for group in groups.values()} != {1}:
             raise ValueError('gazebo_grip_torsion needs a coefficient in metres and pairs of coupled fingers')
         for group in groups.values():
             group['grip_torsion'] = torsion
+            if articulation.get('gazebo_grip_closes_up'):
+                group['grip_closing'] = 1
     if articulation.get('gazebo_smooth_servo'):
         driven = {name for driver, group in groups.items() for name in (driver, *group['followers'])}
         for name, spec in articulation['joints'].items():
@@ -220,6 +233,8 @@ def add_display_plugins(urdf_text, hold=False, model_name='', groups=None, coupl
                 ET.SubElement(plugin, 'initial_position').text = '%.10g' % group['initial']
             if group.get('grip_torsion'):
                 ET.SubElement(plugin, 'grip_torsion').text = '%g' % group['grip_torsion']
+            if group.get('grip_closing'):
+                ET.SubElement(plugin, 'grip_closing').text = '%g' % group['grip_closing']
             for follower, (multiplier, offset) in group['followers'].items():
                 entry = ET.SubElement(plugin, 'follower')
                 for key, value in (('joint_name', follower), ('multiplier', '%.10g' % multiplier),
