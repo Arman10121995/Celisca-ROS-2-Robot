@@ -606,3 +606,7 @@ choices.
 | 12-25 | R5.9 | Keep TIAGo on level ground only instead of adding suspension to its model | It stopped at the foot of the rise on all three simulators. Suspension would be an invented property of the robot |
 | 12-25 | R5.9 | Check the loaded route's ground before the pick | The first refusal came after the pick and left the robot holding the block |
 | 12-25 | R5.9 | Refuse a Nav2 path over steep ground instead of adding the terrain to Nav2's costmaps | A refusal is safe and small. Planning around steep ground needs a terrain cost layer, and this map has no level way round to test it |
+| 12-25 | V4 | Fix the mirrored terrain maps, regenerate them and repeat the missions, keeping the old counts with a correction note | Blocked slopes were in the wrong places, so earlier passes and failures did not measure navigation on that terrain |
+| 12-25 | V4 | Plan forward curves for the Go2 and A1 on generated terrain, although both can turn on the spot | The earlier planner ignores the body. Go2 15/18 against 6/18, A1 on the 15° map 4/6 against 2/6 |
+| 12-25 | V4 | Recommend the 15° map for the A1 instead of tuning further | Its gait stalls uphill on 18–24° slopes at every speed tried, on two simulators |
+| 12-25 | V4 | Keep the 0.05 m planner tolerance after round 21 scored 5/9 | At the same eight goal pairs it passed 12/16 and the old value 10/16; the lower score came with tighter goals |

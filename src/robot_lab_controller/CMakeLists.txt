@@ -31,6 +31,12 @@ ament_target_dependencies(goal_latching_rpp nav2_core nav2_util
 pluginlib_export_plugin_description_file(nav2_core goal_latching_rpp_plugin.xml)
 install(TARGETS goal_latching_rpp LIBRARY DESTINATION lib)
 
+add_library(any_pose_planner SHARED src/any_pose_planner.cpp)
+target_include_directories(any_pose_planner PRIVATE include)
+ament_target_dependencies(any_pose_planner nav2_core nav2_costmap_2d nav2_util pluginlib tf2)
+pluginlib_export_plugin_description_file(nav2_core any_pose_planner_plugin.xml)
+install(TARGETS any_pose_planner LIBRARY DESTINATION lib)
+
 include_directories(include)
 include_directories(${EIGEN3_INCLUDE_DIR})
 
@@ -77,6 +83,8 @@ if(BUILD_TESTING)
   ament_target_dependencies(parallel_steering_critic_test dwb_core dwb_msgs pluginlib)
   ament_add_gtest(goal_latch_test test/test_goal_latch.cpp)
   target_include_directories(goal_latch_test PRIVATE include)
+  ament_add_gtest(goal_poses_test test/test_goal_poses.cpp)
+  target_include_directories(goal_poses_test PRIVATE include)
   # This host's user site carries an anyio pytest plugin that needs a newer
   # pytest than Humble's, so `python3 -m pytest --version` failed and ament
   # silently registered none of these tests.  None of them uses an

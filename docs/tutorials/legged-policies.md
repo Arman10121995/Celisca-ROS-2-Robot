@@ -135,6 +135,8 @@ ros2 launch robot_lab_bringup simulated_robot.launch.py \
   otherwise make the robot look 20-40% slower). With three or more feet,
   heights are measured from the plane through the feet, so on a slope the
   uphill feet still count (2026-12-18; the G1 keeps the gravity rule);
+- a ball foot rolls over its contact as the leg sweeps, and that motion is
+  added (2026-12-25; without it the distance read 5-11% short);
 - the result is published on `/leg_odometry`, and the EKF uses it as
   `odom0`. AMCL then corrects the drift against the map.
 
@@ -213,6 +215,8 @@ On open hills a 2D lidar sees only the ground. On a generated terrain in
 
 - it matches each scan's ground hits to the terrain's known surface and
   publishes `map -> odom`; AMCL keeps running and reports `/amcl_pose`;
+- between matches it corrects the position with the relative heights of four
+  standing feet;
 - it republishes `/scan` without the ground returns (the simulator scan
   is `/scan_raw`), so the costmaps see only objects that stand clear of
   the ground; steep slopes stay blocked on the terrain's map.
@@ -220,10 +224,15 @@ On open hills a 2D lidar sees only the ground. On a generated terrain in
 `terrain_localization:=filter` only filters and lets AMCL localize;
 `false` leaves the scan and AMCL as on any map.
 
-Use a slope limit the robot can walk. The default generated map blocks
-slopes over 15 degrees, which traps the Go2's footprint between blocked
-cells; generate a legged variant on **Worlds & mapping -> Terrain** with
-**Drivable slope limit** 25, or from the command line:
+Use a slope limit the robot can walk:
+
+- **15 degrees (the default):** A1 and Go2.
+- **25 degrees:** Go2 and B2. The A1's gait stalls uphill on 18-24 degree slopes.
+
+For the 25 degree variant, generate a terrain on **Worlds & mapping -> Terrain**
+with **Drivable slope limit** 25, or from the command line. Generate a terrain
+again if you made it before December 25, 2026: its navigation map was mirrored
+north-south.
 
 ```bash
 python3 -m robot_lab_utils.terrain_generator --spec \
@@ -232,9 +241,20 @@ ros2 launch robot_lab_bringup simulated_robot.launch.py \
     mode:=nav simulator:=isaac map_name:=generated_hills_legged robot_model:=unitree_go2 gui:=false
 ```
 
-Measured on `generated_hills_legged`: Go2 7/9 (Isaac, MuJoCo, Gazebo), A1
-5/6, G1 1/6 (it falls on the hills), B2 0/3 (its planner finds no path
-beside blocked patches). [Round](../status/evidence/v4-terrain-nav-2026-12-18/README.md).
+On generated terrain the Go2, A1 and B2 walk forward curves planned for their
+whole body, and may stop up to 0.1 m beside a goal that leaves them little room.
+`spin_in_place:=true` selects the earlier planner, which treats the robot as a
+point.
+
+| Robot | 25 degree map | 15 degree map |
+|---|---|---|
+| Go2 | 15/18, then 5/9 in a round with tighter goals | 5/6 |
+| A1 | 1/6 | 4/6 |
+| B2 (MuJoCo only) | 5/6 | not measured |
+| G1 | 0/1 | not measured |
+
+Goals about 0.3 m from a blocked slope often fail; choose one with more room.
+[Round](../status/evidence/v4-terrain-nav-moe-2026-12-25/README.md).
 
 ## Stairs (Go2, experimental, 2026-12-23)
 

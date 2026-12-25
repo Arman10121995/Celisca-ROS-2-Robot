@@ -76,3 +76,7 @@ checked visually: no camera was in the scene.
 
 Support height, roof contact and loading. Robot missions in imported places, people/traffic behaviour,
 map projection/vertical datum against surveyed points, and satellite textures are not covered.
+
+**Correction (December 25, 2026).** The occupancy map of the procedural `generated_ridges` terrain was mirrored
+north–south until this date ([details](../v4-terrain-nav-moe-2026-12-25/README.md)). The map of the imported
+Rostock area did not change with the fix.

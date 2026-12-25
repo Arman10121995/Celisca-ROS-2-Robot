@@ -336,8 +336,8 @@ def occupancy(spec, heights):
     centres = (np.arange(columns) + .5) * resolution - half
     # Nearest terrain sample for each map cell (map row 0 is the top, +y).
     sample_columns = np.clip(((centres + half) / cell).astype(int), 0, spec['samples'] - 1)
-    sample_rows = np.clip(((half - centres) / cell).astype(int), 0, spec['samples'] - 1)
-    grid = np.where(blocked[np.ix_(sample_rows, sample_columns)], OCCUPIED, FREE).astype(np.uint8)
+    # The terrain's row 0 is +y too, so rows and columns are looked up alike.
+    grid = np.where(blocked[np.ix_(sample_columns, sample_columns)], OCCUPIED, FREE).astype(np.uint8)
     edge = max(1, int(math.ceil(cell / resolution)))
     grid[:edge, :] = grid[-edge:, :] = OCCUPIED
     grid[:, :edge] = grid[:, -edge:] = OCCUPIED

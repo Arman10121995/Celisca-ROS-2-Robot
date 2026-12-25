@@ -9,7 +9,7 @@ import pytest
 
 from robot_lab_algorithms.terrain_localization import (
     Scanner, TerrainHeight, TerrainLocalizer, base_height, compose, ground_returns, inverse, match_pose,
-    rotation_z, tilt_matrix)
+    rotation_z, standing, tilt_matrix)
 
 
 def ramp(grade_deg, size=40.0, samples=129):
@@ -192,3 +192,45 @@ def test_planar_pose_algebra():
     a, b = (1.0, 2.0, 0.5), (0.3, -0.4, -1.1)
     assert compose(compose(a, b), inverse(b)) == pytest.approx(a)
     assert compose(a, inverse(a)) == pytest.approx((0.0, 0.0, 0.0), abs=1e-12)
+
+
+FEET = np.array([[0.2, 0.15, 0.0], [0.2, -0.15, 0.0], [-0.2, 0.15, 0.0], [-0.2, -0.15, 0.0]])
+
+
+def feet_on(surface, pose):
+    """The feet of a level body standing on the surface at a pose, in the base frame."""
+    feet = FEET.copy()
+    world = feet @ rotation_z(pose[2]).T
+    feet[:, 2] = surface(pose[0] + world[:, 0], pose[1] + world[:, 1])
+    feet[:, 2] -= feet[:, 2].mean() + 0.3
+    return feet
+
+
+def test_standing_needs_four_feet_in_one_plane():
+    assert standing(FEET, np.eye(3)) and not standing(FEET[:3], np.eye(3))
+    lifted = FEET + np.array([[0, 0, 0.08], [0, 0, 0], [0, 0, 0], [0, 0, 0.08]])
+    assert not standing(lifted, np.eye(3))
+
+
+def test_feet_correct_odometry_that_reads_short():
+    samples, size = 201, 40.0
+    axis = (np.arange(samples) + 0.5) * size / samples - size / 2.0
+    gx, gy = np.meshgrid(axis, -axis)
+    surface = TerrainHeight(2.0 + 0.6 * np.sin(gx / 1.5) + 0.6 * np.cos(gy / 1.3), size)
+    localizer = TerrainLocalizer(surface, (0.0, 0.0, 0.0))
+    for k in range(200):
+        truth = (0.05 * k, 1.0 * math.sin(0.02 * k), 0.0)
+        odom = (0.92 * truth[0], truth[1], 0.0)          # 8 % short
+        estimate = localizer.update_feet(odom, feet_on(surface, truth), np.eye(3))
+    assert localizer.foot_updates > 100
+    drift = math.hypot(odom[0] - truth[0], odom[1] - truth[1])
+    assert drift > 0.75
+    assert math.hypot(estimate[0] - truth[0], estimate[1] - truth[1]) < 0.5 * drift
+
+
+def test_feet_leave_the_estimate_alone_on_level_ground():
+    flat = TerrainHeight(np.zeros((9, 9)), 40.0)
+    localizer = TerrainLocalizer(flat, (0.0, 0.0, 0.0))
+    for k in range(40):
+        estimate = localizer.update_feet((0.05 * k, 0.0, 0.0), FEET, np.eye(3))
+    assert estimate == pytest.approx((1.95, 0.0, 0.0), abs=1e-9)

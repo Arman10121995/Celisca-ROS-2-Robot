@@ -30,7 +30,10 @@ controller_server:
       required_movement_radius: 0.2
       movement_time_allowance: 20.0
     general_goal_checker:
-      xy_goal_tolerance: 0.25
+      # 0.25 m until 2026-12-25: it stopped 0.25 m from the goal by its own
+      # estimate, so 0.05-0.1 m of estimate error on uneven ground put it past
+      # the missions' 0.30 m (MuJoCo 0/3).
+      xy_goal_tolerance: 0.15
       yaw_goal_tolerance: 3.2
     FollowPath:
       desired_linear_vel: 0.4

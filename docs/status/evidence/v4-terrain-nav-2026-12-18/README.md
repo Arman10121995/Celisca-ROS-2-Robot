@@ -3,6 +3,11 @@
 **Status: implemented, experimental. On `generated_hills_legged` the legged Nav2 mission passed 13 of 24 cells: Go2
 7/9 (Isaac, MuJoCo, Gazebo), A1 5/6, G1 1/6, B2 0/3. Flat `nav_obstacle` 4/4.**
 
+**Correction (December 25).** The navigation map used in this round was mirrored north–south against the terrain:
+the blocked slopes were in the wrong places. The heights, the simulated worlds and the localizer's surface were
+right. The counts below stand as measured, but they describe navigation on a wrong map. The map is fixed and the
+missions were repeated in the [December 25 round](../v4-terrain-nav-moe-2026-12-25/README.md).
+
 **What was built.** Navigation on open terrain did not work:
 
 - **Lidar on hills.** A 2D lidar walking over hills hits the ground, and on `generated_hills` (no walls) every

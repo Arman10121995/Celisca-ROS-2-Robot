@@ -158,6 +158,22 @@ def test_robots_that_cannot_turn_on_the_spot_plan_forward_arcs(robot, simulator,
     assert arguments['motion_model'] == model
     if radius:
         assert arguments['turning_radius'] == radius
+    assert float(arguments['recovery_speed']) == (0.4 if robot == 'unitree_b2' else 0.0)
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize('robot,map_name,override,model', [
+    ('unitree_go2', 'generated_hills_legged', 'auto', 'forward_arc'), ('unitree_a1', 'generated_hills_legged', 'auto', 'forward_arc'),
+    ('unitree_go2', 'generated_hills_legged', 'true', 'diff'), ('unitree_a1', 'nav_obstacle', 'auto', 'diff')])
+def test_legged_robots_plan_with_their_body_on_generated_terrain(robot, map_name, override, model):
+    from launch.actions import IncludeLaunchDescription
+    context, actions = _build(robot_model=robot, simulator='mujoco', mode='nav', map_name=map_name, spin_in_place=override)
+    navigation = [a for a in _walk(actions) if isinstance(a, IncludeLaunchDescription) and _text(
+        context, a.launch_description_source._LaunchDescriptionSource__location).endswith(
+            'navigation.launch.py')]
+    arguments = {_text(context, k): _text(context, v) for k, v in navigation[0].launch_arguments}
+    assert arguments['motion_model'] == model
+    assert arguments['spin_recovery'] == ('false' if model == 'forward_arc' else 'true')
 
 
 def test_forward_arc_navigation_plans_curves_and_never_spins():
@@ -177,6 +193,15 @@ def test_forward_arc_navigation_plans_curves_and_never_spins():
     assert plan['GridBased.minimum_turning_radius'] == 0.4
     assert plan['GridBased.motion_model_for_search'] == 'DUBIN'
     assert plan['GridBased.allow_reverse_expansion'] is False
+    # Position goals: nearby poses are tried when the requested one has no path.
+    assert plan['GridBased.plugin'] == 'robot_lab_controller::AnyPosePlanner'
+    assert plan['GridBased.inner_plugin'] == planner
+    # The shift and Smac's own stop short of a blocked pose add to the goal error.
+    assert plan['GridBased.goal_shift'] + plan['GridBased.tolerance'] <= 0.15 + 1e-9
+    tree = os.path.join(_BRINGUP, '..', 'robot_lab_navigation', 'behavior_tree',
+                        'forward_navigation_w_replanning_and_recovery.xml')
+    text = open(navigation._tree_with_action_servers(tree, recovery_speed=0.4)).read()
+    assert 'backup_speed="0.4"' in text and ' speed="0.4"' in text and '"0.25"' not in text
     follow = navigation._motion_model_overrides('controller_server', 'forward_arc', planner, 0.4)[0]
     assert follow['FollowPath.use_rotate_to_heading'] is False
     assert follow['FollowPath.allow_reversing'] is False

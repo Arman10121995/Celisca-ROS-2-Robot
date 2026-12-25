@@ -1,0 +1,5 @@
+<library path="any_pose_planner">
+  <class name="robot_lab_controller::AnyPosePlanner" type="robot_lab_controller::AnyPosePlanner" base_class_type="nav2_core::GlobalPlanner">
+    <description>Any Nav2 global planner (inner_plugin) for position goals: tries nearby poses with room for the robot when the requested one has no path</description>
+  </class>
+</library>

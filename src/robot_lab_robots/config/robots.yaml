@@ -891,6 +891,14 @@ robots:
     # walking validation per backend pending.
     features: [legged_policy]
     supports_room_vacuum: false
+    # At 0.15 m/s its recovery moves covered 0.03 m in 10 s beside a slope
+    # (generated_hills_legged, MuJoCo, 2026-12-25).
+    recovery_speed: 0.4
+    # On a generated terrain it plans forward curves with its whole body, as the
+    # Go2 does (generated_hills: 4 of 6 runs passed, 2 of 6 without).  Its gait
+    # stalls uphill on 18-24 deg slopes, so use a map blocked above 15 deg.
+    forward_arc_radius: 0.4
+    forward_arcs_on_terrain: true
 
   unitree_aliengo:
     package: robot_lab_robots
@@ -927,6 +935,8 @@ robots:
     # (2026-10-13).  In MuJoCo it plans forward curves instead.
     no_spin_in_place: [mujoco]
     forward_arc_radius: 0.5
+    # It stands still at 0.3 m/s, so Nav2's 0.25 m/s recovery moves timed out.
+    recovery_speed: 0.4
     # Isaac (2026-10-16): with implicit PhysX drives B2 ran 0.65-0.68 m/s for
     # a 0.4 m/s command and drifted 0.07-0.18 m/s after the stop (armature
     # and a friction-1 floor alone did not fix it).  Its policy's gains and
@@ -1013,6 +1023,11 @@ robots:
     # never spins or backs it up.
     no_spin_policies: [go2_himloco]
     forward_arc_radius: 0.4
+    # On a generated terrain its default policy could spin, but the point planner
+    # led it to goals beside steep slopes nose-first, and Nav2 stopped it there
+    # (generated_hills_legged: 6 of 18 runs passed, 15 of 18 with forward
+    # curves, 2026-12-25).
+    forward_arcs_on_terrain: true
 
   unitree_go2w:
     package: robot_lab_robots

@@ -39,6 +39,13 @@ A hit point needs the scanner's full pose in the map frame:
   height relative to the base after tilting; the largest is the supporting
   one (a swing foot gives a lower value).
 
+The feet measure the terrain too (2026-12-25).  With four on the ground, their
+heights relative to each other, from the leg joints and the IMU, are the
+surface's heights at four points around the robot.  At the true pose they agree
+with the surface to 1-2 cm, and they need no scanner returns, so between
+matches a Kalman filter on (x, y, yaw) corrects the odometry with them
+(``TerrainLocalizer.update_feet``).
+
 Nav2 keeps planning on the static slope map: steep hillsides are lethal
 there whatever the scan sees.  Limitations: the elevation is the generated
 (quantised) surface, not a mapped one; on flat or uniformly sloped ground
@@ -220,6 +227,15 @@ def match_pose(height, scanner, tilt, predicted, ranges, angles, window=0.3, ste
     return best[1], best[0], at_prediction
 
 
+def standing(contacts, tilt, flatness=0.04):
+    """Whether four or more contacts lie within ``flatness`` (m) of one plane: no foot is swinging."""
+    feet = np.atleast_2d(np.asarray(contacts, dtype=float)) @ np.asarray(tilt).T
+    if len(feet) < 4 or not np.isfinite(feet).all():
+        return False                       # three or fewer always share a plane
+    a = np.column_stack([feet[:, :2], np.ones(len(feet))])
+    return bool(np.ptp(feet[:, 2] - a @ np.linalg.lstsq(a, feet[:, 2], rcond=None)[0]) < flatness)
+
+
 def compose(a, b):
     """Planar pose composition a * b, poses (x, y, yaw)."""
     c, s = math.cos(a[2]), math.sin(a[2])
@@ -234,16 +250,74 @@ def inverse(a):
 class TerrainLocalizer:
     """map <- odom from odometry and terrain matches (no ROS)."""
 
-    def __init__(self, height, initial, blend=0.5, min_returns=30, min_gain=0.002, max_score=0.05, **search):
+    def __init__(self, height, initial, blend=0.5, min_returns=30, min_gain=0.002, max_score=0.05,
+                 foot_sigma=0.04, drift=0.3, yaw_drift=0.02, foot_step=0.05, foot_gate=3.0, **search):
         self.height = height
         self.map_odom = None
         self.initial = tuple(initial)
         self.blend, self.min_returns, self.min_gain, self.max_score = blend, min_returns, min_gain, max_score
         self.search = search
         self.matched = self.skipped = 0
+        # Foot heights: their noise (m), and the odometry's drift in m and rad per sqrt(m) walked.
+        self.foot_sigma, self.foot_step, self.foot_gate = foot_sigma, foot_step, foot_gate
+        self.drift = np.array([drift, drift, yaw_drift]) * math.sqrt(0.05)
+        self.covariance = np.diag([0.03, 0.03, 0.01]) ** 2
+        self.last_odom = None
+        self.walked = 0.0
+        self.foot_updates = 0
 
     def reset(self, map_base, odom_base):
         self.map_odom = compose(map_base, inverse(odom_base))
+
+    def relocate(self, map_base, odom_base):
+        """An operator's pose: forget the drift so far."""
+        self.reset(map_base, odom_base)
+        self.covariance = np.diag([0.1, 0.1, 0.05]) ** 2
+        self.last_odom = tuple(odom_base)
+
+    def propagate(self, odom_base):
+        """Grow the covariance by the motion since the last call; returns the predicted pose."""
+        pose = self.predict(odom_base)
+        if self.last_odom is not None:
+            step = compose(inverse(self.last_odom), odom_base)
+            distance = math.hypot(step[0], step[1])
+            heading = pose[2] - step[2]
+            c, s = math.cos(heading), math.sin(heading)
+            motion = np.eye(3)
+            motion[0, 2], motion[1, 2] = -s * step[0] - c * step[1], c * step[0] - s * step[1]
+            self.covariance = motion @ self.covariance @ motion.T + np.diag(self.drift ** 2 * distance)
+            self.walked += distance
+        self.last_odom = tuple(odom_base)
+        return pose
+
+    def update_feet(self, odom_base, contacts, tilt):
+        """The contacts' heights relative to their mean against the surface's; returns the map <- base estimate."""
+        pose = self.propagate(odom_base)
+        if self.walked < self.foot_step or not standing(contacts, tilt):
+            return pose
+        self.walked = 0.0
+        feet = np.asarray(contacts, dtype=float) @ np.asarray(tilt).T
+
+        def heights(x, y, yaw):
+            p = feet @ rotation_z(yaw).T
+            z = self.height(x + p[:, 0], y + p[:, 1])
+            return z - z.mean()
+
+        state = np.array(pose)
+        slope = np.column_stack([(heights(*(state + d)) - heights(*(state - d))) / (2.0 * d.sum())
+                                 for d in np.diag([0.1, 0.1, 0.02])])
+        error = feet[:, 2] - feet[:, 2].mean() - heights(*state)
+        if not (np.isfinite(error).all() and np.isfinite(slope).all()):
+            return pose
+        spread = slope @ self.covariance @ slope.T + self.foot_sigma ** 2 * np.eye(len(error))
+        if error @ np.linalg.solve(spread, error) > self.foot_gate ** 2 * len(error):
+            return pose
+        gain = self.covariance @ slope.T @ np.linalg.inv(spread)
+        self.covariance = (np.eye(3) - gain @ slope) @ self.covariance
+        pose = tuple(float(v) for v in state + gain @ error)
+        self.foot_updates += 1
+        self.reset(pose, odom_base)
+        return pose
 
     def predict(self, odom_base):
         """The map <- base estimate from odometry alone (anchoring at the initial pose first)."""
@@ -253,7 +327,7 @@ class TerrainLocalizer:
 
     def update(self, odom_base, scanner, tilt, ranges, angles):
         """One scan at odometry pose ``odom_base``; returns the map <- base estimate."""
-        predicted = self.predict(odom_base)
+        predicted = self.propagate(odom_base)
         ranges, angles = np.asarray(ranges, dtype=float), np.asarray(angles, dtype=float)
         if len(ranges) < self.min_returns:
             self.skipped += 1
@@ -269,6 +343,9 @@ class TerrainLocalizer:
         dyaw = math.atan2(math.sin(pose[2] - predicted[2]), math.cos(pose[2] - predicted[2]))
         estimate = (predicted[0] + w * (pose[0] - predicted[0]), predicted[1] + w * (pose[1] - predicted[1]),
                     predicted[2] + w * dyaw)
+        # The match's own error is about its search step.
+        self.covariance = ((1.0 - w) ** 2 * self.covariance
+                           + w ** 2 * np.diag([0.05, 0.05, math.radians(1.0)]) ** 2)
         self.reset(estimate, odom_base)
         return estimate
 
@@ -345,6 +422,8 @@ def main(args=None):
                 # 54 s of simulation) otherwise left map -> odom stale for the controller (2026-12-18).
                 self.last_map_odom = None
                 self.create_timer(0.1, self.republish)
+                if len(self.contacts) >= 4:
+                    self.create_timer(0.02, self.on_feet)
             self.get_logger().info('terrain localization: %s -> %s, localize %s, clearance %.2f m, contacts %s'
                                    % (g('input_topic'), g('output_topic'), bool(self.localizer), self.clearance,
                                       ', '.join(self.contacts) or self.base_frame))
@@ -373,12 +452,12 @@ def main(args=None):
                 odom_base = planar(self.tf.lookup_transform(self.odom_frame, self.base_frame, Time()))
             except TransformException:
                 return
-            self.localizer.reset(pose, odom_base)
+            self.localizer.relocate(pose, odom_base)
             self.get_logger().info('terrain localization: pose set to (%.2f, %.2f, %.2f)' % pose)
 
-        def scanner(self, frame, stamp):
+        def base_from_imu(self):
             try:
-                imu_rotation, _ = transform_matrix(self.tf.lookup_transform(self.base_frame, self.imu[0], Time()))
+                rotation, _ = transform_matrix(self.tf.lookup_transform(self.base_frame, self.imu[0], Time()))
             except TransformException:
                 # An IMU frame outside the description (G1's spawner stamps imu_link; its URDF has
                 # imu_in_pelvis): the simulators report the base orientation, as leg_odometry assumes.
@@ -386,7 +465,31 @@ def main(args=None):
                     self.get_logger().warning('terrain localization: no transform %s -> %s; using the IMU '
                                               'orientation as the base orientation' % (self.base_frame, self.imu[0]))
                     self.imu_frame_warned = True
-                imu_rotation = np.eye(3)
+                rotation = np.eye(3)
+            return rotation
+
+        def on_feet(self):
+            """Correct the estimate with the feet between scans."""
+            if self.imu is None or self.last_map_odom is None:
+                return
+            try:
+                # One stamp for feet, odometry and tilt: the newest that has them all.
+                newest = min((self.tf.get_latest_common_time(self.odom_frame, f) for f in self.contacts),
+                             key=lambda t: t.nanoseconds)
+                stamp = newest.to_msg()
+                contacts = [transform_matrix(self.tf.lookup_transform(self.base_frame, f, newest))[1]
+                            for f in self.contacts]
+                odom_base = planar(self.tf.lookup_transform(self.odom_frame, self.base_frame, newest))
+            except TransformException:
+                return
+            tilt = tilt_matrix(self.imu_at(stamp) @ self.base_from_imu().T)
+            updates = self.localizer.foot_updates
+            pose = self.localizer.update_feet(odom_base, contacts, tilt)
+            if self.localizer.foot_updates > updates:
+                self.publish_estimate(stamp, pose, odom_base)
+
+        def scanner(self, frame, stamp):
+            imu_rotation = self.base_from_imu()
             laser_rotation, laser = transform_matrix(self.tf.lookup_transform(self.base_frame, frame, Time()))
             contacts = [transform_matrix(self.lookup(self.base_frame, f, stamp))[1]
                         for f in self.contacts] or [np.zeros(3)]
@@ -458,7 +561,8 @@ def main(args=None):
 
         def report(self):
             if self.scans:
-                matched = (', %d matched, %d on odometry' % (self.localizer.matched, self.localizer.skipped)
+                matched = (', %d matched, %d on odometry, %d foot updates'
+                           % (self.localizer.matched, self.localizer.skipped, self.localizer.foot_updates)
                            if self.localizer else '')
                 self.get_logger().info('terrain localization: %d scans (%d unfiltered)%s, %d of %d returns '
                                        'dropped as ground' % (self.scans, self.unfiltered, matched,

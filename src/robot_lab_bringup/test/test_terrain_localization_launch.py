@@ -47,6 +47,11 @@ def _includes(context, every, name):
         context, a.launch_description_source._LaunchDescriptionSource__location).endswith(name)]
 
 
+def _navigation(context, every):
+    return {_text(context, k): _text(context, v)
+            for k, v in _includes(context, every, 'navigation.launch.py')[0].launch_arguments}
+
+
 def _wiring(**overrides):
     from launch.actions import GroupAction
     from launch_ros.actions import Node, SetRemap
@@ -65,14 +70,15 @@ def _wiring(**overrides):
 @pytest.mark.integration
 @pytest.mark.skipif(not os.path.isfile(_TERRAIN), reason='generated_hills not generated on this host')
 def test_generated_terrain_localizes_on_its_surface_in_nav():
-    context, _, terrain, remaps, amcl = _wiring(robot_model='unitree_go2', simulator='mujoco', mode='nav',
-                                                map_name='generated_hills')
+    context, every, terrain, remaps, amcl = _wiring(robot_model='unitree_go2', simulator='mujoco', mode='nav',
+                                                    map_name='generated_hills')
     assert len(terrain) == 1 and remaps == [('/scan', '/scan_raw')]
     params = _parameters(context, terrain[0])
     assert params['localize'] is True and params['level_scan'] is True
     assert params['terrain_manifest'].split('\n')[0].endswith('generated_hills/manifest.json')
     assert 'FL_foot' in params['robot_description']
     assert amcl['amcl_tf_broadcast'] == 'false'
+    assert _navigation(context, every)['local_static_map'] == 'true'
 
 
 @pytest.mark.integration
@@ -100,6 +106,7 @@ def test_filter_only_keeps_amcl_and_false_turns_it_off():
 
 @pytest.mark.integration
 def test_flat_maps_are_unchanged():
-    _, _, terrain, remaps, amcl = _wiring(robot_model='unitree_go2', simulator='mujoco', mode='nav',
-                                          map_name='nav_obstacle')
+    context, every, terrain, remaps, amcl = _wiring(robot_model='unitree_go2', simulator='mujoco', mode='nav',
+                                                    map_name='nav_obstacle')
     assert terrain == [] and remaps == [] and amcl['amcl_tf_broadcast'] == 'true'
+    assert _navigation(context, every)['local_static_map'] == 'false'

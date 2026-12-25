@@ -157,10 +157,14 @@ In `loc` and `nav` modes a generated terrain starts `terrain_localization`:
 the robot is located by matching its lidar's ground hits to this terrain's
 surface, and those hits are removed from `/scan` before the costmaps. Nav2
 plans on the terrain's 2D map, so pick a **Drivable slope limit** the robot
-can take: the 15° default suits wheeled robots, and the legged robots
+can take: the 15° default suits wheeled robots and the A1; the Go2 and B2 also
 navigated on a 25° copy of `generated_hills`
 ([legged tutorial](legged-policies.md#navigation-on-generated-terrain-experimental-2026-12-18),
-[evidence](../status/evidence/v4-terrain-nav-2026-12-18/README.md)).
+[evidence](../status/evidence/v4-terrain-nav-moe-2026-12-25/README.md)).
+
+Generate a terrain again if you made it before December 25, 2026. Its
+navigation map was mirrored north–south, so the blocked slopes were in the
+wrong places. The terrain itself was right.
 
 ## Limits
 

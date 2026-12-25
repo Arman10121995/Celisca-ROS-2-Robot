@@ -21,18 +21,22 @@ controller_server:
       required_movement_radius: 0.2
       movement_time_allowance: 20.0
     general_goal_checker:
-      xy_goal_tolerance: 0.2
+      # 0.15 (V4, 2026-12-25): with 0.2 a stop on a slope ended up to 0.31 m
+      # off in truth.
+      xy_goal_tolerance: 0.15
       yaw_goal_tolerance: 0.35
     FollowPath:
       desired_linear_vel: 0.4
       vx_max: 0.4
       use_rotate_to_heading: true
       rotate_to_heading_angular_vel: 0.8
-      regulated_linear_scaling_min_speed: 0.25
+      regulated_linear_scaling_min_speed: 0.3
       regulated_linear_scaling_min_radius: 0.5
       # Learned gaits barely move below ~0.15 m/s (G1 stalled 0.5 m short of
       # a goal at the 0.1 m/s approach speed, MuJoCo 2026-10-13).
-      min_approach_linear_velocity: 0.2
+      # At 0.2 m/s the A1 slipped in place on a 21 deg slope 0.38 m from its
+      # goal (MuJoCo 2026-12-25); at 0.3 it climbs one (V9, 2026-12-07).
+      min_approach_linear_velocity: 0.3
       lookahead_dist: 0.8
       min_lookahead_dist: 0.5
       max_lookahead_dist: 1.2

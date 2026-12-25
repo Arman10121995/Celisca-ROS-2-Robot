@@ -18,6 +18,16 @@ chosen in two steps:
    about twice the body speed, so its estimate is far off.  If none passes,
    the candidate closest to the previous velocity is used.
 
+A ball foot is not a point: it rolls over its contact as the leg sweeps, so
+its centre moves at w_f x (r n) in stance (w_f the foot's angular velocity in
+the world, r its radius, n the ground normal), and
+
+    v_b = w_f x (r n) - (J_i(q) qdot + w_b x p_i)
+
+Without that term the estimate read 5-11% short on every quadruped
+(2026-12-25).  r comes from the foot link's single collision sphere; other
+feet keep r = 0.
+
 The estimate is the per-axis median over stance feet, low-passed with time
 constant ``tau``.  Position is integrated in the plane with the IMU yaw.
 
@@ -31,8 +41,8 @@ EKF's odom0, replacing the wheel odometry that a walking robot does not
 have.  It uses only joint states, the IMU and the robot description - no
 simulator truth.
 
-Limits: no foot slip model, point feet (a flat humanoid foot is represented
-by its ankle origin), and a wheeled foot (Go2W) violates the stance
+Limits: no foot slip model, a flat humanoid foot is represented by its ankle
+origin, and a wheeled foot (Go2W) violates the stance
 assumption.
 """
 from __future__ import annotations
@@ -90,6 +100,17 @@ class Joint:
         self.axis = np.array([float(v) for v in axis.get('xyz').split()]) if axis is not None else np.array([1.0, 0, 0])
 
 
+def _collision_ball(root, link):
+    """(radius, centre in the link frame) of a link whose only collision shape is a sphere, else (0, 0)."""
+    shapes = root.findall("link[@name='%s']/collision" % link)
+    sphere = shapes[0].find('geometry/sphere') if len(shapes) == 1 else None
+    if sphere is None:
+        return 0.0, np.zeros(3)
+    origin = shapes[0].find('origin')
+    centre = origin.get('xyz', '0 0 0') if origin is not None else '0 0 0'
+    return float(sphere.get('radius')), np.array([float(v) for v in centre.split()])
+
+
 class LegKinematics:
     """Base-frame foot positions and Jacobians from a URDF."""
 
@@ -107,6 +128,7 @@ class LegKinematics:
         if not foot_links:
             raise ValueError('no foot links found; set foot_links')
         self.foot_links = list(foot_links)
+        self.foot_balls = {foot: _collision_ball(root, foot) for foot in self.foot_links}
         self.chains = {foot: self._chain(foot) for foot in self.foot_links}
         self.joint_names = sorted({j.name for chain in self.chains.values() for j in chain
                                    if j.type in ('revolute', 'continuous', 'prismatic')})
@@ -137,6 +159,10 @@ class LegKinematics:
 
     def foot(self, foot, positions, velocities):
         """(p, v_rel): foot position and its velocity relative to the base, base frame."""
+        return self.foot_motion(foot, positions, velocities)[:2]
+
+    def foot_motion(self, foot, positions, velocities):
+        """(p, v_rel, R, w_rel): foot() plus its rotation and angular velocity relative to the base."""
         rotation, translation = np.eye(3), np.zeros(3)
         columns = []  # (axis in base, joint origin in base, type, qdot)
         for joint in self.chains[foot]:
@@ -150,10 +176,12 @@ class LegKinematics:
                     translation = translation + axis * q
                 else:
                     rotation = rotation @ _axis_angle(joint.axis, q)
-        velocity = np.zeros(3)
+        velocity, angular = np.zeros(3), np.zeros(3)
         for axis, origin, kind, qdot in columns:
             velocity += (axis if kind == 'prismatic' else np.cross(axis, translation - origin)) * qdot
-        return translation, velocity
+            if kind != 'prismatic':
+                angular += axis * qdot
+        return translation, velocity, rotation, angular
 
 
 def tilt_matrix(orientation):
@@ -179,13 +207,21 @@ def plane_heights(points):
     return {name: float(p[i, 2] - design[i] @ coefficients) for i, name in enumerate(names)}
 
 
+def ground_normal(points):
+    """Unit normal (up) of the least-squares plane through three or more feet, gravity-aligned base frame."""
+    p = np.array(list(points.values()), dtype=float)
+    a, b, _ = np.linalg.lstsq(np.column_stack([p[:, 0], p[:, 1], np.ones(len(p))]), p[:, 2], rcond=None)[0]
+    return np.array([-a, -b, 1.0]) / math.sqrt(a * a + b * b + 1.0)
+
+
 def stance_velocity(feet, angular_velocity, orientation, stance_height=0.03, previous=None,
-                    gate=0.15, gate_per_speed=0.3):
+                    gate=0.15, gate_per_speed=0.3, rolling=None):
     """Base velocity (base frame) from stance feet -> (velocity or None, stance names).
 
     ``feet``: {name: (p, v_rel)} in the base frame; ``orientation``: base
     rotation in the world (only roll and pitch are used to find the ground);
-    ``previous``: the last velocity estimate, for the swing-foot gate.
+    ``previous``: the last velocity estimate, for the swing-foot gate;
+    ``rolling``: {name: velocity of the foot in the world if it rolls on its contact}, base frame.
     """
     if not feet:
         return None, []
@@ -195,7 +231,8 @@ def stance_velocity(feet, angular_velocity, orientation, stance_height=0.03, pre
     else:
         heights = {name: float((tilt @ p)[2]) for name, (p, _) in feet.items()}
     lowest = min(heights.values())
-    estimates = {name: -(v + np.cross(angular_velocity, p)) for name, (p, v) in feet.items()
+    rolling = rolling or {}
+    estimates = {name: rolling.get(name, 0.0) - (v + np.cross(angular_velocity, p)) for name, (p, v) in feet.items()
                  if heights[name] <= lowest + stance_height}
     stance = sorted(estimates)
     if previous is not None:
@@ -219,13 +256,27 @@ class LegOdometry:
         self.velocity = np.zeros(3)
         self.stance = []
 
+    def _rolling(self, motion, angular, orientation):
+        """Velocity of each ball foot rolling on the ground without slip, base frame."""
+        balls = {name: self.kinematics.foot_balls[name] for name in motion}
+        if not any(radius for radius, _ in balls.values()):
+            return {}
+        tilt = tilt_matrix(orientation)
+        normal = tilt.T @ (ground_normal({name: tilt @ m[0] for name, m in motion.items()})
+                           if len(motion) >= 3 else np.array([0.0, 0.0, 1.0]))
+        return {name: np.cross(angular + w, balls[name][0] * normal - rotation @ balls[name][1])
+                for name, (_, _, rotation, w) in motion.items() if balls[name][0]}
+
     def update(self, stamp, positions, velocities, imu_orientation, imu_angular_velocity):
         """Advance to ``stamp`` (s); orientation as a 3x3 world <- imu matrix."""
         orientation = imu_orientation @ self.imu_rotation.T          # world <- base
         angular = self.imu_rotation @ np.asarray(imu_angular_velocity, dtype=float)
-        feet = {name: self.kinematics.foot(name, positions, velocities) for name in self.kinematics.foot_links}
+        motion = {name: self.kinematics.foot_motion(name, positions, velocities)
+                  for name in self.kinematics.foot_links}
+        feet = {name: m[:2] for name, m in motion.items()}
         velocity, self.stance = stance_velocity(feet, angular, orientation, self.stance_height,
-                                                previous=self.velocity)
+                                                previous=self.velocity,
+                                                rolling=self._rolling(motion, angular, orientation))
         dt = min(stamp - self.last_time, 0.2) if self.last_time is not None and stamp > self.last_time else 0.0
         if velocity is not None:
             blend = 1.0 if dt <= 0 or self.tau <= 0 else min(1.0, dt / self.tau)

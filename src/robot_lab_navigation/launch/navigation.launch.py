@@ -183,7 +183,20 @@ def forward_arc_params(turning_radius):
             "GridBased.motion_model_for_search": "DUBIN",
             "GridBased.allow_reverse_expansion": False,
             "GridBased.max_iterations": -1,
-            "GridBased.max_planning_time": 10.0,
+            # Per goal pose: a path takes under 0.1 s, an exhausted search 3-5 s
+            # (B2 on generated_hills_legged, 2026-12-25).  AnyPosePlanner
+            # tries others within its budget.
+            "GridBased.max_planning_time": 1.0,
+            "GridBased.goal_shift": 0.1,
+            # Smac otherwise ends a path up to 0.125 m short of a blocked pose,
+            # on top of the shift (A1 stopped 0.45 m off a goal, 2026-12-25).
+            "GridBased.tolerance": 0.05,
+            "GridBased.pose_budget": 12.0,
+            # The smoother and the Dubins shortcut to the goal (3 m by
+            # default) ignore the costs and cut corners: on the same map they
+            # took B2's room beside a slope from 0.15 m to none.
+            "GridBased.smooth_path": False,
+            "GridBased.analytic_expansion_max_length": 1.5,
         },
         "controller_server": {
             "FollowPath.use_rotate_to_heading": False,
@@ -246,6 +259,10 @@ def _compatible_planners(motion_model, global_plugin, local_plugin):
                 f"car navigation requires a curvature-aware controller, got {local_plugin}")
     return global_plugin, local_plugin
 
+# Position goals: any global planner, asked for other goal headings when the
+# requested one has no path (loaded as GridBased.inner_plugin).
+ANY_POSE_PLANNER_PLUGIN = "robot_lab_controller::AnyPosePlanner"
+
 _PLANNER_SERVERS = {"planner_server"}
 _CONTROLLER_SERVERS = {"controller_server"}
 
@@ -281,6 +298,12 @@ def _motion_model_overrides(exec_name, motion_model, global_planner_plugin, turn
         overrides.update(CAR_PARAMS.get(exec_name, {}))
     elif motion_model == "forward_arc":
         overrides.update(forward_arc_params(turning_radius).get(exec_name, {}))
+        if exec_name in _PLANNER_SERVERS:
+            # The goal checker ignores the heading, so the planner may end at any:
+            # B2 had no path to a goal at 297 deg and one at 35 of 36 other headings
+            # (2026-12-25).
+            overrides.update({"GridBased.plugin": ANY_POSE_PLANNER_PLUGIN,
+                              "GridBased.inner_plugin": global_planner_plugin})
     elif motion_model.startswith("omni") and exec_name in _CONTROLLER_SERVERS:
         overrides.update(HOLONOMIC_PARAMS)
         # Evaluate the oriented footprint, not only the centre cell, for
@@ -390,17 +413,19 @@ def _planner_parameter_overrides(exec_name, global_planner_plugin, local_planner
     return []
 
 
-def _tree_with_action_servers(bt_xml, compute_path_server="", follow_path_server=""):
+def _tree_with_action_servers(bt_xml, compute_path_server="", follow_path_server="", recovery_speed=0.0):
     """The behavior tree with its planning/following actions sent to other servers.
 
     The robot_lab node planners serve Nav2's ComputePathToPose/FollowPath
     under their own names (robot_lab_algorithms.nav2_adapters); BT action
     nodes take the server through their standard ``server_name`` port.
+    ``recovery_speed`` (m/s, 0: the tree's own) replaces the speed of its
+    straight recovery moves, for gaits that stand still at a slow command.
     Returns a temporary tree file, or ``bt_xml`` unchanged.
     """
     import re
     import tempfile
-    if not (compute_path_server or follow_path_server):
+    if not (compute_path_server or follow_path_server or recovery_speed):
         return bt_xml
     text = open(bt_xml, encoding="utf-8").read()
     for tag, server in (("ComputePathToPose", compute_path_server),
@@ -410,6 +435,9 @@ def _tree_with_action_servers(bt_xml, compute_path_server="", follow_path_server
                                   '<%s server_name="%s"' % (tag, server), text)
             if not count:
                 raise RuntimeError("%s has no %s node for %s" % (bt_xml, tag, server))
+    if recovery_speed:
+        text = re.sub(r'(<BackUp\b[^>]*\bbackup_speed=|<DriveOnHeading\b[^>]*\bspeed=)"[^"]*"',
+                      r'\g<1>"%g"' % recovery_speed, text)
     handle, path = tempfile.mkstemp(prefix="robot_lab_bt_", suffix=".xml")
     with os.fdopen(handle, "w", encoding="utf-8") as stream:
         stream.write(text)
@@ -421,6 +449,21 @@ def _with_base_frame(path, base_frame):
     return RewrittenYaml(source_file=path,
                          param_rewrites={'robot_base_frame': base_frame},
                          convert_types=True) if base_frame else path
+
+
+def _local_static_map():
+    """The map as a layer of the controller's local costmap.
+
+    On generated terrain /scan carries no ground returns, so a slope the map
+    blocks never reaches the obstacle layer: the Go2's controller cut across
+    one and stood in lethal cells (V4, 2026-12-25).
+    """
+    return {
+        "plugins": ["static_layer", "obstacle_layer", "inflation_layer"],
+        "static_layer.plugin": "nav2_costmap_2d::StaticLayer",
+        "static_layer.map_topic": "/map",
+        "static_layer.map_subscribe_transient_local": True,
+    }
 
 
 def _dwb_profile_parameters(overlay, additional=(), *, motion_scale=1.0):
@@ -455,6 +498,8 @@ def _setup(context, *args, **kwargs):
     spin_recovery = LaunchConfiguration("spin_recovery").perform(context).strip().lower() not in (
         "false", "0", "no")
     turning_radius = float(LaunchConfiguration("turning_radius").perform(context).strip() or 0.4)
+    local_static_map = LaunchConfiguration("local_static_map").perform(context).strip().lower() == "true"
+    recovery_speed = float(LaunchConfiguration("recovery_speed").perform(context).strip() or 0.0)
     compute_path_server = LaunchConfiguration("compute_path_server").perform(context).strip()
     follow_path_server = LaunchConfiguration("follow_path_server").perform(context).strip()
     requested_plugins = (global_planner_plugin, local_planner_plugin)
@@ -499,6 +544,8 @@ def _setup(context, *args, **kwargs):
             parameters.extend(dwb_params)
         if exec_name == 'planner_server' and car_search_model != 'auto':
             parameters.append({'GridBased.motion_model_for_search': car_search_model})
+        if exec_name in _CONTROLLER_SERVERS and local_static_map:
+            parameters.append(_local_static_map())
         if exec_name in _CONTROLLER_SERVERS and arrival:
             parameters.append(_arrival_controller_parameters(
                 os.path.join(pkg, "config", config_file),
@@ -532,7 +579,7 @@ def _setup(context, *args, **kwargs):
                 pkg, "behavior_tree", tree_name)
             if os.path.isfile(bt_xml):
                 parameters.append({"default_nav_to_pose_bt_xml": _tree_with_action_servers(
-                    bt_xml, compute_path_server, follow_path_server)})
+                    bt_xml, compute_path_server, follow_path_server, recovery_speed)})
         return Node(
             package="nav2_controller" if exec_name == "controller_server"
             else "nav2_planner" if exec_name == "planner_server"
@@ -645,6 +692,13 @@ def generate_launch_description():
             "spin_recovery", default_value="true",
             description="'false': the recovery tree backs up instead of spinning "
                         "(for robots that cannot turn on the spot)"),
+        DeclareLaunchArgument(
+            "recovery_speed", default_value="0.0",
+            description="Speed (m/s) of the recovery tree's straight moves; 0: the tree's own"),
+        DeclareLaunchArgument(
+            "local_static_map", default_value="false",
+            description="true: the local costmap also holds the map (generated terrain, where the "
+                        "scan has no returns from blocked slopes)"),
         DeclareLaunchArgument(
             "arrival_controller", default_value="auto",
             description="auto: MPPI on a differential base gets a Regulated Pure "

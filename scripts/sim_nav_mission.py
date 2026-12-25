@@ -12,7 +12,10 @@ Uses the published /map to choose, from the localized start:
 3. **Resume**: A is sent again and must succeed.
 4. **Near-obstacle goal B**: a free cell close to an obstacle (clearance
    between robot radius + 0.05 and + 0.30 m), 2-8 m of path from A; it
-   must succeed (a second goal in the same run).
+   must succeed (a second goal in the same run).  With ``--body L W`` the
+   0.05-0.30 m is measured from the robot's rectangle at its best heading:
+   a long robot's body can overlap the obstacle at a goal chosen for its
+   radius (Unitree B2 by 0.14 m, generated_hills_legged seed 2, 2026-12-25).
 
 Every success is measured against independent simulator truth
 (/odom/ground_truth) after one simulated second of settling.  Prints one
@@ -94,7 +97,31 @@ def along_obstacle_heading(grid, goal, approach_yaw):
     return min(options, key=turn)
 
 
-def choose_goals(grid, start, robot_radius, rng):
+def body_room(grid, x, y, body):
+    """Free distance (m) around a (length, width) body centred at x, y, at the
+    heading with the most; zero or less where the body overlaps an occupied
+    or unknown cell at every heading."""
+    data, resolution, ox, oy = grid_arrays(grid)
+    reach = int(math.ceil((math.hypot(*body)/2+0.5)/resolution))
+    col, row = int((x-ox)/resolution), int((y-oy)/resolution)
+    rows, cols = np.mgrid[row-reach:row+reach+1, col-reach:col+reach+1]
+    inside = (rows >= 0) & (rows < data.shape[0]) & (cols >= 0) & (cols < data.shape[1])
+    blocked = ~inside
+    blocked[inside] = data[rows[inside], cols[inside]] != 0
+    if not blocked.any():
+        return math.inf
+    dx, dy = ox+(cols[blocked]+0.5)*resolution-x, oy+(rows[blocked]+0.5)*resolution-y
+    best = -math.inf
+    for yaw in np.radians(np.arange(0, 180, 10)):
+        along = np.abs(math.cos(yaw)*dx+math.sin(yaw)*dy)-body[0]/2
+        across = np.abs(-math.sin(yaw)*dx+math.cos(yaw)*dy)-body[1]/2
+        gap = np.where((along < 0) & (across < 0), np.maximum(along, across),
+                       np.hypot(np.maximum(along, 0), np.maximum(across, 0)))
+        best = max(best, float(gap.min())-resolution/2)
+    return best
+
+
+def choose_goals(grid, start, robot_radius, rng, body=None):
     data, resolution, ox, oy = grid_arrays(grid)
     clearance = clearance_map(data, resolution)
     passable = clearance > robot_radius+0.05
@@ -133,10 +160,22 @@ def choose_goals(grid, start, robot_radius, rng):
     bys, bxs = np.nonzero(near & (from_a >= 2.0) & (from_a <= 8.0))
     if not len(bys):
         return goal_a, None, 'no near-obstacle goal 2-8 m from A'
-    k = rng.integers(len(bys))
+    if body is None:
+        k = rng.integers(len(bys))
+    else:
+        reach = math.hypot(*body)/2+0.30
+        bys, bxs = np.nonzero(passable & (clearance <= reach+resolution) & (from_a >= 2.0) & (from_a <= 8.0))
+        for k in rng.permutation(len(bys)):
+            room = body_room(grid, ox+(bxs[k]+0.5)*resolution, oy+(bys[k]+0.5)*resolution, body)
+            if 0.05 < room <= 0.30:
+                break
+        else:
+            return goal_a, None, 'no near-obstacle goal 2-8 m from A that holds the body'
     goal_b = dict(x=float(ox+(bxs[k]+0.5)*resolution), y=float(oy+(bys[k]+0.5)*resolution),
                   path_from_a_m=float(from_a[bys[k], bxs[k]]),
                   clearance_m=float(clearance[bys[k], bxs[k]]))
+    if body is not None:
+        goal_b['body_room_m'] = room
     return goal_a, goal_b, None
 
 
@@ -207,6 +246,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--base', default='base_footprint')
     parser.add_argument('--robot-radius', type=float, default=0.25)
+    parser.add_argument('--body', type=float, nargs=2, metavar=('LENGTH', 'WIDTH'),
+                        help='choose a goal B this body fits at (m); default: by --robot-radius alone')
     parser.add_argument('--timeout', type=float, default=600.0)
     parser.add_argument('--cancel-after', type=float, default=1.0,
                         help='metres travelled toward A before cancelling')
@@ -244,13 +285,13 @@ def main(argv=None):
             return 1
     node.spin_until(lambda: False, 5.0)
     start = node.pose(args.base)
-    goal_a, goal_b, problem = choose_goals(node.map, start, args.robot_radius, rng)
+    goal_a, goal_b, problem = choose_goals(node.map, start, args.robot_radius, rng, args.body)
     if args.goal_a:
         goal_a = dict(x=args.goal_a[0], y=args.goal_a[1], fixed=True,
                       straight_m=float(math.hypot(args.goal_a[0]-start[0], args.goal_a[1]-start[1])))
         goal_b = dict(x=args.goal_b[0], y=args.goal_b[1], fixed=True) if args.goal_b else None
         problem = None
-    report.update(start=[round(v, 3) for v in start], goal_a=goal_a, goal_b=goal_b)
+    report.update(start=[round(v, 3) for v in start], goal_a=goal_a, goal_b=goal_b, body=args.body)
     if goal_a is None:
         report['error'] = problem
         print(json.dumps(report))

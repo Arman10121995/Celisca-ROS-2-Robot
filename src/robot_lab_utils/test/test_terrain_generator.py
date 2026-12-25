@@ -78,6 +78,18 @@ def test_occupancy_blocks_slopes_steps_and_the_edge():
     assert 'origin: [-10.000, -10.000' in map_yaml
 
 
+def test_occupancy_is_not_mirrored():
+    """A bump in the +x, +y corner blocks cells there and nowhere else (maps were mirrored in y until 2026-12-25)."""
+    validated = t.validate(spec())
+    grid_x, grid_y = t.sample_coordinates(validated)
+    heights = np.where(np.hypot(grid_x - 6., grid_y - 4.) < 1., .5, 0.)
+    pgm, _, _, _ = t.occupancy(validated, heights)
+    grid = np.frombuffer(pgm.split(b'\n', 3)[3], dtype=np.uint8).reshape(200, 200)
+    rows, columns = np.nonzero(grid[5:-5, 5:-5] == t.OCCUPIED)             # inside the closed edge
+    assert (columns + 5.5).mean() * .1 - 10. == pytest.approx(6., abs=.2)  # map row 0 is +y
+    assert 10. - (rows + 5.5).mean() * .1 == pytest.approx(4., abs=.2)
+
+
 @pytest.mark.parametrize('bad', [dict(id='Bad Name'), dict(samples=100), dict(relief_m=0.), dict(relief_m=float('nan')),
                                  dict(spawn_x=9.5), dict(seed=-1), dict(seed=True), dict(provider='web'),
                                  dict(min_wavelength_m=.1), dict(smoothness=9.)])

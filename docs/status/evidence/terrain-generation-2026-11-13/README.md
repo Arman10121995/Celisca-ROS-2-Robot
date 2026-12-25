@@ -90,3 +90,13 @@ two repository worlds are unchanged.
 Support height and regeneration only. Driving, walking and flight on
 generated terrain (V9), imported-raster projections/vertical datums, and
 web tile providers (optional, token-gated) are not covered.
+
+## Correction (December 25, 2026)
+
+The occupancy maps of procedurally generated terrain were mirrored
+north–south until December 25: `terrain_generator.occupancy()` sampled the
+rows in the wrong order. The worlds, height rasters, meshes and MuJoCo scenes
+were right, and so were the drives in this round, which do not use the map. Navigation on
+these maps was affected
+([December 25 round](../v4-terrain-nav-moe-2026-12-25/README.md)). Terrain
+generated before that date needs its map generated again.

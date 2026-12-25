@@ -8,7 +8,10 @@ global_costmap:
     ros__parameters:
       footprint: "[[0.55, 0.25], [0.55, -0.25], [-0.55, -0.25], [-0.55, 0.25]]"
       inflation_layer:
-        inflation_radius: 0.6
+        # 0.9 (V4, 2026-12-25): at 0.6 plans passed blocked slopes with
+        # 0.00-0.05 m to spare beside a metre of open ground, less than B2's
+        # tracking error, and the controller stopped for "collision ahead".
+        inflation_radius: 0.9
 local_costmap:
   local_costmap:
     ros__parameters:

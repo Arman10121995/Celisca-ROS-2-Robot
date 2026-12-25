@@ -157,3 +157,36 @@ def test_quaternion_matrix_matches_a_yaw():
     yaw = 0.7
     assert quaternion_matrix(0, 0, math.sin(yaw / 2), math.cos(yaw / 2)) == pytest.approx(
         np.array([[math.cos(yaw), -math.sin(yaw), 0], [math.sin(yaw), math.cos(yaw), 0], [0, 0, 1]]))
+
+
+def test_a_ball_foot_rolls_over_its_contact():
+    """No slip: the ball centre advances by r times the leg's pitch, which point feet read as lost speed."""
+    radius, speed, dt = 0.025, 0.25, 0.02
+    ball = '<collision><geometry><sphere radius="%s"/></geometry></collision>' % radius
+    urdf = toy_robot()
+    for n in ('FL', 'FR', 'RL', 'RR'):
+        urdf = urdf.replace('<link name="%s_foot"/>' % n, '<link name="%s_foot">%s</link>' % (n, ball))
+    rolling, point = LegOdometry(LegKinematics(urdf)), LegOdometry(LegKinematics(toy_robot()))
+    assert rolling.kinematics.foot_balls['FL_foot'][0] == radius
+    assert point.kinematics.foot_balls['FL_foot'][0] == 0.0
+
+    def joints(dx, dz):  # the ball centre at dx from the hip once it has rolled there from dx at pitch 0
+        pitch = 0.0
+        for _ in range(50):
+            x = dx + radius * pitch
+            knee = -2.0 * math.acos(math.hypot(x, dz) / 0.4)
+            hip = math.atan2(-x, -dz) - knee / 2.0
+            pitch = hip + knee
+        return hip, knee
+
+    previous = None
+    for step in range(21):
+        q = {}
+        for name in ('FL', 'FR', 'RL', 'RR'):
+            q[name + '_hip'], q[name + '_knee'] = joints(0.05 - speed * step * dt, -0.35)
+        qd = {k: (q[k] - previous[k]) / dt for k in q} if previous else {k: 0.0 for k in q}
+        previous = q
+        for odometry in (rolling, point):
+            odometry.update(step * dt, q, qd, np.eye(3), (0.0, 0.0, 0.0))
+    assert rolling.x == pytest.approx(speed * 20 * dt, rel=0.005)
+    assert point.x < 0.95 * speed * 20 * dt

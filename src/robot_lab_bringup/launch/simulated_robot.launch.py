@@ -329,12 +329,15 @@ def _is_auto(value):
     return str(value).strip().lower() in ("", "auto")
 
 
-def _no_spin_in_place(context, robot_config):
+def _no_spin_in_place(context, robot_config, map_config=None):
     """Whether navigation must treat the robot as unable to turn on the spot.
 
     robots.yaml ``no_spin_in_place`` lists the backends where the robot's
     default controller cannot, and ``no_spin_policies`` the legged policies
     that cannot on any backend (the Go2's go2_himloco).
+    ``forward_arcs_on_terrain`` lists robots that can, but on a generated
+    terrain must plan with their whole body: only the forward-arc planner
+    checks the footprint, and a goal beside a steep slope fits few headings.
     ``spin_in_place:=true`` overrides it for a controller measured to turn
     in place there (a trained policy, R12); ``false`` forces forward arcs.
     """
@@ -345,6 +348,8 @@ def _no_spin_in_place(context, robot_config):
         return choice == "false"
     policy = os.path.basename(str(_launch_value(context, "legged_policy") or "").rstrip("/"))
     if policy in ((robot_config or {}).get("no_spin_policies") or []):
+        return True
+    if (robot_config or {}).get("forward_arcs_on_terrain") and ((map_config or {}).get("terrain") or {}).get("manifest"):
         return True
     return _launch_value(context, "simulator") in ((robot_config or {}).get("no_spin_in_place") or [])
 
@@ -555,7 +560,7 @@ def _mode_step_categories(mode_config):
     return categories
 
 
-def _resolve_algorithm_selection(context, mode_config, dispatch, robot_config=None):
+def _resolve_algorithm_selection(context, mode_config, dispatch, robot_config=None, map_config=None):
     """Resolve every algorithm launch argument into a concrete decision.
 
     Returns ``(selection, plugins, nodes, notes)``:
@@ -581,7 +586,7 @@ def _resolve_algorithm_selection(context, mode_config, dispatch, robot_config=No
     # (no_spin_in_place + forward_arc_radius; navigation motion model
     # forward_arc) plans curvature-limited paths by default.
     if ((robot_config or {}).get("forward_arc_radius") and "global_planning" in defaults
-            and _no_spin_in_place(context, robot_config)):
+            and _no_spin_in_place(context, robot_config, map_config)):
         defaults["global_planning"] = "hybrid_a_star_planner"
     selection, plugins, nodes, notes = {}, {}, [], []
 
@@ -1472,7 +1477,7 @@ def _build_simulation_actions(context):
     # that silently ignores it.
     dispatch = _load_algorithm_dispatch(bringup_share)
     algorithm_selection, algorithm_plugins, algorithm_nodes, algorithm_notes = \
-        _resolve_algorithm_selection(context, mode_config, dispatch, robot_config)
+        _resolve_algorithm_selection(context, mode_config, dispatch, robot_config, map_config)
     for note in algorithm_notes:
         print("[robot_lab] algorithm %s" % note)
 
@@ -1927,7 +1932,7 @@ def _build_simulation_actions(context):
 
     # A robot that cannot turn on the spot in this backend (and declares the
     # radius it turns at while walking) plans forward-only curves.
-    forward_arc = (_no_spin_in_place(context, robot_config)
+    forward_arc = (_no_spin_in_place(context, robot_config, map_config)
                    and robot_config.get("forward_arc_radius"))
     motion_model = ("ackermann" if drive_type == "ackermann" else
                     "omni" if drive_type == "mecanum" else
@@ -2112,8 +2117,11 @@ def _build_simulation_actions(context):
             "omni_dwb_motion_scale": str(robot_config.get("omni_dwb_motion_scale", 1.0)),
             # A robot that cannot turn on the spot in this backend backs up
             # instead of running Nav2's Spin recovery.
-            "spin_recovery": "false" if _no_spin_in_place(context, robot_config) else "true",
+            "spin_recovery": "false" if _no_spin_in_place(context, robot_config, map_config) else "true",
             "turning_radius": str(robot_config.get("forward_arc_radius") or 0.4),
+            "recovery_speed": str(robot_config.get("recovery_speed") or 0.0),
+            # Without ground returns the scan never shows a slope the map blocks.
+            "local_static_map": "true" if terrain_scan_manifest else "false",
         }
         # A node planner that serves a Nav2 action replaces the plugin
         # server's in the navigator's tree (robot_lab_algorithms.nav2_adapters);
