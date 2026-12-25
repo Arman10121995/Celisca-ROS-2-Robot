@@ -610,3 +610,5 @@ choices.
 | 12-25 | V4 | Plan forward curves for the Go2 and A1 on generated terrain, although both can turn on the spot | The earlier planner ignores the body. Go2 15/18 against 6/18, A1 on the 15° map 4/6 against 2/6 |
 | 12-25 | V4 | Recommend the 15° map for the A1 instead of tuning further | Its gait stalls uphill on 18–24° slopes at every speed tried, on two simulators |
 | 12-25 | V4 | Keep the 0.05 m planner tolerance after round 21 scored 5/9 | At the same eight goal pairs it passed 12/16 and the old value 10/16; the lower score came with tighter goals |
+| 12-25 | V4 | Check the path Nav2 returns in our planner wrapper instead of patching Nav2 or using 0.05 m maps | Nav2 1.1.20 returns its last curve up to a cell away from the one it checked. The wrapper works with the packaged Nav2; finer maps cost four times the search |
+| 12-25 | V4 | Recommend the 15° map for the G1 too | Its gait stalls uphill on the 25° map; 5/6 against 7/12 |

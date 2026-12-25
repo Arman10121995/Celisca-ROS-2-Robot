@@ -24,6 +24,8 @@ def _parameters(context, node):
                 key = key if isinstance(key, str) else _text(context, key)
                 if isinstance(value, (list, tuple)) and all(isinstance(v, (bool, int, float)) for v in value):
                     flat[key] = list(value)                # a numeric list, e.g. initial_pose
+                elif isinstance(value, (list, tuple)) and value and all(isinstance(v, (list, tuple)) for v in value):
+                    flat[key] = [_text(context, v) for v in value]     # a list of names
                 else:
                     flat[key] = value if isinstance(value, (bool, int, float)) else _text(context, value)
     return flat
@@ -110,3 +112,36 @@ def test_flat_maps_are_unchanged():
                                                     map_name='nav_obstacle')
     assert terrain == [] and remaps == [] and amcl['amcl_tf_broadcast'] == 'true'
     assert _navigation(context, every)['local_static_map'] == 'false'
+
+
+def _server_parameters(executable, **arguments):
+    """Plain dictionary parameters of one Nav2 server, as navigation.launch.py starts it."""
+    import importlib.util
+    from launch import LaunchContext
+    from launch.actions import DeclareLaunchArgument
+    from launch_ros.actions import Node
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'robot_lab_navigation',
+                        'launch', 'navigation.launch.py')
+    spec = importlib.util.spec_from_file_location('robot_lab_navigation_launch_terrain', path)
+    navigation = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(navigation)
+    context = LaunchContext()
+    context.launch_configurations.update(arguments)
+    for entity in navigation.generate_launch_description().entities:
+        if isinstance(entity, DeclareLaunchArgument):
+            entity.execute(context)
+    nodes = [n for n in _walk(navigation._setup(context))
+             if isinstance(n, Node) and n._Node__node_executable == executable]
+    assert len(nodes) == 1
+    return _parameters(context, nodes[0])
+
+
+@pytest.mark.integration
+def test_terrain_planner_keeps_the_footprint_off_partly_covered_cells():
+    """The planner's 0.1 m cells hide overlaps of up to half a cell (V4, 2026-12-25)."""
+    common = dict(robot_model='unitree_go2')
+    terrain = _server_parameters('planner_server', local_static_map='true', **common)
+    assert terrain['footprint_padding'] == 0.05                 # half a cell of the terrain maps
+    assert 'footprint_padding' not in _server_parameters('planner_server', local_static_map='false', **common)
+    # The controller must not be stricter than the planner.
+    assert 'footprint_padding' not in _server_parameters('controller_server', local_static_map='true', **common)

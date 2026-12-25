@@ -31,6 +31,11 @@ def _setup(context, *args, **kwargs):
         "use_sim_time": use_sim_time,
         "odom0": odom0_topic,
     })
+    if odom0_topic == "/leg_odometry":
+        # A walking body tilts and sways, so its gyro z is not the yaw rate the
+        # planar filter takes it for; leg odometry publishes the yaw rate
+        # computed from the same IMU, and the filter uses only that.
+        parameters.append({"imu0_config": [False] * 15})
     # The robot's root link, when the caller knows it (see global launch).
     base_frame = LaunchConfiguration("base_frame").perform(context).strip()
     if base_frame:

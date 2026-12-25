@@ -226,8 +226,9 @@ On open hills a 2D lidar sees only the ground. On a generated terrain in
 
 Use a slope limit the robot can walk:
 
-- **15 degrees (the default):** A1 and Go2.
-- **25 degrees:** Go2 and B2. The A1's gait stalls uphill on 18-24 degree slopes.
+- **15 degrees (the default):** A1, G1 and Go2.
+- **25 degrees:** Go2 and B2. The gaits of the A1 and G1 stall
+  uphill on slopes this steep.
 
 For the 25 degree variant, generate a terrain on **Worlds & mapping -> Terrain**
 with **Drivable slope limit** 25, or from the command line. Generate a terrain
@@ -248,12 +249,13 @@ point.
 
 | Robot | 25 degree map | 15 degree map |
 |---|---|---|
-| Go2 | 15/18, then 5/9 in a round with tighter goals | 5/6 |
-| A1 | 1/6 | 4/6 |
-| B2 (MuJoCo only) | 5/6 | not measured |
-| G1 | 0/1 | not measured |
+| Go2 | 28/32 at tight goals, 6/6 at its own | 5/6 |
+| A1 | 1/6 | 5/9 (Isaac 3/3, MuJoCo 2/6) |
+| B2 (MuJoCo only) | 7/9 | not measured |
+| G1 | 7/12 | 5/6 |
 
-Goals about 0.3 m from a blocked slope often fail; choose one with more room.
+On MuJoCo the Go2 can stop up to 0.65 m from a goal about 0.3 m beside a blocked
+slope; choose one with more room.
 [Round](../status/evidence/v4-terrain-nav-moe-2026-12-25/README.md).
 
 ## Stairs (Go2, experimental, 2026-12-23)

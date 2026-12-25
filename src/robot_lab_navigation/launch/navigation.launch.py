@@ -466,6 +466,18 @@ def _local_static_map():
     }
 
 
+def _terrain_planner_padding():
+    """Half a terrain-map cell around the footprint in the planner's costmap.
+
+    That costmap has the map's 0.1 m cells, and the footprint outline drawn on
+    them misses overlaps of up to half a cell.  The margin does not cover the
+    larger shift of Hybrid-A*'s last curve, which AnyPosePlanner checks itself;
+    it lets the first goal pose pass that check instead of the search trying
+    others for up to 2 s (V4, 2026-12-25).
+    """
+    return {"footprint_padding": 0.05}
+
+
 def _dwb_profile_parameters(overlay, additional=(), *, motion_scale=1.0):
     """Explicit robot limits take precedence over generated ROS parameter files."""
     with open(overlay, encoding='utf-8') as stream:
@@ -546,6 +558,8 @@ def _setup(context, *args, **kwargs):
             parameters.append({'GridBased.motion_model_for_search': car_search_model})
         if exec_name in _CONTROLLER_SERVERS and local_static_map:
             parameters.append(_local_static_map())
+        if exec_name in _PLANNER_SERVERS and local_static_map:
+            parameters.append(_terrain_planner_padding())
         if exec_name in _CONTROLLER_SERVERS and arrival:
             parameters.append(_arrival_controller_parameters(
                 os.path.join(pkg, "config", config_file),
@@ -698,7 +712,8 @@ def generate_launch_description():
         DeclareLaunchArgument(
             "local_static_map", default_value="false",
             description="true: the local costmap also holds the map (generated terrain, where the "
-                        "scan has no returns from blocked slopes)"),
+                        "scan has no returns from blocked slopes) and the planner keeps half "
+                        "a map cell more room"),
         DeclareLaunchArgument(
             "arrival_controller", default_value="auto",
             description="auto: MPPI on a differential base gets a Regulated Pure "

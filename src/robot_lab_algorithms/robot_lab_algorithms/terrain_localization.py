@@ -44,7 +44,10 @@ heights relative to each other, from the leg joints and the IMU, are the
 surface's heights at four points around the robot.  At the true pose they agree
 with the surface to 1-2 cm, and they need no scanner returns, so between
 matches a Kalman filter on (x, y, yaw) corrects the odometry with them
-(``TerrainLocalizer.update_feet``).
+(``TerrainLocalizer.update_feet``).  A humanoid has two feet, but the corners
+of its flat soles, where the description gives them as collision spheres
+(Unitree G1), are eight contacts; its head-height scanner gets no ground
+returns, so they are its only correction.
 
 Nav2 keeps planning on the static slope map: steep hillsides are lethal
 there whatever the scan sees.  Limitations: the elevation is the generated
@@ -251,7 +254,8 @@ class TerrainLocalizer:
     """map <- odom from odometry and terrain matches (no ROS)."""
 
     def __init__(self, height, initial, blend=0.5, min_returns=30, min_gain=0.002, max_score=0.05,
-                 foot_sigma=0.04, drift=0.3, yaw_drift=0.02, foot_step=0.05, foot_gate=3.0, **search):
+                 foot_sigma=0.04, drift=0.3, yaw_drift=0.02, foot_step=0.05, foot_gate=3.0,
+                 flatness=0.04, **search):
         self.height = height
         self.map_odom = None
         self.initial = tuple(initial)
@@ -260,6 +264,7 @@ class TerrainLocalizer:
         self.matched = self.skipped = 0
         # Foot heights: their noise (m), and the odometry's drift in m and rad per sqrt(m) walked.
         self.foot_sigma, self.foot_step, self.foot_gate = foot_sigma, foot_step, foot_gate
+        self.flatness = flatness
         self.drift = np.array([drift, drift, yaw_drift]) * math.sqrt(0.05)
         self.covariance = np.diag([0.03, 0.03, 0.01]) ** 2
         self.last_odom = None
@@ -293,7 +298,7 @@ class TerrainLocalizer:
     def update_feet(self, odom_base, contacts, tilt):
         """The contacts' heights relative to their mean against the surface's; returns the map <- base estimate."""
         pose = self.propagate(odom_base)
-        if self.walked < self.foot_step or not standing(contacts, tilt):
+        if self.walked < self.foot_step or not standing(contacts, tilt, self.flatness):
             return pose
         self.walked = 0.0
         feet = np.asarray(contacts, dtype=float) @ np.asarray(tilt).T
@@ -390,9 +395,14 @@ def main(args=None):
             self.tolerance = Duration(seconds=float(g('transform_tolerance')))
             self.map_frame, self.odom_frame, self.base_frame = g('map_frame'), g('odom_frame'), g('base_frame')
             contacts = [f for f in (g('contact_frames') or []) if f]
+            self.soles = {}                # foot link: its sole's corners in the link frame
             if not contacts and str(g('robot_description')).strip():
                 try:
-                    contacts = LegKinematics(str(g('robot_description')), base_link=self.base_frame).foot_links
+                    legs = LegKinematics(str(g('robot_description')), base_link=self.base_frame)
+                    contacts = legs.foot_links
+                    self.soles = {f: centres for f, (_, centres) in legs.foot_balls.items() if len(centres) > 1}
+                    if self.soles:
+                        self.radius = max(legs.foot_balls[f][0] for f in self.soles)
                 except ValueError:
                     contacts = []
             # No feet: the base frame is a footprint on the ground.
@@ -400,7 +410,10 @@ def main(args=None):
             if not contacts:
                 self.radius = 0.0
             initial = tuple(float(v) for v in g('initial_pose'))
-            self.localizer = TerrainLocalizer(self.height, initial) if bool(g('localize')) else None
+            # Two flat soles on the ground show a lifted one less than four feet do, and measure the ground
+            # closer: 2 cm fitted three recorded G1 runs best (2026-12-25).
+            feet = {'flatness': 0.02, 'foot_sigma': 0.02} if self.soles else {}
+            self.localizer = TerrainLocalizer(self.height, initial, **feet) if bool(g('localize')) else None
             self.initial = initial
             self.tf = Buffer(cache_time=Duration(seconds=10.0))
             self.listener = TransformListener(self.tf, self)
@@ -422,7 +435,7 @@ def main(args=None):
                 # 54 s of simulation) otherwise left map -> odom stale for the controller (2026-12-18).
                 self.last_map_odom = None
                 self.create_timer(0.1, self.republish)
-                if len(self.contacts) >= 4:
+                if sum(len(self.soles.get(f, (0,))) for f in self.contacts) >= 4:
                     self.create_timer(0.02, self.on_feet)
             self.get_logger().info('terrain localization: %s -> %s, localize %s, clearance %.2f m, contacts %s'
                                    % (g('input_topic'), g('output_topic'), bool(self.localizer), self.clearance,
@@ -468,6 +481,14 @@ def main(args=None):
                 rotation = np.eye(3)
             return rotation
 
+        def contact_points(self, transforms):
+            """Contacts in the base frame from the contact frames' transforms: sole corners, else frame origins."""
+            points = []
+            for frame, transform in zip(self.contacts, transforms):
+                rotation, position = transform_matrix(transform)
+                points.extend(position + self.soles.get(frame, np.zeros((1, 3))) @ rotation.T)
+            return points
+
         def on_feet(self):
             """Correct the estimate with the feet between scans."""
             if self.imu is None or self.last_map_odom is None:
@@ -477,8 +498,8 @@ def main(args=None):
                 newest = min((self.tf.get_latest_common_time(self.odom_frame, f) for f in self.contacts),
                              key=lambda t: t.nanoseconds)
                 stamp = newest.to_msg()
-                contacts = [transform_matrix(self.tf.lookup_transform(self.base_frame, f, newest))[1]
-                            for f in self.contacts]
+                contacts = self.contact_points([self.tf.lookup_transform(self.base_frame, f, newest)
+                                                for f in self.contacts])
                 odom_base = planar(self.tf.lookup_transform(self.odom_frame, self.base_frame, newest))
             except TransformException:
                 return
@@ -491,8 +512,8 @@ def main(args=None):
         def scanner(self, frame, stamp):
             imu_rotation = self.base_from_imu()
             laser_rotation, laser = transform_matrix(self.tf.lookup_transform(self.base_frame, frame, Time()))
-            contacts = [transform_matrix(self.lookup(self.base_frame, f, stamp))[1]
-                        for f in self.contacts] or [np.zeros(3)]
+            contacts = self.contact_points([self.lookup(self.base_frame, f, stamp)
+                                            for f in self.contacts]) or [np.zeros(3)]
             tilt = tilt_matrix(self.imu_at(stamp) @ imu_rotation.T)     # world <- base, yaw removed
             return Scanner(laser, laser_rotation, contacts, self.radius, self.level_scan, self.beam_pitch), tilt
 

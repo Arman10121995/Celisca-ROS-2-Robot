@@ -234,3 +234,14 @@ def test_feet_leave_the_estimate_alone_on_level_ground():
     for k in range(40):
         estimate = localizer.update_feet((0.05 * k, 0.0, 0.0), FEET, np.eye(3))
     assert estimate == pytest.approx((1.95, 0.0, 0.0), abs=1e-9)
+
+
+def test_a_lifted_sole_is_seen_only_at_the_tighter_flatness():
+    """Two flat soles: the plane through all eight corners absorbs about half of a 5 cm heel lift."""
+    corners = np.array([[-0.05, 0.025], [-0.05, -0.025], [0.12, 0.03], [0.12, -0.03]])
+    sole = lambda y, x, z: np.column_stack([corners + (x, y), np.full(4, z)])  # noqa: E731
+    down = np.vstack([sole(0.1, 0.1, -0.75), sole(-0.1, -0.1, -0.75)])
+    toe_off = down.copy()
+    toe_off[4:, 2] += 0.05 * (corners[:, 0] < 0)               # the rear foot's heel is up
+    assert standing(down, np.eye(3), 0.02)
+    assert standing(toe_off, np.eye(3)) and not standing(toe_off, np.eye(3), 0.02)

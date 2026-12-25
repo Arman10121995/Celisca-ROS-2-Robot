@@ -14,12 +14,21 @@
 //
 // The inner planner is configured under this plugin's name, so it reads its
 // usual parameters.  Its ``max_planning_time`` bounds each pose.
+//
+// Each plan is checked again where it really runs.  Nav2 1.1.20 checks the
+// curve at the end of a Hybrid-A* path with every point rounded down to its
+// cell, then returns the unrounded points: up to a cell (0.1 m on the terrain
+// maps) further along x and y.  Such a curve cut 0.09 m into a blocked corner,
+// where the controller stopped the Unitree Go2 for "collision ahead" on every
+// run (2026-12-25).  A plan that does not fit gives way to the next pose; when
+// none fits, the one with the fewest blocked points is used.
 #include <chrono>
 #include <cmath>
 #include <memory>
 #include <mutex>
 #include <stdexcept>
 #include <string>
+#include <vector>
 
 #include "nav2_core/global_planner.hpp"
 #include "nav2_costmap_2d/cost_values.hpp"
@@ -89,11 +98,15 @@ public:
     nav_msgs::msg::Path path;
     if (known_) {
       path = plan(start, goal, used_);
-      if (!path.poses.empty()) {
+      // Do not search again on every replan when no pose fitted last time.
+      if (!path.poses.empty() && (!fitted_ || blocked(path) == 0)) {
         return path;
       }
       known_ = false;
     }
+    nav_msgs::msg::Path best;
+    GoalPose best_pose = wanted;
+    int fewest = 0;
     auto poses = goalPoses(
       wanted, headings_, shift_, [this](const GoalPose & p) {return clearance(p);});
     if (poses.empty()) {
@@ -105,15 +118,31 @@ public:
         break;
       }
       path = plan(start, goal, pose);
-      if (!path.poses.empty()) {
-        used_ = pose;
-        known_ = true;
-        RCLCPP_INFO(
-          logger_, "Goal at %.0f deg: planned to %.2f m from it at %.0f deg",
-          wanted.yaw * 180.0 / M_PI, std::hypot(pose.x - wanted.x, pose.y - wanted.y),
-          pose.yaw * 180.0 / M_PI);
-        return path;
+      if (path.poses.empty()) {
+        continue;
       }
+      const int hits = blocked(path);
+      if (best.poses.empty() || hits < fewest) {
+        best = path;
+        best_pose = pose;
+        fewest = hits;
+      }
+      if (hits == 0) {
+        break;
+      }
+    }
+    if (!best.poses.empty()) {
+      used_ = best_pose;
+      known_ = true;
+      fitted_ = fewest == 0;
+      RCLCPP_INFO(
+        logger_, "Goal at %.0f deg: planned to %.2f m from it at %.0f deg",
+        wanted.yaw * 180.0 / M_PI, std::hypot(best_pose.x - wanted.x, best_pose.y - wanted.y),
+        best_pose.yaw * 180.0 / M_PI);
+      if (!fitted_) {
+        RCLCPP_WARN(logger_, "No plan clears the obstacles; the best touches them at %d points", fewest);
+      }
+      return best;
     }
     if (!error_.empty()) {
       throw std::runtime_error(error_);
@@ -140,6 +169,24 @@ private:
       room = k * 0.02;
     }
     return room;
+  }
+
+  // Points of the path where the footprint touches an obstacle.
+  int blocked(const nav_msgs::msg::Path & path)
+  {
+    auto * costmap = costmap_ros_->getCostmap();
+    std::lock_guard<nav2_costmap_2d::Costmap2D::mutex_t> lock(*costmap->getMutex());
+    nav2_costmap_2d::FootprintCollisionChecker<nav2_costmap_2d::Costmap2D *> checker(costmap);
+    const auto footprint = costmap_ros_->getRobotFootprint();
+    std::vector<GoalPose> poses;
+    for (const auto & entry : path.poses) {
+      poses.push_back({entry.pose.position.x, entry.pose.position.y, tf2::getYaw(entry.pose.orientation)});
+    }
+    return blockedPoses(
+      poses, [&](const GoalPose & p) {
+        const double cost = checker.footprintCostAtPose(p.x, p.y, p.yaw, footprint);
+        return cost < nav2_costmap_2d::LETHAL_OBSTACLE || cost == nav2_costmap_2d::NO_INFORMATION;
+      });
   }
 
   // One pose; an inner planner may report failure by an empty path or by throwing.
@@ -170,6 +217,7 @@ private:
   std::string error_;
   GoalPose used_{0.0, 0.0, 0.0};
   bool known_{false};
+  bool fitted_{false};
   double shift_{0.0};
   double budget_{10.0};
   int headings_{36};

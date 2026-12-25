@@ -1,9 +1,9 @@
 # V4: legged navigation on generated terrain, repeated on a corrected map (December 25, 2026)
 
 **Status: implemented, experimental. The navigation map of every generated terrain was mirrored north–south until
-this round; it is now correct. On the corrected 25° map the Go2 passes 15/18 missions with forward curves against 6/18
-with the earlier planner. The A1 cannot walk that map and needs the 15° one (4/6). The B2 passes 5/6 on MuJoCo at
-goals its body fits. The G1 still fails (0/1).**
+this round; it is now correct. On the corrected 25° map the Go2 passes 28/32 missions to eight tight goal pairs
+(11/16 before the last planner fix) and 6/6 at goals of its own. The A1 and G1 stall on that map's steep slopes and need
+the 15° one: G1 5/6, A1 5/9 with forward curves. The B2 passes 7/9 on MuJoCo at goals its body fits.**
 
 A mission sends the robot to goal A, cancels, sends it again, then sends it to goal B close to a blocked slope. It
 passes when the robot stops within 0.30 m of each goal in simulator truth. The heading is not checked.
@@ -63,8 +63,57 @@ goal pairs with each planner tolerance, in MuJoCo and Gazebo. Goal B was 0.30–
 | 0.125 m (before) | 10/16 | 7/8 | 3/8 |
 
 This shows no loss from the smaller tolerance. One goal pair, A (3.75, 5.85) to B (1.45, 0.95), failed in all four
-runs and in the similar Isaac run of round 21: Nav2 stops the robot about 0.9 m short for "collision ahead". Its
-cause was not found.
+runs and in the similar Isaac run of round 21: Nav2 stopped the robot about 0.9 m short for "collision ahead". The next
+section gives the cause.
+
+## Why the robot stopped for "collision ahead"
+
+Nav2's Hybrid-A* planner (1.1.20) ends each path with a curve. It checks every point of that curve rounded down to its
+map cell, then returns the unrounded points. The path the robot gets is therefore shifted by up to one cell, 0.1 m here,
+in x and y. For this goal pair the last curve overlapped a blocked corner by up to 0.09 m, and the controller refused it.
+
+`AnyPosePlanner` now checks the path it was given, with the robot's outline, at every point and halfway between them. A
+path that overlaps gives way to the next goal pose. If none fits, it uses the one with the fewest overlaps and logs
+"No plan clears the obstacles"; that happened in 3 of the 44 runs with the check below. The planner also keeps half a map cell (0.05 m) more room.
+
+The same eight goal pairs in MuJoCo and Gazebo:
+
+| Round | Planner | Passed | Gazebo | MuJoCo |
+|---|---|---|---|---|
+| 27 | without the check, no extra room | 12/16 | 7/8 | 5/8 |
+| 27 | without the check, 0.05 m extra room | 11/16 | 7/8 | 4/8 |
+| 30 | with the check, 0.05 m extra room, each pair twice | **28/32** | 16/16 | 12/16 |
+
+Goal pair 2 went from 0/4 to 4/4. Round 30 ran after round 27, not interleaved with it. Its four failures are two goal
+pairs (1 and 3) on MuJoCo. In three of them Nav2 reported success, but the robot really was 0.36–0.54 m away.
+
+The other robots and the Go2's own goals, before and after:
+
+| Robot and map | Without the check | With the check |
+|---|---|---|
+| Go2, 25° | round 28: 4/6 (MuJoCo 2/3, Isaac 2/3) | round 31: 6/6 |
+| B2, 25°, MuJoCo | rounds 14 and 22: 5/6 | round 33: 2/3 |
+| A1, 15°, MuJoCo | round 19: 1/3 | round 33: 1/3 |
+
+The A1's two MuJoCo failures happened with the same two seeds in both rounds.
+
+## The G1
+
+The G1 plans as a circle with Nav2's 2D planner, so the check above does not apply to it.
+
+| Round | Change | Map | Passed |
+|---|---|---|---|
+| 15 | none | 25° | 0/1 |
+| 26 | position estimate fixed (below) | 25° | 1/6 |
+| 29 | and goals its 0.60 m body fits | 25° | 4/6 |
+| 32 | repeated | 25° | 3/6 |
+| 34 | and gentler slopes | 15° | **5/6** (Isaac 3/3, MuJoCo 2/3) |
+
+- **Position estimate.** Standing corrections now use the corners of its flat soles instead of one point, and the
+  filter takes the turning rate from the legs instead of the raw gyro. In a recorded run the heading drift fell from
+  8.3° to 2.9° over 529° of turning, and the median position error from 0.25 m to 0.12 m.
+- **Steep slopes.** In the failed Isaac run of round 32 it was commanded 0.35 m/s uphill and moved 0.03–0.08 m/s, then
+  slid sideways towards a blocked slope. On the 15° map no mission was aborted; the one failure stopped 0.318 m away.
 
 ## What changed
 
@@ -81,6 +130,8 @@ cause was not found.
 - **Rolling feet.** Leg odometry accounts for ball feet rolling over their contact. Its forward distance went from
   0.91–0.94 to 0.97–1.00 of the true one.
 - **Recovery moves.** The A1 and B2 use 0.4 m/s, because they barely move at Nav2's default.
+- **Path check.** See "Why the robot stopped" above.
+- **Flat feet.** Leg odometry and foot-height corrections use the sole corners of robots with flat feet (G1).
 - **Goal tolerance.** The Go2 and A1 stop within 0.15 m by their own estimate (0.25 m and 0.2 m before).
 
 Foot heights, median position error during live runs:
@@ -98,8 +149,9 @@ B2 run the peak error grew from 0.535 m to 0.744 m.
 
 - **A1:** its gait stalls uphill on 18–24° slopes, on MuJoCo and Isaac, even at 0.3–0.4 m/s. No planner setting fixes
   that. Use a terrain with a 15° slope limit.
-- **G1:** few of its scanner's returns hit the ground and no foot updates are made, so its position estimate drifts:
-  0.066 m off by its own estimate, 0.352 m in truth.
+- **G1:** its gait stalls uphill on the 25° map. Use a 15° slope limit.
+- **MuJoCo, tight goals:** the Go2 can report a goal as reached 0.36–0.54 m from it (goal pairs 1 and 3). By
+  its own estimate it was 0.07–0.30 m nearer than it really was.
 - **Slipping:** a robot sliding on a slope can report a goal as reached and then slide back.
 - **B2** was measured on MuJoCo only.
 
@@ -119,6 +171,7 @@ B2 run the peak error grew from 0.535 m to 0.744 m.
 ## Files
 
 - `run_round.sh`: runs a round. `GOALS="--goal-a X Y --goal-b X Y"` fixes the goals.
-- `results/`: one JSON file per mission. In round 25 the "seed" is the number of the goal pair.
+- `results/`: one JSON file per mission. In rounds 25, 27 and 30 the "seed" is the number of the goal pair. Rounds 26 and
+  28 also hold Go2 runs made with intermediate settings.
 - Bags and logs: `/workspace/molar/robot_lab_runtime/v4-terrain-nav-moe-20261225/`.
 - The mirrored maps: `/workspace/molar/robot_lab_runtime/terrain-maps-mirrored-20261225/`.

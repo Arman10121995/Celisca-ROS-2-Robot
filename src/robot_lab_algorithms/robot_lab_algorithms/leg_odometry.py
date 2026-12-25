@@ -25,8 +25,10 @@ the world, r its radius, n the ground normal), and
     v_b = w_f x (r n) - (J_i(q) qdot + w_b x p_i)
 
 Without that term the estimate read 5-11% short on every quadruped
-(2026-12-25).  r comes from the foot link's single collision sphere; other
-feet keep r = 0.
+(2026-12-25).  r comes from the foot link's collision sphere.  A flat foot
+whose collision shapes are spheres at the corners of its sole (Unitree G1)
+pivots on its lowest corner as it lands and pushes off, not on its ankle: the
+same term applies with that corner's sphere.  Other feet keep r = 0.
 
 The estimate is the per-axis median over stance feet, low-passed with time
 constant ``tau``.  Position is integrated in the plane with the IMU yaw.
@@ -36,12 +38,13 @@ millimetres, so a 2 cm height window counted swing feet as stance and the
 estimate read 34% short (MuJoCo, 2026-10-13); the velocity gate cut that to
 3.7%, the remainder being foot slip in stance.
 
-The node publishes ``nav_msgs/Odometry`` (twist in the base frame) for the
+The node publishes ``nav_msgs/Odometry`` (twist in the base frame with its roll
+and pitch removed, angular z the yaw rate) for the
 EKF's odom0, replacing the wheel odometry that a walking robot does not
 have.  It uses only joint states, the IMU and the robot description - no
 simulator truth.
 
-Limits: no foot slip model, a flat humanoid foot is represented by its ankle
+Limits: no foot slip model, a flat humanoid foot without sole spheres is represented by its ankle
 origin, and a wheeled foot (Go2W) violates the stance
 assumption.
 """
@@ -100,15 +103,15 @@ class Joint:
         self.axis = np.array([float(v) for v in axis.get('xyz').split()]) if axis is not None else np.array([1.0, 0, 0])
 
 
-def _collision_ball(root, link):
-    """(radius, centre in the link frame) of a link whose only collision shape is a sphere, else (0, 0)."""
+def _collision_balls(root, link):
+    """(radius, (N, 3) centres in the link frame) of a link whose collision shapes are equal spheres, else (0, one 0)."""
     shapes = root.findall("link[@name='%s']/collision" % link)
-    sphere = shapes[0].find('geometry/sphere') if len(shapes) == 1 else None
-    if sphere is None:
-        return 0.0, np.zeros(3)
-    origin = shapes[0].find('origin')
-    centre = origin.get('xyz', '0 0 0') if origin is not None else '0 0 0'
-    return float(sphere.get('radius')), np.array([float(v) for v in centre.split()])
+    spheres = [shape.find('geometry/sphere') for shape in shapes]
+    if not shapes or None in spheres or len({float(s.get('radius')) for s in spheres}) > 1:
+        return 0.0, np.zeros((1, 3))
+    origins = [shape.find('origin') for shape in shapes]
+    centres = [origin.get('xyz', '0 0 0') if origin is not None else '0 0 0' for origin in origins]
+    return float(spheres[0].get('radius')), np.array([[float(v) for v in centre.split()] for centre in centres])
 
 
 class LegKinematics:
@@ -128,7 +131,7 @@ class LegKinematics:
         if not foot_links:
             raise ValueError('no foot links found; set foot_links')
         self.foot_links = list(foot_links)
-        self.foot_balls = {foot: _collision_ball(root, foot) for foot in self.foot_links}
+        self.foot_balls = {foot: _collision_balls(root, foot) for foot in self.foot_links}
         self.chains = {foot: self._chain(foot) for foot in self.foot_links}
         self.joint_names = sorted({j.name for chain in self.chains.values() for j in chain
                                    if j.type in ('revolute', 'continuous', 'prismatic')})
@@ -188,6 +191,17 @@ def tilt_matrix(orientation):
     """Roll/pitch part of a base orientation (the yaw removed)."""
     yaw = math.atan2(orientation[1, 0], orientation[0, 0])
     return _axis_angle((0, 0, 1), -yaw) @ orientation
+
+
+def heading_rate(orientation, angular):
+    """Rate of the base's yaw (atan2 of its x axis) for a body-frame angular velocity.
+
+    The body-frame gyro z is not the yaw rate once the body tilts: over 530
+    degrees of turning on the hills it integrated 8 degrees short on the
+    swaying G1, and 7 degrees off over 890 on the Go2 (2026-12-25).
+    """
+    level = tilt_matrix(orientation) @ np.asarray(angular, dtype=float)
+    return float(level[2] - level[0] * orientation[2, 0] / max(math.hypot(orientation[0, 0], orientation[1, 0]), 1e-6))
 
 
 def plane_heights(points):
@@ -257,15 +271,20 @@ class LegOdometry:
         self.stance = []
 
     def _rolling(self, motion, angular, orientation):
-        """Velocity of each ball foot rolling on the ground without slip, base frame."""
+        """Velocity of each foot rolling without slip on its ball, or on its sole's lowest corner, base frame."""
         balls = {name: self.kinematics.foot_balls[name] for name in motion}
         if not any(radius for radius, _ in balls.values()):
             return {}
         tilt = tilt_matrix(orientation)
         normal = tilt.T @ (ground_normal({name: tilt @ m[0] for name, m in motion.items()})
                            if len(motion) >= 3 else np.array([0.0, 0.0, 1.0]))
-        return {name: np.cross(angular + w, balls[name][0] * normal - rotation @ balls[name][1])
-                for name, (_, _, rotation, w) in motion.items() if balls[name][0]}
+        rolling = {}
+        for name, (_, _, rotation, w) in motion.items():
+            radius, centres = balls[name]
+            if radius:
+                centres = centres @ rotation.T
+                rolling[name] = np.cross(angular + w, radius * normal - centres[np.argmin(centres @ normal)])
+        return rolling
 
     def update(self, stamp, positions, velocities, imu_orientation, imu_angular_velocity):
         """Advance to ``stamp`` (s); orientation as a 3x3 world <- imu matrix."""
@@ -352,11 +371,13 @@ def main(args=None):
             out.pose.pose.position.x, out.pose.pose.position.y = self.odometry.x, self.odometry.y
             yaw = math.atan2(orientation[1, 0], orientation[0, 0])
             out.pose.pose.orientation.z, out.pose.pose.orientation.w = math.sin(yaw / 2), math.cos(yaw / 2)
-            v = self.odometry.velocity
+            # Levelled: the consumer is a planar filter, whose axes are the heading and gravity.
+            tilt, yaw_rate = tilt_matrix(orientation), heading_rate(orientation, angular)
+            v, angular = tilt @ self.odometry.velocity, tilt @ angular
             out.twist.twist.linear.x, out.twist.twist.linear.y, out.twist.twist.linear.z = (float(v[0]), float(v[1]),
                                                                                            float(v[2]))
             out.twist.twist.angular.x, out.twist.twist.angular.y, out.twist.twist.angular.z = (
-                float(angular[0]), float(angular[1]), float(angular[2]))
+                float(angular[0]), float(angular[1]), yaw_rate)
             variance = self.variance if self.odometry.stance else 1.0
             covariance = [0.0] * 36
             for i in range(6):

@@ -84,6 +84,24 @@ def test_go2_walks_with_leg_odometry_in_mujoco(mode):
     assert arguments['odom0'] == '/leg_odometry'
 
 
+@pytest.mark.parametrize('odom0,gyro', [('/leg_odometry', False), ('/odom/ground_truth', True)])
+def test_the_ekf_takes_a_walking_robots_yaw_rate_from_leg_odometry(odom0, gyro):
+    """The planar filter would read a swaying body's gyro z as its yaw rate."""
+    import importlib.util
+    from launch import LaunchContext
+    path = os.path.join(os.path.dirname(_BRINGUP), 'robot_lab_localization', 'launch', 'local_localization.launch.py')
+    spec = importlib.util.spec_from_file_location('local_localization_launch', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    context = LaunchContext()
+    context.launch_configurations.update({
+        'use_sim_time': 'true', 'use_python_imu_republisher': 'true', 'robot_model': 'unitree_go2',
+        'odom0': odom0, 'base_frame': 'base'})
+    ekf = module._setup(context)[0]
+    overridden = [key for entry in ekf._Node__parameters if isinstance(entry, dict) for key in entry]
+    assert ('imu0_config' in {_text(context, key) for key in overridden}) is not gyro
+
+
 @pytest.mark.integration
 @pytest.mark.parametrize('source,odom0', [('truth', '/odom/ground_truth'), ('wheels', '/robot_lab_controller/odom')])
 def test_wheel_odometry_runs_outside_gazebo_and_can_feed_the_ekf(source, odom0):

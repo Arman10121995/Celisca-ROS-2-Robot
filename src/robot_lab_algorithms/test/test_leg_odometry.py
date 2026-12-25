@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from robot_lab_algorithms.leg_odometry import (
-    LegKinematics, LegOdometry, quaternion_matrix, stance_velocity)
+    LegKinematics, LegOdometry, _axis_angle, heading_rate, quaternion_matrix, stance_velocity)
 
 _SRC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 G1 = os.path.join(_SRC, 'robot_lab_robots', 'unitree', 'g1_description', 'g1_29dof.urdf')
@@ -151,6 +151,35 @@ def test_humanoid_feet_are_found_from_the_description():
     assert sorted(kinematics.foot_links) == ['left_ankle_roll_link', 'right_ankle_roll_link']
     p, _ = kinematics.foot('left_ankle_roll_link', {}, {})
     assert p[2] < -0.6  # well below the pelvis at the zero pose
+    radius, corners = kinematics.foot_balls['left_ankle_roll_link']
+    assert radius == pytest.approx(0.005) and corners.shape == (4, 3)
+
+
+@pytest.mark.skipif(not os.path.exists(G1), reason='G1 description not present')
+def test_a_flat_foot_pivots_on_its_lowest_corner():
+    """The ankle moves as the foot tips over its toe, while the toe stays: the base is measured from the toe."""
+    odometry = LegOdometry(LegKinematics(open(G1).read()))
+    foot, rate = 'left_ankle_roll_link', 0.5
+    q = {'left_ankle_pitch_joint': 0.3}                        # toe down
+    motion = {foot: odometry.kinematics.foot_motion(foot, q, {'left_ankle_pitch_joint': rate})}
+    p, v, rotation, w = motion[foot]
+    corners = odometry.kinematics.foot_balls[foot][1] @ rotation.T
+    toe = corners[np.argmin(corners[:, 2])]
+    assert toe[0] > 0.05
+    base = odometry._rolling(motion, np.zeros(3), np.eye(3))[foot] - v
+    contact = toe - np.array([0.0, 0.0, 0.005])
+    assert base + v + np.cross(w, contact) == pytest.approx(np.zeros(3), abs=1e-9)
+
+
+def test_heading_rate_is_the_derivative_of_the_yaw():
+    """Not the gyro z, and not its vertical component either, once the body pitches and rolls."""
+    rz, ry, rx = (lambda a: _axis_angle((0, 0, 1), a)), (lambda a: _axis_angle((0, 1, 0), a)), \
+        (lambda a: _axis_angle((1, 0, 0), a))
+    pose = lambda t: rz(0.4 * t) @ ry(0.3 + 0.5 * t) @ rx(0.2 - 0.8 * t)  # noqa: E731
+    skew = pose(0.0).T @ (pose(1e-5) - pose(-1e-5)) / 2e-5
+    gyro = np.array([skew[2, 1], skew[0, 2], skew[1, 0]])
+    assert heading_rate(pose(0.0), gyro) == pytest.approx(0.4, abs=1e-5)
+    assert abs(gyro[2] - 0.4) > 0.05 and abs((pose(0.0) @ gyro)[2] - 0.4) > 0.05
 
 
 def test_quaternion_matrix_matches_a_yaw():

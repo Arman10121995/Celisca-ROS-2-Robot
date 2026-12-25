@@ -52,6 +52,31 @@ inline std::vector<GoalPose> goalPoses(
   return poses;
 }
 
+// Poses of ``path`` and midpoints between them where the robot does not fit.
+// Those it starts in are not counted: any path away begins there.
+inline int blockedPoses(
+  const std::vector<GoalPose> & path, const std::function<bool(const GoalPose &)> & fits)
+{
+  int blocked = 0;
+  bool left = false;
+  const auto visit = [&](const GoalPose & pose) {
+      if (fits(pose)) {
+        left = true;
+      } else if (left) {
+        ++blocked;
+      }
+    };
+  for (size_t i = 0; i < path.size(); ++i) {
+    if (i > 0) {
+      const auto & a = path[i - 1];
+      const auto & b = path[i];
+      visit({(a.x + b.x) / 2, (a.y + b.y) / 2, a.yaw + std::remainder(b.yaw - a.yaw, 2.0 * M_PI) / 2});
+    }
+    visit(path[i]);
+  }
+  return blocked;
+}
+
 }  // namespace robot_lab_controller
 
 #endif  // ROBOT_LAB_CONTROLLER__GOAL_POSES_HPP_
