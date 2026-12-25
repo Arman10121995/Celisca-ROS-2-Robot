@@ -121,8 +121,9 @@ inertia, collision geometry, shaft effort and followers. Keep the GUI
 Fetch gate tied to a measured workcell mission. The URDF mobile fetch
 executor also checks the chassis sweep against authored heightfield grades
 and edges on direct drive legs. A profile starts with level terrain only
-and may declare a measured `max_direct_terrain_slope_deg`. Nav2 still owns
-its transit leg. [F100 fixture commands](status/evidence/r143-pro630-f100-2026-11-20/README.md#dedicated-cad-pad-feedback).
+and may declare a measured `max_direct_terrain_slope_deg`. Nav2 still plans
+its transit leg; on heightfield maps its paths are checked against the same limit
+before the base moves and on every replan. [F100 fixture commands](status/evidence/r143-pro630-f100-2026-11-20/README.md#dedicated-cad-pad-feedback).
 
 November 28 manipulation: preserve the measured loaded PyBullet F100
 opt-in profile, including the single shaft effort, both pads, measured

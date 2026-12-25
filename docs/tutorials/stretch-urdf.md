@@ -164,3 +164,9 @@ degrees steep. This passed 4/4 on PyBullet and 4/4 on Isaac
 ([receipt](../status/evidence/r59-uneven-fetch-2026-12-25/README.md)).
 The profile's `max_direct_terrain_slope_deg` is the steepest ground the
 robot may cross; a steeper route is refused before the pick.
+
+With `mode:=nav` Nav2 drives between the tables. That passed 3/3 on PyBullet
+and 3/3 on Isaac ([receipt](../status/evidence/r59-uneven-nav2-2026-12-25/README.md)).
+The robot asks Nav2 for its paths first and refuses if one crosses ground
+steeper than the limit. A new nearly empty map needs its own AMCL file, like
+`mobile_fetch_lab_uneven.yaml` next to the open lab's.

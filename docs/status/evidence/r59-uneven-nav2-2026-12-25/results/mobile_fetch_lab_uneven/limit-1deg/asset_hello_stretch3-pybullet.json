@@ -1,0 +1,130 @@
+{
+ "object": "fetch_block",
+ "support": "drop_table",
+ "home_reached": true,
+ "result": {
+  "schema": "robot_lab.pick_place_result.v1",
+  "outcome": "failed",
+  "passed": false,
+  "object_pose_reference": "source_collision_center",
+  "message": "Not started: the Nav2 path of carry crosses terrain terrain grade",
+  "request": {
+   "object": "fetch_block",
+   "support": "drop_table",
+   "lift": 0.1,
+   "transit": "nav2",
+   "pose_source": "truth"
+  },
+  "object": "fetch_block",
+  "support": "drop_table",
+  "object_start": [
+   1.4500017166137695,
+   -7.743372407276183e-06,
+   0.5749884843826294
+  ],
+  "plan": {
+   "transit": "nav2",
+   "pick_base": [
+    0.95,
+    0.021,
+    1.571
+   ],
+   "place_base": [
+    0.429,
+    3.55,
+    -3.142
+   ],
+   "place_xy": [
+    0.45,
+    4.05
+   ]
+  },
+  "stages": [],
+  "mobile": true,
+  "interlock": {
+   "max_base_speed_in_arm_phases": 0.0,
+   "max_base_turn_in_arm_phases": 0.0,
+   "drive_ticks_with_articulation_active": 0,
+   "drive_ticks": 0
+  },
+  "transit": "nav2",
+  "pose_source": "truth",
+  "perceived": null,
+  "trace": [
+   {
+    "t": 0.09,
+    "stage": "check_ground",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     -0.0003,
+     0.0,
+     -0.0,
+     -0.0134
+    ],
+    "object_in_base": [
+     1.4502,
+     0.0194,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 0.72,
+    "stage": "check_ground",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     -0.0004,
+     0.0,
+     -0.0,
+     -0.014
+    ],
+    "object_in_base": [
+     1.4502,
+     0.0203,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   }
+  ],
+  "phase": "check_ground",
+  "seconds": 0.73,
+  "plant_id": "9550c4a8b9604e629700ce97f271c9e1",
+  "model_sha256": "1b29310b4b71205bc1dbce4704f0249035d31b1f66c99f5c1dc94fdef4c893f2",
+  "finished": "2026-12-25T05:08:28",
+  "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261225T050828_fetch_block.json"
+ },
+ "final_message": "Not started: the Nav2 path of carry crosses terrain terrain grade",
+ "fresh_result": true,
+ "passed": false,
+ "withdrawal_verified": false,
+ "loaded_nav2_outcome": null,
+ "interlock_probe": {}
+}

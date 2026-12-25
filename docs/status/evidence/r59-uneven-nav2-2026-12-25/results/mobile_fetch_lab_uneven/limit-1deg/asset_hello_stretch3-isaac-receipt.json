@@ -1,0 +1,142 @@
+{
+ "schema": "robot_lab.pick_place_result.v1",
+ "outcome": "failed",
+ "passed": false,
+ "object_pose_reference": "source_collision_center",
+ "message": "Not started: the Nav2 path of carry crosses terrain terrain grade",
+ "request": {
+  "object": "fetch_block",
+  "support": "drop_table",
+  "lift": 0.1,
+  "transit": "nav2",
+  "pose_source": "truth"
+ },
+ "object": "fetch_block",
+ "support": "drop_table",
+ "object_start": [
+  1.450002670288086,
+  -1.37368886043987e-07,
+  0.5749996900558472
+ ],
+ "plan": {
+  "transit": "nav2",
+  "pick_base": [
+   0.95,
+   0.021,
+   1.571
+  ],
+  "place_base": [
+   0.429,
+   3.55,
+   -3.142
+  ],
+  "place_xy": [
+   0.45,
+   4.05
+  ]
+ },
+ "stages": [],
+ "mobile": true,
+ "interlock": {
+  "max_base_speed_in_arm_phases": 0.0,
+  "max_base_turn_in_arm_phases": 0.0,
+  "drive_ticks_with_articulation_active": 0,
+  "drive_ticks": 0
+ },
+ "transit": "nav2",
+ "pose_source": "truth",
+ "perceived": null,
+ "trace": [
+  {
+   "t": 0.1,
+   "stage": "check_ground",
+   "object": [
+    1.45,
+    0.0,
+    0.575,
+    1.0,
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "fingers": [
+    0.0
+   ],
+   "finger_references": [
+    0.0
+   ],
+   "tcp_truth": [
+    -0.0222,
+    0.0936,
+    0.236
+   ],
+   "finger_links": {
+    "link_gripper_finger_right": [
+     0.002,
+     -0.0839,
+     0.3114
+    ]
+   },
+   "base": [
+    -0.0012,
+    0.0,
+    0.0003,
+    -0.0017
+   ],
+   "object_in_base": [
+    1.452,
+    0.0022,
+    0.5727
+   ],
+   "base_tilt_deg": 0.08
+  },
+  {
+   "t": 0.76,
+   "stage": "check_ground",
+   "object": [
+    1.45,
+    0.0,
+    0.575,
+    1.0,
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "fingers": [
+    0.0
+   ],
+   "finger_references": [
+    0.0
+   ],
+   "tcp_truth": [
+    -0.0223,
+    0.0937,
+    0.236
+   ],
+   "finger_links": {
+    "link_gripper_finger_right": [
+     0.0018,
+     -0.0838,
+     0.3115
+    ]
+   },
+   "base": [
+    -0.0013,
+    0.0,
+    0.0001,
+    -0.0017
+   ],
+   "object_in_base": [
+    1.4514,
+    0.0024,
+    0.5747
+   ],
+   "base_tilt_deg": 0.01
+  }
+ ],
+ "phase": "check_ground",
+ "seconds": 0.97,
+ "plant_id": "c33c602d81d24620967259fc0796148d",
+ "model_sha256": "1b29310b4b71205bc1dbce4704f0249035d31b1f66c99f5c1dc94fdef4c893f2",
+ "finished": "2026-12-25T05:09:14"
+}

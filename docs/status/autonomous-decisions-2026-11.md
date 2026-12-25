@@ -605,3 +605,4 @@ choices.
 | 12-25 | R5.7 | Accept the UMI cube's slip on Gazebo as a documented limit | 40/40 over four seeds, at most 4.3 mm against a 10 mm limit. A four times narrower finger coupling did not reduce it, so that change was dropped; the cause is unknown |
 | 12-25 | R5.9 | Keep TIAGo on level ground only instead of adding suspension to its model | It stopped at the foot of the rise on all three simulators. Suspension would be an invented property of the robot |
 | 12-25 | R5.9 | Check the loaded route's ground before the pick | The first refusal came after the pick and left the robot holding the block |
+| 12-25 | R5.9 | Refuse a Nav2 path over steep ground instead of adding the terrain to Nav2's costmaps | A refusal is safe and small. Planning around steep ground needs a terrain cost layer, and this map has no level way round to test it |

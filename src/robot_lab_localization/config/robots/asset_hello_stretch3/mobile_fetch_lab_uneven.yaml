@@ -1,0 +1,10 @@
+# The uneven fetch lab is as open as mobile_fetch_lab: the same two tables, no walls,
+# and ground too low for the lidar. Without the beam model the pose drifts 10-40 cm
+# and the planner starts inside a table's inflated edge.
+amcl:
+  ros__parameters:
+    laser_model_type: "beam"
+    sigma_hit: 0.06
+    max_beams: 160
+    update_min_d: 0.04
+    update_min_a: 0.05

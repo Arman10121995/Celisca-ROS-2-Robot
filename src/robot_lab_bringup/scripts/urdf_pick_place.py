@@ -42,6 +42,7 @@ or, for the grasp of a mobile fetch, from the robot's RGB-D camera
   The run-up point is only a hand-off: once localization (``/amcl_pose``)
   puts the base within ``NAV2_HANDOFF`` of it, the goal is cancelled and
   docking starts (DWB circled the 7 cm goal tolerance for minutes).
+  On heightmap maps Nav2's paths are checked for slope before the base moves.
   Otherwise they are straight segments on ``/cmd_vel``, steered by the
   ground-truth base pose (``/odom/ground_truth``), and must keep their
   clearance to every table, or the request is refused. A request can force
@@ -112,7 +113,7 @@ from action_msgs.msg import GoalStatus
 from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
 from geometry_msgs.msg import Point32, Polygon, PolygonStamped, PoseWithCovarianceStamped, Twist
-from nav_msgs.msg import Odometry
+from nav_msgs.msg import Odometry, Path as NavPath
 from rclpy.action import ActionClient
 from std_msgs.msg import Empty, String
 from std_srvs.srv import Trigger
@@ -160,6 +161,7 @@ GRASP_ALIGN_RISE_M = .025          # raised alignment: the F100 has no IK 60 mm 
 GRASP_ALIGN_STOPPED_TOLERANCE = .02  # rad: a stopped arm this near its align target counts as settled
 COMPOUND_MOTION_TOLERANCE_M = .005
 CARRY_DRIFT = 0.03      # m of object motion relative to the base while carrying
+NAV2_PATH_TIMEOUT = 20.0   # s for one path from Nav2's planner before the task starts
 NAV2_MIN_LEG = 0.5      # m: shorter transit legs stay straight (DWB circles on tiny paths)
 NAV2_HANDOFF = 0.15      # m: localization this close to the run-up point hands over to docking
 NAV2_HANDOFF_TIMEOUT = 12.0  # s: await terminal action and measured base stop
@@ -335,9 +337,13 @@ class PickPlace(Node):
         if self.mobile:
             self.create_subscription(Odometry, '/odom/ground_truth', self._on_odom, 10)
             self.cmd_pub = self.create_publisher(Twist, '/cmd_vel', 1)
-            from nav2_msgs.action import NavigateToPose
+            from nav2_msgs.action import ComputePathToPose, NavigateToPose
             self.nav_action = NavigateToPose
             self.nav_client = ActionClient(self, NavigateToPose, 'navigate_to_pose')
+            self.path_action = ComputePathToPose
+            self.path_client = ActionClient(self, ComputePathToPose, 'compute_path_to_pose')
+            self.nav_plan = None
+            self.create_subscription(NavPath, '/plan', self._on_nav_plan, 1)
             self.nav_active_client = self.create_client(Trigger, '/lifecycle_manager_navigation/is_active')
             self.nav_active, self.nav_active_call = False, None
             self.footprint_pubs = [self.create_publisher(Polygon, topic, 1) for topic in
@@ -635,6 +641,9 @@ class PickPlace(Node):
                              [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
                              [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]])
         return np.asarray(pose[:3]) + rotation @ np.asarray(self.spec.tcp_offset, dtype=float)
+
+    def _on_nav_plan(self, message):
+        self.nav_plan = message
 
     def _on_odom(self, message):
         p, q = message.pose.pose.position, message.pose.pose.orientation
@@ -982,6 +991,8 @@ class PickPlace(Node):
                 task['phases'].insert(place, dict(kind='look', name='held_look', camera='wrist'))
                 task['plan']['pose_sources']['place'] = (
                     'rgbd: wrist camera measurement of the held object at the drop table, carried by the measured arm')
+        if nav2 and getattr(self, 'drive_terrain', ()) and not survey:
+            task['phases'].insert(0, dict(kind='ground', name='check_ground'))
         self._start_phase(task)
         return task
 
@@ -1056,12 +1067,68 @@ class PickPlace(Node):
                 return reason
         return None
 
+    def _path_obstruction(self, path):
+        """Why the base cannot follow a Nav2 path over this ground, or None."""
+        points = [(p.pose.position.x, p.pose.position.y) for p in path.poses]
+        for a, b in zip(points, points[1:] or points):
+            reason = self._terrain_obstruction(a, b)
+            if reason:
+                return reason
+        return None
+
+    def _nav2_legs(self, task):
+        """(start, target) of each leg Nav2 will drive, from the planned stops."""
+        pick, place = self._pick_standoff(task), task['plan']['place_base']
+        x, y, yaw = pick
+        legs = []
+        for name, goal, start, back_off, clearance in (
+                ('to_object', pick, task.get('approach_start', self.base_pose), 0.0, self.mobile['base_radius']),
+                ('carry', place, (x, y, self.base_pose[2], yaw), self._carry_back_off(task), self.mobile['carry_radius'])):
+            at = start[0], start[1], start[3]
+            for waypoint in self._route(task, goal, start, back_off, clearance):
+                if waypoint.get('nav2'):
+                    legs.append((at, dict(waypoint, name=name)))
+                at = waypoint['x'], waypoint['y'], waypoint.get('yaw', at[2])
+        return legs
+
+    def _ask_path(self, start, target):
+        goal = self.path_action.Goal(use_start=True)
+        for pose, (x, y, yaw) in ((goal.start, start), (goal.goal, (target['x'], target['y'], target['yaw']))):
+            pose.header.frame_id = 'map'
+            pose.header.stamp = self.get_clock().now().to_msg()
+            pose.pose.position.x, pose.pose.position.y = float(x), float(y)
+            pose.pose.orientation.z, pose.pose.orientation.w = math.sin(yaw / 2.0), math.cos(yaw / 2.0)
+        return self.path_client.send_goal_async(goal)
+
+    def _check_ground(self, task, phase):
+        """Ask Nav2 for the path of every leg and check its ground before the base moves."""
+        if not phase['legs']:
+            return self._next_phase(task)
+        start, target = phase['legs'][0]
+        if phase.get('request') is None:
+            phase['request'] = dict(sent=_now(), future=self._ask_path(start, target), result=None)
+        request = phase['request']
+        status = self._nav_status(request)
+        if status is None:
+            if _now() - request['sent'] > NAV2_PATH_TIMEOUT:
+                self._finish('failed', 'Not started: Nav2 did not plan the %s path in time' % target['name'])
+            return
+        path = None if status == 'rejected' else request['result'].result().result.path
+        if status != GoalStatus.STATUS_SUCCEEDED or not path.poses:
+            return self._finish('failed', 'Not started: Nav2 found no path for %s' % target['name'])
+        reason = self._path_obstruction(path)
+        if reason:
+            return self._finish('failed', 'Not started: the Nav2 path of %s crosses %s' % (target['name'], reason))
+        phase['legs'].pop(0)
+        phase['request'] = None
+
     def _route(self, task, goal, start, back_off, clearance):
         """Waypoints start -> (back off) -> run-up point -> goal; checked against every table.
 
         With Nav2 transit the leg to the run-up point is Nav2's: it plans
         around the tables itself, so only the docking legs and the turn at
-        the run-up point are checked here.
+        the run-up point are checked here. ``_check_ground`` and ``_nav2_leg``
+        check the ground under Nav2's own path.
         """
         from robot_lab_mujoco.arm_pick_place import segment_clearance
         x, y, yaw = goal
@@ -1111,6 +1178,10 @@ class PickPlace(Node):
         self.message = 'Phase %s' % phase['name']
         if phase['kind'] == 'arm':
             self._plan_arm(task, phase)
+            return
+        if phase['kind'] == 'ground':
+            self.message = 'Checking the ground under the Nav2 paths before driving.'
+            phase['legs'] = self._nav2_legs(task)
             return
         if phase['kind'] == 'look':
             # The held look keeps the head where it is: the wrist camera moves with the object.
@@ -1799,6 +1870,8 @@ class PickPlace(Node):
         phase = task['phases'][task['phase_index']]
         if _now() - task.get('traced', -math.inf) >= TRACE_PERIOD:
             self._trace(task)
+        if phase['kind'] == 'ground':
+            return self._check_ground(task, phase)
         if phase['kind'] == 'drive':
             return self._drive(task, phase)
         if self.steady_command_timer:
@@ -2250,6 +2323,7 @@ class PickPlace(Node):
             goal.pose.pose.position.x, goal.pose.pose.position.y = float(target['x']), float(target['y'])
             goal.pose.pose.orientation.z = math.sin(target['yaw'] / 2.0)
             goal.pose.pose.orientation.w = math.cos(target['yaw'] / 2.0)
+            self.nav_plan = None
             phase['nav_goal'] = dict(sent=_now(), future=self.nav_client.send_goal_async(goal), result=None)
             if phase.get('carrying'):
                 task['log'].append(dict(phase=phase['name'] + '_footprint_ready',
@@ -2257,6 +2331,10 @@ class PickPlace(Node):
             self.message = 'Nav2 transit to the %s standoff' % ('place' if phase.get('carrying') else 'pick')
             return
         nav = phase['nav_goal']
+        plan, self.nav_plan = getattr(self, 'nav_plan', None), None
+        reason = self._path_obstruction(plan) if plan and getattr(self, 'drive_terrain', ()) else None
+        if reason:
+            return self._finish('failed', '%s: the Nav2 path crosses %s' % (phase['name'], reason))
         now = _now()
         located = self.amcl_pose is not None and now-self.amcl_at < 2.0
         near_standoff = located and math.hypot(self.amcl_pose[0]-target['x'], self.amcl_pose[1]-target['y']) < NAV2_HANDOFF
