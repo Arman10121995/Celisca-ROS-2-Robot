@@ -5,13 +5,14 @@ import json
 import xml.etree.ElementTree as ET
 from urllib.parse import unquote, urlparse
 
+import numpy as np
 import pytest
 
 SRC = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(SRC / 'robot_lab_utils'))
 from robot_lab_utils.robot_description import load_description, resolve_relative_assets
 from robot_lab_utils.gazebo_display import (
-    add_display_plugins, balance_inertias, hold_command_topic, mechanical_groups)
+    add_display_plugins, balance_inertias, box_collisions, hold_command_topic, mechanical_groups)
 
 
 def test_h1_resources_are_absolute_and_exist():
@@ -100,7 +101,7 @@ def test_smooth_servo_contracts_drive_every_position_joint_with_a_finite_gain():
     assert all(float(p.findtext('p_gain')) == 20. and p.find('stop_margin') is None for p in servos)
 
 
-def test_grip_torsion_is_an_opt_in_of_one_coupled_finger_pair():
+def test_grip_torsion_is_an_opt_in_of_coupled_finger_pairs():
     contract = dict(joints=dict(f1=dict(mode='position', max_velocity=.025)), gazebo_mechanical_coupling=True,
                     couplings=dict(f2=dict(joint='f1', mechanical=True)))
     assert 'grip_torsion' not in mechanical_groups(contract)['f1']
@@ -109,7 +110,12 @@ def test_grip_torsion_is_an_opt_in_of_one_coupled_finger_pair():
     held = ET.fromstring(add_display_plugins('<robot name="test"></robot>', hold=True, model_name='arm', groups=groups,
                                              coupled_library='/lib/coupled.so'))
     assert float(held.findtext('.//plugin/grip_torsion')) == .005
-    for wrong in (dict(contract, gazebo_grip_torsion=0.), dict(contract, gazebo_grip_torsion=.005, couplings={})):
+    # A two-armed robot's grippers each get it (the YuMi).
+    both = dict(contract, gazebo_grip_torsion=.005, joints=dict(contract['joints'], g1=contract['joints']['f1']),
+                couplings=dict(contract['couplings'], g2=dict(joint='g1', mechanical=True)))
+    assert {name: group['grip_torsion'] for name, group in mechanical_groups(both).items()} == dict(f1=.005, g1=.005)
+    for wrong in (dict(contract, gazebo_grip_torsion=0.), dict(contract, gazebo_grip_torsion=.005, couplings={}),
+                  dict(both, couplings=dict(both['couplings'], f3=dict(joint='f1', mechanical=True)))):
         with pytest.raises(ValueError, match='gazebo_grip_torsion'):
             mechanical_groups(wrong)
 
@@ -139,3 +145,25 @@ def test_a_joint_whose_range_excludes_zero_starts_at_its_home_in_gazebo():
     held = ET.fromstring(add_display_plugins('<robot name="test"></robot>', hold=True, model_name='arm', groups=groups,
                                              coupled_library='/lib/coupled.so'))
     assert [float(e.text) for e in held.iter('initial_position')] == [-2.356]
+
+
+def test_box_collisions_keep_the_mesh_extent_and_leave_the_visual(tmp_path):
+    mesh = tmp_path / 'pad.stl'
+    points = [(0, 0, 0), (.01, 0, 0), (0, .02, 0), (0, 0, .06)]
+    faces = [(0, 2, 1), (0, 1, 3), (0, 3, 2), (1, 2, 3)]
+    mesh.write_text('solid pad\n' + ''.join(
+        'facet normal 0 0 0\nouter loop\n%sendloop\nendfacet\n' % ''.join('vertex %g %g %g\n' % points[i] for i in face)
+        for face in faces) + 'endsolid pad\n')
+    geometry = '<geometry><mesh filename="%s"/></geometry>' % mesh
+    urdf = ('<robot name="test"><link name="finger"><visual>%s</visual><collision><origin xyz="1 0 0" rpy="0 0 %.12f"/>%s'
+            '</collision></link><link name="bare"/></robot>' % (geometry, np.pi / 2, geometry))
+    assert box_collisions(urdf, []) == urdf
+    link = ET.fromstring(box_collisions(urdf, ['finger'])).find('link')
+    assert link.find('visual/geometry/mesh') is not None and link.find('collision/geometry/mesh') is None
+    assert [float(v) for v in link.find('collision/geometry/box').get('size').split()] == pytest.approx([.01, .02, .06])
+    # The mesh's centre (5, 10, 30) mm, turned with the collision frame.
+    assert [float(v) for v in link.find('collision/origin').get('xyz').split()] == pytest.approx([.99, .005, .03])
+    assert float(link.find('collision/origin').get('rpy').split()[2]) == pytest.approx(np.pi / 2)
+    for name in ('bare', 'missing'):
+        with pytest.raises(ValueError):
+            box_collisions(urdf, [name])

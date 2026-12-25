@@ -445,6 +445,11 @@ def _add_mechanical_couplings(mjcf_text, contract):
     return ET.tostring(root, encoding="unicode")
 
 
+# What a welded robot leaves under <worldbody>. A URDF whose root joint has an
+# offset (the YuMi, 0.1 m up) arrives inside one <frame>.
+_FIXED_BASE_TAGS = ("body", "geom", "site", "frame")
+
+
 def _place_fixed_base(mjcf_text, x, y, z, yaw):
     """Move a welded robot's top-level bodies to the spawn pose (no joint)."""
     if not any(abs(v) > 1e-12 for v in (x, y, z, yaw)):
@@ -456,10 +461,40 @@ def _place_fixed_base(mjcf_text, x, y, z, yaw):
     # quat, not euler: euler's unit depends on the compiler's angle setting.
     base = ET.Element("body", {"name": "fixed_base_spawn", "pos": "%.10g %.10g %.10g" % (x, y, z),
                                "quat": "%.10g 0 0 %.10g" % (math.cos(yaw / 2), math.sin(yaw / 2))})
-    for child in [c for c in worldbody if c.tag in ("body", "geom", "site")]:
+    for child in [c for c in worldbody if c.tag in _FIXED_BASE_TAGS]:
         worldbody.remove(child)
         base.append(child)
     worldbody.append(base)
+    return ET.tostring(root, encoding="unicode")
+
+
+def _exclude_fixed_base_contacts(mjcf_text, links):
+    """Exclude contacts between a welded robot's base and the named links.
+
+    The importer fuses a welded base into the world, whose geoms MuJoCo tests
+    against every body, even the base's own children. The convex hull of the
+    YuMi's concave torso encloses both shoulders, so the first links of each
+    arm start 4 cm inside it. Exclusions name bodies: the base geoms get one
+    of their own, and the scenery still collides with these links.
+    """
+    if not links:
+        return mjcf_text
+    root = ET.fromstring(mjcf_text)
+    worldbody = root.find("worldbody")
+    known = {body.get("name") for body in worldbody.iter("body")}
+    if not set(links) <= known:
+        raise ValueError("Base contact exclusion names unknown links: %s" % sorted(set(links) - known))
+    parent = next((body for body in worldbody if body.get("name") == "fixed_base_spawn"), worldbody)
+    base = ET.Element("body", {"name": "fixed_base_links"})
+    for child in [c for c in parent if c.tag in _FIXED_BASE_TAGS]:
+        parent.remove(child)
+        base.append(child)
+    parent.append(base)
+    contact = root.find("contact")
+    if contact is None:
+        contact = ET.SubElement(root, "contact")
+    for link in links:
+        ET.SubElement(contact, "exclude", {"body1": "fixed_base_links", "body2": link})
     return ET.tostring(root, encoding="unicode")
 
 
@@ -2037,6 +2072,8 @@ class MuJoCoSpawner(Node):
                         raise ValueError('Articulation cannot own drive wheels')
                     robot_mjcf = add_mujoco_articulation_actuators(robot_mjcf, articulation_contract)
                     robot_mjcf = _add_mechanical_couplings(robot_mjcf, articulation_contract)
+                    robot_mjcf = _exclude_fixed_base_contacts(
+                        robot_mjcf, articulation_contract.config.get('mujoco_base_contact_exclusions', ()))
                 camera_offset = offset_from_root(
                     urdf, self.get_parameter("camera_link_name").value)
                 if (self._workcell_camera is None or self._aux_pickup) and camera_offset is not None \

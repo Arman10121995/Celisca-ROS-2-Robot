@@ -397,7 +397,11 @@ def generate_launch_description():
                 parameters=[{"robot_description": ParameterValue(urdf, value_type=str),
                              "use_sim_time": use_sim_time}])]
         from robot_lab_utils.gazebo_display import (
-            add_display_plugins, balance_inertias, has_ros2_control, joint_state_topic)
+            add_display_plugins, balance_inertias, box_collisions, has_ros2_control, joint_state_topic)
+        from robot_lab_utils.urdf_extent import package_resolver
+        urdf = box_collisions(
+            urdf, [link for link in LaunchConfiguration("box_collisions").perform(context).split(",") if link],
+            package_resolver(get_package_share_directory, os.path.dirname(LaunchConfiguration("model").perform(context))))
         urdf, balanced = balance_inertias(urdf)
         groups = json.loads(LaunchConfiguration("coupled_joints").perform(context) or "{}")
         coupled_library = ""
@@ -891,6 +895,8 @@ def generate_launch_description():
         DeclareLaunchArgument('workcell_rgbd_pose', default_value=''),
         DeclareLaunchArgument('coupled_joints', default_value='',
                               description='JSON of robot_lab_utils.gazebo_display.mechanical_groups'),
+        DeclareLaunchArgument('box_collisions', default_value='',
+                              description='Comma-separated links that collide as the bounding box of their mesh'),
         world_name_arg,
         sensor_faults_arg,
         sim_seed_arg,

@@ -115,6 +115,10 @@ with the final code (`run_recheck.sh`, `results/recheck/`). All six passed:
   seen in the 20 moves with the final settings.
 - The finger inertias are MuJoCo Menagerie's values, not measurements.
 - Not run through the GUI.
+- Gazebo: the 10/10 round above did not repeat reliably. The cube crept along
+  the pads and a later round failed. The cause is fixed, and four seeds then
+  passed 40/40 within 0.4 mm
+  ([re-check](../r57-yumi-pick-place-2026-12-24/README.md#re-check-of-other-arms)).
 - Panda on Isaac: the arm did not settle at Home before the moves
   (`home_reached` is false). Its earlier Isaac rounds show the same.
 - TIAGo on Isaac, Stretch on Isaac and the F100 were not rerun with the

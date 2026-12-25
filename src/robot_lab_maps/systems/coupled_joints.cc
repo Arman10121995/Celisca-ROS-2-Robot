@@ -8,6 +8,10 @@
 // velocity servo within its own effort limit, as before; the group's common
 // coordinate follows the position command and each joint is held to it:
 //   follower = offset + multiplier * driver
+// While something blocks the group its drive runs only slightly ahead of the
+// measured speed. At full speed a joint could lag the group by drive / coupling
+// before its command turned round: the 2F-85's knuckles floated 5 mrad apart
+// and let a held cube slide along the pads (2026-12-25).
 // With <stop_margin> the command stays that far inside every joint's limits.
 // Held exactly on their stops, the Panda's open fingers jammed there or were
 // thrown inwards by DART's limit constraint (2026-12-24).
@@ -54,6 +58,7 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
     gz::Model model(entity);
     const double margin = sdf->Get<double>("stop_margin", 0.0).first;
     if (!(margin >= 0)) throw std::runtime_error("robot_lab::CoupledJoints needs a stop_margin >= 0");
+    double lowest = -std::numeric_limits<double>::infinity(), highest = -lowest;
     const auto add = [&](const std::string &name, double multiplier, double offset) {
       const auto joint = model.JointByName(ecm, name);
       if (joint == gz::kNullEntity) throw std::runtime_error("robot_lab::CoupledJoints: no joint " + name);
@@ -62,10 +67,14 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
       this->joints.push_back({joint, multiplier, offset});
       const auto axis = ecm.Component<gz::components::JointAxis>(joint);
       if (!(margin > 0) || !axis || multiplier == 0) return;
-      const double first = (axis->Data().Lower() + margin - offset) / multiplier;
-      const double second = (axis->Data().Upper() - margin - offset) / multiplier;
-      this->lower = std::max(this->lower, std::min(first, second));
-      this->upper = std::min(this->upper, std::max(first, second));
+      const auto tighten = [&](double inside, double &low, double &high) {
+        const double first = (axis->Data().Lower() + inside - offset) / multiplier;
+        const double second = (axis->Data().Upper() - inside - offset) / multiplier;
+        low = std::max(low, std::min(first, second));
+        high = std::min(high, std::max(first, second));
+      };
+      tighten(margin, this->lower, this->upper);
+      tighten(0.0, lowest, highest);
     };
     add(sdf->Get<std::string>("joint_name"), 1.0, 0.0);
     // The const element API has no typed iteration, so read a clone.
@@ -75,9 +84,11 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
           follower->Get<double>("offset", 0.0).first);
     if (!(this->lower <= this->upper)) throw std::runtime_error("robot_lab::CoupledJoints: limits leave no room");
     if (sdf->HasElement("initial_position")) {
-      this->initial = sdf->Get<double>("initial_position");
-      if (!(*this->initial >= this->lower && *this->initial <= this->upper))
+      const double initial = sdf->Get<double>("initial_position");
+      if (!(initial >= lowest - 1e-9 && initial <= highest + 1e-9))
         throw std::runtime_error("robot_lab::CoupledJoints: initial_position outside the limits");
+      // An open or closed gripper starts at a limit: keep it the margin away, like a command.
+      this->initial = std::clamp(initial, this->lower, this->upper);
     }
     this->gain = sdf->Get<double>("p_gain", this->gain).first;
     this->coupling = sdf->Get<double>("coupling_gain", this->coupling).first;
@@ -119,9 +130,15 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
       if (!this->target) this->target = common;
       target = std::clamp(*this->target, this->lower, this->upper);
     }
-    const double drive = std::clamp(this->gain * (target - common), -this->speed, this->speed);
+    double drive = std::clamp(this->gain * (target - common), -this->speed, this->speed);
     // A correction must not overshoot within one step.
     const double dt = std::chrono::duration<double>(info.dt).count();
+    if (this->joints.size() > 1 && dt > 0) {
+      const double moved = this->previous ? (common - *this->previous) / dt : 0.0;
+      const double lead = LEAD * this->speed;
+      drive = drive > 0 ? std::min(drive, std::max(moved, 0.0) + lead) : std::max(drive, std::min(moved, 0.0) - lead);
+      this->previous = common;
+    }
     const double hold = dt > 0 ? std::min(this->coupling, 0.5 / dt) : this->coupling;
     for (std::size_t i = 0; i < this->joints.size(); ++i) {
       const auto &joint = this->joints[i];
@@ -139,6 +156,7 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
     double offset;
   };
 
+  static constexpr double LEAD = 0.05;  // of max_speed per step: a free group is at speed after 20 steps
   static constexpr double SQUEEZE = 0.001;  // m between the command and blocked fingers
 
   void ConfigureTorsion(gz::Model &model, gz::EntityComponentManager &ecm, double coefficient) {
@@ -176,6 +194,7 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
   std::mutex mutex;
   std::optional<double> target;
   std::optional<double> initial;
+  std::optional<double> previous;  // common coordinate one step ago
   double gain{20.0};
   double coupling{200.0};
   double speed{0.0};

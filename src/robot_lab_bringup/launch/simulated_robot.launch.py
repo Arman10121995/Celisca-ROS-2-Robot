@@ -1195,6 +1195,8 @@ def _build_simulation_actions(context):
                     "display_plugins": "true",
                     "display_hold": "false" if hold == "false" else "true",
                     "coupled_joints": _coupled_joints(robot_config),
+                    "box_collisions": ",".join(
+                        (robot_config.get("articulation") or {}).get("gazebo_box_collisions") or ()),
                     "model": model_path,
                     "robot_package": robot_package,
                     "robot_xacro": robot_xacro,

@@ -672,9 +672,25 @@ robots:
     articulation:
       schema: robot_lab.urdf_articulation.v1
       panel: arm
-      home: {yumi_joint_1_r: 0.0, yumi_joint_2_r: 0.0, yumi_joint_7_r: 0.0, yumi_joint_3_r: 0.0, yumi_joint_4_r: 0.0, yumi_joint_5_r: 0.0,
-        yumi_joint_6_r: 0.0, yumi_joint_1_l: 0.0, yumi_joint_2_l: 0.0, yumi_joint_7_l: 0.0, yumi_joint_3_l: 0.0, yumi_joint_4_l: 0.0,
-        yumi_joint_5_l: 0.0, yumi_joint_6_l: 0.0, gripper_r_joint: 0.0, gripper_l_joint: 0.0}
+      # Ready to pick with the right arm; the left waits near ABB's
+      # calibration pose, moved clear of the torso's convex hull. The all-zero
+      # pose stretches both arms out over the tables.
+      home: {yumi_joint_1_r: 0.685, yumi_joint_2_r: -0.873, yumi_joint_7_r: 0.085, yumi_joint_3_r: 0.995, yumi_joint_4_r: -1.011,
+        yumi_joint_5_r: 1.58, yumi_joint_6_r: 1.317, yumi_joint_1_l: 0.0, yumi_joint_2_l: -2.1, yumi_joint_7_l: 2.1,
+        yumi_joint_3_l: 0.5236, yumi_joint_4_l: 0.0, yumi_joint_5_l: 0.698, yumi_joint_6_l: 0.0, gripper_r_joint: 0.025,
+        gripper_l_joint: 0.0}
+      spawn_at_home: true
+      # The grasp settings of the Panda above, for the same reasons.
+      gazebo_mechanical_coupling: true
+      gazebo_grip_torsion: 0.005
+      gazebo_smooth_servo: true
+      isaac_native_gravity_compensation: true
+      mujoco_grasp_contacts: true
+      mujoco_firm_pads: [gripper_r_finger_r, gripper_r_finger_l, gripper_l_finger_r, gripper_l_finger_l]
+      # 1190 triangles per finger; the flat pad alone has 62.
+      gazebo_box_collisions: [gripper_r_finger_r, gripper_r_finger_l, gripper_l_finger_r, gripper_l_finger_l]
+      # The convex hull of the concave torso encloses both shoulders.
+      mujoco_base_contact_exclusions: [yumi_link_1_r, yumi_link_2_r, yumi_link_1_l, yumi_link_2_l]
       joints:
         yumi_joint_1_r: {mode: position, lower: -2.94087978961, upper: 2.94087978961, effort: 300.0, max_velocity: 0.35, kp: 12000.0,
           kd: 138.564065}
@@ -707,8 +723,22 @@ robots:
         gripper_r_joint: {mode: position, lower: 0.0, upper: 0.025, effort: 20.0, max_velocity: 0.05, kp: 800.0, kd: 35.777088}
         gripper_l_joint: {mode: position, lower: 0.0, upper: 0.025, effort: 20.0, max_velocity: 0.05, kp: 800.0, kd: 35.777088}
       couplings:
-        gripper_r_joint_m: {joint: gripper_r_joint, multiplier: 1.0, offset: 0.0}
-        gripper_l_joint_m: {joint: gripper_l_joint, multiplier: 1.0, offset: 0.0}
+        gripper_r_joint_m: {joint: gripper_r_joint, multiplier: 1.0, offset: 0.0, mechanical: true}
+        gripper_l_joint_m: {joint: gripper_l_joint, multiplier: 1.0, offset: 0.0, mechanical: true}
+    # Pick and place with the right arm. MuJoCo merges the gripper base into
+    # link 7; the pads close along its x axis and end 143 mm along z. One arm
+    # reaches both tables of arm_pick_place_lab from spawn_x 0.07, spawn_y 0.12.
+    pick_place:
+      arm_joints: [yumi_joint_1_r, yumi_joint_2_r, yumi_joint_7_r, yumi_joint_3_r, yumi_joint_4_r, yumi_joint_5_r, yumi_joint_6_r]
+      finger_joints: [gripper_r_joint, gripper_r_joint_m]
+      tool_body: yumi_link_7_r
+      tcp_offset: [0.0, 0.0, 0.13]
+      finger_open: 0.025
+      finger_closed: 0.0
+      max_object_width: 0.045
+      tool_yaw_offset: 1.570796327
+      exclude_rest_contacts: true
+      exclude_base_contacts: [yumi_link_1_r, yumi_link_2_r, yumi_link_1_l, yumi_link_2_l]
 
   # R3.6 (2026-11-17): mounted URDF robots with complete joint limits but no
   # ros2_control get the same declared lab servos (urdf_lab_servos: kp 40 x
@@ -911,6 +941,9 @@ robots:
     articulation:
       gazebo_mechanical_coupling: true
       gazebo_smooth_servo: true
+      # On Gazebo the fingertips collide as the boxes around their meshes. The flat pad lies in
+      # the box face; its 13 triangles slowed the contacts (longest carry 33 s, now 10 s).
+      gazebo_box_collisions: [robotiq_85_left_finger_tip_link, robotiq_85_right_finger_tip_link]
       mujoco_grasp_contacts: true
       # The FER's own controller carries the arm's weight. Without this it sagged
       # 10 mrad at the shoulder under the 2F-85 on Isaac.

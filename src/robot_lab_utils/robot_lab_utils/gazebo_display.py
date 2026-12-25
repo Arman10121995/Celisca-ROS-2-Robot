@@ -23,7 +23,8 @@ adds, by editing the URDF text before it is spawned:
   and for every position joint of contracts that ask for it
   (``gazebo_smooth_servo``).
 
-``balance_inertias`` repairs link inertias Gazebo would refuse.
+``balance_inertias`` repairs link inertias Gazebo would refuse, and
+``box_collisions`` replaces finely meshed finger pads that stall its solver.
 
 Pure Python; the plugin blocks are inserted as text so the rest of the
 description is passed through byte for byte.
@@ -88,7 +89,7 @@ def mechanical_groups(articulation):
     ``use_velocity_commands`` and closes the whole error in one step, so
     references at 50 Hz kick the arm 50 times a second and shake a held part.
 
-    ``gazebo_grip_torsion`` (m) gives a pair of coupled fingers the torsional
+    ``gazebo_grip_torsion`` (m) gives each pair of coupled fingers the torsional
     friction DART's contacts lack; see ``systems/grip_torsion.hh``.
 
     A driver the contract does not start at zero (``URDFArticulation.
@@ -105,9 +106,10 @@ def mechanical_groups(articulation):
             group['followers'][name] = (float(coupling.get('multiplier', 1.)), float(coupling.get('offset', 0.)))
     if articulation.get('gazebo_grip_torsion') is not None:
         torsion = float(articulation['gazebo_grip_torsion'])
-        if not 0. < torsion < .1 or [len(group['followers']) for group in groups.values()] != [1]:
-            raise ValueError('gazebo_grip_torsion needs a coefficient in metres and one pair of coupled fingers')
-        next(iter(groups.values()))['grip_torsion'] = torsion
+        if not 0. < torsion < .1 or {len(group['followers']) for group in groups.values()} != {1}:
+            raise ValueError('gazebo_grip_torsion needs a coefficient in metres and pairs of coupled fingers')
+        for group in groups.values():
+            group['grip_torsion'] = torsion
     if articulation.get('gazebo_smooth_servo'):
         driven = {name for driver, group in groups.items() for name in (driver, *group['followers'])}
         for name, spec in articulation['joints'].items():
@@ -148,6 +150,41 @@ def balance_inertias(urdf_text):
             inertia.set(key, '%.10g' % (value + lack))
         added[link.get('name')] = float(lack)
     return (ET.tostring(root, encoding='unicode') if added else urdf_text), added
+
+
+def box_collisions(urdf_text, links, resolve_mesh=lambda uri: uri):
+    """URDF text whose *links* collide as the bounding boxes of their meshes.
+
+    A flat pad cut into dozens of triangles gives DART a contact point for
+    each, and one grasp then slows Gazebo until the arm's feedback is stale
+    (the YuMi, ``gazebo_box_collisions``). Boxes are aligned with the mesh, so
+    a pad lying in a mesh plane stays where it is. Visuals are untouched.
+    """
+    if not links:
+        return urdf_text
+    from .sim_frames import rotate
+    from .urdf_extent import _local_points, _origin
+    root = ET.fromstring(urdf_text)
+    for name in links:
+        link = next((link for link in root.findall('link') if link.get('name') == name), None)
+        meshes = [] if link is None else [c for c in link.findall('collision') if c.find('geometry/mesh') is not None]
+        if not meshes:
+            raise ValueError('gazebo_box_collisions: %s has no mesh collision' % name)
+        for collision in meshes:
+            geometry = collision.find('geometry')
+            points = np.asarray(_local_points(geometry, resolve_mesh)[0], dtype=float)
+            if not len(points):
+                raise ValueError('gazebo_box_collisions: cannot read the mesh of %s' % name)
+            low, high = points.min(axis=0), points.max(axis=0)
+            position, quaternion = _origin(collision)
+            centre = np.add(position, rotate(tuple((low + high) / 2.), quaternion))
+            origin = collision.find('origin')
+            if origin is None:
+                origin = ET.SubElement(collision, 'origin')
+            origin.set('xyz', ' '.join('%.10g' % v for v in centre))
+            geometry.clear()
+            ET.SubElement(geometry, 'box', size=' '.join('%.10g' % v for v in high - low))
+    return ET.tostring(root, encoding='unicode')
 
 
 def add_display_plugins(urdf_text, hold=False, model_name='', groups=None, coupled_library=''):

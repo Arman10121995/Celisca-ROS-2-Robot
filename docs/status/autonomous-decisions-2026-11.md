@@ -598,3 +598,6 @@ choices.
 | 12-24 | R5.7 | Use MuJoCo Menagerie's 2F-85 finger inertias and stiff couplings, only for this robot | The source URDF has none, and the cube slid up the pads. The values are Menagerie's, not measured |
 | 12-24 | R5.7 | Record the open finger position before the first closing command, for every robot | Taken later, a metered close had already ended on the object and Gazebo waited until the stage timed out |
 | 12-24 | R5.7 | Turn on Isaac's gravity compensation for the URDF Panda | Franka's controller compensates gravity. The sag had cost up to 6.7 mm and kept Home from settling |
+| 12-24 | R5.7 | Collide the YuMi's fingers as bounding boxes on Gazebo only | Their 1190-triangle meshes slowed the simulation about five times on contact. The flat pad stays exactly in place; the tip is up to 5 mm wider |
+| 12-24 | R5.7 | Use one YuMi arm and stand the robot off centre | The lab's two tables are both within reach of the right arm there. Two-armed work needs its own scene and task |
+| 12-25 | R5.7 | Limit a blocked gripper's commanded speed in the Gazebo coupling instead of raising its gain or ending a lowering early | The full closing speed let the 2F-85's joints drift 5 mrad apart and the cube creep. The fix removes the cause for every coupled gripper without changing the squeeze; the early-ending rule was removed again |

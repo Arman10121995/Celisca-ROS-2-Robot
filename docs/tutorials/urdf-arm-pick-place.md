@@ -240,7 +240,7 @@ second finger has its own hold controller and can carry the part sideways.
 **Parts that swing in the hand.** Gazebo's contacts have no torsional
 friction, so a part held beside its centre of mass can swing. The Panda sets
 `gazebo_grip_torsion: 0.005` (metres, times the finger force) in the overlay.
-It needs `gazebo_mechanical_coupling` and exactly two sliding fingers. On
+It needs `gazebo_mechanical_coupling` and grippers of two sliding fingers each. On
 MuJoCo, `mujoco_firm_pads` does the same job.
 
 **Gazebo.** URDF arms without `<ros2_control>` get one JointPositionController
@@ -248,7 +248,7 @@ per joint (the display hold, on `/model/<robot>/joint/<joint>/cmd_pos`).
 That controller ignores its gain here and jumps to every new reference in one
 physics step, which shakes a held part. With `gazebo_smooth_servo: true` in
 the overlay the joints use the lab's own servo on the same topics. Only the
-Panda and the FER with the 2F-85 set it so far.
+Panda, the FER with the 2F-85 and the YuMi set it so far.
 `urdf_gazebo_articulation.py` runs the same contract on them, and
 `gazebo_free_bodies.py` publishes the object truth. Mount arms above the
 floor: the UR10 lying at its zero pose chattered on floor contact.
@@ -312,6 +312,31 @@ settings from `asset_robotiq_fer`:
 - `mujoco_joint_armature` and `mujoco_stiff_couplings`: use them when the
   source gives the finger joints no motor inertia. Without them a held cube
   slid up the pads on MuJoCo.
+
+## Use one arm of a two-armed robot (ABB YuMi)
+
+The right arm of `asset_yumi` picks and places; the left arm stays parked.
+Both tables are only within its reach when the robot stands off centre, so
+set the start position to x 0.07, y 0.12:
+
+```bash
+ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_yumi \
+    simulator:=pybullet mode:=display map_name:=arm_pick_place_lab \
+    spawn_x:=0.07 spawn_y:=0.12 allow_experimental_assets:=true
+python3 scripts/arm_pick_place_repeat.py --robot asset_yumi --object pickup_cube --seed 1 --spread 0.08
+```
+
+It passed 10/10 on each of the four simulators
+([receipt](../status/evidence/r57-yumi-pick-place-2026-12-24/README.md)).
+The GUI route was not measured.
+
+Settings to copy for a similar robot:
+
+- `gazebo_box_collisions`: links that collide as the bounding box of their
+  mesh. Use it when Gazebo slows down as soon as the fingers touch a part.
+- `mujoco_base_contact_exclusions`: arm links that may overlap the fixed body.
+  Use it when the body's convex hull encloses the shoulders. List the same
+  links under `exclude_base_contacts` in `pick_place`.
 
 ## Fetch with TIAGo (mobile manipulation)
 

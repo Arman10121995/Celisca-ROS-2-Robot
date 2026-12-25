@@ -106,6 +106,8 @@ class ArmSpec:
     # Declared body pairs whose convex collision hulls always touch across
     # one joint (the Stretch wrist pitch link under its arm's end).
     exclude_contacts: Sequence[Sequence[str]] = ()
+    # Links inside the convex hull of the welded base (both YuMi shoulders).
+    exclude_base_contacts: Sequence[str] = ()
     # Distance moving robot parts keep from the scenery on free joint routes
     # (not on the straight descents to a grasp or place). The plant does not
     # track the straight joint line exactly: the Stretch 3's slow lift lags
@@ -131,6 +133,7 @@ class ArmSpec:
                    couplings=_couplings(config.get('couplings', {}), config['arm_joints'], config['finger_joints']),
                    exclude_rest_contacts=bool(config.get('exclude_rest_contacts', False)),
                    exclude_contacts=tuple(tuple(map(str, pair)) for pair in config.get('exclude_contacts', ())),
+                   exclude_base_contacts=tuple(map(str, config.get('exclude_base_contacts', ()))),
                    route_clearance_m=_route_clearance(config.get('route_clearance_m', 0.)),
                    pad_reach=_pad_reach(config.get('pad_reach', ())))
 
@@ -287,6 +290,9 @@ class ArmScene:
         import mujoco
         self.mj, self.spec = mujoco, spec
         self.base = base
+        if spec.exclude_base_contacts:
+            from .mujoco_spawner import _exclude_fixed_base_contacts
+            robot_mjcf = _exclude_fixed_base_contacts(robot_mjcf, spec.exclude_base_contacts)
         root = ET.fromstring(robot_mjcf)
         world = root.find('worldbody')
         tool = next((b for b in world.iter('body') if b.get('name') == spec.tool_body), None)
@@ -318,7 +324,7 @@ class ArmScene:
             # The URDF arm is welded at the model origin; move the whole tree.
             wrapper = ET.Element('body', name='pick_place_base', pos='%g %g %g' % tuple(base[:3]),
                                  quat='%g 0 0 %g' % (math.cos(base[3] / 2), math.sin(base[3] / 2)))
-            for child in [c for c in world if c.tag in ('body', 'geom')]:
+            for child in [c for c in world if c.tag in ('body', 'geom', 'frame')]:
                 world.remove(child)
                 wrapper.append(child)
             world.append(wrapper)
