@@ -1,10 +1,11 @@
 """The documented-command checker on a small synthetic source tree."""
+import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from check_documented_commands import block_commands, run, shell_blocks, split_commands, unwrap  # noqa: E402
+from check_documented_commands import block_commands, revision, run, shell_blocks, split_commands, unwrap  # noqa: E402
 
 PACKAGE_XML = '<package><name>%s</name></package>\n'
 
@@ -85,3 +86,18 @@ def test_parsing_helpers():
     assert split_commands('a x > out.log 2>&1 && b | c; d &') == [['a', 'x'], ['b'], ['c'], ['d']]
     assert split_commands("echo 'unterminated") is None
     assert unwrap(['A=1', 'timeout', '--signal=INT', '600', 'xvfb-run', '-a', 'python3', 'x.py']) == ['python3', 'x.py']
+
+
+def test_revision_names_modified_documents_in_full(tmp_path):
+    def git(*arguments):
+        subprocess.run(['git', '-c', 'user.name=test', '-c', 'user.email=test@example.com', *arguments],
+                       cwd=tmp_path, check=True, capture_output=True)
+    (tmp_path/'docs').mkdir()
+    for name in ('A.md', 'B.md'):
+        (tmp_path/'docs'/name).write_text('old\n')
+    git('init')
+    git('add', '.')
+    git('commit', '-m', 'docs')
+    for name in ('A.md', 'B.md'):
+        (tmp_path/'docs'/name).write_text('new\n')
+    assert revision(tmp_path)['modified_documents'] == ['docs/A.md', 'docs/B.md']

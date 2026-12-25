@@ -575,6 +575,7 @@ def _resolve_algorithm_selection(context, mode_config, dispatch, robot_config=No
     Raises RuntimeError when a selection cannot be honoured, rather than
     starting a simulation that quietly ignores it.
     """
+    from robot_lab_utils.mode_capability import stack_off_reason
     mode_categories = _mode_step_categories(mode_config)
     defaults = _mode_step_defaults(mode_config)
     # A robot can replace a mode default it cannot use (a car's local
@@ -630,6 +631,9 @@ def _resolve_algorithm_selection(context, mode_config, dispatch, robot_config=No
                 "%s algorithm '%s' cannot be launched: %s"
                 % (category, requested, entry["unavailable"])
             )
+        stack_off = stack_off_reason(entry, mode_config)
+        if stack_off:
+            raise RuntimeError("%s algorithm '%s' cannot run here: %s" % (category, requested, stack_off))
         required = set(entry.get('required_features') or [])
         missing = required-set((robot_config or {}).get('features') or [])
         drive_types = entry.get('for_drive_types') or []

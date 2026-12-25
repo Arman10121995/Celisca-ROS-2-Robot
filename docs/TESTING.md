@@ -71,6 +71,21 @@ source scripts/ssd_env.sh
 python3 scripts/check_documented_commands.py --output "$ROBOT_LAB_RUNTIME_ROOT/documented-commands.json"
 ```
 
+To start each documented `ros2 launch` command, one at a time and without
+windows, and check that it comes up and stops cleanly (about an hour for all;
+`--only REGEX` selects some, `--list` prints them, 2026-12-25):
+
+```bash
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+python3 scripts/smoke_documented_launches.py --output "$ROBOT_LAB_RUNTIME_ROOT/launch-smoke"
+```
+
+A pass means that simulation time (or, for PX4 drones, vehicle odometry) runs
+for 10 s, Nav2 is active in `mode:=nav`, no process dies, and nothing is left
+15 s after Ctrl-C. It does not show that the mission works. Commands with a
+placeholder path are skipped unless `--replace OLD=NEW` gives a real one.
+
 Use the intended sourced/package environment and keep output under
 `$ROBOT_LAB_RUNTIME_ROOT`. Build changed packages and compare installed files
 with source before mission-producing trials. Run only checks appropriate to

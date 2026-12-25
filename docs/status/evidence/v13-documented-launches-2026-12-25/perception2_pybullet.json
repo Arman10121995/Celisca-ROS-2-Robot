@@ -1,0 +1,54 @@
+{
+ "simulator": "pybullet",
+ "inputs": {},
+ "nodes": {
+  "obstacle_detector": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 40,
+   "largest": 21,
+   "wall_s": 10.0,
+   "output": "[INFO] [1798238697.560215450] [obstacle_detector]: obstacle_detector ready\n"
+  },
+  "scan_clusterer": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 41,
+   "largest": 29,
+   "wall_s": 10.0,
+   "output": "[INFO] [1798238707.986603590] [scan_clusterer]: scan_clusterer ready\n"
+  },
+  "euclidean_clusterer": {
+   "passed": false,
+   "exited_early": null,
+   "messages": 0,
+   "largest": 0,
+   "wall_s": 60.0,
+   "output": "[INFO] [1798238718.398508327] [euclidean_clusterer]: euclidean_clusterer ready\n"
+  },
+  "dbscan_clusterer": {
+   "passed": false,
+   "exited_early": null,
+   "messages": 0,
+   "largest": 0,
+   "wall_s": 60.0,
+   "output": "[INFO] [1798238778.794908489] [dbscan_clusterer]: dbscan_clusterer ready\n"
+  },
+  "pointcloud_segmenter": {
+   "passed": false,
+   "exited_early": null,
+   "messages": 0,
+   "largest": 0,
+   "wall_s": 60.0,
+   "output": "[INFO] [1798238839.226307255] [pointcloud_segmenter]: pointcloud_segmenter ready\n"
+  },
+  "ransac_ground_removal": {
+   "passed": false,
+   "exited_early": null,
+   "messages": 0,
+   "largest": 0,
+   "wall_s": 60.0,
+   "output": "[INFO] [1798238899.651180782] [ransac_ground_removal]: ransac_ground_removal ready\n"
+  }
+ }
+}

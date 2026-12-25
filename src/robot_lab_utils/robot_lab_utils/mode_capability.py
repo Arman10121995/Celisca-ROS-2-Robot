@@ -72,6 +72,32 @@ FEATURE_LABELS = {
     "legged_policy": "a provisioned model-matched learned locomotion policy",
 }
 
+# algorithm_dispatch.yaml ``stack`` -> the sim_modes.yaml section that starts it.
+STACK_SECTIONS = {
+    "global_localization": "global_localization",
+    "local_localization": "local_localization",
+    "slam": "slam",
+    "rtabmap": "rtabmap",
+    "navigation_costmap": "navigation",
+}
+
+
+def stack_off_reason(entry, mode_config):
+    """Why the mode cannot run a dispatch entry's stack, or ''.
+
+    A selection such as RTAB-Map in localization mode names a stack that the
+    mode never starts: the mode's own localizer would run in its place.
+    """
+    section = STACK_SECTIONS.get((entry or {}).get("stack"))
+    if not section:
+        return ""
+    value = (mode_config or {}).get(section)
+    if isinstance(value, dict):
+        value = value.get("enabled")
+    if str(value).strip().lower() in ("true", "1", "yes", "on"):
+        return ""
+    return "this mode does not start the %s stack" % entry["stack"]
+
 
 def robot_features(robot_config, simulator=None):
     """Features of a robot profile, plus what *simulator* adds for any robot."""

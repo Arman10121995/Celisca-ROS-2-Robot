@@ -1,0 +1,59 @@
+{
+ "simulator": "gazebo",
+ "inputs": {
+  "cloud": [
+   76800,
+   "oakd_rgb_camera_optical_frame"
+  ]
+ },
+ "nodes": {
+  "obstacle_detector": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 45,
+   "largest": 20,
+   "wall_s": 10.0,
+   "output": "[INFO] [1798238101.065192121] [obstacle_detector]: obstacle_detector ready\n"
+  },
+  "scan_clusterer": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 46,
+   "largest": 25,
+   "wall_s": 10.1,
+   "output": "[INFO] [1798238111.501837561] [scan_clusterer]: scan_clusterer ready\n"
+  },
+  "euclidean_clusterer": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 19,
+   "largest": 16,
+   "wall_s": 10.0,
+   "output": "[INFO] [1798238121.939288911] [euclidean_clusterer]: euclidean_clusterer ready\n"
+  },
+  "dbscan_clusterer": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 19,
+   "largest": 14,
+   "wall_s": 10.1,
+   "output": "[INFO] [1798238132.404911093] [dbscan_clusterer]: dbscan_clusterer ready\n"
+  },
+  "pointcloud_segmenter": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 49,
+   "largest": 4465,
+   "wall_s": 10.0,
+   "output": "[INFO] [1798238142.978355533] [pointcloud_segmenter]: pointcloud_segmenter ready\n"
+  },
+  "ransac_ground_removal": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 44,
+   "largest": 4422,
+   "wall_s": 10.0,
+   "output": "[INFO] [1798238153.408246183] [ransac_ground_removal]: ransac_ground_removal ready\n"
+  }
+ }
+}

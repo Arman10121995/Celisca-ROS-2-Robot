@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import argparse
 import hashlib
 import json
 import os
@@ -28,6 +29,7 @@ try:
     from robot_lab_utils.mode_capability import (
         describe_missing as describe_missing_features,
         missing_features as missing_robot_features,
+        stack_off_reason,
     )
 except ImportError:  # pragma: no cover - robot_lab_utils is a dependency
     def missing_robot_features(_config, _mode, _simulator=None, _mode_config=None):
@@ -35,6 +37,9 @@ except ImportError:  # pragma: no cover - robot_lab_utils is a dependency
 
     def describe_missing_features(missing):
         return "robot lacks " + ", ".join(missing)
+
+    def stack_off_reason(_entry, _mode_config):
+        return ""
 
 try:
     import rclpy
@@ -638,6 +643,9 @@ class SimulationLauncherGui(tk.Tk):
         entry = (self.algorithm_dispatch.get(category) or {}).get(algorithm_id) or {}
         if entry.get('for_modes') and self.mode_var.get() not in entry['for_modes']:
             return 'This controller executes Nav2 FollowPath in Navigation mode.'
+        stack_off = stack_off_reason(entry, self._mode_config())
+        if stack_off:
+            return stack_off
         if not self._robot_free():
             features = set((self._robot_config() or {}).get('features') or [])
             missing = set(entry.get('required_features') or [])-features
@@ -4021,7 +4029,8 @@ class SimulationLauncherGui(tk.Tk):
         self.destroy()
 
 
-def main():
+def main(argv=None):
+    argparse.ArgumentParser(prog="robot_lab_gui", description="Open the Robot Lab window. It takes no options.").parse_known_args(argv)
     app = SimulationLauncherGui()
     app.mainloop()
 

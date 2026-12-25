@@ -379,7 +379,7 @@ def documents(root):
 def revision(root):
     def git(*arguments):
         return subprocess.check_output(['git', *arguments], cwd=root, text=True, timeout=30,
-                                       stderr=subprocess.DEVNULL).strip()
+                                       stderr=subprocess.DEVNULL).rstrip()
     try:
         return dict(revision=git('rev-parse', 'HEAD'),
                     modified_documents=sorted(line[3:] for line in git('status', '--porcelain', '--', 'README.md', 'docs').splitlines()

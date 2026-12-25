@@ -1,0 +1,995 @@
+{
+ "schema": "robot_lab.tool_smoke.v1",
+ "revision": "eea5c600ac347ce91c1a374f3a918dbf45b98830",
+ "modified_documents": [
+  "docs/tutorials/localization.md",
+  "docs/tutorials/native-controls.md",
+  "docs/tutorials/perception_comparison.md",
+  "ocs/TESTING.md"
+ ],
+ "commands": [
+  {
+   "command": "help ros2 run robot_lab_gui robot_lab_gui",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "README.md:121",
+    "docs/tutorials/README.md:65",
+    "docs/tutorials/camera-object-targets.md:23",
+    "docs/tutorials/curves-terrain-concurrency.md:13",
+    "docs/tutorials/gui-quickstart.md:9",
+    "docs/tutorials/gui-workspace.md:35",
+    "docs/tutorials/legged-policy-training.md:153",
+    "docs/tutorials/molar-hri-simulation.md:28",
+    "docs/tutorials/scan-cloud-conversion.md:29"
+   ]
+  },
+  {
+   "command": "shell scripts/install_geometry_dependencies.sh",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/ASSET_EXTENSION_GUIDE.md:85"
+   ]
+  },
+  {
+   "command": "help python3 scripts/provision_extension_assets.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/ASSET_EXTENSION_GUIDE.md:87",
+    "docs/ASSET_EXTENSION_GUIDE.md:89",
+    "docs/tutorials/legged-policies.md:397",
+    "docs/tutorials/turtlebot3.md:115",
+    "docs/tutorials/turtlebot3.md:117",
+    "docs/tutorials/turtlebot4.md:67"
+   ]
+  },
+  {
+   "command": "help python3 scripts/refresh_installed_occupancy_maps.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/ASSET_EXTENSION_GUIDE.md:169"
+   ]
+  },
+  {
+   "command": "help ros2 run robot_lab_maps generate_occupancy_map.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/ASSET_EXTENSION_GUIDE.md:223"
+   ]
+  },
+  {
+   "command": "help python3 src/robot_lab_maps/tools/resize_celisca_maps.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/PATCH_EXECUTION_GUIDE.md:191"
+   ]
+  },
+  {
+   "command": "help python3 src/robot_lab_maps/tools/celisca_extents.py",
+   "passed": null,
+   "output": "no argparse: not run",
+   "documents": [
+    "docs/PATCH_EXECUTION_GUIDE.md:192"
+   ]
+  },
+  {
+   "command": "help python3 src/robot_lab_maps/tools/gen_mjcf_worlds.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/PATCH_EXECUTION_GUIDE.md:193",
+    "docs/tutorials/myagv-pro.md:481"
+   ]
+  },
+  {
+   "command": "shell scripts/test_fast.sh",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/TESTING.md:50",
+    "docs/WORKFLOW.md:61"
+   ]
+  },
+  {
+   "command": "shell scripts/test_tiers.sh",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/TESTING.md:51",
+    "docs/TESTING.md:52",
+    "docs/TESTING.md:55",
+    "docs/TESTING.md:56",
+    "docs/WORKFLOW.md:75",
+    "docs/tutorials/README.md:129"
+   ]
+  },
+  {
+   "command": "help python3 scripts/check_documented_commands.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/TESTING.md:71"
+   ]
+  },
+  {
+   "command": "help python3 scripts/smoke_documented_launches.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/TESTING.md:81"
+   ]
+  },
+  {
+   "command": "help python3 -m robot_lab_registry.cli",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/WORKFLOW.md:87",
+    "docs/WORKFLOW.md:98"
+   ]
+  },
+  {
+   "command": "help python3 scripts/provision_robot_counterparts.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/bluerov2.md:21",
+    "docs/tutorials/source-octopod.md:59",
+    "docs/tutorials/summit-steel.md:20",
+    "docs/tutorials/wamv.md:24"
+   ]
+  },
+  {
+   "command": "help python3 scripts/provision_mobile_manipulation_scene.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/camera-object-targets.md:20",
+    "docs/tutorials/native-object-tasks.md:23"
+   ]
+  },
+  {
+   "command": "help ros2 run robot_lab_benchmark robot-lab-concurrent",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/concurrent-experiments.md:101",
+    "docs/tutorials/concurrent-experiments.md:127",
+    "docs/tutorials/concurrent-experiments.md:162",
+    "docs/tutorials/concurrent-experiments.md:166"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms pid_controller",
+   "passed": true,
+   "nodes": [
+    "pid_controller"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240298.584459878] [pid_controller]: PID controller ready\n",
+   "documents": [
+    "docs/tutorials/control.md:747"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms lqr_controller",
+   "passed": true,
+   "nodes": [
+    "lqr_controller"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240305.171604145] [lqr_controller]: LQR controller ready\n",
+   "documents": [
+    "docs/tutorials/control.md:750"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms mpc_controller",
+   "passed": true,
+   "nodes": [
+    "mpc_controller"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240311.411758303] [mpc_controller]: MPC controller ready\n",
+   "documents": [
+    "docs/tutorials/control.md:753"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms nonlinear_mpc",
+   "passed": true,
+   "nodes": [
+    "nonlinear_mpc"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240317.811119187] [nonlinear_mpc]: Nonlinear MPC controller ready\n",
+   "documents": [
+    "docs/tutorials/control.md:756"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms feedback_linearization",
+   "passed": true,
+   "nodes": [
+    "feedback_linearization"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240324.209529115] [feedback_linearization]: Feedback Linearization controller ready\n",
+   "documents": [
+    "docs/tutorials/control.md:759"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms backstepping_controller",
+   "passed": true,
+   "nodes": [
+    "backstepping_controller"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240330.620234323] [backstepping_controller]: Backstepping controller ready\n",
+   "documents": [
+    "docs/tutorials/control.md:762"
+   ]
+  },
+  {
+   "command": "help python3 scripts/r7_8_control_benchmark.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/control_comparison.md:40"
+   ]
+  },
+  {
+   "command": "shell scripts/build_rmf_graph_fix.sh",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/fleet-infrastructure.md:158"
+   ]
+  },
+  {
+   "command": "help python3 -m robot_lab_utils.fleet_energy_calibration",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/fleet-infrastructure.md:184"
+   ]
+  },
+  {
+   "command": "shell scripts/planner_comparison.sh",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/global_planning_comparison.md:50",
+    "docs/tutorials/local_planning_comparison.md:45"
+   ]
+  },
+  {
+   "command": "help python3 scripts/planner_comparison_report.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/global_planning_comparison.md:53",
+    "docs/tutorials/local_planning_comparison.md:48"
+   ]
+  },
+  {
+   "command": "help python3 docs/status/evidence/r52-go2-2026-09-25/probe_stance.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/go2.md:60",
+    "docs/tutorials/go2.md:87",
+    "docs/tutorials/go2.md:106"
+   ]
+  },
+  {
+   "command": "shell docs/status/evidence/r52-go2-policy-2026-09-25/run_flat_ground_suite.sh",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/go2.md:116"
+   ]
+  },
+  {
+   "command": "shell docs/status/evidence/r52-go2-policy-2026-09-25/run_perturbation_trial.sh",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/go2.md:161",
+    "docs/tutorials/go2.md:268"
+   ]
+  },
+  {
+   "command": "help ros2 run robot_lab_registry robot-lab",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/index.md:87",
+    "docs/tutorials/index.md:88"
+   ]
+  },
+  {
+   "command": "shell scripts/slam_mapping_check.sh",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/legged-policies.md:207",
+    "docs/tutorials/perception_comparison.md:55"
+   ]
+  },
+  {
+   "command": "help python3 -m robot_lab_utils.terrain_generator",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/legged-policies.md:239",
+    "docs/tutorials/terrain-generation.md:39",
+    "docs/tutorials/terrain-generation.md:40"
+   ]
+  },
+  {
+   "command": "help python3 scripts/run_with_launch.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/legged-policies.md:269",
+    "docs/tutorials/legged-policies.md:327",
+    "docs/tutorials/urdf-arm-pick-place.md:34",
+    "docs/tutorials/urdf-arm-pick-place.md:381"
+   ]
+  },
+  {
+   "command": "help python3 scripts/provision_native_motion.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/legged-policies.md:419"
+   ]
+  },
+  {
+   "command": "help python3 scripts/provision_isaaclab_locomotion.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/legged-policies.md:435"
+   ]
+  },
+  {
+   "command": "help python3 scripts/provision_lab_locomotion.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/legged-policies.md:453"
+   ]
+  },
+  {
+   "command": "help python3 scripts/provision_toddlerbot_locomotion.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/legged-policies.md:454"
+   ]
+  },
+  {
+   "command": "help ros2 run robot_lab_adapter legged-train",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/legged-policy-training.md:30",
+    "docs/tutorials/legged-policy-training.md:31",
+    "docs/tutorials/legged-policy-training.md:181",
+    "docs/tutorials/legged-policy-training.md:182"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms dwb_local_planner",
+   "passed": true,
+   "nodes": [
+    "dwb_local_planner"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240341.209072032] [dwb_local_planner]: DWB local planner ready\n",
+   "documents": [
+    "docs/tutorials/local_planning.md:481"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms regulated_pure_pursuit",
+   "passed": true,
+   "nodes": [
+    "regulated_pure_pursuit"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240347.569540756] [regulated_pure_pursuit]: Regulated Pure Pursuit ready\n",
+   "documents": [
+    "docs/tutorials/local_planning.md:484"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms teb_local_planner",
+   "passed": true,
+   "nodes": [
+    "teb_local_planner"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240354.010727595] [teb_local_planner]: TEB local planner ready\n",
+   "documents": [
+    "docs/tutorials/local_planning.md:487"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms mppi_local_planner",
+   "passed": true,
+   "nodes": [
+    "mppi_local_planner"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240360.409130508] [mppi_local_planner]: MPPI local planner ready\n",
+   "documents": [
+    "docs/tutorials/local_planning.md:490"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms follow_the_gap",
+   "passed": true,
+   "nodes": [
+    "follow_the_gap"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240366.790876233] [follow_the_gap]: follow_the_gap ready\n",
+   "documents": [
+    "docs/tutorials/local_planning.md:493"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms dead_reckoning",
+   "passed": true,
+   "nodes": [
+    "dead_reckoning"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240373.491557480] [dead_reckoning]: dead_reckoning localizer -> /robot_lab/dead_reckoning_pose\n",
+   "documents": [
+    "docs/tutorials/localization.md:259"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms icp_localization",
+   "passed": true,
+   "nodes": [
+    "icp_localization"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240379.933907752] [icp_localization]: icp_point_to_point localizer -> /robot_lab/icp_point_to_point_pose\n",
+   "documents": [
+    "docs/tutorials/localization.md:262"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms ndt_localization",
+   "passed": true,
+   "nodes": [
+    "ndt_localization"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240386.379601710] [ndt_localization]: ndt localizer -> /robot_lab/ndt_pose\n",
+   "documents": [
+    "docs/tutorials/localization.md:265"
+   ]
+  },
+  {
+   "command": "help python3 scripts/r7_3_localization_benchmark.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/localization_comparison.md:41"
+   ]
+  },
+  {
+   "command": "help python3 scripts/qualify_drone_moving.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/mapped-drone-planning.md:155",
+    "docs/tutorials/mapped-drone-planning.md:173"
+   ]
+  },
+  {
+   "command": "help python3 scripts/provision_celisca_detailed.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/molar-hri-simulation.md:262"
+   ]
+  },
+  {
+   "command": "help python3 scripts/molar_station_transfer_check.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/molar-hri-simulation.md:336",
+    "docs/tutorials/molar-hri-simulation.md:337"
+   ]
+  },
+  {
+   "command": "help python3 scripts/qualify_urdf_arm_gui.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/myagv-pro.md:200"
+   ]
+  },
+  {
+   "command": "help python3 scripts/observe_fetch_localization.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/myagv-pro.md:312"
+   ]
+  },
+  {
+   "command": "help python3 scripts/generate_mobile_fetch_lab_walled.py",
+   "passed": null,
+   "output": "no argparse: not run",
+   "documents": [
+    "docs/tutorials/myagv-pro.md:480"
+   ]
+  },
+  {
+   "command": "help python3 scripts/provision_myagv_pro.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/myagv-pro.md:570",
+    "docs/tutorials/myagv-pro.md:571",
+    "docs/tutorials/myagv-pro.md:572",
+    "docs/tutorials/myagv-pro.md:573"
+   ]
+  },
+  {
+   "command": "help python3 scripts/qualify_native_hand_gui.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/native-hand-controls.md:155",
+    "docs/tutorials/native-hand-controls.md:164"
+   ]
+  },
+  {
+   "command": "help python3 scripts/provision_allegro_bench.py",
+   "passed": null,
+   "output": "no argparse: not run",
+   "documents": [
+    "docs/tutorials/native-hand-controls.md:273"
+   ]
+  },
+  {
+   "command": "help python3 docs/status/evidence/r58-allegro-urdf-2026-12-10/allegro_cycle.py",
+   "passed": null,
+   "output": "no argparse: not run",
+   "documents": [
+    "docs/tutorials/native-hand-controls.md:276"
+   ]
+  },
+  {
+   "command": "help python3 scripts/provision_hand_bench.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/native-hand-controls.md:301",
+    "docs/tutorials/native-hand-controls.md:328",
+    "docs/tutorials/native-hand-controls.md:356",
+    "docs/tutorials/native-hand-controls.md:376",
+    "docs/tutorials/native-hand-controls.md:396"
+   ]
+  },
+  {
+   "command": "help python3 docs/status/evidence/r58-leap-urdf-2026-12-17/hand_cycle.py",
+   "passed": null,
+   "output": "no argparse: not run",
+   "documents": [
+    "docs/tutorials/native-hand-controls.md:304",
+    "docs/tutorials/native-hand-controls.md:331"
+   ]
+  },
+  {
+   "command": "help python3 docs/status/evidence/r58-isaac-self-collision-2026-12-20/cycle_candidate.py",
+   "passed": null,
+   "output": "no argparse: not run",
+   "documents": [
+    "docs/tutorials/native-hand-controls.md:333",
+    "docs/tutorials/native-hand-controls.md:359",
+    "docs/tutorials/native-hand-controls.md:379",
+    "docs/tutorials/native-hand-controls.md:399"
+   ]
+  },
+  {
+   "command": "help python3 scripts/provision_hand_arm.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/native-hand-controls.md:423"
+   ]
+  },
+  {
+   "command": "help python3 scripts/hand_transport_cycle.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/native-hand-controls.md:426"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms obstacle_detector",
+   "passed": true,
+   "nodes": [
+    "obstacle_detector"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240396.495616357] [obstacle_detector]: obstacle_detector ready\n",
+   "documents": [
+    "docs/tutorials/perception.md:150",
+    "docs/tutorials/perception.md:175"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms euclidean_clusterer",
+   "passed": true,
+   "nodes": [
+    "euclidean_clusterer"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240402.891795715] [euclidean_clusterer]: euclidean_clusterer ready\n",
+   "documents": [
+    "docs/tutorials/perception.md:153",
+    "docs/tutorials/perception.md:178"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms dbscan_clusterer",
+   "passed": true,
+   "nodes": [
+    "dbscan_clusterer"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240409.293981848] [dbscan_clusterer]: dbscan_clusterer ready\n",
+   "documents": [
+    "docs/tutorials/perception.md:156",
+    "docs/tutorials/perception.md:181"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms ransac_ground_removal",
+   "passed": true,
+   "nodes": [
+    "ransac_ground_removal"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240415.727157856] [ransac_ground_removal]: ransac_ground_removal ready\n",
+   "documents": [
+    "docs/tutorials/perception.md:159",
+    "docs/tutorials/perception.md:184"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms pointcloud_segmenter",
+   "passed": true,
+   "nodes": [
+    "pointcloud_segmenter"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240422.122868144] [pointcloud_segmenter]: pointcloud_segmenter ready\n",
+   "documents": [
+    "docs/tutorials/perception.md:162",
+    "docs/tutorials/perception.md:187"
+   ]
+  },
+  {
+   "command": "help python3 scripts/r7_2_perception_benchmark.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/perception_comparison.md:49"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms depth_image_to_pointcloud",
+   "passed": true,
+   "nodes": [
+    "depth_image_to_pointcloud"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240429.048835541] [depth_image_to_pointcloud]: depth_image_to_pointcloud ready\n",
+   "documents": [
+    "docs/tutorials/perception_comparison.md:78"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms dijkstra_planner",
+   "passed": true,
+   "nodes": [
+    "dijkstra_planner"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240435.372758150] [dijkstra_planner]: dijkstra_planner ready (waiting for /map and a goal)\n",
+   "documents": [
+    "docs/tutorials/planning.md:586"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms a_star_planner",
+   "passed": true,
+   "nodes": [
+    "a_star_planner"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240441.773369705] [a_star_planner]: a_star_planner ready (waiting for /map and a goal)\n",
+   "documents": [
+    "docs/tutorials/planning.md:589"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms rrt_planner",
+   "passed": true,
+   "nodes": [
+    "rrt_planner"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240448.169709366] [rrt_planner]: rrt_planner ready (waiting for /map and a goal)\n",
+   "documents": [
+    "docs/tutorials/planning.md:592"
+   ]
+  },
+  {
+   "command": "help python3 scripts/probe_flight_spawns.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/px4_x500.md:228"
+   ]
+  },
+  {
+   "command": "help python3 -m robot_lab_utils.real_world_import",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/real-world-import.md:28",
+    "docs/tutorials/real-world-import.md:30"
+   ]
+  },
+  {
+   "command": "help python3 scripts/terrain_support_probe.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/real-world-import.md:80",
+    "docs/tutorials/terrain-generation.md:105"
+   ]
+  },
+  {
+   "command": "shell scripts/sim_vacuum_mission.sh",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/robot-vacuum.md:102"
+   ]
+  },
+  {
+   "command": "help python3 scripts/provision_perception_runtime.py",
+   "passed": null,
+   "output": "no argparse: not run",
+   "documents": [
+    "docs/tutorials/scan-cloud-conversion.md:24"
+   ]
+  },
+  {
+   "command": "node ros2 run pointcloud_to_laserscan laserscan_to_pointcloud_node",
+   "passed": true,
+   "nodes": [
+    "laserscan_to_pointcloud"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240460.557847295] [rclcpp]: signal_handler(SIGINT/SIGTERM)\n",
+   "documents": [
+    "docs/tutorials/scan-cloud-conversion.md:43"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms mahony_filter",
+   "passed": true,
+   "nodes": [
+    "mahony_filter"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240461.722625208] [mahony_filter]: mahony attitude filter on /imu/out -> /imu/mahony\n",
+   "documents": [
+    "docs/tutorials/sensor_fusion.md:398"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms madgwick_filter",
+   "passed": true,
+   "nodes": [
+    "madgwick_filter"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240468.112821934] [madgwick_filter]: madgwick attitude filter on /imu/out -> /imu/madgwick\n",
+   "documents": [
+    "docs/tutorials/sensor_fusion.md:401"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms wheel_imu_fusion",
+   "passed": true,
+   "nodes": [
+    "wheel_imu_fusion"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240474.525103243] [wheel_imu_fusion]: ekf pose fusion -> /odometry/wheel_imu (GNSS off)\n",
+   "documents": [
+    "docs/tutorials/sensor_fusion.md:404"
+   ]
+  },
+  {
+   "command": "help python3 scripts/r7_5_fusion_benchmark.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/sensor_fusion_comparison.md:44"
+   ]
+  },
+  {
+   "command": "shell scripts/r7_5_attitude_replay.sh",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/sensor_fusion_comparison.md:45"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms linear_kalman_filter",
+   "passed": true,
+   "nodes": [
+    "linear_kalman_filter"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240481.130536465] [linear_kalman_filter]: cv_kalman state estimator on /amcl_pose -> /odometry/linear_kf\n",
+   "documents": [
+    "docs/tutorials/state_estimation.md:407"
+   ]
+  },
+  {
+   "command": "node ros2 run robot_lab_algorithms ekf_3d_estimator",
+   "passed": true,
+   "nodes": [
+    "ekf_3d_estimator"
+   ],
+   "exited_early": null,
+   "stopped": true,
+   "output": "[INFO] [1798240487.527778824] [ekf_3d_estimator]: ctrv_ekf state estimator on /amcl_pose -> /odometry/ctrv_ekf\n",
+   "documents": [
+    "docs/tutorials/state_estimation.md:410"
+   ]
+  },
+  {
+   "command": "help python3 scripts/r7_4_state_estimation_benchmark.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/state_estimation_comparison.md:41"
+   ]
+  },
+  {
+   "command": "help python3 scripts/provision_stretch_urdf.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/stretch-urdf.md:15"
+   ]
+  },
+  {
+   "command": "help python3 scripts/arm_pick_place_check.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/stretch-urdf.md:126"
+   ]
+  },
+  {
+   "command": "help python3 scripts/terrain_drive_probe.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/terrain-generation.md:115"
+   ]
+  },
+  {
+   "command": "help python3 scripts/provision_tiago.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/tiago.md:242"
+   ]
+  },
+  {
+   "command": "help python3 scripts/replay_pick_place_rgbd.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/urdf-arm-pick-place.md:154",
+    "docs/tutorials/urdf-arm-pick-place.md:155",
+    "docs/tutorials/urdf-arm-pick-place.md:166"
+   ]
+  },
+  {
+   "command": "help python3 scripts/arm_pick_place_repeat.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/urdf-arm-pick-place.md:286",
+    "docs/tutorials/urdf-arm-pick-place.md:301",
+    "docs/tutorials/urdf-arm-pick-place.md:328",
+    "docs/tutorials/urdf-arm-pick-place.md:351"
+   ]
+  },
+  {
+   "command": "help python3 scripts/capture_vacuum_detector_data.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/vacuum-camera.md:79",
+    "docs/tutorials/vacuum-camera.md:87"
+   ]
+  },
+  {
+   "command": "help python3 scripts/train_vacuum_detector.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/vacuum-camera.md:111"
+   ]
+  },
+  {
+   "command": "help python3 scripts/provision_vacuum_detector.py",
+   "passed": true,
+   "output": "",
+   "documents": [
+    "docs/tutorials/vacuum-camera.md:136"
+   ]
+  }
+ ]
+}

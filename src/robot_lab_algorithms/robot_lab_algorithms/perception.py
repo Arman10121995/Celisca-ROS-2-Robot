@@ -21,7 +21,7 @@ try:
     from rclpy.node import Node
     from rclpy.qos import qos_profile_sensor_data
     from sensor_msgs.msg import LaserScan, PointCloud2, PointField
-    from geometry_msgs.msg import Point32
+    from geometry_msgs.msg import Point
     from visualization_msgs.msg import Marker, MarkerArray
     from std_msgs.msg import Header
     import numpy as np
@@ -33,7 +33,7 @@ except ImportError as e:
         from rclpy.node import Node
         from rclpy.qos import qos_profile_sensor_data
         from sensor_msgs.msg import LaserScan, PointCloud2, PointField
-        from geometry_msgs.msg import Point32
+        from geometry_msgs.msg import Point
         from visualization_msgs.msg import Marker, MarkerArray
         from std_msgs.msg import Header
     except Exception:  # pragma: no cover - optional dependency
@@ -338,8 +338,9 @@ def _marker_array_from_clusters(clusters, frame_id, stamp, ns):
         marker.color.g = float(index % 3) / 2.0
         marker.pose.orientation.w = 1.0
         for point in cluster:
-            p = Point32()
-            p.x, p.y, p.z = float(point[0]), float(point[1]), 0.0
+            p = Point()
+            p.x, p.y = float(point[0]), float(point[1])
+            p.z = float(point[2]) if len(point) > 2 else 0.0
             marker.points.append(p)
         array.markers.append(marker)
     return array
@@ -415,12 +416,20 @@ def quaternion_matrix(x, y, z, w):
 
 def upright_points(points, rotation, translation, max_points=0):
     """Points moved into a z-up frame (``p @ R.T + t``), every k-th point
-    kept so at most ``max_points`` remain (0: all)."""
+    kept so at most ``max_points`` remain (0: all).  NaN and infinite points
+    are dropped first: Gazebo marks a pixel without a return with inf."""
     import numpy as np
     pts = np.asarray(points, dtype=float).reshape(-1, 3)
+    pts = pts[np.isfinite(pts).all(axis=1)]
     if max_points and len(pts) > max_points:
         pts = pts[::int(math.ceil(len(pts) / float(max_points)))]
     return pts @ np.asarray(rotation, dtype=float).T + np.asarray(translation, dtype=float)
+
+
+def finite_points(points, max_points=0):
+    """The finite points as tuples in their own frame, thinned to at most
+    ``max_points`` (0: all)."""
+    return [tuple(p) for p in upright_points(points, np.eye(3), np.zeros(3), max_points)]
 
 
 def depth_to_points(depth, fx, fy, cx, cy, stride=1, min_range=0.05, max_range=10.0):
@@ -606,10 +615,12 @@ class EuclideanClustererNode(Node):
         self.declare_parameter('points_topic', '/oakd/points')
         self.declare_parameter('tolerance', 0.1)
         self.declare_parameter('min_points', 5)
+        self.declare_parameter('max_points', 8000)
         self.declare_parameter('markers_topic', '/perception/euclidean_clusters')
         self.clusterer = EuclideanClusterer(
             tolerance=float(self.get_parameter('tolerance').value),
             min_points=int(self.get_parameter('min_points').value))
+        self.max_points = int(self.get_parameter('max_points').value)
         self._pub = self.create_publisher(
             MarkerArray, self.get_parameter('markers_topic').value, 10)
         self.create_subscription(
@@ -627,6 +638,7 @@ class EuclideanClustererNode(Node):
         points = [(float(p[0]), float(p[1]), float(p[2]))
                   for p in point_cloud2.read_points(
                       msg, field_names=('x', 'y', 'z'), skip_nans=True)]
+        points = finite_points(points, self.max_points)
         self.clusters = self.clusterer.cluster(points)
         self._pub.publish(_marker_array_from_clusters(
             self.clusters, msg.header.frame_id, msg.header.stamp, 'euclidean'))
@@ -640,10 +652,12 @@ class DBSCANClustererNode(Node):
         self.declare_parameter('points_topic', '/oakd/points')
         self.declare_parameter('eps', 0.1)
         self.declare_parameter('min_samples', 5)
+        self.declare_parameter('max_points', 8000)
         self.declare_parameter('markers_topic', '/perception/dbscan_clusters')
         self.clusterer = DBSCANClusterer(
             eps=float(self.get_parameter('eps').value),
             min_samples=int(self.get_parameter('min_samples').value))
+        self.max_points = int(self.get_parameter('max_points').value)
         self._pub = self.create_publisher(
             MarkerArray, self.get_parameter('markers_topic').value, 10)
         self.create_subscription(
@@ -661,6 +675,7 @@ class DBSCANClustererNode(Node):
         points = [(float(p[0]), float(p[1]), float(p[2]))
                   for p in point_cloud2.read_points(
                       msg, field_names=('x', 'y', 'z'), skip_nans=True)]
+        points = finite_points(points, self.max_points)
         clusters, _ = self.clusterer.cluster(points)
         self.clusters = clusters
         self._pub.publish(_marker_array_from_clusters(

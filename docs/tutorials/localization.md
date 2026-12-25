@@ -258,57 +258,34 @@ source install/setup.bash
 # Run wheel dead reckoning
 ros2 run robot_lab_algorithms dead_reckoning
 
-# Run AMCL particle filter
-ros2 run robot_lab_algorithms amcl
-
 # Run ICP scan matching
 ros2 run robot_lab_algorithms icp_localization
 
 # Run NDT registration
 ros2 run robot_lab_algorithms ndt_localization
 
-# Run RGB-D SLAM localization
-ros2 run robot_lab_algorithms rgbd_slam_localization
+# Run the AMCL particle filter (Nav2's), with the simulator and the map
+ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=loc simulator:=mujoco \
+  robot_model:=bumperbot map_name:=nav_maze localization:=amcl
+
+# Map and localize together with an RGB-D camera (RTAB-Map)
+ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=3d_slam simulator:=mujoco \
+  robot_model:=bumperbot map_name:=nav_maze localization:=rtabmap_localization
 ```
+
+RTAB-Map runs in `mode:=3d_slam`, SLAM Toolbox in `mode:=slam`, and AMCL in
+`mode:=loc` and `mode:=nav`. A launch refuses a localizer that its mode does
+not start, and the GUI does not offer it.
+
+The package's own `amcl` and `rgbd_slam_localization` nodes are retired and
+only print which of these launches replaces them. AMCL's parameters are in
+[amcl.yaml](../../src/robot_lab_localization/config/amcl.yaml).
 
 The selected robot must publish `/odom/ground_truth` and, for the
 sensor-based methods, `/scan` must exist. Wheel odometry must be live
 before the particle filter begins. After the launch settles, capture a
 fresh `/odom/ground_truth` sample to verify the map and sensor geometry
 agree with the selected world.
-
-### Running Individual Localization Methods
-
-```bash
-# Run wheel dead reckoning
-ros2 run robot_lab_algorithms dead_reckoning
-
-# Run AMCL particle filter
-ros2 run robot_lab_algorithms amcl
-
-# Run ICP scan matching
-ros2 run robot_lab_algorithms icp_localization
-
-# Run NDT registration
-ros2 run robot_lab_algorithms ndt_localization
-
-# Run RGB-D SLAM localization
-ros2 run robot_lab_algorithms rgbd_slam_localization
-```
-
-### Configuration Files
-
-```yaml
-# Example AMCL configuration
-amcl_node:
-  ros__parameters:
-    num_particles: 200
-    motion_noise: [0.2, 0.2, 0.1]  # [x, y, theta]
-    measurement_noise: [0.3, 0.3]    # [x, y]
-    odom_topic: "/odom/ground_truth"
-    scan_topic: "/scan"
-    output_topic: "/amcl_pose"
-```
 
 ## Initialization and Relocalization Protocol
 

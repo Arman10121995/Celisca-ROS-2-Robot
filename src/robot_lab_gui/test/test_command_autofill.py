@@ -194,6 +194,15 @@ def test_command_is_filled_and_run_is_visible_on_open(app):
     assert app.start_button.winfo_rooty() < app.winfo_rooty() + app.winfo_height()
 
 
+def test_localizers_offered_are_those_the_mode_starts(app):
+    offered = {}
+    for mode in ('loc', 'slam', '3d_slam'):
+        app.mode_var.set(mode)
+        offered[mode] = {name for name in ('amcl', 'slam_toolbox', 'rtabmap_localization')
+                         if name in app._algorithms_for_category('localization')}
+    assert offered == {'loc': {'amcl'}, 'slam': {'slam_toolbox'}, '3d_slam': {'rtabmap_localization'}}
+
+
 def test_import_without_base_controller_does_not_enable_twist_inputs(app):
     profile = dict(app.robot_profiles['bumperbot'])
     profile.update(source_id='test_vendor', supported_modes=['display'], features=[])

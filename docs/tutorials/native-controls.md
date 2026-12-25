@@ -163,7 +163,7 @@ articulation is replayed.
 source scripts/ssd_env.sh
 source /opt/ros/humble/setup.bash
 source install/setup.bash
-ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=stretch simulator:=mujoco map_name:=nav_empty mode:=display gui:=false start_rviz:=false enable_joystick:=false
+ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=menagerie_hello_robot_stretch simulator:=mujoco map_name:=nav_empty mode:=display enable_native_mobile:=true enable_joystick:=false
 ```
 
 Keep Launch's outer **Display** mode and explicit **Native mobile controls**.

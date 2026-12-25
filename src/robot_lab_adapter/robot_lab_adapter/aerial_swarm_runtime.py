@@ -136,6 +136,9 @@ def main():
             if any(p.poll() is not None for p in processes):raise RuntimeError('An owned aerial/FCU/ROS process exited; closing shared session')
             if any(Path(stream.name).stat().st_size>128*1024**2 for stream in logs):raise RuntimeError('Aerial session log budget exceeded')
     except KeyboardInterrupt:pass
+    except RuntimeError:
+        # A take interrupted by SIGINT raises RuntimeError once the context is down.
+        if node is None or rclpy.ok():raise
     finally:
         # rclpy can shut its context down before Node.destroy_node() on SIGINT.
         # Cleanup exceptions must never strand FCUs holding the port leases.

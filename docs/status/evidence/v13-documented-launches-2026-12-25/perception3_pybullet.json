@@ -1,0 +1,59 @@
+{
+ "simulator": "pybullet",
+ "inputs": {
+  "cloud": [
+   13972,
+   "oakd_rgb_camera_optical_frame"
+  ]
+ },
+ "nodes": {
+  "obstacle_detector": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 16,
+   "largest": 19,
+   "wall_s": 10.0,
+   "output": "[INFO] [1798240211.531410288] [obstacle_detector]: obstacle_detector ready\n"
+  },
+  "scan_clusterer": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 16,
+   "largest": 28,
+   "wall_s": 10.1,
+   "output": "[INFO] [1798240221.930526039] [scan_clusterer]: scan_clusterer ready\n"
+  },
+  "euclidean_clusterer": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 16,
+   "largest": 17,
+   "wall_s": 10.1,
+   "output": "[INFO] [1798240232.426456908] [euclidean_clusterer]: euclidean_clusterer ready\n"
+  },
+  "dbscan_clusterer": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 16,
+   "largest": 10,
+   "wall_s": 10.0,
+   "output": "[INFO] [1798240242.951357629] [dbscan_clusterer]: dbscan_clusterer ready\n"
+  },
+  "pointcloud_segmenter": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 16,
+   "largest": 4459,
+   "wall_s": 10.1,
+   "output": "[INFO] [1798240253.497942104] [pointcloud_segmenter]: pointcloud_segmenter ready\n"
+  },
+  "ransac_ground_removal": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 16,
+   "largest": 4406,
+   "wall_s": 10.1,
+   "output": "[INFO] [1798240263.902242570] [ransac_ground_removal]: ransac_ground_removal ready\n"
+  }
+ }
+}

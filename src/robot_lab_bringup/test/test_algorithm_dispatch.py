@@ -171,6 +171,25 @@ class AlgorithmDispatchTests(unittest.TestCase):
         self.assertIn("hector_slam", str(caught.exception))
         self.assertIn("not built", str(caught.exception))
 
+    def test_a_stack_the_mode_does_not_start_is_refused(self):
+        """RTAB-Map chosen in localization mode must not silently run AMCL."""
+        for mode, algorithm in (("loc", "rtabmap_localization"), ("loc", "slam_toolbox"),
+                                ("nav", "rtabmap_localization"), ("slam", "amcl")):
+            with self.subTest(mode=mode, algorithm=algorithm), \
+                    self.assertRaises(RuntimeError) as caught:
+                self.launch._resolve_algorithm_selection(
+                    _FakeContext({"localization": algorithm}), self.modes[mode], self.dispatch)
+            self.assertIn("does not start", str(caught.exception))
+        selection, _, _, _ = self.launch._resolve_algorithm_selection(
+            _FakeContext({"localization": "rtabmap_localization"}),
+            self.modes["3d_slam"], self.dispatch)
+        self.assertEqual("rtabmap_localization", selection["localization"])
+
+    def test_every_mode_default_resolves(self):
+        for mode_name, mode in self.modes.items():
+            with self.subTest(mode=mode_name):
+                self.launch._resolve_algorithm_selection(_FakeContext({}), mode, self.dispatch)
+
     def test_auto_resolves_to_the_mode_default(self):
         """'auto' means the mode's declared default, and is reported as such."""
         selection, plugins, nodes, notes = \

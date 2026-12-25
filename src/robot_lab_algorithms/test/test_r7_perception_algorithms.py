@@ -17,8 +17,37 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', '..', 'in
 
 from robot_lab_algorithms.perception import (
     ObstacleDetector, ScanClusterer, PointcloudSegmenter,
-    EuclideanClusterer, DBSCANClusterer, RANSACGroundRemoval
+    EuclideanClusterer, DBSCANClusterer, RANSACGroundRemoval, _marker_array_from_clusters,
+    finite_points
 )
+
+
+class TestClusterMarkers(unittest.TestCase):
+
+    def test_scan_and_cloud_clusters_can_be_published(self):
+        try:
+            from builtin_interfaces.msg import Time
+            from rclpy.serialization import deserialize_message, serialize_message
+            from visualization_msgs.msg import MarkerArray
+        except ImportError:
+            self.skipTest('ROS 2 messages unavailable')
+        array = _marker_array_from_clusters([[(1.0, 2.0)], [(1.0, 2.0, 3.0)]], 'laser', Time(), 'test')
+        # A wrong point type is only caught by the C serializer, which aborts the process.
+        array = deserialize_message(serialize_message(array), MarkerArray)
+        self.assertEqual([[(p.x, p.y, p.z) for p in m.points] for m in array.markers],
+                         [[(1.0, 2.0, 0.0)], [(1.0, 2.0, 3.0)]])
+
+
+class TestFinitePoints(unittest.TestCase):
+
+    def test_returns_without_range_do_not_reach_the_clusterers(self):
+        cloud = [(math.inf, -math.inf, math.inf), (math.nan, 0.0, 1.0)] + [(1.0, 0.01 * i, 2.0) for i in range(6)]
+        points = finite_points(cloud)
+        self.assertEqual(len(points), 6)
+        self.assertEqual(len(EuclideanClusterer().cluster(points)), 1)
+        self.assertEqual(len(DBSCANClusterer().cluster(points)[0]), 1)
+        self.assertEqual(finite_points(cloud[:2]), [])
+        self.assertLessEqual(len(finite_points(cloud, max_points=3)), 3)
 
 
 class TestObstacleDetector(unittest.TestCase):

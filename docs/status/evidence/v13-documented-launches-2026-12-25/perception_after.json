@@ -1,0 +1,59 @@
+{
+ "simulator": "gazebo",
+ "inputs": {
+  "cloud": [
+   76800,
+   "oakd_rgb_camera_optical_frame"
+  ]
+ },
+ "nodes": {
+  "obstacle_detector": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 46,
+   "largest": 19,
+   "wall_s": 10.1,
+   "output": "[INFO] [1798237747.121131305] [obstacle_detector]: obstacle_detector ready\n"
+  },
+  "scan_clusterer": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 45,
+   "largest": 25,
+   "wall_s": 10.1,
+   "output": "[INFO] [1798237757.667204841] [scan_clusterer]: scan_clusterer ready\n"
+  },
+  "euclidean_clusterer": {
+   "passed": false,
+   "exited_early": 1,
+   "messages": 0,
+   "largest": 0,
+   "wall_s": 2.0,
+   "output": "s/bumperbot_ws/install/robot_lab_algorithms/lib/python3.10/site-packages/robot_lab_algorithms/perception.py\", line 189, in cluster\n    return [[tuple(points_xyz[i]) for i in group] for group in _components(points_xyz, self.tolerance)\n  File \"/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_algorithms/lib/python3.10/site-packages/robot_lab_algorithms/perception.py\", line 72, in _components\n    tree = cKDTree(pts)\n  File \"_ckdtree.pyx\", line 564, in scipy.spatial._ckdtree.cKDTree.__init__\nValueError: data must be finite, check for nan or inf values\n[ros2run]: Process exited with failure 1\n"
+  },
+  "dbscan_clusterer": {
+   "passed": false,
+   "exited_early": 1,
+   "messages": 0,
+   "largest": 0,
+   "wall_s": 2.0,
+   "output": "pace/molar/ros_ws/bumperbot_ws/install/robot_lab_algorithms/lib/python3.10/site-packages/robot_lab_algorithms/perception.py\", line 665, in _on_points\n    clusters, _ = self.clusterer.cluster(points)\n  File \"/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_algorithms/lib/python3.10/site-packages/robot_lab_algorithms/perception.py\", line 212, in cluster\n    neighbours = cKDTree(pts).query_ball_point(pts, self.eps)\n  File \"_ckdtree.pyx\", line 564, in scipy.spatial._ckdtree.cKDTree.__init__\nValueError: data must be finite, check for nan or inf values\n[ros2run]: Process exited with failure 1\n"
+  },
+  "pointcloud_segmenter": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 50,
+   "largest": 3558,
+   "wall_s": 10.0,
+   "output": "[INFO] [1798237772.210288814] [pointcloud_segmenter]: pointcloud_segmenter ready\n/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_algorithms/lib/python3.10/site-packages/robot_lab_algorithms/perception.py:424: RuntimeWarning: invalid value encountered in matmul\n  return pts @ np.asarray(rotation, dtype=float).T + np.asarray(translation, dtype=float)\n"
+  },
+  "ransac_ground_removal": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 44,
+   "largest": 3522,
+   "wall_s": 10.0,
+   "output": "[INFO] [1798237782.606642852] [ransac_ground_removal]: ransac_ground_removal ready\n/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_algorithms/lib/python3.10/site-packages/robot_lab_algorithms/perception.py:424: RuntimeWarning: invalid value encountered in matmul\n  return pts @ np.asarray(rotation, dtype=float).T + np.asarray(translation, dtype=float)\n"
+  }
+ }
+}

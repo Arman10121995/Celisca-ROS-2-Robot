@@ -63,8 +63,19 @@ On a robot, the scan methods read `/scan` and the cloud methods read
 `/oakd/points`. They publish markers or clouds under `/perception/`:
 
 ```bash
-ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=nav simulator:=gazebo \
+ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=slam simulator:=gazebo \
   robot_model:=bumperbot map_name:=nav_obstacle perception:=scan_clusterer
+```
+
+The `display`, `slam` and `3d_slam` modes have a perception stage; the launch
+refuses the argument in the others.
+
+Only Gazebo publishes `/oakd/points`. MuJoCo and PyBullet publish a depth
+image; before using a cloud method there, start the converter in a second
+terminal:
+
+```bash
+ros2 run robot_lab_algorithms depth_image_to_pointcloud --ros-args -p output_topic:=/oakd/points -p use_sim_time:=true
 ```
 
 The scan clusterer reads its `adaptive` parameter (default `false`) at

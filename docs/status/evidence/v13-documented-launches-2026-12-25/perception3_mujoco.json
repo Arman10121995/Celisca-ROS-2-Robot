@@ -1,0 +1,59 @@
+{
+ "simulator": "mujoco",
+ "inputs": {
+  "cloud": [
+   13885,
+   "oakd_rgb_camera_optical_frame"
+  ]
+ },
+ "nodes": {
+  "obstacle_detector": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 45,
+   "largest": 19,
+   "wall_s": 10.0,
+   "output": "[INFO] [1798240126.026597599] [obstacle_detector]: obstacle_detector ready\n"
+  },
+  "scan_clusterer": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 45,
+   "largest": 28,
+   "wall_s": 10.0,
+   "output": "[INFO] [1798240136.469570948] [scan_clusterer]: scan_clusterer ready\n"
+  },
+  "euclidean_clusterer": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 30,
+   "largest": 15,
+   "wall_s": 10.1,
+   "output": "[INFO] [1798240146.870051672] [euclidean_clusterer]: euclidean_clusterer ready\n"
+  },
+  "dbscan_clusterer": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 30,
+   "largest": 3,
+   "wall_s": 10.0,
+   "output": "[INFO] [1798240157.395767487] [dbscan_clusterer]: dbscan_clusterer ready\n"
+  },
+  "pointcloud_segmenter": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 44,
+   "largest": 4432,
+   "wall_s": 10.0,
+   "output": "[INFO] [1798240167.872638629] [pointcloud_segmenter]: pointcloud_segmenter ready\n"
+  },
+  "ransac_ground_removal": {
+   "passed": true,
+   "exited_early": null,
+   "messages": 44,
+   "largest": 4337,
+   "wall_s": 10.1,
+   "output": "[INFO] [1798240178.346226831] [ransac_ground_removal]: ransac_ground_removal ready\n"
+  }
+ }
+}

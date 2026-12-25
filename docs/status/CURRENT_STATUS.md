@@ -1,5 +1,14 @@
 # Current Robot Lab status
 
+December 26 documentation check. Every documented `ros2 launch` command (66)
+now [comes up and stops cleanly](evidence/v13-documented-launches-2026-12-25/README.md),
+and 89 documented nodes and tools start or print their help. This is a
+start-up check, not a mission result. It found defects that are now fixed:
+asking for RTAB-Map in localization mode silently ran AMCL (the launch now
+refuses, and the GUI does not offer it), the two laser detection nodes crashed
+on their first detection, two point-cloud nodes crashed on Gazebo's empty
+pixels, and three tutorials had wrong commands.
+
 December 24 Panda update. The URDF Panda picks up a [can lying on its
 side](evidence/r57-can-side-2026-12-24/README.md) and places it 3/3 on MuJoCo,
 PyBullet, Isaac and Gazebo, within 3.5 mm of the table centre. This needed a

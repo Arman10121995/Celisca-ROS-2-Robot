@@ -1,0 +1,45 @@
+{
+ "schema": "robot_lab.launch_smoke.v1",
+ "revision": "eea5c600ac347ce91c1a374f3a918dbf45b98830",
+ "modified_documents": [
+  "docs/tutorials/native-controls.md",
+  "docs/tutorials/perception_comparison.md",
+  "ocs/TESTING.md"
+ ],
+ "timeout_s": 240.0,
+ "sim_seconds": 10.0,
+ "launches": [
+  {
+   "documents": [
+    "docs/tutorials/perception_comparison.md:66"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=slam simulator:=gazebo robot_model:=bumperbot map_name:=nav_obstacle perception:=scan_clusterer",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "mode:=slam",
+    "simulator:=gazebo",
+    "robot_model:=bumperbot",
+    "map_name:=nav_obstacle",
+    "perception:=scan_clusterer",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "flight": [],
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 19.1,
+   "stop_wall_s": 5.2,
+   "reaped_wall_s": 7.1,
+   "advanced_s": {
+    "/clock": 10.0
+   },
+   "left": [],
+   "log": "00.log"
+  }
+ ]
+}

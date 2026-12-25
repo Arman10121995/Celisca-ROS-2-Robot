@@ -612,3 +612,5 @@ choices.
 | 12-25 | V4 | Keep the 0.05 m planner tolerance after round 21 scored 5/9 | At the same eight goal pairs it passed 12/16 and the old value 10/16; the lower score came with tighter goals |
 | 12-25 | V4 | Check the path Nav2 returns in our planner wrapper instead of patching Nav2 or using 0.05 m maps | Nav2 1.1.20 returns its last curve up to a cell away from the one it checked. The wrapper works with the packaged Nav2; finer maps cost four times the search |
 | 12-25 | V4 | Recommend the 15° map for the G1 too | Its gait stalls uphill on the 25° map; 5/6 against 7/12 |
+| 12-26 | V13 | Refuse a localizer that the chosen mode does not start, instead of adding RTAB-Map to localization mode | The launch ran AMCL and logged RTAB-Map. RTAB-Map already runs in 3D SLAM mode; a clear refusal is better than a silent swap |
+| 12-26 | V13 | Set the SLAM mode's default perception to none | It named a costmap that this mode never runs, so the new check would have refused the default |

@@ -1,0 +1,78 @@
+{
+ "schema": "robot_lab.launch_smoke.v1",
+ "revision": "eea5c600ac347ce91c1a374f3a918dbf45b98830",
+ "modified_documents": [
+  "docs/tutorials/localization.md",
+  "docs/tutorials/native-controls.md",
+  "docs/tutorials/perception_comparison.md",
+  "ocs/TESTING.md"
+ ],
+ "timeout_s": 240.0,
+ "sim_seconds": 10.0,
+ "launches": [
+  {
+   "documents": [
+    "docs/tutorials/localization.md:268"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=loc simulator:=mujoco robot_model:=bumperbot map_name:=nav_maze localization:=amcl",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "mode:=loc",
+    "simulator:=mujoco",
+    "robot_model:=bumperbot",
+    "map_name:=nav_maze",
+    "localization:=amcl",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "flight": [],
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 16.5,
+   "stop_wall_s": 0.7,
+   "reaped_wall_s": 0.6,
+   "advanced_s": {
+    "/clock": 10.0
+   },
+   "left": [],
+   "log": "00.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/localization.md:272"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=loc simulator:=mujoco robot_model:=bumperbot map_name:=nav_maze localization:=rtabmap_localization",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "mode:=loc",
+    "simulator:=mujoco",
+    "robot_model:=bumperbot",
+    "map_name:=nav_maze",
+    "localization:=rtabmap_localization",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "flight": [],
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 16.4,
+   "stop_wall_s": 0.8,
+   "reaped_wall_s": 0.6,
+   "advanced_s": {
+    "/clock": 10.0
+   },
+   "left": [],
+   "log": "01.log"
+  }
+ ]
+}

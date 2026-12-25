@@ -1,0 +1,1897 @@
+{
+ "schema": "robot_lab.launch_smoke.v1",
+ "revision": "eea5c600ac347ce91c1a374f3a918dbf45b98830",
+ "modified_documents": [],
+ "timeout_s": 240.0,
+ "sim_seconds": 10.0,
+ "launches": [
+  {
+   "documents": [
+    "README.md:136"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=bumperbot simulator:=gazebo map_name:=nav_empty mode:=display",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=bumperbot",
+    "simulator:=gazebo",
+    "map_name:=nav_empty",
+    "mode:=display",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": false,
+   "problems": [
+    "2 processes left after Ctrl-C"
+   ],
+   "ready_wall_s": 19.0,
+   "stop_wall_s": 5.2,
+   "sim_seconds": 10.0,
+   "left": [
+    "/usr/bin/python3 -m robot_lab_utils.partition_reaper 1635514 ROBOT_LAB_RUN_ID=robot_lab_run_84d3cbc6a3334cb68c6a681c320af2ca",
+    "ign gazebo /workspace/molar/robot_lab_runtime/tmp/robot_lab_world_b00b4c31b633_nav_empty.world -v 4 -s -r"
+   ],
+   "log": "00.log"
+  },
+  {
+   "documents": [
+    "docs/WORKFLOW.md:128"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=loc simulator:=mujoco robot_model:=bumperbot map_name:=nav_empty gui:=false start_rviz:=false",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "mode:=loc",
+    "simulator:=mujoco",
+    "robot_model:=bumperbot",
+    "map_name:=nav_empty",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 16.5,
+   "stop_wall_s": 0.7,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "01.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/aerial-swarm.md:65"
+   ],
+   "command": "ros2 launch robot_lab_bringup aerial_swarm.launch.py map_name:=nav_empty gui:=true",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "aerial_swarm.launch.py",
+    "map_name:=nav_empty",
+    "gui:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": false,
+   "problems": [
+    "no /clock"
+   ],
+   "ready_wall_s": 240.0,
+   "stop_wall_s": 1.3,
+   "sim_seconds": null,
+   "left": [],
+   "log": "02.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/amphibious-rover.md:15"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=lab_amphibious simulator:=gazebo mode:=marine map_name:=amphibious_shore",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=lab_amphibious",
+    "simulator:=gazebo",
+    "mode:=marine",
+    "map_name:=amphibious_shore",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": false,
+   "problems": [
+    "2 processes left after Ctrl-C"
+   ],
+   "ready_wall_s": 18.6,
+   "stop_wall_s": 5.2,
+   "sim_seconds": 10.0,
+   "left": [
+    "/usr/bin/python3 -m robot_lab_utils.partition_reaper 1639273 ROBOT_LAB_RUN_ID=robot_lab_run_d9a1042168b04827acaa7b067b3e9688",
+    "ign gazebo -r -v 2 -s --headless-rendering /workspace/molar/robot_lab_runtime/marine_sessions/rov-1fdjcx_t/world.sdf"
+   ],
+   "log": "03.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/amphibious-rover.md:63"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=lab_amphibious simulator:=mujoco mode:=marine map_name:=amphibious_shore",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=lab_amphibious",
+    "simulator:=mujoco",
+    "mode:=marine",
+    "map_name:=amphibious_shore",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 16.7,
+   "stop_wall_s": 0.7,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "04.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/bicycle-control.md:108"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=ackermann_car simulator:=mujoco mode:=nav map_name:=nav_obstacle control:=bicycle_pure_pursuit",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=ackermann_car",
+    "simulator:=mujoco",
+    "mode:=nav",
+    "map_name:=nav_obstacle",
+    "control:=bicycle_pure_pursuit",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": true,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 15.2,
+   "stop_wall_s": 1.1,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "05.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/bluerov2.md:22"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_bluerov2_heavy simulator:=gazebo mode:=marine map_name:=marine_tank allow_experimental_assets:=true",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_bluerov2_heavy",
+    "simulator:=gazebo",
+    "mode:=marine",
+    "map_name:=marine_tank",
+    "allow_experimental_assets:=true",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": false,
+   "problems": [
+    "2 processes left after Ctrl-C"
+   ],
+   "ready_wall_s": 19.6,
+   "stop_wall_s": 9.3,
+   "sim_seconds": 10.0,
+   "left": [
+    "/usr/bin/python3 -m robot_lab_utils.partition_reaper 1640770 ROBOT_LAB_RUN_ID=robot_lab_run_173620d8fdbf490b88b59bc5eec26471",
+    "ign gazebo -r -v 2 -s --headless-rendering /workspace/molar/robot_lab_runtime/marine_sessions/rov-p8upvtgc/world.sdf"
+   ],
+   "log": "06.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/control_comparison.md:47"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=nav simulator:=gazebo robot_model:=bumperbot map_name:=nav_maze control:=lqr_controller",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "mode:=nav",
+    "simulator:=gazebo",
+    "robot_model:=bumperbot",
+    "map_name:=nav_maze",
+    "control:=lqr_controller",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": true,
+   "placeholder": false,
+   "passed": false,
+   "problems": [
+    "2 processes left after Ctrl-C"
+   ],
+   "ready_wall_s": 19.4,
+   "stop_wall_s": 5.2,
+   "sim_seconds": 10.0,
+   "left": [
+    "/usr/bin/python3 -m robot_lab_utils.partition_reaper 1641342 ROBOT_LAB_RUN_ID=robot_lab_run_8195e86aa16045fea64976f725989a92",
+    "ign gazebo /workspace/molar/robot_lab_runtime/tmp/robot_lab_world_a00b9873e2c6_nav_maze.world -v 4 -s -r"
+   ],
+   "log": "07.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/fleet-and-swarm.md:288"
+   ],
+   "command": "ros2 launch robot_lab_bringup shared_world.launch.py map_name:=nav_empty navigation:=true gui:=true rviz:=true",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "shared_world.launch.py",
+    "map_name:=nav_empty",
+    "navigation:=true",
+    "gui:=false",
+    "rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 16.8,
+   "stop_wall_s": 1.3,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "08.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/go2.md:67"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=loc simulator:=mujoco robot_model:=unitree_go2 map_name:=nav_empty gui:=false start_rviz:=false go2_policy_path:=auto",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "mode:=loc",
+    "simulator:=mujoco",
+    "robot_model:=unitree_go2",
+    "map_name:=nav_empty",
+    "go2_policy_path:=auto",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 23.5,
+   "stop_wall_s": 0.6,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "09.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/go2.md:194"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=loc simulator:=mujoco robot_model:=unitree_go2 map_name:=nav_empty go2_policy_path:=auto enable_fall_recovery:=true fall_recovery_timeout_s:=8.0",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "mode:=loc",
+    "simulator:=mujoco",
+    "robot_model:=unitree_go2",
+    "map_name:=nav_empty",
+    "go2_policy_path:=auto",
+    "enable_fall_recovery:=true",
+    "fall_recovery_timeout_s:=8.0",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 25.4,
+   "stop_wall_s": 0.7,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "10.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/go2.md:358"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=loc simulator:=mujoco robot_model:=unitree_go2 map_name:=nav_empty go2_policy_path:=auto enable_fall_recovery:=true go2_recovery_policy_path:=auto fall_recovery_timeout_s:=8.0",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "mode:=loc",
+    "simulator:=mujoco",
+    "robot_model:=unitree_go2",
+    "map_name:=nav_empty",
+    "go2_policy_path:=auto",
+    "enable_fall_recovery:=true",
+    "go2_recovery_policy_path:=auto",
+    "fall_recovery_timeout_s:=8.0",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 25.2,
+   "stop_wall_s": 0.7,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "11.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/husky.md:22"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_husky simulator:=mujoco map_name:=nav_empty mode:=display gui:=true",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_husky",
+    "simulator:=mujoco",
+    "map_name:=nav_empty",
+    "mode:=display",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 15.2,
+   "stop_wall_s": 0.6,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "12.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/legged-policies.md:76"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=loc simulator:=mujoco map_name:=nav_empty robot_model:=unitree_go2 legged_policy:=go2_moe_cts gui:=false",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "mode:=loc",
+    "simulator:=mujoco",
+    "map_name:=nav_empty",
+    "robot_model:=unitree_go2",
+    "legged_policy:=go2_moe_cts",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 16.1,
+   "stop_wall_s": 0.8,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "13.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/legged-policies.md:86"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=loc simulator:=isaac map_name:=nav_empty robot_model:=unitree_g1_29dof gui:=false",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "mode:=loc",
+    "simulator:=isaac",
+    "map_name:=nav_empty",
+    "robot_model:=unitree_g1_29dof",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 75.1,
+   "stop_wall_s": 1.9,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "14.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/legged-policies.md:124"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=nav simulator:=mujoco map_name:=nav_obstacle robot_model:=unitree_go2 gui:=false",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "mode:=nav",
+    "simulator:=mujoco",
+    "map_name:=nav_obstacle",
+    "robot_model:=unitree_go2",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": true,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 16.2,
+   "stop_wall_s": 1.0,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "15.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/legged-policies.md:241"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=nav simulator:=isaac map_name:=generated_hills_legged robot_model:=unitree_go2 gui:=false",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "mode:=nav",
+    "simulator:=isaac",
+    "map_name:=generated_hills_legged",
+    "robot_model:=unitree_go2",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": true,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 75.9,
+   "stop_wall_s": 2.1,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "16.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/legged-policies.md:370"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=loc simulator:=mujoco map_name:=nav_empty robot_model:=berkeley_humanoid_lite_sim",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "mode:=loc",
+    "simulator:=mujoco",
+    "map_name:=nav_empty",
+    "robot_model:=berkeley_humanoid_lite_sim",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 24.2,
+   "stop_wall_s": 0.8,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "17.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/legged-policies.md:403"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=display simulator:=mujoco map_name:=none robot_model:=policy_playground_booster_t1 enable_native_locomotion:=true",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "mode:=display",
+    "simulator:=mujoco",
+    "map_name:=none",
+    "robot_model:=policy_playground_booster_t1",
+    "enable_native_locomotion:=true",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 13.6,
+   "stop_wall_s": 0.5,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "18.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/legged-policy-training.md:183"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=loc simulator:=mujoco map_name:=nav_empty robot_model:=unitree_go2 'legged_policy:=$RUN/policy' gui:=false",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "mode:=loc",
+    "simulator:=mujoco",
+    "map_name:=nav_empty",
+    "robot_model:=unitree_go2",
+    "legged_policy:=$RUN/policy",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": true,
+   "passed": null,
+   "problems": [
+    "skipped: placeholder value"
+   ]
+  },
+  {
+   "documents": [
+    "docs/tutorials/localization_comparison.md:48"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=nav simulator:=gazebo robot_model:=bumperbot map_name:=nav_maze localization:=plicp_localization",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "mode:=nav",
+    "simulator:=gazebo",
+    "robot_model:=bumperbot",
+    "map_name:=nav_maze",
+    "localization:=plicp_localization",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": true,
+   "placeholder": false,
+   "passed": false,
+   "problems": [
+    "2 processes left after Ctrl-C"
+   ],
+   "ready_wall_s": 19.2,
+   "stop_wall_s": 5.2,
+   "sim_seconds": 10.0,
+   "left": [
+    "/usr/bin/python3 -m robot_lab_utils.partition_reaper 1649237 ROBOT_LAB_RUN_ID=robot_lab_run_323cadf1624d4f4e9cdc033af6cb7cd5",
+    "ign gazebo /workspace/molar/robot_lab_runtime/tmp/robot_lab_world_a00b9873e2c6_nav_maze.world -v 4 -s -r"
+   ],
+   "log": "20.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/mapped-drone-planning.md:42"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=px4_x500 simulator:=gazebo mode:=flight map_name:=nav_empty px4_vehicle:=x500_depth aerial_mapping:=rtabmap aerial_obstacles:=mapped_depth",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=px4_x500",
+    "simulator:=gazebo",
+    "mode:=flight",
+    "map_name:=nav_empty",
+    "px4_vehicle:=x500_depth",
+    "aerial_mapping:=rtabmap",
+    "aerial_obstacles:=mapped_depth",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": false,
+   "problems": [
+    "no /clock"
+   ],
+   "ready_wall_s": 240.0,
+   "stop_wall_s": 5.8,
+   "sim_seconds": null,
+   "left": [],
+   "log": "21.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/marine-rov.md:96"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=lab_rov simulator:=gazebo mode:=marine map_name:=marine_tank",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=lab_rov",
+    "simulator:=gazebo",
+    "mode:=marine",
+    "map_name:=marine_tank",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": false,
+   "problems": [
+    "2 processes left after Ctrl-C"
+   ],
+   "ready_wall_s": 18.7,
+   "stop_wall_s": 9.4,
+   "sim_seconds": 10.0,
+   "left": [
+    "/usr/bin/python3 -m robot_lab_utils.partition_reaper 1654113 ROBOT_LAB_RUN_ID=robot_lab_run_9c726a2064fa407ca50cc3dcd2a6863d",
+    "ign gazebo -r -v 2 -s --headless-rendering /workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_maps/share/robot_lab_maps/maps/marine_tank/worlds/marine_tank.world"
+   ],
+   "log": "22.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/multi-leg-gaits.md:43"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=hexapod_ros2 simulator:=mujoco mode:=gait map_name:=nav_empty gait_task:=slam",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=hexapod_ros2",
+    "simulator:=mujoco",
+    "mode:=gait",
+    "map_name:=nav_empty",
+    "gait_task:=slam",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 17.2,
+   "stop_wall_s": 2.5,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "23.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/multi-leg-gaits.md:47"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=hexapod_ros2 simulator:=mujoco mode:=gait map_name:=nav_empty gait_task:=nav gait_map_yaml:=/workspace/.../map.yaml",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=hexapod_ros2",
+    "simulator:=mujoco",
+    "mode:=gait",
+    "map_name:=nav_empty",
+    "gait_task:=nav",
+    "gait_map_yaml:=/workspace/.../map.yaml",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": true,
+   "passed": null,
+   "problems": [
+    "skipped: placeholder value"
+   ]
+  },
+  {
+   "documents": [
+    "docs/tutorials/multi-leg-gaits.md:113"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=lab_octopod simulator:=mujoco mode:=gait map_name:=nav_empty",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=lab_octopod",
+    "simulator:=mujoco",
+    "mode:=gait",
+    "map_name:=nav_empty",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 16.7,
+   "stop_wall_s": 0.7,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "25.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/myagv-pro.md:28"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_elephant_myagv_pro simulator:=gazebo mode:=display map_name:=nav_empty",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_elephant_myagv_pro",
+    "simulator:=gazebo",
+    "mode:=display",
+    "map_name:=nav_empty",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": false,
+   "problems": [
+    "2 processes left after Ctrl-C"
+   ],
+   "ready_wall_s": 17.8,
+   "stop_wall_s": 5.2,
+   "sim_seconds": 10.0,
+   "left": [
+    "/usr/bin/python3 -m robot_lab_utils.partition_reaper 1655372 ROBOT_LAB_RUN_ID=robot_lab_run_4cf1955576cd4bfea701bbcbbd3553e0",
+    "ign gazebo /workspace/molar/robot_lab_runtime/tmp/robot_lab_world_b00b4c31b633_nav_empty.world -v 4 -s -r"
+   ],
+   "log": "26.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/myagv-pro.md:47"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_elephant_myagv_pro_rollers simulator:=isaac mode:=display map_name:=nav_empty",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_elephant_myagv_pro_rollers",
+    "simulator:=isaac",
+    "mode:=display",
+    "map_name:=nav_empty",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 52.4,
+   "stop_wall_s": 2.3,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "27.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/myagv-pro.md:74"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_elephant_myagv_pro_pro630 simulator:=pybullet mode:=display map_name:=nav_empty",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_elephant_myagv_pro_pro630",
+    "simulator:=pybullet",
+    "mode:=display",
+    "map_name:=nav_empty",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 17.3,
+   "stop_wall_s": 0.6,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "28.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/native-arm-planning.md:70"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=menagerie_universal_robots_ur5e simulator:=mujoco mode:=display map_name:=nav_empty enable_native_articulation:=true arm_planning:=native_moveit",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=menagerie_universal_robots_ur5e",
+    "simulator:=mujoco",
+    "mode:=display",
+    "map_name:=nav_empty",
+    "enable_native_articulation:=true",
+    "arm_planning:=native_moveit",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 16.7,
+   "stop_wall_s": 0.8,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "29.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/native-controls.md:56"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=policy_unitree_g1 simulator:=mujoco mode:=display map_name:=nav_empty enable_native_locomotion:=true",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=policy_unitree_g1",
+    "simulator:=mujoco",
+    "mode:=display",
+    "map_name:=nav_empty",
+    "enable_native_locomotion:=true",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 16.0,
+   "stop_wall_s": 1.2,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "30.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/native-controls.md:166"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=stretch simulator:=mujoco map_name:=nav_empty mode:=display gui:=false start_rviz:=false enable_joystick:=false",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=stretch",
+    "simulator:=mujoco",
+    "map_name:=nav_empty",
+    "mode:=display",
+    "enable_joystick:=false",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": false,
+   "problems": [
+    "launch exited with 1 by itself",
+    "no /clock"
+   ],
+   "ready_wall_s": 2.5,
+   "stop_wall_s": 0.0,
+   "sim_seconds": null,
+   "left": [],
+   "log": "31.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/native-controls.md:178"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=menagerie_hello_robot_stretch_3 simulator:=mujoco mode:=display map_name:=nav_empty enable_native_mobile:=true native_task:=nav",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=menagerie_hello_robot_stretch_3",
+    "simulator:=mujoco",
+    "mode:=display",
+    "map_name:=nav_empty",
+    "enable_native_mobile:=true",
+    "native_task:=nav",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 15.1,
+   "stop_wall_s": 0.9,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "32.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/native-hand-controls.md:59"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=menagerie_shadow_dexee simulator:=mujoco mode:=display map_name:=nav_empty enable_native_articulation:=true",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=menagerie_shadow_dexee",
+    "simulator:=mujoco",
+    "mode:=display",
+    "map_name:=nav_empty",
+    "enable_native_articulation:=true",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 13.7,
+   "stop_wall_s": 0.5,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "33.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/native-hand-controls.md:274"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_allegro_bench simulator:=pybullet mode:=display map_name:=allegro_bench",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_allegro_bench",
+    "simulator:=pybullet",
+    "mode:=display",
+    "map_name:=allegro_bench",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 15.7,
+   "stop_wall_s": 0.5,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "34.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/native-hand-controls.md:302"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_leap_bench simulator:=pybullet mode:=display map_name:=leap_bench",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_leap_bench",
+    "simulator:=pybullet",
+    "mode:=display",
+    "map_name:=leap_bench",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 16.0,
+   "stop_wall_s": 0.6,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "35.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/native-hand-controls.md:329"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_shadow_bench simulator:=pybullet mode:=display map_name:=shadow_bench",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_shadow_bench",
+    "simulator:=pybullet",
+    "mode:=display",
+    "map_name:=shadow_bench",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 15.4,
+   "stop_wall_s": 0.5,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "36.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/native-hand-controls.md:357"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_robotiq_bench simulator:=pybullet mode:=display map_name:=robotiq_bench",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_robotiq_bench",
+    "simulator:=pybullet",
+    "mode:=display",
+    "map_name:=robotiq_bench",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 15.2,
+   "stop_wall_s": 0.5,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "37.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/native-hand-controls.md:377"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_umi_bench simulator:=pybullet mode:=display map_name:=umi_bench",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_umi_bench",
+    "simulator:=pybullet",
+    "mode:=display",
+    "map_name:=umi_bench",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 15.6,
+   "stop_wall_s": 0.5,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "38.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/native-hand-controls.md:397"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_dexee_bench simulator:=pybullet mode:=display map_name:=dexee_bench",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_dexee_bench",
+    "simulator:=pybullet",
+    "mode:=display",
+    "map_name:=dexee_bench",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 15.6,
+   "stop_wall_s": 0.5,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "39.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/native-hand-controls.md:424"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_leap_fer simulator:=pybullet mode:=display map_name:=leap_fer_transport",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_leap_fer",
+    "simulator:=pybullet",
+    "mode:=display",
+    "map_name:=leap_fer_transport",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 16.7,
+   "stop_wall_s": 0.6,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "40.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/panda_arm.md:31"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=menagerie_franka_emika_panda simulator:=mujoco mode:=display map_name:=nav_empty arm_control:=panda arm_planning:=moveit",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=menagerie_franka_emika_panda",
+    "simulator:=mujoco",
+    "mode:=display",
+    "map_name:=nav_empty",
+    "arm_control:=panda",
+    "arm_planning:=moveit",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 15.0,
+   "stop_wall_s": 0.8,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "41.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/perception_comparison.md:66"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=nav simulator:=gazebo robot_model:=bumperbot map_name:=nav_obstacle perception:=scan_clusterer",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "mode:=nav",
+    "simulator:=gazebo",
+    "robot_model:=bumperbot",
+    "map_name:=nav_obstacle",
+    "perception:=scan_clusterer",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": true,
+   "placeholder": false,
+   "passed": false,
+   "problems": [
+    "launch exited with 1 by itself",
+    "no /clock",
+    "Nav2 not active"
+   ],
+   "ready_wall_s": 2.9,
+   "stop_wall_s": 0.0,
+   "sim_seconds": null,
+   "left": [],
+   "log": "42.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/px4_x500.md:160"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=px4_x500 simulator:=gazebo mode:=flight map_name:=nav_empty gui:=true start_rviz:=true",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=px4_x500",
+    "simulator:=gazebo",
+    "mode:=flight",
+    "map_name:=nav_empty",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": false,
+   "problems": [
+    "no /clock"
+   ],
+   "ready_wall_s": 240.1,
+   "stop_wall_s": 1.2,
+   "sim_seconds": null,
+   "left": [],
+   "log": "43.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/px4_x500.md:209"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=px4_iris simulator:=pybullet mode:=flight map_name:=aerial_course",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=px4_iris",
+    "simulator:=pybullet",
+    "mode:=flight",
+    "map_name:=aerial_course",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": false,
+   "problems": [
+    "no /clock"
+   ],
+   "ready_wall_s": 240.1,
+   "stop_wall_s": 1.8,
+   "sim_seconds": null,
+   "left": [],
+   "log": "44.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/rgbd-object-targets.md:68"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=menagerie_hello_robot_stretch simulator:=mujoco mode:=display map_name:=mobile_manipulation_lab_unmarked allow_experimental_assets:=true enable_native_mobile:=true native_task:=display object_rgbd:=auto",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=menagerie_hello_robot_stretch",
+    "simulator:=mujoco",
+    "mode:=display",
+    "map_name:=mobile_manipulation_lab_unmarked",
+    "allow_experimental_assets:=true",
+    "enable_native_mobile:=true",
+    "native_task:=display",
+    "object_rgbd:=auto",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 15.0,
+   "stop_wall_s": 0.7,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "45.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/sensor-faults.md:32"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py simulator:=gazebo robot_model:=bumperbot map_name:=nav_obstacle sensor_faults:=/path/scenario.yaml",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "simulator:=gazebo",
+    "robot_model:=bumperbot",
+    "map_name:=nav_obstacle",
+    "sensor_faults:=/path/scenario.yaml",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": true,
+   "passed": null,
+   "problems": [
+    "skipped: placeholder value"
+   ]
+  },
+  {
+   "documents": [
+    "docs/tutorials/source-octopod.md:22"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_light_robotics_octopod simulator:=mujoco mode:=display map_name:=none enable_native_locomotion:=true",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_light_robotics_octopod",
+    "simulator:=mujoco",
+    "mode:=display",
+    "map_name:=none",
+    "enable_native_locomotion:=true",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 13.4,
+   "stop_wall_s": 0.5,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "47.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/state_estimation_comparison.md:47"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=nav simulator:=gazebo robot_model:=bumperbot map_name:=nav_maze state_estimation:=motion_model_estimator",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "mode:=nav",
+    "simulator:=gazebo",
+    "robot_model:=bumperbot",
+    "map_name:=nav_maze",
+    "state_estimation:=motion_model_estimator",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": true,
+   "placeholder": false,
+   "passed": false,
+   "problems": [
+    "2 processes left after Ctrl-C"
+   ],
+   "ready_wall_s": 19.3,
+   "stop_wall_s": 5.2,
+   "sim_seconds": 10.0,
+   "left": [
+    "/usr/bin/python3 -m robot_lab_utils.partition_reaper 1665012 ROBOT_LAB_RUN_ID=robot_lab_run_8ea4068ec75d4d6abfce316303f500d3",
+    "ign gazebo /workspace/molar/robot_lab_runtime/tmp/robot_lab_world_a00b9873e2c6_nav_maze.world -v 4 -s -r"
+   ],
+   "log": "48.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/stretch-urdf.md:49"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_hello_stretch3 simulator:=pybullet mode:=display map_name:=nav_empty",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_hello_stretch3",
+    "simulator:=pybullet",
+    "mode:=display",
+    "map_name:=nav_empty",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 17.0,
+   "stop_wall_s": 0.7,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "49.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/stretch-urdf.md:68"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_hello_stretch3 simulator:=pybullet mode:=display map_name:=stretch_side_reach",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_hello_stretch3",
+    "simulator:=pybullet",
+    "mode:=display",
+    "map_name:=stretch_side_reach",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 16.9,
+   "stop_wall_s": 0.6,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "50.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/stretch-urdf.md:112"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_hello_stretch3 simulator:=pybullet mode:=display map_name:=mobile_fetch_lab",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_hello_stretch3",
+    "simulator:=pybullet",
+    "mode:=display",
+    "map_name:=mobile_fetch_lab",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 16.9,
+   "stop_wall_s": 0.7,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "51.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/stretch-urdf.md:124"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_hello_stretch3 simulator:=pybullet mode:=nav map_name:=mobile_fetch_lab_walled allow_experimental_assets:=true",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_hello_stretch3",
+    "simulator:=pybullet",
+    "mode:=nav",
+    "map_name:=mobile_fetch_lab_walled",
+    "allow_experimental_assets:=true",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": true,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 18.6,
+   "stop_wall_s": 1.4,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "52.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/summit-steel.md:21"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_robotnik_summit_steel simulator:=gazebo mode:=display map_name:=nav_empty",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_robotnik_summit_steel",
+    "simulator:=gazebo",
+    "mode:=display",
+    "map_name:=nav_empty",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": false,
+   "problems": [
+    "2 processes left after Ctrl-C"
+   ],
+   "ready_wall_s": 17.2,
+   "stop_wall_s": 5.2,
+   "sim_seconds": 10.0,
+   "left": [
+    "/usr/bin/python3 -m robot_lab_utils.partition_reaper 1667341 ROBOT_LAB_RUN_ID=robot_lab_run_bc50134d4cb24d62acdb3b20ea4638d8",
+    "ign gazebo /workspace/molar/robot_lab_runtime/tmp/robot_lab_world_b00b4c31b633_nav_empty.world -v 4 -s -r"
+   ],
+   "log": "53.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/surface-vessel.md:22"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=lab_usv simulator:=gazebo mode:=marine map_name:=surface_harbor marine_slam:=true",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=lab_usv",
+    "simulator:=gazebo",
+    "mode:=marine",
+    "map_name:=surface_harbor",
+    "marine_slam:=true",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": false,
+   "problems": [
+    "2 processes left after Ctrl-C"
+   ],
+   "ready_wall_s": 18.6,
+   "stop_wall_s": 5.2,
+   "sim_seconds": 10.0,
+   "left": [
+    "/usr/bin/python3 -m robot_lab_utils.partition_reaper 1667876 ROBOT_LAB_RUN_ID=robot_lab_run_8a0140288f364616be9f1bd6b58feab7",
+    "ign gazebo -r -v 2 -s --headless-rendering /workspace/molar/robot_lab_runtime/marine_sessions/rov-skdl9evu/world.sdf"
+   ],
+   "log": "54.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/tethys-auv.md:96"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=tethys_auv simulator:=gazebo mode:=marine map_name:=marine_reef",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=tethys_auv",
+    "simulator:=gazebo",
+    "mode:=marine",
+    "map_name:=marine_reef",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 15.5,
+   "stop_wall_s": 4.3,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "55.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/tethys-auv.md:103"
+   ],
+   "command": "ros2 launch robot_lab_bringup auv_simulator.launch.py simulator:=mujoco map_name:=marine_tank",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "auv_simulator.launch.py",
+    "simulator:=mujoco",
+    "map_name:=marine_tank",
+    "gui:=false",
+    "rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 12.0,
+   "stop_wall_s": 0.6,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "56.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/tiago.md:30"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_pal_tiago simulator:=mujoco mode:=display map_name:=nav_empty",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_pal_tiago",
+    "simulator:=mujoco",
+    "mode:=display",
+    "map_name:=nav_empty",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 15.5,
+   "stop_wall_s": 0.7,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "57.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/tracked-vehicle.md:11"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=lab_tracked mode:=nav map_name:=nav_obstacle simulator:=mujoco",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=lab_tracked",
+    "mode:=nav",
+    "map_name:=nav_obstacle",
+    "simulator:=mujoco",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": true,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 16.7,
+   "stop_wall_s": 1.1,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "58.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/turtlebot3.md:35"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_turtlebot3_burger simulator:=mujoco map_name:=nav_empty mode:=display gui:=true",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_turtlebot3_burger",
+    "simulator:=mujoco",
+    "map_name:=nav_empty",
+    "mode:=display",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 15.0,
+   "stop_wall_s": 0.6,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "59.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/turtlebot4.md:36"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_turtlebot4_standard simulator:=mujoco map_name:=nav_empty mode:=display gui:=true",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_turtlebot4_standard",
+    "simulator:=mujoco",
+    "map_name:=nav_empty",
+    "mode:=display",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 15.8,
+   "stop_wall_s": 0.7,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "60.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/urdf-arm-pick-place.md:325"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_yumi simulator:=pybullet mode:=display map_name:=arm_pick_place_lab spawn_x:=0.07 spawn_y:=0.12 allow_experimental_assets:=true",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_yumi",
+    "simulator:=pybullet",
+    "mode:=display",
+    "map_name:=arm_pick_place_lab",
+    "spawn_x:=0.07",
+    "spawn_y:=0.12",
+    "allow_experimental_assets:=true",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 18.0,
+   "stop_wall_s": 0.7,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "61.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/urdf-arm-pick-place.md:349"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_umi_fer simulator:=pybullet mode:=display map_name:=arm_pick_place_lab allow_experimental_assets:=true",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_umi_fer",
+    "simulator:=pybullet",
+    "mode:=display",
+    "map_name:=arm_pick_place_lab",
+    "allow_experimental_assets:=true",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 16.4,
+   "stop_wall_s": 0.6,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "62.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/vacuum-camera.md:150"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_room_vacuum.launch.py robot_model:=oomwoo map_name:=small_house simulator:=gazebo controller:=cleaning vacuum_detector:=learned vacuum_detector_model:=auto",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_room_vacuum.launch.py",
+    "robot_model:=oomwoo",
+    "map_name:=small_house",
+    "simulator:=gazebo",
+    "controller:=cleaning",
+    "vacuum_detector:=learned",
+    "vacuum_detector_model:=auto",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": false,
+   "problems": [
+    "4 processes left after Ctrl-C"
+   ],
+   "ready_wall_s": 22.2,
+   "stop_wall_s": 5.2,
+   "sim_seconds": 10.0,
+   "left": [
+    "/usr/bin/python3 -m robot_lab_utils.partition_reaper 1670931 ROBOT_LAB_RUN_ID=robot_lab_run_95751236a6004cc4936cf7fa33367235",
+    "ign gazebo /workspace/molar/robot_lab_runtime/tmp/robot_lab_world_479b852a8ea3_small_house.world -v 4 -r",
+    "ign gazebo server",
+    "ign gazebo gui"
+   ],
+   "log": "63.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/wamv.md:25"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_vrx_wamv_h simulator:=gazebo mode:=marine map_name:=surface_harbor allow_experimental_assets:=true",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=asset_vrx_wamv_h",
+    "simulator:=gazebo",
+    "mode:=marine",
+    "map_name:=surface_harbor",
+    "allow_experimental_assets:=true",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": false,
+   "problems": [
+    "2 processes left after Ctrl-C"
+   ],
+   "ready_wall_s": 20.7,
+   "stop_wall_s": 5.2,
+   "sim_seconds": 10.0,
+   "left": [
+    "/usr/bin/python3 -m robot_lab_utils.partition_reaper 1673737 ROBOT_LAB_RUN_ID=robot_lab_run_9f148df3a08f4fd1aae2d3c0735b7260",
+    "ign gazebo -r -v 2 -s --headless-rendering /workspace/molar/robot_lab_runtime/marine_sessions/rov-jbvcm73y/world.sdf"
+   ],
+   "log": "64.log"
+  },
+  {
+   "documents": [
+    "docs/tutorials/wheeled-snake.md:17"
+   ],
+   "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=lab_snake simulator:=mujoco mode:=gait map_name:=nav_empty gait_task:=slam",
+   "run": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "simulated_robot.launch.py",
+    "robot_model:=lab_snake",
+    "simulator:=mujoco",
+    "mode:=gait",
+    "map_name:=nav_empty",
+    "gait_task:=slam",
+    "gui:=false",
+    "start_rviz:=false"
+   ],
+   "nav": false,
+   "placeholder": false,
+   "passed": true,
+   "problems": [],
+   "ready_wall_s": 17.6,
+   "stop_wall_s": 2.5,
+   "sim_seconds": 10.0,
+   "left": [],
+   "log": "65.log"
+  }
+ ]
+}
