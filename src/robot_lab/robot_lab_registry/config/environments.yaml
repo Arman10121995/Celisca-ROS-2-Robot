@@ -88,6 +88,24 @@
   seed: 1
   world_file: robot_lab_maps/maps/mobile_fetch_lab/worlds/mobile_fetch_lab.world
   occupancy_map: robot_lab_maps/maps/mobile_fetch_lab/maps/map.pgm
+- id: mobile_fetch_lab_uneven
+  name: Mobile fetch lab with uneven ground
+  description: Mobile pick-carry-place fixture for loaded driving on uneven ground - the fetch lab's pickup table and block, the drop table at (0, 4.2) and ground up to 35 mm high and 4 degrees steep between them
+  dimension: 3D
+  dynamics: {dynamic_obstacles: false, static_obstacles: true}
+  ground_truth_available: true
+  ros_package: robot_lab_maps
+  simulator: mujoco
+  simulators: [mujoco, pybullet, isaac]
+  source: {license: Apache-2.0, repository: internal}
+  status: available
+  supported_robot_classes: [mobile, manipulator]
+  tags: [manipulation, mobile_manipulation, pick_and_place, experimental]
+  version: 0.1.0
+  size: {x: 8.0, y: 8.0, z: 0.54}
+  seed: 1
+  world_file: robot_lab_maps/maps/mobile_fetch_lab_uneven/worlds/mobile_fetch_lab_uneven.world
+  occupancy_map: robot_lab_maps/maps/mobile_fetch_lab_uneven/maps/map.pgm
 - id: mobile_fetch_lab_f100
   name: Mobile fetch lab with short block
   description: Mobile fetch fixture with a loose 40 x 40 x 90 mm block 60 mm inside the pickup edge

@@ -640,6 +640,7 @@ class PickPlace(Node):
         p, q = message.pose.pose.position, message.pose.pose.orientation
         yaw = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
         self.base_pose = (p.x, p.y, p.z, yaw)
+        self.base_up = (2 * (q.x * q.z - q.w * q.y), 2 * (q.y * q.z + q.w * q.x), 1 - 2 * (q.x * q.x + q.y * q.y))
         self.base_frame = message.child_frame_id or self.base_frame
         t = message.twist.twist
         self.base_twist = (math.hypot(t.linear.x, t.linear.y), abs(t.angular.z))
@@ -993,6 +994,17 @@ class PickPlace(Node):
         place_stop, xy = self._place_standoff(task, pick_stop[:2])
         task['plan'].update(pick_base=[round(v, 3) for v in pick_stop], place_base=[round(v, 3) for v in place_stop],
                             place_xy=[round(v, 3) for v in xy])
+        if getattr(self, 'drive_terrain', ()):
+            # Ground the loaded base cannot cross must be refused before the pick, not with the object held.
+            x, y, yaw = pick_stop
+            self._route(task, place_stop, (x, y, self.base_pose[2], yaw), self._carry_back_off(task),
+                        self.mobile['carry_radius'])
+
+    def _carry_back_off(self, task):
+        """A side-reach arm backs off along the table edge: Nav2 may need a longer leg before its loaded footprint can turn."""
+        if task.get('transit') == 'nav2':
+            return float(self.mobile.get('nav2_back_off', self.mobile['back_off']))
+        return self.mobile['back_off']
 
     def _table_under(self, name, pose=None):
         from robot_lab_mujoco.arm_pick_place import Box
@@ -1131,13 +1143,8 @@ class PickPlace(Node):
                 ramp_clock='simulation' if phase['sim_ramp'] else 'wall',
                 speed_scale=self.mobile.get('carry_drive_speed_scale', 1.0),
                 ramp_seconds=self.mobile.get('carry_drive_ramp_seconds', 0.0))
-            # A side-reach arm backs off along the table edge, so Nav2 may need
-            # a longer straight leg before its loaded footprint is clear to turn.
-            back_off = self.mobile['back_off']
-            if task.get('transit') == 'nav2':
-                back_off = float(self.mobile.get('nav2_back_off', back_off))
-            phase['waypoints'] = self._route(task, goal, pose, back_off, self.mobile['carry_radius'])
-            phase['reference'] = self._in_base(self.truth[task['object']][:3]).tolist()
+            phase['waypoints'] = self._route(task, goal, pose, self._carry_back_off(task), self.mobile['carry_radius'])
+            phase['reference'] = self._in_tilted_base(self.truth[task['object']][:3]).tolist()
         else:
             from robot_lab_mujoco.arm_pick_place import segment_clearance
 
@@ -1156,6 +1163,15 @@ class PickPlace(Node):
         x, y, z, yaw = self.base_pose
         dx, dy = point[0] - x, point[1] - y
         return np.array([math.cos(yaw) * dx + math.sin(yaw) * dy, -math.sin(yaw) * dx + math.cos(yaw) * dy, point[2] - z])
+
+    def _in_tilted_base(self, point):
+        """``point`` in the base's own axes, so a slope under the base is not read as object motion."""
+        # Rows of the base rotation: world z in base axes, then Rz(yaw) Ry(pitch) Rx(roll).
+        sx, sy, sz = getattr(self, 'base_up', (0., 0., 1.))
+        roll, pitch = math.atan2(sy, sz), math.atan2(-sx, math.hypot(sy, sz))
+        x, y, z = self._in_base(point)
+        x, z = math.cos(pitch) * x - math.sin(pitch) * z, math.sin(pitch) * x + math.cos(pitch) * z
+        return np.array([x, math.cos(roll) * y + math.sin(roll) * z, -math.sin(roll) * y + math.cos(roll) * z])
 
     def _look(self, task, phase):
         """Wait for a still camera and fit the object in consecutive RGB-D frames."""
@@ -1976,10 +1992,10 @@ class PickPlace(Node):
         interlock['drive_ticks'] += 1
         phase_label = phase['name'].replace('_', ' ').capitalize()
         if phase.get('carrying'):
-            drift = float(np.linalg.norm(self._in_base(self.truth[task['object']][:3]) - np.asarray(phase['reference'])))
+            drift = float(np.linalg.norm(self._in_tilted_base(self.truth[task['object']][:3]) - np.asarray(phase['reference'])))
             phase['max_drift'] = max(phase.get('max_drift', 0.0), drift)
             if _now() - self.truth_at > STATE_STALE or drift > CARRY_DRIFT:
-                offset = self._in_base(self.truth[task['object']][:3]) - np.asarray(phase['reference'])
+                offset = self._in_tilted_base(self.truth[task['object']][:3]) - np.asarray(phase['reference'])
                 return self._finish('failed', 'object moved %.3f m relative to the base while carrying (%s)'
                                     % (drift, ', '.join('%+.3f' % v for v in offset)))
             if self.spec.pad_geoms and self._pads_lost(phase, task['object']):
@@ -2371,7 +2387,8 @@ class PickPlace(Node):
         if self.mobile and self.base_pose is not None:
             sample['base'] = [round(v, 4) for v in self.base_pose]
             if task['object'] in self.truth:
-                sample['object_in_base'] = [round(float(v), 4) for v in self._in_base(self.truth[task['object']][:3])]
+                sample['object_in_base'] = [round(float(v), 4) for v in self._in_tilted_base(self.truth[task['object']][:3])]
+            sample['base_tilt_deg'] = round(math.degrees(math.acos(min(1., getattr(self, 'base_up', (0., 0., 1.))[2]))), 2)
         task.setdefault('trace', []).append(sample)
 
     def _twist(self, linear, angular, *, vy=0.):

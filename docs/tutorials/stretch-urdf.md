@@ -157,3 +157,10 @@ Measured ([receipt](../status/evidence/r59-stretch-held-look-2026-12-20/README.m
 was 0.6-2.2 mm from the block and the place 0.4-4.2 mm from the plan.
 PyBullet's fit sits about 2 mm off along the jaws. Other objects are not
 measured yet.
+
+To carry the block over uneven ground, use `map_name:=mobile_fetch_lab_uneven`
+in Display mode. The floor between the tables is up to 35 mm high and 4
+degrees steep. This passed 4/4 on PyBullet and 4/4 on Isaac
+([receipt](../status/evidence/r59-uneven-fetch-2026-12-25/README.md)).
+The profile's `max_direct_terrain_slope_deg` is the steepest ground the
+robot may cross; a steeper route is refused before the pick.

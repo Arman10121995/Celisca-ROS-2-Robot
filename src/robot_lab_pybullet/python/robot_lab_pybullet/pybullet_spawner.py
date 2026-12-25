@@ -842,8 +842,8 @@ class PyBulletSpawner(Node):
             "heightfields")
         os.makedirs(cache, exist_ok=True)
         digest = hashlib.sha1(
-            ("%s|%s" % (os.path.abspath(shape["heightmap"]), shape["size"]))
-            .encode("utf-8")).hexdigest()[:12]
+            open(shape["heightmap"], "rb").read()
+            + str(shape["size"]).encode("utf-8")).hexdigest()[:12]
         target = os.path.join(cache, "terrain-%s.obj" % digest)
         if not os.path.isfile(target):
             write_obj(vertices, faces, target)

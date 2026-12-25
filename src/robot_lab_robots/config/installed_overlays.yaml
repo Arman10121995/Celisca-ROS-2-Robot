@@ -611,6 +611,8 @@ robots:
         carry_radius: 0.85     # base plus the extended arm and object
         place_inset: 0.15
         nav_footprint_padding: 0.03  # both costmaps in asset_pal_tiago.yaml
+        # No max_direct_terrain_slope_deg: on mobile_fetch_lab_uneven the base
+        # stops at the foot of the rise, on every simulator (0/3).
   # Fixed URDF arms with complete source joint limits but no ros2_control
   # (ROADMAP R3.6): declared lab position servos from their own limits by
   # robot_lab_utils.urdf_lab_servos (kp 40 x effort, kd 8 x sqrt(effort),
@@ -931,6 +933,8 @@ robots:
         # The side-mounted arm backs off along the table edge. Nav2 starts the
         # loaded leg 1.0 m back, clear of the table for its footprint and turn.
         nav2_back_off: 1.0
+        # Steepest grade of mobile_fetch_lab_uneven, crossed with the block held.
+        max_direct_terrain_slope_deg: 4.0
 
   # Robotiq 2F-85 on the Franka FER: table pick and place (R5.7). One driven
   # knuckle, five followers; the pads travel on an arc, 14 mm further along the

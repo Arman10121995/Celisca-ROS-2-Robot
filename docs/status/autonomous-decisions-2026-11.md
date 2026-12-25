@@ -603,3 +603,5 @@ choices.
 | 12-25 | R5.7 | Limit a blocked gripper's commanded speed in the Gazebo coupling instead of raising its gain or ending a lowering early | The full closing speed let the 2F-85's joints drift 5 mrad apart and the cube creep. The fix removes the cause for every coupled gripper without changing the squeeze; the early-ending rule was removed again |
 | 12-25 | R5.7 | Start the UMI arm at Home instead of planning around the shoulder | The straight path from the all-zero pose collides on the way. The pose is only a spawn artefact |
 | 12-25 | R5.7 | Accept the UMI cube's slip on Gazebo as a documented limit | 40/40 over four seeds, at most 4.3 mm against a 10 mm limit. A four times narrower finger coupling did not reduce it, so that change was dropped; the cause is unknown |
+| 12-25 | R5.9 | Keep TIAGo on level ground only instead of adding suspension to its model | It stopped at the foot of the rise on all three simulators. Suspension would be an invented property of the robot |
+| 12-25 | R5.9 | Check the loaded route's ground before the pick | The first refusal came after the pick and left the robot holding the block |
