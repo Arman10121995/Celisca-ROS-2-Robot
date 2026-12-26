@@ -48,7 +48,8 @@ def _template(robot):
 def test_trainable_robots_and_their_contracts():
     assert set(TRAINABLE) == {'unitree_a1', 'unitree_b2', 'unitree_go2', 'unitree_go2w', 'unitree_g1_29dof',
                               'berkeley_humanoid_lite_sim', 'asset_anymal', 'menagerie_google_barkour_vb',
-                              'menagerie_google_barkour_v0', 'menagerie_robotis_op3'}
+                              'menagerie_google_barkour_v0', 'menagerie_robotis_op3',
+                              'asset_val_description_valkyrie_sim'}
     for robot, name in TRAINABLE.items():
         contract = PolicyContract.load(_template(robot))
         # A deployed template may now use history (the current Go2 export
@@ -300,7 +301,7 @@ def test_randomised_rough_env_stands_and_observations_are_noisy(go2_rough_env):
         assert not np.any(info['fallen'])
 
 
-def _env(robot, **kwargs):
+def _env(robot, task='stand', **kwargs):
     pytest.importorskip('mujoco')
     try:
         from ament_index_python.packages import get_package_share_directory
@@ -309,7 +310,7 @@ def _env(robot, **kwargs):
     except Exception:  # noqa: BLE001
         pytest.skip('installed robot_lab packages are needed for the MuJoCo model')
     from robot_lab_adapter.legged_training import LeggedTrainingEnv
-    return LeggedTrainingEnv(robot, 'stand', num_envs=2, seed=0, threads=1, episode_s=2.0, **kwargs)
+    return LeggedTrainingEnv(robot, task, num_envs=2, seed=0, threads=1, episode_s=2.0, **kwargs)
 
 
 def test_go2w_wheels_take_velocity_targets_and_the_wheels_are_its_feet():
@@ -661,6 +662,46 @@ def test_op3_moves_only_its_legs(tmp_path):
     contract = PolicyContract.load(write_template('menagerie_robotis_op3', tmp_path / 'lab_op3'))
     moving = {name for name, scale in zip(contract.training_joint_names(), contract.action_scale) if scale}
     assert len(moving) == 12 and not any('sho' in name or 'el' in name or 'head' in name for name in moving)
+
+
+@pytest.mark.parametrize('rpy', ['0 0 0', '0.3 -0.5 1.1', '0.4 1.5707963267948966 0.2', '0.4 -1.5707963267948966 0.2'])
+def test_locked_joints_keep_their_angle_and_only_the_named_links_collide(rpy):
+    import mujoco
+    from robot_lab_adapter.legged_native import locked_urdf
+    link = ('<link name="%s"><inertial><origin xyz="0.1 0.02 0.03"/><mass value="1"/>'
+            '<inertia ixx="0.01" iyy="0.02" izz="0.025" ixy="0" ixz="0" iyz="0"/></inertial>'
+            '<collision><origin xyz="0.1 0.02 0.03"/><geometry><sphere radius="0.02"/></geometry></collision></link>')
+    joint = ('<joint name="%s" type="revolute"><parent link="%s"/><child link="%s"/><origin xyz="0 0.1 0.2" rpy="%s"/>'
+             '<axis xyz="%s"/><limit lower="-2" upper="2" effort="5" velocity="5"/></joint>')
+    urdf = ('<robot name="r"><mujoco><compiler fusestatic="false"/></mujoco>' + ''.join(link % n for n in 'abc')
+            + joint % ('lock', 'a', 'b', rpy, '0 1 1') + joint % ('move', 'b', 'c', '0 0 0', '1 0 0') + '</robot>')
+    free = mujoco.MjModel.from_xml_string(urdf)
+    held = mujoco.MjModel.from_xml_string(locked_urdf(urdf, ['move'], {'lock': 0.7}, '^c$'))
+    assert (free.nq, held.nq, free.ngeom, held.ngeom) == (2, 1, 3, 1)
+    first, second = mujoco.MjData(free), mujoco.MjData(held)
+    first.qpos[:], second.qpos[:] = (0.7, -0.4), -0.4
+    mujoco.mj_forward(free, first)
+    mujoco.mj_forward(held, second)
+    np.testing.assert_allclose(first.body('c').xpos, second.body('c').xpos, atol=1e-6)
+    np.testing.assert_allclose(first.body('c').xmat, second.body('c').xmat, atol=1e-6)
+    for wrong in (dict(moving=['missing']), dict(moving=['move'], angles={'move': 0.1}),
+                  dict(moving=['move'], colliding='^d$')):
+        with pytest.raises(ValueError):
+            locked_urdf(urdf, **wrong)
+
+
+def test_valkyrie_trains_its_legs_with_the_whole_upper_body_mass():
+    env = _env('asset_val_description_valkyrie_sim', 'walk')
+    model = env.model
+    assert env.act_dim == model.nu == 12 and env.num_feet == 2 and model.nv == 18
+    assert model.body_mass.sum() == pytest.approx(135.9, abs=0.1)
+    colliding = [model.body(model.geom_bodyid[g]).name for g in range(model.ngeom)
+                 if model.geom_bodyid[g] and (model.geom_contype[g] or model.geom_conaffinity[g])]
+    assert sorted(colliding) == ['leftFoot', 'rightFoot']
+    limits = dict(zip((model.actuator(i).name[:-3] for i in range(12)), model.actuator_forcerange[:, 1]))
+    assert limits['leftHipYaw'] == 190 and limits['rightHipRoll'] == 350 and limits['rightAnkleRoll'] == 205
+    assert dict(zip(env.contract.training_joint_names(), env.contract.rl_kp))['leftKneePitch'] == 600
+    assert env.task.gait_hz == 1.1
 
 
 def test_slope_episodes_start_square_to_the_hill_and_stand():

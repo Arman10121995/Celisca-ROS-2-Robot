@@ -301,7 +301,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     control of its siblings. The counts measure installed interfaces only.
   - **Locomotion.** Of 43 profiles needing locomotion, 36 are selectable.
     Valkyrie still needs a walking policy: its joint control only works
-    while the robot hangs. The full NASA R2 still needs a walking policy. Cassie and
+    while the robot hangs. A training template for its legs is ready and its
+    first training is queued
+    ([method](docs/status/evidence/r12-valkyrie-walk-2026-12-26/README.md)). The full NASA R2 still needs a walking policy. Cassie and
     both ToddlerBots walk as `policy_*` profiles; their other profiles stay
     display-only.
   - **Source interfaces.** Seven URDFs lack a control interface. Two are

@@ -5,7 +5,8 @@ config.yaml, source.json): the joint order, standing pose, PD gains,
 action scale and control period a fresh policy is trained and deployed
 in. Each entry comes from a published open-source training configuration
 for the same robot, cited in ``source``; nothing here is tuned for
-results. ``write_template`` writes it, as bhl_training does for the
+results. Valkyrie has none, so its gains are scaled from another humanoid's.
+``write_template`` writes it, as bhl_training does for the
 Berkeley Humanoid Lite.
 """
 import hashlib
@@ -52,6 +53,17 @@ OP3_POSE = {'head_pan': 0.0, 'head_tilt': 0.0,
             **{side + '_' + joint: sign * value + 0.0 for limb in (OP3_ARM, OP3_LEG)
                for side, sign in (('l', 1.0), ('r', -1.0)) for joint, value in limb.items()}}
 
+# No walking configuration of Valkyrie is published. These are Unitree's own for the H1
+# (unitreerobotics/unitree_rl_gym, BSD-3-Clause, legged_gym/envs/h1/h1_config.py): standing
+# pose, action scale 0.25, 5 ms physics with 50 Hz control, and its gains (N m/rad, N m s/rad)
+# times 3, as Valkyrie weighs about 2.8 times as much on legs 5 % longer. Effort limits are
+# the Valkyrie URDF's. Yaw and roll of the hip share the H1's hip gains.
+VALKYRIE_LEG = dict(HipYaw=(0.0, 150.0, 2.0, 190.0), HipRoll=(0.0, 150.0, 2.0, 350.0),
+                    HipPitch=(-0.1, 150.0, 2.0, 350.0), KneePitch=(0.3, 200.0, 4.0, 350.0),
+                    AnklePitch=(-0.2, 40.0, 2.0, 205.0), AnkleRoll=(0.0, 40.0, 2.0, 205.0))
+VALKYRIE_JOINTS = [side + joint for side in ('left', 'right') for joint in VALKYRIE_LEG]
+VALKYRIE_SERVO = [values for _ in ('left', 'right') for values in VALKYRIE_LEG.values()]
+
 TEMPLATES = {
     'asset_anymal': dict(
         name='lab_anymal', robot='anymal',
@@ -83,6 +95,22 @@ TEMPLATES = {
                        rewards=dict(tracking_lin_vel=1.5, tracking_ang_vel=0.8, lin_vel_z=-2.0, ang_vel_xy=-0.05,
                                     orientation=-5.0, torques=-2e-4, action_rate=-0.01, stand_still_without_cmd=-0.5,
                                     gait_contact=0.5, feet_slide=-0.1, termination=-10.0))),
+    'asset_val_description_valkyrie_sim': dict(
+        name='lab_valkyrie', robot='valkyrie',
+        source='unitree_rl_gym h1_config.py at 276801e4 with stiffness and damping times 3 (not a Valkyrie '
+               'configuration); https://github.com/unitreerobotics/unitree_rl_gym',
+        joints=VALKYRIE_JOINTS, pose={joint: servo[0] for joint, servo in zip(VALKYRIE_JOINTS, VALKYRIE_SERVO)},
+        kp=[3.0*servo[1] for servo in VALKYRIE_SERVO], kd=[3.0*servo[2] for servo in VALKYRIE_SERVO],
+        effort=[servo[3] for servo in VALKYRIE_SERVO], action_scale=0.25, dt=0.005, decimation=4,
+        # Only the legs move and only the soles collide; the arms hang at the sides.
+        locked=dict(angles=dict(leftShoulderRoll=-1.3, rightShoulderRoll=1.3), colliding='^(left|right)Foot$'),
+        randomization=dict(added_mass_kg=(-3.0, 8.0)),
+        # The OP3's terms with a slower clock (the H1's is 1.25 Hz). The torque weight is the OP3's
+        # over the square of the torques' ratio, near enough zero as in the H1's configuration.
+        walk_task=dict(lin_vel_x=(-0.3, 0.6), lin_vel_y=(-0.2, 0.2), ang_vel_z=(-0.5, 0.5), gait_hz=1.1,
+                       rewards=dict(tracking_lin_vel=1.5, tracking_ang_vel=0.8, lin_vel_z=-2.0, ang_vel_xy=-0.05,
+                                    orientation=-5.0, torques=-1e-7, action_rate=-0.01, stand_still_without_cmd=-0.5,
+                                    gait_contact=0.5, feet_slide=-0.1, termination=-10.0))),
 }
 
 
@@ -98,7 +126,7 @@ def write_template(profile, directory=None):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     pose = [float(spec['pose'][j]) for j in joints]
-    gains = dict(kp=[float(spec['kp'])] * n, kd=[float(spec['kd'])] * n, effort=[float(spec['effort'])] * n)
+    gains = {key: [float(v) for v in np.broadcast_to(spec[key], n)] for key in ('kp', 'kd', 'effort')}
     (directory / 'base.yaml').write_text(yaml.safe_dump({spec['robot']: dict(
         dt=spec['dt'], decimation=spec['decimation'], num_of_dofs=n, wheel_indices=[],
         fixed_kp=gains['kp'], fixed_kd=gains['kd'], torque_limits=gains['effort'],

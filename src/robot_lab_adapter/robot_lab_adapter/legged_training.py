@@ -295,7 +295,8 @@ def build_model_xml(robot, contract, armature=0.01, terrain='flat', roughness=0.
     The URDF import, mesh staging and PD actuators are the MuJoCo bridge's
     own (robot_lab_mujoco.mujoco_spawner / joint_pd); foot touch sensors are
     added at each leg's lowest collision sphere. A template with a ``native``
-    model trains on that MJCF instead (legged_native.native_plant).
+    model trains on that MJCF instead (legged_native.native_plant); one with
+    ``locked`` joints fixes every joint its policy does not move (locked_urdf).
     """
     import yaml
     from ament_index_python.packages import get_package_share_directory
@@ -310,6 +311,10 @@ def build_model_xml(robot, contract, armature=0.01, terrain='flat', roughness=0.
     else:
         model = os.path.join(get_package_share_directory(profile['package']), profile['xacro'])
         urdf = _xacro_to_urdf(model)
+        locked = _TEMPLATES.get(robot, {}).get('locked')
+        if locked:
+            from .legged_native import locked_urdf
+            urdf = locked_urdf(urdf, contract.training_joint_names(), locked['angles'], locked['colliding'])
         # Relative mesh names (the G1's) resolve against the URDF's own directory, as in the bridge.
         mjcf = _build_mjcf_from_urdf(urdf, _package_map(urdf), robot_name=robot, base_dir=os.path.dirname(model))
         if 'fallback_robot' in mjcf:

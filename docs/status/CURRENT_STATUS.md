@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+December 26 Claude: **R12 the lab trainer can train NASA's Valkyrie to walk (implemented, experimental; training queued, no policy yet).** The policy will move the 12 leg joints; the upper body is locked with the arms lowered, and its mass is kept. No walking configuration for Valkyrie was found in the open, so the servo gains are Unitree's H1 gains times three. Without a policy the robot stays up for about 1.5 s ([details](evidence/r12-valkyrie-walk-2026-12-26/README.md)).
+
 December 26 Claude: **R3.6 the complete NASA Valkyrie can move its joints (implemented, experimental).** All 58 limited joints get lab servos at their source effort. The robot hangs by its pelvis, 0.23 m clear of the floor, because no walking or balance controller exists for it. Torso pitch can reach its limit when the robot leans fully forward with both arms out. The screens on MuJoCo, PyBullet and Isaac are queued and have not run yet ([details](evidence/r36-valkyrie-2026-12-26/README.md)).
 
 December 26 Claude: **R3.6 the EVE R3 wheeled humanoid can drive and move its arms (implemented, experimental).** It stands on two wheels and a rear ball, so it needs no balance controller; the older note that it does was wrong. Its motor limits are lab values. The rounds on MuJoCo, PyBullet and Isaac are queued and have not run yet ([details](evidence/r36-eve-2026-12-26/README.md)).
