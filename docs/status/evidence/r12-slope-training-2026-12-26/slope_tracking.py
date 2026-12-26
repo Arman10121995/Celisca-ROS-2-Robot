@@ -14,7 +14,7 @@ import numpy as np
 from robot_lab_adapter import legged_training as lt
 from robot_lab_adapter.legged_policy import LeggedPolicy, LeggedState, PolicyContract
 
-COMMANDS = [(.4, 0, 0), (-.3, 0, 0), (0, .2, 0), (0, 0, .5), (0, 0, -.5), (.4, 0, .4), (.2, 0, 0), (0, 0, 0)]
+COMMANDS = [(.4, 0, 0), (-.3, 0, 0), (0, .2, 0), (0, 0, .5), (0, 0, -.5), (0, 0, .8), (.4, 0, .4), (.2, 0, 0), (0, 0, 0)]
 
 
 def measure(directory, slope, starts, seconds=6., settle=2.):

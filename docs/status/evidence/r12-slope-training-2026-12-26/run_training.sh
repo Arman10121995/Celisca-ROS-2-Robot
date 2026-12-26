@@ -1,6 +1,6 @@
 #!/bin/bash
 # Hill policies: the B2 from its own deployed policy, the Go2 from its rough-terrain run.
-# Measures the deployed policies first, then each trained one, on the same hills.
+# Measures the deployed policies (Go2: go2_moe_cts, its default, and two older ones) first, then each trained one, on the same hills.
 # run_training.sh [b2|go2 ...]; holds the physics lock, one policy at a time.
 cd /workspace/molar/ros_ws/bumperbot_ws
 E=docs/status/evidence/r12-slope-training-2026-12-26
@@ -14,7 +14,7 @@ for robot in ${@:-b2 go2}; do
   exec 9>/workspace/molar/robot_lab_runtime/physics-qualification.lock; flock 9
   case $robot in
     b2) base=$P/b2_robot_lab; name=unitree_b2; start="--init-onnx $base/policy.onnx --critic-warmup 50 --learning-rate 3e-4"; before=$base;;
-    go2) base=$P/go2_himloco; name=unitree_go2; start="--resume $T/go2_rough_r1/checkpoints/latest.pt"; before="$base $T/go2_rough_r1/policy";;
+    go2) base=$P/go2_himloco; name=unitree_go2; start="--resume $T/go2_rough_r1/checkpoints/latest.pt"; before="$P/go2_moe_cts $base $T/go2_rough_r1/policy";;
     *) echo "unknown $robot"; continue;;
   esac
   out=$T/${robot}_slopes_r1
