@@ -9,6 +9,9 @@ December 26 F100 update. [MuJoCo completed a scan-based placement](evidence/r143
 in 243.26 s. The stopped scan set the arm planner's planar base pose.
 The controller recorded 1,780 bilateral pad measurements and verified
 withdrawal. Height, pickup arm pose and safety checks use simulator data.
+[Gazebo Display](evidence/r143-pro630-f100-2026-11-20/README.md#harmonic-short-can)
+lost right pad contact while lifting the can. The new can-specific
+closure settings still need a live delivery.
 
 December 23 result reviewed December 26. [PyBullet delivered the short can](evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-short-can)
 in the walled lab in 507.22 s with a 42 mm lift. The GUI marks the recorded

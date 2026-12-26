@@ -230,6 +230,7 @@ class PickPlace(Node):
     min_close_pad_force = 0.
     close_preloads = None
     close_max_deflection = None
+    object_closure = None
 
     def __init__(self):
         super().__init__('urdf_pick_place')
@@ -287,11 +288,21 @@ class PickPlace(Node):
         if self.close_pad_force is not None:
             self.close_pad_force = float(self.close_pad_force)
             if (not self.spec.pad_geoms or not math.isfinite(self.close_pad_force)
-                    or self.close_pad_force < max(self.close_preloads.values(), default=self.min_close_pad_force)):
+                    or self.close_pad_force < self.min_close_pad_force):
                 raise ValueError('Force-limited closure needs calibrated pads and a load at least as high as the hold threshold')
         self.close_max_deflection = limit = self.config.get('close_max_deflection_rad')
         if limit is not None and (self.close_pad_force is None or not 0. < limit <= .05):
             raise ValueError('Shaft deflection limiting requires force-limited closure and 0–0.05 rad')
+        self.object_closure = self.config.get('bilateral_close_by_object', {})
+        for name, settings in self.object_closure.items():
+            target, lead = settings['force_n'], settings['max_deflection_rad']
+            if (limit is None or not limit <= lead <= .05 or not math.isfinite(target)
+                    or target < self.close_preloads.get(name, self.min_close_pad_force)):
+                raise ValueError('Invalid bilateral closure force or shaft deflection for ' + name)
+        if self.close_pad_force is not None and any(
+                self.close_pad_force < value and name not in self.object_closure
+                for name, value in self.close_preloads.items()):
+            raise ValueError('Closure force must reach the configured pre-lift pad load')
         self.base = tuple(float(self.get_parameter(k).value) for k in ('base_x', 'base_y', 'base_z', 'base_yaw'))
         self.object_shapes = {}
         self.object_collision_frames = {}
@@ -1617,7 +1628,16 @@ class PickPlace(Node):
             # The normal independent sample, alignment and coupling gates
             # still have to pass before this reference can be used for lift.
             reading = self._pad_check(self.task['object'])
-            if reading['passed'] and min(reading['pad_normal_force_n'].values()) >= self.close_pad_force:
+            target_force = self.close_pad_force
+            settings = (self.object_closure or {}).get(self.task['object'])
+            if settings:
+                # Only allow extra shaft travel against a two-sided load.
+                # Resume metering if a transient peak fades during settling.
+                goals = stage['fingers'] = stage.setdefault('planned_close', dict(goals))
+                target_force = settings['force_n']
+                if reading['passed']:
+                    limit = settings['max_deflection_rad']
+            if reading['passed'] and min(reading['pad_normal_force_n'].values()) >= target_force:
                 stage['fingers'] = dict(reference)
                 return reference
         error = goals[name]-reference[name]

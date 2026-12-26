@@ -1487,3 +1487,32 @@ def test_delivery_laser_anchors_both_arm_and_held_object(pick_place):
                   dict(pose=[.452, 1.51, 1.7]), dict(pose=[.452, 1.51, math.nan])]:
         with pytest.raises(ValueError, match='laser'):
             node._placement_base(dict(task, last_table_dock=dict(dock, **fault)))
+
+
+def test_round_can_only_uses_extra_deflection_with_both_pads_loaded(pick_place):
+    node = object.__new__(pick_place.PickPlace)
+    node.close_pad_force, node.min_pad_force = .7, .1
+    node.close_max_deflection = .026
+    node.object_closure = {'fetch_can': dict(force_n=1.65, max_deflection_rad=.04)}
+    node.spec = SimpleNamespace(aperture=[(0., 0.), (1., .10)])
+    node.measured = lambda: {'shaft': .52}
+    node.task = {'object': 'fetch_can'}
+    pads = dict(left=0., right=1.1)
+    node.state = {'grip_contacts': {'normal_force_n': {'fetch_can': pads, 'block': pads}}}
+    stage = dict(name='close', fingers={'shaft': .31})
+    for _ in range(10):
+        assert node._stage_fingers(stage)['shaft'] >= .494
+    pads['left'] = 1.1
+    for _ in range(4):
+        assert node._stage_fingers(stage)['shaft'] >= .48
+    assert stage['fingers'] == {'shaft': .31}
+    pads.update(left=1.7, right=1.8)
+    assert node._stage_fingers(stage)['shaft'] == pytest.approx(.48)
+    assert stage['fingers']['shaft'] == pytest.approx(.48)
+    pads['right'] = 0.
+    assert node._stage_fingers(stage)['shaft'] == pytest.approx(.494)
+    assert stage['fingers'] == {'shaft': .31}
+    node.task['object'] = 'block'
+    pads.update(left=1.1, right=1.1)
+    block = dict(name='close', fingers={'shaft': .31})
+    assert node._stage_fingers(block) == block['fingers'] == {'shaft': .52}

@@ -457,6 +457,10 @@ camera delivery still needs a live check.
    check the withdrawal measurement and make sure the can remains
    upright on the table. The block receipts only cover `fetch_block`.
 
+In **Gazebo Display**, watch the pad forces. The [first can lift](../status/evidence/r143-pro630-f100-2026-11-20/README.md#harmonic-short-can)
+stopped when the right pad lost contact. The revised grip requires
+1.35 N on each pad before lift. Treat this as an experiment.
+
 The [MuJoCo Navigation delivery](../status/evidence/r143-pro630-f100-2026-11-20/README.md#short-can-in-the-walled-room)
 took about four minutes on this Jetson. Look for three frames before
 driving, a fresh observation after docking, a lift over 40 mm and

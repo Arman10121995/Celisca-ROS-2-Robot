@@ -1453,3 +1453,18 @@ the user request, loaded Nav2 handoff and release.
 The pickup arm pose, chassis height, payload custody and safety checks
 still depend on simulator feedback. This run covers the new placement path
 once on MuJoCo. PyBullet's earlier result used the previous planner.
+
+## Harmonic short can
+
+[Gazebo Display on December 26](gazebo-display-can2-2026-12-26.json)
+failed in the walled can room on `a83d20f5`. Three overhead frames at
+10.8, 11.0 and 11.2 simulated seconds located the can. The measured
+lateral tool error fell from 7.25 to 1.24 mm. Closure produced 1.095 and
+1.107 N. During lift the right pad unloaded completely and the controller
+stopped. The last sample was about 22 mm above the initial height.
+
+The new Gazebo can settings request 1.65 N and require 1.35 N per pad
+through settling. Extra shaft deflection up to 0.040 rad is available
+only while both pads report the selected object. Losing contact returns
+the limit to 0.026 rad. Block settings and the contact-loss stop are
+unchanged. A full delivery under these settings remains unverified.

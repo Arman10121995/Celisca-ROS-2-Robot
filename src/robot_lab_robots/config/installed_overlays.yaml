@@ -150,6 +150,10 @@ robots:
           overhead_pickup: true
           close_pad_force_n: 0.7
           close_max_deflection_rad: 0.026
+          # A 1.10 N pinch lost the right contact before completing the lift.
+          min_close_pad_force_by_object_n: {fetch_can: 1.35}
+          bilateral_close_by_object:
+            fetch_can: {force_n: 1.65, max_deflection_rad: 0.04}
           retry_shifted_grasp: true
           mobile:
             hold_arm_on_fetch_start: true
