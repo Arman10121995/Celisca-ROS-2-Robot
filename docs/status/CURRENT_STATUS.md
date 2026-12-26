@@ -77,7 +77,9 @@ measured 1.000 RTF to three decimals for both Labbot and Bumperbot on
 CELISCA floor 1 and dataset hospital with the [experimental GUI option](../tutorials/gui-quickstart.md#experimental-mujoco-speed-option).
 Labbot initially measured 0.610 and 0.301 respectively. Two independent
 1,600-step Labbot replays matched motion, forces and contacts exactly.
-Neither replay scored a navigation goal. Moving trials are queued.
+The [moving trials](evidence/p4-static-flex-2026-12-26/README.md#moving-navigation-at-62f45550)
+measured 0.998911–1.000001 RTF. Both robots passed on CELISCA.
+Bumperbot passed on hospital. Labbot aborted both hospital goals.
 
 December 27 F100 update. [MuJoCo completed a two-table can delivery](evidence/r143-pro630-f100-2026-11-20/README.md#two-table-pickup-and-scan-based-placement)
 in 228.63 s with both laser plans verified. The delivery used simulator

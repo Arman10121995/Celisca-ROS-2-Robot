@@ -2151,9 +2151,13 @@ class MuJoCoSpawner(Node):
         if noslip_iterations >= 0:
             self._model.opt.noslip_iterations = noslip_iterations
             self.get_logger().info(f'MuJoCo NoSlip iterations: {noslip_iterations}')
-        implicit_wheels=parse_drive_config(self.get_parameter('drive_config').value).get('mujoco_implicit_wheel_control',False)
-        if not isinstance(implicit_wheels,bool):raise ValueError('mujoco_implicit_wheel_control must be a boolean')
-        if implicit_wheels:self._model.opt.integrator=int(mujoco.mjtIntegrator.mjINT_IMPLICITFAST)
+        implicit_wheels = parse_drive_config(self.get_parameter('drive_config').value).get(
+            'mujoco_implicit_wheel_control', False)
+        if not isinstance(implicit_wheels, bool):
+            raise ValueError('mujoco_implicit_wheel_control must be a boolean')
+        if implicit_wheels:
+            self._model.opt.integrator = int(mujoco.mjtIntegrator.mjINT_IMPLICITFAST)
+            self.get_logger().info('MuJoCo wheel control uses implicitfast integration')
         from robot_lab_utils.urdf_springs import joint_springs
         for name, spring in joint_springs(urdf).items():
             joint = mujoco.mj_name2id(self._model, mujoco.mjtObj.mjOBJ_JOINT, name)

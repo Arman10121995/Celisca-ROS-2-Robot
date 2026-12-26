@@ -76,3 +76,31 @@ as the sphere probe. Each recorded 1,598 reuse calls.
 The CELISCA robot remained on the separate floor. Only the sphere
 exercised mesh contacts on that map. The replays use scripted wheel
 commands and do not test navigation.
+
+## Moving Navigation at 62f45550
+
+[Four seed-1 missions](mission-clocks-2026-12-27.json) used the same
+experimental launch option and normal differential-drive profiles.
+The [clock tool](../../../../scripts/nav_clock_window.py) read the
+bag recorder timestamps from the first to last nonzero command. This
+includes the stop, replans and recoveries. Target errors below are
+Euclidean ground-truth distances at the end of each attempted goal.
+The acceptance test also checks heading, action outcome, settling
+and cancel response. All four stopped on cancellation.
+
+| World | Robot | Sim s | Wall s | RTF | Resume A | Near obstacle B | Mission |
+|---|---|---:|---:|---:|---:|---:|---|
+| CELISCA floor 1 | Labbot | 73.08 | 73.160 | 0.998911 | 0.099 m | 0.086 m | Pass |
+| CELISCA floor 1 | Bumperbot | 84.84 | 84.841 | 0.999992 | 0.030 m | 0.085 m | Pass |
+| Hospital | Labbot | 208.32 | 208.320 | 1.000001 | 0.192 m | 3.941 m | Both aborted |
+| Hospital | Bumperbot | 188.12 | 188.164 | 0.999768 | 0.078 m | 0.189 m | Pass |
+
+Labbot in the hospital finished the first attempt 54.11 degrees off
+heading. The progress checker aborted each goal. For ten seconds from
+simulation time 44 s, the trace has 200 angular commands at 20 Hz with
+an integrated request of approximately 0.88 rad. The measured heading
+changed about 0.02 rad. The cause needs a controlled comparison.
+All four runs logged increasing reuse counts. None logged the earlier
+renderer or GL context destruction errors after the cleanup change.
+The separate joy_teleop shutdown warning remains. Three clocks measured
+slightly below 1. These runs cannot establish a strict minimum RTF of 1.

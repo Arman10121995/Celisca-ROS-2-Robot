@@ -959,6 +959,10 @@ def _build_simulation_actions(context):
     # and the whole drive block (a car's steering too) as JSON; see
     # robot_lab_utils.drive_kinematics.
     drive_config = robot_config.get("drive", {}) or {}
+    if LaunchConfiguration('implicit_wheels', default='false').perform(context).lower() == 'true':
+        if _launch_value(context, 'simulator') != 'mujoco' or robot_model not in ('labbot', 'bumperbot'):
+            raise ValueError('implicit_wheels requires MuJoCo Labbot or Bumperbot')
+        drive_config = dict(drive_config, mujoco_implicit_wheel_control=True)
     if (mode_name == 'nav' and _launch_value(context, 'simulator') == 'pybullet'
             and robot_config.get('pybullet_nav_roller_anchors') is True):
         drive_config = dict(drive_config, pybullet_roller_anchors=True)
@@ -2233,6 +2237,8 @@ def generate_launch_description():
             description='Explicitly enable an installed exact-model experimental native policy in MuJoCo Display; default passive display remains.'),
         DeclareLaunchArgument('enable_native_articulation', default_value='false',
             description='Explicitly enable bounded authored native position actuators in MuJoCo Display.'),
+        DeclareLaunchArgument('implicit_wheels', default_value='false', choices=['true', 'false'],
+                              description='Use implicitfast wheel velocity integration on MuJoCo Labbot or Bumperbot'),
         DeclareLaunchArgument('static_flex_engine', default_value='false', choices=['true', 'false'],
                               description='Opt in to the local MuJoCo static mesh experiment'),
         DeclareLaunchArgument('allow_experimental_assets', default_value='false',
