@@ -119,6 +119,55 @@ class BaseMotionWindow:
         return self._moving
 
 
+class DriveHold:
+    """Hold envelope of a settled articulation for one stretch of driving.
+
+    A base that accelerates rocks the arm it carries: the PR2's shoulders
+    swing 0.01 rad on Isaac, faster than the 0.01 rad/s that counts as arm
+    motion, so the interlock stopped the base about once a second
+    (2026-12-26).  The poses are latched when driving starts with the arm at
+    rest.  A joint that then stays inside its deflection does not stop the
+    base; one that is slow enough never did.  A commanded arm still does,
+    and a rate joint keeps the ordinary rule.
+    """
+
+    DEFLECTION = .05        # rad, or .005 m for a slide
+    SLIDE_DEFLECTION = .005
+    GRIP_DEFLECTION = .008  # the F100's; fingers and couplings follow closely
+
+    def __init__(self, slides=()):
+        self.slides = set(slides)
+        self._centers = None
+
+    def reset(self):
+        self._centers = None
+
+    def update(self, contract, positions, requested, moving):
+        """The ``base_hold`` for this step, or None for the ordinary rule."""
+        if self._centers is None:
+            if not requested or moving or not contract.initialized or contract.base_inhibited:
+                return None
+            if any(abs(contract.targets[name]-contract.references[name]) > 1e-9
+                   for name in contract.commanded_joints):
+                return None   # an arm command accepted since the last step goes first
+            self._centers = {name: float(positions[name]) for name in contract.joints}
+        elif not requested and not moving:
+            self._centers = None
+            return None
+        return {name: self._limit(contract, name, center) for name, center in self._centers.items()}
+
+    def _limit(self, contract, name, center):
+        rate_joint = contract.joints[name]['mode'] != 'position'
+        if abs(contract._rate(name)) <= (.05 if rate_joint else .01):
+            return center, math.inf
+        if rate_joint:
+            return center, -1.
+        if name in self.slides:
+            return center, self.SLIDE_DEFLECTION
+        close = name in contract.grip or name in contract.couplings
+        return center, self.GRIP_DEFLECTION if close else self.DEFLECTION
+
+
 def effort_budget(feedforward, limit):
     """Finite feedforward and symmetric servo budget within one source limit."""
     if not math.isfinite(feedforward) or not math.isfinite(limit) or limit <= 0:

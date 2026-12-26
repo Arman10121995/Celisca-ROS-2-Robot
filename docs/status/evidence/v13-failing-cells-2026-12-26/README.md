@@ -268,7 +268,8 @@ order as above:
 | 0.4 | 0.29 | 0.215 |
 
 On MuJoCo the wheel servo was too weak for the wheels' own friction. Its gain
-is now 100 instead of 10. The Isaac cause is still open.
+is now 100 instead of 10. On Isaac the swaying arm probably keeps stopping the
+base ([cause, fix and queued round](../r36-isaac-drive-hold-2026-12-26/README.md)).
 [run_tiago_turns.sh](run_tiago_turns.sh) repeats the MuJoCo missions with seeds
 1 to 3 and tries six changes to the Isaac model one at a time. It is queued.
 

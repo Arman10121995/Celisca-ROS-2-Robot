@@ -288,8 +288,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     3 on Isaac, 2 of 3 on PyBullet and 0 of 3 on MuJoCo. The four failures ran
     without its navigation settings, which were not installed. The wrist rolls
     failed on MuJoCo and are changed. On Isaac it reaches about half the
-    commanded speed (open). A repeat is queued
-    ([results](docs/status/evidence/r36-pr2-drive-2026-12-26/README.md)).
+    commanded speed, because its swaying arms kept stopping the base; TIAGo
+    has the same fault. That is changed. Repeats are queued
+    ([results](docs/status/evidence/r36-pr2-drive-2026-12-26/README.md),
+    [Isaac cause](docs/status/evidence/r36-isaac-drive-hold-2026-12-26/README.md)).
   - **R2:** three upper-body models get servos on 18 joints each. The waist
     and neck use 100 N·m chosen by the lab, because the source gives a
     placeholder. The left foot gripper gets 3 joints on a stand

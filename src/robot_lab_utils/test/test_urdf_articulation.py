@@ -9,7 +9,7 @@ import pytest
 
 from robot_lab_utils.urdf_articulation import (
     ArticulationROS, URDFArticulation, add_mujoco_articulation_actuators, effort_budget,
-    BaseMotionWindow, gravity_feedforward, gravity_loads, measured_motion_rate,
+    BaseMotionWindow, DriveHold, gravity_feedforward, gravity_loads, measured_motion_rate,
 )
 
 
@@ -103,6 +103,51 @@ def test_owned_base_motion_requires_all_held_channels_inside_the_envelope(contro
     for _ in range(10):
         controller.step(position, velocity, .04, now=1., base_moving=True, base_hold=envelope)
     assert not controller.active and controller.base_inhibited
+
+
+def drive(controller, hold, position, velocity, requested=True, moving=False):
+    envelope = hold.update(controller, position, requested, moving)
+    controller.step(position, velocity, .04, now=1., base_moving=moving or envelope is not None, base_hold=envelope)
+    return envelope
+
+
+def test_a_held_arm_may_sway_while_the_base_drives(controller):
+    position, velocity = measurement(controller)
+    hold = DriveHold(['conveyor_lift_joint'])
+    for _ in range(10):
+        controller.step(position, velocity, .04, now=1.)
+    assert drive(controller, hold, position, velocity, requested=False) is None
+    assert drive(controller, hold, position, velocity) is not None
+    assert controller.holding and not controller.base_inhibited
+    # A 3 mm swing is faster than the 0.01 m/s that counts as motion.
+    for offset in (.003, -.003, .003, -.003):
+        position['conveyor_lift_joint'] = .2+offset
+        drive(controller, hold, position, velocity, moving=True)
+        assert controller.active and not controller.base_inhibited
+    position['conveyor_lift_joint'] = .21
+    drive(controller, hold, position, velocity, moving=True)
+    assert controller.base_inhibited
+    # A slow creep that ends up beyond the deflection never stopped the base.
+    for _ in range(12):
+        drive(controller, hold, position, velocity, moving=True)
+    assert not controller.active and not controller.base_inhibited
+
+
+def test_the_drive_hold_waits_for_a_settled_arm_and_ends_with_the_drive(controller):
+    position, velocity = measurement(controller)
+    hold = DriveHold(['conveyor_lift_joint'])
+    assert drive(controller, hold, position, velocity) is None   # nothing measured yet
+    for _ in range(10):
+        controller.step(position, velocity, .04, now=1.)
+    controller.heartbeat(1.)
+    assert controller.command({'plant_id': controller.plant_id, 'targets': {'conveyor_lift_joint': .4}}, now=1.)
+    assert drive(controller, hold, position, velocity) is None
+    assert controller.base_inhibited and controller.targets['conveyor_lift_joint'] == .4
+    controller.stop()
+    controller.step(position, velocity, .04, now=1.)
+    assert drive(controller, hold, position, velocity) is not None
+    assert drive(controller, hold, position, velocity, requested=False, moving=True) is not None
+    assert drive(controller, hold, position, velocity, requested=False) is None
 
 
 def test_watchdog_and_stop_capture_measurement_once_and_zero_roller(controller):

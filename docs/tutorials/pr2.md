@@ -3,7 +3,8 @@
 The PR2 has two arms, a lifting torso and a base on four steered casters. It
 can drive in any direction without turning first. Control is **experimental**.
 Driving passed on MuJoCo, PyBullet and Isaac, though on Isaac the robot reaches
-only about half the commanded speed. Navigation passed 3 of 3 on Isaac; MuJoCo
+only about half the commanded speed because its swaying arms keep stopping the
+base ([fix queued for a test](../status/evidence/r36-isaac-drive-hold-2026-12-26/README.md)). Navigation passed 3 of 3 on Isaac; MuJoCo
 and PyBullet are being repeated with the right settings
 ([status](../status/evidence/r36-pr2-drive-2026-12-26/README.md)).
 

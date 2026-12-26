@@ -84,7 +84,9 @@ sign flipping, so on average the joint stood still.
 
 **Speed on Isaac.** The base reached 0.135 of 0.24 m/s forward and 0.154 of
 0.3 m/s sideways. The drive check asks for half. MuJoCo and PyBullet reach
-over 90 % forward. TIAGo is also slow on Isaac. The cause is open.
+over 90 % forward. TIAGo is also slow on Isaac. The cause was found later: the
+swaying arm kept stopping the base
+([cause, fix and queued round](../r36-isaac-drive-hold-2026-12-26/README.md)).
 
 ## Repeat, fixed before any result
 

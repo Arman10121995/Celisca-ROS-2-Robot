@@ -416,6 +416,7 @@ class IsaacSpawner(Node):
         self._articulation_loads = {}
         self._articulation_armature = {}
         self._base_motion = None
+        self._drive_hold = None
         self._articulation_sim_time = None
         self._articulation_feedback_wall = -math.inf
         # URDF import: use the description's own <collision> geometry, as
@@ -649,9 +650,14 @@ class IsaacSpawner(Node):
                 self._articulation_sim_time = stamp
                 if art_dt > 0 or not self._articulation.contract.initialized:
                     self._articulation_grip_contacts = measured.get('grip_contacts')
+                    positions = dict(zip(names, measured['jpos']))
+                    moving = self._base_moving(measured)
+                    requested = not stale and any(
+                        abs(value) > 1e-6 for value in (twist.linear.x, twist.linear.y, twist.angular.z))
+                    hold = self._drive_hold.update(self._articulation.contract, positions, requested, moving)
                     articulation_targets = self._articulation.step(
-                        dict(zip(names, measured['jpos'])), dict(zip(names, measured['jvel'])), art_dt,
-                        base_moving=self._base_moving(measured))
+                        positions, dict(zip(names, measured['jvel'])), art_dt,
+                        base_moving=moving or hold is not None, base_hold=hold)
                 else:
                     articulation_targets = {kind: {name: value for name, value in self._articulation.contract.references.items()
                         if self._articulation.contract.joints[name]['mode'] == kind} for kind in ('position','velocity')}
@@ -935,7 +941,6 @@ class IsaacSpawner(Node):
             if not isinstance(source_losses, bool):
                 raise ValueError('isaac_source_joint_losses must be boolean')
             if source_losses:
-                import xml.etree.ElementTree as ET
                 source_tree = ET.fromstring(urdf_text)
                 for name in self._drive.wheel_joints:
                     joint = source_tree.find(f"joint[@name='{name}']")
@@ -962,7 +967,8 @@ class IsaacSpawner(Node):
             if articulation_config:
                 if self._policy_targets is not None:
                     raise ValueError('Articulation cannot share ownership with a learned policy')
-                from robot_lab_utils.urdf_articulation import ArticulationROS, BaseMotionWindow, URDFArticulation, gravity_loads
+                from robot_lab_utils.urdf_articulation import (
+                    ArticulationROS, BaseMotionWindow, DriveHold, URDFArticulation, gravity_loads)
                 config = json.loads(articulation_config)
                 _scale_position_drives(config)
                 self._articulation_armature = _isaac_joint_armature(config, urdf)
@@ -972,6 +978,9 @@ class IsaacSpawner(Node):
                 contract = URDFArticulation(config, urdf, str(model), symmetric_grip=config.get('isaac_symmetric_grip', False))
                 self._articulation = ArticulationROS(self, contract, urdf, str(model))
                 self._base_motion = BaseMotionWindow()
+                self._drive_hold = DriveHold(
+                    joint.get('name') for joint in ET.fromstring(urdf).findall('joint')
+                    if joint.get('type') == 'prismatic')
                 if contract.config.get('grip_contact_geoms'):
                     self._articulation_grip_contacts = None
                     self._articulation.grip_contacts = lambda: self._articulation_grip_contacts
@@ -1005,7 +1014,6 @@ class IsaacSpawner(Node):
         # Retain only their authored dissipative bearing damping/effort limits.
         passive_casters = {}
         if self._articulation is not None:
-            import xml.etree.ElementTree as ET
             for joint in ET.fromstring(self._urdf_text).findall('joint'):
                 name = joint.get('name', '')
                 if name.startswith('caster_') and joint.get('type') in ('continuous', 'revolute'):
@@ -1091,7 +1099,6 @@ class IsaacSpawner(Node):
         cfg['joint_springs'] = springs
         cfg['trace_links'] = [name for name in str(self.get_parameter('trace_links').value or '').split(',') if name]
         if getattr(self, '_track_config', None) and not robot_free:
-            import xml.etree.ElementTree as ET
             from robot_lab_utils.track_drive import TrackDrive, track_collisions
             track_collisions(urdf, self._track_config)        # every track link exists, with collisions
             tree = ET.fromstring(urdf)
@@ -1502,6 +1509,7 @@ class IsaacSpawner(Node):
                                 if self._articulation is not None:
                                     self._articulation.reset()
                                     self._articulation_sim_time = None
+                                    self._drive_hold.reset()
                                 self._pose_twist.reset()
                                 if self._drive.kind == "skid_steer":
                                     self._skid_pose_twist.reset()
