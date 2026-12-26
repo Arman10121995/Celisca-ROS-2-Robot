@@ -170,3 +170,7 @@ and 3/3 on Isaac ([receipt](../status/evidence/r59-uneven-nav2-2026-12-25/README
 The robot asks Nav2 for its paths first and refuses if one crosses ground
 steeper than the limit. A new nearly empty map needs its own AMCL file, like
 `mobile_fetch_lab_uneven.yaml` next to the open lab's.
+
+To carry the block through a door, use `mode:=nav` with
+`map_name:=mobile_fetch_lab_rooms`. The drop table stands in a second room
+behind a 1.0 m doorway. Its rounds have not run yet.

@@ -847,6 +847,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   With Nav2 driving, Stretch 3 passed 3/3 on each after its open-room AMCL settings
   were added for this map, and Nav2's paths are now checked for slope before the base
   moves; Nav2 does not plan around steep ground ([Nav2](docs/status/evidence/r59-uneven-nav2-2026-12-25/README.md)).
+  On 12-26 `mobile_fetch_lab_rooms` was added: two rooms joined by a 1.0 m doorway, so
+  Nav2 must carry the block through a door. Implemented, experimental; the Stretch 3 and
+  TIAGo rounds are queued ([run script](docs/status/evidence/r59-rooms-fetch-2026-12-26/run_all.sh)).
   [Receipt](docs/status/evidence/r59-stretch-grasp-2026-12-19/README.md#nav2-transit-in-a-walled-lab-33-pybullet-33-isaac-resultsfetch-nav2-walled).
 - **Have:** native Stretch / Stretch 3 navigation plus taught articulation
   (`native_mobile_control.py`, `native_mobile_workflow.launch.py`,
