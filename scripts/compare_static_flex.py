@@ -20,8 +20,17 @@ def world(path):
     root = ET.parse(path).getroot()
     for mesh in root.findall('asset/mesh'):
         mesh.set('file', str((path.parent / mesh.get('file')).resolve()))
-        mesh.set('maxhullvert', '4')
-    if not add_static_mesh_collisions(root):
+    # Imported Gazebo worlds can contain Collada. Stage them just as the
+    # bridge does, before deriving flex triangles or compiling the model.
+    if any(Path(mesh.get('file')).suffix.lower() not in {'.obj', '.stl', '.msh'}
+           for mesh in root.findall('asset/mesh')):
+        from robot_lab_mujoco.mujoco_spawner import _stage_world_meshes
+        root = ET.fromstring(_stage_world_meshes(ET.tostring(root, encoding='unicode')))
+    else:
+        for mesh in root.findall('asset/mesh'):
+            mesh.set('maxhullvert', '4')
+        add_static_mesh_collisions(root)
+    if root.find('deformable/flex') is None:
         raise ValueError('Pass a flattened Robot Lab world with collidable mesh geometry')
     # Place a free probe on the largest triangle. Test a real flex contact,
     # even when the map has a separate flat floor underneath.
