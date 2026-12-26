@@ -18,8 +18,10 @@ are not part of this repository.
   files, so the vertex positions were compared as well.
 - **World models:** every file in the archives was hashed and compared with
   the full history of nine public repositories. Models with more than half
-  their files unmatched were then looked up **by name only** on Gazebo Fuel.
-  [world_models.json](world_models.json) has the result for each model.
+  their files unmatched were then looked up by name on Gazebo Fuel
+  ([world_models.json](world_models.json)), and their files compared with the
+  published versions there, ignoring Windows line endings
+  ([hospital_fuel.json](hospital_fuel.json), [factory_fuel.json](factory_fuel.json)).
 
 The scripts are in [tools/](tools/).
 
@@ -53,8 +55,8 @@ Inc." All 21 meshes of the lab's revision are byte-identical there.
 | Small house | 395 of 396 | AWS RoboMaker small house: MIT-0 | Resolved except one world file |
 | Bookstore | 204 of 205 | AWS RoboMaker bookstore: MIT-0; TurtleBot3 models: Apache-2.0 | Resolved except one world file |
 | Office | 228 of 229 | OSRF ServiceSim: Apache-2.0 | Resolved except one world file |
-| Hospital | 278 of 1002 | 37 models from AWS RoboMaker: MIT-0. `TrolleyBox1` is also in NIST ARIAC (terms mixed, see factory). 60 more have a Fuel model of the same name under CC BY 4.0, and one under CC0 | Name match only for those 61, so compare the files before redistributing. `HOSPI` was not found |
-| Factory | 151 of 204 | Gazebo model database: CC BY 3.0. NIST ARIAC: mixed (package tags Apache 2.0, BSD or TODO, depending on the branch). TurtleBot3: Apache-2.0 | 14 models not traced |
+| Hospital | all except the 14 of `HOSPI`, of 1002 | 37 models from AWS RoboMaker: MIT-0. 62 models by Open Robotics on Gazebo Fuel, every file equal to a published version: 61 CC BY 4.0, `Male visitor` CC0 | Resolved except `HOSPI` (author Roselle Carmen, Open Robotics; not found on Fuel) |
+| Factory | 159 of 204 | Gazebo model database: CC BY 3.0. `part1` to `part4` on Gazebo Fuel: CC BY 4.0. NIST ARIAC: mixed (package tags Apache 2.0, BSD or TODO, depending on the branch). TurtleBot3: Apache-2.0 | 10 models not traced |
 | Experiment rooms, dynamic world | 0 of 29 | Made by the dataset's author | **No licence** |
 
 The dataset's author states no licence for the world files they wrote
@@ -73,5 +75,6 @@ Apache-2.0 and `gazebo_examples` Apache-2.0.
 3. **Robonaut 2 and Valkyrie:** NASA's original licence text cannot be checked.
 4. **UR5, UR10, PR2 and Ginger:** only a `BSD` tag, without a licence text or a
    copyright line to reproduce.
-5. **Hospital and factory:** 61 models matched by name only and 15 not traced;
-   the factory's ARIAC models need checking one by one.
+5. **Hospital and factory:** `HOSPI` and 10 factory models (conveyor belts,
+   shipping containers, drones and the closed box) are not traced. The factory
+   models that match NIST ARIAC need their terms checked one by one.
