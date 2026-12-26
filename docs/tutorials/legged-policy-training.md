@@ -110,6 +110,7 @@ default:
 | Rough terrain | `--terrain rough` (`--roughness 0.03`) | A smooth random heightfield of ±3 cm bumps (0.3-1.2 m wavelengths), flat within 1 m of the spawn |
 | Observation noise | `--obs-noise 1` | legged_gym's uniform noise on angular velocity, gravity, joint positions and velocities |
 | Stairs curriculum | `--terrain stairs --curriculum` (GUI: **Stairs curriculum**) | Pyramid stairs with 0.3 m treads, ten steps up and then down, starting 1 m from a flat spawn. Every 10 iterations, the rise goes up 10 % of the 2–18 cm range when the robots' mean finishing distance from the spawn exceeds 3 m, and down 5 % when it is under 1.5 m (legged_gym's terrain curriculum) |
+| Hills curriculum | `--terrain slopes --slope-deg 25 --curriculum` (GUI: **Hills curriculum**) | Smooth hills 4–12 m long, flat at the centre. 80 % of the episodes start on the hills at a random place and heading, standing square to the ground. The steepest slope grows and shrinks with the same distance rule as the stairs |
 | Quieter start (flag only) | `--init-std 0.4` | Initial action noise. The default is 1. The Barkours did not learn with the default |
 | Slow commands (flags only) | `--tracking-variance 0.04 --single-axis 0.4 --slow-share 0.5` | With the default tolerance of 0.25, a robot that stands still under a 0.25 m/s command still earns 78 % of the tracking reward, so it may not move. Use a small tolerance as a second stage, with `--resume` from a policy that already walks. `--single-axis` is the share of commands on one axis: pure turns, sideways or straight. `--slow-share` is the share of commands scaled down to 15 to 50 %. Add `--entropy 0`, so that the exploration noise shrinks and does not do the stepping for the policy |
 
@@ -242,10 +243,8 @@ just before a riser.
 
 - Training is CPU-only on this host: torch's CUDA build does not run on the
   Orin. A useful walk needs hours; `stand` needs minutes.
-- Randomisation, rough terrain and noise are optional; the first run with
-  randomisation and noise (`go2_walk_r2`) is in progress. There is no terrain curriculum (stairs, slopes) and no
-  latency model. A policy may fit the MuJoCo plant and fail in Gazebo or
-  Isaac.
+- Randomisation, terrain, noise and delay are optional. A policy may fit the
+  MuJoCo plant and fail in Gazebo or Isaac.
 - The launch checks that a policy belongs to its robot, but not that it
   works. Measure a trained policy (`sim_drive_check.py`, the mission
   screens) before relying on it. The Stop, command-loss and neutral paths

@@ -240,6 +240,20 @@ def test_rough_terrain_is_smooth_bounded_and_flat_at_the_spawn():
     assert not np.array_equal(heights, rough_terrain_heights(seed=5, roughness=0.03))
 
 
+def test_slopes_are_smooth_reach_the_asked_grade_and_are_flat_at_the_spawn():
+    from robot_lab_adapter.legged_training import (SLOPE_HALF_RELIEF_M, TERRAIN_RESOLUTION_M,
+                                                   slopes_terrain_heights)
+    heights = slopes_terrain_heights(seed=4, slope_deg=20.0)
+    grade = np.hypot(*np.gradient(heights, TERRAIN_RESOLUTION_M))
+    assert np.degrees(np.arctan(grade.max())) == pytest.approx(20.0, abs=0.01)
+    assert np.mean(grade > np.tan(np.radians(5.0))) > 0.5, 'most of the ground is a slope'
+    assert np.abs(heights).max() <= SLOPE_HALF_RELIEF_M
+    axis = (np.arange(heights.shape[0]) - heights.shape[0] // 2) * TERRAIN_RESOLUTION_M
+    assert np.all(heights[np.hypot(axis[:, None], axis[None, :]) <= 0.99] == 0.0)
+    # Hills, not steps: the grade itself changes slowly.
+    assert np.abs(np.diff(grade, axis=0)).max() < 0.1
+
+
 @pytest.fixture(scope='module')
 def go2_rough_env():
     pytest.importorskip('mujoco')
@@ -647,3 +661,33 @@ def test_op3_moves_only_its_legs(tmp_path):
     contract = PolicyContract.load(write_template('menagerie_robotis_op3', tmp_path / 'lab_op3'))
     moving = {name for name, scale in zip(contract.training_joint_names(), contract.action_scale) if scale}
     assert len(moving) == 12 and not any('sho' in name or 'el' in name or 'head' in name for name in moving)
+
+
+def test_slope_episodes_start_square_to_the_hill_and_stand():
+    import mujoco
+    env = _env('unitree_b2', terrain='slopes', slope_deg=20.0)
+    states = env._reset_state(40)
+    qpos, _ = env._split(states)
+    away = np.hypot(qpos[:, 0], qpos[:, 1]) > 0.5
+    assert 20 <= away.sum() < 40, 'most start on the hills, some on the flat pad'
+    tilts = []
+    for q in qpos[away]:
+        up = np.zeros(9)
+        mujoco.mju_quat2Mat(up, q[3:7])
+        up = up.reshape(3, 3)[:, 2]
+        foot = q[None, :2] - up[None, :2] * (env.spawn_height + 0.02)
+        assert np.dot(up, env.terrain_normal(foot)[0]) > 0.999
+        assert q[2] - up[2] * (env.spawn_height + 0.02) == pytest.approx(env.terrain_height(foot)[0], abs=0.03)
+        tilts.append(np.degrees(np.arccos(min(1.0, up[2]))))
+    assert max(tilts) > 8.0
+    for _ in range(int(round(1.0 / env.dt))):
+        _, _, _, info = env.step(np.zeros((2, 12)))
+        assert not np.any(info['fallen'])
+    assert env.set_terrain_level(0.5) == pytest.approx(10.3, abs=0.1)
+    assert env.model.hfield_data.min() >= 0.0 and env.model.hfield_data.max() <= 1.0
+
+
+def test_the_b2_walks_on_its_publishers_weights():
+    from robot_lab_adapter.legged_training import TASKS, WALK_REWARDS
+    rewards = dict(TASKS['walk'].rewards, **WALK_REWARDS['unitree_b2'])
+    assert rewards['torques'] == -1e-5 and rewards['termination'] == TASKS['walk'].rewards['termination']

@@ -47,6 +47,8 @@ def test_helpers_build_the_trainer_command_and_summaries(tmp_path):
     assert '--randomize' in command and command[command.index('--terrain') + 1] == 'rough'
     assert command[command.index('--latency-ms') + 1] == '20'
     assert command[command.index('--obs-noise') + 1] == '1' and command[-2:] == ['--resume', 'x.pt']
+    command = trainer_command('unitree_b2', 'walk', 64, 20, 24, 1e-3, 4, run, slopes=True)
+    assert command[command.index('--terrain') + 1] == 'slopes' and '--curriculum' in command
     # A live trainer started elsewhere (ros2 run ... legged-train) is found by its run.json PID.
     import subprocess
     import sys

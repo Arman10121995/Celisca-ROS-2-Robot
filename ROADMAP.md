@@ -1858,7 +1858,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **Have:**
   - The GUI Training page and `legged-train` (PPO, ONNX export) for Go2, A1 and B2.
   - Tasks: walk, turn_in_place, stand, push_recovery; randomisation,
-    rough terrain, noise and actuation delay.
+    rough terrain, stairs, hills (`--terrain slopes`, 2026-12-26), noise and actuation delay.
   - `go2_walk_r1`–`r3` pass drive screens on three backends.
   - [Guide](docs/tutorials/legged-policy-training.md).
 - **Remaining implementation:**

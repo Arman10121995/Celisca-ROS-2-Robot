@@ -25,13 +25,15 @@ Options for transfer beyond the nominal plant (all off by default):
 ``Randomization`` (floor friction, added base mass and motor strength, one
 of K model variants per episode), ``terrain='rough'`` (a smooth random
 heightfield, flat around the spawn), ``terrain='stairs'`` (pyramid stairs
-of 0.3 m treads rising from a flat spawn) and ``obs_noise`` (legged_gym's
+of 0.3 m treads rising from a flat spawn), ``terrain='slopes'`` (smooth
+hills up to ``slope_deg``, most episodes starting on a slope) and ``obs_noise`` (legged_gym's
 per-term observation noise) and ``latency_s`` (an actuation delay drawn
 per episode, 0 to ``latency_s``: the previous targets hold for that many
 physics substeps of each policy step, at most one policy step).
 ``set_terrain_level(level)`` (0–1) rewrites the heightfield of every model
 copy: rough relief scales with the level, stair rise goes from 2 cm to
-``STAIR_MAX_RISE_M``. The trainer's curriculum drives it.
+``STAIR_MAX_RISE_M``, the steepest slope from level to ``slope_deg``. The
+trainer's curriculum drives it.
 
 This is a training tool, not an evaluation of any robot: a trained policy
 needs its own measured runs before any claim.
@@ -84,6 +86,11 @@ def robot_profiles():
 # Leaf bodies with these names are the feet (the Go2W wheels, the G1 ankle
 # roll links); without any, the leaf bodies with a collision sphere are.
 FOOT_NAME = re.compile(r'foot$|ankle|ank_roll', re.IGNORECASE)
+# Published walk weights for provisioned robots the shared ones do not fit. The
+# 60 kg B2 would drown in the Go2-sized torque penalty: robot_lab's own weights
+# (config/quadruped/unitree_b2/rough_env_cfg.py), its stand_still at the ANYmal's -0.5.
+WALK_REWARDS = {'unitree_b2': dict(tracking_lin_vel=3.0, tracking_ang_vel=1.5, torques=-1e-5, dof_acc=-1e-7,
+                                   stand_still_without_cmd=-0.5)}
 DEVIATION_JOINT = re.compile(r'hip_yaw|hip_roll|ankle_roll|shoulder|elbow')
 BIPED_AIR_TIME_S = 0.5
 
@@ -193,6 +200,13 @@ TERRAIN_FLAT_RADIUS_M = 1.0
 # standstill, which spawning on the flat pad never produced (2026-11-18).
 RISER_START_FRACTION = 0.3
 RISER_START_BACK_M = 0.3      # base this far before the riser
+# Hills as in the generated worlds (min_wavelength_m 4). Starting only on the flat
+# pad would leave turns on the spot and slow commands without any slope.
+SLOPE_MIN_WAVELENGTH_M = 4.0
+SLOPE_MAX_WAVELENGTH_M = 12.0
+SLOPE_HALF_RELIEF_M = 4.0
+SLOPE_START_FRACTION = 0.8    # the rest start on the flat pad
+SLOPE_START_MARGIN_M = 6.0    # from the edge of the heightfield
 
 
 def rough_terrain_heights(seed, roughness=0.03, half_size=TERRAIN_HALF_SIZE_M,
@@ -227,6 +241,23 @@ def stairs_terrain_heights(rise, tread=STAIR_TREAD_M, half_size=TERRAIN_HALF_SIZ
     return rise * np.maximum(0., level)
 
 
+def slopes_terrain_heights(seed, slope_deg=25.0, half_size=TERRAIN_HALF_SIZE_M, resolution=TERRAIN_RESOLUTION_M,
+                           flat_radius=TERRAIN_FLAT_RADIUS_M):
+    """Smooth hills whose steepest grade is ``slope_deg``, flat (0) near the origin."""
+    cells = int(round(2 * half_size / resolution)) + 1
+    frequency = np.hypot(np.fft.fftfreq(cells, resolution)[:, None], np.fft.rfftfreq(cells, resolution)[None, :])
+    band = (frequency >= 1 / SLOPE_MAX_WAVELENGTH_M) & (frequency <= 1 / SLOPE_MIN_WAVELENGTH_M)
+    spectrum = np.fft.rfft2(np.random.default_rng(seed).standard_normal((cells, cells)))
+    # Amplitude ~ wavelength: every wavelength adds the same grade.
+    heights = np.fft.irfft2(spectrum * band / np.maximum(frequency, 1e-9), s=(cells, cells))
+    heights -= heights[cells // 2, cells // 2]
+    axis = np.linspace(-half_size, half_size, cells)
+    ramp = np.clip((np.hypot(axis[:, None], axis[None, :]) - flat_radius) / SLOPE_MIN_WAVELENGTH_M, 0.0, 1.0)
+    heights *= ramp * ramp * (3 - 2 * ramp)
+    heights *= math.tan(math.radians(slope_deg)) / np.hypot(*np.gradient(heights, resolution)).max()
+    return heights * min(1.0, SLOPE_HALF_RELIEF_M / np.abs(heights).max())
+
+
 def _package_map(urdf):
     from ament_index_python.packages import get_package_share_directory
     names = set(re.findall(r"package://([^/]+)/", urdf)) | set(re.findall(r"\$\(find\s+([^)]+)\)", urdf))
@@ -258,8 +289,8 @@ def template_directory(robot):
 def build_model_xml(robot, contract, armature=0.01, terrain='flat', roughness=0.03):
     """MJCF of *robot* on a floor with the contract's in-step PD actuators.
 
-    ``terrain='rough'`` replaces the plane by a heightfield whose heights the
-    environment writes after compiling (rough_terrain_heights).
+    ``terrain='rough'`` or ``'slopes'`` replaces the plane by a heightfield whose
+    heights the environment writes after compiling (*_terrain_heights).
 
     The URDF import, mesh staging and PD actuators are the MuJoCo bridge's
     own (robot_lab_mujoco.mujoco_spawner / joint_pd); foot touch sensors are
@@ -301,21 +332,22 @@ def build_model_xml(robot, contract, armature=0.01, terrain='flat', roughness=0.
                       size='%g %g %g 0.1' % (TERRAIN_HALF_SIZE_M, TERRAIN_HALF_SIZE_M, STAIR_MAX_RISE_M * STAIR_STEPS))
         ET.SubElement(worldbody, 'geom', name='training_floor', type='hfield', hfield='training_terrain',
                       pos='0 0 0', friction='1 0.005 0.0001')
-    elif terrain == 'rough':
+    elif terrain in ('rough', 'slopes'):
+        half_relief = SLOPE_HALF_RELIEF_M if terrain == 'slopes' else roughness
         asset = root.find('asset')
         if asset is None:
             asset = ET.SubElement(root, 'asset')
         cells = int(round(2 * TERRAIN_HALF_SIZE_M / TERRAIN_RESOLUTION_M)) + 1
-        # Data in [0, 1] spans 2 * roughness, centred on z = 0.
+        # Data in [0, 1] spans 2 * half_relief, centred on z = 0.
         ET.SubElement(asset, 'hfield', name='training_terrain', nrow=str(cells), ncol=str(cells),
-                      size='%g %g %g 0.1' % (TERRAIN_HALF_SIZE_M, TERRAIN_HALF_SIZE_M, 2 * roughness))
+                      size='%g %g %g 0.1' % (TERRAIN_HALF_SIZE_M, TERRAIN_HALF_SIZE_M, 2 * half_relief))
         ET.SubElement(worldbody, 'geom', name='training_floor', type='hfield', hfield='training_terrain',
-                      pos='0 0 %g' % -roughness, friction='1 0.005 0.0001')
+                      pos='0 0 %g' % -half_relief, friction='1 0.005 0.0001')
     elif terrain == 'flat':
         ET.SubElement(worldbody, 'geom', name='training_floor', type='plane', size='100 100 0.1',
                       friction='1 0.005 0.0001')
     else:
-        raise ValueError('terrain must be flat, rough or stairs, not %r' % terrain)
+        raise ValueError('terrain must be flat, rough, slopes or stairs, not %r' % terrain)
     # A native model's default class may switch contacts off for every geom without a class.
     worldbody.find("geom[@name='training_floor']").attrib.update(contype='1', conaffinity='1')
     return ET.tostring(root, encoding='unicode')
@@ -410,7 +442,7 @@ class LeggedTrainingEnv:
     def __init__(self, robot, task='walk', num_envs=256, seed=0, threads=None, episode_s=20.0,
                  model_xml=None, randomization: Optional[Randomization] = None, terrain='flat',
                  roughness=0.03, obs_noise=0.0, latency_s=0.0, height_scan=False,
-                 riser_start=RISER_START_FRACTION):
+                 riser_start=RISER_START_FRACTION, slope_deg=25.0):
         import mujoco
         self.mujoco = mujoco
         self.robot = robot
@@ -418,7 +450,7 @@ class LeggedTrainingEnv:
         # A template from a published configuration brings that configuration's
         # reward weights for the walk tasks (legged_gym ANYmal: its 30 kg robot
         # would otherwise drown in the Go2-sized torque penalty, 2026-11-18).
-        template = _TEMPLATES.get(robot, {})
+        template = _TEMPLATES.get(robot) or dict(walk_rewards=WALK_REWARDS.get(robot, {}))
         if task == 'walk':
             import dataclasses
             # walk_rewards adjusts the trainer's weights; walk_task replaces whole fields of the task.
@@ -434,9 +466,11 @@ class LeggedTrainingEnv:
         self.num_envs = int(num_envs)
         self.rng = np.random.default_rng(seed)
         self.heights = None
-        self._relief = rough_terrain_heights(seed, 1.) if terrain == 'rough' else None
+        self.slope_deg = float(slope_deg)
+        self._relief = (rough_terrain_heights(seed, 1.) if terrain == 'rough' else
+                        slopes_terrain_heights(seed, self.slope_deg) if terrain == 'slopes' else None)
         self.terrain_level = 1.
-        if terrain in ('rough', 'stairs'):
+        if terrain != 'flat':
             self._write_terrain([self.model])
         c = self.contract
         self.dt = c.dt * c.decimation
@@ -543,6 +577,9 @@ class LeggedTrainingEnv:
         if self.terrain == 'rough':
             self.heights = self._relief * self.roughness * self.terrain_level
             data = (self.heights.T + self.roughness) / (2 * self.roughness)
+        elif self.terrain == 'slopes':
+            self.heights = self._relief * self.terrain_level
+            data = (self.heights.T + SLOPE_HALF_RELIEF_M) / (2 * SLOPE_HALF_RELIEF_M)
         else:
             rise = .02 + self.terrain_level * (STAIR_MAX_RISE_M - .02)
             self.heights = stairs_terrain_heights(rise)
@@ -551,11 +588,13 @@ class LeggedTrainingEnv:
             model.hfield_data[:] = data.ravel()
 
     def set_terrain_level(self, level):
-        """Curriculum level 0–1 for rough/stairs terrain; returns the stair rise or relief (m)."""
-        if self.terrain not in ('rough', 'stairs'):
+        """Curriculum level 0–1; returns the stair rise or relief (m), or the steepest slope (deg)."""
+        if self.terrain == 'flat':
             return 0.
         self.terrain_level = float(min(1., max(0., level)))
         self._write_terrain(self.models)
+        if self.terrain == 'slopes':
+            return math.degrees(math.atan(self.terrain_level * math.tan(math.radians(self.slope_deg))))
         return (.02 + self.terrain_level * (STAIR_MAX_RISE_M - .02) if self.terrain == 'stairs'
                 else self.roughness * self.terrain_level)
 
@@ -567,6 +606,13 @@ class LeggedTrainingEnv:
         index = np.clip(np.rint((np.asarray(xy) + TERRAIN_HALF_SIZE_M) / TERRAIN_RESOLUTION_M).astype(int),
                         0, cells - 1)
         return self.heights[index[:, 0], index[:, 1]]
+
+    def terrain_normal(self, xy):
+        """Unit floor normals under (N, 2) world points."""
+        step = np.eye(2) * 2 * TERRAIN_RESOLUTION_M
+        slope = [(self.terrain_height(xy + s) - self.terrain_height(xy - s)) / (4 * TERRAIN_RESOLUTION_M) for s in step]
+        normal = np.stack([-slope[0], -slope[1], np.ones(len(xy))], axis=1)
+        return normal / np.linalg.norm(normal, axis=1, keepdims=True)
 
     # --- state -------------------------------------------------------------
     def _fallen_pool(self):
@@ -622,6 +668,16 @@ class LeggedTrainingEnv:
                 yaw = side + self.rng.uniform(-0.2, 0.2)
                 data.qpos[0:3] = (x, y, ground + self.spawn_height + 0.02)
             data.qpos[3:7] = (math.cos(yaw / 2), 0.0, 0.0, math.sin(yaw / 2))
+            if self.terrain == 'slopes' and self.rng.random() < SLOPE_START_FRACTION:
+                # Anywhere on the hills, standing square to the ground.
+                reach = TERRAIN_HALF_SIZE_M - SLOPE_START_MARGIN_M
+                xy = self.rng.uniform(-reach, reach, (1, 2))
+                normal = self.terrain_normal(xy)[0]
+                data.qpos[0:3] = (*xy[0], self.terrain_height(xy)[0])
+                data.qpos[0:3] += normal * (self.spawn_height + 0.02)
+                # Shortest rotation from z to the normal, after the yaw.
+                tilt = np.array([1 + normal[2], -normal[1], normal[0], 0.0])
+                mujoco.mju_mulQuat(data.qpos[3:7], tilt / np.linalg.norm(tilt), data.qpos[3:7].copy())
             data.qpos[self.qpos_index] = c.default_dof_pos + self.rng.uniform(-0.1, 0.1, c.num_dofs)
             data.qvel[0:6] = self.rng.uniform(-0.2, 0.2, 6)
             data.ctrl[self.actuator_index] = np.where(self.wheels, 0.0, c.default_dof_pos)

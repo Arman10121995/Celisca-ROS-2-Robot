@@ -105,7 +105,7 @@ def train(args):
                             randomization=Randomization(**randomization) if args.randomize else None,
                             terrain=args.terrain, roughness=args.roughness, obs_noise=args.obs_noise,
                             latency_s=args.latency_ms / 1000.0, height_scan=args.height_scan,
-                            riser_start=args.riser_start)
+                            riser_start=args.riser_start, slope_deg=args.slope_deg)
     tracking = {key: value for key, value in (('tracking_variance', args.tracking_variance),
                                               ('single_axis', args.single_axis),
                                               ('slow_share', args.slow_share)) if value is not None}
@@ -132,7 +132,7 @@ def train(args):
     run = dict(robot=args.robot, task=args.task, envs=args.envs, steps=args.steps,
                iterations=args.iterations, learning_rate=args.learning_rate, desired_kl=args.desired_kl, seed=args.seed,
                episode_s=args.episode_s, randomize=bool(args.randomize), terrain=args.terrain,
-               roughness=args.roughness, obs_noise=args.obs_noise, latency_ms=args.latency_ms, obs_dim=env.obs_dim, act_dim=env.act_dim, hidden=list(hidden),
+               roughness=args.roughness, slope_deg=args.slope_deg, obs_noise=args.obs_noise, latency_ms=args.latency_ms, obs_dim=env.obs_dim, act_dim=env.act_dim, hidden=list(hidden),
                height_scan=bool(args.height_scan), riser_start=args.riser_start,
                name=name, revision=_revision(), template=env.template, policy_period_s=env.dt,
                init_onnx=args.init_onnx or None, init_std=init_std,
@@ -169,7 +169,7 @@ def train(args):
     if args.curriculum:
         env.set_terrain_level(level)
     for iteration in range(start_iteration + 1, start_iteration + args.iterations + 1):
-        # Curriculum. Rough: relief grows linearly with training progress. Stairs:
+        # Curriculum. Rough: relief grows linearly with training progress. Stairs, slopes:
         # legged_gym's terrain curriculum against the commanded distance: raise the
         # rise when robots' paths cover at least 80 % of what their commands asked for,
         # lower it below 40 %. (A fixed 3 m from spawn left the rise at 4.4 cm for
@@ -178,7 +178,7 @@ def train(args):
         if args.curriculum and args.terrain == 'rough':
             level = (iteration - start_iteration - 1) / max(1, total_iters - 1)
             env.set_terrain_level(level)
-        elif args.curriculum and args.terrain == 'stairs' and iteration % 10 == 0 and len(distances) >= 50:
+        elif args.curriculum and args.terrain in ('stairs', 'slopes') and iteration % 10 == 0 and len(distances) >= 50:
             mean = float(np.mean(distances[-200:]))
             level = min(1., level + .1) if mean > .8 else max(0., level - .05) if mean < .4 else level
             env.set_terrain_level(level)
@@ -232,7 +232,7 @@ def evaluate(args):
     robot = contract.source['profile']
     policy = LeggedPolicy(contract, model_path=str(directory / 'policy.onnx'))
     env = LeggedTrainingEnv(robot, args.task, 1, seed=args.seed, threads=1, episode_s=1e9,
-                            terrain=args.terrain, roughness=args.roughness,
+                            terrain=args.terrain, roughness=args.roughness, slope_deg=args.slope_deg,
                             height_scan=contract.height_scan is not None)
     commands = [tuple(float(v) for v in item.split(',')) for item in args.commands.split(';') if item.strip()]
     phases = []
@@ -300,10 +300,11 @@ def main(argv=None):
     t.add_argument('--device', default='cpu')
     t.add_argument('--randomize', action='store_true',
                    help='per-episode friction, added base mass and motor strength')
-    t.add_argument('--terrain', choices=('flat', 'rough', 'stairs'), default='flat')
+    t.add_argument('--terrain', choices=('flat', 'rough', 'slopes', 'stairs'), default='flat')
     t.add_argument('--roughness', type=float, default=0.03, help='rough terrain height range (+- m)')
+    t.add_argument('--slope-deg', type=float, default=25.0, help='steepest grade of the slopes terrain')
     t.add_argument('--curriculum', action='store_true',
-                   help='gradually increase roughness from 0 to --roughness over training')
+                   help='start easy: roughness grows over training; stairs and slopes as the robots keep up')
     t.add_argument('--obs-noise', type=float, default=0.0, help='observation noise level (1: legged_gym)')
     t.add_argument('--latency-ms', type=float, default=0.0,
                    help='largest actuation delay, drawn per episode (at most one policy step)')
@@ -334,8 +335,9 @@ def main(argv=None):
     v.add_argument('--commands', default='0.5,0,0;0,0,0.8;0,0,0')
     v.add_argument('--seconds', type=float, default=6.0)
     v.add_argument('--seed', type=int, default=3)
-    v.add_argument('--terrain', choices=('flat', 'rough', 'stairs'), default='flat')
+    v.add_argument('--terrain', choices=('flat', 'rough', 'slopes', 'stairs'), default='flat')
     v.add_argument('--roughness', type=float, default=0.03)
+    v.add_argument('--slope-deg', type=float, default=25.0)
     v.add_argument('--out', default='')
     args = parser.parse_args(argv)
     if args.command == 'train':
