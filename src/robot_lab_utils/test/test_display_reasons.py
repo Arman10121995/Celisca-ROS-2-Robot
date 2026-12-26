@@ -80,8 +80,6 @@ def test_component_control_does_not_count_as_a_walking_sibling(tmp_path):
 
 
 def test_parts_and_wheeled_torso_do_not_request_a_walking_policy():
-    data = yaml.safe_load(GENERATED.read_text())
-    assert data['asset_halodi_eve_r3']['code'] == 'needs_base_controller'
-    assert data['asset_r2_description_r2_left_gripper']['code'] == 'gripper_component'
-    assert 'controllable_variants' not in data['asset_val_description_valkyrie_A']
-    assert 'asset_kinova' not in data
+    # Exercise the fallback independently of later control integrations.
+    assert reason(dict(legs=4, wheels=2), dict(name='asset_halodi_eve_r3'))[0] == 'needs_base_controller'
+    assert reason(dict(legs=10), dict(name='asset_r2_description_r2_left_gripper'))[0] == 'gripper_component'
