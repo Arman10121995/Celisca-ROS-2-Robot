@@ -1,0 +1,44 @@
+# Hello Robot Stretch 3. base_link lies between the wheels, near the front,
+# so in the stow posture the farthest collision point (a rear base corner) is
+# 0.339 m from it. Lab drive limits from the profile: 0.2 m/s, 0.5 rad/s.
+# Without this file the shared 0.10 m radius and 0.25 m goal circle applied.
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      robot_radius: 0.34
+      inflation_layer:
+        inflation_radius: 0.55
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      robot_radius: 0.34
+      inflation_layer:
+        inflation_radius: 0.55
+controller_server:
+  ros__parameters:
+    general_goal_checker:
+      xy_goal_tolerance: 0.07
+      yaw_goal_tolerance: 0.05
+    progress_checker:
+      required_movement_radius: 0.1
+      movement_time_allowance: 30.0
+    FollowPath:
+      desired_linear_vel: 0.2
+      rotate_to_heading_angular_vel: 0.4
+      # The drive itself ramps at 0.5 rad/s^2.
+      max_angular_accel: 2.0
+      min_approach_linear_velocity: 0.04
+      regulated_linear_scaling_min_speed: 0.1
+      # DWB's own XY threshold must match the goal checker.
+      xy_goal_tolerance: 0.07
+      max_vel_x: 0.2
+      max_speed_xy: 0.2
+      max_vel_theta: 0.4
+      acc_lim_x: 0.2
+      decel_lim_x: -0.2
+      acc_lim_theta: 0.5
+      decel_lim_theta: -0.5
+behavior_server:
+  ros__parameters:
+    max_rotational_vel: 0.4
+    rotational_acc_lim: 0.5

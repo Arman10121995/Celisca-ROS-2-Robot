@@ -42,6 +42,23 @@ def test_car_planner_inflation_covers_the_swinging_body(robot):
     assert params['inflation_layer']['cost_scaling_factor'] <= 2.0
 
 
+def test_stretch_plans_with_its_own_size_and_a_goal_circle_inside_the_screen():
+    # V13 (2026-12-26): without an overlay it planned as a 0.10 m robot and
+    # stopped on entering the 0.25 m circle, 0.263 m from goal B by truth.
+    src = Path(__file__).resolve().parents[2]
+    params = yaml.safe_load((src/'robot_lab_navigation/config/robots/asset_hello_stretch3.yaml').read_text())
+    for name in ('global_costmap', 'local_costmap'):
+        costmap = params[name][name]['ros__parameters']
+        # A rear base corner of the stowed robot is 0.339 m from base_link.
+        assert costmap['robot_radius'] >= 0.339
+        assert costmap['inflation_layer']['inflation_radius'] > costmap['robot_radius']
+    controller = params['controller_server']['ros__parameters']
+    assert 0 < controller['general_goal_checker']['xy_goal_tolerance'] <= 0.1
+    assert controller['FollowPath']['xy_goal_tolerance'] == controller['general_goal_checker']['xy_goal_tolerance']
+    assert controller['FollowPath']['desired_linear_vel'] <= 0.2
+    assert controller['FollowPath']['rotate_to_heading_angular_vel'] <= 0.5
+
+
 @pytest.mark.parametrize('key,value', [
     ('outcome', 'aborted'), ('final_error_truth_m', 0.25),
     ('final_yaw_error_truth_deg', -14.0), ('truth_age_wall_s', 3.0),
