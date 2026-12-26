@@ -706,3 +706,52 @@ and inspect exact CI after the authorized master push.
    that source, then check normal GUI autofill and repeat actual execution.
    Keep fixture planning disabled until its moving cube/pedestal and attached
    object transitions exist in the planning scene.
+
+## Local Fetch and Ginger arm controls
+
+These controls use the models already imported from the pinned
+`robot_assets` checkout. They do not download another robot. Keep the
+URDFs and meshes in the local SSD store. The upstream model licences
+still require review before distributing assets. The repository contains
+controller code and import fingerprints only.
+
+| Variant | What moves | How motion is limited |
+|---|---|---|
+| `asset_fetch_bench` | Torso, head, seven arm joints and two fingers | Ten bounded position channels. Three continuous rolls use velocity commands within source speed and effort limits. Wheels remain idle. |
+| `asset_ginger_bench` | 49 joints including back, neck, both arms and 28 finger joints | Separate simulated model with declared lab travel, torque and rate limits. The original joints lack those limits. |
+
+The base is fixed 15 cm above the floor. Use **Display** and **nav_empty**.
+Once a backend has passed, reopen the GUI, choose the robot's fixed-base
+variant and open **Mobile arm**. Try a small elbow jog, **Stop**, then
+**Home**. Fetch roll targets are rates in rad/s. Return the rate to zero to
+hold. Finger slides on Fetch use metres. All values are for simulation.
+
+### Run a local screen
+
+Use the sourced workspace. The following example screens one backend.
+Use `ginger` or `fetch` and `mujoco`, `pybullet` or `isaac`. Omit
+`--register-on-pass` for an isolated trial without changing the GUI.
+
+```bash
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+source scripts/ssd_env.sh
+ROS_DOMAIN_ID=176 ROS_LOCALHOST_ONLY=1 MUJOCO_GL=egl \
+  flock "$ROBOT_LAB_RUNTIME_ROOT/physics-qualification.lock" \
+  python3 scripts/screen_local_arm_bench.py ginger mujoco --register-on-pass
+```
+
+The runner rejects an unrecognized import, stages the mounted model and
+a private registry, then launches the normal simulation. It checks the
+model hash before commanding the arm. Every position channel must move
+at least halfway to its target and return. Every continuous roll must
+turn both ways and stop. The existing settling, base interlock, Stop and
+lost-heartbeat checks must all pass as well. A failed trial leaves the
+main registry unchanged. Each successful registration retains the original
+model as a separate variant under its family.
+
+Keep `$ROBOT_LAB_RUNTIME_ROOT/local-arm-bench` on the SSD. Each run has
+its own directory with the profile, mounted model, launch log, screen
+output and receipt. Registered variants refer to those files. The check
+covers only the arm in the stated simulator. It does not cover walking,
+driving, picking up objects or hardware.

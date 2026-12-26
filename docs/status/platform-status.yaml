@@ -2901,6 +2901,7 @@ tasks:
         state: done
         title: Author benchmark scenario and experiment catalogs
       R3.6:
+        local_bench_owner_20261226: 'Codex owns fixed-base simulation adapters for the already installed Ginger and Fetch. Keep assets local, original profiles unchanged and arm controls isolated until measured.'
         imported_inventory_20261226: 'The display report excludes inspection-only controls as alternatives. Two selectable families lack a controlled sibling (Fetch, Ginger; EVE R3, Valkyrie and PR2 gained one on 12-26) and 58 profiles are display-only. See ROADMAP R3.6.'
         cassie_20261226: 'Claude: implemented, experimental, MuJoCo Display only, screens queued. policy_agility_cassie runs the apex walk policy of Oregon State (osudrl/apex, MIT) on the Menagerie model (robot_lab_mujoco/cassie_policy.py). Ten motors driven, springs passive; forward 1.0, reverse 0.3 m/s, turn 0.4 rad/s, no sidestep, steps in place at zero speed, reads true base velocity. Step rate 1.5 instead of 1.0 after hand-stepped shove and low-friction probes (step-rate/README.md). docs/status/evidence/r36-cassie-2026-12-26'
         toddlerbot_2xm_20261226: 'Claude: implemented, experimental, MuJoCo Display only, screens queued. policy_toddlerbot_2xm runs the 2XC walking policy (the project publishes none for the 2XM) with the 2XM servo constants and the right hip roll mirrored (joint_signs). docs/status/evidence/r36-toddlerbot-2xm-2026-12-26'

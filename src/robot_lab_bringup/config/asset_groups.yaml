@@ -2,6 +2,16 @@
 # A variant is not an alias for its parent's controllers or measured missions.
 schema_version: 1
 robots:
+  - id: fetch
+    name: Fetch
+    members:
+      - {id: asset_fetch, label: Original source description · display only}
+      - {id: asset_fetch_bench, label: Fixed base · torso and arm · experimental local servos}
+  - id: ginger
+    name: Ginger
+    members:
+      - {id: asset_ginger_robot_gingerurdf, label: Original source description · display only}
+      - {id: asset_ginger_bench, label: Fixed base · two arms and fingers · experimental lab limits}
   - id: pal_tiago
     name: PAL Robotics TIAGo
     members:

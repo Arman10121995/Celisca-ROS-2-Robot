@@ -1,5 +1,11 @@
 # Current Robot Lab status
 
+December 26 [Fetch and Ginger arm controls](../ASSET_EXTENSION_GUIDE.md#local-fetch-and-ginger-arm-controls).
+The two remaining selectable families have fixed-base adapters for the
+existing imports. Their original descriptions stay unchanged. Local screens
+for MuJoCo, PyBullet and Isaac are queued. Each backend becomes selectable
+only after its own successful screen. Neither bench drives or walks.
+
 December 26 Claude: **R5.7 repeated camera-guided grasps can now be run on five fixed arms (implemented, experimental).** Until now only the URDF Panda had used the overhead camera, one move at a time. The new check picks the cube ten times from random poses with the 2F-85, UMI and 2F-140 grippers, the YuMi and the Panda. The 20 rounds are queued and have not run yet ([criteria](evidence/r57-camera-arms-2026-12-26/README.md)).
 
 December 26 Claude: **R12 the first two hill policies failed and are not used (experimental).** The B2's got worse as its training noise grew, and the A1's learned to stand still. The Go2's rough-terrain network turned out to walk the A1 without training, so the next A1 run starts from it. New B2, A1, Go2 and G1 runs with less noise are queued ([details](evidence/r12-slope-training-2026-12-26/README.md)).

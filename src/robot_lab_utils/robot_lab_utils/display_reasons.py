@@ -111,16 +111,16 @@ def reason(facts, profile):
                                          'a torque-level controller (gravity compensation, impedance), not position '
                                          'jogging.' % other)
     if facts['format'] == 'urdf' and not (facts['ros2_control'] or facts['transmissions']):
-        text = ('The source URDF has %d movable joints but no ros2_control or transmission '
-                'description, so there is no vendor controller interface to use; gains would '
-                'be invented.' % facts['joints'])
+        text = ('The source URDF has %d movable joints and no ros2_control or transmission '
+                'description. This profile has no vendor controller.' % facts['joints'])
         # Why the declared lab servos (urdf_lab_servos, from the URDF's own
         # limits) cannot stand in either.
         if facts.get('placeholder_limits'):
             text += (' Lab servos from its own limits are not possible: %d joints declare placeholder efforts '
                      '(over 10 kN m), not actuator limits.' % facts['placeholder_limits'])
         elif facts.get('unlimited'):
-            text += (' Lab servos from its own limits are not possible: %d joints have no position limits.'
+            text += (' %d joints have no position limits. Continuous joints need a speed controller '
+                     'with known effort and velocity limits or a separately bounded lab variant.'
                      % facts['unlimited'])
         return 'no_control_interface', text
     if facts['format'] == 'urdf':

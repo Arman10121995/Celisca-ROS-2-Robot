@@ -33,6 +33,7 @@ def main():
     ap.add_argument('--settle-timeout', type=float, default=20.0)
     ap.add_argument('--ready-timeout', type=float, default=300.0)
     ap.add_argument('--trace', action='store_true', help='record every joint and the reference during each move')
+    ap.add_argument('--expect-model-sha256', help='Require this exact simulation model before commanding motion')
     args = ap.parse_args()
     rclpy.init()
     node = rclpy.create_node('urdf_arm_screen')
@@ -48,6 +49,10 @@ def main():
         end = time.monotonic() + seconds
         while time.monotonic() < end:
             rclpy.spin_once(node, timeout_sec=0.02)
+            if args.expect_model_sha256 and state.get('initialized'):
+                if (state.get('model_sha256') != args.expect_model_sha256
+                        or state.get('plant_id') != report.get('plant_id', state.get('plant_id'))):
+                    raise RuntimeError('Arm plant changed during screen')
             if beating[0] and time.monotonic() - last_beat[0] > 0.1:
                 heartbeat.publish(Empty())
                 last_beat[0] = time.monotonic()
@@ -66,6 +71,11 @@ def main():
         report['error'] = 'no initialized articulation state'
         print(json.dumps(report, indent=1))
         return 1
+    if args.expect_model_sha256:
+        if state.get('model_sha256') != args.expect_model_sha256:
+            print(json.dumps(dict(error='unexpected articulation model', passed=False)))
+            return 1
+        report.update(model_sha256=state['model_sha256'], plant_id=state['plant_id'])
     joints = [n for n, c in channels().items() if c.get('mode') == 'position' and not c.get('coupled')]
     # The measured start, inside the limits: a joint settled a hair past its
     # limit (a Valkyrie finger at -1e-6 rad on a 0 rad stop) would otherwise
