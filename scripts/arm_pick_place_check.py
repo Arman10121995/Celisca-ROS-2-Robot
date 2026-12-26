@@ -129,19 +129,21 @@ def move_home(node, robot, heartbeat, arm=None, command=None):
         arm = {}
         node.create_subscription(String, '/molar/articulation/state', lambda m: arm.update(json.loads(m.data)), 10)
     command = command or node.create_publisher(String, '/molar/articulation/command', 1)
-    end = time.monotonic() + 60.0
+    # A pause between heartbeats gives the plant a new id, and the states queued during it still
+    # carry the old one, which the plant refuses. Read past them before the one command.
+    start = time.monotonic()
     sent = False
-    while time.monotonic() < end:
+    while time.monotonic() < start + 60.0:
         heartbeat.publish(Empty())
         rclpy.spin_once(node, timeout_sec=0.1)
         channels = {c['name']: c for c in arm.get('channels', [])}
-        if not sent and arm.get('plant_id') and channels and home:
+        if not sent and time.monotonic() > start + 1.0 and arm.get('plant_id') and channels and home:
             command.publish(String(data=json.dumps(dict(plant_id=arm['plant_id'], targets=home))))
             sent = True
         elif sent and all(abs((channels[n]['measured'] or 0.) - v) < 0.02 for n, v in home.items() if n in channels) \
                 and not arm.get('active'):
-            break
-    return bool(sent and not arm.get('active'))
+            return True
+    return False
 
 
 def main():

@@ -1,6 +1,7 @@
 # Camera-guided grasps with five fixed arms (R5.7)
 
-Not run yet. The criteria below were fixed on 2026-12-26, before any simulation.
+No valid round yet; the first one was stopped by a fault in the test script (see
+below). The criteria below were fixed on 2026-12-26, before any simulation.
 
 Until now only the URDF Panda had picked up objects from a camera estimate, one
 move at a time. The overhead camera and the look step already work for every
@@ -27,6 +28,24 @@ fixed arm with a pick-and-place profile. These rounds measure whether they do.
   compared modulo 90 degrees, because the cube's sides look alike.
 - A round passes when all twenty moves do. A move that the node fails or refuses
   ends the round.
+
+## First round: test-script fault
+
+The first round (FER with the 2F-85, MuJoCo) ended at its third move, the second
+one guided by the camera: the camera did not find the cube. The camera image
+shows the hand right above the cube, because the arm had never gone Home.
+
+The arm controller gives itself a new id when heartbeats stop for half a second,
+and refuses commands that carry an old id. The script paused for a second
+between moves and then sent the Home command with the id it had read before the
+pause. It waited 60 s and still reported Home as reached. The other rounds and
+the ones with [a camera over both tables](../r57-place-camera-2026-12-26/README.md)
+use the same function and would have failed the same way.
+
+`move_home` now reads the current id first, and reports Home only when every
+joint is measured there. The robot software and the pass criteria are unchanged.
+The round is queued again; its first result is kept in
+`results/superseded/robotiq_fer-mujoco-home-refused.json`.
 
 ## Offline check
 

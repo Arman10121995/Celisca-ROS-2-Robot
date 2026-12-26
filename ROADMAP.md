@@ -679,7 +679,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   - 2026-12-26: repeated camera-guided grasps with five fixed arms (implemented, experimental, 20 rounds queued, no
     result yet). `scripts/arm_camera_pick_place_repeat.py` sends the arm Home, plans each grasp from the overhead camera
     and returns the cube to a new random pose, ten times. The arms are the FER with the 2F-85, UMI and 2F-140 grippers,
-    the YuMi and the Panda, on all four simulators ([criteria](docs/status/evidence/r57-camera-arms-2026-12-26/README.md));
+    the YuMi and the Panda, on all four simulators ([criteria](docs/status/evidence/r57-camera-arms-2026-12-26/README.md); the
+    first round stopped on a test-script fault, now fixed, and is queued again);
   - 2026-12-26: the same four arms besides the Panda accept the stepped, mesh-foot, arch and off-centre parts
     (implemented, experimental, 32 rounds queued, no result yet). Only offline plans were checked, 80 of 80
     ([criteria](docs/status/evidence/r57-compound-arms-2026-12-26/README.md));

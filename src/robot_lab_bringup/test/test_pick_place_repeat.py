@@ -1,12 +1,15 @@
 """scripts/arm_pick_place_repeat.py and arm_camera_pick_place_repeat.py: seeded targets and the per-cycle verdict."""
+import json
 import math
 from pathlib import Path
 import sys
+from types import SimpleNamespace
 
 import pytest
 
 pytest.importorskip('rclpy')
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts'))
+import arm_pick_place_check  # noqa: E402
 from arm_camera_pick_place_repeat import judge as judge_camera, pose_source  # noqa: E402
 from arm_pick_place_repeat import judge, placement, targets  # noqa: E402
 
@@ -52,3 +55,29 @@ def test_a_camera_move_needs_its_own_request_and_ignores_equal_cube_sides():
 def test_the_moves_back_use_the_camera_only_on_request():
     assert [pose_source(i) for i in range(4)] == ['rgbd', 'truth', 'rgbd', 'truth']
     assert {pose_source(i, both_ways=True) for i in range(4)} == {'rgbd'}
+
+
+@pytest.mark.parametrize('obeys', (True, False))
+def test_home_uses_the_current_plant_and_reports_only_a_measured_arrival(monkeypatch, obeys):
+    from robot_lab_utils import installed_assets
+    monkeypatch.setattr(installed_assets, 'installed_profiles',
+                        lambda _kind: {'arm': dict(articulation=dict(home=dict(lift=1.)))})
+    clock, sent, measured = [0.], [], [0.]
+    # Three states queued while no heartbeat arrived still name the old plant.
+    ids = iter(['old'] * 3)
+    arm = dict(plant_id='old', channels=[dict(name='lift', measured=0.)], active=False)
+
+    def spin(_node, timeout_sec):
+        clock[0] += timeout_sec
+        arm.update(plant_id=next(ids, 'new'), channels=[dict(name='lift', measured=measured[0])])
+
+    def command(message):
+        sent.append(json.loads(message.data))
+        if obeys and sent[-1]['plant_id'] == 'new':
+            measured[0] = sent[-1]['targets']['lift']
+
+    monkeypatch.setattr(arm_pick_place_check.rclpy, 'spin_once', spin)
+    monkeypatch.setattr(arm_pick_place_check, 'time', SimpleNamespace(monotonic=lambda: clock[0]))
+    publisher = SimpleNamespace(publish=lambda _message: None)
+    assert arm_pick_place_check.move_home(None, 'arm', publisher, arm, SimpleNamespace(publish=command)) is obeys
+    assert [message['plant_id'] for message in sent] == ['new']
