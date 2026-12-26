@@ -24,6 +24,11 @@ The refusal case passes when the gait does not arm, or stops itself because a
 foot would leave its reach, and the hexapod stays upright. Its limit is
 ±7.5 mm of relief; the octopod's and centipede's is ±30 mm.
 
+Before the first run, one gait fault was fixed that the saved-map rounds had
+shown. The centipede measured the ground at each foot against that foot's own
+trunk segment, so a slightly pitched trunk read as a ramp
+([details](../r106-gait-terrain-nav-2026-12-26/README.md)).
+
 ## Reproduce
 
 `run_terrain.sh [mujoco pybullet gazebo isaac]` runs the cases under the physics

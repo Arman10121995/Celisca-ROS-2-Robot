@@ -6,14 +6,19 @@ import numpy as np
 def sample_probes(probes, link_pose, sole_offset, ray, stamp):
     """SDK adapters supply link transforms, collision sole offsets and real rays."""
     result={};requests=[];rows=[]
+    roots={probe['root']:link_pose(probe['root']) for probe in probes.values()}
+    # One trunk height for every foot: a segmented trunk pitched by its own
+    # foot offsets otherwise reads as a ramp, and the offsets grow it further
+    # (centipede, 2026-12-26).
+    trunk=float(np.mean([position[2] for position,_ in roots.values()]))
     for name,probe in probes.items():
-        position,matrix=link_pose(probe['root'])
+        position,matrix=roots[probe['root']]
         nominal=np.asarray(position)+np.asarray(matrix)@np.asarray(probe['home'])
         # Differential relief is referenced to the level source stance.
         # Including measured trunk tilt here shortens the low-side legs,
         # amplifying pitch instead of describing the terrain. Native tilt
         # remains an independent body guard; XY places the range sensor only.
-        sole=float(position[2])+float(probe['home'][2])+sole_offset(probe['foot'])
+        sole=trunk+float(probe['home'][2])+sole_offset(probe['foot'])
         rows.append((name,sole))
         for dx,dy in ((0.,0.),(.05,0.),(-.05,0.),(0.,.05),(0.,-.05)):
             origin=nominal+np.array([dx,dy,.2])

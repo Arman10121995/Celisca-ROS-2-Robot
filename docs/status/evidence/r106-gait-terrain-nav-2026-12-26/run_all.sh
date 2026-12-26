@@ -3,9 +3,11 @@
 # Usage: run_all.sh [simulator ...]   (default: mujoco pybullet gazebo isaac)
 # 8 mm relief for all three models; 40 mm for the octopod and centipede (the hexapod's gait refuses it).
 HERE=/workspace/molar/ros_ws/bumperbot_ws
-RUN=${OUT:-/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226}; mkdir -p "$RUN"; export ROS_DOMAIN_ID=117
+RUN=${OUT:-/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2}; mkdir -p "$RUN"; export ROS_DOMAIN_ID=117
 source "$HERE/scripts/ssd_env.sh" >/dev/null 2>&1; source /opt/ros/humble/setup.bash; source "$HERE/install/setup.bash"
 exec 9>/workspace/molar/robot_lab_runtime/physics-qualification.lock; flock 9
+# The workload node is a copied install, so rebuild it before the first launch.
+(cd "$HERE" && colcon build --packages-select robot_lab_benchmark) > "$RUN/build.txt" 2>&1 9>&- || { echo "build failed"; exit 1; }
 git -C "$HERE" rev-parse HEAD > "$RUN/revision.txt"; git -C "$HERE" status --short >> "$RUN/revision.txt"
 round() { local simulator=$1 world=$2 name=${1}_$2; shift 2; local options=(--timeout 600 --map-timeout 300)
   case $simulator in

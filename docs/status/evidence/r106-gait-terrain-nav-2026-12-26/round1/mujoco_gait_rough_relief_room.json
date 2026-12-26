@@ -1,0 +1,64 @@
+[
+ {
+  "robot": "lab_octopod",
+  "map": "gait_rough_relief_room",
+  "spawn": null,
+  "simulator": "mujoco",
+  "terrain": true,
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226/mujoco_gait_rough_relief_room/runs/ee22782c5057455c90913f2c2d6eb265",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/lab_octopod-ocj56fp6/saved_maps/map-fe284233df/map.yaml",
+   "known_cells": 10996,
+   "start": [
+    -1.2754180711481595,
+    -0.0009687345700875365,
+    0.0019137654893610697
+   ]
+  },
+  "navigation": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226/mujoco_gait_rough_relief_room/runs/76d94d1a2d8a413c9cb5eae4025a5560",
+   "goal": [
+    -0.7754189867724671,
+    -1.1852409503806645e-05,
+    0.0019137654893610697
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      -0.7754189867724671,
+      -1.1852409503806645e-05,
+      0.0019137654893610697
+     ],
+     "physical_pose": [
+      -0.9077297681698591,
+      0.009052049430401365,
+      0.007256869599426554
+     ],
+     "linear_m_s": 0.0004755492614228324,
+     "angular_rad_s": 0.0016743764213985968,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ },
+ {
+  "robot": "lab_centipede",
+  "map": "gait_rough_relief_room",
+  "spawn": null,
+  "simulator": "mujoco",
+  "terrain": true,
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226/mujoco_gait_rough_relief_room/runs/3301935e4fa14087a67d5580010b7db1",
+   "success": false,
+   "reason": "Operator interrupted workload"
+  }
+ }
+]

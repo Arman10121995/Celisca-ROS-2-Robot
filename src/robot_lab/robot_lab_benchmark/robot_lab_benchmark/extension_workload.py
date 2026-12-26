@@ -394,6 +394,8 @@ class ExtensionWorkload(Node):
                 # The gait adapts its feet only in terrain mode, which has to be set before Arm.
                 age=self.runtime.get('terrain_wall_age_s')
                 if age is None or age>.5:return
+                # Arm counts the loaded feet, so let the robot settle on them after spawn.
+                if (self.runtime.get('sim_time') or 0.)<1. or (self.runtime.get('support_fraction') or 0.)<.5:return
                 self.send('terrain',enabled=True);self.transition('terrain');return
             self.send('arm');self.transition('arming')
         elif self.phase=='terrain':
@@ -402,6 +404,8 @@ class ExtensionWorkload(Node):
         elif self.phase=='arming' and self.runtime['enabled']:self.transition('armed')
         elif self.phase=='arming' and self.spec.get('terrain') and str(self.runtime['reason']).startswith('Rejected'):
             self.fail('Native terrain Arm refused: '+self.runtime['reason'])
+        elif self.phase=='acquiring' and self.spec.get('terrain') and not self.runtime['enabled']:
+            self.fail('Native terrain gait stopped: '+str(self.runtime['reason']))
         elif self.phase not in ('waiting','arming'):
             if self.task=='mapping':self.mapping_tick()
             else:self.navigation_tick()

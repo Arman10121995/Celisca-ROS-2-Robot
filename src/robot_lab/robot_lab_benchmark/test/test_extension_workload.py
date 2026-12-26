@@ -76,7 +76,8 @@ def terrain_workload(**runtime):
     sent=[];now=time.monotonic()
     node=SimpleNamespace(workflow='gait',task='navigation',spec=specification(terrain=True),phase='waiting',phase_at=0.,
         aux=None,sent=sent,interrupted=False,complete=False,started=now,state_at=now,hb_at=now+60.,operator='test',
-        owned=False,counts=dict(body=5),truth=dict(body=dict(at=now)),runtime=dict(dict(ready=True,operator_id='test',enabled=False,reason='',terrain_enabled=False,terrain_wall_age_s=.1),**runtime))
+        owned=False,counts=dict(body=5),truth=dict(body=dict(at=now)),runtime=dict(dict(ready=True,operator_id='test',enabled=False,reason='',terrain_enabled=False,terrain_wall_age_s=.1,
+            sim_time=2.,support_fraction=1.),**runtime))
     node.send=lambda op,**values:sent.append((op,values))
     node.transition=lambda phase:setattr(node,'phase',phase)
     node.fail=lambda reason:(setattr(node,'phase','failed'),setattr(node,'failure',reason))
@@ -96,3 +97,18 @@ def test_terrain_mode_is_set_before_arm():
     node.tick();assert node.sent[-1]==('arm',{}) and node.phase=='arming'
     node.runtime['reason']='Rejected: relief above the limit'
     node.tick();assert node.phase=='failed' and 'relief above the limit' in node.failure
+
+
+@pytest.mark.parametrize('settling',[dict(sim_time=.18),dict(support_fraction=.33),dict(support_fraction=None)])
+def test_terrain_gait_settles_on_its_feet_before_arm(settling):
+    node=terrain_workload(**settling)
+    node.tick();assert node.phase=='waiting' and not node.sent
+    node.runtime.update(sim_time=2.,support_fraction=1.)
+    node.tick();assert node.phase=='terrain'
+
+
+def test_mapping_ends_when_the_terrain_gait_stops_itself():
+    node=terrain_workload(enabled=True);node.task='mapping';node.phase='acquiring'
+    node.tick();assert node.phase=='acquiring'
+    node.runtime.update(enabled=False,reason='Observed relief/step exceeds source gait reach envelope')
+    node.tick();assert node.phase=='failed' and 'reach envelope' in node.failure

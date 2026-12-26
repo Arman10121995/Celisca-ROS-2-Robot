@@ -64,6 +64,28 @@ def test_flat_ground_does_not_convert_body_pitch_into_positive_feedback():
     assert measured['feet']['front']['height_offset_m']==pytest.approx(measured['feet']['rear']['height_offset_m'])
 
 
+def segmented_trunk(pitch,ground):
+    """Three trunk segments on one pitched line, one foot each, over ground(x)."""
+    from scipy.spatial.transform import Rotation
+    matrix=Rotation.from_euler('y',pitch).as_matrix()
+    probes={name:dict(root=name,foot=name,home=[0.,0.,-.17]) for name in ('front','middle','rear')}
+    along=dict(front=.4,middle=0.,rear=-.4)
+    pose=lambda name:(matrix@np.array([along[name],0.,0.])+[0.,0.,.19],matrix)
+    return sample_probes(probes,pose,lambda _:-.02,lambda origin,length:float(origin[2]-ground(origin[0])),1.)['feet']
+
+
+def test_segments_of_a_pitched_trunk_share_one_height_reference():
+    # Each segment's own height would read 32 mm of ramp on this level floor.
+    feet=segmented_trunk(.04,lambda x:0.)
+    assert [v['height_offset_m'] for v in feet.values()]==pytest.approx([0.]*3,abs=1e-9)
+
+
+def test_a_real_step_under_one_segment_is_still_measured():
+    feet=segmented_trunk(.04,lambda x:.012 if x>.2 else 0.)
+    assert feet['front']['height_offset_m']-feet['rear']['height_offset_m']==pytest.approx(.012)
+    assert feet['middle']['height_offset_m']==pytest.approx(feet['rear']['height_offset_m'])
+
+
 def test_static_source_ray_respects_height_and_missing_support(tmp_path):
     world=tmp_path/'raised.world'
     world.write_text('<sdf version="1.7"><world name="raised"><model name="deck"><static>true</static><pose>0 0 .2 0 0 0</pose><link name="base"><collision name="deck"><geometry><box><size>2 2 .4</size></box></geometry></collision></link></model></world></sdf>')

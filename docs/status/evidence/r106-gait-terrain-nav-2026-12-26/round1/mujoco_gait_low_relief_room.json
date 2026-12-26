@@ -1,0 +1,94 @@
+[
+ {
+  "robot": "hexapod_ros2",
+  "map": "gait_low_relief_room",
+  "spawn": null,
+  "simulator": "mujoco",
+  "terrain": true,
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226/mujoco_gait_low_relief_room/runs/2c3bb65d35b94997a91f089735973f19",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/hexapod_ros2-tmffwmob/saved_maps/map-9454755483/map.yaml",
+   "known_cells": 10856,
+   "start": [
+    -1.2777652793892806,
+    0.0023464355785477644,
+    -0.006447844541792147
+   ]
+  },
+  "navigation": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226/mujoco_gait_low_relief_room/runs/190f81c6764a44df82914c7d82c06439",
+   "goal": [
+    -0.77777567302808,
+    -0.0008774643534616173,
+    -0.006447844541792147
+   ],
+   "success": false,
+   "reason": "Operator interrupted workload",
+   "measurements": []
+  }
+ },
+ {
+  "robot": "lab_octopod",
+  "map": "gait_low_relief_room",
+  "spawn": null,
+  "simulator": "mujoco",
+  "terrain": true,
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226/mujoco_gait_low_relief_room/runs/50d908b9221649f8940b496ce7e49fad",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/lab_octopod-rigm8o7c/saved_maps/map-e1430d62d6/map.yaml",
+   "known_cells": 10613,
+   "start": [
+    -1.2735189123367103,
+    -0.0011885442762414402,
+    -0.0005526715335791501
+   ]
+  },
+  "navigation": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226/mujoco_gait_low_relief_room/runs/95d2607608af4217a1cf7b612d56b14d",
+   "goal": [
+    -0.7735189886981644,
+    -0.0014648800289634146,
+    -0.0005526715335791501
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      -0.7735189886981644,
+      -0.0014648800289634146,
+      -0.0005526715335791501
+     ],
+     "physical_pose": [
+      -0.9043147330567707,
+      0.004945231080341261,
+      -0.017496433410770014
+     ],
+     "linear_m_s": 0.00038392867636190454,
+     "angular_rad_s": -0.00028436788968097646,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ },
+ {
+  "robot": "lab_centipede",
+  "map": "gait_low_relief_room",
+  "spawn": null,
+  "simulator": "mujoco",
+  "terrain": true,
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226/mujoco_gait_low_relief_room/runs/c8c954a0ac0e4602a87416b70280cccf",
+   "success": false,
+   "reason": "Operator interrupted workload"
+  }
+ }
+]

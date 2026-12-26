@@ -26,7 +26,7 @@ December 26 Claude: **V13 occupancy maps drawn too large (fixed, effect not meas
 
 December 26 Claude: **V13 nine wheeled robots on `nav_obstacle` with their own speed limits: 33 of 47 missions pass.** Seven robots passed 27 of 28 on four simulators. Husky passed 5 of 10 and TIAGo 1 of 9; faults found in both are fixed and their repeat is queued ([results](evidence/v13-failing-cells-2026-12-26/README.md)).
 
-December 26 Claude: **R10.6 saved-map goals on relief for the multi-leg robots (implemented, experimental).** Two walled relief rooms (8 mm and 40 mm) give the lidar something to map, and the gait workload can now walk in terrain mode. File and unit tests pass. The rounds on four simulators are queued and have not run yet.
+December 26 Claude: **R10.6 saved-map goals on relief for the multi-leg robots (implemented, experimental).** Two walled relief rooms (8 mm and 40 mm) give the lidar something to map, and the gait workload can now walk in terrain mode. A first round was stopped after 10 of 20 cases: the octopod reached its goal in both rooms on MuJoCo, and the rest failed. The centipede read its own trunk pitch as a ramp, the PyBullet test armed before the feet had settled, and Nav2 stopped the walkers 0.09–0.16 m short. All three causes are corrected and the full round is queued again. [Results](evidence/r106-gait-terrain-nav-2026-12-26/README.md).
 
 December 26 Claude: **R5.9 a two-room fetch lab, so the block has to go through a door (implemented, experimental).** `mobile_fetch_lab_rooms` puts the drop table in a second room behind a 1.0 m doorway that lies beside the direct route. The map, its MuJoCo world and its GUI entry are in place and pass their file tests. The Stretch 3 and TIAGo rounds are queued and have not run yet.
 
