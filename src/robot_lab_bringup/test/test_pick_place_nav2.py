@@ -1214,18 +1214,21 @@ def test_survey_steers_to_the_measured_object_or_refuses_to_move(pick_place, mon
         assert task['plan']['pick_base'][:2] == pytest.approx((.905, .015))
         assert task['log'][0]['phase'] == 'survey' and 'perceived' not in task
         assert task['survey']['stamp_s'] == 3.
+        assert task['survey']['accepted_stamps_s'] == [1., 2., 3.]
+        task['last_table_dock'] = dict(stamp=5.)
         phase = dict(name='look', kind='look', camera='pickup')
         task.update(phases=[phase], phase_index=0)
         node.look = {}
         node._start_phase(task)
-        assert phase['last_stamp_s'] == 3.
+        assert phase['last_stamp_s'] == 5.
         phase['settled'] = 8.
         node._rgbd_estimate.side_effect = [
-            dict(fit, stamp_s=float(i), position=[1.36, .014, .545]) for i in range(3, 7)]
-        for i in range(4):
+            dict(fit, stamp_s=float(i), position=[1.36, .014, .545]) for i in (4, 5, float('nan'), 6, 7, 8)]
+        for i in range(6):
             node.camera = {key: (None, 9. + .1*i) for key in ('rgb', 'depth', 'info')}
             node._look(task, phase)
-        assert len(phase['rejected']) == 1
+        assert len(phase['rejected']) == 3
+        assert task['perceived']['accepted_stamps_s'] == [6., 7., 8.]
         assert task['perceived']['survey_delta_m'] == pytest.approx(.001)
 
 
@@ -1462,3 +1465,25 @@ def test_reverse_reacquires_previous_table_before_driving(pick_place, monkeypatc
     assert phase['waypoint'] == 1 and 'laser_retreat' not in phase
     assert task['log'][0]['phase'] == 'clear_laser_backoff'
     assert task['log'][0]['reverse_alignment']['scans'] == 2
+
+
+def test_delivery_laser_anchors_both_arm_and_held_object(pick_place):
+    import numpy as np
+    node = object.__new__(pick_place.PickPlace)
+    node._drive_clock = lambda: 10.
+    node.base_pose = (.456, 1.507, -.003, 1.564)
+    node.dock_tolerance, node.dock_yaw_tolerance = .012, .02
+    dock = dict(support='drop', stamp=9.9, pose=[.452, 1.51, 1.57])
+    task = dict(object='can', support='drop', pose_source='rgbd', plan={'pose_sources': {}},
+                held_in_tool=([0., .03, -.02], np.eye(3)), last_table_dock=dock)
+    base = node._placement_base(task)
+    assert base == (.452, 1.51, -.003, 1.57)
+    assert task['plan']['place_base_laser_stamp_s'] == 9.9
+    node._measured_tcp = Mock(return_value=(np.array([.452, 1.96, .6]), np.eye(3)))
+    pose = node._object_pose(task, dict(name='place'), arm_base=base)
+    node._measured_tcp.assert_called_once_with('can', base=base)
+    assert pose[:3] == pytest.approx((.452, 1.99, .58))
+    for fault in [dict(support='pickup'), dict(stamp=9.), dict(stamp=10.2), dict(pose=[.5, 1.51, 1.57]),
+                  dict(pose=[.452, 1.51, 1.7]), dict(pose=[.452, 1.51, math.nan])]:
+        with pytest.raises(ValueError, match='laser'):
+            node._placement_base(dict(task, last_table_dock=dict(dock, **fault)))

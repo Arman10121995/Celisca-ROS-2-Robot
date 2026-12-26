@@ -1403,3 +1403,28 @@ of rotation. During transport, peak object movement relative to the
 base was **24 mm** against the 30 mm limit. This includes arm and base
 motion as well as any slip. The three earlier attempts used different
 controllers. This is a single measured delivery on the fourth revision.
+
+### PyBullet short can
+
+[December 23, GUI Navigation](pybullet-nav-can1-2026-12-23.json) completed
+on `mobile_fetch_lab_f100_can_walled` in 507.22 s. The base revision was
+`8dcd3c4a` with local changes. The pick node hash matches `a1dee7cb`.
+The PyBullet pad sensor had yet to be rebuilt. The run predates laser-based
+arm placement and the qualifier's individual accepted-frame timestamp checks.
+
+Both overhead measurements used three frames. The last images were at
+2.304 and 13.496 simulation seconds, before driving and after the pickup
+stop. The robot lifted the can 42 mm. Its peak movement in the chassis
+frame was 6.1 mm. Both costmaps acknowledged the loaded outline, and Nav2
+handed the goal over for direct docking. The AMCL position error at the
+matched handoff sample was 11.3 mm.
+
+| Measurement | Pickup | Delivery |
+| --- | ---: | ---: |
+| Map transforms used on approach | 73 | 78 |
+| Laser position difference from simulator at rest | 2.04 mm | 2.24 mm |
+| Laser scans on approach | 38 | 93 |
+| Laser scans during reversal | 54 | 26 |
+
+The can finished upright at (0.45205, 1.96351, 0.54499) m. Peak movement
+during withdrawal was 0.01 mm and 0.00016 rad. This is one delivery.

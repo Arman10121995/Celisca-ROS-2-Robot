@@ -1193,7 +1193,9 @@ class PickPlace(Node):
             phase.update(targets=targets, estimates=[], rejected=[],
                          settled=None, frames_used=0)
             if phase['name'] == 'look' and 'survey' in task:
-                phase['last_stamp_s'] = task['survey']['stamp_s']
+                # Even a new arrival can be a buffered frame from the approach.
+                stopped = task.get('last_table_dock', {}).get('stamp', 0.)
+                phase['last_stamp_s'] = max(stopped, task['survey']['stamp_s'])
             return
         pose = self.base_pose
         if phase['name'] in ('carry', 'clear') and task.get('last_table_dock'):
@@ -1274,7 +1276,7 @@ class PickPlace(Node):
         phase['frames_used'] += 1
         try:
             estimate = self._rgbd_estimate(task['object'], held=phase.get('name') == 'held_look')
-            if estimate['stamp_s'] <= phase.get('last_stamp_s', -math.inf):
+            if not math.isfinite(estimate['stamp_s']) or estimate['stamp_s'] <= phase.get('last_stamp_s', -math.inf):
                 raise ValueError('Waiting for a newer camera sample')
             phase['last_stamp_s'] = estimate['stamp_s']
         except Exception as exc:  # noqa: BLE001 - every rejection is reported
@@ -1296,6 +1298,7 @@ class PickPlace(Node):
         last = phase['estimates'][-1]
         perceived = dict(position=centre.tolist(), orientation_wxyz=last['orientation_wxyz'], spread_m=spread,
                          position_std_bound_m=max(e['position_std_bound_m'] for e in phase['estimates']),
+                         accepted_stamps_s=[e['stamp_s'] for e in phase['estimates']],
                          frames_used=phase['frames_used'], camera_frame=last['camera_frame'])
         if last.get('type') == 'compound':
             perceived.update(pose_reference=last['pose_reference'], yaw_symmetry_order=last['yaw_symmetry_order'])
@@ -1434,7 +1437,7 @@ class PickPlace(Node):
         result['camera_frame'] = rgb.header.frame_id
         return result
 
-    def _object_pose(self, task, phase):
+    def _object_pose(self, task, phase, *, arm_base=None):
         """[x, y, z, qw, qx, qy, qz] the arm phase plans with: truth, or the camera's estimate."""
         name = task['object']
         if task['pose_source'] != 'rgbd':
@@ -1446,11 +1449,11 @@ class PickPlace(Node):
         # Place: where the grasp-time offset puts the object on the measured tool.
         from scipy.spatial.transform import Rotation
         offset, relative = task['held_in_tool']
-        position, rotation = self._measured_tcp(name)
+        position, rotation = self._measured_tcp(name, base=arm_base)
         w_x_y_z = Rotation.from_matrix(rotation @ np.asarray(relative)).as_quat()[[3, 0, 1, 2]]
         return list(position + rotation @ np.asarray(offset)) + w_x_y_z.tolist()
 
-    def _measured_tcp(self, name):
+    def _measured_tcp(self, name, *, base=None):
         """World TCP position and rotation at the measured joints and base pose."""
         from robot_lab_mujoco.arm_pick_place import ArmScene, Box
         measured = self.measured()
@@ -1460,9 +1463,28 @@ class PickPlace(Node):
         # Any object pose will do: only the arm is evaluated.
         scene = ArmScene(self.robot_mjcf, self.spec, [], Box(name, [0, 0, -5], [1, 0, 0, 0], self.object_sizes[name],
                                                              self.object_shapes.get(name, 'box')),
-                         base=self.base_pose, held=held)
+                         base=self.base_pose if base is None else base, held=held)
         scene.set_joints({n: measured[n] for n in planned})
         return scene.tcp()
+
+    def _placement_base(self, task):
+        """Use the stopped delivery scan for both held-object FK and arm planning."""
+        dock = task.get('last_table_dock') or {}
+        pose, stamp = dock.get('pose'), dock.get('stamp')
+        if (dock.get('support') != task['support'] or not isinstance(pose, (list, tuple))
+                or len(pose) != 3 or not all(math.isfinite(v) for v in pose)
+                or not stamp or not -.05 <= self._drive_clock() - stamp <= .45):
+            raise ValueError('Missing or stale stopped laser fit for the delivery table')
+        x, y, yaw = pose
+        # A planar scanner cannot measure ride height. Keep the independent
+        # simulator pose for height and as a veto, never to retarget x/y/yaw.
+        bx, by, height, heading = self.base_pose
+        if (math.hypot(x-bx, y-by) > self.dock_tolerance
+                or abs(_wrap(yaw-heading)) > self.dock_yaw_tolerance):
+            raise ValueError('Delivery laser pose disagrees with the base beyond docking tolerance')
+        task['plan']['place_base_laser_stamp_s'] = stamp
+        task['plan']['pose_sources']['place_base'] = 'table laser x/y/yaw, simulator height'
+        return x, y, height, yaw
 
     def _plan_arm(self, task, phase, *, reapproach=False):
         """Plan an arm phase from the measured arm, base and object."""
@@ -1470,11 +1492,13 @@ class PickPlace(Node):
             ArmScene, Box, from_box_frame, plan_grasp_retraction, plan_pick, plan_pick_place, plan_place, synchronised)
         measured = self.measured()
         name = task['object']
-        pose = self._object_pose(task, phase)
+        base = self.base if not self.mobile else self.base_pose
+        if phase['name'] == 'place' and 'survey' in task:
+            base = self._placement_base(task)
+        pose = self._object_pose(task, phase, arm_base=base)
         compound = self.compound_payloads.get(name)
         obj = (compound.at_pose(pose[:3], pose[3:]) if compound else
                Box(name, pose[:3], pose[3:], self.object_sizes[name], self.object_shapes.get(name, 'box')))
-        base = self.base if not self.mobile else self.base_pose
         planned_joints = set(self.spec.arm_joints + self.spec.finger_joints)
         held = {c['name']: c['measured'] for c in self.state.get('channels', [])
                 if c.get('mode') == 'position' and c.get('measured') is not None and c['name'] not in planned_joints}
@@ -1563,7 +1587,10 @@ class PickPlace(Node):
         if self.steady_command_timer:
             # Planning blocks this node's executor. Require new feedback
             # before sending any of the route built from the earlier pose.
-            task['arm_plan_feedback'] = (task['stage_started'], base, tuple(self.truth[name][:3]))
+            # Compare motion across the planning interval in one frame,
+            # independent of the difference between the scan and simulator.
+            task['arm_plan_feedback'] = (task['stage_started'], self.base_pose if self.mobile else base,
+                                         tuple(self.truth[name][:3]))
         task.pop('wait_until', None)
         self.message = 'Planned %d %s stages; executing.' % (len(stages), phase['name'])
 
@@ -2151,6 +2178,7 @@ class PickPlace(Node):
                     if phase.get('laser_dock'):
                         entry['laser_alignment'] = phase['laser_alignment']
                         task['last_table_dock'] = dict(last, support=phase['laser_alignment']['support'],
+                                                       stamp=phase['laser_alignment']['stamp'],
                                                        pose=phase['laser_alignment']['pose'])
                         entry['laser_error_m'] = round(math.hypot(self.base_pose[0]-x, self.base_pose[1]-y), 5)
                     if release is not None:

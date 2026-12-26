@@ -1,5 +1,12 @@
 # Current Robot Lab status
 
+December 26 F100 update. [PyBullet delivered the short can](evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-short-can)
+in the walled lab in 507.22 s with a 42 mm lift. The GUI marks the recorded
+Navigation run for this room. The run predates the new placement planner,
+which uses the stopped delivery scan for horizontal position and heading.
+The [guide](../tutorials/myagv-pro.md#read-the-carry-feedback) explains how
+to read the new contact and chassis measurements separately.
+
 December 26 documentation check. Every documented `ros2 launch` command (66)
 now [comes up and stops cleanly](evidence/v13-documented-launches-2026-12-25/README.md),
 and 89 documented nodes and tools start or print their help. This is a

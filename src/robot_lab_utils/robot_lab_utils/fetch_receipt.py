@@ -56,3 +56,62 @@ def loaded_nav2_outcome(result):
     if goal.get('status') == 5 and goal.get('handed_over') is True:
         return 'handoff'
     return None
+
+
+def _laser_stamp(scan, support):
+    if (isinstance(scan, dict) and scan.get('support') == support and _pose(scan.get('pose'), 3)
+            and type(scan.get('scans')) is int and scan['scans'] >= 2
+            and type(scan.get('beams')) is int and scan['beams'] >= 30
+            and _finite(scan.get('span_m')) and scan['span_m'] > 0
+            and _finite(scan.get('stamp')) and scan['stamp'] > 0):
+        return scan['stamp']
+    return None
+
+
+def _camera_window(row, after, before):
+    stamps = row.get('accepted_stamps_s')
+    return (_pose(stamps, 3) and after < stamps[0] < stamps[1] < stamps[2] < before
+            and stamps[-1] == row.get('stamp_s') and _pose(row.get('position'), 3)
+            and type(row.get('frames_used')) is int and row['frames_used'] >= len(stamps))
+
+
+def localized_fetch_verified(result):
+    """Check current table-guided Navigation receipts, including both departures.
+
+    Intended for the two-table workflow with an approach in map coordinates.
+    Earlier reports omit the individual image stamps and cannot show freshness.
+    """
+    rgbd = result.get('pose_source') == 'rgbd'
+    phases = ['to_object_arrived', 'carry_laser_backoff', 'carry_nav2',
+              'carry_arrived', 'clear_laser_backoff', 'clear_arrived']
+    if rgbd:
+        phases[:1] = ['survey', 'to_object_arrived', 'look']
+    # Camera phases also write a duration-only row when the phase ends.
+    rows = [s for s in _stages(result) if s.get('phase') in phases
+            and (s['phase'] not in ('survey', 'look') or 'frames_used' in s)]
+    if [s['phase'] for s in rows] != phases or not loaded_nav2_outcome(result) or not withdrawal_verified(result):
+        return False
+    by_name = dict(zip(phases, rows))
+    pickup = by_name['to_object_arrived'].get('laser_alignment')
+    source = pickup.get('support') if isinstance(pickup, dict) else None
+    target = result.get('support')
+    if not source or not target or source == target:
+        return False
+    end = 0.
+    for arrival, backoff, support in [('to_object_arrived', 'carry_laser_backoff', source),
+                                      ('carry_arrived', 'clear_laser_backoff', target)]:
+        dock = by_name[arrival]
+        tf = dock.get('approach_tf')
+        stop = _laser_stamp(dock.get('laser_alignment'), support)
+        retreat = _laser_stamp(by_name[backoff].get('reverse_alignment'), support)
+        if not (isinstance(tf, dict) and tf.get('frame') and type(tf.get('samples')) is int
+                and tf['samples'] > 0 and _finite(tf.get('max_age_s')) and 0 <= tf['max_age_s'] <= .45
+                and _finite(tf.get('stamp')) and stop and retreat and end < tf['stamp'] < stop < retreat):
+            return False
+        if rgbd and support == source:
+            survey, look = by_name['survey'], by_name['look']
+            if not (survey.get('camera_frame') and survey['camera_frame'] == look.get('camera_frame')
+                    and _camera_window(survey, 0., tf['stamp']) and _camera_window(look, stop, retreat)):
+                return False
+        end = retreat
+    return True

@@ -1,7 +1,7 @@
 """A selected navigation mode alone cannot confirm a loaded transit."""
 import pytest
 
-from robot_lab_utils.fetch_receipt import loaded_nav2_outcome, withdrawal_verified
+from robot_lab_utils.fetch_receipt import loaded_nav2_outcome, localized_fetch_verified, withdrawal_verified
 
 
 @pytest.mark.parametrize('status, handoff, expected', [
@@ -29,3 +29,45 @@ def test_withdrawal_rejects_duplicate_or_malformed_observations():
     for rows in ([clear, clear], [None], None, [dict(clear, object_final_pose=[0.] * 7)],
                  [dict(clear, max_release_shift_m=.0051)]):
         assert not withdrawal_verified(dict(stages=rows))
+
+
+def test_localized_receipt_binds_camera_and_table_observations_to_the_correct_leg():
+    def view(phase, start):
+        return dict(phase=phase, frames_used=4, camera_frame='overhead', position=[1., 0., .54],
+                    accepted_stamps_s=[start, start+1, start+2], stamp_s=start+2)
+
+    def edge(support, stamp):
+        return dict(stamp=stamp, scans=20, beams=105, span_m=.98, pose=[.5, 0., 0.], support=support)
+
+    def dock(phase, support, stamp):
+        return dict(phase=phase, approach_tf=dict(frame='base', samples=5, max_age_s=.04, stamp=stamp-1),
+                    laser_alignment=edge(support, stamp), final_pose=[.5, .2, 0., 0.], max_carry_drift_m=.02)
+
+    pickup = dock('to_object_arrived', 'source', 6)
+    look = view('look', 7)
+    delivery = dock('carry_arrived', 'destination', 18)
+    rows = [view('survey', 1), dict(phase='survey', seconds=1.), pickup, look, dict(phase='look', seconds=1.),
+            dict(phase='carry_laser_backoff', reverse_alignment=edge('source', 12)),
+            dict(phase='carry_footprint_ready', consumers=['local', 'global']),
+            dict(phase='carry_nav2', status=5, handed_over=True, goal=[.5, .3, 0.], truth=[.4, .2, 0.]),
+            delivery, dict(phase='clear_laser_backoff', reverse_alignment=edge('destination', 20)),
+            dict(phase='clear_arrived', passed=True, max_release_shift_m=.002,
+                 max_release_rotation_rad=.01, object_final_pose=[.5, .2, .54, 1., 0., 0., 0.])]
+    result = dict(stages=rows, pose_source='rgbd', transit='nav2', support='destination')
+    assert localized_fetch_verified(result)
+    no_images = [s for s in rows if s['phase'] not in ('survey', 'look')]
+    assert localized_fetch_verified(dict(result, stages=no_images, pose_source='truth'))
+    assert not localized_fetch_verified(dict(result, stages=no_images))
+    for index, replacement in [
+        (2, dict(pickup, approach_tf=None)),
+        (3, view('look', 6)),
+        (3, dict(look, accepted_stamps_s=[7, 7, 9])),
+        (3, dict(look, camera_frame='another')),
+        (5, dict(rows[5], reverse_alignment=edge('destination', 12))),
+        (8, dict(delivery, approach_tf=dict(delivery['approach_tf'], max_age_s=.46))),
+        (8, dict(delivery, laser_alignment=edge('destination', float('nan')))),
+        (9, dict(rows[9], reverse_alignment=edge('destination', 17))),
+    ]:
+        broken = rows.copy()
+        broken[index] = replacement
+        assert not localized_fetch_verified(dict(result, stages=broken))

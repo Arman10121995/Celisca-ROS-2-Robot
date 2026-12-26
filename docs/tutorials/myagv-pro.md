@@ -466,6 +466,14 @@ watch **Peak movement relative to base**. The can reached 24 mm of the
 The MuJoCo profile tries a +90° wrist angle first and waits for three
 contact samples at or above 2 N per pad before lifting the can.
 
+The [PyBullet Navigation run](../status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-short-can)
+took about eight and a half minutes. The robot lifted the can 42 mm and
+the peak movement during carry was 6.1 mm. Both results predate the change
+to laser-based placement. The current controller uses the final delivery
+scan to position the arm in the horizontal plane. Height and the independent
+motion checks still come from the simulator. If the laser fit is stale or
+disagrees with the base beyond the docking tolerance, the arm stays put.
+
 The 40 g can is 40 mm across and 90 mm tall. Its round lid is fitted
 as a circle. The tables and walls match the walled block room, so both
 use the same occupancy grid. The movable objects stay out of that grid.
@@ -488,14 +496,21 @@ source install/setup.bash
 
 On **Mobile arm**, watch **Measured lift** when the robot leaves the
 pickup table. **Peak movement relative to base** tracks the largest
-change in the block's position in the chassis frame during this carry.
-It can increase as the arm flexes or the block slips.
+change in the payload's position in the chassis frame during this carry.
+It can increase as the arm flexes or the payload slips.
+
+In MuJoCo and PyBullet, **Peak contact shift** reports how far the centre
+of pressure on each pad has moved since the first two-sided contact sample
+during transport. Each measurement uses the moving pad as its reference.
+If the arm flexes with a steady grip, the chassis reading may increase
+while both pad readings stay small. A rolling can or a change in contact
+load can move the pressure centre. This reading alone cannot prove slip.
 
 **Pad force** shows left and right contact loads in newtons for the
-selected block. A measured zero means that pad has no load. The line
+selected payload. A measured zero means that pad has no load. The line
 disappears if either reading is missing or the feedback goes stale.
 A load elsewhere on the jaw cannot count as a pad load. After placement,
-check the reported block movement while backing away. A canceled Nav2
+check the reported payload movement while backing away. A canceled Nav2
 action can be a planned handoff for direct docking, so check the final
 delivery result as well as the action status.
 

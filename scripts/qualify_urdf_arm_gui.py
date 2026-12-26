@@ -16,7 +16,7 @@ from pathlib import Path
 import time
 
 from xwd_capture import screenshot
-from pick_place_receipt import loaded_nav2_outcome, matches_request, withdrawal_verified
+from pick_place_receipt import loaded_nav2_outcome, localized_fetch_verified, matches_request, withdrawal_verified
 from robot_lab_gui.launcher import SimulationLauncherGui
 from robot_lab_gui.urdf_arm_controls import POSE_SOURCE_LABELS
 
@@ -78,6 +78,9 @@ def pick_place(app, page, args, report, press, settle, until, pump, screenshot):
     if args.mode == 'nav':
         report['loaded_nav2_outcome'] = loaded_nav2_outcome(result)
         report['passed'] = report['passed'] and report['loaded_nav2_outcome'] is not None
+        if (app._robot_config().get('pick_place', {}).get('mobile') or {}).get('nav_table_laser'):
+            report['localized_fetch_verified'] = localized_fetch_verified(result)
+            report['passed'] = report['passed'] and report['localized_fetch_verified']
 
 
 def main():

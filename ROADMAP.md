@@ -124,7 +124,7 @@ Work top to bottom. Each line links to its task.
 | Order | Task | Remaining implementation (short) | State |
 |---|---|---|---|
 | I0 | [R14.2](#r142--elephant-robotics-myagv-pro) myAGV Pro | Done: Gazebo source variant plus portable roller variant driving in MuJoCo, PyBullet and Isaac; Nav2 measured in Gazebo and PyBullet | implemented |
-| I0a | [R14.3](#r143--elephant-myagv-pro-mobile-manipulator) Elephant mobile manipulator | F100 short-block GUI delivery measured in Display on all four simulators and Navigation on MuJoCo and PyBullet. Both Navigation workflows hand off to direct docking. Both open-room camera deliveries used beam AMCL. MuJoCo laser docking completed in both rooms with verified withdrawal. PyBullet delivered in the open room with map approach and laser docking. MuJoCo delivered the short can. Expand coverage across backends ([results](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-navigation-delivery)) | partial |
+| I0a | [R14.3](#r143--elephant-myagv-pro-mobile-manipulator) Elephant mobile manipulator | F100 short-block GUI delivery measured in Display on all four simulators and Navigation on MuJoCo and PyBullet. Both Navigation workflows hand off to direct docking. Both open-room camera deliveries used beam AMCL. MuJoCo laser docking completed in both rooms with verified withdrawal. PyBullet delivered in the open room with map approach and laser docking. MuJoCo and PyBullet each delivered the short can once. Expand coverage across backends ([results](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-navigation-delivery)) | partial |
 | I0b | [R14.4](#r144--contributor-integration-course) Integration guide chapters | Done 2026-11-13: beginner course part 2 (chapters 9–12) in docs/learn and the GUI docs library; clean-host walkthrough remains | implemented |
 | I1 | [R13.2](#r132--vacuum-carpets-and-mopping) Vacuum carpets and mopping | Done 2026-11-10 (Gazebo mop + rug run passes) | implemented |
 | I2 | [R13.3](#r133--vacuum-camera-obstacle-recognition) Vacuum camera obstacles | Done-when met (ideal and learned). 11-17 retrain 3 installed (fewer pet/cable false positives, pet recall 54 → 60 %); learned zone job passes again (0 contacts, 0.286 m). 12-07: the remaining sock false positives were part boxes of real socks (localisation, none phantom); a compact-class part-box rule cuts them 6 → 1 and 17 → 6 on held-out sets, learned mission 2/2 ([round](docs/status/evidence/r133-part-boxes-2026-12-07/README.md)); repeats/held-out room are V1 | implemented |
@@ -2370,6 +2370,15 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   in 232.39 s after three stops on earlier revisions. The planner
   prefers a +90° wrist orientation and requires 2 N on each pad.
   Peak carry drift reached 24 mm of the 30 mm limit.
+  [PyBullet Navigation](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-short-can)
+  completed the same task in 507.22 s with a 42 mm lift and 6.1 mm peak drift.
+- **After those runs.** The controller rejects pickup images buffered before
+  the final laser stop. The GUI qualifier checks both sets of timestamps,
+  both map approaches and the outward and return laser fits. In overhead
+  Navigation, placement uses the delivery scan for planar arm and held-object
+  coordinates. Simulator feedback still supplies height and safety checks.
+  The panel also reports contact shift on each pad. Repeat live before
+  treating these changes as measured.
 - **Remaining implementation:** address failures in localized delivery,
   extend can pickup across backends and reduce simulator dependence in
   arm alignment and custody monitoring.
