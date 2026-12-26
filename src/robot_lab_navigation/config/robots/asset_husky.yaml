@@ -1,20 +1,22 @@
 # Source Husky collision envelope: base x +/-0.4937 m, wheels y
 # +/-0.34255 m. The 0.62 m circle encloses the 0.60090 m corner radius.
 # Lab skid controller and sensor kit; not Clearpath hardware qualification.
+# inflation_radius 0.85 let paths pass 0.65-0.72 m from walls on the true-size
+# map (2026-12-26), where the controller refused to move; 1.05 keeps them clear.
 global_costmap:
   global_costmap:
     ros__parameters:
       robot_base_frame: base_link
       robot_radius: 0.62
       inflation_layer:
-        inflation_radius: 0.85
+        inflation_radius: 1.05
 local_costmap:
   local_costmap:
     ros__parameters:
       robot_base_frame: base_link
       robot_radius: 0.62
       inflation_layer:
-        inflation_radius: 0.85
+        inflation_radius: 1.05
 controller_server:
   ros__parameters:
     progress_checker:

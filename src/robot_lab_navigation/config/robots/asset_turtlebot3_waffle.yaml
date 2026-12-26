@@ -1,18 +1,21 @@
 # Conservative envelope for original TurtleBot3 collision geometry.
+# inflation_radius 0.35 let paths run a few centimetres outside the envelope once
+# the map drew walls at their true size (2026-12-26), and the controller then
+# refused to move ("detected collision ahead"). The wider cost keeps paths clear.
 global_costmap:
   global_costmap:
     ros__parameters:
       robot_base_frame: base_footprint
       robot_radius: 0.26
       inflation_layer:
-        inflation_radius: 0.35
+        inflation_radius: 0.65
 local_costmap:
   local_costmap:
     ros__parameters:
       robot_base_frame: base_footprint
       robot_radius: 0.26
       inflation_layer:
-        inflation_radius: 0.35
+        inflation_radius: 0.65
 controller_server:
   ros__parameters:
     progress_checker:

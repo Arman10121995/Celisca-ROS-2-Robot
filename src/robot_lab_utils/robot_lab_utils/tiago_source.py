@@ -67,7 +67,7 @@ def contracts(root):
     drive = dict(type='diff', left_wheel_joint=WHEELS[0], right_wheel_joint=WHEELS[1],
         wheel_radius=.0985, wheel_separation=.4044, max_speed=.2, max_accel=.2,
         max_angular_speed=.4, max_angular_accel=.4, wheel_force_limit=6.,
-        mujoco_wheel_velocity_gain=10., mujoco_wheel_armature=.005,
+        mujoco_wheel_velocity_gain=100., mujoco_wheel_armature=.005,
         mujoco_implicit_wheel_control=True, mujoco_preserve_fixed_root_inertia=True,
         mujoco_expected_mass_kg=mass, pybullet_explicit_massless_frames=True,
         pybullet_preserve_passive_springs=True, pybullet_expected_mass_kg=mass+1e-6,

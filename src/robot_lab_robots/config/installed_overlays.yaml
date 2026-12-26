@@ -476,6 +476,10 @@ robots:
   # the 800 N/m finger servo is the 16 N source effort limit, the force of
   # the grasp itself (4 N let a 100 g block creep in MuJoCo).
   asset_pal_tiago:
+    drive:
+      # The wheel joints carry 2 N*m of dry friction. Gain 10 asked for about
+      # that much on a 0.1 rad/s turn, which then reached 0.03 rad/s.
+      mujoco_wheel_velocity_gain: 100.0
     measured_screens:
       - simulator: isaac
         mode: nav
