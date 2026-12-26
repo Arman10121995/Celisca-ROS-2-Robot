@@ -1,0 +1,94 @@
+detected 2026-12-26T10:50:13+01:00
+[controller_server-17] [ERROR] [1798278612.634352402] [tf_help]: Transform data too old when converting from odom to map
+[controller_server-17] [ERROR] [1798278612.634565399] [tf_help]: Data time: 9s 83999999ns, Transform time: 8s 803999999ns
+--- fresh listener: map -> odom
+At time 11.404000000
+- Translation: [-7.000, -7.000, 0.000]
+At time 12.4000000
+- Translation: [-7.000, -7.000, 0.000]
+At time 12.804000000
+- Translation: [-7.001, -7.000, 0.000]
+At time 13.804000000
+- Translation: [-7.001, -7.000, 0.000]
+At time 15.204000000
+- Translation: [-6.996, -6.999, 0.000]
+--- fresh listener: odom -> base_footprint
+At time 16.964000000
+- Translation: [-0.010, 0.012, 0.000]
+At time 17.884000000
+- Translation: [-0.005, 0.016, 0.000]
+At time 18.824000000
+- Translation: [0.000, 0.020, 0.000]
+At time 19.783999999
+- Translation: [0.004, 0.024, 0.000]
+At time 20.723999999
+- Translation: [0.004, 0.024, 0.000]
+--- controller_server pid 3159021 threads (tid comm state wchan)
+3159021 controller_serv S futex_wait_queue_me
+3159044 controller_serv S futex_wait_queue_me
+3159046 controller_serv S futex_wait_queue_me
+3159080 gc S futex_wait_queue_me
+3159081 dq.builtins S futex_wait_queue_me
+3159082 dq.user S futex_wait_queue_me
+3159083 tev S futex_wait_queue_me
+3159085 recv S do_select
+3159088 recvUC S __skb_wait_for_more_packets
+3159124 controller_serv S futex_wait_queue_me
+3159139 controller_serv S futex_wait_queue_me
+3159145 controller_serv S futex_wait_queue_me
+3159149 controller_serv S futex_wait_queue_me
+3159150 controller_serv S futex_wait_queue_me
+3159162 controller_serv S futex_wait_queue_me
+3159163 controller_serv S futex_wait_queue_me
+3159175 controller_serv S futex_wait_queue_me
+3159239 controller_serv S futex_wait_queue_me
+--- planner_server pid 3159023 threads (tid comm state wchan)
+3159023 planner_server S futex_wait_queue_me
+3159043 planner_server S futex_wait_queue_me
+3159045 planner_server S futex_wait_queue_me
+3159100 gc S futex_wait_queue_me
+3159101 dq.builtins S futex_wait_queue_me
+3159102 dq.user S futex_wait_queue_me
+3159103 tev S futex_wait_queue_me
+3159104 recv S do_select
+3159105 recvUC S __skb_wait_for_more_packets
+3159112 planner_server S futex_wait_queue_me
+3159136 planner_server S futex_wait_queue_me
+3159142 planner_server S futex_wait_queue_me
+3159176 planner_server S futex_wait_queue_me
+3159177 planner_server S futex_wait_queue_me
+3159189 planner_server R futex_wait_queue_me
+3159190 planner_server S futex_wait_queue_me
+3159191 planner_server S futex_wait_queue_me
+3159192 planner_server S futex_wait_queue_me
+3159251 planner_server S futex_wait_queue_me
+--- amcl pid 3159011 threads (tid comm state wchan)
+3159011 amcl S futex_wait_queue_me
+3159035 amcl S futex_wait_queue_me
+3159036 amcl S futex_wait_queue_me
+3159071 gc S futex_wait_queue_me
+3159072 dq.builtins S futex_wait_queue_me
+3159074 dq.user S futex_wait_queue_me
+3159075 tev S futex_wait_queue_me
+3159076 recv S do_select
+3159077 recvUC S __skb_wait_for_more_packets
+3159078 amcl S futex_wait_queue_me
+3159099 amcl S futex_wait_queue_me
+3159143 amcl S futex_wait_queue_me
+3159144 amcl S futex_wait_queue_me
+3159147 amcl S futex_wait_queue_me
+--- bt_navigator pid 3159027 threads (tid comm state wchan)
+3159027 bt_navigator S futex_wait_queue_me
+3159051 bt_navigator S futex_wait_queue_me
+3159052 bt_navigator S futex_wait_queue_me
+3159084 gc S futex_wait_queue_me
+3159086 dq.builtins S futex_wait_queue_me
+3159087 dq.user S futex_wait_queue_me
+3159089 tev S futex_wait_queue_me
+3159090 recv S do_select
+3159091 recvUC S __skb_wait_for_more_packets
+3159092 bt_navigator S futex_wait_queue_me
+3159106 bt_navigator S futex_wait_queue_me
+3159216 bt_navigator S futex_wait_queue_me
+3159226 bt_navigator S futex_wait_queue_me
+3159311 bt_navigator S futex_wait_queue_me

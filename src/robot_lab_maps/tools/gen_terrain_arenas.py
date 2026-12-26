@@ -35,11 +35,11 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from box_occupancy import build_occupancy
+
 WALL_THICKNESS = 0.20  # m
 WALL_HEIGHT = 1.8      # m (fence height)
 RESOLUTION = 0.05      # m per pixel
-FREE = 254             # pgm byte for free space
-OCCUPIED = 0           # pgm byte for occupied
 
 
 class Box:
@@ -273,56 +273,6 @@ def build_world_sdf(name, min_xy, max_xy, boxes):
 
 
 
-def build_occupancy(name, min_xy, max_xy, boxes):
-    """Rasterize box footprints onto a PGM and return (pgm, map_yaml)."""
-    lo_x, lo_y = min_xy
-    hi_x, hi_y = max_xy
-    margin = 1.0
-    map_lo_x = lo_x - margin
-    map_lo_y = lo_y - margin
-    map_hi_x = hi_x + margin
-    map_hi_y = hi_y + margin
-
-    cols = int(round((map_hi_x - map_lo_x) / RESOLUTION))
-    rows = int(round((map_hi_y - map_lo_y) / RESOLUTION))
-    grid = [[FREE] * cols for _ in range(rows)]
-
-    def world_to_pixel(wx, wy):
-        c = int(round((wx - map_lo_x) / RESOLUTION))
-        r = int(round((map_hi_y - wy) / RESOLUTION))
-        return c, r
-
-    for b in boxes:
-        c0, r0 = world_to_pixel(b.cx - b.hx - RESOLUTION, b.cy + b.hy + RESOLUTION)
-        c1, r1 = world_to_pixel(b.cx + b.hx + RESOLUTION, b.cy - b.hy - RESOLUTION)
-        c0 = max(0, min(cols - 1, c0))
-        c1 = max(0, min(cols - 1, c1))
-        r0 = max(0, min(rows - 1, r0))
-        r1 = max(0, min(rows - 1, r1))
-        for r in range(r0, r1 + 1):
-            for c in range(c0, c1 + 1):
-                grid[r][c] = OCCUPIED
-
-    header = f"P5\n{cols} {rows}\n255\n".encode("ascii")
-    body = bytearray()
-    for r in range(rows):
-        body.extend(bytes(grid[r]))
-    pgm = header + bytes(body)
-
-    origin_x = map_lo_x
-    origin_y = map_lo_y
-    map_yaml = (
-        f"image: map.pgm\n"
-        f"mode: trinary\n"
-        f"resolution: {RESOLUTION:.3f}\n"
-        f"origin: [{origin_x:.3f}, {origin_y:.3f}, 0.000000]\n"
-        f"negate: 0\n"
-        f"occupied_thresh: 0.65\n"
-        f"free_thresh: 0.196\n"
-    )
-    return pgm, map_yaml
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir", default=str(Path(__file__).resolve().parent.parent / "maps"))
@@ -342,7 +292,7 @@ def main():
         (world_dir / f"{name}.world").write_text(
             build_world_sdf(name, spec["min_xy"], spec["max_xy"], boxes)
         )
-        pgm, map_yaml = build_occupancy(name, spec["min_xy"], spec["max_xy"], boxes)
+        pgm, map_yaml = build_occupancy(spec["min_xy"], spec["max_xy"], boxes, RESOLUTION)
         (map_dir / "map.pgm").write_bytes(pgm)
         (map_dir / "map.yaml").write_text(map_yaml)
         print(f"generated {name}: okay")

@@ -26,10 +26,10 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+from box_occupancy import build_occupancy
+
 WALL_THICKNESS = 0.20
 RESOLUTION = 0.05
-FREE = 254
-OCCUPIED = 0
 WALL_HEIGHT = 1.8
 
 
@@ -210,47 +210,6 @@ def build_world_sdf(name, min_xy, max_xy, boxes, actors):
 """
 
 
-def build_occupancy(name, min_xy, max_xy, boxes):
-    lo_x, lo_y = min_xy
-    hi_x, hi_y = max_xy
-    margin = 1.0
-    mlo_x = lo_x - margin
-    mlo_y = lo_y - margin
-    mhi_x = hi_x + margin
-    mhi_y = hi_y + margin
-    cols = int(round((mhi_x - mlo_x) / RESOLUTION))
-    rows = int(round((mhi_y - mlo_y) / RESOLUTION))
-    grid = [[FREE] * cols for _ in range(rows)]
-
-    def w2p(wx, wy):
-        return int(round((wx - mlo_x) / RESOLUTION)), int(round((mhi_y - wy) / RESOLUTION))
-
-    for b in boxes:
-        c0, r0 = w2p(b.cx - b.hx - RESOLUTION, b.cy + b.hy + RESOLUTION)
-        c1, r1 = w2p(b.cx + b.hx + RESOLUTION, b.cy - b.hy - RESOLUTION)
-        c0 = max(0, min(cols - 1, c0)); c1 = max(0, min(cols - 1, c1))
-        r0 = max(0, min(rows - 1, r0)); r1 = max(0, min(rows - 1, r1))
-        for r in range(r0, r1 + 1):
-            for c in range(c0, c1 + 1):
-                grid[r][c] = OCCUPIED
-
-    header = f"P5\n{cols} {rows}\n255\n".encode("ascii")
-    body = bytearray()
-    for r in range(rows):
-        body.extend(bytes(grid[r]))
-    pgm = header + bytes(body)
-    map_yaml = (
-        f"image: map.pgm\n"
-        f"mode: trinary\n"
-        f"resolution: {RESOLUTION:.3f}\n"
-        f"origin: [{mlo_x:.3f}, {mlo_y:.3f}, 0.000000]\n"
-        f"negate: 0\n"
-        f"occupied_thresh: 0.65\n"
-        f"free_thresh: 0.196\n"
-    )
-    return pgm, map_yaml
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir",
@@ -266,7 +225,7 @@ def main():
         actors = list(spec.get("actors", []))
         (world_dir / f"{name}.world").write_text(
             build_world_sdf(name, spec["min_xy"], spec["max_xy"], boxes, actors))
-        pgm, map_yaml = build_occupancy(name, spec["min_xy"], spec["max_xy"], boxes)
+        pgm, map_yaml = build_occupancy(spec["min_xy"], spec["max_xy"], boxes, RESOLUTION)
         (map_dir / "map.pgm").write_bytes(pgm)
         (map_dir / "map.yaml").write_text(map_yaml)
         print(f"generated {name}: {len(actors)} actors, okay")

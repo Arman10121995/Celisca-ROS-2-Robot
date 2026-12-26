@@ -59,7 +59,7 @@ def generate(name,relief,size=4.,boxes=()):
     if boxes:
         centre=(np.arange(cells)+.5)*.05-size/2
         for _,x,y,sx,sy in boxes:
-            occupancy[np.ix_(abs(centre[::-1]-y)<sy/2+.025,abs(centre-x)<sx/2+.025)]=0
+            occupancy[np.ix_(abs(centre[::-1]-y)<sy/2+1e-6,abs(centre-x)<sx/2+1e-6)]=0
     else:occupancy[:4]=occupancy[-4:]=0;occupancy[:,:4]=occupancy[:,-4:]=0
     Image.fromarray(occupancy).save(maps/'map.pgm')
     (maps/'map.yaml').write_text(yaml.safe_dump(dict(image='map.pgm',resolution=.05,origin=[-size/2,-size/2,0.],negate=0,occupied_thresh=.65,free_thresh=.196)))
