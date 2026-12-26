@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+December 26 Claude: **R3.6 the EVE R3 wheeled humanoid can drive and move its arms (implemented, experimental).** It stands on two wheels and a rear ball, so it needs no balance controller; the older note that it does was wrong. Its motor limits are lab values. The rounds on MuJoCo, PyBullet and Isaac are queued and have not run yet ([details](evidence/r36-eve-2026-12-26/README.md)).
+
 December 26 Claude: **V13 occupancy maps drawn too large (fixed, effect not measured yet).** The arena generators drew each side of an obstacle 5 to 10 cm too far out. In 28 wheeled missions the estimated position was off by 6 cm on average, to the same side. Fifteen maps are redrawn and a test compares them with their worlds. A predeclared round on the new map is queued.
 
 December 26 Claude: **V13 nine wheeled robots on `nav_obstacle` with their own speed limits: 33 of 47 missions pass.** Seven robots passed 27 of 28 on four simulators. Husky passed 5 of 10 and TIAGo 1 of 9; faults found in both are fixed and their repeat is queued ([results](evidence/v13-failing-cells-2026-12-26/README.md)).

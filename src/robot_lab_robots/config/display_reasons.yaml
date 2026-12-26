@@ -35,6 +35,8 @@ asset_ginger_robot_gingerurdf:
     49 joints have no position limits.'
 asset_halodi_eve_r3:
   code: needs_base_controller
+  controllable_variants:
+  - asset_halodi_eve_r3_drive
   facts:
     actuators: {}
     floating: null
@@ -47,8 +49,9 @@ asset_halodi_eve_r3:
     transmissions: 0
     unlimited: 0
     wheels: 2
-  reason: EVE R3 has two wheels and a balancing body. This description needs a wheeled balance controller and usable
-    motor limits before the base and arms can be driven.
+  reason: "EVE R3 stands on two driven wheels and a rear ball. This source description declares no motor limits,\
+    \ so neither the base nor the arms can be driven. Controllable variant in this family (a different source model):\
+    \ Driven base \xB7 lift leg \xB7 two arms \xB7 experimental lab servos (asset_halodi_eve_r3_drive)."
 asset_r2_description_r2_left_forearm:
   code: no_control_interface
   controllable_variants:

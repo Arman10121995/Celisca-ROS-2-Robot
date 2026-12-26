@@ -44,6 +44,7 @@ a guide, imported model or numerical example does not qualify every mission.
 | [Registry 3D](registry-3d.md) | Native embedded source geometry, grouped variants/components and camera controls; static inspection |
 | [TurtleBot3](turtlebot3.md) | Three official models, measured four-backend Drive/localization/2D SLAM/export/navigation; RGB-only 3D SLAM remains unavailable |
 | [TurtleBot4](turtlebot4.md) | Standard/Lite, measured four-backend Drive/localization/2D/3D SLAM/export/navigation; other maps and vendor behavior remain |
+| [Halodi EVE R3](eve-r3.md) | Wheeled humanoid with a driven base, a lift leg and two arms on lab servos; experimental, rounds queued |
 | [Husky](husky.md) | Original four-wheel skid geometry, declared lab sensor/motor kit and evidence-gated modes; exact backend/map screens remain separate from wider readiness |
 | [Native Panda](panda_arm.md) | Measured prior joint/Hand/static planning; new experimental Servo and measured object attach/detach await validation |
 | [Native fixed arm planning](native-arm-planning.md) | 13 experimental KDL/OMPL/native trajectory candidates; actual UR5e/SO101 reaches, authored frames and explicit pending qualification |

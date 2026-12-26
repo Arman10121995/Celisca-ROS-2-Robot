@@ -209,7 +209,11 @@ class URDFArticulation:
             master = self.joints[coupling['joint']]
             if master['mode'] != 'position':
                 raise ValueError('Only bounded position joints can be coupled')
-            coupling['multiplier'] = number(coupling.get('multiplier', 1), name+' multiplier', True)
+            # A negative ratio turns the follower against its master (the EVE
+            # R3's hip and ankle against its knee).
+            ratio = coupling['multiplier'] = number(coupling.get('multiplier', 1), name+' multiplier')
+            if not ratio:
+                raise ValueError('Coupling multiplier must not be zero: '+name)
             coupling['offset'] = number(coupling.get('offset', 0), name+' offset')
             # Deviation that inhibits the base. A follower that keeps its own
             # servo may declare more under load: the Stretch 3's fingers split
@@ -218,10 +222,13 @@ class URDFArticulation:
             if not 0. < coupling['tolerance'] <= MAX_COUPLING_TOLERANCE:
                 raise ValueError('Coupling tolerance must be within 0-%g: %s' % (MAX_COUPLING_TOLERANCE, name))
             follower = dict(master)
-            follower['lower'] = master['lower'] * coupling['multiplier'] + coupling['offset']
-            follower['upper'] = master['upper'] * coupling['multiplier'] + coupling['offset']
-            follower['max_velocity'] *= coupling['multiplier']
+            follower['lower'], follower['upper'] = sorted(
+                master[end] * ratio + coupling['offset'] for end in ('lower', 'upper'))
+            follower['max_velocity'] *= abs(ratio)
             self.joints[name] = checked(name, follower)
+            # A follower with its own servo starts where its master puts it.
+            if coupling['joint'] in self.spawn_positions and not coupling.get('mechanical'):
+                self.spawn_positions[name] = self.spawn_positions[coupling['joint']]*ratio + coupling['offset']
             mimic = source[name].find('mimic')
             if mimic is not None and (mimic.get('joint') != coupling['joint'] or abs(float(mimic.get('multiplier', 1))-coupling['multiplier']) > 1e-9 or abs(float(mimic.get('offset', 0))-coupling['offset']) > 1e-9):
                 raise ValueError('Configured coupling differs from source mimic: '+name)

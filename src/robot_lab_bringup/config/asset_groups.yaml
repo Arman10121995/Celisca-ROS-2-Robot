@@ -6,6 +6,12 @@ robots:
     name: PAL Robotics TIAGo
     members:
       - {id: asset_pal_tiago, label: Official PMB2 + arm + parallel gripper · experimental portable controls}
+  - id: halodi_eve_r3
+    name: Halodi EVE R3
+    preferred: asset_halodi_eve_r3_drive
+    members:
+      - {id: asset_halodi_eve_r3_drive, label: Driven base · lift leg · two arms · experimental lab servos}
+      - {id: asset_halodi_eve_r3, label: Original source description · display only}
   - id: elephant_myagv_pro
     name: Elephant Robotics myAGV Pro
     members:

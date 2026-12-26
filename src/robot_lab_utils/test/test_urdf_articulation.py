@@ -492,6 +492,25 @@ def test_a_declared_coupling_tolerance_replaces_the_default(tmp_path):
         URDFArticulation(config, URDF, model)
 
 
+def test_a_follower_may_turn_against_its_master_and_spawns_with_it(tmp_path):
+    path = tmp_path/'leg.urdf'
+    urdf = URDF.replace('<mimic joint="telescope_stage1_joint"/>', '')
+    path.write_text(urdf)
+    config = deepcopy(CONFIG)
+    master, follower = 'telescope_stage1_joint', 'telescope_stage2_joint'
+    top = config['joints'][master]['upper']
+    config['couplings'][follower] = dict(joint=master, multiplier=-.5, offset=top/2)
+    config.update(home={master: top}, spawn_at_home=True)
+    contract = URDFArticulation(config, urdf, path)
+    spec = contract.joints[follower]
+    assert (spec['lower'], spec['upper']) == pytest.approx((0., top/2))
+    assert spec['max_velocity'] == pytest.approx(config['joints'][master]['max_velocity']/2)
+    assert contract.spawn_positions == pytest.approx({master: top, follower: 0.})
+    config['couplings'][follower]['multiplier'] = 0.
+    with pytest.raises(ValueError, match='must not be zero'):
+        URDFArticulation(config, urdf, path)
+
+
 def test_a_jaw_that_closes_with_its_shaft_angle_reads_narrowest_gap_first():
     from robot_lab_utils.urdf_articulation import grip_aperture_interpolate, grip_aperture_samples
     config = dict(joints=dict(knuckle=dict(lower=0., upper=.8)), grip_joints=['knuckle'],

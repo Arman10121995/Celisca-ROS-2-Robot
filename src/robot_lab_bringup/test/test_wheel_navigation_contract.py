@@ -88,7 +88,7 @@ def _controller_parameters(robot, motion_model):
 
 
 @pytest.mark.parametrize('robot', [
-    'asset_hello_stretch3', 'asset_husky', 'asset_pal_tiago', 'asset_turtlebot3_burger',
+    'asset_halodi_eve_r3_drive', 'asset_hello_stretch3', 'asset_husky', 'asset_pal_tiago', 'asset_turtlebot3_burger',
     'asset_turtlebot4_standard', 'molar_hri', 'probot_l'])
 def test_differential_robot_limits_reach_dwb(robot):
     # Generated defaults land under /**, which outranks the overlay's own node

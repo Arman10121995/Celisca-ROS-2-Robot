@@ -207,6 +207,13 @@ sources:
   status: integration_implemented
   license_note: The Clear BSD License, Copyright (c) 2021-2024 Hello Robot Inc. (LICENSE.md, applies to the entire repository; no patent rights granted). Official Stretch 3 URDF (SE3, DexWrist 3, standard gripper SG3) with STL meshes; finger joints ship with zero limits. Installed as asset_hello_stretch3 for the URDF backends (2026-12-19, experimental).
   entries: [stretch_urdf/SE3, LICENSE.md]
+- id: halodi_robot_models
+  kind: robot
+  repository: https://github.com/oridong/halodi-robot-models
+  revision: ba9e7c8cdbd63e20fc6526dbbea1b91c102fb820
+  status: integration_implemented
+  license_note: Apache-2.0 (License.md and eve_r3_description/License.md). Public copy of Halodi Robotics' own robot models; the original repository is no longer public. EVE R3 plain URDFs with OBJ meshes, wheel and rear ball contacts and sensor poses; every joint effort and velocity is -1 (undeclared). Installed as asset_halodi_eve_r3_drive (2026-12-26, experimental).
+  entries: [eve_r3_description, License.md]
 - id: robotnik_description_vendor
   kind: robot
   repository: https://github.com/RobotnikAutomation/robot_description

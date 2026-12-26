@@ -85,9 +85,9 @@ def reason(facts, profile):
         return 'gripper_component', ('Standalone R2 foot gripper. The three joints require a mounted '
                                      'gripper controller. The complete robot is a separate variant.')
     if profile.get('name') == 'asset_halodi_eve_r3':
-        return 'needs_base_controller', ('EVE R3 has two wheels and a balancing body. This description '
-                                         'needs a wheeled balance controller and usable motor limits '
-                                         'before the base and arms can be driven.')
+        return 'needs_base_controller', ('EVE R3 stands on two driven wheels and a rear ball. This source '
+                                         'description declares no motor limits, so neither the base nor the '
+                                         'arms can be driven.')
     position = facts['actuators'].get('position', 0)
     other = sum(v for k, v in facts['actuators'].items() if k != 'position')
     thrusters = facts['actuators'].get('motor', 0) + facts['actuators'].get('general', 0)
