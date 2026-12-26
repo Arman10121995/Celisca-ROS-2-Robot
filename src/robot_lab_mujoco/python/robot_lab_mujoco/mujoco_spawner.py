@@ -1520,6 +1520,7 @@ class _LoopProfile:
 
     def __init__(self, period, logger):
         self.period, self.logger = period, logger
+        self.flex_step = None
         self.totals, self.calls, self.ticks = {}, {}, 0
         self.started = time.monotonic()
 
@@ -1545,6 +1546,8 @@ class _LoopProfile:
         report = dict(wall_s=round(wall, 2), ticks=self.ticks, **{
             name: dict(share=round(total / wall, 3), ms_per_call=round(total / self.calls[name] * 1e3, 3),
                        calls=self.calls[name]) for name, total in sorted(self.totals.items())})
+        if self.flex_step is not None:
+            report["static_flex_reuses_total"] = self.flex_step.reused
         self.logger.info("physics thread profile " + json.dumps(report))
         self.totals, self.calls, self.ticks, self.started = {}, {}, 0, time.monotonic()
 
@@ -2918,6 +2921,7 @@ class MuJoCoSpawner(Node):
                 except ValueError as exc:
                     self.get_logger().warning(f'{exc}. Using standard mj_step.')
                 else:
+                    self._profile.flex_step = self._world_step
                     self.get_logger().info('Enabled experimental static world flex reuse')
         profile = getattr(self, "_profile", _NO_PROFILE)
         if culling:

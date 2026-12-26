@@ -45,19 +45,48 @@ def world(path):
     return model, hashlib.sha256(xml.encode()).hexdigest()
 
 
-def compare(model, steps):
+def _wheel_channels(model):
+    """Match the two Labbot actuators in a complete ROS bridge scene."""
+    channels = []
+    for side in ('left', 'right'):
+        joint = model.joint(f'labbot_{side}_wheel_joint')
+        motors = np.flatnonzero((model.actuator_trnid[:, 0] == joint.id)
+                                & (model.actuator_trntype == mujoco.mjtTrn.mjTRN_JOINT))
+        if len(motors) != 1:
+            raise ValueError(f'Expected one velocity actuator for {joint.name}')
+        channels.append((int(motors[0]), int(model.jnt_bodyid[joint.id])))
+    if model.jnt_type[0] != mujoco.mjtJoint.mjJNT_FREE or model.nu != 2:
+        raise ValueError('Expected Labbot with a free base and two wheel motors')
+    return channels
+
+
+def compare(model, steps, spawn=None):
     baseline, candidate = mujoco.MjData(model), mujoco.MjData(model)
     reuse = StaticFlexStep(mujoco, model, candidate)
     culling = StaticFlexCulling(model, baseline)
     timings = [[], []]
     contacts = 0
+    wheels = _wheel_channels(model) if spawn is not None else []
+    wheel_steps, travel = np.zeros((2, 2), dtype=int), [0., 0.]
+    half = steps // 2
     for i in range(steps):
         if i in (0, steps//2):
+            start_xy = None
             culling.restore(model)
             for data in (baseline, candidate):
                 mujoco.mj_resetData(model, data)
-                data.qvel[:2] = [.15, -.08]
+                if wheels:
+                    data.qpos[:3] = spawn[:3]
+                    data.qpos[3:7] = [np.cos(spawn[3]/2), 0., 0., np.sin(spawn[3]/2)]
+                else:
+                    data.qvel[:2] = [.15, -.08]
                 mujoco.mj_forward(model, data)
+        segment = int(i >= half)
+        if wheels:
+            # First settle, then drive straight and (after reset) on a curve.
+            ramp = min(1., max(0., (baseline.time - .5) / .2))
+            for (motor, _), rate in zip(wheels, (3. if segment else 5., 5.)):
+                baseline.ctrl[motor] = candidate.ctrl[motor] = rate * ramp
         # Both steps see the identical masks. The two data objects remain independent.
         culling.update(model, baseline)
         for k in ((0, 1) if i % 2 else (1, 0)):
@@ -68,6 +97,18 @@ def compare(model, steps):
         if candidate.ncon != baseline.ncon:
             raise RuntimeError(f'Contact count differs on step {i}')
         contacts += np.count_nonzero(np.any(baseline.contact.flex >= 0, axis=1)) if baseline.ncon else 0
+        if wheels and baseline.time > .5:
+            if abs(baseline.qpos[3])**2 + abs(baseline.qpos[6])**2 < .95:
+                raise RuntimeError(f'Labbot tipped on step {i}')
+            if start_xy is None:
+                start_xy = baseline.qpos[:2].copy()
+            travel[segment] = max(travel[segment], float(np.linalg.norm(baseline.qpos[:2]-start_xy)))
+            if baseline.ncon:
+                geom = baseline.contact.geom
+                bodies = np.where(geom >= 0, model.geom_bodyid[np.maximum(geom, 0)], -1)
+                ground = (bodies == 0) | (baseline.contact.flex >= 0)
+                for k, (_, body) in enumerate(wheels):
+                    wheel_steps[segment, k] += int(np.any((bodies == body) & ground[:, ::-1]))
         pairs = [(baseline, candidate, ('qpos', 'qvel', 'qacc', 'efc_force')),
                  (baseline.contact, candidate.contact, ('flex', 'elem', 'geom', 'pos', 'dist', 'frame'))]
         if i in (1, steps//2+1, steps-1):
@@ -77,9 +118,13 @@ def compare(model, steps):
                 left, right = getattr(first, field), getattr(second, field)
                 if not np.array_equal(left, right) or not np.isfinite(left).all():
                     raise RuntimeError(f'{field} mismatch or non-finite value on step {i}')
-    if not contacts or reuse.reused != steps-2:
+    if wheels and (wheel_steps.min() < 10 or min(travel) < .02):
+        raise RuntimeError(f'Insufficient wheel contacts {wheel_steps} or motion {travel}')
+    if (not wheels and not contacts) or reuse.reused != steps-2:
         raise RuntimeError(f'Expected flex contacts and {steps-2} reuse calls, saw {contacts} and {reuse.reused}')
-    return dict(steps=steps, reuse_calls=reuse.reused, flex_contacts=int(contacts),
+    robot = dict(robot='labbot', spawn=spawn, wheel_contact_steps=wheel_steps.tolist(), peak_travel_m=travel,
+                 timestep_s=model.opt.timestep) if wheels else {}
+    return dict(**robot, steps=steps, reuse_calls=reuse.reused, flex_contacts=int(contacts),
                 baseline_median_ms=statistics.median(timings[0])/1e6,
                 reuse_median_ms=statistics.median(timings[1])/1e6)
 
@@ -88,13 +133,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('world', type=Path)
     parser.add_argument('--steps', type=int, default=400)
+    parser.add_argument('--labbot-spawn', nargs=4, type=float, metavar=('X', 'Y', 'Z', 'YAW'),
+                        help='Use a complete bridge XML dump including Labbot instead of adding a sphere')
     args = parser.parse_args()
     if args.steps < 8:
         parser.error('Use at least eight steps')
-    model, digest = world(args.world)
+    if args.labbot_spawn is None:
+        model, digest = world(args.world)
+    else:
+        if not np.isfinite(args.labbot_spawn).all():
+            parser.error('Spawn must be finite')
+        model = mujoco.MjModel.from_xml_path(str(args.world))
+        configure_world_midphase(model, 'auto')
+        digest = hashlib.sha256(args.world.read_bytes()).hexdigest()
     print(json.dumps(dict(world=str(args.world), version=mujoco.mj_versionString(),
                           xml_sha256=digest, flex_elements=model.nflexelem,
-                          **compare(model, args.steps)), indent=2))
+                          **compare(model, args.steps, args.labbot_spawn)), indent=2))
 
 
 if __name__ == '__main__':

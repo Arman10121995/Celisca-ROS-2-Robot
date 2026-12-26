@@ -2535,6 +2535,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   The [CELISCA floor 1 probe](docs/status/evidence/p4-static-flex-2026-12-26/README.md)
   matched contacts, forces and motion exactly over 400 steps including a reset.
   Median step time fell from 2.354 to 0.367 ms.
+- **Labbot comparison.** The offline tool also accepts a bridge XML dump
+  and a spawn pose. It compares straight and turning wheel inputs with a
+  reset. The live profiler counts confirmed reuse calls.
 - **Remaining implementation:** check live navigation speed on CELISCA
   floor 1 and hospital and compare robot contacts before wider deployment.
 - **Done when:** RTF ≥ 1 on the large worlds, with the same contacts.

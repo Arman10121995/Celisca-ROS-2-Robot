@@ -56,3 +56,33 @@ for one call. The first step and steps after a time reset use normal updates.
 Moving meshes, interpolated flexes, nonempty flex Jacobians, active midphase
 and separate tyre stepping do not use this path. Do not opt in for a world
 that edits mesh vertices, connectivity, radius or cached bounds in place.
+
+## Check Labbot in a complete scene
+
+Capture the XML at the point where the bridge compiles the robot and world.
+The clock probe starts the normal headless navigation stack, waits ten
+seconds after the clock starts and measures twenty seconds at rest. The
+physics profile includes the cumulative number of confirmed calls to the
+extension. An activation message alone does not establish reuse.
+
+```bash
+export ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=181 MUJOCO_GL=egl
+for mode in 0 1; do
+  LD_LIBRARY_PATH="$out/build/lib:$LD_LIBRARY_PATH" ROBOT_LAB_STATIC_FLEX="$mode" \
+    ROBOT_LAB_MUJOCO_DUMP_XML="$out/scene-$mode.xml" \
+    bash scripts/sim_rtf_check.sh mujoco labbot celisca_floor_1 nav \
+    "$out/clock-$mode.json" profile_period_s:=10.0
+done
+LD_LIBRARY_PATH="$out/build/lib:$LD_LIBRARY_PATH" \
+  python3 scripts/compare_static_flex.py "$out/scene-1.xml" \
+    --steps 1600 --labbot-spawn 0 1.32 0.5 0
+```
+
+For `dataset_hospital`, use the corresponding new scene and
+`--labbot-spawn 0.55 12.45 0.1 0`. Use a separate output directory for
+each map. The offline replay drives the actual wheel actuators at 5/5
+then 3/5 rad/s with a reset between segments. Each segment requires an
+upright robot, at least ten steps of floor contact per wheel and over
+2 cm of horizontal displacement after settling. The two paths must
+agree at every step. This comparison checks engine behaviour, independent
+of the ROS clock measurement and any Nav2 goal.
