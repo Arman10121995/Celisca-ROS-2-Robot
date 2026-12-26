@@ -1565,3 +1565,20 @@ def test_harmonic_hold_samples_are_independent_and_do_not_authorize_closure(pick
     node.base_twist = (1., 0.)
     node._sample_open_tool(task, samples, np.array([1., 0., .57]), 2.4, 5)
     assert samples == []
+
+
+def test_flat_floor_plan_uses_calibration_and_vetoes_large_height_error(pick_place):
+    node = object.__new__(pick_place.PickPlace)
+    node.dock_tolerance, node.dock_yaw_tolerance = .012, .02
+    node.dock_base_z = dict(pick=-.0039, place=-.0038)
+    task = dict(plan=dict(pose_sources={}))
+    laser = (.45, 1.51, 1.57)
+    for observed in (-.0036, -.004):
+        node.base_pose = (.451, 1.512, observed, 1.574)
+        for phase in ('pick', 'place'):
+            base = node._laser_arm_base(task, phase, laser, 80.)
+            assert base == (.45, 1.51, node.dock_base_z[phase], 1.57)
+            assert task['plan']['dock_heights'][phase]['observed_m'] == observed
+    node.base_pose = (.451, 1.512, .002, 1.574)
+    with pytest.raises(ValueError, match='height'):
+        node._laser_arm_base(task, 'pick', laser, 80.)

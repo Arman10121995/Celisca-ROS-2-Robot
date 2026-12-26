@@ -79,11 +79,13 @@ def pick_place(app, page, args, report, press, settle, until, pump, screenshot):
     if args.mode == 'nav':
         report['loaded_nav2_outcome'] = loaded_nav2_outcome(result)
         report['passed'] = report['passed'] and report['loaded_nav2_outcome'] is not None
-        if (app._robot_config().get('pick_place', {}).get('mobile') or {}).get('nav_table_laser'):
+        mobile = app._robot_config().get('pick_place', {}).get('mobile') or {}
+        if mobile.get('nav_table_laser'):
             report['localized_fetch_verified'] = localized_fetch_verified(result)
             report['passed'] = report['passed'] and report['localized_fetch_verified']
             if result.get('pose_source') == 'rgbd':
-                report['laser_arm_plans_verified'] = laser_arm_plans_verified(result)
+                report['laser_arm_plans_verified'] = laser_arm_plans_verified(
+                    result, dock_base_z=mobile.get('dock_base_z_m'))
                 report['passed'] = report['passed'] and report['laser_arm_plans_verified']
 
 

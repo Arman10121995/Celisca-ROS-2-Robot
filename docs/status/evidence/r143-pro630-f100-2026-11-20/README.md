@@ -1486,3 +1486,35 @@ position. Require 12 consecutive returns across 25 cm with at most
 laser interval. Retain the stopped delivery scan for placement.
 Reject incomplete or stale fits and a moving base. The previous runs
 predate this pickup change.
+
+## Two-table pickup and scan-based placement
+
+[MuJoCo Navigation, December 27](mujoco-nav-can6-2026-12-27.json) ran
+`2b7b26a4` on `mobile_fetch_lab_f100_can_walled`. The two overhead views
+used three frames each. At the pickup stop the fit used 231 pickup edge
+returns and 39 perpendicular delivery edge returns, correcting the lateral
+estimate by +3.06 mm. Both arm plans used the corresponding stopped laser
+pose for x, y and yaw. The controller took height from the simulator.
+The GUI qualifier verified both fits, loaded Nav2 handoff and withdrawal.
+
+The task took 228.63 s. The lift was 46.8 mm. Peak object drift relative
+to the base was 17.8 mm. The controller observed 1,697 paired pad contact
+positions. Peak local shifts were 5.98 and 14.41 mm. The delivery stop
+differed from the laser fit by 2.31 mm. Peak displacement after release
+was 0.00000 m and rotation was 0.00004 rad at receipt precision.
+
+The next version uses the median stopped base heights in the successful
+December 20–26 Navigation receipts here. The pickup and delivery values
+are −3.9 / −3.8 mm in MuJoCo and −1.9 / −1.8 mm in PyBullet. These are
+base-frame origins relative to the flat lab floor. The simulation pose
+can veto a discrepancy over 1 mm. The scan does not measure height.
+This calibration does not apply on uneven ground.
+
+## Harmonic alignment window
+
+[Gazebo Display, December 27](gazebo-display-can3-2026-12-27.json) at
+`9cf85990` stopped during descent before testing the stronger closure.
+The controller had five tool readings but rejected the alignment window.
+The receipt lacks the span and age of that window. The newer controller
+records both and observes the tool between joint-settle events. It still
+requires settled joints, the full dwell and stable tool alignment.

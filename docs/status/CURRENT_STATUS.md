@@ -79,13 +79,19 @@ Labbot initially measured 0.610 and 0.301 respectively. Two independent
 1,600-step Labbot replays matched motion, forces and contacts exactly.
 Neither replay scored a navigation goal. Moving trials are queued.
 
+December 27 F100 update. [MuJoCo completed a two-table can delivery](evidence/r143-pro630-f100-2026-11-20/README.md#two-table-pickup-and-scan-based-placement)
+in 228.63 s with both laser plans verified. The delivery used simulator
+height. A separate flat-floor calibration now supplies height with a
+1 mm safety check. The [Gazebo retry](evidence/r143-pro630-f100-2026-11-20/README.md#harmonic-alignment-window)
+stopped during alignment before testing the stronger grip.
+
 December 26 F100 update. [MuJoCo completed a scan-based placement](evidence/r143-pro630-f100-2026-11-20/README.md#planning-placement-from-the-delivery-scan)
 in 243.26 s. The stopped scan set the arm planner's planar base pose.
 The controller recorded 1,780 bilateral pad measurements and verified
 withdrawal. That run used simulator feedback for pickup. The new
 [two-table fit](evidence/r143-pro630-f100-2026-11-20/README.md#two-table-pickup-geometry)
 uses the laser for the pickup arm plan as well. Simulator height and
-safety checks remain. A full delivery with both fits is pending.
+safety checks remain. The December 27 run above exercised both fits.
 [Gazebo Display](evidence/r143-pro630-f100-2026-11-20/README.md#harmonic-short-can)
 lost right pad contact while lifting the can. The new can-specific
 closure settings still need a live delivery.

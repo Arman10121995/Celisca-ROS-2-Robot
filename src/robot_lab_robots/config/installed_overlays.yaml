@@ -87,13 +87,15 @@ robots:
             # Prefer the measured elbow configuration of the 46.5 mm lift.
             cylinder_wrist_yaw_rad: 1.5707963267948966
             nav_table_laser: laser_link
+            # Flat F100 rooms. Median of the December 21–26 dock measurements.
+            dock_base_z_m: {pick: -0.0039, place: -0.0038}
         additional_runtime_screens:
           - backend: mujoco
             mode: nav
             maps: [mobile_fetch_lab_f100_can_walled]
-            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/mujoco-nav-can5-2026-12-26.json]
+            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/mujoco-nav-can6-2026-12-27.json]
             model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
-            task: F100 can delivery with RGB-D survey, loaded Nav2 handoff, map approach, laser docking, laser-guided reversal and scan-based placement
+            task: F100 can delivery with RGB-D survey, loaded Nav2 handoff, map approach, laser docking, laser-guided reversal, two-table pickup and scan-based placement
           - backend: mujoco
             mode: display
             maps: [mobile_fetch_lab_f100_walled]
@@ -243,6 +245,8 @@ robots:
             # Leave 15 mm of reach for chassis drift while the arm unfolds.
             nav_pick_reach: 0.455
             nav_table_laser: laser_link
+            # Flat F100 rooms. Median of the December 20–23 dock measurements.
+            dock_base_z_m: {pick: -0.0019, place: -0.0018}
             holonomic_docking: true
             reanchor_before_descent: true
             carry_drive_speed_scale: 0.5

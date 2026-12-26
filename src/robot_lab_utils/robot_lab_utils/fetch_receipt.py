@@ -117,7 +117,7 @@ def localized_fetch_verified(result):
     return True
 
 
-def laser_arm_plans_verified(result):
+def laser_arm_plans_verified(result, *, dock_base_z=None):
     """Check that the pickup and delivery plans really used the recorded scans."""
     if result.get('pose_source') != 'rgbd' or not localized_fetch_verified(result):
         return False
@@ -151,4 +151,16 @@ def laser_arm_plans_verified(result):
         if (not _pose(base, 4) or plan.get(phase + '_base_laser_stamp_s') != fit['stamp']
                 or [base[0], base[1], base[3]] != [round(v, 4) for v in fit['pose']]):
             return False
+        heights = plan.get('dock_heights')
+        if dock_base_z is not None or heights is not None:
+            item = heights.get(phase) if isinstance(heights, dict) else None
+            if not isinstance(item, dict):
+                return False
+            z, observed = item.get('calibrated_m'), item.get('observed_m')
+            if (not _finite(z) or not _finite(observed) or not -.02 <= z <= .02
+                    or abs(z - observed) > .001 or base[2] != round(z, 4)):
+                return False
+            if dock_base_z is not None and (
+                    not isinstance(dock_base_z, dict) or dock_base_z.get(phase) != z):
+                return False
     return True

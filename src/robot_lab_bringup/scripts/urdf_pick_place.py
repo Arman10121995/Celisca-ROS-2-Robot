@@ -232,6 +232,7 @@ class PickPlace(Node):
     close_preloads = None
     close_max_deflection = None
     object_closure = None
+    dock_base_z = None
 
     def __init__(self):
         super().__init__('urdf_pick_place')
@@ -323,6 +324,11 @@ class PickPlace(Node):
         if self.mobile and Path(self.get_parameter('world_path').value or '').stem in self.mobile.get('fixed_base_maps', ()):
             # A map laid out for the arm alone (Stretch 3: stretch_side_reach) keeps the fixed-base pick.
             self.mobile = None
+        self.dock_base_z = (self.mobile or {}).get('dock_base_z_m')
+        if self.dock_base_z is not None and (
+                not isinstance(self.dock_base_z, dict) or set(self.dock_base_z) != {'pick', 'place'}
+                or any(type(z) not in (int, float) or not -.02 <= z <= .02 for z in self.dock_base_z.values())):
+            raise ValueError('Flat-floor docking requires finite pick and place base heights within 20 mm of zero')
         self.dock_tolerance = float((self.mobile or {}).get('dock_position_tolerance', POSITION_TOLERANCE))
         # A side-reaching arm turns its heading error into lateral tool error:
         # 1.7 deg at the Stretch 3's 0.5 m reach is 15 mm, most of its wrist's range.
@@ -1510,15 +1516,23 @@ class PickPlace(Node):
 
     def _laser_arm_base(self, task, phase, pose, stamp):
         x, y, yaw = pose
-        # A planar scanner cannot measure ride height. Keep the independent
-        # simulator pose for height and as a veto, never to retarget x/y/yaw.
+        # On the flat F100 floor the two load states have calibrated ride
+        # heights. Simulator feedback can veto the fit but cannot correct it.
         bx, by, height, heading = self.base_pose
         if (not all(math.isfinite(v) for v in (*pose, *self.base_pose))
                 or math.hypot(x-bx, y-by) > self.dock_tolerance
                 or abs(_wrap(yaw-heading)) > self.dock_yaw_tolerance):
             raise ValueError(f'{phase} laser pose disagrees with the base beyond docking tolerance')
+        source = 'simulator height'
+        if self.dock_base_z is not None:
+            calibrated = self.dock_base_z[phase]
+            if abs(height - calibrated) > .001:
+                raise ValueError(f'{phase} base height outside the flat-floor calibration by more than 1 mm')
+            task['plan'].setdefault('dock_heights', {})[phase] = dict(
+                calibrated_m=calibrated, observed_m=height)
+            height, source = calibrated, 'flat-floor calibration'
         task['plan'][phase + '_base_laser_stamp_s'] = stamp
-        task['plan']['pose_sources'][phase + '_base'] = 'table laser x/y/yaw, simulator height'
+        task['plan']['pose_sources'][phase + '_base'] = 'table laser x/y/yaw, ' + source
         return x, y, height, yaw
 
     def _plan_arm(self, task, phase, *, reapproach=False):

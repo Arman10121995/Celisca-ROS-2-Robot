@@ -438,7 +438,9 @@ def test_fetch_shows_measured_lift_and_distinguishes_nav2_handoff(panel, model):
     state['last_result']['perceived'] = dict(frames_used=3, spread_m=.0001, survey_delta_m=.0012)
     assert 'RGB-D before drive vs at pickup · 1.2 mm' in show()
     fit = dict(lateral_correction_m=-.0038, reference_beams=35)
-    state['last_result']['plan'] = dict(pickup_scans=[fit])
+    state['last_result']['plan'] = dict(pickup_scans=[fit], dock_heights={
+        'pick': dict(calibrated_m=-.0039, observed_m=-.0038)})
+    assert 'calibrated base height -3.9 mm · simulator difference +0.10 mm' in show()
     assert 'second table · 35 returns · -3.8 mm lateral correction' in show()
     fit['lateral_correction_m'] = float('nan')
     assert 'second table' not in show()

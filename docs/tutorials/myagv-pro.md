@@ -474,8 +474,7 @@ The [PyBullet Navigation run](../status/evidence/r143-pro630-f100-2026-11-20/REA
 took about eight and a half minutes. The robot lifted the can 42 mm and
 the peak movement during carry was 6.1 mm. Both results predate the change
 to laser-based placement. The current controller uses the final delivery
-scan to position the arm in the horizontal plane. Height and the independent
-motion checks still come from the simulator. If the laser fit is stale or
+scan to position the arm in the horizontal plane. If the laser fit is stale or
 disagrees with the base beyond the docking tolerance, the arm stays put.
 
 The [MuJoCo repeat with laser placement](../status/evidence/r143-pro630-f100-2026-11-20/README.md#planning-placement-from-the-delivery-scan)
@@ -491,7 +490,14 @@ The perpendicular edge tells the robot how far sideways to reach. In
 the run. A missing edge stops the arm. Check that the laser can see both
 tables and that the base has stopped. In the GUI qualifier report,
 `laser_arm_plans_verified` checks the scans against the planned bases.
-The simulator still supplies ride height and checks for unsafe motion.
+The [MuJoCo two-table run](../status/evidence/r143-pro630-f100-2026-11-20/README.md#two-table-pickup-and-scan-based-placement)
+used 39 returns from the drop table and completed delivery in 228.63 s.
+
+On these flat F100 maps **Mobile arm** now reports the calibrated base
+height at each stop and its difference from the simulator. A difference
+over 1 mm blocks the arm plan. Keep the matching robot, floor and load
+when using this calibration. The simulator still checks motion and
+payload safety.
 
 The 40 g can is 40 mm across and 90 mm tall. Its round lid is fitted
 as a circle. The tables and walls match the walled block room, so both

@@ -10,7 +10,8 @@ import pytest
 import yaml
 
 from robot_lab_utils import myagv_pro630
-from robot_lab_utils.fetch_receipt import loaded_nav2_outcome, localized_fetch_verified, withdrawal_verified
+from robot_lab_utils.fetch_receipt import (
+    laser_arm_plans_verified, loaded_nav2_outcome, localized_fetch_verified, withdrawal_verified)
 from robot_lab_utils.urdf_articulation import (
     URDFArticulation, add_mujoco_articulation_actuators, base_motion_limits, DEFAULT_BASE_MOTION_LIMITS)
 
@@ -87,6 +88,11 @@ def test_f100_experimental_workcell_screens_match_their_reports():
                                 assert 0. <= transform['max_age_s'] <= .45
                                 assert 0. < transform['stamp'] < row['laser_alignment']['stamp']
                             approach_recorded = True
+                if 'two-table pickup' in screen.get('task', ''):
+                    assert report['laser_arm_plans_verified'] and laser_arm_plans_verified(result)
+                if 'calibrated height' in screen.get('task', ''):
+                    heights = profile['pick_place']['mobile']['dock_base_z_m']
+                    assert laser_arm_plans_verified(result, dock_base_z=heights)
                 if 'scan-based placement' in screen.get('task', ''):
                     assert report['localized_fetch_verified'] and localized_fetch_verified(result)
                     scan = docks[-1]['laser_alignment']

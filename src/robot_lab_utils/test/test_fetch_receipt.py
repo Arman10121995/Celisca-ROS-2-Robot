@@ -63,6 +63,14 @@ def test_localized_receipt_binds_camera_and_table_observations_to_the_correct_le
     plan = dict(pickup_scans=[fit], pick_base_measured=[.5, 0., -.003, 0.],
                 place_base_measured=[.5, 0., -.003, 0.], pick_base_laser_stamp_s=9, place_base_laser_stamp_s=18)
     assert laser_arm_plans_verified(dict(result, plan=plan))
+    z = {'pick': -.003, 'place': -.003}
+    assert not laser_arm_plans_verified(dict(result, plan=plan), dock_base_z=z)
+    heights = {k: dict(calibrated_m=v, observed_m=v+.0001) for k, v in z.items()}
+    calibrated = dict(result, plan=dict(plan, dock_heights=heights))
+    assert laser_arm_plans_verified(calibrated, dock_base_z=z)
+    assert not laser_arm_plans_verified(calibrated, dock_base_z=dict(z, pick=-.002))
+    heights['place']['observed_m'] = -.005
+    assert not laser_arm_plans_verified(calibrated, dock_base_z=z)
     for fault in [dict(reference_beams=11), dict(stamp=7), dict(reference='source'),
                   dict(lateral_correction_m=.004), dict(edge_pose=[.5, -.003, 1.])]:
         assert not laser_arm_plans_verified(dict(result, plan=dict(plan, pickup_scans=[dict(fit, **fault)])))

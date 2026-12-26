@@ -2494,10 +2494,14 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **Two-table pickup.** F100 overhead Navigation now plans pickup from
   [a fresh view of both tables](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#two-table-pickup-geometry).
   The GUI shows the lateral correction. The qualifier checks both arm plans
-  against the scans. Both backends need a new delivery with this change.
+  against the scans. [MuJoCo delivered the can in 228.63 s](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#two-table-pickup-and-scan-based-placement).
+  Check the subsequent calibrated ride heights on both backends.
 - **Harmonic short can.** [The December 26 Display run](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#harmonic-short-can)
   lost right pad contact on lift. The controller now meters the can grip
   separately and allows extra travel only with both pads loaded.
+  The [next attempt](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#harmonic-alignment-window)
+  stopped before closure. Tool sampling now continues between joint
+  settle events while the final target is held.
 - **Remaining implementation:** address failures in localized delivery,
   extend can pickup across backends and reduce simulator dependence in
   arm alignment and custody monitoring.

@@ -493,6 +493,16 @@ class UrdfArmControls(MolarControls):
                         if label and type(error) in (float, int) and math.isfinite(error) and error >= 0.:
                             text += '\n%s laser dock vs simulator · %.1f mm' % (label, 1000 * error)
                     plan = result.get('plan')
+                    heights = plan.get('dock_heights') if isinstance(plan, dict) else None
+                    if isinstance(heights, dict):
+                        for phase, label in [('pick', 'Pickup'), ('place', 'Delivery')]:
+                            reading = heights.get(phase)
+                            if not isinstance(reading, dict):
+                                continue
+                            z, observed = reading.get('calibrated_m'), reading.get('observed_m')
+                            if all(type(v) in (float, int) and math.isfinite(v) for v in (z, observed)):
+                                text += ('\n%s arm · calibrated base height %+.1f mm · simulator difference %+.2f mm'
+                                         % (label, 1000 * z, 1000 * (observed-z)))
                     fits = plan.get('pickup_scans') if isinstance(plan, dict) else None
                     if isinstance(fits, list) and fits and isinstance(fits[-1], dict):
                         shift_m = fits[-1].get('lateral_correction_m')
