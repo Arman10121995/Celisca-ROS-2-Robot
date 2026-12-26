@@ -1427,8 +1427,16 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   except BlueROV2 (no license file; package.xml MIT); **2026-12-09:** BlueROV2's meshes now come from the MIT
   `blue` repository with LICENSE files, geometry-checked identical ([round](docs/status/evidence/v7-bluerov2-2026-12-09/README.md)).
   [Report](docs/status/evidence/r91-external-sources-2026-11-14/README.md).
-- **Remaining implementation:** per-model terms for the unresolved datasets
-  (robot_assets, Gazebo model sets) and Husky before redistribution.
+- **Done 2026-12-26:** the imported robots and worlds without a licence of their
+  own are traced to the repositories they were copied from. Husky is resolved
+  (BSD-3-Clause), as are ANYmal B, YuMi, EVE R3 and, except one world file each, the
+  small house, bookstore and office. Fetch is non-commercial only.
+  [Report](docs/status/evidence/r91-model-licences-2026-12-26/README.md).
+- **Remaining implementation:** before redistribution, compare the 61 hospital
+  models matched by name only, and trace 14 factory models, `HOSPI` and two Kinova
+  meshes. Owner decisions: Fetch (non-commercial), the experiment rooms and dynamic
+  world (no licence), Robonaut 2 and Valkyrie (NASA's originals are offline), and
+  UR5, UR10, PR2 and Ginger (BSD tag without a text).
 - **Done when:** a fresh host reproduces the golden comparison, and provenance is recorded.
 
 ### R9.2 / R9.3 — Comparison tutorials and release gate
