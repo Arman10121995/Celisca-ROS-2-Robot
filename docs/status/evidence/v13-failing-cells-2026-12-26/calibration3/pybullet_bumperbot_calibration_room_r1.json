@@ -1,0 +1,94 @@
+{
+ "pattern": "8x6",
+ "square_m": 0.04,
+ "rate_rad_s": 0.15,
+ "turns": 2.0,
+ "stop_and_shoot_deg": 3.7,
+ "frames_averaged": 8,
+ "centre_check": {
+  "views": 85,
+  "boards": 5,
+  "du_px_mean": 0.01,
+  "dv_px_mean": -0.04,
+  "du_px_std": 0.16,
+  "dv_px_std": 0.08,
+  "implied_cx": 160.01,
+  "implied_cy": 118.96
+ },
+ "turned_rad": 12.596,
+ "wall_s": 1302.2,
+ "frames": 182,
+ "images_received": 2299,
+ "outcomes": {
+  "kept": 44,
+  "no board": 97,
+  "similar": 41
+ },
+ "camera_info": {
+  "fx": 221.76500407999384,
+  "fy": 221.76500407999384,
+  "cx": 160.0,
+  "cy": 119.0,
+  "width": 320,
+  "height": 240
+ },
+ "pixel_centres": {
+  "cx": 159.5,
+  "cy": 119.5
+ },
+ "script_calibration_plumb_bob": {
+  "views": 44,
+  "rms_px": 0.7966,
+  "fx": 220.145,
+  "fy": 220.107,
+  "cx": 160.219,
+  "cy": 116.677,
+  "distortion": [
+   -0.00982,
+   0.05371,
+   -0.00291,
+   0.00078,
+   -0.09592
+  ],
+  "coverage": [
+   0.59,
+   0.21,
+   0.18,
+   0.38
+  ]
+ },
+ "script_calibration_pinhole": {
+  "views": 44,
+  "rms_px": 0.7984,
+  "fx": 221.658,
+  "fy": 221.79,
+  "cx": 160.244,
+  "cy": 118.462,
+  "distortion": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "coverage": [
+   0.59,
+   0.21,
+   0.18,
+   0.38
+  ]
+ },
+ "node_calibration": {
+  "fx": 227.883,
+  "fy": 227.403,
+  "cx": 167.901,
+  "cy": 116.855,
+  "distortion": [
+   0.03201,
+   -8e-05,
+   -0.00276,
+   0.01234,
+   -0.03527
+  ]
+ }
+}

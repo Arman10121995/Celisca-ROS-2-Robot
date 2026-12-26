@@ -1,0 +1,115 @@
+{
+ "odom": "/odom/ground_truth",
+ "cmd_topic": "/cmd_vel",
+ "phase_clock": "sim",
+ "speed_scale": 1.0,
+ "phases": [
+  {
+   "phase": "straight",
+   "command": [
+    0.4,
+    0.0
+   ],
+   "lateral_command": 0.0,
+   "measured": {
+    "vx": 0.407,
+    "vy": 0.0,
+    "wz": -0.0,
+    "distance": 1.213,
+    "measured_sim_s": 2.979,
+    "wall_s": 4.43,
+    "steering_positions_rad": {
+     "front_left_steer_joint": 0.0,
+     "front_right_steer_joint": 0.0
+    }
+   }
+  },
+  {
+   "phase": "left_arc",
+   "command": [
+    0.4,
+    0.5
+   ],
+   "lateral_command": 0.0,
+   "measured": {
+    "vx": 0.341,
+    "vy": -0.0,
+    "wz": 0.507,
+    "distance": 1.366,
+    "measured_sim_s": 4.0,
+    "wall_s": 5.639,
+    "steering_positions_rad": {
+     "front_left_steer_joint": 0.4513,
+     "front_right_steer_joint": 0.3283
+    }
+   }
+  },
+  {
+   "phase": "right_arc",
+   "command": [
+    0.4,
+    -0.5
+   ],
+   "lateral_command": 0.0,
+   "measured": {
+    "vx": 0.342,
+    "vy": 0.001,
+    "wz": -0.508,
+    "distance": 1.368,
+    "measured_sim_s": 4.0,
+    "wall_s": 5.637,
+    "steering_positions_rad": {
+     "front_left_steer_joint": -0.3283,
+     "front_right_steer_joint": -0.4513
+    }
+   }
+  },
+  {
+   "phase": "reverse_left",
+   "command": [
+    -0.3,
+    0.3
+   ],
+   "lateral_command": 0.0,
+   "measured": {
+    "vx": -0.295,
+    "vy": 0.001,
+    "wz": 0.304,
+    "distance": 0.885,
+    "measured_sim_s": 3.0,
+    "wall_s": 4.631,
+    "steering_positions_rad": {
+     "front_left_steer_joint": -0.2737,
+     "front_right_steer_joint": -0.3559
+    }
+   }
+  },
+  {
+   "phase": "tight_left",
+   "command": [
+    0.3,
+    1.5
+   ],
+   "lateral_command": 0.0,
+   "measured": {
+    "vx": 0.264,
+    "vy": -0.001,
+    "wz": 0.625,
+    "distance": 0.793,
+    "measured_sim_s": 3.0,
+    "wall_s": 4.529,
+    "steering_positions_rad": {
+     "front_left_steer_joint": 0.7425,
+     "front_right_steer_joint": 0.4711
+    }
+   }
+  }
+ ],
+ "publisher_loss": {
+  "duration_s": 2.688,
+  "coast_distance_m": 0.141,
+  "coast_yaw_change_rad": 0.286,
+  "tail_vx_mps": 0.0,
+  "tail_wz_rps": 0.0
+ }
+}

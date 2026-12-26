@@ -1,0 +1,148 @@
+{
+ "odom": "/odom/ground_truth",
+ "cmd_topic": "/cmd_vel",
+ "phase_clock": "sim",
+ "speed_scale": 1.0,
+ "phases": [
+  {
+   "phase": "straight",
+   "command": [
+    0.4,
+    0.0
+   ],
+   "lateral_command": 0.0,
+   "measured": {
+    "vx": 0.4,
+    "vy": 0.0,
+    "wz": -0.0,
+    "distance": 1.2,
+    "measured_sim_s": 3.0,
+    "wall_s": 4.228,
+    "steering_positions_rad": {
+     "front_left_steer_joint": 0.0,
+     "front_right_steer_joint": 0.0
+    }
+   }
+  },
+  {
+   "phase": "left_arc",
+   "command": [
+    0.4,
+    0.5
+   ],
+   "lateral_command": 0.0,
+   "measured": {
+    "vx": 0.338,
+    "vy": -0.002,
+    "wz": 0.5,
+    "distance": 1.35,
+    "measured_sim_s": 4.0,
+    "wall_s": 5.134,
+    "steering_positions_rad": {
+     "front_left_steer_joint": 0.4515,
+     "front_right_steer_joint": 0.3281
+    }
+   }
+  },
+  {
+   "phase": "right_arc",
+   "command": [
+    0.4,
+    -0.5
+   ],
+   "lateral_command": 0.0,
+   "measured": {
+    "vx": 0.335,
+    "vy": -0.0,
+    "wz": -0.501,
+    "distance": 1.342,
+    "measured_sim_s": 4.0,
+    "wall_s": 5.14,
+    "steering_positions_rad": {
+     "front_left_steer_joint": -0.3281,
+     "front_right_steer_joint": -0.4515
+    }
+   }
+  },
+  {
+   "phase": "reverse_left",
+   "command": [
+    -0.3,
+    0.3
+   ],
+   "lateral_command": 0.0,
+   "measured": {
+    "vx": -0.291,
+    "vy": 0.001,
+    "wz": 0.3,
+    "distance": 0.872,
+    "measured_sim_s": 3.0,
+    "wall_s": 4.231,
+    "steering_positions_rad": {
+     "front_left_steer_joint": -0.2737,
+     "front_right_steer_joint": -0.3562
+    }
+   }
+  },
+  {
+   "phase": "tight_left",
+   "command": [
+    0.3,
+    1.5
+   ],
+   "lateral_command": 0.0,
+   "measured": {
+    "vx": 0.26,
+    "vy": -0.003,
+    "wz": 0.617,
+    "distance": 0.78,
+    "measured_sim_s": 3.0,
+    "wall_s": 4.131,
+    "steering_positions_rad": {
+     "front_left_steer_joint": 0.7429,
+     "front_right_steer_joint": 0.471
+    }
+   }
+  },
+  {
+   "phase": "spin_in_place",
+   "command": [
+    0.0,
+    1.0
+   ],
+   "lateral_command": 0.0,
+   "measured": {
+    "vx": -0.0,
+    "vy": 0.0,
+    "wz": 0.0,
+    "distance": 0.0,
+    "measured_sim_s": 2.0,
+    "wall_s": 3.122,
+    "steering_positions_rad": {
+     "front_left_steer_joint": 0.7429,
+     "front_right_steer_joint": 0.471
+    }
+   }
+  },
+  {
+   "phase": "stop",
+   "command": [
+    0.0,
+    0.0
+   ],
+   "lateral_command": 0.0,
+   "measured": {
+    "vx": -0.0,
+    "vy": 0.0,
+    "wz": 0.0,
+    "distance": 0.0,
+    "measured_sim_s": 1.0,
+    "wall_s": 2.014,
+    "steering_positions_rad": {
+     "front_left_steer_joint": 0.7429,
+     "front_right_steer_joint": 0.471
+    }
+   }
+  }
+ ]
+}

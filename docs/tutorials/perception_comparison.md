@@ -35,7 +35,7 @@ Three more perception selections feed or check the others:
 |---|---|
 | `depth_image_to_pointcloud` | Back-projects the depth image through the camera's pinhole model into `/perception/depth_points` (depth_image_proc's `point_cloud_xyz`) |
 | `feature_detection` | Feature-based RGB-D visual odometry: ORB, AKAZE, BRISK, SIFT or Shi-Tomasi corners matched to a keyframe and solved with PnP; publishes `/perception/visual_odometry` |
-| `camera_calibration` | Chessboard calibration (Zhang's method, as ROS's cameracalibrator.py): publishes `/perception/calibrated_camera_info` once enough distinct views of a board are seen |
+| `camera_calibration` | Chessboard calibration (Zhang's method, as ROS's cameracalibrator.py): publishes `/perception/calibrated_camera_info` once 15 distinct views of a board are seen, and again every five views up to 40 |
 
 The equations, parameters and sources are in
 `src/robot_lab_algorithms/config/r7_method_subrecords.yaml` (perception)
@@ -223,6 +223,15 @@ or tilt, then solves the camera matrix
 - Its focal length comes out 0.7% short. Gazebo's depth images rule that
   out for the camera, so it is the calibration's own error on the
   aliased 320 x 240 frames.
+- On December 26 Bumperbot turned among 14 boards in `calibration_room` on
+  all four simulators, and the running node's last result came within 0.5% in
+  focal length and 1.3 px of the camera info's centre
+  ([evidence](../status/evidence/v13-failing-cells-2026-12-26/README.md)).
+- Use the node's last result, not its first. On Isaac the first fit, from 15
+  views, was 5.7% short in focal length; it settled from the 35th view.
+- The `model` parameter's default, `auto`, leaves lens distortion out when the
+  camera info has a camera matrix and no distortion. Set it to `plumb_bob`
+  for a real camera whose driver publishes zeros there.
 
 ## Limits
 

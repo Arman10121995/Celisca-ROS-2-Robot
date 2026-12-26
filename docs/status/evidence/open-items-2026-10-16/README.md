@@ -238,6 +238,10 @@ MinimalRendering is deterministic, but it draws only textured surfaces
 lit, so untextured walls are black and edges hardly follow depth.
 None of these is a fix, and the default is unchanged.
 
+**Added on December 26.** The noise is real, but it was not the main cause of the
+failed Isaac camera calibration. Misplaced corners on partly hidden boards were;
+see the [repeat](../v13-failing-cells-2026-12-26/README.md#camera-calibration).
+
 ## Pending
 
 The next rounds cover:
