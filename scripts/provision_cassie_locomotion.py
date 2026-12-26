@@ -142,7 +142,9 @@ def provision(store, download):
         gears=[float(motor.gear[0]) for motor in motors],
         motor_torque_nm=[float(motor.ctrlrange[1]) for motor in motors],
         motor_no_load_rad_s=[float(motor.user[0])*2*math.pi/60 for motor in motors], torque_delay_steps=6,
-        gait=dict(length=27, step=1.), simulation_dt=float(model.opt.timestep), decimation=60,
+        # The project steps at a rate of 1 to 2. At 1.5 this model takes harder shoves
+        # and stays up on a floor of friction 0.3, where a rate of 1 falls.
+        gait=dict(length=27, step=1.5), simulation_dt=float(model.opt.timestep), decimation=60,
         command_limits=limits, reverse_limit=.3, command_timeout_s=.5, max_tilt_rad=.9,
         lab_changes=['asset directory made absolute; the selected world owns floor and lights',
                      'collision masks remapped so that ordinary world geometry touches the legs',

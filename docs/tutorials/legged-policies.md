@@ -480,6 +480,9 @@ State's [apex](https://github.com/osudrl/apex) project (MIT). Start it like the 
 - **Commands.** Forward up to 1.0 m/s, backward up to 0.3 m/s, turning up to 0.4 rad/s. It cannot
   move sideways.
 - **Standing.** It steps in place at zero speed. It has no standing mode.
+- **Step rate.** It steps at rate 1.5 of the project's 1 to 2. In
+  [probes](../status/evidence/r36-cassie-2026-12-26/step-rate/README.md) this took harder shoves than
+  rate 1.0 and stayed up on a slippery floor (friction 0.3). It reverses at 0.25 m/s when told 0.3.
 - **Turning.** The policy itself only walks straight. The controller turns the heading in which the
   policy sees its own motion, and the robot follows.
 - **Joints.** Only the ten motors are driven. The leg springs and the tarsus joints are passive.
