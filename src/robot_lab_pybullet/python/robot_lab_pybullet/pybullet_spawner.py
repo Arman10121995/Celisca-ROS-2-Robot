@@ -579,7 +579,18 @@ class PyBulletSpawner(Node):
                 shapes = [shape for shape in shapes if shape.get('model') not in visual_only]
         created = 0
         for shape in shapes:
-            if self._create_shape(shape, client=client, hidden=shape.get("model") in drawn):
+            hidden = shape.get("model") in drawn
+            if hidden and client:
+                # The tiny renderer draws the collision shape of a body
+                # without a visual: every calibration board had a plain copy
+                # in its own plane, and its dark squares speckled
+                # (2026-12-26). The mirror only renders, so it leaves out
+                # what the textured parts draw and keeps the model's other
+                # visuals.
+                if shape.get("element") != "visual" or str(shape.get("mesh", "")).lower().endswith(".dae"):
+                    continue
+                hidden = False
+            if self._create_shape(shape, client=client, hidden=hidden):
                 created += 1
             else:
                 skipped.append("%s shape not created" % shape.get("type"))

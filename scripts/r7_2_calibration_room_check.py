@@ -123,7 +123,12 @@ def main():
     parser.add_argument('--stop-and-shoot', type=float, default=0.0, metavar='DEG',
                         help='turn DEG, stop and settle before each view (0: turn continuously)')
     parser.add_argument('--settle', type=float, default=1.5, help='wall seconds to settle after each step')
+    parser.add_argument('--average', type=int, default=1, metavar='N',
+                        help='average N frames of each settled view (with --stop-and-shoot): Isaac\'s '
+                             'ray-traced image carries independent noise in every frame')
     parser.add_argument('--world', default='', help='world file with the board poses (default: calibration_room)')
+    parser.add_argument('--save-frames', default='', metavar='DIR',
+                        help='write every settled view as <DIR>/<index>_<outcome>.png (with --stop-and-shoot)')
     parser.add_argument('--out', required=True)
     args = parser.parse_args()
     pattern = parse_pattern(args.pattern)
@@ -187,6 +192,7 @@ def main():
     if args.stop_and_shoot > 0:
         boards = board_centres(args.world or default_world())
         report['stop_and_shoot_deg'] = args.stop_and_shoot
+        report['frames_averaged'] = max(1, args.average)
         step = math.radians(args.stop_and_shoot)
         while turned < 2 * math.pi * args.turns and time.monotonic() < deadline:
             moved = 0.0
@@ -198,12 +204,21 @@ def main():
                 last_yaw = state['yaw']
             command.publish(Twist())
             spin(args.settle)
-            seen = state['images']
-            while state['images'] == seen and time.monotonic() < deadline:
-                spin(0.05)     # a frame rendered after the robot settled
-            image = state['image']
-            gray = decode_gray(image)
+            stills = []
+            while len(stills) < max(1, args.average) and time.monotonic() < deadline:
+                seen = state['images']
+                while state['images'] == seen and time.monotonic() < deadline:
+                    rclpy.spin_once(node, timeout_sec=0.05)     # a frame rendered after the robot settled
+                stills.append(decode_gray(state['image']).astype(np.float32))
+            if not stills:
+                break
+            gray = np.rint(np.mean(stills, axis=0)).astype(np.uint8)
             outcomes.append(calibrator.add(gray))
+            if args.save_frames:
+                import cv2
+                os.makedirs(args.save_frames, exist_ok=True)
+                cv2.imwrite(os.path.join(args.save_frames, '%03d_%s.png' % (len(outcomes), outcomes[-1].replace(' ', '_'))),
+                            gray)
             view = centre_view(gray, pattern, args.square, info, state.get('truth'), tf_buffer, boards)
             if view:
                 centre_views.append(view)
