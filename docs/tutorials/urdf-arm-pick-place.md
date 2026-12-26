@@ -56,6 +56,18 @@ measured objects from its physics client. The normal GUI run on November
 supported release in 39.74 seconds.
 [MuJoCo GUI receipt](../status/evidence/r57-urdf-arm-pick-place-2026-11-17/mujoco-gui-workcell-rgbd-2026-11-22.json) · [PyBullet GUI receipt](../status/evidence/r57-urdf-arm-pick-place-2026-11-17/pybullet-gui-workcell-rgbd-2026-11-28.json).
 
+To repeat camera-guided grasps from random poses, start a fixed arm in
+**Display** on **arm_pick_place_lab** and run this in a second terminal:
+
+```bash
+python3 scripts/arm_camera_pick_place_repeat.py --robot asset_robotiq_fer --seed 1
+```
+
+The camera sees the pickup table only. So the arm grasps from the camera's
+estimate there, and brings the cube back using simulator truth. The script sends
+the arm Home before each camera grasp, so that it does not block the view. The rounds for the
+2F-85, UMI, 2F-140, YuMi and Panda [have not run yet](../status/evidence/r57-camera-arms-2026-12-26/README.md).
+
 To add a stationary camera to another fixed-arm workcell, set
 `workcell_rgbd_pose` on the map entry in `sim_maps.yaml`. Give the camera's
 world XYZ position in metres and WXYZ orientation of its ROS optical frame.

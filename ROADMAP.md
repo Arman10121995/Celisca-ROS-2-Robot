@@ -657,7 +657,11 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     The estimate was 1.1 mm from simulator truth. The arm lifted the cube
     96.2 mm, then released and retreated with the cube on the destination.
     [GUI receipt](docs/status/evidence/r57-urdf-arm-pick-place-2026-11-17/mujoco-gui-workcell-rgbd-2026-11-22.json).
-  - broader compound and mesh payload geometry, other fixed-arm perception backends and
+  - 2026-12-26: repeated camera-guided grasps with five fixed arms (implemented, experimental, 20 rounds queued, no
+    result yet). `scripts/arm_camera_pick_place_repeat.py` sends the arm Home, plans each grasp from the overhead camera
+    and returns the cube to a new random pose, ten times. The arms are the FER with the 2F-85, UMI and 2F-140 grippers,
+    the YuMi and the Panda, on all four simulators ([criteria](docs/status/evidence/r57-camera-arms-2026-12-26/README.md));
+  - broader compound and mesh payload geometry, a camera for the place table and
     additional gripper-specific pipelines;
   - coupled mechanisms beyond gear-coupled fingers: the 2F-85's mimic linkage is
     done (12-24, [receipt](docs/status/evidence/r57-robotiq-pick-place-2026-12-24/README.md)); the 2F-140's is implemented and waits for its rounds (12-26); others are open;

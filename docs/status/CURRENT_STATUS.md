@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+December 26 Claude: **R5.7 repeated camera-guided grasps can now be run on five fixed arms (implemented, experimental).** Until now only the URDF Panda had used the overhead camera, one move at a time. The new check picks the cube ten times from random poses with the 2F-85, UMI and 2F-140 grippers, the YuMi and the Panda. The 20 rounds are queued and have not run yet ([criteria](evidence/r57-camera-arms-2026-12-26/README.md)).
+
 December 26 Claude: **R12 the first two hill policies failed and are not used (experimental).** The B2's got worse as its training noise grew, and the A1's learned to stand still. The Go2's rough-terrain network turned out to walk the A1 without training, so the next A1 run starts from it. New B2, A1, Go2 and G1 runs with less noise are queued ([details](evidence/r12-slope-training-2026-12-26/README.md)).
 
 December 26 Claude: **R3.6 the PR2 can drive in any direction and move its arms (implemented, experimental).** Its four steered casters have two driven wheels each. The lab adds torque at the shoulders for the arm springs that the source model leaves out. The rounds on MuJoCo, PyBullet and Isaac are queued and have not run yet ([details](evidence/r36-pr2-drive-2026-12-26/README.md)).
