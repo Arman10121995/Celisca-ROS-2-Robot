@@ -145,7 +145,7 @@ Work top to bottom. Each line links to its task.
 | I15 | [R3.6](#r36--external-robot-assets-in-normal-launch) Assets | 2026-12-24: Barkour v0/vB and ROBOTIS OP3 walk with policies trained in this lab, ToddlerBot 2XC with its project's policy, 12/12 screens without a fall ([round](docs/status/evidence/r36-last-walkers-2026-12-24/README.md)); 2026-12-23: Spot and ANYmal B/C walk with NVIDIA's Isaac Lab policies ([round](docs/status/evidence/r36-isaaclab-policies-2026-12-23/README.md)); Adam Lite and Fourier N1 walk with vendor policies, a soccer robot drives and two drones fly with lab controllers ([round](docs/status/evidence/r36-native-motion-2026-12-23/README.md)); Apollo, Berkeley Humanoid, Go1, G1 and Booster T1 walk with published MuJoCo Playground policies, 15/15 screens without a fall ([round](docs/status/evidence/r36-playground-policies-2026-12-23/README.md)); 2026-11-18: Kinova Jaco 2 gets lab servos (continuous joints with a declared source range; out-of-range zeros spawn at home); MuJoCo screen passes, PyBullet joint 4 overshot until the source-mass fix (P9, 12-23: 3/3) (display-only 65 → 64); 2026-11-18: KUKA iiwa and both Valkyrie forearms also get lab servos (display-only 69 → 66; R2 refused: placeholder hand limits); 2026-11-18: robot_assets ANYmal walks with a policy trained in a legged_gym template (MuJoCo 2/2 drive screens; display-only 66 → 65); 2026-11-17: UR10, UR5, YuMi controllable with declared lab servos (display-only 73 → 69); 2026-11-15: vendor policies for Booster T1 and Unitree G1/H1/H1_2, controllable siblings named, license/mesh audit (114/163 ok). 2026-12-26 (implemented, screens queued): Cassie walks with a published policy; PR2 arms and R2 upper bodies get lab servos (display-only 64 → 59). EVE R3 and the PR2 get driven variants. Valkyrie moves its joints while hanging by the pelvis (59 → 58). Local Fetch and Ginger arm adapters await motion screens. See R3.6. | partial |
 | I16 | [R6.5](#r65--world-to-occupancy-generation) / [R6.6](#r66--external-world-library) / [R6.2](#r62--dynamic-and-sensor-disturbance-cases) Worlds | 2026-11-17: `<polyline>` geometry supported, polylines world installed (20/20 example scenes); upper floors covered by `--height` slicing. 2026-11-15: fixture review of 100 Gazebo examples, Fuel licences, 16 worlds with grids, actor collisions. Missions in new world classes are V9 | implemented |
 | I17 | [R11](#r11--molar--probot-l-family) MOLAR | CELISCA route and transfer measured; transfer on all four backends. Unladen native and Open-RMF lift round trips pass. Loose cargo and Fleet GUI option implemented; 0.5 kg loaded boarding measured; 12-07: the loaded Open-RMF lift ride and return 3/3 (box retained in every sample, 3.0 m travel, drift at most 8.6 mm) and the unladen trip repeated 3/3; the cargo-loss response 3/3 (fault latched in 0.6–0.9 s, stopped in 1.0–1.2 s, 0.07 m travel); the RMF round trip with a parked Bumperbot peer in the fleet 2/2. 12-08: two robots taking the Open-RMF lift in turn 3/3 after a fleet landing gate and an RMF start-of-path skip; 12-09: mounted sensors from the manufacturer's technical description (front scan plane 12 cm, the fitted reverse scanner at 8 cm on `/scan_rear` in Gazebo over its unobstructed ±60°, both costmaps observing it); CELISCA mission 3/3 and the Bumperbot regression run pass ([round](docs/status/evidence/r11-molar-sensors-2026-12-09/README.md)); extrinsics from CAD and the manual, a physical survey remains | implemented |
-| I18 | [P4](#p4--mujoco-large-world-speed) MuJoCo speed | [Private engine comparison](docs/status/evidence/p4-static-flex-2026-12-26/README.md) on CELISCA floor 1 matched contacts and motion across 400 steps. Measure live navigation on both large worlds. | partial |
+| I18 | [P4](#p4--mujoco-large-world-speed) MuJoCo speed | [Private engine comparison](docs/status/evidence/p4-static-flex-2026-12-26/README.md) matched two 1,600-step Labbot replays. Both robots reported 1.000 RTF at rest on CELISCA floor 1 and hospital. Check moving missions. | partial |
 | I19 | [R7](#r7--algorithm-breadth) Algorithms | 2026-11-14: Gazebo `sim_seed` (300/300 repeat), sensor-fault relay on all backends, 78 per-method ledger records (9 corrected, 8 noted mismatches) | implemented |
 | I20 | [R9.1](#r91--provenance-licenses-and-clean-host-reproduction) Provenance | 2026-11-14: PX4 checkout + 25 submodules and all vendor sources scanned from their license files; 7 trees without license files listed for review | implemented |
 
@@ -2543,7 +2543,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 | P1 BHL/Go2 localization regression | done | keep the feedback cadence | — |
 | P2 GUI neutral input | partial | physical joystick trial (enable, axes, neutral, unplug, Space, close); kit and dry run ready 2026-12-10, needs a gamepad and an operator | V12 |
 | P3 Celisca geometry/navigation | partial | both bases in the remaining cells, obstacle routes | V2 |
-| P4 MuJoCo speed | partial | see below | I18 |
+| P4 MuJoCo speed | partial | Opt-in reuse, both large maps at rest and Labbot wheel contacts measured | I18 |
 | P5 four-wheel steering | partial | repeats (R5.6) | V3 |
 | P6 mecanum | partial | repeats (R5.6) | V3 |
 | P7 legged/humanoid policies | partial | model-specific contracts (R5.2, R5.3, R12) | I13 |
@@ -2596,9 +2596,14 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **Launch option.** The [GUI](docs/tutorials/gui-quickstart.md#experimental-mujoco-speed-option)
   offers the private engine for Labbot and Bumperbot after that world's
   contact probe succeeds with `--register`. Launch checks the library and
-  XML hashes before setting the spawner environment.
-- **Remaining implementation:** check live navigation speed on CELISCA
-  floor 1 and hospital and compare robot contacts before wider deployment.
+  XML and linked mesh hashes before setting the spawner environment.
+- **December 27 measurements.** [At rest with Nav2 active](docs/status/evidence/p4-static-flex-2026-12-26/README.md#december-27-ros-clock-and-labbot-contacts),
+  Labbot rose from 0.610 on CELISCA floor 1 and 0.301 on the hospital
+  to 1.000 on both. Bumperbot also measured 1.000 on both, rounded to
+  three decimals. The 1,600-step Labbot replays matched exactly on each
+  map. The hospital run included 4,139 mesh contact records.
+- **Remaining work.** Measure speed during navigation goals and check
+  shutdown after releasing offscreen EGL contexts on the render thread.
 - **Done when:** RTF ≥ 1 on the large worlds, with the same contacts.
 
 ---

@@ -72,14 +72,12 @@ sideways speed. After the fix the Stretch 3 reached its goals on the same six
 seeds (3 of 6 before), and the affected cells passed 8 of 8
 ([results](evidence/v13-failing-cells-2026-12-26/README.md)).
 
-December 26 MuJoCo performance. The [CELISCA floor 1 probe](evidence/p4-static-flex-2026-12-26/README.md)
-matched motion, forces and contacts across 400 steps. Reusing static mesh
-data reduced median step time from 2.354 to 0.367 ms. This experimental
-build is opt-in. The result excludes ROS, navigation and sensor time.
-A separate [Labbot replay](../../src/robot_lab_mujoco/vendor/static_flex/README.md#check-labbot-in-a-complete-scene)
-now checks both wheels in the actual bridge XML. The robot runs are queued.
-The [GUI option](../tutorials/gui-quickstart.md#experimental-mujoco-speed-option)
-requires local registration for each world. The activation checks are queued.
+December 27 MuJoCo performance. [Headless Navigation at rest](evidence/p4-static-flex-2026-12-26/README.md#december-27-ros-clock-and-labbot-contacts)
+measured 1.000 RTF to three decimals for both Labbot and Bumperbot on
+CELISCA floor 1 and dataset hospital with the [experimental GUI option](../tutorials/gui-quickstart.md#experimental-mujoco-speed-option).
+Labbot initially measured 0.610 and 0.301 respectively. Two independent
+1,600-step Labbot replays matched motion, forces and contacts exactly.
+Neither replay scored a navigation goal. Moving trials are queued.
 
 December 26 F100 update. [MuJoCo completed a scan-based placement](evidence/r143-pro630-f100-2026-11-20/README.md#planning-placement-from-the-delivery-scan)
 in 243.26 s. The stopped scan set the arm planner's planar base pose.

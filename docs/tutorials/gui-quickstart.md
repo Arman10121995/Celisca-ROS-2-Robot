@@ -89,9 +89,9 @@ For **Labbot** and **Bumperbot** on CELISCA floor 1 or the dataset
 hospital, a [local contact comparison](../../src/robot_lab_mujoco/vendor/static_flex/README.md#enable-the-experimental-gui-option)
 can enable **Options → Reuse static MuJoCo meshes (experimental)**.
 It starts unchecked. Selecting it adds `static_flex_engine:=true` to the
-run command. Switching to an unsupported choice clears it. If the engine
-or map XML has changed, clear the checkbox to launch with standard
-stepping. Only the simulator process gets the private library path.
+run command. Switching to an unsupported choice clears it. If the engine,
+XML or any linked mesh has changed, repeat registration or clear the
+checkbox to use standard stepping. Only the simulator process gets the private library path.
 
 ## Configure, review, then control
 

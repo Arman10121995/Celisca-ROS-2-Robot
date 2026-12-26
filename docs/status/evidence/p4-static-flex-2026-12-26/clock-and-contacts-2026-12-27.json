@@ -1,0 +1,1257 @@
+{
+  "base_revision": "b586835a6d5bac2779c14907a16f085b20077c14",
+  "sources": {
+    "install/robot_lab_mujoco/lib/python3.10/site-packages/robot_lab_mujoco/static_flex_step.py": "4a5f78326ed33bdac934cf6e2dc0adc55301dc5cb7dfb071752a55e8516bf107",
+    "install/robot_lab_mujoco/lib/python3.10/site-packages/robot_lab_mujoco/mujoco_spawner.py": "7d438674b9ac00a385b433ce1c7e449d62a0d06fb8068125bd569766167d9994",
+    "install/robot_lab_mujoco/lib/python3.10/site-packages/robot_lab_mujoco/world_collision.py": "35c3980155f1224e0f641f3acc1d80725d5f8b88beece1273326bcaeaf8b5ac9",
+    "scripts/sim_rtf_probe.py": "c652f46987fd4fcf6d1eb9c4acc4625177090df03fda3710866db4ce2da97b59",
+    "scripts/sim_rtf_check.sh": "a4604bea6e59a2d1024bf96dac6df6d2a9ff080c59cf970dbc0f6786dc401dc0",
+    "scripts/compare_static_flex.py": "60346004d858c7b22d8401284cfd195a73621b5dc03b935f7a2015e4b809e6e0",
+    "/workspace/molar/robot_lab_runtime/p4-engine-20261226/private/build/lib/libmujoco.so.3.12.0": "0b9cd084f189f8ceec5d39a88473eb3d2d15db2cf690b2622dd4418f7ae334ce"
+  },
+  "mode": "nav",
+  "simulator": "mujoco",
+  "gui": false,
+  "rviz": false,
+  "warmup_s": 10,
+  "window_s": 20,
+  "motion_command": null,
+  "measurements": [
+    {
+      "map": "celisca_floor_1",
+      "revision": "b586835a6d5bac2779c14907a16f085b20077c14",
+      "robot": "labbot",
+      "activation": "ROBOT_LAB_STATIC_FLEX=0",
+      "recorded": "2026-12-27T00:13:10.795116+01:00",
+      "clock": {
+        "rtf": 0.61,
+        "sim_s": 12.2,
+        "wall_s": 19.997,
+        "clock_hz": 30.5
+      },
+      "profile": [
+        {
+          "wall_s": 10.01,
+          "ticks": 813,
+          "camera": {
+            "share": 0.235,
+            "ms_per_call": 83.931,
+            "calls": 28
+          },
+          "mj_step": {
+            "share": 0.81,
+            "ms_per_call": 5.895,
+            "calls": 1375
+          },
+          "physics": {
+            "share": 0.94,
+            "ms_per_call": 6.845,
+            "calls": 1375
+          },
+          "publish": {
+            "share": 0.051,
+            "ms_per_call": 0.369,
+            "calls": 1375
+          },
+          "scan": {
+            "share": 0.099,
+            "ms_per_call": 35.466,
+            "calls": 28
+          },
+          "static_flex_culling": {
+            "share": 0.094,
+            "ms_per_call": 0.687,
+            "calls": 1375
+          }
+        },
+        {
+          "wall_s": 10.0,
+          "ticks": 938,
+          "camera": {
+            "share": 0.115,
+            "ms_per_call": 38.201,
+            "calls": 30
+          },
+          "mj_step": {
+            "share": 0.841,
+            "ms_per_call": 5.513,
+            "calls": 1526
+          },
+          "physics": {
+            "share": 0.945,
+            "ms_per_call": 6.194,
+            "calls": 1526
+          },
+          "publish": {
+            "share": 0.045,
+            "ms_per_call": 0.297,
+            "calls": 1526
+          },
+          "scan": {
+            "share": 0.083,
+            "ms_per_call": 27.54,
+            "calls": 30
+          },
+          "static_flex_culling": {
+            "share": 0.069,
+            "ms_per_call": 0.452,
+            "calls": 1526
+          }
+        },
+        {
+          "wall_s": 10.01,
+          "ticks": 929,
+          "camera": {
+            "share": 0.137,
+            "ms_per_call": 44.107,
+            "calls": 31
+          },
+          "mj_step": {
+            "share": 0.842,
+            "ms_per_call": 5.518,
+            "calls": 1527
+          },
+          "physics": {
+            "share": 0.945,
+            "ms_per_call": 6.193,
+            "calls": 1527
+          },
+          "publish": {
+            "share": 0.046,
+            "ms_per_call": 0.299,
+            "calls": 1527
+          },
+          "scan": {
+            "share": 0.114,
+            "ms_per_call": 36.744,
+            "calls": 31
+          },
+          "static_flex_culling": {
+            "share": 0.068,
+            "ms_per_call": 0.447,
+            "calls": 1527
+          }
+        }
+      ],
+      "nav_active": true,
+      "raw": "/workspace/molar/robot_lab_runtime/p4-engine-20261226/celisca_floor_1-0.json",
+      "raw_sha256": "6c23e688f7fc07fe491d43dcf088c7e7b0b2020537ad3112095bade88a00e8e1",
+      "launch_sha256": "bb3eebd39d61ffa433450ab87287122f77b8c444e71be4cb5b582ff3ac4add73",
+      "xml_sha256": "cebbe56a379326f259f5e4586a1245d461caa54822b137303e00d2ca64cffa22",
+      "shutdown_notes": [
+        "[mujoco_spawner-2] Exception ignored in: <function Renderer.__del__ at 0xffff9c51cc10>",
+        "[mujoco_spawner-2] Exception ignored in: <function GLContext.__del__ at 0xffff9c51c550>",
+        "[mujoco_spawner-2] Exception ignored in: <function Renderer.__del__ at 0xffff9c51cc10>",
+        "[mujoco_spawner-2] Exception ignored in: <function GLContext.__del__ at 0xffff9c51c550>",
+        "[ERROR] [joy_teleop-3]: process has died [pid 3499487, exit code 1, cmd '/opt/ros/humble/lib/joy_teleop/joy_teleop --ros-args --params-file "
+      ]
+    },
+    {
+      "map": "celisca_floor_1",
+      "revision": "b586835a6d5bac2779c14907a16f085b20077c14",
+      "robot": "labbot",
+      "activation": "ROBOT_LAB_STATIC_FLEX=1",
+      "recorded": "2026-12-27T00:13:52.786272+01:00",
+      "clock": {
+        "rtf": 0.983,
+        "sim_s": 19.66,
+        "wall_s": 20.0,
+        "clock_hz": 49.1
+      },
+      "profile": [
+        {
+          "wall_s": 10.0,
+          "ticks": 2358,
+          "camera": {
+            "share": 0.269,
+            "ms_per_call": 57.261,
+            "calls": 47
+          },
+          "mj_step": {
+            "share": 0.472,
+            "ms_per_call": 1.976,
+            "calls": 2391
+          },
+          "physics": {
+            "share": 0.675,
+            "ms_per_call": 2.823,
+            "calls": 2391
+          },
+          "publish": {
+            "share": 0.082,
+            "ms_per_call": 0.343,
+            "calls": 2391
+          },
+          "scan": {
+            "share": 0.158,
+            "ms_per_call": 33.511,
+            "calls": 47
+          },
+          "sleep": {
+            "share": 0.224,
+            "ms_per_call": 1.563,
+            "calls": 1432
+          },
+          "static_flex_culling": {
+            "share": 0.149,
+            "ms_per_call": 0.625,
+            "calls": 2391
+          },
+          "static_flex_reuses_total": 4781
+        },
+        {
+          "wall_s": 10.0,
+          "ticks": 2428,
+          "camera": {
+            "share": 0.225,
+            "ms_per_call": 45.82,
+            "calls": 49
+          },
+          "mj_step": {
+            "share": 0.496,
+            "ms_per_call": 2.021,
+            "calls": 2453
+          },
+          "physics": {
+            "share": 0.69,
+            "ms_per_call": 2.815,
+            "calls": 2453
+          },
+          "publish": {
+            "share": 0.084,
+            "ms_per_call": 0.344,
+            "calls": 2453
+          },
+          "scan": {
+            "share": 0.166,
+            "ms_per_call": 33.83,
+            "calls": 49
+          },
+          "sleep": {
+            "share": 0.206,
+            "ms_per_call": 1.504,
+            "calls": 1367
+          },
+          "static_flex_culling": {
+            "share": 0.142,
+            "ms_per_call": 0.577,
+            "calls": 2453
+          },
+          "static_flex_reuses_total": 9687
+        },
+        {
+          "wall_s": 10.0,
+          "ticks": 2452,
+          "camera": {
+            "share": 0.213,
+            "ms_per_call": 43.44,
+            "calls": 49
+          },
+          "mj_step": {
+            "share": 0.495,
+            "ms_per_call": 2.01,
+            "calls": 2463
+          },
+          "physics": {
+            "share": 0.694,
+            "ms_per_call": 2.82,
+            "calls": 2463
+          },
+          "publish": {
+            "share": 0.084,
+            "ms_per_call": 0.34,
+            "calls": 2463
+          },
+          "scan": {
+            "share": 0.161,
+            "ms_per_call": 32.164,
+            "calls": 50
+          },
+          "sleep": {
+            "share": 0.202,
+            "ms_per_call": 1.464,
+            "calls": 1383
+          },
+          "static_flex_culling": {
+            "share": 0.147,
+            "ms_per_call": 0.596,
+            "calls": 2463
+          },
+          "static_flex_reuses_total": 14613
+        }
+      ],
+      "nav_active": true,
+      "raw": "/workspace/molar/robot_lab_runtime/p4-engine-20261226/celisca_floor_1-1.json",
+      "raw_sha256": "099d6d0cbb9aa4a3038e61e1ea2be4ef9a4c40136c41ae185a00a081389e2925",
+      "launch_sha256": "1bba605f5371c52a089d924ecedd1f7096ad14294a86dec42a068047162a2406",
+      "xml_sha256": "cebbe56a379326f259f5e4586a1245d461caa54822b137303e00d2ca64cffa22",
+      "shutdown_notes": [
+        "[mujoco_spawner-2] Exception ignored in: <function Renderer.__del__ at 0xffff70890c10>",
+        "[mujoco_spawner-2] Exception ignored in: <function GLContext.__del__ at 0xffff70890550>",
+        "[mujoco_spawner-2] Exception ignored in: <function Renderer.__del__ at 0xffff70890c10>",
+        "[mujoco_spawner-2] Exception ignored in: <function GLContext.__del__ at 0xffff70890550>",
+        "[ERROR] [joy_teleop-3]: process has died [pid 3500725, exit code 1, cmd '/opt/ros/humble/lib/joy_teleop/joy_teleop --ros-args --params-file "
+      ]
+    },
+    {
+      "map": "celisca_floor_1",
+      "revision": "9cf85990211f90ca4378bcef7b54bdb595132f96",
+      "robot": "bumperbot",
+      "activation": "static_flex_engine:=true",
+      "recorded": "2026-12-27T00:16:40.570910+01:00",
+      "clock": {
+        "rtf": 1.0,
+        "sim_s": 20.0,
+        "wall_s": 20.0,
+        "clock_hz": 50.0
+      },
+      "profile": [
+        {
+          "wall_s": 10.01,
+          "ticks": 2096,
+          "camera": {
+            "share": 0.452,
+            "ms_per_call": 118.978,
+            "calls": 38
+          },
+          "mj_step": {
+            "share": 0.565,
+            "ms_per_call": 2.697,
+            "calls": 2096
+          },
+          "physics": {
+            "share": 0.743,
+            "ms_per_call": 3.547,
+            "calls": 2096
+          },
+          "publish": {
+            "share": 0.081,
+            "ms_per_call": 0.387,
+            "calls": 2096
+          },
+          "scan": {
+            "share": 0.147,
+            "ms_per_call": 38.811,
+            "calls": 38
+          },
+          "sleep": {
+            "share": 0.159,
+            "ms_per_call": 1.476,
+            "calls": 1076
+          },
+          "static_flex_culling": {
+            "share": 0.128,
+            "ms_per_call": 0.612,
+            "calls": 2096
+          },
+          "static_flex_reuses_total": 4191
+        },
+        {
+          "wall_s": 10.0,
+          "ticks": 2501,
+          "camera": {
+            "share": 0.229,
+            "ms_per_call": 45.866,
+            "calls": 50
+          },
+          "mj_step": {
+            "share": 0.422,
+            "ms_per_call": 1.689,
+            "calls": 2501
+          },
+          "physics": {
+            "share": 0.613,
+            "ms_per_call": 2.451,
+            "calls": 2501
+          },
+          "publish": {
+            "share": 0.09,
+            "ms_per_call": 0.359,
+            "calls": 2501
+          },
+          "scan": {
+            "share": 0.154,
+            "ms_per_call": 30.8,
+            "calls": 50
+          },
+          "sleep": {
+            "share": 0.277,
+            "ms_per_call": 1.673,
+            "calls": 1654
+          },
+          "static_flex_culling": {
+            "share": 0.138,
+            "ms_per_call": 0.551,
+            "calls": 2501
+          },
+          "static_flex_reuses_total": 9193
+        },
+        {
+          "wall_s": 10.0,
+          "ticks": 2502,
+          "camera": {
+            "share": 0.257,
+            "ms_per_call": 51.311,
+            "calls": 50
+          },
+          "mj_step": {
+            "share": 0.487,
+            "ms_per_call": 1.948,
+            "calls": 2502
+          },
+          "physics": {
+            "share": 0.702,
+            "ms_per_call": 2.806,
+            "calls": 2502
+          },
+          "publish": {
+            "share": 0.089,
+            "ms_per_call": 0.356,
+            "calls": 2502
+          },
+          "scan": {
+            "share": 0.197,
+            "ms_per_call": 39.468,
+            "calls": 50
+          },
+          "sleep": {
+            "share": 0.189,
+            "ms_per_call": 1.43,
+            "calls": 1319
+          },
+          "static_flex_culling": {
+            "share": 0.159,
+            "ms_per_call": 0.634,
+            "calls": 2502
+          },
+          "static_flex_reuses_total": 14197
+        }
+      ],
+      "nav_active": true,
+      "raw": "/workspace/molar/robot_lab_runtime/p4-engine-20261226/celisca_floor_1-gui-flag.json",
+      "raw_sha256": "381d10e4a8124d33ec1f4f72acff3cc259391df13308da76bcfe0d6d5ac89757",
+      "launch_sha256": "6bace728d19af88727c55b37dd8e0b30d50d8bf96a985b2a428cea764279fb9f",
+      "xml_sha256": null,
+      "shutdown_notes": [
+        "[mujoco_spawner-2] Exception ignored in: <function Renderer.__del__ at 0xffff83c89360>",
+        "[mujoco_spawner-2] Exception ignored in: <function GLContext.__del__ at 0xffff83c88ca0>",
+        "[mujoco_spawner-2] Exception ignored in: <function Renderer.__del__ at 0xffff83c89360>",
+        "[mujoco_spawner-2] Exception ignored in: <function GLContext.__del__ at 0xffff83c88ca0>",
+        "[ERROR] [joy_teleop-3]: process has died [pid 3505431, exit code 1, cmd '/opt/ros/humble/lib/joy_teleop/joy_teleop --ros-args --params-file "
+      ]
+    },
+    {
+      "map": "celisca_floor_1",
+      "revision": "9cf85990211f90ca4378bcef7b54bdb595132f96",
+      "robot": "labbot",
+      "activation": "static_flex_engine:=true",
+      "recorded": "2026-12-27T00:17:21.954082+01:00",
+      "clock": {
+        "rtf": 1.0,
+        "sim_s": 20.0,
+        "wall_s": 20.001,
+        "clock_hz": 50.0
+      },
+      "profile": [
+        {
+          "wall_s": 10.0,
+          "ticks": 2354,
+          "camera": {
+            "share": 0.238,
+            "ms_per_call": 50.602,
+            "calls": 47
+          },
+          "mj_step": {
+            "share": 0.475,
+            "ms_per_call": 2.019,
+            "calls": 2354
+          },
+          "physics": {
+            "share": 0.693,
+            "ms_per_call": 2.944,
+            "calls": 2354
+          },
+          "publish": {
+            "share": 0.098,
+            "ms_per_call": 0.417,
+            "calls": 2354
+          },
+          "scan": {
+            "share": 0.156,
+            "ms_per_call": 33.128,
+            "calls": 47
+          },
+          "sleep": {
+            "share": 0.189,
+            "ms_per_call": 1.554,
+            "calls": 1219
+          },
+          "static_flex_culling": {
+            "share": 0.151,
+            "ms_per_call": 0.64,
+            "calls": 2354
+          },
+          "static_flex_reuses_total": 4707
+        },
+        {
+          "wall_s": 10.0,
+          "ticks": 2501,
+          "camera": {
+            "share": 0.232,
+            "ms_per_call": 46.487,
+            "calls": 50
+          },
+          "mj_step": {
+            "share": 0.513,
+            "ms_per_call": 2.052,
+            "calls": 2501
+          },
+          "physics": {
+            "share": 0.722,
+            "ms_per_call": 2.886,
+            "calls": 2501
+          },
+          "publish": {
+            "share": 0.085,
+            "ms_per_call": 0.34,
+            "calls": 2501
+          },
+          "scan": {
+            "share": 0.183,
+            "ms_per_call": 36.572,
+            "calls": 50
+          },
+          "sleep": {
+            "share": 0.174,
+            "ms_per_call": 1.369,
+            "calls": 1271
+          },
+          "static_flex_culling": {
+            "share": 0.156,
+            "ms_per_call": 0.623,
+            "calls": 2501
+          },
+          "static_flex_reuses_total": 9709
+        },
+        {
+          "wall_s": 10.0,
+          "ticks": 2500,
+          "camera": {
+            "share": 0.219,
+            "ms_per_call": 43.751,
+            "calls": 50
+          },
+          "mj_step": {
+            "share": 0.489,
+            "ms_per_call": 1.958,
+            "calls": 2500
+          },
+          "physics": {
+            "share": 0.681,
+            "ms_per_call": 2.723,
+            "calls": 2500
+          },
+          "publish": {
+            "share": 0.088,
+            "ms_per_call": 0.352,
+            "calls": 2500
+          },
+          "scan": {
+            "share": 0.155,
+            "ms_per_call": 30.993,
+            "calls": 50
+          },
+          "sleep": {
+            "share": 0.213,
+            "ms_per_call": 1.451,
+            "calls": 1467
+          },
+          "static_flex_culling": {
+            "share": 0.139,
+            "ms_per_call": 0.558,
+            "calls": 2500
+          },
+          "static_flex_reuses_total": 14709
+        }
+      ],
+      "nav_active": true,
+      "raw": "/workspace/molar/robot_lab_runtime/p4-engine-20261226/celisca_floor_1-deadline.json",
+      "raw_sha256": "bc6ccae4a05ef1ec2026f3f195ec2d7190173133f7b586c21762e5f106f233b2",
+      "launch_sha256": "ffd6a420e2a05d13dd330b65208aeefbd396dea60aee975921d12c9d6a497892",
+      "xml_sha256": null,
+      "shutdown_notes": [
+        "[mujoco_spawner-2] Exception ignored in: <function Renderer.__del__ at 0xffff89109360>",
+        "[mujoco_spawner-2] Exception ignored in: <function GLContext.__del__ at 0xffff89108ca0>",
+        "[mujoco_spawner-2] Exception ignored in: <function Renderer.__del__ at 0xffff89109360>",
+        "[mujoco_spawner-2] Exception ignored in: <function GLContext.__del__ at 0xffff89108ca0>",
+        "[ERROR] [joy_teleop-3]: process has died [pid 3506617, exit code 1, cmd '/opt/ros/humble/lib/joy_teleop/joy_teleop --ros-args --params-file "
+      ]
+    },
+    {
+      "map": "dataset_hospital",
+      "revision": "b586835a6d5bac2779c14907a16f085b20077c14",
+      "robot": "labbot",
+      "activation": "ROBOT_LAB_STATIC_FLEX=0",
+      "recorded": "2026-12-27T00:14:43.501255+01:00",
+      "clock": {
+        "rtf": 0.301,
+        "sim_s": 6.02,
+        "wall_s": 19.988,
+        "clock_hz": 15.1
+      },
+      "profile": [
+        {
+          "wall_s": 10.04,
+          "ticks": 177,
+          "camera": {
+            "share": 0.336,
+            "ms_per_call": 280.828,
+            "calls": 12
+          },
+          "mj_step": {
+            "share": 0.904,
+            "ms_per_call": 14.638,
+            "calls": 620
+          },
+          "physics": {
+            "share": 0.943,
+            "ms_per_call": 15.262,
+            "calls": 620
+          },
+          "publish": {
+            "share": 0.054,
+            "ms_per_call": 0.88,
+            "calls": 620
+          },
+          "scan": {
+            "share": 0.041,
+            "ms_per_call": 31.293,
+            "calls": 13
+          },
+          "static_flex_culling": {
+            "share": 0.018,
+            "ms_per_call": 0.286,
+            "calls": 620
+          }
+        },
+        {
+          "wall_s": 10.03,
+          "ticks": 226,
+          "camera": {
+            "share": 0.262,
+            "ms_per_call": 175.299,
+            "calls": 15
+          },
+          "mj_step": {
+            "share": 0.937,
+            "ms_per_call": 12.44,
+            "calls": 755
+          },
+          "physics": {
+            "share": 0.974,
+            "ms_per_call": 12.94,
+            "calls": 755
+          },
+          "publish": {
+            "share": 0.022,
+            "ms_per_call": 0.291,
+            "calls": 755
+          },
+          "scan": {
+            "share": 0.047,
+            "ms_per_call": 31.317,
+            "calls": 15
+          },
+          "static_flex_culling": {
+            "share": 0.019,
+            "ms_per_call": 0.258,
+            "calls": 755
+          }
+        },
+        {
+          "wall_s": 10.0,
+          "ticks": 226,
+          "camera": {
+            "share": 0.303,
+            "ms_per_call": 189.459,
+            "calls": 16
+          },
+          "mj_step": {
+            "share": 0.938,
+            "ms_per_call": 12.458,
+            "calls": 753
+          },
+          "physics": {
+            "share": 0.975,
+            "ms_per_call": 12.949,
+            "calls": 753
+          },
+          "publish": {
+            "share": 0.021,
+            "ms_per_call": 0.283,
+            "calls": 753
+          },
+          "scan": {
+            "share": 0.047,
+            "ms_per_call": 31.001,
+            "calls": 15
+          },
+          "static_flex_culling": {
+            "share": 0.019,
+            "ms_per_call": 0.253,
+            "calls": 753
+          }
+        }
+      ],
+      "nav_active": true,
+      "raw": "/workspace/molar/robot_lab_runtime/p4-engine-20261226/dataset_hospital-0.json",
+      "raw_sha256": "8c52ebcbd11a9ee7500804417d32f010a63f332fc2dde28e02fa8137d1e34434",
+      "launch_sha256": "5df81a28226d998abfb2b85fc74091e1f83efcf154aafb0d498e6fe574116773",
+      "xml_sha256": "7c8fb4dcf6cdf2be7c39106f1eb54688bd15fd88b2ab92b09a76feb47a141161",
+      "shutdown_notes": [
+        "[ERROR] [joy_teleop-3]: process has died [pid 3502326, exit code 1, cmd '/opt/ros/humble/lib/joy_teleop/joy_teleop --ros-args --params-file "
+      ]
+    },
+    {
+      "map": "dataset_hospital",
+      "revision": "b586835a6d5bac2779c14907a16f085b20077c14",
+      "robot": "labbot",
+      "activation": "ROBOT_LAB_STATIC_FLEX=1",
+      "recorded": "2026-12-27T00:15:27.332376+01:00",
+      "clock": {
+        "rtf": 0.989,
+        "sim_s": 19.76,
+        "wall_s": 19.989,
+        "clock_hz": 49.4
+      },
+      "profile": [
+        {
+          "wall_s": 10.0,
+          "ticks": 2355,
+          "camera": {
+            "share": 0.364,
+            "ms_per_call": 77.511,
+            "calls": 47
+          },
+          "mj_step": {
+            "share": 0.576,
+            "ms_per_call": 2.41,
+            "calls": 2390
+          },
+          "physics": {
+            "share": 0.692,
+            "ms_per_call": 2.895,
+            "calls": 2390
+          },
+          "publish": {
+            "share": 0.081,
+            "ms_per_call": 0.338,
+            "calls": 2390
+          },
+          "scan": {
+            "share": 0.118,
+            "ms_per_call": 25.016,
+            "calls": 47
+          },
+          "sleep": {
+            "share": 0.21,
+            "ms_per_call": 1.328,
+            "calls": 1580
+          },
+          "static_flex_culling": {
+            "share": 0.062,
+            "ms_per_call": 0.259,
+            "calls": 2390
+          },
+          "static_flex_reuses_total": 4779
+        },
+        {
+          "wall_s": 10.0,
+          "ticks": 2467,
+          "camera": {
+            "share": 0.341,
+            "ms_per_call": 69.635,
+            "calls": 49
+          },
+          "mj_step": {
+            "share": 0.579,
+            "ms_per_call": 2.346,
+            "calls": 2470
+          },
+          "physics": {
+            "share": 0.69,
+            "ms_per_call": 2.796,
+            "calls": 2470
+          },
+          "publish": {
+            "share": 0.078,
+            "ms_per_call": 0.315,
+            "calls": 2470
+          },
+          "scan": {
+            "share": 0.149,
+            "ms_per_call": 29.865,
+            "calls": 50
+          },
+          "sleep": {
+            "share": 0.214,
+            "ms_per_call": 1.312,
+            "calls": 1629
+          },
+          "static_flex_culling": {
+            "share": 0.061,
+            "ms_per_call": 0.246,
+            "calls": 2470
+          },
+          "static_flex_reuses_total": 9719
+        },
+        {
+          "wall_s": 10.0,
+          "ticks": 2472,
+          "camera": {
+            "share": 0.336,
+            "ms_per_call": 67.301,
+            "calls": 50
+          },
+          "mj_step": {
+            "share": 0.577,
+            "ms_per_call": 2.333,
+            "calls": 2473
+          },
+          "physics": {
+            "share": 0.687,
+            "ms_per_call": 2.778,
+            "calls": 2473
+          },
+          "publish": {
+            "share": 0.078,
+            "ms_per_call": 0.314,
+            "calls": 2473
+          },
+          "scan": {
+            "share": 0.144,
+            "ms_per_call": 29.428,
+            "calls": 49
+          },
+          "sleep": {
+            "share": 0.219,
+            "ms_per_call": 1.293,
+            "calls": 1692
+          },
+          "static_flex_culling": {
+            "share": 0.061,
+            "ms_per_call": 0.245,
+            "calls": 2473
+          },
+          "static_flex_reuses_total": 14665
+        }
+      ],
+      "nav_active": true,
+      "raw": "/workspace/molar/robot_lab_runtime/p4-engine-20261226/dataset_hospital-1.json",
+      "raw_sha256": "1bcae00c10c219da7a9151cddec72d7cc2648c3889e900990694e3c1c940bc2d",
+      "launch_sha256": "3af95dfc08196102a2f9ae48ab047708e8e112a83205e836a286b2bccce0b9dc",
+      "xml_sha256": "7c8fb4dcf6cdf2be7c39106f1eb54688bd15fd88b2ab92b09a76feb47a141161",
+      "shutdown_notes": [
+        "[mujoco_spawner-2] Exception ignored in: <function Renderer.__del__ at 0xffff895ccc10>",
+        "[mujoco_spawner-2] Exception ignored in: <function GLContext.__del__ at 0xffff895cc550>",
+        "[mujoco_spawner-2] Exception ignored in: <function Renderer.__del__ at 0xffff895ccc10>",
+        "[mujoco_spawner-2] Exception ignored in: <function GLContext.__del__ at 0xffff895cc550>",
+        "[ERROR] [joy_teleop-3]: process has died [pid 3503536, exit code 1, cmd '/opt/ros/humble/lib/joy_teleop/joy_teleop --ros-args --params-file "
+      ]
+    },
+    {
+      "map": "dataset_hospital",
+      "revision": "2b7b26a4f78662c377a849ac92030be9fd9f1d04",
+      "robot": "bumperbot",
+      "activation": "static_flex_engine:=true",
+      "recorded": "2026-12-27T00:23:48.830371+01:00",
+      "clock": {
+        "rtf": 1.0,
+        "sim_s": 20.0,
+        "wall_s": 20.001,
+        "clock_hz": 50.0
+      },
+      "profile": [
+        {
+          "wall_s": 10.0,
+          "ticks": 2062,
+          "camera": {
+            "share": 0.5,
+            "ms_per_call": 131.516,
+            "calls": 38
+          },
+          "mj_step": {
+            "share": 0.652,
+            "ms_per_call": 3.161,
+            "calls": 2062
+          },
+          "physics": {
+            "share": 0.75,
+            "ms_per_call": 3.639,
+            "calls": 2062
+          },
+          "publish": {
+            "share": 0.068,
+            "ms_per_call": 0.332,
+            "calls": 2062
+          },
+          "scan": {
+            "share": 0.104,
+            "ms_per_call": 26.69,
+            "calls": 39
+          },
+          "sleep": {
+            "share": 0.166,
+            "ms_per_call": 1.285,
+            "calls": 1291
+          },
+          "static_flex_culling": {
+            "share": 0.052,
+            "ms_per_call": 0.254,
+            "calls": 2062
+          },
+          "static_flex_reuses_total": 4123
+        },
+        {
+          "wall_s": 10.0,
+          "ticks": 2502,
+          "camera": {
+            "share": 0.342,
+            "ms_per_call": 68.351,
+            "calls": 50
+          },
+          "mj_step": {
+            "share": 0.582,
+            "ms_per_call": 2.328,
+            "calls": 2502
+          },
+          "physics": {
+            "share": 0.696,
+            "ms_per_call": 2.783,
+            "calls": 2502
+          },
+          "publish": {
+            "share": 0.078,
+            "ms_per_call": 0.312,
+            "calls": 2502
+          },
+          "scan": {
+            "share": 0.147,
+            "ms_per_call": 29.484,
+            "calls": 50
+          },
+          "sleep": {
+            "share": 0.208,
+            "ms_per_call": 1.272,
+            "calls": 1633
+          },
+          "static_flex_culling": {
+            "share": 0.062,
+            "ms_per_call": 0.247,
+            "calls": 2502
+          },
+          "static_flex_reuses_total": 9127
+        },
+        {
+          "wall_s": 10.0,
+          "ticks": 2501,
+          "camera": {
+            "share": 0.343,
+            "ms_per_call": 68.717,
+            "calls": 50
+          },
+          "mj_step": {
+            "share": 0.587,
+            "ms_per_call": 2.349,
+            "calls": 2501
+          },
+          "physics": {
+            "share": 0.7,
+            "ms_per_call": 2.798,
+            "calls": 2501
+          },
+          "publish": {
+            "share": 0.077,
+            "ms_per_call": 0.307,
+            "calls": 2501
+          },
+          "scan": {
+            "share": 0.144,
+            "ms_per_call": 28.823,
+            "calls": 50
+          },
+          "sleep": {
+            "share": 0.206,
+            "ms_per_call": 1.229,
+            "calls": 1673
+          },
+          "static_flex_culling": {
+            "share": 0.061,
+            "ms_per_call": 0.245,
+            "calls": 2501
+          },
+          "static_flex_reuses_total": 14129
+        }
+      ],
+      "nav_active": true,
+      "raw": "/workspace/molar/robot_lab_runtime/p4-engine-20261226/dataset_hospital-gui-flag.json",
+      "raw_sha256": "bc6ccae4a05ef1ec2026f3f195ec2d7190173133f7b586c21762e5f106f233b2",
+      "launch_sha256": "3fd5a840b486d2f0d7f4151bd7141eeda6912fe548b674d832825931db4d2bfa",
+      "xml_sha256": null,
+      "shutdown_notes": [
+        "[mujoco_spawner-2] Exception ignored in: <function Renderer.__del__ at 0xffff85de9360>",
+        "[mujoco_spawner-2] Exception ignored in: <function GLContext.__del__ at 0xffff85de8ca0>",
+        "[mujoco_spawner-2] Exception ignored in: <function Renderer.__del__ at 0xffff85de9360>",
+        "[mujoco_spawner-2] Exception ignored in: <function GLContext.__del__ at 0xffff85de8ca0>",
+        "[ERROR] [joy_teleop-3]: process has died [pid 3514197, exit code 1, cmd '/opt/ros/humble/lib/joy_teleop/joy_teleop --ros-args --params-file "
+      ]
+    },
+    {
+      "map": "dataset_hospital",
+      "revision": "2b7b26a4f78662c377a849ac92030be9fd9f1d04",
+      "robot": "labbot",
+      "activation": "static_flex_engine:=true",
+      "recorded": "2026-12-27T00:24:32.736841+01:00",
+      "clock": {
+        "rtf": 1.0,
+        "sim_s": 19.98,
+        "wall_s": 19.981,
+        "clock_hz": 50.0
+      },
+      "profile": [
+        {
+          "wall_s": 10.0,
+          "ticks": 2446,
+          "camera": {
+            "share": 0.394,
+            "ms_per_call": 82.131,
+            "calls": 48
+          },
+          "mj_step": {
+            "share": 0.6,
+            "ms_per_call": 2.455,
+            "calls": 2446
+          },
+          "physics": {
+            "share": 0.723,
+            "ms_per_call": 2.959,
+            "calls": 2446
+          },
+          "publish": {
+            "share": 0.075,
+            "ms_per_call": 0.305,
+            "calls": 2446
+          },
+          "scan": {
+            "share": 0.145,
+            "ms_per_call": 30.295,
+            "calls": 48
+          },
+          "sleep": {
+            "share": 0.184,
+            "ms_per_call": 1.209,
+            "calls": 1522
+          },
+          "static_flex_culling": {
+            "share": 0.07,
+            "ms_per_call": 0.285,
+            "calls": 2446
+          },
+          "static_flex_reuses_total": 4891
+        },
+        {
+          "wall_s": 10.0,
+          "ticks": 2501,
+          "camera": {
+            "share": 0.355,
+            "ms_per_call": 71.06,
+            "calls": 50
+          },
+          "mj_step": {
+            "share": 0.593,
+            "ms_per_call": 2.369,
+            "calls": 2501
+          },
+          "physics": {
+            "share": 0.706,
+            "ms_per_call": 2.822,
+            "calls": 2501
+          },
+          "publish": {
+            "share": 0.074,
+            "ms_per_call": 0.297,
+            "calls": 2501
+          },
+          "scan": {
+            "share": 0.15,
+            "ms_per_call": 29.91,
+            "calls": 50
+          },
+          "sleep": {
+            "share": 0.201,
+            "ms_per_call": 1.221,
+            "calls": 1649
+          },
+          "static_flex_culling": {
+            "share": 0.062,
+            "ms_per_call": 0.246,
+            "calls": 2501
+          },
+          "static_flex_reuses_total": 9893
+        },
+        {
+          "wall_s": 10.0,
+          "ticks": 2501,
+          "camera": {
+            "share": 0.345,
+            "ms_per_call": 68.944,
+            "calls": 50
+          },
+          "mj_step": {
+            "share": 0.579,
+            "ms_per_call": 2.315,
+            "calls": 2501
+          },
+          "physics": {
+            "share": 0.693,
+            "ms_per_call": 2.772,
+            "calls": 2501
+          },
+          "publish": {
+            "share": 0.078,
+            "ms_per_call": 0.312,
+            "calls": 2501
+          },
+          "scan": {
+            "share": 0.147,
+            "ms_per_call": 29.386,
+            "calls": 50
+          },
+          "sleep": {
+            "share": 0.21,
+            "ms_per_call": 1.237,
+            "calls": 1698
+          },
+          "static_flex_culling": {
+            "share": 0.062,
+            "ms_per_call": 0.248,
+            "calls": 2501
+          },
+          "static_flex_reuses_total": 14895
+        }
+      ],
+      "nav_active": true,
+      "raw": "/workspace/molar/robot_lab_runtime/p4-engine-20261226/dataset_hospital-deadline.json",
+      "raw_sha256": "10504ed41a0daf22632325b598c4ce20dfc1520fb2072597989406bc211c1bec",
+      "launch_sha256": "2f3cc2768125935ae13ef1f04c31b648a444660c7fceed2c01d974e4b3cb7291",
+      "xml_sha256": null,
+      "shutdown_notes": [
+        "[mujoco_spawner-2] Exception ignored in: <function Renderer.__del__ at 0xffff84719360>",
+        "[mujoco_spawner-2] Exception ignored in: <function GLContext.__del__ at 0xffff84718ca0>",
+        "[mujoco_spawner-2] Exception ignored in: <function Renderer.__del__ at 0xffff84719360>",
+        "[mujoco_spawner-2] Exception ignored in: <function GLContext.__del__ at 0xffff84718ca0>",
+        "[ERROR] [joy_teleop-3]: process has died [pid 3515371, exit code 1, cmd '/opt/ros/humble/lib/joy_teleop/joy_teleop --ros-args --params-file "
+      ]
+    }
+  ],
+  "replays": [
+    {
+      "world": "/workspace/molar/robot_lab_runtime/p4-engine-20261226/celisca_floor_1-1.xml",
+      "version": "3.12.0",
+      "xml_sha256": "cebbe56a379326f259f5e4586a1245d461caa54822b137303e00d2ca64cffa22",
+      "flex_elements": 70029,
+      "robot": "labbot",
+      "spawn": [
+        0.0,
+        1.32,
+        0.5,
+        0.0
+      ],
+      "wheel_contact_steps": [
+        [
+          326,
+          321
+        ],
+        [
+          347,
+          322
+        ]
+      ],
+      "peak_travel_m": [
+        0.2764166517376227,
+        0.2111661410352204
+      ],
+      "timestep_s": 0.002,
+      "steps": 1600,
+      "reuse_calls": 1598,
+      "flex_contacts": 0,
+      "baseline_median_ms": 2.598204,
+      "reuse_median_ms": 0.61178
+    },
+    {
+      "world": "src/robot_lab_maps/mjcf/celisca_floor_1.xml",
+      "version": "3.12.0",
+      "xml_sha256": "7db9f19beb520118d209f810020c3bcc48576cb03588f57c9bc24ea9f0de2172",
+      "flex_elements": 70029,
+      "steps": 400,
+      "reuse_calls": 398,
+      "flex_contacts": 400,
+      "baseline_median_ms": 2.391376,
+      "reuse_median_ms": 0.3657685
+    },
+    {
+      "world": "/workspace/molar/robot_lab_runtime/p4-engine-20261226/dataset_hospital-1.xml",
+      "version": "3.12.0",
+      "xml_sha256": "7c8fb4dcf6cdf2be7c39106f1eb54688bd15fd88b2ab92b09a76feb47a141161",
+      "flex_elements": 186495,
+      "robot": "labbot",
+      "spawn": [
+        0.55,
+        12.45,
+        0.1,
+        0.0
+      ],
+      "wheel_contact_steps": [
+        [
+          320,
+          323
+        ],
+        [
+          325,
+          328
+        ]
+      ],
+      "peak_travel_m": [
+        0.26294071036380834,
+        0.20354334090661685
+      ],
+      "timestep_s": 0.002,
+      "steps": 1600,
+      "reuse_calls": 1598,
+      "flex_contacts": 4139,
+      "baseline_median_ms": 6.089254,
+      "reuse_median_ms": 0.839647
+    },
+    {
+      "world": "/workspace/molar/robot_lab_runtime/external_assets/worlds/dataset_hospital/9d26e1f41cd7979bbee66ed852e7ef316e22b19f/mjcf/dataset_hospital.xml",
+      "version": "3.12.0",
+      "xml_sha256": "5ae59ca77b57e23c33816e9c8f9e1c02f287e1b204f4a2bc3c4b9a31f9a99064",
+      "flex_elements": 186495,
+      "steps": 400,
+      "reuse_calls": 398,
+      "flex_contacts": 400,
+      "baseline_median_ms": 5.734494,
+      "reuse_median_ms": 0.479607
+    }
+  ],
+  "activation_revision": "9cf85990211f90ca4378bcef7b54bdb595132f96",
+  "activation_changes": {
+    "install/robot_lab_mujoco/lib/python3.10/site-packages/robot_lab_mujoco/static_flex_step.py": "54dc6db615a3a22f0097ec6574d08a7504e5390a4a4ae780c48c594ff49be998",
+    "install/robot_lab_mujoco/lib/python3.10/site-packages/robot_lab_mujoco/mujoco_spawner.py": "5d6295ff66cbf72b49b8796bbdd107d6e1b63d1479d0af89d5d5a48a5d9a5806"
+  },
+  "hospital_revision": "2b7b26a4f78662c377a849ac92030be9fd9f1d04",
+  "hospital_changes": {
+    "install/robot_lab_mujoco/lib/python3.10/site-packages/robot_lab_mujoco/static_flex_step.py": "54dc6db615a3a22f0097ec6574d08a7504e5390a4a4ae780c48c594ff49be998",
+    "install/robot_lab_mujoco/lib/python3.10/site-packages/robot_lab_mujoco/mujoco_spawner.py": "5d6295ff66cbf72b49b8796bbdd107d6e1b63d1479d0af89d5d5a48a5d9a5806"
+  }
+}

@@ -28,3 +28,51 @@ existing MuJoCo dependency cache and no system library replacement.
 - Source `engine_core_smooth.c` SHA-256 `dea0dbe7520a71655623f7da150bce373f861df48539c0303f4989c15c040f0d`
 - Local `libmujoco.so.3.12.0` SHA-256 `0b9cd084f189f8ceec5d39a88473eb3d2d15db2cf690b2622dd4418f7ae334ce`
 - Build logs and output on the SSD in `$ROBOT_LAB_RUNTIME_ROOT/p4-engine-20261226`
+
+## December 27 ROS clock and Labbot contacts
+
+The [clock samples, physics profiles and paired replays](clock-and-contacts-2026-12-27.json)
+are from the Jetson. The timing command launched Navigation headless with
+RViz off and normal sensor publication. The navigation lifecycle manager
+reported active in each timed run. The clock probe discarded ten wall
+seconds after the first clock message and measured the next twenty. Each
+number is one run at rest. No navigation goal was sent.
+
+At `b586835a`, Labbot ran first on the normal step path and then with
+static reuse in the same private MuJoCo 3.12.0 build. The generated bridge
+XML hashes matched within each pair. The two timing windows with reuse
+still came in slightly below real time. At `9cf85990`, the opt-in loop
+uses an absolute deadline, including the time spent on catch-up ticks.
+It retains the existing lag cap and runs full physics on every tick.
+The final two columns use the GUI's `static_flex_engine:=true` argument
+through ROS launch. In the logs, an increasing `static_flex_reuses_total`
+confirms the private step path actually ran.
+
+| Map | Labbot standard | Labbot reuse | Labbot reuse with deadlines | Bumperbot reuse with deadlines |
+|---|---:|---:|---:|---:|
+| CELISCA floor 1 | 0.610 | 0.983 | 1.000 | 1.000 |
+| Dataset hospital | 0.301 | 0.989 | 1.000 | 1.000 |
+
+RTF is rounded to three decimals. The four final windows differ from wall
+time by at most 1 ms at the probe's reporting precision. They cannot establish
+a strict lower bound of 1. The hospital activation used revision `2b7b26a4`
+with the same spawner and stepping code. The original hospital sphere
+probe could not load `aws_Carpet_01_collision` directly. After staging
+Collada through the spawner's converter, both maps passed the registration
+probe with 400 mesh contacts apiece. The launch logs include shutdown
+errors from EGL renderer disposal and ROS processes after SIGINT.
+
+The Labbot replays used the complete bridge XML from the reuse run.
+Each took 800 steps with equal wheel commands, then reset and took
+800 steps with unequal commands, with a 2 ms time step throughout.
+Both versions agreed exactly on the same state and contact fields
+as the sphere probe. Each recorded 1,598 reuse calls.
+
+| Map | Minimum wheel contact steps per wheel and segment | Travel straight / turning | Mesh contact records | Median step, standard → reuse |
+|---|---:|---:|---:|---:|
+| CELISCA floor 1 | 321 | 0.276 / 0.211 m | 0 | 2.598 → 0.612 ms |
+| Dataset hospital | 320 | 0.263 / 0.204 m | 4,139 | 6.089 → 0.840 ms |
+
+The CELISCA robot remained on the separate floor. Only the sphere
+exercised mesh contacts on that map. The replays use scripted wheel
+commands and do not test navigation.
