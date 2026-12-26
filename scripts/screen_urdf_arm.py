@@ -9,8 +9,10 @@ On an already running launch it:
    while the joint moved. A move that does not settle (an arm at its zero
    pose stalls against the floor or its own body) is retried by ``-delta``,
    and the report says so;
-2. sends a long move and calls Stop part-way: the joint must hold;
-3. sends a long move and withholds the heartbeat: the plant must hold.
+2. turns each velocity channel (PR2's unranged rolls) at 0.3 rad/s or its
+   lower limit, both ways, and back to zero: it must follow and then hold;
+3. sends a long move and calls Stop part-way: the joint must hold;
+4. sends a long move and withholds the heartbeat: the plant must hold.
 Prints a JSON report; exit 0 when every check passed.
 """
 import argparse
@@ -121,6 +123,28 @@ def main():
                                     and out['base_inhibited_seen'])
         ok &= passed
         report['phases'].append(phase)
+
+    def turned(name, rate, seconds):
+        """Mean measured speed over *seconds* at a commanded rate, from positions."""
+        send({name: rate})
+        spin(0.5)
+        begin, start = channels()[name]['measured'], time.monotonic()
+        spin(seconds)
+        return (channels()[name]['measured'] - begin) / (time.monotonic() - start)
+
+    rates = [n for n, c in channels().items() if c.get('mode') == 'velocity']
+    if rates:
+        report['rate_phases'] = []
+    for name in rates:
+        rate = min(0.3, channels()[name]['limits'][1])
+        forward, still, backward, rest = (turned(name, value, 2.0) for value in (rate, 0., -rate, 0.))
+        # The plant may run slower than the wall clock: the direction and the
+        # stop are checked, and the speed only from above.
+        passed = (0.1 * rate < forward < 1.1 * rate and -1.1 * rate < backward < -0.1 * rate
+                  and max(abs(still), abs(rest)) < 0.01)
+        ok &= passed
+        report['rate_phases'].append(dict(joint=name, commanded=rate, forward=round(forward, 4), stopped=round(still, 4),
+                                          backward=round(backward, 4), stopped_again=round(rest, 4), passed=passed))
 
     # Stop part-way through a long move: the joint must hold where it is.
     # The joint with the widest range gives the longest move.

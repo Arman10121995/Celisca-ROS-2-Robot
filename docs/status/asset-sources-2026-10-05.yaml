@@ -179,6 +179,13 @@ sources:
   status: integration_implemented
   license_note: BSD-3-Clause (grippers/LICENSE, Copyright (c) 2022, PickNik Robotics). Robotiq's own 2F-85 description, one xacro macro read as data by robot_lab_utils.robotiq_bench (the xacro is not executed). One actuated knuckle and five mimic joints, limit 50 Nm. Installed as asset_robotiq_bench on the lab bench lift for the URDF backends (R5.8, 2026-12-23, experimental).
   entries: [grippers/robotiq_description, grippers/LICENSE]
+- id: robotiq_industrial
+  kind: robot
+  repository: https://github.com/ros-industrial-attic/robotiq
+  revision: 45196f6558fe8ba9d89bc8a105396c68c3e7e892
+  status: integration_implemented
+  license_note: BSD-2-Clause (LICENSE, Copyright (c) 2013, ROS-Industrial; package.xml BSD). Archived ROS-Industrial package with the Robotiq 2F-140 (C3) description, nested xacro macros read as data by robot_lab_utils.robotiq_140_bench (the xacro is not executed). One actuated knuckle and five mimic joints, link masses and inertias from the CAD, 140 mm opening. Chosen for wide objects over the OnRobot RG2 (MIT), whose description has placeholder inertias and efforts (R5.7, 2026-12-26).
+  entries: [robotiq_2f_140_gripper_visualization, LICENSE]
 - id: franka_description
   kind: robot
   repository: https://github.com/frankaemika/franka_description
@@ -298,6 +305,20 @@ sources:
     url: https://drive.usercontent.google.com/download?id=1Rcfhsw1fbqpW7CkMiqRhF2uGixuJxDtn&export=download&confirm=t
     filename: toddlerbot_2xc_walk_rsl_20251226_114612.zip
     sha256: 39404f4bce9a02281adb554955f67cf3caa7a1b9b674f59aae888969544de1e1
+- id: osu_apex
+  kind: robot
+  repository: https://github.com/osudrl/apex
+  revision: 82c44af2b5d7bffe884fd2f69856bb1b3c9948e0
+  status: integration_implemented
+  license_note: MIT (Copyright 2017 Pedro Autran e Morais); the walking checkpoint is part of the repository. Used for the Menagerie Cassie in MuJoCo Display (R3.6).
+  entries: []
+  files:
+  - id: license
+    url: https://raw.githubusercontent.com/osudrl/apex/82c44af2b5d7bffe884fd2f69856bb1b3c9948e0/LICENSE
+    sha256: 25f95f184eac6f7e19f57df3350d7030f56f0886c0f63d458e5885c718d87a46
+  - id: walk_neutral
+    url: https://raw.githubusercontent.com/osudrl/apex/82c44af2b5d7bffe884fd2f69856bb1b3c9948e0/trained_models/nodelta_neutral_StateEst_symmetry_speed0-3_freq1-2/actor.pt
+    sha256: 65be0ad611e37419e4fb1e9ef4c5de87052cda033c5d35a8bb707019275fbb22
 - id: turtlebot3_simulation_vendor
   kind: robot_dependency
   repository: https://github.com/ROBOTIS-GIT/turtlebot3_simulations

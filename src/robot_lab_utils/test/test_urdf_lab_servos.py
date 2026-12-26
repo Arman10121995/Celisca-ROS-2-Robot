@@ -55,6 +55,39 @@ def test_placeholder_source_efforts_are_refused():
         lab_servo_articulation(urdf)
 
 
+def test_a_declared_lab_effort_replaces_a_placeholder(tmp_path):
+    # R2's waist declares 1e7 N m; the lab names a lower effort for it.
+    text = URDF.replace('effort="100"', 'effort="10000000"')
+    config = lab_servo_articulation(text, lab_effort={'shoulder': 200.})
+    assert config['joints']['shoulder']['effort'] == 200. and config['joints']['shoulder']['kp'] == 8000.
+    model = tmp_path / 'arm.urdf'
+    model.write_text(text)
+    URDFArticulation(config, text, model)                            # the contract accepts it
+    with pytest.raises(ValueError, match='not below its source effort'):
+        lab_servo_articulation(URDF, lab_effort={'shoulder': 200.})  # never above the source
+    with pytest.raises(ValueError, match='No such joints'):
+        lab_servo_articulation(URDF, lab_effort={'waist': 10.})
+
+
+def test_unranged_continuous_joints_become_rate_channels_or_stay_idle(tmp_path):
+    # PR2: forearm/wrist rolls without a range, and free caster wheels.
+    text = URDF.replace('</robot>', ''.join(
+        '<link name="%s_link"/><joint name="%s" type="continuous"><parent link="base"/><child link="%s_link"/>'
+        '<axis xyz="1 0 0"/><limit effort="30" velocity="3.6"/></joint>' % (n, n, n) for n in ('roll', 'wheel')) + '</robot>')
+    with pytest.raises(ValueError, match='roll has no finite source position limits'):
+        lab_servo_articulation(text)
+    config = lab_servo_articulation(text, rate_joints=['roll'], idle_joints=['wheel'])
+    assert config['joints']['roll'] == dict(mode='velocity', effort=30., max_velocity=.35, kp=0., kd=1200.)
+    assert 'wheel' not in config['joints'] and 'roll' not in config['home']
+    model = tmp_path / 'arm.urdf'
+    model.write_text(text)
+    assert URDFArticulation(config, text, model).joints['roll']['upper'] == .35
+    with pytest.raises(ValueError, match='needs a position channel'):
+        lab_servo_articulation(text, rate_joints=['roll', 'shoulder'], idle_joints=['wheel'])
+    with pytest.raises(ValueError, match='No such movable joints: elbow9'):
+        lab_servo_articulation(text, rate_joints=['roll'], idle_joints=['wheel', 'elbow9'])
+
+
 def test_joints_whose_range_excludes_zero_spawn_at_their_home(tmp_path):
     # Kinova's shoulder ranges 0.82-5.46 rad: a plant at 0 starts out of bounds.
     text = URDF.replace('lower="-3" upper="3"', 'lower="0.5" upper="3"')

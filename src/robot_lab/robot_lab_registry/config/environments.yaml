@@ -476,6 +476,24 @@
   seed: 1
   world_file: robot_lab_maps/maps/arm_pick_place_can_side/worlds/arm_pick_place_can_side.world
   occupancy_map: robot_lab_maps/maps/arm_pick_place_can/maps/map.pgm
+- id: arm_pick_place_wide
+  name: Arm pick-and-place lab (wide box)
+  description: Fixed-arm pick-and-place fixture (R5.7) - arm at the origin, two 0.3 m tables at (0.5, -/+0.25), a loose 100 x 100 x 80 mm, 200 g box
+  dimension: 3D
+  dynamics: {dynamic_obstacles: false, static_obstacles: true}
+  ground_truth_available: true
+  ros_package: robot_lab_maps
+  simulator: mujoco
+  simulators: [gazebo, mujoco, pybullet, isaac]
+  source: {license: Apache-2.0, repository: internal}
+  status: available
+  supported_robot_classes: [manipulator]
+  tags: [manipulation, pick_and_place, tabletop, experimental]
+  version: 0.1.0
+  size: {x: 6.0, y: 6.0, z: 0.38}
+  seed: 1
+  world_file: robot_lab_maps/maps/arm_pick_place_wide/worlds/arm_pick_place_wide.world
+  occupancy_map: robot_lab_maps/maps/arm_pick_place_can/maps/map.pgm
 - id: arm_pick_place_compound
   name: Arm pick-and-place lab (stepped part)
   description: Tabletop fixture with a loose compound payload and a reviewed cylindrical pinch post
@@ -569,6 +587,23 @@
   seed: 7
   world_file: robot_lab_maps/maps/gait_low_relief/worlds/gait_low_relief.world
   occupancy_map: robot_lab_maps/maps/gait_low_relief/maps/map.pgm
+- id: gait_rough_relief
+  name: Gait rough relief
+  dimension: 3D
+  dynamics: {dynamic_obstacles: false, static_obstacles: true}
+  ground_truth_available: true
+  ros_package: robot_lab_maps
+  simulator: gazebo
+  simulators: [gazebo, mujoco, pybullet, isaac]
+  source: {license: Apache-2.0, repository: internal}
+  status: available
+  supported_robot_classes: [legged]
+  tags: [terrain, heightfield, rough_relief, experimental]
+  version: 0.1.0
+  size: {x: 4.0, y: 4.0, z: 0.04}
+  seed: 7
+  world_file: robot_lab_maps/maps/gait_rough_relief/worlds/gait_rough_relief.world
+  occupancy_map: robot_lab_maps/maps/gait_rough_relief/maps/map.pgm
 - id: gait_slip_patch
   name: Gait slip patch
   dimension: 3D

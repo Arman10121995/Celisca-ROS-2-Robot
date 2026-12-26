@@ -936,7 +936,7 @@ def _build_simulation_actions(context):
             text = load_description(model_path)
             if not fixed_to_world(text):
                 import hashlib
-                mounted = mount_to_world(text)
+                mounted = mount_to_world(text, float(robot_config['articulation'].get('fixed_base_height', 0.)))
                 folder = Path(os.environ.get('ROBOT_LAB_RUNTIME_ROOT', '/workspace/molar/robot_lab_runtime')) / 'mounted_models'
                 folder.mkdir(parents=True, exist_ok=True)
                 target = folder / ('%s_%s.urdf' % (robot_model, hashlib.sha256(mounted.encode()).hexdigest()[:16]))

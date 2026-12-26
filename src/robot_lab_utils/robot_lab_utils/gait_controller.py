@@ -30,7 +30,7 @@ class GaitController(Node):
         self.model=load_model(Path(self.get_parameter('description_file').value).read_text(),self.get_parameter('gait_config').value)
         self.cfg=self.model.config;self.robot_id=self.model.robot_id;self.session_id=uuid.uuid4().hex
         from robot_lab_utils.gait_terrain import TerrainAdaptation
-        self.terrain_model=TerrainAdaptation([leg['id'] for leg in self.model.legs])
+        self.terrain_model=TerrainAdaptation([leg['id'] for leg in self.model.legs],self.cfg.get('terrain_relief_m',.02))
         self.terrain_enabled=False;self.terrain_sample=None;self.terrain_at=-math.inf
         self.terrain_error=''
         self.slip_observation=None;self.slip_at=-math.inf

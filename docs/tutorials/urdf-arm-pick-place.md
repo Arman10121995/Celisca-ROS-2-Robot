@@ -305,6 +305,16 @@ It passed 10/10 on each of the four simulators
 ([receipt](../status/evidence/r57-robotiq-pick-place-2026-12-24/README.md)).
 The GUI route is available but was not measured.
 
+The wider 2F-140 is `asset_robotiq140_fer`. It takes objects from 10 to 115 mm wide. Its test object
+is a 100 mm box on the map **arm_pick_place_wide**:
+
+```bash
+python3 scripts/provision_hand_arm.py robotiq140 --download
+python3 scripts/arm_pick_place_repeat.py --robot asset_robotiq140_fer --object pickup_box --seed 1 --spread 0.06
+```
+
+These rounds [have not run yet](../status/evidence/r57-robotiq140-pick-place-2026-12-26/README.md).
+
 To set up another gripper whose pads travel on an arc, copy these overlay
 settings from `asset_robotiq_fer`:
 

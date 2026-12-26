@@ -211,7 +211,7 @@ robots:
   - id: nasa_r2
     name: NASA Robonaut 2
     preferred: asset_r2_description_r2c6
-    notes: Full r2c6 includes both hands and legs. Forearm/gripper/leg/upper-body source subassemblies are retained for inspection; no duplicate limb is attached.
+    notes: Full r2c6 includes both hands and legs. Forearm/gripper/leg source subassemblies are retained for inspection; no duplicate limb is attached. The upper bodies have no hands or legs and stand on a fixed mount.
     members:
       - {id: asset_r2_description_r2c6, label: Complete r2c6 assembly}
       - {id: asset_r2_description_r2c6_control, label: r2c6 control variant}
@@ -230,12 +230,12 @@ robots:
       - {id: asset_r2_description_r2c_sim_legs_control, label: Legs control, role: component, contained_in: asset_r2_description_r2c6}
       - {id: asset_r2_description_r2c_sim_legs_dynamics, label: Legs dynamics, role: component}
       - {id: asset_r2_description_r2c_sim_upperbody_control, label: Upper body control, role: component, contained_in: asset_r2_description_r2c6}
-      - {id: asset_r2_description_r2c_sim_upperbody_dynamics, label: Upper body dynamics, role: component}
+      - {id: asset_r2_description_r2c_sim_upperbody_dynamics, label: Upper body with lab servos (experimental), role: source_alternative}
       - {id: asset_r2_description_r2b_sim_upperbody_control, label: r2b upper body control, role: component}
-      - {id: asset_r2_description_r2b_sim_upperbody_dynamics, label: r2b upper body dynamics, role: component}
+      - {id: asset_r2_description_r2b_sim_upperbody_dynamics, label: r2b upper body with lab servos (experimental), role: source_alternative}
       - {id: asset_r2_description_r2c5, label: r2c5 upper body, role: component}
       - {id: asset_r2_description_r2c5_control, label: r2c5 upper body control, role: component}
-      - {id: asset_r2_description_r2c5_dynamics, label: r2c5 upper body dynamics, role: component}
+      - {id: asset_r2_description_r2c5_dynamics, label: r2c5 upper body with lab servos (experimental), role: source_alternative}
   - id: nasa_valkyrie
     name: NASA Valkyrie
     preferred: asset_val_description_valkyrie_sim
@@ -288,6 +288,11 @@ robots:
       - {id: menagerie_toddlerbot_2xc, label: 2XC}
       - {id: menagerie_toddlerbot_2xm, label: 2XM}
       - {id: policy_toddlerbot_2xc, label: 2XC with the project's walking policy (experimental), role: source_alternative}
+  - id: agility_cassie
+    name: Agility Cassie
+    members:
+      - {id: menagerie_agility_cassie, label: Cassie}
+      - {id: policy_agility_cassie, label: Cassie with a published walking policy (experimental), role: source_alternative}
   - id: component_library
     name: Unattached components
     complete: false
@@ -311,6 +316,7 @@ maps:
       - {id: arm_pick_place_lab, label: Cube}
       - {id: arm_pick_place_can, label: Upright cylinder}
       - {id: arm_pick_place_can_side, label: Cylinder on its side}
+      - {id: arm_pick_place_wide, label: Wide box}
       - {id: arm_pick_place_compound, label: Stepped part}
       - {id: arm_pick_place_compound_mesh, label: Stepped part (mesh foot)}
       - {id: arm_pick_place_compound_arch, label: Stepped part (arch foot)}

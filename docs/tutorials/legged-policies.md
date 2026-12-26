@@ -466,6 +466,26 @@ file of its own, so do not redistribute it. Start the robots like the Playground
 
 [Receipt](../status/evidence/r36-last-walkers-2026-12-24/README.md).
 
+## Cassie (MuJoCo, Display)
+
+```bash
+python3 scripts/provision_cassie_locomotion.py --download
+```
+
+This installs `policy_agility_cassie`: the MuJoCo Menagerie model with a walking policy from Oregon
+State's [apex](https://github.com/osudrl/apex) project (MIT). Start it like the Playground robots above.
+
+- **Commands.** Forward up to 1.0 m/s, backward up to 0.3 m/s, turning up to 0.4 rad/s. It cannot
+  move sideways.
+- **Standing.** It steps in place at zero speed. It has no standing mode.
+- **Turning.** The policy itself only walks straight. The controller turns the heading in which the
+  policy sees its own motion, and the robot follows.
+- **Joints.** Only the ten motors are driven. The leg springs and the tarsus joints are passive.
+- **True velocity.** The policy reads the simulator's true base velocity, which a real robot has to
+  estimate.
+
+The [screens](../status/evidence/r36-cassie-2026-12-26/) have not run yet.
+
 ## Limits (read before trusting it)
 
 The walks above are flat-ground velocity screens; the navigation results

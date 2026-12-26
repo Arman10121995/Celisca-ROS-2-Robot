@@ -67,7 +67,7 @@ def source_urdf(macro_text):
                 raise ValueError('Unexpected Robotiq mesh path: '+mesh.get('filename'))
             mesh.set('filename', mesh.get('filename')[len(PACKAGE):])
         if element.tag == 'joint' and element.find('mimic') is not None:
-            _unit_mimic(element)
+            unit_mimic(element, KNUCKLE)
         robot.append(element)
     text = ET.tostring(robot, encoding='unicode')
     if '${' in text or XACRO in text:
@@ -75,11 +75,11 @@ def source_urdf(macro_text):
     return text
 
 
-def _unit_mimic(joint):
-    """Write a multiplier -1 mimic joint as the same motion about the opposite axis with multiplier 1."""
+def unit_mimic(joint, driver):
+    """Write a multiplier -1 mimic of *driver* as the same motion about the opposite axis with multiplier 1."""
     mimic, axis, limit = joint.find('mimic'), joint.find('axis'), joint.find('limit')
     multiplier = float(mimic.get('multiplier', 1))
-    if mimic.get('joint') != KNUCKLE or abs(multiplier) != 1. or float(mimic.get('offset', 0)):
+    if mimic.get('joint') != driver or abs(multiplier) != 1. or float(mimic.get('offset', 0)):
         raise ValueError('Unexpected Robotiq mimic: '+joint.get('name'))
     if multiplier < 0:
         axis.set('xyz', ' '.join('%g' % (-float(v) or 0.) for v in axis.get('xyz').split()))

@@ -757,8 +757,9 @@ robots:
   # effort, kd 8 x sqrt(effort), <= 0.35 rad/s). The KUKA iiwa is mounted but
   # its URDF has no 'world' anchor: fixed_base makes the launch fix it to the
   # world at the spawn pose. Valkyrie's forearm stands already turn against a
-  # 'world' root. The R2 family stays display-only: its hand joints declare
-  # placeholder limits (effort 1e7, +-4 rad).
+  # 'world' root. R2's upper bodies and foot gripper follow below; its complete
+  # models stay display-only, because their hand joints declare placeholder
+  # limits (effort 1e7, +-4 rad).
   asset_kuka_iiwa:
     type: arm
     features: [articulated_arm, joint_control]
@@ -844,6 +845,250 @@ robots:
         rightPinkyPitch2: {mode: position, lower: 0.0, upper: 1.658, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
         rightPinkyPitch3: {mode: position, lower: 0.0, upper: 1.92, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
       couplings: {}
+  # R3.6 (2026-12-26): R2's upper bodies without hands, mounted at the waist, and
+  # its foot gripper lifted onto a 0.5 m mount. The source gives the waist and neck
+  # placeholder efforts (1e7 N m); the lab declares the arms' 100 N m instead.
+  asset_r2_description_r2b_sim_upperbody_dynamics:
+    type: arm
+    features: [articulated_arm, joint_control]
+    implementation_state: experimental
+    validation_state: pending
+    articulation:
+      schema: robot_lab.urdf_articulation.v1
+      panel: arm
+      home: {r2/waist/joint0: 0.0, r2/neck/joint0: 0.0, r2/neck/joint1: 0.0, r2/neck/joint2: 0.0,
+        r2/left_arm/joint0: 0.0, r2/left_arm/joint1: 0.0, r2/left_arm/joint2: -0.3318, r2/left_arm/joint3: 0.0,
+        r2/left_arm/joint4: 0.0, r2/left_arm/wrist/pitch: 0.0, r2/left_arm/wrist/yaw: 0.0, r2/right_arm/joint0: 0.0,
+        r2/right_arm/joint1: 0.0, r2/right_arm/joint2: 0.3318, r2/right_arm/joint3: 0.0, r2/right_arm/joint4: 0.0,
+        r2/right_arm/wrist/pitch: 0.0, r2/right_arm/wrist/yaw: 0.0}
+      joints:
+        r2/waist/joint0: {mode: position, lower: -3.14, upper: 3.14, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/neck/joint0: {mode: position, lower: -0.7, upper: 0.175, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/neck/joint1: {mode: position, lower: -1.22, upper: 1.22, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/neck/joint2: {mode: position, lower: -0.7, upper: 0.175, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/joint0: {mode: position, lower: -2.827, upper: 2.827, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/joint1: {mode: position, lower: -1.6758, upper: 0.4292, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/joint2: {mode: position, lower: -4.5028, upper: -0.3318, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/joint3: {mode: position, lower: -2.793, upper: 0.0, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/joint4: {mode: position, lower: -1.536, upper: 4.677, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/wrist/pitch: {mode: position, lower: -0.9, upper: 0.94, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/wrist/yaw: {mode: position, lower: -0.72, upper: 0.23, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/joint0: {mode: position, lower: -2.827, upper: 2.827, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/joint1: {mode: position, lower: -1.6758, upper: 0.4292, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/joint2: {mode: position, lower: 0.3318, upper: 4.5028, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/joint3: {mode: position, lower: -2.793, upper: 0.0, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/joint4: {mode: position, lower: -4.677, upper: 1.536, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/wrist/pitch: {mode: position, lower: -0.9, upper: 0.94, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/wrist/yaw: {mode: position, lower: -0.23, upper: 0.72, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+      couplings: {}
+      fixed_base: true
+  asset_r2_description_r2c_sim_upperbody_dynamics:
+    type: arm
+    features: [articulated_arm, joint_control]
+    implementation_state: experimental
+    validation_state: pending
+    articulation:
+      schema: robot_lab.urdf_articulation.v1
+      panel: arm
+      home: {r2/waist/joint0: 0.0, r2/neck/joint0: 0.0, r2/neck/joint1: 0.0, r2/neck/joint2: 0.0,
+        r2/left_arm/joint0: 0.0, r2/left_arm/joint1: 0.0, r2/left_arm/joint2: -0.3318, r2/left_arm/joint3: 0.0,
+        r2/left_arm/joint4: 0.0, r2/left_arm/wrist/pitch: 0.0, r2/left_arm/wrist/yaw: 0.0, r2/right_arm/joint0: 0.0,
+        r2/right_arm/joint1: 0.0, r2/right_arm/joint2: 0.3318, r2/right_arm/joint3: 0.0, r2/right_arm/joint4: 0.0,
+        r2/right_arm/wrist/pitch: 0.0, r2/right_arm/wrist/yaw: 0.0}
+      joints:
+        r2/waist/joint0: {mode: position, lower: -3.14, upper: 3.14, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/neck/joint0: {mode: position, lower: -0.7, upper: 0.175, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/neck/joint1: {mode: position, lower: -1.22, upper: 1.22, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/neck/joint2: {mode: position, lower: -0.7, upper: 0.175, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/joint0: {mode: position, lower: -2.827, upper: 2.827, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/joint1: {mode: position, lower: -1.6758, upper: 0.4292, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/joint2: {mode: position, lower: -4.5028, upper: -0.3318, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/joint3: {mode: position, lower: -2.793, upper: 0.0, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/joint4: {mode: position, lower: -1.536, upper: 4.677, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/wrist/pitch: {mode: position, lower: -0.9, upper: 0.94, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/wrist/yaw: {mode: position, lower: -0.72, upper: 0.23, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/joint0: {mode: position, lower: -2.827, upper: 2.827, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/joint1: {mode: position, lower: -1.6758, upper: 0.4292, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/joint2: {mode: position, lower: 0.3318, upper: 4.5028, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/joint3: {mode: position, lower: -2.793, upper: 0.0, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/joint4: {mode: position, lower: -4.677, upper: 1.536, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/wrist/pitch: {mode: position, lower: -0.9, upper: 0.94, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/wrist/yaw: {mode: position, lower: -0.23, upper: 0.72, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+      couplings: {}
+      fixed_base: true
+  asset_r2_description_r2c5_dynamics:
+    type: arm
+    features: [articulated_arm, joint_control]
+    implementation_state: experimental
+    validation_state: pending
+    articulation:
+      schema: robot_lab.urdf_articulation.v1
+      panel: arm
+      home: {r2/waist/joint0: 0.0, r2/neck/joint0: 0.0, r2/neck/joint1: 0.0, r2/neck/joint2: 0.0,
+        r2/left_arm/joint0: 0.0, r2/left_arm/joint1: 0.0, r2/left_arm/joint2: -0.3318, r2/left_arm/joint3: 0.0,
+        r2/left_arm/joint4: 0.0, r2/left_arm/wrist/pitch: 0.0, r2/left_arm/wrist/yaw: 0.0, r2/right_arm/joint0: 0.0,
+        r2/right_arm/joint1: 0.0, r2/right_arm/joint2: 0.3318, r2/right_arm/joint3: 0.0, r2/right_arm/joint4: 0.0,
+        r2/right_arm/wrist/pitch: 0.0, r2/right_arm/wrist/yaw: 0.0}
+      joints:
+        r2/waist/joint0: {mode: position, lower: -3.14, upper: 3.14, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/neck/joint0: {mode: position, lower: -0.7, upper: 0.175, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/neck/joint1: {mode: position, lower: -1.22, upper: 1.22, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/neck/joint2: {mode: position, lower: -0.7, upper: 0.175, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/joint0: {mode: position, lower: -2.827, upper: 2.827, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/joint1: {mode: position, lower: -1.6758, upper: 0.4292, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/joint2: {mode: position, lower: -4.5028, upper: -0.3318, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/joint3: {mode: position, lower: -2.793, upper: 0.0, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/joint4: {mode: position, lower: -1.536, upper: 4.677, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/wrist/pitch: {mode: position, lower: -0.9, upper: 0.94, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/left_arm/wrist/yaw: {mode: position, lower: -0.72, upper: 0.23, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/joint0: {mode: position, lower: -2.827, upper: 2.827, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/joint1: {mode: position, lower: -1.6758, upper: 0.4292, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/joint2: {mode: position, lower: 0.3318, upper: 4.5028, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/joint3: {mode: position, lower: -2.793, upper: 0.0, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/joint4: {mode: position, lower: -4.677, upper: 1.536, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/wrist/pitch: {mode: position, lower: -0.9, upper: 0.94, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+        r2/right_arm/wrist/yaw: {mode: position, lower: -0.23, upper: 0.72, effort: 100.0, max_velocity: 0.35, kp: 4000.0,
+          kd: 80.0}
+      couplings: {}
+      fixed_base: true
+  asset_r2_description_r2_left_gripper:
+    type: arm
+    features: [joint_control]
+    implementation_state: experimental
+    validation_state: pending
+    articulation:
+      schema: robot_lab.urdf_articulation.v1
+      panel: arm
+      home: {r2/left_leg/gripper/joint0: 0.0, r2/left_leg/gripper/jawLeft: 0.0, r2/left_leg/gripper/jawRight: 0.0}
+      joints:
+        r2/left_leg/gripper/joint0: {mode: position, lower: -0.1, upper: 0.75, effort: 330.0, max_velocity: 0.35, kp: 13200.0,
+          kd: 145.327217}
+        r2/left_leg/gripper/jawLeft: {mode: position, lower: -0.1, upper: 0.75, effort: 330.0, max_velocity: 0.35, kp: 13200.0,
+          kd: 145.327217}
+        r2/left_leg/gripper/jawRight: {mode: position, lower: -0.1, upper: 0.75, effort: 330.0, max_velocity: 0.35, kp: 13200.0,
+          kd: 145.327217}
+      couplings: {}
+      fixed_base: true
+      fixed_base_height: 0.5
+
+  # R3.6 (2026-12-26): PR2's torso, head, laser tilt, arms and grippers on lab
+  # servos, with the base fixed to the world. The forearm and wrist rolls are
+  # continuous without a range, so they are velocity channels. The twelve
+  # caster joints get no servo: the base drive (four steered twin-wheel
+  # casters) is not integrated.
+  asset_pr2:
+    type: arm
+    features: [articulated_arm, joint_control]
+    implementation_state: experimental
+    validation_state: pending
+    articulation:
+      schema: robot_lab.urdf_articulation.v1
+      panel: arm
+      spawn_at_home: true
+      home: {torso_lift_joint: 0.05, head_pan_joint: 0.0, head_tilt_joint: 0.0, laser_tilt_mount_joint: 0.0,
+        r_shoulder_pan_joint: -0.6, r_shoulder_lift_joint: 0.4, r_upper_arm_roll_joint: 0.0, r_elbow_flex_joint: -1.2,
+        r_wrist_flex_joint: -0.8, r_gripper_l_finger_joint: 0.0, l_shoulder_pan_joint: 0.6,
+        l_shoulder_lift_joint: 0.4, l_upper_arm_roll_joint: 0.0, l_elbow_flex_joint: -1.2, l_wrist_flex_joint: -0.8,
+        l_gripper_l_finger_joint: 0.0}
+      joints:
+        torso_lift_joint: {mode: position, lower: 0.0, upper: 0.33, effort: 10000.0,
+          max_velocity: 0.013, kp: 400000.0, kd: 800.0}
+        head_pan_joint: {mode: position, lower: -3.007, upper: 3.007, effort: 2.645,
+          max_velocity: 0.35, kp: 105.8, kd: 13.010765}
+        head_tilt_joint: {mode: position, lower: -0.471238, upper: 1.39626, effort: 18.0,
+          max_velocity: 0.35, kp: 720.0, kd: 33.941125}
+        laser_tilt_mount_joint: {mode: position, lower: -0.7854, upper: 1.48353, effort: 0.65,
+          max_velocity: 0.35, kp: 26.0, kd: 6.449806}
+        r_shoulder_pan_joint: {mode: position, lower: -2.2853981634, upper: 0.714601836603, effort: 30.0,
+          max_velocity: 0.35, kp: 1200.0, kd: 43.817805}
+        r_shoulder_lift_joint: {mode: position, lower: -0.5236, upper: 1.3963, effort: 30.0,
+          max_velocity: 0.35, kp: 1200.0, kd: 43.817805}
+        r_upper_arm_roll_joint: {mode: position, lower: -3.9, upper: 0.8, effort: 30.0,
+          max_velocity: 0.35, kp: 1200.0, kd: 43.817805}
+        r_forearm_roll_joint: {mode: velocity, effort: 30.0, max_velocity: 0.35, kp: 0.0, kd: 1200.0}
+        r_elbow_flex_joint: {mode: position, lower: -2.3213, upper: 0.0, effort: 30.0,
+          max_velocity: 0.35, kp: 1200.0, kd: 43.817805}
+        r_wrist_flex_joint: {mode: position, lower: -2.18, upper: 0.0, effort: 10.0,
+          max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        r_wrist_roll_joint: {mode: velocity, effort: 10.0, max_velocity: 0.35, kp: 0.0, kd: 400.0}
+        r_gripper_l_finger_joint: {mode: position, lower: 0.0, upper: 0.548, effort: 1000.0,
+          max_velocity: 0.35, kp: 40000.0, kd: 252.982213}
+        l_shoulder_pan_joint: {mode: position, lower: -0.714601836603, upper: 2.2853981634, effort: 30.0,
+          max_velocity: 0.35, kp: 1200.0, kd: 43.817805}
+        l_shoulder_lift_joint: {mode: position, lower: -0.5236, upper: 1.3963, effort: 30.0,
+          max_velocity: 0.35, kp: 1200.0, kd: 43.817805}
+        l_upper_arm_roll_joint: {mode: position, lower: -0.8, upper: 3.9, effort: 30.0,
+          max_velocity: 0.35, kp: 1200.0, kd: 43.817805}
+        l_forearm_roll_joint: {mode: velocity, effort: 30.0, max_velocity: 0.35, kp: 0.0, kd: 1200.0}
+        l_elbow_flex_joint: {mode: position, lower: -2.3213, upper: 0.0, effort: 30.0,
+          max_velocity: 0.35, kp: 1200.0, kd: 43.817805}
+        l_wrist_flex_joint: {mode: position, lower: -2.18, upper: 0.0, effort: 10.0,
+          max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        l_wrist_roll_joint: {mode: velocity, effort: 10.0, max_velocity: 0.35, kp: 0.0, kd: 400.0}
+        l_gripper_l_finger_joint: {mode: position, lower: 0.0, upper: 0.548, effort: 1000.0,
+          max_velocity: 0.35, kp: 40000.0, kd: 252.982213}
+      couplings:
+        r_gripper_r_finger_joint: {joint: r_gripper_l_finger_joint, multiplier: 1.0, offset: 0.0}
+        r_gripper_l_finger_tip_joint: {joint: r_gripper_l_finger_joint, multiplier: 1.0, offset: 0.0}
+        r_gripper_r_finger_tip_joint: {joint: r_gripper_l_finger_joint, multiplier: 1.0, offset: 0.0}
+        l_gripper_r_finger_joint: {joint: l_gripper_l_finger_joint, multiplier: 1.0, offset: 0.0}
+        l_gripper_l_finger_tip_joint: {joint: l_gripper_l_finger_joint, multiplier: 1.0, offset: 0.0}
+        l_gripper_r_finger_tip_joint: {joint: l_gripper_l_finger_joint, multiplier: 1.0, offset: 0.0}
+      fixed_base: true
+
   # Kinova Jaco 2 (j2s6s200) on its mounting block: the same lab servos. Its
   # three continuous joints declare +-2 pi in the source <limit>, which
   # urdf_lab_servos now reads as their range. Lab home: the middle of each
@@ -996,6 +1241,53 @@ robots:
       # Gap (m) and how far the pads have advanced past tcp_offset (m).
       pad_reach: [[0.00016, 0.0135], [0.01158, 0.0138], [0.02298, 0.0134], [0.03427, 0.0125], [0.04532, 0.0111],
                   [0.05602, 0.0091], [0.06627, 0.0066], [0.07596, 0.0035], [0.0850, 0.0]]
+
+  # Robotiq 2F-140 on the Franka FER: table pick and place of wide objects
+  # (R5.7). One driven knuckle, five followers; the pads travel on an arc, 24 mm
+  # further along the tool when closed. Gaps and pad positions measured on the
+  # source collision shapes, whose pads open 128.5 mm, not the nominal 140
+  # (docs/status/evidence/r57-robotiq140-pick-place-2026-12-26).
+  asset_robotiq140_fer:
+    supported_simulators: [pybullet, isaac, mujoco, gazebo]
+    articulation:
+      gazebo_mechanical_coupling: true
+      gazebo_smooth_servo: true
+      mujoco_grasp_contacts: true
+      isaac_native_gravity_compensation: true
+      mujoco_firm_pads: [robotiq_140_left_inner_finger, robotiq_140_right_inner_finger]
+      # As for the 2F-85: MuJoCo Menagerie's values, the source has none.
+      mujoco_joint_armature:
+        robotiq_140_finger_joint: 0.005
+        robotiq_140_right_outer_knuckle_joint: 0.005
+        robotiq_140_left_inner_knuckle_joint: 0.001
+        robotiq_140_right_inner_knuckle_joint: 0.001
+        robotiq_140_left_inner_finger_joint: 0.001
+        robotiq_140_right_inner_finger_joint: 0.001
+      mujoco_stiff_couplings: true
+      # Knuckle angle (rad) and gap between the pads (m); they meet at 0.7.
+      grip_aperture:
+        robotiq_140_finger_joint:
+          [[0.0, 0.12853], [0.1, 0.11265], [0.2, 0.09564], [0.3, 0.07766], [0.4, 0.05890],
+           [0.5, 0.03955], [0.6, 0.01979], [0.69, 0.0018]]
+    pick_place:
+      arm_joints: [fer_joint1, fer_joint2, fer_joint3, fer_joint4, fer_joint5, fer_joint6, fer_joint7]
+      finger_joints: [robotiq_140_finger_joint, robotiq_140_right_outer_knuckle_joint,
+                      robotiq_140_left_inner_knuckle_joint, robotiq_140_right_inner_knuckle_joint,
+                      robotiq_140_left_inner_finger_joint, robotiq_140_right_inner_finger_joint]
+      tool_body: fer_link7
+      # Flange 0.107 m, adapter plate and gap 0.0137 m, and 0.197 m to a point
+      # 15 mm above the open pads' tips: the pads are 70 mm long, and their
+      # centre would put the tips into the table around a 40 mm cube.
+      tcp_offset: [0.0, 0.0, 0.3177]
+      tool_yaw_offset: 0.0
+      finger_open: 0.0
+      finger_closed: 0.7
+      min_object_width: 0.01
+      max_object_width: 0.115
+      grip_aperture_close: true
+      # Gap (m) and how far the pads have advanced past tcp_offset (m).
+      pad_reach: [[0.0, 0.0237], [0.01979, 0.0231], [0.03955, 0.0216], [0.05890, 0.0191], [0.07766, 0.0157],
+                  [0.09564, 0.0113], [0.11265, 0.0060], [0.12853, 0.0]]
 
   # UMI gripper on the Franka FER: table pick and place (R5.7). Two slides that
   # one actuator closes; the contract keeps them as two channels for the arm

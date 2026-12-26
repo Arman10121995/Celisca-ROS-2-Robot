@@ -25,7 +25,7 @@ from robot_lab_utils.urdf_articulation import URDFArticulation
 from robot_lab_utils.urdf_base import fixed_to_world
 from catalog_external_assets import checkout, digest, load_source
 from provision_extension_assets import checkpoint_robots, robot_entity, write_json
-from provision_hand_bench import HANDS, SOURCE as HAND_SOURCE, hand_licenses, mesh_folder
+from provision_hand_bench import HANDS, SOURCE as HAND_SOURCE, hand_licenses, mesh_folder, source_text
 
 ARMS = dict(
     fer=dict(source='franka_description', build=franka_fer.fer_description, meshes='meshes/robots/fer',
@@ -46,6 +46,7 @@ ARMS = dict(
 ROUNDS = {'allegro': ('2026-12-21', 'r58-arm-transport-2026-12-21'), 'leap': ('2026-12-23', 'r58-leap-arm-transport-2026-12-23'),
           'shadow': ('2026-12-23', 'r58-shadow-arm-transport-2026-12-23'),
           'robotiq': ('2026-12-23', 'r58-robotiq-arm-transport-2026-12-23'),
+          'robotiq140': ('2026-12-26', 'r57-robotiq140-pick-place-2026-12-26'),
           'umi': ('2026-12-23', 'r58-umi-arm-transport-2026-12-23'),
           'dexee': ('2026-12-23', 'r58-dexee-arm-transport-2026-12-23')}
 
@@ -85,7 +86,7 @@ def provision(store, hand, download=False):
     _licensed(hand_path, licenses)
     _licensed(arm_path, spec_arm['licenses'])
     folder = hand_path/mesh_folder(spec)
-    hand_text = (hand_path/spec['entry']).read_text()
+    hand_text = source_text(hand_path, spec)
     # A hand published as xacro is read as data by its bench module; the others are plain URDF.
     source_urdf = getattr(bench, 'source_urdf', str)
     description = hand_arm.arm_description(arm, spec_arm['build'](arm_path), bench.HAND, source_urdf(hand_text), folder,
@@ -133,19 +134,23 @@ def provision(store, hand, download=False):
                       license=spec['license'], license_sha256={r: digest(hand_path/r) for r in licenses}),
                  dict(id=arm_source['id'], repository=arm_source['repository'], revision=arm_source['revision'],
                       license=spec_arm['license'], license_sha256={r: digest(arm_path/r) for r in spec_arm['licenses']})],
-        source_sha256=digest(hand_path/spec['entry']), description=str(model), description_sha256=digest(model),
+        source_sha256=digest(hand_path/spec['entry']),
+        included_sha256={entry: digest(hand_path/entry) for entry in spec.get('includes', ())}, description=str(model), description_sha256=digest(model),
         resources=resources, articulation=contract, lab_changes=changes, runtime_mission_qualified=False)
     evidence = target/'integration.json'
     write_json(evidence, receipt)
+    arm_map = spec.get('arm_map', '%s_%s_transport' % (hand, arm_id))
     notes = ('%s from %s (%s) on the %s through a lab adapter plate, '
-             'for arm transport on PyBullet and Isaac. Hand as on its bench; arm with the lab servo rule. Transport cycle on the '
-             '%s_%s_transport fixture: docs/status/evidence/%s/README.md.' % (bench.HAND.label, hand_source['id'], spec['entity_license'], spec_arm['notes'],
-                                                                             hand, arm_id, evidence_folder))
+             '%s. Hand as on its bench; arm with the lab servo rule. %s on the '
+             '%s fixture: docs/status/evidence/%s/README.md.' % (
+                 bench.HAND.label, hand_source['id'], spec['entity_license'], spec_arm['notes'],
+                 spec.get('arm_use', 'for arm transport on PyBullet and Isaac'),
+                 'Repeated moves' if 'arm_map' in spec else 'Transport cycle', arm_map, evidence_folder))
     profile = dict(package='robot_lab_robots', name=name, xacro=str(model), type='arm', external_asset=True,
         asset_origin='extension', source_id=hand_source['id'], source_revision=hand_source['revision'], source_entry=spec['entry'],
         articulation=contract, supported_simulators=['pybullet', 'isaac'], supported_modes=['display'],
         drive={'isaac_source_friction': True, **spec.get('drive', {}), **hand_bench.pybullet_masses(description)},
-        default_mode='display', default_map='%s_%s_transport' % (hand, arm_id), features=['articulated_arm', 'joint_control'],
+        default_mode='display', default_map=arm_map, features=['articulated_arm', 'joint_control'],
         implementation_state='experimental', validation_state='pending', qualification_state='experimental_unqualified',
         notes=notes)
     entity = robot_entity(name, profile, hand_source, spec['entry'], evidence)

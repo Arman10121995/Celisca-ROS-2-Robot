@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Install a pinned hand on the lab bench lift for the URDF backends (R5.8): allegro, leap, shadow, robotiq, umi or
-dexee."""
+"""Install a pinned hand on the lab bench lift for the URDF backends (R5.8): allegro, leap, shadow, robotiq,
+robotiq140, umi or dexee."""
 import argparse
 import fcntl
 import hashlib
@@ -91,6 +91,27 @@ HANDS = dict(
         notes=('Robotiq 2F-85 from Robotiq\'s robotiq-ros (BSD-3-Clause) on a lab bench lift for PyBullet and Isaac. '
                'Source links, limits, inertias and meshes; one declared lab knuckle servo drives the five mimic joints. '
                'Grasp cycle on the robotiq_bench fixture: docs/status/evidence/r58-robotiq-urdf-2026-12-23/README.md.')),
+    robotiq140=dict(
+        module='robotiq_140_bench', name='asset_robotiq140_bench', source='robotiq_industrial',
+        entry='robotiq_2f_140_gripper_visualization/urdf/robotiq_arg2f_140_model_macro.xacro',
+        includes=('robotiq_2f_140_gripper_visualization/urdf/robotiq_arg2f.xacro',),
+        mesh_folder='robotiq_2f_140_gripper_visualization',
+        license_file='LICENSE', license_phrases=('Copyright (c) 2013, ROS-Industrial', 'Redistribution and use'),
+        repository_license={}, license='BSD-2-Clause (ROS-Industrial)',
+        entity_license='BSD-2-Clause (ros-industrial-attic/robotiq, ROS-Industrial)', date='2026-12-26',
+        title='Robotiq 2F-140 gripper (bench, URDF)', arm_map='arm_pick_place_wide',
+        arm_use='for table pick and place on PyBullet, Isaac, MuJoCo and Gazebo',
+        changes=[
+            'Source Robotiq 2F-140 links, joints, limits, inertias and meshes, read from the nested xacro macros as data; the transmission left out, and the two massless pad boxes made part of the inner finger links they are fixed to',
+            'Lab bench: a fixed post anchored to world and one prismatic lift (0-0.10 m, 100 N, 0.1 m/s), gripper pointing down and opening along world y',
+            'The one knuckle servo declares %.2f Nm (the source limit is 1000 Nm), kp 40 x effort, kd 8 x sqrt(effort), 0.35 rad/s',
+            'Grip channels (bounded squeeze across Stop): %s',
+            'The five mimic joints follow the left knuckle through a mechanical coupling; those with multiplier -1 are written about the opposite axis with multiplier 1, the same motion',
+            'With the source pads the gripper opens 128.5 mm, not the 140 mm of its name',
+            'Isaac adds the MuJoCo Menagerie 2F-85 joint armature (0.005 kg m^2 on the knuckles, 0.001 on the other linkage joints), as on the lab 2F-85',
+            'No bench world: the gripper is used on the arm (asset_robotiq140_fer)'],
+        notes=('Robotiq 2F-140 from ROS-Industrial (BSD-2-Clause) on a lab bench lift. '
+               'Source links, limits, inertias and meshes; one declared lab knuckle servo drives the five mimic joints.')),
     umi=dict(
         module='umi_bench', name='asset_umi_bench', source='mujoco_menagerie', entry='umi_gripper/umi_gripper.xml',
         license_file='umi_gripper/LICENSE', license_phrases=('Copyright (c) 2023 Columbia Artificial Intelligence and Robotics Lab', 'Permission is hereby granted'),
@@ -141,6 +162,11 @@ def mesh_folder(spec):
     return spec.get('mesh_folder', str(Path(spec['entry']).parent))
 
 
+def source_text(path, spec):
+    """The hand's description, followed by the files it includes."""
+    return '\n'.join((path/entry).read_text() for entry in (spec['entry'], *spec.get('includes', ())))
+
+
 def provision(store, hand, download=False):
     spec = HANDS[hand]
     bench = importlib.import_module('robot_lab_utils.'+spec['module'])
@@ -159,8 +185,8 @@ def provision(store, hand, download=False):
         text = (path/relative).read_text()
         if not all(phrase in text for phrase in phrases):
             raise ValueError('Unexpected source license: '+relative)
-    source_text = (path/spec['entry']).read_text()
-    description = bench.bench_description(source_text, folder, spec['name'])
+    hand_text = source_text(path, spec)
+    description = bench.bench_description(hand_text, folder, spec['name'])
     if not fixed_to_world(description):
         raise ValueError('The bench must anchor the hand to world')
     contract = bench.articulation(description)
@@ -175,7 +201,7 @@ def provision(store, hand, download=False):
     target.mkdir(parents=True, exist_ok=True)
     model = target/'robot.urdf'
     model.write_text(description)
-    (target/'source.urdf').write_text(source_text)
+    (target/'source.urdf').write_text(hand_text)
     URDFArticulation(contract, description, model)
     for relative in licenses:
         (target/('LICENSE-'+relative.replace('/', '_'))).write_bytes((path/relative).read_bytes())
@@ -187,7 +213,8 @@ def provision(store, hand, download=False):
         sources=[dict(id=source['id'], repository=source['repository'], revision=source['revision'],
                       license=spec['license'],
                       license_sha256={relative: digest(path/relative) for relative in licenses})],
-        source_sha256=digest(path/spec['entry']), description=str(model), description_sha256=digest(model),
+        source_sha256=digest(path/spec['entry']),
+        included_sha256={entry: digest(path/entry) for entry in spec.get('includes', ())}, description=str(model), description_sha256=digest(model),
         resources=resources, articulation=contract, lab_changes=changes, runtime_mission_qualified=False)
     evidence = target/'integration.json'
     write_json(evidence, receipt)

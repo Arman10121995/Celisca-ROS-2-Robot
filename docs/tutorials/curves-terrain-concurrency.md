@@ -69,6 +69,11 @@ The launch command includes the selected backend and task. Source-based
 adapters exist for MuJoCo, PyBullet, Gazebo Fortress and Isaac Sim. The
 passive-wheel snake retains its separate MuJoCo workflow.
 
+Each robot has its own relief limit, `terrain_relief_m` in its `gait.yaml`:
+±7.5 mm for the hexapod, ±30 mm for the octopod and the centipede. The world
+`gait_rough_relief` has 40 mm of relief for the two larger robots. The hexapod
+refuses to adapt to it. These limits have not been measured in a simulator yet.
+
 For a small deterministic terrain example choose `gait_low_relief`: a 4 × 4 m
 heightfield with 8 mm relief, source friction 0.9 and an occupancy boundary
 that does not invent support outside the terrain. Select **Connect**, wait

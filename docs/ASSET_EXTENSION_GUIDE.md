@@ -434,6 +434,10 @@ position actuators; it names each channel after its joint. That made the
 Menagerie UFactory Lite6 and Google Robot controllable in the Arm page.
 Their physical validation is pending.
 
+On 2026-12-26, 59 profiles were display-only: 44 need a locomotion policy, 7
+have no control interface, 4 need a base or balance controller, 2 need a
+flight controller, 1 has torque-only actuators and 1 has none.
+
 ## Recording and enabling a new controller
 
 1. Claim the exact ledger lane and record backend, robot, source pin and map.

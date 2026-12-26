@@ -49,25 +49,12 @@ asset_halodi_eve_r3:
     wheels: 2
   reason: EVE R3 has two wheels and a balancing body. This description needs a wheeled balance controller and usable
     motor limits before the base and arms can be driven.
-asset_pr2:
-  code: no_control_interface
-  facts:
-    actuators: {}
-    floating: null
-    format: urdf
-    joints: 38
-    legs: 1
-    placeholder_limits: 0
-    ros2_control: false
-    rotors: 0
-    transmissions: 0
-    unlimited: 16
-    wheels: 8
-  reason: 'The source URDF has 38 movable joints but no ros2_control or transmission description, so there is no
-    vendor controller interface to use; gains would be invented. Lab servos from its own limits are not possible:
-    16 joints have no position limits.'
 asset_r2_description_r2_left_forearm:
   code: no_control_interface
+  controllable_variants:
+  - asset_r2_description_r2c_sim_upperbody_dynamics
+  - asset_r2_description_r2b_sim_upperbody_dynamics
+  - asset_r2_description_r2c5_dynamics
   facts:
     actuators: {}
     floating: null
@@ -82,25 +69,16 @@ asset_r2_description_r2_left_forearm:
     wheels: 0
   reason: 'The source URDF has 14 movable joints but no ros2_control or transmission description, so there is no
     vendor controller interface to use; gains would be invented. Lab servos from its own limits are not possible:
-    12 joints declare placeholder efforts (over 10 kN m), not actuator limits.'
-asset_r2_description_r2_left_gripper:
-  code: gripper_component
-  facts:
-    actuators: {}
-    floating: null
-    format: urdf
-    joints: 3
-    legs: 10
-    placeholder_limits: 0
-    ros2_control: false
-    rotors: 0
-    transmissions: 0
-    unlimited: 0
-    wheels: 0
-  reason: Standalone R2 foot gripper. The three joints require a mounted gripper controller. The complete robot
-    is a separate variant.
+    12 joints declare placeholder efforts (over 10 kN m), not actuator limits. Controllable variant in this family
+    (a different source model): Upper body with lab servos (experimental) (asset_r2_description_r2c_sim_upperbody_dynamics),
+    r2b upper body with lab servos (experimental) (asset_r2_description_r2b_sim_upperbody_dynamics), r2c5 upper
+    body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_r2_description_r2b:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_r2_description_r2c_sim_upperbody_dynamics
+  - asset_r2_description_r2b_sim_upperbody_dynamics
+  - asset_r2_description_r2c5_dynamics
   facts:
     actuators: {}
     floating: null
@@ -114,9 +92,16 @@ asset_r2_description_r2b:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Upper body with lab servos (experimental) (asset_r2_description_r2c_sim_upperbody_dynamics),
+    r2b upper body with lab servos (experimental) (asset_r2_description_r2b_sim_upperbody_dynamics), r2c5 upper
+    body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_r2_description_r2b_control:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_r2_description_r2c_sim_upperbody_dynamics
+  - asset_r2_description_r2b_sim_upperbody_dynamics
+  - asset_r2_description_r2c5_dynamics
   facts:
     actuators: {}
     floating: null
@@ -130,9 +115,16 @@ asset_r2_description_r2b_control:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Upper body with lab servos (experimental) (asset_r2_description_r2c_sim_upperbody_dynamics),
+    r2b upper body with lab servos (experimental) (asset_r2_description_r2b_sim_upperbody_dynamics), r2c5 upper
+    body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_r2_description_r2b_dynamics:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_r2_description_r2c_sim_upperbody_dynamics
+  - asset_r2_description_r2b_sim_upperbody_dynamics
+  - asset_r2_description_r2c5_dynamics
   facts:
     actuators: {}
     floating: null
@@ -146,9 +138,16 @@ asset_r2_description_r2b_dynamics:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Upper body with lab servos (experimental) (asset_r2_description_r2c_sim_upperbody_dynamics),
+    r2b upper body with lab servos (experimental) (asset_r2_description_r2b_sim_upperbody_dynamics), r2c5 upper
+    body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_r2_description_r2b_sim_upperbody_control:
   code: no_control_interface
+  controllable_variants:
+  - asset_r2_description_r2c_sim_upperbody_dynamics
+  - asset_r2_description_r2b_sim_upperbody_dynamics
+  - asset_r2_description_r2c5_dynamics
   facts:
     actuators: {}
     floating: null
@@ -163,26 +162,16 @@ asset_r2_description_r2b_sim_upperbody_control:
     wheels: 0
   reason: 'The source URDF has 42 movable joints but no ros2_control or transmission description, so there is no
     vendor controller interface to use; gains would be invented. Lab servos from its own limits are not possible:
-    25 joints declare placeholder efforts (over 10 kN m), not actuator limits.'
-asset_r2_description_r2b_sim_upperbody_dynamics:
-  code: no_control_interface
-  facts:
-    actuators: {}
-    floating: null
-    format: urdf
-    joints: 18
-    legs: 0
-    placeholder_limits: 1
-    ros2_control: false
-    rotors: 0
-    transmissions: 0
-    unlimited: 0
-    wheels: 0
-  reason: 'The source URDF has 18 movable joints but no ros2_control or transmission description, so there is no
-    vendor controller interface to use; gains would be invented. Lab servos from its own limits are not possible:
-    1 joints declare placeholder efforts (over 10 kN m), not actuator limits.'
+    25 joints declare placeholder efforts (over 10 kN m), not actuator limits. Controllable variant in this family
+    (a different source model): Upper body with lab servos (experimental) (asset_r2_description_r2c_sim_upperbody_dynamics),
+    r2b upper body with lab servos (experimental) (asset_r2_description_r2b_sim_upperbody_dynamics), r2c5 upper
+    body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_r2_description_r2c1:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_r2_description_r2c_sim_upperbody_dynamics
+  - asset_r2_description_r2b_sim_upperbody_dynamics
+  - asset_r2_description_r2c5_dynamics
   facts:
     actuators: {}
     floating: null
@@ -196,9 +185,16 @@ asset_r2_description_r2c1:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Upper body with lab servos (experimental) (asset_r2_description_r2c_sim_upperbody_dynamics),
+    r2b upper body with lab servos (experimental) (asset_r2_description_r2b_sim_upperbody_dynamics), r2c5 upper
+    body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_r2_description_r2c1_control:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_r2_description_r2c_sim_upperbody_dynamics
+  - asset_r2_description_r2b_sim_upperbody_dynamics
+  - asset_r2_description_r2c5_dynamics
   facts:
     actuators: {}
     floating: null
@@ -212,9 +208,16 @@ asset_r2_description_r2c1_control:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Upper body with lab servos (experimental) (asset_r2_description_r2c_sim_upperbody_dynamics),
+    r2b upper body with lab servos (experimental) (asset_r2_description_r2b_sim_upperbody_dynamics), r2c5 upper
+    body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_r2_description_r2c1_dynamics:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_r2_description_r2c_sim_upperbody_dynamics
+  - asset_r2_description_r2b_sim_upperbody_dynamics
+  - asset_r2_description_r2c5_dynamics
   facts:
     actuators: {}
     floating: null
@@ -228,9 +231,16 @@ asset_r2_description_r2c1_dynamics:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Upper body with lab servos (experimental) (asset_r2_description_r2c_sim_upperbody_dynamics),
+    r2b upper body with lab servos (experimental) (asset_r2_description_r2b_sim_upperbody_dynamics), r2c5 upper
+    body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_r2_description_r2c5:
   code: no_control_interface
+  controllable_variants:
+  - asset_r2_description_r2c_sim_upperbody_dynamics
+  - asset_r2_description_r2b_sim_upperbody_dynamics
+  - asset_r2_description_r2c5_dynamics
   facts:
     actuators: {}
     floating: null
@@ -245,9 +255,16 @@ asset_r2_description_r2c5:
     wheels: 0
   reason: 'The source URDF has 54 movable joints but no ros2_control or transmission description, so there is no
     vendor controller interface to use; gains would be invented. Lab servos from its own limits are not possible:
-    37 joints declare placeholder efforts (over 10 kN m), not actuator limits.'
+    37 joints declare placeholder efforts (over 10 kN m), not actuator limits. Controllable variant in this family
+    (a different source model): Upper body with lab servos (experimental) (asset_r2_description_r2c_sim_upperbody_dynamics),
+    r2b upper body with lab servos (experimental) (asset_r2_description_r2b_sim_upperbody_dynamics), r2c5 upper
+    body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_r2_description_r2c5_control:
   code: no_control_interface
+  controllable_variants:
+  - asset_r2_description_r2c_sim_upperbody_dynamics
+  - asset_r2_description_r2b_sim_upperbody_dynamics
+  - asset_r2_description_r2c5_dynamics
   facts:
     actuators: {}
     floating: null
@@ -262,26 +279,16 @@ asset_r2_description_r2c5_control:
     wheels: 0
   reason: 'The source URDF has 42 movable joints but no ros2_control or transmission description, so there is no
     vendor controller interface to use; gains would be invented. Lab servos from its own limits are not possible:
-    25 joints declare placeholder efforts (over 10 kN m), not actuator limits.'
-asset_r2_description_r2c5_dynamics:
-  code: no_control_interface
-  facts:
-    actuators: {}
-    floating: null
-    format: urdf
-    joints: 18
-    legs: 0
-    placeholder_limits: 1
-    ros2_control: false
-    rotors: 0
-    transmissions: 0
-    unlimited: 0
-    wheels: 0
-  reason: 'The source URDF has 18 movable joints but no ros2_control or transmission description, so there is no
-    vendor controller interface to use; gains would be invented. Lab servos from its own limits are not possible:
-    1 joints declare placeholder efforts (over 10 kN m), not actuator limits.'
+    25 joints declare placeholder efforts (over 10 kN m), not actuator limits. Controllable variant in this family
+    (a different source model): Upper body with lab servos (experimental) (asset_r2_description_r2c_sim_upperbody_dynamics),
+    r2b upper body with lab servos (experimental) (asset_r2_description_r2b_sim_upperbody_dynamics), r2c5 upper
+    body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_r2_description_r2c6:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_r2_description_r2c_sim_upperbody_dynamics
+  - asset_r2_description_r2b_sim_upperbody_dynamics
+  - asset_r2_description_r2c5_dynamics
   facts:
     actuators: {}
     floating: null
@@ -295,9 +302,16 @@ asset_r2_description_r2c6:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Upper body with lab servos (experimental) (asset_r2_description_r2c_sim_upperbody_dynamics),
+    r2b upper body with lab servos (experimental) (asset_r2_description_r2b_sim_upperbody_dynamics), r2c5 upper
+    body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_r2_description_r2c6_control:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_r2_description_r2c_sim_upperbody_dynamics
+  - asset_r2_description_r2b_sim_upperbody_dynamics
+  - asset_r2_description_r2c5_dynamics
   facts:
     actuators: {}
     floating: null
@@ -311,9 +325,16 @@ asset_r2_description_r2c6_control:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Upper body with lab servos (experimental) (asset_r2_description_r2c_sim_upperbody_dynamics),
+    r2b upper body with lab servos (experimental) (asset_r2_description_r2b_sim_upperbody_dynamics), r2c5 upper
+    body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_r2_description_r2c6_dynamics:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_r2_description_r2c_sim_upperbody_dynamics
+  - asset_r2_description_r2b_sim_upperbody_dynamics
+  - asset_r2_description_r2c5_dynamics
   facts:
     actuators: {}
     floating: null
@@ -327,9 +348,16 @@ asset_r2_description_r2c6_dynamics:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Upper body with lab servos (experimental) (asset_r2_description_r2c_sim_upperbody_dynamics),
+    r2b upper body with lab servos (experimental) (asset_r2_description_r2b_sim_upperbody_dynamics), r2c5 upper
+    body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_r2_description_r2c6_valve:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_r2_description_r2c_sim_upperbody_dynamics
+  - asset_r2_description_r2b_sim_upperbody_dynamics
+  - asset_r2_description_r2c5_dynamics
   facts:
     actuators: {}
     floating: null
@@ -343,9 +371,16 @@ asset_r2_description_r2c6_valve:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Upper body with lab servos (experimental) (asset_r2_description_r2c_sim_upperbody_dynamics),
+    r2b upper body with lab servos (experimental) (asset_r2_description_r2b_sim_upperbody_dynamics), r2c5 upper
+    body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_r2_description_r2c_sim_full_control:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_r2_description_r2c_sim_upperbody_dynamics
+  - asset_r2_description_r2b_sim_upperbody_dynamics
+  - asset_r2_description_r2c5_dynamics
   facts:
     actuators: {}
     floating: null
@@ -359,9 +394,16 @@ asset_r2_description_r2c_sim_full_control:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Upper body with lab servos (experimental) (asset_r2_description_r2c_sim_upperbody_dynamics),
+    r2b upper body with lab servos (experimental) (asset_r2_description_r2b_sim_upperbody_dynamics), r2c5 upper
+    body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_r2_description_r2c_sim_full_dynamics:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_r2_description_r2c_sim_upperbody_dynamics
+  - asset_r2_description_r2b_sim_upperbody_dynamics
+  - asset_r2_description_r2c5_dynamics
   facts:
     actuators: {}
     floating: null
@@ -375,9 +417,16 @@ asset_r2_description_r2c_sim_full_dynamics:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Upper body with lab servos (experimental) (asset_r2_description_r2c_sim_upperbody_dynamics),
+    r2b upper body with lab servos (experimental) (asset_r2_description_r2b_sim_upperbody_dynamics), r2c5 upper
+    body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_r2_description_r2c_sim_legs_control:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_r2_description_r2c_sim_upperbody_dynamics
+  - asset_r2_description_r2b_sim_upperbody_dynamics
+  - asset_r2_description_r2c5_dynamics
   facts:
     actuators: {}
     floating: null
@@ -391,9 +440,16 @@ asset_r2_description_r2c_sim_legs_control:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Upper body with lab servos (experimental) (asset_r2_description_r2c_sim_upperbody_dynamics),
+    r2b upper body with lab servos (experimental) (asset_r2_description_r2b_sim_upperbody_dynamics), r2c5 upper
+    body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_r2_description_r2c_sim_legs_dynamics:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_r2_description_r2c_sim_upperbody_dynamics
+  - asset_r2_description_r2b_sim_upperbody_dynamics
+  - asset_r2_description_r2c5_dynamics
   facts:
     actuators: {}
     floating: null
@@ -407,9 +463,16 @@ asset_r2_description_r2c_sim_legs_dynamics:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Upper body with lab servos (experimental) (asset_r2_description_r2c_sim_upperbody_dynamics),
+    r2b upper body with lab servos (experimental) (asset_r2_description_r2b_sim_upperbody_dynamics), r2c5 upper
+    body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_r2_description_r2c_sim_upperbody_control:
   code: no_control_interface
+  controllable_variants:
+  - asset_r2_description_r2c_sim_upperbody_dynamics
+  - asset_r2_description_r2b_sim_upperbody_dynamics
+  - asset_r2_description_r2c5_dynamics
   facts:
     actuators: {}
     floating: null
@@ -424,24 +487,10 @@ asset_r2_description_r2c_sim_upperbody_control:
     wheels: 0
   reason: 'The source URDF has 42 movable joints but no ros2_control or transmission description, so there is no
     vendor controller interface to use; gains would be invented. Lab servos from its own limits are not possible:
-    25 joints declare placeholder efforts (over 10 kN m), not actuator limits.'
-asset_r2_description_r2c_sim_upperbody_dynamics:
-  code: no_control_interface
-  facts:
-    actuators: {}
-    floating: null
-    format: urdf
-    joints: 18
-    legs: 0
-    placeholder_limits: 1
-    ros2_control: false
-    rotors: 0
-    transmissions: 0
-    unlimited: 0
-    wheels: 0
-  reason: 'The source URDF has 18 movable joints but no ros2_control or transmission description, so there is no
-    vendor controller interface to use; gains would be invented. Lab servos from its own limits are not possible:
-    1 joints declare placeholder efforts (over 10 kN m), not actuator limits.'
+    25 joints declare placeholder efforts (over 10 kN m), not actuator limits. Controllable variant in this family
+    (a different source model): Upper body with lab servos (experimental) (asset_r2_description_r2c_sim_upperbody_dynamics),
+    r2b upper body with lab servos (experimental) (asset_r2_description_r2b_sim_upperbody_dynamics), r2c5 upper
+    body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_val_description_valkyrie_A:
   code: needs_locomotion_policy
   facts:
@@ -636,6 +685,8 @@ asset_val_description_valkyrie_sim_gazebo_sync:
     for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
 menagerie_agility_cassie:
   code: needs_locomotion_policy
+  controllable_variants:
+  - policy_agility_cassie
   facts:
     actuators:
       motor: 10
@@ -648,7 +699,8 @@ menagerie_agility_cassie:
     transmissions: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Cassie with a published walking policy (experimental) (policy_agility_cassie).'
 menagerie_anybotics_anymal_b:
   code: needs_locomotion_policy
   controllable_variants:

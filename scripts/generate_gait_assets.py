@@ -62,7 +62,7 @@ def authored(name,pairs,segmented=False):
     # trunk inertia. A massless root fused into the world loses that mass.
     joint(root,'base_fixed','base_link','base_footprint',kind='fixed')
     result=dict(schema_version=1,robot_id=name,description=f'{name}/urdf/{name}.urdf',forward_yaw=0.,body_center=[0.,0.],
-                standing_height=.196,cycle_s=1.6,step_height=.025,max_stride=.045,max_speed=.045,max_yaw=.15,
+                standing_height=.196,cycle_s=1.6,step_height=.025,terrain_relief_m=.03,max_stride=.045,max_speed=.045,max_yaw=.15,
                 default_gait='tetrapod' if not segmented else 'wave',legs=[],spines=[],kp=75.,kd=2.5,torque_limit=8.)
     for pair in range(pairs):
         parent='base_link'
@@ -123,7 +123,7 @@ def imported_hexapod():
              'leg_r1':[0.,.5557,-.4075],'leg_r2':[0.,.5557,-.4075],'leg_r3':[0.,.5556,-.4088]}
     return dict(schema_version=1,robot_id='hexapod_ros2',description='hexapod_ros2/urdf/hexapod_ros2.urdf',
                 upstream_revision=PIN,forward_yaw=-1.5707963267948966,body_center=[.115,.115],
-                standing_height=.143,cycle_s=1.6,step_height=.02,max_stride=.025,max_speed=.025,max_yaw=.12,
+                standing_height=.143,cycle_s=1.6,step_height=.02,terrain_relief_m=.0075,max_stride=.025,max_speed=.025,max_yaw=.12,
                 default_gait='tripod',spines=[],kp=160.,kd=5.,torque_limit=20.,
                 passive_targets={'face_pan':0.,'face_tilt':0.},
                 legs=[dict(id=leg,root='base_footprint',joints=[leg+'_'+j for j in ('coxa','femur','tibia')],foot=leg+'_foot',

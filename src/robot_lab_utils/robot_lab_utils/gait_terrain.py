@@ -99,6 +99,13 @@ class StaticTerrainRay:
 
 
 class TerrainAdaptation:
+    """Foot offsets within +-maximum about the middle of the observed relief, slewed at 2 cm/s.
+
+    ``maximum`` is the model's ``terrain_relief_m``: with the feet centred on the
+    middle of the relief, no accepted terrain asks a leg for more than a lift of
+    step_height + 2*maximum or a drop of maximum. About the median (until
+    2026-12-26) one foot alone on a rise could be asked for twice that offset.
+    """
     def __init__(self,names,maximum=.02):
         self.names=tuple(names);self.maximum=float(maximum)
         self.offsets={name:0. for name in names}
@@ -122,9 +129,9 @@ class TerrainAdaptation:
         median=float(np.median(heights))
         if abs(median)>.04:
             raise ValueError('Observed common support gap exceeds 4 cm; hold before a drop or loss of standing height')
-        result={}
+        middle=.5*(max(heights)+min(heights));result={}
         for name,rise in zip(self.names,rises):
-            wanted=float(feet[name]['height_offset_m']-median)
+            wanted=float(feet[name]['height_offset_m']-middle)
             self.offsets[name]+=max(-.02*dt,min(.02*dt,wanted-self.offsets[name]))
             result[name]=dict(offset=self.offsets[name],swing_extra=min(self.maximum,max(0.,float(rise))))
         return result

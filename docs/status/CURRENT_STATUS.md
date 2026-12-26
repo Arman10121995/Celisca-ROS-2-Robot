@@ -1,5 +1,18 @@
 # Current Robot Lab status
 
+December 26 new controls, implemented and not measured yet. Cassie walks in
+MuJoCo Display with a published policy. The PR2's arms and the NASA R2's
+upper bodies have lab servos on a fixed base. The FER has a wider gripper,
+the Robotiq 2F-140. The multi-leg robots have their own relief limits and a
+40 mm relief world. Their simulator rounds are queued
+([roadmap R3.6, R5.7 and R10.6](../../ROADMAP.md)).
+
+December 26 odometry fix. PyBullet published the velocity of the centre of
+mass as the base velocity, so robots that turn beside it reported a false
+sideways speed. After the fix the Stretch 3 reached its goals on the same six
+seeds (3 of 6 before), and the affected cells passed 8 of 8
+([results](evidence/v13-failing-cells-2026-12-26/README.md)).
+
 December 26 MuJoCo performance. The [CELISCA floor 1 probe](evidence/p4-static-flex-2026-12-26/README.md)
 matched motion, forces and contacts across 400 steps. Reusing static mesh
 data reduced median step time from 2.354 to 0.367 ms. This experimental

@@ -19,5 +19,6 @@ def test_mount_to_world_anchors_the_single_root():
     mounted = mount_to_world(LOOSE)
     assert fixed_to_world(mounted)
     assert 'parent link="world"/><child link="base"/>' in mounted
+    assert 'xyz="0 0 0.5"' in mount_to_world(LOOSE, height=0.5)   # a part that reaches below its origin
     with pytest.raises(ValueError):
         mount_to_world('<robot name="two"><link name="a"/><link name="b"/></robot>')

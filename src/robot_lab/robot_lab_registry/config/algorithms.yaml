@@ -206,7 +206,7 @@
 - id: camera_calibration
   version: 2.0.0
   name: Camera Calibration (chessboard)
-  description: "Zhang's planar chessboard calibration with OpenCV: finds the board's inner corners in each frame, keeps views that differ in position, size or tilt, and solves the camera matrix and plumb_bob distortion; publishes the calibrated CameraInfo and writes a ROS camera-info YAML. The method of ROS's cameracalibrator.py, which is not installed here"
+  description: "Zhang's planar chessboard calibration with OpenCV: finds the board's inner corners in each frame, keeps views that differ in position, size or tilt, and solves the camera matrix, with plumb_bob distortion unless the camera info has none, and again as views are added; publishes the calibrated CameraInfo and writes a ROS camera-info YAML. The method of ROS's cameracalibrator.py, which is not installed here"
   status: integrated
   category: perception
   family: calibration
@@ -236,6 +236,9 @@
     square: 0.05
     min_views: 15
     max_views: 40
+    min_difference: 0.05
+    refine_every: 5
+    model: auto
   source:
     repository: internal
     license: Apache-2.0
@@ -245,7 +248,7 @@
   - vision
   - r7_2
   created: '2026-08-31'
-  updated: '2026-10-15'
+  updated: '2026-12-26'
   evidence:
     - kind: unit_test
       reference: "test_r7_camera_calibration.py"
@@ -255,6 +258,10 @@
       reference: "docs/status/evidence/r72-perception-benchmark-2026-10-13/calibration/README.md"
       description: "Gazebo: a spawned chessboard moved through 100 poses; 73 views give the principal point (159.37, 119.53), within 0.13 px of the pixel centres, and fx 0.7% short (the check's own error); the dispatched node calibrated from 15 views"
       date: "2026-10-15"
+    - kind: benchmark
+      reference: "docs/status/evidence/v13-failing-cells-2026-12-26/README.md"
+      description: "Bumperbot turning among 14 boards in Gazebo, MuJoCo, PyBullet and Isaac, one run each: the live node's last fit (30-40 views) is within 0.5% in focal length and 1.3 px of the camera info's centre; Isaac's first fit, from 15 views, was 5.7% short"
+      date: "2026-12-26"
 - id: feature_detection
   version: 2.0.0
   name: Feature Detection (RGB-D visual odometry)
