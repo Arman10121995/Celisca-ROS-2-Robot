@@ -46,3 +46,8 @@ controller_server:
       decel_lim_x: -0.2
       decel_lim_y: 0.0
       decel_lim_theta: -0.4
+behavior_server:
+  ros__parameters:
+    # The drive's own cap; Nav2's default asks for up to 1 rad/s.
+    max_rotational_vel: 0.4
+    rotational_acc_lim: 0.4

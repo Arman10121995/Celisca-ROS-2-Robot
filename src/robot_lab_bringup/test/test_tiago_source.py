@@ -79,6 +79,8 @@ def test_isaac_tiago_pairs_jaw_targets_and_reports_measured_skew(original, tmp_p
     model = tmp_path/'tiago.urdf'
     model.write_text(ET.tostring(original, encoding='unicode'))
     arm = URDFArticulation(config, model.read_text(), model, symmetric_grip=config['isaac_symmetric_grip'])
+    # Spawned tucked: the zero pose holds the arm 1.04 m out beside the base.
+    assert arm.spawn_positions == pytest.approx(config['home'])
     left, right = arm.symmetric_grip
     measured = config['home'].copy()
     still = dict.fromkeys(measured, 0.)

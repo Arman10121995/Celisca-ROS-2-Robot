@@ -121,6 +121,32 @@ def test_vectorized_scan_matches_per_ray_casting_and_skips_the_robot(tmp_path):
     assert ranges[np.argmin(np.abs(angles))] == pytest.approx(1.95, abs=1e-6)
 
 
+def test_rays_that_meet_a_wheel_are_cast_again_in_one_native_call(tmp_path, monkeypatch):
+    """TIAGo's lidar sees its own wheels; one call per ray made its scans 0.6 s late."""
+    from robot_lab_mujoco import mujoco_spawner as spawner
+    root, _ = _staged_room(tmp_path)
+    model = mujoco.MjModel.from_xml_string(ET.tostring(root, encoding='unicode'))
+    data = mujoco.MjData(model)
+    mujoco.mj_forward(model, data)
+    robot = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, 'robot')
+    groups, copies = model.geom_group.copy(), []
+    cast = (model, data, np.array([0., 0., .17]), np.linspace(-np.pi, np.pi, 180, endpoint=False), robot, .05, 12.)
+    one_by_one = spawner._scan_ranges(*cast)
+
+    def blind():
+        copies.append(spawner._model_without_robot(model, robot))
+        return copies[-1]
+
+    def refuse(*_):
+        raise AssertionError('a ray was cast on its own')
+    monkeypatch.setattr(spawner, '_ray_skipping_robot', refuse)
+    np.testing.assert_allclose(spawner._scan_ranges(*cast, blind), one_by_one, atol=2e-4)
+    assert len(copies) == 1 and (model.geom_group == groups).all()
+    # Above the wheel no ray needs the second model.
+    spawner._scan_ranges(model, data, np.array([0., 0., .28]), *cast[3:], blind)
+    assert len(copies) == 1
+
+
 def test_midphase_is_disabled_only_for_large_static_flex_worlds():
     from robot_lab_mujoco.world_collision import MIDPHASE_FLEX_ELEMENTS, configure_world_midphase
     small = mujoco.MjModel.from_xml_string('<mujoco><worldbody><geom type="plane" size="1 1 .1"/></worldbody></mujoco>')

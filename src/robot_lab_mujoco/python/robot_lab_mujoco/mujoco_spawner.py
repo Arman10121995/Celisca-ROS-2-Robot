@@ -1470,13 +1470,24 @@ def _ray_skipping_robot(model, data, origin, direction, robot_root, max_range,
     return -1.0
 
 
-def _scan_ranges(model, data, origin, angles, robot_root, range_min, range_max):
+def _model_without_robot(model, robot_root):
+    """A copy of *model* whose robot geoms no range sensor ray can meet."""
+    blind = copy.deepcopy(model)
+    blind.geom_group[blind.body_rootid[blind.geom_bodyid] == robot_root] = _RANGE_GEOMGROUP.tolist().index(0)
+    return blind
+
+
+def _scan_ranges(model, data, origin, angles, robot_root, range_min, range_max, blind_model=None):
     """Planar range readings (inf for no return) for rays at *angles*.
 
     All rays go through one native mj_multiRay call that skips the robot's
-    root body; the few that still hit another robot body (a wheel, a mast)
-    are stepped past one by one with _ray_skipping_robot, so the result
-    equals casting each ray with it.
+    root body; those that still hit another robot body (a wheel, a mast) are
+    cast again in one call on ``blind_model()``, the model without the robot
+    (_model_without_robot). Without it they are stepped past one by one with
+    _ray_skipping_robot, with the same result. On TIAGo, whose lidar looks
+    at its own wheels, 120 of 640 rays needed that: several hundred calls
+    that each waited for the physics thread to give up the interpreter, and
+    scans reached AMCL 0.6 s late (2026-12-26).
     """
     count = len(angles)
     directions = np.zeros((count, 3))
@@ -1488,10 +1499,18 @@ def _scan_ranges(model, data, origin, angles, robot_root, range_min, range_max):
                        hit_geoms, distances, None, count, float(range_max))
     hit_bodies = model.geom_bodyid[np.maximum(hit_geoms, 0)]
     own = (hit_geoms >= 0) & (model.body_rootid[hit_bodies] == robot_root)
-    geomid = np.zeros(1, dtype=np.int32)
-    for i in np.flatnonzero(own):
-        distances[i] = _ray_skipping_robot(
-            model, data, origin, directions[i], robot_root, range_max, geomid)
+    if blind_model is not None and own.any():
+        beyond = np.empty(int(own.sum()))
+        mujoco.mj_multiRay(blind_model(), data, np.asarray(origin, dtype=np.float64),
+                           directions[own].ravel(), _RANGE_GEOMGROUP, 1, -1,
+                           np.empty(len(beyond), dtype=np.int32), beyond, None,
+                           len(beyond), float(range_max))
+        distances[own] = beyond
+    else:
+        geomid = np.zeros(1, dtype=np.int32)
+        for i in np.flatnonzero(own):
+            distances[i] = _ray_skipping_robot(
+                model, data, origin, directions[i], robot_root, range_max, geomid)
     valid = (distances > 0.0) & (distances < range_max)
     return np.where(valid, np.maximum(range_min, distances), np.inf)
 
@@ -3257,6 +3276,12 @@ class MuJoCoSpawner(Node):
         clock_msg.clock = self._stamp()
         self._clock_pub.publish(clock_msg)
 
+    def _blind_model(self):
+        """The model without this robot, copied when a scan first needs it."""
+        if getattr(self, "_scan_model", None) is None:
+            self._scan_model = _model_without_robot(self._model, self._body_id)
+        return self._scan_model
+
     def _pub_scan(self, data=None, pose=None, stamp=None):
         """Publish one scan of *data* (default: the live state) from the base *pose*."""
         data = self._data if data is None else data
@@ -3281,7 +3306,7 @@ class MuJoCoSpawner(Node):
 
         angles = byaw - math.pi + np.arange(n) * ai
         ranges = _scan_ranges(self._model, data, lp, angles,
-                              self._body_id, am, ax).tolist()
+                              self._body_id, am, ax, self._blind_model).tolist()
 
         msg = LaserScan()
         msg.header.stamp = self._stamp() if stamp is None else stamp

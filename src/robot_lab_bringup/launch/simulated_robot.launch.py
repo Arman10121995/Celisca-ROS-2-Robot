@@ -329,6 +329,17 @@ def _is_auto(value):
     return str(value).strip().lower() in ("", "auto")
 
 
+def _localization_motion_model(drive_type, motion_model):
+    """The AMCL odometry model for a drive.
+
+    Skid-steer wheels slide sideways in a turn. The differential model reads
+    1 cm of that in one update as a 90 degree turn, a drive and a turn back,
+    and scatters its particles; the omnidirectional model has a strafe term.
+    Planning still uses the differential limits.
+    """
+    return "omni" if drive_type == "skid_steer" else motion_model
+
+
 def _no_spin_in_place(context, robot_config, map_config=None):
     """Whether navigation must treat the robot as unable to turn on the spot.
 
@@ -1979,7 +1990,7 @@ def _build_simulation_actions(context):
                     "initial_pose_x": initial_pose_x,
                     "initial_pose_y": initial_pose_y,
                     "initial_pose_yaw": initial_pose_yaw,
-                    "motion_model": motion_model,
+                    "motion_model": _localization_motion_model(drive_type, motion_model),
                     "amcl_recovery": _launch_value(context, "amcl_recovery"),
                     "localization_health": _launch_value(context, "localization_health"),
                     "localization_relocalize": _launch_value(context, "localization_relocalize"),

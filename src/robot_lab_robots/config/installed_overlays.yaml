@@ -597,6 +597,9 @@ robots:
       # Keep both jaw openings synchronized on backends that measured a
       # sideways squeeze drift. The original drives retain their effort caps.
       pybullet_symmetric_grip: true
+      # The zero pose stretches the arm 1.04 m out beside the base, outside
+      # the footprint Nav2 plans with; the hand then met the box on nav_obstacle.
+      spawn_at_home: true
       isaac_symmetric_grip: true
     pick_place:
       arm_joints: [arm_1_joint, arm_2_joint, arm_3_joint, arm_4_joint, arm_5_joint, arm_6_joint, arm_7_joint]

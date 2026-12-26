@@ -51,6 +51,14 @@ class AlgorithmDispatchTests(unittest.TestCase):
         cls.modes = _load(_MODES)["modes"]
         cls.launch = _launch_module()
 
+    def test_only_skid_steer_changes_the_localization_motion_model(self):
+        # Four-wheel skid steering slides sideways; its planner stays differential.
+        choose = self.launch._localization_motion_model
+        self.assertEqual("omni", choose("skid_steer", "diff"))
+        for drive, model in (("diff", "diff"), ("ackermann", "ackermann"), ("mecanum", "omni"),
+                             ("four_wheel_steer", "omni_parallel"), ("four_wheel_steer", "diff")):
+            self.assertEqual(model, choose(drive, model))
+
     def test_dispatch_keys_are_unique(self):
         class UniqueLoader(yaml.SafeLoader):
             pass
