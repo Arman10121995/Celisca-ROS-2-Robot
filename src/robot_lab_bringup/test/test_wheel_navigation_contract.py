@@ -59,6 +59,54 @@ def test_stretch_plans_with_its_own_size_and_a_goal_circle_inside_the_screen():
     assert controller['FollowPath']['rotate_to_heading_angular_vel'] <= 0.5
 
 
+def _controller_parameters(robot, motion_model):
+    """What the launch gives controller_server, in order: overlay paths, dicts and explicit parameters."""
+    from launch import LaunchContext
+    from launch_ros.actions import Node
+    src = Path(__file__).resolve().parents[2]
+    spec = importlib.util.spec_from_file_location('nav_launch', src/'robot_lab_navigation/launch/navigation.launch.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.get_package_share_directory = lambda _name: str(src/'robot_lab_navigation')
+    captured = {}
+
+    def node(**kwargs):
+        captured.setdefault(kwargs.get('executable'), kwargs.get('parameters') or [])
+        return Node(**kwargs)
+
+    module.Node = node
+    context = LaunchContext()
+    for entity in module.generate_launch_description().entities:
+        if type(entity).__name__ == 'DeclareLaunchArgument':
+            entity.execute(context)
+    context.launch_configurations.update(
+        robot_model=robot, motion_model=motion_model,
+        local_planner_plugin='dwb_core::DWBLocalPlanner',
+        global_planner_plugin='nav2_smac_planner/SmacPlanner2D')
+    module._setup(context)
+    return captured['controller_server']
+
+
+@pytest.mark.parametrize('robot', [
+    'asset_hello_stretch3', 'asset_husky', 'asset_pal_tiago', 'asset_turtlebot3_burger',
+    'asset_turtlebot4_standard', 'molar_hri', 'probot_l'])
+def test_differential_robot_limits_reach_dwb(robot):
+    # Generated defaults land under /**, which outranks the overlay's own node
+    # name; only explicit parameters outrank them (V13, 2026-12-26).
+    from launch_ros.descriptions import Parameter
+    src = Path(__file__).resolve().parents[2]
+    follow = yaml.safe_load((src/'robot_lab_navigation/config/robots'/(robot+'.yaml')).read_text())[
+        'controller_server']['ros__parameters']['FollowPath']
+    explicit = {}
+    for parameter in _controller_parameters(robot, 'diff'):
+        if isinstance(parameter, Parameter):
+            explicit[''.join(part.text for part in parameter.name)] = parameter.value
+    limits = [key for key in follow if key.startswith(('max_vel_', 'min_vel_', 'acc_lim_', 'decel_lim_', 'max_speed_'))]
+    assert limits
+    for key in limits:
+        assert explicit['FollowPath.' + key] == follow[key]
+
+
 @pytest.mark.parametrize('key,value', [
     ('outcome', 'aborted'), ('final_error_truth_m', 0.25),
     ('final_yaw_error_truth_deg', -14.0), ('truth_age_wall_s', 3.0),

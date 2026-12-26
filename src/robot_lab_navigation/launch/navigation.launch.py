@@ -537,6 +537,11 @@ def _setup(context, *args, **kwargs):
         elif motion_model == 'omni':
             scale = float(LaunchConfiguration('omni_dwb_motion_scale', default='1.0').perform(context))
             dwb_params = _dwb_profile_parameters(overlay, motion_scale=scale)
+        elif motion_model == 'diff':
+            # The generated defaults (0.3 m/s, 1 rad/s) used to win over these
+            # files: Stretch 3 was sent turns its base cannot make, swung into
+            # a block's inflation and circled a goal (V13, 2026-12-26).
+            dwb_params = _dwb_profile_parameters(overlay, ('trans_stopped_velocity',))
     rpp_goal_latch = LaunchConfiguration("rpp_goal_latch").perform(context).strip().lower()
     mppi_goal_latch = LaunchConfiguration("mppi_goal_latch").perform(context).strip().lower()
     arrival = _uses_arrival_controller(
