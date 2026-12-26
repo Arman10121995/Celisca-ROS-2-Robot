@@ -7,7 +7,8 @@ are hashed (`hash_revision`), the measured scope and its limitations.  For
 every group the script writes a source-hash manifest beside the reports
 (`source-hashes-<hash_revision>.json`: sha256 of each listed file as git
 stores it at that commit) and appends one record per report, in the
-batch's order, so the latest round controls a cell in the matrix.
+batch's order. The newest date controls a cell in the matrix; for equal
+dates the record appended last does.
 
 A group's ``report_kind`` (default mission_screen) names the matrix
 screen and the report shape indexed (see SHAPES); other files matched by

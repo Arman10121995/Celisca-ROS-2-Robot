@@ -1,0 +1,1411 @@
+# Rounds of November 12 - December 6 that were measured but never indexed; see README.md for what was left out.
+date: '2026-12-26'
+scope: Exact hashed named simulation screens; unlisted cells remain untested.
+source_files:
+- src/robot_lab_bringup/launch/simulated_robot.launch.py
+- src/robot_lab_bringup/config/sim_maps.yaml
+- src/robot_lab_robots/config/robots.yaml
+- src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py
+- src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
+- src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py
+groups:
+- reports:
+  - docs/status/evidence/myagv-pro-2026-11-12/rollers-pybullet-nav-1.json
+  date: '2026-11-12'
+  revision: ebc33500 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: ebc33500
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Mecanum variant with rollers. myagv-pro-2026-11-12/'
+  limitations:
+  - One run
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: asset_elephant_myagv_pro_rollers
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/r55-car-course-2026-11-15/runs/m2_gz_ack*.json
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '62273539'
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+  source_files:
+  - scripts/sim_car_course.py
+  - scripts/sim_car_course.sh
+  - src/robot_lab_navigation/config/controller_server.yaml
+  identity:
+    robot_id: ackermann_car
+    environment_id: car_course
+    simulator: gazebo
+    task_type: car_course
+  report_kind: course_screen
+- reports:
+  - docs/status/evidence/r55-car-course-2026-11-15/runs/m2_gz_anti*.json
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '62273539'
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+  source_files:
+  - scripts/sim_car_course.py
+  - scripts/sim_car_course.sh
+  - src/robot_lab_navigation/config/controller_server.yaml
+  identity:
+    robot_id: anti_ackermann_car
+    environment_id: car_course
+    simulator: gazebo
+    task_type: car_course
+  report_kind: course_screen
+- reports:
+  - docs/status/evidence/r55-car-course-2026-11-15/runs/m2_gz_rear*.json
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '62273539'
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+  source_files:
+  - scripts/sim_car_course.py
+  - scripts/sim_car_course.sh
+  - src/robot_lab_navigation/config/controller_server.yaml
+  identity:
+    robot_id: rear_steer_car
+    environment_id: car_course
+    simulator: gazebo
+    task_type: car_course
+  report_kind: course_screen
+- reports:
+  - docs/status/evidence/r55-car-course-2026-11-15/runs/m2_mj_ack*.json
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '62273539'
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+  source_files:
+  - scripts/sim_car_course.py
+  - scripts/sim_car_course.sh
+  - src/robot_lab_navigation/config/controller_server.yaml
+  identity:
+    robot_id: ackermann_car
+    environment_id: car_course
+    simulator: mujoco
+    task_type: car_course
+  report_kind: course_screen
+- reports:
+  - docs/status/evidence/r55-car-course-2026-11-15/runs/m2_mj_anti*.json
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '62273539'
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+  source_files:
+  - scripts/sim_car_course.py
+  - scripts/sim_car_course.sh
+  - src/robot_lab_navigation/config/controller_server.yaml
+  identity:
+    robot_id: anti_ackermann_car
+    environment_id: car_course
+    simulator: mujoco
+    task_type: car_course
+  report_kind: course_screen
+- reports:
+  - docs/status/evidence/r55-car-course-2026-11-15/runs/m2_mj_rear*.json
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '62273539'
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+  source_files:
+  - scripts/sim_car_course.py
+  - scripts/sim_car_course.sh
+  - src/robot_lab_navigation/config/controller_server.yaml
+  identity:
+    robot_id: rear_steer_car
+    environment_id: car_course
+    simulator: mujoco
+    task_type: car_course
+  report_kind: course_screen
+- reports:
+  - docs/status/evidence/r55-car-course-2026-11-15/runs/m2_pb_ack*.json
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '62273539'
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+  source_files:
+  - scripts/sim_car_course.py
+  - scripts/sim_car_course.sh
+  - src/robot_lab_navigation/config/controller_server.yaml
+  identity:
+    robot_id: ackermann_car
+    environment_id: car_course
+    simulator: pybullet
+    task_type: car_course
+  report_kind: course_screen
+- reports:
+  - docs/status/evidence/r55-car-course-2026-11-15/runs/m2_pb_anti*.json
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '62273539'
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+  source_files:
+  - scripts/sim_car_course.py
+  - scripts/sim_car_course.sh
+  - src/robot_lab_navigation/config/controller_server.yaml
+  identity:
+    robot_id: anti_ackermann_car
+    environment_id: car_course
+    simulator: pybullet
+    task_type: car_course
+  report_kind: course_screen
+- reports:
+  - docs/status/evidence/r55-car-course-2026-11-15/runs/m2_pb_rear*.json
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '62273539'
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+  source_files:
+  - scripts/sim_car_course.py
+  - scripts/sim_car_course.sh
+  - src/robot_lab_navigation/config/controller_server.yaml
+  identity:
+    robot_id: rear_steer_car
+    environment_id: car_course
+    simulator: pybullet
+    task_type: car_course
+  report_kind: course_screen
+- reports:
+  - docs/status/evidence/r55-car-course-2026-11-15/runs/m2_is_ack*.json
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '62273539'
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+  source_files:
+  - scripts/sim_car_course.py
+  - scripts/sim_car_course.sh
+  - src/robot_lab_navigation/config/controller_server.yaml
+  identity:
+    robot_id: ackermann_car
+    environment_id: car_course
+    simulator: isaac
+    task_type: car_course
+  report_kind: course_screen
+- reports:
+  - docs/status/evidence/r55-car-course-2026-11-15/runs/m2_is_anti*.json
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '62273539'
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+  source_files:
+  - scripts/sim_car_course.py
+  - scripts/sim_car_course.sh
+  - src/robot_lab_navigation/config/controller_server.yaml
+  identity:
+    robot_id: anti_ackermann_car
+    environment_id: car_course
+    simulator: isaac
+    task_type: car_course
+  report_kind: course_screen
+- reports:
+  - docs/status/evidence/r55-car-course-2026-11-15/runs/m2_is_rear*.json
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '62273539'
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+  source_files:
+  - scripts/sim_car_course.py
+  - scripts/sim_car_course.sh
+  - src/robot_lab_navigation/config/controller_server.yaml
+  identity:
+    robot_id: rear_steer_car
+    environment_id: car_course
+    simulator: isaac
+    task_type: car_course
+  report_kind: course_screen
+- reports:
+  - docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/gazebo_rooms_office.json
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 24e92c07
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+  source_files:
+  - scripts/sim_vacuum_mission.py
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: gazebo
+    task_type: vacuum_rooms
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/gazebo_spot.json
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 24e92c07
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+  source_files:
+  - scripts/sim_vacuum_mission.py
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: gazebo
+    task_type: vacuum_spot
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/gazebo_zone_keepout.json
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 24e92c07
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+  source_files:
+  - scripts/sim_vacuum_mission.py
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: gazebo
+    task_type: vacuum_zone_keepout
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/mujoco_rooms_office.json
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 24e92c07
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+  source_files:
+  - scripts/sim_vacuum_mission.py
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: mujoco
+    task_type: vacuum_rooms
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/mujoco_spot.json
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 24e92c07
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+  source_files:
+  - scripts/sim_vacuum_mission.py
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: mujoco
+    task_type: vacuum_spot
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/mujoco_zone_keepout.json
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 24e92c07
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+  source_files:
+  - scripts/sim_vacuum_mission.py
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: mujoco
+    task_type: vacuum_zone_keepout
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/pybullet_rooms_office.json
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 24e92c07
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+  source_files:
+  - scripts/sim_vacuum_mission.py
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: pybullet
+    task_type: vacuum_rooms
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/pybullet_spot.json
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 24e92c07
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+  source_files:
+  - scripts/sim_vacuum_mission.py
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: pybullet
+    task_type: vacuum_spot
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/pybullet_zone_keepout.json
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 24e92c07
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+  source_files:
+  - scripts/sim_vacuum_mission.py
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: pybullet
+    task_type: vacuum_zone_keepout
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/isaac_rooms_office.json
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 24e92c07
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+  source_files:
+  - scripts/sim_vacuum_mission.py
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: isaac
+    task_type: vacuum_rooms
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/isaac_spot.json
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 24e92c07
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+  source_files:
+  - scripts/sim_vacuum_mission.py
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: isaac
+    task_type: vacuum_spot
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/isaac_zone_keepout.json
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 24e92c07
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+  source_files:
+  - scripts/sim_vacuum_mission.py
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: isaac
+    task_type: vacuum_zone_keepout
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/repeat/mujoco_rooms_office.json
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 24e92c07
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+  source_files:
+  - scripts/sim_vacuum_mission.py
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: mujoco
+    task_type: vacuum_rooms
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/repeat/mujoco_spot.json
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 24e92c07
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+  source_files:
+  - scripts/sim_vacuum_mission.py
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: mujoco
+    task_type: vacuum_spot
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/repeat/mujoco_zone_keepout.json
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 24e92c07
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+  source_files:
+  - scripts/sim_vacuum_mission.py
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: mujoco
+    task_type: vacuum_zone_keepout
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/v2-more-maps-2026-11-28/gazebo_bumperbot_nav_warehouse.json
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 6614a5ff
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_warehouse
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-more-maps-2026-11-28/mujoco_bumperbot_nav_warehouse.json
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 6614a5ff
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_warehouse
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-more-maps-2026-11-28/pybullet_bumperbot_nav_warehouse.json
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 6614a5ff
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_warehouse
+    simulator: pybullet
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-more-maps-2026-11-28/isaac_bumperbot_nav_warehouse.json
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 6614a5ff
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_warehouse
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-more-maps-2026-11-28/gazebo_bumperbot_small_house.json
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 6614a5ff
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: small_house
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-more-maps-2026-11-28/mujoco_bumperbot_small_house.json
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 6614a5ff
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: small_house
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-more-maps-2026-11-28/pybullet_bumperbot_small_house.json
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 6614a5ff
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: small_house
+    simulator: pybullet
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-more-maps-2026-11-28/isaac_bumperbot_small_house.json
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 6614a5ff
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: small_house
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-more-maps-2026-11-28/final/gazebo_bumperbot_simple_office.json
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 6614a5ff
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: simple_office
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-more-maps-2026-11-28/final/mujoco_bumperbot_simple_office.json
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 6614a5ff
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: simple_office
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-more-maps-2026-11-28/final/pybullet_bumperbot_simple_office.json
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 6614a5ff
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: simple_office
+    simulator: pybullet
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-more-maps-2026-11-28/final/isaac_bumperbot_simple_office.json
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 6614a5ff
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: simple_office
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-gazebo-health-2026-12-01/small_house_seed*.json
+  date: '2026-12-01'
+  revision: 086ccda9 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 086ccda9
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Three seeds with the localization health
+    monitor. v2-gazebo-health-2026-12-01/'
+  limitations:
+  - Gazebo only
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: small_house
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-gazebo-health-2026-12-01/simple_office_seed*.json
+  date: '2026-12-01'
+  revision: 086ccda9 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 086ccda9
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Three seeds with the localization health
+    monitor. v2-gazebo-health-2026-12-01/'
+  limitations:
+  - Gazebo only
+  - 0.5 m spawn drop, fixed later that day
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: simple_office
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-gazebo-health-2026-12-01/spawn-fix/spawn01_seed*.json
+  date: '2026-12-01'
+  revision: 59a9b01e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 59a9b01e
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Three seeds after the spawn height fix. v2-gazebo-health-2026-12-01/'
+  limitations:
+  - Gazebo only
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: simple_office
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-spawn-height-2026-12-01/other-backends/mujoco_simple_office_seed1.json
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 041dd240
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. 0.1 m spawn. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: simple_office
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-spawn-height-2026-12-01/other-backends/pybullet_simple_office_seed1.json
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 041dd240
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. 0.1 m spawn. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: simple_office
+    simulator: pybullet
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-spawn-height-2026-12-01/other-backends/isaac_simple_office_seed1.json
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 041dd240
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. 0.1 m spawn. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: simple_office
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/gazebo_warehouse_demo_seed1.json
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 041dd240
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: warehouse_demo
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/mujoco_warehouse_demo_seed1.json
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 041dd240
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: warehouse_demo
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/pybullet_warehouse_demo_seed1.json
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 041dd240
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: warehouse_demo
+    simulator: pybullet
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/isaac_warehouse_demo_seed1.json
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 041dd240
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: warehouse_demo
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/gazebo_bigger_warehouse_seed1.json
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 041dd240
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: bigger_warehouse
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/mujoco_bigger_warehouse_seed1.json
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 041dd240
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: bigger_warehouse
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/pybullet_bigger_warehouse_seed1.json
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 041dd240
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: bigger_warehouse
+    simulator: pybullet
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/isaac_bigger_warehouse_seed1.json
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 041dd240
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: bigger_warehouse
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-spawn-height-2026-12-01/residential/gazebo_residential_demo_seed1.json
+  date: '2026-12-01'
+  revision: 9e96b142 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 9e96b142
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: residential_demo
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-spawn-height-2026-12-01/residential/mujoco_residential_demo_seed1.json
+  date: '2026-12-01'
+  revision: 9e96b142 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 9e96b142
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: residential_demo
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-spawn-height-2026-12-01/residential/pybullet_residential_demo_seed1.json
+  date: '2026-12-01'
+  revision: 9e96b142 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 9e96b142
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: residential_demo
+    simulator: pybullet
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-spawn-height-2026-12-01/residential/isaac_residential_demo_seed1.json
+  date: '2026-12-01'
+  revision: 9e96b142 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 9e96b142
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: residential_demo
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-actor-maps-2026-12-06/main/gazebo_nav_dynamic_seed?.json
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 18d20d6e
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals among three walking people.
+    v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_dynamic
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-actor-maps-2026-12-06/main/mujoco_nav_dynamic_seed?.json
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 18d20d6e
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals among three walking people.
+    v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_dynamic
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-actor-maps-2026-12-06/main/pybullet_nav_dynamic_seed?.json
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 18d20d6e
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals among three walking people.
+    v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_dynamic
+    simulator: pybullet
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-actor-maps-2026-12-06/main/isaac_nav_dynamic_seed?.json
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 18d20d6e
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals among three walking people.
+    v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_dynamic
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-actor-maps-2026-12-06/isaac-visible/isaac_nav_dynamic_seed?.json
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 18d20d6e
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals after the Isaac lidar could
+    see people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_dynamic
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-actor-maps-2026-12-06/encounters/gazebo_nav_dynamic_seed?.json
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 18d20d6e
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Goals placed across the paths of walking
+    people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_dynamic
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-actor-maps-2026-12-06/encounters/mujoco_nav_dynamic_seed?.json
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 18d20d6e
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Goals placed across the paths of walking
+    people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_dynamic
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-actor-maps-2026-12-06/encounters/pybullet_nav_dynamic_seed?.json
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 18d20d6e
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Goals placed across the paths of walking
+    people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_dynamic
+    simulator: pybullet
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-actor-maps-2026-12-06/encounters/isaac_nav_dynamic_seed?.json
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 18d20d6e
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Goals placed across the paths of walking
+    people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_dynamic
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-goal-latch-2026-12-06/relatch/gazebo-nav_obstacle-1.json
+  date: '2026-12-06'
+  revision: 5cbd7871 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 5cbd7871
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Final goal-latching controller. v2-goal-latch-2026-12-06/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_obstacle
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-goal-latch-2026-12-06/relatch/mujoco-nav_obstacle-1.json
+  date: '2026-12-06'
+  revision: 5cbd7871 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 5cbd7871
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Final goal-latching controller. v2-goal-latch-2026-12-06/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-goal-latch-2026-12-06/relatch/pybullet-nav_obstacle-1.json
+  date: '2026-12-06'
+  revision: 5cbd7871 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 5cbd7871
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Final goal-latching controller. v2-goal-latch-2026-12-06/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-goal-latch-2026-12-06/relatch/isaac-nav_obstacle-1.json
+  date: '2026-12-06'
+  revision: 5cbd7871 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 5cbd7871
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Final goal-latching controller. v2-goal-latch-2026-12-06/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-goal-latch-2026-12-06/relatch/isaac-nav_dynamic-3*.json
+  date: '2026-12-06'
+  revision: 5cbd7871 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 5cbd7871
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Final goal-latching controller, seed 3 three
+    times. v2-goal-latch-2026-12-06/'
+  limitations:
+  - One goal seed; seeds 1 and 2 and the encounter goals ran before the latch
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_dynamic
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-goal-latch-2026-12-06/robots/labbot-pybullet-nav_obstacle-1.json
+  date: '2026-12-06'
+  revision: 5cbd7871 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 5cbd7871
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. With the goal-latching controller available.
+    v2-goal-latch-2026-12-06/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: labbot
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-goal-latch-2026-12-06/robots/unitree_a1-mujoco-nav_obstacle-1.json
+  date: '2026-12-06'
+  revision: 5cbd7871 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 5cbd7871
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. With the goal-latching controller available.
+    v2-goal-latch-2026-12-06/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: unitree_a1
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v2-goal-latch-2026-12-06/robots/molar_hri-gazebo-celisca_floor_1_detailed-1.json
+  date: '2026-12-06'
+  revision: 5cbd7871 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 5cbd7871
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. With the goal-latching controller available.
+    v2-goal-latch-2026-12-06/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: molar_hri
+    environment_id: celisca_floor_1_detailed
+    simulator: gazebo
+    task_type: navigation_mission

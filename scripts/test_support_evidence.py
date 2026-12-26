@@ -116,11 +116,12 @@ def test_newest_round_counts_every_repeat_whatever_their_order(tmp_path):
     failed = dict(measured_nav(),outcome='aborted')
     (tmp_path/'failed.json').write_text(json.dumps(failed))
     bad = dict(base,report='failed.json',sha256=hashlib.sha256((tmp_path/'failed.json').read_bytes()).hexdigest())
-    older = dict(bad,date='earlier')
+    base,bad,older = dict(base,date='2026-12-02'),dict(bad,date='2026-12-02'),dict(bad,date='2026-12-01')
     for records,result,counts in (([older,base],'passed_screen',(1,1)),
+                                  ([base,older],'passed_screen',(1,1)),  # an old round indexed late
                                   ([bad,base],'mixed_screen',(1,2)),
                                   ([base,bad],'mixed_screen',(1,2)),
-                                  ([dict(base,date='earlier'),bad],'failed_screen',(0,1))):
+                                  ([dict(base,date='2026-12-01'),bad],'failed_screen',(0,1))):
         (tmp_path/'index.yaml').write_text(yaml.safe_dump({'records':records}))
         matrix = module.SupportMatrixFramework(tmp_path/'index.yaml',root=tmp_path)
         matrix.generate_support_matrix()

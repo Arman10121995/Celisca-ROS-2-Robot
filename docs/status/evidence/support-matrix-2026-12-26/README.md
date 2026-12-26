@@ -1,14 +1,14 @@
 # R9.3: support matrix, December 26
 
-The [matrix](support-matrix-current.md) now covers **439 cells** (robot, map,
-simulator and task) from 1,144 evidence records. The December 8 matrix had
+The [matrix](support-matrix-current.md) now covers **468 cells** (robot, map,
+simulator and task) from 1,246 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
-| Passed | 407 | Every run of the newest round passed |
-| Mixed | 13 | Some runs of the newest round passed |
-| Failed | 18 | No run of the newest round passed |
+| Passed | 437 | Every run of the newest round passed |
+| Mixed | 14 | Some runs of the newest round passed |
+| Failed | 16 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
 A passed cell is a short simulator screen. It does not qualify the robot for
@@ -23,6 +23,9 @@ that task in general. Combinations that are not listed are untested.
 - **The newest round replaces older ones, even when it is shorter.** Some
   cells that passed 3/3 earlier now show a later one-run regression check. The
   "Newest round" column gives the number of runs.
+- **Dates decide which round is newest.** Previously the record added last
+  won, so an old round indexed late would have hidden a newer one. Records of
+  the same date still go by index order.
 - **The limits are unchanged.** A navigation pass needs every goal within
   0.25 m by simulator truth and a stop within 1.0 s. The legged and Stretch
   missions accept 0.30 m, so their own READMEs can report a pass that this
@@ -34,6 +37,20 @@ that task in general. Combinations that are not listed are untested.
 groups. They cover the source-mass rounds on PyBullet, MuJoCo and Isaac, the
 Stretch 3, the Go2 and ANYmal walking policies, legged navigation over
 generated terrain, MOLAR HRI in CELISCA and the clean-container missions.
+
+[missed-rounds-batch.yaml](missed-rounds-batch.yaml) adds 102 reports from
+November 12 to December 6 that were measured but never indexed:
+
+- **Bumperbot on seven more maps**, on all four simulators: the warehouse,
+  house, office, two warehouse demos, the residential demo and the map with
+  walking people. These are 28 of the 29 new cells.
+- **The November 15 car course**, which passed 13/13. It replaces the
+  November 5 failures of the rear-steer car on Gazebo and the anti-Ackermann
+  car on Isaac.
+- **Vacuum jobs from November 28**, one myAGV Pro mission on PyBullet (the
+  other new cell), and the December 6 goal-latching runs.
+
+Tuning variants, diagnosis runs and trials from those rounds stay out.
 
 Four drives in [drives/](drives/) were measured for this matrix. The earlier
 screen commanded 0.4 m/s, which is above these robots' configured limits, so
@@ -51,7 +68,7 @@ Each is one run, and each robot came to rest afterwards.
 
 ## Cells that do not pass
 
-**Flat ground, measured since December 8**
+**Flat ground, measured in December**
 
 | Robot | Map | Simulator | Runs passed | Cause |
 |---|---|---|---|---|
@@ -61,6 +78,7 @@ Each is one run, and each robot came to rest afterwards.
 | Stretch 3 | `nav_obstacle` | PyBullet | 2/3 | One goal error of 0.263 m |
 | Go2, `walk_r3` | `nav_obstacle` | MuJoCo | 2/3 | One stop took 1.74 s |
 | Go2, `walk_r3` | `nav_obstacle` | Isaac | 0/3 | Two missions failed; one goal error of 0.251 m |
+| Bumperbot | `simple_office` | Gazebo | 2/3 | Localization drifts in a room with few features (December 1) |
 | ANYmal, `walk_r2` | `nav_empty` | Isaac | 0/1 | Still moving at 0.06 m/s in the stop phase; limit 0.05 |
 
 **Generated terrain (December 25)**
@@ -82,9 +100,11 @@ Each is one run, and each robot came to rest afterwards.
 - **Go2 trained policies:** `walk_r1` and `walk_r2` navigation and `rough_r1`
   drive.
 - **G1 `walk_r1`:** the MuJoCo drive.
-- **Cars:** four-wheel steering on Isaac (October 5), rear steering on the
-  Gazebo course and in the MuJoCo warehouse, and anti-Ackermann on the Isaac
-  course.
+- **Cars:** four-wheel steering on Isaac (October 5), and rear steering
+  in the MuJoCo warehouse (December 7). An earlier version of this page also
+  listed rear steering on the Gazebo course and anti-Ackermann on the Isaac
+  course as not repeated. They had passed on November 15; that round had not
+  been indexed.
 - **Bumperbot:** camera calibration on Gazebo and Isaac.
 - **Oomwoo:** the CELISCA room mission on Gazebo.
 
@@ -96,6 +116,10 @@ Each is one run, and each robot came to rest afterwards.
 - **Terrain runs before December 25's corrected map**, because the map was
   mirrored, and later rounds that tried settings or planners that were not
   kept.
+- **Tuning, comparison and diagnosis runs** from the November and December
+  rounds: car controller trials, goal-latching variants, floor and map-fix
+  trials, loaded-host runs, vacuum diagnosis runs and learned-detector vacuum
+  missions. Their own receipts report them.
 - **Reports the indexer cannot read:** pick-and-place and hand rounds, stairs
   and get-up rounds, BlueROV2, and the walking-gait and policy screens.
   Their receipts are in the [ledger](../../platform-status.yaml).

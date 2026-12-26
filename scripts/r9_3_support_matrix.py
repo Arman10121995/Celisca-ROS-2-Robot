@@ -608,7 +608,9 @@ class SupportMatrixFramework:
         # The index keeps individual repeats/negative results. A failing latest
         # record stays visible rather than being hidden by an earlier success.
         # Every repeat of the newest round counts, so the order of its seeds
-        # cannot turn one success of three into a pass.
+        # cannot turn one success of three into a pass. An older round indexed
+        # late must not outrank a newer one; index order only breaks date ties.
+        matches.sort(key=lambda r: str(r.get('date','')))
         record = matches[-1]
         repeats = [r for r in matches if round_of(r)==round_of(record)]
         try:

@@ -616,3 +616,4 @@ choices.
 | 12-26 | V13 | Set the SLAM mode's default perception to none | It named a costmap that this mode never runs, so the new check would have refused the default |
 | 12-26 | R9.3 | Count every run of a cell's newest round and show partly passed rounds as mixed | The matrix showed only the last indexed run, so a round with failures could appear as a pass |
 | 12-26 | R9.3 | Command slow robots within their speed limit (`--speed-scale`) and keep the drive screen's pass rule | TurtleBot3 and Stretch are limited to about 0.2 m/s, so half of 0.4 m/s was out of reach |
+| 12-26 | R9.3 | Index 102 older reports that had been missed, and pick a cell's newest round by date instead of index order | They covered 29 untested cells and two car failures that had already been repeated and passed. Appending them would otherwise have hidden newer rounds |

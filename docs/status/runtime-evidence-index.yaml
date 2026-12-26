@@ -20163,3 +20163,1578 @@ records:
   limitations:
   - One run per cell
   - Within the configured speed limit; the 0.4 m/s command of the earlier check exceeded it
+- robot_id: asset_elephant_myagv_pro_rollers
+  environment_id: nav_empty
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-11-12'
+  revision: ebc33500 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/myagv-pro-2026-11-12/rollers-pybullet-nav-1.json
+  sha256: 5900b8e7ea42347acaf25ec588eb234848b2fc676983471ed587e47db0f5e2b6
+  source_hashes: docs/status/evidence/myagv-pro-2026-11-12/source-hashes-ebc33500.json
+  source_hashes_sha256: 826d5e2c616ad27aa315aa15f9460f2b85c4f1bd524eb63d84b3276e02f7d068
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Mecanum variant with rollers. myagv-pro-2026-11-12/'
+  limitations:
+  - One run
+- robot_id: ackermann_car
+  environment_id: car_course
+  simulator: gazebo
+  task_type: car_course
+  steering_mode: ''
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/r55-car-course-2026-11-15/runs/m2_gz_ack.json
+  sha256: 06cb7499a6e7f020413b738f5091b6924c2c8dd5ae2fec0a44e51ccce1341c08
+  source_hashes: docs/status/evidence/r55-car-course-2026-11-15/runs/source-hashes-62273539.json
+  source_hashes_sha256: 7a4f94c509a1156e9f6cd48fcb1778a10a7413bbacdd5dbb173abcffb1489e37
+  report_kind: course_screen
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+- robot_id: anti_ackermann_car
+  environment_id: car_course
+  simulator: gazebo
+  task_type: car_course
+  steering_mode: ''
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/r55-car-course-2026-11-15/runs/m2_gz_anti_a.json
+  sha256: f1a14d564eafb01695085f4549d251f019893bb918dd2d6109ca0faa7c2c019f
+  source_hashes: docs/status/evidence/r55-car-course-2026-11-15/runs/source-hashes-62273539.json
+  source_hashes_sha256: 7a4f94c509a1156e9f6cd48fcb1778a10a7413bbacdd5dbb173abcffb1489e37
+  report_kind: course_screen
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+- robot_id: anti_ackermann_car
+  environment_id: car_course
+  simulator: gazebo
+  task_type: car_course
+  steering_mode: ''
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/r55-car-course-2026-11-15/runs/m2_gz_anti_b.json
+  sha256: 4d1b39f9f63160ee6289d6da52c78b1b131b1e83956f5a699c915b6f30dd2b59
+  source_hashes: docs/status/evidence/r55-car-course-2026-11-15/runs/source-hashes-62273539.json
+  source_hashes_sha256: 7a4f94c509a1156e9f6cd48fcb1778a10a7413bbacdd5dbb173abcffb1489e37
+  report_kind: course_screen
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+- robot_id: rear_steer_car
+  environment_id: car_course
+  simulator: gazebo
+  task_type: car_course
+  steering_mode: ''
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/r55-car-course-2026-11-15/runs/m2_gz_rear.json
+  sha256: d5187b2567a4b91d88d939076d6e4c740dce1b70ceee1c8b982d6464eb3f787d
+  source_hashes: docs/status/evidence/r55-car-course-2026-11-15/runs/source-hashes-62273539.json
+  source_hashes_sha256: 7a4f94c509a1156e9f6cd48fcb1778a10a7413bbacdd5dbb173abcffb1489e37
+  report_kind: course_screen
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+- robot_id: ackermann_car
+  environment_id: car_course
+  simulator: mujoco
+  task_type: car_course
+  steering_mode: ''
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/r55-car-course-2026-11-15/runs/m2_mj_ack.json
+  sha256: 915a0eedd6efd41136bc594cee9609aa64ed49826007db6950d73f0e0d544f63
+  source_hashes: docs/status/evidence/r55-car-course-2026-11-15/runs/source-hashes-62273539.json
+  source_hashes_sha256: 7a4f94c509a1156e9f6cd48fcb1778a10a7413bbacdd5dbb173abcffb1489e37
+  report_kind: course_screen
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+- robot_id: anti_ackermann_car
+  environment_id: car_course
+  simulator: mujoco
+  task_type: car_course
+  steering_mode: ''
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/r55-car-course-2026-11-15/runs/m2_mj_anti.json
+  sha256: 79c8f768d5b86a8fe2d02b133c455c95dd16865cda57e0f3b5789ad1a7df5a3f
+  source_hashes: docs/status/evidence/r55-car-course-2026-11-15/runs/source-hashes-62273539.json
+  source_hashes_sha256: 7a4f94c509a1156e9f6cd48fcb1778a10a7413bbacdd5dbb173abcffb1489e37
+  report_kind: course_screen
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+- robot_id: rear_steer_car
+  environment_id: car_course
+  simulator: mujoco
+  task_type: car_course
+  steering_mode: ''
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/r55-car-course-2026-11-15/runs/m2_mj_rear.json
+  sha256: 169f94d33c2d2a2860bc55ce22969d3cdfdf6989a7d06aab44b2d8abf6304c5f
+  source_hashes: docs/status/evidence/r55-car-course-2026-11-15/runs/source-hashes-62273539.json
+  source_hashes_sha256: 7a4f94c509a1156e9f6cd48fcb1778a10a7413bbacdd5dbb173abcffb1489e37
+  report_kind: course_screen
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+- robot_id: ackermann_car
+  environment_id: car_course
+  simulator: pybullet
+  task_type: car_course
+  steering_mode: ''
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/r55-car-course-2026-11-15/runs/m2_pb_ack.json
+  sha256: 62b63f821184c2d53b7191547a7e506cedb23bf23541987640dd8515000f59c1
+  source_hashes: docs/status/evidence/r55-car-course-2026-11-15/runs/source-hashes-62273539.json
+  source_hashes_sha256: 7a4f94c509a1156e9f6cd48fcb1778a10a7413bbacdd5dbb173abcffb1489e37
+  report_kind: course_screen
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+- robot_id: anti_ackermann_car
+  environment_id: car_course
+  simulator: pybullet
+  task_type: car_course
+  steering_mode: ''
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/r55-car-course-2026-11-15/runs/m2_pb_anti.json
+  sha256: 71702b46dff1344d8e49c0de18d4caeec29c841d325381fee5cc37ba3bbeb8b1
+  source_hashes: docs/status/evidence/r55-car-course-2026-11-15/runs/source-hashes-62273539.json
+  source_hashes_sha256: 7a4f94c509a1156e9f6cd48fcb1778a10a7413bbacdd5dbb173abcffb1489e37
+  report_kind: course_screen
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+- robot_id: rear_steer_car
+  environment_id: car_course
+  simulator: pybullet
+  task_type: car_course
+  steering_mode: ''
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/r55-car-course-2026-11-15/runs/m2_pb_rear.json
+  sha256: 18b58a0cede60cdbfb53c54c48e04afc1478acac68d87a634d04a7d98291067e
+  source_hashes: docs/status/evidence/r55-car-course-2026-11-15/runs/source-hashes-62273539.json
+  source_hashes_sha256: 7a4f94c509a1156e9f6cd48fcb1778a10a7413bbacdd5dbb173abcffb1489e37
+  report_kind: course_screen
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+- robot_id: ackermann_car
+  environment_id: car_course
+  simulator: isaac
+  task_type: car_course
+  steering_mode: ''
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/r55-car-course-2026-11-15/runs/m2_is_ack.json
+  sha256: d111fae916af096f78fe46f12b76de132227acad7f83015549cfac4b06ef682e
+  source_hashes: docs/status/evidence/r55-car-course-2026-11-15/runs/source-hashes-62273539.json
+  source_hashes_sha256: 7a4f94c509a1156e9f6cd48fcb1778a10a7413bbacdd5dbb173abcffb1489e37
+  report_kind: course_screen
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+- robot_id: anti_ackermann_car
+  environment_id: car_course
+  simulator: isaac
+  task_type: car_course
+  steering_mode: ''
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/r55-car-course-2026-11-15/runs/m2_is_anti.json
+  sha256: 8796da401cbc4f48ce5ff669a3e58ef0f84bf63c62608e02ffa48bcf4c164607
+  source_hashes: docs/status/evidence/r55-car-course-2026-11-15/runs/source-hashes-62273539.json
+  source_hashes_sha256: 7a4f94c509a1156e9f6cd48fcb1778a10a7413bbacdd5dbb173abcffb1489e37
+  report_kind: course_screen
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+- robot_id: rear_steer_car
+  environment_id: car_course
+  simulator: isaac
+  task_type: car_course
+  steering_mode: ''
+  date: '2026-11-15'
+  revision: 62273539 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/r55-car-course-2026-11-15/runs/m2_is_rear.json
+  sha256: b60bb9c51a952fe10d3c110b5a3242ab0f11bf896531a1e81ad25ef7373464a4
+  source_hashes: docs/status/evidence/r55-car-course-2026-11-15/runs/source-hashes-62273539.json
+  source_hashes_sha256: 7a4f94c509a1156e9f6cd48fcb1778a10a7413bbacdd5dbb173abcffb1489e37
+  report_kind: course_screen
+  scope: 'sim_car_course: the steering course with --trim, after the look-ahead and forward-escape fix. r55-car-course-2026-11-15/'
+  limitations:
+  - One run per cell, two for anti-Ackermann on Gazebo
+- robot_id: oomwoo
+  environment_id: small_house
+  simulator: gazebo
+  task_type: vacuum_rooms
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/gazebo_rooms_office.json
+  sha256: c6f7bbd6673d29334cbf6ff580f5a6e29e97f527538014824044fd7c8de85896
+  source_hashes: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/source-hashes-24e92c07.json
+  source_hashes_sha256: a2667ac25618c358893129cce374cf157e4aa163cd643422a0336a913661f255
+  report_kind: cleaning_screen
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+- robot_id: oomwoo
+  environment_id: small_house
+  simulator: gazebo
+  task_type: vacuum_spot
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/gazebo_spot.json
+  sha256: a4969eb281389c6b5a36284ce343872304179deff7a7aa0dc925fcfe89d01135
+  source_hashes: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/source-hashes-24e92c07.json
+  source_hashes_sha256: a2667ac25618c358893129cce374cf157e4aa163cd643422a0336a913661f255
+  report_kind: cleaning_screen
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+- robot_id: oomwoo
+  environment_id: small_house
+  simulator: gazebo
+  task_type: vacuum_zone_keepout
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/gazebo_zone_keepout.json
+  sha256: 119301eef1f146c92d3503e91b7e638fd2ef6cd10d0644bd653f7e401bfe1488
+  source_hashes: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/source-hashes-24e92c07.json
+  source_hashes_sha256: a2667ac25618c358893129cce374cf157e4aa163cd643422a0336a913661f255
+  report_kind: cleaning_screen
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+- robot_id: oomwoo
+  environment_id: small_house
+  simulator: mujoco
+  task_type: vacuum_rooms
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/mujoco_rooms_office.json
+  sha256: 0dbbc9097b4f87e8a9f4ecaba960abb360047654c473b0c0a9d407e7f5cd0313
+  source_hashes: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/source-hashes-24e92c07.json
+  source_hashes_sha256: a2667ac25618c358893129cce374cf157e4aa163cd643422a0336a913661f255
+  report_kind: cleaning_screen
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+- robot_id: oomwoo
+  environment_id: small_house
+  simulator: mujoco
+  task_type: vacuum_spot
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/mujoco_spot.json
+  sha256: 44a1eb5044662a1702e72b33b70755300f164f13e673df44122b0858856e1392
+  source_hashes: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/source-hashes-24e92c07.json
+  source_hashes_sha256: a2667ac25618c358893129cce374cf157e4aa163cd643422a0336a913661f255
+  report_kind: cleaning_screen
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+- robot_id: oomwoo
+  environment_id: small_house
+  simulator: mujoco
+  task_type: vacuum_zone_keepout
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/mujoco_zone_keepout.json
+  sha256: afe25a7573eca11656c2366412a55ad574d185fbdad89a1038f0acbbf5e13f2d
+  source_hashes: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/source-hashes-24e92c07.json
+  source_hashes_sha256: a2667ac25618c358893129cce374cf157e4aa163cd643422a0336a913661f255
+  report_kind: cleaning_screen
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+- robot_id: oomwoo
+  environment_id: small_house
+  simulator: pybullet
+  task_type: vacuum_rooms
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/pybullet_rooms_office.json
+  sha256: d3e97cb27dd0e6a9b64d24670d730a627e6bd1db380625d2956a4fe878c745af
+  source_hashes: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/source-hashes-24e92c07.json
+  source_hashes_sha256: a2667ac25618c358893129cce374cf157e4aa163cd643422a0336a913661f255
+  report_kind: cleaning_screen
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+- robot_id: oomwoo
+  environment_id: small_house
+  simulator: pybullet
+  task_type: vacuum_spot
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/pybullet_spot.json
+  sha256: 583b19f6ba3a6c2f39a4dda8ab3d7ab7a994b911ce26c8e3c9757eb3a4a5d78c
+  source_hashes: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/source-hashes-24e92c07.json
+  source_hashes_sha256: a2667ac25618c358893129cce374cf157e4aa163cd643422a0336a913661f255
+  report_kind: cleaning_screen
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+- robot_id: oomwoo
+  environment_id: small_house
+  simulator: pybullet
+  task_type: vacuum_zone_keepout
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/pybullet_zone_keepout.json
+  sha256: ca41150876a3f5601e4a2c8e53b7b0bf7978e20002fd21efb860a8edfbefb2bd
+  source_hashes: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/source-hashes-24e92c07.json
+  source_hashes_sha256: a2667ac25618c358893129cce374cf157e4aa163cd643422a0336a913661f255
+  report_kind: cleaning_screen
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+- robot_id: oomwoo
+  environment_id: small_house
+  simulator: isaac
+  task_type: vacuum_rooms
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/isaac_rooms_office.json
+  sha256: 0c8649ac35353aa84e7d0fe5dbc90002372a796172114f6e3d931a32b53f1c2e
+  source_hashes: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/source-hashes-24e92c07.json
+  source_hashes_sha256: a2667ac25618c358893129cce374cf157e4aa163cd643422a0336a913661f255
+  report_kind: cleaning_screen
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+- robot_id: oomwoo
+  environment_id: small_house
+  simulator: isaac
+  task_type: vacuum_spot
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/isaac_spot.json
+  sha256: 73c47c66ece9ab40c5b3066f1f06e79abf026951d69b6f2a48b53aa9fe444fe0
+  source_hashes: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/source-hashes-24e92c07.json
+  source_hashes_sha256: a2667ac25618c358893129cce374cf157e4aa163cd643422a0336a913661f255
+  report_kind: cleaning_screen
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+- robot_id: oomwoo
+  environment_id: small_house
+  simulator: isaac
+  task_type: vacuum_zone_keepout
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/isaac_zone_keepout.json
+  sha256: 7f78f2638383f02edfe9dfac0fb1b4652cbe377c11d237c126a3a2f50338718a
+  source_hashes: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/source-hashes-24e92c07.json
+  source_hashes_sha256: a2667ac25618c358893129cce374cf157e4aa163cd643422a0336a913661f255
+  report_kind: cleaning_screen
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+- robot_id: oomwoo
+  environment_id: small_house
+  simulator: mujoco
+  task_type: vacuum_rooms
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/repeat/mujoco_rooms_office.json
+  sha256: 683f3b850bc7093bf3a3648c56285506f5808298771d103a7787cdc39d459f74
+  source_hashes: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/repeat/source-hashes-24e92c07.json
+  source_hashes_sha256: a2667ac25618c358893129cce374cf157e4aa163cd643422a0336a913661f255
+  report_kind: cleaning_screen
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+- robot_id: oomwoo
+  environment_id: small_house
+  simulator: mujoco
+  task_type: vacuum_spot
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/repeat/mujoco_spot.json
+  sha256: 805e87f78b9bb8f3b48b001a313ef9c2c4a5fcf1558cb17eceb5cb55b4fdc79b
+  source_hashes: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/repeat/source-hashes-24e92c07.json
+  source_hashes_sha256: a2667ac25618c358893129cce374cf157e4aa163cd643422a0336a913661f255
+  report_kind: cleaning_screen
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+- robot_id: oomwoo
+  environment_id: small_house
+  simulator: mujoco
+  task_type: vacuum_zone_keepout
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 24e92c07 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/repeat/mujoco_zone_keepout.json
+  sha256: 73af636e30ad46bd8b4117ee5bdbf292abe5f685ccf0324e579e6464afc96055
+  source_hashes: docs/status/evidence/v1-vacuum-caster-shell-2026-11-28/runs/repeat/source-hashes-24e92c07.json
+  source_hashes_sha256: a2667ac25618c358893129cce374cf157e4aa163cd643422a0336a913661f255
+  report_kind: cleaning_screen
+  scope: 'Vacuum job judged by truth: coverage, docking and no-go zones. v1-vacuum-caster-shell-2026-11-28/'
+  limitations:
+  - One run
+- robot_id: bumperbot
+  environment_id: nav_warehouse
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-more-maps-2026-11-28/gazebo_bumperbot_nav_warehouse.json
+  sha256: c9c9377867f9f3415ef5cbb8fef034f305d28b01363ae330c9038cbb893649f1
+  source_hashes: docs/status/evidence/v2-more-maps-2026-11-28/source-hashes-6614a5ff.json
+  source_hashes_sha256: 1066847327d8125de2f9aec6dc0dcb3a87b9cb48e951b3a9f147ad0ae9b6ebfe
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: nav_warehouse
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-more-maps-2026-11-28/mujoco_bumperbot_nav_warehouse.json
+  sha256: ae497ea70990a693814f9f54b481d0753e9da13da920b10325ec0484d60ee57d
+  source_hashes: docs/status/evidence/v2-more-maps-2026-11-28/source-hashes-6614a5ff.json
+  source_hashes_sha256: 1066847327d8125de2f9aec6dc0dcb3a87b9cb48e951b3a9f147ad0ae9b6ebfe
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: nav_warehouse
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-more-maps-2026-11-28/pybullet_bumperbot_nav_warehouse.json
+  sha256: 97a4986bac691c62571d753ddadb1a652299fb95015a2ee4ff3575c4474d15af
+  source_hashes: docs/status/evidence/v2-more-maps-2026-11-28/source-hashes-6614a5ff.json
+  source_hashes_sha256: 1066847327d8125de2f9aec6dc0dcb3a87b9cb48e951b3a9f147ad0ae9b6ebfe
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: nav_warehouse
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-more-maps-2026-11-28/isaac_bumperbot_nav_warehouse.json
+  sha256: ade9c3241cbe4e36dae025c4240cef4645359fa18607d82beef66cebb1c01f43
+  source_hashes: docs/status/evidence/v2-more-maps-2026-11-28/source-hashes-6614a5ff.json
+  source_hashes_sha256: 1066847327d8125de2f9aec6dc0dcb3a87b9cb48e951b3a9f147ad0ae9b6ebfe
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: small_house
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-more-maps-2026-11-28/gazebo_bumperbot_small_house.json
+  sha256: 66d748d9904cdb06ab8358f951a365cba94ffb25e0f8f1c62fbe3b48953805c0
+  source_hashes: docs/status/evidence/v2-more-maps-2026-11-28/source-hashes-6614a5ff.json
+  source_hashes_sha256: 1066847327d8125de2f9aec6dc0dcb3a87b9cb48e951b3a9f147ad0ae9b6ebfe
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: small_house
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-more-maps-2026-11-28/mujoco_bumperbot_small_house.json
+  sha256: a03ac7c34051f5575fa38890407288ed9f3c33c82e68cc032e524f273dc41def
+  source_hashes: docs/status/evidence/v2-more-maps-2026-11-28/source-hashes-6614a5ff.json
+  source_hashes_sha256: 1066847327d8125de2f9aec6dc0dcb3a87b9cb48e951b3a9f147ad0ae9b6ebfe
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: small_house
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-more-maps-2026-11-28/pybullet_bumperbot_small_house.json
+  sha256: bbdd845e9c9109252f3485e87dbfcd53f0032ec8c4c3356f42cacfef25f38062
+  source_hashes: docs/status/evidence/v2-more-maps-2026-11-28/source-hashes-6614a5ff.json
+  source_hashes_sha256: 1066847327d8125de2f9aec6dc0dcb3a87b9cb48e951b3a9f147ad0ae9b6ebfe
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: small_house
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-more-maps-2026-11-28/isaac_bumperbot_small_house.json
+  sha256: b7cf975cee05da16085bcdd745b91e42743df26dd2f995c3a5bdf3ad296482a1
+  source_hashes: docs/status/evidence/v2-more-maps-2026-11-28/source-hashes-6614a5ff.json
+  source_hashes_sha256: 1066847327d8125de2f9aec6dc0dcb3a87b9cb48e951b3a9f147ad0ae9b6ebfe
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-more-maps-2026-11-28/final/gazebo_bumperbot_simple_office.json
+  sha256: 0e2e3f72ed7d82bf904d2c313bf7493c29a1fb7abc82336073764d6417d9c7af
+  source_hashes: docs/status/evidence/v2-more-maps-2026-11-28/final/source-hashes-6614a5ff.json
+  source_hashes_sha256: 1066847327d8125de2f9aec6dc0dcb3a87b9cb48e951b3a9f147ad0ae9b6ebfe
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-more-maps-2026-11-28/final/mujoco_bumperbot_simple_office.json
+  sha256: 152b524a7796c04bfcf3e86c475cb68247966985f96cad40fabf5747b638040a
+  source_hashes: docs/status/evidence/v2-more-maps-2026-11-28/final/source-hashes-6614a5ff.json
+  source_hashes_sha256: 1066847327d8125de2f9aec6dc0dcb3a87b9cb48e951b3a9f147ad0ae9b6ebfe
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-more-maps-2026-11-28/final/pybullet_bumperbot_simple_office.json
+  sha256: 73566263b2950dc01de5e7c2d2564368f7140316ec93768403053ed5a4011cbc
+  source_hashes: docs/status/evidence/v2-more-maps-2026-11-28/final/source-hashes-6614a5ff.json
+  source_hashes_sha256: 1066847327d8125de2f9aec6dc0dcb3a87b9cb48e951b3a9f147ad0ae9b6ebfe
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-11-28'
+  revision: 6614a5ff (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-more-maps-2026-11-28/final/isaac_bumperbot_simple_office.json
+  sha256: ee1609fcbd677f8d9912d85d9b94b9e9d659857e8bc242875342930341f71b85
+  source_hashes: docs/status/evidence/v2-more-maps-2026-11-28/final/source-hashes-6614a5ff.json
+  source_hashes_sha256: 1066847327d8125de2f9aec6dc0dcb3a87b9cb48e951b3a9f147ad0ae9b6ebfe
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. v2-more-maps-2026-11-28/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: small_house
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 086ccda9 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-gazebo-health-2026-12-01/small_house_seed1.json
+  sha256: aac03ac639da2bdbed8e7ae855b5da7b910d7f8bbd29a40d96bb601eafccd663
+  source_hashes: docs/status/evidence/v2-gazebo-health-2026-12-01/source-hashes-086ccda9.json
+  source_hashes_sha256: 88014f148337c5a38e28c2a7a3bf77f1517c95b7cf6f78b36bc9933a93da12cd
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Three seeds with the localization
+    health monitor. v2-gazebo-health-2026-12-01/'
+  limitations:
+  - Gazebo only
+- robot_id: bumperbot
+  environment_id: small_house
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 086ccda9 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-gazebo-health-2026-12-01/small_house_seed2.json
+  sha256: 6913630b393c8845181497a1ae68c6a8dbf43d60d993e20b68280d128d23a675
+  source_hashes: docs/status/evidence/v2-gazebo-health-2026-12-01/source-hashes-086ccda9.json
+  source_hashes_sha256: 88014f148337c5a38e28c2a7a3bf77f1517c95b7cf6f78b36bc9933a93da12cd
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Three seeds with the localization
+    health monitor. v2-gazebo-health-2026-12-01/'
+  limitations:
+  - Gazebo only
+- robot_id: bumperbot
+  environment_id: small_house
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 086ccda9 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-gazebo-health-2026-12-01/small_house_seed3.json
+  sha256: 15f6777a7e66b8464dd8a9a74413822912b05396aaa99d019cb1073ac2ccfb95
+  source_hashes: docs/status/evidence/v2-gazebo-health-2026-12-01/source-hashes-086ccda9.json
+  source_hashes_sha256: 88014f148337c5a38e28c2a7a3bf77f1517c95b7cf6f78b36bc9933a93da12cd
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Three seeds with the localization
+    health monitor. v2-gazebo-health-2026-12-01/'
+  limitations:
+  - Gazebo only
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 086ccda9 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-gazebo-health-2026-12-01/simple_office_seed1.json
+  sha256: c9121f3f631b8177fb9771ff796b5cf07cd2fb6c1590925a6dafc9430d8e2d56
+  source_hashes: docs/status/evidence/v2-gazebo-health-2026-12-01/source-hashes-086ccda9.json
+  source_hashes_sha256: 88014f148337c5a38e28c2a7a3bf77f1517c95b7cf6f78b36bc9933a93da12cd
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Three seeds with the localization
+    health monitor. v2-gazebo-health-2026-12-01/'
+  limitations:
+  - Gazebo only
+  - 0.5 m spawn drop, fixed later that day
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 086ccda9 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-gazebo-health-2026-12-01/simple_office_seed2.json
+  sha256: 2df44d848d74ecea6081e632f56433c177bc91b1da6a4db05f699e71309630df
+  source_hashes: docs/status/evidence/v2-gazebo-health-2026-12-01/source-hashes-086ccda9.json
+  source_hashes_sha256: 88014f148337c5a38e28c2a7a3bf77f1517c95b7cf6f78b36bc9933a93da12cd
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Three seeds with the localization
+    health monitor. v2-gazebo-health-2026-12-01/'
+  limitations:
+  - Gazebo only
+  - 0.5 m spawn drop, fixed later that day
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 086ccda9 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-gazebo-health-2026-12-01/simple_office_seed3.json
+  sha256: 9ded972fa3e99b5323c3cf3466e9e7b3d2cf90e0a61cc2aecb3f335e75577366
+  source_hashes: docs/status/evidence/v2-gazebo-health-2026-12-01/source-hashes-086ccda9.json
+  source_hashes_sha256: 88014f148337c5a38e28c2a7a3bf77f1517c95b7cf6f78b36bc9933a93da12cd
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Three seeds with the localization
+    health monitor. v2-gazebo-health-2026-12-01/'
+  limitations:
+  - Gazebo only
+  - 0.5 m spawn drop, fixed later that day
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 59a9b01e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-gazebo-health-2026-12-01/spawn-fix/spawn01_seed1.json
+  sha256: 888bea79480e59b31f95cd21f9d6dfa8ef0bc6cfb5c8d9dfc30577aa522c2f2a
+  source_hashes: docs/status/evidence/v2-gazebo-health-2026-12-01/spawn-fix/source-hashes-59a9b01e.json
+  source_hashes_sha256: 6bb23fc3737e057f96a0f2b4b6c3b91b8242f49b5f66784537be920b000b0985
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Three seeds after the spawn height
+    fix. v2-gazebo-health-2026-12-01/'
+  limitations:
+  - Gazebo only
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 59a9b01e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-gazebo-health-2026-12-01/spawn-fix/spawn01_seed2.json
+  sha256: 8a487ab49d8a1c9480a054e240d805c56f90787f9497aaa4e3e5be81fcba47d7
+  source_hashes: docs/status/evidence/v2-gazebo-health-2026-12-01/spawn-fix/source-hashes-59a9b01e.json
+  source_hashes_sha256: 6bb23fc3737e057f96a0f2b4b6c3b91b8242f49b5f66784537be920b000b0985
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Three seeds after the spawn height
+    fix. v2-gazebo-health-2026-12-01/'
+  limitations:
+  - Gazebo only
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 59a9b01e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-gazebo-health-2026-12-01/spawn-fix/spawn01_seed3.json
+  sha256: 9d971b12316257f81f467408803be37f753ae2988753f367f8a76e6a918e3a47
+  source_hashes: docs/status/evidence/v2-gazebo-health-2026-12-01/spawn-fix/source-hashes-59a9b01e.json
+  source_hashes_sha256: 6bb23fc3737e057f96a0f2b4b6c3b91b8242f49b5f66784537be920b000b0985
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Three seeds after the spawn height
+    fix. v2-gazebo-health-2026-12-01/'
+  limitations:
+  - Gazebo only
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-spawn-height-2026-12-01/other-backends/mujoco_simple_office_seed1.json
+  sha256: 758d068295d28b2b24037674bda9bed60f3914134f326b237644766085eea490
+  source_hashes: docs/status/evidence/v2-spawn-height-2026-12-01/other-backends/source-hashes-041dd240.json
+  source_hashes_sha256: a3a7dbda53266c49ce1e200b42772e17cb6e59e17e6ac9599927b7dc0aa91516
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. 0.1 m spawn. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-spawn-height-2026-12-01/other-backends/pybullet_simple_office_seed1.json
+  sha256: d71bf2544a4a524c4339d410172995ad7c9e22b0e3ecb30b916f07e48450e08c
+  source_hashes: docs/status/evidence/v2-spawn-height-2026-12-01/other-backends/source-hashes-041dd240.json
+  source_hashes_sha256: a3a7dbda53266c49ce1e200b42772e17cb6e59e17e6ac9599927b7dc0aa91516
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. 0.1 m spawn. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-spawn-height-2026-12-01/other-backends/isaac_simple_office_seed1.json
+  sha256: 908e5c6eb754cf8bf6e2a898dd39fe9140ce85ef7b253e1e7c0f495f0cb24b43
+  source_hashes: docs/status/evidence/v2-spawn-height-2026-12-01/other-backends/source-hashes-041dd240.json
+  source_hashes_sha256: a3a7dbda53266c49ce1e200b42772e17cb6e59e17e6ac9599927b7dc0aa91516
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. 0.1 m spawn. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: warehouse_demo
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/gazebo_warehouse_demo_seed1.json
+  sha256: 9e1b68b7d022e2a945c2486336bc17c54e0a8bec301deae4cc63e283f9f1c950
+  source_hashes: docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/source-hashes-041dd240.json
+  source_hashes_sha256: a3a7dbda53266c49ce1e200b42772e17cb6e59e17e6ac9599927b7dc0aa91516
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: warehouse_demo
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/mujoco_warehouse_demo_seed1.json
+  sha256: 6b6c3dc4de5571dc9dca5bc7bd7f3378fbe728aa590481a30a74b11217748d54
+  source_hashes: docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/source-hashes-041dd240.json
+  source_hashes_sha256: a3a7dbda53266c49ce1e200b42772e17cb6e59e17e6ac9599927b7dc0aa91516
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: warehouse_demo
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/pybullet_warehouse_demo_seed1.json
+  sha256: e9e519f2a78c615af9d118cf267ec9aa4522bf17756fd13da80967b4a97c978d
+  source_hashes: docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/source-hashes-041dd240.json
+  source_hashes_sha256: a3a7dbda53266c49ce1e200b42772e17cb6e59e17e6ac9599927b7dc0aa91516
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: warehouse_demo
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/isaac_warehouse_demo_seed1.json
+  sha256: b7eea6c1a204867534008bf528c6537723ab75c40db3dece888ee3a5fe15ec55
+  source_hashes: docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/source-hashes-041dd240.json
+  source_hashes_sha256: a3a7dbda53266c49ce1e200b42772e17cb6e59e17e6ac9599927b7dc0aa91516
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: bigger_warehouse
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/gazebo_bigger_warehouse_seed1.json
+  sha256: d91ea1a7b46349458193fe1eeabd1bf866fd1c96c6c251039e57810298ffb0f4
+  source_hashes: docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/source-hashes-041dd240.json
+  source_hashes_sha256: a3a7dbda53266c49ce1e200b42772e17cb6e59e17e6ac9599927b7dc0aa91516
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: bigger_warehouse
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/mujoco_bigger_warehouse_seed1.json
+  sha256: a7deb80105ec8d47661557675d85d60dc506091dd83f453e3c3c9b7e91f5d676
+  source_hashes: docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/source-hashes-041dd240.json
+  source_hashes_sha256: a3a7dbda53266c49ce1e200b42772e17cb6e59e17e6ac9599927b7dc0aa91516
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: bigger_warehouse
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/pybullet_bigger_warehouse_seed1.json
+  sha256: 145d6eb3a9329d22c01f4785fa90e20214adc1b4c677d46f3c2fbd5569e493b0
+  source_hashes: docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/source-hashes-041dd240.json
+  source_hashes_sha256: a3a7dbda53266c49ce1e200b42772e17cb6e59e17e6ac9599927b7dc0aa91516
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: bigger_warehouse
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 041dd240 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/isaac_bigger_warehouse_seed1.json
+  sha256: 81af2a9905298a3894c2bc7a3e920c3f173c0bf94ce04e79cdb5b1791248371f
+  source_hashes: docs/status/evidence/v2-spawn-height-2026-12-01/warehouses/source-hashes-041dd240.json
+  source_hashes_sha256: a3a7dbda53266c49ce1e200b42772e17cb6e59e17e6ac9599927b7dc0aa91516
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: residential_demo
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 9e96b142 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-spawn-height-2026-12-01/residential/gazebo_residential_demo_seed1.json
+  sha256: 24e4dc7eaa561c0da854ce0d24be7d3c900402964f9f1847f10401c50252d795
+  source_hashes: docs/status/evidence/v2-spawn-height-2026-12-01/residential/source-hashes-9e96b142.json
+  source_hashes_sha256: 289d40f28102955f1d04fed6ad5a2287794ce96ae7beae8e4146ea58fabab5eb
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: residential_demo
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 9e96b142 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-spawn-height-2026-12-01/residential/mujoco_residential_demo_seed1.json
+  sha256: 829d70eecb37b5378e759108ac8fcc1fb0bbd92e7525a27be9d94819dc2f2900
+  source_hashes: docs/status/evidence/v2-spawn-height-2026-12-01/residential/source-hashes-9e96b142.json
+  source_hashes_sha256: 289d40f28102955f1d04fed6ad5a2287794ce96ae7beae8e4146ea58fabab5eb
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: residential_demo
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 9e96b142 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-spawn-height-2026-12-01/residential/pybullet_residential_demo_seed1.json
+  sha256: 2903cc100877f2bc72f6e4f70a9960f5feae4c823cfa70ec9a10778ed004209d
+  source_hashes: docs/status/evidence/v2-spawn-height-2026-12-01/residential/source-hashes-9e96b142.json
+  source_hashes_sha256: 289d40f28102955f1d04fed6ad5a2287794ce96ae7beae8e4146ea58fabab5eb
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: residential_demo
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-01'
+  revision: 9e96b142 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-spawn-height-2026-12-01/residential/isaac_residential_demo_seed1.json
+  sha256: 8b39a75a455400634a73fb6b30b890a6481a8e3168048944da3fbe805a0e6d62
+  source_hashes: docs/status/evidence/v2-spawn-height-2026-12-01/residential/source-hashes-9e96b142.json
+  source_hashes_sha256: 289d40f28102955f1d04fed6ad5a2287794ce96ae7beae8e4146ea58fabab5eb
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. On the generated grid. v2-spawn-height-2026-12-01/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/main/gazebo_nav_dynamic_seed1.json
+  sha256: c9b0637d92fbd11b127613e2b51acf33a1bc101acaf53f419d5a2a0e6898fc1a
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/main/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals among three walking
+    people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/main/gazebo_nav_dynamic_seed2.json
+  sha256: fe9efaca9f36a57ae463552f978059a0fa2cdc3db6ce8c2f341a87270623f977
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/main/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals among three walking
+    people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/main/gazebo_nav_dynamic_seed3.json
+  sha256: 2702cb72196182ca94952323d3d9b1b008b0fd50af02f4d40a874bde1babad3e
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/main/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals among three walking
+    people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/main/mujoco_nav_dynamic_seed1.json
+  sha256: c0997b0e70c6ce79e867ba04ab60819287505d747afb6a03942a0f9026607c5f
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/main/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals among three walking
+    people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/main/mujoco_nav_dynamic_seed2.json
+  sha256: 9876c53305f0f63afdaf46d5a23305c9c082fcd407ceaec33d0713fc59f7f0e0
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/main/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals among three walking
+    people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/main/mujoco_nav_dynamic_seed3.json
+  sha256: 6ced171437a9266cbae0a7c576c833239fb39399333ab827bab104d492431031
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/main/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals among three walking
+    people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/main/pybullet_nav_dynamic_seed1.json
+  sha256: f3f2e2e69bc896e5c528a022c44593060918a575558e1375200b9d503aaf9e7a
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/main/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals among three walking
+    people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/main/pybullet_nav_dynamic_seed2.json
+  sha256: f71e62f1a354c4f555845b2ce0500d214191a46063aec2a62710029eaf347b37
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/main/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals among three walking
+    people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/main/pybullet_nav_dynamic_seed3.json
+  sha256: 5aa137ae3202dbab7f5a8b9543746ca59ba24b24d9470b7ed63c3269ced25594
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/main/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals among three walking
+    people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/main/isaac_nav_dynamic_seed1.json
+  sha256: 1878cb13ac53f874372e75c7768f0a3a48b38f1e3c5792c7cf4473a9cb85ed08
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/main/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals among three walking
+    people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/main/isaac_nav_dynamic_seed2.json
+  sha256: 0e4a1fea5f93797a98adc773400c15667c20d97049a451bb684f8707d9327506
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/main/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals among three walking
+    people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/main/isaac_nav_dynamic_seed3.json
+  sha256: 9a456b54ce3b12d045ed7cc42891512c7f8d7ebe9772a43d6a37b6c269ea4ff1
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/main/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals among three walking
+    people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/isaac-visible/isaac_nav_dynamic_seed1.json
+  sha256: 198e438a89e542a09b9a001c335a8ded26ab46b40722096eaabfde62cc168150
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/isaac-visible/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals after the Isaac lidar
+    could see people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/isaac-visible/isaac_nav_dynamic_seed2.json
+  sha256: ca5e54717042f7fb0dd676b738c29ac0805e758281954d8afaeb58d54c9534a9
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/isaac-visible/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals after the Isaac lidar
+    could see people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/isaac-visible/isaac_nav_dynamic_seed3.json
+  sha256: cab089e38797197334c82b3e70f45459236d7983ffb985e3496e312b92bae98b
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/isaac-visible/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Seeded goals after the Isaac lidar
+    could see people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/gazebo_nav_dynamic_seed1.json
+  sha256: e091ee4397700182f620ec8fcee443c28af1b042d5a04adc7e39f711db02f002
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Goals placed across the paths of
+    walking people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/gazebo_nav_dynamic_seed2.json
+  sha256: e4cf1c4d6eea2b06228f71e507f6f7f55ca66d1c2cf2748df02962124a875bd6
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Goals placed across the paths of
+    walking people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/gazebo_nav_dynamic_seed3.json
+  sha256: fe64a9629eb257cddc4ff8732820b5304fde05e5bba250034c487ea6faf85d1b
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Goals placed across the paths of
+    walking people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/mujoco_nav_dynamic_seed1.json
+  sha256: c43e9ce9c92bc830e51c5092b9dc812a9dbe4f52b8df90d85438a7472f76881f
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Goals placed across the paths of
+    walking people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/mujoco_nav_dynamic_seed2.json
+  sha256: 9193a4762c10632928c982c4a56182eceafd4e494380a5ec6294b11c147bd7be
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Goals placed across the paths of
+    walking people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/mujoco_nav_dynamic_seed3.json
+  sha256: 9cfbea7a546cbb765e05d097b7da9975b4f6574a8fc8912a37af8b70f5f34399
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Goals placed across the paths of
+    walking people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/pybullet_nav_dynamic_seed1.json
+  sha256: 4ce7a874da6f278e8fe8909b413aaba0efa26784f117ca5b5c328ec8302f254c
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Goals placed across the paths of
+    walking people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/pybullet_nav_dynamic_seed2.json
+  sha256: 6a3a0e4b477c5afbbc71cb415c0e5d81bf63e2a8574989566a38bb685af00300
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Goals placed across the paths of
+    walking people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/pybullet_nav_dynamic_seed3.json
+  sha256: a05e84906505c043547442d7ae7f65071a82109029c37a1496d06fac0385ffe8
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Goals placed across the paths of
+    walking people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/isaac_nav_dynamic_seed1.json
+  sha256: 9a5f9705ac9049bdacb92d5f9b7b6669fa0798843311bcbeed34e36d9d02055d
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Goals placed across the paths of
+    walking people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/isaac_nav_dynamic_seed2.json
+  sha256: 88444be5b19db74fdcb2adf55edabc7de0f8237cb5f9421c66ef27de813ad088
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Goals placed across the paths of
+    walking people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 18d20d6e (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/isaac_nav_dynamic_seed3.json
+  sha256: d20c19bc0f59117e5f56b42b4b2757dfa83f8d44286df50ea74e74adcc66a948
+  source_hashes: docs/status/evidence/v2-actor-maps-2026-12-06/encounters/source-hashes-18d20d6e.json
+  source_hashes_sha256: 0632a50bc1671dee54a34fff2b481f56a1bae2e689bae7b6302afe2010dca2e9
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Goals placed across the paths of
+    walking people. v2-actor-maps-2026-12-06/'
+  limitations:
+  - Three seeds; scripted people do not react to the robot
+- robot_id: bumperbot
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 5cbd7871 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-goal-latch-2026-12-06/relatch/gazebo-nav_obstacle-1.json
+  sha256: a8a42e28972c1748a80e5217c50477d99ccff18fb10a6c76b2c84f8d1c68b0fb
+  source_hashes: docs/status/evidence/v2-goal-latch-2026-12-06/relatch/source-hashes-5cbd7871.json
+  source_hashes_sha256: 31d5043df8e3c382048d337c9c0c3f5c21a2ab9b3dba58b6ba8e3eaa581660e7
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Final goal-latching controller. v2-goal-latch-2026-12-06/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 5cbd7871 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-goal-latch-2026-12-06/relatch/mujoco-nav_obstacle-1.json
+  sha256: 991385928757df509579b3b588bf1acb395ded0a3cf2a9950aceda44dc562e67
+  source_hashes: docs/status/evidence/v2-goal-latch-2026-12-06/relatch/source-hashes-5cbd7871.json
+  source_hashes_sha256: 31d5043df8e3c382048d337c9c0c3f5c21a2ab9b3dba58b6ba8e3eaa581660e7
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Final goal-latching controller. v2-goal-latch-2026-12-06/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 5cbd7871 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-goal-latch-2026-12-06/relatch/pybullet-nav_obstacle-1.json
+  sha256: c1a494b0728a1b1011c4d789a6bfbcda77d8064ec153ca946cb22b7f99ca6405
+  source_hashes: docs/status/evidence/v2-goal-latch-2026-12-06/relatch/source-hashes-5cbd7871.json
+  source_hashes_sha256: 31d5043df8e3c382048d337c9c0c3f5c21a2ab9b3dba58b6ba8e3eaa581660e7
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Final goal-latching controller. v2-goal-latch-2026-12-06/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 5cbd7871 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-goal-latch-2026-12-06/relatch/isaac-nav_obstacle-1.json
+  sha256: fa7e3deb68e0ac9141e8e8cd98a02193455b99f535b98914ca77312fac07fbcc
+  source_hashes: docs/status/evidence/v2-goal-latch-2026-12-06/relatch/source-hashes-5cbd7871.json
+  source_hashes_sha256: 31d5043df8e3c382048d337c9c0c3f5c21a2ab9b3dba58b6ba8e3eaa581660e7
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Final goal-latching controller. v2-goal-latch-2026-12-06/'
+  limitations:
+  - One seed
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 5cbd7871 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-goal-latch-2026-12-06/relatch/isaac-nav_dynamic-3.json
+  sha256: d1b8fb4bfbe474c5255950216dda68a3ebf29da722687ab21ee4901a36b03601
+  source_hashes: docs/status/evidence/v2-goal-latch-2026-12-06/relatch/source-hashes-5cbd7871.json
+  source_hashes_sha256: 31d5043df8e3c382048d337c9c0c3f5c21a2ab9b3dba58b6ba8e3eaa581660e7
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Final goal-latching controller, seed
+    3 three times. v2-goal-latch-2026-12-06/'
+  limitations:
+  - One goal seed; seeds 1 and 2 and the encounter goals ran before the latch
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 5cbd7871 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-goal-latch-2026-12-06/relatch/isaac-nav_dynamic-3b.json
+  sha256: c81421943850d5c97674f91a06bea5b5bc5125b88223e720110f82474c112197
+  source_hashes: docs/status/evidence/v2-goal-latch-2026-12-06/relatch/source-hashes-5cbd7871.json
+  source_hashes_sha256: 31d5043df8e3c382048d337c9c0c3f5c21a2ab9b3dba58b6ba8e3eaa581660e7
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Final goal-latching controller, seed
+    3 three times. v2-goal-latch-2026-12-06/'
+  limitations:
+  - One goal seed; seeds 1 and 2 and the encounter goals ran before the latch
+- robot_id: bumperbot
+  environment_id: nav_dynamic
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 5cbd7871 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-goal-latch-2026-12-06/relatch/isaac-nav_dynamic-3c.json
+  sha256: 8d14bed4de746195ae1bad68a3524f141a5ebae4e7582d3e452410f7b3427e3d
+  source_hashes: docs/status/evidence/v2-goal-latch-2026-12-06/relatch/source-hashes-5cbd7871.json
+  source_hashes_sha256: 31d5043df8e3c382048d337c9c0c3f5c21a2ab9b3dba58b6ba8e3eaa581660e7
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Final goal-latching controller, seed
+    3 three times. v2-goal-latch-2026-12-06/'
+  limitations:
+  - One goal seed; seeds 1 and 2 and the encounter goals ran before the latch
+- robot_id: labbot
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 5cbd7871 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-goal-latch-2026-12-06/robots/labbot-pybullet-nav_obstacle-1.json
+  sha256: 043541c0c98d5ad8deb05887f05100311b96f77d3868e9787f84755902915322
+  source_hashes: docs/status/evidence/v2-goal-latch-2026-12-06/robots/source-hashes-5cbd7871.json
+  source_hashes_sha256: 31d5043df8e3c382048d337c9c0c3f5c21a2ab9b3dba58b6ba8e3eaa581660e7
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. With the goal-latching controller
+    available. v2-goal-latch-2026-12-06/'
+  limitations:
+  - One seed
+- robot_id: unitree_a1
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 5cbd7871 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-goal-latch-2026-12-06/robots/unitree_a1-mujoco-nav_obstacle-1.json
+  sha256: ccc56722c9d1de90e38c8f0c308997ca67dd3d8849454076c89fcb43b9e17fc6
+  source_hashes: docs/status/evidence/v2-goal-latch-2026-12-06/robots/source-hashes-5cbd7871.json
+  source_hashes_sha256: 31d5043df8e3c382048d337c9c0c3f5c21a2ab9b3dba58b6ba8e3eaa581660e7
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. With the goal-latching controller
+    available. v2-goal-latch-2026-12-06/'
+  limitations:
+  - One seed
+- robot_id: molar_hri
+  environment_id: celisca_floor_1_detailed
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-06'
+  revision: 5cbd7871 (the commit that recorded the round; it ran from the working tree committed there)
+  report: docs/status/evidence/v2-goal-latch-2026-12-06/robots/molar_hri-gazebo-celisca_floor_1_detailed-1.json
+  sha256: 8e725916fd57dbeb6ec6cec3201d55e3266d9b0a4e6129e4f04b956a40db4fd3
+  source_hashes: docs/status/evidence/v2-goal-latch-2026-12-06/robots/source-hashes-5cbd7871.json
+  source_hashes_sha256: 31d5043df8e3c382048d337c9c0c3f5c21a2ab9b3dba58b6ba8e3eaa581660e7
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. With the goal-latching controller
+    available. v2-goal-latch-2026-12-06/'
+  limitations:
+  - One seed
