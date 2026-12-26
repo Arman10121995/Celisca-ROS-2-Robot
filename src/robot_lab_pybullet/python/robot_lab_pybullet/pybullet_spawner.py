@@ -41,7 +41,7 @@ import numpy as np
 
 from robot_lab_utils import camera_model
 from robot_lab_utils.camera_msgs import camera_info_msg, image_msg
-from robot_lab_utils.sim_frames import rotate, urdf_link_frames, world_to_body, wxyz_from_xyzw
+from robot_lab_utils.sim_frames import body_odometry, rotate, urdf_link_frames, wxyz_from_xyzw
 from robot_lab_utils.urdf_contact import gazebo_link_friction
 from robot_lab_utils.urdf_joints import driven_assembly_joints
 from robot_lab_utils.ros_frames import publish_fallback_scan_frame
@@ -427,7 +427,7 @@ class PyBulletSpawner(Node):
         self._camera = None
         self._wrist_camera, self._wrist_cam_pose = None, None
         self._base_frame = "base_footprint"
-        # Root link frame in PyBullet's base (inertial) frame; see _base_link_pose.
+        # PyBullet's base (inertial) frame in the root link frame; see _base_link_state.
         self._base_inertial_offset = None
         self._joint_idx = {}
         self._joint_names = []
@@ -1643,16 +1643,9 @@ class PyBulletSpawner(Node):
             self._sim_step += 1
             self._sim_t = self._sim_step * self._dt
 
-            pos, orn = self._base_link_pose()
-            lv, av = p.getBaseVelocity(self._robot_id)
-            self._bpos = list(pos)
-            self._born = list(orn)
-            # PyBullet reports world-frame velocities; the odometry twist and
-            # the IMU rates are expressed in the robot's own frame, which is
-            # how robot_localization fuses vx / vy / vyaw.
-            base_q = wxyz_from_xyzw(orn)
-            self._blin = list(world_to_body(lv, base_q))
-            self._bang = list(world_to_body(av, base_q))
+            # The odometry twist and the IMU rates are expressed in the robot's
+            # own frame, which is how robot_localization fuses vx / vy / vyaw.
+            self._bpos, self._born, self._blin, self._bang = self._base_link_state()
             self._jpos, self._jvel = [], []
             for jn in self._joint_names:
                 s = p.getJointState(self._robot_id, self._joint_idx[jn])
@@ -2106,18 +2099,20 @@ class PyBulletSpawner(Node):
             stamp, camera["frame"], camera["width"], camera["height"],
             camera["horizontal_fov"], camera_model.TINY_RENDERER))
 
-    def _base_link_pose(self):
-        """World pose of the root link frame, not of its centre of mass.
+    def _base_link_state(self):
+        """Pose and body-frame twist of the root link frame, not of its centre of mass.
 
         PyBullet reports the base's inertial frame, which for a description
         with an offset <inertial> (Berkeley Humanoid Lite, the Unitree
-        robots) is not where the link frame - and so the odometry frame - is.
+        robots, Stretch 3) is not where the link frame - and so the odometry
+        frame - is. Its velocity differs too: the centre of mass of a robot
+        spinning in place moves sideways, base_link does not.
         """
-        pos, orn = p.getBasePositionAndOrientation(self._robot_id)
         if self._base_inertial_offset is None:
             info = p.getDynamicsInfo(self._robot_id, -1)
-            self._base_inertial_offset = p.invertTransform(info[3], info[4])
-        return p.multiplyTransforms(pos, orn, *self._base_inertial_offset)
+            self._base_inertial_offset = (info[3], wxyz_from_xyzw(info[4]))
+        return body_odometry(*p.getBasePositionAndOrientation(self._robot_id),
+                             *p.getBaseVelocity(self._robot_id), self._base_inertial_offset)
 
     def destroy_node(self):
         self._running = False
