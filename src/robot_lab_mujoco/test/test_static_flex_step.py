@@ -62,3 +62,15 @@ def test_one_shot_clears_after_reset_and_exceptions(monkeypatch):
     request.assert_not_called()
     with pytest.raises(ValueError, match='another simulation'):
         reuse.step(_model(), data)
+
+
+def test_deadline_includes_catch_up_work_and_limits_lag():
+    from robot_lab_mujoco.static_flex_step import next_deadline
+    period = .004
+    first = next_deadline(None, 1., 1.009, period, 8)
+    second = next_deadline(first, 1.009, 1.011, period, 8)
+    third = next_deadline(second, 1.011, 1.0119, period, 8)
+    assert (first, second, third) == pytest.approx((1.004, 1.008, 1.012))
+    assert next_deadline(third, 1.012, 5., period, 8) == pytest.approx(4.968)
+    assert next_deadline(third, 1.012, 5., period, 0) == 5.
+    assert next_deadline(None, 5., 5.003, period, 8) == pytest.approx(5.004)

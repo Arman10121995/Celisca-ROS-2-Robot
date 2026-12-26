@@ -2656,6 +2656,8 @@ class MuJoCoSpawner(Node):
             1.0 / max(self.get_parameter("scan_rate").value, 0.1),
             1.0 / max(self._camera["rate"], 0.1) if self._camera else 0.0)
         self._last_sensor = [0.0, 0.0, 0.0]
+        from robot_lab_mujoco.static_flex_step import next_deadline
+        deadline = None
         self._profile = _LoopProfile(float(self.get_parameter("profile_period_s").value), self.get_logger())
         while self._running and rclpy.ok():
             now = time.monotonic()
@@ -2677,6 +2679,21 @@ class MuJoCoSpawner(Node):
 
             dt = time.monotonic() - now
             self._profile.tick()
+            if getattr(self, '_world_step', None) is not None:
+                # The ordinary catch-up loop discounts time spent running
+                # extra steps. Carry an absolute deadline instead, including
+                # publishing, profiling, sleep and all intervening work.
+                # A late tick skips sleep but still executes full physics,
+                # command sampling and sensors. Never advance the ROS clock
+                # to make up missed time.
+                if self._sim_step <= 1:
+                    deadline = None
+                finished = time.monotonic()
+                deadline = next_deadline(deadline, now, finished, self._dt, self._max_catch_up_ticks)
+                if deadline > finished:
+                    with self._profile.phase("sleep"):
+                        time.sleep(max(0., deadline - time.monotonic()))
+                continue
             if dt < self._dt:
                 pause, self._time_debt = _pacing_sleep(
                     self._dt, dt, self._time_debt, (self._max_catch_up_ticks + 1) * self._dt)

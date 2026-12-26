@@ -46,3 +46,8 @@ class StaticFlexStep:
             if consecutive:
                 self.reused += self._once(None, None)
         self._expected_time = data.time
+
+
+def next_deadline(previous, started, finished, period, max_lag_ticks):
+    """Advance one real physics tick, clipping accumulated lag after a stall."""
+    return max((started if previous is None else previous) + period, finished - max_lag_ticks * period)
