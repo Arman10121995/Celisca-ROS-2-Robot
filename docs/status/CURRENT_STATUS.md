@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+December 26 Claude: **R5.9 a two-room fetch lab, so the block has to go through a door (implemented, experimental).** `mobile_fetch_lab_rooms` puts the drop table in a second room behind a 1.0 m doorway that lies beside the direct route. The map, its MuJoCo world and its GUI entry are in place and pass their file tests. The Stretch 3 and TIAGo rounds are queued and have not run yet.
+
 December 26 new controls, implemented and not measured yet. Cassie walks in
 MuJoCo Display with a published policy, and the ToddlerBot 2XM with the
 policy of the 2XC. The PR2's arms and the NASA R2's

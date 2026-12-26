@@ -627,3 +627,4 @@ choices.
 | 12-26 | R10.6 | Limit terrain adaptation per robot by the reach of its legs | The shared limit was set for the hexapod and kept the larger robots off relief they can reach |
 | 12-26 | V13 | Run builds, unit tests and a hand-stepped Cassie probe at low priority beside the B2 training | The training steps its simulator itself, so its result does not depend on wall-clock time. No live simulator was running |
 | 12-26 | R3.6 | Walk the ToddlerBot 2XM with the 2XC's policy, mirroring the one joint whose axis differs | Its project publishes no 2XM policy. The links and pose are the same, and in a hand-stepped probe it tracked commands like the 2XC. Without the mirroring it fell |
+| 12-26 | R5.9 | Add a two-room fetch lab with a 1.0 m doorway as the next fetch map | Every earlier fetch map has open floor between the tables, so no run showed Nav2 carrying a part through a narrow passage |
