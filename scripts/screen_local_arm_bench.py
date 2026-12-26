@@ -94,6 +94,8 @@ def publish(store, kind, source, profile, evidence):
             backend=json.loads(evidence.read_text())['simulator'], mode='display', maps=['nav_empty'],
             reports=[str(evidence)], task='Fixed-base joint motion, Stop and command-loss hold')]
         entity = robot_entity(name, profile, source, profile['source_entry'], evidence)
+        entity['source']['license'] = ('CC BY-NC-SA 4.0, local non-commercial study only'
+            if kind == 'fetch' else 'BSD tag only, licence text unconfirmed, local study only')
         entity.update(name=kind.title() + ' (fixed base)', robot_class='manipulator',
                       tags=['extension', 'arm', 'experimental_control', 'dual_arm' if kind == 'ginger' else 'single_arm'],
                       capabilities=['display', 'joint_control', 'manipulation'])
@@ -119,7 +121,7 @@ def main():
     launch = 'robot_model:={} simulator:={} mode:=display map_name:=nav_empty'.format(profile['name'], args.backend)
     command = [sys.executable, 'scripts/run_with_launch.py', '--log', str(run/'launch.log'), '--launch', launch,
                '--', sys.executable, 'scripts/screen_urdf_arm.py', '--delta', '.15', '--ready-timeout', '150',
-               '--expect-model-sha256', receipt['model_sha256']]
+               '--expect-model-sha256', receipt['model_sha256'], '--progress', str(run/'progress.json')]
     evidence = run/'receipt.json'
     receipt.update(command=command, status='started')
     write_json(evidence, receipt)
@@ -127,6 +129,8 @@ def main():
     with (run/'screen.txt').open('w') as stdout, (run/'screen.err').open('w') as stderr:
         code = subprocess.call(command, cwd=ROOT, env=env, stdout=stdout, stderr=stderr)
     receipt.update(returncode=code, status='ended', raw_sha256=digest(run/'screen.txt'))
+    if (run/'progress.json').is_file():
+        receipt['partial_sha256'] = digest(run/'progress.json')
     write_json(evidence, receipt)
     try:
         report = json.loads((run/'screen.txt').read_text())

@@ -711,8 +711,9 @@ and inspect exact CI after the authorized master push.
 
 These controls use the models already imported from the pinned
 `robot_assets` checkout. They do not download another robot. Keep the
-URDFs and meshes in the local SSD store. The upstream model licences
-still require review before distributing assets. The repository contains
+URDFs and meshes in the local SSD store. The [December 26 source audit](status/evidence/r91-model-licences-2026-12-26/README.md)
+records CC BY-NC-SA 4.0 for Fetch and only a BSD package tag for Ginger.
+These adapters are for local non-commercial study. The repository contains
 controller code and import fingerprints only.
 
 | Variant | What moves | How motion is limited |
@@ -752,6 +753,8 @@ model as a separate variant under its family.
 
 Keep `$ROBOT_LAB_RUNTIME_ROOT/local-arm-bench` on the SSD. Each run has
 its own directory with the profile, mounted model, launch log, screen
-output and receipt. Registered variants refer to those files. The check
+output and receipt. If a run stops partway through, inspect `progress.json`
+for the last completed joint. A partial report never enables a variant.
+Registered variants refer to those files. The check
 covers only the arm in the stated simulator. It does not cover walking,
 driving, picking up objects or hardware.
