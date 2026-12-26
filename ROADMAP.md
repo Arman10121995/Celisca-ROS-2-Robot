@@ -300,7 +300,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     ([results](docs/status/evidence/r36-eve-2026-12-26/README.md)).
   - **Valkyrie:** the complete robot moves all 58 limited joints while it
     hangs by the pelvis. It does not stand or walk. The joint screen passed on
-    PyBullet; the MuJoCo screen timed out without a report and is queued again
+    PyBullet and Isaac. On MuJoCo the fixed pelvis collided with its own hips;
+    that is fixed and the screen is queued again
     ([results](docs/status/evidence/r36-valkyrie-2026-12-26/README.md)).
 - **Remaining implementation:**
   - **December 26 inventory.** Run `python3 -m robot_lab_utils.display_reasons`

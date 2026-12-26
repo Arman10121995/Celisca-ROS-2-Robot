@@ -1,7 +1,7 @@
 # NASA Valkyrie: joint control of the complete robot (R3.6, 2026-12-26)
 
-**State: implemented, experimental. PyBullet passed. MuJoCo gave no result and is
-queued again. Isaac is running.**
+**State: implemented, experimental. PyBullet and Isaac passed. The MuJoCo cause is
+found and fixed; its screen is queued again.**
 
 `asset_val_description_valkyrie_sim` could only be displayed. It now has lab
 servos on its 58 limited joints: torso, neck, arms, hands and legs.
@@ -40,19 +40,47 @@ Results go to `/workspace/molar/robot_lab_runtime/r36-valkyrie-20261226`.
 | Simulator | Result | What happened |
 | --- | --- | --- |
 | PyBullet | Passed | All 58 joints moved and came back, about 1.6 s per move. Stop and the lost heartbeat both held the robot still. Largest error at the end 0.0005 rad |
-| MuJoCo | No result | The run hit the launcher's 30-minute limit. The screen printed its report only at the end, so nothing was kept |
-| Isaac | Running | |
+| Isaac | Passed | All 58 joints moved and came back, about 2.6 s per move. Stop drift 0.0001 rad, no drift after the lost heartbeat. Largest error at the end 0.0079 rad |
+| MuJoCo | No result, queued again | The run hit the launcher's 30-minute limit. The screen printed its report only at the end, so nothing was kept |
 
-The cause on MuJoCo is not known yet. `run_mujoco_repeat.sh` runs that screen
-again with a longer limit. Checks without a simulation ruled some causes out:
+The reports are in `results/`.
 
-- No joint starts outside its range, and gravity is far below every motor
-  limit in the poses the screen uses.
-- One control step takes 0.34 ms, so the 58 joints do not slow it down much.
-- The only contact between the robot's own links is at the right hip roll
-  target of 0.417 rad, where the right leg meets the left one (feet 26 mm into
-  each other). The screen then tries the other direction, so this alone does
-  not explain 30 minutes.
+## Why MuJoCo timed out
+
+The pelvis collided with its own hips and torso. MuJoCo normally ignores contact
+between a link and its parent, but not when the parent is fixed to the world.
+Both hip yaw links start 97 mm inside the pelvis's convex hull.
+
+`mujoco_move_probe.py` moves the joints one after another through the real
+MuJoCo bridge, stepped by hand:
+
+| | Before | After |
+| --- | --- | --- |
+| Pelvis contacts | both hip yaw links and the torso yaw link | none |
+| Torso yaw to 0.5 rad | did not move | settles in 2.4 s |
+| Hip yaw joints | pushed 0.10 to 0.13 rad off | hold |
+| Contract fault | at the 4th joint: right knee pushed out of its range | none in 58 joints |
+
+After the fault every command was refused, so the first screen waited out the
+full time limit on each remaining joint.
+
+The fix is one line in the robot's profile. `mujoco_base_contact_exclusions`
+names the pelvis's three child links; the YuMi already used the same option.
+The scenery still collides with those links. With only the two hips excluded,
+torso yaw stays jammed.
+
+One move still does not settle: the right hip roll to 0.417 rad swings the right
+foot into the left one. That contact is real, and the screen then tests the
+other direction.
+
+`run_mujoco_repeat.sh` runs the screen again. Until it passes, MuJoCo stays
+unproven.
+
+Of the other fixed-base arms with a mounted model, only the KUKA iiwa has such a
+contact (link 1, 10 mm). All its joints settle with and without it, so its
+profile is unchanged.
+
+## Change to the screen
 
 `scripts/screen_urdf_arm.py` now saves its report after every joint with
 `--progress FILE`. It also stops, and names the joint, when the arm contract

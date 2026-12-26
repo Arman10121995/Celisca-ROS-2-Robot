@@ -883,6 +883,8 @@ robots:
         0.0, leftPinkyPitch1: 0.0, leftPinkyPitch2: 0.0, leftPinkyPitch3: 0.0, rightHipYaw: 0.0, rightHipRoll: 0.0,
         rightHipPitch: 0.0, rightKneePitch: 0.0, rightAnklePitch: 0.0, rightAnkleRoll: 0.0, leftHipYaw: 0.0, leftHipRoll:
         0.0, leftHipPitch: 0.0, leftKneePitch: 0.0, leftAnklePitch: 0.0, leftAnkleRoll: 0.0}
+      # MuJoCo collides a fixed pelvis with its own child links; both hips start inside its hull.
+      mujoco_base_contact_exclusions: [torsoYawLink, rightHipYawLink, leftHipYawLink]
       joints:
         torsoYaw: {mode: position, lower: -1.329, upper: 1.181, effort: 190.0, max_velocity: 0.35, kp: 7600.0, kd: 110.27239}
         torsoPitch: {mode: position, lower: -0.13, upper: 0.666, effort: 150.0, max_velocity: 0.35, kp: 6000.0, kd: 97.97959}
