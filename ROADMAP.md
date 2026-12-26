@@ -2473,6 +2473,11 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   the result (whole small parts removed). Neither keeps the contacts
   ([measurement](docs/status/evidence/p4-collision-reduction-2026-12-08/README.md)).
   What remains is an engine-side change.
+- **December 26 implementation.** [Private MuJoCo 3.12.0 build and
+  comparison](src/robot_lab_mujoco/vendor/static_flex/README.md) for
+  immutable world flexes. It reuses vertex positions and element bounds
+  on consecutive steps of the same model and data. Disabled by default.
+  Contact equivalence and end-to-end live navigation speed are pending.
 - **Done when:** RTF ≥ 1 on the large worlds, with the same contacts.
 
 ---

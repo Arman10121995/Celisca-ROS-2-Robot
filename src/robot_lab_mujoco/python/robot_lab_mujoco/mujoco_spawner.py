@@ -2890,6 +2890,14 @@ class MuJoCoSpawner(Node):
             from robot_lab_mujoco.world_collision import StaticFlexCulling
             culling = self._flex_culling = StaticFlexCulling(self._model, self._data)
             self.get_logger().info("MuJoCo static flex culling for %d world flexes" % len(culling.flexes))
+            if os.environ.get('ROBOT_LAB_STATIC_FLEX') == '1' and self._tires is None:
+                from robot_lab_mujoco.static_flex_step import StaticFlexStep
+                try:
+                    self._world_step = StaticFlexStep(mujoco, self._model, self._data)
+                except ValueError as exc:
+                    self.get_logger().warning(f'{exc}. Using standard mj_step.')
+                else:
+                    self.get_logger().info('Enabled experimental static world flex reuse')
         profile = getattr(self, "_profile", _NO_PROFILE)
         if culling:
             with profile.phase("static_flex_culling"):
@@ -2906,6 +2914,8 @@ class MuJoCoSpawner(Node):
                     self._amphibious.step(float(self._data.time))
                 if self._tires is not None:
                     self._tires.step()
+                elif getattr(self, '_world_step', None) is not None:
+                    self._world_step.step(self._model, self._data)
                 else:
                     mujoco.mj_step(self._model, self._data)
         self._sim_step += 1
