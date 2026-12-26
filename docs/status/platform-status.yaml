@@ -1042,6 +1042,7 @@ priority_patches:
     state: done
     title: Celisca scale, spawn and furnished-map navigation
   P4:
+    static_flex_owner_20261226: 'Codex owns the opt-in engine path for immutable world flexes and contact equivalence under I18.'
     active_scope: '2026-10-09 codex: implement cached coplanar collision-surface retriangulation
       to reduce static rigid-flex vertices while retaining the selected world''s surfaces,
       holes, radius and visible mesh. Unsupported/non-equivalent patches fall back
@@ -2363,7 +2364,7 @@ tasks:
         laser_place_owner_20261223: "Codex owns planar drop-table arm planning from the stopped laser fit in the F100 overhead Navigation workflow."
         pybullet_can_20261223: 'Base 8dcd3c4a with a1dee7cb pick node. PyBullet Navigation, mobile_fetch_lab_f100_can_walled. RGB-D survey, 42 mm lift, loaded handoff, withdrawal verified in 507.22 s. See docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-nav-can1-2026-12-23.json.'
         pad_feedback_20261223: "a1dee7cb adds local centre-of-pressure motion on each pad in MuJoCo and PyBullet. First can runs predate the sensor build."
-        laser_place_20261226: "Overhead F100 Navigation uses the last delivery scan for planar placement, checks fresh post-dock camera stamps and verifies sensor records in the qualifier. Live repeat pending."
+        laser_place_20261226: "Overhead F100 Navigation uses the last delivery scan for planar placement, checks fresh post-dock camera stamps and verifies sensor records in the qualifier. MuJoCo Navigation passed on mobile_fetch_lab_f100_can_walled in 243.26 s with 1780 bilateral contact samples, measured withdrawal and the delivery scan at 223.004 s. See docs/status/evidence/r143-pro630-f100-2026-11-20/mujoco-nav-can5-2026-12-26.json."
         can_delivery_20261223: '8cab9553, MuJoCo F100 Navigation mobile_fetch_lab_f100_can_walled. Three RGB-D frames before driving and three at the pickup, 46.8 mm lift, loaded handoff, two laser stops and verified withdrawal in 232.39 s. Peak carry drift 24 mm of the 30 mm limit. See docs/status/evidence/r143-pro630-f100-2026-11-20/mujoco-nav-can4-2026-12-23.json.'
         pybullet_laser_owner_20261223: "Codex owns the PyBullet F100 drop-table scan loss, measured delivery, localized approach and short-can workcell integration."
         pybullet_laser_delivery_20261223: '2453527e, PyBullet F100 Navigation mobile_fetch_lab_f100, RGB-D block pickup, 47.2 mm lift, loaded handoff, localized approaches, laser docking and both reverse legs, verified withdrawal in 513.11 s. See docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-laser-nav-open2-2026-12-23.json.'
@@ -2893,6 +2894,7 @@ tasks:
         state: done
         title: Author benchmark scenario and experiment catalogs
       R3.6:
+        imported_inventory_20261226: 'The display report excludes inspection-only controls as alternatives. Seven selectable families lack a controlled sibling. See ROADMAP R3.6.'
         imported_inventory_owner_20261226: 'Codex owns the display-only inventory correction and the NASA R2 standalone gripper bench adapter. Claude is running Stretch 3 and V13.'
         last_walkers_20261224: 'Claude: implemented, experimental, MuJoCo Display only. policy_lab_{barkour_v0,barkour_vb,op3} run policies trained in this lab with legged_train on the Menagerie models (legged_native.py, robot_lab_mujoco/lab_policy.py); policy_toddlerbot_2xc runs the checkpoint its project publishes, fetched by checksum and not redistributed (toddlerbot_policy.py). Screens 12/12 and tracking runs 44/44 without a fall. Limits - Barkour v0 ignores 0.12 m/s, vB hardly reverses at 0.12 m/s, OP3 hardly sidesteps, ToddlerBot curves while walking and is limited to 0.1 m/s and 0.6 rad/s. The trainer got a gait clock and slow-command options; OP3 runs r1 to r3 only stood. No walking checkpoint exists for ToddlerBot 2XM. docs/status/evidence/r36-last-walkers-2026-12-24/README.md'
         isaaclab_policies_20261223: 'Claude: implemented, experimental, MuJoCo Display only. policy_isaaclab_{spot,anymal_b,anymal_c} run NVIDIA Isaac Lab flat-ground velocity policies on the Menagerie models with the training actuator models (robot_lab_mujoco/isaaclab_policy.py). Checkpoints are fetched by checksum and not redistributed. Screens 9/9 and tracking runs 33/33 without a fall. Limits - Spot ignores 0.12 m/s and lateral commands and yaws while walking, ANYmal B hardly turns on the spot; the policies observe true base velocity. Menagerie soft feet replaced by default contact (shins dragged). Cassie policy does not fit the model. docs/status/evidence/r36-isaaclab-policies-2026-12-23/README.md'

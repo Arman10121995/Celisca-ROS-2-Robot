@@ -34,7 +34,7 @@ asset_ginger_robot_gingerurdf:
     vendor controller interface to use; gains would be invented. Lab servos from its own limits are not possible:
     49 joints have no position limits.'
 asset_halodi_eve_r3:
-  code: needs_locomotion_policy
+  code: needs_base_controller
   facts:
     actuators: {}
     floating: null
@@ -47,8 +47,8 @@ asset_halodi_eve_r3:
     transmissions: 0
     unlimited: 0
     wheels: 2
-  reason: 'A floating-base humanoid: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+  reason: EVE R3 has two wheels and a balancing body. This description needs a wheeled balance controller and usable
+    motor limits before the base and arms can be driven.
 asset_pr2:
   code: no_control_interface
   facts:
@@ -84,7 +84,7 @@ asset_r2_description_r2_left_forearm:
     vendor controller interface to use; gains would be invented. Lab servos from its own limits are not possible:
     12 joints declare placeholder efforts (over 10 kN m), not actuator limits.'
 asset_r2_description_r2_left_gripper:
-  code: needs_locomotion_policy
+  code: gripper_component
   facts:
     actuators: {}
     floating: null
@@ -97,8 +97,8 @@ asset_r2_description_r2_left_gripper:
     transmissions: 0
     unlimited: 0
     wheels: 0
-  reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+  reason: Standalone R2 foot gripper. The three joints require a mounted gripper controller. The complete robot
+    is a separate variant.
 asset_r2_description_r2b:
   code: needs_locomotion_policy
   facts:
@@ -444,9 +444,6 @@ asset_r2_description_r2c_sim_upperbody_dynamics:
     1 joints declare placeholder efforts (over 10 kN m), not actuator limits.'
 asset_val_description_valkyrie_A:
   code: needs_locomotion_policy
-  controllable_variants:
-  - asset_val_description_forearm_left
-  - asset_val_description_forearm_right
   facts:
     actuators: {}
     floating: null
@@ -460,14 +457,9 @@ asset_val_description_valkyrie_A:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
-    this family (a different source model): Forearm (upstream left file uses right-hand link names) (asset_val_description_forearm_left),
-    Right forearm (asset_val_description_forearm_right).'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
 asset_val_description_valkyrie_A_arm_mass_sims:
   code: needs_locomotion_policy
-  controllable_variants:
-  - asset_val_description_forearm_left
-  - asset_val_description_forearm_right
   facts:
     actuators: {}
     floating: null
@@ -481,14 +473,9 @@ asset_val_description_valkyrie_A_arm_mass_sims:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
-    this family (a different source model): Forearm (upstream left file uses right-hand link names) (asset_val_description_forearm_left),
-    Right forearm (asset_val_description_forearm_right).'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
 asset_val_description_valkyrie_B:
   code: needs_locomotion_policy
-  controllable_variants:
-  - asset_val_description_forearm_left
-  - asset_val_description_forearm_right
   facts:
     actuators: {}
     floating: null
@@ -502,14 +489,9 @@ asset_val_description_valkyrie_B:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
-    this family (a different source model): Forearm (upstream left file uses right-hand link names) (asset_val_description_forearm_left),
-    Right forearm (asset_val_description_forearm_right).'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
 asset_val_description_valkyrie_B_arm_mass_sims:
   code: needs_locomotion_policy
-  controllable_variants:
-  - asset_val_description_forearm_left
-  - asset_val_description_forearm_right
   facts:
     actuators: {}
     floating: null
@@ -523,14 +505,9 @@ asset_val_description_valkyrie_B_arm_mass_sims:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
-    this family (a different source model): Forearm (upstream left file uses right-hand link names) (asset_val_description_forearm_left),
-    Right forearm (asset_val_description_forearm_right).'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
 asset_val_description_valkyrie_C:
   code: needs_locomotion_policy
-  controllable_variants:
-  - asset_val_description_forearm_left
-  - asset_val_description_forearm_right
   facts:
     actuators: {}
     floating: null
@@ -544,14 +521,9 @@ asset_val_description_valkyrie_C:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
-    this family (a different source model): Forearm (upstream left file uses right-hand link names) (asset_val_description_forearm_left),
-    Right forearm (asset_val_description_forearm_right).'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
 asset_val_description_valkyrie_C_arm_mass_sims:
   code: needs_locomotion_policy
-  controllable_variants:
-  - asset_val_description_forearm_left
-  - asset_val_description_forearm_right
   facts:
     actuators: {}
     floating: null
@@ -565,14 +537,9 @@ asset_val_description_valkyrie_C_arm_mass_sims:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
-    this family (a different source model): Forearm (upstream left file uses right-hand link names) (asset_val_description_forearm_left),
-    Right forearm (asset_val_description_forearm_right).'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
 asset_val_description_valkyrie_D:
   code: needs_locomotion_policy
-  controllable_variants:
-  - asset_val_description_forearm_left
-  - asset_val_description_forearm_right
   facts:
     actuators: {}
     floating: null
@@ -586,14 +553,9 @@ asset_val_description_valkyrie_D:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
-    this family (a different source model): Forearm (upstream left file uses right-hand link names) (asset_val_description_forearm_left),
-    Right forearm (asset_val_description_forearm_right).'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
 asset_val_description_valkyrie_D_arm_mass_sims:
   code: needs_locomotion_policy
-  controllable_variants:
-  - asset_val_description_forearm_left
-  - asset_val_description_forearm_right
   facts:
     actuators: {}
     floating: null
@@ -607,14 +569,9 @@ asset_val_description_valkyrie_D_arm_mass_sims:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
-    this family (a different source model): Forearm (upstream left file uses right-hand link names) (asset_val_description_forearm_left),
-    Right forearm (asset_val_description_forearm_right).'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
 asset_val_description_valkyrie_sim:
   code: needs_locomotion_policy
-  controllable_variants:
-  - asset_val_description_forearm_left
-  - asset_val_description_forearm_right
   facts:
     actuators: {}
     floating: null
@@ -628,14 +585,9 @@ asset_val_description_valkyrie_sim:
     unlimited: 1
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
-    this family (a different source model): Forearm (upstream left file uses right-hand link names) (asset_val_description_forearm_left),
-    Right forearm (asset_val_description_forearm_right).'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
 asset_val_description_valkyrie_sim_angled_legj1s:
   code: needs_locomotion_policy
-  controllable_variants:
-  - asset_val_description_forearm_left
-  - asset_val_description_forearm_right
   facts:
     actuators: {}
     floating: null
@@ -649,14 +601,9 @@ asset_val_description_valkyrie_sim_angled_legj1s:
     unlimited: 1
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
-    this family (a different source model): Forearm (upstream left file uses right-hand link names) (asset_val_description_forearm_left),
-    Right forearm (asset_val_description_forearm_right).'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
 asset_val_description_valkyrie_sim_arm_mass_sims:
   code: needs_locomotion_policy
-  controllable_variants:
-  - asset_val_description_forearm_left
-  - asset_val_description_forearm_right
   facts:
     actuators: {}
     floating: null
@@ -670,14 +617,9 @@ asset_val_description_valkyrie_sim_arm_mass_sims:
     unlimited: 1
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
-    this family (a different source model): Forearm (upstream left file uses right-hand link names) (asset_val_description_forearm_left),
-    Right forearm (asset_val_description_forearm_right).'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
 asset_val_description_valkyrie_sim_gazebo_sync:
   code: needs_locomotion_policy
-  controllable_variants:
-  - asset_val_description_forearm_left
-  - asset_val_description_forearm_right
   facts:
     actuators: {}
     floating: null
@@ -691,9 +633,7 @@ asset_val_description_valkyrie_sim_gazebo_sync:
     unlimited: 1
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
-    this family (a different source model): Forearm (upstream left file uses right-hand link names) (asset_val_description_forearm_left),
-    Right forearm (asset_val_description_forearm_right).'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
 menagerie_agility_cassie:
   code: needs_locomotion_policy
   facts:
@@ -919,10 +859,6 @@ menagerie_google_barkour_vb:
     with lab-trained policy (experimental) (policy_lab_barkour_vb).'
 menagerie_iit_softfoot:
   code: no_source_actuators
-  controllable_variants:
-  - menagerie_robotiq_2f85
-  - menagerie_robotiq_2f85_v4
-  - menagerie_umi_gripper
   facts:
     actuators: {}
     floating: false
@@ -933,9 +869,7 @@ menagerie_iit_softfoot:
     rotors: 0
     transmissions: 0
     wheels: 0
-  reason: 'The source MJCF declares no actuators; any controller would invent gains. Controllable variant in this
-    family (a different source model): Robotiq 2F85 gripper (menagerie_robotiq_2f85), Robotiq 2F85 source v4 (menagerie_robotiq_2f85_v4),
-    UMI gripper (menagerie_umi_gripper).'
+  reason: The source MJCF declares no actuators; any controller would invent gains.
 menagerie_ms_human_700:
   code: torque_actuators_only
   facts:

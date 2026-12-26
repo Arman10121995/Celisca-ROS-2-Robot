@@ -1,6 +1,11 @@
 # Current Robot Lab status
 
-December 26 F100 update. [PyBullet delivered the short can](evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-short-can)
+December 26 F100 update. [MuJoCo completed a scan-based placement](evidence/r143-pro630-f100-2026-11-20/README.md#planning-placement-from-the-delivery-scan)
+in 243.26 s. The stopped scan set the arm planner's planar base pose.
+The controller recorded 1,780 bilateral pad measurements and verified
+withdrawal. Height, pickup arm pose and safety checks use simulator data.
+
+December 23 result reviewed December 26. [PyBullet delivered the short can](evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-short-can)
 in the walled lab in 507.22 s with a 42 mm lift. The GUI marks the recorded
 Navigation run for this room. The run predates the new placement planner,
 which uses the stopped delivery scan for horizontal position and heading.

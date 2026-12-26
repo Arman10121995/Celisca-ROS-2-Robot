@@ -60,6 +60,13 @@ for the simulator you chose, and the line under the selectors explains it:
 | ○ grey | **display only**: it loads and shows itself; no controller. **Model details & support** says why, from an inspection of its own source model (for example a floating-base legged robot without a locomotion policy, or a URDF with no control interface) |
 | ✕ red | not available on this simulator (pick another simulator to use it) |
 
+The controller suggestions in **Model details & support** now include
+only variants you can select in Launch. For example, a standalone Valkyrie
+forearm can move independently, but it does not let the complete robot walk.
+To inspect the local counts, run `python3 -m robot_lab_utils.display_reasons`
+in a sourced workspace. The report separates every source profile, selectable
+profiles and families without a controlled alternative.
+
 The letters after the name are its modes on this simulator: **D** display,
 **L** localization, **S** SLAM, **3** 3D SLAM, **N** navigation, **F** flight,
 **M** marine, **G** gait. A **capital** letter is measured, a small one runs but

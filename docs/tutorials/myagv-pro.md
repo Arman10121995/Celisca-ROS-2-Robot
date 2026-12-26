@@ -474,6 +474,12 @@ scan to position the arm in the horizontal plane. Height and the independent
 motion checks still come from the simulator. If the laser fit is stale or
 disagrees with the base beyond the docking tolerance, the arm stays put.
 
+The [MuJoCo repeat with laser placement](../status/evidence/r143-pro630-f100-2026-11-20/README.md#planning-placement-from-the-delivery-scan)
+finished in 243.26 s. In the GUI qualifier report, check
+`localized_fetch_verified`. Compare the two sets of `accepted_stamps_s`
+with the pickup laser stop. The placement plan's `place_base_laser_stamp_s`
+should match the stopped delivery scan.
+
 The 40 g can is 40 mm across and 90 mm tall. Its round lid is fitted
 as a circle. The tables and walls match the walled block room, so both
 use the same occupancy grid. The movable objects stay out of that grid.

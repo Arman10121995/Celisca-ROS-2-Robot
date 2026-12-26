@@ -10,7 +10,7 @@ import pytest
 import yaml
 
 from robot_lab_utils import myagv_pro630
-from robot_lab_utils.fetch_receipt import loaded_nav2_outcome, withdrawal_verified
+from robot_lab_utils.fetch_receipt import loaded_nav2_outcome, localized_fetch_verified, withdrawal_verified
 from robot_lab_utils.urdf_articulation import (
     URDFArticulation, add_mujoco_articulation_actuators, base_motion_limits, DEFAULT_BASE_MOTION_LIMITS)
 
@@ -87,6 +87,15 @@ def test_f100_experimental_workcell_screens_match_their_reports():
                                 assert 0. <= transform['max_age_s'] <= .45
                                 assert 0. < transform['stamp'] < row['laser_alignment']['stamp']
                             approach_recorded = True
+                if 'scan-based placement' in screen.get('task', ''):
+                    assert report['localized_fetch_verified'] and localized_fetch_verified(result)
+                    scan = docks[-1]['laser_alignment']
+                    assert result['plan']['place_base_laser_stamp_s'] == scan['stamp']
+                    x, y, _, yaw = result['plan']['place_base_measured']
+                    assert [x, y, yaw] == pytest.approx(scan['pose'], abs=.000051)
+                    motion = docks[-1]['pad_motion']
+                    assert motion['samples'] > 1 and motion['last_stamp_s'] > motion['first_stamp_s']
+                    assert all(math.isfinite(motion['peak_shift_m'][side]) for side in ('left', 'right'))
                 if 'survey' in screen.get('task', ''):
                     survey, = [s for s in result['stages'] if s.get('phase') == 'survey' and s.get('frames_used')]
                     grasp = result['perceived']

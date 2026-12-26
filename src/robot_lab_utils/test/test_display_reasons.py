@@ -60,3 +60,28 @@ def test_native_locomotion_profiles_are_controllable_and_siblings_are_named(tmp_
     assert result['menagerie_dog']['controllable_variants'] == ['policy_dog']
     assert 'Vendor policy model (policy_dog)' in result['menagerie_dog']['reason']
     assert generate(profiles)['menagerie_dog'].get('controllable_variants') is None
+
+
+def test_component_control_does_not_count_as_a_walking_sibling(tmp_path):
+    from robot_lab_utils.asset_groups import AssetGroups
+    from robot_lab_utils.display_reasons import generate, inventory
+
+    source = write(tmp_path, 'walker.urdf', '<robot name="demo">' +
+                   ''.join(f'<link name="foot{i}"/>' for i in range(4)) + '</robot>')
+    demo = dict(xacro=str(source), supported_modes=['display'])
+    profiles = {'walker': demo, 'walker_v2': demo, 'forearm': dict(demo, articulation={'panel': 'arm'})}
+    members = [dict(id='walker'), dict(id='walker_v2'), dict(id='forearm', role='component')]
+    groups = AssetGroups('robots', profiles, dict(schema_version=1, robots=[dict(id='family', members=members)]))
+    rows = generate(profiles, groups)
+    assert 'controllable_variants' not in rows['walker']
+    summary = inventory(rows, groups)
+    assert summary['selectable_profiles'] == {'needs_locomotion_policy': 2}
+    assert summary['families_without_selectable_controlled_variant'] == {'needs_locomotion_policy': ['family']}
+
+
+def test_parts_and_wheeled_torso_do_not_request_a_walking_policy():
+    data = yaml.safe_load(GENERATED.read_text())
+    assert data['asset_halodi_eve_r3']['code'] == 'needs_base_controller'
+    assert data['asset_r2_description_r2_left_gripper']['code'] == 'gripper_component'
+    assert 'controllable_variants' not in data['asset_val_description_valkyrie_A']
+    assert 'asset_kinova' not in data

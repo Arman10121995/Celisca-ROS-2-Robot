@@ -1428,3 +1428,28 @@ matched handoff sample was 11.3 mm.
 
 The can finished upright at (0.45205, 1.96351, 0.54499) m. Peak movement
 during withdrawal was 0.01 mm and 0.00016 rad. This is one delivery.
+
+### Planning placement from the delivery scan
+
+[MuJoCo Navigation, December 26](mujoco-nav-can5-2026-12-26.json) on
+`mobile_fetch_lab_f100_can_walled`, revision `264ddd2c`, completed in
+243.26 s. The GUI qualifier verified the source observations as well as
+the user request, loaded Nav2 handoff and release.
+
+- The pickup survey used frames at 4.204, 4.404 and 4.604 s. The second
+  observation used 17.204, 17.404 and 17.604 s after laser docking. Times
+  are rounded simulation seconds. The laser position differed from the
+  simulator by 4.30 mm at pickup and 2.27 mm at delivery.
+- The robot lifted the can 46.8 mm. Both costmaps confirmed the loaded
+  footprint. AMCL position error at the matched handoff sample was 30.8 mm.
+- Across 1,780 bilateral samples the pressure centre shifted at most
+  5.00 mm on the left pad and 13.49 mm on the right. The maximum movement
+  relative to the chassis was 18.4 mm. These measure different effects.
+- The delivery scan at 223.004 s supplied the planner's x, y and yaw
+  (0.4522 m, 1.5119 m, 1.5688 rad). The simulator supplied height and the
+  independent check. The final can position was (0.45056, 1.966, 0.54491) m.
+  During withdrawal the maximum recorded movement was 0.00 mm and 0.00004 rad.
+
+The pickup arm pose, chassis height, payload custody and safety checks
+still depend on simulator feedback. This run covers the new placement path
+once on MuJoCo. PyBullet's earlier result used the previous planner.

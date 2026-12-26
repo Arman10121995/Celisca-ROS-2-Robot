@@ -91,9 +91,9 @@ robots:
           - backend: mujoco
             mode: nav
             maps: [mobile_fetch_lab_f100_can_walled]
-            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/mujoco-nav-can4-2026-12-23.json]
+            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/mujoco-nav-can5-2026-12-26.json]
             model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
-            task: F100 can delivery with RGB-D survey, loaded Nav2 handoff, map approach, laser docking and laser-guided reversal
+            task: F100 can delivery with RGB-D survey, loaded Nav2 handoff, map approach, laser docking, laser-guided reversal and scan-based placement
           - backend: mujoco
             mode: display
             maps: [mobile_fetch_lab_f100_walled]
