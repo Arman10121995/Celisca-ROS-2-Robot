@@ -83,6 +83,16 @@ It also covers rounds in which only some runs passed; the
 [support matrix](../status/evidence/support-matrix-2026-12-26/README.md)
 shows how many.
 
+## Experimental MuJoCo speed option
+
+For **Labbot** and **Bumperbot** on CELISCA floor 1 or the dataset
+hospital, a [local contact comparison](../../src/robot_lab_mujoco/vendor/static_flex/README.md#enable-the-experimental-gui-option)
+can enable **Options → Reuse static MuJoCo meshes (experimental)**.
+It starts unchecked. Selecting it adds `static_flex_engine:=true` to the
+run command. Switching to an unsupported choice clears it. If the engine
+or map XML has changed, clear the checkbox to launch with standard
+stepping. Only the simulator process gets the private library path.
+
 ## Configure, review, then control
 
 Choose **Run a robot** (the underlying Launch workspace).

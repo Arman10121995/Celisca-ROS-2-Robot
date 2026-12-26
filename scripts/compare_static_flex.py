@@ -135,7 +135,11 @@ def main():
     parser.add_argument('--steps', type=int, default=400)
     parser.add_argument('--labbot-spawn', nargs=4, type=float, metavar=('X', 'Y', 'Z', 'YAW'),
                         help='Use a complete bridge XML dump including Labbot instead of adding a sphere')
+    parser.add_argument('--register', action='store_true',
+                        help='Offer this private engine and world in the GUI after a successful sphere comparison')
     args = parser.parse_args()
+    if args.register and args.labbot_spawn is not None:
+        parser.error('Register the original world XML using the sphere comparison')
     if args.steps < 8:
         parser.error('Use at least eight steps')
     if args.labbot_spawn is None:
@@ -146,9 +150,13 @@ def main():
         model = mujoco.MjModel.from_xml_path(str(args.world))
         configure_world_midphase(model, 'auto')
         digest = hashlib.sha256(args.world.read_bytes()).hexdigest()
-    print(json.dumps(dict(world=str(args.world), version=mujoco.mj_versionString(),
-                          xml_sha256=digest, flex_elements=model.nflexelem,
-                          **compare(model, args.steps, args.labbot_spawn)), indent=2))
+    result = dict(world=str(args.world), version=mujoco.mj_versionString(),
+                  xml_sha256=digest, flex_elements=model.nflexelem,
+                  **compare(model, args.steps, args.labbot_spawn))
+    if args.register:
+        from robot_lab_utils.static_flex_registry import register
+        register(args.world, result)
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == '__main__':

@@ -553,6 +553,7 @@ class SimulationLauncherGui(tk.Tk):
         self.native_arm_planning_var = tk.BooleanVar(value=False)
         self.native_mobile_var = tk.BooleanVar(value=False)
         self.experimental_assets_var = tk.BooleanVar(value=False)
+        self.static_flex_var = tk.BooleanVar(value=False)
         self.native_task_var = tk.StringVar(value='display')
         self.px4_camera_var = tk.BooleanVar(value=False)
         self.aerial_mapping_var = tk.BooleanVar(value=False)
@@ -972,6 +973,14 @@ class SimulationLauncherGui(tk.Tk):
             command=self._update_validation_and_command,
         )
         self.go2_policy_checkbox.grid(row=23, column=0, sticky="w", pady=(6, 0))
+        self.static_flex_checkbox = ttk.Checkbutton(
+            advanced, text='Reuse static MuJoCo meshes (experimental)',
+            variable=self.static_flex_var, command=self._update_validation_and_command)
+        self.static_flex_checkbox.grid(row=43, column=0, sticky='w', pady=(6, 0))
+        self.static_flex_checkbox.grid_remove()
+        add_tooltip(self.static_flex_checkbox,
+                    'Uses the private engine compared on this map. The comparison checks mesh contacts. '
+                    'Navigation performance depends on this robot and scene. Clear to use normal stepping.')
         self.experimental_assets_checkbox = ttk.Checkbutton(advanced,
             text='Enable experimental robot workflows',
             variable=self.experimental_assets_var, command=self._update_from_selection)
@@ -2654,6 +2663,16 @@ class SimulationLauncherGui(tk.Tk):
             if controls.fixture.get():
                 command = [part for part in command if not part.startswith('grasp_fixture:=')]
                 command.append('grasp_fixture:=true')
+        if hasattr(self, 'static_flex_checkbox'):
+            from robot_lab_utils.static_flex_registry import available
+            if available(self.simulator_var.get(), self.robot_var.get(), self.map_var.get()):
+                self.static_flex_checkbox.grid()
+            else:
+                self.static_flex_checkbox.grid_remove()
+                self.static_flex_var.set(False)
+            command = [arg for arg in command if not arg.startswith('static_flex_engine:=')]
+            if command and self.static_flex_var.get():
+                command.append('static_flex_engine:=true')
         self._prepared_command = list(command)
         self.command_var.set(shlex.join(command))
         self.command_preview.configure(state="normal")
@@ -3051,6 +3070,7 @@ class SimulationLauncherGui(tk.Tk):
                         'enable_native_locomotion': bool(self.native_policy_var.get()),
                         'enable_native_mobile': bool(self.native_mobile_var.get()),
                         'allow_experimental_assets': bool(self.experimental_assets_var.get()),
+                        'static_flex_engine': bool(self.static_flex_var.get()),
                         'native_task': self.native_task_var.get(),
                         'enable_native_articulation': bool(self.native_articulation_var.get()),
                         'native_arm_planning': bool(self.native_arm_planning_var.get()),
@@ -3086,6 +3106,7 @@ class SimulationLauncherGui(tk.Tk):
             'enable_native_locomotion': bool(self.native_policy_var.get()),
             'enable_native_mobile': bool(self.native_mobile_var.get()),
             'allow_experimental_assets': bool(self.experimental_assets_var.get()),
+            'static_flex_engine': bool(self.static_flex_var.get()),
             'native_task': self.native_task_var.get(),
             'enable_native_articulation': bool(self.native_articulation_var.get()),
             'native_arm_planning': bool(self.native_arm_planning_var.get()),
@@ -3120,6 +3141,7 @@ class SimulationLauncherGui(tk.Tk):
         self.native_policy_var.set(bool(options.get('enable_native_locomotion', False)))
         self.native_mobile_var.set(bool(options.get('enable_native_mobile', False)))
         self.experimental_assets_var.set(bool(options.get('allow_experimental_assets', False)))
+        self.static_flex_var.set(bool(options.get('static_flex_engine', False)))
         self.native_task_var.set(options.get('native_task', 'display'))
         self.native_articulation_var.set(bool(options.get('enable_native_articulation', False)))
         self.native_arm_planning_var.set(bool(options.get('native_arm_planning', False)))
@@ -3183,6 +3205,7 @@ class SimulationLauncherGui(tk.Tk):
             self.native_policy_var.set(bool(cfg.get('enable_native_locomotion', False)))
             self.native_mobile_var.set(bool(cfg.get('enable_native_mobile', False)))
             self.experimental_assets_var.set(bool(cfg.get('allow_experimental_assets', False)))
+            self.static_flex_var.set(bool(cfg.get('static_flex_engine', False)))
             self.native_task_var.set(cfg.get('native_task', 'display'))
             self.gait_task_var.set(cfg.get('gait_task', 'gait'))
             self.gait_map_yaml_var.set(cfg.get('gait_map_yaml', ''))

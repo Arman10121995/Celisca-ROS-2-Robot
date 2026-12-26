@@ -217,10 +217,15 @@ def _build_mujoco_actions(context):
             spawner_params["hold_position"] = ParameterValue(hold_position, value_type=str)
         except Exception:
             pass
+    engine_env = {}
+    if LaunchConfiguration('static_flex_engine', default='false').perform(context).lower() == 'true':
+        from robot_lab_utils.static_flex_registry import environment
+        engine_env = environment(robot_name.perform(context), mujoco_xml, context.environment)
     actions.append(
         Node(
             package="robot_lab_mujoco",
             executable="mujoco_spawner",
+            additional_env=engine_env,
             name="mujoco_spawner",
             output="screen",
             remappings=fault_remaps,
@@ -292,6 +297,8 @@ def generate_launch_description():
         DeclareLaunchArgument(
             "world_flex_culling", default_value="true",
             description="Collide static world flexes only near moving geoms (same contacts, cheaper step)."),
+        DeclareLaunchArgument('static_flex_engine', default_value='false', choices=['true', 'false'],
+                              description='Use a locally compared private engine for this static world'),
         DeclareLaunchArgument("profile_period_s", default_value="0.0",
                               description="> 0: log the physics thread's time per phase every this many seconds."),
         DeclareLaunchArgument("sensor_thread", default_value="true",

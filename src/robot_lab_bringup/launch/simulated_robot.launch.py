@@ -2233,6 +2233,8 @@ def generate_launch_description():
             description='Explicitly enable an installed exact-model experimental native policy in MuJoCo Display; default passive display remains.'),
         DeclareLaunchArgument('enable_native_articulation', default_value='false',
             description='Explicitly enable bounded authored native position actuators in MuJoCo Display.'),
+        DeclareLaunchArgument('static_flex_engine', default_value='false', choices=['true', 'false'],
+                              description='Opt in to the local MuJoCo static mesh experiment'),
         DeclareLaunchArgument('allow_experimental_assets', default_value='false',
                               description='Opt into implemented imported-asset workflows awaiting source requalification'),
         DeclareLaunchArgument('enable_native_mobile', default_value='false',

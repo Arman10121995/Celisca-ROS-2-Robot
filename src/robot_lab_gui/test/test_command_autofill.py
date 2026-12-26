@@ -1305,3 +1305,25 @@ def test_live_monitor_shows_localization_health(app):
     monitor._on_health(String(data=json.dumps(dict(score=.98, healthy=True, threshold=.6))))
     monitor._refresh_labels()
     assert monitor.health_var.get().startswith('OK')
+
+
+def test_private_engine_selection_updates_preview_and_resets_on_world_change(app):
+    from robot_lab_utils import static_flex_registry
+    with patch.object(static_flex_registry, 'available', side_effect=lambda sim, robot, world:
+                      (sim, robot, world) == ('mujoco', 'labbot', 'celisca_floor_1')):
+        app.robot_var.set('labbot')
+        app.simulator_var.set('mujoco')
+        app.map_var.set('celisca_floor_1')
+        app.mode_var.set('nav')
+        app._update_from_selection()
+        assert app.static_flex_checkbox.grid_info()
+        flag = 'static_flex_engine:=true'
+        assert app._command() and flag not in app._command()
+        app.static_flex_checkbox.invoke()
+        assert app._command().count(flag) == 1
+        assert app._command() == shlex.split(app.command_var.get())
+        app.map_var.set('nav_empty')
+        app._update_from_selection()
+        assert not app.static_flex_checkbox.grid_info()
+        assert not app.static_flex_var.get()
+        assert flag not in app._command()

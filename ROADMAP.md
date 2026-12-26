@@ -2542,6 +2542,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **Labbot comparison.** The offline tool also accepts a bridge XML dump
   and a spawn pose. It compares straight and turning wheel inputs with a
   reset. The live profiler counts confirmed reuse calls.
+- **Launch option.** The [GUI](docs/tutorials/gui-quickstart.md#experimental-mujoco-speed-option)
+  offers the private engine for Labbot and Bumperbot after that world's
+  contact probe succeeds with `--register`. Launch checks the library and
+  XML hashes before setting the spawner environment.
 - **Remaining implementation:** check live navigation speed on CELISCA
   floor 1 and hospital and compare robot contacts before wider deployment.
 - **Done when:** RTF ≥ 1 on the large worlds, with the same contacts.

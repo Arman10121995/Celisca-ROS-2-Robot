@@ -86,3 +86,31 @@ upright robot, at least ten steps of floor contact per wheel and over
 2 cm of horizontal displacement after settling. The two paths must
 agree at every step. This comparison checks engine behaviour, independent
 of the ROS clock measurement and any Nav2 goal.
+
+## Enable the experimental GUI option
+
+With the private build above, run a separate original-world comparison for
+each map. Use the same XML used by the simulator. The second command assumes
+the dataset hospital was installed in the standard SSD store.
+
+```bash
+LD_LIBRARY_PATH="$out/build/lib:$LD_LIBRARY_PATH" \
+  python3 scripts/compare_static_flex.py src/robot_lab_maps/mjcf/celisca_floor_1.xml --register
+LD_LIBRARY_PATH="$out/build/lib:$LD_LIBRARY_PATH" \
+  python3 scripts/compare_static_flex.py \
+    "$ROBOT_LAB_RUNTIME_ROOT"/external_assets/worlds/dataset_hospital/*/mjcf/dataset_hospital.xml --register
+```
+
+Registration requires at least 400 steps, confirmed reuse after each
+initialization and real mesh contacts. It records the actual library from
+the Linux process mappings, the world XML and their hashes in
+`$ROBOT_LAB_RUNTIME_ROOT/static-flex/<map>.json`. Keep the library in
+the SSD runtime store. Repeat the comparison after changing linked meshes,
+which can change independently of the XML.
+
+Choose **Labbot** or **Bumperbot**, **MuJoCo** and the corresponding world.
+Under **Options**, select **Reuse static MuJoCo meshes (experimental)**.
+The launch command adds `static_flex_engine:=true`. Only the MuJoCo
+spawner receives the private library path. The launch checks the world XML
+and library hashes and stops if either has changed. A probe does not
+qualify the robot for navigation. Clear the checkbox to run normally.
