@@ -12,6 +12,8 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
+from robot_lab_utils.urdf_articulation import BaseMotionWindow
+
 
 SRC = Path(__file__).resolve().parents[2]
 SPAWNERS = {
@@ -425,7 +427,7 @@ def test_isaac_watchdog_hold_retains_gravity_budget():
 @pytest.mark.parametrize('motion', ('x', 'yaw'))
 def test_isaac_reversing_base_motion_still_blocks_articulation(motion):
     scope = load_nodes([source_function(SPAWNERS['isaac'], '_base_moving')], dict(math=math))
-    subject = SimpleNamespace(_base_history=[])
+    subject = SimpleNamespace(_base_motion=BaseMotionWindow())
     for index in range(17):
         t = index/32
         wave = .01*math.sin(2*math.pi*t/.25)
@@ -438,7 +440,7 @@ def test_isaac_reversing_base_motion_still_blocks_articulation(motion):
 
 def test_isaac_rest_noise_and_yaw_wrap_do_not_report_a_reversal():
     scope = load_nodes([source_function(SPAWNERS['isaac'], '_base_moving')], dict(math=math))
-    subject = SimpleNamespace(_base_history=[])
+    subject = SimpleNamespace(_base_motion=BaseMotionWindow())
     for index in range(33):
         wave = .0001*math.sin(index*1.7)
         yaw = math.pi+wave

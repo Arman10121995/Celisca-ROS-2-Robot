@@ -1321,8 +1321,9 @@ class PyBulletSpawner(Node):
         hold_mode = str(self.get_parameter("hold_position").value or "auto").lower()
         articulation_config = self.get_parameter('articulation_config').value
         if articulation_config:
-            from robot_lab_utils.urdf_articulation import ArticulationROS
+            from robot_lab_utils.urdf_articulation import ArticulationROS, BaseMotionWindow
             self._articulation = ArticulationROS(self, articulation_config, urdf, str(model))
+            self._base_motion = BaseMotionWindow()
             added_inertia = self._articulation.contract.config.get('pybullet_added_link_inertia', {})
             if not isinstance(added_inertia, dict):
                 raise ValueError('pybullet_added_link_inertia must map joint names to positive inertia')
@@ -1555,8 +1556,9 @@ class PyBulletSpawner(Node):
                 articulation_targets = self._articulation.step(
                     {name: value[0] for name, value in states.items()},
                     {name: value[1] for name, value in states.items()}, self._dt,
-                    base_moving=math.hypot(*base_linear[:2]) > self._articulation.base_limits[0]
-                    or abs(base_angular[2]) > self._articulation.base_limits[1])
+                    base_moving=self._base_motion.moving(
+                        self._sim_t, *p.getBasePositionAndOrientation(self._robot_id),
+                        self._articulation.base_limits, (*base_linear[:2], base_angular[2])))
                 for kind, values in articulation_targets.items():
                     for name, target in values.items():
                         if self._articulation.contract.couplings.get(name, {}).get('passive'):

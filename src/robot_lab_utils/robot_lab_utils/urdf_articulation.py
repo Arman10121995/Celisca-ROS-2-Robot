@@ -71,6 +71,54 @@ def base_motion_limits(config):
     return linear, angular
 
 
+class BaseMotionWindow:
+    """Whether the base moves, from its pose change over the last 0.25 s.
+
+    Velocities at one instant are not evidence of driving: Isaac's reported
+    velocities jitter at rest, and an arm's own reaction rocks a compliant
+    base by fractions of a millimetre.  One such peak cancelled a running arm
+    move for good (EVE R3 on MuJoCo, 2026-12-26).  The reported velocity
+    decides until 0.1 s of poses exist.
+    """
+
+    def __init__(self, interval=.01):
+        self.interval = interval   # s between kept poses
+        self._history, self._moving = [], False
+
+    def moving(self, stamp, position, orientation, limits, reported):
+        """Pose with an xyzw quaternion; ``limits`` (m/s, rad/s); ``reported`` (vx, vy, wz)."""
+        linear, angular = limits
+        x, y = position[:2]
+        qx, qy, qz, qw = orientation
+        yaw = math.atan2(2*(qw*qz+qx*qy), 1-2*(qy*qy+qz*qz))
+        history = self._history
+        if history and stamp < history[-1][0]:
+            history.clear()   # a reset rewound the pose
+        if history and stamp-history[-1][0] < self.interval-1e-9 and stamp-history[0][0] >= .1:
+            return self._moving
+        if history:
+            # Unwrapped, so that a turn through pi stays continuous.
+            yaw = history[-1][3]+math.remainder(yaw-history[-1][3], 2*math.pi)
+        history.append((stamp, x, y, yaw))
+        while len(history) > 2 and history[1][0] <= stamp-RATE_WINDOW:
+            history.pop(0)
+        start, x0, y0, yaw0 = history[0]
+        span = stamp-start
+        if span < .1:
+            self._moving = math.hypot(*reported[:2]) > linear or abs(reported[2]) > angular
+            return self._moving
+        # Net motion, and also a reversal that returns to the window's first
+        # pose. The excursion floors exceed the recorded settled Isaac noise
+        # (<0.3 mm / <0.00012 rad), and are simulator allowances rather than
+        # physical sensor specifications.
+        x_rate, y_rate, yaw_rate = (
+            measured_motion_rate([(row[0], row[axis]) for row in history], excursion_floor=floor)
+            for axis, floor in ((1, MOTION_EXCURSION), (2, MOTION_EXCURSION), (3, .01)))
+        self._moving = (math.hypot(x-x0, y-y0)/span > linear or abs(yaw-yaw0)/span > angular
+                        or math.hypot(x_rate, y_rate) > linear or abs(yaw_rate) > angular)
+        return self._moving
+
+
 def effort_budget(feedforward, limit):
     """Finite feedforward and symmetric servo budget within one source limit."""
     if not math.isfinite(feedforward) or not math.isfinite(limit) or limit <= 0:

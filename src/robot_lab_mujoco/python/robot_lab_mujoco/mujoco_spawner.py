@@ -2280,8 +2280,9 @@ class MuJoCoSpawner(Node):
                 self._model.opt.cone = int(mujoco.mjtCone.mjCONE_ELLIPTIC)
                 self._model.opt.impratio = GRASP_IMPRATIO
             _firm_pads(self._model, articulation_contract.config.get('mujoco_firm_pads', ()))
-            from robot_lab_utils.urdf_articulation import ArticulationROS
+            from robot_lab_utils.urdf_articulation import ArticulationROS, BaseMotionWindow
             self._articulation = ArticulationROS(self, articulation_contract, urdf, str(model))
+            self._base_motion = BaseMotionWindow()
             planning = articulation_contract.config.get('planning')
             if planning:
                 if (not isinstance(planning, dict) or set(planning)-{'schema', 'backend', 'joints', 'rate_scale'}
@@ -2874,8 +2875,9 @@ class MuJoCoSpawner(Node):
             positions = {name: float(self._data.qpos[self._joint_name2id[name]]) for name in names}
             velocities = {name: float(self._data.qvel[self._joint_name2dofadr[name]]) for name in names}
             targets = self._articulation.step(positions, velocities, self._dt,
-                base_moving=math.hypot(*self._blin[:2]) > self._articulation.base_limits[0]
-                or abs(self._bang[2]) > self._articulation.base_limits[1])
+                base_moving=self._base_motion.moving(
+                    float(self._data.time), self._bpos, self._born, self._articulation.base_limits,
+                    (*self._blin[:2], self._bang[2])))
             for values in targets.values():
                 for name, value in values.items():
                     self._set_actuator(name, '_articulation', value)

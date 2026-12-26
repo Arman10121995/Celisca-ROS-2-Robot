@@ -1,5 +1,9 @@
 # Current Robot Lab status
 
+December 26 Claude: **R3.6 first EVE R3 round: driving works on two simulators, arms and Isaac do not yet.** Navigation passed 3/3 on MuJoCo and 3/3 on PyBullet. On MuJoCo nine arm joints stopped part of the way, on PyBullet one ankle joint failed, and on Isaac the robot falls over at rest. The rule that stops an arm while the base moves now measures motion over 0.25 s on all three simulators, with the same limits. A repeat is queued ([results](evidence/r36-eve-2026-12-26/README.md)).
+
+December 26 Claude: **R5.7 four more arms accept compound parts (implemented, experimental).** The 2F-85, UMI and 2F-140 grippers on the FER and the YuMi can be given the stepped, mesh-foot, arch and off-centre parts that only the Panda carried before. The 32 rounds are queued and have not run yet ([criteria](evidence/r57-compound-arms-2026-12-26/README.md)).
+
 December 26 [Fetch and Ginger arm controls](../ASSET_EXTENSION_GUIDE.md#local-fetch-and-ginger-arm-controls).
 The two remaining selectable families have fixed-base adapters for the
 existing imports. Their original descriptions stay unchanged. Local screens
@@ -20,7 +24,7 @@ December 26 Claude: **R12 the lab trainer can train NASA's Valkyrie to walk (imp
 
 December 26 Claude: **R3.6 the complete NASA Valkyrie can move its joints (implemented, experimental).** All 58 limited joints get lab servos at their source effort. The robot hangs by its pelvis, 0.23 m clear of the floor, because no walking or balance controller exists for it. Torso pitch can reach its limit when the robot leans fully forward with both arms out. The screens on MuJoCo, PyBullet and Isaac are queued and have not run yet ([details](evidence/r36-valkyrie-2026-12-26/README.md)).
 
-December 26 Claude: **R3.6 the EVE R3 wheeled humanoid can drive and move its arms (implemented, experimental).** It stands on two wheels and a rear ball, so it needs no balance controller; the older note that it does was wrong. Its motor limits are lab values. The rounds on MuJoCo, PyBullet and Isaac are queued and have not run yet ([details](evidence/r36-eve-2026-12-26/README.md)).
+December 26 Claude: **R3.6 the EVE R3 wheeled humanoid can drive and move its arms (implemented, experimental).** It stands on two wheels and a rear ball, so it needs no balance controller; the older note that it does was wrong. Its motor limits are lab values. The first round has run, see the newer entry above ([details](evidence/r36-eve-2026-12-26/README.md)).
 
 December 26 Claude: **V13 occupancy maps drawn too large (fixed, effect not measured yet).** The arena generators drew each side of an obstacle 5 to 10 cm too far out. In 28 wheeled missions the estimated position was off by 6 cm on average, to the same side. Fifteen maps are redrawn and a test compares them with their worlds. A predeclared round on the new map is queued.
 

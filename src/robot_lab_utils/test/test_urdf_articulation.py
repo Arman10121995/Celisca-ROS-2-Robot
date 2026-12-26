@@ -9,7 +9,7 @@ import pytest
 
 from robot_lab_utils.urdf_articulation import (
     ArticulationROS, URDFArticulation, add_mujoco_articulation_actuators, effort_budget,
-    gravity_feedforward, gravity_loads, measured_motion_rate,
+    BaseMotionWindow, gravity_feedforward, gravity_loads, measured_motion_rate,
 )
 
 
@@ -524,3 +524,46 @@ def test_a_jaw_that_closes_with_its_shaft_angle_reads_narrowest_gap_first():
     config['grip_aperture']['knuckle'][1][1] = .09     # opens, then closes
     with pytest.raises(ValueError, match='steadily'):
         grip_aperture_samples(config, 'knuckle')
+
+
+def _yawed(yaw=0.):
+    return (0., 0., math.sin(yaw/2), math.cos(yaw/2))
+
+
+def _base_window(pose, seconds=1., rate=500., reported=(0., 0., 0.)):
+    """Feed one base trajectory and return the decisions with their times."""
+    window, decisions = BaseMotionWindow(), []
+    for index in range(int(seconds*rate)):
+        t = index/rate
+        x, y, yaw = pose(t)
+        decisions.append((t, window.moving(t, (x, y, 0.), _yawed(yaw), (.025, .05), reported)))
+    return decisions
+
+
+def test_base_window_ignores_a_velocity_peak_that_moves_nothing():
+    # A compliant wheel base rocks 0.1 mm at 60 Hz while an arm accelerates: 0.038 m/s peaks.
+    rocking = _base_window(lambda t: (1e-4*math.sin(2*math.pi*60*t), 0., 0.), reported=(.038, 0., .06))
+    assert not any(moving for t, moving in rocking if t > .11)
+
+
+@pytest.mark.parametrize('pose', (
+    lambda t: (.04*t, 0., 0.), lambda t: (0., -.04*t, 0.), lambda t: (0., 0., math.pi-.02+.1*t),
+    lambda t: (.01*math.sin(2*math.pi*t/.25), 0., 0.)))
+def test_base_window_reports_driving_turning_and_reversing(pose):
+    assert all(moving for t, moving in _base_window(pose) if t > .27)
+
+
+def test_base_window_blocks_soon_after_a_driving_start_and_clears_after_the_stop():
+    decisions = dict(_base_window(lambda t: (.2*min(max(t-.5, 0.), .5), 0., 0.), seconds=1.5))
+    assert not decisions[.5] and all(moving for t, moving in decisions.items() if .55 < t < 1.)
+    assert not any(moving for t, moving in decisions.items() if t > 1.27)
+
+
+def test_base_window_uses_the_reported_velocity_until_poses_exist_and_after_a_reset():
+    window, still = BaseMotionWindow(), (0., 0., 0.)
+    assert window.moving(0., (0., 0., 0.), _yawed(), (.025, .05), (.03, 0., 0.))
+    assert not window.moving(.02, (0., 0., 0.), _yawed(), (.025, .05), still)
+    for index in range(2, 20):
+        assert not window.moving(index*.02, (0., 0., 0.), _yawed(), (.025, .05), (.03, 0., 0.)) or index < 5
+    assert window.moving(.01, (5., 0., 0.), _yawed(), (.025, .05), (0., 0., .06))   # time rewound
+    assert not window.moving(.03, (5., 0., 0.), _yawed(), (.025, .05), still)

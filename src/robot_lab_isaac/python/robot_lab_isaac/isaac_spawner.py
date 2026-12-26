@@ -415,7 +415,7 @@ class IsaacSpawner(Node):
         self._articulation = None
         self._articulation_loads = {}
         self._articulation_armature = {}
-        self._base_history = []
+        self._base_motion = None
         self._articulation_sim_time = None
         self._articulation_feedback_wall = -math.inf
         # URDF import: use the description's own <collision> geometry, as
@@ -761,42 +761,13 @@ class IsaacSpawner(Node):
 
         Isaac's reported body velocities jitter at rest: the standing MOLAR
         base read over 0.025 m/s often enough that every articulation command
-        was held as if the base were driving (2026-10-16).  The reported
-        velocity decides until 0.1 s of poses exist.
+        was held as if the base were driving (2026-10-16).
         """
-        stamp, (x, y) = float(measured['t']), measured['pos'][:2]
         from robot_lab_utils.urdf_articulation import DEFAULT_BASE_MOTION_LIMITS
-        linear, angular = getattr(getattr(self, '_articulation', None), 'base_limits',
-                                  DEFAULT_BASE_MOTION_LIMITS)
-        qx, qy, qz, qw = measured['orn']
-        yaw = math.atan2(2*(qw*qz+qx*qy), 1-2*(qy*qy+qz*qz))
-        history = self._base_history
-        if history and stamp < history[-1][0]:
-            history.clear()   # a reset rewound the pose
-        history.append((stamp, x, y, yaw))
-        while len(history) > 2 and history[1][0] <= stamp-.25:
-            history.pop(0)
-        start, x0, y0, yaw0 = history[0]
-        span = stamp-start
-        if span < .1:
-            return math.hypot(*measured['lin'][:2]) > linear or abs(measured['ang'][2]) > angular
-        turned = math.atan2(math.sin(yaw-yaw0), math.cos(yaw-yaw0))
-        # Keep the original net-motion predicate, and also detect a reversal
-        # returning to the window's first pose. The excursion floors exceed
-        # the recorded settled Isaac noise (<0.3 mm / <0.00012 rad), and are
-        # simulator allowances rather than physical sensor specifications.
-        from robot_lab_utils.urdf_articulation import measured_motion_rate
-        x_rate = measured_motion_rate([(t, px) for t, px, _, _ in history])
-        y_rate = measured_motion_rate([(t, py) for t, _, py, _ in history])
-        yaw_samples = [(start, yaw0)]
-        previous, unwrapped = yaw0, yaw0
-        for t, _, _, angle in history[1:]:
-            unwrapped += math.atan2(math.sin(angle-previous), math.cos(angle-previous))
-            yaw_samples.append((t, unwrapped))
-            previous = angle
-        yaw_rate = measured_motion_rate(yaw_samples, excursion_floor=.01)
-        return (math.hypot(x-x0, y-y0)/span > linear or abs(turned)/span > angular
-                or math.hypot(x_rate, y_rate) > linear or abs(yaw_rate) > angular)
+        limits = getattr(getattr(self, '_articulation', None), 'base_limits',
+                         DEFAULT_BASE_MOTION_LIMITS)
+        return self._base_motion.moving(float(measured['t']), measured['pos'], measured['orn'], limits,
+                                        (*measured['lin'][:2], measured['ang'][2]))
 
     def _on_policy_targets(self, msg):
         with self._lock:
@@ -991,7 +962,7 @@ class IsaacSpawner(Node):
             if articulation_config:
                 if self._policy_targets is not None:
                     raise ValueError('Articulation cannot share ownership with a learned policy')
-                from robot_lab_utils.urdf_articulation import ArticulationROS, URDFArticulation, gravity_loads
+                from robot_lab_utils.urdf_articulation import ArticulationROS, BaseMotionWindow, URDFArticulation, gravity_loads
                 config = json.loads(articulation_config)
                 _scale_position_drives(config)
                 self._articulation_armature = _isaac_joint_armature(config, urdf)
@@ -1000,6 +971,7 @@ class IsaacSpawner(Node):
                     raise ValueError('isaac_park_wheels requires a boolean and a two-wheel drive')
                 contract = URDFArticulation(config, urdf, str(model), symmetric_grip=config.get('isaac_symmetric_grip', False))
                 self._articulation = ArticulationROS(self, contract, urdf, str(model))
+                self._base_motion = BaseMotionWindow()
                 if contract.config.get('grip_contact_geoms'):
                     self._articulation_grip_contacts = None
                     self._articulation.grip_contacts = lambda: self._articulation_grip_contacts
