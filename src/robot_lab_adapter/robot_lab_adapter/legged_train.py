@@ -130,7 +130,7 @@ def train(args):
             permutation = input_permutation(env.act_dim)
         agent.init_actor(init_layers, permutation, std=init_std)
     run = dict(robot=args.robot, task=args.task, envs=args.envs, steps=args.steps,
-               iterations=args.iterations, learning_rate=args.learning_rate, desired_kl=args.desired_kl, seed=args.seed,
+               iterations=args.iterations, learning_rate=args.learning_rate, desired_kl=args.desired_kl, entropy=args.entropy, seed=args.seed,
                episode_s=args.episode_s, randomize=bool(args.randomize), terrain=args.terrain,
                roughness=args.roughness, slope_deg=args.slope_deg, obs_noise=args.obs_noise, latency_ms=args.latency_ms, obs_dim=env.obs_dim, act_dim=env.act_dim, hidden=list(hidden),
                height_scan=bool(args.height_scan), riser_start=args.riser_start,

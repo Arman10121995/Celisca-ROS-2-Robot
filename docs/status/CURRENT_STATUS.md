@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+December 26 Claude: **R12 the first two hill policies failed and are not used (experimental).** The B2's got worse as its training noise grew, and the A1's learned to stand still. The Go2's rough-terrain network turned out to walk the A1 without training, so the next A1 run starts from it. New B2, A1, Go2 and G1 runs with less noise are queued ([details](evidence/r12-slope-training-2026-12-26/README.md)).
+
 December 26 Claude: **R3.6 the PR2 can drive in any direction and move its arms (implemented, experimental).** Its four steered casters have two driven wheels each. The lab adds torque at the shoulders for the arm springs that the source model leaves out. The rounds on MuJoCo, PyBullet and Isaac are queued and have not run yet ([details](evidence/r36-pr2-drive-2026-12-26/README.md)).
 
 December 26 Claude: **PyBullet no longer drops some robots at the start (fixed).** The spawner measured the lowest point of a robot from boxes that can be larger than the robot. TIAGo started 10 cm above the floor and Stretch 3 2 cm; the new PR2 would have started 23 cm above it. The effect on earlier rounds is not known.

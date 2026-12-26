@@ -1905,6 +1905,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   - Tasks: walk, turn_in_place, stand, push_recovery; randomisation,
     rough terrain, stairs, hills (`--terrain slopes`, 2026-12-26), noise and actuation delay.
   - `go2_walk_r1`–`r3` pass drive screens on three backends.
+  - Hill training (2026-12-26): the first B2 and A1 runs failed and are not adopted. New B2, A1, Go2
+    and G1 runs with a smaller entropy bonus are queued
+    ([details](docs/status/evidence/r12-slope-training-2026-12-26/README.md)).
   - [Guide](docs/tutorials/legged-policy-training.md).
 - **Remaining implementation:**
   - Go2W strafe: **measured 2026-11-15.** The new wheel gains raise the vendor policy's MuJoCo strafe

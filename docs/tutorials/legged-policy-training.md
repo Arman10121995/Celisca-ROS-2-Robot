@@ -172,6 +172,13 @@ ros2 run robot_lab_gui robot_lab_gui
    The Launch column shows the trained policy, with **Clear** to go back
    to the rl_sar policy. Another robot never receives it.
 
+When you continue a run, or train on harder ground, add `--entropy 0.001`
+(the default is 0.01). Then check `action_std` in `progress.jsonl`. If it keeps
+growing while `mean_return` falls, stop and go back to an earlier checkpoint.
+If `terrain_level` stays at 0 for several hundred iterations, the robot is
+probably standing still. A small `--tracking-variance` can cause that in a run
+from scratch, so use it only to continue a policy that already walks.
+
 Resume a run from any `checkpoints/model_NNNNN.pt` or `latest.pt` with
 **Resume from**.
 
