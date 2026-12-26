@@ -15,8 +15,9 @@ measured run is listed here, including the failures.
 | Stretch 3, `nav_obstacle`, PyBullet | 2/4 in the stopped round, 3/6 with working limits, 6/6 with corrected odometry |
 | TurtleBot 4 standard and lite, `nav_obstacle`, PyBullet, corrected odometry | 2/2 |
 | TurtleBot 3 and 4, `molar_hri` and `probot_l`, `nav_obstacle`, four simulators | 27/28 |
-| Husky, `nav_obstacle`, four simulators | 5/10 |
-| TIAGo, `nav_obstacle`, MuJoCo, PyBullet and Isaac | 1/9 |
+| The same seven robots on the corrected map | 28/33 |
+| Husky, `nav_obstacle`, four simulators | 5/10, then 10/12 with the skid-steer motion model |
+| TIAGo, `nav_obstacle`, MuJoCo, PyBullet and Isaac | 1/9, then 3/9 with its arm tucked |
 | Stretch 3 fetch in a walled room, PyBullet and Isaac | 3/3 |
 | Bumperbot camera calibration, final code | 4/4 simulators |
 
@@ -231,16 +232,51 @@ accepts 0.30 m and passed it, so it got no further seeds in this round.
 - **TIAGo on MuJoCo:** its laser scans arrived late. The spawner now sends
   them on time.
 
-These changes are in revision `02f556cb`. The repeat
-will show whether they were the whole cause
-([run_skid_tiago.sh](run_skid_tiago.sh), seeds fixed in advance). It is queued
-and has no result yet.
+These changes are in revision `02f556cb`.
+
+### Repeat of Husky and TIAGo
+
+[skid_tiago_nav/](skid_tiago_nav/) (revision `18a96174`,
+[run_skid_tiago.sh](run_skid_tiago.sh)) repeats both with seeds 1 to 3, fixed in
+advance. It also uses the corrected map described below, so it tests the robot
+fixes and the map together. **13 of 21 pass.** Errors in metres, in the same
+order as above:
+
+| Robot | Simulator | Seed 1 | Seed 2 | Seed 3 | Passed |
+|---|---|---|---|---|---|
+| Husky | Gazebo | 0.226, **0.345** | 0.152, 0.146 | 0.163, 0.140 | 2/3 |
+| Husky | MuJoCo | 0.026, 0.063 | 0.093, 0.129 | 0.090, 0.121, first goal aborted | 2/3 |
+| Husky | PyBullet | 0.160, 0.040 | 0.171, 0.132 | 0.161, 0.086 | 3/3 |
+| Husky | Isaac | 0.089, 0.114 | 0.199, 0.172 | 0.194, 0.033 | 3/3 |
+| TIAGo | MuJoCo | aborted at 0.019 | aborted at 0.064 | aborted at 0.138 | 0/3 |
+| TIAGo | PyBullet | 0.119, 0.083 | 0.102, 0.065 | 0.049, 0.167 | 3/3 |
+| TIAGo | Isaac | aborted at 0.091 | aborted at 0.116 | aborted at 0.101 | 0/3 |
+
+- **Husky, Gazebo, seed 1:** the base slid while it turned to its final
+  heading. Localization said 0.227 m, the truth was 0.345 m.
+- **Husky, MuJoCo, seed 3:** the controller refused the path near an obstacle
+  and gave the first goal up. This is the margin problem described
+  [below](#paths-too-close-to-obstacles).
+- **TIAGo, MuJoCo and Isaac:** it reached both goals but could not finish the
+  turn to the final heading. It turned much more slowly than commanded:
+
+| Commanded turn (rad/s) | True turn on Isaac | True turn on MuJoCo after the fix below |
+|---|---|---|
+| 0.05 | 0.001 | 0.034 |
+| 0.1 | 0.02 | 0.076 |
+| 0.2 | 0.11 | 0.171 |
+| 0.4 | 0.29 | 0.215 |
+
+On MuJoCo the wheel servo was too weak for the wheels' own friction. Its gain
+is now 100 instead of 10. The Isaac cause is still open.
+[run_tiago_turns.sh](run_tiago_turns.sh) repeats the MuJoCo missions with seeds
+1 to 3 and tries six changes to the Isaac model one at a time. It is queued.
 
 ## The map was drawn too large
 
 In the 28 runs of the first table, the estimated position was off to the same
-side: on average 0.022 m towards -x and 0.061 m towards -y. The likely cause is
-the map. The arena generators drew each side of an obstacle one or two cells
+side: on average 0.022 m towards -x and 0.061 m towards -y. While
+looking for the cause I found that the arena generators drew each side of an obstacle one or two cells
 (0.05 m each) too far out:
 
 | Side of an obstacle | Drawn outside the real face by |
@@ -250,21 +286,77 @@ the map. The arena generators drew each side of an obstacle one or two cells
 | Low y | 0.10 m |
 | High y | 0.05 m |
 
-The robot therefore matched its scans to walls in the wrong place. A cell is
-now occupied only when its centre lies inside the obstacle, so a face is at
-most half a cell (0.025 m) off. Fifteen generated maps were redrawn, and
+A cell is now occupied only when its centre lies inside the obstacle, so a face
+is at most half a cell (0.025 m) off. Fifteen generated maps were redrawn, and
 `src/robot_lab_maps/test/test_box_occupancy.py` compares every one with its
-world.
+world. All rounds up to `odometry_nav` used the old maps.
 
-**All rounds above used the old maps.** Everything run after this change uses
-the new ones, including the queued Husky and TIAGo repeat. That repeat
-therefore tests the robot fixes and the map together and cannot separate them.
+### Round on the corrected map
 
-[run_map.sh](run_map.sh) measures the new map alone and shows whether the
-offset goes away. It was written before any
-result: the seven robots of the first table with seed 1 on four simulators,
-and the Waffle on Gazebo with seeds 1 to 6. The B2 follows with seeds 1 to 6
-on MuJoCo and 1 to 3 on Isaac. All runs count. It has not run yet.
+[map_nav/](map_nav/) (revision `18a96174`, [run_map.sh](run_map.sh)) repeats
+the seven robots of the first table with seed 1 on four simulators, and the
+Waffle on Gazebo with seeds 1 to 6. The seeds were fixed in advance and all runs
+count. **28 of 33 pass**, against 27 of 28 on the old map.
+
+| Robot | Gazebo | MuJoCo | PyBullet | Isaac |
+|---|---|---|---|---|
+| TurtleBot3 Burger | 0.182, 0.227 | 0.102, 0.067 | 0.128, 0.051 | 0.087, 0.064 |
+| TurtleBot3 Waffle | see below | 0.100, 0.102 | 0.065, 0.097 | 0.091, **aborted at 2.069** |
+| TurtleBot3 Waffle Pi | 0.101, 0.116 | 0.125, 0.100 | 0.079, 0.102 | 0.112, 0.146 |
+| TurtleBot 4 standard | 0.083, 0.091 | 0.077, 0.081 | 0.053, 0.091 | 0.077, 0.060 |
+| TurtleBot 4 lite | **aborted at 3.327**, 0.102 | 0.052, 0.085 | 0.106, 0.094 | 0.073, 0.055 |
+| `molar_hri` | 0.221, 0.217 | 0.094, 0.059 | 0.086, 0.069 | 0.077, 0.015 |
+| `probot_l` | 0.190, 0.175 | 0.130, 0.050 | 0.063, 0.101 | 0.097, 0.034 |
+
+| Waffle on Gazebo, seed | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Resumed goal error (m) | 0.242 | aborted, 3.304 | aborted, 3.292 | 0.168 | aborted, 3.109 | 0.158 |
+| Goal by the obstacle (m) | 0.125 | aborted, 3.132 | 0.052 | 0.079 | aborted, 7.381 | 0.170 |
+
+The B2 on the corrected map (seeds 1 to 6 on MuJoCo, 1 to 3 on Isaac) is still
+queued.
+
+### Paths too close to obstacles
+
+The true-size map exposed a setting that was too small. Nav2 keeps paths away
+from walls by an inflation radius. For the TurtleBot3 Waffle this was 0.35 m,
+hardly more than the robot itself. The oversized walls had supplied the missing
+distance. On the new map the planner cut corners, and the path follower then
+refused to drive on ("collision ahead"). It refused 13 to 30 times in five of
+the six Waffle runs on Gazebo, and at most once per run on the old map. The
+Waffle Pi already had 0.65 m and never refused.
+
+| Robot | Inflation radius before (m) | Now (m) |
+|---|---|---|
+| TurtleBot3 Waffle | 0.35 | 0.65 |
+| TurtleBot3 Burger, TurtleBot 4 standard and lite | 0.35 | 0.55 |
+| Husky | 0.85 | 1.05 |
+
+[run_turtlebots.sh](run_turtlebots.sh) repeats these five robots with seeds
+fixed in advance. It is queued and has no result yet.
+
+### The position offset stays
+
+I had blamed the old map for the offset. That was wrong: on the corrected map
+it is 0.040 m towards -x and 0.051 m towards -y. It is about the same on all
+four simulators and does not depend on speed or on where the robot points.
+
+The cause is how AMCL reads a map. It puts the centre of a cell half a cell
+(0.025 m) further towards -x and -y than the map server and the planner do (see
+`MAP_WXGX` in Nav2's `nav2_amcl/map/map.hpp`). The walls the robot sees from its
+usual corner add about as much again. [map_offset.py](map_offset.py) checks this
+without a simulator: it takes perfect scans at recorded true positions and finds
+where AMCL's likelihood is highest.
+
+| Map | Predicted offset, x and y (m) | Measured in missions (m) |
+|---|---|---|
+| Old | -0.001, -0.050 | -0.022, -0.061 |
+| Corrected | -0.040, -0.042 | -0.040, -0.051 |
+
+On the old map, the error in the drawing happened to cancel most of the shift
+in x. The offset uses about 0.06 m of the 0.25 m allowed. I left it in place:
+correcting it means giving AMCL a shifted copy of every map, and that would
+change every robot already measured.
 
 ## Four older failing cells
 
@@ -306,6 +398,9 @@ Small single-threaded checks ran at low priority beside the fetch runs and the
 end of the odometry round (about 07:45 to 07:59 and 08:12 to 08:20). All of
 those runs passed.
 
+Two short, low-priority analyses of recorded files ran beside a training, not
+beside a mission.
+
 ## Reproduce
 
 ```bash
@@ -316,5 +411,8 @@ OUT=<folder> docs/status/evidence/v13-failing-cells-2026-12-26/run_limits.sh
 OUT=<folder> docs/status/evidence/v13-failing-cells-2026-12-26/run_skid_tiago.sh
 OUT=<folder> docs/status/evidence/v13-failing-cells-2026-12-26/run_map.sh
 OUT=<folder> docs/status/evidence/v13-failing-cells-2026-12-26/run_repeats.sh
+docs/status/evidence/v13-failing-cells-2026-12-26/run_tiago_turns.sh
+docs/status/evidence/v13-failing-cells-2026-12-26/run_turtlebots.sh
+python3 docs/status/evidence/v13-failing-cells-2026-12-26/map_offset.py 8 <folder with the Waffle traces>
 BODY="1.10 0.50" OUT=<folder> CELLS="mujoco:unitree_b2:nav_obstacle:1" docs/status/evidence/v4-terrain-nav-moe-2026-12-25/run_round.sh
 ```

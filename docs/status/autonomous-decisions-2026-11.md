@@ -644,3 +644,4 @@ choices.
 | 12-26 | R5.7 | Run only the off-centre and arch parts on the four new arms | The stepped and closed-mesh parts share the arch's outline, so they would add rounds without testing anything new |
 | 12-26 | R3.6 | Measure base motion for the arm interlock over 0.25 s instead of one physics step; keep the limits | One short speed peak cancelled an arm move for good. Real base motion still stops the arm |
 | 12-26 | R3.6 | Record EVE's Isaac drive check as failed although the script returned success | The robot was being thrown about before any command |
+| 12-26 | V13 | Leave the 4 to 5 cm AMCL offset in place and correct my earlier claim that the old maps caused it | The offset stayed on the corrected map. Nav2's AMCL places cells half a cell off; ideal scans scored with its rule give the same shift. Fixing it needs a shifted copy of every map for AMCL and would change every robot already measured, for 0.06 m of a 0.25 m limit |

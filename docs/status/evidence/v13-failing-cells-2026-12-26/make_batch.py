@@ -17,12 +17,14 @@ CALIBRATION_FILES = [
     'src/robot_lab_models/models/robot_lab_calibration_board/meshes/board.dae']
 
 # The index settles equal dates by order: a repeat comes after the round it repeats.
-MISSIONS = ('a1_nav', 'b2_nav', 'b2_quiet_nav', 'stretch_nav', 'stretch_limits_nav', 'limits_nav', 'odometry_nav')
-WHEELED = ('stretch_nav', 'stretch_limits_nav', 'limits_nav', 'odometry_nav')
+MISSIONS = ('a1_nav', 'b2_nav', 'b2_quiet_nav', 'stretch_nav', 'stretch_limits_nav', 'limits_nav', 'odometry_nav',
+            'skid_tiago_nav', 'map_nav')
+WHEELED = ('stretch_nav', 'stretch_limits_nav', 'limits_nav', 'odometry_nav', 'skid_tiago_nav', 'map_nav')
 SEEDS = {'b2_quiet_nav': 'Six seeds', 'stretch_limits_nav': 'Six seeds',
          'stretch_nav': 'Up to four seeds; the round was stopped',
          'limits_nav': 'One seed, and two more after a failure',
-         'odometry_nav': 'Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure'}
+         'odometry_nav': 'Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure',
+         'map_nav': 'One seed; the TurtleBot3 Waffle on Gazebo six'}
 
 
 def revision(folder):

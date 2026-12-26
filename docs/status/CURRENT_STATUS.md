@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+December 26 Claude: **V13 Husky, TIAGo and corrected-map rounds measured; more repeats queued.** Husky passed 10 of 12 `nav_obstacle` missions (5 of 10 before) and TIAGo 3 of 9 (1 of 9 before), all three on PyBullet. On MuJoCo and Isaac TIAGo reached its goals but turned too slowly to finish; the MuJoCo wheel servo is fixed, the Isaac cause is open. Seven other robots passed 28 of 33 on the true-size map, against 27 of 28 on the old one: the oversized walls had hidden that the TurtleBot 3 and 4 kept too little distance from obstacles. Their margin and Husky's are now wider. The new map did not remove the 6 cm position offset, as I had expected. It comes from AMCL, which places map cells half a cell off, and is left in place. The support matrix still has 491 of 524 cells passed ([round](evidence/v13-failing-cells-2026-12-26/README.md)).
+
 December 26 Claude: **R3.6 first EVE R3 round: driving works on two simulators, arms and Isaac do not yet.** Navigation passed 3/3 on MuJoCo and 3/3 on PyBullet. On MuJoCo nine arm joints stopped part of the way, on PyBullet one ankle joint failed, and on Isaac the robot falls over at rest. The rule that stops an arm while the base moves now measures motion over 0.25 s on all three simulators, with the same limits. A repeat is queued ([results](evidence/r36-eve-2026-12-26/README.md)).
 
 December 26 Claude: **R5.7 four more arms accept compound parts (implemented, experimental).** The 2F-85, UMI and 2F-140 grippers on the FER and the YuMi can be given the stepped, mesh-foot, arch and off-centre parts that only the Panda carried before. The 32 rounds are queued and have not run yet ([criteria](evidence/r57-compound-arms-2026-12-26/README.md)).
@@ -26,7 +28,7 @@ December 26 Claude: **R3.6 the complete NASA Valkyrie can move its joints (imple
 
 December 26 Claude: **R3.6 the EVE R3 wheeled humanoid can drive and move its arms (implemented, experimental).** It stands on two wheels and a rear ball, so it needs no balance controller; the older note that it does was wrong. Its motor limits are lab values. The first round has run, see the newer entry above ([details](evidence/r36-eve-2026-12-26/README.md)).
 
-December 26 Claude: **V13 occupancy maps drawn too large (fixed, effect not measured yet).** The arena generators drew each side of an obstacle 5 to 10 cm too far out. In 28 wheeled missions the estimated position was off by 6 cm on average, to the same side. Fifteen maps are redrawn and a test compares them with their worlds. A predeclared round on the new map is queued.
+December 26 Claude: **V13 occupancy maps drawn too large (fixed).** The arena generators drew each side of an obstacle 5 to 10 cm too far out. In 28 wheeled missions the estimated position was off by 6 cm on average, to the same side. Fifteen maps are redrawn and a test compares them with their worlds. The round on the new map has since run: the offset has another cause (see the entry above).
 
 December 26 Claude: **V13 nine wheeled robots on `nav_obstacle` with their own speed limits: 33 of 47 missions pass.** Seven robots passed 27 of 28 on four simulators. Husky passed 5 of 10 and TIAGo 1 of 9; faults found in both are fixed and their repeat is queued ([results](evidence/v13-failing-cells-2026-12-26/README.md)).
 
