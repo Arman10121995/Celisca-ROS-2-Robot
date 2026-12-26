@@ -54,3 +54,27 @@ def test_queue_round_trips_cli_manifests_and_replays_runs(tmp_path):
         assert 'No such file' in queue.status.get() and len(queue.specifications) == 2
     finally:
         root.destroy()
+
+
+def test_gait_goals_can_ask_for_terrain_mode(tmp_path):
+    import tkinter as tk
+    from robot_lab_gui.experiment_queue import ExperimentQueue
+
+    root = tk.Tk()
+    root.withdraw()
+    try:
+        value = lambda text: tk.StringVar(master=root, value=text)
+        app = SimpleNamespace(log=lambda text: None, robot_var=value('lab_octopod'), map_var=value('gait_low_relief_room'),
+            simulator_var=value('mujoco'), mode_var=value('gait'), command_var=value(
+                'ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=lab_octopod mode:=gait'))
+        queue = ExperimentQueue(root, app, tk.StringVar(master=root, value=str(tmp_path)))
+        queue.workload.set('Gait navigation')
+        queue.goals.set('0 0 0')
+        queue.add()
+        queue.gait_terrain.set(True)
+        queue.add()
+        assert len(queue.specifications) == 2, queue.status.get()
+        assert 'terrain' not in queue.specifications[0].workload
+        assert queue.specifications[1].workload['terrain'] is True
+    finally:
+        root.destroy()

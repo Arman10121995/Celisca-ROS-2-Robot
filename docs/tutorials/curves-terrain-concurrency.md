@@ -74,6 +74,19 @@ Each robot has its own relief limit, `terrain_relief_m` in its `gait.yaml`:
 `gait_rough_relief` has 40 mm of relief for the two larger robots. The hexapod
 refuses to adapt to it. These limits have not been measured in a simulator yet.
 
+To map relief and navigate on the saved map, use `gait_low_relief_room` (8 mm)
+or `gait_rough_relief_room` (40 mm, not for the hexapod). They have walls and
+four boxes for the lidar. In Experiments, tick **Gait: adapt measured low
+relief** with **Gait map acquisition** or **Gait navigation**, so that terrain
+mode is on before the robot is armed. From a shell:
+
+```bash
+python3 scripts/qualify_gait_saved_map.py --terrain --robots lab_octopod \
+    --simulator mujoco --map gait_low_relief_room --output <new folder>
+```
+
+These rounds are queued and have no result yet.
+
 For a small deterministic terrain example choose `gait_low_relief`: a 4 × 4 m
 heightfield with 8 mm relief, source friction 0.9 and an occupancy boundary
 that does not invent support outside the terrain. Select **Connect**, wait

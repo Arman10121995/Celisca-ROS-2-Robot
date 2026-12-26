@@ -27,6 +27,7 @@ class ExperimentQueue(ttk.LabelFrame):
         self.workload = tk.StringVar(value='Capture only')
         self.goals = tk.StringVar(value='')
         self.seed = tk.IntVar(value=42)
+        self.gait_terrain = tk.BooleanVar(value=False)
         self.status = tk.StringVar(value='Queue the current Launch command. Mission validation remains separate.')
         self.tree = ttk.Treeview(self, columns=('robot', 'map', 'backend', 'workload', 'state'), show='headings', height=4)
         for name in self.tree['columns']:
@@ -64,6 +65,8 @@ class ExperimentQueue(ttk.LabelFrame):
         self.load_button = ttk.Button(self, text='Load manifest / run.json…', command=self.load_manifest)
         self.save_button.grid(row=8, column=0, columnspan=2, sticky='ew', padx=2)
         self.load_button.grid(row=8, column=2, columnspan=2, sticky='ew', padx=2)
+        ttk.Checkbutton(self, text='Gait: adapt measured low relief', variable=self.gait_terrain).grid(
+            row=8, column=4, columnspan=2, sticky='w', padx=2)
         ttk.Label(self, textvariable=self.status, wraplength=800).grid(row=9, column=0, columnspan=6, sticky='w')
         self.after(200, self.poll)
         self.bind('<Destroy>', lambda event: self.cancel() if event.widget is self else None, add='+')
@@ -161,6 +164,8 @@ class ExperimentQueue(ttk.LabelFrame):
                 if selection['mode']!=('marine' if workflow=='marine' else 'gait'):
                     raise ValueError('Choose native '+workflow+' mode and robot in Launch first.')
                 document=dict(schema='robot_lab.extension_workload.v1',workflow=workflow,task=task,truth_coordinates='selected_world')
+                # On relief the feet only follow the ground in terrain mode, which is set before Arm.
+                if workflow=='gait' and self.gait_terrain.get():document['terrain']=True
                 if task=='mapping':
                     document['distance_m']=float(self.goals.get().strip() or ('2.3' if workflow=='marine' and 'auv' in selection['robot'] else '.2'))
                     if workflow=='marine' and 'auv' in selection['robot'] and document['distance_m']<2.:

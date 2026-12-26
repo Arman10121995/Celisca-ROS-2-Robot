@@ -58,3 +58,41 @@ def test_result_requires_source_identity_settling_and_release(tmp_path):
         path.write_text(json.dumps(dict(result,**{key:value})));assert read_result(tmp_path,'run',20,spec)[0] is None
     result['measurements'][0]['physical_pose']=[3,4,0]
     path.write_text(json.dumps(result));assert read_result(tmp_path,'run',20,spec)[0] is None
+
+
+def test_terrain_mode_is_a_boolean_for_gaits_only():
+    assert specification(terrain=True)['terrain'] is True
+    assert 'terrain' not in specification()
+    with pytest.raises(ValueError,match='Terrain adaptation'):specification(terrain=1)
+    with pytest.raises(ValueError,match='Terrain adaptation'):
+        validate_workload(dict(schema=SCHEMA,workflow='marine',task='mapping',truth_coordinates='selected_world',
+            distance_m=2.,terrain=True))
+
+
+def terrain_workload(**runtime):
+    import time
+    from types import SimpleNamespace
+    from robot_lab_benchmark.extension_workload import ExtensionWorkload
+    sent=[];now=time.monotonic()
+    node=SimpleNamespace(workflow='gait',task='navigation',spec=specification(terrain=True),phase='waiting',phase_at=0.,
+        aux=None,sent=sent,interrupted=False,complete=False,started=now,state_at=now,hb_at=now+60.,operator='test',
+        owned=False,counts=dict(body=5),truth=dict(body=dict(at=now)),runtime=dict(dict(ready=True,operator_id='test',enabled=False,reason='',terrain_enabled=False,terrain_wall_age_s=.1),**runtime))
+    node.send=lambda op,**values:sent.append((op,values))
+    node.transition=lambda phase:setattr(node,'phase',phase)
+    node.fail=lambda reason:(setattr(node,'phase','failed'),setattr(node,'failure',reason))
+    node.navigation_tick=node.mapping_tick=lambda:None
+    node.tick=lambda:ExtensionWorkload.tick(node)
+    return node
+
+
+def test_terrain_mode_is_set_before_arm():
+    node=terrain_workload(terrain_wall_age_s=None)
+    node.tick();assert node.phase=='waiting' and not node.sent
+    node.runtime['terrain_wall_age_s']=.1
+    node.tick();assert node.sent==[('terrain',dict(enabled=True))]
+    node.phase_at=node.started
+    node.tick();assert node.phase=='terrain' and len(node.sent)==1
+    node.runtime['terrain_enabled']=True
+    node.tick();assert node.sent[-1]==('arm',{}) and node.phase=='arming'
+    node.runtime['reason']='Rejected: relief above the limit'
+    node.tick();assert node.phase=='failed' and 'relief above the limit' in node.failure

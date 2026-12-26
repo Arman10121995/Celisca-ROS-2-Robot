@@ -57,20 +57,23 @@ def main():
                         help='mapping run budget, wall s (default 120; 600 for Isaac, which reached 6 s of simulation in 120 s)')
     parser.add_argument('--launch-arg', action='append', default=[],
                         help='extra gait launch argument for every run, e.g. physics_rate:=250.')
+    parser.add_argument('--terrain', action='store_true',
+                        help='walk both runs in terrain mode (feet adapted to the measured relief)')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     rss = args.max_rss_mb or (12288. if args.simulator == 'isaac' else 4096.)
     cpu = args.max_cpu_percent or (1200. if args.simulator in ('isaac', 'gazebo') else 800.)
     log_mb = args.max_log_mb or (512. if args.simulator == 'isaac' else 64.)
     map_timeout = args.map_timeout or (600. if args.simulator == 'isaac' else 120.)
+    terrain = {'terrain': True} if args.terrain else {}
     args.output.mkdir(parents=True, exist_ok=False)
     runner = ConcurrentRunner(args.output/'runs', 1, lambda event: None)
     report = []
     for robot in args.robots:
-        entry = dict(robot=robot, map=args.map, spawn=args.spawn, simulator=args.simulator)
+        entry = dict(robot=robot, map=args.map, spawn=args.spawn, simulator=args.simulator, **terrain)
         acquired = runner.run([RunSpec(command=launch(robot, args.map, 'slam', args.launch_arg, spawn=args.spawn, simulator=args.simulator), duration_s=map_timeout, max_rss_mb=rss, max_cpu_percent=cpu, max_log_mb=log_mb,
             workload=dict(schema='robot_lab.extension_workload.v1', workflow='gait', task='mapping',
-                          truth_coordinates='selected_world', distance_m=.2,
+                          truth_coordinates='selected_world', distance_m=.2, **terrain,
                           **({'timeout_s': map_timeout-20.} if map_timeout > 320. else {})))])[0]
         result = mission(acquired)
         entry['acquisition'] = dict(run=acquired['output'], success=result.get('success'), reason=result.get('reason'))
@@ -85,7 +88,7 @@ def main():
                                     start=measured['physical_pose'])
         navigated = runner.run([RunSpec(command=launch(robot, args.map, 'nav', ['map_yaml:='+artifact['map_yaml'], *args.launch_arg], args.spawn, args.simulator),
             duration_s=args.timeout, max_rss_mb=rss, max_cpu_percent=cpu, max_log_mb=log_mb, workload=dict(schema='robot_lab.extension_workload.v1', workflow='gait',
-            task='navigation', truth_coordinates='selected_world', goals=[goal], timeout_s=args.timeout-20.))])[0]
+            task='navigation', truth_coordinates='selected_world', goals=[goal], timeout_s=args.timeout-20., **terrain))])[0]
         result = mission(navigated)
         entry['navigation'] = dict(run=navigated['output'], goal=goal, success=result.get('success'),
                                    reason=result.get('reason'), measurements=result.get('measurements'))

@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+December 26 Claude: **R10.6 saved-map goals on relief for the multi-leg robots (implemented, experimental).** Two walled relief rooms (8 mm and 40 mm) give the lidar something to map, and the gait workload can now walk in terrain mode. File and unit tests pass. The rounds on four simulators are queued and have not run yet.
+
 December 26 Claude: **R5.9 a two-room fetch lab, so the block has to go through a door (implemented, experimental).** `mobile_fetch_lab_rooms` puts the drop table in a second room behind a 1.0 m doorway that lies beside the direct route. The map, its MuJoCo world and its GUI entry are in place and pass their file tests. The Stretch 3 and TIAGo rounds are queued and have not run yet.
 
 December 26 new controls, implemented and not measured yet. Cassie walks in

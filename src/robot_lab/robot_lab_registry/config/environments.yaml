@@ -623,6 +623,40 @@
   seed: 7
   world_file: robot_lab_maps/maps/gait_rough_relief/worlds/gait_rough_relief.world
   occupancy_map: robot_lab_maps/maps/gait_rough_relief/maps/map.pgm
+- id: gait_low_relief_room
+  name: Gait low relief room
+  dimension: 3D
+  dynamics: {dynamic_obstacles: false, static_obstacles: true}
+  ground_truth_available: true
+  ros_package: robot_lab_maps
+  simulator: gazebo
+  simulators: [gazebo, mujoco, pybullet, isaac]
+  source: {license: Apache-2.0, repository: internal}
+  status: available
+  supported_robot_classes: [legged]
+  tags: [terrain, heightfield, low_relief, obstacles, experimental]
+  version: 0.1.0
+  size: {x: 6.0, y: 6.0, z: 0.6}
+  seed: 7
+  world_file: robot_lab_maps/maps/gait_low_relief_room/worlds/gait_low_relief_room.world
+  occupancy_map: robot_lab_maps/maps/gait_low_relief_room/maps/map.pgm
+- id: gait_rough_relief_room
+  name: Gait rough relief room
+  dimension: 3D
+  dynamics: {dynamic_obstacles: false, static_obstacles: true}
+  ground_truth_available: true
+  ros_package: robot_lab_maps
+  simulator: gazebo
+  simulators: [gazebo, mujoco, pybullet, isaac]
+  source: {license: Apache-2.0, repository: internal}
+  status: available
+  supported_robot_classes: [legged]
+  tags: [terrain, heightfield, rough_relief, obstacles, experimental]
+  version: 0.1.0
+  size: {x: 6.0, y: 6.0, z: 0.6}
+  seed: 7
+  world_file: robot_lab_maps/maps/gait_rough_relief_room/worlds/gait_rough_relief_room.world
+  occupancy_map: robot_lab_maps/maps/gait_rough_relief_room/maps/map.pgm
 - id: gait_slip_patch
   name: Gait slip patch
   dimension: 3D

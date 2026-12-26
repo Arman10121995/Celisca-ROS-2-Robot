@@ -1639,6 +1639,11 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   - per-model terrain measurements. **Implemented 2026-12-26, rounds queued:** `terrain_relief_m` in each `gait.yaml`
     sets how far a foot may adapt (hexapod ±7.5 mm, octopod and centipede ±30 mm), and the world `gait_rough_relief`
     has 40 mm relief, which the hexapod must refuse ([scripts](docs/status/evidence/r106-gait-terrain-2026-12-26/)).
+    **Saved-map goals on relief, implemented 2026-12-26, rounds queued:** `gait_low_relief_room` (8 mm) and
+    `gait_rough_relief_room` (40 mm) put the relief in a 6 m walled room with four boxes, because the open relief
+    worlds gave the lidar nothing to map. The gait workload turns terrain mode on before Arm
+    (`qualify_gait_saved_map.py --terrain`, or the **Gait: adapt measured low relief** box in Experiments)
+    ([script](docs/status/evidence/r106-gait-terrain-nav-2026-12-26/)).
     **Recovery mission done 2026-11-20:** lateral pushes (60–100 N, 0.3 s, MuJoCo
     base force pulse now in `gait_simulator.launch.py`) trip the octopod's support-loss check, and the bounded recovery
     pauses, resumes in 1.3–1.6 s and finishes the walk (4/4 tripped pushes); the slip trigger itself was not reached

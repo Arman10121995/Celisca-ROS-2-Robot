@@ -390,8 +390,18 @@ class ExtensionWorkload(Node):
         if self.workflow=='aerial_swarm':self.aerial_tick();return
         if self.phase=='waiting' and self.runtime['ready']:
             if self.workflow=='marine' and (not self.aux or not self.aux['ready']):return
+            if self.spec.get('terrain'):
+                # The gait adapts its feet only in terrain mode, which has to be set before Arm.
+                age=self.runtime.get('terrain_wall_age_s')
+                if age is None or age>.5:return
+                self.send('terrain',enabled=True);self.transition('terrain');return
             self.send('arm');self.transition('arming')
+        elif self.phase=='terrain':
+            if self.runtime.get('terrain_enabled'):self.send('arm');self.transition('arming')
+            elif now-self.phase_at>10.:self.fail('Native terrain mode refused: '+str(self.runtime['reason']))
         elif self.phase=='arming' and self.runtime['enabled']:self.transition('armed')
+        elif self.phase=='arming' and self.spec.get('terrain') and str(self.runtime['reason']).startswith('Rejected'):
+            self.fail('Native terrain Arm refused: '+self.runtime['reason'])
         elif self.phase not in ('waiting','arming'):
             if self.task=='mapping':self.mapping_tick()
             else:self.navigation_tick()

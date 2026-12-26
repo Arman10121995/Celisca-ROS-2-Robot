@@ -25,6 +25,8 @@ def validate(document):
     if not math.isfinite(timeout) or not 30 <= timeout <= 900:
         raise ValueError('Extension workload timeout must be 30–900 wall seconds.')
     result = dict(document, timeout_s=timeout)
+    if 'terrain' in document and (workflow != 'gait' or type(document['terrain']) is not bool):
+        raise ValueError('Terrain adaptation is a boolean for gait workloads only.')
     if task == 'navigation':
         goals = document.get('goals')
         if not isinstance(goals, list) or not 1 <= len(goals) <= 32:
