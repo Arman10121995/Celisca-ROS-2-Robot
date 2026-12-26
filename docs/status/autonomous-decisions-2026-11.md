@@ -614,3 +614,5 @@ choices.
 | 12-25 | V4 | Recommend the 15° map for the G1 too | Its gait stalls uphill on the 25° map; 5/6 against 7/12 |
 | 12-26 | V13 | Refuse a localizer that the chosen mode does not start, instead of adding RTAB-Map to localization mode | The launch ran AMCL and logged RTAB-Map. RTAB-Map already runs in 3D SLAM mode; a clear refusal is better than a silent swap |
 | 12-26 | V13 | Set the SLAM mode's default perception to none | It named a costmap that this mode never runs, so the new check would have refused the default |
+| 12-26 | R9.3 | Count every run of a cell's newest round and show partly passed rounds as mixed | The matrix showed only the last indexed run, so a round with failures could appear as a pass |
+| 12-26 | R9.3 | Command slow robots within their speed limit (`--speed-scale`) and keep the drive screen's pass rule | TurtleBot3 and Stretch are limited to about 0.2 m/s, so half of 0.4 m/s was out of reach |

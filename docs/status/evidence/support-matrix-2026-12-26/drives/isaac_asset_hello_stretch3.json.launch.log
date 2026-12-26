@@ -1,0 +1,105 @@
+[INFO] [launch]: All log files can be found below /workspace/molar/robot_lab_runtime/ros/log/2026-12-26-00-57-24-364906-molar1-1782948
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [twist_mux-1]: process started with pid [1783048]
+[INFO] [robot_state_publisher-2]: process started with pid [1783050]
+[INFO] [isaac_spawner-3]: process started with pid [1783052]
+[INFO] [sensor_bridge-4]: process started with pid [1783054]
+[INFO] [urdf_pick_place.py-5]: process started with pid [1783056]
+[twist_mux-1] [INFO] [1798243047.034334765] [twist_mux]: Topic handler 'topics.joystick' subscribed to topic 'joy_vel': timeout = 0.500000s , priority = 99.
+[twist_mux-1] [INFO] [1798243047.035544546] [twist_mux]: Topic handler 'topics.keyboard' subscribed to topic 'key_vel': timeout = 0.500000s , priority = 90.
+[twist_mux-1] [INFO] [1798243047.036623675] [twist_mux]: Topic handler 'topics.navigation' subscribed to topic 'cmd_vel': timeout = 0.500000s , priority = 80.
+[robot_state_publisher-2] [WARN] [1798243047.040082975] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1798243047.041142553] [robot_state_publisher]: got segment base_imu
+[robot_state_publisher-2] [INFO] [1798243047.041702309] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1798243047.041725124] [robot_state_publisher]: got segment camera_accel_frame
+[robot_state_publisher-2] [INFO] [1798243047.041735556] [robot_state_publisher]: got segment camera_accel_optical_frame
+[robot_state_publisher-2] [INFO] [1798243047.041743811] [robot_state_publisher]: got segment camera_bottom_screw_frame
+[robot_state_publisher-2] [INFO] [1798243047.041751171] [robot_state_publisher]: got segment camera_color_frame
+[robot_state_publisher-2] [INFO] [1798243047.041758371] [robot_state_publisher]: got segment camera_color_optical_frame
+[robot_state_publisher-2] [INFO] [1798243047.041765891] [robot_state_publisher]: got segment camera_depth_frame
+[robot_state_publisher-2] [INFO] [1798243047.041773026] [robot_state_publisher]: got segment camera_depth_optical_frame
+[robot_state_publisher-2] [INFO] [1798243047.041780034] [robot_state_publisher]: got segment camera_gyro_frame
+[robot_state_publisher-2] [INFO] [1798243047.041786786] [robot_state_publisher]: got segment camera_gyro_optical_frame
+[robot_state_publisher-2] [INFO] [1798243047.041793410] [robot_state_publisher]: got segment camera_infra1_frame
+[robot_state_publisher-2] [INFO] [1798243047.041800289] [robot_state_publisher]: got segment camera_infra1_optical_frame
+[robot_state_publisher-2] [INFO] [1798243047.041807297] [robot_state_publisher]: got segment camera_infra2_frame
+[robot_state_publisher-2] [INFO] [1798243047.041814401] [robot_state_publisher]: got segment camera_infra2_optical_frame
+[robot_state_publisher-2] [INFO] [1798243047.041821409] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1798243047.041828960] [robot_state_publisher]: got segment caster_link
+[robot_state_publisher-2] [INFO] [1798243047.041835680] [robot_state_publisher]: got segment gripper_camera_bottom_screw_frame
+[robot_state_publisher-2] [INFO] [1798243047.041843104] [robot_state_publisher]: got segment gripper_camera_color_frame
+[robot_state_publisher-2] [INFO] [1798243047.041850400] [robot_state_publisher]: got segment gripper_camera_color_optical_frame
+[robot_state_publisher-2] [INFO] [1798243047.041857407] [robot_state_publisher]: got segment gripper_camera_depth_frame
+[robot_state_publisher-2] [INFO] [1798243047.041864607] [robot_state_publisher]: got segment gripper_camera_depth_optical_frame
+[robot_state_publisher-2] [INFO] [1798243047.041871487] [robot_state_publisher]: got segment gripper_camera_infra1_frame
+[robot_state_publisher-2] [INFO] [1798243047.041878463] [robot_state_publisher]: got segment gripper_camera_infra1_optical_frame
+[robot_state_publisher-2] [INFO] [1798243047.041885886] [robot_state_publisher]: got segment gripper_camera_infra2_frame
+[robot_state_publisher-2] [INFO] [1798243047.041892894] [robot_state_publisher]: got segment gripper_camera_infra2_optical_frame
+[robot_state_publisher-2] [INFO] [1798243047.041899966] [robot_state_publisher]: got segment gripper_camera_link
+[robot_state_publisher-2] [INFO] [1798243047.041906974] [robot_state_publisher]: got segment laser
+[robot_state_publisher-2] [INFO] [1798243047.041914141] [robot_state_publisher]: got segment link_arm_l0
+[robot_state_publisher-2] [INFO] [1798243047.041921021] [robot_state_publisher]: got segment link_arm_l1
+[robot_state_publisher-2] [INFO] [1798243047.041927805] [robot_state_publisher]: got segment link_arm_l2
+[robot_state_publisher-2] [INFO] [1798243047.041934525] [robot_state_publisher]: got segment link_arm_l3
+[robot_state_publisher-2] [INFO] [1798243047.041941820] [robot_state_publisher]: got segment link_arm_l4
+[robot_state_publisher-2] [INFO] [1798243047.041949532] [robot_state_publisher]: got segment link_aruco_d405
+[robot_state_publisher-2] [INFO] [1798243047.041956796] [robot_state_publisher]: got segment link_aruco_fingertip_left
+[robot_state_publisher-2] [INFO] [1798243047.041963804] [robot_state_publisher]: got segment link_aruco_fingertip_right
+[robot_state_publisher-2] [INFO] [1798243047.041970843] [robot_state_publisher]: got segment link_aruco_inner_wrist
+[robot_state_publisher-2] [INFO] [1798243047.041978043] [robot_state_publisher]: got segment link_aruco_left_base
+[robot_state_publisher-2] [INFO] [1798243047.041985371] [robot_state_publisher]: got segment link_aruco_right_base
+[robot_state_publisher-2] [INFO] [1798243047.041992187] [robot_state_publisher]: got segment link_aruco_shoulder
+[robot_state_publisher-2] [INFO] [1798243047.041999258] [robot_state_publisher]: got segment link_aruco_top_wrist
+[robot_state_publisher-2] [INFO] [1798243047.042006170] [robot_state_publisher]: got segment link_grasp_center
+[robot_state_publisher-2] [INFO] [1798243047.042013018] [robot_state_publisher]: got segment link_gripper_finger_left
+[robot_state_publisher-2] [INFO] [1798243047.042020058] [robot_state_publisher]: got segment link_gripper_finger_right
+[robot_state_publisher-2] [INFO] [1798243047.042075256] [robot_state_publisher]: got segment link_gripper_fingertip_left
+[robot_state_publisher-2] [INFO] [1798243047.042086967] [robot_state_publisher]: got segment link_gripper_fingertip_right
+[robot_state_publisher-2] [INFO] [1798243047.042094551] [robot_state_publisher]: got segment link_gripper_s3_body
+[robot_state_publisher-2] [INFO] [1798243047.042101975] [robot_state_publisher]: got segment link_head
+[robot_state_publisher-2] [INFO] [1798243047.042108950] [robot_state_publisher]: got segment link_head_nav_cam
+[robot_state_publisher-2] [INFO] [1798243047.042116214] [robot_state_publisher]: got segment link_head_pan
+[robot_state_publisher-2] [INFO] [1798243047.042123222] [robot_state_publisher]: got segment link_head_tilt
+[robot_state_publisher-2] [INFO] [1798243047.042131094] [robot_state_publisher]: got segment link_left_wheel
+[robot_state_publisher-2] [INFO] [1798243047.042138389] [robot_state_publisher]: got segment link_lift
+[robot_state_publisher-2] [INFO] [1798243047.042145653] [robot_state_publisher]: got segment link_mast
+[robot_state_publisher-2] [INFO] [1798243047.042152789] [robot_state_publisher]: got segment link_right_wheel
+[robot_state_publisher-2] [INFO] [1798243047.042159957] [robot_state_publisher]: got segment link_wrist_pitch
+[robot_state_publisher-2] [INFO] [1798243047.042167124] [robot_state_publisher]: got segment link_wrist_quick_connect
+[robot_state_publisher-2] [INFO] [1798243047.042174612] [robot_state_publisher]: got segment link_wrist_roll
+[robot_state_publisher-2] [INFO] [1798243047.042181396] [robot_state_publisher]: got segment link_wrist_yaw
+[robot_state_publisher-2] [INFO] [1798243047.042188276] [robot_state_publisher]: got segment link_wrist_yaw_bottom
+[robot_state_publisher-2] [INFO] [1798243047.042195379] [robot_state_publisher]: got segment respeaker_base
+[sensor_bridge-4] [WARN] [1798243047.491158774] [isaac_sensor_bridge]: Isaac Sim Python API not available. Sensor bridge running in offline mode.
+[urdf_pick_place.py-5] WARNING: Geom with duplicate name 'caster_link_contact_0' encountered in URDF, creating an unnamed geom.
+[isaac_spawner-3] [INFO] [1798243048.713554222] [isaac_spawner]: URDF written to /workspace/molar/robot_lab_runtime/tmp/tmplow_p90q.urdf
+[isaac_spawner-3] [INFO] [1798243048.739779138] [isaac_spawner]: World 'nav_empty.world': 9 static shape(s) for Isaac, 0 skipped
+[isaac_spawner-3] [INFO] [1798243048.741474629] [isaac_spawner]: Launching Isaac runtime: /workspace/molar/installs/IsaacSim-6.0.1/_build/linux-aarch64/release/python.sh /workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_isaac/lib/python3.10/site-packages/robot_lab_isaac/isaac_runtime.py (gui=False)
+[isaac_spawner-3] [INFO] [1798243048.742225418] [isaac_spawner]: Isaac runtime LD_PRELOAD: /workspace/molar/installs/IsaacSim-6.0.1/_build/linux-aarch64/release/extsDeprecated/omni.isaac.ml_archive/pip_prebundle/nvidia/nvjitlink/lib/libnvJitLink.so.12 /lib/aarch64-linux-gnu/libgomp.so.1
+[isaac_spawner-3] [INFO] [1798243068.591330999] [isaac_spawner]: Isaac runtime: World shapes created: 9 box
+[isaac_spawner-3] [INFO] [1798243068.735513543] [isaac_spawner]: Isaac runtime: Default lighting added: ['/World/robot_lab_lights/dome', '/World/robot_lab_lights/sun']
+[isaac_spawner-3] [INFO] [1798243074.220873542] [isaac_spawner]: Isaac runtime: Wheel velocity drives: ['/World/Physics/joint_left_wheel', '/World/Physics/joint_right_wheel']
+[isaac_spawner-3] [INFO] [1798243074.245718284] [isaac_spawner]: Isaac runtime: Source collider friction (min combine): {'caster_link': 1, 'link_gripper_fingertip_right': 1, 'link_gripper_fingertip_left': 1}
+[isaac_spawner-3] [INFO] [1798243074.299445383] [isaac_spawner]: Isaac runtime: Driven rotary joint followers with a mimic: ['joint_gripper_finger_left']
+[isaac_spawner-3] [INFO] [1798243074.301356930] [isaac_spawner]: Isaac runtime: Passive caster bearing joints: []
+[isaac_spawner-3] [INFO] [1798243075.585441250] [isaac_spawner]: Isaac runtime: Initial articulation pose (array([-0.5  , -0.5  ,  0.006], dtype=float32), array([1., 0., 0., 0.], dtype=float32)); root body base_link; URDF offset [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0]]
+[isaac_spawner-3] [INFO] [1798243075.593839765] [isaac_spawner]: Isaac runtime ready (dofs=['joint_right_wheel', 'joint_left_wheel', 'joint_lift', 'joint_head_pan', 'joint_arm_l3', 'joint_head_tilt', 'joint_arm_l2', 'joint_arm_l1', 'joint_arm_l0', 'joint_wrist_yaw', 'joint_wrist_pitch', 'joint_wrist_roll', 'joint_gripper_finger_right', 'joint_gripper_finger_left'])
+[isaac_spawner-3] [INFO] [1798243075.594592186] [isaac_spawner]: Isaac runtime: Traced links ['link_gripper_finger_right', 'link_wrist_roll'] (missing [])
+[isaac_spawner-3] [INFO] [1798243075.595280162] [isaac_spawner]: Isaac runtime: Scan: 640 rays every 12 steps from offset [0.004, 0.0, 0.1664] of 'base_link' (root body 'base_link'); 37 robot bodies ignored
+[isaac_spawner-3] [INFO] [1798243075.714319768] [isaac_spawner]: Isaac runtime: RGB-D camera /World/Geometry/base_link/link_mast/link_head/link_head_pan/link_head_tilt/camera_bottom_screw_frame/camera_link/camera_color_frame/robot_lab_rgbd: 320x240 every 12 steps
+[isaac_spawner-3] [INFO] [1798243075.811364482] [isaac_spawner]: Isaac runtime: RGB-D camera /World/Geometry/base_link/link_mast/link_lift/link_arm_l4/link_arm_l3/link_arm_l2/link_arm_l1/link_arm_l0/link_wrist_yaw/link_wrist_yaw_bottom/link_wrist_pitch/link_wrist_roll/link_gripper_s3_body/gripper_camera_bottom_screw_frame/gripper_camera_link/gripper_camera_color_frame/robot_lab_wrist_rgbd: 424x240 every 12 steps
+[isaac_spawner-3] [INFO] [1798243075.816590983] [isaac_spawner]: Isaac runtime: Headless rendering every 12 physics steps; physics dt remains 0.016667 s
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [urdf_pick_place.py-5]: sending signal 'SIGINT' to process[urdf_pick_place.py-5]
+[INFO] [sensor_bridge-4]: sending signal 'SIGINT' to process[sensor_bridge-4]
+[INFO] [isaac_spawner-3]: sending signal 'SIGINT' to process[isaac_spawner-3]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [twist_mux-1]: sending signal 'SIGINT' to process[twist_mux-1]
+[robot_state_publisher-2] [INFO] [1798243121.026459909] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[twist_mux-1] [INFO] [1798243121.032354162] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 1783050]
+[INFO] [twist_mux-1]: process has finished cleanly [pid 1783048]
+[INFO] [sensor_bridge-4]: process has finished cleanly [pid 1783054]
+[INFO] [urdf_pick_place.py-5]: process has finished cleanly [pid 1783056]
+[isaac_spawner-3] [INFO] [1798243122.681585357] [isaac_spawner]: Isaac runtime stopped (graceful)
+[INFO] [isaac_spawner-3]: process has finished cleanly [pid 1783052]

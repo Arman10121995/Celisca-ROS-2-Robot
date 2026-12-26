@@ -56,6 +56,8 @@ class SupportCell:
     limitations: list = field(default_factory=list)
     notes: str = ''
     steering_mode: str = ''
+    round_runs: int = 0
+    round_passed: int = 0
 
     def to_dict(self):
         return asdict(self)
@@ -72,6 +74,11 @@ class ReleaseGate:
 
     def to_dict(self):
         return asdict(self)
+
+
+def round_of(record):
+    """The repeats of one cell measured together: same date, revision and folder."""
+    return record.get('date'),record.get('revision'),str(Path(record['report']).parent)
 
 
 def flatten_tasks(tasks):
@@ -564,6 +571,32 @@ class SupportMatrixFramework:
         path = Path(value)
         return path if path.is_absolute() else self.root/path
 
+    def _verified_result(self,cell,record):
+        """Check one record's provenance and hashes, then recompute its screen."""
+        if not record.get('revision') or not record.get('source_hashes') or not record.get('scope'):
+            raise ValueError('Missing source provenance or measured scope')
+        sources = self.path(record['source_hashes'])
+        if not sources.is_file() or not json.loads(sources.read_text()):
+            raise ValueError('Missing source-hash manifest')
+        if record.get('source_hashes_sha256') and hashlib.sha256(sources.read_bytes()).hexdigest() != record['source_hashes_sha256']:
+            raise ValueError('Source manifest hash mismatch')
+        payload = self.path(record['report']).read_bytes()
+        if hashlib.sha256(payload).hexdigest()!=record.get('sha256'):
+            raise ValueError('Report hash mismatch')
+        report = json.loads(payload)
+        for key, expected in (('robot', cell.robot_id), ('map', cell.environment_id), ('backend', cell.simulator)):
+            if key in report and report[key] != expected:
+                raise ValueError('Report identity does not match the indexed '+key)
+        observed = report.get('drive_configuration')
+        if cell.steering_mode and observed is not None:
+            configuration = observed.get('configuration', {})
+            if (observed.get('passed') is not True
+                or observed.get('expected_mode') != cell.steering_mode
+                or configuration.get('steering_mode') != cell.steering_mode
+                or configuration.get('type') != 'four_wheel_steer'):
+                raise ValueError('Measured drive configuration does not match the indexed steering mode')
+        return measured_result(report,record['report_kind'])
+
     def _determine_support_level(self,cell):
         key = (cell.robot_id,cell.environment_id,cell.simulator,cell.task_type,cell.steering_mode)
         matches = [r for r in self.records if tuple(r.get(k,'') for k in (
@@ -574,38 +607,20 @@ class SupportMatrixFramework:
             return
         # The index keeps individual repeats/negative results. A failing latest
         # record stays visible rather than being hidden by an earlier success.
+        # Every repeat of the newest round counts, so the order of its seeds
+        # cannot turn one success of three into a pass.
         record = matches[-1]
+        repeats = [r for r in matches if round_of(r)==round_of(record)]
         try:
-            if not record.get('revision') or not record.get('source_hashes') or not record.get('scope'):
-                raise ValueError('Missing source provenance or measured scope')
-            sources = self.path(record['source_hashes'])
-            if not sources.is_file() or not json.loads(sources.read_text()):
-                raise ValueError('Missing source-hash manifest')
-            if record.get('source_hashes_sha256') and hashlib.sha256(sources.read_bytes()).hexdigest() != record['source_hashes_sha256']:
-                raise ValueError('Source manifest hash mismatch')
-            report_file = self.path(record['report'])
-            payload = report_file.read_bytes()
-            if hashlib.sha256(payload).hexdigest()!=record.get('sha256'):
-                raise ValueError('Report hash mismatch')
-            report = json.loads(payload)
-            for key, expected in (('robot', cell.robot_id), ('map', cell.environment_id), ('backend', cell.simulator)):
-                if key in report and report[key] != expected:
-                    raise ValueError('Report identity does not match the indexed '+key)
-            observed = report.get('drive_configuration')
-            if cell.steering_mode and observed is not None:
-                configuration = observed.get('configuration', {})
-                if (observed.get('passed') is not True
-                    or observed.get('expected_mode') != cell.steering_mode
-                    or configuration.get('steering_mode') != cell.steering_mode
-                    or configuration.get('type') != 'four_wheel_steer'):
-                    raise ValueError('Measured drive configuration does not match the indexed steering mode')
-            passed = measured_result(report,record['report_kind'])
+            results = [self._verified_result(cell,r) for r in repeats]
         except (OSError,ValueError,KeyError,TypeError) as exc:
             cell.limitations = [f'Unverified artifact: {exc}']
             return
+        cell.round_runs,cell.round_passed = len(results),sum(results)
+        passed = all(results)
         cell.evidence_level = EvidenceLevel.RUNTIME_EVIDENCE
         cell.support_level = SupportLevel.PARTIALLY_SUPPORTED if passed else SupportLevel.EXPERIMENTAL
-        cell.test_result = 'passed_screen' if passed else 'failed_screen'
+        cell.test_result = 'passed_screen' if passed else 'mixed_screen' if any(results) else 'failed_screen'
         cell.revision,cell.last_tested = record['revision'],record.get('date','')
         cell.artifacts = [record['report'],record['source_hashes']]
         cell.notes = record['scope']
@@ -665,10 +680,12 @@ def main():
     output.write_text(json.dumps(report,indent=2)+'\n')
     lines = ['# Measured support screens','',report['qualification'],'',
              'Unlisted combinations are untested. No row establishes full mission support.','',
-             '| Robot | Map | Backend | Task / pattern | Result |','|---|---|---|---|---|']
+             '| Robot | Map | Backend | Task / pattern | Result | Newest round |',
+             '|---|---|---|---|---|---|']
     for cell in report['support_cells']:
         lines.append(f"| {cell['robot_id']} | {cell['environment_id']} | {cell['simulator']} | "
-                     f"{cell['task_type']} / {cell['steering_mode']} | {cell['test_result']} |")
+                     f"{cell['task_type']} / {cell['steering_mode']} | {cell['test_result']} | "
+                     f"{cell['round_passed']}/{cell['round_runs']} |")
     lines.extend(['','Full release blockers:',''])
     lines.extend(f'- {issue}' for gate in report['release_gates'].values() for issue in gate['blocking_issues'])
     (args.out_directory/'support-matrix-current.md').write_text('\n'.join(lines)+'\n')

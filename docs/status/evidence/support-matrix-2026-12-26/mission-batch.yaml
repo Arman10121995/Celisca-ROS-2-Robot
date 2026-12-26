@@ -1,0 +1,2299 @@
+# Rounds of December 9-25 indexed by scripts/r9_3_index_missions.py; see README.md for what was left out.
+date: '2026-12-26'
+scope: Exact hashed named simulation screens; unlisted cells remain untested.
+source_files:
+- src/robot_lab_bringup/launch/simulated_robot.launch.py
+- src/robot_lab_bringup/config/sim_maps.yaml
+- src/robot_lab_robots/config/robots.yaml
+- src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py
+- src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
+- src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py
+groups:
+- reports:
+  - docs/status/evidence/r11-molar-sensors-2026-12-09/missions/molar_hri-*.json
+  date: '2026-12-09'
+  revision: 060c3be6 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 060c3be6
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. MOLAR HRI with both lidars, three
+    seeds. r11-molar-sensors-2026-12-09/'
+  limitations:
+  - Gazebo only; the simulated robot stays under 0.25 m/s
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: molar_hri
+    environment_id: celisca_floor_1_detailed
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/r11-molar-sensors-2026-12-09/missions/bumperbot-*.json
+  date: '2026-12-09'
+  revision: 060c3be6 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 060c3be6
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Regression run. r11-molar-sensors-2026-12-09/'
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_obstacle
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/r91-clean-host-2026-12-09/*_bumperbot_nav_obstacle.json
+  date: '2026-12-09'
+  revision: 474d4bfd (the commit that recorded the round; the container built HEAD, see the README)
+  hash_revision: 474d4bfd
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Inside a container built from scratch.
+    r91-clean-host-2026-12-09/'
+  limitations:
+  - One seed per simulator; headless
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+- reports:
+  - docs/status/evidence/r59-stretch-urdf-2026-12-19/results/isaac-nav.json
+  date: '2026-12-19'
+  revision: f2b64f38 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: f2b64f38
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Stretch 3 as first ported. r59-stretch-urdf-2026-12-19/results/'
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/r59-stretch-urdf-2026-12-19/results/isaac-drive.json
+  date: '2026-12-19'
+  revision: f2b64f38 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: f2b64f38
+  scope: Truth-measured /cmd_vel phases on nav_empty. r59-stretch-urdf-2026-12-19/results/
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: nav_empty
+    simulator: isaac
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/nav/isaac-seed?.json
+  date: '2026-12-19'
+  revision: 91fd2598 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 91fd2598
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Final Stretch 3 model, three seeds.
+    r59-stretch-grasp-2026-12-19/results/'
+  limitations:
+  - One map
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/checks/isaac-drive.json
+  date: '2026-12-19'
+  revision: 91fd2598 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 91fd2598
+  scope: Truth-measured /cmd_vel phases on nav_empty, final model. r59-stretch-grasp-2026-12-19/results/
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: nav_empty
+    simulator: isaac
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/r59-stretch-urdf-2026-12-19/results/pybullet-nav.json
+  date: '2026-12-19'
+  revision: f2b64f38 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: f2b64f38
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Stretch 3 as first ported. r59-stretch-urdf-2026-12-19/results/'
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/r59-stretch-urdf-2026-12-19/results/pybullet-drive.json
+  date: '2026-12-19'
+  revision: f2b64f38 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: f2b64f38
+  scope: Truth-measured /cmd_vel phases on nav_empty. r59-stretch-urdf-2026-12-19/results/
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/nav/pybullet-seed?.json
+  date: '2026-12-19'
+  revision: 91fd2598 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 91fd2598
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Final Stretch 3 model, three seeds.
+    r59-stretch-grasp-2026-12-19/results/'
+  limitations:
+  - One map
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/checks/pybullet-drive.json
+  date: '2026-12-19'
+  revision: 91fd2598 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 91fd2598
+  scope: Truth-measured /cmd_vel phases on nav_empty, final model. r59-stretch-grasp-2026-12-19/results/
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/missions/pybullet_*_nav_*.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Robots at the mass their description
+    authors; heading not checked for legged robots. p9-pybullet-source-mass-2026-12-23/results/'
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/missions/pybullet_rooms_office.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Cleaning job at the source mass, judged by cleaning_screen. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: pybullet
+    task_type: vacuum_rooms
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/missions/pybullet_spot.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Cleaning job at the source mass, judged by cleaning_screen. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: pybullet
+    task_type: vacuum_spot
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/missions/pybullet_zone_keepout.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Cleaning job at the source mass, judged by cleaning_screen. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: pybullet
+    task_type: vacuum_zone_keepout
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/round1/ackermann_car-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: ackermann_car
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/round1/anti_ackermann_car-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: anti_ackermann_car
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/round1/asset_turtlebot4_lite-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: asset_turtlebot4_lite
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/round1/asset_turtlebot4_standard-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: asset_turtlebot4_standard
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/round1/bumperbot-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/round1/four_wheel_steer_car-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: four_wheel_steer_car
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+    steering_mode: ackermann
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/round1/labbot-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: labbot
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/round1/mecanum_car-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: mecanum_car
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/round1/oomwoo-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/round1/rear_steer_car-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: rear_steer_car
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/repeat2/asset_turtlebot4_lite-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: asset_turtlebot4_lite
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/repeat2/asset_turtlebot4_standard-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: asset_turtlebot4_standard
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/repeat2/bumperbot-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/repeat2/lab_tracked-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: lab_tracked
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/repeat2/lab_tracked_articulated-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: lab_tracked_articulated
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/repeat2/oomwoo-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/repeat3/asset_turtlebot4_lite-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: asset_turtlebot4_lite
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/repeat3/asset_turtlebot4_standard-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: asset_turtlebot4_standard
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/repeat3/bumperbot-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/repeat3/lab_tracked-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: lab_tracked
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/repeat3/lab_tracked_articulated-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: lab_tracked_articulated
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-pybullet-source-mass-2026-12-23/results/repeat3/oomwoo-after.json
+  date: '2026-12-23'
+  revision: 122123b4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 122123b4
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-pybullet-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/missions/mujoco_*_nav_*.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Robots at the mass their description
+    authors; heading not checked for legged robots. p9-mujoco-source-mass-2026-12-23/results/'
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/missions/mujoco_rooms_office.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Cleaning job at the source mass, judged by cleaning_screen. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: mujoco
+    task_type: vacuum_rooms
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/missions/mujoco_spot.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Cleaning job at the source mass, judged by cleaning_screen. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: mujoco
+    task_type: vacuum_spot
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/missions/mujoco_zone_keepout.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Cleaning job at the source mass, judged by cleaning_screen. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: mujoco
+    task_type: vacuum_zone_keepout
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/round1/ackermann_car-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: ackermann_car
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/round1/anti_ackermann_car-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: anti_ackermann_car
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/round1/asset_anymal-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: asset_anymal
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: trained_policy_drive_anymal_walk_r2
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/round1/asset_husky-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: asset_husky
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/round1/asset_turtlebot3_burger-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: asset_turtlebot3_burger
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/round1/asset_turtlebot3_waffle-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: asset_turtlebot3_waffle
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/round1/asset_turtlebot4_lite-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: asset_turtlebot4_lite
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/round1/asset_turtlebot4_standard-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: asset_turtlebot4_standard
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/round1/bumperbot-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: bumperbot
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/round1/four_wheel_steer_car-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: four_wheel_steer_car
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+    steering_mode: ackermann
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/round1/lab_tracked-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: lab_tracked
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/round1/lab_tracked_articulated-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: lab_tracked_articulated
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/round1/labbot-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: labbot
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/round1/mecanum_car-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: mecanum_car
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/round1/oomwoo-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/round1/rear_steer_car-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: rear_steer_car
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/round1/unitree_go2w-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-mujoco-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: unitree_go2w
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: legged_policy_drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-isaac-source-mass-2026-12-23/results/missions/isaac_*_nav_*.json
+  date: '2026-12-23'
+  revision: 750f8ddc (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 750f8ddc
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Robots at the mass their description
+    authors; heading not checked for legged robots. p9-isaac-source-mass-2026-12-23/results/'
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+- reports:
+  - docs/status/evidence/p9-isaac-source-mass-2026-12-23/results/missions/isaac_rooms_office.json
+  date: '2026-12-23'
+  revision: 750f8ddc (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 750f8ddc
+  scope: Cleaning job at the source mass, judged by cleaning_screen. p9-isaac-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: isaac
+    task_type: vacuum_rooms
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/p9-isaac-source-mass-2026-12-23/results/missions/isaac_spot.json
+  date: '2026-12-23'
+  revision: 750f8ddc (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 750f8ddc
+  scope: Cleaning job at the source mass, judged by cleaning_screen. p9-isaac-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: isaac
+    task_type: vacuum_spot
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/p9-isaac-source-mass-2026-12-23/results/missions/isaac_zone_keepout.json
+  date: '2026-12-23'
+  revision: 750f8ddc (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 750f8ddc
+  scope: Cleaning job at the source mass, judged by cleaning_screen. p9-isaac-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_vacuum_mission.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: small_house
+    simulator: isaac
+    task_type: vacuum_zone_keepout
+  report_kind: cleaning_screen
+- reports:
+  - docs/status/evidence/p9-isaac-source-mass-2026-12-23/results/round1/ackermann_car-after.json
+  date: '2026-12-23'
+  revision: 750f8ddc (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 750f8ddc
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-isaac-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: ackermann_car
+    environment_id: nav_empty
+    simulator: isaac
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-isaac-source-mass-2026-12-23/results/round1/anti_ackermann_car-after.json
+  date: '2026-12-23'
+  revision: 750f8ddc (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 750f8ddc
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-isaac-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: anti_ackermann_car
+    environment_id: nav_empty
+    simulator: isaac
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-isaac-source-mass-2026-12-23/results/round1/asset_anymal-after.json
+  date: '2026-12-23'
+  revision: 750f8ddc (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 750f8ddc
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-isaac-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: asset_anymal
+    environment_id: nav_empty
+    simulator: isaac
+    task_type: trained_policy_drive_anymal_walk_r2
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-isaac-source-mass-2026-12-23/results/round1/oomwoo-after.json
+  date: '2026-12-23'
+  revision: 750f8ddc (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 750f8ddc
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-isaac-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: oomwoo
+    environment_id: nav_empty
+    simulator: isaac
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-isaac-source-mass-2026-12-23/results/round1/rear_steer_car-after.json
+  date: '2026-12-23'
+  revision: 750f8ddc (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 750f8ddc
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-isaac-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: rear_steer_car
+    environment_id: nav_empty
+    simulator: isaac
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-isaac-source-mass-2026-12-23/results/round1/unitree_go2w-after.json
+  date: '2026-12-23'
+  revision: 750f8ddc (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 750f8ddc
+  scope: Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-isaac-source-mass-2026-12-23/results/
+  limitations:
+  - One run per cell and round; flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: unitree_go2w
+    environment_id: nav_empty
+    simulator: isaac
+    task_type: legged_policy_drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/followup/asset_husky-?-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Drive phases on nav_empty with the final tyre friction, three runs. p9-mujoco-source-mass-2026-12-23/results/followup/
+  limitations:
+  - Flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: asset_husky
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/followup/asset_anymal-?-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: Drive phases on nav_empty, two runs. p9-mujoco-source-mass-2026-12-23/results/followup/
+  limitations:
+  - Flat map
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: asset_anymal
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: trained_policy_drive_anymal_walk_r2
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/followup/asset_husky-nav-after.json
+  date: '2026-12-23'
+  revision: da0f013e (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: da0f013e
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. 0.6 m robot radius. p9-mujoco-source-mass-2026-12-23/results/followup/'
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  identity:
+    robot_id: asset_husky
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/r52-go2-policy-2026-12-23/results/nav-mujoco-r3-?.json
+  date: '2026-12-23'
+  revision: 8adda005 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 8adda005
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Lab-trained policy r3 with spin_in_place;
+    heading not checked. r52-go2-policy-2026-12-23/results/'
+  limitations:
+  - Flat nav_obstacle only
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: trained_policy_navigation_go2_walk_r3
+- reports:
+  - docs/status/evidence/go2-moe-cts-walk-2026-12-23/results/nav-mujoco-?.json
+  - docs/status/evidence/go2-moe-cts-walk-2026-12-23/results/default-mujoco-1.json
+  date: '2026-12-23'
+  revision: 7c1bb6f4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 7c1bb6f4
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. go2_moe_cts, the default policy since
+    this round, with spin_in_place; heading not checked. go2-moe-cts-walk-2026-12-23/results/'
+  limitations:
+  - Flat nav_obstacle only
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/go2-moe-cts-walk-2026-12-23/results/mujoco-moe-cts.json
+  date: '2026-12-23'
+  revision: 7c1bb6f4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 7c1bb6f4
+  scope: Truth-measured /cmd_vel phases on nav_empty with go2_moe_cts. go2-moe-cts-walk-2026-12-23/results/
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: legged_policy_drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/r52-go2-policy-2026-12-23/results/nav-gazebo-r3-?.json
+  date: '2026-12-23'
+  revision: 8adda005 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 8adda005
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Lab-trained policy r3 with spin_in_place;
+    heading not checked. r52-go2-policy-2026-12-23/results/'
+  limitations:
+  - Flat nav_obstacle only
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: nav_obstacle
+    simulator: gazebo
+    task_type: trained_policy_navigation_go2_walk_r3
+- reports:
+  - docs/status/evidence/go2-moe-cts-walk-2026-12-23/results/nav-gazebo-?.json
+  - docs/status/evidence/go2-moe-cts-walk-2026-12-23/results/default-gazebo-1.json
+  date: '2026-12-23'
+  revision: 7c1bb6f4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 7c1bb6f4
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. go2_moe_cts, the default policy since
+    this round, with spin_in_place; heading not checked. go2-moe-cts-walk-2026-12-23/results/'
+  limitations:
+  - Flat nav_obstacle only
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: nav_obstacle
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/go2-moe-cts-walk-2026-12-23/results/gazebo-moe-cts.json
+  date: '2026-12-23'
+  revision: 7c1bb6f4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 7c1bb6f4
+  scope: Truth-measured /cmd_vel phases on nav_empty with go2_moe_cts. go2-moe-cts-walk-2026-12-23/results/
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: nav_empty
+    simulator: gazebo
+    task_type: legged_policy_drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/r52-go2-policy-2026-12-23/results/nav-isaac-r3-?.json
+  date: '2026-12-23'
+  revision: 8adda005 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 8adda005
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Lab-trained policy r3 with spin_in_place;
+    heading not checked. r52-go2-policy-2026-12-23/results/'
+  limitations:
+  - Flat nav_obstacle only
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: trained_policy_navigation_go2_walk_r3
+- reports:
+  - docs/status/evidence/go2-moe-cts-walk-2026-12-23/results/nav-isaac-?.json
+  - docs/status/evidence/go2-moe-cts-walk-2026-12-23/results/default-isaac-1.json
+  date: '2026-12-23'
+  revision: 7c1bb6f4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 7c1bb6f4
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. go2_moe_cts, the default policy since
+    this round, with spin_in_place; heading not checked. go2-moe-cts-walk-2026-12-23/results/'
+  limitations:
+  - Flat nav_obstacle only
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/go2-moe-cts-walk-2026-12-23/results/isaac-moe-cts.json
+  date: '2026-12-23'
+  revision: 7c1bb6f4 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 7c1bb6f4
+  scope: Truth-measured /cmd_vel phases on nav_empty with go2_moe_cts. go2-moe-cts-walk-2026-12-23/results/
+  limitations:
+  - One run per cell
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: nav_empty
+    simulator: isaac
+    task_type: legged_policy_drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round17/unitree_a1_isaac_generated_hills_legged_seed?.json
+  date: '2026-12-25'
+  revision: 35739464 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '35739464'
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round17/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  - Before the planner checked the path Nav2 returns
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_a1
+    environment_id: generated_hills_legged
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round17/unitree_a1_mujoco_generated_hills_legged_seed?.json
+  date: '2026-12-25'
+  revision: 35739464 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '35739464'
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round17/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  - Before the planner checked the path Nav2 returns
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_a1
+    environment_id: generated_hills_legged
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round19/unitree_a1_isaac_generated_hills_seed?.json
+  date: '2026-12-25'
+  revision: 35739464 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '35739464'
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round19/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  - Before the planner checked the path Nav2 returns
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_a1
+    environment_id: generated_hills
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round19/unitree_a1_mujoco_generated_hills_seed?.json
+  date: '2026-12-25'
+  revision: 35739464 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '35739464'
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round19/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  - Before the planner checked the path Nav2 returns
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_a1
+    environment_id: generated_hills
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round21/unitree_go2_gazebo_generated_hills_legged_seed?.json
+  date: '2026-12-25'
+  revision: 35739464 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '35739464'
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round21/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  - Before the planner checked the path Nav2 returns
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: generated_hills_legged
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round21/unitree_go2_isaac_generated_hills_legged_seed?.json
+  date: '2026-12-25'
+  revision: 35739464 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '35739464'
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round21/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  - Before the planner checked the path Nav2 returns
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: generated_hills_legged
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round21/unitree_go2_mujoco_generated_hills_legged_seed?.json
+  date: '2026-12-25'
+  revision: 35739464 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '35739464'
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round21/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  - Before the planner checked the path Nav2 returns
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: generated_hills_legged
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round22/unitree_b2_mujoco_generated_hills_legged_seed?.json
+  date: '2026-12-25'
+  revision: 35739464 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '35739464'
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round22/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  - Before the planner checked the path Nav2 returns
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_b2
+    environment_id: generated_hills_legged
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round23/unitree_a1_isaac_nav_obstacle_seed?.json
+  date: '2026-12-25'
+  revision: 35739464 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '35739464'
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round23/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  - Before the planner checked the path Nav2 returns
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_a1
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round23/unitree_a1_mujoco_nav_obstacle_seed?.json
+  date: '2026-12-25'
+  revision: 35739464 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '35739464'
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round23/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  - Before the planner checked the path Nav2 returns
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_a1
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round23/unitree_b2_mujoco_nav_obstacle_seed?.json
+  date: '2026-12-25'
+  revision: 35739464 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '35739464'
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round23/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  - Before the planner checked the path Nav2 returns
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_b2
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round23/unitree_go2_gazebo_nav_obstacle_seed?.json
+  date: '2026-12-25'
+  revision: 35739464 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '35739464'
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round23/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  - Before the planner checked the path Nav2 returns
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: nav_obstacle
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round23/unitree_go2_isaac_nav_obstacle_seed?.json
+  date: '2026-12-25'
+  revision: 35739464 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '35739464'
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round23/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  - Before the planner checked the path Nav2 returns
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round23/unitree_go2_mujoco_nav_obstacle_seed?.json
+  date: '2026-12-25'
+  revision: 35739464 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '35739464'
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round23/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  - Before the planner checked the path Nav2 returns
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round24/unitree_go2_gazebo_generated_hills_seed?.json
+  date: '2026-12-25'
+  revision: 35739464 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '35739464'
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round24/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  - Before the planner checked the path Nav2 returns
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: generated_hills
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round24/unitree_go2_mujoco_generated_hills_seed?.json
+  date: '2026-12-25'
+  revision: 35739464 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: '35739464'
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round24/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  - Before the planner checked the path Nav2 returns
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: generated_hills
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round29/unitree_g1_29dof_isaac_generated_hills_legged_seed?.json
+  date: '2026-12-25'
+  revision: 3735fd29 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 3735fd29
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round29/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_g1_29dof
+    environment_id: generated_hills_legged
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round29/unitree_g1_29dof_mujoco_generated_hills_legged_seed?.json
+  date: '2026-12-25'
+  revision: 3735fd29 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 3735fd29
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round29/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_g1_29dof
+    environment_id: generated_hills_legged
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round30a/unitree_go2_gazebo_generated_hills_legged_seed?.json
+  date: '2026-12-25'
+  revision: 3735fd29 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 3735fd29
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round30a/'
+  limitations:
+  - Eight fixed goal pairs, all 0.30-0.32 m from a blocked slope
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: generated_hills_legged
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round30a/unitree_go2_mujoco_generated_hills_legged_seed?.json
+  date: '2026-12-25'
+  revision: 3735fd29 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 3735fd29
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round30a/'
+  limitations:
+  - Eight fixed goal pairs, all 0.30-0.32 m from a blocked slope
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: generated_hills_legged
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round30b/unitree_go2_gazebo_generated_hills_legged_seed?.json
+  date: '2026-12-25'
+  revision: 3735fd29 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 3735fd29
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round30b/'
+  limitations:
+  - Eight fixed goal pairs, all 0.30-0.32 m from a blocked slope
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: generated_hills_legged
+    simulator: gazebo
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round30b/unitree_go2_mujoco_generated_hills_legged_seed?.json
+  date: '2026-12-25'
+  revision: 3735fd29 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 3735fd29
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round30b/'
+  limitations:
+  - Eight fixed goal pairs, all 0.30-0.32 m from a blocked slope
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: generated_hills_legged
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round31/unitree_go2_isaac_generated_hills_legged_seed?.json
+  date: '2026-12-25'
+  revision: 3735fd29 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 3735fd29
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round31/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: generated_hills_legged
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round31/unitree_go2_mujoco_generated_hills_legged_seed?.json
+  date: '2026-12-25'
+  revision: 3735fd29 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 3735fd29
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round31/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_go2
+    environment_id: generated_hills_legged
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round32/unitree_g1_29dof_isaac_generated_hills_legged_seed?.json
+  date: '2026-12-25'
+  revision: 3735fd29 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 3735fd29
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round32/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_g1_29dof
+    environment_id: generated_hills_legged
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round32/unitree_g1_29dof_mujoco_generated_hills_legged_seed?.json
+  date: '2026-12-25'
+  revision: 3735fd29 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 3735fd29
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round32/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_g1_29dof
+    environment_id: generated_hills_legged
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round33/unitree_a1_mujoco_generated_hills_seed?.json
+  date: '2026-12-25'
+  revision: 3735fd29 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 3735fd29
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round33/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_a1
+    environment_id: generated_hills
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round33/unitree_b2_mujoco_generated_hills_legged_seed?.json
+  date: '2026-12-25'
+  revision: 3735fd29 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 3735fd29
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round33/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_b2
+    environment_id: generated_hills_legged
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round34/unitree_g1_29dof_isaac_generated_hills_seed?.json
+  date: '2026-12-25'
+  revision: 3735fd29 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 3735fd29
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round34/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_g1_29dof
+    environment_id: generated_hills
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round34/unitree_g1_29dof_mujoco_generated_hills_seed?.json
+  date: '2026-12-25'
+  revision: 3735fd29 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: 3735fd29
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round34/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_g1_29dof
+    environment_id: generated_hills
+    simulator: mujoco
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round35/unitree_b2_isaac_generated_hills_legged_seed?.json
+  date: '2026-12-25'
+  revision: eea5c600 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: eea5c600
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round35/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_b2
+    environment_id: generated_hills_legged
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round35/unitree_b2_isaac_nav_obstacle_seed?.json
+  date: '2026-12-25'
+  revision: eea5c600 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: eea5c600
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round35/'
+  limitations:
+  - Goals differ between rounds even for one seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_b2
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round36/unitree_b2_isaac_generated_hills_legged_seed?.json
+  date: '2026-12-25'
+  revision: eea5c600 (the commit that recorded the round; it ran from the working tree committed there)
+  hash_revision: eea5c600
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the
+    round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round36/'
+  limitations:
+  - One fixed goal pair, three times
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_controller/src/any_pose_planner.cpp
+  - src/robot_lab_algorithms/robot_lab_algorithms/leg_odometry.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  identity:
+    robot_id: unitree_b2
+    environment_id: generated_hills_legged
+    simulator: isaac
+    task_type: navigation_mission
+- reports:
+  - docs/status/evidence/support-matrix-2026-12-26/drives/mujoco_asset_turtlebot3_burger.json
+  date: '2026-12-26'
+  revision: 5487962b plus the --speed-scale option of sim_drive_check.py
+  hash_revision: 5487962b
+  scope: Truth-measured /cmd_vel phases on nav_empty, forward commands scaled to 0.18 m/s. support-matrix-2026-12-26/
+  limitations:
+  - One run per cell
+  - Within the configured speed limit; the 0.4 m/s command of the earlier check exceeded it
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: asset_turtlebot3_burger
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/support-matrix-2026-12-26/drives/mujoco_asset_turtlebot3_waffle.json
+  date: '2026-12-26'
+  revision: 5487962b plus the --speed-scale option of sim_drive_check.py
+  hash_revision: 5487962b
+  scope: Truth-measured /cmd_vel phases on nav_empty, forward commands scaled to 0.18 m/s. support-matrix-2026-12-26/
+  limitations:
+  - One run per cell
+  - Within the configured speed limit; the 0.4 m/s command of the earlier check exceeded it
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: asset_turtlebot3_waffle
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/support-matrix-2026-12-26/drives/pybullet_asset_hello_stretch3.json
+  date: '2026-12-26'
+  revision: 5487962b plus the --speed-scale option of sim_drive_check.py
+  hash_revision: 5487962b
+  scope: Truth-measured /cmd_vel phases on nav_empty, forward commands scaled to 0.18 m/s. support-matrix-2026-12-26/
+  limitations:
+  - One run per cell
+  - Within the configured speed limit; the 0.4 m/s command of the earlier check exceeded it
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  report_kind: drive_screen
+- reports:
+  - docs/status/evidence/support-matrix-2026-12-26/drives/isaac_asset_hello_stretch3.json
+  date: '2026-12-26'
+  revision: 5487962b plus the --speed-scale option of sim_drive_check.py
+  hash_revision: 5487962b
+  scope: Truth-measured /cmd_vel phases on nav_empty, forward commands scaled to 0.18 m/s. support-matrix-2026-12-26/
+  limitations:
+  - One run per cell
+  - Within the configured speed limit; the 0.4 m/s command of the earlier check exceeded it
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: nav_empty
+    simulator: isaac
+    task_type: drive
+  report_kind: drive_screen

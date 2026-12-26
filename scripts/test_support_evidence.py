@@ -111,6 +111,24 @@ def test_pass_marker_does_not_override_failed_measurements(tmp_path,change):
     assert cell.support_level == module.SupportLevel.EXPERIMENTAL
 
 
+def test_newest_round_counts_every_repeat_whatever_their_order(tmp_path):
+    base = framework(tmp_path,measured_nav()).records[0]
+    failed = dict(measured_nav(),outcome='aborted')
+    (tmp_path/'failed.json').write_text(json.dumps(failed))
+    bad = dict(base,report='failed.json',sha256=hashlib.sha256((tmp_path/'failed.json').read_bytes()).hexdigest())
+    older = dict(bad,date='earlier')
+    for records,result,counts in (([older,base],'passed_screen',(1,1)),
+                                  ([bad,base],'mixed_screen',(1,2)),
+                                  ([base,bad],'mixed_screen',(1,2)),
+                                  ([dict(base,date='earlier'),bad],'failed_screen',(0,1))):
+        (tmp_path/'index.yaml').write_text(yaml.safe_dump({'records':records}))
+        matrix = module.SupportMatrixFramework(tmp_path/'index.yaml',root=tmp_path)
+        matrix.generate_support_matrix()
+        cell, = matrix.support_matrix.values()
+        assert cell.test_result==result and (cell.round_passed,cell.round_runs)==counts
+        assert (cell.support_level==module.SupportLevel.PARTIALLY_SUPPORTED)==(result=='passed_screen')
+
+
 def test_imported_world_xy_success_is_not_navigation_while_falling():
     report = measured_nav()
     report['body_height'] = dict(expected_floor_m=0., minimum_m=0., maximum_m=.01, samples=100)

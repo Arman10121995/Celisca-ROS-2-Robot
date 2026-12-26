@@ -5,7 +5,7 @@ derived from the same profiles and evidence the launch uses, never written by
 hand:
 
 * **measured** (●, green): at least one *passed* measured screen on the
-  selected simulator;
+  selected simulator (a round with failed repeats counts when one passed);
 * **experimental** (◐, amber): the robot runs and can be controlled there (a
   mode beyond Display, Drive in Display, or joint control) but nothing on that
   simulator has been measured;
@@ -37,16 +37,24 @@ MODE_NAMES = {'display': 'Display', 'loc': 'Localization', 'slam': 'SLAM', '3d_s
               'nav': 'Navigation', 'flight': 'Flight', 'marine': 'Marine', 'gait': 'Gait'}
 # Support-matrix task types -> the mode they exercise (drive and arm screens run in Display).
 TASK_MODES = {
-    'navigation': 'nav', 'navigation_mission': 'nav', 'trained_policy_navigation_go2_walk_r1': 'nav',
+    'navigation': 'nav', 'navigation_mission': 'nav',
     'localization': 'loc', 'slam': 'slam', 'slam_3d': '3d_slam', '3d_slam': '3d_slam', 'flight': 'flight',
     'teleoperation': 'display', 'drive': 'display', 'command_loss': 'display', 'car_course': 'display',
-    'legged_policy_drive': 'display', 'trained_policy_drive': 'display',
-    'trained_policy_drive_go2_walk_r2': 'display', 'camera_calibration': 'display',
+    'legged_policy_drive': 'display', 'camera_calibration': 'display',
     'gui_articulation': 'display', 'arm_cartesian': 'display', 'bounded_live_smoke': 'display',
 }
 CONTROL_KEYS = ('drive_in_display', 'articulation', 'arm_control', 'native_articulation', 'mobile_control_config',
                 'native_hand', 'marine_model', 'gait_model')
 ALL_SIMULATORS = ('gazebo', 'mujoco', 'pybullet', 'isaac')
+
+
+def mode_of_task(task_type):
+    """The launch mode a matrix task ran in; trained policies carry their name in the task type."""
+    if str(task_type).startswith('trained_policy_navigation'):
+        return 'nav'
+    if str(task_type).startswith('trained_policy_drive'):
+        return 'display'
+    return TASK_MODES.get(task_type)
 
 
 def workspace_root():
@@ -75,9 +83,10 @@ def load_measurements(profiles, root=None):
     matrix = _matrix_path(root)
     if matrix:
         for cell in json.loads(matrix.read_text()).get('support_cells', []):
-            mode = TASK_MODES.get(cell.get('task_type'))
+            mode = mode_of_task(cell.get('task_type'))
             if mode and cell.get('simulator'):
-                add(cell['robot_id'], cell['simulator'], mode, cell.get('test_result') == 'passed_screen',
+                add(cell['robot_id'], cell['simulator'], mode,
+                    cell.get('test_result') in ('passed_screen', 'mixed_screen'),
                     str(matrix.relative_to(root)))
     runtime = root / 'docs' / 'status' / 'asset-runtime-support.yaml'
     if runtime.is_file():

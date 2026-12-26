@@ -1,0 +1,38 @@
+[INFO] [launch]: All log files can be found below /workspace/molar/robot_lab_runtime/ros/log/2026-12-26-00-55-59-662903-molar1-1781734
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [twist_mux-1]: process started with pid [1781813]
+[INFO] [robot_state_publisher-2]: process started with pid [1781815]
+[INFO] [mujoco_spawner-3]: process started with pid [1781817]
+[twist_mux-1] [INFO] [1798242961.968740639] [twist_mux]: Topic handler 'topics.joystick' subscribed to topic 'joy_vel': timeout = 0.500000s , priority = 99.
+[twist_mux-1] [INFO] [1798242961.970706008] [twist_mux]: Topic handler 'topics.keyboard' subscribed to topic 'key_vel': timeout = 0.500000s , priority = 90.
+[twist_mux-1] [INFO] [1798242961.971139529] [twist_mux]: Topic handler 'topics.navigation' subscribed to topic 'cmd_vel': timeout = 0.500000s , priority = 80.
+[robot_state_publisher-2] [WARN] [1798242961.978280297] [kdl_parser]: The root link base_footprint has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-2] [INFO] [1798242961.978441859] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1798242961.978514336] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1798242961.978528768] [robot_state_publisher]: got segment base_scan
+[robot_state_publisher-2] [INFO] [1798242961.978537599] [robot_state_publisher]: got segment camera_depth_frame
+[robot_state_publisher-2] [INFO] [1798242961.978545951] [robot_state_publisher]: got segment camera_depth_optical_frame
+[robot_state_publisher-2] [INFO] [1798242961.978553983] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-2] [INFO] [1798242961.978561662] [robot_state_publisher]: got segment camera_rgb_frame
+[robot_state_publisher-2] [INFO] [1798242961.978569886] [robot_state_publisher]: got segment camera_rgb_optical_frame
+[robot_state_publisher-2] [INFO] [1798242961.978578526] [robot_state_publisher]: got segment caster_back_left_link
+[robot_state_publisher-2] [INFO] [1798242961.978586334] [robot_state_publisher]: got segment caster_back_right_link
+[robot_state_publisher-2] [INFO] [1798242961.978593757] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-2] [INFO] [1798242961.978601277] [robot_state_publisher]: got segment wheel_left_link
+[robot_state_publisher-2] [INFO] [1798242961.978609181] [robot_state_publisher]: got segment wheel_right_link
+[mujoco_spawner-3] [INFO] [1798242964.126716209] [mujoco_spawner]: MuJoCo: 7 collision proxy geom(s) moved to group 3 (viewer Rendering tab to show them).
+[mujoco_spawner-3] [INFO] [1798242964.197741085] [mujoco_spawner]: MuJoCo URDF import OK (all meshes staged).
+[mujoco_spawner-3] [INFO] [1798242964.276856871] [mujoco_spawner]: Joints: ['wheel_left_joint', 'wheel_right_joint']   lw=wheel_left_joint rw=wheel_right_joint
+[mujoco_spawner-3] [INFO] [1798242964.282270597] [mujoco_spawner]: MuJoCo model loaded: 4 bodies, 3 joints
+[mujoco_spawner-3] [INFO] [1798242964.283360094] [mujoco_spawner]: MuJoCo gui param=False (resolved=False), DISPLAY=:0 -> mode=DIRECT
+[mujoco_spawner-3] [INFO] [1798242964.284419608] [mujoco_spawner]: MuJoCo running headless (gui=False, viewer=True).
+[mujoco_spawner-3] [INFO] [1798242964.289924914] [mujoco_spawner]: MuJoCo spawner running.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [mujoco_spawner-3]: sending signal 'SIGINT' to process[mujoco_spawner-3]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [twist_mux-1]: sending signal 'SIGINT' to process[twist_mux-1]
+[robot_state_publisher-2] [INFO] [1798242995.545243751] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[twist_mux-1] [INFO] [1798242995.546730929] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 1781815]
+[INFO] [twist_mux-1]: process has finished cleanly [pid 1781813]
+[INFO] [mujoco_spawner-3]: process has finished cleanly [pid 1781817]

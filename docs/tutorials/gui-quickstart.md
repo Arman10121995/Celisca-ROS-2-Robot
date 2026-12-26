@@ -72,6 +72,9 @@ The marks come from the recorded evidence only: the generated support
 matrix, the installed robots' runtime screens and each profile's
 `measured_screens` (`robot_lab_utils/robot_status.py`). A measured mark is a
 named screen on one setup, not a guarantee for every world.
+It also covers rounds in which only some runs passed; the
+[support matrix](../status/evidence/support-matrix-2026-12-26/README.md)
+shows how many.
 
 ## Configure, review, then control
 

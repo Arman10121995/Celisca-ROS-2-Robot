@@ -176,6 +176,8 @@ def main():
                         help="Stop publishing after the final moving phase")
     parser.add_argument("--command-loss-duration", type=float, default=3.0,
                         help="Seconds to measure motion after publisher loss")
+    parser.add_argument("--speed-scale", type=float, default=1.0,
+                        help="Scale the forward commands, for a robot whose limit is below 0.4 m/s")
     parser.add_argument("--strafe", action="store_true",
                         help="Also command 0.3 m/s lateral velocity")
     parser.add_argument("--hold-spin", type=float, default=0.0, metavar="SECONDS",
@@ -186,9 +188,12 @@ def main():
     parser.add_argument("--timeout", type=float, default=240.0)
     parser.add_argument("--warmup", type=float, default=3.0)
     args = parser.parse_args()
+    if not 0.0 < args.speed_scale <= 1.0:
+        parser.error("--speed-scale must be above 0 and at most 1")
     rclpy.init()
     node = DriveCheck(args.odom, args.cmd_topic, args.phase_clock)
-    result = {"odom": args.odom, "cmd_topic": args.cmd_topic, "phase_clock": args.phase_clock, "phases": []}
+    result = {"odom": args.odom, "cmd_topic": args.cmd_topic, "phase_clock": args.phase_clock,
+              "speed_scale": args.speed_scale, "phases": []}
     if not node.wait_for_odom(args.timeout):
         result["error"] = "no odometry on %s" % args.odom
     else:
@@ -205,6 +210,7 @@ def main():
                                     for i in range(windows)] + [PHASES[-1]]
         for phase in phases:
             name, vx, wz, duration = phase[:4]
+            vx *= args.speed_scale
             vy = phase[4] if len(phase) > 4 else 0.0
             measured = node.run_phase(vx, wz, duration, vy=vy)
             result["phases"].append({"phase": name, "command": [vx, wz],

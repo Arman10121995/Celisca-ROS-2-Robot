@@ -208,12 +208,13 @@ The arm relay and pick-and-place node stopped cleanly on the last repeat.
 The Gazebo wrapper required SIGTERM.
 [Workcell results](evidence/r57-mesh-payload-2026-12-07/README.md#gazebo-fortress).
 
-December 9 release evidence. The December 8 support matrix records 386
-measured robot, map, backend and task screens. The clean-container run at
+December 26 release evidence. The support matrix has 439 robot, map, backend
+and task cells: 407 passed, 13 mixed, 18 failed and 1 not tested. It now
+counts every run of a cell's newest round. The December 9 clean-container run at
 `41cd4d97` reproduced the golden comparison and observed Bumperbot missions
 on MuJoCo, Gazebo and Isaac. The seven measured tutorials explain each
 protocol and its limits. Full release coverage remains open in the roadmap.
-[Support matrix](evidence/support-matrix-2026-12-08/README.md) · [Container report](evidence/r91-clean-host-2026-12-09/README.md) · [Comparison tutorials](../tutorials/README.md#measured-comparisons).
+[Support matrix](evidence/support-matrix-2026-12-26/README.md) · [Container report](evidence/r91-clean-host-2026-12-09/README.md) · [Comparison tutorials](../tutorials/README.md#measured-comparisons).
 
 December 3 Codex: **R14.3 experimental Gazebo Harmonic Display.** The
 normal GUI opened the installed F100 in the short-block workcell. Open and

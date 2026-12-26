@@ -30,6 +30,21 @@ def evidence(tmp_path):
     return rs.load_measurements(profiles(), root=tmp_path)
 
 
+@pytest.mark.parametrize('task,result,mode,passed', [
+    ('trained_policy_navigation_go2_walk_r3', 'passed_screen', 'nav', True),
+    ('trained_policy_drive_anymal_walk_r2', 'passed_screen', 'display', True),
+    ('navigation_mission', 'mixed_screen', 'nav', True),
+    ('navigation_mission', 'failed_screen', 'nav', False),
+])
+def test_matrix_cells_become_mode_measurements(tmp_path, task, result, mode, passed):
+    folder = tmp_path / 'docs' / 'status' / 'evidence' / 'support-matrix-2026-01-01'
+    folder.mkdir(parents=True)
+    (folder / 'support-matrix-current.json').write_text(json.dumps(dict(support_cells=[
+        dict(robot_id='measured_bot', simulator='isaac', task_type=task, test_result=result)])))
+    found = rs.load_measurements({}, root=tmp_path)
+    assert found['measured_bot'][('isaac', mode)]['passed'] is passed
+
+
 def test_tiers_follow_evidence_and_capabilities(evidence):
     p = profiles()
     gazebo = rs.classify('measured_bot', p['measured_bot'], 'gazebo', evidence)
