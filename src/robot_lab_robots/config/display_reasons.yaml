@@ -496,6 +496,8 @@ asset_r2_description_r2c_sim_upperbody_control:
     body with lab servos (experimental) (asset_r2_description_r2c5_dynamics).'
 asset_val_description_valkyrie_A:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_val_description_valkyrie_sim
   facts:
     actuators: {}
     floating: null
@@ -509,9 +511,13 @@ asset_val_description_valkyrie_A:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Complete simulation assembly with lab servos, hung by the pelvis (experimental)
+    (asset_val_description_valkyrie_sim).'
 asset_val_description_valkyrie_A_arm_mass_sims:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_val_description_valkyrie_sim
   facts:
     actuators: {}
     floating: null
@@ -525,9 +531,13 @@ asset_val_description_valkyrie_A_arm_mass_sims:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Complete simulation assembly with lab servos, hung by the pelvis (experimental)
+    (asset_val_description_valkyrie_sim).'
 asset_val_description_valkyrie_B:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_val_description_valkyrie_sim
   facts:
     actuators: {}
     floating: null
@@ -541,9 +551,13 @@ asset_val_description_valkyrie_B:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Complete simulation assembly with lab servos, hung by the pelvis (experimental)
+    (asset_val_description_valkyrie_sim).'
 asset_val_description_valkyrie_B_arm_mass_sims:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_val_description_valkyrie_sim
   facts:
     actuators: {}
     floating: null
@@ -557,9 +571,13 @@ asset_val_description_valkyrie_B_arm_mass_sims:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Complete simulation assembly with lab servos, hung by the pelvis (experimental)
+    (asset_val_description_valkyrie_sim).'
 asset_val_description_valkyrie_C:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_val_description_valkyrie_sim
   facts:
     actuators: {}
     floating: null
@@ -573,9 +591,13 @@ asset_val_description_valkyrie_C:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Complete simulation assembly with lab servos, hung by the pelvis (experimental)
+    (asset_val_description_valkyrie_sim).'
 asset_val_description_valkyrie_C_arm_mass_sims:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_val_description_valkyrie_sim
   facts:
     actuators: {}
     floating: null
@@ -589,9 +611,13 @@ asset_val_description_valkyrie_C_arm_mass_sims:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Complete simulation assembly with lab servos, hung by the pelvis (experimental)
+    (asset_val_description_valkyrie_sim).'
 asset_val_description_valkyrie_D:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_val_description_valkyrie_sim
   facts:
     actuators: {}
     floating: null
@@ -605,9 +631,13 @@ asset_val_description_valkyrie_D:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Complete simulation assembly with lab servos, hung by the pelvis (experimental)
+    (asset_val_description_valkyrie_sim).'
 asset_val_description_valkyrie_D_arm_mass_sims:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_val_description_valkyrie_sim
   facts:
     actuators: {}
     floating: null
@@ -621,25 +651,13 @@ asset_val_description_valkyrie_D_arm_mass_sims:
     unlimited: 0
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
-asset_val_description_valkyrie_sim:
-  code: needs_locomotion_policy
-  facts:
-    actuators: {}
-    floating: null
-    format: urdf
-    joints: 59
-    legs: 14
-    placeholder_limits: 0
-    ros2_control: false
-    rotors: 0
-    transmissions: 0
-    unlimited: 1
-    wheels: 0
-  reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Complete simulation assembly with lab servos, hung by the pelvis (experimental)
+    (asset_val_description_valkyrie_sim).'
 asset_val_description_valkyrie_sim_angled_legj1s:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_val_description_valkyrie_sim
   facts:
     actuators: {}
     floating: null
@@ -653,9 +671,13 @@ asset_val_description_valkyrie_sim_angled_legj1s:
     unlimited: 1
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Complete simulation assembly with lab servos, hung by the pelvis (experimental)
+    (asset_val_description_valkyrie_sim).'
 asset_val_description_valkyrie_sim_arm_mass_sims:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_val_description_valkyrie_sim
   facts:
     actuators: {}
     floating: null
@@ -669,9 +691,13 @@ asset_val_description_valkyrie_sim_arm_mass_sims:
     unlimited: 1
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Complete simulation assembly with lab servos, hung by the pelvis (experimental)
+    (asset_val_description_valkyrie_sim).'
 asset_val_description_valkyrie_sim_gazebo_sync:
   code: needs_locomotion_policy
+  controllable_variants:
+  - asset_val_description_valkyrie_sim
   facts:
     actuators: {}
     floating: null
@@ -685,7 +711,9 @@ asset_val_description_valkyrie_sim_gazebo_sync:
     unlimited: 1
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
-    for exactly this model; none is provisioned. Joint jogging alone would let it fall.'
+    for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
+    this family (a different source model): Complete simulation assembly with lab servos, hung by the pelvis (experimental)
+    (asset_val_description_valkyrie_sim).'
 menagerie_agility_cassie:
   code: needs_locomotion_policy
   controllable_variants:

@@ -848,6 +848,94 @@ robots:
         rightPinkyPitch2: {mode: position, lower: 0.0, upper: 1.658, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
         rightPinkyPitch3: {mode: position, lower: 0.0, upper: 1.92, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
       couplings: {}
+  # NASA Valkyrie (valkyrie_sim), complete, hung by its pelvis as from a gantry
+  # (R3.6, 2026-12-26). It has no balance controller, so fixed_base holds the
+  # pelvis 1.4 m up, with the soles about 0.2 m above the floor. Every limited
+  # joint gets a lab servo at its source effort; the head lidar's spin joint has
+  # no source limit and turns freely. Torso pitch is the one joint gravity can
+  # overload: 153 N m against 150 at full lean with both arms forward.
+  asset_val_description_valkyrie_sim:
+    type: arm
+    features: [articulated_arm, joint_control]
+    implementation_state: experimental
+    validation_state: pending
+    articulation:
+      schema: robot_lab.urdf_articulation.v1
+      panel: arm
+      home: {torsoYaw: 0.0, torsoPitch: 0.0, torsoRoll: 0.0, lowerNeckPitch: 0.0, neckYaw: 0.0, upperNeckPitch: 0.0,
+        rightShoulderPitch: 0.0, rightShoulderRoll: 0.0, rightShoulderYaw: 0.0, rightElbowPitch: 0.0, rightForearmYaw: 0.0,
+        rightWristRoll: 0.0, rightWristPitch: 0.0, rightThumbRoll: 0.0, rightThumbPitch1: 0.0, rightThumbPitch2: 0.0,
+        rightThumbPitch3: 0.0, rightIndexFingerPitch1: 0.0, rightIndexFingerPitch2: 0.0, rightIndexFingerPitch3: 0.0,
+        rightMiddleFingerPitch1: 0.0, rightMiddleFingerPitch2: 0.0, rightMiddleFingerPitch3: 0.0, rightPinkyPitch1: 0.0,
+        rightPinkyPitch2: 0.0, rightPinkyPitch3: 0.0, leftShoulderPitch: 0.0, leftShoulderRoll: 0.0, leftShoulderYaw: 0.0,
+        leftElbowPitch: 0.0, leftForearmYaw: 0.0, leftWristRoll: 0.0, leftWristPitch: 0.0, leftThumbRoll: 0.0,
+        leftThumbPitch1: 0.0, leftThumbPitch2: 0.0, leftThumbPitch3: 0.0, leftIndexFingerPitch1: 0.0, leftIndexFingerPitch2:
+        0.0, leftIndexFingerPitch3: 0.0, leftMiddleFingerPitch1: 0.0, leftMiddleFingerPitch2: 0.0, leftMiddleFingerPitch3:
+        0.0, leftPinkyPitch1: 0.0, leftPinkyPitch2: 0.0, leftPinkyPitch3: 0.0, rightHipYaw: 0.0, rightHipRoll: 0.0,
+        rightHipPitch: 0.0, rightKneePitch: 0.0, rightAnklePitch: 0.0, rightAnkleRoll: 0.0, leftHipYaw: 0.0, leftHipRoll:
+        0.0, leftHipPitch: 0.0, leftKneePitch: 0.0, leftAnklePitch: 0.0, leftAnkleRoll: 0.0}
+      joints:
+        torsoYaw: {mode: position, lower: -1.329, upper: 1.181, effort: 190.0, max_velocity: 0.35, kp: 7600.0, kd: 110.27239}
+        torsoPitch: {mode: position, lower: -0.13, upper: 0.666, effort: 150.0, max_velocity: 0.35, kp: 6000.0, kd: 97.97959}
+        torsoRoll: {mode: position, lower: -0.23, upper: 0.255, effort: 150.0, max_velocity: 0.35, kp: 6000.0, kd: 97.97959}
+        lowerNeckPitch: {mode: position, lower: 0.0, upper: 1.162, effort: 26.0, max_velocity: 0.35, kp: 1040.0, kd: 40.792156}
+        neckYaw: {mode: position, lower: -1.04719755, upper: 1.04719755, effort: 26.0, max_velocity: 0.35, kp: 1040.0, kd: 40.792156}
+        upperNeckPitch: {mode: position, lower: -0.872, upper: 0.0, effort: 26.0, max_velocity: 0.35, kp: 1040.0, kd: 40.792156}
+        rightShoulderPitch: {mode: position, lower: -2.85, upper: 2.0, effort: 190.0, max_velocity: 0.35, kp: 7600.0, kd: 110.27239}
+        rightShoulderRoll: {mode: position, lower: -1.266, upper: 1.519, effort: 190.0, max_velocity: 0.35, kp: 7600.0, kd: 110.27239}
+        rightShoulderYaw: {mode: position, lower: -3.1, upper: 2.18, effort: 65.0, max_velocity: 0.35, kp: 2600.0, kd: 64.498062}
+        rightElbowPitch: {mode: position, lower: -0.12, upper: 2.174, effort: 65.0, max_velocity: 0.35, kp: 2600.0, kd: 64.498062}
+        rightForearmYaw: {mode: position, lower: -2.019, upper: 3.14, effort: 26.0, max_velocity: 0.35, kp: 1040.0, kd: 40.792156}
+        rightWristRoll: {mode: position, lower: -0.625, upper: 0.62, effort: 14.0, max_velocity: 0.35, kp: 560.0, kd: 29.933259}
+        rightWristPitch: {mode: position, lower: -0.49, upper: 0.36, effort: 14.0, max_velocity: 0.35, kp: 560.0, kd: 29.933259}
+        rightThumbRoll: {mode: position, lower: 0.0, upper: 2.356, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        rightThumbPitch1: {mode: position, lower: 0.0, upper: 1.658, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        rightThumbPitch2: {mode: position, lower: 0.0, upper: 1.92, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        rightThumbPitch3: {mode: position, lower: 0.0, upper: 1.57, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        rightIndexFingerPitch1: {mode: position, lower: 0.0, upper: 1.57, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        rightIndexFingerPitch2: {mode: position, lower: 0.0, upper: 1.658, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        rightIndexFingerPitch3: {mode: position, lower: 0.0, upper: 1.92, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        rightMiddleFingerPitch1: {mode: position, lower: 0.0, upper: 1.658, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        rightMiddleFingerPitch2: {mode: position, lower: 0.0, upper: 1.92, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        rightMiddleFingerPitch3: {mode: position, lower: 0.0, upper: 1.57, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        rightPinkyPitch1: {mode: position, lower: 0.0, upper: 1.57, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        rightPinkyPitch2: {mode: position, lower: 0.0, upper: 1.658, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        rightPinkyPitch3: {mode: position, lower: 0.0, upper: 1.92, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        leftShoulderPitch: {mode: position, lower: -2.85, upper: 2.0, effort: 190.0, max_velocity: 0.35, kp: 7600.0, kd: 110.27239}
+        leftShoulderRoll: {mode: position, lower: -1.519, upper: 1.266, effort: 190.0, max_velocity: 0.35, kp: 7600.0, kd: 110.27239}
+        leftShoulderYaw: {mode: position, lower: -3.1, upper: 2.18, effort: 65.0, max_velocity: 0.35, kp: 2600.0, kd: 64.498062}
+        leftElbowPitch: {mode: position, lower: -2.174, upper: 0.12, effort: 65.0, max_velocity: 0.35, kp: 2600.0, kd: 64.498062}
+        leftForearmYaw: {mode: position, lower: -2.019, upper: 3.14, effort: 26.0, max_velocity: 0.35, kp: 1040.0, kd: 40.792156}
+        leftWristRoll: {mode: position, lower: -0.62, upper: 0.625, effort: 14.0, max_velocity: 0.35, kp: 560.0, kd: 29.933259}
+        leftWristPitch: {mode: position, lower: -0.36, upper: 0.49, effort: 14.0, max_velocity: 0.35, kp: 560.0, kd: 29.933259}
+        leftThumbRoll: {mode: position, lower: 0.0, upper: 2.356, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        leftThumbPitch1: {mode: position, lower: -1.658, upper: -0.0, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        leftThumbPitch2: {mode: position, lower: -1.92, upper: -0.0, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        leftThumbPitch3: {mode: position, lower: -1.57, upper: -0.0, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        leftIndexFingerPitch1: {mode: position, lower: -1.57, upper: -0.0, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        leftIndexFingerPitch2: {mode: position, lower: -1.658, upper: -0.0, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        leftIndexFingerPitch3: {mode: position, lower: -1.92, upper: -0.0, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        leftMiddleFingerPitch1: {mode: position, lower: -1.658, upper: -0.0, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        leftMiddleFingerPitch2: {mode: position, lower: -1.92, upper: -0.0, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        leftMiddleFingerPitch3: {mode: position, lower: -1.57, upper: -0.0, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        leftPinkyPitch1: {mode: position, lower: -1.57, upper: -0.0, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        leftPinkyPitch2: {mode: position, lower: -1.658, upper: -0.0, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        leftPinkyPitch3: {mode: position, lower: -1.92, upper: -0.0, effort: 10.0, max_velocity: 0.35, kp: 400.0, kd: 25.298221}
+        rightHipYaw: {mode: position, lower: -1.1, upper: 0.4141, effort: 190.0, max_velocity: 0.35, kp: 7600.0, kd: 110.27239}
+        rightHipRoll: {mode: position, lower: -0.5515, upper: 0.467, effort: 350.0, max_velocity: 0.35, kp: 14000.0, kd: 149.666295}
+        rightHipPitch: {mode: position, lower: -2.42, upper: 1.619, effort: 350.0, max_velocity: 0.35, kp: 14000.0, kd: 149.666295}
+        rightKneePitch: {mode: position, lower: -0.083, upper: 2.057, effort: 350.0, max_velocity: 0.35, kp: 14000.0, kd: 149.666295}
+        rightAnklePitch: {mode: position, lower: -0.93, upper: 0.65, effort: 205.0, max_velocity: 0.35, kp: 8200.0, kd: 114.542569}
+        rightAnkleRoll: {mode: position, lower: -0.4, upper: 0.4, effort: 205.0, max_velocity: 0.35, kp: 8200.0, kd: 114.542569}
+        leftHipYaw: {mode: position, lower: -0.4141, upper: 1.1, effort: 190.0, max_velocity: 0.35, kp: 7600.0, kd: 110.27239}
+        leftHipRoll: {mode: position, lower: -0.467, upper: 0.5515, effort: 350.0, max_velocity: 0.35, kp: 14000.0, kd: 149.666295}
+        leftHipPitch: {mode: position, lower: -2.42, upper: 1.619, effort: 350.0, max_velocity: 0.35, kp: 14000.0, kd: 149.666295}
+        leftKneePitch: {mode: position, lower: -0.083, upper: 2.057, effort: 350.0, max_velocity: 0.35, kp: 14000.0, kd: 149.666295}
+        leftAnklePitch: {mode: position, lower: -0.93, upper: 0.65, effort: 205.0, max_velocity: 0.35, kp: 8200.0, kd: 114.542569}
+        leftAnkleRoll: {mode: position, lower: -0.4, upper: 0.4, effort: 205.0, max_velocity: 0.35, kp: 8200.0, kd: 114.542569}
+      couplings: {}
+      fixed_base: true
+      fixed_base_height: 1.4
   # R3.6 (2026-12-26): R2's upper bodies without hands, mounted at the waist, and
   # its foot gripper lifted onto a 0.5 m mount. The source gives the waist and neck
   # placeholder efforts (1e7 N m); the lab declares the arms' 100 N m instead.

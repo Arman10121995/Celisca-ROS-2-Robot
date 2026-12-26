@@ -61,8 +61,8 @@ for the simulator you chose, and the line under the selectors explains it:
 | ✕ red | not available on this simulator (pick another simulator to use it) |
 
 The controller suggestions in **Model details & support** now include
-only variants you can select in Launch. For example, a standalone Valkyrie
-forearm can move independently, but it does not let the complete robot walk.
+only variants you can select in Launch. For example, the complete Valkyrie
+can move its joints while it hangs by the pelvis, but it cannot stand or walk.
 To inspect the local counts, run `python3 -m robot_lab_utils.display_reasons`
 in a sourced workspace. The report separates every source profile, selectable
 profiles and families without a controlled alternative.
