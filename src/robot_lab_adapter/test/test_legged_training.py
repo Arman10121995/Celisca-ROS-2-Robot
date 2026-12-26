@@ -732,3 +732,103 @@ def test_the_b2_walks_on_its_publishers_weights():
     from robot_lab_adapter.legged_training import TASKS, WALK_REWARDS
     rewards = dict(TASKS['walk'].rewards, **WALK_REWARDS['unitree_b2'])
     assert rewards['torques'] == -1e-5 and rewards['termination'] == TASKS['walk'].rewards['termination']
+
+
+@pytest.mark.parametrize('robot', sorted(TRAINABLE))
+def test_the_mirror_pairs_left_and_right_joints(robot):
+    from robot_lab_adapter.legged_symmetry import mirror_map
+    env = _env(robot, 'walk')
+    obs_index, obs_sign, partner, sign = mirror_map(env)
+    assert len(obs_index) == env.obs_dim and len(partner) == env.act_dim
+    x = np.random.default_rng(0).normal(size=env.obs_dim)
+    np.testing.assert_allclose(obs_sign * (obs_sign * x[obs_index])[obs_index], x)
+    np.testing.assert_array_equal(sign * sign[partner], np.ones(env.act_dim))
+    # Only the joints of the midline (a waist, a neck) are their own partners.
+    own = [env.names[i] for i in np.flatnonzero(partner == np.arange(env.act_dim))]
+    assert all('waist' in name or 'head' in name for name in own)
+
+
+def test_a_lopsided_robot_has_no_mirror(monkeypatch):
+    from robot_lab_adapter.legged_symmetry import mirror_map
+    env = _env('unitree_go2', 'walk')
+    pose = env.contract.default_dof_pos.copy()
+    pose[env.names.index('FL_calf_joint')] += .1
+    monkeypatch.setattr(env.contract, 'default_dof_pos', pose)
+    with pytest.raises(ValueError, match='default pose'):
+        mirror_map(env)
+
+
+def test_a_mirrored_go2_moves_as_the_mirror_image():
+    from robot_lab_adapter.legged_symmetry import mirror_map
+    env = _env('unitree_go2', 'walk')
+    obs_index, obs_sign, partner, sign = mirror_map(env)
+    env.reset_all()
+    rng = np.random.default_rng(1)
+    qpos, qvel = env._split(env.state)
+    joints = env.contract.default_dof_pos + rng.uniform(-.2, .2, env.act_dim)
+    speeds = rng.uniform(-1, 1, env.act_dim)
+    base = np.array([0., 0., env.stand_height + .05, np.cos(.1), .6 * np.sin(.1), .8 * np.sin(.1), 0.])
+    qpos[:, :7] = base, base * [1, -1, 1, 1, -1, 1, -1]
+    velocity = np.array([.3, .2, 0., .4, -.3, .5])
+    qvel[:, :6] = velocity, velocity * [1, -1, 1, -1, 1, -1]
+    qpos[:, env.qpos_index] = joints, sign * joints[partner]
+    qvel[:, env.qvel_index] = speeds, sign * speeds[partner]
+    env.actions[:] = 0.
+    for _ in range(15):
+        env.commands[:] = [.4, .2, .3], [.4, -.2, -.3]
+        obs = env.observations()
+        # The model's own small asymmetries (link inertias) grow with time.
+        np.testing.assert_allclose(obs[1], obs_sign * obs[0][obs_index], atol=.05)
+        action = rng.uniform(-.5, .5, env.act_dim)
+        env.step(np.stack([action, sign * action[partner]]))
+
+
+def test_the_height_scan_and_the_gait_clock_are_mirrored(monkeypatch):
+    import dataclasses
+    from robot_lab_adapter import legged_training as training
+    from robot_lab_adapter.legged_policy import height_scan_points
+    from robot_lab_adapter.legged_symmetry import mirror_map
+    env = _env('unitree_go2', 'walk', terrain='rough', height_scan=True)
+    index, sign, _, _ = mirror_map(env)
+    points = height_scan_points()
+    np.testing.assert_allclose(points[index[-len(points):] - (env.obs_dim - len(points))], points * [1, -1])
+    monkeypatch.setitem(training.TASKS, 'humanoid_walk',
+                        dataclasses.replace(training.TASKS['humanoid_walk'], gait_hz=1.5))
+    env = _env('berkeley_humanoid_lite_sim', 'humanoid_walk')
+    env.reset_all()
+    env.commands[:] = .5, 0, 0
+    env.clock[:] = .7, .7 + np.pi                     # the other foot leads
+    index, sign, _, _ = mirror_map(env)
+    phase = env.observations()[:, -4:]
+    np.testing.assert_allclose((sign * env.observations()[0][index])[-4:], phase[1], atol=1e-6)
+
+
+def _mirror_rollout(agent, steps=5, envs=8):
+    rng = np.random.default_rng(0)
+    for step in range(steps):
+        obs = rng.normal(size=(envs, 4)).astype(np.float32)
+        actions = agent.act(obs)
+        agent.record(-np.sum((actions - obs[:, :2]) ** 2, axis=1), np.zeros(envs, bool), np.zeros(envs, bool))
+    return agent.update(rng.normal(size=(envs, 4)).astype(np.float32))
+
+
+def test_mirrored_training_is_off_by_default_and_brings_the_two_sides_together():
+    mirror = (np.array([1, 0, 3, 2]), np.array([1., 1., -1., -1.]), np.array([1, 0]), np.ones(2))
+    options = dict(num_envs=8, steps=5, hidden=(16, 16), epochs=2, minibatches=2)
+
+    def trained(updates=1, **extra):
+        torch.manual_seed(0)
+        agent = PPO(4, 2, **options, **extra)
+        return agent, [_mirror_rollout(agent) for _ in range(updates)]
+
+    plain, plain_stats = trained()
+    watched, watched_stats = trained(mirror=mirror)
+    assert 'mirror_error' not in plain_stats[0] and watched_stats[0]['mirror_error'] > 0
+    for a, b in zip(plain.model.parameters(), watched.model.parameters()):
+        assert torch.equal(a, b), 'measuring the asymmetry must not change the training'
+    for extra in (dict(mirror_samples=True), dict(mirror_loss=5.0)):
+        agent, stats = trained(updates=30, mirror=mirror, **extra)
+        assert all(np.isfinite(v) for s in stats for v in s.values())
+        assert stats[-1]['mirror_error'] < .5 * trained(updates=30, mirror=mirror)[1][-1]['mirror_error']
+    with pytest.raises(ValueError, match='mirror map'):
+        PPO(4, 2, **options, mirror_loss=1.0)

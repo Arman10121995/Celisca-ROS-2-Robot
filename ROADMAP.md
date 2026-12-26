@@ -1923,6 +1923,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   - Hill training (2026-12-26): the first B2 and A1 runs failed and are not adopted. New B2, A1, Go2
     and G1 runs with a smaller entropy bonus are queued
     ([details](docs/status/evidence/r12-slope-training-2026-12-26/README.md)).
+  - Left/right symmetry (2026-12-26, implemented, no training run yet): `--mirror-samples` and
+    `--mirror-loss`, for policies that turn well one way only
+    ([options](docs/tutorials/legged-policy-training.md#what-it-trains)).
   - [Guide](docs/tutorials/legged-policy-training.md).
 - **Remaining implementation:**
   - Go2W strafe: **measured 2026-11-15.** The new wheel gains raise the vendor policy's MuJoCo strafe

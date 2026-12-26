@@ -120,9 +120,14 @@ def train(args):
         from .ppo import read_onnx_mlp
         init_layers = read_onnx_mlp(args.init_onnx)
         hidden = tuple(int(w.shape[0]) for w, _ in init_layers[:-1])
+    mirror = None
+    if args.mirror_samples or args.mirror_loss:
+        from .legged_symmetry import mirror_map
+        mirror = mirror_map(env)
     agent = PPO(env.obs_dim, env.act_dim, args.envs, args.steps, device=args.device,
                 learning_rate=args.learning_rate, hidden=hidden, entropy=args.entropy, desired_kl=args.desired_kl,
-                normalize=init_layers is None, init_std=init_std)
+                normalize=init_layers is None, init_std=init_std, mirror=mirror,
+                mirror_samples=args.mirror_samples, mirror_loss=args.mirror_loss)
     if init_layers is not None:
         permutation = None
         if args.robot == 'berkeley_humanoid_lite_sim':
@@ -138,6 +143,7 @@ def train(args):
                init_onnx=args.init_onnx or None, init_std=init_std,
                tracking_variance=env.task.tracking_variance, single_axis=env.task.single_axis,
                slow_share=env.task.slow_share, gait_hz=env.task.gait_hz,
+               mirror_samples=bool(args.mirror_samples), mirror_loss=args.mirror_loss,
                critic_warmup=args.critic_warmup, normalize=init_layers is None,
                stand_height_m=env.stand_height, feet=env.num_feet, started=time.strftime('%Y-%m-%dT%H:%M:%S'),
                pid=os.getpid())
@@ -318,6 +324,10 @@ def main(argv=None):
                    help='share of walk commands on one axis only: pure turns, sideways or straight (default 0)')
     t.add_argument('--slow-share', type=float, default=None,
                    help='share of walk commands scaled to 15-50 %% of their value (default 0)')
+    t.add_argument('--mirror-samples', action='store_true',
+                   help='learn from the left/right mirror image of every sample as well')
+    t.add_argument('--mirror-loss', type=float, default=0.0,
+                   help='weight of the squared difference between the policy and its mirror image (default 0)')
     t.add_argument('--critic-warmup', type=int, default=0,
                    help='iterations at the start during which only the critic learns')
     t.add_argument('--height-scan', action='store_true',

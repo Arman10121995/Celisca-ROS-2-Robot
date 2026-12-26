@@ -73,8 +73,15 @@ class PPO:
     def __init__(self, obs_dim, act_dim, num_envs, steps, device='cpu', learning_rate=1e-3,
                  gamma=0.99, lam=0.95, clip=0.2, epochs=5, minibatches=4, entropy=0.01,
                  value_coef=1.0, max_grad_norm=1.0, desired_kl=0.01, hidden=(512, 256, 128),
-                 normalize=True, init_std=1.0):
+                 normalize=True, init_std=1.0, mirror=None, mirror_samples=False, mirror_loss=0.0):
         self.device = torch.device(device)
+        # legged_symmetry.mirror_map's four arrays: mirrored x is sign * x[..., index].
+        self.mirror = None if mirror is None else [
+            torch.as_tensor(a, device=self.device, dtype=torch.long if i % 2 == 0 else torch.float32)
+            for i, a in enumerate(mirror)]
+        self.mirror_samples, self.mirror_loss = bool(mirror_samples), float(mirror_loss)
+        if self.mirror is None and (self.mirror_samples or self.mirror_loss):
+            raise ValueError('mirrored training needs the mirror map')
         # normalize=False keeps the identity normaliser (a warm start from a
         # network that expects raw observations).
         self.normalize = normalize
@@ -95,6 +102,12 @@ class PPO:
         self.means = torch.zeros(*shape, act_dim, device=self.device)
         self.stds = torch.zeros(*shape, act_dim, device=self.device)
         self.step = 0
+
+    def mirror_obs(self, obs):
+        return obs[..., self.mirror[0]] * self.mirror[1]
+
+    def mirror_actions(self, actions):
+        return actions[..., self.mirror[2]] * self.mirror[3]
 
     def act(self, obs):
         obs = torch.as_tensor(obs, device=self.device)
@@ -137,9 +150,24 @@ class PPO:
         old_values, returns, advantages = flat(self.values), flat(returns), flat(advantages)
         old_means, old_stds = flat(self.means), flat(self.stds)
         advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
+        if self.mirror_samples:
+            # Each sample also counts as its mirror image, drawn by the mirrored rollout
+            # policy: its old probability is the original's. The rollout policy's own
+            # would push a lopsided policy away from actions it never takes.
+            mirrored_obs, mirrored_actions = self.mirror_obs(obs), self.mirror_actions(actions)
+            with torch.no_grad():
+                dist = self.model.distribution(mirrored_obs)
+                mirrored_values = self.model.value(mirrored_obs)
+            obs, actions = torch.cat([obs, mirrored_obs]), torch.cat([actions, mirrored_actions])
+            old_log_probs = old_log_probs.repeat(2)
+            old_values = torch.cat([old_values, mirrored_values])
+            old_means, old_stds = torch.cat([old_means, dist.mean]), torch.cat([old_stds, dist.stddev])
+            returns, advantages = returns.repeat(2), advantages.repeat(2)
         size = obs.shape[0]
         batch = size // self.minibatches
         stats = dict(value_loss=0.0, surrogate_loss=0.0, entropy=0.0, kl=0.0)
+        if self.mirror is not None:
+            stats['mirror_error'] = 0.0
         updates = 0
         for _ in range(self.epochs):
             order = torch.randperm(size, device=self.device)
@@ -168,6 +196,14 @@ class PPO:
                 value_loss = torch.max((value - returns[index]) ** 2, (clipped - returns[index]) ** 2).mean()
                 entropy = dist.entropy().sum(-1).mean()
                 loss = surrogate + self.value_coef * value_loss - self.entropy * entropy
+                if self.mirror is not None:
+                    # How far the mean action is from the mirrored one of the mirrored state.
+                    with torch.set_grad_enabled(self.mirror_loss > 0):
+                        mirrored = self.model.distribution(self.mirror_obs(obs[index])).mean
+                        mirror_error = ((mirrored - self.mirror_actions(dist.mean.detach())) ** 2).mean()
+                    if self.mirror_loss:
+                        loss = loss + self.mirror_loss * mirror_error
+                    stats['mirror_error'] += float(mirror_error.detach())
                 self.optimizer.zero_grad()
                 loss.backward()
                 nn.utils.clip_grad_norm_(self.model.parameters(), self.max_grad_norm)
