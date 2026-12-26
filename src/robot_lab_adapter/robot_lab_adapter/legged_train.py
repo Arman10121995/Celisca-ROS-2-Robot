@@ -105,7 +105,7 @@ def train(args):
                             randomization=Randomization(**randomization) if args.randomize else None,
                             terrain=args.terrain, roughness=args.roughness, obs_noise=args.obs_noise,
                             latency_s=args.latency_ms / 1000.0, height_scan=args.height_scan,
-                            riser_start=args.riser_start, slope_deg=args.slope_deg)
+                            riser_start=args.riser_start, slope_deg=args.slope_deg, physics=args.physics)
     tracking = {key: value for key, value in (('tracking_variance', args.tracking_variance),
                                               ('single_axis', args.single_axis),
                                               ('slow_share', args.slow_share)) if value is not None}
@@ -146,7 +146,7 @@ def train(args):
                mirror_samples=bool(args.mirror_samples), mirror_loss=args.mirror_loss, quiet_share=args.quiet_share,
                critic_warmup=args.critic_warmup, normalize=init_layers is None,
                stand_height_m=env.stand_height, feet=env.num_feet, started=time.strftime('%Y-%m-%dT%H:%M:%S'),
-               device=args.device, torch=str(torch.__version__), pid=os.getpid())
+               device=args.device, torch=str(torch.__version__), physics=args.physics, pid=os.getpid())
     start_iteration, steps_done = 0, 0
     if args.resume:
         # A blind checkpoint resumes into a height-scan policy with zero
@@ -164,6 +164,9 @@ def train(args):
     signal.signal(signal.SIGINT, request_stop)
     signal.signal(signal.SIGTERM, request_stop)
     progress = open(out / 'progress.jsonl', 'a', buffering=1)
+    distances, level = [], 0. if args.curriculum else 1.
+    if args.curriculum:
+        env.set_terrain_level(level)        # before the robots are placed on it
     obs = env.reset_all()
     returns, lengths = [], []
     iteration = start_iteration
@@ -171,9 +174,6 @@ def train(args):
     started = time.monotonic()
     # Calculate total iterations for curriculum
     total_iters = args.iterations
-    distances, level = [], 0. if args.curriculum else 1.
-    if args.curriculum:
-        env.set_terrain_level(level)
     for iteration in range(start_iteration + 1, start_iteration + args.iterations + 1):
         # Curriculum. Rough: relief grows linearly with training progress. Stairs, slopes:
         # legged_gym's terrain curriculum against the commanded distance: raise the
@@ -214,6 +214,8 @@ def train(args):
                     mean_episode_s=float(np.mean(lengths)) if lengths else None,
                     terms={k: round(v, 6) for k, v in sums.items()}, **{k: round(v, 6) for k, v in stats.items()},
                     terrain_level=round(level, 3) if args.terrain != 'flat' else None)
+        if env.warp is not None:
+            line.update(warp_overflows=env.warp.overflows, warp_diverged=env.warp.diverged)
         progress.write(json.dumps(line) + '\n')
         if iteration % args.checkpoint_every == 0 or stop['requested'] or (out / 'STOP').exists():
             agent.save(checkpoint, run=run, iteration=iteration, environment_steps=steps_done)
@@ -304,6 +306,8 @@ def main(argv=None):
     t.add_argument('--threads', type=int, default=0, help='MuJoCo rollout threads (0: CPUs - 2)')
     t.add_argument('--torch-threads', type=int, default=0, help='torch threads for the update (0: CPUs - 2)')
     t.add_argument('--device', default='cpu', help='torch device: cuda needs scripts/gpu_torch_env.sh on the Orin')
+    t.add_argument('--physics', choices=('mujoco', 'warp'), default='mujoco',
+                   help='mujoco: CPU threads; warp: MuJoCo Warp on the GPU, best with 2048 robots or more')
     t.add_argument('--randomize', action='store_true',
                    help='per-episode friction, added base mass and motor strength')
     t.add_argument('--terrain', choices=('flat', 'rough', 'slopes', 'stairs'), default='flat')

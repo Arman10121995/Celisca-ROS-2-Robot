@@ -96,6 +96,9 @@ part of a Robot Lab artifact cleanup.
 `scripts/provision_jetson_torch.sh` installs torch 2.11.0 for JetPack 6 and
 NVIDIA's cuDSS library under `$ROBOT_LAB_RUNTIME_ROOT/torch-jp6-cu126`, with
 pinned checksums. Only shells that source `scripts/gpu_torch_env.sh` use it.
+`scripts/provision_mujoco_warp.sh` adds MuJoCo Warp (468 MB) under
+`$ROBOT_LAB_RUNTIME_ROOT/warp-cu12` for GPU physics. The same script activates
+it. Compiled kernels go to the `warp` directory in the SSD cache.
 
 ## Shared geometry dependencies
 

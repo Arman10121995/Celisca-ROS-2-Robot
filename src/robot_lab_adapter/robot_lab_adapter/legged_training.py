@@ -447,7 +447,7 @@ class LeggedTrainingEnv:
     def __init__(self, robot, task='walk', num_envs=256, seed=0, threads=None, episode_s=20.0,
                  model_xml=None, randomization: Optional[Randomization] = None, terrain='flat',
                  roughness=0.03, obs_noise=0.0, latency_s=0.0, height_scan=False,
-                 riser_start=RISER_START_FRACTION, slope_deg=25.0):
+                 riser_start=RISER_START_FRACTION, slope_deg=25.0, physics='mujoco'):
         import mujoco
         self.mujoco = mujoco
         self.robot = robot
@@ -471,6 +471,7 @@ class LeggedTrainingEnv:
         self.num_envs = int(num_envs)
         self.rng = np.random.default_rng(seed)
         self.heights = None
+        self.warp = None        # GPU physics, once every model variant exists
         self.slope_deg = float(slope_deg)
         self._relief = (rough_terrain_heights(seed, 1.) if terrain == 'rough' else
                         slopes_terrain_heights(seed, self.slope_deg) if terrain == 'slopes' else None)
@@ -560,6 +561,12 @@ class LeggedTrainingEnv:
         self.variant = np.zeros(n, dtype=np.int64)
         if randomization is not None:
             self.models = [self._variant_model(randomization) for _ in range(max(1, int(randomization.variants)))]
+        if physics == 'warp':
+            from .legged_warp import WarpRollout
+            self.warp = WarpRollout(self.models, n, c.decimation)
+            self.variant = np.arange(n) % len(self.models)
+        elif physics != 'mujoco':
+            raise ValueError("physics must be 'mujoco' or 'warp', not %r" % (physics,))
         self.reset_all()
 
     def _variant_model(self, r):
@@ -591,6 +598,8 @@ class LeggedTrainingEnv:
             data = self.heights.T / (STAIR_MAX_RISE_M * STAIR_STEPS)
         for model in models:
             model.hfield_data[:] = data.ravel()
+        if self.warp is not None:
+            self.warp.set_heightfield(data)
 
     def set_terrain_level(self, level):
         """Curriculum level 0–1; returns the stair rise or relief (m), or the steepest slope (deg)."""
@@ -735,7 +744,7 @@ class LeggedTrainingEnv:
         if not len(index):
             return
         self.state[index] = self._reset_state(len(index))
-        if len(self.models) > 1:
+        if len(self.models) > 1 and self.warp is None:
             self.variant[index] = self.rng.integers(len(self.models), size=len(index))
         qpos, _ = self._split(self.state[index])
         self.home[index] = qpos[:, 0:2]
@@ -818,12 +827,15 @@ class LeggedTrainingEnv:
             if np.any(push):
                 qpos, qvel = self._split(self.state)
                 qvel[push, 0:2] += self.rng.uniform(-1, 1, (int(push.sum()), 2)) * self.task.push_velocity
-        models = model if len(self.models) == 1 else [self.models[v] for v in self.variant]
-        states, sensors = rollout.rollout(models, self.threads, self.state, control,
-                                          persistent_pool=True)
-        self.state = states[:, -1, :].copy()
-        touch = sensors[:, -1, :][:, self.sensor_touch] if self.num_feet else np.zeros((self.num_envs, 0))
-        foot_speed = (np.linalg.norm(sensors[:, -1, :][:, self.sensor_foot_velocity], axis=2)
+        if self.warp is not None:
+            self.state, sensors = self.warp.step(self.state, control)
+        else:
+            models = model if len(self.models) == 1 else [self.models[v] for v in self.variant]
+            states, sensors = rollout.rollout(models, self.threads, self.state, control,
+                                              persistent_pool=True)
+            self.state, sensors = states[:, -1, :].copy(), sensors[:, -1, :]
+        touch = sensors[:, self.sensor_touch] if self.num_feet else np.zeros((self.num_envs, 0))
+        foot_speed = (np.linalg.norm(sensors[:, self.sensor_foot_velocity], axis=2)
                       if self.num_feet else np.zeros((self.num_envs, 0)))
         self.episode_step += 1
         self.clock = (self.clock + 2 * np.pi * self.task.gait_hz * self.dt) % (2 * np.pi)

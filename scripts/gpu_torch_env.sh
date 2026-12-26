@@ -10,6 +10,10 @@ _robot_lab_gpu_torch_env() {
         return 1
     fi
     export PYTHONPATH="$gpu_torch/site${PYTHONPATH:+:$PYTHONPATH}"
+    # MuJoCo Warp for --physics warp, where scripts/provision_mujoco_warp.sh has installed it.
+    if [[ -f "${gpu_torch%/*}/warp-cu12/site/mujoco_warp/__init__.py" ]]; then
+        export PYTHONPATH="${gpu_torch%/*}/warp-cu12/site:$PYTHONPATH"
+    fi
     export LD_LIBRARY_PATH="$gpu_torch/cudss/nvidia/cu12/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 }
 _robot_lab_gpu_torch_env

@@ -5,12 +5,16 @@ planner reaches the goals, but the walking policies follow slow, sideways and
 turning commands badly, so the robot stops short or cannot face the goal. This
 folder measures that and trains replacements.
 
-**State on December 26, 2026:** nothing is adopted yet. The second B2 run (r2)
+**State on December 27, 2026:** nothing is adopted yet. The second A1 run (r2)
+turns much better than the deployed policy and walks backward somewhat better.
+Forward it is 6 to 20 % too fast, where the deployed policy is 3 to 16 % too
+slow, and sideways it is 64 % too fast. It did not fall. Its hill missions in
+the simulators are queued and decide whether it is adopted. The second B2 run (r2)
 follows forward and turning commands much better than the deployed policy, but
 stands still when told to go backward, which the deployed policy can do. Hill
 missions with r2 and a third B2 run are queued. The first B2 run is worse than
-the deployed policy, and the first A1 run learned to stand still. New A1, Go2
-and G1 runs with less added noise are queued.
+the deployed policy, and the first A1 run learned to stand still. Go2 and G1
+runs are queued on the GPU.
 
 ## Measurement
 
@@ -19,17 +23,17 @@ trainer's hills: 24 starts per command, 6 s each, no noise. The table gives the
 median share of the commanded speed that the robot achieved, on level ground /
 on hills up to 25°. 1.00 is perfect.
 
-| Command | B2 deployed | B2 r1 | B2 r1 at 450 | B2 r2 | A1 deployed | A1 r1 |
-|---|---|---|---|---|---|---|
-| Forward 0.4 m/s | 0.37 / 0.40 | 1.48 / 1.09 | 0.00 / 0.01 | 0.81 / 0.87 | 0.91 / 0.90 | 0.10 / 0.07 |
-| Forward 0.2 m/s | 0.00 / 0.00 | 2.17 / 0.96 | 0.00 / 0.01 | 0.01 / 0.02 | 0.88 / 0.84 | 0.00 / 0.01 |
-| Forward 0.4 m/s with left turn 0.4 rad/s | 0.79 / 0.75 | 1.23 / 0.99 | 0.49 / 0.54 | 0.78 / 0.82 | | |
-| Backward 0.3 m/s | 0.70 / 0.72 | 0.00 / 0.00 | 0.68 / 0.63 | 0.00 / 0.00 | 0.56 / 0.59 | 0.00 / 0.00 |
-| Sideways 0.2 m/s | 0.01 / 0.01 | 0.07 / 0.03 | 0.00 / 0.01 | 0.00 / 0.00 | 0.22 / 0.24 | 0.00 / 0.00 |
-| Turn left 0.5 rad/s | 0.66 / 0.67 | 0.74 / 0.74 | 0.66 / 0.64 | 0.71 / 0.75 | 0.02 / 0.02 | 0.41 / 0.42 |
-| Turn left 0.8 rad/s | 0.84 / 0.81 | 0.83 / 0.85 | 0.83 / 0.82 | 0.88 / 0.88 | | |
-| Turn right 0.5 rad/s | 0.59 / 0.58 | 0.04 / 0.05 | 0.01 / 0.01 | 0.85 / 0.83 | 0.35 / 0.36 | 0.94 / 0.88 |
-| Falls, all 9 commands (of 216) | 0 / 0 | 1 / 6 | 0 / 0 | 0 / 3 | 0 / 0 | 4 / 12 |
+| Command | B2 deployed | B2 r1 | B2 r1 at 450 | B2 r2 | A1 deployed | A1 r1 | A1 r2 |
+|---|---|---|---|---|---|---|---|
+| Forward 0.4 m/s | 0.37 / 0.40 | 1.48 / 1.09 | 0.00 / 0.01 | 0.81 / 0.87 | 0.91 / 0.90 | 0.10 / 0.07 | 1.15 / 1.11 |
+| Forward 0.2 m/s | 0.00 / 0.00 | 2.17 / 0.96 | 0.00 / 0.01 | 0.01 / 0.02 | 0.88 / 0.84 | 0.00 / 0.01 | 1.16 / 1.20 |
+| Forward 0.4 m/s with left turn 0.4 rad/s | 0.79 / 0.75 | 1.23 / 0.99 | 0.49 / 0.54 | 0.78 / 0.82 | 0.97 / 0.94 | 0.37 / 0.35 | 1.06 / 1.07 |
+| Backward 0.3 m/s | 0.70 / 0.72 | 0.00 / 0.00 | 0.68 / 0.63 | 0.00 / 0.00 | 0.56 / 0.59 | 0.00 / 0.00 | 0.75 / 0.68 |
+| Sideways 0.2 m/s | 0.01 / 0.01 | 0.07 / 0.03 | 0.00 / 0.01 | 0.00 / 0.00 | 0.22 / 0.24 | 0.00 / 0.00 | 1.64 / 1.64 |
+| Turn left 0.5 rad/s | 0.66 / 0.67 | 0.74 / 0.74 | 0.66 / 0.64 | 0.71 / 0.75 | 0.02 / 0.02 | 0.41 / 0.42 | 1.18 / 1.15 |
+| Turn left 0.8 rad/s | 0.84 / 0.81 | 0.83 / 0.85 | 0.83 / 0.82 | 0.88 / 0.88 | 0.73 / 0.68 | 0.48 / 0.47 | 1.14 / 1.13 |
+| Turn right 0.5 rad/s | 0.59 / 0.58 | 0.04 / 0.05 | 0.01 / 0.01 | 0.85 / 0.83 | 0.35 / 0.36 | 0.94 / 0.88 | 0.99 / 0.98 |
+| Falls, all 9 commands (of 216) | 0 / 0 | 1 / 6 | 0 / 0 | 0 / 3 | 0 / 0 | 4 / 12 | 0 / 0 |
 
 The deployed B2 policy ignores 0.2 m/s and sideways commands. The deployed A1
 policy barely turns left at 0.5 rad/s.
@@ -91,6 +95,41 @@ forward 0.45 / 0.48, backward 0.89 / 0.31, sideways 0.74 / 0.32, left turn
 0.41 / 0.58, right turn 0.55 / 0.54, with 3 / 11 falls in 72. The next A1 run
 starts from it.
 
+### A1 r2
+
+`run_training_low_entropy.sh a1` started from that Go2 network with a tenth of
+the entropy bonus and ran 1,500 iterations. The hills reached their full 25°
+within 300 iterations, and the noise shrank from 0.29 to 0.25. The main
+gain is turning: 0.98 to 1.18 of the command both ways, where the deployed
+policy hardly turns left at 0.5 rad/s. Forward is no better, only too fast
+instead of too slow. Backward is still short, at 0.68 to 0.75 of the command.
+Told to stand, it drifts less than 3 mm/s. It is one run with one seed,
+measured on the trainer's own hills.
+
+## Training on the GPU
+
+`run_training_gpu.sh` runs the remaining trainings with physics and policy
+update on the Orin's GPU and 2,048 robots instead of 512. In short A1 runs this
+collected 26,000 to 32,000 robot steps per second, against 14,700 for A1 r2 on
+the CPU, and the update is faster too. Per hour that is about four times the
+samples.
+
+| | Robots | Seconds per iteration |
+|---|---|---|
+| A1 r2, CPU | 512 | 2.45 |
+| GPU | 512 | 1.13 to 1.18 |
+| GPU | 2,048 | 2.0 to 2.35 |
+
+The GPU runs shared the machine with a CPU training. They were too short to
+judge the walking. `run_training_gpu.sh a1` therefore repeats A1 r2 as r3. The
+repeat has four times the samples per iteration, so it checks that GPU physics
+gives a usable policy, not that both paths learn the same.
+
+The timing runs also showed a fault that the CPU path had too: the curriculum
+set its first, flat level only after the robots had been placed. About 2 % of
+them started inside a full-size hill. The level is now set first. A1 r2 trained
+with the fault; it affects only the first episode.
+
 ### The same pattern in older runs
 
 The noise also grew in about 15 earlier runs in `robot_lab_runtime/training`. In
@@ -108,8 +147,10 @@ those runs. B2 r2 confirms the cause for the B2 only.
   the policy it would start from falls on about half of its 15° starts.
 - `run_training_b2_r2.sh`, `run_training_b2_r3.sh`: second and third B2 run.
 - `noise_tracking.py`: the same measurement with the training noise on and off.
-- `run_training_low_entropy.sh`: A1 r2 and Go2 r1 from `go2_rough_r1`, and G1
-  r1 from scratch with the looser default speed reward.
+- `run_training_low_entropy.sh`: A1 r2. Its Go2 and G1 parts were stopped
+  before they began and moved to the next script.
+- `run_training_gpu.sh`: Go2 r1 and A1 r3 from `go2_rough_r1`, and G1 r1 from
+  scratch with the looser default speed reward, all on the GPU.
 - `run_hill_missions.sh`: saved-map hill missions, only for a policy that beats
   the deployed one in the table above at the commands navigation sends.
 - `<robot>-deployed.json`, `<robot>-r1.json`: the measurements, with logs.

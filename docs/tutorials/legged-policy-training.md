@@ -119,12 +119,13 @@ default:
 
 ### Train on the GPU
 
-The Orin's GPU can do the policy update. The physics stays on the CPU.
-Install the CUDA build of torch once; it goes into its own directory on the
-SSD and leaves your own torch alone:
+The Orin's GPU can do the policy update and the physics. Install the CUDA
+build of torch and MuJoCo Warp once; they go into their own directories on the
+SSD and leave your own torch alone:
 
 ```bash
 scripts/provision_jetson_torch.sh
+scripts/provision_mujoco_warp.sh    # only for --physics warp
 ```
 
 Then, in the shell that trains:
@@ -132,8 +133,16 @@ Then, in the shell that trains:
 ```bash
 source scripts/ssd_env.sh
 source scripts/gpu_torch_env.sh
-ros2 run robot_lab_adapter legged-train train --device cuda ...
+ros2 run robot_lab_adapter legged-train train --device cuda --physics warp --envs 2048 ...
 ```
+
+`--physics warp` moves the physics to the GPU. Use 2048 robots or more with it;
+with few robots the GPU gains little. The first run compiles for about three
+minutes. Leave the option out to keep the physics on the CPU. GPU physics has
+been tested on the A1 and Go2 only, in short runs. `progress.jsonl` then also
+has `warp_overflows` and `warp_diverged`; both should stay at 0. They count
+robots with more contacts than the simulation has room for, and robots whose
+simulation broke down.
 
 Checkpoints move freely between CPU and GPU, also with `--resume`. `run.json`
 records the device and the torch version. The GUI page still trains on the
@@ -270,14 +279,14 @@ just before a riser.
 - **Speed** on the 12-core Orin: 512 environments × 24 steps take 1.8-2.3 s
   per iteration (about 0.7 s of physics at 17-23 k steps/s, the rest the
   PPO update). That is about 20 M environment steps an hour. On the GPU the
-  update takes 0.37 s instead of 1.40 s (512 × 24 samples, 45 observations),
-  which should bring an iteration from 2.25 s to about 1.3 s. No full-length
-  GPU run has been timed yet.
+  update takes 0.37 s instead of 1.40 s (512 × 24 samples, 45 observations).
+  With GPU physics as well, an A1 hill iteration takes 1.13-1.18 s with 512
+  robots and 2.0-2.35 s with 2048, against 2.45 s with 512 on the CPU. That is
+  about four times the samples per hour. Only short GPU runs have been timed.
 
 ## Limits
 
-- The physics runs on the CPU only, so a useful walk needs hours; `stand`
-  needs minutes.
+- On the CPU a useful walk needs hours; `stand` needs minutes.
 - torch from PyPI does not see the Orin's GPU, because it needs a newer driver
   than JetPack 6 has. Use `scripts/provision_jetson_torch.sh`.
 - Randomisation, terrain, noise and delay are optional. A policy may fit the
