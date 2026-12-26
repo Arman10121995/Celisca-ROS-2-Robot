@@ -461,3 +461,22 @@ def test_cylinder_prefers_measured_wrist_branch_but_still_checks_the_alternative
     assert result['tool_yaw'] == attempted[-1]
     with pytest.raises(PlanningError, match='finite'):
         planner.plan_pick(scene, {}, obj, preferred_tool_yaw=math.nan)
+
+
+def test_mounted_base_rotation_keeps_world_targets_fixed(panda):
+    from scipy.spatial.transform import Rotation
+    from robot_lab_mujoco.arm_pick_place import mounted_rotation
+
+    scene, spec, obstacles, obj, profile = scene_for(panda)
+    home = {n: profile['articulation']['home'][n] for n in spec.arm_joints}
+    scene.set_joints(home)
+    local, _ = scene.tcp()
+    expected = Rotation.from_euler('ZYX', [.37, .011, -.002])
+    up = expected.as_matrix()[2]
+    base = (.1, -.02, .007, .37)
+    tilted = ArmScene(panda[1], spec, obstacles, obj, base=base, base_up=tuple(up))
+    tilted.set_joints(home)
+    assert tilted.tcp()[0] == pytest.approx(expected.apply(local) + base[:3], abs=1e-7)
+    for invalid in [(0., 0., 0.), (math.nan, 0., 1.), (0., .1, .995)]:
+        with pytest.raises(ValueError, match='tilt'):
+            mounted_rotation(.37, invalid)

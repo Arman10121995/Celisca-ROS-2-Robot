@@ -282,14 +282,28 @@ class PlanningError(RuntimeError):
     pass
 
 
+def mounted_rotation(yaw, base_up):
+    """Orientation from odometry yaw and world vertical expressed in base axes."""
+    from scipy.spatial.transform import Rotation
+    sx, sy, sz = base_up
+    norm = math.hypot(sx, sy, sz)
+    if (not .99 <= norm <= 1.01 or sz / norm < math.cos(math.radians(3.))
+            or not math.isfinite(yaw)):
+        raise ValueError('Invalid or excessive tilt at the arm workcell')
+    pitch = math.atan2(-sx, math.hypot(sy, sz))
+    roll = math.atan2(sy, sz)
+    return Rotation.from_euler('ZYX', [yaw, pitch, roll])
+
+
 class ArmScene:
     """Private MuJoCo model for the arm, static primitives and one mocap object."""
 
     def __init__(self, robot_mjcf, spec: ArmSpec, obstacles: Sequence[Box], obj: Box,
-                 base=(0.0, 0.0, 0.0, 0.0), held: Optional[Dict[str, float]] = None):
+                 base=(0.0, 0.0, 0.0, 0.0), held: Optional[Dict[str, float]] = None, *, base_up=None):
         import mujoco
         self.mj, self.spec = mujoco, spec
         self.base = base
+        self.base_up = base_up
         if spec.exclude_base_contacts:
             from .mujoco_spawner import _exclude_fixed_base_contacts
             robot_mjcf = _exclude_fixed_base_contacts(robot_mjcf, spec.exclude_base_contacts)
@@ -320,10 +334,15 @@ class ArmScene:
                 ET.SubElement(contact, 'exclude', body1=pair[0], body2=pair[1])
         ET.SubElement(tool, 'site', name='pick_place_tcp', size='0.005',
                       pos='%g %g %g' % tuple(spec.tcp_offset), quat='%.10g %.10g %.10g %.10g' % tuple(spec.tcp_quat))
-        if any(abs(v) > 1e-12 for v in base):
-            # The URDF arm is welded at the model origin; move the whole tree.
+        if base_up is not None or any(abs(v) > 1e-12 for v in base):
+            # Tilt only the robot tree. Obstacles and payload stay in world coordinates.
+            if base_up is None:
+                orientation = '%g 0 0 %g' % (math.cos(base[3] / 2), math.sin(base[3] / 2))
+            else:
+                quat = mounted_rotation(base[3], base_up).as_quat()
+                orientation = ' '.join('%.12g' % v for v in quat[[3, 0, 1, 2]])
             wrapper = ET.Element('body', name='pick_place_base', pos='%g %g %g' % tuple(base[:3]),
-                                 quat='%g 0 0 %g' % (math.cos(base[3] / 2), math.sin(base[3] / 2)))
+                                 quat=orientation)
             for child in [c for c in world if c.tag in ('body', 'geom', 'frame')]:
                 world.remove(child)
                 wrapper.append(child)

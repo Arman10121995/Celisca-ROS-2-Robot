@@ -1518,3 +1518,16 @@ The controller had five tool readings but rejected the alignment window.
 The receipt lacks the span and age of that window. The newer controller
 records both and observes the tool between joint-settle events. It still
 requires settled joints, the full dwell and stable tool alignment.
+
+[Harmonic can4](gazebo-display-can4-2026-12-27.json) used the alignment
+change at `0b74e8c5` and the controller sources recorded in the report
+(height calibration at `45ca183d`, inactive in Display). The stable
+reading put the tip 10.01 mm away, beyond the allowed 8 mm correction.
+The final measured tilt was 0.61°. The tip was 8.2 mm further along world
+x than its planar estimate. This run also stopped before closure.
+
+The next version rotates the private planning model by the measured
+orientation of the mounted arm's base. The obstacle and can stay in their
+world poses. The Gazebo can is the only object using this option. Roll and
+pitch come from simulated odometry. Neither the 8 mm maximum correction
+nor the 1.25 mm closure tolerance changed.

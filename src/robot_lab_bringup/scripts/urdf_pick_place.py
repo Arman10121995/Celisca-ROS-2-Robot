@@ -1471,6 +1471,13 @@ class PickPlace(Node):
         w_x_y_z = Rotation.from_matrix(rotation @ np.asarray(relative)).as_quat()[[3, 0, 1, 2]]
         return list(position + rotation @ np.asarray(offset)) + w_x_y_z.tolist()
 
+    def _planning_mount(self, name):
+        if getattr(self, 'mobile', None) and name in self.mobile.get('tilt_compensated_objects', ()):
+            if not hasattr(self, 'base_up'):
+                raise ValueError('Base orientation unavailable for the mounted arm')
+            return dict(base_up=self.base_up)
+        return {}
+
     def _measured_tcp(self, name, *, base=None):
         """World TCP position and rotation at the measured joints and base pose."""
         from robot_lab_mujoco.arm_pick_place import ArmScene, Box
@@ -1481,7 +1488,7 @@ class PickPlace(Node):
         # Any object pose will do: only the arm is evaluated.
         scene = ArmScene(self.robot_mjcf, self.spec, [], Box(name, [0, 0, -5], [1, 0, 0, 0], self.object_sizes[name],
                                                              self.object_shapes.get(name, 'box')),
-                         base=self.base_pose if base is None else base, held=held)
+                         base=self.base_pose if base is None else base, held=held, **self._planning_mount(name))
         scene.set_joints({n: measured[n] for n in planned})
         return scene.tcp()
 
@@ -1555,7 +1562,10 @@ class PickPlace(Node):
         held = {c['name']: c['measured'] for c in self.state.get('channels', [])
                 if c.get('mode') == 'position' and c.get('measured') is not None and c['name'] not in planned_joints}
         obstacles = task.get('arm_obstacles', self.arm_obstacles)
-        scene = ArmScene(self.robot_mjcf, self.spec, obstacles, obj, base=base, held=held)
+        mount = self._planning_mount(name)
+        scene = ArmScene(self.robot_mjcf, self.spec, obstacles, obj, base=base, held=held, **mount)
+        if mount:
+            task['plan'][phase['name'] + '_base_up'] = list(mount['base_up'])
         _intersect_arm_limits(scene.limits, self.arm_limits)
         start = {n: float(measured[n]) for n in self.spec.arm_joints}
         previous = dict(start)
@@ -1805,11 +1815,15 @@ class PickPlace(Node):
         if not np.isfinite(bias).all() or np.linalg.norm(bias) > GRASP_ALIGN_MAX_M:
             raise ValueError('Measured tool bias exceeds the grasp alignment limit')
         bx, by, bz, yaw = task['scene'].base
+        # The correction is relative to the original kinematic scene. Keep
+        # its frozen orientation so the bias is applied exactly once.
+        up = getattr(task['scene'], 'base_up', None)
+        mount = {} if up is None else dict(base_up=up)
         held = {c['name']: c['measured'] for c in self.state.get('channels', [])
                 if c.get('mode') == 'position' and c.get('measured') is not None
                 and c['name'] not in current and c['name'] not in opened}
         scene = ArmScene(self.robot_mjcf, self.spec, task.get('arm_obstacles', self.arm_obstacles), obj,
-                         base=(bx + bias[0], by + bias[1], bz, yaw), held=held)
+                         base=(bx + bias[0], by + bias[1], bz, yaw), held=held, **mount)
         _intersect_arm_limits(scene.limits, self.arm_limits)
         scene.set_joints(dict(current, **opened))
         position, rotation = scene.tcp()
@@ -1906,6 +1920,11 @@ class PickPlace(Node):
         yaw = actual[3]-planned[3]
         c, s = math.cos(yaw), math.sin(yaw)
         transformed = np.asarray(actual[:3])+[c*offset[0]-s*offset[1], s*offset[0]+c*offset[1], offset[2]]
+        planned_up = getattr(task['scene'], 'base_up', None)
+        if planned_up is not None:
+            from robot_lab_mujoco.arm_pick_place import mounted_rotation
+            local = mounted_rotation(planned[3], planned_up).inv().apply(offset)
+            transformed = np.asarray(actual[:3]) + mounted_rotation(actual[3], self.base_up).apply(local)
         tool_drift = float(np.linalg.norm(transformed-tcp))
         # A camera's fitting error is not displacement. Keep its pose for
         # planning and use simulator samples only to reject a disturbed target.
