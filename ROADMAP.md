@@ -311,7 +311,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     Valkyrie still needs a walking policy: its joint control only works
     while the robot hangs. A training template for its legs is ready and its
     first training is queued
-    ([method](docs/status/evidence/r12-valkyrie-walk-2026-12-26/README.md)). The full NASA R2 still needs a walking policy. Cassie and
+    ([method](docs/status/evidence/r12-valkyrie-walk-2026-12-26/README.md)). The full NASA R2 stays
+    without one: its legs are climbing arms for weightlessness. It can stand
+    in a static check, but one leg then needs 79 % of its torque
+    ([check](docs/status/evidence/r36-r2-legs-2026-12-26/README.md)). Cassie and
     both ToddlerBots walk as `policy_*` profiles; their other profiles stay
     display-only.
   - **Source interfaces.** Seven URDFs lack a control interface. Two are
