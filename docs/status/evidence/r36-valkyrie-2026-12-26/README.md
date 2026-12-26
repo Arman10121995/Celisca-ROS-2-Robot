@@ -1,6 +1,7 @@
 # NASA Valkyrie: joint control of the complete robot (R3.6, 2026-12-26)
 
-**State: implemented, experimental. The simulator screens are queued and have not run yet.**
+**State: implemented, experimental. PyBullet passed. MuJoCo gave no result and is
+queued again. Isaac is running.**
 
 `asset_val_description_valkyrie_sim` could only be displayed. It now has lab
 servos on its 58 limited joints: torso, neck, arms, hands and legs.
@@ -35,3 +36,25 @@ both arms stretched out. In that pose it may sag. At zero it carries 46 N·m.
 `run_screens.sh` moves each joint on MuJoCo, PyBullet and Isaac by up to
 0.5 rad and back, then checks Stop and the loss of the command heartbeat.
 Results go to `/workspace/molar/robot_lab_runtime/r36-valkyrie-20261226`.
+
+| Simulator | Result | What happened |
+| --- | --- | --- |
+| PyBullet | Passed | All 58 joints moved and came back, about 1.6 s per move. Stop and the lost heartbeat both held the robot still. Largest error at the end 0.0005 rad |
+| MuJoCo | No result | The run hit the launcher's 30-minute limit. The screen printed its report only at the end, so nothing was kept |
+| Isaac | Running | |
+
+The cause on MuJoCo is not known yet. `run_mujoco_repeat.sh` runs that screen
+again with a longer limit. Checks without a simulation ruled some causes out:
+
+- No joint starts outside its range, and gravity is far below every motor
+  limit in the poses the screen uses.
+- One control step takes 0.34 ms, so the 58 joints do not slow it down much.
+- The only contact between the robot's own links is at the right hip roll
+  target of 0.417 rad, where the right leg meets the left one (feet 26 mm into
+  each other). The screen then tries the other direction, so this alone does
+  not explain 30 minutes.
+
+`scripts/screen_urdf_arm.py` now saves its report after every joint with
+`--progress FILE`. It also stops, and names the joint, when the arm contract
+reports a fault. Before, a fault made every later joint wait for its full time
+limit. A fault already failed the screen, so passing results are unaffected.

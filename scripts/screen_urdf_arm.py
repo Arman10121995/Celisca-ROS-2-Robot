@@ -13,6 +13,8 @@ On an already running launch it:
    lower limit, both ways, and back to zero: it must follow and then hold;
 3. sends a long move and calls Stop part-way: the joint must hold;
 4. sends a long move and withholds the heartbeat: the plant must hold.
+A contract fault holds the plant until a reset and refuses every later command,
+so the screen ends there as failed and names the fault.
 Prints a JSON report; exit 0 when every check passed.
 """
 import argparse
@@ -34,6 +36,8 @@ def main():
     ap.add_argument('--ready-timeout', type=float, default=300.0)
     ap.add_argument('--trace', action='store_true', help='record every joint and the reference during each move')
     ap.add_argument('--expect-model-sha256', help='Require this exact simulation model before commanding motion')
+    ap.add_argument('--progress', help='Write the report so far to this file after every joint, '
+                                       'so a run that is stopped from outside still says how far it came')
     args = ap.parse_args()
     rclpy.init()
     node = rclpy.create_node('urdf_arm_screen')
@@ -64,6 +68,12 @@ def main():
         command.publish(String(data=json.dumps({'plant_id': state['plant_id'], 'targets': targets})))
 
     report = {'phases': [], 'passed': False}
+
+    def save_progress():
+        if args.progress:
+            with open(args.progress, 'w') as handle:
+                json.dump(dict(report, passed=False), handle, indent=1)
+
     deadline = time.monotonic() + args.ready_timeout
     while not (state.get('initialized') and channels()) and time.monotonic() < deadline:
         spin(0.2)
@@ -98,6 +108,8 @@ def main():
             inhibited |= bool(state.get('base_inhibited'))
             if abs(c['measured'] - target) < args.tolerance and settled_at is None:
                 settled_at = time.monotonic() - start
+            if state.get('fault'):
+                break
             if settled_at is not None:
                 errors.append(abs(c['measured'] - target))
                 if time.monotonic() - start > settled_at + 1.0:
@@ -105,6 +117,8 @@ def main():
         result = dict(target=round(target, 4), settled_s=None if settled_at is None else round(settled_at, 2),
                       steady_error_rad=round(max(errors), 4) if errors else None, base_inhibited_seen=inhibited,
                       final=round(channels()[name]['measured'], 4))
+        if settled_at is None:
+            result['status'] = state.get('status')
         if args.trace:
             result['trace'] = trace
         return result
@@ -133,6 +147,15 @@ def main():
                                     and out['base_inhibited_seen'])
         ok &= passed
         report['phases'].append(phase)
+        if state.get('fault'):
+            report['fault'] = dict(joint=name, reason=state['fault'],
+                                   measured={n: round(c['measured'], 4) for n, c in channels().items()})
+            save_progress()
+            print(json.dumps(report, indent=1))
+            node.destroy_node()
+            rclpy.shutdown()
+            return 1
+        save_progress()
 
     def turned(name, rate, seconds):
         """Mean measured speed over *seconds* at a commanded rate, from positions."""
