@@ -26,6 +26,32 @@ SEEDS = {'b2_quiet_nav': 'Six seeds', 'stretch_limits_nav': 'Six seeds',
          'odometry_nav': 'Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure',
          'map_nav': 'One seed; the TurtleBot3 Waffle on Gazebo six'}
 
+# The repeats of four older failing cells: folder, file pattern, kind, identity, scope, limitations, source files.
+REPEATS = (
+    ('office_nav', '*_seed?.json', 'mission_screen',
+     {'robot_id': 'bumperbot', 'environment_id': 'simple_office', 'task_type': 'navigation_mission'},
+     'Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth',
+     ['Six seeds on Gazebo and one on each other simulator', 'The final heading is not scored'],
+     ['scripts/sim_nav_mission.py', 'scripts/sim_nav_mission.sh', 'src/robot_lab_maps/maps/simple_office/maps/map.pgm']),
+    ('crab', 'crab_isaac_run?.json', 'navigation_screen',
+     {'robot_id': 'four_wheel_steer_car', 'environment_id': 'nav_obstacle', 'task_type': 'navigation',
+      'steering_mode': 'crab', 'simulator': 'isaac'},
+     'One crab goal (4 m, 3 m, 90 deg) around the obstacles, truth-measured within 0.15 m and 5 deg',
+     ['One route, three runs', 'Swept circular footprint against static boxes; no measured contacts'],
+     ['scripts/sim_nav_check.py', 'scripts/sim_nav_check.sh', 'src/robot_lab_navigation/launch/navigation.launch.py']),
+    ('vacuum', 'gazebo_celisca_rooms_run?.json', 'cleaning_screen',
+     {'robot_id': 'oomwoo', 'environment_id': 'celisca_floor_1_furniture', 'task_type': 'vacuum_rooms',
+      'simulator': 'gazebo'},
+     'Two rooms named by points, edges first, with unreachable paths tried again at the end',
+     ['Three runs'],
+     ['scripts/sim_vacuum_mission.sh', 'src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/mission.py',
+      'src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/planner.py']),
+    ('anymal', 'asset_anymal_isaac_run?.json', 'drive_screen',
+     {'robot_id': 'asset_anymal', 'environment_id': 'nav_empty', 'simulator': 'isaac',
+      'task_type': 'trained_policy_drive_anymal_walk_r2'},
+     'Truth-measured velocity-command phases on nav_empty with the policy trained here',
+     ['Three runs', 'Flat floor'], ['scripts/sim_drive_check.py', 'scripts/sim_drive_check.sh']))
+
 
 def revision(folder):
     with open(os.path.join(HERE, folder, 'revision.txt')) as stream:
@@ -73,6 +99,9 @@ for path in [path for folder in MISSIONS for path in sorted(glob.glob(os.path.jo
         [SEEDS.get(folder, 'Three seeds') + '; flat floor', 'The final heading is not scored'],
         ['scripts/sim_nav_mission.py', 'scripts/sim_nav_mission.sh',
          *([overlay] if os.path.exists(os.path.join(HERE, '../../../..', overlay)) else []), *sources]))
+for folder, pattern, kind, identity, *text in REPEATS:
+    for path in sorted(glob.glob(os.path.join(HERE, folder, pattern))):
+        groups.append(group(path, kind, {'simulator': os.path.basename(path).split('_')[0], **identity}, folder, *text))
 for folder in sorted(glob.glob(os.path.join(HERE, 'calibration*'))):
     folder = os.path.basename(folder)
     for path in sorted(glob.glob(os.path.join(HERE, folder, '*_r?.json'))):

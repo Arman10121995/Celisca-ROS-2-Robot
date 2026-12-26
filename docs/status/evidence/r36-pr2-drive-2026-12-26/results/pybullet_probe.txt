@@ -1,0 +1,44 @@
+pybullet build time: Sep  2 2026 15:04:54
+[INFO] [1798319744.681838869] [pybullet_spawner]: PyBulletSpawner __init__ started
+[INFO] [1798319744.687252735] [pybullet_spawner]: Parameters declared
+[INFO] [1798319744.704865095] [pybullet_spawner]: Created /robot_lab/ready publisher
+[INFO] [1798319744.706881191] [pybullet_spawner]: Created /robot_lab/health publisher
+[INFO] [1798319744.732425361] [pybullet_spawner]: Created /robot_lab/reset service
+[INFO] [1798319745.020582993] [pybullet_spawner]: URDF written to /workspace/molar/robot_lab_runtime/tmp/tmpocxui3gs.urdf
+[INFO] [1798319745.021196935] [pybullet_spawner]: PyBullet gui param=False (resolved=False), DISPLAY=:0 -> mode=DIRECT
+[INFO] [1798319745.021684511] [pybullet_spawner]: Connecting to PyBullet...
+[INFO] [1798319745.030762255] [pybullet_spawner]: PyBullet connected with client_id=0
+[INFO] [1798319745.031387333] [pybullet_spawner]: PyBullet physics engine configured
+[INFO] [1798319745.045801728] [pybullet_spawner]: SDF world 'nav_empty.world': 9 static shape(s) created, 0 skipped, 0 model(s) drawn from textured visuals, 0 free body(ies)
+[INFO] [1798319745.140415489] [pybullet_spawner]: Loaded robot id=10 (53 joints)
+[INFO] [1798319745.141125814] [pybullet_spawner]: Imported source robot mass: 265.039178000 kg (expected 265.039178000)
+[INFO] [1798319745.152299332] [pybullet_spawner]: Joint damping capped for stability on 2 joint(s): torso_lift_joint, head_tilt_joint
+[INFO] [1798319745.153085432] [pybullet_spawner]: Drive: four_wheel_steer, wheels ['fl_caster_l_wheel_joint', 'fr_caster_l_wheel_joint', 'bl_caster_l_wheel_joint', 'br_caster_l_wheel_joint', 'fl_caster_r_wheel_joint', 'fr_caster_r_wheel_joint', 'bl_caster_r_wheel_joint', 'br_caster_r_wheel_joint'], steering ['fl_caster_rotation_joint', 'fr_caster_rotation_joint', 'bl_caster_rotation_joint', 'br_caster_rotation_joint']
+[INFO] [1798319745.163935083] [pybullet_spawner]: Joints: ['fl_caster_rotation_joint', 'fl_caster_l_wheel_joint', 'fl_caster_r_wheel_joint', 'fr_caster_rotation_joint', 'fr_caster_l_wheel_joint', 'fr_caster_r_wheel_joint', 'bl_caster_rotation_joint', 'bl_caster_l_wheel_joint', 'bl_caster_r_wheel_joint', 'br_caster_rotation_joint', 'br_caster_l_wheel_joint', 'br_caster_r_wheel_joint', 'torso_lift_joint', 'head_pan_joint', 'head_tilt_joint', 'laser_tilt_mount_joint', 'r_shoulder_pan_joint', 'r_shoulder_lift_joint', 'r_upper_arm_roll_joint', 'r_elbow_flex_joint', 'r_forearm_roll_joint', 'r_wrist_flex_joint', 'r_wrist_roll_joint', 'r_gripper_l_finger_joint', 'r_gripper_l_finger_tip_joint', 'r_gripper_r_finger_joint', 'r_gripper_r_finger_tip_joint', 'l_shoulder_pan_joint', 'l_shoulder_lift_joint', 'l_upper_arm_roll_joint', 'l_elbow_flex_joint', 'l_forearm_roll_joint', 'l_wrist_flex_joint', 'l_wrist_roll_joint', 'l_gripper_l_finger_joint', 'l_gripper_l_finger_tip_joint', 'l_gripper_r_finger_joint', 'l_gripper_r_finger_tip_joint']  lw=wheel_left_joint rw=wheel_right_joint
+[INFO] [1798319745.166560546] [pybullet_spawner]: PyBullet spawner running
+settle          dx +0.001 dy +0.0000 dyaw -0.000 | v +0.0002 +0.0000 wz -0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0001
+forward .3      dx +1.321 dy -0.0000 dyaw -0.000 | v +0.3002 -0.0000 wz -0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0002
+stop            dx +0.180 dy -0.0000 dyaw -0.000 | v +0.0002 +0.0000 wz -0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0003
+back -.2        dx -0.919 dy +0.0001 dyaw -0.000 | v -0.1998 +0.0000 wz -0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0004
+stop            dx -0.079 dy +0.0000 dyaw -0.000 | v +0.0002 +0.0000 wz -0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0005
+left .2         dx -0.010 dy +0.7816 dyaw +0.000 | v -0.0000 +0.1999 wz +0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0006
+stop            dx -0.000 dy +0.0795 dyaw +0.000 | v -0.0000 -0.0000 wz +0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0006
+diagonal        dx +0.631 dy -0.6348 dyaw +0.000 | v +0.1500 -0.1500 wz +0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0007
+stop            dx +0.063 dy -0.0633 dyaw +0.000 | v +0.0000 -0.0000 wz +0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0008
+turn .4         dx +0.004 dy -0.0129 dyaw +1.480 | v -0.0038 -0.0046 wz +0.4005 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0008
+stop            dx -0.001 dy -0.0024 dyaw +0.200 | v +0.0000 -0.0000 wz -0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0008
+curve           dx +0.637 dy +0.4664 dyaw +0.781 | v +0.1978 +0.0493 wz +0.1980 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0010
+stop            dx +0.082 dy +0.0240 dyaw +0.083 | v +0.0000 +0.0000 wz -0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0010
+forward, left   dx +0.564 dy +0.0005 dyaw +0.001 | v +0.2500 +0.0000 wz -0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0010
+  to the left   dx +0.155 dy +0.8492 dyaw +0.000 | v +0.0000 +0.1999 wz -0.0001 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0012
+stop            dx +0.000 dy +0.0795 dyaw +0.000 | v +0.0000 -0.0001 wz +0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0013
+arms to work    dx +0.001 dy -0.0006 dyaw +0.000 | v +0.0001 -0.0001 wz +0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0019
+drive arms out  dx +0.774 dy +0.0078 dyaw -0.000 | v +0.2000 +0.0000 wz -0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0022
+stop            dx +0.080 dy +0.0000 dyaw -0.000 | v +0.0001 +0.0000 wz -0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0023
+turn arms out   dx -0.003 dy -0.0133 dyaw +1.627 | v -0.0020 -0.0026 wz +0.3974 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0026
+stop            dx -0.001 dy -0.0016 dyaw +0.200 | v +0.0000 -0.0000 wz -0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0028
+torso up        dx +0.000 dy -0.0000 dyaw -0.000 | v +0.0000 -0.0000 wz -0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0034
+drive high      dx +1.216 dy +0.0020 dyaw -0.001 | v +0.3001 +0.0000 wz -0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0036
+stop            dx +0.180 dy +0.0001 dyaw -0.000 | v +0.0001 +0.0000 wz -0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0037
+fold            dx +0.001 dy +0.0003 dyaw -0.000 | v +0.0000 +0.0000 wz -0.0000 | tilt 0.0000 peak 0.0000 z -0.0044 | worst joint l_wrist_roll_joint 0.0041
+real dt 0.004166666666666667

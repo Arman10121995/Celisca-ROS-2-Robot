@@ -78,3 +78,15 @@ def test_rejects_a_changed_source_interface(source, change):
         source.remove(source.find("link[@name='head_plate_frame']"))
     with pytest.raises(ValueError):
         pr2.portable_description(source)
+
+
+def test_the_light_roll_joints_do_not_saturate_at_small_speed_errors(source, fixed):
+    # At 40 x effort MuJoCo's servo flipped between its effort limits every
+    # step and the rolls stood still on average (2026-12-26).
+    pr2.portable_description(source)
+    _, driven = pr2.contracts(source, fixed)
+    for config in (fixed, driven):
+        rolls = {name: spec for name, spec in config['joints'].items() if spec['mode'] == 'velocity'}
+        assert len(rolls) == 4 and set(config['mujoco_joint_armature']) == set(rolls)
+        for spec in rolls.values():
+            assert spec['kd']*spec['max_velocity'] == pytest.approx(spec['effort'], rel=.01)

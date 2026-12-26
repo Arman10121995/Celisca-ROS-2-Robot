@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-26T18:01:50.016443+00:00",
+  "generated_utc": "2026-12-26T21:49:07.658294+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -58,24 +58,24 @@
       "environment_id": "nav_obstacle",
       "simulator": "isaac",
       "task_type": "navigation",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-10-05",
-      "revision": "700b94e plus named working-tree stage; source hashes captured before this trial",
-      "test_result": "mixed_screen",
+      "last_tested": "2026-12-26",
+      "revision": "1f8d0d9c",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/continuation-2026-10-05/isaac-crab-final-heading.json",
-        "docs/status/evidence/continuation-2026-10-05/final-heading-source-hashes.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/crab/crab_isaac_run3.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/crab/source-hashes-1f8d0d9c.json"
       ],
       "limitations": [
-        "Single bounded route, not full pattern/map/mode qualification",
-        "Swept circular footprint against static boxes; no measured contact telemetry",
+        "One route, three runs",
+        "Swept circular footprint against static boxes; no measured contacts",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "Verified running crab configuration; 0.65 m inflation, 0.015 rad controller yaw tolerance. Independent 0.15m/5deg limits unchanged; actual body 0.074m/-4.21deg, swept clearance 0.255m.",
+      "notes": "One crab goal (4 m, 3 m, 90 deg) around the obstacles, truth-measured within 0.15 m and 5 deg",
       "steering_mode": "crab",
       "round_runs": 3,
-      "round_passed": 1
+      "round_passed": 3
     },
     {
       "robot_id": "four_wheel_steer_car",
@@ -7931,20 +7931,20 @@
       "task_type": "vacuum_rooms",
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-11-10",
-      "revision": "7162a09a (queue T22, claude-v77, domain 117)",
+      "last_tested": "2026-12-26",
+      "revision": "1f8d0d9c",
       "test_result": "failed_screen",
       "artifacts": [
-        "docs/status/evidence/vacuum-2026-11/runs-v77/gazebo_celisca_rooms.json",
-        "docs/status/evidence/vacuum-2026-11/runs-v77/source-hashes-7162a09a.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/vacuum/gazebo_celisca_rooms_run3.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/vacuum/source-hashes-1f8d0d9c.json"
       ],
       "limitations": [
-        "FAILED on coverage and kept: completed and docked within 0.002 m by truth, but 73.6 % of the target (85 % required), 26 paths skipped; recovered from 1 wedge and 1 hemmed-in spot",
+        "Three runs",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "Second building, two rooms by points, with the escape, wedge, rejoin and headless-report fixes.",
+      "notes": "Two rooms named by points, edges first, with unreachable paths tried again at the end",
       "steering_mode": "",
-      "round_runs": 1,
+      "round_runs": 3,
       "round_passed": 0
     },
     {
@@ -10116,21 +10116,22 @@
       "task_type": "trained_policy_drive_anymal_walk_r2",
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-23",
-      "revision": "750f8ddc (the commit that recorded the round; it ran from the working tree committed there)",
-      "test_result": "failed_screen",
+      "last_tested": "2026-12-26",
+      "revision": "1f8d0d9c",
+      "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/p9-isaac-source-mass-2026-12-23/results/round1/asset_anymal-after.json",
-        "docs/status/evidence/p9-isaac-source-mass-2026-12-23/results/round1/source-hashes-750f8ddc.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/anymal/asset_anymal_isaac_run3.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/anymal/source-hashes-1f8d0d9c.json"
       ],
       "limitations": [
-        "One run per cell and round; flat map",
+        "Three runs",
+        "Flat floor",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "Truth-measured /cmd_vel phases on nav_empty at the source mass. p9-isaac-source-mass-2026-12-23/results/",
+      "notes": "Truth-measured velocity-command phases on nav_empty with the policy trained here",
       "steering_mode": "",
-      "round_runs": 1,
-      "round_passed": 0
+      "round_runs": 3,
+      "round_passed": 2
     },
     {
       "robot_id": "oomwoo",
@@ -10835,44 +10836,46 @@
       "task_type": "navigation_mission",
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-01",
-      "revision": "59a9b01e (the commit that recorded the round; it ran from the working tree committed there)",
+      "last_tested": "2026-12-26",
+      "revision": "1f8d0d9c",
       "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/v2-gazebo-health-2026-12-01/spawn-fix/spawn01_seed3.json",
-        "docs/status/evidence/v2-gazebo-health-2026-12-01/spawn-fix/source-hashes-59a9b01e.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/office_nav/gazebo_bumperbot_simple_office_seed6.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/office_nav/source-hashes-1f8d0d9c.json"
       ],
       "limitations": [
-        "Gazebo only",
+        "Six seeds on Gazebo and one on each other simulator",
+        "The final heading is not scored",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Three seeds after the spawn height fix. v2-gazebo-health-2026-12-01/",
+      "notes": "Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth",
       "steering_mode": "",
-      "round_runs": 3,
-      "round_passed": 2
+      "round_runs": 6,
+      "round_passed": 4
     },
     {
       "robot_id": "bumperbot",
       "environment_id": "simple_office",
       "simulator": "mujoco",
       "task_type": "navigation_mission",
-      "support_level": "partially_supported",
+      "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-01",
-      "revision": "041dd240 (the commit that recorded the round; it ran from the working tree committed there)",
-      "test_result": "passed_screen",
+      "last_tested": "2026-12-26",
+      "revision": "1f8d0d9c",
+      "test_result": "failed_screen",
       "artifacts": [
-        "docs/status/evidence/v2-spawn-height-2026-12-01/other-backends/mujoco_simple_office_seed1.json",
-        "docs/status/evidence/v2-spawn-height-2026-12-01/other-backends/source-hashes-041dd240.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/office_nav/mujoco_bumperbot_simple_office_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/office_nav/source-hashes-1f8d0d9c.json"
       ],
       "limitations": [
-        "One seed",
+        "Six seeds on Gazebo and one on each other simulator",
+        "The final heading is not scored",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. 0.1 m spawn. v2-spawn-height-2026-12-01/",
+      "notes": "Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth",
       "steering_mode": "",
       "round_runs": 1,
-      "round_passed": 1
+      "round_passed": 0
     },
     {
       "robot_id": "bumperbot",
@@ -10881,18 +10884,19 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-01",
-      "revision": "041dd240 (the commit that recorded the round; it ran from the working tree committed there)",
+      "last_tested": "2026-12-26",
+      "revision": "1f8d0d9c",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/v2-spawn-height-2026-12-01/other-backends/pybullet_simple_office_seed1.json",
-        "docs/status/evidence/v2-spawn-height-2026-12-01/other-backends/source-hashes-041dd240.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/office_nav/pybullet_bumperbot_simple_office_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/office_nav/source-hashes-1f8d0d9c.json"
       ],
       "limitations": [
-        "One seed",
+        "Six seeds on Gazebo and one on each other simulator",
+        "The final heading is not scored",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. 0.1 m spawn. v2-spawn-height-2026-12-01/",
+      "notes": "Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth",
       "steering_mode": "",
       "round_runs": 1,
       "round_passed": 1
@@ -10904,18 +10908,19 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-01",
-      "revision": "041dd240 (the commit that recorded the round; it ran from the working tree committed there)",
+      "last_tested": "2026-12-26",
+      "revision": "1f8d0d9c",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/v2-spawn-height-2026-12-01/other-backends/isaac_simple_office_seed1.json",
-        "docs/status/evidence/v2-spawn-height-2026-12-01/other-backends/source-hashes-041dd240.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/office_nav/isaac_bumperbot_simple_office_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/office_nav/source-hashes-1f8d0d9c.json"
       ],
       "limitations": [
-        "One seed",
+        "Six seeds on Gazebo and one on each other simulator",
+        "The final heading is not scored",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. 0.1 m spawn. v2-spawn-height-2026-12-01/",
+      "notes": "Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth",
       "steering_mode": "",
       "round_runs": 1,
       "round_passed": 1

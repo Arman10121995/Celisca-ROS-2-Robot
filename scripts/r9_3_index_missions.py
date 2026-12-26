@@ -45,6 +45,8 @@ SHAPES = {
     'drive_screen': lambda content: isinstance(content.get('phases'), list),
     'command_loss_screen': lambda content: isinstance(content.get('phases'), list),
     'calibration_screen': lambda content: 'pattern' in content,
+    # scripts/sim_nav_check.py: one goal with its own acceptance checks
+    'navigation_screen': lambda content: 'outcome' in content and isinstance(content.get('acceptance'), dict),
     # scripts/qualify_molar_hri_gui.py report.json
     'articulation_screen': lambda content: isinstance(content.get('phases'), dict) and 'backend' in content,
     # scripts/sim_vacuum_mission.sh: the robot_lab_vacuum_cleaning job record

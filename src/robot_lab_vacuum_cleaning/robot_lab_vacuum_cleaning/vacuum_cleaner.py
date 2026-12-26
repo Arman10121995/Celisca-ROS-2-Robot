@@ -121,6 +121,7 @@ class VacuumCleaner(Node):
         p('robots_config', '')
         p('map_key', '')
         p('global_frame', 'map')
+        p('odom_frame', 'odom')   # the stall check: free of localisation corrections
         p('base_frame', 'base_footprint')
         p('map_topic', '/map')
         p('scan_topic', '/scan')
@@ -164,6 +165,8 @@ class VacuumCleaner(Node):
         if gp('battery_time_scale') > 0:
             self.mission.settings['battery_time_scale'] = float(gp('battery_time_scale'))
         self.global_frame = gp('global_frame')
+        self.odom_frame = gp('odom_frame')
+        self.stall_frame = None
         self.base_frame = gp('base_frame')
         if self.base_frame == 'base_footprint' and (profile.get('vacuum') or {}).get('base_frame'):
             self.base_frame = profile['vacuum']['base_frame']   # e.g. base_link-rooted descriptions
@@ -297,10 +300,17 @@ class VacuumCleaner(Node):
         self.pending_scans.append((Time.from_msg(msg.header.stamp), self.scan_base, v_min))
 
     def _check_stalls(self):
+        # Odometry claims the travel a stall disproves; the map frame would add
+        # localisation corrections to it.  Without an odometry frame, use the map.
+        frame = self.odom_frame if self.tf_buffer.can_transform(
+            self.odom_frame, self.base_frame, Time()) else self.global_frame
+        if frame != self.stall_frame:
+            self.stall_frame = frame
+            self.stall_detector.reset()
         while self.pending_scans:
             stamp, points, v_min = self.pending_scans[0]
             try:
-                t = self.tf_buffer.lookup_transform(self.global_frame, self.base_frame, stamp)
+                t = self.tf_buffer.lookup_transform(frame, self.base_frame, stamp)
             except TransformException:
                 if (self.get_clock().now() - stamp).nanoseconds > 5e8:
                     self.pending_scans.popleft()      # TF never reached it: drop, never mis-pair
@@ -313,6 +323,8 @@ class VacuumCleaner(Node):
             if math.isfinite(v_min) and self.stall_detector.update(stamp.nanoseconds * 1e-9, v_min, points, pose):
                 self.stall_until = time.monotonic() + 0.3
                 self.stall_events += 1
+                self.get_logger().info('Stall at scan time %.2f: residual %.3f m if moved, %.3f m if not' % (
+                    stamp.nanoseconds * 1e-9, *self.stall_detector.last))
 
     def _truth_cb(self, msg: Odometry):
         p = msg.pose.pose

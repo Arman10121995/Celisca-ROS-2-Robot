@@ -423,6 +423,62 @@ def test_blocked_way_home_backs_off_then_replans(tmp_path):
     assert mission.state in ('docked', 'charging')
 
 
+def _wall(x, y0=-0.5, y1=0.5):
+    ys = np.arange(y0, y1, 0.02)
+    return np.column_stack((np.full_like(ys, x), ys))
+
+
+def _bumped(tmp_path, points, **sense):
+    """The manoeuvres after one contact at (2, 2) heading +x; points are relative."""
+    mission = make_mission(tmp_path, two_rooms(), (1.0, 1.0, 0.0))
+    pose = (2.0, 2.0, 0.0)
+    sense = Sense(points=points + np.array(pose[:2]), **sense)
+    mission.pose, mission.near_points = pose, sense.points
+    before = mission.session_blocked.copy()
+    mission._on_blocked(pose, sense, contact=True)
+    ys, xs = np.nonzero(mission.session_blocked & ~before)
+    return mission, [m[:2] for m in mission.maneuvers], xs * RES - pose[0]
+
+
+def test_a_contact_behind_is_left_forwards(tmp_path):
+    radius = RobotConfig().robot_radius
+    _, moves, marks = _bumped(tmp_path, _wall(-radius), bumper=True)
+    assert moves == [[0.08, 0.0]]
+    assert (marks < 0).all()                  # no phantom obstacle ahead of the nose
+
+
+def test_a_contact_ahead_is_left_backwards(tmp_path):
+    radius = RobotConfig().robot_radius
+    _, moves, _ = _bumped(tmp_path, _wall(radius), bumper=True)
+    assert moves == [[-0.08, 0.0]]
+
+
+def test_a_contact_at_both_ends_turns_to_the_open_side(tmp_path):
+    radius = RobotConfig().robot_radius
+    points = np.concatenate((_wall(-radius), _wall(radius + 0.02)))
+    _, moves, _ = _bumped(tmp_path, points, bumper=True)
+    assert moves[0][0] == 0.0 and moves[0][1] != 0.0 and moves[1] == [0.08, 0.0]
+
+
+def test_a_cliff_or_stall_never_escapes_forwards(tmp_path):
+    radius = RobotConfig().robot_radius
+    for k, what in enumerate(('cliff', 'stall')):
+        _, moves, _ = _bumped(tmp_path / str(k), _wall(-radius), **{what: True})
+        assert moves and all(v <= 0 for v, _ in moves)
+    mission = make_mission(tmp_path / 'edge', two_rooms(), (2.0, 2.0, 0.0))
+    mission.maneuvers.append([0.08, 0.0, 1.0])
+    assert mission.step(0.1, (2.0, 2.0, 0.0), Sense(cliff=True)) == (0.0, 0.0)
+    assert mission.maneuvers[0][0] < 0
+
+
+def test_a_reverse_stops_at_a_contact_behind(tmp_path):
+    mission = make_mission(tmp_path, two_rooms(), (2.0, 2.0, 0.0))
+    mission.maneuvers.append([-0.08, 0.0, 2.0])
+    points = _wall(-mission.config.robot_radius) + np.array([2.0, 2.0])
+    assert mission.step(0.1, (2.0, 2.0, 0.0), Sense(points=points, bumper=True)) == (0.0, 0.0)
+    assert not mission.maneuvers
+
+
 def test_unreachable_rooms_are_dropped_and_rooms_can_be_named_by_points(tmp_path):
     grid = two_rooms()
     # A sealed third space: free cells walled off from the robot.

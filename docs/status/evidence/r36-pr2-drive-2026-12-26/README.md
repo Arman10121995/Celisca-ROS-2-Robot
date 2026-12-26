@@ -1,7 +1,9 @@
 # PR2 on its driven casters (R3.6)
 
-**State on December 26, 2026: the robot is installed. The rounds below are
-queued and have not run yet.**
+**State on December 26, 2026: driving works on MuJoCo, PyBullet and Isaac.
+Navigation passed 3 of 3 on Isaac. On MuJoCo and PyBullet it has to be
+repeated, because the robot's navigation settings were not installed at first.
+The wrist rolls failed on MuJoCo. The repeat is queued.**
 
 `asset_pr2_drive` drives the Willow Garage PR2. Each of its four casters turns
 about a vertical axis and carries two driven wheels, so the base moves in any
@@ -41,7 +43,7 @@ date started with that drop.
 - Unit tests cover the caster drive and the model preparation.
 - With folded arms the robot stays within 0.36 m ahead and 0.45 m to each side.
 
-No simulation has run yet.
+The first round ran at revision `56c9f2b3`; results are below.
 
 ## Predeclared rounds
 
@@ -56,3 +58,43 @@ No simulation has run yet.
    phase at 0.3 m/s.
 4. Three missions on `nav_obstacle`, seeds 1 to 3, robot radius 0.58 m.
    A goal passes with a true error of 0.25 m or less.
+
+## First round
+
+| | MuJoCo | PyBullet | Isaac |
+|---|---|---|---|
+| Probe | pass | pass | not planned |
+| Arm screen, 20 joints | **fail**: both wrist rolls | pass | pass |
+| Drive check | pass | pass | pass, but slow |
+| Missions on `nav_obstacle` | **0 of 3** | **2 of 3** | 3 of 3 |
+
+Reports are in [results/](results/).
+
+**Missions.** I added the PR2's navigation settings but did not rebuild the
+package that installs them. Nav2 does not report a missing file and used its
+defaults. All three MuJoCo missions and the first PyBullet mission ran that
+way, and those are the four that failed. The file was linked in at 22:34:05.
+All five missions started after that passed, with true errors of 0.17 m or
+less. The four failures stay in the record.
+
+**Wrist rolls on MuJoCo.** At a commanded 0.3 rad/s they crept at 0.04 rad/s
+or less and did not follow a change of direction. These links are very light.
+The servo was so stiff that it hit its torque limit at every step with the
+sign flipping, so on average the joint stood still.
+
+**Speed on Isaac.** The base reached 0.135 of 0.24 m/s forward and 0.154 of
+0.3 m/s sideways. The drive check asks for half. MuJoCo and PyBullet reach
+over 90 % forward. TIAGo is also slow on Isaac. The cause is open.
+
+## Repeat, fixed before any result
+
+[run_repeat.sh](run_repeat.sh) uses the same limits, and all runs count. It
+covers MuJoCo in full, all three PyBullet missions and the Isaac arm screen.
+Two things change:
+
+- The navigation settings are installed. The script stops if they are missing.
+- The four forearm and wrist rolls get a softer speed servo: torque limit
+  divided by speed limit. On MuJoCo they also get rotor inertia, 0.05 kg·m² for
+  the forearms and 0.02 kg·m² for the wrists. The source states none, so these
+  are the lab's estimates. Hand-stepped tests in several arm postures then
+  follow the command both ways.

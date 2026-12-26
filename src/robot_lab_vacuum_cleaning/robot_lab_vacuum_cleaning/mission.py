@@ -104,17 +104,24 @@ class StallDetector:
     (a long corridor) fit both alike and never trigger."""
 
     def __init__(self, window: float = 1.5, min_speed: float = 0.05, min_travel: float = 0.12,
-                 max_range: float = 8.0, ratio: float = 0.4, min_residual: float = 0.08):
+                 max_range: float = 8.0, ratio: float = 0.4, min_residual: float = 0.08,
+                 confirm: int = 2):
         self.window = window
         self.min_speed = min_speed
         self.min_travel = min_travel
         self.max_range = max_range
         self.ratio = ratio
         self.min_residual = min_residual
+        self.confirm = confirm   # consecutive scans that must agree
+        self.agreed = 0
         self.samples: Deque[Tuple[float, float, Optional[Pose], Optional[np.ndarray]]] = deque()
         self.cooldown_until = -math.inf
         self.last = None   # (r_moved, r_static) of the latest test
         self.tests = 0     # how many windows were actually judged
+
+    def reset(self) -> None:
+        self.samples.clear()
+        self.agreed = 0
 
     def _points(self, points):
         if points is None or not len(points):
@@ -182,9 +189,13 @@ class StallDetector:
         # A real stall leaves the estimate wrong by about the whole claimed
         # travel; timing and localisation noise are a few centimetres.
         if r_moved > max(self.min_residual, 0.5 * travel) and r_static < self.ratio * r_moved:
-            self.samples.clear()
-            self.cooldown_until = t + 2.0
-            return True
+            self.agreed += 1
+            if self.agreed >= self.confirm:
+                self.reset()
+                self.cooldown_until = t + 2.0
+                return True
+        else:
+            self.agreed = 0
         return False
 
 
@@ -343,6 +354,7 @@ class Mission:
         self.state = 'idle'
         self.error = ''
         self.pose: Optional[Pose] = None
+        self.near_points = None        # LiDAR points near the robot, map frame
         self.battery = 100.0
         self.dustbin_m2 = 0.0
         self.job: Optional[Dict] = None
@@ -761,6 +773,45 @@ class Mission:
         for part in reversed(parts):
             self.tasks.appendleft(part)
 
+    def _free_travel(self, pose, bearing: float) -> float:
+        """How far the round body can move along ``bearing`` (robot frame)
+        before it meets a LiDAR point; inf without points in the way."""
+        if pose is None or self.near_points is None or not len(self.near_points):
+            return math.inf
+        radius = self.config.robot_radius
+        dx, dy = self.near_points[:, 0] - pose[0], self.near_points[:, 1] - pose[1]
+        c, s = math.cos(pose[2] + bearing), math.sin(pose[2] + bearing)
+        along, across = c * dx + s * dy, np.abs(-s * dx + c * dy)
+        way = (along > 0.0) & (across < radius - 0.01)     # a wall alongside does not count
+        if not way.any():
+            return math.inf
+        return float((along[way] - np.sqrt(radius ** 2 - across[way] ** 2)).min())
+
+    def _touching_behind(self, pose) -> bool:
+        return self._free_travel(pose, math.pi) < 0.03 <= self._free_travel(pose, 0.0)
+
+    def _back_off(self, pose, seconds: float, front_blocked: bool = False) -> List[List[float]]:
+        """Moves away from a contact.  The bumper runs all round the body and
+        does not say which side it touched, so reverse only where the LiDAR
+        shows room behind; otherwise drive forward, or turn to the clearest
+        side first.  ``front_blocked`` (a cliff, or a stall against something
+        below the LiDAR) forbids every forward move."""
+        if front_blocked:
+            return [[-0.08, 0.0, seconds]]
+        need = 0.08 * seconds
+        behind, ahead = self._free_travel(pose, math.pi), self._free_travel(pose, 0.0)
+        if behind >= need:
+            return [[-0.08, 0.0, seconds]]
+        if ahead >= need:
+            return [[0.08, 0.0, seconds]]
+        sides = [math.radians(a) for k in range(0, 181, 15) for a in (k, -k)]
+        side = max(sides, key=lambda a: min(self._free_travel(pose, a), 0.5))
+        free = self._free_travel(pose, side)
+        if free <= max(behind, 0.0) + 0.02:
+            return [[-0.08, 0.0, seconds]]                 # no side is better
+        return [[0.0, math.copysign(0.8, side), abs(side) / 0.8],
+                [0.08, 0.0, min(seconds, max(free, 0.02) / 0.08)]]
+
     def _wedged(self, cells) -> bool:
         """Record a contact back-off; True when the robot is wedged (and the
         freeing manoeuvre or the stuck error has been set up)."""
@@ -786,7 +837,10 @@ class Mission:
             self.log('error', self.error)
             return True
         turn = 0.8 if self.wedges % 2 else -0.8
-        self.maneuvers.extend([[-0.08, 0.0, 2.0], [0.0, turn, 1.2], [-0.08, 0.0, 1.5], [0.0, -turn, 0.6]])
+        moves = self._back_off(self.pose, 2.0)
+        if moves[0][0] < 0:                    # the way back is free: wiggle out
+            moves += [[0.0, turn, 1.2], [-0.08, 0.0, 1.5], [0.0, -turn, 0.6]]
+        self.maneuvers.extend(moves)
         self.log('warn', 'Wedged: %d bumps in %.0f s; trying to back out (%d/%d)' % (
             WEDGE_BUMPS, WEDGE_WINDOW_S, self.wedges, WEDGE_LIMIT - 1))
         return True
@@ -1196,11 +1250,20 @@ class Mission:
             self.distance_m += math.dist(pose[:2], self.pose[:2]) if self.state in (
                 'cleaning', 'returning', 'mapping') else 0.0
         self.pose = pose
+        self.near_points = sense.points
         self._update_battery(dt)
         if pose is None or self.grid is None:
             return 0.0, 0.0
         if self.maneuvers:
             m = self.maneuvers[0]
+            if m[0] > 0 and (sense.cliff or sense.front_clear < 0.02):
+                self.maneuvers.clear()        # an escape never drives over an edge or into a wall
+                if sense.cliff:
+                    self.maneuvers.append([-0.08, 0.0, 1.2])
+                return 0.0, 0.0
+            if m[0] < 0 and sense.bumper and self._touching_behind(pose):
+                self.maneuvers.popleft()      # reversed into something: stop pushing
+                return 0.0, 0.0
             m[2] -= dt
             if m[2] <= 0:
                 self.maneuvers.popleft()
@@ -1408,7 +1471,10 @@ class Mission:
             d = np.hypot(sense.points[:, 0] - x, sense.points[:, 1] - y)
             near = sense.points[d < cfg.robot_radius + 0.45]
             marks.extend(map(tuple, near))
-        if contact or not marks:
+        front_blocked = sense.cliff or sense.stall
+        if not front_blocked and self._touching_behind(pose):
+            pass                      # the contact is behind: nothing to mark ahead
+        elif contact or not marks:
             ahead = cfg.robot_radius + (0.06 if sense.cliff else 0.03)
             for a in np.linspace(-0.6, 0.6, 7):
                 marks.append((x + ahead * math.cos(yaw + a), y + ahead * math.sin(yaw + a)))
@@ -1427,7 +1493,7 @@ class Mission:
             'stall (no progress ahead)' if sense.stall else 'obstacle'
         self.log('info', '%s at (%.2f, %.2f); going around' % (what.capitalize(), x, y))
         # Back away first: the detour starts from where it can turn freely.
-        self.maneuvers.append([-0.08, 0.0, 1.2 if contact else 0.8])
+        self.maneuvers.extend(self._back_off(pose, 1.2 if contact else 0.8, front_blocked))
         task, follower = self.active, self.follower
         self.active = None
         self.follower = None
@@ -1485,7 +1551,7 @@ class Mission:
             self.log('error', self.error)
             return True
         self.log('warn', 'Not moving; trying to free itself (%d/3)' % self.stuck_count)
-        self.maneuvers.extend([[-0.08, 0.0, 1.5], [0.0, 1.2, 1.3]])
+        self.maneuvers.extend(self._back_off(pose, 1.5) + [[0.0, 1.2, 1.3]])
         if self.active is not None:
             self._on_blocked(pose, Sense(), contact=False)
         return True

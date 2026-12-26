@@ -8,7 +8,7 @@ Unlisted combinations are untested. No row establishes full mission support.
 |---|---|---|---|---|---|
 | four_wheel_steer_car | nav_obstacle | gazebo | navigation / crab | passed_screen | 1/1 |
 | four_wheel_steer_car | nav_obstacle | pybullet | navigation / crab | passed_screen | 1/1 |
-| four_wheel_steer_car | nav_obstacle | isaac | navigation / crab | mixed_screen | 1/3 |
+| four_wheel_steer_car | nav_obstacle | isaac | navigation / crab | passed_screen | 3/3 |
 | four_wheel_steer_car | nav_empty | mujoco | 3d_slam / crab | passed_screen | 1/1 |
 | px4_x500 | nav_obstacle | gazebo_harmonic | flight /  | passed_screen | 1/1 |
 | asset_turtlebot4_standard | nav_empty | gazebo | localization /  | passed_screen | 1/1 |
@@ -329,7 +329,7 @@ Unlisted combinations are untested. No row establishes full mission support.
 | oomwoo | small_house | gazebo | vacuum_gui_zone_keepout /  | passed_screen | 1/1 |
 | oomwoo | small_house | pybullet | vacuum_zone_keepout /  | passed_screen | 1/1 |
 | oomwoo | small_house | isaac | vacuum_zone_keepout /  | passed_screen | 1/1 |
-| oomwoo | celisca_floor_1_furniture | gazebo | vacuum_rooms /  | failed_screen | 0/1 |
+| oomwoo | celisca_floor_1_furniture | gazebo | vacuum_rooms /  | failed_screen | 0/3 |
 | oomwoo | small_house | gazebo | vacuum_zone_mop_carpet /  | passed_screen | 1/1 |
 | oomwoo | small_house | gazebo | vacuum_zone_carpet_boost /  | passed_screen | 1/1 |
 | oomwoo | small_house | gazebo | vacuum_zone_floor_objects /  | passed_screen | 1/1 |
@@ -423,7 +423,7 @@ Unlisted combinations are untested. No row establishes full mission support.
 | rear_steer_car | nav_empty | mujoco | drive /  | passed_screen | 1/1 |
 | ackermann_car | nav_empty | isaac | drive /  | passed_screen | 1/1 |
 | anti_ackermann_car | nav_empty | isaac | drive /  | passed_screen | 1/1 |
-| asset_anymal | nav_empty | isaac | trained_policy_drive_anymal_walk_r2 /  | failed_screen | 0/1 |
+| asset_anymal | nav_empty | isaac | trained_policy_drive_anymal_walk_r2 /  | mixed_screen | 2/3 |
 | oomwoo | nav_empty | isaac | drive /  | passed_screen | 1/1 |
 | rear_steer_car | nav_empty | isaac | drive /  | passed_screen | 1/1 |
 | asset_husky | nav_obstacle | mujoco | navigation_mission /  | mixed_screen | 2/3 |
@@ -454,8 +454,8 @@ Unlisted combinations are untested. No row establishes full mission support.
 | bumperbot | small_house | mujoco | navigation_mission /  | passed_screen | 1/1 |
 | bumperbot | small_house | pybullet | navigation_mission /  | passed_screen | 1/1 |
 | bumperbot | small_house | isaac | navigation_mission /  | passed_screen | 1/1 |
-| bumperbot | simple_office | gazebo | navigation_mission /  | mixed_screen | 2/3 |
-| bumperbot | simple_office | mujoco | navigation_mission /  | passed_screen | 1/1 |
+| bumperbot | simple_office | gazebo | navigation_mission /  | mixed_screen | 4/6 |
+| bumperbot | simple_office | mujoco | navigation_mission /  | failed_screen | 0/1 |
 | bumperbot | simple_office | pybullet | navigation_mission /  | passed_screen | 1/1 |
 | bumperbot | simple_office | isaac | navigation_mission /  | passed_screen | 1/1 |
 | bumperbot | warehouse_demo | gazebo | navigation_mission /  | passed_screen | 1/1 |

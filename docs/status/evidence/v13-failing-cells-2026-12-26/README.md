@@ -361,8 +361,8 @@ change every robot already measured.
 ## Four older failing cells
 
 [run_repeats.sh](run_repeats.sh) repeats four cells whose newest round did not
-fully pass. It was written before any result, and all runs count. It is queued
-and has not run yet.
+fully pass. It was written before any result, and all runs count. It ran at
+revision `1f8d0d9c`.
 
 | Cell | Last result | What was found | Change | Repeat |
 |---|---|---|---|---|
@@ -372,7 +372,53 @@ and has not run yet.
 | ANYmal, trained walk, Isaac | 0 of 1 (December 23) | 0.057 m/s left in the second after the stop command, where 0.05 m/s is allowed | None | 3 |
 
 The causes of the first two come from the old reports and an offline rebuild
-of the map and of the cleaning plan. The runs still have to confirm them.
+of the map and of the cleaning plan. The runs did not confirm them.
+
+| Cell | Result | Detail |
+|---|---|---|
+| Bumperbot office, [reports](office_nav/) | Gazebo 4 of 6, MuJoCo 0 of 1, PyBullet 1 of 1, Isaac 1 of 1 | Gazebo seeds 2 and 6 ended 16° and 37° off heading. MuJoCo stopped 0.35 m from a goal (0.25 m allowed) |
+| Oomwoo vacuum, [reports](vacuum/) | 0 of 3 | 51 %, 54 % and 65 % cleaned; each run ended in an error, off the dock |
+| Crab goal, [reports](crab/) | 3 of 3 | 0.03 to 0.06 m and under 4° |
+| ANYmal, [reports](anymal/) | 2 of 3 | Run 2 still moved at 0.064 m/s and 0.13 rad/s after the stop |
+
+**Office.** The regenerated map equals the committed one cell for cell, so the
+map was not the cause. The room is nearly empty at the height of the lidar.
+With 60 beams per scan and its usual tolerance, AMCL lags behind the robot. An
+offline replay of the recorded runs with all 360 beams, half the tolerance and
+updates every 0.05 m lowers the median position error from 0.078 to 0.038 m,
+and the 95th percentile from 0.148 to 0.062 m.
+
+**Vacuum.** Two faults, neither of them the one suspected before:
+
+1. *It reversed into what it touched.* The bumper runs all round the body and
+   does not say which side was hit. The robot always backed away in reverse. In
+   runs 1 and 2 the contact was behind it, so each attempt pushed it harder
+   against the obstacle. The wheels slipped, its position estimate drifted by
+   0.3 to 0.7 m, and after three attempts it gave up. The simulator's true
+   positions show this.
+2. *It reported obstacles that were not there.* Run 3 logged 17 "stalls", all
+   false: the true positions show the robot was moving. Each one put a false
+   obstacle on its map and closed off passages. Why they fired is only partly
+   known. The check compared scans with the map position, which jumps when
+   AMCL corrects it. Replaying such jumps offline triggers it in only 1 to 3 %
+   of cases, too seldom to explain all 17. These runs recorded no scans, so
+   the rest is open.
+
+### Second rounds, fixed before any result
+
+All runs count and the limits are unchanged. Neither round has run yet.
+
+- [run_office_repeat.sh](run_office_repeat.sh): the office with the AMCL
+  settings above, for this robot in this room only. Gazebo seeds 1 to 6,
+  MuJoCo 1 to 3, PyBullet and Isaac 1 each.
+- [run_vacuum_repeat.sh](run_vacuum_repeat.sh): three runs in the same two
+  CELISCA rooms. A run passes with at least 85 % of the reachable floor
+  cleaned and the robot back on its dock within 0.10 m and 10°. The robot now
+  reverses only where the lidar shows room behind it. Otherwise it drives
+  forward or turns to an open side first, but never forward after a cliff or a
+  stall. The stall check uses wheel odometry instead of the map position and
+  needs two agreeing scans. Offline it still catches 476 of 476 real stalls,
+  0.2 s later than before. This round records scans, positions and contacts.
 
 ## Stretch 3 fetch in a walled room
 
@@ -411,6 +457,8 @@ OUT=<folder> docs/status/evidence/v13-failing-cells-2026-12-26/run_limits.sh
 OUT=<folder> docs/status/evidence/v13-failing-cells-2026-12-26/run_skid_tiago.sh
 OUT=<folder> docs/status/evidence/v13-failing-cells-2026-12-26/run_map.sh
 OUT=<folder> docs/status/evidence/v13-failing-cells-2026-12-26/run_repeats.sh
+docs/status/evidence/v13-failing-cells-2026-12-26/run_office_repeat.sh
+docs/status/evidence/v13-failing-cells-2026-12-26/run_vacuum_repeat.sh
 docs/status/evidence/v13-failing-cells-2026-12-26/run_tiago_turns.sh
 docs/status/evidence/v13-failing-cells-2026-12-26/run_turtlebots.sh
 python3 docs/status/evidence/v13-failing-cells-2026-12-26/map_offset.py 8 <folder with the Waffle traces>

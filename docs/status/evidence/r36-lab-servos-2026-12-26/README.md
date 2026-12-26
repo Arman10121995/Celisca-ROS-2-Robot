@@ -24,6 +24,10 @@ servos sized from each joint's own effort limit.
 PR2's shoulders lift at most 30 N·m, less than the outstretched arm needs. Its
 home pose is therefore folded.
 
+Before this round ran, PR2's forearm and wrist rolls got a softer speed servo
+and, on MuJoCo, rotor inertia. The driven PR2 had shown that they stand still
+with the first setting ([why](../r36-pr2-drive-2026-12-26/README.md#first-round)).
+
 These screens show that the joints follow commands. They do not test a task.
 
 ## Reproduce

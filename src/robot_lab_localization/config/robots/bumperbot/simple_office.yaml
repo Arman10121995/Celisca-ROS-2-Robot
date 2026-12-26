@@ -1,0 +1,9 @@
+# At the height of the lidar the open office shows a chair, a table and the edge
+# of a thin panel. With 60 of 360 beams few hit anything, so use them all. The
+# floor board lies below the lidar but is on the map: keep the likelihood field.
+amcl:
+  ros__parameters:
+    max_beams: 360
+    sigma_hit: 0.1
+    update_min_d: 0.05
+    update_min_a: 0.05
