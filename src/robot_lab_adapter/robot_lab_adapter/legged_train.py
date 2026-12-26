@@ -146,7 +146,7 @@ def train(args):
                mirror_samples=bool(args.mirror_samples), mirror_loss=args.mirror_loss, quiet_share=args.quiet_share,
                critic_warmup=args.critic_warmup, normalize=init_layers is None,
                stand_height_m=env.stand_height, feet=env.num_feet, started=time.strftime('%Y-%m-%dT%H:%M:%S'),
-               pid=os.getpid())
+               device=args.device, torch=str(torch.__version__), pid=os.getpid())
     start_iteration, steps_done = 0, 0
     if args.resume:
         # A blind checkpoint resumes into a height-scan policy with zero
@@ -303,7 +303,7 @@ def main(argv=None):
     t.add_argument('--episode-s', type=float, default=20.0)
     t.add_argument('--threads', type=int, default=0, help='MuJoCo rollout threads (0: CPUs - 2)')
     t.add_argument('--torch-threads', type=int, default=0, help='torch threads for the update (0: CPUs - 2)')
-    t.add_argument('--device', default='cpu')
+    t.add_argument('--device', default='cpu', help='torch device: cuda needs scripts/gpu_torch_env.sh on the Orin')
     t.add_argument('--randomize', action='store_true',
                    help='per-episode friction, added base mass and motor strength')
     t.add_argument('--terrain', choices=('flat', 'rough', 'slopes', 'stairs'), default='flat')

@@ -279,11 +279,11 @@ class PPO:
         if widened:
             state = dict(state)
             pad = width - old
-            state['norm.mean'] = torch.cat([state['norm.mean'], torch.zeros(pad, dtype=state['norm.mean'].dtype)])
-            state['norm.var'] = torch.cat([state['norm.var'], torch.ones(pad, dtype=state['norm.var'].dtype)])
+            state['norm.mean'] = torch.cat([state['norm.mean'], state['norm.mean'].new_zeros(pad)])
+            state['norm.var'] = torch.cat([state['norm.var'], state['norm.var'].new_ones(pad)])
             for key in ('actor.0.weight', 'critic.0.weight'):
                 weight = state[key]
-                state[key] = torch.cat([weight, torch.zeros(weight.shape[0], pad, dtype=weight.dtype)], dim=1)
+                state[key] = torch.cat([weight, weight.new_zeros(weight.shape[0], pad)], dim=1)
         self.model.load_state_dict(state)
         if 'optimizer' in data and not widened:
             self.optimizer.load_state_dict(data['optimizer'])

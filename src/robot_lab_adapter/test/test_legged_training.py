@@ -95,9 +95,14 @@ def test_onnx_export_matches_the_actor_with_normalisation_folded_in(tmp_path):
     np.testing.assert_allclose(exported, expected, rtol=1e-4, atol=1e-5)
 
 
-def test_ppo_update_keeps_the_rollout_normaliser_and_returns_finite_stats():
+DEVICES = ['cpu', pytest.param('cuda', marks=pytest.mark.skipif(
+    not torch.cuda.is_available(), reason='needs a CUDA torch (scripts/gpu_torch_env.sh)'))]
+
+
+@pytest.mark.parametrize('device', DEVICES)
+def test_ppo_update_keeps_the_rollout_normaliser_and_returns_finite_stats(device):
     torch.manual_seed(0)
-    agent = PPO(6, 2, num_envs=8, steps=5, hidden=(16, 16), epochs=2, minibatches=2)
+    agent = PPO(6, 2, num_envs=8, steps=5, hidden=(16, 16), epochs=2, minibatches=2, device=device)
     rng = np.random.default_rng(0)
     before = agent.model.norm.mean.clone()
     obs = rng.normal(size=(8, 6)).astype(np.float32)
@@ -491,15 +496,16 @@ class _FakeSession:
         return [SimpleNamespace(name='obs', shape=[1, self.width])]
 
 
-def test_a_blind_checkpoint_widens_with_zero_weights_on_the_new_inputs(tmp_path):
-    blind = PPO(10, 3, 2, 4, hidden=(8, 8))
+@pytest.mark.parametrize('device', DEVICES)
+def test_a_blind_checkpoint_widens_with_zero_weights_on_the_new_inputs(tmp_path, device):
+    blind = PPO(10, 3, 2, 4, hidden=(8, 8), device=device)
     with torch.no_grad():
-        blind.model.norm.update(torch.randn(50, 10) * 2 + 1)
+        blind.model.norm.update(torch.randn(50, 10, device=device) * 2 + 1)
     blind.save(tmp_path / 'blind.pt')
-    wide = PPO(14, 3, 2, 4, hidden=(8, 8))
+    wide = PPO(14, 3, 2, 4, hidden=(8, 8), device=device)
     wide.load(tmp_path / 'blind.pt', widen=True)
-    obs = torch.randn(5, 10)
-    extra = torch.randn(5, 4) * 3
+    obs = torch.randn(5, 10, device=device)
+    extra = torch.randn(5, 4, device=device) * 3
     with torch.no_grad():
         same = blind.model.distribution(obs).mean
         widened = wide.model.distribution(torch.cat([obs, extra], dim=1)).mean

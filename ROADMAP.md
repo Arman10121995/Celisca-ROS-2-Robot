@@ -1973,7 +1973,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   - Go2 stairs: the stairs curriculum is now judged against the commanded distance (2026-11-18).
     The old fixed 3 m rule held r1 at 4.4 cm rises; r2 reached level 0.5 (10 cm) by iteration 8205,
     but does not climb in deployment (see R5.2);
-  - GPU training (CPU-only on Orin; training possible but slower).
+  - GPU training: the policy update runs on the Orin's GPU since 2026-12-26 (`--device cuda` after
+    `scripts/provision_jetson_torch.sh`), 0.37 s instead of 1.40 s per iteration. The physics (0.85 s)
+    is still on the CPU. Open: a full-length GPU run, and GPU physics. MuJoCo Warp fits the installed
+    MuJoCo version, but its current Warp wheels need a newer driver and Python than this host has.
 - **How to do it:** `robot_lab_adapter/legged_training.py`, `ppo.py` and `legged_train.py`.
   Add robots by their provisioned policy contract; train in MuJoCo; check
   through `legged_policy:=<dir>` on all backends.

@@ -91,6 +91,12 @@ replacement → removal of the verified old copy. Do not relocate active Unix
 sockets, system libraries, drivers or package-managed system directories as
 part of a Robot Lab artifact cleanup.
 
+## CUDA torch for training
+
+`scripts/provision_jetson_torch.sh` installs torch 2.11.0 for JetPack 6 and
+NVIDIA's cuDSS library under `$ROBOT_LAB_RUNTIME_ROOT/torch-jp6-cu126`, with
+pinned checksums. Only shells that source `scripts/gpu_torch_env.sh` use it.
+
 ## Shared geometry dependencies
 
 `scripts/install_geometry_dependencies.sh` installs only the pinned Rtree and

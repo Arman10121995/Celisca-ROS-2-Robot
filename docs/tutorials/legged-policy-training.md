@@ -117,6 +117,28 @@ default:
 | Left/right symmetry (flags only) | `--mirror-samples`, `--mirror-loss 1` | For a policy that turns well one way and badly the other. `--mirror-samples` also learns from the mirror image of every sample. `--mirror-loss` adds the squared difference between the policy and its mirror image to the loss, with the given weight. The joint pairs come from the model, so all trainable robots work without a name list. A robot that is not symmetric is refused. The log then shows `mirror_error`. No robot has been trained with it yet |
 | Quieter robots (flag only) | `--quiet-share 0.25` | For a policy that stands still at commands it followed during training. The training noise can keep a robot moving that would stand still without it. This share of the robots uses 0.4 times the noise, so standing still costs reward there. Measure a policy without noise before using it. No robot has been trained with it yet |
 
+### Train on the GPU
+
+The Orin's GPU can do the policy update. The physics stays on the CPU.
+Install the CUDA build of torch once; it goes into its own directory on the
+SSD and leaves your own torch alone:
+
+```bash
+scripts/provision_jetson_torch.sh
+```
+
+Then, in the shell that trains:
+
+```bash
+source scripts/ssd_env.sh
+source scripts/gpu_torch_env.sh
+ros2 run robot_lab_adapter legged-train train --device cuda ...
+```
+
+Checkpoints move freely between CPU and GPU, also with `--resume`. `run.json`
+records the device and the torch version. The GUI page still trains on the
+CPU.
+
 `--curriculum` with rough terrain now really scales the heightfield with
 training progress. Earlier it changed only the `roughness` number and left
 the terrain unchanged, so the earlier rough-curriculum runs trained on full
@@ -247,12 +269,17 @@ just before a riser.
   one-run drive screens, not navigation or terrain qualification.
 - **Speed** on the 12-core Orin: 512 environments × 24 steps take 1.8-2.3 s
   per iteration (about 0.7 s of physics at 17-23 k steps/s, the rest the
-  PPO update). That is about 20 M environment steps an hour.
+  PPO update). That is about 20 M environment steps an hour. On the GPU the
+  update takes 0.37 s instead of 1.40 s (512 × 24 samples, 45 observations),
+  which should bring an iteration from 2.25 s to about 1.3 s. No full-length
+  GPU run has been timed yet.
 
 ## Limits
 
-- Training is CPU-only on this host: torch's CUDA build does not run on the
-  Orin. A useful walk needs hours; `stand` needs minutes.
+- The physics runs on the CPU only, so a useful walk needs hours; `stand`
+  needs minutes.
+- torch from PyPI does not see the Orin's GPU, because it needs a newer driver
+  than JetPack 6 has. Use `scripts/provision_jetson_torch.sh`.
 - Randomisation, terrain, noise and delay are optional. A policy may fit the
   MuJoCo plant and fail in Gazebo or Isaac.
 - The launch checks that a policy belongs to its robot, but not that it
