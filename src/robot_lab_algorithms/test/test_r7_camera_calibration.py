@@ -14,7 +14,7 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 from robot_lab_algorithms.camera_calibration import (  # noqa: E402
-    ChessboardCalibrator, board_points, camera_info_yaml, corners_on_grid, parse_pattern, view_signature)
+    ChessboardCalibrator, board_points, camera_info_yaml, choose_model, corners_on_grid, parse_pattern, view_signature)
 
 WIDTH, HEIGHT = 320, 240
 FX = 160.0 / math.tan(0.625)
@@ -124,6 +124,26 @@ class HelperTests(unittest.TestCase):
                 moved = corners.copy()
                 moved[index] += [8.0, 0.0]
                 self.assertFalse(corners_on_grid(moved, PATTERN))
+
+    def test_the_model_follows_the_camera_info(self):
+        k = [FX, 0, CX, 0, FX, CY, 0, 0, 1]
+        self.assertEqual(choose_model('auto', k, [0.0] * 5), 'pinhole')
+        self.assertEqual(choose_model('auto', k, []), 'pinhole')
+        self.assertEqual(choose_model('auto', k, [-0.2, 0.05, 0, 0, 0]), 'plumb_bob')
+        self.assertEqual(choose_model('auto', [0.0] * 9, []), 'plumb_bob')     # an uncalibrated camera
+        self.assertEqual(choose_model('auto'), 'plumb_bob')
+        self.assertEqual(choose_model('plumb_bob', k, []), 'plumb_bob')
+
+    def test_calibration_is_due_at_min_views_then_as_views_accrue(self):
+        calibrator = ChessboardCalibrator(PATTERN, SQUARE, min_views=15, max_views=28)
+        due = []
+        for count in range(1, 29):
+            calibrator.views.append(None)
+            if calibrator.due(5):
+                due.append(count)
+                calibrator.result = {'views': count}
+            self.assertFalse(calibrator.due(5) and count in due)
+        self.assertEqual(due, [15, 20, 25, 28])
 
     def test_signature_of_a_centred_upright_board(self):
         columns, rows = 3, 3

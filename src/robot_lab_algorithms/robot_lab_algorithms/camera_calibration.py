@@ -170,6 +170,14 @@ class ChessboardCalibrator:
     def ready(self):
         return len(self.views) >= self.min_views
 
+    def due(self, refine_every=5):
+        """Whether to calibrate now: at min_views, then every *refine_every*
+        further views and at max_views."""
+        count, done = len(self.views), self.result['views'] if self.result else 0
+        if count < self.min_views or count == done:
+            return False
+        return not done or count - done >= refine_every or count >= self.max_views
+
     def coverage(self):
         """Spread of the kept views: (x, y, size, skew) ranges in [0, 1]."""
         if not self.signatures:
@@ -199,6 +207,15 @@ class ChessboardCalibrator:
         return self.result
 
 
+def choose_model(model, info_k=None, info_d=None):
+    """Resolve ``model='auto'``: 'pinhole' when the camera info has a camera
+    matrix and no distortion (rendered or rectified images), else 'plumb_bob'."""
+    if model != 'auto':
+        return model
+    known = info_k is not None and float(info_k[0]) > 0.0
+    return 'pinhole' if known and not any(float(v) for v in (() if info_d is None else info_d)) else 'plumb_bob'
+
+
 def camera_info_yaml(name, result):
     """A ROS camera-info YAML document (camera_calibration_parsers format)."""
     width, height = result['image_size']
@@ -226,7 +243,8 @@ except ImportError:  # pragma: no cover - the cores above work without ROS
 
 
 class CameraCalibrationNode(Node):
-    """Camera images -> calibrated CameraInfo once enough board views are kept."""
+    """Camera images -> calibrated CameraInfo once enough board views are kept,
+    published again as further views refine it."""
 
     def __init__(self, node_name='camera_calibration'):
         super().__init__(node_name)
@@ -234,18 +252,19 @@ class CameraCalibrationNode(Node):
         from sensor_msgs.msg import CameraInfo, Image
         for name, value in (('image_topic', '/oakd/rgb/image_raw'), ('info_topic', '/oakd/rgb/camera_info'),
                             ('output_topic', '/perception/calibrated_camera_info'), ('pattern', '8x6'),
-                            ('square', 0.05), ('min_views', 15), ('max_views', 40), ('rate', 2.0),
-                            ('model', 'plumb_bob'), ('output_path', '')):
+                            ('square', 0.05), ('min_views', 15), ('max_views', 40), ('min_difference', 0.05),
+                            ('refine_every', 5), ('rate', 2.0), ('model', 'auto'), ('output_path', '')):
             self.declare_parameter(name, value)
         param = lambda name: self.get_parameter(name).value  # noqa: E731
         self.calibrator = ChessboardCalibrator(parse_pattern(param('pattern')), float(param('square')),
-                                               int(param('min_views')), int(param('max_views')))
+                                               int(param('min_views')), int(param('max_views')),
+                                               float(param('min_difference')))
+        self.refine_every = max(1, int(param('refine_every')))
         self.period = 1.0 / max(0.1, float(param('rate')))
         self.output_path = str(param('output_path'))
         self.model = str(param('model'))
         self.published_info = None
         self.last_try = -math.inf
-        self.calibrated = None
         latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self._pub = self.create_publisher(CameraInfo, param('output_topic'), latched)
         self.create_subscription(CameraInfo, param('info_topic'), self._on_info, qos_profile_sensor_data)
@@ -258,7 +277,7 @@ class CameraCalibrationNode(Node):
 
     def _on_image(self, msg):
         stamp = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
-        if self.calibrated is not None or stamp - self.last_try < self.period:
+        if len(self.calibrator.views) >= self.calibrator.max_views or stamp - self.last_try < self.period:
             return
         self.last_try = stamp
         try:
@@ -272,12 +291,14 @@ class CameraCalibrationNode(Node):
         elif outcome == 'no board':
             self.get_logger().info('no %dx%d chessboard in view' % self.calibrator.pattern,
                                    throttle_duration_sec=30.0)
-        if self.calibrator.ready():
-            self._finish(msg)
+        if self.calibrator.due(self.refine_every):
+            self._calibrate(msg)
 
-    def _finish(self, image):
+    def _calibrate(self, image):
         from sensor_msgs.msg import CameraInfo
-        result = self.calibrator.calibrate(self.model)
+        published = self.published_info
+        model = choose_model(self.model, *(() if published is None else (published.k, published.d)))
+        result = self.calibrator.calibrate(model)
         k = result['camera_matrix']
         info = CameraInfo()
         info.header.frame_id = image.header.frame_id
@@ -289,9 +310,8 @@ class CameraCalibrationNode(Node):
         info.r = [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
         info.p = [k[0, 0], k[0, 1], k[0, 2], 0.0, k[1, 0], k[1, 1], k[1, 2], 0.0, 0.0, 0.0, 1.0, 0.0]
         self._pub.publish(info)
-        self.calibrated = info
-        line = 'calibrated from %d views: fx %.2f fy %.2f cx %.2f cy %.2f, RMS %.3f px' % (
-            result['views'], k[0, 0], k[1, 1], k[0, 2], k[1, 2], result['rms_px'])
+        line = 'calibrated from %d views (%s): fx %.2f fy %.2f cx %.2f cy %.2f, RMS %.3f px' % (
+            result['views'], model, k[0, 0], k[1, 1], k[0, 2], k[1, 2], result['rms_px'])
         if self.published_info is not None:
             pk = self.published_info.k
             line += '; camera info says fx %.2f fy %.2f cx %.2f cy %.2f' % (pk[0], pk[4], pk[2], pk[5])
