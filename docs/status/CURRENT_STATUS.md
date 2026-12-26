@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+December 26 MuJoCo performance. The [CELISCA floor 1 probe](evidence/p4-static-flex-2026-12-26/README.md)
+matched motion, forces and contacts across 400 steps. Reusing static mesh
+data reduced median step time from 2.354 to 0.367 ms. This experimental
+build is opt-in. The result excludes ROS, navigation and sensor time.
+
 December 26 F100 update. [MuJoCo completed a scan-based placement](evidence/r143-pro630-f100-2026-11-20/README.md#planning-placement-from-the-delivery-scan)
 in 243.26 s. The stopped scan set the arm planner's planar base pose.
 The controller recorded 1,780 bilateral pad measurements and verified

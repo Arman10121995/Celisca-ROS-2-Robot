@@ -145,7 +145,7 @@ Work top to bottom. Each line links to its task.
 | I15 | [R3.6](#r36--external-robot-assets-in-normal-launch) Assets | 2026-12-24: Barkour v0/vB and ROBOTIS OP3 walk with policies trained in this lab, ToddlerBot 2XC with its project's policy, 12/12 screens without a fall ([round](docs/status/evidence/r36-last-walkers-2026-12-24/README.md)); 2026-12-23: Spot and ANYmal B/C walk with NVIDIA's Isaac Lab policies ([round](docs/status/evidence/r36-isaaclab-policies-2026-12-23/README.md)); Adam Lite and Fourier N1 walk with vendor policies, a soccer robot drives and two drones fly with lab controllers ([round](docs/status/evidence/r36-native-motion-2026-12-23/README.md)); Apollo, Berkeley Humanoid, Go1, G1 and Booster T1 walk with published MuJoCo Playground policies, 15/15 screens without a fall ([round](docs/status/evidence/r36-playground-policies-2026-12-23/README.md)); 2026-11-18: Kinova Jaco 2 gets lab servos (continuous joints with a declared source range; out-of-range zeros spawn at home); MuJoCo screen passes, PyBullet joint 4 overshot until the source-mass fix (P9, 12-23: 3/3) (display-only 65 → 64); 2026-11-18: KUKA iiwa and both Valkyrie forearms also get lab servos (display-only 69 → 66; R2 refused: placeholder hand limits); 2026-11-18: robot_assets ANYmal walks with a policy trained in a legged_gym template (MuJoCo 2/2 drive screens; display-only 66 → 65); 2026-11-17: UR10, UR5, YuMi controllable with declared lab servos (display-only 73 → 69); 2026-11-15: vendor policies for Booster T1 and Unitree G1/H1/H1_2, controllable siblings named, license/mesh audit (114/163 ok). December 26 inventory shows seven selectable families without a controlled alternative. See R3.6 for the split by model and part. | partial |
 | I16 | [R6.5](#r65--world-to-occupancy-generation) / [R6.6](#r66--external-world-library) / [R6.2](#r62--dynamic-and-sensor-disturbance-cases) Worlds | 2026-11-17: `<polyline>` geometry supported, polylines world installed (20/20 example scenes); upper floors covered by `--height` slicing. 2026-11-15: fixture review of 100 Gazebo examples, Fuel licences, 16 worlds with grids, actor collisions. Missions in new world classes are V9 | implemented |
 | I17 | [R11](#r11--molar--probot-l-family) MOLAR | CELISCA route and transfer measured; transfer on all four backends. Unladen native and Open-RMF lift round trips pass. Loose cargo and Fleet GUI option implemented; 0.5 kg loaded boarding measured; 12-07: the loaded Open-RMF lift ride and return 3/3 (box retained in every sample, 3.0 m travel, drift at most 8.6 mm) and the unladen trip repeated 3/3; the cargo-loss response 3/3 (fault latched in 0.6–0.9 s, stopped in 1.0–1.2 s, 0.07 m travel); the RMF round trip with a parked Bumperbot peer in the fleet 2/2. 12-08: two robots taking the Open-RMF lift in turn 3/3 after a fleet landing gate and an RMF start-of-path skip; 12-09: mounted sensors from the manufacturer's technical description (front scan plane 12 cm, the fitted reverse scanner at 8 cm on `/scan_rear` in Gazebo over its unobstructed ±60°, both costmaps observing it); CELISCA mission 3/3 and the Bumperbot regression run pass ([round](docs/status/evidence/r11-molar-sensors-2026-12-09/README.md)); extrinsics from CAD and the manual, a physical survey remains | implemented |
-| I18 | [P4](#p4--mujoco-large-world-speed) MuJoCo speed | 2026-11-14: flex culling, exact tick pacing, oversleep payback, sensor thread (celisca_floor_1 0.81, furnished floor 0.99, hospital 0.43); large worlds remain flex-kinematics bound; 12-08: neither flat-region geoms (25 % of celisca faces are coplanar) nor simplification (30 % fewer faces moves surface 3.2 m) keeps the collision surface, so it needs an engine-side change ([measurement](docs/status/evidence/p4-collision-reduction-2026-12-08/README.md)) | partial |
+| I18 | [P4](#p4--mujoco-large-world-speed) MuJoCo speed | [Private engine comparison](docs/status/evidence/p4-static-flex-2026-12-26/README.md) on CELISCA floor 1 matched contacts and motion across 400 steps. Measure live navigation on both large worlds. | partial |
 | I19 | [R7](#r7--algorithm-breadth) Algorithms | 2026-11-14: Gazebo `sim_seed` (300/300 repeat), sensor-fault relay on all backends, 78 per-method ledger records (9 corrected, 8 noted mismatches) | implemented |
 | I20 | [R9.1](#r91--provenance-licenses-and-clean-host-reproduction) Provenance | 2026-11-14: PX4 checkout + 25 submodules and all vendor sources scanned from their license files; 7 trees without license files listed for review | implemented |
 
@@ -2460,11 +2460,6 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **2026-11-21 (measured, not adopted):** CoACD convex decomposition of `celisca_floor_1` (530 hulls)
   puts 17.5 % of the free map cells inside a hull, so it cannot replace the flexes
   ([receipt](docs/status/evidence/p4-convex-decomposition-2026-11-21/README.md)).
-- **Remaining implementation:** the large worlds stay below real time.
-  MuJoCo updates every static flex vertex and element each step: 3.7 of 4 ms
-  per tick on celisca_floor_1, 7.7 ms on the hospital. The options that
-  remain (fewer collision triangles, SDF or convex static collision) change
-  contacts and need their own identity and mission checks.
 - **2026-12-08 (measured, not adopted):** step time grows 0.047 ms per
   1,000 static flex elements, and MuJoCo 3.17 does not skip rigid world
   flexes. Only 17,715 of celisca_floor_1's 70,029 collision faces are
@@ -2472,12 +2467,15 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   Quadric simplification by 30 % already leaves original surface 3.2 m from
   the result (whole small parts removed). Neither keeps the contacts
   ([measurement](docs/status/evidence/p4-collision-reduction-2026-12-08/README.md)).
-  What remains is an engine-side change.
 - **December 26 implementation.** [Private MuJoCo 3.12.0 build and
   comparison](src/robot_lab_mujoco/vendor/static_flex/README.md) for
   immutable world flexes. It reuses vertex positions and element bounds
   on consecutive steps of the same model and data. Disabled by default.
-  Contact equivalence and end-to-end live navigation speed are pending.
+  The [CELISCA floor 1 probe](docs/status/evidence/p4-static-flex-2026-12-26/README.md)
+  matched contacts, forces and motion exactly over 400 steps including a reset.
+  Median step time fell from 2.354 to 0.367 ms.
+- **Remaining implementation:** check live navigation speed on CELISCA
+  floor 1 and hospital and compare robot contacts before wider deployment.
 - **Done when:** RTF ≥ 1 on the large worlds, with the same contacts.
 
 ---

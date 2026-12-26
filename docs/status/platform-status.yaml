@@ -1042,6 +1042,7 @@ priority_patches:
     state: done
     title: Celisca scale, spawn and furnished-map navigation
   P4:
+    static_flex_probe_20261226: '97865654, private MuJoCo 3.12.0, CELISCA floor 1. The 400-step sphere test matched contacts, forces and motion with 398 reuses and one midpoint reset. Median step time 2.354 to 0.367 ms. ROS timing pending. See docs/status/evidence/p4-static-flex-2026-12-26/README.md.'
     static_flex_owner_20261226: 'Codex owns the opt-in engine path for immutable world flexes and contact equivalence under I18.'
     active_scope: '2026-10-09 codex: implement cached coplanar collision-surface retriangulation
       to reduce static rigid-flex vertices while retaining the selected world''s surfaces,
