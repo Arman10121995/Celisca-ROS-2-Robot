@@ -2382,6 +2382,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   [MuJoCo repeated the can delivery](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#planning-placement-from-the-delivery-scan)
   in 243.26 s on `264ddd2c`. Both pad centres were tracked for 1,780 samples.
   PyBullet still needs a repeat with this planner.
+- **Two-table pickup.** F100 overhead Navigation now plans pickup from
+  [a fresh view of both tables](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#two-table-pickup-geometry).
+  The GUI shows the lateral correction. The qualifier checks both arm plans
+  against the scans. Both backends need a new delivery with this change.
 - **Harmonic short can.** [The December 26 Display run](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#harmonic-short-can)
   lost right pad contact on lift. The controller now meters the can grip
   separately and allows extra travel only with both pads loaded.

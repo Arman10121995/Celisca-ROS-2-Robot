@@ -86,3 +86,50 @@ def test_handoff_turn_cannot_lock_while_the_laser_is_beyond_the_corner():
     scan, table, goal, actual = scene(drop=True, forward=.65, side=.039, angle=.04)
     fit = table_pose(scan, MOUNT, table, goal, radius=.85, require_frontal=True)
     assert fit['pose'][:2] == pytest.approx(actual[:2], abs=.009)
+
+
+@pytest.mark.parametrize('drop', [True, False])
+def test_second_table_resolves_lateral_beam_uncertainty(drop):
+    from robot_lab_utils.table_docking import pickup_pose
+
+    scan, table, goal, actual = scene(drop, .002, -.0014, -.0019)
+    _, reference, _, _ = scene(not drop)
+    reference.name = 'other'
+    with pytest.raises(ValueError, match='reference'):
+        pickup_pose(scan, MOUNT, table, goal, reference)
+    x, y, yaw = actual
+    origin = np.array([x + MOUNT[0][0]*math.cos(yaw), y + MOUNT[0][0]*math.sin(yaw)])
+    angles = scan.angle_min + np.arange(640)*scan.angle_increment + yaw
+    rays = np.column_stack((np.cos(angles), np.sin(angles)))
+    bounds = np.array(reference.position) + np.array([-.5, .5])[:, None]*np.array(reference.size)
+    distances = (bounds[:, None, :] - origin) / rays
+    near = distances.min(axis=0).max(axis=1)
+    far = distances.max(axis=0).min(axis=1)
+    visible = (near > 0) & (near <= far) & (near < scan.ranges)
+    scan.ranges[visible] = near[visible]
+    fit = pickup_pose(scan, MOUNT, table, goal, reference)
+    assert fit['pose'] == pytest.approx(actual, abs=1e-7)
+    assert fit['reference_beams'] >= 12 and fit['reference_span_m'] >= .25
+    scan.ranges[visible] = np.inf
+    with pytest.raises(ValueError, match='reference'):
+        pickup_pose(scan, MOUNT, table, goal, reference)
+
+
+def test_stopped_f100_scan_replay():
+    import json
+    from pathlib import Path
+    from robot_lab_utils.table_docking import pickup_pose
+
+    evidence = Path(__file__).resolve().parents[3] / 'docs/status/evidence/r143-pro630-f100-2026-11-20'
+    _, pickup, goal, _ = scene()
+    _, drop, _, _ = scene(drop=True)
+    drop.name = 'drop_table'
+    for sample in json.loads((evidence/'stopped-scans.json').read_text()):
+        assert sample['truth_stamp'] == sample['stamp']
+        scan = SimpleNamespace(angle_increment=sample['angle_increment'], angle_min=sample['angle_min'],
+                               range_min=.1, range_max=15.,
+                               ranges=[np.inf if v is None else v for v in sample['ranges']])
+        fit = pickup_pose(scan, MOUNT, pickup, goal, drop)
+        errors = [math.dist(fit[key][:2], sample['truth_pose'][:2]) for key in ('edge_pose', 'pose')]
+        print(sample['receipt'], errors, fit)
+        assert errors[1] < .002 and errors[1] < errors[0]

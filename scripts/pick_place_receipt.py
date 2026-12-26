@@ -1,7 +1,7 @@
 """Common checks on a completed pick/place request from the GUI or ROS CLI."""
-from robot_lab_utils.fetch_receipt import loaded_nav2_outcome, localized_fetch_verified, withdrawal_verified
+from robot_lab_utils.fetch_receipt import laser_arm_plans_verified, loaded_nav2_outcome, localized_fetch_verified, withdrawal_verified
 
-__all__ = ['loaded_nav2_outcome', 'localized_fetch_verified', 'matches_request', 'withdrawal_verified']
+__all__ = ['laser_arm_plans_verified', 'loaded_nav2_outcome', 'localized_fetch_verified', 'matches_request', 'withdrawal_verified']
 
 
 def matches_request(result, obj, support, pose_source):

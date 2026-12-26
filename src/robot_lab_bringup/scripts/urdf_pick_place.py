@@ -50,7 +50,8 @@ or, for the grasp of a mobile fetch, from the robot's RGB-D camera
 - **Docking legs** normally use the simulated base pose. F100 Navigation
   uses the map-to-base transform until the laser sees the whole table
   edge. The laser is required for the final 12 cm, the stopped-pose check
-  and both reverse legs. Arm planning still uses the simulated base pose.
+  and both reverse legs. With the overhead survey both arm plans use
+  laser x/y/yaw. Height and independent safety checks use simulator data.
 - While Nav2 carries the object, the costmap footprint is the convex hull
   of the base circle and a strip out to the held object, so the controller
   checks the arm and object too; afterwards it returns to the base circle. The receipt records, at each Nav2 arrival, the pose error
@@ -1478,6 +1479,25 @@ class PickPlace(Node):
         scene.set_joints({n: measured[n] for n in planned})
         return scene.tcp()
 
+    def _pickup_base(self, task):
+        """Reacquire both table faces after docking, including on an arm replan."""
+        from robot_lab_utils.table_docking import pickup_pose
+
+        dock = task.get('last_table_dock') or {}
+        if (dock.get('support') != task['table'] or self.dock_scan is None
+                or max(self.base_twist) >= STILL_SPEED):
+            raise ValueError('Need a stopped pickup laser scan')
+        scan, stamp, received = self.dock_scan
+        if (not stamp > max(dock['stamp'], task['perceived']['accepted_stamps_s'][0])
+                or not -.05 <= self._drive_clock() - stamp <= .45 or _now() - received > 2.):
+            raise ValueError('Missing or stale pickup laser scan after docking')
+        fit = pickup_pose(scan, self.dock_mount, self.supports[task['table']], dock,
+                          self.supports[task['support']])
+        base = self._laser_arm_base(task, 'pick', fit['pose'], stamp)
+        task['plan'].setdefault('pickup_scans', []).append(dict(
+            fit, support=task['table'], stamp=stamp))
+        return base
+
     def _placement_base(self, task):
         """Use the stopped delivery scan for both held-object FK and arm planning."""
         dock = task.get('last_table_dock') or {}
@@ -1486,15 +1506,19 @@ class PickPlace(Node):
                 or len(pose) != 3 or not all(math.isfinite(v) for v in pose)
                 or not stamp or not -.05 <= self._drive_clock() - stamp <= .45):
             raise ValueError('Missing or stale stopped laser fit for the delivery table')
+        return self._laser_arm_base(task, 'place', pose, stamp)
+
+    def _laser_arm_base(self, task, phase, pose, stamp):
         x, y, yaw = pose
         # A planar scanner cannot measure ride height. Keep the independent
         # simulator pose for height and as a veto, never to retarget x/y/yaw.
         bx, by, height, heading = self.base_pose
-        if (math.hypot(x-bx, y-by) > self.dock_tolerance
+        if (not all(math.isfinite(v) for v in (*pose, *self.base_pose))
+                or math.hypot(x-bx, y-by) > self.dock_tolerance
                 or abs(_wrap(yaw-heading)) > self.dock_yaw_tolerance):
-            raise ValueError('Delivery laser pose disagrees with the base beyond docking tolerance')
-        task['plan']['place_base_laser_stamp_s'] = stamp
-        task['plan']['pose_sources']['place_base'] = 'table laser x/y/yaw, simulator height'
+            raise ValueError(f'{phase} laser pose disagrees with the base beyond docking tolerance')
+        task['plan'][phase + '_base_laser_stamp_s'] = stamp
+        task['plan']['pose_sources'][phase + '_base'] = 'table laser x/y/yaw, simulator height'
         return x, y, height, yaw
 
     def _plan_arm(self, task, phase, *, reapproach=False):
@@ -1504,8 +1528,11 @@ class PickPlace(Node):
         measured = self.measured()
         name = task['object']
         base = self.base if not self.mobile else self.base_pose
-        if phase['name'] == 'place' and 'survey' in task:
-            base = self._placement_base(task)
+        if 'survey' in task:
+            if phase['name'] == 'pick':
+                base = self._pickup_base(task)
+            elif phase['name'] == 'place':
+                base = self._placement_base(task)
         pose = self._object_pose(task, phase, arm_base=base)
         compound = self.compound_payloads.get(name)
         obj = (compound.at_pose(pose[:3], pose[3:]) if compound else

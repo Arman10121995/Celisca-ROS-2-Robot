@@ -115,3 +115,40 @@ def localized_fetch_verified(result):
                 return False
         end = retreat
     return True
+
+
+def laser_arm_plans_verified(result):
+    """Check that the pickup and delivery plans really used the recorded scans."""
+    if result.get('pose_source') != 'rgbd' or not localized_fetch_verified(result):
+        return False
+    plan = result.get('plan')
+    if not isinstance(plan, dict):
+        return False
+    fits = plan.get('pickup_scans')
+    if not isinstance(fits, list) or not fits:
+        return False
+    rows = {r.get('phase'): r for r in _stages(result) if r.get('phase') != 'look' or 'frames_used' in r}
+    first = rows['look']['accepted_stamps_s'][0]
+    end = rows['carry_laser_backoff']['reverse_alignment']['stamp']
+    source = rows['to_object_arrived']['laser_alignment']['support']
+    for fit in fits:
+        if (not isinstance(fit, dict) or fit.get('support') != source
+                or fit.get('reference') != result['support']
+                or not _finite(fit.get('stamp')) or not first < fit['stamp'] < end
+                or not _pose(fit.get('pose'), 3) or not _pose(fit.get('edge_pose'), 3)
+                or type(fit.get('beams')) is not int or fit['beams'] < 30
+                or type(fit.get('reference_beams')) is not int or fit['reference_beams'] < 12
+                or not _finite(fit.get('reference_span_m')) or fit['reference_span_m'] < .25
+                or not _finite(fit.get('lateral_interval_m')) or not 0 <= fit['lateral_interval_m'] <= .018
+                or not _finite(fit.get('lateral_correction_m'))
+                or abs(fit['lateral_correction_m']) > fit['lateral_interval_m']/2 + .003
+                or abs(math.dist(fit['pose'][:2], fit['edge_pose'][:2]) - abs(fit['lateral_correction_m'])) > 1e-6
+                or fit['pose'][2] != fit['edge_pose'][2]):
+            return False
+        first = fit['stamp']
+    for phase, fit in [('pick', fits[-1]), ('place', rows['carry_arrived']['laser_alignment'])]:
+        base = plan.get(phase + '_base_measured')
+        if (not _pose(base, 4) or plan.get(phase + '_base_laser_stamp_s') != fit['stamp']
+                or [base[0], base[1], base[3]] != [round(v, 4) for v in fit['pose']]):
+            return False
+    return True

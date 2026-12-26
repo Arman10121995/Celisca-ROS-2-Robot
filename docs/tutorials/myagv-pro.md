@@ -484,6 +484,15 @@ finished in 243.26 s. In the GUI qualifier report, check
 with the pickup laser stop. The placement plan's `place_base_laser_stamp_s`
 should match the stopped delivery scan.
 
+New overhead Navigation runs also need a clear view of the **drop table**
+while parked at the pickup table. The first edge gives distance and heading.
+The perpendicular edge tells the robot how far sideways to reach. In
+**Mobile arm**, look for the return count and lateral correction after
+the run. A missing edge stops the arm. Check that the laser can see both
+tables and that the base has stopped. In the GUI qualifier report,
+`laser_arm_plans_verified` checks the scans against the planned bases.
+The simulator still supplies ride height and checks for unsafe motion.
+
 The 40 g can is 40 mm across and 90 mm tall. Its round lid is fitted
 as a circle. The tables and walls match the walled block room, so both
 use the same occupancy grid. The movable objects stay out of that grid.

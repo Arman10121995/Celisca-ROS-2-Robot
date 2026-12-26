@@ -55,6 +55,20 @@ def test_localized_receipt_binds_camera_and_table_observations_to_the_correct_le
                  max_release_rotation_rad=.01, object_final_pose=[.5, .2, .54, 1., 0., 0., 0.])]
     result = dict(stages=rows, pose_source='rgbd', transit='nav2', support='destination')
     assert localized_fetch_verified(result)
+    from robot_lab_utils.fetch_receipt import laser_arm_plans_verified
+    assert not laser_arm_plans_verified(result)
+    fit = dict(edge('source', 9), reference='destination', reference_beams=20,
+               reference_span_m=.6, lateral_interval_m=.01, lateral_correction_m=.003,
+               edge_pose=[.5, -.003, 0.])
+    plan = dict(pickup_scans=[fit], pick_base_measured=[.5, 0., -.003, 0.],
+                place_base_measured=[.5, 0., -.003, 0.], pick_base_laser_stamp_s=9, place_base_laser_stamp_s=18)
+    assert laser_arm_plans_verified(dict(result, plan=plan))
+    for fault in [dict(reference_beams=11), dict(stamp=7), dict(reference='source'),
+                  dict(lateral_correction_m=.004), dict(edge_pose=[.5, -.003, 1.])]:
+        assert not laser_arm_plans_verified(dict(result, plan=dict(plan, pickup_scans=[dict(fit, **fault)])))
+    for fault in [dict(pick_base_measured=[.5, .001, -.003, 0.]), dict(place_base_laser_stamp_s=17),
+                  dict(pickup_scans=[fit, fit])]:
+        assert not laser_arm_plans_verified(dict(result, plan=dict(plan, **fault)))
     no_images = [s for s in rows if s['phase'] not in ('survey', 'look')]
     assert localized_fetch_verified(dict(result, stages=no_images, pose_source='truth'))
     assert not localized_fetch_verified(dict(result, stages=no_images))

@@ -8,7 +8,10 @@ build is opt-in. The result excludes ROS, navigation and sensor time.
 December 26 F100 update. [MuJoCo completed a scan-based placement](evidence/r143-pro630-f100-2026-11-20/README.md#planning-placement-from-the-delivery-scan)
 in 243.26 s. The stopped scan set the arm planner's planar base pose.
 The controller recorded 1,780 bilateral pad measurements and verified
-withdrawal. Height, pickup arm pose and safety checks use simulator data.
+withdrawal. That run used simulator feedback for pickup. The new
+[two-table fit](evidence/r143-pro630-f100-2026-11-20/README.md#two-table-pickup-geometry)
+uses the laser for the pickup arm plan as well. Simulator height and
+safety checks remain. A full delivery with both fits is pending.
 [Gazebo Display](evidence/r143-pro630-f100-2026-11-20/README.md#harmonic-short-can)
 lost right pad contact while lifting the can. The new can-specific
 closure settings still need a live delivery.

@@ -492,6 +492,15 @@ class UrdfArmControls(MolarControls):
                         error = stage.get('laser_error_m')
                         if label and type(error) in (float, int) and math.isfinite(error) and error >= 0.:
                             text += '\n%s laser dock vs simulator · %.1f mm' % (label, 1000 * error)
+                    plan = result.get('plan')
+                    fits = plan.get('pickup_scans') if isinstance(plan, dict) else None
+                    if isinstance(fits, list) and fits and isinstance(fits[-1], dict):
+                        shift_m = fits[-1].get('lateral_correction_m')
+                        beams = fits[-1].get('reference_beams')
+                        if (type(shift_m) in (float, int) and math.isfinite(shift_m)
+                                and type(beams) is int and beams >= 12):
+                            text += ('\nPickup arm · second table · %d returns · %+.1f mm lateral correction'
+                                     % (beams, 1000 * shift_m))
                 if mobile and measured:
                     text += '\nPeak object movement while backing away · %.2f mm · %.2f°' % (
                         1000 * shift, math.degrees(turn))

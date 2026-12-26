@@ -1516,3 +1516,33 @@ def test_round_can_only_uses_extra_deflection_with_both_pads_loaded(pick_place):
     pads.update(left=1.1, right=1.1)
     block = dict(name='close', fingers={'shaft': .31})
     assert node._stage_fingers(block) == block['fingers'] == {'shaft': .52}
+
+
+def test_pickup_arm_reacquires_the_table_during_the_second_camera_observation(pick_place, monkeypatch):
+    from robot_lab_utils import table_docking
+
+    node = object.__new__(pick_place.PickPlace)
+    monkeypatch.setattr(pick_place, '_now', lambda: 21.)
+    fit = Mock(return_value=dict(pose=[.886, -.001, .002], reference='drop'))
+    monkeypatch.setattr(table_docking, 'pickup_pose', fit)
+    node._drive_clock = lambda: 10.
+    node.base_pose, node.base_twist = (.89, 0., -.003, .0), (0., 0.)
+    node.dock_mount = object()
+    node.supports = {'pickup': object(), 'drop': object()}
+    node.dock_tolerance, node.dock_yaw_tolerance = .012, .02
+    dock = dict(support='pickup', stamp=9., x=.89, y=0., yaw=0.)
+    task = dict(table='pickup', support='drop', plan={'pose_sources': {}}, last_table_dock=dock,
+                perceived={'accepted_stamps_s': [9.6, 9.8, 10.]})
+    scan = object()
+    for node.dock_scan in (None, (scan, 9.6, 20.), (scan, 9.9, 18.), (scan, 10.1, 21.)):
+        with pytest.raises(ValueError, match='laser'):
+            node._pickup_base(task)
+    fit.assert_not_called()
+    node.dock_scan = scan, 9.9, 20.
+    assert node._pickup_base(task) == (.886, -.001, -.003, .002)
+    fit.assert_called_once_with(scan, node.dock_mount, node.supports['pickup'], dock, node.supports['drop'])
+    assert task['plan']['pickup_scans'][0]['stamp'] == task['plan']['pick_base_laser_stamp_s'] == 9.9
+    assert dock['stamp'] == 9.
+    node.base_twist = (1., 0.)
+    with pytest.raises(ValueError, match='stopped'):
+        node._pickup_base(task)

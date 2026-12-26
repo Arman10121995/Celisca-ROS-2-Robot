@@ -79,3 +79,49 @@ def table_pose(scan, mount, table, goal, *, radius=.18, require_frontal=False):
     if len(matches) != 1:
         raise ValueError(f'Expected one complete {table.name} edge, found {len(matches)}')
     return matches[0]
+
+
+def pickup_pose(scan, mount, table, goal, reference):
+    """Refine the stopped pickup fit using a perpendicular face of the other table.
+
+    The first table determines heading and distance. Its endpoints quantize
+    lateral position to a beam interval. Intersect the other table's near
+    face with the same scan to resolve position within that interval.
+    """
+    fit = table_pose(scan, mount, table, goal, require_frontal=True)
+    heading = goal['yaw']
+    normal = np.array([math.cos(heading), math.sin(heading)])
+    tangent = np.array([-normal[1], normal[0]])
+    axis = heading - yaw_of(reference.quaternion)
+    if (reference.name == table.name or reference.shape != 'box'
+            or abs(math.sin(2 * axis)) > 1e-5):
+        raise ValueError('Need a second table with a perpendicular reference face')
+    width, depth = reference.size[:2] if abs(math.cos(axis)) > .5 else reference.size[1::-1]
+    x, y, yaw = fit['pose']
+    c, s = math.cos(yaw), math.sin(yaw)
+    origin = np.array([x, y]) + np.array([[c, -s], [s, c]]) @ mount[0][:2]
+    center = np.asarray(reference.position[:2])
+    side = (origin - center) @ tangent
+    if abs(side) <= depth / 2:
+        raise ValueError('Reference face is not visible from this side')
+    plane = math.copysign(depth / 2, side)
+    ranges = np.asarray(scan.ranges, dtype=float)
+    angles = scan.angle_min + np.arange(len(ranges)) * scan.angle_increment + yaw + yaw_of(mount[1])
+    valid = np.isfinite(ranges) & (ranges >= scan.range_min) & (ranges <= scan.range_max)
+    points = origin - center + ranges[valid, None] * np.column_stack(
+        (np.cos(angles[valid]), np.sin(angles[valid])))
+    along = points @ normal
+    errors = plane - points @ tangent
+    # Stay away from corners. Require one continuous, flat group of beams.
+    # An obstacle in front of the reference must not shift the arm target.
+    bound = fit['lateral_interval_m'] / 2 + .003
+    hits = (np.abs(along) < width / 2 - .025) & (np.abs(errors) <= bound)
+    indices = np.flatnonzero(valid)[hits]
+    if (len(indices) < 12 or np.any(np.diff(indices) != 1)
+            or np.ptp(along[hits]) < .25 or np.ptp(errors[hits]) > .003):
+        raise ValueError('No continuous perpendicular laser reference for pickup')
+    shift = float(np.median(errors[hits]))
+    fit.update(edge_pose=fit['pose'], pose=[*map(float, np.array([x, y]) + shift*tangent), yaw],
+               reference=reference.name, reference_beams=len(indices),
+               reference_span_m=float(np.ptp(along[hits])), lateral_correction_m=shift)
+    return fit

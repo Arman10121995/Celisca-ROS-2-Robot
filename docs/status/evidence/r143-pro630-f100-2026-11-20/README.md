@@ -1468,3 +1468,21 @@ through settling. Extra shaft deflection up to 0.040 rad is available
 only while both pads report the selected object. Losing contact returns
 the limit to 0.026 rad. Block settings and the contact-loss stop are
 unchanged. A full delivery under these settings remains unverified.
+
+## Two-table pickup geometry
+
+The [scan samples](stopped-scans.json) come from the MuJoCo and PyBullet
+can deliveries above. For each archived scan stream, the selected scan is
+the one closest to the last accepted pickup image. The sample includes
+the corresponding ground-truth base position and yaw at the exact same
+timestamp. Only the replay check sees those values. Null denotes a
+nonfinite range. Each report links the complete stream and its SHA-256.
+
+During overhead Navigation, reacquire the pickup table at rest during
+the camera observation. Its edge gives heading and distance. Use the
+perpendicular face of the other table in the same scan for the lateral
+position. Require 12 consecutive returns across 25 cm with at most
+3 mm of variation and a correction consistent with the first table's
+laser interval. Retain the stopped delivery scan for placement.
+Reject incomplete or stale fits and a moving base. The previous runs
+predate this pickup change.
