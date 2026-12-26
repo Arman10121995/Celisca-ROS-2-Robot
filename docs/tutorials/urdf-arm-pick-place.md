@@ -68,6 +68,11 @@ estimate there, and brings the cube back using simulator truth. The script sends
 the arm Home before each camera grasp, so that it does not block the view. The rounds for the
 2F-85, UMI, 2F-140, YuMi and Panda [have not run yet](../status/evidence/r57-camera-arms-2026-12-26/README.md).
 
+To plan every move from the camera, choose the map variant **Cube, camera over
+both tables** (`arm_pick_place_two_view`) and add `--camera-both-ways`. Its
+[rounds](../status/evidence/r57-place-camera-2026-12-26/README.md) have not run
+yet either.
+
 To add a stationary camera to another fixed-arm workcell, set
 `workcell_rgbd_pose` on the map entry in `sim_maps.yaml`. Give the camera's
 world XYZ position in metres and WXYZ orientation of its ROS optical frame.

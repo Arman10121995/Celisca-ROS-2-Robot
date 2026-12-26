@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Repeat camera-guided grasps on a fixed-base arm, each from a new object pose.
 
-The workcell camera looks at the pickup table only. So the moves come in pairs:
+On most maps the workcell camera looks at the pickup table only. So the moves
+come in pairs:
 
 - away: the arm goes Home, out of the camera's view, and the grasp is planned
   from the camera's estimate (``"pose_source": "rgbd"``);
 - back: the object returns to a new random pose on the pickup table, planned
   from simulator truth.
+
+``--camera-both-ways`` plans the way back from the camera too. It needs a map
+whose camera sees both tables, such as arm_pick_place_two_view.
 
 Prints one JSON report. The exit code is 0 when every move passed. A move
 passes under the rules of arm_pick_place_repeat.py; the heading is compared
@@ -38,6 +42,11 @@ def judge(result, obj, support, source, max_error, max_heading, symmetry=1):
             error, heading)
 
 
+def pose_source(index, both_ways=False):
+    """What move *index* is planned from: every other move goes back to the camera's support."""
+    return 'rgbd' if both_ways or index % 2 == 0 else 'truth'
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--robot', required=True, help='profile whose articulation Home is used')
@@ -45,6 +54,7 @@ def main():
     ap.add_argument('--camera-support', default='pickup_table', help='the support the camera sees')
     ap.add_argument('--other-support', default='place_table')
     ap.add_argument('--pairs', type=int, default=10, help='camera-guided moves; each is followed by one back')
+    ap.add_argument('--camera-both-ways', action='store_true', help='plan the moves back from the camera as well')
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--spread', type=float, default=0.08, help='largest offset from the support centre per axis, m')
     ap.add_argument('--turn', type=float, default=45., help='largest turn of the held object, degrees')
@@ -79,7 +89,7 @@ def main():
     moves = targets(args.seed, 2 * args.pairs, args.spread, math.radians(args.turn),
                     [args.other_support, args.camera_support])
     for index, (support, offset, turn) in enumerate(moves):
-        source = 'truth' if index % 2 else 'rgbd'
+        source = pose_source(index, args.camera_both_ways)
         move = dict(pose_source=source, support=support, place_offset=offset, place_turn=turn)
         report['moves'].append(move)
         if source == 'rgbd':
@@ -110,7 +120,8 @@ def main():
         time.sleep(1.0)
     for source in ('rgbd', 'truth'):
         report['completed_' + source] = sum(m.get('passed', False) for m in report['moves'] if m['pose_source'] == source)
-    report['passed'] = report['completed_rgbd'] == report['completed_truth'] == args.pairs
+    wanted = [pose_source(index, args.camera_both_ways) for index in range(2 * args.pairs)]
+    report['passed'] = all(report['completed_' + source] == wanted.count(source) for source in ('rgbd', 'truth'))
     print(json.dumps(report, indent=1))
     node.destroy_node()
     rclpy.shutdown()

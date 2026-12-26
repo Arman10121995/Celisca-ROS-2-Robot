@@ -676,8 +676,11 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   - 2026-12-26: the same four arms besides the Panda accept the stepped, mesh-foot, arch and off-centre parts
     (implemented, experimental, 32 rounds queued, no result yet). Only offline plans were checked, 80 of 80
     ([criteria](docs/status/evidence/r57-compound-arms-2026-12-26/README.md));
-  - broader compound and mesh payload geometry, a camera for the place table and
-    additional gripper-specific pipelines;
+  - 2026-12-26: one camera that sees both tables (implemented, experimental, 12 rounds queued, no result yet). On the map
+    `arm_pick_place_two_view` the grasps are planned from the camera in both directions. The unchanged estimator accepted
+    300 of 300 ray-cast images from this view, at most 3.2 mm off
+    ([criteria](docs/status/evidence/r57-place-camera-2026-12-26/README.md));
+  - broader compound and mesh payload geometry and additional gripper-specific pipelines;
   - coupled mechanisms beyond gear-coupled fingers: the 2F-85's mimic linkage is
     done (12-24, [receipt](docs/status/evidence/r57-robotiq-pick-place-2026-12-24/README.md)); the 2F-140's is implemented and waits for its rounds (12-26); others are open;
   - Done 2026-11-17: Isaac and Gazebo pick and place for the URDF Panda.

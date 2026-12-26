@@ -7,7 +7,7 @@ import pytest
 
 pytest.importorskip('rclpy')
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts'))
-from arm_camera_pick_place_repeat import judge as judge_camera  # noqa: E402
+from arm_camera_pick_place_repeat import judge as judge_camera, pose_source  # noqa: E402
 from arm_pick_place_repeat import judge, placement, targets  # noqa: E402
 
 
@@ -47,3 +47,8 @@ def test_a_camera_move_needs_its_own_request_and_ignores_equal_cube_sides():
     assert not judge_camera(dict(result, pose_source='truth'), *asked, .01, .087, 4)[0]
     assert not judge_camera(dict(result, support='pickup_table'), *asked, .01, .087, 4)[0]
     assert judge_camera(dict(passed=False, error='no plan'), *asked, .01, .087, 4) == (False, None, None)
+
+
+def test_the_moves_back_use_the_camera_only_on_request():
+    assert [pose_source(i) for i in range(4)] == ['rgbd', 'truth', 'rgbd', 'truth']
+    assert {pose_source(i, both_ways=True) for i in range(4)} == {'rgbd'}

@@ -1192,6 +1192,21 @@ maps:
     spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
     workcell_rgbd_pose: [0.52, -0.31, 0.95, 0.0, 1.0, 0.0, 0.0]
     notes: Fixed-arm pick-and-place fixture (R5.7) - arm at the origin, two 0.3 m tables at (0.5, -/+0.25), a loose 40 mm, 50 g cube; free body on MuJoCo and PyBullet. Lab fixture, not a calibrated workcell.
+  arm_pick_place_two_view:
+    gazebo:
+      world_name: arm_pick_place_lab
+      world_package: robot_lab_maps
+      world_path: maps/arm_pick_place_lab/worlds/arm_pick_place_lab.world
+    mujoco:
+      xml_path: mjcf/arm_pick_place_lab.xml
+    map:
+      has_2d_map: true
+      package: robot_lab_maps
+      path: maps/arm_pick_place_lab/maps/map.yaml
+    spawn: {x: 0.0, y: 0.0, yaw: 0.0, z: 0.0}
+    # Straight down, long image axis across the tables; beyond their centres so that YuMi's folded arm hides neither.
+    workcell_rgbd_pose: [0.64, 0.0, 0.95, 0.0, 0.70710678, 0.70710678, 0.0]
+    notes: arm_pick_place_lab with the workcell camera between the tables, so it sees both (R5.7, 2026-12-26). Same world, cube and occupancy map. Lab fixture, not a calibrated workcell.
   arm_pick_place_can:
     gazebo:
       world_name: arm_pick_place_can
