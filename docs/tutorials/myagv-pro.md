@@ -497,7 +497,8 @@ On these flat F100 maps **Mobile arm** now reports the calibrated base
 height at each stop and its difference from the simulator. A difference
 over 1 mm blocks the arm plan. Keep the matching robot, floor and load
 when using this calibration. The simulator still checks motion and
-payload safety.
+payload safety. The [calibrated MuJoCo trial](../status/evidence/r143-pro630-f100-2026-11-20/README.md#calibrated-height)
+completed a 46.4 mm lift, loaded handoff, placement and withdrawal.
 
 The 40 g can is 40 mm across and 90 mm tall. Its round lid is fitted
 as a circle. The tables and walls match the walled block room, so both

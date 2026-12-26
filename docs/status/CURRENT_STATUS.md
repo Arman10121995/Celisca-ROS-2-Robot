@@ -82,7 +82,8 @@ Neither replay scored a navigation goal. Moving trials are queued.
 December 27 F100 update. [MuJoCo completed a two-table can delivery](evidence/r143-pro630-f100-2026-11-20/README.md#two-table-pickup-and-scan-based-placement)
 in 228.63 s with both laser plans verified. The delivery used simulator
 height. A separate flat-floor calibration now supplies height with a
-1 mm safety check. The [Gazebo retry](evidence/r143-pro630-f100-2026-11-20/README.md#harmonic-alignment-window)
+1 mm safety check. [MuJoCo delivered the can again](evidence/r143-pro630-f100-2026-11-20/README.md#calibrated-height)
+in 227.95 s with this calibration. The [Gazebo retry](evidence/r143-pro630-f100-2026-11-20/README.md#harmonic-alignment-window)
 stopped during alignment before testing the stronger grip.
 
 December 26 F100 update. [MuJoCo completed a scan-based placement](evidence/r143-pro630-f100-2026-11-20/README.md#planning-placement-from-the-delivery-scan)

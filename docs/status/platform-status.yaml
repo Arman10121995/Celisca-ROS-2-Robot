@@ -2364,6 +2364,7 @@ tasks:
         evidence: [docs/status/evidence/myagv-pro-2026-11-12/README.md, docs/tutorials/myagv-pro.md]
       R14.3:
         can_harmonic_20261226: 'Gazebo Harmonic Display on mobile_fetch_lab_f100_can_walled stopped on right pad contact loss during lift. Can-specific bilateral metering added. Delivery unverified. See docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-display-can2-2026-12-26.json.'
+        calibrated_height_20261227: "45ca183d MuJoCo Navigation, mobile_fetch_lab_f100_can_walled. Both arm bases from table laser and calibrated height. 46.4 mm lift, loaded handoff, 16.2 mm peak drift and verified withdrawal in 227.95 s. See mujoco-nav-can7-2026-12-27.json. Gazebo can4 exceeded the correction limit. Tilt compensation queued."
         laser_pick_20261227: "2b7b26a4 MuJoCo Navigation F100 can in mobile_fetch_lab_f100_can_walled. Both laser plans verified, 46.8 mm lift, loaded handoff, 17.8 mm peak carry drift and verified release in 228.63 s. See mujoco-nav-can6-2026-12-27.json. Simulator height still used in this run."
         calibrated_height_owner_20261227: "Codex owns the flat-floor F100 height calibration, 1 mm veto and repeat deliveries. Harmonic can3 stopped before closing. 0b74e8c5 samples the held tool between joint-settle events."
         laser_pick_owner_20261226: "Codex owns the stopped two-table pickup fit and both arm-plan records. New live deliveries pending. Previous MuJoCo receipt covers scan-based placement only."

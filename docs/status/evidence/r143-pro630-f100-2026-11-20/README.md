@@ -1531,3 +1531,23 @@ orientation of the mounted arm's base. The obstacle and can stay in their
 world poses. The Gazebo can is the only object using this option. Roll and
 pitch come from simulated odometry. Neither the 8 mm maximum correction
 nor the 1.25 mm closure tolerance changed.
+
+## Calibrated height
+
+[MuJoCo Navigation can7](mujoco-nav-can7-2026-12-27.json) at `45ca183d`
+used the table laser with the flat-floor calibration for both arm
+plans on `mobile_fetch_lab_f100_can_walled`. Live height differed by
+less than 0.003 mm from both calibrated values. The controller used
+the two-table fit to correct pickup laterally by −3.39 mm. The independent
+simulator checks, bilateral pad observations and release checks remained
+active. This is a simulation result.
+
+The task completed in 227.95 s. Lift was 46.4 mm and peak drift was
+16.2 mm during the loaded handoff and approach. The carry recorded
+1,672 paired contact locations. Delivery laser error was 2.47 mm.
+Withdrawal shifted the can 0.00000 m and 0.00003 rad at report precision.
+Arm planning, localization and withdrawal checks all passed. After
+the task and launch SIGINT, RViz exited with signal 11, joy_teleop
+reported a second shutdown and the arm executor failed while taking
+a subscription message. The launch parent returned zero. These errors
+are outside the delivery measurement.

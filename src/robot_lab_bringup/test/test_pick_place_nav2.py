@@ -1582,3 +1582,28 @@ def test_flat_floor_plan_uses_calibration_and_vetoes_large_height_error(pick_pla
     node.base_pose = (.451, 1.512, .002, 1.574)
     with pytest.raises(ValueError, match='height'):
         node._laser_arm_base(task, 'pick', laser, 80.)
+
+
+def test_launch_stop_finishes_between_callbacks_before_destroy(pick_place, monkeypatch):
+    node = Mock()
+    executor = Mock()
+    handlers, events = {}, []
+    monkeypatch.setattr(pick_place.signal, 'signal', handlers.__setitem__)
+    monkeypatch.setattr(pick_place, 'PickPlace', lambda: node)
+    monkeypatch.setattr(pick_place.rclpy, 'init', Mock())
+    monkeypatch.setattr(pick_place.rclpy, 'get_global_executor', lambda: executor)
+    monkeypatch.setattr(pick_place.rclpy, 'ok', lambda: True)
+    monkeypatch.setattr(pick_place.rclpy, 'shutdown', lambda: events.append('shutdown'))
+
+    def spin_once(timeout_sec):
+        assert timeout_sec <= .1
+        handlers[pick_place.signal.SIGINT](None, None)
+        handlers[pick_place.signal.SIGINT](None, None)
+        events.append('returned')
+
+    executor.spin_once.side_effect = spin_once
+    node._finish.side_effect = lambda outcome, _: events.append(outcome)
+    node._nav_status.side_effect = lambda nav, cancel: events.append('cancel' if cancel else 'poll')
+    node.destroy_node.side_effect = lambda: events.append('destroy')
+    pick_place.main()
+    assert events == ['returned', 'stopped', 'cancel', 'destroy', 'shutdown']

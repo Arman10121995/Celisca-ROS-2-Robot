@@ -2906,16 +2906,31 @@ class PickPlace(Node):
 
 
 def main():
-    rclpy.init()
+    from rclpy.signals import SignalHandlerOptions
+
+    # A launch shutdown used to invalidate the DDS context inside
+    # take_message(). Request exit first, then tear down between callbacks.
+    stopping = False
+
+    def request_exit(_signum, _frame):
+        nonlocal stopping
+        stopping = True
+
+    rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
+    signal.signal(signal.SIGINT, request_exit)
+    signal.signal(signal.SIGTERM, request_exit)
     node = PickPlace()
+    executor = rclpy.get_global_executor()
+    executor.add_node(node)
     try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
+        while not stopping and rclpy.ok():
+            executor.spin_once(timeout_sec=.1)
+        if node.task is not None and rclpy.ok():
+            node._finish('stopped', 'Launch stopped during execution')
+        if node.stopping_nav and rclpy.ok():
+            node._nav_status(node.stopping_nav, cancel=True)
     finally:
-        # A launch group shutdown may deliver SIGINT both via the process
-        # group and via launch. Don't interrupt the service teardown twice.
-        signal.signal(signal.SIGINT, signal.SIG_IGN)
+        executor.remove_node(node)
         node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()

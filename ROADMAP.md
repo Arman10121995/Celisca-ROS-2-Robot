@@ -2495,13 +2495,16 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   [a fresh view of both tables](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#two-table-pickup-geometry).
   The GUI shows the lateral correction. The qualifier checks both arm plans
   against the scans. [MuJoCo delivered the can in 228.63 s](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#two-table-pickup-and-scan-based-placement).
-  Check the subsequent calibrated ride heights on both backends.
+  [MuJoCo repeated the delivery with calibrated height](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#calibrated-height)
+  in 227.95 s. PyBullet still needs the calibration run.
 - **Harmonic short can.** [The December 26 Display run](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#harmonic-short-can)
   lost right pad contact on lift. The controller now meters the can grip
   separately and allows extra travel only with both pads loaded.
   The [next attempt](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#harmonic-alignment-window)
   stopped before closure. Tool sampling now continues between joint
-  settle events while the final target is held.
+  settle events while the final target is held. A stable 10.01 mm tool
+  offset then exceeded the 8 mm correction limit. The can planner now
+  rotates the arm model with the measured chassis tilt. Repeat pending.
 - **Remaining implementation:** address failures in localized delivery,
   extend can pickup across backends and reduce simulator dependence in
   arm alignment and custody monitoring.
