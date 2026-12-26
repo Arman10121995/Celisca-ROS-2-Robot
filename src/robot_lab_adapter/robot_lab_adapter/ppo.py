@@ -55,9 +55,10 @@ class ActorCritic(nn.Module):
         self.critic = mlp([obs_dim, *hidden, 1])
         self.log_std = nn.Parameter(torch.full((act_dim,), float(np.log(init_std))))
 
-    def distribution(self, obs):
+    def distribution(self, obs, noise_scale=None):
         mean = self.actor(self.norm(obs))
-        return torch.distributions.Normal(mean, self.log_std.exp().expand_as(mean))
+        std = self.log_std.exp().expand_as(mean)
+        return torch.distributions.Normal(mean, std if noise_scale is None else std * noise_scale)
 
     def value(self, obs):
         return self.critic(self.norm(obs)).squeeze(-1)
@@ -73,7 +74,8 @@ class PPO:
     def __init__(self, obs_dim, act_dim, num_envs, steps, device='cpu', learning_rate=1e-3,
                  gamma=0.99, lam=0.95, clip=0.2, epochs=5, minibatches=4, entropy=0.01,
                  value_coef=1.0, max_grad_norm=1.0, desired_kl=0.01, hidden=(512, 256, 128),
-                 normalize=True, init_std=1.0, mirror=None, mirror_samples=False, mirror_loss=0.0):
+                 normalize=True, init_std=1.0, mirror=None, mirror_samples=False, mirror_loss=0.0,
+                 quiet_share=0.0, quiet_noise=0.4):
         self.device = torch.device(device)
         # legged_symmetry.mirror_map's four arrays: mirrored x is sign * x[..., index].
         self.mirror = None if mirror is None else [
@@ -82,6 +84,15 @@ class PPO:
         self.mirror_samples, self.mirror_loss = bool(mirror_samples), float(mirror_loss)
         if self.mirror is None and (self.mirror_samples or self.mirror_loss):
             raise ValueError('mirrored training needs the mirror map')
+        # A share of the robots acts with quiet_noise times the action noise, so a
+        # policy that only moves while the noise shakes it earns less there.
+        if not 0 <= quiet_share <= 1 or not 0 < quiet_noise <= 1:
+            raise ValueError('quiet_share must be 0-1 and quiet_noise above 0, at most 1')
+        self.noise_scale = None
+        if quiet_share:
+            quiet = np.floor(np.arange(1, num_envs + 1) * quiet_share) > np.floor(np.arange(num_envs) * quiet_share)
+            self.noise_scale = torch.as_tensor(np.where(quiet, quiet_noise, 1.0)[:, None],
+                                               device=self.device, dtype=torch.float32)
         # normalize=False keeps the identity normaliser (a warm start from a
         # network that expects raw observations).
         self.normalize = normalize
@@ -112,7 +123,7 @@ class PPO:
     def act(self, obs):
         obs = torch.as_tensor(obs, device=self.device)
         with torch.no_grad():
-            dist = self.model.distribution(obs)
+            dist = self.model.distribution(obs, self.noise_scale)
             action = dist.sample()
             self.obs[self.step] = obs
             self.actions[self.step] = action
@@ -149,6 +160,7 @@ class PPO:
         obs, actions, old_log_probs = flat(self.obs), flat(self.actions), flat(self.log_probs)
         old_values, returns, advantages = flat(self.values), flat(returns), flat(advantages)
         old_means, old_stds = flat(self.means), flat(self.stds)
+        scales = None if self.noise_scale is None else self.noise_scale.repeat(self.step, 1)
         advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
         if self.mirror_samples:
             # Each sample also counts as its mirror image, drawn by the mirrored rollout
@@ -156,13 +168,14 @@ class PPO:
             # would push a lopsided policy away from actions it never takes.
             mirrored_obs, mirrored_actions = self.mirror_obs(obs), self.mirror_actions(actions)
             with torch.no_grad():
-                dist = self.model.distribution(mirrored_obs)
+                dist = self.model.distribution(mirrored_obs, scales)
                 mirrored_values = self.model.value(mirrored_obs)
             obs, actions = torch.cat([obs, mirrored_obs]), torch.cat([actions, mirrored_actions])
             old_log_probs = old_log_probs.repeat(2)
             old_values = torch.cat([old_values, mirrored_values])
             old_means, old_stds = torch.cat([old_means, dist.mean]), torch.cat([old_stds, dist.stddev])
             returns, advantages = returns.repeat(2), advantages.repeat(2)
+            scales = None if scales is None else scales.repeat(2, 1)
         size = obs.shape[0]
         batch = size // self.minibatches
         stats = dict(value_loss=0.0, surrogate_loss=0.0, entropy=0.0, kl=0.0)
@@ -173,7 +186,7 @@ class PPO:
             order = torch.randperm(size, device=self.device)
             for start in range(0, size - batch + 1, batch):
                 index = order[start:start + batch]
-                dist = self.model.distribution(obs[index])
+                dist = self.model.distribution(obs[index], None if scales is None else scales[index])
                 log_prob = dist.log_prob(actions[index]).sum(-1)
                 with torch.no_grad():
                     kl = torch.sum(torch.log(dist.stddev / old_stds[index] + 1e-5)

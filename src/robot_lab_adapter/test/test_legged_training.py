@@ -832,3 +832,28 @@ def test_mirrored_training_is_off_by_default_and_brings_the_two_sides_together()
         assert stats[-1]['mirror_error'] < .5 * trained(updates=30, mirror=mirror)[1][-1]['mirror_error']
     with pytest.raises(ValueError, match='mirror map'):
         PPO(4, 2, **options, mirror_loss=1.0)
+
+
+def test_a_share_of_the_robots_explores_with_less_noise():
+    mirror = (np.array([1, 0, 3, 2]), np.array([1., 1., -1., -1.]), np.array([1, 0]), np.ones(2))
+    options = dict(num_envs=8, steps=5, hidden=(16, 16), epochs=2, minibatches=2)
+    torch.manual_seed(0)
+    agent = PPO(4, 2, **options, quiet_share=.25)
+    quiet = agent.noise_scale[:, 0] < 1
+    assert quiet.sum() == 2
+    obs = np.zeros((8, 4), np.float32)
+    draws = np.array([agent.act(obs) for agent.step in [0] * 2000])
+    spread = draws.std((0, 2))
+    assert spread[~quiet.numpy()] == pytest.approx(1., abs=.05) and spread[quiet.numpy()] == pytest.approx(.4, abs=.03)
+    # The first minibatches see the rollout policy itself, also for the mirrored samples: no change yet.
+    for extra in ({}, dict(mirror=mirror, mirror_samples=True)):
+        torch.manual_seed(0)
+        agent = PPO(4, 2, **options, quiet_share=.25, normalize=False, learning_rate=0., desired_kl=0., **extra)
+        stats = _mirror_rollout(agent)
+        assert all(np.isfinite(v) for v in stats.values()) and stats['kl'] == pytest.approx(0., abs=1e-3)
+        torch.manual_seed(0)
+        agent = PPO(4, 2, **options, quiet_share=.25, **extra)
+        assert all(np.isfinite(v) for _ in range(30) for v in _mirror_rollout(agent).values())
+    assert PPO(4, 2, **options).noise_scale is None
+    with pytest.raises(ValueError, match='quiet_share'):
+        PPO(4, 2, **options, quiet_share=1.5)
