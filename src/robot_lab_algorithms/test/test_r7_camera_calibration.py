@@ -14,7 +14,7 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 from robot_lab_algorithms.camera_calibration import (  # noqa: E402
-    ChessboardCalibrator, board_points, camera_info_yaml, parse_pattern, view_signature)
+    ChessboardCalibrator, board_points, camera_info_yaml, corners_on_grid, parse_pattern, view_signature)
 
 WIDTH, HEIGHT = 320, 240
 FX = 160.0 / math.tan(0.625)
@@ -110,6 +110,20 @@ class HelperTests(unittest.TestCase):
             parse_pattern('2x6')
         points = board_points((3, 2), 0.1)
         np.testing.assert_allclose(points[[0, 2, 3]], [[0, 0, 0], [0.2, 0, 0], [0, 0.1, 0]], atol=1e-7)
+
+    def test_a_misplaced_corner_is_not_on_the_grid(self):
+        import cv2
+        plane = board_points(PATTERN, SQUARE)
+        turn = cv2.Rodrigues(rotation(0.4, 0.5, 0.2))[0]
+        camera = np.array([[FX, 0, CX], [0, FX, CY], [0, 0, 1]])
+        for distortion in (None, np.array([-0.25, 0.08, 0.0, 0.0, 0.0])):
+            corners = cv2.projectPoints(plane, turn, np.array([-0.15, -0.1, 0.8]), camera, distortion)[0]
+            corners = corners.reshape(-1, 2)
+            self.assertTrue(corners_on_grid(corners, PATTERN))
+            for index in (0, 7, 20, 47):    # board corners and an inner one
+                moved = corners.copy()
+                moved[index] += [8.0, 0.0]
+                self.assertFalse(corners_on_grid(moved, PATTERN))
 
     def test_signature_of_a_centred_upright_board(self):
         columns, rows = 3, 3

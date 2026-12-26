@@ -38,13 +38,36 @@ def board_points(pattern, square):
     return np.column_stack([grid, np.zeros(len(grid))]).astype(np.float32)
 
 
+def corners_on_grid(corners, pattern, max_squares=0.3):
+    """Whether every corner lies on the grid that most of them define.
+
+    When something covers part of a board, OpenCV can still report all of
+    its corners and place the covered one up to a square away.  The grid is
+    the homography with the least median error, so a misplaced corner does
+    not bend it; the limit is in squares (their median image size), which
+    leaves room for lens distortion.
+    """
+    import cv2
+    columns, rows = pattern
+    corners = np.asarray(corners, np.float64).reshape(-1, 2)
+    plane = board_points(pattern, 1.0)[:, :2].astype(np.float64)
+    homography, _ = cv2.findHomography(plane, corners, cv2.LMEDS)
+    if homography is None:
+        return False
+    fitted = cv2.perspectiveTransform(plane.reshape(-1, 1, 2), homography).reshape(-1, 2)
+    grid = corners.reshape(rows, columns, 2)
+    sides = np.concatenate([np.linalg.norm(np.diff(grid, axis=axis), axis=2).ravel() for axis in (0, 1)])
+    return bool(np.linalg.norm(fitted - corners, axis=1).max() <= max_squares * np.median(sides))
+
+
 def find_board(gray, pattern):
     """Sub-pixel inner corners (N x 2) of the chessboard, or None.
 
     The classic detector first (refined with cornerSubPix); when it misses,
     OpenCV's sector-based detector, which finds small and tilted boards in
     low-resolution frames that the classic one rejects (a 320 x 240 Gazebo
-    camera, 2026-10-15).
+    camera, 2026-10-15).  A board with a misplaced corner is not returned
+    (see corners_on_grid).
     """
     import cv2
     flags = cv2.CALIB_CB_ADAPTIVE_THRESH | cv2.CALIB_CB_NORMALIZE_IMAGE
@@ -52,11 +75,12 @@ def find_board(gray, pattern):
     if found:
         criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 50, 0.001)
         corners = cv2.cornerSubPix(gray, corners, (5, 5), (-1, -1), criteria)
-        return corners.reshape(-1, 2)
+        if corners_on_grid(corners, pattern):
+            return corners.reshape(-1, 2)
     if hasattr(cv2, 'findChessboardCornersSB'):
         found, corners = cv2.findChessboardCornersSB(gray, pattern,
                                                      flags=cv2.CALIB_CB_EXHAUSTIVE | cv2.CALIB_CB_ACCURACY)
-        if found:
+        if found and corners_on_grid(corners, pattern):
             return corners.reshape(-1, 2)
     return None
 
