@@ -1,14 +1,14 @@
 # R9.3: support matrix, December 26
 
-The [matrix](support-matrix-current.md) now covers **468 cells** (robot, map,
-simulator and task) from 1,246 evidence records. The December 8 matrix had
+The [matrix](support-matrix-current.md) now covers **524 cells** (robot, map,
+simulator and task) from 1,376 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
-| Passed | 437 | Every run of the newest round passed |
-| Mixed | 14 | Some runs of the newest round passed |
-| Failed | 16 | No run of the newest round passed |
+| Passed | 491 | Every run of the newest round passed |
+| Mixed | 15 | Some runs of the newest round passed |
+| Failed | 17 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
 A passed cell is a short simulator screen. It does not qualify the robot for
@@ -52,6 +52,13 @@ November 12 to December 6 that were measured but never indexed:
 
 Tuning variants, diagnosis runs and trials from those rounds stay out.
 
+[failing-cells-batch.yaml](../v13-failing-cells-2026-12-26/failing-cells-batch.yaml)
+adds 130 reports from the [repeat of failing cells](../v13-failing-cells-2026-12-26/README.md).
+They give 56 new cells: 22 drives and command-loss stops, and 34
+`nav_obstacle` missions of nine wheeled robots. Five cells that did not pass
+before now pass: the B2 on MuJoCo, the A1 on Isaac, the Stretch 3 on PyBullet,
+and Bumperbot's camera calibration on Gazebo and Isaac.
+
 Four drives in [drives/](drives/) were measured for this matrix. The earlier
 screen commanded 0.4 m/s, which is above these robots' configured limits, so
 they could not reach half of it. `sim_drive_check.py --speed-scale 0.45`
@@ -72,10 +79,12 @@ Each is one run, and each robot came to rest afterwards.
 
 | Robot | Map | Simulator | Runs passed | Cause |
 |---|---|---|---|---|
-| B2 | `nav_obstacle` | MuJoCo | 0/1 | Goal error 0.262 m; passed 3/3 earlier |
-| B2 | `nav_obstacle` | Isaac | 2/3 | One near-obstacle goal aborted |
-| A1 | `nav_obstacle` | Isaac | 1/2 | One stop took 1.02 s; passed 3/3 earlier |
-| Stretch 3 | `nav_obstacle` | PyBullet | 2/3 | One goal error of 0.263 m |
+| Husky | `nav_obstacle` | Gazebo | 0/3 | Goal errors of 0.35 to 0.51 m; fix not measured yet |
+| Husky | `nav_obstacle` | PyBullet, Isaac | 2/3 each | One aborted goal each; fix not measured yet |
+| TIAGo | `nav_obstacle` | MuJoCo, Isaac | 0/3 each | Aborted goals; fixes not measured yet |
+| TIAGo | `nav_obstacle` | PyBullet | 1/3 | Aborted goals; fix not measured yet |
+| TurtleBot3 Waffle | `nav_obstacle` | Gazebo | 0/1 | One goal error of 0.257 m |
+| B2 | `nav_obstacle` | Isaac | 2/3 | One goal error of 0.346 m |
 | Go2, `walk_r3` | `nav_obstacle` | MuJoCo | 2/3 | One stop took 1.74 s |
 | Go2, `walk_r3` | `nav_obstacle` | Isaac | 0/3 | Two missions failed; one goal error of 0.251 m |
 | Bumperbot | `simple_office` | Gazebo | 2/3 | Localization drifts in a room with few features (December 1) |
@@ -105,7 +114,6 @@ Each is one run, and each robot came to rest afterwards.
   listed rear steering on the Gazebo course and anti-Ackermann on the Isaac
   course as not repeated. They had passed on November 15; that round had not
   been indexed.
-- **Bumperbot:** camera calibration on Gazebo and Isaac.
 - **Oomwoo:** the CELISCA room mission on Gazebo.
 
 ## Not in this matrix

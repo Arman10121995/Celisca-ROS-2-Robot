@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-26T00:06:35.079957+00:00",
+  "generated_utc": "2026-12-26T11:21:02.594009+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -5408,48 +5408,48 @@
       "environment_id": "nav_obstacle",
       "simulator": "mujoco",
       "task_type": "navigation_mission",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-25",
-      "revision": "35739464 (the commit that recorded the round; it ran from the working tree committed there)",
-      "test_result": "failed_screen",
+      "last_tested": "2026-12-26",
+      "revision": "bc7eb612",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round23/unitree_b2_mujoco_nav_obstacle_seed1.json",
-        "docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round23/source-hashes-35739464.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/b2_quiet_nav/unitree_b2_mujoco_nav_obstacle_seed6.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/b2_quiet_nav/source-hashes-bc7eb612.json"
       ],
       "limitations": [
-        "Goals differ between rounds even for one seed",
-        "Before the planner checked the path Nav2 returns",
+        "Six seeds; flat floor",
+        "The final heading is not scored",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round23/",
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
       "steering_mode": "",
-      "round_runs": 1,
-      "round_passed": 0
+      "round_runs": 6,
+      "round_passed": 6
     },
     {
       "robot_id": "unitree_a1",
       "environment_id": "nav_obstacle",
       "simulator": "isaac",
       "task_type": "navigation_mission",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-25",
-      "revision": "35739464 (the commit that recorded the round; it ran from the working tree committed there)",
-      "test_result": "mixed_screen",
+      "last_tested": "2026-12-26",
+      "revision": "b7e9c321",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round23/unitree_a1_isaac_nav_obstacle_seed2.json",
-        "docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round23/source-hashes-35739464.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/a1_nav/unitree_a1_isaac_nav_obstacle_seed3.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/a1_nav/source-hashes-b7e9c321.json"
       ],
       "limitations": [
-        "Goals differ between rounds even for one seed",
-        "Before the planner checked the path Nav2 returns",
+        "Three seeds; flat floor",
+        "The final heading is not scored",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round23/",
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
       "steering_mode": "",
-      "round_runs": 2,
-      "round_passed": 1
+      "round_runs": 3,
+      "round_passed": 3
     },
     {
       "robot_id": "unitree_g1_29dof",
@@ -6217,18 +6217,19 @@
       "task_type": "navigation_mission",
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-25",
-      "revision": "eea5c600 (the commit that recorded the round; it ran from the working tree committed there)",
+      "last_tested": "2026-12-26",
+      "revision": "b7e9c321",
       "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round35/unitree_b2_isaac_nav_obstacle_seed3.json",
-        "docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round35/source-hashes-eea5c600.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/b2_nav/unitree_b2_isaac_nav_obstacle_seed3.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/b2_nav/source-hashes-b7e9c321.json"
       ],
       "limitations": [
-        "Goals differ between rounds even for one seed",
+        "Three seeds; flat floor",
+        "The final heading is not scored",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round35/",
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
       "steering_mode": "",
       "round_runs": 3,
       "round_passed": 2
@@ -6645,24 +6646,24 @@
       "environment_id": "calibration_room",
       "simulator": "isaac",
       "task_type": "camera_calibration",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-10-19",
-      "revision": "0961445 (round 51, 12:12-14:30)",
-      "test_result": "failed_screen",
+      "last_tested": "2026-12-26",
+      "revision": "f8f3ce10",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/rounds-2026-10-19/calibration/isaac_bumperbot_calibration_room.json",
-        "docs/status/evidence/rounds-2026-10-19/calibration/source-hashes-0961445.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/isaac_bumperbot_calibration_room_r1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/source-hashes-f8f3ce10.json"
       ],
       "limitations": [
-        "One run per backend; a simulated pinhole camera, no lens distortion model",
-        "Says nothing about depth alignment or physical cameras",
+        "One run per simulator and round",
+        "A simulated pinhole camera without lens distortion",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "Bumperbot turns twice on the spot among 14 chessboards; a pinhole fit of the RGB stream is compared with the published camera info (fx within 3 %, principal point within 1.5 px, RMS under 1 px).",
+      "notes": "Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info",
       "steering_mode": "",
       "round_runs": 1,
-      "round_passed": 0
+      "round_passed": 1
     },
     {
       "robot_id": "bumperbot",
@@ -6671,19 +6672,19 @@
       "task_type": "camera_calibration",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-10-19",
-      "revision": "0961445 (round 51, 12:12-14:30)",
+      "last_tested": "2026-12-26",
+      "revision": "f8f3ce10",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/rounds-2026-10-19/calibration/pybullet_bumperbot_calibration_room.json",
-        "docs/status/evidence/rounds-2026-10-19/calibration/source-hashes-0961445.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/pybullet_bumperbot_calibration_room_r1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/source-hashes-f8f3ce10.json"
       ],
       "limitations": [
-        "One run per backend; a simulated pinhole camera, no lens distortion model",
-        "Says nothing about depth alignment or physical cameras",
+        "One run per simulator and round",
+        "A simulated pinhole camera without lens distortion",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "Bumperbot turns twice on the spot among 14 chessboards; a pinhole fit of the RGB stream is compared with the published camera info (fx within 3 %, principal point within 1.5 px, RMS under 1 px).",
+      "notes": "Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info",
       "steering_mode": "",
       "round_runs": 1,
       "round_passed": 1
@@ -6693,24 +6694,24 @@
       "environment_id": "calibration_room",
       "simulator": "gazebo",
       "task_type": "camera_calibration",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-10-19",
-      "revision": "9c9660a (round 54, 14:42-14:49; board normals from b563a31)",
-      "test_result": "failed_screen",
+      "last_tested": "2026-12-26",
+      "revision": "f8f3ce10",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/rounds-2026-10-19/calibration/gazebo_bumperbot_calibration_room.json",
-        "docs/status/evidence/rounds-2026-10-19/calibration/source-hashes-9c9660a.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/gazebo_bumperbot_calibration_room_r1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/source-hashes-f8f3ce10.json"
       ],
       "limitations": [
-        "One run per backend; a simulated pinhole camera, no lens distortion model",
-        "Says nothing about depth alignment or physical cameras",
+        "One run per simulator and round",
+        "A simulated pinhole camera without lens distortion",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "Bumperbot turns twice on the spot among 14 chessboards; a pinhole fit of the RGB stream is compared with the published camera info (fx within 3 %, principal point within 1.5 px, RMS under 1 px).",
+      "notes": "Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info",
       "steering_mode": "",
       "round_runs": 1,
-      "round_passed": 0
+      "round_passed": 1
     },
     {
       "robot_id": "bumperbot",
@@ -6719,19 +6720,19 @@
       "task_type": "camera_calibration",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-10-19",
-      "revision": "9c9660a (round 54, 14:42-14:49; board normals from b563a31)",
+      "last_tested": "2026-12-26",
+      "revision": "f8f3ce10",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/rounds-2026-10-19/calibration/mujoco_bumperbot_calibration_room.json",
-        "docs/status/evidence/rounds-2026-10-19/calibration/source-hashes-9c9660a.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/mujoco_bumperbot_calibration_room_r1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/source-hashes-f8f3ce10.json"
       ],
       "limitations": [
-        "One run per backend; a simulated pinhole camera, no lens distortion model",
-        "Says nothing about depth alignment or physical cameras",
+        "One run per simulator and round",
+        "A simulated pinhole camera without lens distortion",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "Bumperbot turns twice on the spot among 14 chessboards; a pinhole fit of the RGB stream is compared with the published camera info (fx within 3 %, principal point within 1.5 px, RMS under 1 px).",
+      "notes": "Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info",
       "steering_mode": "",
       "round_runs": 1,
       "round_passed": 1
@@ -9419,21 +9420,22 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-19",
-      "revision": "91fd2598 (the commit that recorded the round; it ran from the working tree committed there)",
+      "last_tested": "2026-12-26",
+      "revision": "f1fb3c5b",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r59-stretch-grasp-2026-12-19/results/nav/isaac-seed3.json",
-        "docs/status/evidence/r59-stretch-grasp-2026-12-19/results/nav/source-hashes-91fd2598.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/isaac_asset_hello_stretch3_nav_obstacle_seed6.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/source-hashes-f1fb3c5b.json"
       ],
       "limitations": [
-        "One map",
+        "Six seeds; flat floor",
+        "The final heading is not scored",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Final Stretch 3 model, three seeds. r59-stretch-grasp-2026-12-19/results/",
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
       "steering_mode": "",
-      "round_runs": 3,
-      "round_passed": 3
+      "round_runs": 6,
+      "round_passed": 6
     },
     {
       "robot_id": "asset_hello_stretch3",
@@ -9464,23 +9466,24 @@
       "environment_id": "nav_obstacle",
       "simulator": "pybullet",
       "task_type": "navigation_mission",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-19",
-      "revision": "91fd2598 (the commit that recorded the round; it ran from the working tree committed there)",
-      "test_result": "mixed_screen",
+      "last_tested": "2026-12-26",
+      "revision": "97865654",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r59-stretch-grasp-2026-12-19/results/nav/pybullet-seed3.json",
-        "docs/status/evidence/r59-stretch-grasp-2026-12-19/results/nav/source-hashes-91fd2598.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed6.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/source-hashes-97865654.json"
       ],
       "limitations": [
-        "One map",
+        "Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor",
+        "The final heading is not scored",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Final Stretch 3 model, three seeds. r59-stretch-grasp-2026-12-19/results/",
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
       "steering_mode": "",
-      "round_runs": 3,
-      "round_passed": 2
+      "round_runs": 6,
+      "round_passed": 6
     },
     {
       "robot_id": "asset_hello_stretch3",
@@ -10182,18 +10185,19 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-23",
-      "revision": "da0f013e (the commit that recorded the round; it ran from the working tree committed there)",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/followup/asset_husky-nav-after.json",
-        "docs/status/evidence/p9-mujoco-source-mass-2026-12-23/results/followup/source-hashes-da0f013e-d443f126.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_husky_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4.json"
       ],
       "limitations": [
-        "One run per cell",
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. 0.6 m robot radius. p9-mujoco-source-mass-2026-12-23/results/followup/",
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
       "steering_mode": "",
       "round_runs": 1,
       "round_passed": 1
@@ -11283,6 +11287,1350 @@
       "steering_mode": "",
       "round_runs": 3,
       "round_passed": 3
+    },
+    {
+      "robot_id": "ackermann_car",
+      "environment_id": "nav_empty",
+      "simulator": "gazebo",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_ackermann_car_nav_empty_drive.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "anti_ackermann_car",
+      "environment_id": "nav_empty",
+      "simulator": "gazebo",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_anti_ackermann_car_nav_empty_drive.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot4_lite",
+      "environment_id": "nav_empty",
+      "simulator": "gazebo",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_asset_turtlebot4_lite_nav_empty_drive.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot4_standard",
+      "environment_id": "nav_empty",
+      "simulator": "gazebo",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_asset_turtlebot4_standard_nav_empty_drive.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "bumperbot",
+      "environment_id": "nav_empty",
+      "simulator": "gazebo",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_bumperbot_nav_empty_drive.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "lab_tracked_articulated",
+      "environment_id": "nav_empty",
+      "simulator": "gazebo",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_lab_tracked_articulated_nav_empty_drive.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "lab_tracked",
+      "environment_id": "nav_empty",
+      "simulator": "gazebo",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_lab_tracked_nav_empty_drive.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "labbot",
+      "environment_id": "nav_empty",
+      "simulator": "gazebo",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_labbot_nav_empty_drive.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "oomwoo",
+      "environment_id": "nav_empty",
+      "simulator": "gazebo",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_oomwoo_nav_empty_drive.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "rear_steer_car",
+      "environment_id": "nav_empty",
+      "simulator": "gazebo",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_rear_steer_car_nav_empty_drive.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot4_lite",
+      "environment_id": "nav_empty",
+      "simulator": "isaac",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/isaac_asset_turtlebot4_lite_nav_empty_drive.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot4_standard",
+      "environment_id": "nav_empty",
+      "simulator": "isaac",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/isaac_asset_turtlebot4_standard_nav_empty_drive.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "bumperbot",
+      "environment_id": "nav_empty",
+      "simulator": "isaac",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/isaac_bumperbot_nav_empty_drive.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "lab_tracked_articulated",
+      "environment_id": "nav_empty",
+      "simulator": "isaac",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/isaac_lab_tracked_articulated_nav_empty_drive.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "lab_tracked",
+      "environment_id": "nav_empty",
+      "simulator": "isaac",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/isaac_lab_tracked_nav_empty_drive.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "labbot",
+      "environment_id": "nav_empty",
+      "simulator": "isaac",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/isaac_labbot_nav_empty_drive.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "ackermann_car",
+      "environment_id": "nav_empty",
+      "simulator": "mujoco",
+      "task_type": "command_loss",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/mujoco_ackermann_car_nav_empty_loss.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured coast after the command stream ends on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "anti_ackermann_car",
+      "environment_id": "nav_empty",
+      "simulator": "mujoco",
+      "task_type": "command_loss",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/mujoco_anti_ackermann_car_nav_empty_loss.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured coast after the command stream ends on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "rear_steer_car",
+      "environment_id": "nav_empty",
+      "simulator": "mujoco",
+      "task_type": "command_loss",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/mujoco_rear_steer_car_nav_empty_loss.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured coast after the command stream ends on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "ackermann_car",
+      "environment_id": "nav_empty",
+      "simulator": "pybullet",
+      "task_type": "command_loss",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/pybullet_ackermann_car_nav_empty_loss.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured coast after the command stream ends on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "anti_ackermann_car",
+      "environment_id": "nav_empty",
+      "simulator": "pybullet",
+      "task_type": "command_loss",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/pybullet_anti_ackermann_car_nav_empty_loss.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured coast after the command stream ends on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "rear_steer_car",
+      "environment_id": "nav_empty",
+      "simulator": "pybullet",
+      "task_type": "command_loss",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "84fc1967",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/pybullet_rear_steer_car_nav_empty_loss.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured coast after the command stream ends on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_husky",
+      "environment_id": "nav_obstacle",
+      "simulator": "gazebo",
+      "task_type": "navigation_mission",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_husky_nav_obstacle_seed3.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "asset_turtlebot3_burger",
+      "environment_id": "nav_obstacle",
+      "simulator": "gazebo",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_turtlebot3_burger_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-e60a36b6.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot3_waffle",
+      "environment_id": "nav_obstacle",
+      "simulator": "gazebo",
+      "task_type": "navigation_mission",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_turtlebot3_waffle_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-1de85438.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "asset_turtlebot3_waffle_pi",
+      "environment_id": "nav_obstacle",
+      "simulator": "gazebo",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_turtlebot3_waffle_pi_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-4d4ce0ed.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot4_lite",
+      "environment_id": "nav_obstacle",
+      "simulator": "gazebo",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_turtlebot4_lite_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-c4a0e79a.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot4_standard",
+      "environment_id": "nav_obstacle",
+      "simulator": "gazebo",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_turtlebot4_standard_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-ca99aef6.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "molar_hri",
+      "environment_id": "nav_obstacle",
+      "simulator": "gazebo",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_molar_hri_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-c954089f.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "probot_l",
+      "environment_id": "nav_obstacle",
+      "simulator": "gazebo",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_probot_l_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-1d4a2d12.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_husky",
+      "environment_id": "nav_obstacle",
+      "simulator": "isaac",
+      "task_type": "navigation_mission",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "mixed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_husky_nav_obstacle_seed3.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 2
+    },
+    {
+      "robot_id": "asset_pal_tiago",
+      "environment_id": "nav_obstacle",
+      "simulator": "isaac",
+      "task_type": "navigation_mission",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_pal_tiago_nav_obstacle_seed3.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-7ac2e816.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "asset_turtlebot3_burger",
+      "environment_id": "nav_obstacle",
+      "simulator": "isaac",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_turtlebot3_burger_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-e60a36b6.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot3_waffle",
+      "environment_id": "nav_obstacle",
+      "simulator": "isaac",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_turtlebot3_waffle_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-1de85438.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot3_waffle_pi",
+      "environment_id": "nav_obstacle",
+      "simulator": "isaac",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_turtlebot3_waffle_pi_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-4d4ce0ed.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot4_lite",
+      "environment_id": "nav_obstacle",
+      "simulator": "isaac",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_turtlebot4_lite_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-c4a0e79a.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot4_standard",
+      "environment_id": "nav_obstacle",
+      "simulator": "isaac",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_turtlebot4_standard_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-ca99aef6.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "molar_hri",
+      "environment_id": "nav_obstacle",
+      "simulator": "isaac",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_molar_hri_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-c954089f.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "probot_l",
+      "environment_id": "nav_obstacle",
+      "simulator": "isaac",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_probot_l_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-1d4a2d12.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_pal_tiago",
+      "environment_id": "nav_obstacle",
+      "simulator": "mujoco",
+      "task_type": "navigation_mission",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_pal_tiago_nav_obstacle_seed3.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-7ac2e816.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "asset_turtlebot3_burger",
+      "environment_id": "nav_obstacle",
+      "simulator": "mujoco",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_turtlebot3_burger_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-e60a36b6.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot3_waffle",
+      "environment_id": "nav_obstacle",
+      "simulator": "mujoco",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_turtlebot3_waffle_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-1de85438.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot3_waffle_pi",
+      "environment_id": "nav_obstacle",
+      "simulator": "mujoco",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_turtlebot3_waffle_pi_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-4d4ce0ed.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot4_lite",
+      "environment_id": "nav_obstacle",
+      "simulator": "mujoco",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_turtlebot4_lite_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-c4a0e79a.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot4_standard",
+      "environment_id": "nav_obstacle",
+      "simulator": "mujoco",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_turtlebot4_standard_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-ca99aef6.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "molar_hri",
+      "environment_id": "nav_obstacle",
+      "simulator": "mujoco",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_molar_hri_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-c954089f.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "probot_l",
+      "environment_id": "nav_obstacle",
+      "simulator": "mujoco",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_probot_l_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-1d4a2d12.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_husky",
+      "environment_id": "nav_obstacle",
+      "simulator": "pybullet",
+      "task_type": "navigation_mission",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "mixed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_husky_nav_obstacle_seed3.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-dd155fba.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 2
+    },
+    {
+      "robot_id": "asset_pal_tiago",
+      "environment_id": "nav_obstacle",
+      "simulator": "pybullet",
+      "task_type": "navigation_mission",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "mixed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_pal_tiago_nav_obstacle_seed3.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-d9c01196.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot3_burger",
+      "environment_id": "nav_obstacle",
+      "simulator": "pybullet",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_turtlebot3_burger_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-3701c46a.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot3_waffle",
+      "environment_id": "nav_obstacle",
+      "simulator": "pybullet",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_turtlebot3_waffle_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-d7df2fbb.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot3_waffle_pi",
+      "environment_id": "nav_obstacle",
+      "simulator": "pybullet",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_turtlebot3_waffle_pi_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-13c1f2f9.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot4_lite",
+      "environment_id": "nav_obstacle",
+      "simulator": "pybullet",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "97865654",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_turtlebot4_lite_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/source-hashes-97865654-f2de22d2.json"
+      ],
+      "limitations": [
+        "Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_turtlebot4_standard",
+      "environment_id": "nav_obstacle",
+      "simulator": "pybullet",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "97865654",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_turtlebot4_standard_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/source-hashes-97865654-b4d2779d.json"
+      ],
+      "limitations": [
+        "Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "molar_hri",
+      "environment_id": "nav_obstacle",
+      "simulator": "pybullet",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_molar_hri_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-befa6adc.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "probot_l",
+      "environment_id": "nav_obstacle",
+      "simulator": "pybullet",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "57fe14c4",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_probot_l_nav_obstacle_seed1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-1405b93d.json"
+      ],
+      "limitations": [
+        "One seed, and two more after a failure; flat floor",
+        "The final heading is not scored",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
     }
   ],
   "release_gates": {

@@ -1126,6 +1126,1127 @@ groups:
   - src/robot_lab_navigation/launch/navigation.launch.py
   - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
 - reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_husky_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_husky
+    environment_id: nav_obstacle
+    simulator: gazebo
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_husky.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_husky_nav_obstacle_seed2.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_husky
+    environment_id: nav_obstacle
+    simulator: gazebo
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_husky.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_husky_nav_obstacle_seed3.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_husky
+    environment_id: nav_obstacle
+    simulator: gazebo
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_husky.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_turtlebot3_burger_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot3_burger
+    environment_id: nav_obstacle
+    simulator: gazebo
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot3_burger.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_turtlebot3_waffle_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot3_waffle
+    environment_id: nav_obstacle
+    simulator: gazebo
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot3_waffle.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_turtlebot3_waffle_pi_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot3_waffle_pi
+    environment_id: nav_obstacle
+    simulator: gazebo
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot3_waffle_pi.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_turtlebot4_lite_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot4_lite
+    environment_id: nav_obstacle
+    simulator: gazebo
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot4_lite.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_turtlebot4_standard_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot4_standard
+    environment_id: nav_obstacle
+    simulator: gazebo
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot4_standard.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_molar_hri_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: molar_hri
+    environment_id: nav_obstacle
+    simulator: gazebo
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/molar_hri.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_probot_l_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: probot_l
+    environment_id: nav_obstacle
+    simulator: gazebo
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/probot_l.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_husky_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_husky
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_husky.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_husky_nav_obstacle_seed2.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_husky
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_husky.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_husky_nav_obstacle_seed3.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_husky
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_husky.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_pal_tiago_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_pal_tiago.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_pal_tiago_nav_obstacle_seed2.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_pal_tiago.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_pal_tiago_nav_obstacle_seed3.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_pal_tiago.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_turtlebot3_burger_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot3_burger
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot3_burger.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_turtlebot3_waffle_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot3_waffle
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot3_waffle.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_turtlebot3_waffle_pi_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot3_waffle_pi
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot3_waffle_pi.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_turtlebot4_lite_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot4_lite
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot4_lite.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_turtlebot4_standard_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot4_standard
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot4_standard.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_molar_hri_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: molar_hri
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/molar_hri.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_probot_l_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: probot_l
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/probot_l.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_husky_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_husky
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_husky.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_pal_tiago_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_pal_tiago.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_pal_tiago_nav_obstacle_seed2.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_pal_tiago.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_pal_tiago_nav_obstacle_seed3.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_pal_tiago.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_turtlebot3_burger_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot3_burger
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot3_burger.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_turtlebot3_waffle_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot3_waffle
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot3_waffle.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_turtlebot3_waffle_pi_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot3_waffle_pi
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot3_waffle_pi.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_turtlebot4_lite_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot4_lite
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot4_lite.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_turtlebot4_standard_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot4_standard
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot4_standard.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_molar_hri_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: molar_hri
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/molar_hri.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_probot_l_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: probot_l
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/probot_l.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_husky_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_husky
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_husky.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_husky_nav_obstacle_seed2.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_husky
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_husky.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_husky_nav_obstacle_seed3.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_husky
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_husky.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_pal_tiago_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_pal_tiago.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_pal_tiago_nav_obstacle_seed2.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_pal_tiago.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_pal_tiago_nav_obstacle_seed3.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_pal_tiago.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_turtlebot3_burger_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot3_burger
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot3_burger.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_turtlebot3_waffle_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot3_waffle
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot3_waffle.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_turtlebot3_waffle_pi_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot3_waffle_pi
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot3_waffle_pi.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_turtlebot4_lite_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot4_lite
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot4_lite.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_turtlebot4_standard_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot4_standard
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot4_standard.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_molar_hri_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: molar_hri
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/molar_hri.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_probot_l_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: 57fe14c4
+  hash_revision: 57fe14c4
+  report_kind: mission_screen
+  identity:
+    robot_id: probot_l
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/probot_l.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: '97865654'
+  hash_revision: '97865654'
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_hello_stretch3.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed2.json
+  date: '2026-12-26'
+  revision: '97865654'
+  hash_revision: '97865654'
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_hello_stretch3.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed3.json
+  date: '2026-12-26'
+  revision: '97865654'
+  hash_revision: '97865654'
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_hello_stretch3.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed4.json
+  date: '2026-12-26'
+  revision: '97865654'
+  hash_revision: '97865654'
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_hello_stretch3.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed5.json
+  date: '2026-12-26'
+  revision: '97865654'
+  hash_revision: '97865654'
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_hello_stretch3.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed6.json
+  date: '2026-12-26'
+  revision: '97865654'
+  hash_revision: '97865654'
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_hello_stretch3.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_turtlebot4_lite_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: '97865654'
+  hash_revision: '97865654'
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot4_lite
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot4_lite.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_turtlebot4_standard_nav_obstacle_seed1.json
+  date: '2026-12-26'
+  revision: '97865654'
+  hash_revision: '97865654'
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_turtlebot4_standard
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_turtlebot4_standard.yaml
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration1/gazebo_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
   revision: 84fc1967

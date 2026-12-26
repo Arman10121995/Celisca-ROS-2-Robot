@@ -1,6 +1,6 @@
 schema_version: 1
 date: '2026-12-26'
-scope: "Exact hashed named simulation screens; unlisted cells remain untested."
+scope: "Exact hashed named simulation screens through December 26; unlisted cells remain untested."
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
 - robot_id: four_wheel_steer_car
@@ -21738,3 +21738,2083 @@ records:
     available. v2-goal-latch-2026-12-06/'
   limitations:
   - One seed
+- robot_id: ackermann_car
+  environment_id: nav_empty
+  simulator: gazebo
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_ackermann_car_nav_empty_drive.json
+  sha256: 0c9a9ca1f69de54138ae107f4a947a33f9b1ac9d126c37f7a988fd3839f81ee3
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: anti_ackermann_car
+  environment_id: nav_empty
+  simulator: gazebo
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_anti_ackermann_car_nav_empty_drive.json
+  sha256: 8bbf278ba4ca98d2909bed117786244cdf50765bec0dace82cc54d097fc21ddb
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: asset_turtlebot4_lite
+  environment_id: nav_empty
+  simulator: gazebo
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_asset_turtlebot4_lite_nav_empty_drive.json
+  sha256: a75cc4cca5ebe98843eeb6bb807af6becc948c7d6b6349b93f59195a3fd97d9f
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: asset_turtlebot4_standard
+  environment_id: nav_empty
+  simulator: gazebo
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_asset_turtlebot4_standard_nav_empty_drive.json
+  sha256: 3ca795da62ee78b474f37fa0001e9f9933323aa6dcfcd113b5458de2a8806311
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: bumperbot
+  environment_id: nav_empty
+  simulator: gazebo
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_bumperbot_nav_empty_drive.json
+  sha256: ecc7dc2fe01a30932d89ebf98b62ac08af1b706346c0746315ebe7d22ee3f695
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: lab_tracked_articulated
+  environment_id: nav_empty
+  simulator: gazebo
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_lab_tracked_articulated_nav_empty_drive.json
+  sha256: b50ae0a9d8b453f90be90de5c26603befed82c6ac362a726d162c5184503dae9
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: lab_tracked
+  environment_id: nav_empty
+  simulator: gazebo
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_lab_tracked_nav_empty_drive.json
+  sha256: 08140cdd43a11a3f6387b511824cbb7604fa05ad2ef04006c505cfa8230e7bab
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: labbot
+  environment_id: nav_empty
+  simulator: gazebo
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_labbot_nav_empty_drive.json
+  sha256: c708741a4f403022af8165003080bb361b5b502ca4a1181af263e3418fbfffe0
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: oomwoo
+  environment_id: nav_empty
+  simulator: gazebo
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_oomwoo_nav_empty_drive.json
+  sha256: 7c1f6c8c7a8d854c28615bd15b47b2122c9b42e1491d6cf8257eedd2af4e0bc3
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: rear_steer_car
+  environment_id: nav_empty
+  simulator: gazebo
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/gazebo_rear_steer_car_nav_empty_drive.json
+  sha256: db573e5c0b75d5d62b92a28350edbd5d8af496a440f0c747faf1126e26057372
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: asset_turtlebot4_lite
+  environment_id: nav_empty
+  simulator: isaac
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/isaac_asset_turtlebot4_lite_nav_empty_drive.json
+  sha256: 3b1cbbabc6b28f17a88b61caade1471efcf040670816c4c2c5af71735065ff81
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: asset_turtlebot4_standard
+  environment_id: nav_empty
+  simulator: isaac
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/isaac_asset_turtlebot4_standard_nav_empty_drive.json
+  sha256: 0348fe3b6c6b4a1504eb7412b7c9ed2b9d0f5995e38f72e9028c9fcaabd55278
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: bumperbot
+  environment_id: nav_empty
+  simulator: isaac
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/isaac_bumperbot_nav_empty_drive.json
+  sha256: 34d3cbab3dee133688201e8e9d8543c6627884da1a31709880721f49b908189a
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: lab_tracked_articulated
+  environment_id: nav_empty
+  simulator: isaac
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/isaac_lab_tracked_articulated_nav_empty_drive.json
+  sha256: 4414e88f9f818869d7aac3079221bc7e5d10bfc9f4c6fd5236b1814fb2ed2d47
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: lab_tracked
+  environment_id: nav_empty
+  simulator: isaac
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/isaac_lab_tracked_nav_empty_drive.json
+  sha256: 4fcec930a78ae8aef3d785ceb1df3afbb642ce4d852f175164be3fbd1cc689af
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: labbot
+  environment_id: nav_empty
+  simulator: isaac
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/isaac_labbot_nav_empty_drive.json
+  sha256: 13fe6e5eca562a4b719805d72246efa11278ae694e894e9dd1104b3ed307eec5
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: ackermann_car
+  environment_id: nav_empty
+  simulator: mujoco
+  task_type: command_loss
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/mujoco_ackermann_car_nav_empty_loss.json
+  sha256: a8affc1d3b4b5814f662ba7c0361879b1af22f68844da0215a70c7b7ed171982
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: command_loss_screen
+  scope: Truth-measured coast after the command stream ends on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: anti_ackermann_car
+  environment_id: nav_empty
+  simulator: mujoco
+  task_type: command_loss
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/mujoco_anti_ackermann_car_nav_empty_loss.json
+  sha256: 8a7382df5c69eb079d29e5a13427e03a3f648dde1f096f91c8f1e9b177b803e0
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: command_loss_screen
+  scope: Truth-measured coast after the command stream ends on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: rear_steer_car
+  environment_id: nav_empty
+  simulator: mujoco
+  task_type: command_loss
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/mujoco_rear_steer_car_nav_empty_loss.json
+  sha256: 58493d451a74c68792ccdaba4fa608513ecad794cfc6fad7bd0a463ccd350e71
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: command_loss_screen
+  scope: Truth-measured coast after the command stream ends on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: ackermann_car
+  environment_id: nav_empty
+  simulator: pybullet
+  task_type: command_loss
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/pybullet_ackermann_car_nav_empty_loss.json
+  sha256: ea450f6a1a133628dc5e381db20c2e732ab8c2e2626a5df5b1180a50477e7903
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: command_loss_screen
+  scope: Truth-measured coast after the command stream ends on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: anti_ackermann_car
+  environment_id: nav_empty
+  simulator: pybullet
+  task_type: command_loss
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/pybullet_anti_ackermann_car_nav_empty_loss.json
+  sha256: c085993e552b799bc61de4f6c181598d6967a26b247da143bc98a9af9446ec0e
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: command_loss_screen
+  scope: Truth-measured coast after the command stream ends on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: rear_steer_car
+  environment_id: nav_empty
+  simulator: pybullet
+  task_type: command_loss
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/drives/pybullet_rear_steer_car_nav_empty_loss.json
+  sha256: 8ed9f0f9829f1017c1f90b6713e521c231579cbe873931020b4ec9b5a33d75f0
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/drives/source-hashes-84fc1967.json
+  source_hashes_sha256: 5d98a5774296d8f2862af2c96d9390120abb169c290419d25c51193cb1c0c564
+  report_kind: command_loss_screen
+  scope: Truth-measured coast after the command stream ends on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: unitree_a1
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: b7e9c321
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/a1_nav/unitree_a1_isaac_nav_obstacle_seed1.json
+  sha256: 740924f7de7af78c0a869b0b1e089be719a37f231ccf7210f963b809a27ac0c5
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/a1_nav/source-hashes-b7e9c321.json
+  source_hashes_sha256: 0cf490778bf7123df296f7a53cb8332d5889ce924876b7cfd01428893809021a
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_a1
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: b7e9c321
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/a1_nav/unitree_a1_isaac_nav_obstacle_seed2.json
+  sha256: 48998138816f835141287f53b40ba6d2c1ec877fd9194e288dd64b747710f806
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/a1_nav/source-hashes-b7e9c321.json
+  source_hashes_sha256: 0cf490778bf7123df296f7a53cb8332d5889ce924876b7cfd01428893809021a
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_a1
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: b7e9c321
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/a1_nav/unitree_a1_isaac_nav_obstacle_seed3.json
+  sha256: 4eebf8d270bbbfe359db9c86e03145d1a70ada1817985d73a2515a9d75d55b9a
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/a1_nav/source-hashes-b7e9c321.json
+  source_hashes_sha256: 0cf490778bf7123df296f7a53cb8332d5889ce924876b7cfd01428893809021a
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: b7e9c321
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_nav/unitree_b2_isaac_nav_obstacle_seed1.json
+  sha256: e163b259a595f3b08098a2af7950af603e70f99119f77eb2b91a01d1a10853af
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_nav/source-hashes-b7e9c321.json
+  source_hashes_sha256: 153181f76b2dd08377e54a4e819272144ce68f332ba3ab42902c80d67258d2e1
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: b7e9c321
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_nav/unitree_b2_isaac_nav_obstacle_seed2.json
+  sha256: 5ae2481abe4aff3de6b1dfdaed183836ced3d2831d0f815bc93890b6661b13ed
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_nav/source-hashes-b7e9c321.json
+  source_hashes_sha256: 153181f76b2dd08377e54a4e819272144ce68f332ba3ab42902c80d67258d2e1
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: b7e9c321
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_nav/unitree_b2_isaac_nav_obstacle_seed3.json
+  sha256: 7b31b27253ccd9c20c7327c4f9d440fb274907fa81a5128c728efdf7fc6c15b2
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_nav/source-hashes-b7e9c321.json
+  source_hashes_sha256: 153181f76b2dd08377e54a4e819272144ce68f332ba3ab42902c80d67258d2e1
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: b7e9c321
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_nav/unitree_b2_mujoco_nav_obstacle_seed1.json
+  sha256: 3339eb4b99afda38cb4d633401de74985b039e924ad918024bd1ea317bf258f2
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_nav/source-hashes-b7e9c321.json
+  source_hashes_sha256: 153181f76b2dd08377e54a4e819272144ce68f332ba3ab42902c80d67258d2e1
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: b7e9c321
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_nav/unitree_b2_mujoco_nav_obstacle_seed2.json
+  sha256: fd83179eb2b10a9a506d16a2a492a4390aefd2992fe3b5016f29c01871eedbbe
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_nav/source-hashes-b7e9c321.json
+  source_hashes_sha256: 153181f76b2dd08377e54a4e819272144ce68f332ba3ab42902c80d67258d2e1
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: b7e9c321
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_nav/unitree_b2_mujoco_nav_obstacle_seed3.json
+  sha256: 9bf03218ae3d2c57c1fc9ba2a851ab29213b67850bbde4795b2b4c4dd6ccbcdf
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_nav/source-hashes-b7e9c321.json
+  source_hashes_sha256: 153181f76b2dd08377e54a4e819272144ce68f332ba3ab42902c80d67258d2e1
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: bc7eb612
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_quiet_nav/unitree_b2_mujoco_nav_obstacle_seed1.json
+  sha256: 90566a247194416beebb78672bd0d36dcbaf4433a5960f891912fc848a779da5
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_quiet_nav/source-hashes-bc7eb612.json
+  source_hashes_sha256: c2a6f11bf8c03e15041dbd5522200831945df284196d5e90b7ee968f842dbad3
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: bc7eb612
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_quiet_nav/unitree_b2_mujoco_nav_obstacle_seed2.json
+  sha256: 0ee2cd3b6d06312e595d4d09813a51ded458f86a6321d3e61af6581614d9e03d
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_quiet_nav/source-hashes-bc7eb612.json
+  source_hashes_sha256: c2a6f11bf8c03e15041dbd5522200831945df284196d5e90b7ee968f842dbad3
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: bc7eb612
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_quiet_nav/unitree_b2_mujoco_nav_obstacle_seed3.json
+  sha256: 669797088fa330642df607820c0741ef9de02862011c028529cdec0a12d3171f
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_quiet_nav/source-hashes-bc7eb612.json
+  source_hashes_sha256: c2a6f11bf8c03e15041dbd5522200831945df284196d5e90b7ee968f842dbad3
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: bc7eb612
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_quiet_nav/unitree_b2_mujoco_nav_obstacle_seed4.json
+  sha256: 720a5844944c716a8062eaeda039a890a43d4d9aa47fb275108a7a763bc58dd8
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_quiet_nav/source-hashes-bc7eb612.json
+  source_hashes_sha256: c2a6f11bf8c03e15041dbd5522200831945df284196d5e90b7ee968f842dbad3
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: bc7eb612
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_quiet_nav/unitree_b2_mujoco_nav_obstacle_seed5.json
+  sha256: 936d91093cc6a9f90f6c48bdcbf2511d7f53d71fbb466a446e9cd1eed2a331df
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_quiet_nav/source-hashes-bc7eb612.json
+  source_hashes_sha256: c2a6f11bf8c03e15041dbd5522200831945df284196d5e90b7ee968f842dbad3
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: bc7eb612
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_quiet_nav/unitree_b2_mujoco_nav_obstacle_seed6.json
+  sha256: 3727eb542713a9824f3aa239c9b241fb39b642b0d11f9dc67dfbbcd0dd40bc03
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_quiet_nav/source-hashes-bc7eb612.json
+  source_hashes_sha256: c2a6f11bf8c03e15041dbd5522200831945df284196d5e90b7ee968f842dbad3
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 796acae1
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_nav/isaac_asset_hello_stretch3_nav_obstacle_seed1.json
+  sha256: 871805196012765f7451d0518925fdb825b31b2f7affb4598ebf76e5adc55e20
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_nav/source-hashes-796acae1.json
+  source_hashes_sha256: 4beafe5fd277b8a6e6114a179e0acf9e0cf8b70688e40805647b45a238145cf4
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Up to four seeds; the round was stopped; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 796acae1
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_nav/isaac_asset_hello_stretch3_nav_obstacle_seed2.json
+  sha256: d509c6ba2d3c9e08adb4255669d8b579b92f14dc03ef9a6c6931d12dd825d718
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_nav/source-hashes-796acae1.json
+  source_hashes_sha256: 4beafe5fd277b8a6e6114a179e0acf9e0cf8b70688e40805647b45a238145cf4
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Up to four seeds; the round was stopped; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 796acae1
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_nav/isaac_asset_hello_stretch3_nav_obstacle_seed3.json
+  sha256: 57a68e5ec8471dcb3ae661f61ee771f58b06704492330d764348538dec9dc467
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_nav/source-hashes-796acae1.json
+  source_hashes_sha256: 4beafe5fd277b8a6e6114a179e0acf9e0cf8b70688e40805647b45a238145cf4
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Up to four seeds; the round was stopped; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 796acae1
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_nav/isaac_asset_hello_stretch3_nav_obstacle_seed4.json
+  sha256: 2cfd9f429e7eac19489c342f6f1596140212842c251d760e1a7795caa0c1cef4
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_nav/source-hashes-796acae1.json
+  source_hashes_sha256: 4beafe5fd277b8a6e6114a179e0acf9e0cf8b70688e40805647b45a238145cf4
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Up to four seeds; the round was stopped; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 796acae1
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed1.json
+  sha256: 46453d4f4aa3724fd0eefa966175e1d90e0e481c7a9d5297272b5cbd2bcf25b8
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_nav/source-hashes-796acae1-88f90a96.json
+  source_hashes_sha256: 88f90a96f8b4d640f920fbf9cdcf724303cf230ff5e0a16b303f65b13227f8f7
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Up to four seeds; the round was stopped; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 796acae1
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed2.json
+  sha256: 2ac76f170c3fcbbf9a907f7f3b8bc663b62e21732cdeb639bd3c4489b7aa743a
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_nav/source-hashes-796acae1-88f90a96.json
+  source_hashes_sha256: 88f90a96f8b4d640f920fbf9cdcf724303cf230ff5e0a16b303f65b13227f8f7
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Up to four seeds; the round was stopped; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 796acae1
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed3.json
+  sha256: c938c8005225ba4d2ac0d9aaedef80973f8add2ff9a5117165ae18dd3185e87d
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_nav/source-hashes-796acae1-88f90a96.json
+  source_hashes_sha256: 88f90a96f8b4d640f920fbf9cdcf724303cf230ff5e0a16b303f65b13227f8f7
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Up to four seeds; the round was stopped; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 796acae1
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed4.json
+  sha256: 5b3ce920faf881733ad223adf6911ef388dbfec76a0fe71a9ae065a747cf349c
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_nav/source-hashes-796acae1-88f90a96.json
+  source_hashes_sha256: 88f90a96f8b4d640f920fbf9cdcf724303cf230ff5e0a16b303f65b13227f8f7
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Up to four seeds; the round was stopped; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: f1fb3c5b
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/isaac_asset_hello_stretch3_nav_obstacle_seed1.json
+  sha256: d05f93f2030ef4abecb75bf7adc6f23f2c124b0a33192e363106f327e0e0d112
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/source-hashes-f1fb3c5b.json
+  source_hashes_sha256: a26586944087df7e388830868d399e8ce36f069b064c2f972db4cd1325ee06b8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: f1fb3c5b
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/isaac_asset_hello_stretch3_nav_obstacle_seed2.json
+  sha256: 140a2f52f689a5750c069ed0334fd7a49c430ae2a96065d20ea82ed20e036306
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/source-hashes-f1fb3c5b.json
+  source_hashes_sha256: a26586944087df7e388830868d399e8ce36f069b064c2f972db4cd1325ee06b8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: f1fb3c5b
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/isaac_asset_hello_stretch3_nav_obstacle_seed3.json
+  sha256: 6bd1cd7939743c7a7bc420f7fb28b2cdd099cf6e1fbb3fee6b4a55d0a2bf2679
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/source-hashes-f1fb3c5b.json
+  source_hashes_sha256: a26586944087df7e388830868d399e8ce36f069b064c2f972db4cd1325ee06b8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: f1fb3c5b
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/isaac_asset_hello_stretch3_nav_obstacle_seed4.json
+  sha256: 5a6162c6bcb2ea7a803d79d2ad35dbd982ba3b3e2feb25918c3caf79fc834bb4
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/source-hashes-f1fb3c5b.json
+  source_hashes_sha256: a26586944087df7e388830868d399e8ce36f069b064c2f972db4cd1325ee06b8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: f1fb3c5b
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/isaac_asset_hello_stretch3_nav_obstacle_seed5.json
+  sha256: 7328245d25135c8bf26cab4018201fc5fa56397209e3cb19965259eea75e0c77
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/source-hashes-f1fb3c5b.json
+  source_hashes_sha256: a26586944087df7e388830868d399e8ce36f069b064c2f972db4cd1325ee06b8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: f1fb3c5b
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/isaac_asset_hello_stretch3_nav_obstacle_seed6.json
+  sha256: 17a687ad41f4638f52304c91259956b831bdbdb45ea01b96736aa73798fa3e90
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/source-hashes-f1fb3c5b.json
+  source_hashes_sha256: a26586944087df7e388830868d399e8ce36f069b064c2f972db4cd1325ee06b8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: f1fb3c5b
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed1.json
+  sha256: 60c7c2482c4d9b0c99d6d068f326ff84ac527104de62e00df61474d1956f0fba
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/source-hashes-f1fb3c5b-f185e24d.json
+  source_hashes_sha256: f185e24dc4e728aeff9d964ab81a39a69de8b5271142581c3175305d925d84b0
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: f1fb3c5b
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed2.json
+  sha256: 6a1ae5ff83fb50351202dc7745bc68575f904c4391b1714a203d627d50e6e131
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/source-hashes-f1fb3c5b-f185e24d.json
+  source_hashes_sha256: f185e24dc4e728aeff9d964ab81a39a69de8b5271142581c3175305d925d84b0
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: f1fb3c5b
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed3.json
+  sha256: b6599ff520ac2fdee68a751066d15fcd1972cf0bc8a9c4ecd47baa4444897dff
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/source-hashes-f1fb3c5b-f185e24d.json
+  source_hashes_sha256: f185e24dc4e728aeff9d964ab81a39a69de8b5271142581c3175305d925d84b0
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: f1fb3c5b
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed4.json
+  sha256: 3ebedd82ba0dd7402f4915ff079f747ecd12a5f32399bcb8d0a48ea9c58b1f67
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/source-hashes-f1fb3c5b-f185e24d.json
+  source_hashes_sha256: f185e24dc4e728aeff9d964ab81a39a69de8b5271142581c3175305d925d84b0
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: f1fb3c5b
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed5.json
+  sha256: b439900a7e65461c8df37d84f9df9a26eddd044bcd232924fdc7846902e85842
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/source-hashes-f1fb3c5b-f185e24d.json
+  source_hashes_sha256: f185e24dc4e728aeff9d964ab81a39a69de8b5271142581c3175305d925d84b0
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: f1fb3c5b
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed6.json
+  sha256: 8caeab7fe45283e876a141c00fa1a43e9afe136dd6d9c493d52e8d647b41454d
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/source-hashes-f1fb3c5b-f185e24d.json
+  source_hashes_sha256: f185e24dc4e728aeff9d964ab81a39a69de8b5271142581c3175305d925d84b0
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_husky_nav_obstacle_seed1.json
+  sha256: 3a944017b7f0e81284b2ed85e7cb5e4a110874531834035ef3806ea7f0ea7c40
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4.json
+  source_hashes_sha256: 22c32dc8739c5d1baa1b855ef1477d8856b02283258bb25e3bdf544fa9b83a0d
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_husky_nav_obstacle_seed2.json
+  sha256: b43e40ab2460e999fc4c70e4bf554e8714035caf5b6c8f71f658e4ae91ab630b
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4.json
+  source_hashes_sha256: 22c32dc8739c5d1baa1b855ef1477d8856b02283258bb25e3bdf544fa9b83a0d
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_husky_nav_obstacle_seed3.json
+  sha256: 47afc88a93666ebacf04f5d3d8c7d4ad3a2c8c0aac505b9ca0eb925cba5480d1
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4.json
+  source_hashes_sha256: 22c32dc8739c5d1baa1b855ef1477d8856b02283258bb25e3bdf544fa9b83a0d
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot3_burger
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_turtlebot3_burger_nav_obstacle_seed1.json
+  sha256: c5baaa039c9250133c432fbb63f7a26bc297cad8d51e812a267989d57077a2d4
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-e60a36b6.json
+  source_hashes_sha256: e60a36b6a76fb3c1e5a3df6f8ea6b9531945c31251d8b6677529e115cb22aefb
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot3_waffle
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_turtlebot3_waffle_nav_obstacle_seed1.json
+  sha256: a95a47ed9e579375202b788cfac5fae95104f1e7accc3c2dc993c330807fbcb2
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-1de85438.json
+  source_hashes_sha256: 1de854382f7cf20ea2da8c58f2d125546a148df5848690ca290084dab4d8f315
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot3_waffle_pi
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_turtlebot3_waffle_pi_nav_obstacle_seed1.json
+  sha256: 0a5c600bb40538b8fd9c9eebdf65aeb9a1be05404f560385b6603485d0342716
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-4d4ce0ed.json
+  source_hashes_sha256: 4d4ce0ed81ef956137cdd2317904291029c32e90f49b8f7b8473d4e97e49176f
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot4_lite
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_turtlebot4_lite_nav_obstacle_seed1.json
+  sha256: 00352348be4b5fe37092cd8795a67f854b6598cf4d9717b90f27606089b4def8
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-c4a0e79a.json
+  source_hashes_sha256: c4a0e79a45365e5452e8023c020e342f8c6b3185b179b1463e1d81ef1daa14e6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot4_standard
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_asset_turtlebot4_standard_nav_obstacle_seed1.json
+  sha256: 88a767e271897a88a1d06c77f545776dea1143c8150d486331e3f2c60bd43d55
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-ca99aef6.json
+  source_hashes_sha256: ca99aef603e6cbeec34e5c01f7fc1adeb063e1756669798fa8f84c0ccc792b9c
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: molar_hri
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_molar_hri_nav_obstacle_seed1.json
+  sha256: e2f5034a3d0597bb7a4ef35f186ee2d44c13ab7f96437bde42721be3af562ca2
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-c954089f.json
+  source_hashes_sha256: c954089f2a015f57c5fe70a07fd0de7d07180b056472cc656da26f866bc1cc15
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: probot_l
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/gazebo_probot_l_nav_obstacle_seed1.json
+  sha256: acc47825419df03b33c4d5571a459103b1ede854a1ef04fe36cab31294f0872f
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-1d4a2d12.json
+  source_hashes_sha256: 1d4a2d125bfa80d6301a7dd4da0b5869589cfb3e08ccbbceee4ef73b816226b2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_husky_nav_obstacle_seed1.json
+  sha256: ed033ba1cc61b8c4e2e84415a9e63ed54d9b95e1455ac05799833f97f7344b18
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4.json
+  source_hashes_sha256: 22c32dc8739c5d1baa1b855ef1477d8856b02283258bb25e3bdf544fa9b83a0d
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_husky_nav_obstacle_seed2.json
+  sha256: 95d5ffa5a518d8781decd250f7a32523b1cec8edeb94f94b331c99fef31968b0
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4.json
+  source_hashes_sha256: 22c32dc8739c5d1baa1b855ef1477d8856b02283258bb25e3bdf544fa9b83a0d
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_husky_nav_obstacle_seed3.json
+  sha256: 2b5d8392e70318404dd68b5a64591234c8a277170a1d9c93754a35312a08f2ca
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4.json
+  source_hashes_sha256: 22c32dc8739c5d1baa1b855ef1477d8856b02283258bb25e3bdf544fa9b83a0d
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_pal_tiago_nav_obstacle_seed1.json
+  sha256: 1d70a4d97e3b9b98b27aa8e648a394c03129d54f1d8f5915cddc3d21e847f8ba
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-7ac2e816.json
+  source_hashes_sha256: 7ac2e8167030126751f01501a9af1f9122c2c27726ea524131e692d39ce19cc2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_pal_tiago_nav_obstacle_seed2.json
+  sha256: d2d0860c80f16e8905b42dd493ca209c2d6229606b15266fa48a31423308434b
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-7ac2e816.json
+  source_hashes_sha256: 7ac2e8167030126751f01501a9af1f9122c2c27726ea524131e692d39ce19cc2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_pal_tiago_nav_obstacle_seed3.json
+  sha256: 993242a5dd95e96155bd81149ad09e721c946486dd727e0ec5e5447985fbd201
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-7ac2e816.json
+  source_hashes_sha256: 7ac2e8167030126751f01501a9af1f9122c2c27726ea524131e692d39ce19cc2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot3_burger
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_turtlebot3_burger_nav_obstacle_seed1.json
+  sha256: 877183f55c122b01e76c2c3f53a9a0b603ce4d8bc4a9d5e29414b2e2d9d73af2
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-e60a36b6.json
+  source_hashes_sha256: e60a36b6a76fb3c1e5a3df6f8ea6b9531945c31251d8b6677529e115cb22aefb
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot3_waffle
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_turtlebot3_waffle_nav_obstacle_seed1.json
+  sha256: 76f32d729f21ba13d570568d5c0d4d8ba8cbdfe71a7dccd011125f2729f53635
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-1de85438.json
+  source_hashes_sha256: 1de854382f7cf20ea2da8c58f2d125546a148df5848690ca290084dab4d8f315
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot3_waffle_pi
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_turtlebot3_waffle_pi_nav_obstacle_seed1.json
+  sha256: 87e363bd36bb2ef4687c9e08eb1dfe04bc6c2b5cbfb7b6f65c858e3c32523243
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-4d4ce0ed.json
+  source_hashes_sha256: 4d4ce0ed81ef956137cdd2317904291029c32e90f49b8f7b8473d4e97e49176f
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot4_lite
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_turtlebot4_lite_nav_obstacle_seed1.json
+  sha256: f67d4564d5414438a9bee335dff235c921f8f8c6f241581b725c3b4d40e39b86
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-c4a0e79a.json
+  source_hashes_sha256: c4a0e79a45365e5452e8023c020e342f8c6b3185b179b1463e1d81ef1daa14e6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot4_standard
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_asset_turtlebot4_standard_nav_obstacle_seed1.json
+  sha256: 8a0b4952e3d1e30e0d065e390b9da8dca00c9071366106099f11585fa604445b
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-ca99aef6.json
+  source_hashes_sha256: ca99aef603e6cbeec34e5c01f7fc1adeb063e1756669798fa8f84c0ccc792b9c
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: molar_hri
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_molar_hri_nav_obstacle_seed1.json
+  sha256: 5a4b8b193dbef3b9218019fcc7dcccdf02b0960e81b69fb08bb5725fa5d17a1c
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-c954089f.json
+  source_hashes_sha256: c954089f2a015f57c5fe70a07fd0de7d07180b056472cc656da26f866bc1cc15
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: probot_l
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/isaac_probot_l_nav_obstacle_seed1.json
+  sha256: e5a7c940935483cf119dd4612ea0b7bc3581a3eff97c0f2d59d63ee0941bd4f0
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-1d4a2d12.json
+  source_hashes_sha256: 1d4a2d125bfa80d6301a7dd4da0b5869589cfb3e08ccbbceee4ef73b816226b2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_husky_nav_obstacle_seed1.json
+  sha256: a926a3013ec8e2641980de787bf6cef093f82078d91d24ffb1cf4e5f5f8547e5
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4.json
+  source_hashes_sha256: 22c32dc8739c5d1baa1b855ef1477d8856b02283258bb25e3bdf544fa9b83a0d
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_pal_tiago_nav_obstacle_seed1.json
+  sha256: 5e2ae4b676c5198dd6fe2e4a7c164059bac9450ca9bd2fa91536f2403e09611a
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-7ac2e816.json
+  source_hashes_sha256: 7ac2e8167030126751f01501a9af1f9122c2c27726ea524131e692d39ce19cc2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_pal_tiago_nav_obstacle_seed2.json
+  sha256: 9e5a8c6a63d82f972efe5ff492962308291df10bb510e0d6d9dae8d986d73305
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-7ac2e816.json
+  source_hashes_sha256: 7ac2e8167030126751f01501a9af1f9122c2c27726ea524131e692d39ce19cc2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_pal_tiago_nav_obstacle_seed3.json
+  sha256: 0349421e75c7a33bd51d76855a75fb913126cc05ad7c64545b2dfe97db437391
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-7ac2e816.json
+  source_hashes_sha256: 7ac2e8167030126751f01501a9af1f9122c2c27726ea524131e692d39ce19cc2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot3_burger
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_turtlebot3_burger_nav_obstacle_seed1.json
+  sha256: f4485c2ed5f712011208a4c6a908a1720b56a4602bf83c9acd5b28ab62297e7f
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-e60a36b6.json
+  source_hashes_sha256: e60a36b6a76fb3c1e5a3df6f8ea6b9531945c31251d8b6677529e115cb22aefb
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot3_waffle
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_turtlebot3_waffle_nav_obstacle_seed1.json
+  sha256: 2bebf21f00c09f109349710f1b6f4c3a3898b6a13fa1173431230984979f1233
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-1de85438.json
+  source_hashes_sha256: 1de854382f7cf20ea2da8c58f2d125546a148df5848690ca290084dab4d8f315
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot3_waffle_pi
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_turtlebot3_waffle_pi_nav_obstacle_seed1.json
+  sha256: 4e617a1f66165d7a59672e9553293e45126ed49033ca38aab3e0c5586592332e
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-4d4ce0ed.json
+  source_hashes_sha256: 4d4ce0ed81ef956137cdd2317904291029c32e90f49b8f7b8473d4e97e49176f
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot4_lite
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_turtlebot4_lite_nav_obstacle_seed1.json
+  sha256: 9ecb652af8ccffea9791e7449dc6bcd9eb4eb88eef7ac7b50c6358f7eb4ae985
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-c4a0e79a.json
+  source_hashes_sha256: c4a0e79a45365e5452e8023c020e342f8c6b3185b179b1463e1d81ef1daa14e6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot4_standard
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_asset_turtlebot4_standard_nav_obstacle_seed1.json
+  sha256: af27d8ca3a6e64f1721446acbb9d0821c67dbe2eb4d1a7495a68c6b0b4245c18
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-ca99aef6.json
+  source_hashes_sha256: ca99aef603e6cbeec34e5c01f7fc1adeb063e1756669798fa8f84c0ccc792b9c
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: molar_hri
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_molar_hri_nav_obstacle_seed1.json
+  sha256: 75ec43777dcae5c2f3c32181412c583209b00007309b3d9461b249f9b621261f
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-c954089f.json
+  source_hashes_sha256: c954089f2a015f57c5fe70a07fd0de7d07180b056472cc656da26f866bc1cc15
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: probot_l
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/mujoco_probot_l_nav_obstacle_seed1.json
+  sha256: e0790cf36dcc82e7a1a2e81b2445a18a75b2502a1051bb58c165ea0ff6891532
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-1d4a2d12.json
+  source_hashes_sha256: 1d4a2d125bfa80d6301a7dd4da0b5869589cfb3e08ccbbceee4ef73b816226b2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_husky_nav_obstacle_seed1.json
+  sha256: 118c777601b9ad301ab1b1a7c3706e23292209da49b2d87c3fbc1fad6f502e0f
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-dd155fba.json
+  source_hashes_sha256: dd155fbaf2dca5c110005c858c7a42201e9ad9caeaacff012013b6683b7396d6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_husky_nav_obstacle_seed2.json
+  sha256: 5922112f784766573d2178198015766f313f9ce4fe0b6b538a5c586759e8726e
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-dd155fba.json
+  source_hashes_sha256: dd155fbaf2dca5c110005c858c7a42201e9ad9caeaacff012013b6683b7396d6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_husky_nav_obstacle_seed3.json
+  sha256: 49e67a8a5b0766b8d1826e7c6baa324eef472a1ab9555f4fd69ffc32dbea127d
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-dd155fba.json
+  source_hashes_sha256: dd155fbaf2dca5c110005c858c7a42201e9ad9caeaacff012013b6683b7396d6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_pal_tiago_nav_obstacle_seed1.json
+  sha256: a928f3969c337dcc4e69adf925d15ff22241ce9d8a9b62db2e210de8fd28d0a7
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-d9c01196.json
+  source_hashes_sha256: d9c01196b64bd0386e7f2d88038dd0d51c76aec4b75034aaf554f888ac7924f4
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_pal_tiago_nav_obstacle_seed2.json
+  sha256: 08669d75fb183cafb6a7c3a06293096aca43a9f855d54dddab798e9b26e30b35
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-d9c01196.json
+  source_hashes_sha256: d9c01196b64bd0386e7f2d88038dd0d51c76aec4b75034aaf554f888ac7924f4
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_pal_tiago_nav_obstacle_seed3.json
+  sha256: 5f3c246c13322ea530dba7ba857763e855b309a51602322e9d925c16b5788746
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-d9c01196.json
+  source_hashes_sha256: d9c01196b64bd0386e7f2d88038dd0d51c76aec4b75034aaf554f888ac7924f4
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot3_burger
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_turtlebot3_burger_nav_obstacle_seed1.json
+  sha256: 826f8330bda91f785b11b19079f02cbe2b7c892c665346fc3c6074ad9db2a1d8
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-3701c46a.json
+  source_hashes_sha256: 3701c46a6ec6c0ab455b0942ec3ab5a2396559413a713726c34086399922c19a
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot3_waffle
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_turtlebot3_waffle_nav_obstacle_seed1.json
+  sha256: bdd01bb9701d1f99dcf713974fe4f4e5083cad584a31b23378e44ae4cf7d1698
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-d7df2fbb.json
+  source_hashes_sha256: d7df2fbb20386e36490e9b72f538313f7c4bffa5af7ad62aac4c7a8c631fc346
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot3_waffle_pi
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_turtlebot3_waffle_pi_nav_obstacle_seed1.json
+  sha256: 3931d3e1ee123c52d2693fef7c7f416c535ac8393761b058f708fdcc01be767f
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-13c1f2f9.json
+  source_hashes_sha256: 13c1f2f9766e7ddc62ffa79b65d3b455a53fdece4533d4e151a8937585384fc2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot4_lite
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_turtlebot4_lite_nav_obstacle_seed1.json
+  sha256: ea515d37da2e357af66358016ac8ed0a3667164697c61a23d42fee969b39ab8e
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-6605f7c5.json
+  source_hashes_sha256: 6605f7c587a69f85814f2447965ea26d377127ca2fb2c0d5beb8ecdd008c1eb5
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot4_standard
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_asset_turtlebot4_standard_nav_obstacle_seed1.json
+  sha256: 6b7d01925032c2e0cfc8e97d0dbfa4ccb4333abe2e144b3217ef794e9654abd2
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-bd9ba279.json
+  source_hashes_sha256: bd9ba2795f479ee696cc164cd224448e7416ed50d1a1d7aefa2940d7ef189ad1
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: molar_hri
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_molar_hri_nav_obstacle_seed1.json
+  sha256: 0265709a1dfe142a0a2e2aad125cdcf2ebe8a65546dc7d93d77d39398b850f6d
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-befa6adc.json
+  source_hashes_sha256: befa6adc201361c4ff3a1cbe1c9c5fc211fec8c0da2da1d91eac88de37c22e79
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: probot_l
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 57fe14c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/pybullet_probot_l_nav_obstacle_seed1.json
+  sha256: 1fa1ec56eb1a4524c185f70e8905117d5d58aca7ec13e8652160908151a52eb4
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/limits_nav/source-hashes-57fe14c4-1405b93d.json
+  source_hashes_sha256: 1405b93dc4bd87a366632c57a1e9791bdebc1b0c68b28ffe47e5400cdfb1731b
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - One seed, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: '97865654'
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed1.json
+  sha256: b7f123e4eaa0635597676a0569aa3452ed645dee0084b0a7d711d7c3738564bf
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/source-hashes-97865654.json
+  source_hashes_sha256: 301cd0d20098712fbd5e898e7e84c46be6515cdee7f5db1c757336d6211e9c3c
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: '97865654'
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed2.json
+  sha256: 10c3f3181b51ec5841f20ebc5a9e59cc0c0db2a0c3cbdc4d2d8ea2078f446b19
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/source-hashes-97865654.json
+  source_hashes_sha256: 301cd0d20098712fbd5e898e7e84c46be6515cdee7f5db1c757336d6211e9c3c
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: '97865654'
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed3.json
+  sha256: 6860cb0a72910f8e4784fe5345313f44d7f569a52b0e0a19a8336f57ca6f7a1b
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/source-hashes-97865654.json
+  source_hashes_sha256: 301cd0d20098712fbd5e898e7e84c46be6515cdee7f5db1c757336d6211e9c3c
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: '97865654'
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed4.json
+  sha256: 04ffcdee6846d2907aaa104787464cbdcbd67a6670be11a22f60955a10ab831f
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/source-hashes-97865654.json
+  source_hashes_sha256: 301cd0d20098712fbd5e898e7e84c46be6515cdee7f5db1c757336d6211e9c3c
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: '97865654'
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed5.json
+  sha256: e8cd8f5bc0e7d015d1469694226552de78c7941aef6880c0f7c68dc2b633e6ce
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/source-hashes-97865654.json
+  source_hashes_sha256: 301cd0d20098712fbd5e898e7e84c46be6515cdee7f5db1c757336d6211e9c3c
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: '97865654'
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed6.json
+  sha256: 9ec027f6464bf0cae61e290bab7010b91f8045e0d411bd7332851153eb42979d
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/source-hashes-97865654.json
+  source_hashes_sha256: 301cd0d20098712fbd5e898e7e84c46be6515cdee7f5db1c757336d6211e9c3c
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot4_lite
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: '97865654'
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_turtlebot4_lite_nav_obstacle_seed1.json
+  sha256: 21e14c7f8e43b3cf630428c384dc81349eda22dc3c14e9e7333f1fba57e262fd
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/source-hashes-97865654-f2de22d2.json
+  source_hashes_sha256: f2de22d28555d9e1692515cb3ee092f526688a600504795fa5cfe3c8138c8d4a
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: asset_turtlebot4_standard
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: '97865654'
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_turtlebot4_standard_nav_obstacle_seed1.json
+  sha256: 0d3e1c2aebd69dfd2534c3d27d399226701cfd406b99f4e378f6985f9f64c621
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/source-hashes-97865654-b4d2779d.json
+  source_hashes_sha256: b4d2779db8f3a4ec7cd850f860426d4c8a696777c3e0342738184e2c24e7a247
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor
+  - The final heading is not scored
+- robot_id: bumperbot
+  environment_id: calibration_room
+  simulator: gazebo
+  task_type: camera_calibration
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/calibration1/gazebo_bumperbot_calibration_room_r1.json
+  sha256: ce19424aff131ceb42e646251be40d1949e8d6aabd258d48eb4b7e79c7a107cc
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/calibration1/source-hashes-84fc1967.json
+  source_hashes_sha256: 1d0efc5d938d33a5884b155c1ca45d74c0f573a8a72a11d610176937f2ed6b4f
+  report_kind: calibration_screen
+  scope: Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info
+  limitations:
+  - One run per simulator and round
+  - A simulated pinhole camera without lens distortion
+- robot_id: bumperbot
+  environment_id: calibration_room
+  simulator: isaac
+  task_type: camera_calibration
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/calibration1/isaac_bumperbot_calibration_room_r1.json
+  sha256: cee5f9c08b779054b7acb83e20dcff03417150f3f21fbc201a4144a6fdf6c2c5
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/calibration1/source-hashes-84fc1967.json
+  source_hashes_sha256: 1d0efc5d938d33a5884b155c1ca45d74c0f573a8a72a11d610176937f2ed6b4f
+  report_kind: calibration_screen
+  scope: Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info
+  limitations:
+  - One run per simulator and round
+  - A simulated pinhole camera without lens distortion
+- robot_id: bumperbot
+  environment_id: calibration_room
+  simulator: mujoco
+  task_type: camera_calibration
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/calibration1/mujoco_bumperbot_calibration_room_r1.json
+  sha256: a85ce9508dea2304c132c03184aa8a81b91b1908e40b8913be2f0d09d0f6fddf
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/calibration1/source-hashes-84fc1967.json
+  source_hashes_sha256: 1d0efc5d938d33a5884b155c1ca45d74c0f573a8a72a11d610176937f2ed6b4f
+  report_kind: calibration_screen
+  scope: Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info
+  limitations:
+  - One run per simulator and round
+  - A simulated pinhole camera without lens distortion
+- robot_id: bumperbot
+  environment_id: calibration_room
+  simulator: pybullet
+  task_type: camera_calibration
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/calibration1/pybullet_bumperbot_calibration_room_r1.json
+  sha256: c175ecd3594929bb57f972855cd45d5366847dff1221e963a0083bdaa5cf1a37
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/calibration1/source-hashes-84fc1967.json
+  source_hashes_sha256: 1d0efc5d938d33a5884b155c1ca45d74c0f573a8a72a11d610176937f2ed6b4f
+  report_kind: calibration_screen
+  scope: Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info
+  limitations:
+  - One run per simulator and round
+  - A simulated pinhole camera without lens distortion
+- robot_id: bumperbot
+  environment_id: calibration_room
+  simulator: isaac
+  task_type: camera_calibration
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/calibration2/isaac_bumperbot_calibration_room_r1.json
+  sha256: bae74a8ba361be539954e50e6e57128abbcd523cd86e5c2c849037e53a4cfe80
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/calibration2/source-hashes-84fc1967.json
+  source_hashes_sha256: 1d0efc5d938d33a5884b155c1ca45d74c0f573a8a72a11d610176937f2ed6b4f
+  report_kind: calibration_screen
+  scope: Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info
+  limitations:
+  - One run per simulator and round
+  - A simulated pinhole camera without lens distortion
+- robot_id: bumperbot
+  environment_id: calibration_room
+  simulator: pybullet
+  task_type: camera_calibration
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 84fc1967
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/calibration2/pybullet_bumperbot_calibration_room_r1.json
+  sha256: b07ecfefb7da0cc6f0802197010e18fc859d408b9983ec239c015a3f82976a65
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/calibration2/source-hashes-84fc1967.json
+  source_hashes_sha256: 1d0efc5d938d33a5884b155c1ca45d74c0f573a8a72a11d610176937f2ed6b4f
+  report_kind: calibration_screen
+  scope: Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info
+  limitations:
+  - One run per simulator and round
+  - A simulated pinhole camera without lens distortion
+- robot_id: bumperbot
+  environment_id: calibration_room
+  simulator: gazebo
+  task_type: camera_calibration
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: b7e9c321
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/calibration3/gazebo_bumperbot_calibration_room_r1.json
+  sha256: 8d3394578276ad963f6a4ec772e9828f48d7afc72ce0da59e2a1322f5275c564
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/calibration3/source-hashes-b7e9c321.json
+  source_hashes_sha256: 34a049d7128cc73e9bd57296482ee9a55fa63c74d034fff9cd65a2032d18d9cd
+  report_kind: calibration_screen
+  scope: Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info
+  limitations:
+  - One run per simulator and round
+  - A simulated pinhole camera without lens distortion
+- robot_id: bumperbot
+  environment_id: calibration_room
+  simulator: isaac
+  task_type: camera_calibration
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: b7e9c321
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/calibration3/isaac_bumperbot_calibration_room_r1.json
+  sha256: 4cb0bd95be0b36a2ba06fb6c20040d9de1b16290ea8211bcada7742253d57682
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/calibration3/source-hashes-b7e9c321.json
+  source_hashes_sha256: 34a049d7128cc73e9bd57296482ee9a55fa63c74d034fff9cd65a2032d18d9cd
+  report_kind: calibration_screen
+  scope: Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info
+  limitations:
+  - One run per simulator and round
+  - A simulated pinhole camera without lens distortion
+- robot_id: bumperbot
+  environment_id: calibration_room
+  simulator: mujoco
+  task_type: camera_calibration
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: b7e9c321
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/calibration3/mujoco_bumperbot_calibration_room_r1.json
+  sha256: 5e311cf545417dd1673b0e23261176ca8330b17329baefbff82ee2de28115499
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/calibration3/source-hashes-b7e9c321.json
+  source_hashes_sha256: 34a049d7128cc73e9bd57296482ee9a55fa63c74d034fff9cd65a2032d18d9cd
+  report_kind: calibration_screen
+  scope: Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info
+  limitations:
+  - One run per simulator and round
+  - A simulated pinhole camera without lens distortion
+- robot_id: bumperbot
+  environment_id: calibration_room
+  simulator: pybullet
+  task_type: camera_calibration
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: b7e9c321
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/calibration3/pybullet_bumperbot_calibration_room_r1.json
+  sha256: 17a8e31daca558947af350540bf2250e2f46ea517ee504c6ede629c98037ba76
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/calibration3/source-hashes-b7e9c321.json
+  source_hashes_sha256: 34a049d7128cc73e9bd57296482ee9a55fa63c74d034fff9cd65a2032d18d9cd
+  report_kind: calibration_screen
+  scope: Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info
+  limitations:
+  - One run per simulator and round
+  - A simulated pinhole camera without lens distortion
+- robot_id: bumperbot
+  environment_id: calibration_room
+  simulator: gazebo
+  task_type: camera_calibration
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: bc7eb612
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/calibration4/gazebo_bumperbot_calibration_room_r1.json
+  sha256: e7f40676037ac524eacb95628bb7f7a79b953e513d6531acd9d29bbae4988614
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/calibration4/source-hashes-bc7eb612.json
+  source_hashes_sha256: 97ebe139f425e19fe10daf257216480e01c5c8c1291a870280a4ff11259a9d8f
+  report_kind: calibration_screen
+  scope: Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info
+  limitations:
+  - One run per simulator and round
+  - A simulated pinhole camera without lens distortion
+- robot_id: bumperbot
+  environment_id: calibration_room
+  simulator: isaac
+  task_type: camera_calibration
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: bc7eb612
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/calibration4/isaac_bumperbot_calibration_room_r1.json
+  sha256: 1bddb12cdd2b455f125d3c26e11d78fc549eccadf670d63052fd627411127bdc
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/calibration4/source-hashes-bc7eb612.json
+  source_hashes_sha256: 97ebe139f425e19fe10daf257216480e01c5c8c1291a870280a4ff11259a9d8f
+  report_kind: calibration_screen
+  scope: Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info
+  limitations:
+  - One run per simulator and round
+  - A simulated pinhole camera without lens distortion
+- robot_id: bumperbot
+  environment_id: calibration_room
+  simulator: mujoco
+  task_type: camera_calibration
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: bc7eb612
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/calibration4/mujoco_bumperbot_calibration_room_r1.json
+  sha256: 4e99c8b0a6e2b74c9ff5279743a39e902e5471e67eb54db531f703df3f976d50
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/calibration4/source-hashes-bc7eb612.json
+  source_hashes_sha256: 97ebe139f425e19fe10daf257216480e01c5c8c1291a870280a4ff11259a9d8f
+  report_kind: calibration_screen
+  scope: Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info
+  limitations:
+  - One run per simulator and round
+  - A simulated pinhole camera without lens distortion
+- robot_id: bumperbot
+  environment_id: calibration_room
+  simulator: pybullet
+  task_type: camera_calibration
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: bc7eb612
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/calibration4/pybullet_bumperbot_calibration_room_r1.json
+  sha256: d30dc8f849d64cf6b403f4f84aea4b5bf3f1f631bd42e5b5337ddb26cda3359d
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/calibration4/source-hashes-bc7eb612.json
+  source_hashes_sha256: 97ebe139f425e19fe10daf257216480e01c5c8c1291a870280a4ff11259a9d8f
+  report_kind: calibration_screen
+  scope: Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info
+  limitations:
+  - One run per simulator and round
+  - A simulated pinhole camera without lens distortion
+- robot_id: bumperbot
+  environment_id: calibration_room
+  simulator: gazebo
+  task_type: camera_calibration
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: f8f3ce10
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/gazebo_bumperbot_calibration_room_r1.json
+  sha256: 4cfd6f0662d39befe2ca51c1d3d10e745e3830f823a2080ae44ad692b5ab2f56
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/source-hashes-f8f3ce10.json
+  source_hashes_sha256: adbd6259c250dd04eeaeb1eb95f947be454d613565fdcfd5e7b396d21ab31955
+  report_kind: calibration_screen
+  scope: Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info
+  limitations:
+  - One run per simulator and round
+  - A simulated pinhole camera without lens distortion
+- robot_id: bumperbot
+  environment_id: calibration_room
+  simulator: isaac
+  task_type: camera_calibration
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: f8f3ce10
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/isaac_bumperbot_calibration_room_r1.json
+  sha256: a6aaf9cf6101deaad95dd639ff3be74bd2a54ff9396c7544af8372cc96b6e61c
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/source-hashes-f8f3ce10.json
+  source_hashes_sha256: adbd6259c250dd04eeaeb1eb95f947be454d613565fdcfd5e7b396d21ab31955
+  report_kind: calibration_screen
+  scope: Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info
+  limitations:
+  - One run per simulator and round
+  - A simulated pinhole camera without lens distortion
+- robot_id: bumperbot
+  environment_id: calibration_room
+  simulator: mujoco
+  task_type: camera_calibration
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: f8f3ce10
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/mujoco_bumperbot_calibration_room_r1.json
+  sha256: 440939b9adb04f210deda523cf898c57709715b2a9c1dddbfcc5ed3100fa7e21
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/source-hashes-f8f3ce10.json
+  source_hashes_sha256: adbd6259c250dd04eeaeb1eb95f947be454d613565fdcfd5e7b396d21ab31955
+  report_kind: calibration_screen
+  scope: Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info
+  limitations:
+  - One run per simulator and round
+  - A simulated pinhole camera without lens distortion
+- robot_id: bumperbot
+  environment_id: calibration_room
+  simulator: pybullet
+  task_type: camera_calibration
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: f8f3ce10
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/pybullet_bumperbot_calibration_room_r1.json
+  sha256: b9d180bb783dc6696cb78d0471eaa6df645f67e2f201e437b32ff65bd69ce5b1
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/source-hashes-f8f3ce10.json
+  source_hashes_sha256: adbd6259c250dd04eeaeb1eb95f947be454d613565fdcfd5e7b396d21ab31955
+  report_kind: calibration_screen
+  scope: Stop-and-shoot views of 14 chessboards over two turns; a pinhole fit compared with the camera info
+  limitations:
+  - One run per simulator and round
+  - A simulated pinhole camera without lens distortion
