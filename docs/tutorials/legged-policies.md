@@ -489,7 +489,7 @@ State's [apex](https://github.com/osudrl/apex) project (MIT). Start it like the 
 - **True velocity.** The policy reads the simulator's true base velocity, which a real robot has to
   estimate.
 
-The [screens](../status/evidence/r36-cassie-2026-12-26/) have not run yet.
+One of three [screen rounds](../status/evidence/r36-cassie-2026-12-26/README.md) is done.
 
 ## Limits (read before trusting it)
 
