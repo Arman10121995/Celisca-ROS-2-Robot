@@ -754,6 +754,11 @@ robots:
       tool_yaw_offset: 1.570796327
       exclude_rest_contacts: true
       exclude_base_contacts: [yumi_link_1_r, yumi_link_2_r, yumi_link_1_l, yumi_link_2_l]
+      compound_payloads:
+        pickup_stepped: pinch_post
+        pickup_stepped_mesh: pinch_post
+        pickup_stepped_arch: pinch_post
+        pickup_offset: pinch_post
 
   # R3.6 (2026-11-17): mounted URDF robots with complete joint limits but no
   # ros2_control get the same declared lab servos (urdf_lab_servos: kp 40 x
@@ -1335,6 +1340,11 @@ robots:
       # Gap (m) and how far the pads have advanced past tcp_offset (m).
       pad_reach: [[0.00016, 0.0135], [0.01158, 0.0138], [0.02298, 0.0134], [0.03427, 0.0125], [0.04532, 0.0111],
                   [0.05602, 0.0091], [0.06627, 0.0066], [0.07596, 0.0035], [0.0850, 0.0]]
+      compound_payloads:
+        pickup_stepped: pinch_post
+        pickup_stepped_mesh: pinch_post
+        pickup_stepped_arch: pinch_post
+        pickup_offset: pinch_post
 
   # Robotiq 2F-140 on the Franka FER: table pick and place of wide objects
   # (R5.7). One driven knuckle, five followers; the pads travel on an arc, 24 mm
@@ -1382,6 +1392,11 @@ robots:
       # Gap (m) and how far the pads have advanced past tcp_offset (m).
       pad_reach: [[0.0, 0.0237], [0.01979, 0.0231], [0.03955, 0.0216], [0.05890, 0.0191], [0.07766, 0.0157],
                   [0.09564, 0.0113], [0.11265, 0.0060], [0.12853, 0.0]]
+      compound_payloads:
+        pickup_stepped: pinch_post
+        pickup_stepped_mesh: pinch_post
+        pickup_stepped_arch: pinch_post
+        pickup_offset: pinch_post
 
   # UMI gripper on the Franka FER: table pick and place (R5.7). Two slides that
   # one actuator closes; the contract keeps them as two channels for the arm
@@ -1419,3 +1434,8 @@ robots:
       finger_open: 0.0
       finger_closed: 0.0417
       max_object_width: 0.075
+      compound_payloads:
+        pickup_stepped: pinch_post
+        pickup_stepped_mesh: pinch_post
+        pickup_stepped_arch: pinch_post
+        pickup_offset: pinch_post

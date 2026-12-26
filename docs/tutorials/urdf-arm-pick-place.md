@@ -101,6 +101,13 @@ model name to its unique box or cylinder grasp collider. The binding
 sets the pinch geometry. Placement and collision checks still use all
 colliders.
 
+Besides the Panda, the profiles `asset_robotiq_fer`, `asset_umi_fer`,
+`asset_robotiq140_fer` and `asset_yumi` accept the four parts of these maps:
+`arm_pick_place_compound`, `arm_pick_place_compound_mesh`,
+`arm_pick_place_compound_arch` and `arm_pick_place_offset`. This is
+experimental: the plans were checked offline and the simulator rounds are
+[queued](../status/evidence/r57-compound-arms-2026-12-26/README.md).
+
 The camera variant uses the single red body rendered by these two
 backends. A round lid reveals the center of the post but gives no
 heading. The exposed rectangular foot provides a second center and an
