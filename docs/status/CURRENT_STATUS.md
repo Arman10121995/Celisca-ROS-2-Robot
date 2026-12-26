@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+December 26 Claude: **V13 causes found for two older failures (fixed, repeats queued).** The vacuum left most of one CELISCA room uncleaned because it dropped every path it could not reach during a few seconds in a corner; it now tries them again at the end. The `simple_office` map drew the few objects the lidar sees 10 to 16 cm too large; it is redrawn at 0.05 m. Three repeats of the four-wheel-steer crab goal and of the ANYmal stop on Isaac are in the same queue, without changes ([plan](evidence/v13-failing-cells-2026-12-26/README.md#four-older-failing-cells)).
+
 December 26 Claude: **R12 the lab trainer can train NASA's Valkyrie to walk (implemented, experimental; training queued, no policy yet).** The policy will move the 12 leg joints; the upper body is locked with the arms lowered, and its mass is kept. No walking configuration for Valkyrie was found in the open, so the servo gains are Unitree's H1 gains times three. Without a policy the robot stays up for about 1.5 s ([details](evidence/r12-valkyrie-walk-2026-12-26/README.md)).
 
 December 26 Claude: **R3.6 the complete NASA Valkyrie can move its joints (implemented, experimental).** All 58 limited joints get lab servos at their source effort. The robot hangs by its pelvis, 0.23 m clear of the floor, because no walking or balance controller exists for it. Torso pitch can reach its limit when the robot leans fully forward with both arms out. The screens on MuJoCo, PyBullet and Isaac are queued and have not run yet ([details](evidence/r36-valkyrie-2026-12-26/README.md)).

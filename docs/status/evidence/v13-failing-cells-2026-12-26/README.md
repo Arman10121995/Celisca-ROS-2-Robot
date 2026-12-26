@@ -266,6 +266,22 @@ result: the seven robots of the first table with seed 1 on four simulators,
 and the Waffle on Gazebo with seeds 1 to 6. The B2 follows with seeds 1 to 6
 on MuJoCo and 1 to 3 on Isaac. All runs count. It has not run yet.
 
+## Four older failing cells
+
+[run_repeats.sh](run_repeats.sh) repeats four cells whose newest round did not
+fully pass. It was written before any result, and all runs count. It is queued
+and has not run yet.
+
+| Cell | Last result | What was found | Change | Repeat |
+|---|---|---|---|---|
+| Bumperbot, `simple_office`, Gazebo | 2 of 3 (December 1) | At the lidar's height the room shows only a coffee table and four 3 cm chair legs. The 0.1 m map drew them about 10 to 16 cm too large on each side | Map redrawn at 0.05 m; the map generator now marks only the cells an outline passes through | 6 on Gazebo, 1 each on MuJoCo, PyBullet and Isaac |
+| Oomwoo vacuum, two CELISCA rooms, Gazebo | 73.6 % cleaned (November 10; 85 % needed) | Bump marks closed the robot off in a corner for a few seconds. In that time it dropped every job it could not reach, 26 of 93 | Unreachable jobs go to the end of the queue and are tried again | 3 |
+| Four-wheel-steer car, crab goal, Isaac | 1 of 3 (October 5) | One run ended 5.6° off heading where 5° is allowed, one gave up | None | 3 |
+| ANYmal, trained walk, Isaac | 0 of 1 (December 23) | 0.057 m/s left in the second after the stop command, where 0.05 m/s is allowed | None | 3 |
+
+The causes of the first two come from the old reports and an offline rebuild
+of the map and of the cleaning plan. The runs still have to confirm them.
+
 ## Stretch 3 fetch in a walled room
 
 [stretch_fetch/](stretch_fetch/) repeats the fetch mission with the new Nav2
@@ -299,5 +315,6 @@ OUT=<folder> docs/status/evidence/v13-failing-cells-2026-12-26/run_odometry.sh
 OUT=<folder> docs/status/evidence/v13-failing-cells-2026-12-26/run_limits.sh
 OUT=<folder> docs/status/evidence/v13-failing-cells-2026-12-26/run_skid_tiago.sh
 OUT=<folder> docs/status/evidence/v13-failing-cells-2026-12-26/run_map.sh
+OUT=<folder> docs/status/evidence/v13-failing-cells-2026-12-26/run_repeats.sh
 BODY="1.10 0.50" OUT=<folder> CELLS="mujoco:unitree_b2:nav_obstacle:1" docs/status/evidence/v4-terrain-nav-moe-2026-12-25/run_round.sh
 ```

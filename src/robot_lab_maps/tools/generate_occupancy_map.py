@@ -73,6 +73,30 @@ def slice_mesh(shape,height,resolution):
     return list(segments),mesh.bounds
 
 
+def segment_cells(start,end):
+    """Every cell a segment passes through, in cell coordinates.
+
+    The cells share edges, so the plugin's 8-connected flood cannot cross the
+    line. A two pixel wide line drew each face up to one cell too far out,
+    which moves AMCL's estimate by the same amount (simple_office, 2026-12-26).
+    """
+    start,end=np.asarray(start,float),np.asarray(end,float)
+    cuts=[0.,1.]
+    for a,b in zip(start,end):
+        if a!=b:
+            lines=np.arange(math.ceil(min(a,b)),math.floor(max(a,b))+1)
+            cuts.extend((lines-a)/(b-a))
+    cuts=np.unique(np.clip(cuts,0,1))
+    middle=(cuts[:-1]+cuts[1:])/2
+    cells=[]
+    for t in middle:
+        cell=tuple(int(v) for v in np.floor(start+t*(end-start)))
+        if cells and cell[0]!=cells[-1][0] and cell[1]!=cells[-1][1]:
+            cells.append((cell[0],cells[-1][1]))  # through a cell corner
+        if not cells or cell!=cells[-1]:cells.append(cell)
+    return cells
+
+
 def prepare_mapping_world(source,destination,output,resolution,height,seed):
     # Several heights union their slices: a 5.6 cm floor board lies below the
     # 0.3 m slice and table tops above a low one (simple_office, 2026-11-28).
@@ -139,7 +163,7 @@ def prepare_mapping_world(source,destination,output,resolution,height,seed):
     mask=Image.new('L',(width,height_cells));draw=ImageDraw.Draw(mask)
     for path in mesh_paths:
         pixels=[((p[0]+sizes[0]/2)/resolution,(p[1]+sizes[1]/2)/resolution) for p in path]
-        draw.line(pixels,fill=255,width=2)
+        for start,end in zip(pixels,pixels[1:]):draw.point(segment_cells(start,end),fill=255)
     for polygon in terrain_polygons:
         pixels=[((p[0]+sizes[0]/2)/resolution,(p[1]+sizes[1]/2)/resolution) for p in polygon]
         draw.polygon(pixels,fill=255)
@@ -182,7 +206,7 @@ def prepare_mapping_world(source,destination,output,resolution,height,seed):
     return {'source_world':str(source),'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
             'mesh_sha256':mesh_files,'mesh_slice_paths':len(mesh_paths),'model_search_dirs':dirs,
             'mesh_mask_cells':int(np.sum(np.asarray(mask)>0)),'collision_count':len(projected),
-            'projection_recipe':'complete-static-height-slice-v4',
+            'projection_recipe':'complete-static-height-slice-v5',
             'terrain_slice_polygons':len(terrain_polygons),
             'heightfield_count':sum(1 for s in shapes if s['type']=='heightmap'),
             'resolution_m':resolution,'slice_height_m':height,

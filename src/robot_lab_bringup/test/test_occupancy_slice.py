@@ -68,14 +68,20 @@ def test_invalid_terrain_cannot_silently_become_free():
         terrain_slice_polygons([[0,0,float('nan')]], [[0,0,0]], .3)
 
 
-def test_open_mesh_wall_remains_an_occupancy_barrier(tmp_path):
-    """A non-watertight source wall must block the slice, including its ends."""
+def map_generator():
     pytest.importorskip('ament_index_python', reason='Generate Map tool needs sourced ROS package paths')
-    trimesh = pytest.importorskip('trimesh')
+    pytest.importorskip('trimesh')
     spec = importlib.util.spec_from_file_location('map_generator',
         Path(__file__).resolve().parents[2]/'robot_lab_maps/tools/generate_occupancy_map.py')
     generator = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(generator)
+    return generator
+
+
+def test_open_mesh_wall_remains_an_occupancy_barrier(tmp_path):
+    """A non-watertight source wall must block the slice, including its ends."""
+    generator = map_generator()
+    trimesh = pytest.importorskip('trimesh')
     mesh = trimesh.Trimesh(vertices=[[-2,0,0],[2,0,0],[2,0,1],[-2,0,1]],
         faces=[[0,1,2],[0,2,3]], process=False)
     path = tmp_path/'open-wall.stl'
@@ -90,3 +96,35 @@ def test_open_mesh_wall_remains_an_occupancy_barrier(tmp_path):
     assert points[:,2] == pytest.approx(np.full(len(points),.3))
     assert np.sum([np.linalg.norm(s[1]-s[0]) for s in segments]) == pytest.approx(4.)
     assert generator.slice_mesh(shape, 1.5, .1)[0] == []
+
+
+def test_mesh_outline_covers_only_the_cells_it_passes_through():
+    cells = map_generator().segment_cells
+    assert cells([2.2,5.7],[5.1,5.7]) == [(2,5),(3,5),(4,5),(5,5)]
+    assert cells([5.1,5.7],[2.2,5.7]) == [(5,5),(4,5),(3,5),(2,5)]
+    assert cells([2.2,3.1],[2.3,3.2]) == [(2,3)]
+    assert cells([1.5,1.5],[1.5,1.5]) == [(1,1)]
+
+
+@pytest.mark.parametrize('end', [(9.,9.), (9.3,4.1), (3.2,9.9), (-6.4,3.3)])
+def test_mesh_outline_blocks_a_diagonal_step(end):
+    cells = map_generator().segment_cells((0.,0.), end)
+    assert all(abs(a[0]-b[0])+abs(a[1]-b[1]) == 1 for a,b in zip(cells,cells[1:]))
+
+
+def test_office_map_draws_each_surface_where_the_lidar_sees_it():
+    """No face of the coffee table lies more than a cell from its mesh."""
+    from PIL import Image
+    import yaml
+    folder = Path(__file__).resolve().parents[2]/'robot_lab_maps/maps/simple_office/maps'
+    meta = yaml.safe_load((folder/'map.yaml').read_text())
+    grid = np.asarray(Image.open(folder/'map.pgm'))[::-1] == 0
+    y, x = np.nonzero(grid)
+    x = meta['origin'][0]+(x+.5)*meta['resolution']
+    y = meta['origin'][1]+(y+.5)*meta['resolution']
+    table = (abs(x) < .8)&(y < -.6)
+    # Mesh bounds at the pose in simple_office.world, half a cell each side.
+    assert x[table].min() == pytest.approx(-.338,abs=.026)
+    assert x[table].max() == pytest.approx(.330,abs=.026)
+    assert y[table].min() == pytest.approx(-2.157,abs=.026)
+    assert y[table].max() == pytest.approx(-.830,abs=.026)

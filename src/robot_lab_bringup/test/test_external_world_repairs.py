@@ -82,6 +82,8 @@ def test_occupancy_cache_rejects_changed_geometry_and_missing_artifact(tmp_path)
     assert repairs.cached_occupancy_matches(report,'world-sha',[1,2])
     assert not repairs.cached_occupancy_matches(
         dict(report, projection_recipe='complete-static-height-slice-v3'),'world-sha',[1,2])
+    assert repairs.cached_occupancy_matches(
+        dict(report, projection_recipe='complete-static-height-slice-v5'),'world-sha',[1,2])
     mesh.write_text('changed geometry at the same URI')
     assert not repairs.cached_occupancy_matches(report,'world-sha',[1,2])
     report['mesh_sha256'][str(mesh)] = sha(mesh)

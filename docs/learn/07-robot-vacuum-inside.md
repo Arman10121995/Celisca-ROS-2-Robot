@@ -181,6 +181,12 @@ different answers:
 | Walled in by its own bump marks | less than 2 m² of reachable floor | Forgets the marks within 45 cm, then 90 cm, ... |
 | The estimate is in a pocket the map closes | clearing marks frees nothing | Drives straight to the nearest open floor within 1.5 m, then plans normally |
 
+Sometimes the robot is not trapped, but its bump marks still close off part of
+the floor. Work it cannot reach then goes to the end of the job and is tried
+again. If the way is still closed, the robot forgets the bump marks of this run
+once. Only after that does it skip the work, and the log says what was skipped
+and where.
+
 ## 5 · Battery, dustbin, consumables
 
 The simulators have no battery, so the battery is a **model**: each suction

@@ -611,6 +611,42 @@ def test_robot_walled_in_by_its_own_obstacle_marks_frees_itself(tmp_path):
     assert mission.state in ('returning', 'docking', 'charging', 'docked')
 
 
+@pytest.mark.parametrize('marks_stay', [False, True])
+def test_floor_closed_off_for_a_moment_is_cleaned_at_the_end(tmp_path, marks_stay):
+    # Bump marks across the doorway, with far more than 2 m2 on the robot's
+    # side: it is not trapped, but the whole other room is out of reach.
+    grid = two_rooms()
+    mission = make_mission(tmp_path, grid, (1.0, 1.0, 0.0))
+    world = World(grid, (1.0, 1.0, 0.0))
+    mission.command({'cmd': 'start', 'mode': 'zones', 'edge': False,
+                     'zones': [[4.2, 0.2, 7.8, 3.8], [0.2, 0.2, 3.8, 3.8]]})
+    mission.session_blocked[30:50, 76:84] = True
+    mission.rebuild_planning_map()
+    mission.step(0.1, tuple(world.pose), Sense())
+    assert mission.job['deferred'] > 3 and mission.job['skipped'] == 0
+    if not marks_stay:
+        mission.session_blocked[:] = False
+        mission.rebuild_planning_map()
+    run(mission, world, 5000, until=lambda m: m.job is None)
+    record = mission.last_record
+    assert record['result'] == 'completed' and record['coverage_pct'] > 85.0, record
+    assert any('forgetting the obstacles met' in e['text'] for e in mission.events) is marks_stay
+
+
+def test_floor_that_stays_closed_is_skipped_and_reported(tmp_path):
+    grid = two_rooms()
+    mission = make_mission(tmp_path, grid, (1.0, 1.0, 0.0))
+    world = World(grid, (1.0, 1.0, 0.0))
+    mission.command({'cmd': 'start', 'mode': 'zones', 'edge': False,
+                     'zones': [[4.2, 0.2, 7.8, 3.8], [0.2, 0.2, 3.8, 3.8]]})
+    mission.object_blocked[30:50, 76:84] = True           # a recognised object is never forgotten
+    mission.rebuild_planning_map()
+    run(mission, world, 3000, until=lambda m: m.job is None)
+    record = mission.last_record
+    assert record['result'] == 'completed' and record['skipped'] == record['deferred'] > 3, record
+    assert sum('Skipped a' in e['text'] for e in mission.events) == record['skipped']
+
+
 def test_wedged_robot_backs_out_then_asks_for_help(tmp_path):
     grid = two_rooms()
     mission = make_mission(tmp_path, grid, (1.0, 1.0, 0.0))

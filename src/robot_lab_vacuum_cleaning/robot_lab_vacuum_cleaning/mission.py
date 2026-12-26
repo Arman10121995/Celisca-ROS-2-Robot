@@ -196,6 +196,7 @@ class Task:
     suction: str = 'standard'
     retries: int = 0
     transits: int = 0
+    deferred: bool = False    # put off once because no path led there
 
     @property
     def clean(self) -> bool:
@@ -371,6 +372,7 @@ class Mission:
         self.explore_empty_checks = 0
         self.explore_wait_until = -math.inf
         self.escapes = 0
+        self.marks_forgotten = False
         self.rejoin_target: Optional[Point] = None
         self.bump_log: Deque[Tuple[float, List[Tuple[int, int]]]] = deque()
         self.wedges = 0
@@ -961,6 +963,7 @@ class Mission:
         self.coverage[:] = False
         self.mopped[:] = False
         self.escapes = 0
+        self.marks_forgotten = False
         self.wedges = 0
         self.bump_log.clear()
         self.water_start_ml = self.water_ml
@@ -978,7 +981,7 @@ class Mission:
             'mode': mode, 'suction': suction, 'passes': passes, 'edge': edge,
             'rooms': [int(r) for r in req.get('rooms', [])],
             'source': req.get('source', 'app'),
-            'started': time.time(), 'recharges': 0, 'bin_empties': 0, 'skipped': 0,
+            'started': time.time(), 'recharges': 0, 'bin_empties': 0, 'skipped': 0, 'deferred': 0,
             'battery_start': round(self.battery, 1), 'events': 0,
             'clean_mode': clean_mode, 'water_flow': water_flow if clean_mode != 'vacuum' else None,
             'refills': 0,
@@ -1300,13 +1303,37 @@ class Mission:
                                              task.room, task.suction))
                             return True
                         continue           # try the same task again from the freed pose
-                    self.tasks.popleft()
-                    self.job['skipped'] += 1
+                    self._defer_or_skip()
                     continue
             task.transits += 1
             self._begin(Task('transit', path, task.room, task.suction))
             return True
         return False
+
+    def _defer_or_skip(self) -> None:
+        """No way to the next work task now.  Marks around the robot may be all
+        that closes it off (a bump in a corner), so the task goes to the end
+        of the job once.  When it is still closed then, the marks of this run
+        are forgotten once per job; after that the task is skipped."""
+        task = self.tasks[0]
+        if not task.deferred:
+            if not self.job['deferred']:
+                self.log('info', 'No way to part of the floor at the moment; trying it again at the end')
+            self.job['deferred'] += 1
+            task.deferred, task.retries, task.transits = True, 0, 0
+            self.tasks.rotate(-1)
+            return
+        if not self.marks_forgotten and self.session_blocked.any():
+            self.marks_forgotten = True
+            self.session_blocked[:] = False
+            self.rebuild_planning_map()
+            task.retries = task.transits = 0
+            self.log('info', 'Still no way to part of the floor; forgetting the obstacles met on this run')
+            return
+        self.tasks.popleft()
+        self.job['skipped'] += 1
+        self.log('warn', 'Skipped a %s of %.1f m near (%.2f, %.2f): no way there'
+                 % (task.kind, task.length(), *task.points[0]))
 
     def _begin(self, task: Task) -> None:
         self.active = task
@@ -1412,8 +1439,7 @@ class Mission:
                 self.tasks[0].transits = max(0, self.tasks[0].transits - 1)
                 self.tasks[0].retries += 1
                 if self.tasks[0].retries > 5:
-                    self.tasks.popleft()
-                    self.job['skipped'] += 1
+                    self._defer_or_skip()
             if task.kind == 'explore':
                 self.explore_blacklist.append(task.points[-1])
             return
@@ -1733,7 +1759,7 @@ class Mission:
             'suction': self.current_suction,
             'suction_label': cfg.power_modes.get(self.current_suction, {}).get('label', self.current_suction),
             'job': {k: job.get(k) for k in ('id', 'mode', 'suction', 'passes', 'edge', 'rooms',
-                                            'started', 'recharges', 'skipped', 'events',
+                                            'started', 'recharges', 'skipped', 'deferred', 'events',
                                             'estimate_s', 'source', 'clean_mode', 'water_flow',
                                             'refills')} if job else None,
             'clean_mode': self.mop_mode,
