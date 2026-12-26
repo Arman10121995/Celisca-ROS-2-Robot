@@ -2460,9 +2460,13 @@ class MuJoCoSpawner(Node):
         self._sensor_cond = threading.Condition()
         self._sensor_thread = None
         if self.get_parameter("sensor_thread").value:
-            self._sensor_thread = threading.Thread(target=self._sensor_loop, daemon=True)
+            self._sensor_thread = threading.Thread(
+                target=self._render_worker, args=(self._sensor_loop,), daemon=True)
             self._sensor_thread.start()
-        self._thread = threading.Thread(target=self._loop, daemon=True)
+        if self._sensor_thread is None:
+            self._thread = threading.Thread(target=self._render_worker, args=(self._loop,), daemon=True)
+        else:
+            self._thread = threading.Thread(target=self._loop, daemon=True)
         self._thread.start()
         self.get_logger().info("MuJoCo spawner running.")
 
@@ -2810,6 +2814,15 @@ class MuJoCoSpawner(Node):
                 self._sensor_superseded = getattr(self, "_sensor_superseded", 0) + 1
             self._sensor_pending = snapshot
             self._sensor_cond.notify()
+
+    def _render_worker(self, loop):
+        # EGL may already be terminated when Python finalizes Renderer.
+        # Only the thread publishing camera images owns these contexts.
+        from robot_lab_mujoco.camera_render import close_renderers
+        try:
+            loop()
+        finally:
+            close_renderers(self._camera)
 
     def _sensor_loop(self):
         """Scan and camera from snapshots, on their own MjData (P4)."""
@@ -3421,7 +3434,9 @@ class MuJoCoSpawner(Node):
                     "RGB-D camera disabled: MuJoCo could not create an "
                     "OpenGL context (%s). On this host GLFW needs a display."
                     % exc)
+                from robot_lab_mujoco.camera_render import close_renderers
                 self._camera = None
+                close_renderers(camera)
                 return
         # Both views share the same immutable snapshot, stamp, optics and
         # rendering thread. The pickup view costs no render when unused.

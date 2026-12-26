@@ -18,3 +18,18 @@ def single_sample_renderer(mujoco, model, height, width):
         return mujoco.Renderer(model, height, width)
     finally:
         model.vis.quality.offsamples = samples
+
+
+def close_renderers(camera):
+    """Release both offscreen contexts on their creating thread, in reverse order."""
+    if camera is None:
+        return
+    try:
+        depth = camera.pop('depth_renderer', None)
+        if depth is not None:
+            depth.close()
+    finally:
+        rgb = camera.get('renderer')
+        camera['renderer'] = None
+        if rgb is not None:
+            rgb.close()

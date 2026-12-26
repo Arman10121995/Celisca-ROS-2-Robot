@@ -51,3 +51,23 @@ def test_single_sample_depth_is_centred_on_the_pixels():
     assert cy == pytest.approx(119.5, abs=0.02)
     assert fy == pytest.approx(160.0 / math.tan(0.625), rel=1e-4)
     assert model.vis.quality.offsamples > 0   # restored for the colour renderer
+
+
+def test_close_both_renderers_even_after_partial_setup_or_cleanup_failure():
+    from unittest.mock import Mock
+    from robot_lab_mujoco.camera_render import close_renderers
+
+    rgb, depth = Mock(), Mock()
+    camera = dict(renderer=rgb, depth_renderer=depth)
+    depth.close.side_effect = RuntimeError('depth context unavailable')
+    with pytest.raises(RuntimeError):
+        close_renderers(camera)
+    close_renderers(camera)
+    depth.close.assert_called_once()
+    rgb.close.assert_called_once()
+    assert camera['renderer'] is None
+    camera['renderer'] = Mock()
+    partial = camera['renderer']
+    close_renderers(camera)
+    partial.close.assert_called_once()
+    close_renderers(None)
