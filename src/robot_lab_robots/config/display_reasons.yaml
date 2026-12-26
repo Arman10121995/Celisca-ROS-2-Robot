@@ -1014,6 +1014,7 @@ menagerie_toddlerbot_2xc:
   code: needs_locomotion_policy
   controllable_variants:
   - policy_toddlerbot_2xc
+  - policy_toddlerbot_2xm
   facts:
     actuators:
       motor: 30
@@ -1027,11 +1028,13 @@ menagerie_toddlerbot_2xc:
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
     for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
-    this family (a different source model): 2XC with the project''s walking policy (experimental) (policy_toddlerbot_2xc).'
+    this family (a different source model): 2XC with the project''s walking policy (experimental) (policy_toddlerbot_2xc),
+    2XM with the 2XC walking policy (experimental) (policy_toddlerbot_2xm).'
 menagerie_toddlerbot_2xm:
   code: needs_locomotion_policy
   controllable_variants:
   - policy_toddlerbot_2xc
+  - policy_toddlerbot_2xm
   facts:
     actuators:
       motor: 30
@@ -1045,7 +1048,8 @@ menagerie_toddlerbot_2xm:
     wheels: 0
   reason: 'A floating-base legged robot: standing or walking needs a balance/locomotion controller or trained policy
     for exactly this model; none is provisioned. Joint jogging alone would let it fall. Controllable variant in
-    this family (a different source model): 2XC with the project''s walking policy (experimental) (policy_toddlerbot_2xc).'
+    this family (a different source model): 2XC with the project''s walking policy (experimental) (policy_toddlerbot_2xc),
+    2XM with the 2XC walking policy (experimental) (policy_toddlerbot_2xm).'
 menagerie_unitree_a1:
   code: needs_locomotion_policy
   controllable_variants:

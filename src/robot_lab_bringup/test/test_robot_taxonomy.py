@@ -40,6 +40,7 @@ def catalog():
     ('policy_lab_barkour_vb', 'Legged robots', 'Four legs'),
     ('policy_lab_op3', 'Legged robots', 'Two legs'),
     ('policy_toddlerbot_2xc', 'Legged robots', 'Two legs'),
+    ('policy_toddlerbot_2xm', 'Legged robots', 'Two legs'),
     ('policy_agility_cassie', 'Legged robots', 'Two legs'),
 ])
 def test_reviewed_families_have_specific_structural_labels(catalog, model, category, subtype):

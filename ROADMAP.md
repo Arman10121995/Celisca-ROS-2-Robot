@@ -276,6 +276,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   - **Cassie** walks with Oregon State's published apex policy on MuJoCo
     Display. It drives only the ten motors; the leg springs stay passive
     ([scripts](docs/status/evidence/r36-cassie-2026-12-26/)).
+  - **ToddlerBot 2XM** walks with the policy of the 2XC, because its project
+    publishes none for it. The links are the same; the servo constants are
+    the 2XM's own and the right hip roll is mirrored
+    ([scripts](docs/status/evidence/r36-toddlerbot-2xm-2026-12-26/)).
   - **PR2** gets lab servos on 20 joints, on a fixed base.
   - **R2:** three upper-body models get servos on 18 joints each. The waist
     and neck use 100 N·m chosen by the lab, because the source gives a
@@ -289,10 +293,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     control of its siblings. The counts measure installed interfaces only.
   - **Locomotion.** Of 44 profiles needing locomotion, 37 are selectable.
     Valkyrie has no selectable full-body controller; its forearms do not
-    provide one. The full NASA R2 still needs a walking policy. The
-    ToddlerBot 2XM still needs its own controller despite the 2XC walking
-    in the same family. Cassie walks as `policy_agility_cassie`; its other
-    profiles stay display-only.
+    provide one. The full NASA R2 still needs a walking policy. Cassie and
+    both ToddlerBots walk as `policy_*` profiles; their other profiles stay
+    display-only.
     EVE R3 needs a wheeled balance controller and usable motor limits.
   - **Source interfaces.** Seven URDFs lack a control interface. Two are
     selectable. Fetch has no servo limits for some joints, and its CC

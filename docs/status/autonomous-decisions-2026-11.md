@@ -626,3 +626,4 @@ choices.
 | 12-26 | R5.7 | Add the 2F-140 as the next coupled mechanism, with a 100 mm box | The box is too wide for the 2F-85, so the round tests something new |
 | 12-26 | R10.6 | Limit terrain adaptation per robot by the reach of its legs | The shared limit was set for the hexapod and kept the larger robots off relief they can reach |
 | 12-26 | V13 | Run builds, unit tests and a hand-stepped Cassie probe at low priority beside the B2 training | The training steps its simulator itself, so its result does not depend on wall-clock time. No live simulator was running |
+| 12-26 | R3.6 | Walk the ToddlerBot 2XM with the 2XC's policy, mirroring the one joint whose axis differs | Its project publishes no 2XM policy. The links and pose are the same, and in a hand-stepped probe it tracked commands like the 2XC. Without the mirroring it fell |

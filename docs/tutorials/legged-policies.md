@@ -456,13 +456,15 @@ python3 scripts/provision_toddlerbot_locomotion.py --download
 
 The first command installs `policy_lab_barkour_v0`, `policy_lab_barkour_vb` and `policy_lab_op3`.
 Their policies were trained in this lab and are in the repository. The second installs
-`policy_toddlerbot_2xc`. Its policy is downloaded from the ToddlerBot project and has no licence
+`policy_toddlerbot_2xc` and `policy_toddlerbot_2xm`. Their policy is downloaded from the ToddlerBot project and has no licence
 file of its own, so do not redistribute it. Start the robots like the Playground robots above.
 
 - **Barkour v0 and vB** follow walking, sideways and turning commands. Use 0.25 m/s or more: at
   0.12 m/s v0 stands still and vB hardly reverses.
 - **OP3** walks up to about 0.5 m/s and turns. It hardly moves sideways.
 - **ToddlerBot 2XC** walks at up to 0.1 m/s and curves to the right. Walk or turn, not both.
+- **ToddlerBot 2XM** uses the 2XC's policy, because the project publishes none for the 2XM. Its own
+  simulator rounds have not run yet.
 
 [Receipt](../status/evidence/r36-last-walkers-2026-12-24/README.md).
 

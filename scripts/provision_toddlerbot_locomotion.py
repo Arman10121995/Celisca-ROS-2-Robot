@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Install the Menagerie ToddlerBot 2XC with the walking policy its project publishes.
+"""Install the Menagerie ToddlerBot 2XC and 2XM with the walking policy their project publishes.
 
 The checkpoint, the servo constants and the licence are fetched by checksum
 from the ToddlerBot project and stay on the SSD. The policy file is read as
 ONNX; nothing from the project is executed.
+
+The project publishes no 2XM policy. The 2XM has the links and the pose of the
+2XC with other hip and arm servos, and the 2XC policy walks it once the right
+hip roll, whose axis points the other way, is mirrored.
 """
 import argparse
 import fcntl
@@ -19,7 +23,9 @@ from provision_extension_assets import load_source, source_checkout
 from provision_isaaclab_locomotion import pinned_file
 from provision_native_motion import derived_model, names, output_directory, publish, without_lights
 
-ROBOT, MODEL = 'toddlerbot_2xc', 'toddlerbot_2xc.xml'
+TRAINED = 'toddlerbot_2xc'
+ROBOTS = {TRAINED: ('ToddlerBot 2XC', ' (Menagerie model) with the walking policy and'),
+          'toddlerbot_2xm': ('ToddlerBot 2XM', ' (Menagerie model) with the walking policy of its 2XC sibling and')}
 # Servo constants of the project's default.yml, by the names of the runtime's motor model.
 SERVO = dict(tau_max='tau_max', speed_max='q_dot_max', tau_at_speed_max='tau_q_dot_max',
              speed_at_tau_max='q_dot_tau_max', tau_brake_max='tau_brake_max')
@@ -46,15 +52,27 @@ def archive_member(archive, name):
         return bundle.read(matches[0])
 
 
-def provision(store, download):
+def joint_signs(model, trained, motors):
+    """-1 for a motor whose axis points the other way than on the trained robot."""
+    signs = []
+    for motor in motors:
+        axis, reference = model.joint(motor).axis, trained.joint(motor).axis
+        cosine = float(axis @ reference)
+        if abs(abs(cosine) - 1) > 1e-6:
+            raise ValueError('Another axis than on the trained robot: ' + motor)
+        signs.append(1. if cosine > 0 else -1.)
+    return signs
+
+
+def provision(store, robot, download):
     import mujoco
 
     project, menagerie = load_source('toddlerbot'), load_source('mujoco_menagerie')
     root = source_checkout(menagerie, store, download)
-    vendor = root/ROBOT/MODEL
-    name = 'policy_'+ROBOT
+    vendor = root/robot/(robot+'.xml')
+    name = 'policy_'+robot
     output = output_directory(store, name, menagerie)
-    native = derived_model(vendor, output, ROBOT+'_robot.xml', training_model)
+    native = derived_model(vendor, output, robot+'_robot.xml', training_model)
     archive, constants, licence = (pinned_file(store, project, key, download)
                                    for key in ('walk_2xc', 'motors', 'license'))
     checkpoint = output/'policy.onnx'
@@ -67,6 +85,10 @@ def provision(store, download):
         raise ValueError('Unexpected observation scales')
     config = yaml.safe_load(constants.read_text())
     servos = config['actuators']
+    changes = [] if robot == TRAINED else [pinned_file(store, project, 'motors_'+robot.split('_')[1], download)]
+    for path in changes:
+        for motor, change in yaml.safe_load(path.read_text())['motors'].items():
+            config['motors'][motor].update(change)
     model = mujoco.MjModel.from_xml_path(str(native))
     motors = names(model, mujoco.mjtObj.mjOBJ_ACTUATOR, model.nu)
     specs = [config['motors'][motor] for motor in motors]
@@ -74,6 +96,7 @@ def provision(store, download):
     nominal = [float(home[model.joint(motor).qposadr[0]]) for motor in motors]
     if any(abs(value - spec['home_pos']) > 1e-6 for value, spec in zip(nominal, specs)):
         raise ValueError('The Menagerie keyframe differs from the pose of the training')
+    signs = joint_signs(model, mujoco.MjModel.from_xml_path(str(root/TRAINED/(TRAINED+'.xml'))), motors)
     motor_model = {key: [float(servos[spec['motor']][source]) for spec in specs] for key, source in SERVO.items()}
     motor_model['kp'] = [spec['kp']/servos['kp_ratio'] for spec in specs]
     motor_model['kd'] = [spec['kd']/servos['kd_ratio'] + servos[spec['motor']]['kd_min'] for spec in specs]
@@ -88,7 +111,7 @@ def provision(store, download):
         # The project's deployment hides the neck and arm angles, which the policy does not move.
         masked_joints=[motor for motor, spec in zip(motors, specs) if spec['group'] in ('neck', 'arm')],
         observation=['phase', 'command', 'motor_pos', 'motor_vel', 'action', 'gyro', 'orientation'],
-        frame_stack=observation['frame_stack'], velocity_scale=scales['dof_vel'],
+        joint_signs=signs, frame_stack=observation['frame_stack'], velocity_scale=scales['dof_vel'],
         gait=dict(period_s=action['cycle_time']), motors=motor_model,
         back_drive_ratio=servos['passive_active_ratio'], action_scale=action['action_scale'], simulation_dt=.001,
         control_dt=training['sim']['timestep']*action['n_frames'], command_limits=limits, command_timeout_s=.5,
@@ -99,11 +122,13 @@ def provision(store, download):
                      'zero startup command; operator command watchdog',
                      'turn rate limited to 0.6 rad/s (training 1.0): the policy falls at -1.0 rad/s',
                      'latched finite-state/fall stop; explicit reset'])
-    resources = [checkpoint, archive, constants, licence, vendor.parent/'LICENSE',
+    if robot != TRAINED:
+        contract['lab_changes'].append('policy of the 2XC on the 2XM: servo constants of the 2XM, right hip roll mirrored')
+    resources = [checkpoint, archive, constants, *changes, licence, vendor.parent/'LICENSE',
                  *[path for path in (vendor.parent/'assets').rglob('*') if path.is_file()]]
-    return publish(store, menagerie, ROBOT, name, 'ToddlerBot 2XC', native, vendor, root, contract, resources,
+    return publish(store, menagerie, robot, name, ROBOTS[robot][0], native, vendor, root, contract, resources,
         dict(max_speed=limits[0], max_angular_speed=limits[2], max_accel=.2, max_angular_accel=2.),
-        ' (Menagerie model) with the walking policy and the Dynamixel servo model its project publishes. MuJoCo '
+        ROBOTS[robot][1]+' the Dynamixel servo model its project publishes. MuJoCo '
         'Display stays passive until Native locomotion is enabled before Run. Drive/WASD, strafe, Stop, command '
         'watchdog and Reset are implemented; the robot either walks (0.1 m/s) or turns. Terrain, sensors, SLAM and '
         'navigation validation is deferred.', dict(robot_class='legged'))
@@ -120,7 +145,8 @@ def main():
         parser.error('Robot assets must remain on the mounted SSD')
     with (store/'locks/provision.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        print(json.dumps(provision(store, args.download), indent=2), flush=True)
+        for robot in ROBOTS:
+            print(json.dumps(provision(store, robot, args.download), indent=2), flush=True)
 
 
 if __name__ == '__main__':

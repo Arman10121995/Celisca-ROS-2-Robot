@@ -292,7 +292,7 @@ sources:
   repository: https://github.com/hshi74/toddlerbot
   revision: 6258f95d23d86c02f01e6d3e6763a9986c2cf8ec
   status: integration_implemented
-  license_note: MIT for the source. The walking checkpoint of 2025-12-26 is in the public Google Drive folder the README links and has no licence file of its own; downloaded by checksum to the SSD, never redistributed here. Used for the Menagerie ToddlerBot 2XC in MuJoCo Display (R3.6).
+  license_note: MIT for the source. The walking checkpoint of 2025-12-26 is in the public Google Drive folder the README links and has no licence file of its own; downloaded by checksum to the SSD, never redistributed here. Used for the Menagerie ToddlerBot 2XC, and for the 2XM, which has no policy of its own, in MuJoCo Display (R3.6).
   entries: []
   files:
   - id: license
@@ -301,6 +301,9 @@ sources:
   - id: motors
     url: https://raw.githubusercontent.com/hshi74/toddlerbot/6258f95d23d86c02f01e6d3e6763a9986c2cf8ec/toddlerbot/descriptions/default.yml
     sha256: 0549fe40518a49056ff090740fda837685adcd13266fa02856e0fa875115decd
+  - id: motors_2xm
+    url: https://raw.githubusercontent.com/hshi74/toddlerbot/6258f95d23d86c02f01e6d3e6763a9986c2cf8ec/toddlerbot/descriptions/toddlerbot_2xm/robot.yml
+    sha256: 95a340c057242e77d5f1652250397dec9c1d69a20f569ca1bc70138d6159e91b
   - id: walk_2xc
     url: https://drive.usercontent.google.com/download?id=1Rcfhsw1fbqpW7CkMiqRhF2uGixuJxDtn&export=download&confirm=t
     filename: toddlerbot_2xc_walk_rsl_20251226_114612.zip

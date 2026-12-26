@@ -1,7 +1,8 @@
 # Current Robot Lab status
 
 December 26 new controls, implemented and not measured yet. Cassie walks in
-MuJoCo Display with a published policy. The PR2's arms and the NASA R2's
+MuJoCo Display with a published policy, and the ToddlerBot 2XM with the
+policy of the 2XC. The PR2's arms and the NASA R2's
 upper bodies have lab servos on a fixed base. The FER has a wider gripper,
 the Robotiq 2F-140. The multi-leg robots have their own relief limits and a
 40 mm relief world. Their simulator rounds are queued

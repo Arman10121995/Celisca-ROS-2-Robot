@@ -20,7 +20,8 @@ for robot in sys.argv[2:]:
     for name, (forward, turn) in COMMANDS.items():
         spec = mujoco.MjSpec.from_file(profile['native_mjcf'])
         spec.worldbody.add_geom(name='floor', type=mujoco.mjtGeom.mjGEOM_PLANE, size=[0, 0, .05],
-                                friction=[1, .005, .0001], contype=1, conaffinity=1)
+                                friction=[1, .005, .0001], contype=1, conaffinity=1,
+                                condim=3)  # the model's default of 1 would leave the floor without friction
         model = spec.compile()
         data = mujoco.MjData(model)
         controller = NativeCassiePolicy(model, data, profile['locomotion_policy_config'], profile['native_mjcf'])

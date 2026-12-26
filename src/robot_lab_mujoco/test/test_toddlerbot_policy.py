@@ -140,6 +140,16 @@ def test_masked_motors_report_their_speed_but_not_their_angle(make):
     np.testing.assert_allclose(frame[5:9], [0., .1, .1, .05], atol=1e-6)
 
 
+def test_a_mirrored_joint_is_observed_and_driven_the_other_way(make):
+    policy, _ = make(joint_signs=[1., -1.], masked_joints=[])
+    policy.data.qpos[policy.qpos] = [.5, .3]
+    policy.data.qvel[policy.dof] = [2., 1.]
+    np.testing.assert_allclose(policy.observe(np.zeros(3))[5:9], [.4, -.1, .1, -.05], atol=1e-6)
+    policy, _ = make(joint_signs=[1., -1.])
+    periods(policy, 2)
+    np.testing.assert_allclose(policy.target, [.1, .1])
+
+
 def test_a_fault_releases_the_motors(make):
     policy, _ = make()
     policy.receive(.1, 0., 0.)
@@ -157,3 +167,5 @@ def test_other_models_and_wrong_contracts_are_refused(make):
         make(width=FRAME)
     with pytest.raises(ValueError, match='servo model'):
         make(back_drive_ratio=.5)
+    with pytest.raises(ValueError, match='joint sign'):
+        make(joint_signs=[1., .5])

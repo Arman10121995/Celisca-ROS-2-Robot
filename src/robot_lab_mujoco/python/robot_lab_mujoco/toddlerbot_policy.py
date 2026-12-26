@@ -13,6 +13,10 @@ sim/motor_control.py). It differs from the other 50 Hz actors in four ways:
   gain triples while the motor is driven back, a speed-dependent torque limit
   and a separate braking limit.
 
+The 2XM is walked by the policy of the 2XC, its sibling with the same links and
+other hip servos. A joint whose axis points the other way on the 2XM has the
+joint sign -1, which mirrors its observation and its action.
+
 The orientation observation is the torso quaternion relative to the heading at
 the start. The training mixes neither walking and turning nor the two walking
 speeds with a turn, so the policy follows either a velocity or a yaw rate.
@@ -76,6 +80,9 @@ class NativeToddlerBotPolicy(NativePlaygroundPolicy):
         if any(np.any(values < 0) for values in self.motor.values()) or self.back_drive < 1:
             raise ValueError('Invalid servo model')
         self.policy_joints = np.array([self.names.index(name) for name in manifest['policy_joints']])
+        self.signs = self.vector(manifest.get('joint_signs', [1.] * self.count), 'joint_signs')
+        if np.any(np.abs(self.signs) != 1):
+            raise ValueError('A joint sign is 1 or -1')
         joints = self.model.actuator_trnid[self.actuators, 0]
         self.ranges = self.model.jnt_range[joints].copy()
         self.gait_period = float(manifest['gait']['period_s'])
@@ -105,8 +112,8 @@ class NativeToddlerBotPolicy(NativePlaygroundPolicy):
         heading = heading_of(quaternion) if self.heading is None else self.heading
         phase = 2 * math.pi * self.periods * self.dt * self.decimation / self.gait_period
         terms = dict(phase=[math.sin(phase), math.cos(phase)], command=command,
-                     motor_pos=(self.data.qpos[self.qpos] - self.nominal) * self.observed,
-                     motor_vel=self.data.qvel[self.dof] * float(self.config['velocity_scale']),
+                     motor_pos=(self.data.qpos[self.qpos] - self.nominal) * self.signs * self.observed,
+                     motor_vel=self.data.qvel[self.dof] * self.signs * float(self.config['velocity_scale']),
                      action=self.action, gyro=self.data.qvel[self.base_v + 3:self.base_v + 6],
                      orientation=relative_orientation(quaternion, heading))
         frame = np.concatenate([terms[name] for name in self.terms]).astype(np.float32)
@@ -133,7 +140,7 @@ class NativeToddlerBotPolicy(NativePlaygroundPolicy):
         self.history = obs
         self.action, self.next_action = self.next_action, output.astype(np.float32)
         target = self.nominal.copy()
-        target[self.policy_joints] += self.action_scale * self.action
+        target[self.policy_joints] += self.action_scale * self.signs[self.policy_joints] * self.action
         self.target = np.clip(target, self.ranges[:, 0], self.ranges[:, 1])
         self.periods += 1
         self.status = 'policy_active' if np.linalg.norm(command) >= STANDING else 'zero_velocity_balance'
