@@ -1546,3 +1546,22 @@ def test_pickup_arm_reacquires_the_table_during_the_second_camera_observation(pi
     node.base_twist = (1., 0.)
     with pytest.raises(ValueError, match='stopped'):
         node._pickup_base(task)
+
+
+def test_harmonic_hold_samples_are_independent_and_do_not_authorize_closure(pick_place, monkeypatch):
+    import numpy as np
+
+    node = object.__new__(pick_place.PickPlace)
+    node.truth = {'payload': [1., 0., .54]}
+    node.base_twist = (0., 0.)
+    task = dict(object='payload', pose_source='truth')
+    samples = []
+    for t in (1., 2., 2.1, 2.2, 2.3, 2.4, 2.4):
+        monkeypatch.setattr(pick_place, '_now', lambda: t)
+        node.link_poses_at = node.truth_at = node.base_at = t
+        node._sample_open_tool(task, samples, np.array([1., 0., .57]), t, 5)
+    assert [s[0][0] for s in samples] == [2., 2.1, 2.2, 2.3, 2.4]
+    assert 'grasp_alignment_sim_start' not in task
+    node.base_twist = (1., 0.)
+    node._sample_open_tool(task, samples, np.array([1., 0., .57]), 2.4, 5)
+    assert samples == []
