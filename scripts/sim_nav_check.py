@@ -216,7 +216,7 @@ def main(argv=None):
     parser.add_argument('--require-detour', action='store_true',
                         help='Require the start-to-goal straight segment to intersect an obstacle')
     parser.add_argument('--drive-node',default='mujoco_spawner')
-    parser.add_argument('--expected-steering-mode',choices=('ackermann','crab','in_phase','pivot'))
+    parser.add_argument('--expected-steering-mode',choices=('ackermann','crab','in_phase','pivot','swerve'))
     args = parser.parse_args(argv)
     if args.offset_x is None and args.offset_y != 0.0:
         parser.error("--offset-y requires --offset-x")

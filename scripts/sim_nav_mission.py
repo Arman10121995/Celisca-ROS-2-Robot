@@ -260,7 +260,7 @@ def main(argv=None):
     parser.add_argument('--goal-b', type=float, nargs=2, metavar=('X', 'Y'), help='fixed goal B, with --goal-a')
     parser.add_argument('--trace-out', help='save the truth and /cmd_vel traces')
     parser.add_argument('--drive-node', default='mujoco_spawner')
-    parser.add_argument('--expected-steering-mode', choices=('ackermann', 'crab', 'in_phase', 'pivot'))
+    parser.add_argument('--expected-steering-mode', choices=('ackermann', 'crab', 'in_phase', 'pivot', 'swerve'))
     args = parser.parse_args(argv)
     rclpy.init()
     node = Mission()

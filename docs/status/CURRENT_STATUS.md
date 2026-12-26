@@ -1,5 +1,9 @@
 # Current Robot Lab status
 
+December 26 Claude: **R3.6 the PR2 can drive in any direction and move its arms (implemented, experimental).** Its four steered casters have two driven wheels each. The lab adds torque at the shoulders for the arm springs that the source model leaves out. The rounds on MuJoCo, PyBullet and Isaac are queued and have not run yet ([details](evidence/r36-pr2-drive-2026-12-26/README.md)).
+
+December 26 Claude: **PyBullet no longer drops some robots at the start (fixed).** The spawner measured the lowest point of a robot from boxes that can be larger than the robot. TIAGo started 10 cm above the floor and Stretch 3 2 cm; the new PR2 would have started 23 cm above it. The effect on earlier rounds is not known.
+
 December 26 Claude: **V13 causes found for two older failures (fixed, repeats queued).** The vacuum left most of one CELISCA room uncleaned because it dropped every path it could not reach during a few seconds in a corner; it now tries them again at the end. The `simple_office` map drew the few objects the lidar sees 10 to 16 cm too large; it is redrawn at 0.05 m. Three repeats of the four-wheel-steer crab goal and of the ANYmal stop on Isaac are in the same queue, without changes ([plan](evidence/v13-failing-cells-2026-12-26/README.md#four-older-failing-cells)).
 
 December 26 Claude: **R12 the lab trainer can train NASA's Valkyrie to walk (implemented, experimental; training queued, no policy yet).** The policy will move the 12 leg joints; the upper body is locked with the arms lowered, and its mass is kept. No walking configuration for Valkyrie was found in the open, so the servo gains are Unitree's H1 gains times three. Without a policy the robot stays up for about 1.5 s ([details](evidence/r12-valkyrie-walk-2026-12-26/README.md)).
@@ -18,8 +22,8 @@ December 26 Claude: **R5.9 a two-room fetch lab, so the block has to go through 
 
 December 26 new controls, implemented and not measured yet. Cassie walks in
 MuJoCo Display with a published policy, and the ToddlerBot 2XM with the
-policy of the 2XC. The PR2's arms and the NASA R2's
-upper bodies have lab servos on a fixed base. The FER has a wider gripper,
+policy of the 2XC. The NASA R2's upper bodies have lab
+servos on a fixed base, and so has one PR2 variant. The FER has a wider gripper,
 the Robotiq 2F-140. The multi-leg robots have their own relief limits and a
 40 mm relief world. Their simulator rounds are queued
 ([roadmap R3.6, R5.7 and R10.6](../../ROADMAP.md)).

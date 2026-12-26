@@ -458,3 +458,86 @@ def test_four_wheel_nonfinite_commands_and_odometry_stop():
     targets = drive.targets(float("nan"), float("inf"), vy=float("nan"))
     assert all(rate == 0.0 for rate in targets.velocity.values())
     assert drive.measured_twist([float("nan")] * 4, {}) == (0.0, 0.0, 0.0)
+
+
+# --------------------------------------------------------------------------
+# Swerve steering and twin-wheel corners (PR2 casters)
+# --------------------------------------------------------------------------
+
+TWINS = dict(front_left_twin_wheel_joint="fl_t", front_right_twin_wheel_joint="fr_t",
+             rear_left_twin_wheel_joint="rl_t", rear_right_twin_wheel_joint="rr_t",
+             twin_wheel_offset=0.04, max_steer=math.pi)
+CORNERS = (("fl", 0.16, 0.16), ("fr", 0.16, -0.16), ("rl", -0.16, 0.16), ("rr", -0.16, -0.16))
+
+
+def _run(drive, vx, wz, vy, steps, dt=0.02):
+    """Step the drive and check every wheel against rigid-body motion.
+
+    The oracle moves each wheel's own contact point, 0.04 m beside the
+    steering axis, with the reported twist and the finite-difference steering rate.
+    """
+    before = dict(drive._angles)
+    for _ in range(steps):
+        targets = drive.targets(vx, wz, dt=dt, vy=vy)
+        body, turn = targets.twist[0], targets.twist[1]
+        for corner, x, y in CORNERS:
+            angle = targets.position[corner + "_s"]
+            rate = (angle - before[corner + "_s"]) / dt
+            for name, side in (("_w", 0.04), ("_t", -0.04)):
+                px, py = x - side * math.sin(angle), y + side * math.cos(angle)
+                u = body - turn * py - rate * side * math.cos(angle)
+                v = targets.lateral + turn * px - rate * side * math.sin(angle)
+                rolling = u * math.cos(angle) + v * math.sin(angle)
+                assert targets.velocity[corner + name] * 0.05 == pytest.approx(rolling, abs=1e-9)
+                # The aligned gate allows 0.05 rad of side slip.
+                assert abs(-u * math.sin(angle) + v * math.cos(angle)) <= 0.05 * (math.hypot(u, v) + 1e-9)
+        before = dict(targets.position)
+    return targets
+
+
+@pytest.mark.parametrize("vx,vy,wz", [(0.3, 0.0, 0.0), (0.0, 0.3, 0.0), (0.0, 0.0, 0.6), (0.2, -0.1, 0.4),
+                                      (-0.2, 0.2, -0.5)])
+def test_swerve_translates_and_turns_at_once(vx, vy, wz):
+    drive = _4ws("swerve", **TWINS)
+    targets = _run(drive, vx, wz, vy, 200)
+    assert targets.twist == pytest.approx((vx, wz)) and targets.lateral == pytest.approx(vy)
+    assert len(targets.velocity) == 8
+    rates = [targets.velocity[joint] for joint in drive.wheel_joints]
+    assert drive.measured_twist(rates, targets.position) == pytest.approx((vx, vy, wz))
+
+
+def test_swerve_keeps_moving_through_a_change_of_direction():
+    drive = _4ws("swerve", **TWINS)
+    _run(drive, 0.3, 0.0, 0.0, 100)
+    # A reversal keeps the steering angles and rolls backwards.
+    angles = dict(drive._angles)
+    targets = _run(drive, -0.3, 0.0, 0.0, 100)
+    assert targets.position == pytest.approx(angles) and targets.twist[0] == pytest.approx(-0.3)
+    # Past 90 degrees no wheel flips by 180: a slow sweep of the travel
+    # direction through 100 degrees never stops the wheels.
+    _run(drive, 0.3, 0.0, 0.0, 100)
+    for degrees in range(0, 101):
+        direction = math.radians(degrees)
+        targets = _run(drive, 0.3 * math.cos(direction), 0.0, 0.3 * math.sin(direction), 2)
+        assert math.hypot(targets.twist[0], targets.lateral) > 0.25
+    assert targets.position["fl_s"] == pytest.approx(math.radians(100), abs=0.05)
+
+
+def test_twin_wheels_turn_a_standing_corner_without_scrubbing():
+    drive = _4ws("swerve", **TWINS)
+    targets = drive.targets(0.0, 0.0, dt=0.02, vy=0.3)
+    assert targets.twist == (0.0, 0.0) and targets.lateral == 0.0
+    for corner, _, _ in CORNERS:
+        assert abs(targets.velocity[corner + "_w"]) == pytest.approx(0.04 * 2.5 / 0.05)
+        assert targets.velocity[corner + "_t"] == pytest.approx(-targets.velocity[corner + "_w"])
+    stopped = drive.targets(0.0, 0.0, dt=0.02)
+    assert all(rate == 0.0 for rate in stopped.velocity.values())
+
+
+def test_twin_wheels_and_wide_steering_are_checked():
+    with pytest.raises(ValueError, match="Twin wheels"):
+        _4ws("swerve", front_left_twin_wheel_joint="fl_t", twin_wheel_offset=0.04)
+    with pytest.raises(ValueError, match="Twin wheels"):
+        _4ws("swerve", **dict(TWINS, twin_wheel_offset=0.0))
+    with pytest.raises(ValueError, match="max_steer"):
+        _4ws("crab", max_steer=math.pi)

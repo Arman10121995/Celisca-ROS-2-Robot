@@ -36,6 +36,7 @@ import xml.etree.ElementTree as ET
 import rclpy
 
 from robot_lab_utils.drive_kinematics import drive_from_config, parse_drive_config
+from robot_lab_utils.skid_steer import steer_force_limit
 from robot_lab_utils.process_lifetime import exit_with_parent
 from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
@@ -1099,6 +1100,8 @@ class IsaacSpawner(Node):
             "drive_wheel_joints": list(self._drive.wheel_joints),
             "park_wheels": park_wheels,
             "drive_steer_joints": list(self._drive.steer_joints),
+            "drive_steer_force_limit": steer_force_limit(
+                parse_drive_config(self.get_parameter("drive_config").value)),
             "collision_from_visuals": bool(
                 self.get_parameter("collision_from_visuals").value),
             "scan": self._scan_config(urdf),

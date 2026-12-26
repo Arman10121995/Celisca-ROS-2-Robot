@@ -1118,8 +1118,11 @@ robots:
   # R3.6 (2026-12-26): PR2's torso, head, laser tilt, arms and grippers on lab
   # servos, with the base fixed to the world. The forearm and wrist rolls are
   # continuous without a range, so they are velocity channels. The twelve
-  # caster joints get no servo: the base drive (four steered twin-wheel
-  # casters) is not integrated.
+  # caster joints get no servo here: asset_pr2_drive is the variant that drives.
+  # The home folds the arms at the sides. The source has the arm's 30 N m
+  # shoulder motor but not the spring that carries its weight on the real
+  # robot, so in 63 % of sampled postures the arm is too heavy for the motor
+  # (up to 49 N m); folded it needs 10 N m.
   asset_pr2:
     type: arm
     features: [articulated_arm, joint_control]
@@ -1130,9 +1133,9 @@ robots:
       panel: arm
       spawn_at_home: true
       home: {torso_lift_joint: 0.05, head_pan_joint: 0.0, head_tilt_joint: 0.0, laser_tilt_mount_joint: 0.0,
-        r_shoulder_pan_joint: -0.6, r_shoulder_lift_joint: 0.4, r_upper_arm_roll_joint: 0.0, r_elbow_flex_joint: -1.2,
-        r_wrist_flex_joint: -0.8, r_gripper_l_finger_joint: 0.0, l_shoulder_pan_joint: 0.6,
-        l_shoulder_lift_joint: 0.4, l_upper_arm_roll_joint: 0.0, l_elbow_flex_joint: -1.2, l_wrist_flex_joint: -0.8,
+        r_shoulder_pan_joint: -1.3, r_shoulder_lift_joint: 1.34, r_upper_arm_roll_joint: -1.36, r_elbow_flex_joint: -1.75,
+        r_wrist_flex_joint: -1.3, r_gripper_l_finger_joint: 0.0, l_shoulder_pan_joint: 1.3,
+        l_shoulder_lift_joint: 1.34, l_upper_arm_roll_joint: 1.36, l_elbow_flex_joint: -1.75, l_wrist_flex_joint: -1.3,
         l_gripper_l_finger_joint: 0.0}
       joints:
         torso_lift_joint: {mode: position, lower: 0.0, upper: 0.33, effort: 10000.0,

@@ -87,10 +87,11 @@ def _controller_parameters(robot, motion_model):
     return captured['controller_server']
 
 
-@pytest.mark.parametrize('robot', [
-    'asset_halodi_eve_r3_drive', 'asset_hello_stretch3', 'asset_husky', 'asset_pal_tiago', 'asset_turtlebot3_burger',
-    'asset_turtlebot4_standard', 'molar_hri', 'probot_l'])
-def test_differential_robot_limits_reach_dwb(robot):
+@pytest.mark.parametrize('robot,motion_model', [
+    ('asset_halodi_eve_r3_drive', 'diff'), ('asset_hello_stretch3', 'diff'), ('asset_husky', 'diff'),
+    ('asset_pal_tiago', 'diff'), ('asset_turtlebot3_burger', 'diff'), ('asset_turtlebot4_standard', 'diff'),
+    ('molar_hri', 'diff'), ('probot_l', 'diff'), ('asset_pr2_drive', 'omni')])
+def test_robot_limits_reach_dwb(robot, motion_model):
     # Generated defaults land under /**, which outranks the overlay's own node
     # name; only explicit parameters outrank them (V13, 2026-12-26).
     from launch_ros.descriptions import Parameter
@@ -98,7 +99,7 @@ def test_differential_robot_limits_reach_dwb(robot):
     follow = yaml.safe_load((src/'robot_lab_navigation/config/robots'/(robot+'.yaml')).read_text())[
         'controller_server']['ros__parameters']['FollowPath']
     explicit = {}
-    for parameter in _controller_parameters(robot, 'diff'):
+    for parameter in _controller_parameters(robot, motion_model):
         if isinstance(parameter, Parameter):
             explicit[''.join(part.text for part in parameter.name)] = parameter.value
     limits = [key for key in follow if key.startswith(('max_vel_', 'min_vel_', 'acc_lim_', 'decel_lim_', 'max_speed_'))]

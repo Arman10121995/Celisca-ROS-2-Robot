@@ -267,9 +267,21 @@ class FourWheelSteerDrive:
     zero yaw while translating. A pure yaw request temporarily uses the pivot
     pattern in every mode. Steering is held on stop and wheels wait for a
     large steering change before driving, avoiding scrub at a mode transition.
+
+    Swerve realizes vx, vy and wz together: each wheel follows its own contact
+    velocity. The three axes ramp by one common factor, so a start from rest
+    keeps its steering angles. A wheel that turns past +-90 deg (max_steer up
+    to pi) takes the nearest angle that rolls the right way. If the steering
+    cannot keep up, the wheels stop and the ramp starts again from rest; that
+    happens only at contact speeds near max_accel / max_steer_rate.
+
+    A corner may carry two wheels (``*_twin_wheel_joint``), each
+    ``twin_wheel_offset`` beside the steering axis, as on the PR2's casters.
+    They roll at different speeds while the corner turns, so it turns
+    without scrubbing. The first wheel is the left one.
     """
     kind = "four_wheel_steer"
-    MODES = ("ackermann", "in_phase", "crab", "pivot")
+    MODES = ("ackermann", "in_phase", "crab", "pivot", "swerve")
 
     def __init__(self, config):
         self.steering_mode = str(config.get("steering_mode", "ackermann")).lower()
@@ -287,6 +299,12 @@ class FourWheelSteerDrive:
         self.fr = config.get("front_right_wheel_joint", "")
         self.rl = config.get("rear_left_wheel_joint", "")
         self.rr = config.get("rear_right_wheel_joint", "")
+        self.twins = [config.get(corner + "_twin_wheel_joint", "") for corner in
+                      ("front_left", "front_right", "rear_left", "rear_right")]
+        self.twin_offset = _float(config, "twin_wheel_offset", 0.0)
+        if any(self.twins) and not (all(self.twins) and all((self.fl, self.fr, self.rl, self.rr))
+                                    and math.isfinite(self.twin_offset) and self.twin_offset > 0):
+            raise ValueError("Twin wheels need two wheel joints at every corner and a positive twin_wheel_offset")
         self.radius = _float(config, "wheel_radius", 0.05)
         self.track = _float(config, "wheel_separation", 0.32)
         self.wheelbase = _float(config, "wheelbase", 0.32)
@@ -301,8 +319,8 @@ class FourWheelSteerDrive:
                   self.max_angular_speed, self.max_angular_accel)
         if not all(math.isfinite(v) and v > 0 for v in limits):
             raise ValueError("4WS dimensions and limits must be finite and positive")
-        if self.max_steer > math.pi / 2 + 1e-9:
-            raise ValueError("max_steer must be at most pi/2")
+        if self.max_steer > (math.pi if self.steering_mode == "swerve" else math.pi / 2) + 1e-9:
+            raise ValueError("max_steer must be at most pi/2 (pi in swerve mode)")
         self._angles = {joint: 0.0 for joint in self.steer_joints}
         self._speed = self._vy = self._wz = 0.0
 
@@ -313,7 +331,7 @@ class FourWheelSteerDrive:
 
     @property
     def wheel_joints(self):
-        return [j for j in (self.fl, self.fr, self.rl, self.rr) if j]
+        return [j for j in (self.fl, self.fr, self.rl, self.rr, *self.twins) if j]
 
     @property
     def max_curvature(self):
@@ -345,7 +363,7 @@ class FourWheelSteerDrive:
     def targets(self, vx, wz, dt=None, vy=0.0):
         values = [float(v) for v in (vx, vy, wz)]
         vx, vy, wz = [v if math.isfinite(v) else 0.0 for v in values]
-        if self.steering_mode not in ("crab", "in_phase"):
+        if self.steering_mode not in ("crab", "in_phase", "swerve"):
             vy = 0.0
         translating = math.hypot(vx, vy) > 1e-6
         if translating and self.steering_mode in ("crab", "in_phase"):
@@ -363,16 +381,29 @@ class FourWheelSteerDrive:
             dx, dy = vx - self._speed, vy - self._vy
             delta = math.hypot(dx, dy)
             scale = min(1.0, self.max_accel * dt / delta) if delta else 1.0
-            vx, vy = self._speed + dx * scale, self._vy + dy * scale
             dw = self.max_angular_accel * dt
-            wz = self._wz + max(-dw, min(dw, wz - self._wz))
+            if self.steering_mode == "swerve":
+                turn = abs(wz - self._wz)
+                scale = min(scale, dw / turn) if turn else scale
+                wz = self._wz + (wz - self._wz) * scale
+            else:
+                wz = self._wz + max(-dw, min(dw, wz - self._wz))
+            vx, vy = self._speed + dx * scale, self._vy + dy * scale
         self._speed, self._vy, self._wz = vx, vy, wz
-        goals = {}
+        goals, steer_rates = {}, {}
         for wheel, joint, x, y in self._contacts():
             u, v = vx - wz * y, vy + wz * x
             current = self._angles.get(joint, 0.0)
             angle = current
-            if math.hypot(u, v) > 1e-8:
+            if self.steering_mode == "swerve":
+                if math.hypot(u, v) > 1e-8:
+                    direction = math.atan2(v, u)
+                    # Reachable angles that roll along the contact velocity,
+                    # forwards or backwards; the nearest one if any.
+                    angle = min((direction + turns * math.pi for turns in (-2, -1, 0, 1, 2)
+                                 if abs(direction + turns * math.pi) <= self.max_steer + 1e-9),
+                                key=lambda value: abs(value - current), default=direction)
+            elif math.hypot(u, v) > 1e-8:
                 angle = math.atan2(v, u)
                 if angle > math.pi / 2:
                     angle -= math.pi
@@ -391,16 +422,24 @@ class FourWheelSteerDrive:
                 step = self.max_steer_rate * dt
                 current = self._angles.get(joint, 0.0)
                 limited = current + max(-step, min(step, limited - current))
+                steer_rates[joint] = (limited - current) / dt
             self._angles[joint] = limited
         # Zero wheel speeds until the requested rolling directions are reachable.
         aligned = all(abs(goals[j] - self._angles[j]) < 0.05 for j in goals)
+        if self.steering_mode == "swerve" and not aligned:
+            self.reset()
         velocity = {}
-        for wheel, joint, x, y in self._contacts():
+        for (wheel, joint, x, y), twin in zip(self._contacts(), self.twins):
             if wheel:
                 angle = self._angles[joint]
                 velocity[wheel] = (((vx - wz * y) * math.cos(angle)
                                     + (vy + wz * x) * math.sin(angle)) / self.radius
                                    if aligned else 0.0)
+            if twin:
+                yaw_rate = steer_rates.get(joint, 0.0) + (wz if aligned else 0.0)
+                difference = self.twin_offset * yaw_rate / self.radius
+                velocity[twin] = velocity[wheel] + difference
+                velocity[wheel] -= difference
         position = {j: self._angles[j] for j in self.steer_joints}
         result = DriveTargets(velocity, position, (vx, wz) if aligned else (0.0, 0.0))
         result.lateral = vy if aligned else 0.0
@@ -424,6 +463,9 @@ class FourWheelSteerDrive:
         crab odometry observable. This is still wheel odometry, not body truth.
         """
         rates = list(wheel_rates or [])
+        if len(rates) == 8 and all(self.twins):
+            # The mean of a pair is the rolling speed at the steering axis.
+            rates = [(rates[i] + rates[i + 4]) / 2 for i in range(4)]
         if len(rates) != 4 or not all(math.isfinite(v) for v in rates):
             return (0.0, 0.0, 0.0)
         normal = [[0.0] * 4 for _ in range(3)]

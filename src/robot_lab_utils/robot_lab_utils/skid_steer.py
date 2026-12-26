@@ -110,15 +110,29 @@ class SkidSteerDrive:
         return self._ideal.body_twist(left, right)
 
 
+def _positive(config, key, default, unit):
+    value = config.get(key, default)
+    if isinstance(value, bool):
+        raise ValueError('%s must be a finite positive %s' % (key, unit))
+    number = float(value)
+    if not math.isfinite(number) or number <= 0:
+        raise ValueError('%s must be a finite positive %s' % (key, unit))
+    return number
+
+
 def wheel_force_limit(config, default=5.):
     """Optional simulation motor cap; preserve existing profiles' defaults."""
-    value = config.get('wheel_force_limit', default)
-    if isinstance(value, bool):
-        raise ValueError('wheel_force_limit must be a finite positive torque')
-    force = float(value)
-    if not math.isfinite(force) or force <= 0:
-        raise ValueError('wheel_force_limit must be a finite positive torque')
-    return force
+    return _positive(config, 'wheel_force_limit', default, 'torque')
+
+
+def steer_force_limit(config, default=10.):
+    """Optional cap of the steering servos, in N*m."""
+    return _positive(config, 'steer_force_limit', default, 'torque')
+
+
+def mujoco_steer_gain(config, default=50.):
+    """Optional stiffness of MuJoCo's steering servos, in N*m/rad."""
+    return _positive(config, 'mujoco_steer_gain', default, 'stiffness')
 
 
 def wheel_friction_axes(config):

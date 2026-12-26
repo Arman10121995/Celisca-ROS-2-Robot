@@ -2072,14 +2072,16 @@ class MuJoCoSpawner(Node):
                 self._ramp_watchdog_stop = wheel_config.get('mujoco_ramp_watchdog_stop', False)
                 if not isinstance(self._ramp_watchdog_stop, bool):
                     raise ValueError('mujoco_ramp_watchdog_stop must be a boolean')
-                from robot_lab_utils.skid_steer import wheel_force_limit
+                from robot_lab_utils.skid_steer import mujoco_steer_gain, steer_force_limit, wheel_force_limit
                 robot_mjcf = _add_wheel_velocity_actuators(
                     robot_mjcf, self._drive.wheel_joints,
                     force_limit=wheel_force_limit(wheel_config),
                     armature=wheel_config.get('mujoco_wheel_armature', .005),
                     velocity_gain=wheel_config.get('mujoco_wheel_velocity_gain', 1.))
                 robot_mjcf = _add_steer_position_actuators(
-                    robot_mjcf, self._drive.steer_joints)
+                    robot_mjcf, self._drive.steer_joints,
+                    kp=mujoco_steer_gain(wheel_config),
+                    force_limit=steer_force_limit(wheel_config))
                 articulation_config = self.get_parameter('articulation_config').value
                 if articulation_config:
                     if self._pd_command is not None or self._effort_command is not None:

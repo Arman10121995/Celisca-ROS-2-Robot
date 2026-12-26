@@ -1114,16 +1114,17 @@ class SimulationLauncherGui(tk.Tk):
         ttk.Label(steering_frame, text="4WS pattern").pack(side="left")
         self.steering_mode_combo = ttk.Combobox(
             steering_frame, textvariable=self.steering_mode_var,
-            values=("", "ackermann", "in_phase", "crab", "pivot"),
+            values=("", "ackermann", "in_phase", "crab", "pivot", "swerve"),
             state="disabled", width=11)
         self.steering_mode_combo.pack(side="left", padx=(6, 0))
         self.steering_mode_combo.bind(
             "<<ComboboxSelected>>",
             lambda _event: self._update_from_selection())
         add_tooltip(self.steering_mode_combo,
-                    "Four-wheel-steer pattern for four_wheel_steer_car, passed "
-                    "as steering_mode:= to the launch.  Empty keeps the "
-                    "profile default (ackermann = opposite-phase).  Patterns "
+                    "Four-wheel-steer pattern, passed as steering_mode:= to the "
+                    "launch.  Empty keeps the profile default "
+                    "(four_wheel_steer_car: ackermann = opposite-phase; PR2: "
+                    "swerve = every wheel follows its own direction).  Patterns "
                     "are measured per backend under R5.6; see the ledger.")
 
         drive_frame = ttk.Frame(self.drive_pad_host)
@@ -2464,7 +2465,12 @@ class SimulationLauncherGui(tk.Tk):
         return (self._gait_selectable() or self._flight_selectable() or self._mecanum_selectable() or
                 (self._native_policy_selectable() and self.native_policy_var.get()) or
                 (self._four_wheel_steer_selectable() and
-                 self.steering_mode_var.get() in ("crab", "in_phase")))
+                 self._steering_pattern() in ("crab", "in_phase", "swerve")))
+
+    def _steering_pattern(self):
+        """Return the chosen steering pattern, or the profile's own."""
+        drive = (self._robot_config() or {}).get("drive") or {}
+        return self.steering_mode_var.get() or drive.get("steering_mode", "")
 
     def _px4_sensing_selectable(self):
         return (self.robot_var.get() == 'px4_x500' and self.simulator_var.get() == 'gazebo'

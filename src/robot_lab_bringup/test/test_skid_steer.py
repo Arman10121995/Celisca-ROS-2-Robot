@@ -3,7 +3,8 @@ import math
 
 import pytest
 
-from robot_lab_utils.skid_steer import SkidSteerDrive, wheel_force_limit, wheel_friction_axes, bullet_contact_parameters
+from robot_lab_utils.skid_steer import (SkidSteerDrive, bullet_contact_parameters, mujoco_steer_gain,
+                                        steer_force_limit, wheel_force_limit, wheel_friction_axes)
 from robot_lab_utils.drive_kinematics import drive_from_config
 
 
@@ -67,11 +68,19 @@ def test_factory_selects_four_joint_controller_and_preserves_diff_default():
 def test_invalid_motor_caps_rejected(value):
     with pytest.raises(ValueError):
         wheel_force_limit({'wheel_force_limit':value})
+    with pytest.raises(ValueError):
+        steer_force_limit({'steer_force_limit': value})
+    with pytest.raises(ValueError):
+        mujoco_steer_gain({'mujoco_steer_gain': value})
 
 
 def test_motor_caps_are_explicit_and_legacy_defaults_unchanged():
     assert wheel_force_limit({}) == 5
     assert wheel_force_limit({'wheel_force_limit':25}) == 25
+    assert steer_force_limit({}) == 10
+    assert steer_force_limit({'steer_force_limit': 6.5}) == 6.5
+    assert mujoco_steer_gain({}) == 50
+    assert mujoco_steer_gain({'mujoco_steer_gain': 200}) == 200
 
 
 def test_source_anisotropic_tires_are_optional_and_validated():

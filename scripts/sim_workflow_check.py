@@ -161,7 +161,7 @@ def main():
     parser.add_argument('--skip-reset', action='store_true')
     parser.add_argument('--base-frame', default='base_footprint')
     parser.add_argument('--drive-node',default='mujoco_spawner')
-    parser.add_argument('--expected-steering-mode',choices=('ackermann','crab','in_phase','pivot'))
+    parser.add_argument('--expected-steering-mode',choices=('ackermann','crab','in_phase','pivot','swerve'))
     parser.add_argument('--out', required=True)
     args = parser.parse_args()
     rclpy.init()

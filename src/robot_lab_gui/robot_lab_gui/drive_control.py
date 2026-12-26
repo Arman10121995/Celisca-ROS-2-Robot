@@ -25,15 +25,18 @@ def limits_from_drive(profile):
     """
     speed = max(0.0, float(profile.get("max_speed", 0.5)))
     acceleration = max(0.0, float(profile.get("max_accel", 1.0)))
-    if profile.get("type") in ("ackermann", "car", "car_like", "four_wheel_steer",
-                               "4ws", "four_wheel_steering", "swerve"):
+    turns_in_place = (profile.get("steering_mode") == "swerve"
+                      or profile.get("type") in ("mecanum", "roller", "omni"))
+    if not turns_in_place and profile.get("type") in (
+            "ackermann", "car", "car_like", "four_wheel_steer",
+            "4ws", "four_wheel_steering", "swerve"):
         wheelbase = max(1e-6, float(profile.get("wheelbase", 0.32)))
         curvature = math.tan(float(profile.get("max_steer", 0.58))) / wheelbase
         angular_speed = speed * curvature
         angular_acceleration = acceleration * curvature
-    elif profile.get("type") in ("mecanum", "roller", "omni"):
-        # Mecanum pivots on the spot, so its yaw limit is its own rather than
-        # something derived from a turning radius.
+    elif turns_in_place:
+        # Mecanum and swerve bases pivot on the spot, so the yaw limit is their
+        # own rather than something derived from a turning radius.
         angular_speed = max(0.0, float(profile.get("max_angular_speed", 1.0)))
         angular_acceleration = max(0.0, float(profile.get("max_angular_accel", 2.0)))
     else:

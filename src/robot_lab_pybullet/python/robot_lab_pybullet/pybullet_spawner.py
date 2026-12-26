@@ -119,6 +119,26 @@ def _render_rgbd(position, orientation_xyzw, camera, client=0):
 _DAMPING_STABILITY = 0.5
 
 
+def _lowest_point(robot_id):
+    """Height of the lowest collision point.
+
+    getAABB boxes each link along its principal inertia axes first, so a
+    rotated inertia frame inflates it: 0.23 m for the PR2's base, 0.10 m for
+    TIAGo.  A robot raised by that much is dropped at spawn.  The distance to
+    a plane is exact.
+    """
+    boxes = min(p.getAABB(robot_id, link)[0][2]
+                for link in range(-1, p.getNumJoints(robot_id)))
+    shape = p.createCollisionShape(p.GEOM_PLANE)
+    plane = p.createMultiBody(0, shape, basePosition=[0, 0, boxes])
+    try:
+        # The boxes enclose the robot, so no point lies below this plane.
+        distances = [c[8] for c in p.getClosestPoints(robot_id, plane, 10.0)]
+    finally:
+        p.removeBody(plane)
+    return boxes + max(0.0, min(distances, default=0.0))
+
+
 def _cap_joint_damping(robot_id, dt):
     """Lower each joint's damping to its stability bound; returns the joints.
 
@@ -1153,8 +1173,7 @@ class PyBulletSpawner(Node):
         # URDF roots are not uniformly at sole level (dog roots are at the
         # trunk). Lift only an intersecting spawn, using actual collision
         # bounds, before freezing a display pose or taking the first step.
-        min_z = min(p.getAABB(self._robot_id, link)[0][2]
-                    for link in range(-1, p.getNumJoints(self._robot_id)))
+        min_z = _lowest_point(self._robot_id)
         base_position, base_orientation = p.getBasePositionAndOrientation(self._robot_id)
         lift = max(0.0, .002 - min_z)
         from robot_lab_utils.urdf_base import fixed_to_world
@@ -1273,10 +1292,12 @@ class PyBulletSpawner(Node):
         self._lw = self._joint_idx.get(lw, -1)
         self._rw = self._joint_idx.get(rw, -1)
         self._drive = self._make_drive()
-        from robot_lab_utils.skid_steer import wheel_force_limit, wheel_friction_axes, bullet_contact_parameters
+        from robot_lab_utils.skid_steer import (bullet_contact_parameters, steer_force_limit,
+                                                wheel_force_limit, wheel_friction_axes)
         wheel_config = parse_drive_config(self.get_parameter('drive_config').value)
         self._wheel_force_limit = wheel_force_limit(
             wheel_config)
+        self._steer_force_limit = steer_force_limit(wheel_config)
         contact_parameters = bullet_contact_parameters(wheel_config)
         if contact_parameters:
             p.setPhysicsEngineParameter(**contact_parameters)
@@ -1626,7 +1647,7 @@ class PyBulletSpawner(Node):
                     if idx >= 0:
                         p.setJointMotorControl2(
                             self._robot_id, idx, p.POSITION_CONTROL,
-                            targetPosition=angle, force=10.0, maxVelocity=3.0)
+                            targetPosition=angle, force=self._steer_force_limit, maxVelocity=3.0)
 
             if self._gait_plant is not None:self._gait_plant.step(self._sim_t)
             if getattr(self, '_belt', None) is not None:

@@ -2385,7 +2385,8 @@ def _run_stage(app, reader, cfg, state):
             friction_bound = _apply_source_link_friction(stage_obj, cfg['source_link_friction'])
             _emit({'event': 'log', 'msg': 'Source collider friction (min combine): '+str(friction_bound)})
         steered = _author_steer_position_drives(
-            stage_obj, cfg.get("drive_steer_joints", []))
+            stage_obj, cfg.get("drive_steer_joints", []),
+            max_force=cfg.get("drive_steer_force_limit", 10.0))
         if steered:
             _emit({"event": "log", "msg": "Steering position drives: %s" % steered})
         rollers = _relax_roller_drives(stage_obj)

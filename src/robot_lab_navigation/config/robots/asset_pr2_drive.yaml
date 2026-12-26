@@ -1,0 +1,52 @@
+# Willow Garage PR2, driven variant, with its arms folded at its sides: they
+# reach 0.36 m ahead of base_link and 0.45 m to each side, wider than the
+# 0.67 m base. Lab drive limits from the profile: 0.3 m/s, 0.4 rad/s, and
+# 0.25 m/s^2 and 0.4 rad/s^2, the same in every direction.
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      footprint: '[[0.36,0.45],[0.36,-0.45],[-0.34,-0.45],[-0.34,0.45]]'
+      footprint_padding: 0.03
+      inflation_layer:
+        inflation_radius: 0.75
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      footprint: '[[0.36,0.45],[0.36,-0.45],[-0.34,-0.45],[-0.34,0.45]]'
+      footprint_padding: 0.03
+      inflation_layer:
+        inflation_radius: 0.75
+controller_server:
+  ros__parameters:
+    controller_frequency: 10.0
+    general_goal_checker:
+      xy_goal_tolerance: 0.07
+      yaw_goal_tolerance: 0.05
+      stateful: true
+    progress_checker:
+      required_movement_radius: 0.04
+      movement_time_allowance: 30.0
+    FollowPath:
+      # DWB's own XY threshold must match the goal checker.
+      xy_goal_tolerance: 0.07
+      trans_stopped_velocity: 0.02
+      vx_samples: 12
+      vy_samples: 5
+      vtheta_samples: 12
+      sim_time: 1.5
+      min_vel_x: -0.15
+      max_vel_x: 0.25
+      min_vel_y: -0.15
+      max_vel_y: 0.15
+      max_vel_theta: 0.3
+      max_speed_xy: 0.25
+      acc_lim_x: 0.25
+      acc_lim_y: 0.25
+      acc_lim_theta: 0.4
+      decel_lim_x: -0.25
+      decel_lim_y: -0.25
+      decel_lim_theta: -0.4
+behavior_server:
+  ros__parameters:
+    max_rotational_vel: 0.3
+    rotational_acc_lim: 0.4

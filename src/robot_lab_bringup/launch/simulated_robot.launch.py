@@ -963,8 +963,8 @@ def _build_simulation_actions(context):
             and robot_config.get('pybullet_nav_roller_anchors') is True):
         drive_config = dict(drive_config, pybullet_roller_anchors=True)
     # Optional per-launch steering-pattern override for the four-wheel-
-    # steered base (R5.6): ackermann (opposite-phase), in_phase, crab or
-    # pivot.  Empty keeps the profile default from robots.yaml.
+    # steered base (R5.6): ackermann (opposite-phase), in_phase, crab,
+    # pivot or swerve.  Empty keeps the profile default from robots.yaml.
     steering_mode = _launch_value(context, "steering_mode")
     if steering_mode and str(drive_config.get("type", "")) == "four_wheel_steer":
         drive_config = dict(drive_config)
@@ -1950,7 +1950,8 @@ def _build_simulation_actions(context):
     forward_arc = (_no_spin_in_place(context, robot_config, map_config)
                    and robot_config.get("forward_arc_radius"))
     motion_model = ("ackermann" if drive_type == "ackermann" else
-                    "omni" if drive_type == "mecanum" else
+                    "omni" if drive_type == "mecanum" or drive_type == "four_wheel_steer" and
+                        drive_config.get("steering_mode") == "swerve" else
                     "omni_parallel" if drive_type == "four_wheel_steer" and
                         drive_config.get("steering_mode") in ("crab", "in_phase") else
                     "forward_arc" if forward_arc else
@@ -2431,7 +2432,7 @@ def generate_launch_description():
             "steering_mode",
             default_value="",
             description="Four-wheel-steer pattern override (R5.6): ackermann, "
-                        "in_phase, crab or pivot.  Empty keeps robots.yaml."),
+                        "in_phase, crab, pivot or swerve.  Empty keeps robots.yaml."),
         DeclareLaunchArgument(
             "mode",
             default_value="nav",

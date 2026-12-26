@@ -155,6 +155,13 @@ def test_four_wheel_and_mecanum_bases_get_their_own_yaw_limits():
     assert mecanum[1] == pytest.approx(2.5)
     assert mecanum[3] == pytest.approx(0.5)
 
+    # A swerve base (PR2) turns on the spot too, whatever its wheelbase.
+    swerve = limits_from_drive({"type": "four_wheel_steer", "steering_mode": "swerve",
+                                "max_speed": 0.3, "max_accel": 0.25, "max_steer": 3.14159,
+                                "wheelbase": 0.4492, "max_angular_speed": 0.4,
+                                "max_angular_accel": 0.4})
+    assert swerve[1] == pytest.approx(0.4)
+
     # A mecanum base with no declared yaw limit falls back rather than failing.
     assert limits_from_drive({"type": "mecanum", "max_speed": 1.0})[1] == 1.0
 
