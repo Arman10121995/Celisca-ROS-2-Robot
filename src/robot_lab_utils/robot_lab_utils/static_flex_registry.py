@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import xml.etree.ElementTree as ET
 
 
 LIBRARY = 'libmujoco.so.3.12.0'
@@ -17,6 +18,13 @@ def _root():
 
 def _hash(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _mesh_hashes(world):
+    """Cover referenced files too, including a symlink retargeted after registration."""
+    root = ET.parse(world).getroot()
+    names = {node.attrib['file'] for node in root.findall('asset/mesh[@file]')}
+    return {name: _hash(world.parent / name) for name in sorted(names)}
 
 
 def _receipt(world):
@@ -48,7 +56,7 @@ def register(world, comparison):
     library = _check_library(matches.pop())
     path.parent.mkdir(parents=True, exist_ok=True)
     record = dict(probe=comparison, library=str(library), library_sha256=_hash(library),
-                  world_sha256=_hash(world), map=world.stem)
+                  world_sha256=_hash(world), mesh_sha256=_mesh_hashes(world), map=world.stem)
     with tempfile.NamedTemporaryFile('w', dir=path.parent, delete=False) as handle:
         json.dump(record, handle, indent=2, allow_nan=False)
     os.replace(handle.name, path)
@@ -68,9 +76,10 @@ def environment(robot, xml, inherited):
         record = json.loads(_receipt(world.stem).read_text())
         library = _check_library(Path(record['library']))
         if (record['map'] != world.stem or record['world_sha256'] != _hash(world)
+                or record['mesh_sha256'] != _mesh_hashes(world)
                 or record['library_sha256'] != _hash(library)):
-            raise ValueError('The world XML or engine changed')
-    except (OSError, KeyError, TypeError, ValueError) as exc:
+            raise ValueError('The world XML, a linked mesh or the engine changed')
+    except (OSError, KeyError, TypeError, ValueError, ET.ParseError) as exc:
         raise ValueError('Run the static flex comparison with --register again: ' + str(exc)) from exc
     directories = [str(library.parent)]
     if inherited.get('LD_LIBRARY_PATH'):

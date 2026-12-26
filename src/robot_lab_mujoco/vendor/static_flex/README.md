@@ -103,14 +103,33 @@ LD_LIBRARY_PATH="$out/build/lib:$LD_LIBRARY_PATH" \
 
 Registration requires at least 400 steps, confirmed reuse after each
 initialization and real mesh contacts. It records the actual library from
-the Linux process mappings, the world XML and their hashes in
+the Linux process mappings, the world XML, linked mesh names and their hashes in
 `$ROBOT_LAB_RUNTIME_ROOT/static-flex/<map>.json`. Keep the library in
-the SSD runtime store. Repeat the comparison after changing linked meshes,
-which can change independently of the XML.
+the SSD runtime store. Repeat the comparison for an older receipt or
+after changing the XML, a linked mesh or the private library. The probe
+converts Collada files with the same mesh staging code as the simulator.
 
 Choose **Labbot** or **Bumperbot**, **MuJoCo** and the corresponding world.
 Under **Options**, select **Reuse static MuJoCo meshes (experimental)**.
 The launch command adds `static_flex_engine:=true`. Only the MuJoCo
-spawner receives the private library path. The launch checks the world XML
+spawner receives the private library path. The launch checks the XML, mesh
 and library hashes and stops if either has changed. A probe does not
 qualify the robot for navigation. Clear the checkbox to run normally.
+
+## Time a moving mission
+
+With the qualification lock held, choose a fresh SSD output path and
+an isolated ROS domain. For example, after registering CELISCA floor 1, run
+
+```bash
+out="$ROBOT_LAB_RUNTIME_ROOT/p4-labbot-$(date +%s).json"
+EXTRA_BAG_TOPICS="/cmd_vel /clock" bash scripts/sim_nav_mission.sh \
+  mujoco labbot celisca_floor_1 "$out" static_flex_engine:=true profile_period_s:=10.0
+python3 scripts/nav_clock_window.py "$out.tf.bag"
+```
+
+Check the mission steps in the JSON file and increasing
+`static_flex_reuses_total` in the launch log separately. The clock tool
+compares simulated seconds with bag receipt time from the first to last
+nonzero velocity command, including stops. It excludes warm-up and shutdown.
+A real-time clock alone cannot establish that the robot reached its goals.

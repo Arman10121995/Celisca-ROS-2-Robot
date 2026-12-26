@@ -10,7 +10,9 @@ from robot_lab_utils import static_flex_registry as registry
 def test_private_engine_bound_to_compared_map_and_library(tmp_path, monkeypatch):
     monkeypatch.setenv('ROBOT_LAB_RUNTIME_ROOT', str(tmp_path))
     xml = tmp_path/'celisca_floor_1.xml'
-    xml.write_text('<mujoco/>')
+    mesh = tmp_path/'floor.obj'
+    mesh.write_text('v 0 0 0')
+    xml.write_text('<mujoco><asset><mesh file="floor.obj"/></asset></mujoco>')
     private = tmp_path/'private build'/registry.LIBRARY
     private.parent.mkdir()
     private.write_bytes(b'engine')
@@ -33,7 +35,7 @@ def test_private_engine_bound_to_compared_map_and_library(tmp_path, monkeypatch)
     env = registry.environment('labbot', xml, inherited)
     assert env == {'ROBOT_LAB_STATIC_FLEX': '1', 'LD_LIBRARY_PATH': str(private.parent)+':/old'}
     assert inherited == {'LD_LIBRARY_PATH': '/old'}
-    for path in (xml, private):
+    for path in (xml, mesh, private):
         data = path.read_bytes()
         path.write_bytes(data+b'changed')
         with pytest.raises(ValueError, match='changed'):
