@@ -911,8 +911,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   Nav2 must carry the block through a door. On 12-27 Stretch 3 passed 2/3 on PyBullet and 2/3
   on Isaac; both failures stopped in front of the door, where the local planner scores standing
   still best. TIAGo passed 0/9: the second room was too small for its turn, so the drop table
-  now stands 0.4 m further back. Next: a path-following controller for Stretch 3, then a new
-  round ([results](docs/status/evidence/r59-rooms-fetch-2026-12-26/README.md)).
+  now stands 0.4 m further back ([results](docs/status/evidence/r59-rooms-fetch-2026-12-26/README.md)).
+  Both robots now follow the path with Regulated Pure Pursuit; a round of 15 fetches and 15
+  `nav_obstacle` missions is queued ([criteria](docs/status/evidence/r59-rooms-rpp-2026-12-27/README.md)).
   [Receipt](docs/status/evidence/r59-stretch-grasp-2026-12-19/README.md#nav2-transit-in-a-walled-lab-33-pybullet-33-isaac-resultsfetch-nav2-walled).
 - **Have:** native Stretch / Stretch 3 navigation plus taught articulation
   (`native_mobile_control.py`, `native_mobile_workflow.launch.py`,

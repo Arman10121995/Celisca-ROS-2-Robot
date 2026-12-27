@@ -156,6 +156,13 @@ Short legs can stay on direct drive. In that case the panel reports
 the panel stays in **stopping** until the previous action ends, including
 when its acceptance arrives after Stop.
 
+The map `mobile_fetch_lab_rooms` puts the drop table in a second room behind a
+1.0 m doorway. TIAGo has not completed this carry yet: 0 of 9 rounds, because
+the room was too small for its turn. The room is now larger and TIAGo follows
+the path with another controller; the next round is queued
+([first round](../status/evidence/r59-rooms-fetch-2026-12-26/README.md),
+[next round](../status/evidence/r59-rooms-rpp-2026-12-27/README.md)).
+
 ## What stays original, and what the lab supplies
 
 | Part | Contract |

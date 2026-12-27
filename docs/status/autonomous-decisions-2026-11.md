@@ -687,3 +687,4 @@ choices.
 | 12-27 | R3.6 | The arm hold stays on Isaac although it helps only the PR2 | It can only allow more motion than before, a commanded arm still stops the base, and the PR2 went from 56 to 99 % of its speed |
 | 12-27 | R3.6 | PR2 casters turn to ±270° and Isaac's controller waits for the measured angle | At ±180° a caster rolling backwards straight ahead stood on its limit and swung round; the commanded angle ran ahead of the real one |
 | 12-27 | V13 | CELISCA walls get both faces on Gazebo at launch instead of repaired meshes | The stored meshes are pinned by tests and used by three other simulators, which do not need the change |
+| 12-27 | R5.9 | Stretch 3 and TIAGo use Regulated Pure Pursuit, 0.75 m inflation and 0.2 rad/s for the turn at the goal | DWB stops before the doorway from some starts whatever the inflation; pure pursuit does not slow down before the goal heading, so 0.4 rad/s would end 7 to 10 degrees past it |

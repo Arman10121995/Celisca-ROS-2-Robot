@@ -516,6 +516,10 @@ robots:
   # the 800 N/m finger servo is the 16 N source effort limit, the force of
   # the grasp itself (4 N let a 100 g block creep in MuJoCo).
   asset_pal_tiago:
+    # DWB can stop in front of a doorway: it ignores walls in the distance to
+    # the goal (docs/status/evidence/r59-rooms-rpp-2026-12-27).
+    default_algorithms:
+      local_planning: pure_pursuit
     drive:
       # The wheel joints carry 2 N*m of dry friction. Gain 10 asked for about
       # that much on a 0.1 rad/s turn, which then reached 0.03 rad/s.
@@ -1307,6 +1311,9 @@ robots:
   # the base stays where it was spawned). The TCP is the source
   # link_grasp_center: 0.251 m along the wrist roll axis.
   asset_hello_stretch3:
+    # As for asset_pal_tiago: DWB stopped in front of the doorway.
+    default_algorithms:
+      local_planning: pure_pursuit
     pick_place:
       arm_joints: [joint_lift, joint_arm_l3, joint_wrist_yaw, joint_wrist_pitch, joint_wrist_roll]
       finger_joints: [joint_gripper_finger_right]

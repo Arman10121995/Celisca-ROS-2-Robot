@@ -2,7 +2,8 @@
 
 Four of 15 rounds passed (December 27, 2026). Stretch 3 carried the block
 through the door in 4 of 6 rounds. TIAGo never started the carry, 0 of 9.
-Both causes are known, and a new round is needed after the fixes.
+Both causes are known. The fixes are in code and the
+[next round](../r59-rooms-rpp-2026-12-27/README.md) is queued.
 
 `mobile_fetch_lab_rooms` has two rooms joined by a 1.0 m doorway. The object
 table is in one room and the drop table in the other. Nav2 must therefore carry
