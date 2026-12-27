@@ -1,0 +1,391 @@
+{
+ "phases": [
+  {
+   "joint": "head_pan_joint",
+   "out": {
+    "target": 0.5,
+    "settled_s": 1.52,
+    "steady_error_rad": 0.0291,
+    "base_inhibited_seen": true,
+    "final": 0.5
+   },
+   "back": {
+    "target": -0.0,
+    "settled_s": 1.58,
+    "steady_error_rad": 0.0144,
+    "base_inhibited_seen": true,
+    "final": 0.0
+   },
+   "passed": true
+  },
+  {
+   "joint": "head_tilt_joint",
+   "out": {
+    "target": 0.5,
+    "settled_s": 1.51,
+    "steady_error_rad": 0.009,
+    "base_inhibited_seen": true,
+    "final": 0.5
+   },
+   "back": {
+    "target": 0.0,
+    "settled_s": 1.51,
+    "steady_error_rad": 0.0136,
+    "base_inhibited_seen": true,
+    "final": 0.0
+   },
+   "passed": true
+  },
+  {
+   "joint": "l_elbow_flex_joint",
+   "out": {
+    "target": -1.25,
+    "settled_s": 1.45,
+    "steady_error_rad": 0.0109,
+    "base_inhibited_seen": true,
+    "final": -1.25
+   },
+   "back": {
+    "target": -1.75,
+    "settled_s": 1.51,
+    "steady_error_rad": 0.0022,
+    "base_inhibited_seen": true,
+    "final": -1.75
+   },
+   "passed": true
+  },
+  {
+   "joint": "l_gripper_l_finger_joint",
+   "out": {
+    "target": 0.274,
+    "settled_s": 0.79,
+    "steady_error_rad": 0.0106,
+    "base_inhibited_seen": true,
+    "final": 0.274
+   },
+   "back": {
+    "target": 0.0,
+    "settled_s": 0.79,
+    "steady_error_rad": 0.0106,
+    "base_inhibited_seen": true,
+    "final": -0.0
+   },
+   "passed": true
+  },
+  {
+   "joint": "l_shoulder_lift_joint",
+   "out": {
+    "target": 1.3463,
+    "settled_s": 0.06,
+    "steady_error_rad": 0.0011,
+    "base_inhibited_seen": true,
+    "final": 1.3463
+   },
+   "back": {
+    "target": 1.34,
+    "settled_s": 0.06,
+    "steady_error_rad": 0.0063,
+    "base_inhibited_seen": true,
+    "final": 1.34
+   },
+   "passed": true
+  },
+  {
+   "joint": "l_shoulder_pan_joint",
+   "out": {
+    "target": 1.8,
+    "settled_s": 1.46,
+    "steady_error_rad": 0.026,
+    "base_inhibited_seen": true,
+    "final": 1.8
+   },
+   "back": {
+    "target": 1.3,
+    "settled_s": 1.46,
+    "steady_error_rad": 0.0135,
+    "base_inhibited_seen": true,
+    "final": 1.3
+   },
+   "passed": true
+  },
+  {
+   "joint": "l_upper_arm_roll_joint",
+   "out": {
+    "target": 1.86,
+    "settled_s": 3.82,
+    "steady_error_rad": 0.0296,
+    "base_inhibited_seen": true,
+    "final": 1.8381
+   },
+   "back": {
+    "target": 1.36,
+    "settled_s": 1.51,
+    "steady_error_rad": 0.0021,
+    "base_inhibited_seen": true,
+    "final": 1.36
+   },
+   "passed": true
+  },
+  {
+   "joint": "l_wrist_flex_joint",
+   "out": {
+    "target": -0.8,
+    "settled_s": 1.52,
+    "steady_error_rad": 0.0145,
+    "base_inhibited_seen": true,
+    "final": -0.8
+   },
+   "back": {
+    "target": -1.3,
+    "settled_s": 1.45,
+    "steady_error_rad": 0.02,
+    "base_inhibited_seen": true,
+    "final": -1.3
+   },
+   "passed": true
+  },
+  {
+   "joint": "laser_tilt_mount_joint",
+   "out": {
+    "target": 0.5,
+    "settled_s": 1.82,
+    "steady_error_rad": 0.0217,
+    "base_inhibited_seen": true,
+    "final": 0.4996
+   },
+   "back": {
+    "target": -0.0,
+    "settled_s": 1.82,
+    "steady_error_rad": 0.0228,
+    "base_inhibited_seen": true,
+    "final": 0.0004
+   },
+   "passed": true
+  },
+  {
+   "joint": "r_elbow_flex_joint",
+   "out": {
+    "target": -1.25,
+    "settled_s": 1.45,
+    "steady_error_rad": 0.0096,
+    "base_inhibited_seen": true,
+    "final": -1.25
+   },
+   "back": {
+    "target": -1.75,
+    "settled_s": 1.51,
+    "steady_error_rad": 0.0022,
+    "base_inhibited_seen": true,
+    "final": -1.75
+   },
+   "passed": true
+  },
+  {
+   "joint": "r_gripper_l_finger_joint",
+   "out": {
+    "target": 0.274,
+    "settled_s": 0.79,
+    "steady_error_rad": 0.019,
+    "base_inhibited_seen": true,
+    "final": 0.274
+   },
+   "back": {
+    "target": 0.0,
+    "settled_s": 0.79,
+    "steady_error_rad": 0.019,
+    "base_inhibited_seen": true,
+    "final": 0.0
+   },
+   "passed": true
+  },
+  {
+   "joint": "r_shoulder_lift_joint",
+   "out": {
+    "target": 1.3463,
+    "settled_s": 0.06,
+    "steady_error_rad": 0.0034,
+    "base_inhibited_seen": true,
+    "final": 1.3463
+   },
+   "back": {
+    "target": 1.34,
+    "settled_s": 0.06,
+    "steady_error_rad": 0.0007,
+    "base_inhibited_seen": true,
+    "final": 1.34
+   },
+   "passed": true
+  },
+  {
+   "joint": "r_shoulder_pan_joint",
+   "out": {
+    "target": -1.8,
+    "settled_s": 1.51,
+    "steady_error_rad": 0.0074,
+    "base_inhibited_seen": true,
+    "final": -1.8
+   },
+   "back": {
+    "target": -1.3,
+    "settled_s": 1.45,
+    "steady_error_rad": 0.0135,
+    "base_inhibited_seen": true,
+    "final": -1.3
+   },
+   "blocked_direction": {
+    "target": -0.8,
+    "reached": -0.9815
+   },
+   "passed": true
+  },
+  {
+   "joint": "r_upper_arm_roll_joint",
+   "out": {
+    "target": -0.86,
+    "settled_s": 1.51,
+    "steady_error_rad": 0.0037,
+    "base_inhibited_seen": true,
+    "final": -0.8605
+   },
+   "back": {
+    "target": -1.36,
+    "settled_s": 1.51,
+    "steady_error_rad": 0.0055,
+    "base_inhibited_seen": true,
+    "final": -1.36
+   },
+   "passed": true
+  },
+  {
+   "joint": "r_wrist_flex_joint",
+   "out": {
+    "target": -0.8,
+    "settled_s": 1.45,
+    "steady_error_rad": 0.02,
+    "base_inhibited_seen": true,
+    "final": -0.8
+   },
+   "back": {
+    "target": -1.3,
+    "settled_s": 1.51,
+    "steady_error_rad": 0.0105,
+    "base_inhibited_seen": true,
+    "final": -1.3
+   },
+   "passed": true
+  },
+  {
+   "joint": "torso_lift_joint",
+   "out": {
+    "target": 0.215,
+    "settled_s": 10.56,
+    "steady_error_rad": 0.0298,
+    "base_inhibited_seen": true,
+    "final": 0.1982
+   },
+   "back": {
+    "target": 0.05,
+    "settled_s": 9.4,
+    "steady_error_rad": 0.0292,
+    "base_inhibited_seen": true,
+    "final": 0.0662
+   },
+   "passed": true
+  }
+ ],
+ "passed": true,
+ "joints": [
+  "head_pan_joint",
+  "head_tilt_joint",
+  "l_elbow_flex_joint",
+  "l_gripper_l_finger_joint",
+  "l_shoulder_lift_joint",
+  "l_shoulder_pan_joint",
+  "l_upper_arm_roll_joint",
+  "l_wrist_flex_joint",
+  "laser_tilt_mount_joint",
+  "r_elbow_flex_joint",
+  "r_gripper_l_finger_joint",
+  "r_shoulder_lift_joint",
+  "r_shoulder_pan_joint",
+  "r_upper_arm_roll_joint",
+  "r_wrist_flex_joint",
+  "torso_lift_joint"
+ ],
+ "initial": {
+  "head_pan_joint": -0.0,
+  "head_tilt_joint": 0.0,
+  "l_elbow_flex_joint": -1.75,
+  "l_gripper_l_finger_joint": 0.0,
+  "l_shoulder_lift_joint": 1.34,
+  "l_shoulder_pan_joint": 1.3,
+  "l_upper_arm_roll_joint": 1.36,
+  "l_wrist_flex_joint": -1.3,
+  "laser_tilt_mount_joint": -0.0,
+  "r_elbow_flex_joint": -1.75,
+  "r_gripper_l_finger_joint": 0.0,
+  "r_shoulder_lift_joint": 1.34,
+  "r_shoulder_pan_joint": -1.3,
+  "r_upper_arm_roll_joint": -1.36,
+  "r_wrist_flex_joint": -1.3,
+  "torso_lift_joint": 0.05
+ },
+ "rate_phases": [
+  {
+   "joint": "l_forearm_roll_joint",
+   "commanded": 0.3,
+   "forward": 0.3034,
+   "stopped": 0.0071,
+   "backward": -0.2929,
+   "stopped_again": 0.0058,
+   "passed": true
+  },
+  {
+   "joint": "l_wrist_roll_joint",
+   "commanded": 0.3,
+   "forward": 0.2958,
+   "stopped": -0.0002,
+   "backward": -0.2842,
+   "stopped_again": -0.0003,
+   "passed": true
+  },
+  {
+   "joint": "r_forearm_roll_joint",
+   "commanded": 0.3,
+   "forward": 0.2939,
+   "stopped": -0.0006,
+   "backward": -0.3003,
+   "stopped_again": -0.0054,
+   "passed": true
+  },
+  {
+   "joint": "r_wrist_roll_joint",
+   "commanded": 0.3,
+   "forward": 0.2979,
+   "stopped": 0.0002,
+   "backward": -0.2958,
+   "stopped_again": 0.0003,
+   "passed": true
+  }
+ ],
+ "stop": {
+  "joint": "head_pan_joint",
+  "start": -1.8064480159472696e-07,
+  "before_stop": 0.15684113644432762,
+  "held_at": 0.1639,
+  "target_was": 1.5,
+  "drift_after_rad": 0.0001,
+  "passed": true
+ },
+ "watchdog": {
+  "joint": "head_pan_joint",
+  "start": 0.16379588382297308,
+  "before_timeout": 0.07422898819136362,
+  "held_at": -0.1063,
+  "target_was": -2.957,
+  "drift_after_rad": 0.0001,
+  "status": "heartbeat absent; holding measured articulation",
+  "passed": true
+ },
+ "final_error_rad": 0.0
+}

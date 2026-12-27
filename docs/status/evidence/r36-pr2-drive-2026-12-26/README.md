@@ -1,9 +1,9 @@
 # PR2 on its driven casters (R3.6)
 
-**State on December 26, 2026: driving works on MuJoCo, PyBullet and Isaac.
-Navigation passed 3 of 3 on Isaac. On MuJoCo and PyBullet it has to be
-repeated, because the robot's navigation settings were not installed at first.
-The wrist rolls failed on MuJoCo. The repeat is queued.**
+**State on December 27, 2026: the PR2 drives, navigates and moves all 20 lab
+joints on MuJoCo, PyBullet and Isaac. The repeat passed everything it covered.
+One thing is open: on Isaac the base reaches only about half the commanded
+speed. The fix for that has its own queued round.**
 
 `asset_pr2_drive` drives the Willow Garage PR2. Each of its four casters turns
 about a vertical axis and carries two driven wheels, so the base moves in any
@@ -100,3 +100,28 @@ Two things change:
   the forearms and 0.02 kg·m² for the wrists. The source states none, so these
   are the lab's estimates. Hand-stepped tests in several arm postures then
   follow the command both ways.
+
+## Repeat, December 27
+
+Every check passed, at revision `f921b646`. Reports are in
+[results/repeat/](results/repeat/).
+
+| | MuJoCo | PyBullet | Isaac |
+|---|---|---|---|
+| Probe | pass | not repeated | not planned |
+| Arm screen, 20 joints | pass | not repeated | pass |
+| Drive check | pass | not repeated | not repeated |
+| Missions on `nav_obstacle` | **3 of 3** | **3 of 3** | not repeated |
+
+**Missions.** The largest true error of a goal was 0.16 m on MuJoCo and 0.11 m
+on PyBullet, with a limit of 0.25 m. After a cancel the robot stopped within
+0.8 s.
+
+**Roll joints.** All four now turn at the commanded 0.3 rad/s on MuJoCo, within
+0.02 rad/s, in both directions. On Isaac they reach 0.16 to 0.18 rad/s, as in
+the first round. The screen divides by wall-clock time and Isaac runs slower
+than the wall clock, so these two numbers do not give the true joint speed. The
+screen's limits allow for that.
+
+**Speed.** The drive check on MuJoCo reached 0.232 of 0.24 m/s forward and
+0.231 of 0.3 m/s sideways, the same as before.

@@ -284,12 +284,13 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     `asset_pr2_drive`, also drives: four steered casters with two wheels each
     move it in any direction on MuJoCo, PyBullet and Isaac. Its shoulder lifts
     get 80 instead of 30 N·m, because the source leaves out the springs that
-    carry the arms. First round: it drives on all three; missions passed 3 of
-    3 on Isaac, 2 of 3 on PyBullet and 0 of 3 on MuJoCo. The four failures ran
-    without its navigation settings, which were not installed. The wrist rolls
-    failed on MuJoCo and are changed. On Isaac it reaches about half the
-    commanded speed, because its swaying arms kept stopping the base; TIAGo
-    has the same fault. That is changed. Repeats are queued
+    carry the arms. It drives, moves all 20 joints and passed 3 of 3 missions
+    on each of the three (December 27). Four missions of the first round
+    failed without its navigation settings, which were not installed; the
+    wrist rolls failed on MuJoCo until their servo was softened. On Isaac it
+    reaches about half the commanded speed, because its swaying arms kept
+    stopping the base; TIAGo has the same fault. That is changed and its
+    round is queued
     ([results](docs/status/evidence/r36-pr2-drive-2026-12-26/README.md),
     [Isaac cause](docs/status/evidence/r36-isaac-drive-hold-2026-12-26/README.md)).
   - **R2:** three upper-body models get servos on 18 joints each. The waist

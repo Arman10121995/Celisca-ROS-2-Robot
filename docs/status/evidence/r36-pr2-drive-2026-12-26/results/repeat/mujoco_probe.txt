@@ -1,0 +1,37 @@
+[INFO] [1798366048.187463206] [mujoco_spawner]: Drive: four_wheel_steer, wheels ['fl_caster_l_wheel_joint', 'fr_caster_l_wheel_joint', 'bl_caster_l_wheel_joint', 'br_caster_l_wheel_joint', 'fl_caster_r_wheel_joint', 'fr_caster_r_wheel_joint', 'bl_caster_r_wheel_joint', 'br_caster_r_wheel_joint'], steering ['fl_caster_rotation_joint', 'fr_caster_rotation_joint', 'bl_caster_rotation_joint', 'br_caster_rotation_joint']
+[INFO] [1798366048.708803670] [mujoco_spawner]: MuJoCo: 47 collision proxy geom(s) moved to group 3 (viewer Rendering tab to show them).
+[WARN] [1798366048.725917989] [mujoco_spawner]: MuJoCo: excluded 20 self-contact pair(s) that interpenetrate at the rest pose: asset_pr2_drive_base/bl_caster_l_wheel_link, asset_pr2_drive_base/bl_caster_r_wheel_link, asset_pr2_drive_base/br_caster_l_wheel_link, asset_pr2_drive_base/br_caster_r_wheel_link, asset_pr2_drive_base/fl_caster_l_wheel_link, asset_pr2_drive_base/fl_caster_r_wheel_link, asset_pr2_drive_base/fr_caster_l_wheel_link, asset_pr2_drive_base/fr_caster_r_wheel_link, asset_pr2_drive_base/l_shoulder_pan_link, asset_pr2_drive_base/r_shoulder_pan_link, l_forearm_roll_link/l_upper_arm_roll_link, l_forearm_roll_link/l_wrist_roll_link, l_gripper_l_finger_tip_link/l_gripper_r_finger_tip_link, l_shoulder_lift_link/torso_lift_link, l_shoulder_pan_link/l_upper_arm_roll_link, r_forearm_roll_link/r_upper_arm_roll_link, r_forearm_roll_link/r_wrist_roll_link, r_gripper_l_finger_tip_link/r_gripper_r_finger_tip_link, r_shoulder_lift_link/torso_lift_link, r_shoulder_pan_link/r_upper_arm_roll_link
+[INFO] [1798366048.728713287] [mujoco_spawner]: MuJoCo URDF import OK (all meshes staged).
+[INFO] [1798366048.765596904] [mujoco_spawner]: MuJoCo wheel control uses implicitfast integration
+[INFO] [1798366048.771312397] [mujoco_spawner]: Joints: ['fl_caster_rotation_joint', 'fl_caster_l_wheel_joint', 'fl_caster_r_wheel_joint', 'fr_caster_rotation_joint', 'fr_caster_l_wheel_joint', 'fr_caster_r_wheel_joint', 'bl_caster_rotation_joint', 'bl_caster_l_wheel_joint', 'bl_caster_r_wheel_joint', 'br_caster_rotation_joint', 'br_caster_l_wheel_joint', 'br_caster_r_wheel_joint', 'torso_lift_joint', 'head_pan_joint', 'head_tilt_joint', 'laser_tilt_mount_joint', 'r_shoulder_pan_joint', 'r_shoulder_lift_joint', 'r_upper_arm_roll_joint', 'r_elbow_flex_joint', 'r_forearm_roll_joint', 'r_wrist_flex_joint', 'r_wrist_roll_joint', 'r_gripper_l_finger_joint', 'r_gripper_l_finger_tip_joint', 'r_gripper_r_finger_joint', 'r_gripper_r_finger_tip_joint', 'l_shoulder_pan_joint', 'l_shoulder_lift_joint', 'l_upper_arm_roll_joint', 'l_elbow_flex_joint', 'l_forearm_roll_joint', 'l_wrist_flex_joint', 'l_wrist_roll_joint', 'l_gripper_l_finger_joint', 'l_gripper_l_finger_tip_joint', 'l_gripper_r_finger_joint', 'l_gripper_r_finger_tip_joint']   lw= rw=
+[INFO] [1798366048.772076974] [mujoco_spawner]: Compiled robot mass 265.039280000 kg matches source contract
+[INFO] [1798366048.782759831] [mujoco_spawner]: MuJoCo model loaded: 40 bodies, 39 joints
+[INFO] [1798366048.783359608] [mujoco_spawner]: MuJoCo gui param=False (resolved=False), DISPLAY=:0 -> mode=DIRECT
+[INFO] [1798366048.783858424] [mujoco_spawner]: MuJoCo running headless (gui=False, viewer=True).
+[INFO] [1798366048.784406201] [mujoco_spawner]: MuJoCo spawner running.
+settle          dx +0.000 dy +0.0000 dyaw +0.000 | v +0.0000 +0.0000 wz +0.0001 | tilt 0.0002 peak 0.0002 z -0.0046 | worst joint l_forearm_roll_joint 0.0050
+forward .3      dx +1.278 dy +0.0001 dyaw +0.000 | v +0.2899 +0.0000 wz +0.0000 | tilt 0.0002 peak 0.0002 z -0.0046 | worst joint l_forearm_roll_joint 0.0137
+stop            dx +0.172 dy +0.0000 dyaw +0.000 | v -0.0000 +0.0000 wz +0.0000 | tilt 0.0002 peak 0.0002 z -0.0046 | worst joint l_forearm_roll_joint 0.0173
+back -.2        dx -0.891 dy -0.0000 dyaw +0.000 | v -0.1933 +0.0000 wz -0.0000 | tilt 0.0002 peak 0.0002 z -0.0046 | worst joint l_forearm_roll_joint 0.0264
+stop            dx -0.076 dy -0.0000 dyaw +0.000 | v -0.0000 +0.0000 wz +0.0000 | tilt 0.0002 peak 0.0002 z -0.0046 | worst joint l_forearm_roll_joint 0.0301
+left .2         dx -0.055 dy +0.7287 dyaw +0.035 | v -0.0000 +0.1933 wz +0.0000 | tilt 0.0002 peak 0.0004 z -0.0046 | worst joint l_forearm_roll_joint 0.0398
+stop            dx -0.000 dy +0.0757 dyaw -0.000 | v +0.0000 +0.0000 wz +0.0000 | tilt 0.0002 peak 0.0002 z -0.0046 | worst joint l_forearm_roll_joint 0.0436
+diagonal        dx +0.612 dy -0.6063 dyaw +0.031 | v +0.1450 -0.1450 wz -0.0000 | tilt 0.0002 peak 0.0004 z -0.0046 | worst joint l_forearm_roll_joint 0.0535
+stop            dx +0.060 dy -0.0603 dyaw +0.000 | v -0.0000 +0.0000 wz -0.0000 | tilt 0.0002 peak 0.0002 z -0.0046 | worst joint l_forearm_roll_joint 0.0577
+turn .4         dx +0.026 dy -0.0176 dyaw +1.323 | v -0.0025 +0.0001 wz +0.3767 | tilt 0.0002 peak 0.0004 z -0.0046 | worst joint l_forearm_roll_joint 0.0682
+stop            dx -0.001 dy -0.0001 dyaw +0.183 | v +0.0000 +0.0000 wz -0.0000 | tilt 0.0002 peak 0.0002 z -0.0046 | worst joint l_forearm_roll_joint 0.0724
+curve           dx +0.634 dy +0.4227 dyaw +0.754 | v +0.1939 +0.0441 wz +0.1926 | tilt 0.0002 peak 0.0005 z -0.0046 | worst joint l_forearm_roll_joint 0.0836
+stop            dx +0.077 dy +0.0210 dyaw +0.077 | v -0.0000 -0.0000 wz -0.0000 | tilt 0.0002 peak 0.0002 z -0.0046 | worst joint l_forearm_roll_joint 0.0881
+forward, left   dx +0.546 dy +0.0055 dyaw +0.008 | v +0.2415 -0.0000 wz -0.0000 | tilt 0.0002 peak 0.0005 z -0.0046 | worst joint l_forearm_roll_joint 0.0950
+  to the left   dx +0.218 dy +0.7973 dyaw +0.027 | v -0.0000 +0.1933 wz +0.0000 | tilt 0.0002 peak 0.0005 z -0.0046 | worst joint l_forearm_roll_joint 0.1069
+stop            dx +0.000 dy +0.0757 dyaw -0.000 | v +0.0000 -0.0000 wz +0.0000 | tilt 0.0002 peak 0.0002 z -0.0046 | worst joint l_forearm_roll_joint 0.1116
+arms to work    dx -0.000 dy -0.0000 dyaw +0.000 | v +0.0000 -0.0000 wz +0.0000 | tilt 0.0001 peak 0.0002 z -0.0046 | worst joint l_forearm_roll_joint 0.1236
+drive arms out  dx +0.728 dy +0.0085 dyaw -0.082 | v +0.1933 +0.0000 wz -0.0000 | tilt 0.0001 peak 0.0004 z -0.0046 | worst joint l_forearm_roll_joint 0.1257
+stop            dx +0.076 dy +0.0000 dyaw -0.000 | v +0.0000 -0.0000 wz -0.0000 | tilt 0.0001 peak 0.0001 z -0.0046 | worst joint l_forearm_roll_joint 0.1266
+turn arms out   dx -0.014 dy +0.0031 dyaw +1.556 | v -0.0023 +0.0019 wz +0.3769 | tilt 0.0001 peak 0.0003 z -0.0046 | worst joint l_forearm_roll_joint 0.1288
+stop            dx -0.001 dy +0.0006 dyaw +0.183 | v +0.0000 +0.0000 wz +0.0001 | tilt 0.0001 peak 0.0001 z -0.0046 | worst joint l_forearm_roll_joint 0.1296
+torso up        dx +0.000 dy +0.0001 dyaw +0.001 | v +0.0000 +0.0000 wz +0.0001 | tilt 0.0001 peak 0.0001 z -0.0046 | worst joint l_forearm_roll_joint 0.1377
+drive high      dx +1.169 dy -0.0040 dyaw -0.003 | v +0.2898 +0.0000 wz -0.0000 | tilt 0.0001 peak 0.0002 z -0.0046 | worst joint l_forearm_roll_joint 0.1400
+stop            dx +0.171 dy +0.0000 dyaw -0.000 | v -0.0002 -0.0000 wz -0.0000 | tilt 0.0001 peak 0.0001 z -0.0046 | worst joint l_forearm_roll_joint 0.1410
+fold            dx -0.003 dy -0.0000 dyaw -0.000 | v -0.0002 -0.0000 wz -0.0000 | tilt 0.0002 peak 0.0002 z -0.0046 | worst joint l_forearm_roll_joint 0.1901
+real dt 0.004

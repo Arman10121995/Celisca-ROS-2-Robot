@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+December 27 Claude: **R3.6 the PR2 passed its repeat: it navigates on MuJoCo, PyBullet and Isaac, and all 20 lab joints follow.** With its navigation settings installed it passed 3 of 3 missions on MuJoCo and 3 of 3 on PyBullet, with true errors of at most 0.16 m; Isaac had already passed 3 of 3. The wrist rolls that stood still on MuJoCo now turn at the commanded speed. Still open is the base speed on Isaac, about half of what is commanded; the fix has its own queued round ([results](evidence/r36-pr2-drive-2026-12-26/README.md#repeat-december-27)).
+
 December 27 Claude: **R12 The G1's queued hill training now uses Unitree's own walking rewards.** Its first
 training used the rewards for four-legged robots and never followed a command. The waiting GPU run would have
 used the same ones, so it was replaced before it started. The conditions for going on to the hill missions are
