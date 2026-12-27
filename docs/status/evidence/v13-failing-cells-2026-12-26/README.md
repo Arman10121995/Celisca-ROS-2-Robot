@@ -463,7 +463,18 @@ brings the turning point back to the middle.
 [husky_turn_model.py](husky_turn_model.py), a simplified model of the robot with
 this friction rule, gives 0.18 m per radian at 0.15 rad/s. With a small sideways
 slip in the wheels, a setting that DART supports, the model gives about zero.
-This has not been tried in Gazebo yet.
+
+[run_husky_slip.sh](run_husky_slip.sh) tries this in Gazebo with six slip
+values. Each one uses its own copy of the model, so the installed robot stays as
+it is. The round is queued. Fixed beforehand: I take the smallest value for which
+
+- the sideways movement at 0.15 rad/s is at most 0.03 m per radian in both
+  directions, and no larger than without slip at 0.5 and 1.0 rad/s;
+- the speed straight ahead and in reverse differs by at most 2 % from the run
+  without slip.
+
+If no value does this, the setting is not used. If one does, Husky gets it in its
+generator and drives six new missions with seeds 1 to 6.
 
 ### The position offset stays
 
