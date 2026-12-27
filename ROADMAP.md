@@ -1700,7 +1700,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     worlds gave the lidar nothing to map. The gait workload turns terrain mode on before Arm
     (`qualify_gait_saved_map.py --terrain`, or the **Gait: adapt measured low relief** box in Experiments)
     MuJoCo passed 5 of 5, Isaac 3 of 5, Gazebo 2 of 5, PyBullet 0 of 5. Isaac's start check, the Gazebo hexapod's map
-    heading and the slow final approach are corrected; PyBullet runs at 0.06 times real time on relief and is still open
+    heading and the slow final approach are corrected. PyBullet was slow because the floor, relief and walls collided with
+    each other; a physics step now takes 0.3 to 1.0 ms instead of 15 to 16 ms, and its five cases are queued again
     ([results](docs/status/evidence/r106-gait-terrain-nav-2026-12-26/README.md)).
     **Recovery mission done 2026-11-20:** lateral pushes (60–100 N, 0.3 s, MuJoCo
     base force pulse now in `gait_simulator.launch.py`) trip the octopod's support-loss check, and the bounded recovery

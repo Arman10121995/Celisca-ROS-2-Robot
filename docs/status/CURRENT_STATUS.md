@@ -1,5 +1,11 @@
 # Current Robot Lab status
 
+December 27 Claude: **R10.6 PyBullet is no longer slow on relief.** The six- and eight-legged robots and the
+centipede ran at 0.06 times real time there and failed all five relief goals. The cause was that the floor, the
+relief and the walls collided with each other in every physics step. They no longer do, and a step takes 0.3 to
+1.0 ms instead of 15 to 16 ms. The five goals are queued again
+([measurements](evidence/r106-gait-terrain-nav-2026-12-26/README.md)).
+
 December 27 Claude: **R12 Every four-legged walking policy trained here crouches.** The B2, A1, Go2 and ANYmal
 policies walk at 0.61 to 0.75 of their standing height, while the deployed A1, B2 and Go2 policies walk at 0.87
 or more. The ANYmal has no other walking policy. The trainer now rewards body height for these four robots. The

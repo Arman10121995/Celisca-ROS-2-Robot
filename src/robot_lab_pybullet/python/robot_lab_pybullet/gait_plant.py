@@ -6,6 +6,8 @@ import numpy as np
 
 
 class GaitPlant:
+    LOOSE,ROBOT,STATIC=1,2,4  # collision groups
+
     def __init__(self,sdk,robot,description,config,probes,contacts=None):
         self.p,self.robot=sdk,robot
         self.config=json.loads(config) if isinstance(config,str) else config
@@ -65,16 +67,24 @@ class GaitPlant:
         # the last substep showed 2-4 of the snake's 20 wheels, short of its
         # odometry's three supports (2026-11-20). Contact groups average each
         # substep's normal forces over the publish window instead.
-        self.averaged=bool(contacts);self.window={};self.window_steps=0        # Keep ordinary collisions (mask 1) while excluding the whole robot
-        # from the terrain ray's mask 1. Stepping through a hollow trunk in
-        # millimetres is neither reliable nor a range observation.
+        self.averaged=bool(contacts);self.window={};self.window_steps=0
+        # The robot does not touch itself, and the terrain ray leaves it out:
+        # stepping through a hollow trunk in millimetres is neither reliable
+        # nor a range observation. The world's static bodies do not touch each
+        # other either. Sharing one group, they did, and Bullet searched the
+        # relief's triangles for contacts with the ground plane and the walls
+        # in every step (2026-12-27). Every mask keeps bit 1, the group of
+        # Bullet's own rays, or the lidar would miss the body.
         for body_index in range(sdk.getNumBodies()):
             body=sdk.getBodyUniqueId(body_index)
             if body!=robot:
-                for link in range(-1,sdk.getNumJoints(body)):
-                    sdk.setCollisionFilterGroupMask(body,link,collisionFilterGroup=1,collisionFilterMask=3)
+                links=range(-1,sdk.getNumJoints(body))
+                fixed=all(sdk.getDynamicsInfo(body,link)[0]==0. for link in links)
+                for link in links:
+                    sdk.setCollisionFilterGroupMask(body,link,collisionFilterGroup=self.STATIC if fixed else self.LOOSE,
+                        collisionFilterMask=self.LOOSE|self.ROBOT|(0 if fixed else self.STATIC))
         for index in range(-1,sdk.getNumJoints(robot)):
-            sdk.setCollisionFilterGroupMask(robot,index,collisionFilterGroup=2,collisionFilterMask=1)
+            sdk.setCollisionFilterGroupMask(robot,index,collisionFilterGroup=self.ROBOT,collisionFilterMask=self.LOOSE|self.STATIC)
 
     def seed(self):
         """Initial/reset-only joint placement; never called in the motion loop."""
@@ -107,7 +117,7 @@ class GaitPlant:
 
     def ray(self,origin,length):
         finish=np.asarray(origin)-[0.,0.,length]
-        hit=self.p.rayTest(np.asarray(origin).tolist(),finish.tolist(),collisionFilterMask=1)[0]
+        hit=self.p.rayTest(np.asarray(origin).tolist(),finish.tolist(),collisionFilterMask=self.LOOSE|self.STATIC)[0]
         return float(origin[2]-hit[3][2]) if hit[0]>=0 and hit[0]!=self.robot else None
 
     def align(self,reference):

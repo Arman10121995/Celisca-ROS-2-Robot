@@ -1,9 +1,9 @@
 # Multi-leg saved-map goals on uneven ground (R10.6)
 
 **State on December 27, 2026: 10 of 20 cases passed in the first full round.**
-MuJoCo passed 5 of 5, Isaac 3 of 5, Gazebo 2 of 5 and PyBullet 0 of 5. Three
-causes are corrected in the code and a third round is queued. PyBullet is still
-too slow on relief. Implemented, experimental.
+MuJoCo passed 5 of 5, Isaac 3 of 5, Gazebo 2 of 5 and PyBullet 0 of 5. The
+causes found on Isaac, Gazebo and PyBullet are corrected in the code, and a
+third round of all 20 cases is queued. Implemented, experimental.
 
 The gait adapts each foot to the measured ground, but no multi-leg robot had
 mapped and navigated on relief. The open relief worlds gave the lidar nothing
@@ -98,17 +98,39 @@ slowed the robot down over the whole last metre. The walkers now slow down over
 the last 0.2 m. This may not be enough within 600 s. The time limit stays.
 
 **PyBullet.** It ran at 0.06 times real time on relief, against 0.36 to 0.69 on
-flat floors. `run_step_cost.sh` is queued to find out which part of a physics
-step costs the time.
+flat floors. The cause was not the robot. The lab puts the ground plane, the
+relief and the walls in the world as separate static bodies, and the gait
+plant's collision filter let them collide with each other. Bullet then searched
+the relief's triangles against the plane and the walls in every step. Static
+bodies now have a collision group of their own and only meet the robot and
+loose objects. One 1 ms physics step of a standing robot, timed in the rooms:
+
+| Room | Robot | Before | After |
+|---|---|---|---|
+| 8 mm | hexapod | 14.8 ms | 0.33 ms |
+| 8 mm | octopod | 14.8 ms | 0.58 ms |
+| 40 mm | octopod | 15.8 ms | 0.47 ms |
+| 40 mm | centipede | 16.2 ms | 1.00 ms |
+
+Before, there were 68 contacts between static bodies; now there are none. The
+number of robot contacts and the standing height did not change. These are step
+times without ROS, sensors or cameras, so the full simulation will be slower.
+An earlier measurement ([`pybullet-step-cost.json`](step_cost/pybullet-step-cost.json))
+had only the relief under the robot, and there a step cost 0.4 to 1.3 ms with or
+without relief.
 
 ## Third round (queued)
 
 `FLAT=3 run_all.sh mujoco gazebo isaac` repeats those 15 cases with the three
 corrections, then three saved-map goals of the hexapod on Gazebo's flat floor.
-The pass limits and time limits are unchanged, and every case counts. PyBullet
-follows once it is faster.
+The pass limits and time limits are unchanged, and every case counts. The five
+PyBullet cases follow with `run_all.sh pybullet`.
 
 ## Reproduce
 
 `run_all.sh [mujoco pybullet gazebo isaac]` runs the rounds under the physics
 lock. Output goes to `/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261227-r3`.
+
+`static_contacts.py <empty folder> <old gait_plant.py>` repeats the step-time
+table ([data](step_cost/static-contacts.json)). The old file comes from
+`git show 05f4221c:src/robot_lab_pybullet/python/robot_lab_pybullet/gait_plant.py`.
