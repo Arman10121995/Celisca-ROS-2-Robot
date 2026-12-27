@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REL = 'docs/status/evidence/v13-failing-cells-2026-12-26'
 DATE = '2026-12-26'
 LATER = {'map_b2_nav': '2026-12-27', 'tiago_gain_nav': '2026-12-27'}
-QUEUED = ('turtlebot_nav', 'office_amcl', 'vacuum_backoff', 'b2_amcl_odometry')   # dated by their last run
+QUEUED = ('turtlebot_nav', 'office_amcl', 'office_panels', 'vacuum_backoff', 'b2_amcl_odometry')   # dated by their last run
 CALIBRATION_FILES = [
     'scripts/r7_2_calibration_room_check.sh', 'scripts/r7_2_calibration_room_check.py',
     'src/robot_lab_algorithms/robot_lab_algorithms/camera_calibration.py',
@@ -66,6 +66,9 @@ REPEATS += tuple(
     for folder, first, limits, extra in (
         ('office_amcl', 'office_nav',
          ['Six seeds on Gazebo, three on MuJoCo and one on each other simulator', 'The final heading is not scored'],
+         'src/robot_lab_localization/config/robots/bumperbot/simple_office.yaml'),
+        ('office_panels', 'office_nav',
+         ['Six seeds on Gazebo, three on MuJoCo and Isaac and one on PyBullet', 'The final heading is not scored'],
          'src/robot_lab_localization/config/robots/bumperbot/simple_office.yaml'),
         ('vacuum_backoff', 'vacuum', limits,
          'src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/vacuum_cleaner.py'))

@@ -18,7 +18,7 @@
   ],
   "mesh_mask_cells": 192,
   "collision_count": 0,
-  "projection_recipe": "complete-static-height-slice-v5",
+  "projection_recipe": "complete-static-height-slice-v6",
   "terrain_slice_polygons": 0,
   "heightfield_count": 0,
   "resolution_m": 0.05,
@@ -37,8 +37,9 @@
   "limits": "Static height slice, conservative AABB checks; heightmap cells are solid at or above the slice, so a multilevel terrain is not fully represented; preview is not navigation qualification",
   "output_yaml": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/repeats/map/simple_office-20261226-203131-e6ebdd/simple_office.yaml",
   "free_cells": 25091,
-  "occupied_cells": 133,
-  "unknown_cells": 312,
+  "occupied_cells": 192,
+  "unknown_cells": 253,
+  "hidden_surface_cells": 59,
   "shape": [
     168,
     152
@@ -54,6 +55,6 @@
   "seed_region": 1,
   "artifact_sha256": {
     ".yaml": "34fd1e381176a9645caad79e90cf13065d2474a326ff171d905220bddca63322",
-    ".pgm": "155890e577d96f62cff9c7b1307deae055742caae7c26b92c1863934001d0a8a"
+    ".pgm": "f779d09dcc43159d6cbb3c9f2935cc18b927374081e523623b885a90624444ba"
   }
 }

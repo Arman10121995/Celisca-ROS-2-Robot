@@ -112,6 +112,30 @@ def test_mesh_outline_blocks_a_diagonal_step(end):
     assert all(abs(a[0]-b[0])+abs(a[1]-b[1]) == 1 for a,b in zip(cells,cells[1:]))
 
 
+def test_surfaces_inside_an_open_shape_are_drawn_but_not_solid_cores():
+    hidden = map_generator().hidden_surfaces
+    mask = np.zeros((9,14),bool)
+    mask[1:8,1] = mask[1:8,5] = mask[1,1:6] = mask[7,1:6] = True   # closed shelf
+    mask[3,1:6] = True                                              # panel inside it
+    mask[2:7,8:13] = True                                           # solid block
+    image = np.full(mask.shape,254,np.uint8)
+    image[1:8,1:6] = image[2:7,8:13] = 205
+    outline = mask.copy(); outline[3,2:5] = False; outline[3:6,9:12] = False
+    image[outline] = 0
+    found = hidden(mask,image[::-1])[::-1]
+    assert {tuple(c) for c in np.argwhere(found)} == {(3,2),(3,3),(3,4)}
+
+
+def test_office_map_shows_the_panels_inside_the_coffee_table():
+    from PIL import Image
+    folder = Path(__file__).resolve().parents[2]/'robot_lab_maps/maps/simple_office/maps'
+    grid = np.asarray(Image.open(folder/'map.pgm'))[::-1]
+    # Where the lidar hits the inner panels, at about x -0.05 m (origin -3.8, -4.2).
+    for y in (-1.05,-1.41):
+        row, column = round((y+4.2)/.05-.5), round((-.05+3.8)/.05-.5)
+        assert (grid[row-1:row+2,column-1:column+2] == 0).any()
+
+
 def test_office_map_draws_each_surface_where_the_lidar_sees_it():
     """No face of the coffee table lies more than a cell from its mesh."""
     from PIL import Image

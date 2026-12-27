@@ -206,13 +206,26 @@ def prepare_mapping_world(source,destination,output,resolution,height,seed):
     return {'source_world':str(source),'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
             'mesh_sha256':mesh_files,'mesh_slice_paths':len(mesh_paths),'model_search_dirs':dirs,
             'mesh_mask_cells':int(np.sum(np.asarray(mask)>0)),'collision_count':len(projected),
-            'projection_recipe':'complete-static-height-slice-v5',
+            'projection_recipe':'complete-static-height-slice-v6',
             'terrain_slice_polygons':len(terrain_polygons),
             'heightfield_count':sum(1 for s in shapes if s['type']=='heightmap'),
             'resolution_m':resolution,'slice_height_m':height,
             **({'slice_heights_m':heights} if len(heights)>1 else {}),'seed_xy':seed,'skipped_dynamic_actors':skipped,
             'engine':'robotics-upo Fortress 317a17d4dc8004e14299d767278f0ecbcb857819 + Robot Lab mesh collision mask',
             'limits':'Static height slice, conservative AABB checks; heightmap cells are solid at or above the slice, so a multilevel terrain is not fully represented; preview is not navigation qualification'}
+
+
+def hidden_surfaces(mask, image):
+    """Collision surfaces the plugin left unknown, aligned with the PGM.
+
+    Its flood fill starts at the seed and draws only what it reaches, so the
+    panels inside an open shelf were missing although a lidar sees them
+    (simple_office, 2026-12-27). Cells deep inside solid shapes stay unknown:
+    drawn as occupied they would hide an AMCL pose that is off by their depth.
+    """
+    from scipy.ndimage import binary_dilation
+    grid = np.flipud(mask)
+    return grid & binary_dilation(~grid, np.ones((3, 3), bool)) & (image == 205)
 
 
 def free_regions(mask, metadata, seed, min_area_m2=.25):
@@ -298,12 +311,15 @@ def main():
             raw=(run/'mapping.collision-mask').read_bytes();head,body=raw.split(b'\n',1);w,h=map(int,head.split())
             mask=np.frombuffer(body,dtype=np.uint8).reshape(h,w)>0
             if mask.shape!=image.shape:raise RuntimeError('Collision mask and generated grid differ in size')
+            hidden=hidden_surfaces(mask,image)
+            image=np.where(hidden,0,image).astype(np.uint8)
             labels,regions=free_regions(mask,metadata,[args.seed_x,args.seed_y])
             if args.regions=='all':
                 keep=np.isin(labels,[r['id'] for r in regions if r['enclosed'] or r['contains_seed']])
                 image=np.where(keep&(image==205),254,image).astype(np.uint8)
-                Image.fromarray(image).save(output.with_suffix('.pgm'))
-                report.update(free_cells=int(np.sum(image==254)),unknown_cells=int(np.sum(image==205)))
+            Image.fromarray(image).save(output.with_suffix('.pgm'))
+            report.update(free_cells=int(np.sum(image==254)),occupied_cells=int(np.sum(image==0)),
+                          unknown_cells=int(np.sum(image==205)),hidden_surface_cells=int(np.sum(hidden)))
             output.with_suffix('.regions.json').write_text(json.dumps(dict(mode=args.regions,regions=regions),indent=2)+'\n')
             report.update(regions_mode=args.regions,regions=len(regions),
                           enclosed_regions=sum(r['enclosed'] for r in regions),

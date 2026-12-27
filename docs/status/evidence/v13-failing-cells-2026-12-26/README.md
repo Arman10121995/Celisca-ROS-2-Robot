@@ -22,6 +22,7 @@ measured run is listed here, including the failures.
 | TIAGo, `nav_obstacle`, MuJoCo, PyBullet and Isaac | 1/9, then 3/9 with its arm tucked |
 | TIAGo, `nav_obstacle`, MuJoCo with the corrected wheel gain, December 27 | 3/3 |
 | Stretch 3 fetch in a walled room, PyBullet and Isaac | 3/3 |
+| Bumperbot, open office, second round, December 27 | Gazebo 5/6, MuJoCo 3/3, PyBullet 1/1, Isaac 0/1 |
 | Bumperbot camera calibration, final code | 4/4 simulators |
 
 ## Camera calibration
@@ -522,8 +523,9 @@ of the map and of the cleaning plan. The runs did not confirm them.
 | Crab goal, [reports](crab/) | 3 of 3 | 0.03 to 0.06 m and under 4° |
 | ANYmal, [reports](anymal/) | 2 of 3 | Run 2 still moved at 0.064 m/s and 0.13 rad/s after the stop |
 
-**Office.** The regenerated map equals the committed one cell for cell, so the
-map was not the cause. The room is nearly empty at the height of the lidar.
+**Office.** The regenerated map equals the committed one cell for cell. I took
+that to clear the map, which was wrong: both leave out the same surfaces
+([third round](#the-office-map-lacked-the-table-s-inner-panels)). The room is nearly empty at the height of the lidar.
 With 60 beams per scan and its usual tolerance, AMCL lags behind the robot. An
 offline replay of the recorded runs with all 360 beams, half the tolerance and
 updates every 0.05 m lowers the median position error from 0.078 to 0.038 m,
@@ -547,7 +549,8 @@ and the 95th percentile from 0.148 to 0.062 m.
 
 ### Second rounds, fixed before any result
 
-All runs count and the limits are unchanged. Neither round has run yet.
+All runs count and the limits are unchanged. The office round has run; the
+vacuum round is queued.
 
 - [run_office_repeat.sh](run_office_repeat.sh): the office with the AMCL
   settings above, for this robot in this room only. Gazebo seeds 1 to 6,
@@ -560,6 +563,50 @@ All runs count and the limits are unchanged. Neither round has run yet.
   stall. The stall check uses wheel odometry instead of the map position and
   needs two agreeing scans. Offline it still catches 476 of 476 real stalls,
   0.2 s later than before. This round records scans, positions and contacts.
+
+<a id="the-office-map-lacked-the-table-s-inner-panels"></a>
+### The office map lacked the table's inner panels
+
+The second office round ran on December 27 at revision `2597dfd5`
+([reports](office_amcl/)). The worst error is the larger one of the two scored goals,
+against the simulator's true pose; 0.25 m is allowed.
+
+| Simulator | Passed | Worst error | Failed runs |
+|---|---|---|---|
+| Gazebo | 5 of 6 | 0.05 to 0.13 m in the runs that passed | Seed 1: 0.99 m |
+| MuJoCo | 3 of 3 | 0.04 to 0.14 m | |
+| PyBullet | 1 of 1 | 0.09 m | |
+| Isaac | 0 of 1 | | Seed 1: 0.74 m |
+
+The settings helped but did not remove the fault. The recorded scans show why.
+The coffee table has shelf panels inside its outline. The lidar sees them
+through the open sides. The map generator fills the free space from outside, so
+it left everything inside the outline "unknown", panels included. The scans
+then disagreed with the map near the only large object in the room.
+
+[replay_office.py](replay_office.py) runs a copy of AMCL on the recorded
+odometry and scans of nine runs, six times each, and counts the replays whose
+error rises above 0.25 m. "Panels" adds the inner panels to the map.
+
+| Settings | Saved map | With panels |
+|---|---:|---:|
+| This room's settings | 12 of 54 | 0 of 54 |
+| AMCL defaults | 31 of 54 | 44 of 54 |
+
+Two things changed, one kept:
+
+- The [map generator](../../../../src/robot_lab_maps/tools/generate_occupancy_map.py)
+  now also draws surfaces inside an outline when free or unknown space touches
+  them. Solid cores stay unknown.
+- The office map gains 59 occupied cells inside the table. No free cell
+  changed. They come from the mesh mask saved on December 26, so Gazebo was not
+  started again.
+- The AMCL settings of the second round stay as they are.
+
+**Third round, fixed before any result.**
+[run_office_map_repeat.sh](run_office_map_repeat.sh) repeats the office with the
+new map: Gazebo seeds 1 to 6, MuJoCo and Isaac 1 to 3, PyBullet 1. All runs
+count and the limits are unchanged. It is queued and has not run yet.
 
 ## Stretch 3 fetch in a walled room
 
