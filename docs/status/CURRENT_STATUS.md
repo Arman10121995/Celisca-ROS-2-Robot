@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+December 27 Claude: **R12 ANYmal's walking policy is queued for more training.** It passes the drive
+check on Isaac in 2 of 3 runs, because once it kept moving after the stop. It was trained when the model
+weighed 53.8 kg; the model now weighs 30.4 kg. The new policy replaces it only if all three Isaac runs and
+one MuJoCo run pass ([criteria](evidence/r12-anymal-r3-2026-12-27/README.md)).
+
 December 27 Claude: **V13 TIAGo now passes its MuJoCo navigation missions, 3 of 3.** All goals ended within 0.16 m (limit 0.25 m). The wheel servo had been too weak for the friction in the wheels. TIAGo still turns too slowly on Isaac. A test of six possible causes gave no answer, because an error in my friction correction for EVE stopped TIAGo from starting. That error is fixed and the test is queued again. The matrix now has 491 of 524 cells passed ([results](evidence/v13-failing-cells-2026-12-26/README.md#tiago-on-mujoco-with-the-corrected-wheel-gain-december-27)).
 
 December 27 Claude: **R10.6 the multi-leg robots passed 10 of 20 saved-map goals on relief.** MuJoCo passed 5 of 5, Isaac 3 of 5, Gazebo 2 of 5 and PyBullet 0 of 5. Three causes are corrected in the code. Isaac refused two robots because they started with their feet inside the relief. The Gazebo hexapod read its saved map turned by 90°, which also affects its earlier flat-floor goals. The robots slowed down too early before a goal. PyBullet runs at 0.06 times real time on relief; that is still open. A third round without PyBullet is queued ([results](evidence/r106-gait-terrain-nav-2026-12-26/README.md)).

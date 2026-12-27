@@ -9,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REL = 'docs/status/evidence/v13-failing-cells-2026-12-26'
 DATE = '2026-12-26'
 LATER = {'map_b2_nav': '2026-12-27', 'tiago_gain_nav': '2026-12-27'}
+QUEUED = ('turtlebot_nav', 'office_amcl', 'vacuum_backoff', 'b2_amcl_odometry')   # dated by their last run
 CALIBRATION_FILES = [
     'scripts/r7_2_calibration_room_check.sh', 'scripts/r7_2_calibration_room_check.py',
     'src/robot_lab_algorithms/robot_lab_algorithms/camera_calibration.py',
@@ -19,15 +20,17 @@ CALIBRATION_FILES = [
 
 # The index settles equal dates by order: a repeat comes after the round it repeats.
 MISSIONS = ('a1_nav', 'b2_nav', 'b2_quiet_nav', 'stretch_nav', 'stretch_limits_nav', 'limits_nav', 'odometry_nav',
-            'skid_tiago_nav', 'map_nav', 'map_b2_nav', 'tiago_gain_nav')
+            'skid_tiago_nav', 'map_nav', 'map_b2_nav', 'tiago_gain_nav', 'turtlebot_nav', 'b2_amcl_odometry')
 WHEELED = ('stretch_nav', 'stretch_limits_nav', 'limits_nav', 'odometry_nav', 'skid_tiago_nav', 'map_nav',
-           'tiago_gain_nav')
+           'tiago_gain_nav', 'turtlebot_nav')
 SEEDS = {'b2_quiet_nav': 'Six seeds', 'stretch_limits_nav': 'Six seeds',
          'stretch_nav': 'Up to four seeds; the round was stopped',
          'limits_nav': 'One seed, and two more after a failure',
          'odometry_nav': 'Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure',
          'map_nav': 'One seed; the TurtleBot3 Waffle on Gazebo six',
-         'map_b2_nav': 'Six seeds on MuJoCo, three on Isaac'}
+         'map_b2_nav': 'Six seeds on MuJoCo, three on Isaac',
+         'turtlebot_nav': 'One, three or six seeds per cell, fixed in advance',
+         'b2_amcl_odometry': 'Six seeds'}
 
 # The repeats of four older failing cells: folder, file pattern, kind, identity, scope, limitations, source files.
 REPEATS = (
@@ -56,6 +59,26 @@ REPEATS = (
      ['Three runs', 'Flat floor'], ['scripts/sim_drive_check.py', 'scripts/sim_drive_check.sh']))
 
 
+# Second rounds of the same cells, each with one more source file.
+REPEATS += tuple(
+    (folder, pattern, kind, identity, scope, limits, [*files, extra])
+    for name, pattern, kind, identity, scope, limits, files in REPEATS
+    for folder, first, limits, extra in (
+        ('office_amcl', 'office_nav',
+         ['Six seeds on Gazebo, three on MuJoCo and one on each other simulator', 'The final heading is not scored'],
+         'src/robot_lab_localization/config/robots/bumperbot/simple_office.yaml'),
+        ('vacuum_backoff', 'vacuum', limits,
+         'src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/vacuum_cleaner.py'))
+    if name == first)
+
+
+def date(folder):
+    if folder not in QUEUED:
+        return LATER.get(folder, DATE)
+    with open(os.path.join(HERE, folder, 'progress.txt')) as stream:
+        return stream.read().split()[-1][:10]
+
+
 def revision(folder):
     with open(os.path.join(HERE, folder, 'revision.txt')) as stream:
         return stream.read().strip()[:8]
@@ -63,7 +86,7 @@ def revision(folder):
 
 def group(path, kind, identity, folder, scope, limitations, files):
     commit = revision(folder)
-    return {'reports': [f'{REL}/{folder}/{os.path.basename(path)}'], 'date': LATER.get(folder, DATE), 'revision': commit,
+    return {'reports': [f'{REL}/{folder}/{os.path.basename(path)}'], 'date': date(folder), 'revision': commit,
             'hash_revision': commit, 'report_kind': kind, 'identity': identity, 'scope': scope,
             'limitations': limitations, 'source_files': files}
 

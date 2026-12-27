@@ -1972,7 +1972,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     legged_gym's ANYmal C configuration, including its reward weights. r1, on the trainer's
     Go2-sized weights, only stood. r2 walks: MuJoCo drive screens 2/2, forward at 60–70 % of the
     command, spin 0.97 rad/s, weak strafe; Isaac drives except a stalled first phase
-    ([receipt](docs/status/evidence/anymal-walk-2026-11-18/README.md));
+    ([receipt](docs/status/evidence/anymal-walk-2026-11-18/README.md)). r2 passes the drive check on
+    Isaac in 2 of 3 runs: once it kept moving after the stop. It was trained at 53.8 kg, and the
+    model now weighs 30.4 kg. A continuation at the present mass (r3) is queued, with its criteria
+    fixed beforehand ([evidence](docs/status/evidence/r12-anymal-r3-2026-12-27/README.md));
   - Go2 stairs: the stairs curriculum is now judged against the commanded distance (2026-11-18).
     The old fixed 3 m rule held r1 at 4.4 cm rises; r2 reached level 0.5 (10 cm) by iteration 8205,
     but does not climb in deployment (see R5.2);
