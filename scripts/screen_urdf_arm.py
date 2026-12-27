@@ -8,7 +8,8 @@ On an already running launch it:
    ``--tolerance`` for a second after reaching the target) and whether the base was inhibited
    while the joint moved. A move that does not settle (an arm at its zero
    pose stalls against the floor or its own body) is retried by ``-delta``,
-   and the report says so;
+   and the report says so. A joint that starts close to its upper limit moves
+   by ``-delta`` first: a move of less than half ``--delta`` tests little;
 2. turns each velocity channel (PR2's unranged rolls) at 0.3 rad/s or its
    lower limit, both ways, and back to zero: it must follow and then hold;
 3. sends a long move and calls Stop part-way: the joint must hold;
@@ -34,6 +35,11 @@ def travel_targets(home, step, low, high, *, prefer_travel=False):
     if prefer_travel and abs(targets[0] - home) < abs(targets[1] - home) - 1e-9:
         targets.reverse()
     return targets
+
+
+def starts_at_stop(home, step, low, high):
+    """Whether the limits leave less than half of *step* in the positive direction."""
+    return abs(travel_targets(home, step, low, high)[0] - home) < 0.5 * step
 
 
 class ScreenIdentity:
@@ -184,8 +190,8 @@ def main():
         lo, hi = channels()[name]['limits']
         m = margin(lo, hi)
         step = min(args.delta, 0.5 * (hi - lo))
-        target, alternate = travel_targets(home[name], step, lo + m, hi - m,
-                                           prefer_travel=identity is not None)
+        room = (home[name], step, lo + m, hi - m)
+        target, alternate = travel_targets(*room, prefer_travel=identity is not None or starts_at_stop(*room))
         out = move(name, target)
         back = move(name, home[name])
         phase = dict(joint=name, out=out, back=back)

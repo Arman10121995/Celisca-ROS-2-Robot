@@ -63,6 +63,13 @@ simulator run. Whether the screens pass is open.
 
 Queued. The 11 failed screens run once more with the same criteria.
 
+One detail of the screen changed on 2026-12-27, before this round. A joint that
+starts close to its upper limit now moves down first, so it makes a real move.
+In the first round the PR2's two shoulder lift joints passed on Isaac after a
+test move of 4 mrad. I checked 66 stored report files, some of them copies, for
+such tiny or incomplete moves. Three reports contain one, and all three had
+failed anyway for other reasons.
+
 ## Notes on the setup
 
 Before the first round ran, PR2's forearm and wrist rolls got a softer speed servo

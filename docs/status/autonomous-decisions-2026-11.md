@@ -690,3 +690,4 @@ choices.
 | 12-27 | R5.9 | Stretch 3 and TIAGo use Regulated Pure Pursuit, 0.75 m inflation and 0.2 rad/s for the turn at the goal | DWB stops before the doorway from some starts whatever the inflation; pure pursuit does not slow down before the goal heading, so 0.4 rad/s would end 7 to 10 degrees past it |
 | 12-27 | R12 | A1 r2 is not adopted, r3 trains on | 3 of 11 missions against 6 of 11 at the same goals, and it fails the flat map that the deployed policy passes |
 | 12-27 | R9.3 | A drive check fails above 1.5 times the commanded speed | EVE slid across the floor on Isaac at 1.33 m/s for a 0.16 m/s command, which the old one-sided rule would have passed; no existing cell changed |
+| 12-27 | R3.6 | The arm screen moves a joint down first when less than half the test step is left above it | TIAGo's fingers failed on a 0.4 mm move and the PR2's shoulder lift passed on a 4 mrad one; pass rules unchanged, no stored pass depended on it |

@@ -87,4 +87,5 @@ is queued.
 **TIAGo's fingers** failed because of the screen, not the robot. They start 5 mm
 from their upper limit, so the first test move was only 0.4 mm. It ended before
 the screen saw the base locked, which it also checks. All other joints, Stop and
-the lost heartbeat passed.
+the lost heartbeat passed. The screen now moves a joint down first when less than
+half of the test step is left above it. TIAGo's screen has not run again since.
