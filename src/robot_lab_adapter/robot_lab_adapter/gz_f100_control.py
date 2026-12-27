@@ -100,7 +100,7 @@ class F100Control(Node):
                 self.tool_pose = ToolPose(model, pad_config['tool_body'])
                 self.tool_pub = self.create_publisher(String, '/simulation/link_poses', 1)
                 topic = f"/world/{pad_config['world']}/dynamic_pose/info"
-                if not self.gz.subscribe(Pose_V, topic, self.tool_pose.receive):
+                if not self.gz.subscribe(Pose_V, topic, self._scene_frames):
                     raise RuntimeError('Cannot subscribe to the Harmonic tool pose')
         self.arm = {name: self.gz.advertise(f'/model/{model}/joint/{name}/0/cmd_pos', Double)
                     for name in self.articulation.contract.masters}
@@ -164,6 +164,10 @@ class F100Control(Node):
             else:
                 self.payload_samples.pop(name, None)
         return receive
+
+    def _scene_frames(self, message):
+        self.tool_pose.receive(message)
+        self.pad_contacts.frames.receive(message)
 
     def grip_contacts(self):
         body = self.body_sample

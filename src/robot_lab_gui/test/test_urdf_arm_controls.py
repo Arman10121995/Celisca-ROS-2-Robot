@@ -433,6 +433,7 @@ def test_fetch_shows_measured_lift_and_distinguishes_nav2_handoff(panel, model):
                    max_release_rotation_rad=.01, object_final_pose=[0., 0., .575, 1., 0., 0., 0.])]
     state.update(phase='idle', last_result=dict(outcome='succeeded', passed=True, transit='nav2', stages=stages))
     assert 'handed off' in show() and 'Both costmaps' in show()
+    assert 'Peak movement relative to base · 4.9 mm' in show()
     stages[2].update(laser_alignment={'scans': 10}, laser_error_m=.0014)
     assert 'Delivery laser dock vs simulator · 1.4 mm' in show()
     state['last_result']['perceived'] = dict(frames_used=3, spread_m=.0001, survey_delta_m=.0012)
@@ -463,6 +464,12 @@ def test_fetch_shows_measured_lift_and_distinguishes_nav2_handoff(panel, model):
     assert 'projected tool shift 23.2 mm · object shift 0.0 mm' in show()
     stopped.pop('payload_drift_m')
     assert 'projected tool shift' not in show()
+    state['last_result']['interrupted_carry'] = dict(
+        max_carry_drift_m=.009, pad_motion=dict(samples=42, peak_shift_m=dict(left=.0001, right=.003)),
+        final_pad_load=dict(normal_force_n=dict(left=1.5, right=0.), bilateral=False))
+    assert 'Last pad force · left 1.50 N · right 0.00 N' in show()
+    assert 'Peak contact shift · left 0.1 mm · right 3.0 mm' in show()
+    assert 'Waiting for both pads' not in show()
 
 
 def test_gripper_presets_are_explicit_and_held_joints_are_excluded_from_plans(panel, model):

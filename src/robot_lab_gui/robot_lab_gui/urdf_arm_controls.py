@@ -34,6 +34,29 @@ CARTESIAN_SCHEMA = 'robot_lab.cartesian_goal.v1'
 ORIENTATION_LABELS = {'Keep final angle': 'keep', 'Set roll / pitch / yaw': 'rpy', 'Position only': 'free'}
 
 
+def _carry_feedback(sample, *, live=False):
+    """Report only measured values and distinguish a stopped load from live contact."""
+    text = ''
+    drift = sample.get('max_carry_drift_m')
+    if type(drift) in (float, int) and math.isfinite(drift) and drift >= 0.:
+        text += '\nPeak movement relative to base · %.1f mm' % (drift * 1000)
+    pads = sample.get('carry_pads' if live else 'final_pad_load')
+    if isinstance(pads, dict) and isinstance(pads.get('normal_force_n'), dict):
+        loads = [pads['normal_force_n'].get(side) for side in ('left', 'right')]
+        if all(type(v) in (float, int) and math.isfinite(v) and v >= 0 for v in loads):
+            label = 'Pad force' if live else 'Last pad force'
+            text += '\n%s · left %.2f N · right %.2f N' % (label, *loads)
+            if live and pads.get('bilateral') is False:
+                text += '\nWaiting for both pads to hold the object.'
+    motion = sample.get('pad_motion')
+    if (isinstance(motion, dict) and isinstance(motion.get('peak_shift_m'), dict)
+            and type(motion.get('samples')) is int and motion['samples'] > 1):
+        shifts = [motion['peak_shift_m'].get(side) for side in ('left', 'right')]
+        if all(type(v) in (float, int) and math.isfinite(v) and v >= 0. for v in shifts):
+            text += '\nPeak contact shift · left %.1f mm · right %.1f mm' % tuple(v * 1000 for v in shifts)
+    return text
+
+
 def arm_config(profile):
     config = profile.get('articulation') if isinstance(profile, dict) else None
     if (isinstance(config, dict) and config.get('schema') == SCHEMA and config.get('panel') == 'arm'
@@ -511,6 +534,12 @@ class UrdfArmControls(MolarControls):
                                 and type(beams) is int and beams >= 12):
                             text += ('\nPickup arm · second table · %d returns · %+.1f mm lateral correction'
                                      % (beams, 1000 * shift_m))
+                if mobile:
+                    carry = result.get('interrupted_carry')
+                    if not isinstance(carry, dict):
+                        carry = next((s for s in reversed(result.get('stages') or [])
+                                      if isinstance(s, dict) and s.get('phase') == 'carry_arrived'), {})
+                    text += _carry_feedback(carry)
                 if mobile and measured:
                     text += '\nPeak object movement while backing away · %.2f mm · %.2f°' % (
                         1000 * shift, math.degrees(turn))
@@ -550,22 +579,7 @@ class UrdfArmControls(MolarControls):
                     rise = lift.get('rise_m')
                     if lift.get('passed') and isinstance(rise, (int, float)) and math.isfinite(rise):
                         text += '\nMeasured lift · %.1f mm' % (rise * 1000)
-                    drift = state.get('max_carry_drift_m')
-                    if isinstance(drift, (int, float)) and math.isfinite(drift):
-                        text += '\nPeak movement relative to base · %.1f mm' % (drift * 1000)
-                    pads = state.get('carry_pads')
-                    if isinstance(pads, dict) and isinstance(pads.get('normal_force_n'), dict):
-                        loads = [pads['normal_force_n'].get(side) for side in ('left', 'right')]
-                        if all(type(v) in (float, int) and math.isfinite(v) and v >= 0 for v in loads):
-                            text += '\nPad force · left %.2f N · right %.2f N' % tuple(loads)
-                            if pads.get('bilateral') is False:
-                                text += '\nWaiting for both pads to hold the object.'
-                    motion = state.get('pad_motion')
-                    if (isinstance(motion, dict) and isinstance(motion.get('peak_shift_m'), dict)
-                            and type(motion.get('samples')) is int and motion['samples'] > 1):
-                        shifts = [motion['peak_shift_m'].get(side) for side in ('left', 'right')]
-                        if all(type(v) in (float, int) and math.isfinite(v) and v >= 0. for v in shifts):
-                            text += '\nPeak contact shift · left %.1f mm · right %.1f mm' % tuple(v * 1000 for v in shifts)
+                    text += _carry_feedback(state, live=True)
             elif idle and camera_selected and not state.get('restart_required'):
                 text += ('\nThe overhead camera measures before driving and again after docking.'
                          if mobile and state.get('workcell_rgbd') and self._pick_uses_nav2()

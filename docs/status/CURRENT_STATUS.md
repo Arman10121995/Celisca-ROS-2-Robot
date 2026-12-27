@@ -8,6 +8,8 @@ December 27 Codex
 - **R14.3** [Isaac and PyBullet delivered the F100 can in Display](evidence/r143-pro630-f100-2026-11-20/README.md#short-can-across-simulators-on-december-27).
   MuJoCo stopped after planning. Gazebo lost contact on lift. PyBullet Navigation lost
   contact during recovery. Revised control paths await repeat runs.
+  [Carry feedback](../tutorials/myagv-pro.md#read-the-carry-feedback) now keeps interrupted
+  load measurements. Isaac and Gazebo pressure centre readings await live checks.
 - **R3.6** [Fetch and Ginger had six incomplete trials](evidence/r36-local-arm-bench-2026-12-27/README.md).
   The updated checker expects fresh command IDs at Stop and heartbeat expiry.
   Both local registrations still require complete motion and safety results.

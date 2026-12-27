@@ -2732,7 +2732,7 @@ class PickPlace(Node):
     def _track_pad_motion(self, motion, name):
         """Track contact redistribution in each moving pad's frame, without object truth."""
         contacts = self.state.get('grip_contacts') or {}
-        stamp = contacts.get('sim_time_s')
+        stamp = contacts.get('pad_center_stamp_s', contacts.get('sim_time_s'))
         points = contacts.get('pad_center_m', {}).get(name, {})
         if type(stamp) not in (int, float) or not math.isfinite(stamp) or stamp < 0:
             return
@@ -2884,6 +2884,15 @@ class PickPlace(Node):
                         **orientation_receipt)
         return dict(passed=True)
 
+    def _interrupted_carry(self, phase, name):
+        """Keep failed custody measurements separate from arrival evidence."""
+        age = _now() - self.state_at
+        fresh = 0. <= age <= STATE_STALE
+        return dict(max_carry_drift_m=phase.get('max_drift'), pad_motion=phase.get('pad_motion'),
+                    final_pad_load=self._carry_pads(name) if fresh else None,
+                    contact_stamp_s=(self.state.get('grip_contacts') or {}).get('sim_time_s') if fresh else None,
+                    state_age_s=age if math.isfinite(age) else None)
+
     def _finish(self, outcome, message):
         task, self.task = self.task, None
         if getattr(self, 'rgbd_enabled', False):
@@ -2915,6 +2924,8 @@ class PickPlace(Node):
                       phase=task['phases'][min(task['phase_index'], len(task['phases']) - 1)]['name'],
                       seconds=round(_now() - task['started'], 2), plant_id=self.state.get('plant_id'),
                       model_sha256=self.state.get('model_sha256'), finished=time.strftime('%Y-%m-%dT%H:%M:%S'))
+        if self.mobile and outcome != 'succeeded' and phase.get('carrying'):
+            result['interrupted_carry'] = self._interrupted_carry(phase, task['object'])
         path = self.receipts / ('%s_%s.json' % (time.strftime('%Y%m%dT%H%M%S'), task['object']))
         path.write_text(json.dumps(result, indent=1, default=_plain) + '\n')
         result['receipt'] = str(path)

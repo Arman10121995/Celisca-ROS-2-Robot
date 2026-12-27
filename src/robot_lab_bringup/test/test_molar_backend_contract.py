@@ -425,6 +425,54 @@ def test_isaac_grip_contacts_separate_named_pads_from_distal_jaw_hulls():
     assert receiver.measure(1.02)['non_pad_jaw_normal_force_n']['block'] == {'left': 0., 'right': 0.}
 
 
+def test_isaac_pad_centers_follow_jaws_and_exclude_hulls(monkeypatch):
+    from robot_lab_isaac.grip_contacts import GripContacts
+
+    receiver = object.__new__(GripContacts)
+    receiver.pads = {1: 'left', 2: 'right'}
+    receiver.objects = {3: 'can'}
+    receiver.jaws = {10: 'left', 20: 'right'}
+    receiver.jaw_prims = {side: SimpleNamespace(IsValid=lambda: True, side=side)
+                          for side in receiver.pads.values()}
+    receiver.dt = .02
+    origin = {'left': 1., 'right': 2.}
+
+    def transform(prim):
+        # Capture the current pose, so caching across steps fails this check.
+        x = origin[prim.side]
+        return SimpleNamespace(GetInverse=lambda: SimpleNamespace(
+            Transform=lambda point: (point[1], x - point[0], point[2])))
+
+    pxr = ModuleType('pxr')
+    pxr.Gf = SimpleNamespace(Vec3d=lambda *p: p)
+    pxr.Usd = SimpleNamespace(TimeCode=SimpleNamespace(Default=lambda: None))
+    pxr.UsdGeom = SimpleNamespace(XformCache=lambda _: SimpleNamespace(GetLocalToWorldTransform=transform))
+    monkeypatch.setitem(sys.modules, 'pxr', pxr)
+
+    def report(collider, actor, x, impulse):
+        header = SimpleNamespace(collider0=collider, actor1=3, actor0=actor,
+                                 contact_data_offset=0, num_contact_data=1)
+        contact = SimpleNamespace(impulse=(impulse, 0., 0.), normal=(1., 0., 0.), position=(x, 0., 0.))
+        receiver._on_contacts([header], [contact])
+
+    for step in (0, 1):
+        receiver.begin_step()
+        origin['left'] += .3
+        report(1, 10, origin['left'], .02)
+        report(1, 10, origin['left'] + .004, .06)
+        report(2, 20, origin['right'] - .002, .02)
+        report(4, 10, 4., 1.)
+        sample = receiver.measure(step)
+        assert sample['normal_force_n']['can'] == pytest.approx(dict(left=4., right=1.))
+        centers = sample['pad_center_m']['can']
+        assert centers['left'] == pytest.approx([0., -.003, 0.])
+        assert centers['right'] == pytest.approx([0., .002, 0.])
+    report(1, 10, float('nan'), .02)
+    assert set(receiver.measure(1.)['pad_center_m']['can']) == {'right'}
+    receiver.begin_step()
+    assert receiver.measure(2.)['pad_center_m'] == {}
+
+
 def test_isaac_watchdog_hold_retains_gravity_budget():
     tree = ast.parse(RUNTIME.read_text())
     holds = [node for node in ast.walk(tree) if isinstance(node, ast.If)

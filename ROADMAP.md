@@ -2517,6 +2517,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   offset then exceeded the 8 mm correction limit. The can planner now
   rotates the arm model with the measured chassis tilt. Alignment reached
   1.16 mm, then bilateral contact failed during lift. Repeat at 0.10 rad/s.
+- **F100 carry feedback.** Pressure centre readers now cover Isaac named
+  pad contacts and Gazebo synchronized sensor pairs. The GUI retains peak
+  movement and the last valid pad forces on a failed carry. Verify both
+  new readers in Display before extending the measured support claim.
 - **Remaining implementation:** address failures in localized delivery,
   extend can pickup across backends and reduce simulator dependence in
   arm alignment and custody monitoring.

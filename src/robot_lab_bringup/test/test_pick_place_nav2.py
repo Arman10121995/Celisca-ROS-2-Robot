@@ -616,7 +616,11 @@ def test_contact_motion_uses_distinct_bilateral_samples_in_the_selected_pads(pic
     contacts['pad_center_m'] = {'can': dict(left=[.003, .004, 0.], right=[0., 0., .002])}
     node._pads_lost(phase, 'can')
     assert phase['pad_motion']['samples'] == 1
+    contacts['pad_center_stamp_s'] = contacts['sim_time_s']
     contacts['sim_time_s'] += .1
+    node._pads_lost(phase, 'can')
+    assert phase['pad_motion']['samples'] == 1  # still the same Harmonic sensor pair
+    contacts.pop('pad_center_stamp_s')
     forces['left'] = 0.
     node._pads_lost(phase, 'can')
     assert phase['pad_motion']['samples'] == 1
@@ -1631,3 +1635,19 @@ def test_loaded_recovery_only_waits_and_replans():
     assert recovery.get('number_of_retries') == '1'
     assert [n.tag for n in recovery] == ['PipelineSequence', 'Wait']
     assert [n.tag for n in recovery[0].iter() if not len(n)] == ['ComputePathToPose', 'FollowPath']
+
+
+def test_interrupted_carry_records_valid_zero_and_omits_stale_force(pick_place, monkeypatch):
+    node = object.__new__(pick_place.PickPlace)
+    monkeypatch.setattr(pick_place, '_now', lambda: 10.)
+    node.min_pad_force = .1
+    node.state_at = 9.99
+    node.state = dict(grip_contacts=dict(sim_time_s=4., normal_force_n=dict(can=dict(left=.4, right=0.))))
+    phase = dict(max_drift=.01, pad_motion=dict(samples=8))
+    record = node._interrupted_carry(phase, 'can')
+    assert record['contact_stamp_s'] == 4.
+    assert record['final_pad_load'] == dict(normal_force_n=dict(left=.4, right=0.), bilateral=False)
+    node.state_at = 0.
+    stale = node._interrupted_carry(phase, 'can')
+    assert stale['final_pad_load'] is None and stale['contact_stamp_s'] is None
+    assert stale['pad_motion']['samples'] == 8 and stale['max_carry_drift_m'] == .01

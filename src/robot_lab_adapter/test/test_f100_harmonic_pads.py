@@ -4,7 +4,7 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from robot_lab_adapter.gz_f100_contacts import PadNormalForces
+from robot_lab_adapter.gz_f100_contacts import PadFrames, PadNormalForces
 from robot_lab_adapter.gz_f100_gravity import ArmGravity
 from robot_lab_adapter.gz_f100_poses import ToolPose
 from robot_lab_adapter.prepare_f100_harmonic import add_finger_contact_sensors, set_roller_traction
@@ -166,6 +166,7 @@ def test_pad_feedback_requires_exact_live_pad_payload_pairs():
     reader = PadNormalForces.__new__(PadNormalForces)
     reader.payloads = {'block::link::shape': 'block'}
     reader.samples = {}
+    reader.frames = PadFrames({side: {'collision': f'robot::{side}_pad::shape'} for side in ('left', 'right')})
     header = SimpleNamespace(stamp=SimpleNamespace(sec=10, nsec=0))
 
     def contact(first, second, load):
@@ -202,3 +203,43 @@ def test_f100_gravity_support_uses_measured_pose_and_descendant_masses():
     assert model.torques({'shoulder': math.pi/2}, level) == pytest.approx({'shoulder': 0.}, abs=1e-10)
     tipped = (0., math.sqrt(.5), 0., math.sqrt(.5))
     assert model.torques({'shoulder': -math.pi/2}, tipped) == pytest.approx({'shoulder': -.8 * 9.81})
+
+
+def test_contact_centers_require_exact_simultaneous_pad_frames(monkeypatch):
+    from robot_lab_adapter import gz_f100_contacts
+    monkeypatch.setattr(gz_f100_contacts.time, 'monotonic', lambda: 10.)
+    reader = PadNormalForces.__new__(PadNormalForces)
+    reader.payloads = {'can::shape': 'can'}
+    reader.samples = {}
+    pads = {side: {'collision': f'r::{side}_pad::shape'} for side in ('left', 'right')}
+    reader.frames = PadFrames(pads)
+    header = SimpleNamespace(stamp=SimpleNamespace(sec=1, nsec=0))
+    half = math.sqrt(.5)
+
+    def pose(name, x, y, z, w):
+        return SimpleNamespace(name=name, position=SimpleNamespace(x=x, y=y, z=0.),
+                               orientation=SimpleNamespace(x=0., y=0., z=z, w=w))
+
+    frames = [pose('r', 5., 4., half, half), pose('left_pad', .3, 0., half, half),
+              pose('right_pad', .2, 0., 0., 1.)]
+    for side, y in [('left', 4.3), ('right', 4.2)]:
+        collision = pads[side]['collision']
+        points = [SimpleNamespace(x=x, y=y, z=0.) for x in (5., 5.004)]
+        wrenches = [SimpleNamespace(body_1_wrench=SimpleNamespace(
+            force=SimpleNamespace(x=f, y=0., z=0.))) for f in (1., 3.)]
+        contact = SimpleNamespace(collision1=SimpleNamespace(name=collision),
+                                  collision2=SimpleNamespace(name='can::shape'), position=points, wrench=wrenches)
+        reader.reader(side, collision)(SimpleNamespace(header=header, contact=[contact]))
+    assert 'pad_center_m' not in reader.read(1.)
+    header.stamp.nsec = 1
+    reader.frames.receive(SimpleNamespace(header=header, pose=frames))
+    assert 'pad_center_m' not in reader.read(1.)
+    header.stamp.nsec = 0
+    reader.frames.receive(SimpleNamespace(header=header, pose=frames))
+    sample = reader.read(1.02)
+    assert sample['pad_center_stamp_s'] == 1.
+    assert sample['pad_center_m']['can']['left'] == pytest.approx([-.003, 0., 0.])
+    assert sample['pad_center_m']['can']['right'] == pytest.approx([0., -.003, 0.])
+    assert 'pad_center_m' not in reader.read(1.1)
+    reader.clear()
+    assert 'pad_center_m' not in reader.read(1.)

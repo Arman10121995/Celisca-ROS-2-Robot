@@ -535,12 +535,23 @@ pickup table. **Peak movement relative to base** tracks the largest
 change in the payload's position in the chassis frame during this carry.
 It can increase as the arm flexes or the payload slips.
 
-In MuJoCo and PyBullet, **Peak contact shift** reports how far the centre
+**Peak contact shift** reports how far the centre
 of pressure on each pad has moved since the first two-sided contact sample
 during transport. Each measurement uses the moving pad as its reference.
 If the arm flexes with a steady grip, the chassis reading may increase
 while both pad readings stay small. A rolling can or a change in contact
 load can move the pressure centre. This reading alone cannot prove slip.
+
+MuJoCo and PyBullet have recorded this measurement. The new Isaac and
+Gazebo readers still need live confirmation. Isaac uses the named pad
+colliders and ignores contacts elsewhere on the jaw. Gazebo requires
+the same sensor timestamp on both pads and the scene transforms. If
+these measurements are missing, the GUI leaves the shift out.
+
+After a carry ends, the panel keeps its peak movement readings. On an
+interrupted carry it also shows **Last pad force** if both readings were
+available and fresh at the stop. The saved result keeps this information
+in `interrupted_carry` separately from completed delivery stages.
 
 **Pad force** shows left and right contact loads in newtons for the
 selected payload. A measured zero means that pad has no load. The line
