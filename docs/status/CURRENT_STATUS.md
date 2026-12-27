@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+December 27 Claude: **V13 the B2 on the corrected map passes 5 of 6 missions on MuJoCo and 2 of 3 on Isaac.** One goal on MuJoCo ended 0.275 m off (limit 0.25 m) and one on Isaac 0.471 m off. On Isaac, localization jumped by half a metre while the robot turned on the spot, although its odometry was right. New localization settings for this room avoid that in replays of the recordings; they have not been driven yet. On MuJoCo the leg odometry jumps by 5 to 11 cm when a foot lands; that fix is still open. The matrix now has 490 of 524 cells passed ([results and causes](evidence/v13-failing-cells-2026-12-26/README.md#the-b2-on-the-corrected-map)).
+
 December 27 Claude: **R5.7 the first camera-guided round on a fixed arm stopped on a fault in the test script, not in the arm.** The 2F-85 on MuJoCo placed the cube twice, within 1 mm. Then the script sent the Home command with an outdated controller id, the arm stayed above the cube and the camera could not see it. The script now reads the current id first and reports Home only when it is measured. That round is queued again, and the other 19 use the fixed script ([details](evidence/r57-camera-arms-2026-12-26/README.md)).
 
 December 27 Claude: **R12 a new A1 hill policy turns properly, and training can now run entirely on the GPU.** On the trainer's hills the policy reaches 0.98 to 1.18 of the commanded turn rate both ways; the deployed one hardly turns left at 0.5 rad/s. Forward it is 6 to 20 % too fast, where the deployed one is 3 to 16 % too slow, and sideways it is 64 % too fast. It did not fall. It is not adopted: the simulator hill missions are queued. The physics of the training now also runs on the GPU, with 2,048 robots instead of 512 in about the same time per iteration, so about four times the samples per hour. That has only been timed in short runs. The Go2 and G1 hill trainings moved to the GPU and are queued ([results](evidence/r12-slope-training-2026-12-26/README.md)).
@@ -315,7 +317,7 @@ The Gazebo wrapper required SIGTERM.
 [Workcell results](evidence/r57-mesh-payload-2026-12-07/README.md#gazebo-fortress).
 
 December 26 release evidence. The support matrix has 524 robot, map, backend
-and task cells: 491 passed, 15 mixed, 17 failed and 1 not tested. It now
+and task cells: 490 passed, 16 mixed, 17 failed and 1 not tested. It now
 counts every run of a cell's newest round. The December 9 clean-container run at
 `41cd4d97` reproduced the golden comparison and observed Bumperbot missions
 on MuJoCo, Gazebo and Isaac. The seven measured tutorials explain each

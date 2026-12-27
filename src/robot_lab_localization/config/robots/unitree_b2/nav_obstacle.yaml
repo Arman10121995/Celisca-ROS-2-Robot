@@ -1,0 +1,7 @@
+# This arena is mostly open. When the B2 turns on the spot, the default alpha4
+# scatters the particles sideways and with 60 of 360 beams the estimate can
+# settle 0.5 m off, although the leg odometry stays within 2 cm.
+amcl:
+  ros__parameters:
+    max_beams: 180
+    alpha4: 0.002

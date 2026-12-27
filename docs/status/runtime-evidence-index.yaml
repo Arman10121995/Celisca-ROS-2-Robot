@@ -1,6 +1,6 @@
 schema_version: 1
 date: '2026-12-26'
-scope: "Exact hashed named simulation screens through December 26; unlisted cells remain untested."
+scope: "Exact hashed named simulation screens through December 27; unlisted cells remain untested."
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
 - robot_id: four_wheel_steer_car
@@ -24967,3 +24967,147 @@ records:
   limitations:
   - Three runs
   - Flat floor
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: d0f1c8f4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/unitree_b2_isaac_nav_obstacle_seed1.json
+  sha256: 4f4fe01e0021788141e8ab58d6b67f28c1cf39b7d5697c010e3b769caba5152d
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/source-hashes-d0f1c8f4.json
+  source_hashes_sha256: a627971d2f8adbee28f315571414556fdfdc72a1eaafff30b0ebc5cccdd60ed6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds on MuJoCo, three on Isaac; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: d0f1c8f4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/unitree_b2_isaac_nav_obstacle_seed2.json
+  sha256: 2100ea18a633c58fda441b43ebb840708b31d612c568bba111b70f5f6f47a384
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/source-hashes-d0f1c8f4.json
+  source_hashes_sha256: a627971d2f8adbee28f315571414556fdfdc72a1eaafff30b0ebc5cccdd60ed6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds on MuJoCo, three on Isaac; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: d0f1c8f4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/unitree_b2_isaac_nav_obstacle_seed3.json
+  sha256: 7f2bd170712c36e9fced60f060a63bc815c97c4fe420d51e8dffea7baf9891d1
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/source-hashes-d0f1c8f4.json
+  source_hashes_sha256: a627971d2f8adbee28f315571414556fdfdc72a1eaafff30b0ebc5cccdd60ed6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds on MuJoCo, three on Isaac; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: d0f1c8f4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/unitree_b2_mujoco_nav_obstacle_seed1.json
+  sha256: 5bd04e16a66e5d9059d4cd51c1012c549574395c19cb34e6bbc6266452729227
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/source-hashes-d0f1c8f4.json
+  source_hashes_sha256: a627971d2f8adbee28f315571414556fdfdc72a1eaafff30b0ebc5cccdd60ed6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds on MuJoCo, three on Isaac; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: d0f1c8f4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/unitree_b2_mujoco_nav_obstacle_seed2.json
+  sha256: 1cc9151880dcd64a6e789a65f7b1dc40a4920c40ddf4d7eb74be8bde382a7ad9
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/source-hashes-d0f1c8f4.json
+  source_hashes_sha256: a627971d2f8adbee28f315571414556fdfdc72a1eaafff30b0ebc5cccdd60ed6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds on MuJoCo, three on Isaac; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: d0f1c8f4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/unitree_b2_mujoco_nav_obstacle_seed3.json
+  sha256: dfe422e5855f6beb331e758f1baa6ceb4d00298c8b87a7552d27a42d1084a88d
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/source-hashes-d0f1c8f4.json
+  source_hashes_sha256: a627971d2f8adbee28f315571414556fdfdc72a1eaafff30b0ebc5cccdd60ed6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds on MuJoCo, three on Isaac; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: d0f1c8f4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/unitree_b2_mujoco_nav_obstacle_seed4.json
+  sha256: ce490321eb7e355ae45e21bf2305ae26cef30eaa4c68686f7312cd1f6811d51d
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/source-hashes-d0f1c8f4.json
+  source_hashes_sha256: a627971d2f8adbee28f315571414556fdfdc72a1eaafff30b0ebc5cccdd60ed6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds on MuJoCo, three on Isaac; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: d0f1c8f4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/unitree_b2_mujoco_nav_obstacle_seed5.json
+  sha256: c9643252014b7792c0d516ff93d04348b312463240e3895dd68da039eefbd4bc
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/source-hashes-d0f1c8f4.json
+  source_hashes_sha256: a627971d2f8adbee28f315571414556fdfdc72a1eaafff30b0ebc5cccdd60ed6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds on MuJoCo, three on Isaac; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: d0f1c8f4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/unitree_b2_mujoco_nav_obstacle_seed6.json
+  sha256: c8c3aea2a4d20f9107243a20f2ed273d9b1e1b9e711bdb387b407bc064b2164a
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/source-hashes-d0f1c8f4.json
+  source_hashes_sha256: a627971d2f8adbee28f315571414556fdfdc72a1eaafff30b0ebc5cccdd60ed6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds on MuJoCo, three on Isaac; flat floor
+  - The final heading is not scored

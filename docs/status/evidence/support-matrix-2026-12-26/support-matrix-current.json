@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-26T21:49:07.658294+00:00",
+  "generated_utc": "2026-12-27T01:07:50.322884+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -5408,24 +5408,24 @@
       "environment_id": "nav_obstacle",
       "simulator": "mujoco",
       "task_type": "navigation_mission",
-      "support_level": "partially_supported",
+      "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-26",
-      "revision": "bc7eb612",
-      "test_result": "passed_screen",
+      "last_tested": "2026-12-27",
+      "revision": "d0f1c8f4",
+      "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/v13-failing-cells-2026-12-26/b2_quiet_nav/unitree_b2_mujoco_nav_obstacle_seed6.json",
-        "docs/status/evidence/v13-failing-cells-2026-12-26/b2_quiet_nav/source-hashes-bc7eb612.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/unitree_b2_mujoco_nav_obstacle_seed6.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/source-hashes-d0f1c8f4.json"
       ],
       "limitations": [
-        "Six seeds; flat floor",
+        "Six seeds on MuJoCo, three on Isaac; flat floor",
         "The final heading is not scored",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
       "steering_mode": "",
       "round_runs": 6,
-      "round_passed": 6
+      "round_passed": 5
     },
     {
       "robot_id": "unitree_a1",
@@ -6217,15 +6217,15 @@
       "task_type": "navigation_mission",
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-26",
-      "revision": "b7e9c321",
+      "last_tested": "2026-12-27",
+      "revision": "d0f1c8f4",
       "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/v13-failing-cells-2026-12-26/b2_nav/unitree_b2_isaac_nav_obstacle_seed3.json",
-        "docs/status/evidence/v13-failing-cells-2026-12-26/b2_nav/source-hashes-b7e9c321.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/unitree_b2_isaac_nav_obstacle_seed3.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/map_b2_nav/source-hashes-d0f1c8f4.json"
       ],
       "limitations": [
-        "Three seeds; flat floor",
+        "Six seeds on MuJoCo, three on Isaac; flat floor",
         "The final heading is not scored",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],

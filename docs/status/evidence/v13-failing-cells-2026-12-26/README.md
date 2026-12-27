@@ -11,6 +11,7 @@ measured run is listed here, including the failures.
 | A1, `nav_obstacle`, Isaac | 3/3 |
 | B2, `nav_obstacle`, Isaac | 2/3 |
 | B2, `nav_obstacle`, MuJoCo | 1/3 in the first round, 6/6 in the repeat |
+| B2 on the corrected map, December 27 | MuJoCo 5/6, Isaac 2/3 |
 | Stretch 3, `nav_obstacle`, Isaac | 4/4 in the stopped round, 6/6 with working limits |
 | Stretch 3, `nav_obstacle`, PyBullet | 2/4 in the stopped round, 3/6 with working limits, 6/6 with corrected odometry |
 | TurtleBot 4 standard and lite, `nav_obstacle`, PyBullet, corrected odometry | 2/2 |
@@ -314,8 +315,50 @@ count. **28 of 33 pass**, against 27 of 28 on the old map.
 | Resumed goal error (m) | 0.242 | aborted, 3.304 | aborted, 3.292 | 0.168 | aborted, 3.109 | 0.158 |
 | Goal by the obstacle (m) | 0.125 | aborted, 3.132 | 0.052 | 0.079 | aborted, 7.381 | 0.170 |
 
-The B2 on the corrected map (seeds 1 to 6 on MuJoCo, 1 to 3 on Isaac) is still
-queued.
+### The B2 on the corrected map
+
+[map_b2_nav/](map_b2_nav/) (December 27, revision `d0f1c8f4`) ran MuJoCo with
+seeds 1 to 6 and Isaac with seeds 1 to 3, all fixed in advance.
+**MuJoCo passes 5 of 6 and Isaac 2 of 3.**
+
+| Seed | MuJoCo, resumed goal error (m) | MuJoCo, goal by the obstacle (m) | Isaac, resumed goal error (m) | Isaac, goal by the obstacle (m) |
+|---|---|---|---|---|
+| 1 | 0.081 | 0.220 | 0.006 | 0.177 |
+| 2 | 0.050 | 0.157 | 0.009 | **0.471** |
+| 3 | 0.065 | 0.191 | 0.072 | 0.197 |
+| 4 | 0.023 | 0.066 | | |
+| 5 | 0.185 | 0.202 | | |
+| 6 | 0.152 | **0.275** | | |
+
+The mission script passes MuJoCo seed 6, because it accepts 0.30 m for legged
+robots. The matrix does not.
+
+The recordings show two separate faults:
+
+- **Isaac, seed 2: localization jumped while the robot turned.** Within 1.5 s
+  of a recovery turn on the spot, the position estimate moved from 0.11 m to
+  0.53 m off, and it stayed wrong. The leg odometry was within about 2 cm all
+  the time. AMCL's `alpha4` setting scatters the position guesses in proportion
+  to the turn, which suits a wheeled base that slips, and AMCL uses only 60 of
+  the 360 lidar beams. I replayed the recordings through a copy of the AMCL
+  algorithm, with four random seeds per recording:
+
+  | Settings | Isaac, replays more than 0.30 m off | MuJoCo, same |
+  |---|---|---|
+  | Current | 7 of 12 | 0 of 24 |
+  | `alpha4` 0.01 instead of 0.05 | 1 of 12 | 0 of 24 |
+  | 180 beams, `alpha4` 0.002 | 0 of 12, at most 0.17 m | 0 of 24 |
+
+  The last row is now the B2's setting for this map
+  (`src/robot_lab_localization/config/robots/unitree_b2/nav_obstacle.yaml`).
+- **MuJoCo: the leg odometry jumps.** In single steps of 0.04 s it moved 0.05
+  to 0.11 m, which would be 2 to 4 m/s for a robot walking at 0.5 m/s. When a
+  foot lands, the joint speeds of all legs are briefly wrong. The odometry then
+  followed the least wrong foot and stayed with it for 3 to 5 samples.
+  A fix is being compared on recordings of four robots and is not in the code
+  yet.
+
+A repeat with both fixes is planned.
 
 ### Paths too close to obstacles
 

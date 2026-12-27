@@ -8,6 +8,7 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 REL = 'docs/status/evidence/v13-failing-cells-2026-12-26'
 DATE = '2026-12-26'
+LATER = {'map_b2_nav': '2026-12-27'}
 CALIBRATION_FILES = [
     'scripts/r7_2_calibration_room_check.sh', 'scripts/r7_2_calibration_room_check.py',
     'src/robot_lab_algorithms/robot_lab_algorithms/camera_calibration.py',
@@ -18,13 +19,14 @@ CALIBRATION_FILES = [
 
 # The index settles equal dates by order: a repeat comes after the round it repeats.
 MISSIONS = ('a1_nav', 'b2_nav', 'b2_quiet_nav', 'stretch_nav', 'stretch_limits_nav', 'limits_nav', 'odometry_nav',
-            'skid_tiago_nav', 'map_nav')
+            'skid_tiago_nav', 'map_nav', 'map_b2_nav')
 WHEELED = ('stretch_nav', 'stretch_limits_nav', 'limits_nav', 'odometry_nav', 'skid_tiago_nav', 'map_nav')
 SEEDS = {'b2_quiet_nav': 'Six seeds', 'stretch_limits_nav': 'Six seeds',
          'stretch_nav': 'Up to four seeds; the round was stopped',
          'limits_nav': 'One seed, and two more after a failure',
          'odometry_nav': 'Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure',
-         'map_nav': 'One seed; the TurtleBot3 Waffle on Gazebo six'}
+         'map_nav': 'One seed; the TurtleBot3 Waffle on Gazebo six',
+         'map_b2_nav': 'Six seeds on MuJoCo, three on Isaac'}
 
 # The repeats of four older failing cells: folder, file pattern, kind, identity, scope, limitations, source files.
 REPEATS = (
@@ -60,7 +62,7 @@ def revision(folder):
 
 def group(path, kind, identity, folder, scope, limitations, files):
     commit = revision(folder)
-    return {'reports': [f'{REL}/{folder}/{os.path.basename(path)}'], 'date': DATE, 'revision': commit,
+    return {'reports': [f'{REL}/{folder}/{os.path.basename(path)}'], 'date': LATER.get(folder, DATE), 'revision': commit,
             'hash_revision': commit, 'report_kind': kind, 'identity': identity, 'scope': scope,
             'limitations': limitations, 'source_files': files}
 
@@ -114,7 +116,7 @@ for folder in sorted(glob.glob(os.path.join(HERE, 'calibration*'))):
             CALIBRATION_FILES))
 
 with open(os.path.join(HERE, 'failing-cells-batch.yaml'), 'w') as stream:
-    yaml.safe_dump({'date': DATE, 'scope': 'Exact hashed named simulation screens through December 26; unlisted cells remain untested.',
+    yaml.safe_dump({'date': DATE, 'scope': 'Exact hashed named simulation screens through December 27; unlisted cells remain untested.',
                     'source_files': ['src/robot_lab_bringup/launch/simulated_robot.launch.py',
                                      'src/robot_lab_robots/config/robots.yaml'],
                     'groups': groups}, stream, sort_keys=False, width=1000)
