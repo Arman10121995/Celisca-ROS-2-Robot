@@ -7,7 +7,8 @@ import pytest
 mujoco = pytest.importorskip("mujoco")
 
 from robot_lab_mujoco.arm_pick_place import ArmScene, ArmSpec, Box, plan_pick_place  # noqa: E402
-from robot_lab_mujoco.mujoco_spawner import _exclude_fixed_base_contacts, _place_fixed_base  # noqa: E402
+from robot_lab_mujoco.mujoco_spawner import (  # noqa: E402
+    _exclude_fixed_base_contacts, _exclude_link_contacts, _place_fixed_base)
 
 WORLD = Path(__file__).resolve().parents[2] / 'robot_lab_maps/maps/arm_pick_place_lab/worlds/arm_pick_place_lab.world'
 # As the importer leaves a welded robot whose root joint has an offset.
@@ -47,6 +48,19 @@ def test_unknown_links_are_refused():
     assert _exclude_fixed_base_contacts(ROBOT, []) == ROBOT
     with pytest.raises(ValueError, match='unknown links'):
         _exclude_fixed_base_contacts(ROBOT, ['elbow'])
+
+
+def test_named_pairs_of_links_stop_colliding_with_each_other():
+    neck = ROBOT.replace('</frame>', """<body name="head" pos=".1 0 0"><joint type="hinge" axis="0 0 1"/>
+      <geom type="sphere" size=".05" mass="1"/></body></frame>""")
+    before = contacts(neck)[0]
+    after = contacts(_exclude_link_contacts(neck, [['shoulder', 'head']]))[0]
+    assert after == before - 1 and after > 0      # both still meet the base
+    assert _exclude_link_contacts(neck, []) == neck
+    with pytest.raises(ValueError, match='unknown links'):
+        _exclude_link_contacts(neck, [['shoulder', 'elbow']])
+    with pytest.raises(ValueError, match='two different links'):
+        _exclude_link_contacts(neck, ['shoulder'])
 
 
 def test_the_yumi_plans_between_both_tables_with_its_right_arm():

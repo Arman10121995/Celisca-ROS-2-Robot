@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Print the README figures from results/*.json."""
+"""Print the README figures from results/*.json, or from the folder given (results-r2)."""
 import json
+import sys
 from pathlib import Path
 
-for path in sorted((Path(__file__).parent / 'results').glob('*.json')):
+for path in sorted((Path(__file__).parent / (sys.argv[1] if len(sys.argv) > 1 else 'results')).glob('*.json')):
     try:
         run = json.loads(path.read_text())
     except ValueError:

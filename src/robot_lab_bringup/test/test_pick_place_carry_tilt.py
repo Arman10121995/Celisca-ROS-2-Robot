@@ -130,3 +130,11 @@ def test_a_replanned_path_over_steep_ground_ends_the_leg(node):
     node._nav2_leg({}, phase, target)
     assert node.finished == [('failed', 'to_object: the Nav2 path crosses hill terrain grade')]
     assert phase['nav_goal'] is nav     # _finish cancels it
+
+
+def test_a_joint_resting_a_hair_past_its_stop_is_planned_from_the_stop(node):
+    within = type(node)._plan_grasp_alignment.__globals__['_within_limits']
+    limits = {'wrist': (-2.8973, 2.8973), 'elbow': (-3.0718, -.0698)}
+    assert within({'wrist': 2.8973000643, 'elbow': -1.2}, limits) == {'wrist': 2.8973, 'elbow': -1.2}
+    with pytest.raises(ValueError, match='wrist measures 2.9173'):
+        within({'wrist': 2.9173, 'elbow': -1.2}, limits)

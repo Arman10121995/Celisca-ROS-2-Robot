@@ -94,6 +94,16 @@ def _scale_position_drives(config):
         spec['kd'] *= math.sqrt(scale)
 
 
+def _scale_rate_drives(config):
+    """Stiffen selected Isaac speed servos; PhysX drives stay stable where MuJoCo needs the softer gain."""
+    for name, scale in config.get('isaac_rate_damping_scale', {}).items():
+        spec = config['joints'].get(name)
+        if (not spec or spec['mode'] != 'velocity' or type(scale) not in (int, float)
+                or not .1 <= scale <= 20.):
+            raise ValueError(f'Invalid Isaac rate drive scale for {name}')
+        spec['kd'] *= scale
+
+
 def _isaac_joint_armature(config, urdf):
     """Declared PhysX joint armature for configured articulation joints and their coupled followers, as
     mujoco_joint_armature: at most 0.01 kg m^2 on a rotary joint, and 1 kg on a slide (the UMI fingers' source
@@ -207,6 +217,44 @@ def _portable_description(urdf_text, packages, base_dir=""):
         urdf_text = _absolutize_mesh_paths(urdf_text, base_dir)
     # PhysX invents a mass for a link with shapes but no <inertial>.
     return isaac_source_mass(_strip_gazebo_tags(_rewrite_package_uris(urdf_text, packages))), springs
+
+
+def _usd_names(urdf_text, joints):
+    """The description with names USD accepts, and {source name: that name}.
+
+    A prim name has only letters, digits and underscores and does not start
+    with a digit. The importer renames other links and joints by itself, and
+    the runtime then misses the joints it has to drive (R2: r2/neck/joint1).
+    A description whose controlled joints have accepted names is not changed.
+    """
+    if all(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name) for name in joints):
+        return urdf_text, {}
+    root = ET.fromstring(urdf_text)
+    names = {}
+    for tag in ("link", "joint"):
+        sources = [element.get("name", "") for element in root.findall(tag)]
+        safe = {name: re.sub(r"^(?=[0-9])", "_", re.sub(r"[^A-Za-z0-9_]", "_", name)) for name in sources}
+        if len(set(safe.values())) != len(set(sources)):
+            raise ValueError("Two %ss of the description get the same USD name" % tag)
+        names.update((name, new) for name, new in safe.items() if new != name)
+    for element in root.findall("link") + root.findall("joint"):
+        element.set("name", names.get(element.get("name", ""), element.get("name", "")))
+        for tag, key in (("parent", "link"), ("child", "link"), ("mimic", "joint")):
+            reference = element.find(tag)
+            if reference is not None and element.tag == "joint":
+                reference.set(key, names.get(reference.get(key), reference.get(key)))
+    return ET.tostring(root, encoding="unicode"), names
+
+
+def _renamed(value, names):
+    """A JSON value with every key and string that is in ``names`` replaced."""
+    if not names:
+        return value
+    if isinstance(value, dict):
+        return {names.get(key, key): _renamed(item, names) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_renamed(item, names) for item in value]
+    return names.get(value, value) if isinstance(value, str) else value
 
 
 def _world_camera_pose(node, workcell):
@@ -415,6 +463,7 @@ class IsaacSpawner(Node):
         self._articulation = None
         self._articulation_loads = {}
         self._articulation_armature = {}
+        self._usd_names, self._source_names = {}, {}
         self._base_motion = None
         self._drive_hold = None
         self._articulation_sim_time = None
@@ -724,7 +773,8 @@ class IsaacSpawner(Node):
             joint_targets = {"velocity": targets.velocity, "position": targets.position}
             if efforts:
                 joint_targets['effort'] = efforts
-            self._send(proc, json.dumps({"joint_targets": joint_targets, **camera_request}) + "\n")
+            self._send(proc, json.dumps({
+                "joint_targets": _renamed(joint_targets, self._usd_names), **camera_request}) + "\n")
         except Exception:
             pass
 
@@ -962,7 +1012,7 @@ class IsaacSpawner(Node):
                 pkg_map[rp] = get_package_share_directory(rp)
             urdf, springs = _portable_description(
                 urdf_text, pkg_map, os.path.dirname(os.path.abspath(str(model))))
-            self._urdf_text = urdf
+            self._urdf_text = import_urdf = urdf
             articulation_config = self.get_parameter('articulation_config').value
             if articulation_config:
                 if self._policy_targets is not None:
@@ -971,6 +1021,7 @@ class IsaacSpawner(Node):
                     ArticulationROS, BaseMotionWindow, DriveHold, URDFArticulation, gravity_loads)
                 config = json.loads(articulation_config)
                 _scale_position_drives(config)
+                _scale_rate_drives(config)
                 self._articulation_armature = _isaac_joint_armature(config, urdf)
                 park_wheels = config.get('isaac_park_wheels', False)
                 if not isinstance(park_wheels, bool) or (park_wheels and len(self._drive.wheel_joints) != 2):
@@ -990,12 +1041,14 @@ class IsaacSpawner(Node):
                 if set(self._articulation.contract.joints) & set(self._drive.wheel_joints):
                     raise ValueError('Articulation cannot own drive wheels')
                 self._articulation_loads = gravity_loads(urdf, self._articulation.contract)
+                import_urdf, self._usd_names = _usd_names(urdf, contract.joints)
+                self._source_names = {new: name for name, new in self._usd_names.items()}
             # Odometry child frame: the description's root link (was fixed to
             # base_footprint, which most non-wheeled robots do not have).
             self._base_frame = urdf_link_frames(urdf)[1] or "base_footprint"
             fd, urdf_file = tempfile.mkstemp(suffix=".urdf", dir=tempfile.gettempdir())
             with os.fdopen(fd, "w") as fh:
-                fh.write(urdf)
+                fh.write(import_urdf)
             self.get_logger().info("URDF written to %s" % urdf_file)
         else:
             # Robot-free display: no description to expand, world only.
@@ -1158,7 +1211,7 @@ class IsaacSpawner(Node):
             # python.sh wrapper that launched it (see _terminate_runtime).
             start_new_session=True,
         )
-        self._proc.stdin.write(json.dumps(cfg) + "\n")
+        self._proc.stdin.write(json.dumps(_renamed(cfg, self._usd_names)) + "\n")
         self._proc.stdin.flush()
 
         # Drain Kit's raw stdout so its pipe buffer never fills and blocks.
@@ -1484,7 +1537,7 @@ class IsaacSpawner(Node):
                     if not line:
                         continue
                     try:
-                        msg = json.loads(line)
+                        msg = _renamed(json.loads(line), self._source_names)
                     except ValueError:
                         continue
                     ev = msg.get("event")

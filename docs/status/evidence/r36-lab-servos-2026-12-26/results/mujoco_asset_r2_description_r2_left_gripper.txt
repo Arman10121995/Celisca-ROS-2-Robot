@@ -1,0 +1,89 @@
+{
+ "phases": [
+  {
+   "joint": "r2/left_leg/gripper/jawLeft",
+   "out": {
+    "target": 0.425,
+    "settled_s": 1.22,
+    "steady_error_rad": 0.0176,
+    "base_inhibited_seen": true,
+    "final": 0.425
+   },
+   "back": {
+    "target": -0.0,
+    "settled_s": 1.22,
+    "steady_error_rad": 0.0246,
+    "base_inhibited_seen": true,
+    "final": 0.0
+   },
+   "passed": true
+  },
+  {
+   "joint": "r2/left_leg/gripper/jawRight",
+   "out": {
+    "target": 0.425,
+    "settled_s": 1.28,
+    "steady_error_rad": 0.0004,
+    "base_inhibited_seen": true,
+    "final": 0.425
+   },
+   "back": {
+    "target": 0.0,
+    "settled_s": 1.22,
+    "steady_error_rad": 0.0246,
+    "base_inhibited_seen": true,
+    "final": 0.0
+   },
+   "passed": true
+  },
+  {
+   "joint": "r2/left_leg/gripper/joint0",
+   "out": {
+    "target": 0.425,
+    "settled_s": 1.28,
+    "steady_error_rad": 0.0005,
+    "base_inhibited_seen": true,
+    "final": 0.425
+   },
+   "back": {
+    "target": 0.0,
+    "settled_s": 1.22,
+    "steady_error_rad": 0.0247,
+    "base_inhibited_seen": true,
+    "final": 0.0
+   },
+   "passed": true
+  }
+ ],
+ "passed": false,
+ "joints": [
+  "r2/left_leg/gripper/jawLeft",
+  "r2/left_leg/gripper/jawRight",
+  "r2/left_leg/gripper/joint0"
+ ],
+ "initial": {
+  "r2/left_leg/gripper/jawLeft": -0.0,
+  "r2/left_leg/gripper/jawRight": 0.0,
+  "r2/left_leg/gripper/joint0": 0.0
+ },
+ "stop": {
+  "joint": "r2/left_leg/gripper/jawLeft",
+  "start": 1.2103786629195177e-273,
+  "before_stop": 0.18335030020760057,
+  "held_at": 0.2058,
+  "target_was": 0.7,
+  "drift_after_rad": 0.0,
+  "passed": true
+ },
+ "watchdog": {
+  "joint": "r2/left_leg/gripper/jawLeft",
+  "start": 0.20575030020844207,
+  "before_timeout": 0.3261006004229705,
+  "held_at": 0.5151,
+  "target_was": 0.7,
+  "drift_after_rad": 0.0,
+  "status": "heartbeat absent; holding measured articulation",
+  "passed": false
+ },
+ "final_error_rad": 0.0
+}

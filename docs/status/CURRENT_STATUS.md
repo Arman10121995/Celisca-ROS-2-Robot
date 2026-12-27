@@ -1,5 +1,9 @@
 # Current Robot Lab status
 
+December 27 Claude: **R5.7 the Robotiq 2F-140 on the FER passes on MuJoCo and Isaac, not yet on PyBullet and Gazebo.** It moved a 4 cm cube and a 100 mm box ten times each: 10 of 10 on MuJoCo and Isaac (at most 2.2 mm off), 9 of 10 on PyBullet and 0 of 10 on Gazebo. On Gazebo the fingers used the source's 1000 N·m limit and pressed into the part. On PyBullet the box slipped once, and once the arm rested a hair past a joint limit. All three are corrected in code, and the four failed rounds are queued again. [Results](evidence/r57-robotiq140-pick-place-2026-12-26/README.md).
+
+December 27 Claude: **R3.6 the R2 upper bodies, the R2 foot gripper and the fixed PR2 on lab servos: 4 of 15 screens passed.** PyBullet passed four of five. On MuJoCo the R2's neck and chest meshes meet inside the declared joint range, and the PR2's torso lies inside the collision shape of its own fixed base. Isaac could not find the R2's joints because their names contain slashes, and one PR2 forearm crept 0.0101 rad/s after a stop (limit 0.01). The gripper only failed a check that its range was too short for. All five causes are corrected in code with the limits unchanged, and the 11 failed screens are queued again. [Results](evidence/r36-lab-servos-2026-12-26/README.md).
+
 December 27 Claude: **R5.9 Stretch 3 carried the block through a doorway in 4 of 6 rounds; TIAGo in none of 9.** Both causes are known. Stretch 3 stopped in front of the door once on PyBullet and once on Isaac, because its local planner ignores walls when it measures the distance to the goal. TIAGo refused the carry each time, because the second room was too small for it to turn with the block. The room is now larger. Stretch 3 still needs another controller, and no round has run on the new map ([results](evidence/r59-rooms-fetch-2026-12-26/README.md)).
 
 December 27 Claude: **R3.6 Cassie and the ToddlerBot 2XM walk in MuJoCo Display: 3 of 3 rounds each, without a fall.** Flat floor only. Cassie uses Oregon State's published policy and follows forward commands up to 1 m/s within 5 %; it drifts to the left while stepping in place. The 2XM uses the policy of the 2XC and tracks like it: it curves to the right and hardly moves sideways ([Cassie](evidence/r36-cassie-2026-12-26/README.md), [2XM](evidence/r36-toddlerbot-2xm-2026-12-26/README.md)).
@@ -147,11 +151,11 @@ December 26 Claude: **R10.6 saved-map goals on relief for the multi-leg robots (
 
 December 26 Claude: **R5.9 a two-room fetch lab, so the block has to go through a door (implemented, experimental).** `mobile_fetch_lab_rooms` puts the drop table in a second room behind a 1.0 m doorway that lies beside the direct route. The map, its MuJoCo world and its GUI entry are in place and pass their file tests. The rounds ran on December 27 (see the entry above).
 
-December 26 new controls, implemented and not measured yet. The NASA R2's
-upper bodies have lab servos on a fixed base, and so has one PR2 variant. The FER has a wider gripper,
-the Robotiq 2F-140. The multi-leg robots have their own relief limits and a
-40 mm relief world. Their simulator rounds are queued
-([roadmap R3.6, R5.7 and R10.6](../../ROADMAP.md)).
+December 26 new controls. The NASA R2's upper bodies and one PR2 variant have lab
+servos on a fixed base, and the FER has a wider gripper, the Robotiq 2F-140;
+their first rounds are in the entries above. The multi-leg robots have their own
+relief limits and a 40 mm relief world, not measured yet
+([roadmap R10.6](../../ROADMAP.md)).
 
 December 26 odometry fix. PyBullet published the velocity of the centre of
 mass as the base velocity, so robots that turn beside it reported a false

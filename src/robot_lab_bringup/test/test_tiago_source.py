@@ -126,3 +126,20 @@ def test_isaac_position_gain_override_preserves_source_limits():
     for key, value in [('absent', 2.), ('wheel', 1.), ('wrist', -1.), ('wrist', math.nan), ('wrist', True)]:
         with pytest.raises(ValueError, match='drive scale'):
             _scale_position_drives(dict(cfg, isaac_position_gain_scale={key: value}))
+
+
+def test_isaac_rate_gain_override_changes_only_the_named_speed_servo():
+    pytest.importorskip('rclpy')
+    from robot_lab_isaac.isaac_spawner import _scale_rate_drives
+
+    wrist = dict(mode='position', kp=120., kd=12.)
+    roll = dict(mode='velocity', effort=30., kp=0., kd=85.7)
+    cfg = dict(joints={'wrist': dict(wrist), 'roll': dict(roll), 'other': dict(roll)})
+    _scale_rate_drives(cfg)
+    assert cfg['joints']['roll'] == roll
+    _scale_rate_drives(dict(cfg, isaac_rate_damping_scale={'roll': 14.}))
+    assert cfg['joints']['roll'] == dict(roll, kd=pytest.approx(1199.8))
+    assert cfg['joints']['other'] == roll and cfg['joints']['wrist'] == wrist
+    for key, value in [('absent', 2.), ('wrist', 1.), ('roll', -1.), ('roll', math.nan), ('roll', True)]:
+        with pytest.raises(ValueError, match='rate drive scale'):
+            _scale_rate_drives(dict(cfg, isaac_rate_damping_scale={key: value}))

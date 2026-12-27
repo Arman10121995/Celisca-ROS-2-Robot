@@ -1,8 +1,9 @@
 # R2 upper bodies, R2 gripper and PR2 arms on lab servos (R3.6)
 
-Not run yet; queued. Implemented, experimental.
+First round, December 27, 2026: **4 of 15 screens passed.** Every cause is
+found and corrected in code; the 11 failed screens are queued again.
 
-These five imported models came without a controller. The lab now adds position
+The five imported models came without a controller. The lab adds position
 servos sized from each joint's own effort limit.
 
 | Profile | Moving part |
@@ -24,7 +25,47 @@ servos sized from each joint's own effort limit.
 PR2's shoulders lift at most 30 N·m, less than the outstretched arm needs. Its
 home pose is therefore folded.
 
-Before this round ran, PR2's forearm and wrist rolls got a softer speed servo
+## First round
+
+| Profile | MuJoCo | PyBullet | Isaac |
+|---|---|---|---|
+| R2C upper body | failed (1) | passed | failed (4) |
+| R2B upper body | failed (1) | passed | failed (4) |
+| R2C5 upper body | failed (1) | passed | failed (4) |
+| R2 foot gripper | failed (3) | failed (3) | failed (4) |
+| PR2 | failed (2) | passed | failed (5) |
+
+1. **The R2's neck stops at 0.25 rad.** NASA's description lets the lower neck
+   joint turn ±1.22 rad, but its own collision meshes of neck and chest meet at
+   0.25 rad. MuJoCo now ignores that one pair. PyBullet and Isaac run without
+   it as well, so on all three the neck can pass through the chest mesh.
+2. **The PR2's torso was pushed out of its range.** The fixed base is one
+   convex shape on MuJoCo. The torso, both shoulders and the casters lie up to
+   0.32 m inside it. MuJoCo now ignores contacts between these links and the
+   base. The arms can still hit the base.
+3. **The gripper's range was too short for the lost-heartbeat check.** All
+   other checks passed and the joint held still. The check wants the held joint
+   to be more than 0.3 rad from its target, and only 0.18 and 0.25 rad were
+   left. The script now starts such a joint at the other end of its range. The
+   limit is unchanged.
+4. **Isaac did not find the R2's joints.** Their names contain slashes
+   (`r2/left_arm/joint0`), which Isaac's scene format does not allow. The
+   Isaac bridge now translates such names in both directions.
+5. **The PR2's left forearm roll creeps on Isaac.** After a stop it still
+   turned at 0.0101 rad/s; the limit is 0.01. The servo had been softened for
+   MuJoCo. Isaac now gets the original stiffness, with which the driven PR2's
+   first round crept at most 0.0008 rad/s.
+
+The names in item 4 and the contacts in items 1 and 2 are checked without a
+simulator run. Whether the screens pass is open.
+
+## Second round
+
+Queued. The 11 failed screens run once more with the same criteria.
+
+## Notes on the setup
+
+Before the first round ran, PR2's forearm and wrist rolls got a softer speed servo
 and, on MuJoCo, rotor inertia. The driven PR2 had shown that they stand still
 with the first setting ([why](../r36-pr2-drive-2026-12-26/README.md#first-round)).
 
@@ -34,4 +75,6 @@ These screens show that the joints follow commands. They do not test a task.
 
 `run_screens.sh [mujoco pybullet isaac]` runs the screens under the physics
 lock; `ROBOTS="asset_pr2"` selects profiles. Output goes to
-`/workspace/molar/robot_lab_runtime/r36-lab-servos-20261226`.
+`/workspace/molar/robot_lab_runtime/r36-lab-servos-20261226`; a copy of the
+first round is in [`results/`](results/). `run_repeat.sh` builds the MuJoCo and
+Isaac packages and runs the second round.

@@ -101,6 +101,30 @@ def test_smooth_servo_contracts_drive_every_position_joint_with_a_finite_gain():
     assert all(float(p.findtext('p_gain')) == 20. and p.find('stop_margin') is None for p in servos)
 
 
+def test_contract_effort_caps_only_the_coupled_joints():
+    urdf = ('<robot name="test"><link name="base"/><link name="a"/><link name="b"/><link name="c"/>'
+            '<joint name="arm" type="revolute"><parent link="base"/><child link="c"/><limit effort="87"/></joint>'
+            '<joint name="f1" type="revolute"><parent link="c"/><child link="a"/><limit effort="1000"/></joint>'
+            '<joint name="f2" type="revolute"><parent link="c"/><child link="b"/><limit effort="2"/></joint></robot>')
+    contract = dict(joints=dict(arm=dict(mode='position', max_velocity=.3, effort=20.),
+                                f1=dict(mode='position', max_velocity=.35, effort=4.)),
+                    couplings=dict(f2=dict(joint='f1', mechanical=True)),
+                    gazebo_mechanical_coupling=True, gazebo_smooth_servo=True)
+
+    def efforts(groups):
+        held = ET.fromstring(add_display_plugins(urdf, hold=True, model_name='arm', coupled_library='/lib/coupled.so',
+                                                 groups=json.loads(json.dumps(groups))))
+        return [float(limit.get('effort')) for limit in held.iter('limit')]
+
+    assert 'effort' not in mechanical_groups(contract)['f1']  # opt-in
+    assert efforts(mechanical_groups(contract)) == [87., 1000., 2.]
+    groups = mechanical_groups(dict(contract, gazebo_contract_effort=True))
+    assert groups['f1']['effort'] == 4. and 'effort' not in groups['arm']
+    assert efforts(groups) == [87., 4., 2.]  # never raised
+    with pytest.raises(ValueError, match='gazebo_contract_effort'):
+        mechanical_groups(dict(contract, gazebo_contract_effort=True, couplings={}))
+
+
 def test_grip_torsion_is_an_opt_in_of_coupled_finger_pairs():
     contract = dict(joints=dict(f1=dict(mode='position', max_velocity=.025)), gazebo_mechanical_coupling=True,
                     couplings=dict(f2=dict(joint='f1', mechanical=True)))

@@ -175,6 +175,7 @@ LOOK_FRAMES = 3         # consecutive RGB-D estimates for one object pose
 LOOK_SPREAD = 0.01      # m: those estimates must lie this close to their median
 LOOK_TIMEOUT = 30.0     # s for the look phase
 HELD_LOOK_MAX_CORRECTION = 0.03  # m: a larger held-object offset change is a failed fit or a lost grip
+LIMIT_OVERSHOOT = 0.01  # The articulation controller faults beyond this.
 MOBILE_DEFAULTS = dict(reach=0.62, max_depth=0.3, back_off=0.6, approach_run=0.6, base_radius=0.35,
                        carry_radius=0.85, place_inset=0.15, nav_footprint_padding=0.01)
 
@@ -203,6 +204,21 @@ def _intersect_arm_limits(limits, source):
             raise ValueError('No common planning and control range for ' + name)
         margin = min(1e-10, (hi - lo) / 4)
         limits[name] = (lo + margin, hi - margin)
+
+
+def _within_limits(positions, limits):
+    """Bring a joint that measures a hair past its stop back inside.
+
+    PyBullet let a resting wrist read 6e-8 rad past its limit. The controller
+    refuses every target of a message with one value out of range.
+    """
+    clipped = {}
+    for name, value in positions.items():
+        lower, upper = limits[name]
+        clipped[name] = min(max(value, lower), upper)
+        if abs(clipped[name] - value) > LIMIT_OVERSHOOT:
+            raise ValueError(f'{name} measures {value:.4f}, outside its limits {lower:.4f} to {upper:.4f}')
+    return clipped
 
 
 def _primitive_collision_size(shape):
@@ -1575,7 +1591,7 @@ class PickPlace(Node):
         if mount:
             task['plan'][phase['name'] + '_base_up'] = list(mount['base_up'])
         _intersect_arm_limits(scene.limits, self.arm_limits)
-        start = {n: float(measured[n]) for n in self.spec.arm_joints}
+        start = _within_limits({n: float(measured[n]) for n in self.spec.arm_joints}, self.arm_limits)
         previous = dict(start)
         options = dict(approach=task['approach'], lift=task['lift'], seeds=self.seeds)
         support = self.supports[task['support']]
@@ -1812,7 +1828,7 @@ class PickPlace(Node):
         from robot_lab_mujoco.arm_pick_place import ArmScene, Box, plan_pick_lift, synchronised
 
         measured = self.measured()
-        current = {name: measured[name] for name in self.spec.arm_joints}
+        current = _within_limits({name: measured[name] for name in self.spec.arm_joints}, self.arm_limits)
         opened = dict.fromkeys(self.spec.finger_joints, self.spec.finger_open)
         obj = task['obj']
         pose = self._object_pose(task, {'name': 'pick'})

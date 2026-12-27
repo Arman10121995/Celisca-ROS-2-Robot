@@ -53,4 +53,6 @@ ros2 launch robot_lab_bringup simulated_robot.launch.py \
 - No pick-and-place task has been set up for this robot.
 - Gazebo is not supported for this model.
 - `asset_pr2` is the same robot with a fixed base. Its shoulders keep the
-  30 N·m limit, so they cannot hold an arm stretched forward.
+  30 N·m limit, so they cannot hold an arm stretched forward. All its joints
+  passed on PyBullet; MuJoCo and Isaac failed and are
+  [queued again after a fix](../status/evidence/r36-lab-servos-2026-12-26/README.md).

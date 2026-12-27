@@ -498,6 +498,30 @@ def _exclude_fixed_base_contacts(mjcf_text, links):
     return ET.tostring(root, encoding="unicode")
 
 
+def _exclude_link_contacts(mjcf_text, pairs):
+    """Exclude contacts between the named pairs of a robot's own links.
+
+    For links whose collision meshes meet inside the joint range the source
+    declares: the necks of NASA's R2 upper bodies turn +-1.22 rad there, and
+    their meshes touch the chest from 0.25 rad.
+    """
+    if not pairs:
+        return mjcf_text
+    root = ET.fromstring(mjcf_text)
+    known = {body.get("name") for body in root.find("worldbody").iter("body")}
+    for pair in pairs:
+        if not isinstance(pair, (list, tuple)) or len(pair) != 2 or pair[0] == pair[1]:
+            raise ValueError("A contact exclusion names two different links: %s" % (pair,))
+        if not set(pair) <= known:
+            raise ValueError("Contact exclusion names unknown links: %s" % sorted(set(pair) - known))
+    contact = root.find("contact")
+    if contact is None:
+        contact = ET.SubElement(root, "contact")
+    for body1, body2 in pairs:
+        ET.SubElement(contact, "exclude", {"body1": body1, "body2": body2})
+    return ET.tostring(root, encoding="unicode")
+
+
 def _add_floating_base(mjcf_text, robot_name="robot", root_inertial=None):
     """Give an imported robot a floating base so it can move.
 
@@ -2098,6 +2122,8 @@ class MuJoCoSpawner(Node):
                     robot_mjcf = _add_mechanical_couplings(robot_mjcf, articulation_contract)
                     robot_mjcf = _exclude_fixed_base_contacts(
                         robot_mjcf, articulation_contract.config.get('mujoco_base_contact_exclusions', ()))
+                    robot_mjcf = _exclude_link_contacts(
+                        robot_mjcf, articulation_contract.config.get('mujoco_contact_exclusions', ()))
                 camera_offset = offset_from_root(
                     urdf, self.get_parameter("camera_link_name").value)
                 if (self._workcell_camera is None or self._aux_pickup) and camera_offset is not None \

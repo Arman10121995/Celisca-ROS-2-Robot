@@ -96,6 +96,10 @@ def mechanical_groups(articulation):
     friction DART's contacts lack; see ``systems/grip_torsion.hh``. Fingers close
     towards lower positions unless ``gazebo_grip_closes_up`` says otherwise.
 
+    ``gazebo_contract_effort`` limits coupled joints to their driver's
+    contract effort. The servo otherwise uses the source ``<limit>``, and
+    1000 N m on a gripper's knuckle presses its pads into the part.
+
     A driver the contract does not start at zero (``URDFArticulation.
     spawn_positions``) gets its ``initial`` position.
     """
@@ -123,6 +127,11 @@ def mechanical_groups(articulation):
             group['grip_torsion'] = torsion
             if articulation.get('gazebo_grip_closes_up'):
                 group['grip_closing'] = 1
+    if articulation.get('gazebo_contract_effort'):
+        if not groups:
+            raise ValueError('gazebo_contract_effort needs coupled joints')
+        for driver, group in groups.items():
+            group['effort'] = float(articulation['joints'][driver]['effort'])
     if articulation.get('gazebo_smooth_servo'):
         driven = {name for driver, group in groups.items() for name in (driver, *group['followers'])}
         for name, spec in articulation['joints'].items():
@@ -200,6 +209,20 @@ def box_collisions(urdf_text, links, resolve_mesh=lambda uri: uri):
     return ET.tostring(root, encoding='unicode')
 
 
+def limit_efforts(urdf_text, groups):
+    """URDF text whose joints get at most their group's ``effort``; unchanged without one."""
+    limits = {name: group['effort'] for driver, group in (groups or {}).items() if group.get('effort')
+              for name in (driver, *group['followers'])}
+    if not limits:
+        return urdf_text
+    root = ET.fromstring(urdf_text)
+    for joint in root.findall('joint'):
+        limit = joint.find('limit')
+        if joint.get('name') in limits and limit is not None:
+            limit.set('effort', '%.10g' % min(float(limit.get('effort', 'inf')), limits[joint.get('name')]))
+    return ET.tostring(root, encoding='unicode')
+
+
 def add_display_plugins(urdf_text, hold=False, model_name='', groups=None, coupled_library=''):
     """URDF text with the systems a display run needs; see the module doc.
 
@@ -221,6 +244,7 @@ def add_display_plugins(urdf_text, hold=False, model_name='', groups=None, coupl
         groups = groups or {}
         if groups and not (model_name and coupled_library):
             raise ValueError('Coupled joints need the model name and the CoupledJoints library')
+        urdf_text = limit_efforts(urdf_text, groups)
         for driver, group in groups.items():
             plugin = ET.Element('plugin', filename=coupled_library, name='robot_lab::CoupledJoints')
             ET.SubElement(plugin, 'joint_name').text = driver

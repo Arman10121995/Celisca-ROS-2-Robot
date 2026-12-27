@@ -1,0 +1,96 @@
+{
+ "phases": [
+  {
+   "joint": "head_pan_joint",
+   "out": {
+    "target": -0.5,
+    "settled_s": null,
+    "steady_error_rad": null,
+    "base_inhibited_seen": true,
+    "final": 0.0,
+    "status": "fault; holding last finite measured articulation"
+   },
+   "back": {
+    "target": 0.0,
+    "settled_s": 0.06,
+    "steady_error_rad": null,
+    "base_inhibited_seen": true,
+    "final": 0.0
+   },
+   "blocked_direction": {
+    "target": 0.5,
+    "reached": 0.0
+   },
+   "passed": false
+  }
+ ],
+ "passed": false,
+ "joints": [
+  "head_pan_joint",
+  "head_tilt_joint",
+  "l_elbow_flex_joint",
+  "l_gripper_l_finger_joint",
+  "l_shoulder_lift_joint",
+  "l_shoulder_pan_joint",
+  "l_upper_arm_roll_joint",
+  "l_wrist_flex_joint",
+  "laser_tilt_mount_joint",
+  "r_elbow_flex_joint",
+  "r_gripper_l_finger_joint",
+  "r_shoulder_lift_joint",
+  "r_shoulder_pan_joint",
+  "r_upper_arm_roll_joint",
+  "r_wrist_flex_joint",
+  "torso_lift_joint"
+ ],
+ "initial": {
+  "head_pan_joint": 0.0,
+  "head_tilt_joint": -0.0,
+  "l_elbow_flex_joint": -0.9214,
+  "l_gripper_l_finger_joint": 0.0,
+  "l_shoulder_lift_joint": 1.2962,
+  "l_shoulder_pan_joint": 1.4772,
+  "l_upper_arm_roll_joint": 1.3334,
+  "l_wrist_flex_joint": -1.3806,
+  "laser_tilt_mount_joint": -0.0001,
+  "r_elbow_flex_joint": -1.2864,
+  "r_gripper_l_finger_joint": 0.0,
+  "r_shoulder_lift_joint": 1.3322,
+  "r_shoulder_pan_joint": -0.9979,
+  "r_upper_arm_roll_joint": -1.3272,
+  "r_wrist_flex_joint": -1.3281,
+  "torso_lift_joint": 0.33
+ },
+ "fault": {
+  "joint": "head_pan_joint",
+  "reason": "Measured articulation outside source bounds: torso_lift_joint",
+  "measured": {
+   "head_pan_joint": 0.0,
+   "head_tilt_joint": -0.0,
+   "l_elbow_flex_joint": -0.9214,
+   "l_forearm_roll_joint": 0.0024,
+   "l_gripper_l_finger_joint": 0.0,
+   "l_shoulder_lift_joint": 1.2962,
+   "l_shoulder_pan_joint": 1.4772,
+   "l_upper_arm_roll_joint": 1.3334,
+   "l_wrist_flex_joint": -1.3806,
+   "l_wrist_roll_joint": -0.0032,
+   "laser_tilt_mount_joint": -0.0001,
+   "r_elbow_flex_joint": -1.2864,
+   "r_forearm_roll_joint": -0.0,
+   "r_gripper_l_finger_joint": -0.0,
+   "r_shoulder_lift_joint": 1.3322,
+   "r_shoulder_pan_joint": -0.9979,
+   "r_upper_arm_roll_joint": -1.3272,
+   "r_wrist_flex_joint": -1.3281,
+   "r_wrist_roll_joint": -0.0187,
+   "torso_lift_joint": 0.3387,
+   "l_gripper_l_finger_tip_joint": -0.0,
+   "l_gripper_r_finger_joint": -0.0,
+   "l_gripper_r_finger_tip_joint": 0.0,
+   "r_gripper_l_finger_tip_joint": 0.0,
+   "r_gripper_r_finger_joint": 0.0,
+   "r_gripper_r_finger_tip_joint": -0.0
+  }
+ }
+}

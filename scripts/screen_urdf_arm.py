@@ -267,6 +267,12 @@ def main():
     spin(0.5)
     start = channels()[name]['measured']
     goal = lo + m if start - lo > hi - start else hi - m     # the far end of the range
+    if abs(goal - start) < 0.7:
+        # A short range (R2's gripper): from its other end, so that a joint that
+        # holds is still more than 0.3 rad short of the target.
+        send({name: lo + m if goal > start else hi - m})
+        spin(args.settle_timeout / 2)
+        start = channels()[name]['measured']
     send({name: goal})
     spin(0.4)
     before_timeout = channels()[name]['measured']

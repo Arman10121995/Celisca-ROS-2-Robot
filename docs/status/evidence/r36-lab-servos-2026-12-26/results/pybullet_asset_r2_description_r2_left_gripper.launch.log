@@ -1,0 +1,49 @@
+[INFO] [launch]: All log files can be found below /workspace/molar/robot_lab_runtime/ros/log/2026-12-27-13-25-13-968188-molar1-2461932
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [2461967]
+[INFO] [pybullet_spawner-2]: process started with pid [2461969]
+[robot_state_publisher-1] [INFO] [1798374316.782864455] [robot_state_publisher]: got segment r2/left_leg/ati
+[robot_state_publisher-1] [INFO] [1798374316.783018596] [robot_state_publisher]: got segment r2/left_leg/flea_physical
+[robot_state_publisher-1] [INFO] [1798374316.783043652] [robot_state_publisher]: got segment r2/left_leg/gripper/jaw_left
+[robot_state_publisher-1] [INFO] [1798374316.783058212] [robot_state_publisher]: got segment r2/left_leg/gripper/jaw_right
+[robot_state_publisher-1] [INFO] [1798374316.783070403] [robot_state_publisher]: got segment r2/left_leg/gripper/link0
+[robot_state_publisher-1] [INFO] [1798374316.783081379] [robot_state_publisher]: got segment r2/left_leg/gripper/st_tip
+[robot_state_publisher-1] [INFO] [1798374316.783091875] [robot_state_publisher]: got segment r2/left_leg/gripper/tip
+[robot_state_publisher-1] [INFO] [1798374316.783102275] [robot_state_publisher]: got segment r2/left_leg/nano_physical
+[robot_state_publisher-1] [INFO] [1798374316.783113251] [robot_state_publisher]: got segment r2/left_leg_foot
+[robot_state_publisher-1] [INFO] [1798374316.783123810] [robot_state_publisher]: got segment r2/robot_base
+[robot_state_publisher-1] [INFO] [1798374316.783134274] [robot_state_publisher]: got segment r2/robot_world
+[robot_state_publisher-1] [INFO] [1798374316.783144738] [robot_state_publisher]: got segment r2/world_ref
+[robot_state_publisher-1] [INFO] [1798374316.783154946] [robot_state_publisher]: got segment world
+[pybullet_spawner-2] pybullet build time: Sep  2 2026 15:08:17
+[pybullet_spawner-2] [INFO] [1798374317.365721128] [pybullet_spawner]: PyBulletSpawner __init__ started
+[pybullet_spawner-2] [INFO] [1798374317.372564629] [pybullet_spawner]: Parameters declared
+[pybullet_spawner-2] [INFO] [1798374317.387593304] [pybullet_spawner]: Created /robot_lab/ready publisher
+[pybullet_spawner-2] [INFO] [1798374317.389763475] [pybullet_spawner]: Created /robot_lab/health publisher
+[pybullet_spawner-2] [INFO] [1798374317.415428163] [pybullet_spawner]: Created /robot_lab/reset service
+[pybullet_spawner-2] [INFO] [1798374318.285969782] [pybullet_spawner]: URDF written to /workspace/molar/robot_lab_runtime/tmp/tmp1oiak8f1.urdf
+[pybullet_spawner-2] [INFO] [1798374318.287249441] [pybullet_spawner]: PyBullet gui param=False (resolved=False), DISPLAY=:0 -> mode=DIRECT
+[pybullet_spawner-2] [INFO] [1798374318.287774168] [pybullet_spawner]: Connecting to PyBullet...
+[pybullet_spawner-2] [INFO] [1798374318.296208938] [pybullet_spawner]: PyBullet connected with client_id=0
+[pybullet_spawner-2] [INFO] [1798374318.296761121] [pybullet_spawner]: PyBullet physics engine configured
+[pybullet_spawner-2] [INFO] [1798374318.311344043] [pybullet_spawner]: SDF world 'nav_empty.world': 9 static shape(s) created, 0 skipped, 0 model(s) drawn from textured visuals, 0 free body(ies)
+[pybullet_spawner-2] [INFO] [1798374318.419141587] [pybullet_spawner]: Loaded robot id=10 (12 joints)
+[pybullet_spawner-2] [INFO] [1798374318.427925407] [pybullet_spawner]: Joint damping capped for stability on 1 joint(s): r2/left_leg/gripper/joint0
+[pybullet_spawner-2] [INFO] [1798374318.428534933] [pybullet_spawner]: Robot has no 'oakd_rgb_camera_frame' link; no RGB-D camera is published.
+[pybullet_spawner-2] [INFO] [1798374318.436128533] [pybullet_spawner]: Joints: ['r2/left_leg/gripper/joint0', 'r2/left_leg/gripper/jawLeft', 'r2/left_leg/gripper/jawRight']  lw=wheel_left_joint rw=wheel_right_joint
+[pybullet_spawner-2] [INFO] [1798374318.438839111] [pybullet_spawner]: PyBullet spawner running
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [pybullet_spawner-2]: sending signal 'SIGINT' to process[pybullet_spawner-2]
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[robot_state_publisher-1] [INFO] [1798374357.187593739] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-1] [INFO] [1798374357.194003584] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[pybullet_spawner-2] Traceback (most recent call last):
+[pybullet_spawner-2]   File "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_pybullet/lib/robot_lab_pybullet/pybullet_spawner", line 33, in <module>
+[pybullet_spawner-2]     sys.exit(load_entry_point('robot_lab_pybullet==0.1.0', 'console_scripts', 'pybullet_spawner')())
+[pybullet_spawner-2]   File "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_pybullet/lib/python3.10/site-packages/robot_lab_pybullet/pybullet_spawner.py", line 2170, in main
+[pybullet_spawner-2]     node.destroy_node()
+[pybullet_spawner-2]   File "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_pybullet/lib/python3.10/site-packages/robot_lab_pybullet/pybullet_spawner.py", line 2153, in destroy_node
+[pybullet_spawner-2]     p.disconnect()
+[pybullet_spawner-2] KeyboardInterrupt
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 2461967]
+[ERROR] [pybullet_spawner-2]: process has died [pid 2461969, exit code -2, cmd '/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_pybullet/lib/robot_lab_pybullet/pybullet_spawner --ros-args -r __node:=pybullet_spawner --params-file /workspace/molar/robot_lab_runtime/tmp/launch_params_1gdlaktn'].

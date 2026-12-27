@@ -269,6 +269,15 @@ It needs grippers of two sliding fingers each, joined by
 `gazebo_grip_closes_up: true` if the fingers close towards higher positions. On
 MuJoCo, `mujoco_firm_pads` does the same job.
 
+**Fingers that press into the part.** On Gazebo each finger joint may use the
+full effort limit of its source URDF. The 2F-140's is 1000 N·m, and its pads
+closed 4 mm into the part, so the check found nothing between them. With
+`gazebo_contract_effort: true` the coupled finger joints get the effort of the
+driving joint in the articulation contract instead (4 N·m there).
+
+**Fingers that spread unevenly.** On PyBullet the coupled finger joints follow
+the driving joint softly. `pybullet_gear_erp: 0.9` stiffens them (default 0.1).
+
 **Gazebo.** URDF arms without `<ros2_control>` get one JointPositionController
 per joint (the display hold, on `/model/<robot>/joint/<joint>/cmd_pos`).
 That controller ignores its gain here and jumps to every new reference in one
@@ -337,7 +346,9 @@ python3 scripts/provision_hand_arm.py robotiq140 --download
 python3 scripts/arm_pick_place_repeat.py --robot asset_robotiq140_fer --object pickup_box --seed 1 --spread 0.06
 ```
 
-These rounds [have not run yet](../status/evidence/r57-robotiq140-pick-place-2026-12-26/README.md).
+It places the cube and the box 10 of 10 times on MuJoCo and Isaac. PyBullet lost one
+move in ten and Gazebo never gripped; both are
+[queued again after a fix](../status/evidence/r57-robotiq140-pick-place-2026-12-26/README.md).
 
 To set up another gripper whose pads travel on an arc, copy these overlay
 settings from `asset_robotiq_fer`:

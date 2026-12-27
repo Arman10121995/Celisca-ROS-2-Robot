@@ -1,0 +1,33 @@
+[INFO] [launch]: All log files can be found below /workspace/molar/robot_lab_runtime/ros/log/2026-12-27-13-18-13-416156-molar1-2457809
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [2457843]
+[INFO] [mujoco_spawner-2]: process started with pid [2457845]
+[robot_state_publisher-1] [INFO] [1798373896.204601492] [robot_state_publisher]: got segment r2/left_leg/ati
+[robot_state_publisher-1] [INFO] [1798373896.204751921] [robot_state_publisher]: got segment r2/left_leg/flea_physical
+[robot_state_publisher-1] [INFO] [1798373896.204775473] [robot_state_publisher]: got segment r2/left_leg/gripper/jaw_left
+[robot_state_publisher-1] [INFO] [1798373896.204790064] [robot_state_publisher]: got segment r2/left_leg/gripper/jaw_right
+[robot_state_publisher-1] [INFO] [1798373896.204801808] [robot_state_publisher]: got segment r2/left_leg/gripper/link0
+[robot_state_publisher-1] [INFO] [1798373896.204812656] [robot_state_publisher]: got segment r2/left_leg/gripper/st_tip
+[robot_state_publisher-1] [INFO] [1798373896.204823024] [robot_state_publisher]: got segment r2/left_leg/gripper/tip
+[robot_state_publisher-1] [INFO] [1798373896.204833423] [robot_state_publisher]: got segment r2/left_leg/nano_physical
+[robot_state_publisher-1] [INFO] [1798373896.204843855] [robot_state_publisher]: got segment r2/left_leg_foot
+[robot_state_publisher-1] [INFO] [1798373896.204854255] [robot_state_publisher]: got segment r2/robot_base
+[robot_state_publisher-1] [INFO] [1798373896.204864431] [robot_state_publisher]: got segment r2/robot_world
+[robot_state_publisher-1] [INFO] [1798373896.204874479] [robot_state_publisher]: got segment r2/world_ref
+[robot_state_publisher-1] [INFO] [1798373896.204884430] [robot_state_publisher]: got segment world
+[mujoco_spawner-2] [INFO] [1798373898.071700294] [mujoco_spawner]: MuJoCo: 2 collision proxy geom(s) moved to group 3 (viewer Rendering tab to show them).
+[mujoco_spawner-2] [WARN] [1798373898.090536658] [mujoco_spawner]: MuJoCo: excluded 1 self-contact pair(s) that interpenetrate at the rest pose: r2/left_leg/gripper/jaw_left/r2/left_leg/gripper/jaw_right
+[mujoco_spawner-2] [INFO] [1798373898.091805913] [mujoco_spawner]: MuJoCo URDF import OK (all meshes staged).
+[mujoco_spawner-2] [INFO] [1798373898.120341188] [mujoco_spawner]: Robot has no 'oakd_rgb_camera_frame' link; no RGB-D camera is published.
+[mujoco_spawner-2] [INFO] [1798373898.121315377] [mujoco_spawner]: Joints: ['r2/left_leg/gripper/joint0', 'r2/left_leg/gripper/jawLeft', 'r2/left_leg/gripper/jawRight']   lw= rw=
+[mujoco_spawner-2] [INFO] [1798373898.125248931] [mujoco_spawner]: MuJoCo model loaded: 5 bodies, 3 joints
+[mujoco_spawner-2] [INFO] [1798373898.125987285] [mujoco_spawner]: MuJoCo gui param=False (resolved=False), DISPLAY=:0 -> mode=DIRECT
+[mujoco_spawner-2] [INFO] [1798373898.126656488] [mujoco_spawner]: MuJoCo running headless (gui=False, viewer=True).
+[mujoco_spawner-2] [INFO] [1798373898.131363915] [mujoco_spawner]: MuJoCo spawner running.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [mujoco_spawner-2]: sending signal 'SIGINT' to process[mujoco_spawner-2]
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[robot_state_publisher-1] [INFO] [1798373935.689351716] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-1] [INFO] [1798373935.695801991] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 2457843]
+[INFO] [mujoco_spawner-2]: process has finished cleanly [pid 2457845]
