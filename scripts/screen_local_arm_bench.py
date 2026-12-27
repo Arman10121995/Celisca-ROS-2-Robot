@@ -6,6 +6,7 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -82,13 +83,59 @@ def complete(report, model_hash, joints):
     return all(report.get(k, {}).get('passed') is True for k in ('stop', 'watchdog'))
 
 
+def retain_file(src, dest, expected):
+    """Keep immutable local assets under the provisioning lock, never in the trial log tree."""
+    if dest.exists():
+        if digest(dest) != expected:
+            raise ValueError(f'Existing local bench artifact changed: {dest}')
+        return
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    temporary = dest.with_name(dest.name + '.new')
+    try:
+        shutil.copy2(src, temporary)
+        if digest(temporary) != expected:
+            raise ValueError(f'Local bench artifact changed after screening: {src}')
+        temporary.replace(dest)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def retain_trial(store, profile, evidence, receipt):
+    """Retain the exact URDF and evidence. Meshes stay in the original SSD import."""
+    name = profile['name']
+    model = store/'models'/name/REVISION/receipt['model_sha256']/'model.urdf'
+    folder = store/'evidence'/name/receipt['simulator']/digest(evidence)
+    run = evidence.parent
+    retain_file(Path(profile['xacro']), model, receipt['model_sha256'])
+    retain_file(run/'external_assets/installed/robots.yaml', folder/'robots.yaml', receipt['profile_sha256'])
+    retain_file(run/'screen.txt', folder/'screen.txt', receipt['raw_sha256'])
+    if receipt.get('partial_sha256'):
+        retain_file(run/'progress.json', folder/'progress.json', receipt['partial_sha256'])
+    retain_file(evidence, folder/'receipt.json', folder.name)
+    return model, folder/'receipt.json'
+
+
 def publish(store, kind, source, profile, evidence):
     """Only add a backend to a matching model and controller, retaining prior screens."""
     import yaml
     name = profile['name']
+    receipt = json.loads(evidence.read_text())
+    backend = receipt['simulator']
+    if (receipt.get('robot') != name or receipt.get('passed') is not True or receipt.get('returncode') != 0
+            or receipt.get('source_revision') != REVISION or profile['supported_simulators'] != [backend]
+            or receipt.get('mode') != 'display' or receipt.get('map') != 'nav_empty'
+            or not complete(receipt['report'], receipt['model_sha256'], profile['articulation']['joints'])):
+        raise ValueError('Refusing to publish an incomplete or mismatched bench screen')
     (store/'locks').mkdir(parents=True, exist_ok=True)
     with (store/'locks/provision.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        original, entry, _ = IMPORTS[kind]
+        if (receipt.get('original') != original or receipt.get('source_entry') != entry
+                or digest(store/'models'/original/REVISION/'model.urdf') != receipt['imported_sha256']):
+            raise ValueError('The source import changed during the screen')
+        staged = yaml.safe_load((evidence.parent/'external_assets/installed/robots.yaml').read_text())
+        if staged['robots'][name] != yaml.safe_load(yaml.safe_dump(profile)):
+            raise ValueError('The staged controller differs from the profile to be registered')
         installed = store/'installed/robots.yaml'
         previous = yaml.safe_load(installed.read_text())['robots'].get(name)
         if previous:
@@ -96,9 +143,20 @@ def publish(store, kind, source, profile, evidence):
                     or digest(Path(previous['xacro'])) != digest(Path(profile['xacro']))):
                 raise ValueError('Refusing to overwrite an unrelated or modified bench')
             profile['supported_simulators'] = sorted(set(previous['supported_simulators'] + profile['supported_simulators']))
-        profile['runtime_screens'] = (previous or {}).get('runtime_screens', []) + [dict(
-            backend=json.loads(evidence.read_text())['simulator'], mode='display', maps=['nav_empty'],
-            reports=[str(evidence)], task='Fixed-base joint motion, Stop and command-loss hold')]
+        model, evidence = retain_trial(store, profile, evidence, receipt)
+        profile['xacro'] = str(model)
+        screens = list((previous or {}).get('runtime_screens', []))
+        current = dict(backend=backend, mode='display', maps=['nav_empty'], model_sha256=receipt['model_sha256'],
+                       reports=[str(evidence)], task='Fixed-base joint motion, Stop and command-loss hold')
+        # Keep one entry per backend. A repeat adds evidence without
+        # duplicating robot details in the GUI.
+        other = []
+        for prior in screens:
+            if prior['backend'] == backend:
+                current['reports'] = list(dict.fromkeys([*prior['reports'], *current['reports']]))
+            else:
+                other.append(prior)
+        profile['runtime_screens'] = [*other, current]
         entity = robot_entity(name, profile, source, profile['source_entry'], evidence)
         entity['source']['license'] = ('CC BY-NC-SA 4.0, local non-commercial study only'
             if kind == 'fetch' else 'BSD tag only, licence text unconfirmed, local study only')

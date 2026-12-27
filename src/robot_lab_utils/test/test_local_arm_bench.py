@@ -133,3 +133,36 @@ def test_bench_exercises_real_travel_near_joint_stop():
     assert travel_targets(.211, .15, -.2, .2, prefer_travel=True) == pytest.approx((.061, .2))
     assert travel_targets(0., .15, -.2, .2, prefer_travel=True) == [.15, -.15]
     assert travel_targets(.211, .15, -.2, .2) == pytest.approx((.2, .061))
+
+
+def test_retained_files_survive_trial_cleanup_and_detect_changes(tmp_path):
+    import hashlib
+    import shutil
+    from screen_local_arm_bench import retain_trial
+
+    run = tmp_path/'run'
+    store = tmp_path/'store'
+    hashes = {}
+    for key, path in [('model', 'mounted.urdf'), ('raw', 'screen.txt'), ('partial', 'progress.json'),
+                      ('profile', 'external_assets/installed/robots.yaml'), ('evidence', 'receipt.json')]:
+        file = run/path
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(key)
+        hashes[key + '_sha256'] = hashlib.sha256(file.read_bytes()).hexdigest()
+    profile = dict(name='asset_fixture_bench', xacro=str(run/'mounted.urdf'))
+    receipt = dict(simulator='mujoco', **hashes)
+    model, evidence = retain_trial(store, profile, run/'receipt.json', receipt)
+    assert model.is_relative_to(store) and evidence.is_relative_to(store)
+    assert retain_trial(store, profile, run/'receipt.json', receipt) == (model, evidence)
+    (run/'mounted.urdf').write_text('different')
+    with pytest.raises(ValueError, match='changed after screening'):
+        retain_trial(tmp_path/'other', profile, run/'receipt.json', receipt)
+    model.write_text('edited')
+    with pytest.raises(ValueError, match='Existing local bench'):
+        retain_trial(store, profile, run/'receipt.json', receipt)
+    assert model.read_text() == 'edited'
+    shutil.rmtree(run)
+    assert evidence.read_text() == 'evidence'
+    assert (evidence.parent/'robots.yaml').read_text() == 'profile'
+    assert (evidence.parent/'screen.txt').read_text() == 'raw'
+    assert (evidence.parent/'progress.json').read_text() == 'partial'

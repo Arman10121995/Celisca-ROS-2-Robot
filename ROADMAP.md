@@ -335,7 +335,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     torque limits. Require motion, Stop and watchdog screens before
     enabling each backend. [Six partial runs](docs/status/evidence/r36-local-arm-bench-2026-12-27/README.md)
     qualified neither variant. Repeat with the revised Stop and watchdog
-    checks and mounted models. Source redistribution remains unresolved.
+    checks and mounted models. Successful registrations now keep models
+    and evidence outside the log directory on the SSD. Source redistribution
+    remains unresolved.
     The other five are R2 inspection entries with placeholder joint
     efforts. Kinova already has [measured control](docs/status/evidence/r36-kinova-2026-11-18/README.md).
 - **How to do it:**

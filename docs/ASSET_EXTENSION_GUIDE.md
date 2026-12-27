@@ -764,6 +764,11 @@ Keep `$ROBOT_LAB_RUNTIME_ROOT/local-arm-bench` on the SSD. Each run has
 its own directory with the profile, mounted model, launch log, screen
 output and receipt. If a run stops partway through, inspect `progress.json`
 for the last completed joint. A partial report never enables a variant.
-Registered variants refer to those files. The check
-covers only the arm in the stated simulator. It does not cover walking,
+On successful registration the runner saves a hash-checked copy of the
+mounted URDF under `external_assets/models/<variant>` and the receipt,
+original profile and recorded measurements under
+`external_assets/evidence/<variant>/<backend>` on the SSD. The GUI uses
+these persistent paths. Retain the original import for its meshes.
+Multiple successful trials share the same model and one entry per backend.
+The check covers only the arm in the stated simulator. It does not cover walking,
 driving, picking up objects or hardware.
