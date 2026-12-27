@@ -380,6 +380,15 @@ def test_g1_humanoid_model_has_two_feet_and_its_contract_widths():
     assert np.all(np.isfinite(obs)) and np.all(np.isfinite(reward))
 
 
+def test_g1_walks_with_unitrees_rewards_and_quiet_arms():
+    from robot_lab_adapter.legged_symmetry import mirror_map
+    env = _env('unitree_g1_29dof', 'walk')
+    assert env.obs_dim == 100 and env.task.gait_hz == 1.25 and env.task.rewards['base_height'] == -10.0
+    assert 'feet_air_time' not in env.task.rewards, 'the gait clock sets the step rhythm'
+    assert env.arm_joints.sum() == 14 and env.trunk_joints.sum() == 7 and not (env.arm_joints & env.trunk_joints).any()
+    mirror_map(env)   # raises for a robot that is not symmetric
+
+
 def test_actuation_delay_holds_the_previous_targets_for_its_substeps():
     env = _env('unitree_go2', latency_s=0.010)
     c = env.contract

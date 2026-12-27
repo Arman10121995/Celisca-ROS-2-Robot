@@ -72,7 +72,10 @@ velocity.
   the launch runs a published fine-tune that turns
   ([Berkeley Humanoid Lite](legged-policies.md#berkeley-humanoid-lite-mujoco)). Where the root frame
   sits at the soles (this model), the trainer measures height at the root body's centre of mass.
-- **G1:** implemented; `g1_walk_r1` did not track commands (2026-11-05).
+- **G1:** implemented; `g1_walk_r1` did not track commands (2026-11-05). Since
+  2026-12-27 its `walk` task uses Unitree's own rewards for the 29-joint G1 and a gait
+  clock (four more observations), under `WALK_TASKS` in `legged_training.py`. The
+  training with them is queued, so whether they work is still open.
 
 Tasks (`robot_lab_adapter/legged_training.py`, `TASKS`):
 
@@ -118,7 +121,7 @@ default:
 | Quieter robots (flag only) | `--quiet-share 0.25` | For a policy that stands still at commands it followed during training. The training noise can keep a robot moving that would stand still without it. This share of the robots uses 0.4 times the noise, so standing still costs reward there. Measure a policy without noise before using it. The one training with it (B2 r3) still ignored slow, backward and sideways commands |
 
 Before you drive a trained policy on a map, check its body height. The walking
-task rewards body height only for the B2, A1, Go2 and ANYmal; other robots can
+task rewards body height only for the B2, A1, Go2, ANYmal, Valkyrie and G1; other robots can
 learn to crouch while they still follow the commanded speed. `docs/status/evidence/r12-slope-training-2026-12-26/body_height.py OUT.json POLICY_DIR`
 measures the height while walking and after stopping. If a robot crouches, give
 it a `base_height` weight and continue the training. The weight belongs in

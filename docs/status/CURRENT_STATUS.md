@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+December 27 Claude: **R12 The G1's queued hill training now uses Unitree's own walking rewards.** Its first
+training used the rewards for four-legged robots and never followed a command. The waiting GPU run would have
+used the same ones, so it was replaced before it started. The conditions for going on to the hill missions are
+fixed in the [evidence README](evidence/r12-slope-training-2026-12-26/README.md#g1-r1). The training has not run yet.
+
 December 27 Claude: **R12 Valkyrie learned to stand still on command, but does not walk well enough yet.** After
 its second training it no longer runs away as after the first. It reaches 0.19 m/s when told to walk at 0.6 m/s,
 drifts sideways when it should turn right, does not step to the right, and fell once in nine commands while walking

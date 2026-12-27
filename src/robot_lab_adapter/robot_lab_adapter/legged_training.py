@@ -97,6 +97,19 @@ WALK_REWARDS = {'unitree_b2': dict(tracking_lin_vel=3.0, tracking_ang_vel=1.5, t
                                    stand_still_without_cmd=-0.5, base_height=-40.0),
                 'unitree_go2': dict(base_height=-40.0), 'unitree_a1': dict(base_height=-40.0)}
 DEVIATION_JOINT = re.compile(r'hip_yaw|hip_roll|ankle_roll|shoulder|elbow')
+ARM_JOINT = re.compile(r'shoulder|elbow|wrist')
+TRUNK_JOINT = re.compile(r'waist|hip_yaw|hip_roll')
+# Whole fields of the walk task for provisioned robots, as a template's walk_task. The G1's
+# are Unitree's own for its 29 joints (unitreerobotics/unitree_rl_lab at 4960b847, Apache-2.0,
+# tasks/locomotion/robots/g1/29dof/velocity_env_cfg.py). With the quadruped weights run
+# g1_walk_r1 never followed a command. Differences: action_rate is unitree_rl_gym's -0.01,
+# torques stand in for their energy term, turns reach 1 rad/s instead of 0.2, and their
+# joint-limit, foot-clearance and body-contact terms are left out.
+WALK_TASKS = {'unitree_g1_29dof': dict(
+    lin_vel_x=(-0.5, 1.0), lin_vel_y=(-0.3, 0.3), gait_hz=1.25,
+    rewards=dict(tracking_lin_vel=1.0, tracking_ang_vel=0.5, alive=0.15, lin_vel_z=-2.0, ang_vel_xy=-0.05,
+                 orientation=-5.0, base_height=-10.0, torques=-1e-5, dof_acc=-2.5e-7, action_rate=-0.01,
+                 arm_deviation=-0.1, trunk_deviation=-1.0, gait_contact=0.5, feet_slide=-0.2, termination=-10.0))}
 BIPED_AIR_TIME_S = 0.5
 
 OBSERVATIONS = ['ang_vel', 'gravity_vec', 'commands', 'dof_pos', 'dof_vel', 'actions']
@@ -460,7 +473,8 @@ class LeggedTrainingEnv:
         # A template from a published configuration brings that configuration's
         # reward weights for the walk tasks (legged_gym ANYmal: its 30 kg robot
         # would otherwise drown in the Go2-sized torque penalty, 2026-11-18).
-        template = _TEMPLATES.get(robot) or dict(walk_rewards=WALK_REWARDS.get(robot, {}))
+        template = _TEMPLATES.get(robot) or dict(walk_rewards=WALK_REWARDS.get(robot, {}),
+                                                 walk_task=WALK_TASKS.get(robot, {}))
         if task == 'walk':
             import dataclasses
             # walk_rewards adjusts the trainer's weights; walk_task replaces whole fields of the task.
@@ -534,6 +548,8 @@ class LeggedTrainingEnv:
         # (upstream BHL joint_deviation_* terms: hip yaw/roll, ankle roll, arms).
         self.deviation_joints = np.array([bool(DEVIATION_JOINT.search(name))
                                           for name in c.training_joint_names()])
+        self.arm_joints, self.trunk_joints = (np.array([bool(pattern.search(name)) for name in c.training_joint_names()])
+                                              for pattern in (ARM_JOINT, TRUNK_JOINT))
         # Terrain heights around the base (legged_gym's height measurements),
         # appended after the blind terms so a blind policy can be widened.
         self.height_scan = bool(height_scan)
@@ -915,6 +931,8 @@ class LeggedTrainingEnv:
             feet_air_time_biped=biped_air_time,
             feet_slide=slide,
             joint_deviation=np.sum(np.abs(dof_pos - c.default_dof_pos)[:, self.deviation_joints], axis=1),
+            arm_deviation=np.sum(np.abs(dof_pos - c.default_dof_pos)[:, self.arm_joints], axis=1),
+            trunk_deviation=np.sum(np.abs(dof_pos - c.default_dof_pos)[:, self.trunk_joints], axis=1),
             hold_position=np.sum(lin_vel[:, :2] ** 2, axis=1),
             stand_still=np.sum(np.abs(dof_pos - c.default_dof_pos)[:, ~self.wheels], axis=1),
             stand_still_without_cmd=np.sum(np.abs(dof_pos - c.default_dof_pos)[:, ~self.wheels], axis=1) * ~moving,

@@ -193,7 +193,7 @@ two thirds of the standing height. A1 r3 and Go2 r1 start from `go2_rough_r1`, a
 have a body-height weight as well: -40 for the A1 and Go2, -10 for the ANYmal. At
 the crouch measured here it costs a fifth of the reward for following the
 command, as for the B2. The trainings had not started when this was added. The G1
-keeps no weight, because its trained policy stands nearly upright.
+has -10 through the rewards described under [G1 r1](#g1-r1).
 
 Whether the crouch also fails the A1 on hills is still open; its r2 missions are
 queued unchanged.
@@ -223,6 +223,34 @@ policy hardly turns left at 0.5 rad/s. Forward is no better, only too fast
 instead of too slow. Backward is still short, at 0.68 to 0.75 of the command.
 Told to stand, it drifts less than 3 mm/s. It is one run with one seed,
 measured on the trainer's own hills.
+
+### G1 r1
+
+`g1_walk_r1` trained with the four-legged robots' rewards. After 1,500
+iterations it still missed the commanded speed by 0.8 to 1.0 m/s, and its noise
+had doubled. The queued G1 hill training would have used the same rewards, so it
+was withdrawn before it started and replaced by `run_training_g1.sh`.
+
+The new rewards are Unitree's own for the 29-joint G1
+([unitree_rl_lab](https://github.com/unitreerobotics/unitree_rl_lab), commit
+4960b847, Apache-2.0). They add a gait clock with a 0.8 s step cycle, a small
+reward for staying up, a weight on body height, and penalties for moving the arms
+and for turning the waist and hips sideways. Four things differ from the original.
+The action-rate penalty is five times weaker, as in Unitree's older
+unitree_rl_gym. A torque penalty replaces the energy term. Turns reach 1 rad/s
+instead of 0.2. The joint-limit, foot-clearance and body-contact terms are left
+out. The run also uses mirrored samples and the mirror loss, like the queued
+Valkyrie run.
+
+These criteria were fixed before the run. The policy goes on to the hill missions
+only if all of them hold on level ground and on 15° hills:
+
+- it falls no more often than the deployed policy (216 starts per slope);
+- the median distance of the achieved share from 1, over the eight moving
+  commands, is smaller than the deployed policy's;
+- told to stand, it drifts at most 0.05 m/s (median);
+- the median body height, walking and after a stop, is at least 0.9 of the
+  standing height.
 
 ## Training on the GPU
 
@@ -272,8 +300,9 @@ those runs. B2 r2 confirms the cause for the B2 only.
   `body-height-<robot>.json`.
 - `run_training_low_entropy.sh`: A1 r2. Its Go2 and G1 parts were stopped
   before they began and moved to the next script.
-- `run_training_gpu.sh`: Go2 r1 and A1 r3 from `go2_rough_r1`, and G1 r1 from
-  scratch with the looser default speed reward, all on the GPU.
+- `run_training_gpu.sh`: Go2 r1 and A1 r3 from `go2_rough_r1` on the GPU. Its G1
+  part was withdrawn before it started.
+- `run_training_g1.sh`: G1 r1 from scratch on the GPU, with Unitree's rewards.
 - `hill-missions-b2-r2/`: the reports of the B2 r2 round, deployed and trained
   policy, and `matrix-batch.yaml` for the deployed one.
 - `run_hill_missions.sh`: saved-map hill missions, only for a policy that beats
