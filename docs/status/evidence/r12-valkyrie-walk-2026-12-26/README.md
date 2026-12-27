@@ -81,3 +81,35 @@ from are used; at the start that is 23 % of the mirrored ones
 ([why](../r12-slope-training-2026-12-26/README.md#why-the-mirrored-samples-did-not-help)).
 A `policy_lab_valkyrie` robot is added only if
 the policy walks.
+
+
+While r2 trains, two things already show:
+
+- **The mirrored samples stop counting early.** The usable share falls from 27 % in the first
+  iteration to 1.5 % after 50 and 0.1 % after 150, because the policy becomes lopsided faster
+  than they correct it.
+- **It still ignores the command half-way.** The checkpoints at iterations 650, 700 and 800 run
+  forward at 0.5 to 1.8 m/s for almost every command.
+
+## Third attempt (r4) on the GPU: queued
+
+[`run_training_gpu.sh`](run_training_gpu.sh) starts again from an untrained policy. It runs only
+if r3 does not walk.
+
+- **More samples.** 2048 robots and 3000 iterations give 147 million samples. r1 had 10 million.
+  A trial of six iterations took about 2.1 s each, without overflow or divergence.
+- **Symmetric from the start.** An untrained policy has no preferred side, so all mirrored
+  samples count. A mirror loss of 0.5 is added to keep it that way.
+- **Tracking tolerance of 0.5**, between the two stages above.
+- **Body height counts.** The template gets the H1 configuration's `base_height` weight of −10
+  once r3 has ended, since every four-legged policy trained here without it crouches.
+
+The policy counts as walking if all of this holds, fixed before the run:
+
+| Measured | Limit |
+| --- | --- |
+| Falls in the nine 10 s commands above | none |
+| Error of the forward and sideways speed, for each command | at most 0.15 m/s |
+| Error of the turning speed, for each command | at most 0.2 rad/s |
+| Falls in the body-height check (4 commands, 12 starts each) | none |
+| Median body height there, walking and stopped | at least 0.9 of standing height |
