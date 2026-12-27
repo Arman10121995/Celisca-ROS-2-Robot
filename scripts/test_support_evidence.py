@@ -293,6 +293,9 @@ def test_drive_screen_needs_forward_motion_and_a_stop():
     slow = json.loads(json.dumps(report))
     slow['phases'][0]['measured']['vx'] = .1
     assert not module.measured_result(slow, 'drive_screen')
+    thrown = json.loads(json.dumps(report))
+    thrown['phases'][0]['measured']['vx'] = 8*thrown['phases'][0]['command'][0]
+    assert not module.measured_result(thrown, 'drive_screen')
     drifting = json.loads(json.dumps(report))
     drifting['phases'][-1]['measured']['vx'] = .2
     assert not module.measured_result(drifting, 'drive_screen')

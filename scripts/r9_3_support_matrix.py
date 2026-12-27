@@ -261,15 +261,16 @@ def measured_result(report,kind):
         return bool(passed and finite(stop) and 0 <= stop < 1.0)
     if kind == 'drive_screen':
         # scripts/sim_drive_check.py: truth-measured /cmd_vel phases.  The
-        # screen passes when the robot moves forward at least half the
-        # commanded speed and comes to rest; per-phase tracking is in the report.
+        # screen passes when the robot moves forward at half to one and a half
+        # times the commanded speed and comes to rest; a robot that is thrown
+        # about fails.  Per-phase tracking is in the report.
         phases = {item.get('phase'): item for item in report.get('phases', [])}
         if report.get('error') or 'straight' not in phases or 'stop' not in phases:
             return False
         command = phases['straight'].get('command') or [0.0]
         straight, stop = phases['straight'].get('measured', {}), phases['stop'].get('measured', {})
         return bool(finite(straight.get('vx')) and finite(command[0]) and command[0] > 0
-                    and straight['vx'] >= .5*command[0]
+                    and .5*command[0] <= straight['vx'] <= 1.5*command[0]
                     and all(finite(stop.get(key)) and abs(stop[key]) < .05 for key in ('vx', 'vy'))
                     and finite(stop.get('wz')) and abs(stop['wz']) < .1)
     if kind == 'workflow_screen':
