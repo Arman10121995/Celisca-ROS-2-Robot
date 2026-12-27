@@ -6,6 +6,8 @@ HERE=/workspace/molar/ros_ws/bumperbot_ws; E=$(dirname "$(realpath "$0")")
 RUN=${OUT:-/workspace/molar/robot_lab_runtime/r106-gait-terrain-20261226}; mkdir -p "$RUN"; export ROS_DOMAIN_ID=117
 source "$HERE/scripts/ssd_env.sh" >/dev/null 2>&1; source /opt/ros/humble/setup.bash; source "$HERE/install/setup.bash"
 exec 9>/workspace/molar/robot_lab_runtime/physics-qualification.lock; flock 9
+# The Isaac runtime is installed as a copy: build it, so the walker is lifted clear of the relief before it is measured.
+(cd "$HERE" && colcon build --packages-select robot_lab_isaac > "$RUN/build.txt" 2>&1) || { echo "build failed" | tee -a "$RUN/progress.txt"; exit 1; }
 git -C "$HERE" rev-parse HEAD > "$RUN/revision.txt"; git -C "$HERE" status --short >> "$RUN/revision.txt"
 walk() { local simulator=$1 robot=$2 world=$3 speed=$4 yaw=$5 expect=$6 name=${1}_${2}_$3
   # Outer limit above the probe's own 900 s budget; 9>&-: a leftover process must not keep the lock.

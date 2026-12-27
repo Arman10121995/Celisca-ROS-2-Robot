@@ -120,6 +120,25 @@ own lidar returns reach AMCL.
 - **Tally.** With the start-pose fix the Gazebo hexapod passes **5 of 6**.
   The single AMCL jump did not recur and its cause stays unknown.
 
+**Cause found (added December 27, 2026).** The saved maps were turned, so
+"slip-heavy turning" above was not the main cause.
+
+- **What was wrong.** On Gazebo the hexapod's odometry starts at −90°, so its
+  maps are drawn turned by 90°. The map archive stored only map → odom as the
+  start pose, which says 0°. AMCL and the goal conversion therefore used the
+  map in the wrong direction.
+- **Evidence.** All six Gazebo hexapod maps of this page span x −5.5 to 6.5 m
+  and y −6.5 to 5.6 m. The Isaac maps of the same room span y −5.5 to 6.5 m.
+  Read in the wrong direction, the y walls are 1 m off. That matches the jump
+  to y = −1.07 m.
+- **Why five runs still passed.** `nav_empty` is almost square, so most walls
+  still matched. The 0.5 m goal was probably reached before AMCL's particles
+  moved to the shifted walls; this was not checked run by run.
+- **Seen again** in the [relief rooms](../r106-gait-terrain-nav-2026-12-26/README.md),
+  where the walls match 62 % turned by 90° and 4 % as stored.
+- The five passes above stay as measured. They need a repeat with the
+  corrected start pose.
+
 ## Limits
 
 - Two Isaac runs per robot and six Gazebo hexapod runs with the fix; one

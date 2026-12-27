@@ -1,0 +1,152 @@
+[
+ {
+  "robot": "hexapod_ros2",
+  "map": "gait_low_relief_room",
+  "spawn": null,
+  "simulator": "mujoco",
+  "terrain": true,
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/mujoco_gait_low_relief_room/runs/333a64ea0cb64327b2427dd4f5cf8ab7",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/hexapod_ros2-05yv6w34/saved_maps/map-822a85b0d1/map.yaml",
+   "known_cells": 10832,
+   "start": [
+    -1.2781492174648001,
+    0.002302870169043272,
+    -0.004555981465222292
+   ]
+  },
+  "navigation": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/mujoco_gait_low_relief_room/runs/63be0457d3b84e48b5c41223baf2ea19",
+   "goal": [
+    -0.7781544066976019,
+    2.488731712039973e-05,
+    -0.004555981465222292
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      -0.7781544066976019,
+      2.488731712039973e-05,
+      -0.004555981465222292
+     ],
+     "physical_pose": [
+      -0.8744622113371524,
+      0.018434054684506557,
+      0.02581726571751286
+     ],
+     "linear_m_s": 0.00038280148608780856,
+     "angular_rad_s": -0.0012712555419572033,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ },
+ {
+  "robot": "lab_octopod",
+  "map": "gait_low_relief_room",
+  "spawn": null,
+  "simulator": "mujoco",
+  "terrain": true,
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/mujoco_gait_low_relief_room/runs/5fb16f763a0f4482a9cf23a148262feb",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/lab_octopod-il_kthv5/saved_maps/map-2c95537f2d/map.yaml",
+   "known_cells": 10975,
+   "start": [
+    -1.2734680106668457,
+    -0.0012198698516535825,
+    -0.0005589312087769313
+   ]
+  },
+  "navigation": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/mujoco_gait_low_relief_room/runs/aecadd59e4ca4d7bab479ebb71b6b79b",
+   "goal": [
+    -0.7734680887678677,
+    -0.001499335441491015,
+    -0.0005589312087769313
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      -0.7734680887678677,
+      -0.001499335441491015,
+      -0.0005589312087769313
+     ],
+     "physical_pose": [
+      -0.8590588499813805,
+      0.007427440529713238,
+      0.005288142454918459
+     ],
+     "linear_m_s": 0.00036937818001113784,
+     "angular_rad_s": -0.0005728288850216137,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ },
+ {
+  "robot": "lab_centipede",
+  "map": "gait_low_relief_room",
+  "spawn": null,
+  "simulator": "mujoco",
+  "terrain": true,
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/mujoco_gait_low_relief_room/runs/7d94e3742982470fbfbd8b3f4ac67bbc",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/lab_centipede-zvm_o5w9/saved_maps/map-7264d68afc/map.yaml",
+   "known_cells": 10664,
+   "start": [
+    -1.2772963734921643,
+    0.012566496498015972,
+    0.004109678070798024
+   ]
+  },
+  "navigation": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/mujoco_gait_low_relief_room/runs/b0f36b6c14344778a7ab1b0d4475fa0a",
+   "goal": [
+    -0.7773005958496829,
+    0.014621329749235027,
+    0.004109678070798024
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      -0.7773005958496829,
+      0.014621329749235027,
+      0.004109678070798026
+     ],
+     "physical_pose": [
+      -0.8452959777080079,
+      -0.010964627191517856,
+      -0.1395669090412373
+     ],
+     "linear_m_s": 0.0007572032438908628,
+     "angular_rad_s": -0.003857573295409336,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ }
+]

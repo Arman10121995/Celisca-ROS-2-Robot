@@ -1,0 +1,56 @@
+[
+ {
+  "robot": "hexapod_ros2",
+  "map": "gait_low_relief_room",
+  "spawn": null,
+  "simulator": "pybullet",
+  "terrain": true,
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/pybullet_gait_low_relief_room/runs/9271d4a35e9647d9b654a78ba3322afd",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/hexapod_ros2-6tb2o_6t/saved_maps/map-88c3d1d3ce/map.yaml",
+   "known_cells": 10602,
+   "start": [
+    -1.2776920543505736,
+    -0.0015837050370761524,
+    -0.017027975101328252
+   ]
+  },
+  "navigation": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/pybullet_gait_low_relief_room/runs/9eba2a8483db4151adef35bb9075162e",
+   "goal": [
+    -0.7777645405831008,
+    -0.010097281152509506,
+    -0.017027975101328252
+   ],
+   "success": false,
+   "reason": "Measured extension workload timed out",
+   "measurements": []
+  }
+ },
+ {
+  "robot": "lab_octopod",
+  "map": "gait_low_relief_room",
+  "spawn": null,
+  "simulator": "pybullet",
+  "terrain": true,
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/pybullet_gait_low_relief_room/runs/950b72ef1cab4c2a98d025a591081133",
+   "success": false,
+   "reason": "Operator interrupted workload"
+  }
+ },
+ {
+  "robot": "lab_centipede",
+  "map": "gait_low_relief_room",
+  "spawn": null,
+  "simulator": "pybullet",
+  "terrain": true,
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/pybullet_gait_low_relief_room/runs/6fa6d078a9f747c1a69dd67698bc8149",
+   "success": false,
+   "reason": "Operator interrupted workload"
+  }
+ }
+]

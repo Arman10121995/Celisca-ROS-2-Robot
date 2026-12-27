@@ -85,10 +85,10 @@ python3 scripts/qualify_gait_saved_map.py --terrain --robots lab_octopod \
     --simulator mujoco --map gait_low_relief_room --output <new folder>
 ```
 
-The octopod reached its goal in both rooms on MuJoCo. A first round found faults
-for the other two robots and on PyBullet. They are corrected, and the
-[full round](../status/evidence/r106-gait-terrain-nav-2026-12-26/README.md) is
-queued again.
+Use MuJoCo for this: all five combinations of robot and room reached their goal
+there. On Isaac the three 8 mm cases passed, on Gazebo only the octopod did.
+PyBullet is too slow on relief to finish in time. Corrections for Isaac and
+Gazebo are [being repeated](../status/evidence/r106-gait-terrain-nav-2026-12-26/README.md).
 
 For a small deterministic terrain example choose `gait_low_relief`: a 4 × 4 m
 heightfield with 8 mm relief, source friction 0.9 and an occupancy boundary

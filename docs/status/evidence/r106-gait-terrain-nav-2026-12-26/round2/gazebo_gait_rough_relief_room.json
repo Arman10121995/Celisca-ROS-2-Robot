@@ -1,0 +1,82 @@
+[
+ {
+  "robot": "lab_octopod",
+  "map": "gait_rough_relief_room",
+  "spawn": null,
+  "simulator": "gazebo",
+  "terrain": true,
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/gazebo_gait_rough_relief_room/runs/f1794ef288cd44e6b64e5cd5caa17e72",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/lab_octopod-z26ur44m/saved_maps/map-1d726ff24c/map.yaml",
+   "known_cells": 11124,
+   "start": [
+    -1.2818812684347605,
+    -0.0032053608198891726,
+    -0.025821854121049006
+   ]
+  },
+  "navigation": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/gazebo_gait_rough_relief_room/runs/670e871a52c04ae598d293a8d2ae529c",
+   "goal": [
+    -0.7820479512104501,
+    -0.016114853162420034,
+    -0.025821854121049006
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      -0.7820479512104501,
+      -0.016114853162420034,
+      -0.025821854121049006
+     ],
+     "physical_pose": [
+      -0.862447102590228,
+      0.017234840498985462,
+      0.03333543562611701
+     ],
+     "linear_m_s": 0.0,
+     "angular_rad_s": 0.0,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ },
+ {
+  "robot": "lab_centipede",
+  "map": "gait_rough_relief_room",
+  "spawn": null,
+  "simulator": "gazebo",
+  "terrain": true,
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/gazebo_gait_rough_relief_room/runs/804e054aa3cf425b849bbd77e14b81d9",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/lab_centipede-_wo1fgjp/saved_maps/map-d74d8ccb7c/map.yaml",
+   "known_cells": 11301,
+   "start": [
+    -1.2829196579234994,
+    0.018674055240724595,
+    0.026366216496788452
+   ]
+  },
+  "navigation": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/gazebo_gait_rough_relief_room/runs/2182b499b6c344bfad6a56be42d4090c",
+   "goal": [
+    -0.7830934421986637,
+    0.03185563610911785,
+    0.026366216496788452
+   ],
+   "success": false,
+   "reason": "Measured extension workload timed out",
+   "measurements": []
+  }
+ }
+]

@@ -10,6 +10,8 @@ import uuid
 
 import numpy as np
 
+from robot_lab_utils.gait_initial_pose import compose
+
 
 def snapshot_database(source, destination, timeout=10.):
     source, destination = Path(source), Path(destination)
@@ -53,6 +55,16 @@ def load_database_copy(database, destination, world_file=None,expected_estimator
     if source != Path(destination).resolve():
         snapshot_database(source, destination)
     return source
+
+
+def start_in_map(map_to_odom, start_heading):
+    """[x, y, yaw] of the robot's start in the map, for the manifest's initial_pose_in_map.
+
+    The gait odometry starts at position zero but not always at heading zero:
+    on Gazebo the hexapod's starts at -90 deg. Recording map -> odom alone
+    registered its map 90 deg off, and AMCL drifted onto it (2026-12-27).
+    """
+    return list(compose(map_to_odom, (0., 0., start_heading)))
 
 
 def save_occupancy(msg, folder, world_file='', robot='', initial_pose=None):
@@ -213,16 +225,27 @@ def main(args=None):
     else:
         from tf2_ros import Buffer, TransformListener
         buffer=Buffer(node=node);listener=TransformListener(buffer,node)
-        state = dict(msg=None)
+        state = dict(msg=None, start_heading=None)
+        def planar(target, source):
+            transform=buffer.lookup_transform(target,source,rclpy.time.Time())
+            t,q=transform.transform.translation,transform.transform.rotation
+            return t.x,t.y,math.atan2(2*(q.w*q.z+q.x*q.y),1-2*(q.y*q.y+q.z*q.z))
+        def first_heading():
+            try:
+                state['start_heading']=planar('gait/odom','gait/base_footprint')[2]
+            except Exception:
+                return
+            timer.cancel()
+        timer = node.create_timer(.1, first_heading)
         publisher = node.create_publisher(String, '/gait/mapping/state', 10)
         node.create_subscription(OccupancyGrid, '/gait/map', lambda msg: state.update(msg=msg), 1)
         def save(request, response):
             try:
                 if state['msg'] is None:
                     raise ValueError('No acquired gait occupancy map yet')
-                transform=buffer.lookup_transform('map','gait/odom',rclpy.time.Time())
-                t,q=transform.transform.translation,transform.transform.rotation
-                initial=[t.x,t.y,math.atan2(2*(q.w*q.z+q.x*q.y),1-2*(q.y*q.y+q.z*q.z))]
+                if state['start_heading'] is None:
+                    raise ValueError('No gait odometry yet')
+                initial=start_in_map(planar('map','gait/odom'),state['start_heading'])
                 result = save_occupancy(state['msg'], folder/('map-'+uuid.uuid4().hex[:10]),
                                         config['world_file'], config['robot_id'],initial_pose=initial)
                 publisher.publish(String(data=json.dumps(dict(status='saved', result=result))))

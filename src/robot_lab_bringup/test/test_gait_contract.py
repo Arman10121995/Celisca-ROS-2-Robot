@@ -237,3 +237,16 @@ def test_mapping_pipeline_builds_and_passes_the_self_filter(source, tmp_path):
     parameters={text(k):text(v) for k,v in relay[0]._Node__parameters[0].items()}
     import yaml
     assert json.loads(yaml.safe_load(parameters['self_filter_polygon']))==leg_footprint(model,margin=.05)
+
+
+def test_walkers_slow_down_only_near_their_goal(source, tmp_path):
+    """2026-12-27: the wheeled 1 m slow-down covered the whole goal of a 0.045 m/s walker."""
+    import yaml
+    from robot_lab_utils.gait_pipeline import pipeline, sensor_description
+    name,description,model=source
+    urdf=tmp_path/'robot.urdf';urdf.write_text(sensor_description(description,model.config['forward_yaw']))
+    maps=yaml.safe_load((ROOT/'src/robot_lab_bringup/config/sim_maps.yaml').read_text())
+    pipeline('nav',urdf,ROOT/'src/robot_lab_robots'/name/'config/gait.yaml',dict(x=0.,y=0.,yaw=0.),
+             maps['maps']['nav_empty'],tmp_path,model)
+    server=yaml.safe_load((tmp_path/'gait-navigation.yaml').read_text())['/gait']['controller_server']['ros__parameters']
+    assert server['general_goal_checker']['xy_goal_tolerance']<server['FollowPath']['approach_velocity_scaling_dist']<=.2

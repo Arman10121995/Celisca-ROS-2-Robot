@@ -94,6 +94,10 @@ def pipeline(task, description_file, config, pose, map_profile, folder, model,
         follow.update(desired_linear_vel=float(model.config['max_speed']),min_approach_linear_velocity=.005,
                       regulated_linear_scaling_min_speed=.005,rotate_to_heading_angular_vel=float(model.config['max_yaw']),
                       lookahead_dist=.2,min_lookahead_dist=.1,max_lookahead_dist=.4)
+        if not serpentine:
+            # The wheeled 1 m slow-down is longer than a walker's usual goal: at 0.045 m/s
+            # the last 0.6 m takes 50 s by calculation, 15 s with 0.2 m (2026-12-27).
+            follow['approach_velocity_scaling_dist']=.2
         # Nav2 stops at the near edge of its tolerance: at 0.10 m the walkers
         # settled 0.09-0.16 m short of a 0.15 m physical contract (2026-12-26).
         params['controller_server']['ros__parameters']['general_goal_checker'].update(xy_goal_tolerance=.05,yaw_goal_tolerance=.15)

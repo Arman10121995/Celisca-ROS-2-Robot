@@ -1,9 +1,9 @@
 # Multi-leg saved-map goals on uneven ground (R10.6)
 
-The first round was stopped after 10 of its 20 cases, because it had shown two
-faults that would have failed most of the others. The octopod passed both
-MuJoCo rooms. Everything else that ran failed. Three changes were made and the
-full round is queued again. Implemented, experimental.
+**State on December 27, 2026: 10 of 20 cases passed in the first full round.**
+MuJoCo passed 5 of 5, Isaac 3 of 5, Gazebo 2 of 5 and PyBullet 0 of 5. Three
+causes are corrected in the code and a third round is queued. PyBullet is still
+too slow on relief. Implemented, experimental.
 
 The gait adapts each foot to the measured ground, but no multi-leg robot had
 mapped and navigated on relief. The open relief worlds gave the lidar nothing
@@ -62,7 +62,53 @@ ends at once when the gait stops itself during mapping.
 Earlier flat-floor goals also ended 0.09 to 0.13 m short. The walkers now use
 0.05 m. The pass limit is still 0.15 m.
 
+## Second round, December 27
+
+All 20 cases ran. Reports are in [round2](round2/). For the passed cases the
+table gives the error in position and heading; the limits are 0.15 m and
+0.15 rad.
+
+| Room | Robot | MuJoCo | Isaac | Gazebo | PyBullet |
+|---|---|---|---|---|---|
+| 8 mm | hexapod | 0.098 m, 0.030 rad | 0.091 m, 0.042 rad | **failed**, goal timed out | **failed**, goal timed out |
+| 8 mm | octopod | 0.086 m, 0.006 rad | 0.072 m, 0.028 rad | 0.060 m, 0.016 rad | **failed**, mapping timed out |
+| 8 mm | centipede | 0.073 m, 0.144 rad | 0.101 m, 0.135 rad | **failed**, goal timed out | **failed**, mapping timed out |
+| 40 mm | octopod | 0.060 m, 0.015 rad | **failed**, did not start | 0.087 m, 0.059 rad | **failed**, mapping timed out |
+| 40 mm | centipede | 0.085 m, 0.054 rad | **failed**, did not start | **failed**, goal timed out | **failed**, mapping timed out |
+
+The centipede passed the 8 mm room with little margin in heading. The faults of
+the first round did not return: the centipede finished its mapping walk,
+PyBullet armed, and the passed cases ended at most 0.101 m from the goal.
+
+`progress.txt` says `exit=0` for every line. That only means the script
+finished; the reports hold the results.
+
+**Isaac, 40 mm.** Both robots were refused at the start: "Initial PhysX gait
+support is too uneven". The robot was spawned with its feet inside the relief, and five physics steps
+ran before the check, which pushed the legs apart. The robot now starts 0.10 m
+higher until the check has run. The 4 cm limit is unchanged.
+
+**Gazebo, hexapod.** Its saved map was read turned by 90°. On Gazebo this
+robot's odometry starts at −90°, and the map archive did not store that start
+heading. The archive now stores it. Earlier flat-floor goals had the same fault
+([note](../r106-gait-isaac-rate-2026-12-08/README.md)).
+
+**Gazebo, centipede.** The simulation ran at 0.16 times real time, and Nav2
+slowed the robot down over the whole last metre. The walkers now slow down over
+the last 0.2 m. This may not be enough within 600 s. The time limit stays.
+
+**PyBullet.** It ran at 0.06 times real time on relief, against 0.36 to 0.69 on
+flat floors. `run_step_cost.sh` is queued to find out which part of a physics
+step costs the time.
+
+## Third round (queued)
+
+`FLAT=3 run_all.sh mujoco gazebo isaac` repeats those 15 cases with the three
+corrections, then three saved-map goals of the hexapod on Gazebo's flat floor.
+The pass limits and time limits are unchanged, and every case counts. PyBullet
+follows once it is faster.
+
 ## Reproduce
 
 `run_all.sh [mujoco pybullet gazebo isaac]` runs the rounds under the physics
-lock. Output goes to `/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2`.
+lock. Output goes to `/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261227-r3`.

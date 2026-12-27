@@ -1,0 +1,112 @@
+[
+ {
+  "robot": "hexapod_ros2",
+  "map": "gait_low_relief_room",
+  "spawn": null,
+  "simulator": "gazebo",
+  "terrain": true,
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/gazebo_gait_low_relief_room/runs/1a9776c689144195af26802282d8ad9d",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/hexapod_ros2-8u47a1ge/saved_maps/map-5a0e1d8419/map.yaml",
+   "known_cells": 11121,
+   "start": [
+    -1.279095845693938,
+    -0.0003045073182674546,
+    0.00281109105730204
+   ]
+  },
+  "navigation": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/gazebo_gait_low_relief_room/runs/30dbbf381e804948b055385713b94490",
+   "goal": [
+    -0.7790978212508702,
+    0.0011010363592262693,
+    0.00281109105730204
+   ],
+   "success": false,
+   "reason": "Measured extension workload timed out",
+   "measurements": []
+  }
+ },
+ {
+  "robot": "lab_octopod",
+  "map": "gait_low_relief_room",
+  "spawn": null,
+  "simulator": "gazebo",
+  "terrain": true,
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/gazebo_gait_low_relief_room/runs/58e3a3e970594b088ad27957b5fba1f3",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/lab_octopod-w6d2rp2w/saved_maps/map-1addadf8a5/map.yaml",
+   "known_cells": 10739,
+   "start": [
+    -1.2778295860243216,
+    -0.0005669985255324861,
+    -0.006567068495203739
+   ]
+  },
+  "navigation": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/gazebo_gait_low_relief_room/runs/aaef17bf75a2472889bddca36dc3af81",
+   "goal": [
+    -0.7778403675827292,
+    -0.0038505091720229118,
+    -0.006567068495203739
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      -0.7778403675827292,
+      -0.0038505091720229118,
+      -0.006567068495203739
+     ],
+     "physical_pose": [
+      -0.8318821656498546,
+      0.02283852930998347,
+      0.009015096769074414
+     ],
+     "linear_m_s": 0.0,
+     "angular_rad_s": 0.0,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ },
+ {
+  "robot": "lab_centipede",
+  "map": "gait_low_relief_room",
+  "spawn": null,
+  "simulator": "gazebo",
+  "terrain": true,
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/gazebo_gait_low_relief_room/runs/4b37e95b84ad45038427b3f6ba110937",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/lab_centipede-yw8___o5/saved_maps/map-3053e46319/map.yaml",
+   "known_cells": 10716,
+   "start": [
+    -1.2818385215977999,
+    0.0690090060282436,
+    0.10055012727863318
+   ]
+  },
+  "navigation": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/gazebo_gait_low_relief_room/runs/88049df05d804c758bcb32faa1ed3809",
+   "goal": [
+    -0.784363974782329,
+    0.11919939625129264,
+    0.10055012727863318
+   ],
+   "success": false,
+   "reason": "Measured extension workload timed out",
+   "measurements": []
+  }
+ }
+]

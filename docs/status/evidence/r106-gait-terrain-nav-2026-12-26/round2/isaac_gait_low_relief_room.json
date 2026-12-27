@@ -1,0 +1,152 @@
+[
+ {
+  "robot": "hexapod_ros2",
+  "map": "gait_low_relief_room",
+  "spawn": null,
+  "simulator": "isaac",
+  "terrain": true,
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/isaac_gait_low_relief_room/runs/479e70f41b2b4b16b73cab04cb490cd1",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/hexapod_ros2-lx8yqke9/saved_maps/map-be2211f30c/map.yaml",
+   "known_cells": 10669,
+   "start": [
+    -1.2772016525268555,
+    0.0017720088362693787,
+    0.007472021850638777
+   ]
+  },
+  "navigation": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/isaac_gait_low_relief_room/runs/20697f7e4fe649988ef451e496e232ae",
+   "goal": [
+    -0.7772156102395498,
+    0.005507984997412657,
+    0.007472021850638777
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      -0.7772156102395498,
+      0.005507984997412657,
+      0.007472021850638777
+     ],
+     "physical_pose": [
+      -0.8682413697242737,
+      0.007060237228870392,
+      -0.03433824539856544
+     ],
+     "linear_m_s": 2.1073418987122232e-05,
+     "angular_rad_s": 4.2833861742296486e-05,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ },
+ {
+  "robot": "lab_octopod",
+  "map": "gait_low_relief_room",
+  "spawn": null,
+  "simulator": "isaac",
+  "terrain": true,
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/isaac_gait_low_relief_room/runs/ca56f98406fc4017a00bc3c98e559310",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/lab_octopod-be7mdey8/saved_maps/map-b7e9e09a35/map.yaml",
+   "known_cells": 10843,
+   "start": [
+    -1.2774553298950195,
+    0.0006132614216767251,
+    -0.0010446868632809597
+   ]
+  },
+  "navigation": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/isaac_gait_low_relief_room/runs/65ac09c7b4fc42c3822d21d66906679e",
+   "goal": [
+    -0.7774556027376553,
+    9.091808504795452e-05,
+    -0.0010446868632809597
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      -0.7774556027376553,
+      9.091808504795452e-05,
+      -0.0010446868632809597
+     ],
+     "physical_pose": [
+      -0.8474681377410889,
+      0.015264780260622501,
+      -0.02891947479642003
+     ],
+     "linear_m_s": 1.4917519386180679e-05,
+     "angular_rad_s": -1.1180186059539774e-05,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ },
+ {
+  "robot": "lab_centipede",
+  "map": "gait_low_relief_room",
+  "spawn": null,
+  "simulator": "isaac",
+  "terrain": true,
+  "acquisition": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/isaac_gait_low_relief_room/runs/17d09f9ae31a47a4a05b19144d47ce68",
+   "success": true,
+   "reason": "Actual travel and nonempty acquired map archived",
+   "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/lab_centipede-x74lwfzk/saved_maps/map-91aa72ebb7/map.yaml",
+   "known_cells": 10602,
+   "start": [
+    -1.2771351337432861,
+    0.004234797321259975,
+    0.001320151717767613
+   ]
+  },
+  "navigation": {
+   "run": "/workspace/molar/robot_lab_runtime/r106-gait-terrain-nav-20261226-r2/isaac_gait_low_relief_room/runs/69b9c30f15954bdbaf42e2757d2803af",
+   "goal": [
+    -0.7771355694433624,
+    0.004894872988413703,
+    0.001320151717767613
+   ],
+   "success": true,
+   "reason": "Every native goal physically settled",
+   "measurements": [
+    {
+     "requested": [
+      -0.7771355694433624,
+      0.004894872988413703,
+      0.0013201517177676126
+     ],
+     "physical_pose": [
+      -0.8773685097694397,
+      0.018033767119050026,
+      -0.1336344647092635
+     ],
+     "linear_m_s": 3.514431838714269e-05,
+     "angular_rad_s": 1.1292217161346803e-09,
+     "settled_sim_s": 1.0,
+     "member_id": "body",
+     "index": 0,
+     "native_terminal": true,
+     "nav2_status": 4
+    }
+   ]
+  }
+ }
+]
