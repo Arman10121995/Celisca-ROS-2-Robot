@@ -12,8 +12,10 @@ slow, and sideways it is 64 % too fast. It did not fall. Its hill missions in
 the simulators are queued and decide whether it is adopted. The second B2 run (r2)
 follows forward and turning commands much better than the deployed policy in the
 trainer, but in the simulators it crouches and passed none of its six hill
-missions. The deployed policy passed four of the same six. A third B2 run that
-is also rewarded for its body height is queued. The first B2 run is worse than
+missions. The deployed policy passed four of the same six. The third B2 run (r3)
+no longer crouches. It is closer to the commands that navigation sends than the
+deployed policy, but walks a third too fast and ignores slow turns, backward and
+sideways commands. Its hill missions are queued. The first B2 run is worse than
 the deployed policy, and the first A1 run learned to stand still. Go2 and G1
 runs are queued on the GPU.
 
@@ -24,17 +26,17 @@ trainer's hills: 24 starts per command, 6 s each, no noise. The table gives the
 median share of the commanded speed that the robot achieved, on level ground /
 on hills up to 25°. 1.00 is perfect.
 
-| Command | B2 deployed | B2 r1 | B2 r1 at 450 | B2 r2 | A1 deployed | A1 r1 | A1 r2 |
-|---|---|---|---|---|---|---|---|
-| Forward 0.4 m/s | 0.37 / 0.40 | 1.48 / 1.09 | 0.00 / 0.01 | 0.81 / 0.87 | 0.91 / 0.90 | 0.10 / 0.07 | 1.15 / 1.11 |
-| Forward 0.2 m/s | 0.00 / 0.00 | 2.17 / 0.96 | 0.00 / 0.01 | 0.01 / 0.02 | 0.88 / 0.84 | 0.00 / 0.01 | 1.16 / 1.20 |
-| Forward 0.4 m/s with left turn 0.4 rad/s | 0.79 / 0.75 | 1.23 / 0.99 | 0.49 / 0.54 | 0.78 / 0.82 | 0.97 / 0.94 | 0.37 / 0.35 | 1.06 / 1.07 |
-| Backward 0.3 m/s | 0.70 / 0.72 | 0.00 / 0.00 | 0.68 / 0.63 | 0.00 / 0.00 | 0.56 / 0.59 | 0.00 / 0.00 | 0.75 / 0.68 |
-| Sideways 0.2 m/s | 0.01 / 0.01 | 0.07 / 0.03 | 0.00 / 0.01 | 0.00 / 0.00 | 0.22 / 0.24 | 0.00 / 0.00 | 1.64 / 1.64 |
-| Turn left 0.5 rad/s | 0.66 / 0.67 | 0.74 / 0.74 | 0.66 / 0.64 | 0.71 / 0.75 | 0.02 / 0.02 | 0.41 / 0.42 | 1.18 / 1.15 |
-| Turn left 0.8 rad/s | 0.84 / 0.81 | 0.83 / 0.85 | 0.83 / 0.82 | 0.88 / 0.88 | 0.73 / 0.68 | 0.48 / 0.47 | 1.14 / 1.13 |
-| Turn right 0.5 rad/s | 0.59 / 0.58 | 0.04 / 0.05 | 0.01 / 0.01 | 0.85 / 0.83 | 0.35 / 0.36 | 0.94 / 0.88 | 0.99 / 0.98 |
-| Falls, all 9 commands (of 216) | 0 / 0 | 1 / 6 | 0 / 0 | 0 / 3 | 0 / 0 | 4 / 12 | 0 / 0 |
+| Command | B2 deployed | B2 r1 | B2 r1 at 450 | B2 r2 | B2 r3 | A1 deployed | A1 r1 | A1 r2 |
+|---|---|---|---|---|---|---|---|---|
+| Forward 0.4 m/s | 0.37 / 0.40 | 1.48 / 1.09 | 0.00 / 0.01 | 0.81 / 0.87 | 1.34 / 1.31 | 0.91 / 0.90 | 0.10 / 0.07 | 1.15 / 1.11 |
+| Forward 0.2 m/s | 0.00 / 0.00 | 2.17 / 0.96 | 0.00 / 0.01 | 0.01 / 0.02 | 0.00 / 0.01 | 0.88 / 0.84 | 0.00 / 0.01 | 1.16 / 1.20 |
+| Forward 0.4 m/s with left turn 0.4 rad/s | 0.79 / 0.75 | 1.23 / 0.99 | 0.49 / 0.54 | 0.78 / 0.82 | 1.09 / 1.07 | 0.97 / 0.94 | 0.37 / 0.35 | 1.06 / 1.07 |
+| Backward 0.3 m/s | 0.70 / 0.72 | 0.00 / 0.00 | 0.68 / 0.63 | 0.00 / 0.00 | -0.01 / 0.01 | 0.56 / 0.59 | 0.00 / 0.00 | 0.75 / 0.68 |
+| Sideways 0.2 m/s | 0.01 / 0.01 | 0.07 / 0.03 | 0.00 / 0.01 | 0.00 / 0.00 | 0.02 / 0.03 | 0.22 / 0.24 | 0.00 / 0.00 | 1.64 / 1.64 |
+| Turn left 0.5 rad/s | 0.66 / 0.67 | 0.74 / 0.74 | 0.66 / 0.64 | 0.71 / 0.75 | -0.01 / 0.01 | 0.02 / 0.02 | 0.41 / 0.42 | 1.18 / 1.15 |
+| Turn left 0.8 rad/s | 0.84 / 0.81 | 0.83 / 0.85 | 0.83 / 0.82 | 0.88 / 0.88 | 0.98 / 0.97 | 0.73 / 0.68 | 0.48 / 0.47 | 1.14 / 1.13 |
+| Turn right 0.5 rad/s | 0.59 / 0.58 | 0.04 / 0.05 | 0.01 / 0.01 | 0.85 / 0.83 | 0.70 / 0.68 | 0.35 / 0.36 | 0.94 / 0.88 | 0.99 / 0.98 |
+| Falls, all 9 commands (of 216) | 0 / 0 | 1 / 6 | 0 / 0 | 0 / 3 | 1 / 5 | 0 / 0 | 4 / 12 | 0 / 0 |
 
 The deployed B2 policy ignores 0.2 m/s and sideways commands. The deployed A1
 policy barely turns left at 0.5 rad/s.
@@ -115,8 +117,54 @@ only and did not show it.
 
 Since December 27 the B2's walking reward has a body-height weight of -40. At
 0.15 m too low this costs 0.9 points, against at most 4.5 for following the
-command. r3 is the first run with it. It changes three things at once compared
-with r2, so it will not show which one helped.
+command.
+
+### B2 r3
+
+r3 continues from r2 for 1,500 iterations with that reward, with a quarter of the
+robots on less noise and with mirrored samples.
+
+- **The crouch is gone.** r3 walks at 0.89 to 0.94 of the standing height and
+  stands at 0.95 to 0.98 of it.
+- **Commands navigation sends.** At 0.4 m/s forward it is 34 % too fast, where
+  the deployed policy is 63 % too slow. A left turn at 0.8 rad/s is 2 % off
+  (deployed 16 %), and forward with a turn 9 % off (deployed 21 %).
+- **Commands it ignores.** It stands still when told to turn left at 0.5 rad/s, to
+  walk backward, sideways or at 0.2 m/s. r2 still made that left turn. The
+  quieter robots did not cure this.
+- **Falls.** 1 of 216 starts on level ground and 5 of 216 on 25° hills. The
+  deployed policy never fell.
+- **Sideways drift.** Told to walk forward at 0.4 m/s, it also drifts sideways at
+  0.09 m/s.
+
+r3 beats the deployed policy at the commands navigation sends, which is the rule
+for driving the hill missions. They are queued at the same goals as before
+(`run_hill_missions.sh b2`). r3 is one run with one seed.
+
+### Why the mirrored samples did not help
+
+r3 became more lopsided, although it also learned from the left/right mirror
+image of every sample. Its mirror error rose from 4.2 to 6.4 during the training.
+
+PPO weighs a sample by how likely the present policy is to take its action. A
+lopsided policy almost never takes the mirrored action, so the weight is about
+zero and the sample teaches nothing. `mirror_reach.py` counts the samples that
+still have a usable weight (above e⁻³), for 8 robots over 100 steps on flat
+ground:
+
+| Checkpoint | Mirror error | Usable mirrored samples |
+|---|---|---|
+| B2 r2 | 6.00 | 0 % |
+| B2 r3 | 7.09 | 0 % |
+| A1 r2 | 2.86 | 0 % |
+| Go2 `go2_rough_r1` | 1.99 | 0 % |
+| ANYmal `anymal_walk_r2` | 5.24 | 0 % |
+| Valkyrie r1, iteration 550 | 0.45 | 23 % |
+
+In r3 half of every batch was therefore empty and halved the useful gradient. Since
+December 27 the trainer leaves such samples out and logs the share it used as
+`mirror_used`. A policy that is already lopsided needs `--mirror-loss`, which
+still has a gradient there. No robot has been trained with that option yet.
 
 ### Other trained policies crouch too
 
@@ -129,6 +177,7 @@ the medians over four commands (forward, turn, both, stand) on level ground, wit
 |---|---|---|---|
 | B2 (0.523 m) | deployed | 1.00 to 1.01 | 0.99 to 1.00 |
 | B2 | r2 | 0.68 to 0.75 | 0.51 to 0.74 |
+| B2 | r3 | 0.89 to 0.98 | 0.89 to 1.00 |
 | A1 (0.302 m) | deployed | 0.87 to 0.96 | 0.91 to 0.94 |
 | A1 | r2 | 0.65 to 0.69 | 0.67 to 0.69 |
 | Go2 (0.320 m) | deployed `go2_moe_cts` | 1.11 to 1.21 | 1.11 to 1.14 |
@@ -138,8 +187,8 @@ the medians over four commands (forward, turn, both, stand) on level ground, wit
 | G1 | `g1_walk_r1` | 0.93 | 0.92 to 0.93 |
 | ANYmal (0.497 m) | `anymal_walk_r2` | 0.65 to 0.67 | 0.63 to 0.64 |
 
-Every four-legged policy trained here walks at about two thirds of the standing
-height. A1 r3 and Go2 r1 start from `go2_rough_r1`, and ANYmal r3 from
+Every four-legged policy trained here without a body-height reward walks at about
+two thirds of the standing height. A1 r3 and Go2 r1 start from `go2_rough_r1`, and ANYmal r3 from
 `anymal_walk_r2`, so they would have kept the crouch. These three robots now
 have a body-height weight as well: -40 for the A1 and Go2, -10 for the ANYmal. At
 the crouch measured here it costs a fifth of the reward for following the
@@ -216,6 +265,8 @@ those runs. B2 r2 confirms the cause for the B2 only.
   `run_training_a1_g1.sh`: A1 r1. Its G1 part was replaced too, because
   the policy it would start from falls on about half of its 15° starts.
 - `run_training_b2_r2.sh`, `run_training_b2_r3.sh`: second and third B2 run.
+- `mirror_reach.py`: how lopsided a checkpoint is, and how many mirrored samples it
+  can learn from.
 - `noise_tracking.py`: the same measurement with the training noise on and off.
 - `body_height.py`: body height while walking and after stopping, with
   `body-height-<robot>.json`.

@@ -855,6 +855,28 @@ def test_mirrored_training_is_off_by_default_and_brings_the_two_sides_together()
         PPO(4, 2, **options, mirror_loss=1.0)
 
 
+def test_a_lopsided_policy_leaves_out_the_mirrored_samples_it_cannot_learn_from():
+    mirror = (np.array([1, 0, 3, 2]), np.array([1., 1., -1., -1.]), np.array([1, 0]), np.ones(2))
+    options = dict(num_envs=8, steps=5, hidden=(16, 16), epochs=2, minibatches=2)
+
+    def trained(offset, updates=1, **extra):
+        torch.manual_seed(0)
+        agent = PPO(4, 2, **options, init_std=.3, **extra)
+        with torch.no_grad():
+            agent.model.actor[-1].bias += torch.tensor([offset, 0.])
+        return agent, [_mirror_rollout(agent) for _ in range(updates)]
+
+    assert trained(0., mirror=mirror, mirror_samples=True)[1][0]['mirror_used'] > .5
+    # Nothing usable: the update is that of the plain training, not one with half the gradient.
+    lopsided, stats = trained(5., mirror=mirror, mirror_samples=True)
+    assert stats[0]['mirror_used'] == 0
+    for a, b in zip(lopsided.model.parameters(), trained(5.)[0].model.parameters()):
+        assert torch.equal(a, b)
+    # The mirror loss still brings such a policy's two sides together.
+    pulled = trained(5., updates=30, mirror=mirror, mirror_loss=5.0)[1]
+    assert pulled[-1]['mirror_error'] < .9 * trained(5., updates=30, mirror=mirror)[1][-1]['mirror_error']
+
+
 def test_a_share_of_the_robots_explores_with_less_noise():
     mirror = (np.array([1, 0, 3, 2]), np.array([1., 1., -1., -1.]), np.array([1, 0]), np.ones(2))
     options = dict(num_envs=8, steps=5, hidden=(16, 16), epochs=2, minibatches=2)

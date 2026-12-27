@@ -329,7 +329,8 @@ def main(argv=None):
     t.add_argument('--slow-share', type=float, default=None,
                    help='share of walk commands scaled to 15-50 %% of their value (default 0)')
     t.add_argument('--mirror-samples', action='store_true',
-                   help='learn from the left/right mirror image of every sample as well')
+                   help='learn from the left/right mirror image of the samples as well; needs a policy that is '
+                        'nearly symmetric already (mirror_used in progress.jsonl), else use --mirror-loss')
     t.add_argument('--mirror-loss', type=float, default=0.0,
                    help='weight of the squared difference between the policy and its mirror image (default 0)')
     t.add_argument('--quiet-share', type=float, default=0.0,

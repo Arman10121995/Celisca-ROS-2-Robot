@@ -76,5 +76,8 @@ balances and is less fast.
 | r3 | 700 | 0.25 | makes slow commands count again |
 
 Both stages use an entropy weight of 0.001 instead of 0.01, so the noise can shrink, and
-learn from the mirror image of every sample. A `policy_lab_valkyrie` robot is added only if
+learn from the left/right mirror image of the samples. Only samples the policy can learn
+from are used; at the start that is 23 % of the mirrored ones
+([why](../r12-slope-training-2026-12-26/README.md#why-the-mirrored-samples-did-not-help)).
+A `policy_lab_valkyrie` robot is added only if
 the policy walks.

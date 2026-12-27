@@ -307,8 +307,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     ([results](docs/status/evidence/r36-eve-2026-12-26/README.md)).
   - **Valkyrie:** the complete robot moves all 58 limited joints while it
     hangs by the pelvis. It does not stand or walk. The joint screen passed on
-    PyBullet and Isaac. On MuJoCo the fixed pelvis collided with its own hips;
-    that is fixed and the screen is queued again
+    MuJoCo, PyBullet and Isaac; MuJoCo needed a fix first, because the fixed pelvis
+    collided with its own hips
     ([results](docs/status/evidence/r36-valkyrie-2026-12-26/README.md)).
 - **Remaining implementation:**
   - **December 26 inventory.** Run `python3 -m robot_lab_utils.display_reasons`
@@ -1954,15 +1954,19 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   - Hill training (2026-12-26): the first B2 and A1 runs failed. The second B2 run follows forward
     and turning commands better than the deployed policy in the trainer, but crouches in the
     simulators: 0 of 6 hill missions, the deployed policy 4 of 6 at the same goals (2026-12-27); not
-    adopted. All four-legged policies trained here walk at about two thirds of standing height,
+    adopted. All earlier four-legged policies trained here walk at about two thirds of standing height,
     because the walking task had no reward for body height. The B2, A1, Go2 and ANYmal now have one
-    (2026-12-27). A third B2 run with it is running; new A1, Go2, G1 and ANYmal runs are queued
+    (2026-12-27). The third B2 run has it and no longer crouches. It is closer to the commands
+    navigation sends than the deployed policy, but a third too fast forward, and it ignores slow
+    turns, backward and sideways commands. Its hill missions are queued, and so are new A1, Go2, G1
+    and ANYmal runs
     ([details](docs/status/evidence/r12-slope-training-2026-12-26/README.md)).
-  - Left/right symmetry (2026-12-26, implemented, no training run yet): `--mirror-samples` and
-    `--mirror-loss`, for policies that turn well one way only
+  - Left/right symmetry (2026-12-26): `--mirror-samples` and `--mirror-loss`, for policies that turn
+    well one way only. Mirrored samples teach a lopsided policy nothing (B2 r3 used 0 % of them);
+    since 2026-12-27 the trainer leaves those out. `--mirror-loss` has not been used in a training yet
     ([options](docs/tutorials/legged-policy-training.md#what-it-trains)).
-  - Quieter robots (2026-12-26, implemented, no training run yet): `--quiet-share`, for policies that
-    stand still without the training noise.
+  - Quieter robots (2026-12-26): `--quiet-share`, for policies that stand still without the training
+    noise. It did not cure this in the one run that used it (B2 r3).
   - [Guide](docs/tutorials/legged-policy-training.md).
 - **Remaining implementation:**
   - Go2W strafe: **measured 2026-11-15.** The new wheel gains raise the vendor policy's MuJoCo strafe

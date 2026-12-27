@@ -70,6 +70,11 @@ class ActorCritic(nn.Module):
         return action, dist.log_prob(action).sum(-1), self.value(obs)
 
 
+# A mirrored sample whose action the present policy takes less than e^-3 times as often as
+# the original's has no gradient left: PPO's ratio is about 0, or clipped.
+_MIRROR_REACH = 3.0
+
+
 class PPO:
     def __init__(self, obs_dim, act_dim, num_envs, steps, device='cpu', learning_rate=1e-3,
                  gamma=0.99, lam=0.95, clip=0.2, epochs=5, minibatches=4, entropy=0.01,
@@ -170,12 +175,16 @@ class PPO:
             with torch.no_grad():
                 dist = self.model.distribution(mirrored_obs, scales)
                 mirrored_values = self.model.value(mirrored_obs)
-            obs, actions = torch.cat([obs, mirrored_obs]), torch.cat([actions, mirrored_actions])
-            old_log_probs = old_log_probs.repeat(2)
-            old_values = torch.cat([old_values, mirrored_values])
-            old_means, old_stds = torch.cat([old_means, dist.mean]), torch.cat([old_stds, dist.stddev])
-            returns, advantages = returns.repeat(2), advantages.repeat(2)
-            scales = None if scales is None else scales.repeat(2, 1)
+                # A lopsided policy never takes most mirrored actions. Those samples would
+                # only dilute the gradient of the others, so they are left out.
+                used = dist.log_prob(mirrored_actions).sum(-1) - old_log_probs > -_MIRROR_REACH
+            mirror_used = float(used.float().mean())
+            obs, actions = torch.cat([obs, mirrored_obs[used]]), torch.cat([actions, mirrored_actions[used]])
+            old_log_probs = torch.cat([old_log_probs, old_log_probs[used]])
+            old_values = torch.cat([old_values, mirrored_values[used]])
+            old_means, old_stds = torch.cat([old_means, dist.mean[used]]), torch.cat([old_stds, dist.stddev[used]])
+            returns, advantages = torch.cat([returns, returns[used]]), torch.cat([advantages, advantages[used]])
+            scales = None if scales is None else torch.cat([scales, scales[used]])
         size = obs.shape[0]
         batch = size // self.minibatches
         stats = dict(value_loss=0.0, surrogate_loss=0.0, entropy=0.0, kl=0.0)
@@ -233,6 +242,8 @@ class PPO:
                 self.model.norm.update(obs)
         self.step = 0
         stats = {k: v / max(1, updates) for k, v in stats.items()}
+        if self.mirror_samples:
+            stats['mirror_used'] = mirror_used
         stats.update(learning_rate=self.lr, action_std=float(self.model.log_std.detach().exp().mean()))
         return stats
 
