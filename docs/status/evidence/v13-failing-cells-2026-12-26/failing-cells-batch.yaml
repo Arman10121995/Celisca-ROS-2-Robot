@@ -4669,6 +4669,166 @@ groups:
   limitations: *id007
   source_files: *id008
 - reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/office_amcl/gazebo_bumperbot_simple_office_seed1.json
+  date: '2026-12-27'
+  revision: 2597dfd5
+  hash_revision: 2597dfd5
+  report_kind: mission_screen
+  identity:
+    simulator: gazebo
+    robot_id: bumperbot
+    environment_id: simple_office
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations: &id009
+  - Six seeds on Gazebo, three on MuJoCo and one on each other simulator
+  - The final heading is not scored
+  source_files: &id010
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_maps/maps/simple_office/maps/map.pgm
+  - src/robot_lab_localization/config/robots/bumperbot/simple_office.yaml
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/office_amcl/gazebo_bumperbot_simple_office_seed2.json
+  date: '2026-12-27'
+  revision: 2597dfd5
+  hash_revision: 2597dfd5
+  report_kind: mission_screen
+  identity:
+    simulator: gazebo
+    robot_id: bumperbot
+    environment_id: simple_office
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations: *id009
+  source_files: *id010
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/office_amcl/gazebo_bumperbot_simple_office_seed3.json
+  date: '2026-12-27'
+  revision: 2597dfd5
+  hash_revision: 2597dfd5
+  report_kind: mission_screen
+  identity:
+    simulator: gazebo
+    robot_id: bumperbot
+    environment_id: simple_office
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations: *id009
+  source_files: *id010
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/office_amcl/gazebo_bumperbot_simple_office_seed4.json
+  date: '2026-12-27'
+  revision: 2597dfd5
+  hash_revision: 2597dfd5
+  report_kind: mission_screen
+  identity:
+    simulator: gazebo
+    robot_id: bumperbot
+    environment_id: simple_office
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations: *id009
+  source_files: *id010
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/office_amcl/gazebo_bumperbot_simple_office_seed5.json
+  date: '2026-12-27'
+  revision: 2597dfd5
+  hash_revision: 2597dfd5
+  report_kind: mission_screen
+  identity:
+    simulator: gazebo
+    robot_id: bumperbot
+    environment_id: simple_office
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations: *id009
+  source_files: *id010
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/office_amcl/gazebo_bumperbot_simple_office_seed6.json
+  date: '2026-12-27'
+  revision: 2597dfd5
+  hash_revision: 2597dfd5
+  report_kind: mission_screen
+  identity:
+    simulator: gazebo
+    robot_id: bumperbot
+    environment_id: simple_office
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations: *id009
+  source_files: *id010
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/office_amcl/isaac_bumperbot_simple_office_seed1.json
+  date: '2026-12-27'
+  revision: 2597dfd5
+  hash_revision: 2597dfd5
+  report_kind: mission_screen
+  identity:
+    simulator: isaac
+    robot_id: bumperbot
+    environment_id: simple_office
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations: *id009
+  source_files: *id010
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/office_amcl/mujoco_bumperbot_simple_office_seed1.json
+  date: '2026-12-27'
+  revision: 2597dfd5
+  hash_revision: 2597dfd5
+  report_kind: mission_screen
+  identity:
+    simulator: mujoco
+    robot_id: bumperbot
+    environment_id: simple_office
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations: *id009
+  source_files: *id010
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/office_amcl/mujoco_bumperbot_simple_office_seed2.json
+  date: '2026-12-27'
+  revision: 2597dfd5
+  hash_revision: 2597dfd5
+  report_kind: mission_screen
+  identity:
+    simulator: mujoco
+    robot_id: bumperbot
+    environment_id: simple_office
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations: *id009
+  source_files: *id010
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/office_amcl/mujoco_bumperbot_simple_office_seed3.json
+  date: '2026-12-27'
+  revision: 2597dfd5
+  hash_revision: 2597dfd5
+  report_kind: mission_screen
+  identity:
+    simulator: mujoco
+    robot_id: bumperbot
+    environment_id: simple_office
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations: *id009
+  source_files: *id010
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/office_amcl/pybullet_bumperbot_simple_office_seed1.json
+  date: '2026-12-27'
+  revision: 2597dfd5
+  hash_revision: 2597dfd5
+  report_kind: mission_screen
+  identity:
+    simulator: pybullet
+    robot_id: bumperbot
+    environment_id: simple_office
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations: *id009
+  source_files: *id010
+- reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration1/gazebo_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
   revision: 84fc1967
@@ -4683,7 +4843,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: &id009
+  source_files: &id011
   - scripts/r7_2_calibration_room_check.sh
   - scripts/r7_2_calibration_room_check.py
   - src/robot_lab_algorithms/robot_lab_algorithms/camera_calibration.py
@@ -4706,7 +4866,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id009
+  source_files: *id011
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration1/mujoco_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4722,7 +4882,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id009
+  source_files: *id011
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration1/pybullet_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4738,7 +4898,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id009
+  source_files: *id011
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration2/isaac_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4754,7 +4914,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id009
+  source_files: *id011
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration2/pybullet_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4770,7 +4930,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id009
+  source_files: *id011
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration3/gazebo_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4786,7 +4946,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id009
+  source_files: *id011
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration3/isaac_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4802,7 +4962,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id009
+  source_files: *id011
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration3/mujoco_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4818,7 +4978,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id009
+  source_files: *id011
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration3/pybullet_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4834,7 +4994,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id009
+  source_files: *id011
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration4/gazebo_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4850,7 +5010,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id009
+  source_files: *id011
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration4/isaac_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4866,7 +5026,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id009
+  source_files: *id011
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration4/mujoco_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4882,7 +5042,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id009
+  source_files: *id011
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration4/pybullet_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4898,7 +5058,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id009
+  source_files: *id011
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/gazebo_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4914,7 +5074,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id009
+  source_files: *id011
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/isaac_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4930,7 +5090,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id009
+  source_files: *id011
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/mujoco_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4946,7 +5106,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id009
+  source_files: *id011
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/pybullet_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4962,4 +5122,4 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id009
+  source_files: *id011

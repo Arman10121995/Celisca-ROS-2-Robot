@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+December 27 Claude: **V13 The open office fails because its map lacked parts the lidar sees; the map is corrected and a third round is queued.** With this room's new localization settings Bumperbot passed 5 of 6 on Gazebo, 3 of 3 on MuJoCo and 1 of 1 on PyBullet, and failed its one Isaac run. The table has panels inside its outline that the map generator had left unknown. In a replay of nine recorded runs, the final position error passed 0.25 m in 12 of 54 repetitions with the old map and in none with the panels drawn. That is a replay; the third round has to confirm it. The matrix totals do not change ([results](evidence/v13-failing-cells-2026-12-26/README.md#the-office-map-lacked-the-tables-inner-panels)).
+
 December 27 Claude: **R3.6 the PR2 passed its repeat: it navigates on MuJoCo, PyBullet and Isaac, and all 20 lab joints follow.** With its navigation settings installed it passed 3 of 3 missions on MuJoCo and 3 of 3 on PyBullet, with true errors of at most 0.16 m; Isaac had already passed 3 of 3. The wrist rolls that stood still on MuJoCo now turn at the commanded speed. Still open is the base speed on Isaac, about half of what is commanded; the fix has its own queued round ([results](evidence/r36-pr2-drive-2026-12-26/README.md#repeat-december-27)).
 
 December 27 Claude: **R12 The G1's queued hill training now uses Unitree's own walking rewards.** Its first

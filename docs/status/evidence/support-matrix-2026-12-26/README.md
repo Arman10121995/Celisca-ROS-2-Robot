@@ -1,7 +1,7 @@
 # R9.3: support matrix, December 26
 
 The [matrix](support-matrix-current.md) now covers **530 cells** (robot, map,
-simulator and task) from 1,527 evidence records. The December 8 matrix had
+simulator and task) from 1,538 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
@@ -89,8 +89,8 @@ Each is one run, and each robot came to rest afterwards.
 | B2 | `nav_obstacle` | Isaac | 0/1 | One goal error of 0.570 m; a repeat with new localization settings is queued |
 | Go2, `walk_r3` | `nav_obstacle` | MuJoCo | 2/3 | One stop took 1.74 s |
 | Go2, `walk_r3` | `nav_obstacle` | Isaac | 0/3 | Two missions failed; one goal error of 0.251 m |
-| Bumperbot | `simple_office` | Gazebo | 4/6 | Localization lags behind the robot; a repeat is queued |
-| Bumperbot | `simple_office` | MuJoCo | 0/1 | Same cause; a repeat is queued |
+| Bumperbot | `simple_office` | Gazebo | 5/6 | The map lacked the panels inside the table; corrected, a repeat is queued |
+| Bumperbot | `simple_office` | Isaac | 0/1 | Same cause; a repeat is queued |
 | ANYmal, `walk_r2` | `nav_empty` | Isaac | 2/3 | Still moving at 0.06 m/s in one stop phase; limit 0.05 |
 
 The two B2 rows show the newest round only: one run each, driven on
