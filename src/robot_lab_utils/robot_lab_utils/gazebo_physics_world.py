@@ -5,6 +5,7 @@ import math
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.parse import unquote, urlparse
 import xml.etree.ElementTree as ET
 
 
@@ -101,8 +102,26 @@ def cap_physics_step(world_file, maximum_step, runtime_root=None):
     return str(target)
 
 
-def stage_mesh_collisions(world_file, runtime_root=None):
-    """Give Fortress DART collision meshes facet normals without changing their triangles."""
+def _collision_mesh_file(value, folder):
+    if value.startswith('package://'):
+        from ament_index_python.packages import get_package_share_directory
+        package, _, relative = value[len('package://'):].partition('/')
+        return Path(get_package_share_directory(package), relative).resolve(strict=True)
+    if value.startswith('file://'):
+        return Path(unquote(urlparse(value).path)).resolve(strict=True)
+    return (folder / value).resolve(strict=True)
+
+
+def stage_mesh_collisions(world_file, runtime_root=None, two_sided=False):
+    """Give Fortress DART collision meshes facet normals without changing their triangles.
+
+    ODE's cylinder and sphere tests skip a triangle whose normal points away
+    from the body, so a round robot drives into a wall wound the wrong way
+    round. ``two_sided`` stages every collision mesh with each triangle in
+    both windings.
+    """
+    import numpy as np
+
     from .mesh_assets import _load_indexed_mesh, _write_binary_stl
 
     source = Path(world_file).resolve(strict=True)
@@ -111,15 +130,16 @@ def stage_mesh_collisions(world_file, runtime_root=None):
     meshes = {}
     for uri in root.findall('.//collision/geometry/mesh/uri'):
         value = (uri.text or '').strip()
-        if '://' not in value and Path(value).suffix.lower() == '.obj':
-            path = (source.parent / value).resolve(strict=True)
-            meshes.setdefault(path, []).append(uri)
+        if two_sided or '://' not in value and Path(value).suffix.lower() == '.obj':
+            meshes.setdefault(_collision_mesh_file(value, source.parent), []).append(uri)
     if not meshes:
         return str(source)
 
     digest = hashlib.sha256(data + str(source).encode())
     for path in meshes:
         digest.update(path.read_bytes())
+    if two_sided:
+        digest.update(b'two-sided')
     root_dir = Path(runtime_root or os.environ.get('ROBOT_LAB_RUNTIME_ROOT', '/workspace/molar/robot_lab_runtime'))
     output = root_dir / 'gazebo_mesh_collisions' / digest.hexdigest()[:20]
     output.mkdir(parents=True, exist_ok=True)
@@ -132,6 +152,8 @@ def stage_mesh_collisions(world_file, runtime_root=None):
         for index, (path, elements) in enumerate(meshes.items()):
             name = f'{index}-{path.stem}.stl'
             vertices, faces = _load_indexed_mesh(path)
+            if two_sided:
+                faces = np.concatenate((faces, faces[:, ::-1]))
             _write_binary_stl(staging / name, vertices, faces)
             (staging / name).replace(output / name)
             for uri in elements:

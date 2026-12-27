@@ -684,3 +684,6 @@ choices.
 | 12-27 | R3.6 | The fixed PR2's roll servos keep the soft gain and get 14 times that on Isaac only (`isaac_rate_damping_scale`) | The soft gain was needed for MuJoCo; on Isaac it let a forearm creep 0.0101 rad/s after a stop, against 0.0008 with the original gain |
 | 12-27 | R3.6 | MuJoCo ignores the contact between the R2's neck and chest | NASA's meshes meet at 0.25 rad of a joint declared to 1.22 rad; the other two simulators run without that contact |
 | 12-27 | R5.7 | On Gazebo the 2F-140's finger joints get the driving joint's 4 N·m instead of the source's 1000 N·m | With 1000 N·m the pads press 4 mm into the part and the grasp check finds nothing; other grippers keep their source limits |
+| 12-27 | R3.6 | The arm hold stays on Isaac although it helps only the PR2 | It can only allow more motion than before, a commanded arm still stops the base, and the PR2 went from 56 to 99 % of its speed |
+| 12-27 | R3.6 | PR2 casters turn to ±270° and Isaac's controller waits for the measured angle | At ±180° a caster rolling backwards straight ahead stood on its limit and swung round; the commanded angle ran ahead of the real one |
+| 12-27 | V13 | CELISCA walls get both faces on Gazebo at launch instead of repaired meshes | The stored meshes are pinned by tests and used by three other simulators, which do not need the change |

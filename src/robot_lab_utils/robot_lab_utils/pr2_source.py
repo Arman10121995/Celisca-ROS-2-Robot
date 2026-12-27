@@ -129,7 +129,7 @@ def contracts(root, fixed_articulation):
     mass = sum(float(m.get('value')) for m in root.findall('link/inertial/mass'))
     drive = dict(type='four_wheel_steer', steering_mode='swerve', wheel_radius=WHEEL_RADIUS,
                  wheel_separation=2*CASTER_XY, wheelbase=2*CASTER_XY, twin_wheel_offset=TWIN_OFFSET,
-                 max_steer=math.pi, max_steer_rate=2., max_speed=.3, max_accel=.25, max_angular_speed=.4,
+                 max_steer=1.5*math.pi, max_steer_rate=2., max_speed=.3, max_accel=.25, max_angular_speed=.4,
                  max_angular_accel=.4, wheel_force_limit=WHEEL_EFFORT, steer_force_limit=STEER_EFFORT,
                  mujoco_steer_gain=200., mujoco_wheel_velocity_gain=30., mujoco_wheel_armature=.02,
                  mujoco_implicit_wheel_control=True, mujoco_wheel_housing_exclusions=True,

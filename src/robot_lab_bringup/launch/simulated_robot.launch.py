@@ -1198,9 +1198,10 @@ def _build_simulation_actions(context):
                 "use_sim_time": use_sim_time,
                 "gui": gui_value,
             }
-            if map_config.get('gazebo', {}).get('mesh_collision_stl'):
+            two_sided = bool(map_config.get('gazebo', {}).get('two_sided_collisions'))
+            if two_sided or map_config.get('gazebo', {}).get('mesh_collision_stl'):
                 from robot_lab_utils.gazebo_physics_world import stage_mesh_collisions
-                gazebo_args['world_path'] = stage_mesh_collisions(world_path)
+                gazebo_args['world_path'] = stage_mesh_collisions(world_path, two_sided=two_sided)
             if workcell_pose:
                 from robot_lab_utils.camera_model import WORKCELL_RGBD_FRAME
                 gazebo_args['workcell_rgbd_pose'] = json.dumps(workcell_pose)

@@ -752,9 +752,18 @@ class IsaacSpawner(Node):
             # as ideal odometry, with a separate derivative state for control.
             body_linear,body_angular=self._skid_pose_twist.update(float(sim_time),body_pos,body_orn)
             skid_feedback = {"measured_wz":body_angular[2],"measured_vx":body_linear[0]}
+        steer_feedback = {}
+        if any(getattr(self._drive, 'twins', ())):
+            # dt is wall time and Isaac runs slower, so the casters lag the
+            # commanded angle by seconds (PR2, 2026-12-27).
+            with self._lock:
+                steer_state = dict(self._state or {})
+                names = list(self._dofs)
+            if steer_state.get('jpos'):
+                steer_feedback['measured_steer'] = dict(zip(names, steer_state['jpos']))
         targets = self._drive.targets(
             twist.linear.x, twist.angular.z, dt=dt,
-            **({"vy": twist.linear.y}
+            **({"vy": twist.linear.y, **steer_feedback}
                if self._drive.kind in ("mecanum", "four_wheel_steer") else skid_feedback))
         efforts = {}
         if self._articulation_loads and measured.get('orn'):

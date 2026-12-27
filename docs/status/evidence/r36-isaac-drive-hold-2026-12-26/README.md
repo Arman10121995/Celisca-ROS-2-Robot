@@ -1,12 +1,12 @@
 # PR2 and TIAGo on Isaac: the arm stopped the base
 
-**State on December 26, 2026: cause found, fix written and unit-tested. The
-simulator round is queued and has no result yet.**
+**State on December 27, 2026: the round has run. The fix works for the PR2, which
+now drives at 99 % of the commanded speed. It does not help TIAGo.**
 
 ## Cause
 
-On Isaac the PR2 reached about half its commanded speed, and TIAGo hardly
-turned at low speed. The motors are not too weak.
+On Isaac the PR2 reached about half its commanded speed. Its motors are not too
+weak. TIAGo hardly turned at low speed, and I suspected the same cause.
 
 The lab does not let a base drive while its arm moves. Any arm joint faster
 than 0.01 rad/s counts as moving. A base that accelerates rocks the arm it
@@ -24,7 +24,8 @@ using the interlock's own rule:
 | TIAGo, Isaac | 4 of 5 | 0.016–0.020 rad |
 
 While TIAGo was almost standing, its arm was over the limit 40 % of the time.
-That probably explains its slow turns too; this round tests it.
+That looked like the cause of its slow turns too. The [round](#result) shows that
+it is not.
 
 ## Fix
 
@@ -55,3 +56,35 @@ run counts.
 3. Three missions on `nav_obstacle`, seeds 1 to 3, with the robot radius used
    before (PR2 0.58 m, TIAGo 0.30 m). A goal passes with a true error of 0.25 m
    or less. Before the fix the PR2 passed 3 of 3 and TIAGo 0 of 3.
+
+## Result
+
+The round ran on December 27 ([reports](results/)). Speeds are true speeds
+from the simulator.
+
+| Check | PR2 | TIAGo |
+|---|---|---|
+| Straight, 0.24 m/s commanded | 0.237 m/s (99 %; 56 % before) | 0.125 m/s (52 %) |
+| Arcs, 0.5 rad/s commanded | 0.39 and 0.38 rad/s | 0.14 and 0.17 rad/s |
+| Turn on the spot, 1.0 rad/s commanded | 0.09 rad/s | 0.26 rad/s |
+| Arm screen | Passed | Failed on the two gripper fingers only |
+| Missions | 2 of 3 | 0 of 3 |
+
+**PR2: confirmed.** The predeclared 80 % is met. In seed 3 the second goal ended
+0.11 m from the target but 73° off heading. The base also stood still for seconds
+at a time in all three missions. The arm was at rest then, so this is another
+fault. Its [casters blocked the base](../r36-pr2-casters-2026-12-27/README.md);
+that is changed in code and a round is queued.
+
+**TIAGo: not confirmed.** Nav2 gave up on all six goals. Each time the robot
+was within 0.11 m of the target, but still 3° to 82° off heading, and this robot's
+navigation asks for 2.9°. It turns at the same rate as before the
+change, always about 0.1 to 0.15 rad/s below the command. A steady shortfall is
+not what an interlock produces. A
+[probe of the wheels](../v13-failing-cells-2026-12-26/run_tiago_isaac_turns.sh)
+is queued.
+
+**TIAGo's fingers** failed because of the screen, not the robot. They start 5 mm
+from their upper limit, so the first test move was only 0.4 mm. It ended before
+the screen saw the base locked, which it also checks. All other joints, Stop and
+the lost heartbeat passed.

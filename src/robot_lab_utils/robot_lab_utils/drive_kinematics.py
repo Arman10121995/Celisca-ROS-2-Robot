@@ -271,16 +271,24 @@ class FourWheelSteerDrive:
     Swerve realizes vx, vy and wz together: each wheel follows its own contact
     velocity. The three axes ramp by one common factor, so a start from rest
     keeps its steering angles. A wheel that turns past +-90 deg (max_steer up
-    to pi) takes the nearest angle that rolls the right way. If the steering
+    to 3/2 pi) takes the nearest angle that rolls the right way. If the steering
     cannot keep up, the wheels stop and the ramp starts again from rest; that
-    happens only at contact speeds near max_accel / max_steer_rate.
+    happens only at contact speeds near max_accel / max_steer_rate. With
+    max_steer at exactly pi a wheel rolling backwards straight ahead stands on
+    its limit, and a small correction swings it by half a turn.
 
     A corner may carry two wheels (``*_twin_wheel_joint``), each
     ``twin_wheel_offset`` beside the steering axis, as on the PR2's casters.
     They roll at different speeds while the corner turns, so it turns
     without scrubbing. The first wheel is the left one.
+
+    ``measured_steer`` (joint to angle) is for a simulator whose steering lags
+    the commanded angle. The wheels then wait for the measured angles, and a
+    twin pair keeps rolling its corner round until it has arrived.
     """
     kind = "four_wheel_steer"
+    # Lag of the measured steering (rad) at which the wheels start and stop, and the twin pair's gain (1/s).
+    _STEER_START, _STEER_STOP, _STEER_GAIN = 0.1, 0.35, 6.0
     MODES = ("ackermann", "in_phase", "crab", "pivot", "swerve")
 
     def __init__(self, config):
@@ -319,9 +327,10 @@ class FourWheelSteerDrive:
                   self.max_angular_speed, self.max_angular_accel)
         if not all(math.isfinite(v) and v > 0 for v in limits):
             raise ValueError("4WS dimensions and limits must be finite and positive")
-        if self.max_steer > (math.pi if self.steering_mode == "swerve" else math.pi / 2) + 1e-9:
-            raise ValueError("max_steer must be at most pi/2 (pi in swerve mode)")
+        if self.max_steer > (1.5 * math.pi if self.steering_mode == "swerve" else math.pi / 2) + 1e-9:
+            raise ValueError("max_steer must be at most pi/2 (3/2 pi in swerve mode)")
         self._angles = {joint: 0.0 for joint in self.steer_joints}
+        self._rolling = False
         self._speed = self._vy = self._wz = 0.0
 
     @property
@@ -346,6 +355,7 @@ class FourWheelSteerDrive:
     def reset(self):
         # Hold the physical steering on a watchdog stop; only wheel motion resets.
         self._speed = self._vy = self._wz = 0.0
+        self._rolling = False
 
     def curvature(self):
         angle = self._angles.get(self.fl_steer, 0.0)
@@ -360,9 +370,10 @@ class FourWheelSteerDrive:
                 (self.rl, self.rl_steer, -x, y),
                 (self.rr, self.rr_steer, -x, -y))
 
-    def targets(self, vx, wz, dt=None, vy=0.0):
+    def targets(self, vx, wz, dt=None, vy=0.0, measured_steer=None):
         values = [float(v) for v in (vx, vy, wz)]
         vx, vy, wz = [v if math.isfinite(v) else 0.0 for v in values]
+        lag = {}
         if self.steering_mode not in ("crab", "in_phase", "swerve"):
             vy = 0.0
         translating = math.hypot(vx, vy) > 1e-6
@@ -424,10 +435,18 @@ class FourWheelSteerDrive:
                 limited = current + max(-step, min(step, limited - current))
                 steer_rates[joint] = (limited - current) / dt
             self._angles[joint] = limited
+            if measured_steer is not None and math.isfinite(measured_steer.get(joint, math.nan)):
+                lag[joint] = limited - measured_steer[joint]
+                # No correction at rest: a held steering angle must not roll the wheels.
+                rate = self._STEER_GAIN * lag[joint] if math.hypot(u, v) > 1e-8 else 0.0
+                steer_rates[joint] = max(-self.max_steer_rate, min(self.max_steer_rate, rate))
         # Zero wheel speeds until the requested rolling directions are reachable.
         aligned = all(abs(goals[j] - self._angles[j]) < 0.05 for j in goals)
+        allowed = self._STEER_STOP if self._rolling else self._STEER_START
+        aligned = aligned and all(abs(value) < allowed for value in lag.values())
         if self.steering_mode == "swerve" and not aligned:
             self.reset()
+        self._rolling = aligned and math.hypot(vx, vy) + abs(wz) > 1e-6
         velocity = {}
         for (wheel, joint, x, y), twin in zip(self._contacts(), self.twins):
             if wheel:

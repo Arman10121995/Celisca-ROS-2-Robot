@@ -534,7 +534,61 @@ def test_twin_wheels_turn_a_standing_corner_without_scrubbing():
     assert all(rate == 0.0 for rate in stopped.velocity.values())
 
 
+def test_a_caster_rolling_backwards_does_not_swing_round_for_a_small_correction():
+    def largest_step(max_steer):
+        drive = _4ws("swerve", **dict(TWINS, max_steer=max_steer))
+        # Turn through sideways to backwards: straight ahead now lies at 180 degrees.
+        for degrees in range(0, 181, 2):
+            direction = math.radians(degrees)
+            _run(drive, 0.3 * math.cos(direction), 0.0, 0.3 * math.sin(direction), 5)
+        before = dict(drive._angles)
+        assert abs(before["fl_s"]) == pytest.approx(math.pi, abs=0.05)
+        for wz in (0.03, -0.03):
+            _run(drive, 0.25, wz, 0.0, 200)
+        return max(abs(drive._angles[joint] - before[joint]) for joint in before)
+    assert largest_step(math.pi) > 3.0
+    assert largest_step(1.5 * math.pi) < 0.1
+
+
+@pytest.mark.parametrize("slowdown", [1.0, 0.4])
+def test_wheels_wait_for_the_measured_steering(slowdown):
+    drive = _4ws("swerve", **TWINS)
+    measured = {corner + "_s": 0.0 for corner, _, _ in CORNERS}
+    waited = 0
+    for _ in range(400):
+        targets = drive.targets(0.0, 0.0, dt=0.02, vy=0.3, measured_steer=measured)
+        for joint, angle in measured.items():
+            corner = joint[:2]
+            # The corner turns only as fast as its pair of wheels rolls it round.
+            rate = (targets.velocity[corner + "_t"] - targets.velocity[corner + "_w"]) * 0.05 / 0.08
+            measured[joint] = angle + rate * 0.02 * slowdown
+        if targets.lateral == 0.0:
+            waited += 1
+            assert all(targets.velocity[c + "_t"] == pytest.approx(-targets.velocity[c + "_w"])
+                       for c, _, _ in CORNERS)
+    assert waited > 0.02 and targets.lateral == pytest.approx(0.3)
+    assert [abs(angle) for angle in measured.values()] == pytest.approx([math.pi / 2] * 4, abs=0.02)
+    # At rest a remaining lag does not roll the wheels.
+    measured["fl_s"] += 0.05
+    for _ in range(200):
+        stopped = drive.targets(0.0, 0.0, dt=0.02, measured_steer=measured)
+    assert all(rate == 0.0 for rate in stopped.velocity.values())
+
+
+def test_a_moving_base_tolerates_a_steering_lag_that_would_hold_a_standing_one():
+    drive = _4ws("swerve", **TWINS)
+    lagging = {corner + "_s": 0.2 for corner, _, _ in CORNERS}
+    assert drive.targets(0.3, 0.0, dt=0.02, measured_steer=lagging).twist == (0.0, 0.0)
+    exact = {joint: 0.0 for joint in lagging}
+    for _ in range(100):
+        drive.targets(0.3, 0.0, dt=0.02, measured_steer=exact)
+    assert drive.targets(0.3, 0.0, dt=0.02, measured_steer=lagging).twist[0] == pytest.approx(0.3)
+    assert drive.targets(0.3, 0.0, dt=0.02, measured_steer={j: 0.5 for j in exact}).twist == (0.0, 0.0)
+
+
 def test_twin_wheels_and_wide_steering_are_checked():
+    with pytest.raises(ValueError, match="max_steer"):
+        _4ws("swerve", **dict(TWINS, max_steer=1.6 * math.pi))
     with pytest.raises(ValueError, match="Twin wheels"):
         _4ws("swerve", front_left_twin_wheel_joint="fl_t", twin_wheel_offset=0.04)
     with pytest.raises(ValueError, match="Twin wheels"):

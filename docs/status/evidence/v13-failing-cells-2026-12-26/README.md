@@ -519,7 +519,7 @@ of the map and of the cleaning plan. The runs did not confirm them.
 | Cell | Result | Detail |
 |---|---|---|
 | Bumperbot office, [reports](office_nav/) | Gazebo 4 of 6, MuJoCo 0 of 1, PyBullet 1 of 1, Isaac 1 of 1 | Gazebo seeds 2 and 6 ended 16° and 37° off heading. MuJoCo stopped 0.35 m from a goal (0.25 m allowed) |
-| Oomwoo vacuum, [reports](vacuum/) | 0 of 3 | 51 %, 54 % and 65 % cleaned; each run ended in an error, off the dock |
+| Oomwoo vacuum, [reports](vacuum/) | 0 of 3 | 51 %, 54 % and 65 % cleaned; each run ended in an error, off the dock. [Second round](#on-gazebo-the-celisca-walls-held-from-one-side-only): 0 of 3 |
 | Crab goal, [reports](crab/) | 3 of 3 | 0.03 to 0.06 m and under 4° |
 | ANYmal, [reports](anymal/) | 2 of 3 | Run 2 still moved at 0.064 m/s and 0.13 rad/s after the stop |
 
@@ -549,8 +549,7 @@ and the 95th percentile from 0.148 to 0.062 m.
 
 ### Second rounds, fixed before any result
 
-All runs count and the limits are unchanged. The office round has run; the
-vacuum round is queued.
+All runs count and the limits are unchanged. Both rounds have run.
 
 - [run_office_repeat.sh](run_office_repeat.sh): the office with the AMCL
   settings above, for this robot in this room only. Gazebo seeds 1 to 6,
@@ -608,6 +607,51 @@ Two things changed, one kept:
 new map: Gazebo seeds 1 to 6, MuJoCo and Isaac 1 to 3, PyBullet 1. All runs
 count and the limits are unchanged. It is queued and has not run yet.
 
+<a id="on-gazebo-the-celisca-walls-held-from-one-side-only"></a>
+### On Gazebo the CELISCA walls held from one side only
+
+The second vacuum round ran on December 27 ([reports](vacuum_backoff/)): 0 of 3.
+
+| Run | Cleaned | End |
+|---|---|---|
+| 1 | 59.2 % | Stopped with "Stuck", off the dock |
+| 2 | 59.5 % | Stopped with "Stuck", off the dock |
+| 3 | No report | Timed out after 60 minutes |
+
+The cleaning logic is not the cause. The robot has a radius of 0.165 m, but its
+centre came within 0.036 m of the same wall in run 1 and 0.025 m in run 2. In
+run 3 it passed right through that wall, then stood behind it for 26 minutes.
+
+Gazebo's collision engine lets a cylinder touch a triangle only from the side the
+triangle faces. A test with that engine alone gives no contact from the back at
+any distance. In this lab model the wall's triangles face away from the room.
+[check_wall_faces.py](../../../../src/robot_lab_maps/tools/check_wall_faces.py)
+measures how many of the wall faces that a robot can reach face the wrong way:
+
+| Collision model | Facing away |
+|---|---|
+| `celisca_floor_1_furniture` | 69 to 76 % |
+| `celisca_floor_2_furniture` | 59 to 64 % |
+| `celisca_floor_1`, `celisca_floor_2` | 10 to 14 % |
+| `celisca_floor_1_detailed`, `celisca_floor_2_detailed` | 0.5 to 2 % |
+
+For Gazebo the launcher now adds each triangle a second time, facing the other
+way. This is on for all eight CELISCA maps (`two_sided_collisions` in
+`sim_maps.yaml`). The stored models and the other simulators are unchanged.
+Earlier Gazebo runs in these labs may also have slipped into walls; I have not
+rechecked them.
+
+**Third round, fixed before any result.** [run_vacuum_walls.sh](run_vacuum_walls.sh)
+is queued. All runs count.
+
+1. The robot drives against that wall for 15 s, once with the old walls and once
+   with the new ones. With the new walls its centre must stay at least 0.15 m
+   away. With the old ones it should fail, or this test proves nothing.
+2. The same three room jobs, with the same limits: at least 85 % of the reachable
+   floor, and back on the dock within 0.10 m and 10°.
+3. The speed of the simulation is compared between the two pushes, because the
+   walls now have twice as many triangles.
+
 ## Stretch 3 fetch in a walled room
 
 [stretch_fetch/](stretch_fetch/) repeats the fetch mission with the new Nav2
@@ -647,6 +691,7 @@ OUT=<folder> docs/status/evidence/v13-failing-cells-2026-12-26/run_map.sh
 OUT=<folder> docs/status/evidence/v13-failing-cells-2026-12-26/run_repeats.sh
 docs/status/evidence/v13-failing-cells-2026-12-26/run_office_repeat.sh
 docs/status/evidence/v13-failing-cells-2026-12-26/run_vacuum_repeat.sh
+docs/status/evidence/v13-failing-cells-2026-12-26/run_vacuum_walls.sh
 docs/status/evidence/v13-failing-cells-2026-12-26/run_tiago_turns.sh
 docs/status/evidence/v13-failing-cells-2026-12-26/run_tiago_isaac_turns.sh
 docs/status/evidence/v13-failing-cells-2026-12-26/run_turtlebots.sh

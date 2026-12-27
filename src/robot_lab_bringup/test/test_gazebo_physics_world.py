@@ -90,6 +90,52 @@ def test_fortress_staging_adds_normals_to_the_original_collision_triangles(tmp_p
     assert stage_mesh_collisions(source, tmp_path) == str(staged)
 
 
+def _face_check():
+    import importlib.util
+
+    tool = Path(__file__).resolve().parents[2] / 'robot_lab_maps/tools/check_wall_faces.py'
+    spec = importlib.util.spec_from_file_location('check_wall_faces', tool)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_two_sided_staging_turns_a_wall_face_to_every_free_cell(tmp_path):
+    faces = _face_check()
+    name = 'celisca_floor_1_furniture'
+    source = faces.MAPS / name / 'worlds' / f'{name}.world'
+    before = faces.check(name, cells=40)
+    staged = Path(stage_mesh_collisions(source, tmp_path, two_sided=True))
+    after = faces.check(name, staged, cells=40)
+    assert min(row['back_share'] for row in before['heights']) > .5
+    assert [row['back'] for row in after['heights']] == [0, 0, 0]
+    assert all(row['front'] == old['front'] + old['back']
+               for row, old in zip(after['heights'], before['heights']))
+    original, doubled = ET.parse(source), ET.parse(staged)
+    assert doubled.findtext('.//collision/geometry/mesh/scale') == original.findtext(
+        './/collision/geometry/mesh/scale')
+    assert [ET.tostring(v) for v in doubled.iter('visual')] == [ET.tostring(v) for v in original.iter('visual')]
+    assert stage_mesh_collisions(source, tmp_path, two_sided=True) == str(staged)
+    assert stage_mesh_collisions(source, tmp_path) == str(source.resolve())
+
+
+def test_every_mesh_world_with_walls_is_staged_two_sided():
+    import yaml
+
+    config = Path(__file__).resolve().parents[1] / 'config/sim_maps.yaml'
+    maps = yaml.safe_load(config.read_text())['maps']
+    faces = _face_check()
+    for name, profile in maps.items():
+        gazebo = profile.get('gazebo') or {}
+        world = faces.MAPS.parent / str(gazebo.get('world_path', ''))
+        if gazebo.get('world_package') != 'robot_lab_maps' or not world.is_file():
+            continue
+        static = [m for m in ET.parse(world).getroot().iter('model')
+                  if (m.findtext('static') or '').strip() in ('true', '1')
+                  and m.find('.//collision/geometry/mesh') is not None]
+        assert not static or gazebo.get('two_sided_collisions') is True, name
+
+
 @pytest.mark.parametrize('step', [.001, .002, None])
 def test_smaller_or_default_world_step_is_not_increased(tmp_path, step):
     physics = '' if step is None else f'<physics><max_step_size>{step}</max_step_size></physics>'
