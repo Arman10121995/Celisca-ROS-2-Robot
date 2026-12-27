@@ -349,6 +349,28 @@ def test_isaac_source_friction_binds_instanced_collider_at_editable_root(monkeyp
     assert authored['/World/PhysicsMaterials/source_caster'] == dict(static=.01, dynamic=.01, combine='min')
     with pytest.raises(ValueError, match='colliders missing'):
         scope['_apply_source_link_friction'](stage, {'missing': .01})
+    # The importer nests child links: a frictionless base must not reach its wheels.
+    ball = Prim('/World/Geometry/base/collisions/ball')
+    wheel = Prim('/World/Geometry/base/l_wheel/collisions/tyre')
+    stage = SimpleNamespace(Traverse=lambda _: [ball, wheel])
+    bindings.clear()
+    assert scope['_apply_source_link_friction'](stage, {'base': 0.}, {'base', 'l_wheel'}) == {'base': 1}
+    assert bindings == [(ball, 'strong', 'physics')]
+    # A fixed child is the same rigid body, and may hold the only collider (TIAGo).
+    hull = Prim('/World/Geometry/base/hull/collisions/mesh')
+    stage = SimpleNamespace(Traverse=lambda _: [hull, wheel])
+    bindings.clear()
+    assert scope['_apply_source_link_friction'](stage, {'base': .1}, {'base', 'l_wheel'}) == {'base': 1}
+    assert bindings == [(hull, 'strong', 'physics')]
+
+
+def test_isaac_finds_the_moving_links_of_the_imported_urdf(tmp_path):
+    scope = load_nodes([source_function(RUNTIME, '_urdf_moving_links')], {})
+    urdf = tmp_path/'robot.urdf'
+    urdf.write_text('<robot name="r"><link name="base"/><link name="hull"/><link name="l_wheel"/>'
+                    '<joint name="h" type="fixed"><parent link="base"/><child link="hull"/></joint>'
+                    '<joint name="w" type="continuous"><parent link="hull"/><child link="l_wheel"/></joint></robot>')
+    assert scope['_urdf_moving_links'](str(urdf)) == {'base', 'l_wheel'}
 
 
 def test_isaac_wheel_loss_port_preserves_torque_units_and_motor_envelope(monkeypatch):

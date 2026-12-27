@@ -1,8 +1,8 @@
 # EVE R3 on lab servos (R3.6)
 
-**State on December 26, 2026: EVE drives and navigates on MuJoCo and PyBullet.
-Both arm screens failed. On Isaac it does not even stand still, so it is not
-usable there. A repeat is queued.**
+**State on December 27, 2026: EVE drives, navigates and moves its arms on MuJoCo
+and PyBullet. On Isaac it does not stand still, so do not use it there yet. The
+cause is found and corrected in the code, and an Isaac round is queued.**
 
 `asset_halodi_eve_r3_drive` drives the Halodi EVE R3 wheeled humanoid. EVE
 stands on two driven wheels and a rear ball, so it does not balance and needs
@@ -63,13 +63,48 @@ base bounces up to 6 cm and it falls over after about 9 s. The drive script
 returned success, but the motion it recorded is meaningless, so the check
 counts as failed.
 
-## Repeat (queued)
+## Results of the repeat (December 27)
 
-`run_repeat.sh` runs two things:
+Reports are in [repeat](repeat/).
 
-1. `isaac_stability.py` holds EVE still in Isaac for 10 s under nine settings:
-   unchanged (twice), without PhysX gravity compensation, with rotor inertia on
-   the arms, with 32 position and 8 velocity solver iterations, two
-   combinations, at 240 Hz, and without the frictionless rear ball. This looks
-   for the cause. It has no pass mark.
-2. The MuJoCo and PyBullet arm screens, with unchanged criteria.
+**Arm screens: both pass.** On MuJoCo and on PyBullet all 19 joints moved,
+returned and held, with final errors of 0.0001 rad. The criteria did not
+change. The single-step speed check was therefore the cause of the failed
+moves. `j_ankle_x` on PyBullet passes now too.
+
+**Isaac: the cause is the friction of the wrong parts.** `isaac_stability.py`
+held EVE still for 10 s under nine settings, without any command:
+
+| Setting | Tilt (rad) | Turn (rad) | Moved (m) |
+|---|---|---|---|
+| Unchanged, both runs | 0.898 | 9.61 | 7.10 |
+| Without PhysX gravity compensation | 0.0016 | 0.191 | 0.096 |
+| Rotor inertia on the arms | 2.93 | 7.93 | 7.25 |
+| 32 position, 8 velocity iterations | 2.39 | 3.45 | 6.99 |
+| Rotor inertia and more iterations | 2.39 | 2.28 | 7.17 |
+| No gravity compensation, more iterations | 0.0017 | 0.264 | 0.073 |
+| Physics at 240 Hz | 0.0021 | 0.272 | 0.349 |
+| **Without the source friction values** | 0.0029 | **0.0011** | **0.0014** |
+
+EVE's rear ball belongs to the base and has no friction, so that it can slide.
+Isaac nests each link inside its parent, and the friction was matched by the
+name of any parent. The wheels and the torso have no value of their own, so
+they took the base's zero. The robot stood on two wheels without grip. Isaac's
+log confirms it: five colliders got the base's friction, and the base has two.
+
+A value now applies to its own link and to links fixed to it, and stops at
+moving joints (`_apply_source_link_friction` in `isaac_runtime.py`, covered by
+tests). My first version stopped at every link; TIAGo keeps some colliders on
+fixed links and did not start with it. No EVE run used that version. A check of
+all 16 robots with source friction finds a collider for every value. Besides
+EVE only TIAGo changes, on its lift and its head.
+
+## Isaac round (queued)
+
+`run_isaac_repeat.sh` builds the correction and runs EVE on Isaac only. These
+marks were set before the run, and every run counts:
+
+1. Standing still for 10 s without a command: tilt at most 0.01 rad, turn at
+   most 0.02 rad, movement at most 0.02 m.
+2. Arm screen, drive check at 40 % speed, and `nav_obstacle` seeds 1 to 3 with
+   the criteria of the first round (goal error 0.25 m or less).

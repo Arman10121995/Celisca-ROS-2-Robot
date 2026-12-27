@@ -1,0 +1,405 @@
+{
+ "phases": [
+  {
+   "joint": "j_ankle_x",
+   "out": {
+    "target": 0.008,
+    "settled_s": 0.06,
+    "steady_error_rad": 0.0076,
+    "base_inhibited_seen": true,
+    "final": 0.0079
+   },
+   "back": {
+    "target": -0.0001,
+    "settled_s": 0.06,
+    "steady_error_rad": 0.0038,
+    "base_inhibited_seen": true,
+    "final": -0.0002
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_hip_x",
+   "out": {
+    "target": 0.008,
+    "settled_s": 0.06,
+    "steady_error_rad": 0.008,
+    "base_inhibited_seen": true,
+    "final": 0.008
+   },
+   "back": {
+    "target": -0.0,
+    "settled_s": 0.06,
+    "steady_error_rad": 0.008,
+    "base_inhibited_seen": true,
+    "final": -0.0
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_hip_z",
+   "out": {
+    "target": 0.5,
+    "settled_s": 2.32,
+    "steady_error_rad": 0.0115,
+    "base_inhibited_seen": true,
+    "final": 0.5
+   },
+   "back": {
+    "target": -0.0,
+    "settled_s": 2.34,
+    "steady_error_rad": 0.0146,
+    "base_inhibited_seen": true,
+    "final": -0.0
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_knee_y",
+   "out": {
+    "target": 1.1,
+    "settled_s": 2.33,
+    "steady_error_rad": 0.0158,
+    "base_inhibited_seen": true,
+    "final": 1.1
+   },
+   "back": {
+    "target": 0.6,
+    "settled_s": 2.33,
+    "steady_error_rad": 0.0136,
+    "base_inhibited_seen": true,
+    "final": 0.6
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_l_elbow_y",
+   "out": {
+    "target": -0.05,
+    "settled_s": 1.23,
+    "steady_error_rad": 0.0077,
+    "base_inhibited_seen": true,
+    "final": -0.05
+   },
+   "back": {
+    "target": -0.4,
+    "settled_s": 1.17,
+    "steady_error_rad": 0.0147,
+    "base_inhibited_seen": true,
+    "final": -0.4
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_l_elbow_z",
+   "out": {
+    "target": 0.4999,
+    "settled_s": 1.65,
+    "steady_error_rad": 0.0268,
+    "base_inhibited_seen": true,
+    "final": 0.4998
+   },
+   "back": {
+    "target": -0.0001,
+    "settled_s": 1.73,
+    "steady_error_rad": 0.0068,
+    "base_inhibited_seen": true,
+    "final": -0.0002
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_l_shoulder_x",
+   "out": {
+    "target": 0.5,
+    "settled_s": 1.73,
+    "steady_error_rad": 0.0097,
+    "base_inhibited_seen": true,
+    "final": 0.5
+   },
+   "back": {
+    "target": -0.0,
+    "settled_s": 1.71,
+    "steady_error_rad": 0.0085,
+    "base_inhibited_seen": true,
+    "final": -0.0
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_l_shoulder_y",
+   "out": {
+    "target": 0.5,
+    "settled_s": 1.59,
+    "steady_error_rad": 0.0281,
+    "base_inhibited_seen": true,
+    "final": 0.5
+   },
+   "back": {
+    "target": -0.0,
+    "settled_s": 1.72,
+    "steady_error_rad": 0.0173,
+    "base_inhibited_seen": true,
+    "final": -0.0
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_l_shoulder_z",
+   "out": {
+    "target": 0.4911,
+    "settled_s": 1.72,
+    "steady_error_rad": 0.0128,
+    "base_inhibited_seen": true,
+    "final": 0.4911
+   },
+   "back": {
+    "target": 0.0,
+    "settled_s": 1.72,
+    "steady_error_rad": 0.0055,
+    "base_inhibited_seen": true,
+    "final": 0.0
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_l_wrist_x",
+   "out": {
+    "target": 0.4736,
+    "settled_s": 1.59,
+    "steady_error_rad": 0.0204,
+    "base_inhibited_seen": true,
+    "final": 0.4736
+   },
+   "back": {
+    "target": -0.0,
+    "settled_s": 1.65,
+    "steady_error_rad": 0.0076,
+    "base_inhibited_seen": true,
+    "final": -0.0
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_l_wrist_y",
+   "out": {
+    "target": 0.4999,
+    "settled_s": 1.64,
+    "steady_error_rad": 0.0295,
+    "base_inhibited_seen": true,
+    "final": 0.4999
+   },
+   "back": {
+    "target": -0.0001,
+    "settled_s": 1.71,
+    "steady_error_rad": 0.0061,
+    "base_inhibited_seen": true,
+    "final": -0.0001
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_neck_y",
+   "out": {
+    "target": 0.4205,
+    "settled_s": 1.42,
+    "steady_error_rad": 0.0123,
+    "base_inhibited_seen": true,
+    "final": 0.4205
+   },
+   "back": {
+    "target": 0.0,
+    "settled_s": 1.4,
+    "steady_error_rad": 0.0195,
+    "base_inhibited_seen": true,
+    "final": 0.0
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_r_elbow_y",
+   "out": {
+    "target": -0.05,
+    "settled_s": 1.22,
+    "steady_error_rad": 0.0077,
+    "base_inhibited_seen": true,
+    "final": -0.05
+   },
+   "back": {
+    "target": -0.4,
+    "settled_s": 1.2,
+    "steady_error_rad": 0.0086,
+    "base_inhibited_seen": true,
+    "final": -0.4
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_r_elbow_z",
+   "out": {
+    "target": 0.5,
+    "settled_s": 1.72,
+    "steady_error_rad": 0.0076,
+    "base_inhibited_seen": true,
+    "final": 0.5
+   },
+   "back": {
+    "target": 0.0,
+    "settled_s": 1.64,
+    "steady_error_rad": 0.0173,
+    "base_inhibited_seen": true,
+    "final": 0.0
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_r_shoulder_x",
+   "out": {
+    "target": 0.0373,
+    "settled_s": 0.12,
+    "steady_error_rad": 0.0246,
+    "base_inhibited_seen": true,
+    "final": 0.0373
+   },
+   "back": {
+    "target": -0.0,
+    "settled_s": 0.18,
+    "steady_error_rad": 0.0105,
+    "base_inhibited_seen": true,
+    "final": -0.0
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_r_shoulder_y",
+   "out": {
+    "target": 0.5,
+    "settled_s": 1.7,
+    "steady_error_rad": 0.0045,
+    "base_inhibited_seen": true,
+    "final": 0.5
+   },
+   "back": {
+    "target": 0.0,
+    "settled_s": 1.67,
+    "steady_error_rad": 0.0249,
+    "base_inhibited_seen": true,
+    "final": 0.0
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_r_shoulder_z",
+   "out": {
+    "target": 0.5,
+    "settled_s": 1.72,
+    "steady_error_rad": 0.0106,
+    "base_inhibited_seen": true,
+    "final": 0.5
+   },
+   "back": {
+    "target": -0.0,
+    "settled_s": 1.71,
+    "steady_error_rad": 0.0129,
+    "base_inhibited_seen": true,
+    "final": -0.0
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_r_wrist_x",
+   "out": {
+    "target": 0.5,
+    "settled_s": 1.72,
+    "steady_error_rad": 0.0062,
+    "base_inhibited_seen": true,
+    "final": 0.5
+   },
+   "back": {
+    "target": 0.0,
+    "settled_s": 1.71,
+    "steady_error_rad": 0.0063,
+    "base_inhibited_seen": true,
+    "final": 0.0
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_r_wrist_y",
+   "out": {
+    "target": 0.5,
+    "settled_s": 1.72,
+    "steady_error_rad": 0.0085,
+    "base_inhibited_seen": true,
+    "final": 0.5
+   },
+   "back": {
+    "target": 0.0,
+    "settled_s": 1.71,
+    "steady_error_rad": 0.0063,
+    "base_inhibited_seen": true,
+    "final": 0.0
+   },
+   "passed": true
+  }
+ ],
+ "passed": true,
+ "joints": [
+  "j_ankle_x",
+  "j_hip_x",
+  "j_hip_z",
+  "j_knee_y",
+  "j_l_elbow_y",
+  "j_l_elbow_z",
+  "j_l_shoulder_x",
+  "j_l_shoulder_y",
+  "j_l_shoulder_z",
+  "j_l_wrist_x",
+  "j_l_wrist_y",
+  "j_neck_y",
+  "j_r_elbow_y",
+  "j_r_elbow_z",
+  "j_r_shoulder_x",
+  "j_r_shoulder_y",
+  "j_r_shoulder_z",
+  "j_r_wrist_x",
+  "j_r_wrist_y"
+ ],
+ "initial": {
+  "j_ankle_x": -0.0001,
+  "j_hip_x": -0.0,
+  "j_hip_z": -0.0,
+  "j_knee_y": 0.6,
+  "j_l_elbow_y": -0.4,
+  "j_l_elbow_z": -0.0001,
+  "j_l_shoulder_x": -0.0,
+  "j_l_shoulder_y": -0.0,
+  "j_l_shoulder_z": 0.0,
+  "j_l_wrist_x": -0.0,
+  "j_l_wrist_y": -0.0001,
+  "j_neck_y": 0.0,
+  "j_r_elbow_y": -0.4,
+  "j_r_elbow_z": 0.0,
+  "j_r_shoulder_x": -0.0,
+  "j_r_shoulder_y": 0.0,
+  "j_r_shoulder_z": -0.0,
+  "j_r_wrist_x": 0.0,
+  "j_r_wrist_y": 0.0
+ },
+ "stop": {
+  "joint": "j_l_shoulder_y",
+  "held_at": 0.1647,
+  "target_was": 0.931,
+  "drift_after_rad": 0.0,
+  "passed": true
+ },
+ "watchdog": {
+  "joint": "j_l_shoulder_y",
+  "held_at": -0.0964,
+  "target_was": -2.3741,
+  "drift_after_rad": 0.0,
+  "status": "heartbeat absent; holding measured articulation",
+  "passed": true
+ },
+ "final_error_rad": 0.0001
+}

@@ -1357,12 +1357,27 @@ def _apply_ground_material(stage, material):
     return bound
 
 
-def _apply_source_link_friction(stage, friction):
+def _urdf_moving_links(path):
+    """Links of the imported URDF that are not fixed to their parent, roots included."""
+    import xml.etree.ElementTree as ET
+    root = ET.parse(path).getroot()
+    fixed = {joint.find('child').get('link') for joint in root.findall('joint')
+             if joint.get('type') == 'fixed'}
+    return {link.get('name') for link in root.findall('link')}-fixed
+
+
+def _apply_source_link_friction(stage, friction, links=()):
     """Opt-in source scalar friction on original colliders, including fixed frames.
 
     Fixed TIAGo caster spheres need their authored 0.01 sliding friction.
     Engine defaults prevent the original 6 Nm wheels moving the base. Match
     collider ancestor names rather than only surviving rigid bodies.
+
+    The importer nests child links below their parent. ``links`` names the
+    links that move relative to theirs, where a material stops: EVE's
+    frictionless base otherwise also made both drive wheels frictionless
+    (2026-12-27). Fixed children are the same rigid body and keep it:
+    TIAGo's base_footprint has its colliders on such links only.
     """
     from pxr import PhysxSchema, Usd, UsdPhysics, UsdShade
     import re
@@ -1382,10 +1397,10 @@ def _apply_source_link_friction(stage, friction):
         if (path.startswith('/World/map') or path.startswith('/World/PhysicsMaterials')
                 or not prim.HasAPI(UsdPhysics.CollisionAPI)):
             continue
-        matches = [part for part in path.split('/') if part in materials]
-        if not matches:
+        owners = [part for part in path.split('/') if part in materials or part in links]
+        if not owners or owners[-1] not in materials:
             continue
-        link = matches[-1]
+        link = owners[-1]
         target = prim
         while target.IsInstanceProxy():
             target = target.GetParent()
@@ -2382,7 +2397,8 @@ def _run_stage(app, reader, cfg, state):
             iterations = _set_solver_iterations(root_prim, 32, 8)
             _emit({'event': 'log', 'msg': 'Parked wheel solver iterations: %s' % (iterations,)})
         if cfg.get('source_link_friction'):
-            friction_bound = _apply_source_link_friction(stage_obj, cfg['source_link_friction'])
+            friction_bound = _apply_source_link_friction(
+                stage_obj, cfg['source_link_friction'], _urdf_moving_links(cfg['urdf_file']))
             _emit({'event': 'log', 'msg': 'Source collider friction (min combine): '+str(friction_bound)})
         steered = _author_steer_position_drives(
             stage_obj, cfg.get("drive_steer_joints", []),
@@ -2475,8 +2491,15 @@ def _run_stage(app, reader, cfg, state):
         if gait_observation and cfg.get('gait_floor_reference'):
             # Scene queries need the application/physics synchronization
             # after imported collision cooking, before initial support rays.
+            # Do it with the feet in the air: a spawn height a little inside
+            # the relief would otherwise push the legs apart before they are
+            # measured. The robot falls 4 cm meanwhile; placement undoes both.
+            x,y,z=spawn_position
+            robot.set_world_pose(position=[x,y,z+.10],orientation=spawn_orientation)
             for _ in range(5):world.step(render=True)
             gait_observation.align_initial(robot,float(cfg['gait_floor_reference']))
+            robot.set_linear_velocity([0.0, 0.0, 0.0])
+            robot.set_angular_velocity([0.0, 0.0, 0.0])
         if articulation_joints:
             _place_articulation_spawn(robot, dof_names, cfg.get('articulation_spawn_positions') or {})
             reader.joint_targets = _measured_articulation_hold(robot, dof_names, articulation_joints)
