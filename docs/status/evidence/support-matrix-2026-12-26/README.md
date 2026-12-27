@@ -1,14 +1,14 @@
 # R9.3: support matrix, December 26
 
 The [matrix](support-matrix-current.md) now covers **524 cells** (robot, map,
-simulator and task) from 1,460 evidence records. The December 8 matrix had
+simulator and task) from 1,500 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
-| Passed | 491 | Every run of the newest round passed |
-| Mixed | 16 | Some runs of the newest round passed |
-| Failed | 16 | No run of the newest round passed |
+| Passed | 495 | Every run of the newest round passed |
+| Mixed | 13 | Some runs of the newest round passed |
+| Failed | 15 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
 These counts include the repeats up to December 27. The tables below describe

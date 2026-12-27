@@ -17,7 +17,8 @@ measured run is listed here, including the failures.
 | TurtleBot 4 standard and lite, `nav_obstacle`, PyBullet, corrected odometry | 2/2 |
 | TurtleBot 3 and 4, `molar_hri` and `probot_l`, `nav_obstacle`, four simulators | 27/28 |
 | The same seven robots on the corrected map | 28/33 |
-| Husky, `nav_obstacle`, four simulators | 5/10, then 10/12 with the skid-steer motion model |
+| TurtleBot 3 and 4 with the wider margin, corrected map, December 27 | 25/25 |
+| Husky, `nav_obstacle`, four simulators | 5/10, then 10/12 with the skid-steer motion model, then 9/15 on the corrected map (Gazebo 0/6) |
 | TIAGo, `nav_obstacle`, MuJoCo, PyBullet and Isaac | 1/9, then 3/9 with its arm tucked |
 | TIAGo, `nav_obstacle`, MuJoCo with the corrected wheel gain, December 27 | 3/3 |
 | Stretch 3 fetch in a walled room, PyBullet and Isaac | 3/3 |
@@ -417,8 +418,52 @@ Waffle Pi already had 0.65 m and never refused.
 | TurtleBot3 Burger, TurtleBot 4 standard and lite | 0.35 | 0.55 |
 | Husky | 0.85 | 1.05 |
 
-[run_turtlebots.sh](run_turtlebots.sh) repeats these five robots with seeds
-fixed in advance. It is queued and has no result yet.
+[run_turtlebots.sh](run_turtlebots.sh) repeated these five robots on December 27
+with seeds fixed in advance ([reports](turtlebot_nav/)). The number after the
+count is the largest goal error by simulator truth; the limit is 0.25 m.
+
+| Robot | Gazebo | MuJoCo | PyBullet | Isaac |
+|---|---|---|---|---|
+| TurtleBot3 Waffle | 6/6, 0.206 m | 1/1, 0.129 m | 1/1, 0.136 m | 3/3, 0.193 m |
+| TurtleBot3 Burger | 1/1, 0.181 m | 1/1, 0.103 m | 1/1, 0.130 m | 1/1, 0.158 m |
+| TurtleBot 4 lite | 3/3, 0.131 m | 1/1, 0.127 m | 1/1, 0.103 m | 1/1, 0.119 m |
+| TurtleBot 4 standard | 1/1, 0.117 m | 1/1, 0.118 m | 1/1, 0.101 m | 1/1, 0.089 m |
+| Husky | **0/6** | 3/3, 0.112 m | 3/3, 0.182 m | 3/3, 0.200 m |
+
+The wider margin solved the TurtleBot aborts: all 25 missions passed. One
+Waffle run on Gazebo still refused to drive on six times, recovered once and
+passed.
+
+### Husky on Gazebo turns about the wrong point
+
+Husky failed all six Gazebo missions. Errors at the two scored goals were
+0.09 to 0.45 m, and 1.74 m in one aborted run; four goals were aborted. The
+earlier Gazebo round, on the old map, passed 2 of 3.
+
+[turn_drift.py](turn_drift.py) measures from simulator truth how far the base
+moves sideways while Nav2 commands a turn on the spot at 0.15 rad/s. Zero means
+that the robot turns about its own centre.
+
+| Simulator | Sideways movement per radian (m) |
+|---|---|
+| Gazebo, six runs | 0.16 to 0.22, always to the left when turning left |
+| MuJoCo, three runs | 0.003 to 0.004 |
+| PyBullet, three runs | -0.010 to 0.020 |
+| Isaac, three runs | -0.053 to 0.077 |
+
+On Gazebo, Husky therefore turns about a point about 0.2 m behind its centre,
+close to the rear axle. Neither the wheel odometry nor the planner knows this:
+localization was up to 0.26 m wrong during such turns, and a robot that has
+reached its goal leaves it again while turning to the final heading.
+
+A likely cause is how Gazebo's physics engine (DART) treats friction. All four
+wheels must slide sideways in a turn. DART limits the friction force on each
+axis separately, so sliding wheels push equally hard at both axles and nothing
+brings the turning point back to the middle.
+[husky_turn_model.py](husky_turn_model.py), a simplified model of the robot with
+this friction rule, gives 0.18 m per radian at 0.15 rad/s. With a small sideways
+slip in the wheels, a setting that DART supports, the model gives about zero.
+This has not been tried in Gazebo yet.
 
 ### The position offset stays
 

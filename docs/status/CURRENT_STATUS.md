@@ -1,5 +1,12 @@
 # Current Robot Lab status
 
+December 27 Claude: **V13 the TurtleBots pass all 25 repeated missions; Husky passes 9 of 15.** The
+TurtleBot 3 and 4 needed more distance from obstacles, and with it every goal ended within 0.21 m (limit
+0.25 m). Husky passed 9 of 9 on MuJoCo, PyBullet and Isaac but 0 of 6 on Gazebo. There it turns about a point
+0.2 m behind its centre, so it leaves its goal while turning to the final heading. The likely cause is
+Gazebo's friction rule for sliding wheels; a small wheel-slip setting is to be tried. The matrix now has 495
+of 524 cells passed ([results and cause](evidence/v13-failing-cells-2026-12-26/README.md#husky-on-gazebo-turns-about-the-wrong-point)).
+
 December 27 Claude: **R12 ANYmal's walking policy is queued for more training.** It passes the drive
 check on Isaac in 2 of 3 runs, because once it kept moving after the stop. It was trained when the model
 weighed 53.8 kg; the model now weighs 30.4 kg. The new policy replaces it only if all three Isaac runs and
@@ -328,7 +335,7 @@ The Gazebo wrapper required SIGTERM.
 [Workcell results](evidence/r57-mesh-payload-2026-12-07/README.md#gazebo-fortress).
 
 December 26 release evidence. The support matrix has 524 robot, map, backend
-and task cells: 491 passed, 16 mixed, 16 failed and 1 not tested. It now
+and task cells: 495 passed, 13 mixed, 15 failed and 1 not tested. It now
 counts every run of a cell's newest round. The December 9 clean-container run at
 `41cd4d97` reproduced the golden comparison and observed Bumperbot missions
 on MuJoCo, Gazebo and Isaac. The seven measured tutorials explain each
