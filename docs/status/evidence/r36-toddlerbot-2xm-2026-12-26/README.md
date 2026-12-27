@@ -1,7 +1,7 @@
 # ToddlerBot 2XM walks with the 2XC's policy (R3.6)
 
-Round 1 of 3 is done; the rest is queued. Implemented, experimental. MuJoCo
-Display only, flat floor.
+All three rounds passed: no fall and no fault. Experimental, MuJoCo Display
+only, flat floor.
 
 The project publishes no 2XM policy. The 2XM has the 2XC's links and pose, but
 its right hip roll joint turns the other way, so the lab mirrors that joint. Without the
@@ -13,6 +13,39 @@ mirroring the robot fell in a hand-stepped probe.
   limits speed to 0.10 m/s. The only pass rule is no fall and no fault.
 - **Tracking:** the same commands for the 2XM and the 2XC without ROS, with the
   tracker of the [December 24 round](../r36-last-walkers-2026-12-24/README.md).
+
+## Screen
+
+The rounds agree closely, so one table stands for all three ([reports](results/)).
+
+| Phase | Forward (m) | Left (m) | Heading (rad) |
+|---|---:|---:|---:|
+| Standing | +0.03 | +0.02 | −0.03 |
+| Forward | +0.47 | −0.18 | −0.71 |
+| Neutral | +0.03 | −0.02 | +0.02 |
+| Reverse | −0.36 | 0.00 | +0.42 |
+| Turn | +0.16 | +0.20 | +0.82 |
+| Command publisher lost | +0.04 | +0.04 | +0.04 |
+
+## Tracking
+
+The 2XM follows commands about as well as the 2XC, and has the same faults.
+
+| Command | 2XM | 2XC |
+|---|---|---|
+| Forward 0.05 m/s | 0.064 | 0.066 |
+| Forward 0.10 m/s | 0.084 | 0.088 |
+| Reverse 0.10 m/s | 0.065 | 0.067 |
+| Left 0.05 m/s | 0.024 | 0.019 |
+| Right 0.05 m/s | 0.012 | 0.017 |
+| Turn +0.4 rad/s | +0.292 | +0.299 |
+| Turn −0.4 rad/s | −0.438 | −0.449 |
+| Turn +1.0 rad/s | +0.464 | +0.469 |
+| Turn −1.0 rad/s | −0.616 | −0.619 |
+
+- It curves to the right while walking forward, by 0.09 to 0.15 rad/s.
+- It creeps forward at about 0.035 m/s while turning.
+- It moves sideways at less than half the commanded speed.
 
 ## Pushes, hand-stepped
 

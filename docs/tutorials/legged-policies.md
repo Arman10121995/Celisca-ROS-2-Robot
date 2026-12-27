@@ -463,8 +463,8 @@ file of its own, so do not redistribute it. Start the robots like the Playground
   0.12 m/s v0 stands still and vB hardly reverses.
 - **OP3** walks up to about 0.5 m/s and turns. It hardly moves sideways.
 - **ToddlerBot 2XC** walks at up to 0.1 m/s and curves to the right. Walk or turn, not both.
-- **ToddlerBot 2XM** uses the 2XC's policy, because the project publishes none for the 2XM. Its own
-  simulator rounds have not run yet.
+- **ToddlerBot 2XM** uses the 2XC's policy, because the project publishes none for the 2XM. It
+  behaves like the 2XC ([results](../status/evidence/r36-toddlerbot-2xm-2026-12-26/README.md)).
 
 [Receipt](../status/evidence/r36-last-walkers-2026-12-24/README.md).
 
@@ -489,7 +489,7 @@ State's [apex](https://github.com/osudrl/apex) project (MIT). Start it like the 
 - **True velocity.** The policy reads the simulator's true base velocity, which a real robot has to
   estimate.
 
-One of three [screen rounds](../status/evidence/r36-cassie-2026-12-26/README.md) is done.
+It passed three of three [screen rounds](../status/evidence/r36-cassie-2026-12-26/README.md).
 
 ## Limits (read before trusting it)
 
