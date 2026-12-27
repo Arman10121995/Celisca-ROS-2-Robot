@@ -16,7 +16,7 @@ mirroring the robot fell in a hand-stepped probe.
 
 ## Screen
 
-The rounds agree closely, so one table stands for all three ([reports](results/)).
+The rounds differ by at most 0.01 m and 0.03 rad, so the table shows round 3 ([reports](results/)).
 
 | Phase | Forward (m) | Left (m) | Heading (rad) |
 |---|---:|---:|---:|

@@ -1,0 +1,12000 @@
+{
+ "object": "fetch_block",
+ "support": "drop_table",
+ "home_reached": true,
+ "result": {
+  "schema": "robot_lab.pick_place_result.v1",
+  "outcome": "failed",
+  "passed": false,
+  "object_pose_reference": "source_collision_center",
+  "message": "carry: Nav2 ended with status 6. Loaded footprint retained. Restart the simulation before another fetch.",
+  "request": {
+   "object": "fetch_block",
+   "support": "drop_table",
+   "lift": 0.1,
+   "transit": "nav2",
+   "pose_source": "rgbd"
+  },
+  "object": "fetch_block",
+  "support": "drop_table",
+  "object_start": [
+   1.4500017166137695,
+   -7.743372407276183e-06,
+   0.5749884843826294
+  ],
+  "plan": {
+   "transit": "nav2",
+   "pick_base": [
+    0.95,
+    0.021,
+    1.571
+   ],
+   "place_base": [
+    0.429,
+    3.55,
+    -3.142
+   ],
+   "place_xy": [
+    0.45,
+    4.05
+   ],
+   "pose_sources": {
+    "navigation": "truth: the object table and standoff",
+    "grasp": "rgbd: head camera estimate",
+    "place": "rgbd: wrist camera measurement of the held object at the drop table, carried by the measured arm",
+    "judged_by": "truth"
+   },
+   "grasp_raise_m": 0.035,
+   "grasp_width_m": 0.04,
+   "pick_base_measured": [
+    0.9489,
+    0.019,
+    -0.0,
+    1.5844
+   ],
+   "carry_direct_drive": {
+    "ramp_clock": "wall",
+    "speed_scale": 1.0,
+    "ramp_seconds": 0.0
+   }
+  },
+  "stages": [
+   {
+    "phase": "to_object_nav2",
+    "status": 5,
+    "handed_over": true,
+    "seconds": 12.0,
+    "goal": [
+     0.95,
+     -0.579,
+     1.571
+    ],
+    "truth": [
+     0.8032,
+     -0.5566,
+     -0.5156
+    ],
+    "goal_error_m": 0.1485,
+    "goal_yaw_error_rad": 2.0864,
+    "localization_error_m": 0.0145,
+    "localization_yaw_error_rad": -0.0944,
+    "localization_age_s": 0.86,
+    "localization_at_sample": {
+     "stamp_s": 18.6625,
+     "truth_gap_s": 0.020833,
+     "age_at_stop_s": 0.65,
+     "amcl": [
+      0.8170999239575443,
+      -0.5608995802199228,
+      -0.6099740769066222
+     ],
+     "truth": [
+      0.7947603427387265,
+      -0.5508658596900864,
+      -0.5975064134841912
+     ],
+     "error_m": 0.0245,
+     "yaw_error_rad": -0.0125,
+     "travel_to_stop_m": 0.0103
+    }
+   },
+   {
+    "phase": "to_object_arrived",
+    "final_pose": [
+     0.9489,
+     0.0188,
+     -0.0,
+     1.5794
+    ]
+   },
+   {
+    "phase": "to_object",
+    "seconds": 32.73
+   },
+   {
+    "phase": "look",
+    "seconds": 11.66,
+    "head": {
+     "joint_head_pan": -1.62,
+     "joint_head_tilt": -0.99
+    },
+    "rejected": [],
+    "position": [
+     1.4494130611419678,
+     -0.0009042434394359589,
+     0.5749882845431653
+    ],
+    "orientation_wxyz": [
+     0.9998422470545695,
+     0.0,
+     0.0,
+     -0.017761784957294816
+    ],
+    "spread_m": 0.00014582291238739829,
+    "position_std_bound_m": 0.012059683579583232,
+    "accepted_stamps_s": [
+     37.575,
+     37.779166666,
+     37.987499999
+    ],
+    "frames_used": 3,
+    "camera_frame": "camera_color_optical_frame",
+    "truth": [
+     1.45,
+     -0.0,
+     0.575
+    ],
+    "error_m": 0.0011,
+    "error_xyz_m": [
+     -0.0006,
+     -0.0009,
+     -0.0
+    ]
+   },
+   {
+    "phase": "look",
+    "seconds": 11.66
+   },
+   {
+    "stage": "open",
+    "seconds": 1.0,
+    "object_truth": [
+     1.45,
+     -0.0,
+     0.575
+    ],
+    "tcp_estimate": [
+     0.855,
+     -0.0034,
+     0.2365
+    ],
+    "passed": true
+   },
+   {
+    "stage": "above_object",
+    "seconds": 12.77,
+    "object_truth": [
+     1.45,
+     -0.0,
+     0.575
+    ],
+    "tcp_estimate": [
+     1.4492,
+     0.0009,
+     0.6848
+    ],
+    "passed": true,
+    "pregrasp_shift_m": 1e-05,
+    "reason": ""
+   },
+   {
+    "stage": "down_to_grasp",
+    "seconds": 2.19,
+    "object_truth": [
+     1.45,
+     0.0,
+     0.575
+    ],
+    "tcp_estimate": [
+     1.4492,
+     -0.0,
+     0.6136
+    ],
+    "passed": true
+   },
+   {
+    "stage": "close",
+    "seconds": 4.74,
+    "object_truth": [
+     1.45,
+     0.0051,
+     0.5756
+    ],
+    "tcp_estimate": [
+     1.4492,
+     -0.0001,
+     0.61
+    ],
+    "passed": true,
+    "finger_positions": [
+     0.1169
+    ],
+    "reason": ""
+   },
+   {
+    "stage": "lift",
+    "seconds": 4.72,
+    "object_truth": [
+     1.4501,
+     0.0069,
+     0.6755
+    ],
+    "tcp_estimate": [
+     1.4492,
+     -0.0006,
+     0.71
+    ],
+    "passed": true,
+    "rise_m": 0.1006,
+    "hold_drift_m": 0.0006,
+    "reason": ""
+   },
+   {
+    "stage": "stow_for_carry",
+    "seconds": 4.17,
+    "object_truth": [
+     1.1184,
+     0.001,
+     0.6755
+    ],
+    "tcp_estimate": [
+     1.1175,
+     -0.0051,
+     0.71
+    ],
+    "passed": true,
+    "rise_m": null,
+    "hold_drift_m": 0.0008,
+    "reason": ""
+   },
+   {
+    "phase": "pick",
+    "seconds": 30.11
+   },
+   {
+    "phase": "carry_footprint_ready",
+    "consumers": [
+     "global",
+     "local"
+    ],
+    "sim_s": 67.416666666
+   },
+   {
+    "phase": "carry_nav2",
+    "status": 6,
+    "handed_over": false,
+    "seconds": 125.17,
+    "goal": [
+     1.029,
+     3.55,
+     -3.142
+    ],
+    "truth": [
+     0.1196,
+     1.4551,
+     1.9411
+    ],
+    "goal_error_m": 2.284,
+    "goal_yaw_error_rad": 1.2005,
+    "localization_error_m": 0.0577,
+    "localization_yaw_error_rad": -0.0742,
+    "localization_age_s": 29.55
+   }
+  ],
+  "mobile": true,
+  "interlock": {
+   "max_base_speed_in_arm_phases": 0.0007373451220691778,
+   "max_base_turn_in_arm_phases": 0.013349990510354752,
+   "drive_ticks_with_articulation_active": 2,
+   "drive_ticks": 1228
+  },
+  "transit": "nav2",
+  "pose_source": "rgbd",
+  "perceived": {
+   "position": [
+    1.4494130611419678,
+    -0.0009042434394359589,
+    0.5749882845431653
+   ],
+   "orientation_wxyz": [
+    0.9998422470545695,
+    0.0,
+    0.0,
+    -0.017761784957294816
+   ],
+   "spread_m": 0.00014582291238739829,
+   "position_std_bound_m": 0.012059683579583232,
+   "accepted_stamps_s": [
+    37.575,
+    37.779166666,
+    37.987499999
+   ],
+   "frames_used": 3,
+   "camera_frame": "camera_color_optical_frame",
+   "truth": [
+    1.45,
+    -0.0,
+    0.575
+   ],
+   "error_m": 0.0011,
+   "error_xyz_m": [
+    -0.0006,
+    -0.0009,
+    -0.0
+   ]
+  },
+  "trace": [
+   {
+    "t": 0.1,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.0004,
+     -0.0,
+     -0.0,
+     0.0125
+    ],
+    "object_in_base": [
+     1.4495,
+     -0.0182,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 0.65,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.0105,
+     -0.0,
+     -0.0,
+     -0.0142
+    ],
+    "object_in_base": [
+     1.4394,
+     0.0204,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 1.21,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.0498,
+     -0.0029,
+     -0.0,
+     -0.1198
+    ],
+    "object_in_base": [
+     1.3898,
+     0.1703,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 1.76,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.1191,
+     -0.0175,
+     -0.0,
+     -0.2834
+    ],
+    "object_in_base": [
+     1.2729,
+     0.389,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 2.33,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.1889,
+     -0.0439,
+     -0.0,
+     -0.4402
+    ],
+    "object_in_base": [
+     1.1222,
+     0.5771,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 2.93,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.2546,
+     -0.08,
+     -0.0,
+     -0.5684
+    ],
+    "object_in_base": [
+     0.9644,
+     0.7109,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 3.5,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.3169,
+     -0.1233,
+     -0.0,
+     -0.6508
+    ],
+    "object_in_base": [
+     0.8268,
+     0.7846,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 4.05,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.3761,
+     -0.1699,
+     -0.0,
+     -0.6786
+    ],
+    "object_in_base": [
+     0.7293,
+     0.8063,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 4.58,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.4379,
+     -0.2208,
+     -0.0,
+     -0.6943
+    ],
+    "object_in_base": [
+     0.6366,
+     0.8172,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 5.12,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.495,
+     -0.2689,
+     -0.0,
+     -0.7021
+    ],
+    "object_in_base": [
+     0.5554,
+     0.822,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 5.69,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.5521,
+     -0.3177,
+     -0.0,
+     -0.7119
+    ],
+    "object_in_base": [
+     0.4723,
+     0.8271,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 6.22,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.6009,
+     -0.3596,
+     -0.0,
+     -0.7089
+    ],
+    "object_in_base": [
+     0.4105,
+     0.8258,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 6.76,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.6436,
+     -0.3971,
+     -0.0,
+     -0.7306
+    ],
+    "object_in_base": [
+     0.3355,
+     0.8339,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 7.34,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.6811,
+     -0.4322,
+     -0.0,
+     -0.7748
+    ],
+    "object_in_base": [
+     0.247,
+     0.8467,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 7.9,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.7071,
+     -0.4587,
+     -0.0,
+     -0.8151
+    ],
+    "object_in_base": [
+     0.1756,
+     0.8552,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 8.49,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.7267,
+     -0.4801,
+     -0.0,
+     -0.8405
+    ],
+    "object_in_base": [
+     0.1249,
+     0.8592,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 9.05,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.7414,
+     -0.4971,
+     -0.0,
+     -0.8584
+    ],
+    "object_in_base": [
+     0.0869,
+     0.8612,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 9.61,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.7533,
+     -0.5112,
+     -0.0,
+     -0.87
+    ],
+    "object_in_base": [
+     0.0586,
+     0.8621,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 10.17,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.7663,
+     -0.5256,
+     -0.0,
+     -0.8148
+    ],
+    "object_in_base": [
+     0.0867,
+     0.858,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 10.72,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.7835,
+     -0.5421,
+     -0.0,
+     -0.6944
+    ],
+    "object_in_base": [
+     0.1653,
+     0.843,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 11.28,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.7964,
+     -0.5521,
+     -0.0,
+     -0.5855
+    ],
+    "object_in_base": [
+     0.2396,
+     0.8213,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 11.92,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8033,
+     -0.5566,
+     -0.0,
+     -0.516
+    ],
+    "object_in_base": [
+     0.2879,
+     0.8032,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 12.51,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8034,
+     -0.5567,
+     -0.0,
+     -0.5086
+    ],
+    "object_in_base": [
+     0.2937,
+     0.8011,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 13.05,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8043,
+     -0.557,
+     -0.0,
+     -0.4371
+    ],
+    "object_in_base": [
+     0.3492,
+     0.778,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 13.61,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8056,
+     -0.5576,
+     -0.0,
+     -0.3129
+    ],
+    "object_in_base": [
+     0.4415,
+     0.7289,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 14.18,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8068,
+     -0.558,
+     -0.0,
+     -0.1938
+    ],
+    "object_in_base": [
+     0.5236,
+     0.6715,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 14.73,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8081,
+     -0.5582,
+     -0.0,
+     -0.0746
+    ],
+    "object_in_base": [
+     0.5985,
+     0.6045,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 15.3,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8094,
+     -0.5582,
+     -0.0,
+     0.0442
+    ],
+    "object_in_base": [
+     0.6647,
+     0.5294,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 15.86,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8106,
+     -0.5581,
+     -0.0,
+     0.1631
+    ],
+    "object_in_base": [
+     0.7216,
+     0.4469,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 16.45,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8118,
+     -0.5578,
+     -0.0,
+     0.288
+    ],
+    "object_in_base": [
+     0.7703,
+     0.3536,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 17.01,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.813,
+     -0.5575,
+     -0.0,
+     0.4066
+    ],
+    "object_in_base": [
+     0.8055,
+     0.2601,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 17.59,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8142,
+     -0.557,
+     -0.0,
+     0.5251
+    ],
+    "object_in_base": [
+     0.8294,
+     0.1632,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 18.15,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8153,
+     -0.5564,
+     -0.0,
+     0.6437
+    ],
+    "object_in_base": [
+     0.8416,
+     0.0641,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 18.71,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8163,
+     -0.5557,
+     -0.0,
+     0.7622
+    ],
+    "object_in_base": [
+     0.842,
+     -0.0357,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 19.3,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8173,
+     -0.5548,
+     -0.0,
+     0.887
+    ],
+    "object_in_base": [
+     0.8297,
+     -0.14,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 19.87,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8182,
+     -0.5538,
+     -0.0,
+     1.0054
+    ],
+    "object_in_base": [
+     0.8061,
+     -0.2368,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 20.47,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8189,
+     -0.5527,
+     -0.0,
+     1.1238
+    ],
+    "object_in_base": [
+     0.7712,
+     -0.3301,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 21.05,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8196,
+     -0.5518,
+     -0.0,
+     1.2321
+    ],
+    "object_in_base": [
+     0.73,
+     -0.4113,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 21.62,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8222,
+     -0.5457,
+     -0.0,
+     1.2913
+    ],
+    "object_in_base": [
+     0.6977,
+     -0.4529,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 22.21,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8329,
+     -0.5096,
+     -0.0,
+     1.3225
+    ],
+    "object_in_base": [
+     0.6456,
+     -0.473,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 22.77,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.847,
+     -0.453,
+     -0.0,
+     1.3391
+    ],
+    "object_in_base": [
+     0.5794,
+     -0.4828,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 23.34,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8604,
+     -0.3952,
+     -0.0,
+     1.3485
+    ],
+    "object_in_base": [
+     0.5155,
+     -0.4879,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 23.87,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8734,
+     -0.3374,
+     -0.0,
+     1.354
+    ],
+    "object_in_base": [
+     0.4535,
+     -0.4905,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 24.45,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8861,
+     -0.2795,
+     -0.0,
+     1.3575
+    ],
+    "object_in_base": [
+     0.3925,
+     -0.4919,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 25.02,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.8993,
+     -0.2185,
+     -0.0,
+     1.3598
+    ],
+    "object_in_base": [
+     0.329,
+     -0.4927,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 25.59,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9116,
+     -0.161,
+     -0.0,
+     1.3613
+    ],
+    "object_in_base": [
+     0.2694,
+     -0.4931,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 26.14,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9216,
+     -0.1125,
+     -0.0,
+     1.3618
+    ],
+    "object_in_base": [
+     0.2197,
+     -0.4935,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 26.69,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9294,
+     -0.0751,
+     -0.0,
+     1.3612
+    ],
+    "object_in_base": [
+     0.1818,
+     -0.4936,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 27.25,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9355,
+     -0.0462,
+     -0.0,
+     1.3598
+    ],
+    "object_in_base": [
+     0.1529,
+     -0.4935,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 27.83,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9404,
+     -0.0228,
+     -0.0,
+     1.3576
+    ],
+    "object_in_base": [
+     0.1301,
+     -0.4933,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 28.41,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.944,
+     -0.0057,
+     -0.0,
+     1.3547
+    ],
+    "object_in_base": [
+     0.1141,
+     -0.493,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 28.97,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9469,
+     0.0074,
+     -0.0,
+     1.3507
+    ],
+    "object_in_base": [
+     0.1026,
+     -0.4926,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 29.53,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9486,
+     0.0161,
+     -0.0,
+     1.3515
+    ],
+    "object_in_base": [
+     0.0933,
+     -0.4929,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 30.09,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9488,
+     0.0171,
+     -0.0,
+     1.416
+    ],
+    "object_in_base": [
+     0.0603,
+     -0.4979,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 30.67,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.018,
+     -0.0,
+     1.4986
+    ],
+    "object_in_base": [
+     0.0182,
+     -0.5011,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 31.28,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0184,
+     -0.0,
+     1.5366
+    ],
+    "object_in_base": [
+     -0.0012,
+     -0.5014,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 31.85,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0187,
+     -0.0,
+     1.5685
+    ],
+    "object_in_base": [
+     -0.0176,
+     -0.5011,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 32.44,
+    "stage": "to_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0188,
+     -0.0,
+     1.5791
+    ],
+    "object_in_base": [
+     -0.023,
+     -0.5009,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 33.21,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0188,
+     -0.0,
+     1.5796
+    ],
+    "object_in_base": [
+     -0.0233,
+     -0.5009,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 33.72,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0189,
+     -0.0,
+     1.5799
+    ],
+    "object_in_base": [
+     -0.0234,
+     -0.5009,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 34.25,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0189,
+     -0.0,
+     1.5801
+    ],
+    "object_in_base": [
+     -0.0235,
+     -0.5009,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 34.75,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0189,
+     -0.0,
+     1.5803
+    ],
+    "object_in_base": [
+     -0.0236,
+     -0.5009,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 35.29,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0189,
+     -0.0,
+     1.5806
+    ],
+    "object_in_base": [
+     -0.0238,
+     -0.5009,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 35.8,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0189,
+     -0.0,
+     1.5808
+    ],
+    "object_in_base": [
+     -0.0239,
+     -0.5009,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 36.33,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0189,
+     -0.0,
+     1.5811
+    ],
+    "object_in_base": [
+     -0.024,
+     -0.5008,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 36.89,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0189,
+     -0.0,
+     1.5813
+    ],
+    "object_in_base": [
+     -0.0242,
+     -0.5008,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 37.42,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0189,
+     -0.0,
+     1.5816
+    ],
+    "object_in_base": [
+     -0.0243,
+     -0.5008,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 37.99,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0189,
+     -0.0,
+     1.5818
+    ],
+    "object_in_base": [
+     -0.0244,
+     -0.5008,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 38.54,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0189,
+     -0.0,
+     1.582
+    ],
+    "object_in_base": [
+     -0.0245,
+     -0.5008,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 39.11,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0189,
+     -0.0,
+     1.5823
+    ],
+    "object_in_base": [
+     -0.0247,
+     -0.5008,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 39.7,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0189,
+     -0.0,
+     1.5825
+    ],
+    "object_in_base": [
+     -0.0248,
+     -0.5008,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 40.27,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0189,
+     -0.0,
+     1.5828
+    ],
+    "object_in_base": [
+     -0.0249,
+     -0.5008,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 40.88,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0189,
+     -0.0,
+     1.583
+    ],
+    "object_in_base": [
+     -0.025,
+     -0.5008,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 41.47,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0189,
+     -0.0,
+     1.5832
+    ],
+    "object_in_base": [
+     -0.0252,
+     -0.5008,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 42.07,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0189,
+     -0.0,
+     1.5834
+    ],
+    "object_in_base": [
+     -0.0253,
+     -0.5008,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 42.65,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0189,
+     -0.0,
+     1.5836
+    ],
+    "object_in_base": [
+     -0.0254,
+     -0.5008,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 43.18,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.0189,
+     -0.0,
+     1.5838
+    ],
+    "object_in_base": [
+     -0.0255,
+     -0.5008,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 43.79,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.019,
+     -0.0,
+     1.5842
+    ],
+    "object_in_base": [
+     -0.0257,
+     -0.5008,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 44.39,
+    "stage": "look",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.019,
+     -0.0,
+     1.5844
+    ],
+    "object_in_base": [
+     -0.0258,
+     -0.5008,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 44.91,
+    "stage": "open",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     -0.0
+    ],
+    "finger_references": [
+     0.0
+    ],
+    "base": [
+     0.9489,
+     0.019,
+     -0.0,
+     1.5849
+    ],
+    "object_in_base": [
+     -0.026,
+     -0.5007,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 45.45,
+    "stage": "open",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.2275
+    ],
+    "finger_references": [
+     0.2525
+    ],
+    "base": [
+     0.9489,
+     0.019,
+     -0.0,
+     1.5853
+    ],
+    "object_in_base": [
+     -0.0263,
+     -0.5007,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 46.01,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.9489,
+     0.019,
+     -0.0,
+     1.5858
+    ],
+    "object_in_base": [
+     -0.0265,
+     -0.5007,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 46.58,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.9489,
+     0.019,
+     -0.0,
+     1.5861
+    ],
+    "object_in_base": [
+     -0.0267,
+     -0.5007,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 47.17,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.9489,
+     0.019,
+     -0.0,
+     1.5866
+    ],
+    "object_in_base": [
+     -0.027,
+     -0.5007,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 47.73,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.9489,
+     0.0191,
+     -0.0,
+     1.587
+    ],
+    "object_in_base": [
+     -0.0272,
+     -0.5007,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 48.29,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.9489,
+     0.0191,
+     -0.0,
+     1.5876
+    ],
+    "object_in_base": [
+     -0.0275,
+     -0.5007,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 48.86,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.9489,
+     0.0191,
+     -0.0,
+     1.5881
+    ],
+    "object_in_base": [
+     -0.0278,
+     -0.5007,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 49.43,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.9489,
+     0.0191,
+     -0.0,
+     1.5886
+    ],
+    "object_in_base": [
+     -0.028,
+     -0.5006,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 50.0,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.9489,
+     0.0191,
+     -0.0,
+     1.5891
+    ],
+    "object_in_base": [
+     -0.0283,
+     -0.5006,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 50.56,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.9489,
+     0.0191,
+     -0.0,
+     1.5896
+    ],
+    "object_in_base": [
+     -0.0286,
+     -0.5006,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 51.15,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.9489,
+     0.0192,
+     -0.0,
+     1.5903
+    ],
+    "object_in_base": [
+     -0.029,
+     -0.5006,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 51.72,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.949,
+     0.0192,
+     -0.0,
+     1.5909
+    ],
+    "object_in_base": [
+     -0.0293,
+     -0.5006,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 52.29,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.949,
+     0.0192,
+     -0.0,
+     1.5916
+    ],
+    "object_in_base": [
+     -0.0296,
+     -0.5005,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 52.88,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.949,
+     0.0192,
+     -0.0,
+     1.5923
+    ],
+    "object_in_base": [
+     -0.03,
+     -0.5005,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 53.47,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.949,
+     0.0193,
+     -0.0,
+     1.593
+    ],
+    "object_in_base": [
+     -0.0304,
+     -0.5005,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 54.06,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.949,
+     0.0193,
+     -0.0,
+     1.5938
+    ],
+    "object_in_base": [
+     -0.0308,
+     -0.5005,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 54.62,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.949,
+     0.0193,
+     -0.0,
+     1.5947
+    ],
+    "object_in_base": [
+     -0.0313,
+     -0.5004,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 55.22,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     0.0,
+     0.575,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.949,
+     0.0194,
+     -0.0,
+     1.5953
+    ],
+    "object_in_base": [
+     -0.0316,
+     -0.5004,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 55.78,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     0.0,
+     0.575,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.949,
+     0.0194,
+     -0.0,
+     1.5959
+    ],
+    "object_in_base": [
+     -0.032,
+     -0.5004,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 56.32,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.949,
+     0.0194,
+     -0.0,
+     1.5967
+    ],
+    "object_in_base": [
+     -0.0324,
+     -0.5004,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 56.96,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.949,
+     0.0195,
+     -0.0,
+     1.5978
+    ],
+    "object_in_base": [
+     -0.033,
+     -0.5003,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 57.52,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.949,
+     0.0195,
+     -0.0,
+     1.5988
+    ],
+    "object_in_base": [
+     -0.0335,
+     -0.5003,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 58.08,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0001,
+     0.0,
+     0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.949,
+     0.0195,
+     -0.0,
+     1.5998
+    ],
+    "object_in_base": [
+     -0.034,
+     -0.5003,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 58.64,
+    "stage": "above_object",
+    "object": [
+     1.45,
+     -0.0,
+     0.575,
+     1.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.949,
+     0.0196,
+     -0.0,
+     1.6006
+    ],
+    "object_in_base": [
+     -0.0345,
+     -0.5002,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 59.22,
+    "stage": "down_to_grasp",
+    "object": [
+     1.45,
+     0.0,
+     0.575,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.949,
+     0.0196,
+     -0.0,
+     1.6013
+    ],
+    "object_in_base": [
+     -0.0349,
+     -0.5002,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 59.83,
+    "stage": "down_to_grasp",
+    "object": [
+     1.45,
+     0.0,
+     0.575,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.949,
+     0.0196,
+     -0.0,
+     1.602
+    ],
+    "object_in_base": [
+     -0.0353,
+     -0.5002,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 60.4,
+    "stage": "down_to_grasp",
+    "object": [
+     1.45,
+     0.0,
+     0.575,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.949,
+     0.0197,
+     -0.0,
+     1.6027
+    ],
+    "object_in_base": [
+     -0.0357,
+     -0.5001,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 60.98,
+    "stage": "close",
+    "object": [
+     1.45,
+     0.0,
+     0.575,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.3
+    ],
+    "finger_references": [
+     0.3
+    ],
+    "base": [
+     0.949,
+     0.0197,
+     -0.0,
+     1.6034
+    ],
+    "object_in_base": [
+     -0.036,
+     -0.5001,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 61.56,
+    "stage": "close",
+    "object": [
+     1.45,
+     0.0,
+     0.575,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.2657
+    ],
+    "finger_references": [
+     0.26
+    ],
+    "base": [
+     0.949,
+     0.0197,
+     -0.0,
+     1.6041
+    ],
+    "object_in_base": [
+     -0.0364,
+     -0.5001,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 62.11,
+    "stage": "close",
+    "object": [
+     1.45,
+     0.0,
+     0.575,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.2224
+    ],
+    "finger_references": [
+     0.22
+    ],
+    "base": [
+     0.949,
+     0.0198,
+     -0.0,
+     1.6048
+    ],
+    "object_in_base": [
+     -0.0368,
+     -0.5001,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 62.69,
+    "stage": "close",
+    "object": [
+     1.45,
+     0.0,
+     0.575,
+     1.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.1832
+    ],
+    "finger_references": [
+     0.18
+    ],
+    "base": [
+     0.949,
+     0.0198,
+     -0.0,
+     1.6055
+    ],
+    "object_in_base": [
+     -0.0372,
+     -0.5,
+     0.575
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 63.28,
+    "stage": "close",
+    "object": [
+     1.45,
+     0.0037,
+     0.5759,
+     0.9997,
+     -0.0243,
+     -0.0,
+     -0.0
+    ],
+    "fingers": [
+     0.1411
+    ],
+    "finger_references": [
+     0.14
+    ],
+    "base": [
+     0.949,
+     0.0198,
+     -0.0,
+     1.6041
+    ],
+    "object_in_base": [
+     -0.0328,
+     -0.5002,
+     0.5759
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 63.87,
+    "stage": "close",
+    "object": [
+     1.45,
+     0.0065,
+     0.5762,
+     0.9993,
+     -0.0355,
+     -0.0001,
+     -0.011
+    ],
+    "fingers": [
+     0.1192
+    ],
+    "finger_references": [
+     0.1021
+    ],
+    "base": [
+     0.949,
+     0.0198,
+     -0.0,
+     1.6012
+    ],
+    "object_in_base": [
+     -0.0285,
+     -0.5004,
+     0.5762
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 64.41,
+    "stage": "close",
+    "object": [
+     1.45,
+     0.0051,
+     0.5756,
+     0.9997,
+     -0.0189,
+     0.0002,
+     -0.0153
+    ],
+    "fingers": [
+     0.1146
+    ],
+    "finger_references": [
+     0.1021
+    ],
+    "base": [
+     0.949,
+     0.0196,
+     -0.0,
+     1.5961
+    ],
+    "object_in_base": [
+     -0.0271,
+     -0.5005,
+     0.5756
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 64.99,
+    "stage": "close",
+    "object": [
+     1.45,
+     0.0052,
+     0.5756,
+     0.9997,
+     -0.0186,
+     0.0004,
+     -0.0157
+    ],
+    "fingers": [
+     0.117
+    ],
+    "finger_references": [
+     0.1021
+    ],
+    "base": [
+     0.949,
+     0.0196,
+     -0.0,
+     1.5941
+    ],
+    "object_in_base": [
+     -0.0261,
+     -0.5006,
+     0.5756
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 65.57,
+    "stage": "close",
+    "object": [
+     1.45,
+     0.0051,
+     0.5756,
+     0.9997,
+     -0.0179,
+     0.0003,
+     -0.0157
+    ],
+    "fingers": [
+     0.1169
+    ],
+    "finger_references": [
+     0.1021
+    ],
+    "base": [
+     0.949,
+     0.0198,
+     -0.0,
+     1.5935
+    ],
+    "object_in_base": [
+     -0.026,
+     -0.5006,
+     0.5756
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 66.13,
+    "stage": "lift",
+    "object": [
+     1.4498,
+     0.0053,
+     0.5856,
+     0.9997,
+     -0.0174,
+     0.0002,
+     -0.016
+    ],
+    "fingers": [
+     0.1167
+    ],
+    "finger_references": [
+     0.1021
+    ],
+    "base": [
+     0.949,
+     0.02,
+     -0.0,
+     1.5935
+    ],
+    "object_in_base": [
+     -0.0261,
+     -0.5004,
+     0.5856
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 66.69,
+    "stage": "lift",
+    "object": [
+     1.4499,
+     0.0055,
+     0.6054,
+     0.9997,
+     -0.0174,
+     0.0002,
+     -0.0159
+    ],
+    "fingers": [
+     0.1167
+    ],
+    "finger_references": [
+     0.1021
+    ],
+    "base": [
+     0.949,
+     0.0202,
+     -0.0,
+     1.5936
+    ],
+    "object_in_base": [
+     -0.0262,
+     -0.5005,
+     0.6054
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 67.27,
+    "stage": "lift",
+    "object": [
+     1.4499,
+     0.0057,
+     0.6242,
+     0.9997,
+     -0.0174,
+     0.0002,
+     -0.0158
+    ],
+    "fingers": [
+     0.1167
+    ],
+    "finger_references": [
+     0.1021
+    ],
+    "base": [
+     0.949,
+     0.0204,
+     -0.0,
+     1.5938
+    ],
+    "object_in_base": [
+     -0.0262,
+     -0.5005,
+     0.6242
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 67.85,
+    "stage": "lift",
+    "object": [
+     1.45,
+     0.0059,
+     0.6425,
+     0.9997,
+     -0.0174,
+     0.0002,
+     -0.0158
+    ],
+    "fingers": [
+     0.1167
+    ],
+    "finger_references": [
+     0.1021
+    ],
+    "base": [
+     0.949,
+     0.0207,
+     -0.0,
+     1.5939
+    ],
+    "object_in_base": [
+     -0.0263,
+     -0.5005,
+     0.6425
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 68.46,
+    "stage": "lift",
+    "object": [
+     1.45,
+     0.0061,
+     0.6611,
+     0.9997,
+     -0.0174,
+     0.0002,
+     -0.0157
+    ],
+    "fingers": [
+     0.1167
+    ],
+    "finger_references": [
+     0.1021
+    ],
+    "base": [
+     0.949,
+     0.0209,
+     -0.0,
+     1.594
+    ],
+    "object_in_base": [
+     -0.0265,
+     -0.5006,
+     0.6611
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 69.05,
+    "stage": "lift",
+    "object": [
+     1.4501,
+     0.0062,
+     0.6751,
+     0.9997,
+     -0.0174,
+     0.0002,
+     -0.0157
+    ],
+    "fingers": [
+     0.1167
+    ],
+    "finger_references": [
+     0.1021
+    ],
+    "base": [
+     0.949,
+     0.0212,
+     -0.0,
+     1.5941
+    ],
+    "object_in_base": [
+     -0.0266,
+     -0.5006,
+     0.6751
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 69.62,
+    "stage": "lift",
+    "object": [
+     1.4501,
+     0.0065,
+     0.6755,
+     0.9997,
+     -0.0174,
+     0.0002,
+     -0.0156
+    ],
+    "fingers": [
+     0.1167
+    ],
+    "finger_references": [
+     0.1021
+    ],
+    "base": [
+     0.949,
+     0.0214,
+     -0.0,
+     1.5943
+    ],
+    "object_in_base": [
+     -0.0266,
+     -0.5006,
+     0.6756
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 70.15,
+    "stage": "lift",
+    "object": [
+     1.4501,
+     0.0069,
+     0.6755,
+     0.9997,
+     -0.0174,
+     0.0002,
+     -0.0155
+    ],
+    "fingers": [
+     0.1167
+    ],
+    "finger_references": [
+     0.1021
+    ],
+    "base": [
+     0.949,
+     0.0216,
+     -0.0,
+     1.5944
+    ],
+    "object_in_base": [
+     -0.0266,
+     -0.5006,
+     0.6756
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 70.71,
+    "stage": "stow_for_carry",
+    "object": [
+     1.4279,
+     0.0069,
+     0.6755,
+     0.9997,
+     -0.0174,
+     0.0001,
+     -0.0151
+    ],
+    "fingers": [
+     0.1167
+    ],
+    "finger_references": [
+     0.1021
+    ],
+    "base": [
+     0.949,
+     0.0219,
+     -0.0,
+     1.5952
+    ],
+    "object_in_base": [
+     -0.0266,
+     -0.4785,
+     0.6756
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 71.31,
+    "stage": "stow_for_carry",
+    "object": [
+     1.3557,
+     0.0055,
+     0.6755,
+     0.9997,
+     -0.0174,
+     0.0001,
+     -0.0151
+    ],
+    "fingers": [
+     0.1167
+    ],
+    "finger_references": [
+     0.1021
+    ],
+    "base": [
+     0.949,
+     0.0221,
+     -0.0,
+     1.5953
+    ],
+    "object_in_base": [
+     -0.0266,
+     -0.4062,
+     0.6756
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 71.89,
+    "stage": "stow_for_carry",
+    "object": [
+     1.2807,
+     0.004,
+     0.6755,
+     0.9997,
+     -0.0175,
+     0.0002,
+     -0.015
+    ],
+    "fingers": [
+     0.1167
+    ],
+    "finger_references": [
+     0.1021
+    ],
+    "base": [
+     0.949,
+     0.0224,
+     -0.0,
+     1.5954
+    ],
+    "object_in_base": [
+     -0.0266,
+     -0.3312,
+     0.6756
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 72.45,
+    "stage": "stow_for_carry",
+    "object": [
+     1.2259,
+     0.0028,
+     0.6755,
+     0.9997,
+     -0.0175,
+     0.0002,
+     -0.015
+    ],
+    "fingers": [
+     0.1167
+    ],
+    "finger_references": [
+     0.1021
+    ],
+    "base": [
+     0.949,
+     0.0226,
+     -0.0,
+     1.5955
+    ],
+    "object_in_base": [
+     -0.0266,
+     -0.2763,
+     0.6756
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 73.04,
+    "stage": "stow_for_carry",
+    "object": [
+     1.1541,
+     0.0014,
+     0.6755,
+     0.9997,
+     -0.0174,
+     0.0002,
+     -0.015
+    ],
+    "fingers": [
+     0.1167
+    ],
+    "finger_references": [
+     0.1021
+    ],
+    "base": [
+     0.949,
+     0.0229,
+     -0.0,
+     1.5956
+    ],
+    "object_in_base": [
+     -0.0266,
+     -0.2045,
+     0.6756
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 73.62,
+    "stage": "stow_for_carry",
+    "object": [
+     1.1184,
+     0.0006,
+     0.6755,
+     0.9997,
+     -0.0174,
+     0.0002,
+     -0.0153
+    ],
+    "fingers": [
+     0.1168
+    ],
+    "finger_references": [
+     0.1021
+    ],
+    "base": [
+     0.949,
+     0.0231,
+     -0.0,
+     1.5948
+    ],
+    "object_in_base": [
+     -0.0266,
+     -0.1689,
+     0.6756
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 74.24,
+    "stage": "stow_for_carry",
+    "object": [
+     1.1184,
+     0.0009,
+     0.6755,
+     0.9997,
+     -0.0174,
+     0.0002,
+     -0.0153
+    ],
+    "fingers": [
+     0.1168
+    ],
+    "finger_references": [
+     0.1021
+    ],
+    "base": [
+     0.949,
+     0.0234,
+     -0.0,
+     1.5949
+    ],
+    "object_in_base": [
+     -0.0266,
+     -0.1689,
+     0.6756
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 74.81,
+    "stage": "carry",
+    "object": [
+     1.1184,
+     0.0006,
+     0.6755,
+     0.9997,
+     -0.0166,
+     0.0002,
+     -0.015
+    ],
+    "fingers": [
+     0.1137
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.949,
+     0.0236,
+     -0.0,
+     1.5949
+    ],
+    "object_in_base": [
+     -0.0271,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 75.37,
+    "stage": "carry",
+    "object": [
+     1.1186,
+     -0.0051,
+     0.6755,
+     0.9997,
+     -0.0166,
+     0.0002,
+     -0.0151
+    ],
+    "fingers": [
+     0.1137
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9492,
+     0.0179,
+     -0.0,
+     1.5949
+    ],
+    "object_in_base": [
+     -0.0271,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 75.9,
+    "stage": "carry",
+    "object": [
+     1.1193,
+     -0.0296,
+     0.6755,
+     0.9997,
+     -0.0166,
+     0.0002,
+     -0.0151
+    ],
+    "fingers": [
+     0.1137
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9501,
+     -0.0163,
+     -0.0,
+     1.5948
+    ],
+    "object_in_base": [
+     -0.0173,
+     -0.1688,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 76.48,
+    "stage": "carry",
+    "object": [
+     1.1208,
+     -0.0875,
+     0.6755,
+     0.9997,
+     -0.0166,
+     0.0002,
+     -0.0151
+    ],
+    "fingers": [
+     0.1137
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9515,
+     -0.0737,
+     -0.0,
+     1.5948
+    ],
+    "object_in_base": [
+     -0.0178,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 77.06,
+    "stage": "carry",
+    "object": [
+     1.1223,
+     -0.1498,
+     0.6755,
+     0.9998,
+     -0.0164,
+     0.0002,
+     -0.0148
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.953,
+     -0.1358,
+     -0.0,
+     1.5948
+    ],
+    "object_in_base": [
+     -0.0181,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 77.64,
+    "stage": "carry",
+    "object": [
+     1.1238,
+     -0.2119,
+     0.6755,
+     0.9998,
+     -0.0164,
+     0.0002,
+     -0.0148
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9544,
+     -0.1948,
+     -0.0,
+     1.5948
+    ],
+    "object_in_base": [
+     -0.0212,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 78.19,
+    "stage": "carry",
+    "object": [
+     1.1253,
+     -0.274,
+     0.6755,
+     0.9998,
+     -0.0164,
+     0.0002,
+     -0.0148
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9559,
+     -0.2537,
+     -0.0,
+     1.5948
+    ],
+    "object_in_base": [
+     -0.0243,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 78.77,
+    "stage": "carry",
+    "object": [
+     1.1268,
+     -0.3361,
+     0.6755,
+     0.9998,
+     -0.0164,
+     0.0002,
+     -0.0148
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9573,
+     -0.3127,
+     -0.0,
+     1.5948
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 79.35,
+    "stage": "carry",
+    "object": [
+     1.1279,
+     -0.3826,
+     0.6755,
+     0.9998,
+     -0.0164,
+     0.0002,
+     -0.0148
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9587,
+     -0.3717,
+     -0.0,
+     1.5947
+    ],
+    "object_in_base": [
+     -0.015,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 79.95,
+    "stage": "carry",
+    "object": [
+     1.1294,
+     -0.4447,
+     0.6755,
+     0.9998,
+     -0.0164,
+     0.0002,
+     -0.0148
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9602,
+     -0.4337,
+     -0.0,
+     1.5947
+    ],
+    "object_in_base": [
+     -0.015,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 80.49,
+    "stage": "carry",
+    "object": [
+     1.1309,
+     -0.5068,
+     0.6755,
+     0.9998,
+     -0.0164,
+     0.0002,
+     -0.0148
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9616,
+     -0.4927,
+     -0.0,
+     1.5947
+    ],
+    "object_in_base": [
+     -0.0181,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 81.09,
+    "stage": "carry",
+    "object": [
+     1.1324,
+     -0.5688,
+     0.6755,
+     0.9998,
+     -0.0164,
+     0.0002,
+     -0.0148
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.963,
+     -0.5517,
+     -0.0,
+     1.5946
+    ],
+    "object_in_base": [
+     -0.0212,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 81.63,
+    "stage": "carry",
+    "object": [
+     1.1339,
+     -0.6309,
+     0.6755,
+     0.9998,
+     -0.0164,
+     0.0002,
+     -0.0149
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9644,
+     -0.6106,
+     -0.0,
+     1.5946
+    ],
+    "object_in_base": [
+     -0.0243,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 82.18,
+    "stage": "carry",
+    "object": [
+     1.1354,
+     -0.693,
+     0.6755,
+     0.9998,
+     -0.0164,
+     0.0002,
+     -0.0149
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9659,
+     -0.6696,
+     -0.0,
+     1.5945
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 82.76,
+    "stage": "carry",
+    "object": [
+     1.1368,
+     -0.7551,
+     0.6755,
+     0.9998,
+     -0.0164,
+     0.0002,
+     -0.0149
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9673,
+     -0.7317,
+     -0.0,
+     1.5945
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 83.31,
+    "stage": "carry",
+    "object": [
+     1.1379,
+     -0.8017,
+     0.6755,
+     0.9998,
+     -0.0164,
+     0.0002,
+     -0.015
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9687,
+     -0.7903,
+     -0.0,
+     1.5944
+    ],
+    "object_in_base": [
+     -0.0153,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 83.87,
+    "stage": "carry",
+    "object": [
+     1.1392,
+     -0.8563,
+     0.6755,
+     0.9998,
+     -0.0164,
+     0.0002,
+     -0.015
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9699,
+     -0.8398,
+     -0.0,
+     1.5943
+    ],
+    "object_in_base": [
+     -0.0204,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 84.41,
+    "stage": "carry",
+    "object": [
+     1.1402,
+     -0.8979,
+     0.6755,
+     0.9998,
+     -0.0164,
+     0.0002,
+     -0.015
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9707,
+     -0.8781,
+     -0.0,
+     1.5943
+    ],
+    "object_in_base": [
+     -0.0239,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 84.96,
+    "stage": "carry",
+    "object": [
+     1.1409,
+     -0.9296,
+     0.6755,
+     0.9998,
+     -0.0164,
+     0.0002,
+     -0.015
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9714,
+     -0.9075,
+     -0.0,
+     1.5944
+    ],
+    "object_in_base": [
+     -0.0261,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 85.51,
+    "stage": "carry",
+    "object": [
+     1.1414,
+     -0.9537,
+     0.6755,
+     0.9998,
+     -0.0164,
+     0.0002,
+     -0.0149
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.972,
+     -0.9313,
+     -0.0,
+     1.5946
+    ],
+    "object_in_base": [
+     -0.0264,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 86.1,
+    "stage": "carry",
+    "object": [
+     1.1419,
+     -0.972,
+     0.6755,
+     0.9998,
+     -0.0164,
+     0.0002,
+     -0.0148
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9724,
+     -0.9487,
+     -0.0,
+     1.5948
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 86.67,
+    "stage": "carry",
+    "object": [
+     1.1421,
+     -0.9759,
+     0.6755,
+     0.9998,
+     -0.0164,
+     0.0001,
+     -0.011
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9723,
+     -0.9519,
+     -0.0,
+     1.6112
+    ],
+    "object_in_base": [
+     -0.0308,
+     -0.1687,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 87.23,
+    "stage": "carry",
+    "object": [
+     1.1421,
+     -0.9453,
+     0.6755,
+     0.9994,
+     -0.0162,
+     -0.0005,
+     0.029
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9707,
+     -0.9331,
+     -0.0,
+     1.7016
+    ],
+    "object_in_base": [
+     -0.0344,
+     -0.1684,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 87.81,
+    "stage": "carry",
+    "object": [
+     1.133,
+     -0.8799,
+     0.6755,
+     0.9941,
+     -0.0158,
+     -0.0018,
+     0.1071
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.9611,
+     -0.8924,
+     -0.0,
+     1.8552
+    ],
+    "object_in_base": [
+     -0.0361,
+     -0.1685,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 88.43,
+    "stage": "carry",
+    "object": [
+     1.1013,
+     -0.7829,
+     0.6755,
+     0.9816,
+     -0.0152,
+     -0.0031,
+     0.1901
+    ],
+    "fingers": [
+     0.1121
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.933,
+     -0.8216,
+     -0.0,
+     2.0215
+    ],
+    "object_in_base": [
+     -0.0385,
+     -0.1683,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 89.02,
+    "stage": "carry",
+    "object": [
+     1.0547,
+     -0.689,
+     0.6755,
+     0.9675,
+     -0.015,
+     -0.0041,
+     0.2523
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.8951,
+     -0.7527,
+     -0.0,
+     2.1394
+    ],
+    "object_in_base": [
+     -0.0323,
+     -0.1687,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 89.53,
+    "stage": "carry",
+    "object": [
+     0.9999,
+     -0.6057,
+     0.6755,
+     0.954,
+     -0.0146,
+     -0.0047,
+     0.2994
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.8498,
+     -0.6878,
+     -0.0,
+     2.2317
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 90.09,
+    "stage": "carry",
+    "object": [
+     0.9588,
+     -0.5526,
+     0.6755,
+     0.9485,
+     -0.0145,
+     -0.005,
+     0.3163
+    ],
+    "fingers": [
+     0.1121
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.801,
+     -0.6271,
+     -0.0,
+     2.2702
+    ],
+    "object_in_base": [
+     -0.0446,
+     -0.1687,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 90.64,
+    "stage": "carry",
+    "object": [
+     0.908,
+     -0.4916,
+     0.6755,
+     0.9494,
+     -0.0145,
+     -0.005,
+     0.3136
+    ],
+    "fingers": [
+     0.1121
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.7525,
+     -0.5687,
+     -0.0,
+     2.2597
+    ],
+    "object_in_base": [
+     -0.0393,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 91.24,
+    "stage": "carry",
+    "object": [
+     0.854,
+     -0.4262,
+     0.6755,
+     0.9462,
+     -0.0144,
+     -0.0051,
+     0.3233
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.7003,
+     -0.5065,
+     -0.0,
+     2.2863
+    ],
+    "object_in_base": [
+     -0.0402,
+     -0.1687,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 91.82,
+    "stage": "carry",
+    "object": [
+     0.7987,
+     -0.3621,
+     0.6755,
+     0.9433,
+     -0.0143,
+     -0.0052,
+     0.3316
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.6493,
+     -0.4483,
+     -0.0,
+     2.2971
+    ],
+    "object_in_base": [
+     -0.0348,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 92.37,
+    "stage": "carry",
+    "object": [
+     0.7539,
+     -0.3117,
+     0.6755,
+     0.9525,
+     -0.0145,
+     -0.0048,
+     0.304
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.6021,
+     -0.392,
+     -0.0,
+     2.2354
+    ],
+    "object_in_base": [
+     -0.0304,
+     -0.1691,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 92.93,
+    "stage": "carry",
+    "object": [
+     0.7165,
+     -0.2643,
+     0.6755,
+     0.9674,
+     -0.0147,
+     -0.004,
+     0.253
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.559,
+     -0.3314,
+     -0.0,
+     2.1342
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 93.48,
+    "stage": "carry",
+    "object": [
+     0.6871,
+     -0.2181,
+     0.6755,
+     0.9717,
+     -0.0148,
+     -0.0038,
+     0.2358
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.5191,
+     -0.2654,
+     -0.0,
+     2.094
+    ],
+    "object_in_base": [
+     -0.043,
+     -0.1691,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 94.05,
+    "stage": "carry",
+    "object": [
+     0.6465,
+     -0.1479,
+     0.6755,
+     0.9728,
+     -0.0148,
+     -0.0037,
+     0.2313
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.4783,
+     -0.1938,
+     -0.0,
+     2.0876
+    ],
+    "object_in_base": [
+     -0.0431,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 94.62,
+    "stage": "carry",
+    "object": [
+     0.6069,
+     -0.0778,
+     0.6755,
+     0.9736,
+     -0.0148,
+     -0.0036,
+     0.2279
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.4402,
+     -0.1259,
+     -0.0,
+     2.0814
+    ],
+    "object_in_base": [
+     -0.0395,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 95.14,
+    "stage": "carry",
+    "object": [
+     0.5717,
+     -0.0148,
+     0.6755,
+     0.9783,
+     -0.0149,
+     -0.0033,
+     0.2065
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.405,
+     -0.0596,
+     -0.0,
+     2.0295
+    ],
+    "object_in_base": [
+     -0.0336,
+     -0.1693,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 95.72,
+    "stage": "carry",
+    "object": [
+     0.5453,
+     0.037,
+     0.6755,
+     0.9888,
+     -0.015,
+     -0.0024,
+     0.1487
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.3759,
+     0.0084,
+     -0.0,
+     1.9156
+    ],
+    "object_in_base": [
+     -0.0304,
+     -0.1691,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 96.24,
+    "stage": "carry",
+    "object": [
+     0.5229,
+     0.1007,
+     0.6755,
+     0.993,
+     -0.0151,
+     -0.002,
+     0.1173
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.3531,
+     0.0791,
+     -0.0,
+     1.8573
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 96.83,
+    "stage": "carry",
+    "object": [
+     0.5001,
+     0.1791,
+     0.6755,
+     0.9933,
+     -0.0151,
+     -0.0019,
+     0.1148
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.3302,
+     0.1584,
+     -0.0,
+     1.8523
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 97.36,
+    "stage": "carry",
+    "object": [
+     0.4849,
+     0.2321,
+     0.6755,
+     0.9945,
+     -0.0151,
+     -0.0018,
+     0.1039
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.3106,
+     0.2302,
+     -0.0,
+     1.8232
+    ],
+    "object_in_base": [
+     -0.0417,
+     -0.1692,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 97.91,
+    "stage": "carry",
+    "object": [
+     0.4668,
+     0.3009,
+     0.6755,
+     0.9966,
+     -0.0151,
+     -0.0014,
+     0.0808
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.2934,
+     0.3037,
+     -0.0,
+     1.7724
+    ],
+    "object_in_base": [
+     -0.0375,
+     -0.1693,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 98.48,
+    "stage": "carry",
+    "object": [
+     0.4537,
+     0.3619,
+     0.6755,
+     0.9993,
+     -0.0151,
+     -0.0007,
+     0.0342
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.2818,
+     0.3763,
+     -0.0,
+     1.679
+    ],
+    "object_in_base": [
+     -0.0329,
+     -0.1693,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 99.06,
+    "stage": "carry",
+    "object": [
+     0.4469,
+     0.425,
+     0.6755,
+     0.9999,
+     -0.0151,
+     -0.0001,
+     -0.0049
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.2768,
+     0.4493,
+     -0.0,
+     1.61
+    ],
+    "object_in_base": [
+     -0.0309,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 99.66,
+    "stage": "carry",
+    "object": [
+     0.4442,
+     0.4986,
+     0.6755,
+     0.9997,
+     -0.0152,
+     0.0001,
+     -0.0202
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.2749,
+     0.5277,
+     -0.0,
+     1.5811
+    ],
+    "object_in_base": [
+     -0.0309,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 100.19,
+    "stage": "carry",
+    "object": [
+     0.4438,
+     0.5777,
+     0.6755,
+     0.9997,
+     -0.0152,
+     0.0001,
+     -0.0202
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.2746,
+     0.6031,
+     -0.0,
+     1.5824
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 100.76,
+    "stage": "carry",
+    "object": [
+     0.4429,
+     0.6429,
+     0.6755,
+     0.9999,
+     -0.0153,
+     -0.0001,
+     -0.0038
+    ],
+    "fingers": [
+     0.1121
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.2722,
+     0.678,
+     -0.0,
+     1.6214
+    ],
+    "object_in_base": [
+     -0.0437,
+     -0.1687,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 101.33,
+    "stage": "carry",
+    "object": [
+     0.439,
+     0.7225,
+     0.6755,
+     0.9999,
+     -0.0153,
+     -0.0002,
+     0.0039
+    ],
+    "fingers": [
+     0.1121
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.268,
+     0.7519,
+     -0.0,
+     1.6343
+    ],
+    "object_in_base": [
+     -0.0402,
+     -0.1688,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 101.9,
+    "stage": "carry",
+    "object": [
+     0.4332,
+     0.811,
+     0.6755,
+     0.9996,
+     -0.0153,
+     -0.0005,
+     0.0245
+    ],
+    "fingers": [
+     0.112
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.2615,
+     0.8291,
+     -0.0,
+     1.6761
+    ],
+    "object_in_base": [
+     -0.036,
+     -0.1688,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 102.5,
+    "stage": "carry",
+    "object": [
+     0.4234,
+     0.9004,
+     0.6755,
+     0.9987,
+     -0.0153,
+     -0.0009,
+     0.0493
+    ],
+    "fingers": [
+     0.1119
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.251,
+     0.9104,
+     -0.0,
+     1.727
+    ],
+    "object_in_base": [
+     -0.0368,
+     -0.1688,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 103.09,
+    "stage": "carry",
+    "object": [
+     0.4091,
+     0.9899,
+     0.6755,
+     0.997,
+     -0.0154,
+     -0.0012,
+     0.0764
+    ],
+    "fingers": [
+     0.1118
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.2373,
+     0.9865,
+     -0.0,
+     1.7793
+    ],
+    "object_in_base": [
+     -0.0323,
+     -0.1688,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 103.67,
+    "stage": "carry",
+    "object": [
+     0.387,
+     1.0869,
+     0.6755,
+     0.992,
+     -0.0151,
+     -0.002,
+     0.125
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.2176,
+     1.0627,
+     -0.0,
+     1.873
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 104.26,
+    "stage": "carry",
+    "object": [
+     0.3648,
+     1.1572,
+     0.6755,
+     0.9865,
+     -0.0151,
+     -0.0026,
+     0.163
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1916,
+     1.1348,
+     -0.0,
+     1.973
+    ],
+    "object_in_base": [
+     -0.0472,
+     -0.1681,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 104.85,
+    "stage": "carry",
+    "object": [
+     0.3254,
+     1.2496,
+     0.6755,
+     0.9763,
+     -0.0149,
+     -0.0034,
+     0.2159
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1579,
+     1.2051,
+     -0.0,
+     2.0703
+    ],
+    "object_in_base": [
+     -0.0412,
+     -0.1684,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 105.45,
+    "stage": "carry",
+    "object": [
+     0.2788,
+     1.3343,
+     0.6755,
+     0.9663,
+     -0.0147,
+     -0.0041,
+     0.257
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1156,
+     1.2759,
+     -0.0,
+     2.1501
+    ],
+    "object_in_base": [
+     -0.0405,
+     -0.1685,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 105.99,
+    "stage": "carry",
+    "object": [
+     0.2379,
+     1.3986,
+     0.6755,
+     0.9612,
+     -0.0146,
+     -0.0044,
+     0.2755
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0807,
+     1.3287,
+     -0.0,
+     2.1836
+    ],
+    "object_in_base": [
+     -0.0333,
+     -0.1688,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 106.56,
+    "stage": "carry",
+    "object": [
+     0.2114,
+     1.4384,
+     0.6755,
+     0.9544,
+     -0.0145,
+     -0.0047,
+     0.2982
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0603,
+     1.3576,
+     -0.0,
+     2.2317
+    ],
+    "object_in_base": [
+     -0.029,
+     -0.1688,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 107.11,
+    "stage": "carry",
+    "object": [
+     0.1994,
+     1.4564,
+     0.6755,
+     0.945,
+     -0.0144,
+     -0.0052,
+     0.3266
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0541,
+     1.366,
+     -0.0,
+     2.2883
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 107.68,
+    "stage": "carry",
+    "object": [
+     0.197,
+     1.4598,
+     0.6755,
+     0.9455,
+     -0.0144,
+     -0.0051,
+     0.3254
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.051,
+     1.3704,
+     -0.0,
+     2.2774
+    ],
+    "object_in_base": [
+     -0.0268,
+     -0.1691,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 108.28,
+    "stage": "carry",
+    "object": [
+     0.1979,
+     1.4569,
+     0.6755,
+     0.953,
+     -0.0145,
+     -0.0048,
+     0.3026
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0473,
+     1.3753,
+     -0.0,
+     2.2252
+    ],
+    "object_in_base": [
+     -0.0269,
+     -0.1693,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 108.86,
+    "stage": "carry",
+    "object": [
+     0.1968,
+     1.4562,
+     0.6755,
+     0.9601,
+     -0.0147,
+     -0.0044,
+     0.2791
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0425,
+     1.3817,
+     -0.0,
+     2.1842
+    ],
+    "object_in_base": [
+     -0.028,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 109.45,
+    "stage": "carry",
+    "object": [
+     0.1938,
+     1.4595,
+     0.6755,
+     0.963,
+     -0.0147,
+     -0.0043,
+     0.2691
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0377,
+     1.3885,
+     -0.0,
+     2.1663
+    ],
+    "object_in_base": [
+     -0.0288,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 109.96,
+    "stage": "carry",
+    "object": [
+     0.1838,
+     1.474,
+     0.6755,
+     0.9639,
+     -0.0147,
+     -0.0042,
+     0.2658
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0277,
+     1.4036,
+     -0.0,
+     2.1601
+    ],
+    "object_in_base": [
+     -0.0282,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 110.55,
+    "stage": "carry",
+    "object": [
+     0.1815,
+     1.4774,
+     0.6755,
+     0.9664,
+     -0.0148,
+     -0.0041,
+     0.2565
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0246,
+     1.4092,
+     -0.0,
+     2.1412
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 111.16,
+    "stage": "carry",
+    "object": [
+     0.1822,
+     1.4762,
+     0.6755,
+     0.9676,
+     -0.0148,
+     -0.004,
+     0.2521
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0246,
+     1.4094,
+     -0.0,
+     2.1319
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 111.75,
+    "stage": "carry",
+    "object": [
+     0.1827,
+     1.4752,
+     0.6755,
+     0.9684,
+     -0.0148,
+     -0.0039,
+     0.2488
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0247,
+     1.4096,
+     -0.0,
+     2.1232
+    ],
+    "object_in_base": [
+     -0.0271,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 112.31,
+    "stage": "carry",
+    "object": [
+     0.1834,
+     1.474,
+     0.6755,
+     0.9696,
+     -0.0149,
+     -0.0039,
+     0.2443
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0247,
+     1.4098,
+     -0.0,
+     2.1144
+    ],
+    "object_in_base": [
+     -0.0271,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 112.89,
+    "stage": "carry",
+    "object": [
+     0.184,
+     1.4728,
+     0.6755,
+     0.9707,
+     -0.0149,
+     -0.0038,
+     0.2399
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0247,
+     1.41,
+     -0.0,
+     2.1066
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 113.44,
+    "stage": "carry",
+    "object": [
+     0.1835,
+     1.4742,
+     0.6755,
+     0.9698,
+     -0.0149,
+     -0.0039,
+     0.2433
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0247,
+     1.4103,
+     -0.0,
+     2.1141
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 114.01,
+    "stage": "carry",
+    "object": [
+     0.1829,
+     1.4759,
+     0.6755,
+     0.9688,
+     -0.0148,
+     -0.0039,
+     0.2473
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0246,
+     1.4107,
+     -0.0,
+     2.1224
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 114.59,
+    "stage": "carry",
+    "object": [
+     0.1823,
+     1.4776,
+     0.6755,
+     0.9678,
+     -0.0148,
+     -0.004,
+     0.2513
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0246,
+     1.4111,
+     -0.0,
+     2.1303
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 115.17,
+    "stage": "carry",
+    "object": [
+     0.1818,
+     1.4788,
+     0.6755,
+     0.967,
+     -0.0148,
+     -0.004,
+     0.2543
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0245,
+     1.4114,
+     -0.0,
+     2.1382
+    ],
+    "object_in_base": [
+     -0.0277,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 115.71,
+    "stage": "carry",
+    "object": [
+     0.1813,
+     1.4804,
+     0.6755,
+     0.9661,
+     -0.0148,
+     -0.0041,
+     0.2579
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0245,
+     1.4118,
+     -0.0,
+     2.1429
+    ],
+    "object_in_base": [
+     -0.0272,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 116.28,
+    "stage": "carry",
+    "object": [
+     0.1771,
+     1.4862,
+     0.6755,
+     0.9671,
+     -0.0148,
+     -0.004,
+     0.254
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0192,
+     1.4198,
+     -0.0,
+     2.1364
+    ],
+    "object_in_base": [
+     -0.0285,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 116.85,
+    "stage": "carry",
+    "object": [
+     0.1734,
+     1.4941,
+     0.6755,
+     0.9628,
+     -0.0147,
+     -0.0043,
+     0.2699
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0184,
+     1.4216,
+     -0.0,
+     2.1733
+    ],
+    "object_in_base": [
+     -0.0282,
+     -0.1688,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 117.41,
+    "stage": "carry",
+    "object": [
+     0.1708,
+     1.4997,
+     0.6755,
+     0.9583,
+     -0.0146,
+     -0.0045,
+     0.2854
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0182,
+     1.4222,
+     -0.0,
+     2.2025
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 117.94,
+    "stage": "carry",
+    "object": [
+     0.1685,
+     1.5041,
+     0.6755,
+     0.9546,
+     -0.0146,
+     -0.0047,
+     0.2976
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.018,
+     1.4227,
+     -0.0,
+     2.2271
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 118.5,
+    "stage": "carry",
+    "object": [
+     0.1665,
+     1.5077,
+     0.6755,
+     0.9519,
+     -0.0145,
+     -0.0048,
+     0.3059
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.016,
+     1.4253,
+     -0.0,
+     2.2477
+    ],
+    "object_in_base": [
+     -0.03,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 119.03,
+    "stage": "carry",
+    "object": [
+     0.152,
+     1.5259,
+     0.6755,
+     0.9499,
+     -0.0145,
+     -0.0049,
+     0.3122
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0019,
+     1.4425,
+     -0.0,
+     2.2595
+    ],
+    "object_in_base": [
+     -0.0311,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 119.59,
+    "stage": "carry",
+    "object": [
+     0.1403,
+     1.5406,
+     0.6755,
+     0.9509,
+     -0.0145,
+     -0.0049,
+     0.3092
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0087,
+     1.4564,
+     -0.0,
+     2.2451
+    ],
+    "object_in_base": [
+     -0.0272,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 120.13,
+    "stage": "carry",
+    "object": [
+     0.1435,
+     1.5351,
+     0.6755,
+     0.9574,
+     -0.0146,
+     -0.0046,
+     0.2885
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0086,
+     1.4565,
+     -0.0,
+     2.2042
+    ],
+    "object_in_base": [
+     -0.0267,
+     -0.1691,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 120.69,
+    "stage": "carry",
+    "object": [
+     0.1457,
+     1.5307,
+     0.6755,
+     0.9613,
+     -0.0147,
+     -0.0044,
+     0.2751
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0085,
+     1.4565,
+     -0.0,
+     2.1784
+    ],
+    "object_in_base": [
+     -0.0271,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 121.29,
+    "stage": "carry",
+    "object": [
+     0.1478,
+     1.5266,
+     0.6755,
+     0.9649,
+     -0.0148,
+     -0.0042,
+     0.2623
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0084,
+     1.4566,
+     -0.0,
+     2.1531
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 121.89,
+    "stage": "carry",
+    "object": [
+     0.1488,
+     1.5246,
+     0.6755,
+     0.9666,
+     -0.0148,
+     -0.0041,
+     0.2558
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0083,
+     1.4567,
+     -0.0,
+     2.1377
+    ],
+    "object_in_base": [
+     -0.0271,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 122.45,
+    "stage": "carry",
+    "object": [
+     0.1494,
+     1.5233,
+     0.6755,
+     0.9678,
+     -0.0148,
+     -0.004,
+     0.2513
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0083,
+     1.4569,
+     -0.0,
+     2.1285
+    ],
+    "object_in_base": [
+     -0.0271,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 123.03,
+    "stage": "carry",
+    "object": [
+     0.1501,
+     1.5221,
+     0.6755,
+     0.9689,
+     -0.0148,
+     -0.0039,
+     0.2469
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0082,
+     1.4571,
+     -0.0,
+     2.1198
+    ],
+    "object_in_base": [
+     -0.0271,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 123.63,
+    "stage": "carry",
+    "object": [
+     0.1507,
+     1.5208,
+     0.6755,
+     0.97,
+     -0.0149,
+     -0.0038,
+     0.2425
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0082,
+     1.4573,
+     -0.0,
+     2.111
+    ],
+    "object_in_base": [
+     -0.0272,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 124.16,
+    "stage": "carry",
+    "object": [
+     0.1513,
+     1.5196,
+     0.6755,
+     0.9711,
+     -0.0149,
+     -0.0038,
+     0.238
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0081,
+     1.4575,
+     -0.0,
+     2.1023
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 124.73,
+    "stage": "carry",
+    "object": [
+     0.152,
+     1.5183,
+     0.6755,
+     0.9722,
+     -0.0149,
+     -0.0037,
+     0.2336
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0081,
+     1.4577,
+     -0.0,
+     2.0936
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 125.34,
+    "stage": "carry",
+    "object": [
+     0.1526,
+     1.517,
+     0.6755,
+     0.9733,
+     -0.0149,
+     -0.0036,
+     0.2291
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.008,
+     1.4579,
+     -0.0,
+     2.0844
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 125.86,
+    "stage": "carry",
+    "object": [
+     0.1526,
+     1.517,
+     0.6755,
+     0.9734,
+     -0.0149,
+     -0.0036,
+     0.2286
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0081,
+     1.4581,
+     -0.0,
+     2.0849
+    ],
+    "object_in_base": [
+     -0.0277,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 126.42,
+    "stage": "carry",
+    "object": [
+     0.1521,
+     1.5187,
+     0.6755,
+     0.9725,
+     -0.0149,
+     -0.0037,
+     0.2326
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0081,
+     1.4585,
+     -0.0,
+     2.0928
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 126.97,
+    "stage": "carry",
+    "object": [
+     0.1522,
+     1.5188,
+     0.6755,
+     0.9727,
+     -0.0149,
+     -0.0037,
+     0.2318
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.008,
+     1.4588,
+     -0.0,
+     2.0889
+    ],
+    "object_in_base": [
+     -0.0272,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 127.51,
+    "stage": "carry",
+    "object": [
+     0.1524,
+     1.5184,
+     0.6755,
+     0.9731,
+     -0.0149,
+     -0.0037,
+     0.23
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0081,
+     1.459,
+     -0.0,
+     2.0865
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 128.1,
+    "stage": "carry",
+    "object": [
+     0.1519,
+     1.5201,
+     0.6755,
+     0.9721,
+     -0.0149,
+     -0.0037,
+     0.234
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0081,
+     1.4594,
+     -0.0,
+     2.0948
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 128.66,
+    "stage": "carry",
+    "object": [
+     0.1513,
+     1.5218,
+     0.6755,
+     0.9711,
+     -0.0149,
+     -0.0038,
+     0.238
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0082,
+     1.4597,
+     -0.0,
+     2.1027
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 129.18,
+    "stage": "carry",
+    "object": [
+     0.1509,
+     1.5231,
+     0.6755,
+     0.9704,
+     -0.0149,
+     -0.0038,
+     0.241
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0082,
+     1.4601,
+     -0.0,
+     2.1106
+    ],
+    "object_in_base": [
+     -0.0277,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 129.71,
+    "stage": "carry",
+    "object": [
+     0.1503,
+     1.5248,
+     0.6755,
+     0.9694,
+     -0.0148,
+     -0.0039,
+     0.245
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0083,
+     1.4604,
+     -0.0,
+     2.1185
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 130.29,
+    "stage": "carry",
+    "object": [
+     0.1497,
+     1.5265,
+     0.6755,
+     0.9684,
+     -0.0148,
+     -0.004,
+     0.249
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0083,
+     1.4608,
+     -0.0,
+     2.1264
+    ],
+    "object_in_base": [
+     -0.0275,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 130.83,
+    "stage": "carry",
+    "object": [
+     0.1493,
+     1.5278,
+     0.6755,
+     0.9676,
+     -0.0148,
+     -0.004,
+     0.2519
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0083,
+     1.4612,
+     -0.0,
+     2.1305
+    ],
+    "object_in_base": [
+     -0.0272,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 131.37,
+    "stage": "carry",
+    "object": [
+     0.15,
+     1.5266,
+     0.6755,
+     0.9688,
+     -0.0148,
+     -0.0039,
+     0.2474
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0083,
+     1.4614,
+     -0.0,
+     2.1218
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 132.0,
+    "stage": "carry",
+    "object": [
+     0.15,
+     1.5267,
+     0.6755,
+     0.969,
+     -0.0148,
+     -0.0039,
+     0.2467
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0083,
+     1.4617,
+     -0.0,
+     2.1206
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 132.54,
+    "stage": "carry",
+    "object": [
+     0.1496,
+     1.5279,
+     0.6755,
+     0.9682,
+     -0.0148,
+     -0.004,
+     0.2497
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0084,
+     1.4621,
+     -0.0,
+     2.1285
+    ],
+    "object_in_base": [
+     -0.0277,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 133.05,
+    "stage": "carry",
+    "object": [
+     0.149,
+     1.5296,
+     0.6755,
+     0.9672,
+     -0.0148,
+     -0.004,
+     0.2537
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0084,
+     1.4624,
+     -0.0,
+     2.1364
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 133.65,
+    "stage": "carry",
+    "object": [
+     0.1484,
+     1.5313,
+     0.6755,
+     0.9661,
+     -0.0148,
+     -0.0041,
+     0.2577
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0085,
+     1.4628,
+     -0.0,
+     2.1443
+    ],
+    "object_in_base": [
+     -0.0275,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 134.21,
+    "stage": "carry",
+    "object": [
+     0.1477,
+     1.533,
+     0.6755,
+     0.965,
+     -0.0148,
+     -0.0041,
+     0.2617
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0085,
+     1.4632,
+     -0.0,
+     2.1526
+    ],
+    "object_in_base": [
+     -0.0275,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 134.76,
+    "stage": "carry",
+    "object": [
+     0.1471,
+     1.5347,
+     0.6755,
+     0.964,
+     -0.0147,
+     -0.0042,
+     0.2656
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0086,
+     1.4635,
+     -0.0,
+     2.1605
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 135.35,
+    "stage": "carry",
+    "object": [
+     0.1464,
+     1.5363,
+     0.6755,
+     0.9628,
+     -0.0147,
+     -0.0043,
+     0.2696
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0087,
+     1.4639,
+     -0.0,
+     2.1684
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 135.92,
+    "stage": "carry",
+    "object": [
+     0.1459,
+     1.5376,
+     0.6755,
+     0.962,
+     -0.0147,
+     -0.0043,
+     0.2726
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0087,
+     1.4642,
+     -0.0,
+     2.1763
+    ],
+    "object_in_base": [
+     -0.0277,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 136.49,
+    "stage": "carry",
+    "object": [
+     0.1452,
+     1.5392,
+     0.6755,
+     0.9609,
+     -0.0147,
+     -0.0044,
+     0.2766
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0088,
+     1.4646,
+     -0.0,
+     2.1842
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 137.06,
+    "stage": "carry",
+    "object": [
+     0.1445,
+     1.5409,
+     0.6755,
+     0.9597,
+     -0.0147,
+     -0.0044,
+     0.2806
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0089,
+     1.465,
+     -0.0,
+     2.1925
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 137.62,
+    "stage": "carry",
+    "object": [
+     0.1438,
+     1.5425,
+     0.6755,
+     0.9585,
+     -0.0146,
+     -0.0045,
+     0.2845
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.009,
+     1.4653,
+     -0.0,
+     2.2004
+    ],
+    "object_in_base": [
+     -0.0275,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 138.17,
+    "stage": "carry",
+    "object": [
+     0.143,
+     1.5442,
+     0.6755,
+     0.9574,
+     -0.0146,
+     -0.0046,
+     0.2885
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0091,
+     1.4657,
+     -0.0,
+     2.2083
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 138.74,
+    "stage": "carry",
+    "object": [
+     0.1423,
+     1.5458,
+     0.6755,
+     0.9562,
+     -0.0146,
+     -0.0046,
+     0.2925
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0092,
+     1.466,
+     -0.0,
+     2.2162
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 139.35,
+    "stage": "carry",
+    "object": [
+     0.1417,
+     1.547,
+     0.6755,
+     0.9552,
+     -0.0146,
+     -0.0047,
+     0.2954
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0092,
+     1.4664,
+     -0.0,
+     2.2241
+    ],
+    "object_in_base": [
+     -0.0277,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 139.92,
+    "stage": "carry",
+    "object": [
+     0.1409,
+     1.5486,
+     0.6755,
+     0.954,
+     -0.0146,
+     -0.0047,
+     0.2994
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0093,
+     1.4668,
+     -0.0,
+     2.2324
+    ],
+    "object_in_base": [
+     -0.0277,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 140.47,
+    "stage": "carry",
+    "object": [
+     0.1401,
+     1.5503,
+     0.6755,
+     0.9528,
+     -0.0145,
+     -0.0048,
+     0.3033
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0094,
+     1.4671,
+     -0.0,
+     2.2403
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 141.01,
+    "stage": "carry",
+    "object": [
+     0.1393,
+     1.5519,
+     0.6755,
+     0.9515,
+     -0.0145,
+     -0.0049,
+     0.3072
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0095,
+     1.4675,
+     -0.0,
+     2.2482
+    ],
+    "object_in_base": [
+     -0.0275,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 141.58,
+    "stage": "carry",
+    "object": [
+     0.1408,
+     1.55,
+     0.6755,
+     0.9537,
+     -0.0145,
+     -0.0048,
+     0.3002
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0093,
+     1.4678,
+     -0.0,
+     2.2303
+    ],
+    "object_in_base": [
+     -0.027,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 142.1,
+    "stage": "carry",
+    "object": [
+     0.144,
+     1.544,
+     0.6755,
+     0.9594,
+     -0.0147,
+     -0.0045,
+     0.2817
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0091,
+     1.4676,
+     -0.0,
+     2.1937
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 142.68,
+    "stage": "carry",
+    "object": [
+     0.1435,
+     1.545,
+     0.6755,
+     0.9586,
+     -0.0146,
+     -0.0045,
+     0.2842
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0093,
+     1.4679,
+     -0.0,
+     2.1988
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 143.21,
+    "stage": "carry",
+    "object": [
+     0.143,
+     1.5462,
+     0.6755,
+     0.9578,
+     -0.0146,
+     -0.0045,
+     0.2872
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0094,
+     1.4682,
+     -0.0,
+     2.2067
+    ],
+    "object_in_base": [
+     -0.0277,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 143.74,
+    "stage": "carry",
+    "object": [
+     0.1422,
+     1.5479,
+     0.6755,
+     0.9566,
+     -0.0146,
+     -0.0046,
+     0.2911
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0094,
+     1.4686,
+     -0.0,
+     2.2146
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 144.29,
+    "stage": "carry",
+    "object": [
+     0.1414,
+     1.5495,
+     0.6755,
+     0.9554,
+     -0.0146,
+     -0.0047,
+     0.2951
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0095,
+     1.4689,
+     -0.0,
+     2.2225
+    ],
+    "object_in_base": [
+     -0.0275,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 144.85,
+    "stage": "carry",
+    "object": [
+     0.1407,
+     1.5511,
+     0.6755,
+     0.9541,
+     -0.0146,
+     -0.0047,
+     0.299
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0096,
+     1.4693,
+     -0.0,
+     2.2304
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 145.45,
+    "stage": "carry",
+    "object": [
+     0.1399,
+     1.5527,
+     0.6755,
+     0.9529,
+     -0.0145,
+     -0.0048,
+     0.303
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0097,
+     1.4696,
+     -0.0,
+     2.2387
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 146.04,
+    "stage": "carry",
+    "object": [
+     0.1391,
+     1.5543,
+     0.6755,
+     0.9516,
+     -0.0145,
+     -0.0049,
+     0.3069
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0098,
+     1.47,
+     -0.0,
+     2.2466
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 146.61,
+    "stage": "carry",
+    "object": [
+     0.1385,
+     1.5555,
+     0.6755,
+     0.9507,
+     -0.0145,
+     -0.0049,
+     0.3099
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0099,
+     1.4703,
+     -0.0,
+     2.2545
+    ],
+    "object_in_base": [
+     -0.0277,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 147.18,
+    "stage": "carry",
+    "object": [
+     0.1377,
+     1.5571,
+     0.6755,
+     0.9494,
+     -0.0145,
+     -0.005,
+     0.3138
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.01,
+     1.4707,
+     -0.0,
+     2.2624
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 147.73,
+    "stage": "carry",
+    "object": [
+     0.1368,
+     1.5587,
+     0.6755,
+     0.9481,
+     -0.0144,
+     -0.005,
+     0.3177
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0101,
+     1.471,
+     -0.0,
+     2.2703
+    ],
+    "object_in_base": [
+     -0.0275,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 148.31,
+    "stage": "carry",
+    "object": [
+     0.136,
+     1.5603,
+     0.6755,
+     0.9467,
+     -0.0144,
+     -0.0051,
+     0.3216
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0103,
+     1.4714,
+     -0.0,
+     2.2786
+    ],
+    "object_in_base": [
+     -0.0275,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 148.88,
+    "stage": "carry",
+    "object": [
+     0.1351,
+     1.5619,
+     0.6755,
+     0.9454,
+     -0.0144,
+     -0.0051,
+     0.3255
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0104,
+     1.4717,
+     -0.0,
+     2.2865
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 149.39,
+    "stage": "carry",
+    "object": [
+     0.1342,
+     1.5635,
+     0.6755,
+     0.944,
+     -0.0144,
+     -0.0052,
+     0.3295
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0105,
+     1.4721,
+     -0.0,
+     2.2945
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 149.96,
+    "stage": "carry",
+    "object": [
+     0.1336,
+     1.5646,
+     0.6755,
+     0.943,
+     -0.0143,
+     -0.0053,
+     0.3324
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0106,
+     1.4724,
+     -0.0,
+     2.3024
+    ],
+    "object_in_base": [
+     -0.0277,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 150.54,
+    "stage": "carry",
+    "object": [
+     0.1327,
+     1.5662,
+     0.6755,
+     0.9416,
+     -0.0143,
+     -0.0053,
+     0.3363
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0107,
+     1.4728,
+     -0.0,
+     2.3103
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 151.06,
+    "stage": "carry",
+    "object": [
+     0.1317,
+     1.5677,
+     0.6755,
+     0.9402,
+     -0.0143,
+     -0.0054,
+     0.3402
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0109,
+     1.4731,
+     -0.0,
+     2.3186
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 151.6,
+    "stage": "carry",
+    "object": [
+     0.1308,
+     1.5693,
+     0.6755,
+     0.9388,
+     -0.0143,
+     -0.0054,
+     0.3441
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.011,
+     1.4735,
+     -0.0,
+     2.3265
+    ],
+    "object_in_base": [
+     -0.0275,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 152.11,
+    "stage": "carry",
+    "object": [
+     0.1299,
+     1.5708,
+     0.6755,
+     0.9374,
+     -0.0142,
+     -0.0055,
+     0.348
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0111,
+     1.4738,
+     -0.0,
+     2.3344
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 152.67,
+    "stage": "carry",
+    "object": [
+     0.1289,
+     1.5723,
+     0.6755,
+     0.9359,
+     -0.0142,
+     -0.0056,
+     0.3519
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0112,
+     1.4741,
+     -0.0,
+     2.3423
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 153.22,
+    "stage": "carry",
+    "object": [
+     0.1282,
+     1.5735,
+     0.6755,
+     0.9348,
+     -0.0142,
+     -0.0056,
+     0.3548
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0114,
+     1.4745,
+     -0.0,
+     2.3503
+    ],
+    "object_in_base": [
+     -0.0277,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 153.79,
+    "stage": "carry",
+    "object": [
+     0.1272,
+     1.575,
+     0.6755,
+     0.9333,
+     -0.0141,
+     -0.0057,
+     0.3587
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0115,
+     1.4748,
+     -0.0,
+     2.3586
+    ],
+    "object_in_base": [
+     -0.0277,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 154.34,
+    "stage": "carry",
+    "object": [
+     0.1262,
+     1.5765,
+     0.6755,
+     0.9319,
+     -0.0141,
+     -0.0057,
+     0.3625
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0117,
+     1.4751,
+     -0.0,
+     2.3665
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 154.86,
+    "stage": "carry",
+    "object": [
+     0.1257,
+     1.5776,
+     0.6755,
+     0.9309,
+     -0.0141,
+     -0.0058,
+     0.3649
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0117,
+     1.4755,
+     -0.0,
+     2.3695
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 155.39,
+    "stage": "carry",
+    "object": [
+     0.1185,
+     1.5847,
+     0.6755,
+     0.9316,
+     -0.0141,
+     -0.0057,
+     0.3633
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0197,
+     1.4835,
+     -0.0,
+     2.3663
+    ],
+    "object_in_base": [
+     -0.0279,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 155.93,
+    "stage": "carry",
+    "object": [
+     0.1145,
+     1.589,
+     0.6755,
+     0.9287,
+     -0.0141,
+     -0.0058,
+     0.3705
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0216,
+     1.4853,
+     -0.0,
+     2.3825
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 156.52,
+    "stage": "carry",
+    "object": [
+     0.1115,
+     1.593,
+     0.6755,
+     0.9239,
+     -0.014,
+     -0.006,
+     0.3824
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0219,
+     1.4858,
+     -0.0,
+     2.4083
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 157.04,
+    "stage": "carry",
+    "object": [
+     0.1079,
+     1.597,
+     0.6755,
+     0.9182,
+     -0.0134,
+     -0.0062,
+     0.3957
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0225,
+     1.4862,
+     -0.0,
+     2.451
+    ],
+    "object_in_base": [
+     -0.03,
+     -0.1686,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 157.57,
+    "stage": "carry",
+    "object": [
+     0.0939,
+     1.6111,
+     0.6755,
+     0.8957,
+     -0.0131,
+     -0.0069,
+     0.4445
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.024,
+     1.4869,
+     -0.0,
+     2.5675
+    ],
+    "object_in_base": [
+     -0.0316,
+     -0.1683,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 158.21,
+    "stage": "carry",
+    "object": [
+     0.0671,
+     1.632,
+     0.6755,
+     0.8506,
+     -0.0123,
+     -0.0081,
+     0.5256
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0256,
+     1.4882,
+     -0.0,
+     2.74
+    ],
+    "object_in_base": [
+     -0.0291,
+     -0.1686,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 158.74,
+    "stage": "carry",
+    "object": [
+     0.0637,
+     1.6346,
+     0.6755,
+     0.8444,
+     -0.0122,
+     -0.0082,
+     0.5355
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0256,
+     1.4886,
+     -0.0,
+     2.753
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 159.27,
+    "stage": "carry",
+    "object": [
+     0.0635,
+     1.6347,
+     0.6755,
+     0.8444,
+     -0.0122,
+     -0.0082,
+     0.5354
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0258,
+     1.4887,
+     -0.0,
+     2.7528
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 159.87,
+    "stage": "carry",
+    "object": [
+     0.0634,
+     1.6349,
+     0.6755,
+     0.8445,
+     -0.0122,
+     -0.0082,
+     0.5353
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.026,
+     1.4889,
+     -0.0,
+     2.7525
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 160.4,
+    "stage": "carry",
+    "object": [
+     0.0633,
+     1.635,
+     0.6755,
+     0.8446,
+     -0.0122,
+     -0.0082,
+     0.5353
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0261,
+     1.4891,
+     -0.0,
+     2.7523
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 160.95,
+    "stage": "carry",
+    "object": [
+     0.0631,
+     1.6351,
+     0.6755,
+     0.8446,
+     -0.0122,
+     -0.0082,
+     0.5352
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0263,
+     1.4892,
+     -0.0,
+     2.7521
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 161.51,
+    "stage": "carry",
+    "object": [
+     0.063,
+     1.6353,
+     0.6755,
+     0.8447,
+     -0.0122,
+     -0.0082,
+     0.5351
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0265,
+     1.4894,
+     -0.0,
+     2.7519
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 162.06,
+    "stage": "carry",
+    "object": [
+     0.0628,
+     1.6355,
+     0.6755,
+     0.8448,
+     -0.0122,
+     -0.0082,
+     0.535
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0267,
+     1.4896,
+     -0.0,
+     2.7516
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 162.65,
+    "stage": "carry",
+    "object": [
+     0.0626,
+     1.6356,
+     0.6755,
+     0.8448,
+     -0.0122,
+     -0.0082,
+     0.5348
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0269,
+     1.4898,
+     -0.0,
+     2.7513
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 163.26,
+    "stage": "carry",
+    "object": [
+     0.0625,
+     1.6358,
+     0.6755,
+     0.8449,
+     -0.0122,
+     -0.0082,
+     0.5347
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0271,
+     1.49,
+     -0.0,
+     2.751
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 163.86,
+    "stage": "carry",
+    "object": [
+     0.0623,
+     1.636,
+     0.6755,
+     0.845,
+     -0.0122,
+     -0.0082,
+     0.5346
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0273,
+     1.4902,
+     -0.0,
+     2.7508
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 164.47,
+    "stage": "carry",
+    "object": [
+     0.0621,
+     1.6362,
+     0.6755,
+     0.845,
+     -0.0122,
+     -0.0082,
+     0.5345
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0276,
+     1.4904,
+     -0.0,
+     2.7505
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 164.99,
+    "stage": "carry",
+    "object": [
+     0.0698,
+     1.6323,
+     0.6755,
+     0.845,
+     -0.0122,
+     -0.0082,
+     0.5345
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     -0.0175,
+     1.4854,
+     -0.0,
+     2.7505
+    ],
+    "object_in_base": [
+     -0.0247,
+     -0.1691,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 165.5,
+    "stage": "carry",
+    "object": [
+     0.1078,
+     1.6155,
+     0.6755,
+     0.8451,
+     -0.0122,
+     -0.0082,
+     0.5344
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0209,
+     1.4686,
+     -0.0,
+     2.7503
+    ],
+    "object_in_base": [
+     -0.0243,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 166.09,
+    "stage": "carry",
+    "object": [
+     0.1793,
+     1.5859,
+     0.6755,
+     0.8452,
+     -0.0122,
+     -0.0082,
+     0.5343
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.0896,
+     1.4402,
+     -0.0,
+     2.75
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 166.61,
+    "stage": "carry",
+    "object": [
+     0.2224,
+     1.5682,
+     0.6755,
+     0.8452,
+     -0.0122,
+     -0.0082,
+     0.5342
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1442,
+     1.4177,
+     -0.0,
+     2.7499
+    ],
+    "object_in_base": [
+     -0.0149,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 167.23,
+    "stage": "carry",
+    "object": [
+     0.2942,
+     1.5386,
+     0.6755,
+     0.8452,
+     -0.0122,
+     -0.0082,
+     0.5342
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.2131,
+     1.3893,
+     -0.0,
+     2.7498
+    ],
+    "object_in_base": [
+     -0.018,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 167.75,
+    "stage": "carry",
+    "object": [
+     0.3516,
+     1.515,
+     0.6755,
+     0.8453,
+     -0.0122,
+     -0.0082,
+     0.534
+    ],
+    "fingers": [
+     0.1121
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.2672,
+     1.3672,
+     -0.0,
+     2.7486
+    ],
+    "object_in_base": [
+     -0.0214,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 168.28,
+    "stage": "carry",
+    "object": [
+     0.3933,
+     1.4983,
+     0.6755,
+     0.8484,
+     -0.0123,
+     -0.0081,
+     0.5291
+    ],
+    "fingers": [
+     0.1121
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.304,
+     1.3528,
+     -0.0,
+     2.7381
+    ],
+    "object_in_base": [
+     -0.025,
+     -0.1688,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 168.83,
+    "stage": "carry",
+    "object": [
+     0.401,
+     1.4963,
+     0.6755,
+     0.8479,
+     -0.0123,
+     -0.0081,
+     0.5299
+    ],
+    "fingers": [
+     0.1121
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.3093,
+     1.3518,
+     -0.0,
+     2.7399
+    ],
+    "object_in_base": [
+     -0.0279,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 169.47,
+    "stage": "carry",
+    "object": [
+     0.361,
+     1.515,
+     0.6755,
+     0.8397,
+     -0.0121,
+     -0.0083,
+     0.5429
+    ],
+    "fingers": [
+     0.1121
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.2743,
+     1.3675,
+     -0.0,
+     2.7706
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 170.11,
+    "stage": "carry",
+    "object": [
+     0.3034,
+     1.5375,
+     0.6755,
+     0.8309,
+     -0.012,
+     -0.0085,
+     0.5562
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.2117,
+     1.3907,
+     -0.0,
+     2.8022
+    ],
+    "object_in_base": [
+     -0.0376,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 170.62,
+    "stage": "carry",
+    "object": [
+     0.2679,
+     1.5489,
+     0.6755,
+     0.8398,
+     -0.0121,
+     -0.0083,
+     0.5428
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1774,
+     1.4028,
+     -0.0,
+     2.7581
+    ],
+    "object_in_base": [
+     -0.0292,
+     -0.1693,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 171.16,
+    "stage": "carry",
+    "object": [
+     0.2591,
+     1.5499,
+     0.6755,
+     0.863,
+     -0.0125,
+     -0.0078,
+     0.505
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1578,
+     1.4115,
+     -0.0,
+     2.6722
+    ],
+    "object_in_base": [
+     -0.0278,
+     -0.1692,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 171.69,
+    "stage": "carry",
+    "object": [
+     0.2526,
+     1.5513,
+     0.6755,
+     0.8792,
+     -0.0128,
+     -0.0073,
+     0.4761
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1433,
+     1.4194,
+     -0.0,
+     2.6113
+    ],
+    "object_in_base": [
+     -0.0275,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 172.29,
+    "stage": "carry",
+    "object": [
+     0.2473,
+     1.5522,
+     0.6755,
+     0.8962,
+     -0.013,
+     -0.0068,
+     0.4434
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1293,
+     1.4282,
+     -0.0,
+     2.5411
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 172.87,
+    "stage": "carry",
+    "object": [
+     0.2451,
+     1.5519,
+     0.6755,
+     0.9082,
+     -0.0132,
+     -0.0065,
+     0.4183
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1204,
+     1.4347,
+     -0.0,
+     2.4853
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 173.39,
+    "stage": "carry",
+    "object": [
+     0.2428,
+     1.5532,
+     0.6755,
+     0.911,
+     -0.0133,
+     -0.0064,
+     0.4122
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1165,
+     1.4378,
+     -0.0,
+     2.4642
+    ],
+    "object_in_base": [
+     -0.0261,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 173.9,
+    "stage": "carry",
+    "object": [
+     0.249,
+     1.546,
+     0.6755,
+     0.9254,
+     -0.0135,
+     -0.0059,
+     0.3787
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1144,
+     1.4403,
+     -0.0,
+     2.3816
+    ],
+    "object_in_base": [
+     -0.0248,
+     -0.1694,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 174.51,
+    "stage": "carry",
+    "object": [
+     0.2649,
+     1.5226,
+     0.6755,
+     0.9528,
+     -0.0139,
+     -0.0048,
+     0.3033
+    ],
+    "fingers": [
+     0.1124
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1154,
+     1.4394,
+     -0.0,
+     2.2267
+    ],
+    "object_in_base": [
+     -0.0252,
+     -0.1692,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 175.08,
+    "stage": "carry",
+    "object": [
+     0.2747,
+     1.5027,
+     0.6755,
+     0.9696,
+     -0.0142,
+     -0.0039,
+     0.2444
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1161,
+     1.4384,
+     -0.0,
+     2.1115
+    ],
+    "object_in_base": [
+     -0.0265,
+     -0.1691,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 175.68,
+    "stage": "carry",
+    "object": [
+     0.2791,
+     1.4908,
+     0.6755,
+     0.9775,
+     -0.0143,
+     -0.0034,
+     0.2103
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1163,
+     1.4379,
+     -0.0,
+     2.0452
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 176.2,
+    "stage": "carry",
+    "object": [
+     0.2779,
+     1.4939,
+     0.6755,
+     0.9756,
+     -0.0142,
+     -0.0035,
+     0.2189
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.116,
+     1.4382,
+     -0.0,
+     2.0759
+    ],
+    "object_in_base": [
+     -0.0296,
+     -0.1686,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 176.78,
+    "stage": "carry",
+    "object": [
+     0.2714,
+     1.5095,
+     0.6755,
+     0.9645,
+     -0.0141,
+     -0.0042,
+     0.2637
+    ],
+    "fingers": [
+     0.1124
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1154,
+     1.4392,
+     -0.0,
+     2.1698
+    ],
+    "object_in_base": [
+     -0.0299,
+     -0.1685,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 177.29,
+    "stage": "carry",
+    "object": [
+     0.264,
+     1.5244,
+     0.6755,
+     0.9518,
+     -0.0139,
+     -0.0048,
+     0.3064
+    ],
+    "fingers": [
+     0.1124
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1149,
+     1.4404,
+     -0.0,
+     2.2531
+    ],
+    "object_in_base": [
+     -0.0288,
+     -0.1686,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 177.91,
+    "stage": "carry",
+    "object": [
+     0.2633,
+     1.5268,
+     0.6755,
+     0.9502,
+     -0.0139,
+     -0.0049,
+     0.3114
+    ],
+    "fingers": [
+     0.1124
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1152,
+     1.4411,
+     -0.0,
+     2.2501
+    ],
+    "object_in_base": [
+     -0.0264,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 178.43,
+    "stage": "carry",
+    "object": [
+     0.2705,
+     1.5141,
+     0.6755,
+     0.9621,
+     -0.014,
+     -0.0043,
+     0.2723
+    ],
+    "fingers": [
+     0.1124
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1159,
+     1.4408,
+     -0.0,
+     2.1683
+    ],
+    "object_in_base": [
+     -0.0264,
+     -0.1691,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 178.95,
+    "stage": "carry",
+    "object": [
+     0.2768,
+     1.4998,
+     0.6755,
+     0.973,
+     -0.0142,
+     -0.0037,
+     0.2303
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1164,
+     1.4402,
+     -0.0,
+     2.0863
+    ],
+    "object_in_base": [
+     -0.0272,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 179.55,
+    "stage": "carry",
+    "object": [
+     0.2807,
+     1.4885,
+     0.6755,
+     0.9801,
+     -0.0143,
+     -0.0032,
+     0.1979
+    ],
+    "fingers": [
+     0.1123
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1167,
+     1.4396,
+     -0.0,
+     2.0085
+    ],
+    "object_in_base": [
+     -0.0252,
+     -0.1692,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 180.18,
+    "stage": "carry",
+    "object": [
+     0.2836,
+     1.4785,
+     0.6755,
+     0.9855,
+     -0.0145,
+     -0.0028,
+     0.1691
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.117,
+     1.4394,
+     -0.0,
+     1.9551
+    ],
+    "object_in_base": [
+     -0.0261,
+     -0.1691,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 180.77,
+    "stage": "carry",
+    "object": [
+     0.2849,
+     1.4729,
+     0.6755,
+     0.9881,
+     -0.0146,
+     -0.0026,
+     0.1528
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1172,
+     1.4393,
+     -0.0,
+     1.9261
+    ],
+    "object_in_base": [
+     -0.0268,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 181.28,
+    "stage": "carry",
+    "object": [
+     0.2859,
+     1.4684,
+     0.6755,
+     0.9901,
+     -0.0146,
+     -0.0024,
+     0.1396
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1173,
+     1.4393,
+     -0.0,
+     1.9008
+    ],
+    "object_in_base": [
+     -0.0271,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 181.88,
+    "stage": "carry",
+    "object": [
+     0.2866,
+     1.4649,
+     0.6755,
+     0.9915,
+     -0.0146,
+     -0.0023,
+     0.1294
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1174,
+     1.4393,
+     -0.0,
+     1.8809
+    ],
+    "object_in_base": [
+     -0.0272,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 182.43,
+    "stage": "carry",
+    "object": [
+     0.2869,
+     1.4636,
+     0.6755,
+     0.9921,
+     -0.0146,
+     -0.0022,
+     0.1248
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1175,
+     1.4395,
+     -0.0,
+     1.8722
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 182.98,
+    "stage": "carry",
+    "object": [
+     0.2871,
+     1.4626,
+     0.6755,
+     0.9925,
+     -0.0146,
+     -0.0022,
+     0.1214
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1175,
+     1.4397,
+     -0.0,
+     1.8635
+    ],
+    "object_in_base": [
+     -0.027,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 183.56,
+    "stage": "carry",
+    "object": [
+     0.2874,
+     1.4612,
+     0.6755,
+     0.993,
+     -0.0146,
+     -0.0021,
+     0.1169
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1176,
+     1.4398,
+     -0.0,
+     1.8548
+    ],
+    "object_in_base": [
+     -0.0271,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 184.06,
+    "stage": "carry",
+    "object": [
+     0.2877,
+     1.4598,
+     0.6755,
+     0.9936,
+     -0.0146,
+     -0.002,
+     0.1123
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1177,
+     1.44,
+     -0.0,
+     1.8461
+    ],
+    "object_in_base": [
+     -0.0272,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 184.6,
+    "stage": "carry",
+    "object": [
+     0.2879,
+     1.4584,
+     0.6755,
+     0.9941,
+     -0.0147,
+     -0.002,
+     0.1078
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1178,
+     1.4402,
+     -0.0,
+     1.837
+    ],
+    "object_in_base": [
+     -0.0272,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 185.2,
+    "stage": "carry",
+    "object": [
+     0.2882,
+     1.4567,
+     0.6755,
+     0.9947,
+     -0.0147,
+     -0.0019,
+     0.1021
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1179,
+     1.4404,
+     -0.0,
+     1.826
+    ],
+    "object_in_base": [
+     -0.0272,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 185.74,
+    "stage": "carry",
+    "object": [
+     0.2882,
+     1.4572,
+     0.6755,
+     0.9946,
+     -0.0147,
+     -0.0019,
+     0.1028
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1179,
+     1.4407,
+     -0.0,
+     1.8278
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 186.28,
+    "stage": "carry",
+    "object": [
+     0.2881,
+     1.4586,
+     0.6755,
+     0.9943,
+     -0.0147,
+     -0.0019,
+     0.1059
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1179,
+     1.441,
+     -0.0,
+     1.8354
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 186.83,
+    "stage": "carry",
+    "object": [
+     0.2883,
+     1.458,
+     0.6755,
+     0.9945,
+     -0.0147,
+     -0.0019,
+     0.1034
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.118,
+     1.4413,
+     -0.0,
+     1.8277
+    ],
+    "object_in_base": [
+     -0.0271,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 187.34,
+    "stage": "carry",
+    "object": [
+     0.2883,
+     1.4581,
+     0.6755,
+     0.9946,
+     -0.0147,
+     -0.0019,
+     0.103
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.118,
+     1.4415,
+     -0.0,
+     1.8286
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 187.96,
+    "stage": "carry",
+    "object": [
+     0.2884,
+     1.4585,
+     0.6755,
+     0.9945,
+     -0.0147,
+     -0.0019,
+     0.1032
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1181,
+     1.4418,
+     -0.0,
+     1.8296
+    ],
+    "object_in_base": [
+     -0.0275,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 188.52,
+    "stage": "carry",
+    "object": [
+     0.2883,
+     1.4596,
+     0.6755,
+     0.9943,
+     -0.0147,
+     -0.0019,
+     0.1055
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1181,
+     1.4422,
+     -0.0,
+     1.8328
+    ],
+    "object_in_base": [
+     -0.0272,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 189.03,
+    "stage": "carry",
+    "object": [
+     0.2885,
+     1.4587,
+     0.6755,
+     0.9946,
+     -0.0147,
+     -0.0019,
+     0.1024
+    ],
+    "fingers": [
+     0.1121
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1181,
+     1.4423,
+     -0.0,
+     1.827
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 189.64,
+    "stage": "carry",
+    "object": [
+     0.2885,
+     1.4597,
+     0.6755,
+     0.9945,
+     -0.0147,
+     -0.0019,
+     0.1041
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1182,
+     1.4427,
+     -0.0,
+     1.8285
+    ],
+    "object_in_base": [
+     -0.027,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 190.27,
+    "stage": "carry",
+    "object": [
+     0.2884,
+     1.4607,
+     0.6755,
+     0.9943,
+     -0.0147,
+     -0.0019,
+     0.106
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1182,
+     1.4431,
+     -0.0,
+     1.8355
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 190.81,
+    "stage": "carry",
+    "object": [
+     0.2885,
+     1.4609,
+     0.6755,
+     0.9943,
+     -0.0147,
+     -0.0019,
+     0.1055
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1183,
+     1.4434,
+     -0.0,
+     1.8324
+    ],
+    "object_in_base": [
+     -0.0272,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 191.33,
+    "stage": "carry",
+    "object": [
+     0.2886,
+     1.4605,
+     0.6755,
+     0.9945,
+     -0.0147,
+     -0.0019,
+     0.104
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1183,
+     1.4436,
+     -0.0,
+     1.8306
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 191.83,
+    "stage": "carry",
+    "object": [
+     0.2887,
+     1.4608,
+     0.6755,
+     0.9945,
+     -0.0147,
+     -0.0019,
+     0.1038
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1184,
+     1.4439,
+     -0.0,
+     1.8302
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 192.33,
+    "stage": "carry",
+    "object": [
+     0.2885,
+     1.4626,
+     0.6755,
+     0.994,
+     -0.0147,
+     -0.002,
+     0.1079
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1184,
+     1.4443,
+     -0.0,
+     1.8382
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 192.84,
+    "stage": "carry",
+    "object": [
+     0.2886,
+     1.4624,
+     0.6755,
+     0.9942,
+     -0.0147,
+     -0.002,
+     0.1069
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1185,
+     1.4445,
+     -0.0,
+     1.8342
+    ],
+    "object_in_base": [
+     -0.027,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 193.45,
+    "stage": "carry",
+    "object": [
+     0.2887,
+     1.4622,
+     0.6755,
+     0.9943,
+     -0.0147,
+     -0.0019,
+     0.1055
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1185,
+     1.4448,
+     -0.0,
+     1.8343
+    ],
+    "object_in_base": [
+     -0.0275,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 193.97,
+    "stage": "carry",
+    "object": [
+     0.2888,
+     1.4622,
+     0.6755,
+     0.9944,
+     -0.0147,
+     -0.0019,
+     0.1046
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1186,
+     1.4451,
+     -0.0,
+     1.8323
+    ],
+    "object_in_base": [
+     -0.0275,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 194.51,
+    "stage": "carry",
+    "object": [
+     0.2887,
+     1.464,
+     0.6755,
+     0.994,
+     -0.0146,
+     -0.002,
+     0.1087
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1186,
+     1.4455,
+     -0.0,
+     1.8401
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 195.11,
+    "stage": "carry",
+    "object": [
+     0.2889,
+     1.4631,
+     0.6755,
+     0.9943,
+     -0.0147,
+     -0.0019,
+     0.1052
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1187,
+     1.4457,
+     -0.0,
+     1.8323
+    ],
+    "object_in_base": [
+     -0.0272,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 195.66,
+    "stage": "carry",
+    "object": [
+     0.2889,
+     1.4639,
+     0.6755,
+     0.9942,
+     -0.0147,
+     -0.002,
+     0.1068
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1187,
+     1.446,
+     -0.0,
+     1.8359
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 196.28,
+    "stage": "carry",
+    "object": [
+     0.2889,
+     1.4643,
+     0.6755,
+     0.9941,
+     -0.0147,
+     -0.002,
+     0.1071
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1187,
+     1.4463,
+     -0.0,
+     1.8381
+    ],
+    "object_in_base": [
+     -0.0277,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 196.82,
+    "stage": "carry",
+    "object": [
+     0.2889,
+     1.4654,
+     0.6755,
+     0.9939,
+     -0.0146,
+     -0.002,
+     0.1094
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1188,
+     1.4467,
+     -0.0,
+     1.8397
+    ],
+    "object_in_base": [
+     -0.0271,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 197.45,
+    "stage": "carry",
+    "object": [
+     0.289,
+     1.4648,
+     0.6755,
+     0.9942,
+     -0.0147,
+     -0.002,
+     0.1068
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1188,
+     1.4469,
+     -0.0,
+     1.8367
+    ],
+    "object_in_base": [
+     -0.0275,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 198.0,
+    "stage": "carry",
+    "object": [
+     0.2891,
+     1.465,
+     0.6755,
+     0.9942,
+     -0.0147,
+     -0.0019,
+     0.1063
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1189,
+     1.4472,
+     -0.0,
+     1.8345
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 198.5,
+    "stage": "carry",
+    "object": [
+     0.289,
+     1.4664,
+     0.6755,
+     0.9939,
+     -0.0146,
+     -0.002,
+     0.1094
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1189,
+     1.4475,
+     -0.0,
+     1.8412
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 199.03,
+    "stage": "carry",
+    "object": [
+     0.2892,
+     1.4659,
+     0.6755,
+     0.9941,
+     -0.0147,
+     -0.002,
+     0.1072
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.119,
+     1.4478,
+     -0.0,
+     1.8367
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 199.61,
+    "stage": "carry",
+    "object": [
+     0.2892,
+     1.4663,
+     0.6755,
+     0.9941,
+     -0.0147,
+     -0.002,
+     0.1077
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.119,
+     1.4481,
+     -0.0,
+     1.8395
+    ],
+    "object_in_base": [
+     -0.0277,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 200.16,
+    "stage": "carry",
+    "object": [
+     0.2893,
+     1.4661,
+     0.6755,
+     0.9942,
+     -0.0147,
+     -0.002,
+     0.1065
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1191,
+     1.4483,
+     -0.0,
+     1.8358
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 200.7,
+    "stage": "carry",
+    "object": [
+     0.2891,
+     1.4677,
+     0.6755,
+     0.9938,
+     -0.0146,
+     -0.002,
+     0.1102
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1191,
+     1.4487,
+     -0.0,
+     1.8437
+    ],
+    "object_in_base": [
+     -0.0275,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 201.3,
+    "stage": "carry",
+    "object": [
+     0.2893,
+     1.4672,
+     0.6755,
+     0.9941,
+     -0.0147,
+     -0.002,
+     0.1078
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1192,
+     1.4489,
+     -0.0,
+     1.8374
+    ],
+    "object_in_base": [
+     -0.0272,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 201.9,
+    "stage": "carry",
+    "object": [
+     0.2893,
+     1.4677,
+     0.6755,
+     0.994,
+     -0.0146,
+     -0.002,
+     0.1084
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1192,
+     1.4492,
+     -0.0,
+     1.8387
+    ],
+    "object_in_base": [
+     -0.0272,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 202.42,
+    "stage": "carry",
+    "object": [
+     0.2893,
+     1.4685,
+     0.6755,
+     0.9938,
+     -0.0146,
+     -0.002,
+     0.1099
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1192,
+     1.4495,
+     -0.0,
+     1.8422
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 202.99,
+    "stage": "carry",
+    "object": [
+     0.2893,
+     1.4694,
+     0.6755,
+     0.9936,
+     -0.0146,
+     -0.002,
+     0.1118
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1193,
+     1.4498,
+     -0.0,
+     1.8441
+    ],
+    "object_in_base": [
+     -0.027,
+     -0.169,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 203.55,
+    "stage": "carry",
+    "object": [
+     0.2894,
+     1.4686,
+     0.6755,
+     0.994,
+     -0.0146,
+     -0.002,
+     0.1087
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1193,
+     1.45,
+     -0.0,
+     1.8409
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 204.11,
+    "stage": "carry",
+    "object": [
+     0.2895,
+     1.469,
+     0.6755,
+     0.9939,
+     -0.0146,
+     -0.002,
+     0.1089
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1194,
+     1.4503,
+     -0.0,
+     1.8393
+    ],
+    "object_in_base": [
+     -0.0272,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 204.64,
+    "stage": "carry",
+    "object": [
+     0.2894,
+     1.4702,
+     0.6755,
+     0.9936,
+     -0.0146,
+     -0.002,
+     0.1116
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1194,
+     1.4507,
+     -0.0,
+     1.8464
+    ],
+    "object_in_base": [
+     -0.0275,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 205.18,
+    "stage": "carry",
+    "object": [
+     0.2893,
+     1.472,
+     0.6755,
+     0.9932,
+     -0.0146,
+     -0.0021,
+     0.1157
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1194,
+     1.451,
+     -0.0,
+     1.8543
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 205.73,
+    "stage": "carry",
+    "object": [
+     0.2891,
+     1.4738,
+     0.6755,
+     0.9927,
+     -0.0146,
+     -0.0021,
+     0.1199
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1194,
+     1.4514,
+     -0.0,
+     1.8623
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 206.29,
+    "stage": "carry",
+    "object": [
+     0.289,
+     1.4751,
+     0.6755,
+     0.9923,
+     -0.0146,
+     -0.0022,
+     0.123
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1195,
+     1.4518,
+     -0.0,
+     1.8702
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 206.81,
+    "stage": "carry",
+    "object": [
+     0.2888,
+     1.4769,
+     0.6755,
+     0.9918,
+     -0.0146,
+     -0.0022,
+     0.1271
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1195,
+     1.4521,
+     -0.0,
+     1.8781
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 207.38,
+    "stage": "carry",
+    "object": [
+     0.2886,
+     1.4787,
+     0.6755,
+     0.9912,
+     -0.0146,
+     -0.0023,
+     0.1312
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1195,
+     1.4525,
+     -0.0,
+     1.8864
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 207.96,
+    "stage": "carry",
+    "object": [
+     0.2884,
+     1.4805,
+     0.6755,
+     0.9907,
+     -0.0146,
+     -0.0024,
+     0.1354
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1195,
+     1.4529,
+     -0.0,
+     1.8943
+    ],
+    "object_in_base": [
+     -0.0275,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 208.51,
+    "stage": "carry",
+    "object": [
+     0.2882,
+     1.4823,
+     0.6755,
+     0.9901,
+     -0.0146,
+     -0.0024,
+     0.1395
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1195,
+     1.4532,
+     -0.0,
+     1.9022
+    ],
+    "object_in_base": [
+     -0.0274,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 209.12,
+    "stage": "carry",
+    "object": [
+     0.2879,
+     1.4841,
+     0.6755,
+     0.9895,
+     -0.0146,
+     -0.0025,
+     0.1436
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1195,
+     1.4536,
+     -0.0,
+     1.9101
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 209.72,
+    "stage": "carry",
+    "object": [
+     0.2877,
+     1.4854,
+     0.6755,
+     0.9891,
+     -0.0146,
+     -0.0025,
+     0.1467
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1195,
+     1.454,
+     -0.0,
+     1.918
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 210.3,
+    "stage": "carry",
+    "object": [
+     0.2875,
+     1.4872,
+     0.6755,
+     0.9885,
+     -0.0146,
+     -0.0026,
+     0.1508
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1196,
+     1.4543,
+     -0.0,
+     1.9263
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 210.86,
+    "stage": "carry",
+    "object": [
+     0.2872,
+     1.489,
+     0.6755,
+     0.9878,
+     -0.0146,
+     -0.0026,
+     0.1549
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1196,
+     1.4547,
+     -0.0,
+     1.9342
+    ],
+    "object_in_base": [
+     -0.0276,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   },
+   {
+    "t": 211.41,
+    "stage": "carry",
+    "object": [
+     0.2869,
+     1.4907,
+     0.6755,
+     0.9872,
+     -0.0145,
+     -0.0027,
+     0.1588
+    ],
+    "fingers": [
+     0.1122
+    ],
+    "finger_references": [
+     0.1048
+    ],
+    "base": [
+     0.1196,
+     1.4551,
+     -0.0,
+     1.9411
+    ],
+    "object_in_base": [
+     -0.0273,
+     -0.1689,
+     0.6755
+    ],
+    "base_tilt_deg": 0.0
+   }
+  ],
+  "phase": "carry",
+  "seconds": 211.41,
+  "plant_id": "3688ae0cf5874a569a386e3230a89abb",
+  "model_sha256": "1b29310b4b71205bc1dbce4704f0249035d31b1f66c99f5c1dc94fdef4c893f2",
+  "finished": "2026-12-27T12:08:36",
+  "interrupted_carry": {
+   "max_carry_drift_m": 0.02128145840910708,
+   "pad_motion": null,
+   "final_pad_load": null,
+   "contact_stamp_s": null,
+   "state_age_s": 0.013913815142586827
+  },
+  "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261227T120836_fetch_block.json"
+ },
+ "final_message": "carry: Nav2 ended with status 6. Loaded footprint retained. Restart the simulation before another fetch.",
+ "fresh_result": true,
+ "passed": false,
+ "withdrawal_verified": false,
+ "loaded_nav2_outcome": null,
+ "interlock_probe": {
+  "cmd_vel_during_arm_motion": {
+   "peak_m": 6.0432668244923725e-05,
+   "base_inhibited": true,
+   "arm_active": true,
+   "moved_m": 0.0001,
+   "fresh": true
+  },
+  "arm_target_during_carry": {
+   "peak_rad": 5.79887120477629e-06,
+   "base_travel_m": 0.10035211755984327,
+   "speed_mps": 0.1490067644672416,
+   "rejected": true,
+   "fresh": true,
+   "head_moved_rad": 0.0,
+   "status_after": "rejected: Requires current plant, fresh heartbeat and stopped base"
+  }
+ }
+}

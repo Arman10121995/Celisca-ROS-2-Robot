@@ -173,4 +173,6 @@ steeper than the limit. A new nearly empty map needs its own AMCL file, like
 
 To carry the block through a door, use `mode:=nav` with
 `map_name:=mobile_fetch_lab_rooms`. The drop table stands in a second room
-behind a 1.0 m doorway. Its rounds have not run yet.
+behind a 1.0 m doorway. This passed 2 of 3 rounds each on PyBullet and Isaac;
+in the other two the robot stopped in front of the door
+([results](../status/evidence/r59-rooms-fetch-2026-12-26/README.md)).

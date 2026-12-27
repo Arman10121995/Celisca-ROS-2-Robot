@@ -3,9 +3,10 @@
 
 In the walled fetch lab the drive from the pickup to the drop table is open
 floor. This variant keeps the parent's tables and block, moves the drop table
-2 m further back and puts a wall with a 1.0 m doorway between the two. The
+2.4 m further back and puts a wall with a 1.0 m doorway between the two. The
 doorway lies beside the straight line between the tables, so the global plan
-has to turn into it with the block held. The occupancy grid is rasterised
+has to turn into it with the block held. At 2 m TIAGo's 0.85 m carry radius
+could not turn between the wall and the drop table (2026-12-27). The occupancy grid is rasterised
 from the same world on an 8 x 8 m frame shifted 2 m, as in the uneven lab.
 """
 import pathlib
@@ -18,7 +19,7 @@ from generate_mobile_fetch_lab_walled import MAPS, PARENT, RESOLUTION, WALL_H, b
 
 NAME = 'mobile_fetch_lab_rooms'
 TARGET = MAPS / NAME
-SIZE, CENTRE_Y, DROP_SHIFT = 8.0, 2.0, 2.0
+SIZE, CENTRE_Y, DROP_SHIFT = 8.0, 2.0, 2.4
 # name: (centre x, y), (size x, y), height
 FIXTURES = {
     'wall_south': ((0.7, -1.85), (5.2, 0.1), WALL_H),
