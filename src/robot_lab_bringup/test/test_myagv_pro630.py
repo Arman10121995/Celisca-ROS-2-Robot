@@ -26,6 +26,13 @@ def test_f100_experimental_workcell_screens_match_their_reports():
     profiles = overlays['robots'][robot]['experimental_backend_options']
     verified = set()
     for backend, profile in profiles.items():
+        for trial in profile.get('runtime_interruptions', []):
+            report = json.loads((repo / trial['report']).read_text())
+            assert trial['reason'] and report['robot'] == robot
+            assert trial['backend'] == backend == report['simulator']
+            assert report['mode'] == trial['mode'] and [report['map']] == trial['maps']
+            assert report['model_sha256'] == report['result']['model_sha256'] == trial['model_sha256']
+            assert report['passed'] is False and report['result']['passed'] is False
         for screen in [*profile.get('runtime_screens', []), *profile.get('additional_runtime_screens', [])]:
             can = screen['maps'] == ['mobile_fetch_lab_f100_can_walled']
             if not can and not {'mobile_fetch_lab_f100', 'mobile_fetch_lab_f100_walled'}.intersection(screen['maps']):

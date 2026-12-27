@@ -360,9 +360,10 @@ def bool_value(value):
     return str(value).lower() in ("1", "true", "yes", "on")
 
 
-def backend_screens(config, simulator):
+def backend_screens(config, simulator, *, interrupted=False):
     """Keep task descriptions tied to the selected backend and installed model."""
-    screens = [row for row in config.get('runtime_screens', []) if row['backend'] == simulator]
+    records = 'runtime_interruptions' if interrupted else 'runtime_screens'
+    screens = [row for row in config.get(records, []) if row['backend'] == simulator]
     if any(row.get('model_sha256') for row in screens):
         try:
             digest = hashlib.sha256(Path(config['xacro']).read_bytes()).hexdigest()
@@ -377,6 +378,10 @@ def experimental_status(config, simulator, mode, world):
         return 'Experimental · Source changes require a new check'
     matches = [row for row in backend_screens(config, simulator)
                if row.get('mode') == mode and world in row.get('maps', ())]
+    for row in backend_screens(config, simulator, interrupted=True):
+        if row.get('mode') == mode and world in row.get('maps', ()) and row.get('reason'):
+            prefix = 'Repeat stopped' if matches else 'Trial stopped'
+            return f"Experimental · {prefix} · {row['reason']}"
     if not matches:
         return 'Experimental · No matching run listed for this simulator, mode and map'
     task = next((row['task'] for row in matches if row.get('task')), None)
@@ -2920,6 +2925,9 @@ class SimulationLauncherGui(tk.Tk):
         if config.get('drive_in_display'):
             lines.append('Drive/WASD: physical wheel control in Display with bounded speed and timeout. '
                          'Vendor docking/hazards remain pending.')
+            for trial in backend_screens(config, self.simulator_var.get(), interrupted=True):
+                if trial['mode'] == self.mode_var.get() and self.map_var.get() in trial['maps']:
+                    lines.append('Interrupted trial · ' + trial['reason'] + '\n' + trial['report'])
             screens = backend_screens(config, self.simulator_var.get())
             if screens:
                 lines.append('Recorded in this backend: '+ '; '.join(

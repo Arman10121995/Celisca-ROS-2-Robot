@@ -39,6 +39,13 @@ def test_experimental_status_only_shows_matching_task(tmp_path):
         return launcher.experimental_status(config, backend, mode, world)
 
     assert 'Block delivery' in status()
+    trial = dict(screen, reason='Contact lost')
+    config['runtime_interruptions'] = [trial]
+    assert 'Repeat stopped · Contact lost' in status()
+    assert launcher.backend_screens(config, 'pybullet') == [screen]
+    config['runtime_screens'] = []
+    assert 'Trial stopped · Contact lost' in status()
+    config['runtime_screens'] = [screen]
     for text in (status(backend='isaac'), status(mode='nav'), status(world='nav_empty')):
         assert 'No matching run' in text
     model.write_bytes(b'new')

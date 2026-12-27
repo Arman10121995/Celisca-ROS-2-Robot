@@ -510,6 +510,10 @@ To try the can, select the experimental **Pro 630 F100** variant,
 pose source, `fetch_can` and `drop_table`. Start the delivery and leave
 Drive idle through withdrawal. Check the task result after the base clears
 the table. Both backends [completed this sequence](../status/evidence/r143-pro630-f100-2026-11-20/README.md#short-can-across-simulators-on-december-27).
+The launch status shows **Trial stopped** for a recorded interruption
+or **Repeat stopped** if an earlier run succeeded on the same model,
+backend, map and mode. The robot details include the failure report path.
+These messages leave the experimental launch command available.
 For Navigation, the calibrated MuJoCo run above has the strongest evidence.
 PyBullet lost contact in the latest loaded recovery. Its updated controller
 will wait and replan once. Gazebo and MuJoCo Display retries are pending.

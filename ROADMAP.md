@@ -2519,7 +2519,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   1.16 mm, then bilateral contact failed during lift. Repeat at 0.10 rad/s.
 - **F100 carry feedback.** Pressure centre readers now cover Isaac named
   pad contacts and Gazebo synchronized sensor pairs. The GUI retains peak
-  movement and the last valid pad forces on a failed carry. Verify both
+  movement and the last valid pad forces on a failed carry. Launch shows
+  interrupted can trials separately from earlier successes. Verify both
   new readers in Display before extending the measured support claim.
 - **Remaining implementation:** address failures in localized delivery,
   extend can pickup across backends and reduce simulator dependence in
