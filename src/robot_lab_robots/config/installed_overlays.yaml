@@ -162,6 +162,7 @@ robots:
             align_live_grasp: true
             grasp_alignment_tolerance_m: 0.00125
             tilt_compensated_objects: [fetch_can]
+            lift_rate_by_object: {fetch_can: 0.10}
             holonomic_docking: true
             reanchor_before_descent: true
             carry_drive_speed_scale: 0.5
@@ -171,6 +172,12 @@ robots:
         runtime_screens:
           - backend: pybullet
             mode: display
+            maps: [mobile_fetch_lab_f100_can_walled]
+            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-display-can1-2026-12-27.json]
+            model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
+            task: F100 RGB-D short-can pickup, direct carry, placement and verified withdrawal
+          - backend: pybullet
+            mode: display
             maps: [nav_empty]
             reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/bullet-gui-gripper-confirmed.json]
           - backend: pybullet
@@ -178,7 +185,7 @@ robots:
             maps: [mobile_fetch_lab_f100_can_walled]
             reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-nav-can1-2026-12-23.json]
             model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
-            task: F100 can delivery with RGB-D survey, loaded Nav2 handoff, map approach, laser docking and laser-guided reversal
+            task: Earlier F100 can delivery with RGB-D survey, loaded Nav2 handoff, map approach, laser docking and laser-guided reversal (repeat aborted)
           - backend: pybullet
             mode: display
             maps: [mobile_fetch_lab_f100]
@@ -245,6 +252,7 @@ robots:
           mobile:
             # Leave 15 mm of reach for chassis drift while the arm unfolds.
             nav_pick_reach: 0.455
+            loaded_wait_and_replan: true
             nav_table_laser: laser_link
             # Flat F100 rooms. Median of the December 20–23 dock measurements.
             dock_base_z_m: {pick: -0.0019, place: -0.0018}
@@ -255,6 +263,12 @@ robots:
             dock_linear_speed_floor_mps: 0.014
       isaac:
         runtime_screens:
+          - backend: isaac
+            mode: display
+            maps: [mobile_fetch_lab_f100_can_walled]
+            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/isaac-display-can1-2026-12-27.json]
+            model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
+            task: F100 RGB-D short-can pickup, direct carry, placement and verified withdrawal
           - backend: isaac
             mode: display
             maps: [nav_empty]

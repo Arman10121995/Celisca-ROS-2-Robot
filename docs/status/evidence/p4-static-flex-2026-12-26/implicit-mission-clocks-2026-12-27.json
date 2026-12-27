@@ -1,0 +1,513 @@
+{
+  "revision": "d0f1c8f4d30bf35f8e460987b27bfdfb5951d324",
+  "sources": {
+    "install/robot_lab_mujoco/lib/python3.10/site-packages/robot_lab_mujoco/static_flex_step.py": "54dc6db615a3a22f0097ec6574d08a7504e5390a4a4ae780c48c594ff49be998",
+    "install/robot_lab_mujoco/lib/python3.10/site-packages/robot_lab_mujoco/mujoco_spawner.py": "b9576008cdacfd8c172290a2cc74851e1f1f1836fac9e5a447916128b016dc68",
+    "scripts/sim_nav_mission.sh": "d06c67f8e67e1bfa77cdf00517ed71a02cf06879ccc13cee5f25fc873f5e00f5",
+    "scripts/sim_nav_mission.py": "5349b4f1bb8437672ecd38d2b2e58495593856f3a8b7ee26a4cdc660e297d744",
+    "src/robot_lab_bringup/launch/simulated_robot.launch.py": "04cdc32cc2bb3a4b38732f743df104a9d28a2bef0dd474de67ee00411c5077d8"
+  },
+  "mode": "nav",
+  "simulator": "mujoco",
+  "gui": false,
+  "rviz": false,
+  "activation": "static_flex_engine:=true implicit_wheels:=true",
+  "clock": "Bag receipt interval between first and last nonzero /cmd_vel commands, including stops.",
+  "measurements": [
+    {
+      "map": "celisca_floor_1",
+      "robot": "labbot",
+      "recorded": "2026-12-27T01:05:24.989748+01:00",
+      "mission": {
+        "steps": {
+          "cancel_a": {
+            "sent": true,
+            "travelled_before_cancel_m": 1.009,
+            "finished_before_cancel": false,
+            "outcome": "canceled",
+            "stopped": true,
+            "stop_sim_s": 0.28,
+            "passed": true
+          },
+          "resume_a": {
+            "outcome": "succeeded",
+            "wall_s": 30.3,
+            "settled_sim_second": true,
+            "final_pose_estimate_xy": [
+              -3.002,
+              -3.213
+            ],
+            "final_error_estimate_m": 0.065,
+            "final_yaw_estimate_deg": -122.07,
+            "final_yaw_error_estimate_deg": 0.75,
+            "final_truth_xy": [
+              -3.041,
+              -3.304
+            ],
+            "truth_age_wall_s": 0.001,
+            "final_truth_yaw_deg": -123.38,
+            "final_error_truth_m": 0.112,
+            "final_yaw_error_truth_deg": -0.56,
+            "passed": true
+          },
+          "near_obstacle_b": {
+            "outcome": "succeeded",
+            "wall_s": 28.1,
+            "settled_sim_second": true,
+            "final_pose_estimate_xy": [
+              -0.486,
+              -1.3
+            ],
+            "final_error_estimate_m": 0.061,
+            "final_yaw_estimate_deg": 35.77,
+            "final_yaw_error_estimate_deg": -1.1,
+            "final_truth_xy": [
+              -0.473,
+              -1.316
+            ],
+            "truth_age_wall_s": 0.0,
+            "final_truth_yaw_deg": 34.95,
+            "final_error_truth_m": 0.057,
+            "final_yaw_error_truth_deg": -1.92,
+            "passed": true
+          }
+        },
+        "seed": 1,
+        "stack_ready_wall_s": 10.4,
+        "start": [
+          -0.0,
+          1.32
+        ],
+        "goal_a": {
+          "x": -2.9452501087099314,
+          "y": -3.2455500831876627,
+          "path_m": 8.938223280904248,
+          "straight_m": 5.4331156498073625,
+          "detour": true
+        },
+        "goal_b": {
+          "x": -0.4273501223534346,
+          "y": -1.2820500938270918,
+          "path_from_a_m": 4.760523306092436,
+          "clearance_m": 0.32668333113801734
+        },
+        "body": null,
+        "motion_source": "/odom/ground_truth",
+        "motion_forward_m": 14.439,
+        "motion_reverse_m": 0.014,
+        "motion_heading_travel_rad": 12.556,
+        "passed": true,
+        "trace": "/workspace/molar/robot_lab_runtime/p4-engine-20261226/implicit/labbot-celisca_floor_1-motion.json.trace.json"
+      },
+      "reuse_counts": [
+        4663,
+        9665,
+        14665,
+        19669,
+        24671,
+        29675,
+        34677
+      ],
+      "raw": "/workspace/molar/robot_lab_runtime/p4-engine-20261226/implicit/labbot-celisca_floor_1-motion.json",
+      "raw_sha256": "3fb3aefe44ac0fd352357e5e82a8d5baab61ecf12b16b31a1d10587ee2b41adb",
+      "launch_sha256": "ad2b49f73ab3f8346cefcd931595cf326ebac4d5aa4f9ea649cb5a7074212ef6",
+      "bag_sha256": {
+        "labbot-celisca_floor_1-motion.json.tf.bag_0.db3": "334c4f6a24e0c7de6ba6f3ed2d856f51331983941d5637ec0a29ff71c01a8f2a",
+        "metadata.yaml": "748183d37940de16556f58568e122850d000f18a4aa078c86c2a499413cbb026"
+      },
+      "clock": {
+        "commands": 1220,
+        "first_command_ns": 1798329861535940717,
+        "last_command_ns": 1798329923887801452,
+        "clock_messages": 3117,
+        "first_clock_ns": [
+          1798329861550162810,
+          13584000000
+        ],
+        "last_clock_ns": [
+          1798329923871476896,
+          75904000000
+        ],
+        "sim_s": 62.32,
+        "wall_s": 62.321314086,
+        "rtf": 0.9999789143406349,
+        "max_clock_gap_s": 0.034691992
+      }
+    },
+    {
+      "map": "celisca_floor_1",
+      "robot": "bumperbot",
+      "recorded": "2026-12-27T01:07:17.407569+01:00",
+      "mission": {
+        "steps": {
+          "cancel_a": {
+            "sent": true,
+            "travelled_before_cancel_m": 1.001,
+            "finished_before_cancel": false,
+            "outcome": "canceled",
+            "stopped": true,
+            "stop_sim_s": 0.14,
+            "passed": true
+          },
+          "resume_a": {
+            "outcome": "succeeded",
+            "wall_s": 42.7,
+            "settled_sim_second": true,
+            "final_pose_estimate_xy": [
+              -3.031,
+              -3.24
+            ],
+            "final_error_estimate_m": 0.063,
+            "final_yaw_estimate_deg": -122.69,
+            "final_yaw_error_estimate_deg": 0.34,
+            "final_truth_xy": [
+              -3.003,
+              -3.269
+            ],
+            "truth_age_wall_s": 0.001,
+            "final_truth_yaw_deg": -123.14,
+            "final_error_truth_m": 0.042,
+            "final_yaw_error_truth_deg": -0.11,
+            "passed": true
+          },
+          "near_obstacle_b": {
+            "outcome": "succeeded",
+            "wall_s": 36.4,
+            "settled_sim_second": true,
+            "final_pose_estimate_xy": [
+              0.754,
+              -1.325
+            ],
+            "final_error_estimate_m": 0.061,
+            "final_yaw_estimate_deg": 27.55,
+            "final_yaw_error_estimate_deg": 0.47,
+            "final_truth_xy": [
+              0.829,
+              -1.379
+            ],
+            "truth_age_wall_s": 0.001,
+            "final_truth_yaw_deg": 27.23,
+            "final_error_truth_m": 0.102,
+            "final_yaw_error_truth_deg": 0.15,
+            "passed": true
+          }
+        },
+        "seed": 1,
+        "stack_ready_wall_s": 10.9,
+        "start": [
+          -0.0,
+          1.32
+        ],
+        "goal_a": {
+          "x": -2.9683501085847617,
+          "y": -3.2455500831876627,
+          "path_m": 8.938223280904248,
+          "straight_m": 5.44565949817145,
+          "detour": true
+        },
+        "goal_b": {
+          "x": 0.7969498710125684,
+          "y": -1.2820500938270918,
+          "path_from_a_m": 6.07093829860918,
+          "clearance_m": 0.36959999799728394
+        },
+        "body": null,
+        "motion_source": "/odom/ground_truth",
+        "motion_forward_m": 15.777,
+        "motion_reverse_m": 0.001,
+        "motion_heading_travel_rad": 12.957,
+        "passed": true,
+        "trace": "/workspace/molar/robot_lab_runtime/p4-engine-20261226/implicit/bumperbot-celisca_floor_1-motion.json.trace.json"
+      },
+      "reuse_counts": [
+        4625,
+        9629,
+        14631,
+        19635,
+        24635,
+        29637,
+        34637,
+        39639,
+        44641
+      ],
+      "raw": "/workspace/molar/robot_lab_runtime/p4-engine-20261226/implicit/bumperbot-celisca_floor_1-motion.json",
+      "raw_sha256": "f43e2ff212520e30bd196b9ff98ce99836d4eabd87c0ac679c9540d79f1b8754",
+      "launch_sha256": "5a43d64a00e9174029b281bc86c38cfcb384c238f40c9846833e58d8fc13b87e",
+      "bag_sha256": {
+        "metadata.yaml": "7abd4879663f630e950614f81f638a352dcfa7e9f9c591c87843224212ee1073",
+        "bumperbot-celisca_floor_1-motion.json.tf.bag_0.db3": "eb82ca732a60b2eb1a1f4ec8e17efacb854b25dcffa71a2dbc30cd018dbbccbb"
+      },
+      "clock": {
+        "commands": 1656,
+        "first_command_ns": 1798329952290376604,
+        "last_command_ns": 1798330036252633283,
+        "clock_messages": 4198,
+        "first_clock_ns": [
+          1798329952306324624,
+          12524000000
+        ],
+        "last_clock_ns": [
+          1798330036248235588,
+          96463999999
+        ],
+        "sim_s": 83.939999999,
+        "wall_s": 83.941910964,
+        "rtf": 0.9999772346736205,
+        "max_clock_gap_s": 0.037645179
+      }
+    },
+    {
+      "map": "dataset_hospital",
+      "robot": "labbot",
+      "recorded": "2026-12-27T01:00:18.477746+01:00",
+      "mission": {
+        "steps": {
+          "cancel_a": {
+            "sent": true,
+            "travelled_before_cancel_m": 1.002,
+            "finished_before_cancel": false,
+            "outcome": "canceled",
+            "stopped": true,
+            "stop_sim_s": 0.3,
+            "passed": true
+          },
+          "resume_a": {
+            "outcome": "succeeded",
+            "wall_s": 33.9,
+            "settled_sim_second": true,
+            "final_pose_estimate_xy": [
+              7.636,
+              16.189
+            ],
+            "final_error_estimate_m": 0.063,
+            "final_yaw_estimate_deg": 29.25,
+            "final_yaw_error_estimate_deg": 1.1,
+            "final_truth_xy": [
+              7.721,
+              16.173
+            ],
+            "truth_age_wall_s": 0.001,
+            "final_truth_yaw_deg": 30.88,
+            "final_error_truth_m": 0.105,
+            "final_yaw_error_truth_deg": 2.72,
+            "passed": true
+          },
+          "near_obstacle_b": {
+            "outcome": "succeeded",
+            "wall_s": 27.1,
+            "settled_sim_second": true,
+            "final_pose_estimate_xy": [
+              7.296,
+              12.6
+            ],
+            "final_error_estimate_m": 0.067,
+            "final_yaw_estimate_deg": -96.91,
+            "final_yaw_error_estimate_deg": -0.86,
+            "final_truth_xy": [
+              7.379,
+              12.645
+            ],
+            "truth_age_wall_s": 0.001,
+            "final_truth_yaw_deg": -97.4,
+            "final_error_truth_m": 0.161,
+            "final_yaw_error_truth_deg": -1.35,
+            "passed": true
+          }
+        },
+        "seed": 1,
+        "stack_ready_wall_s": 12.2,
+        "start": [
+          0.55,
+          12.45
+        ],
+        "goal_a": {
+          "x": 7.650000331550837,
+          "y": 16.25000079497695,
+          "path_m": 11.38700593818848,
+          "straight_m": 8.052950428252583,
+          "detour": true
+        },
+        "goal_b": {
+          "x": 7.250000325590372,
+          "y": 12.550000739842652,
+          "path_from_a_m": 3.86568548255244,
+          "clearance_m": 0.4000000059604645
+        },
+        "body": null,
+        "motion_source": "/odom/ground_truth",
+        "motion_forward_m": 14.864,
+        "motion_reverse_m": 0.021,
+        "motion_heading_travel_rad": 7.624,
+        "passed": true,
+        "trace": "/workspace/molar/robot_lab_runtime/p4-engine-20261226/implicit/labbot-dataset_hospital-motion.json.trace.json"
+      },
+      "reuse_counts": [
+        4599,
+        9601,
+        14607,
+        19609,
+        24611,
+        29611,
+        34613
+      ],
+      "raw": "/workspace/molar/robot_lab_runtime/p4-engine-20261226/implicit/labbot-dataset_hospital-motion.json",
+      "raw_sha256": "b90976f97a8e2b54fb246ea67d11eee43b37109c0909b58f99762c2d76480686",
+      "launch_sha256": "d99b60a3b5b0113460d8fe38a755ee88eeebd8ac7c24ce27134cd3794494b198",
+      "bag_sha256": {
+        "metadata.yaml": "0d583f3291608eca9355349af8a3c20d52a7d8be8acc9ed2886f4ceedd26dbf5",
+        "labbot-dataset_hospital-motion.json.tf.bag_0.db3": "9183205a23094a74446cde2a75ff21bd3fcef56b3f5f4fe142dfac1d746af593"
+      },
+      "clock": {
+        "commands": 1267,
+        "first_command_ns": 1798329552731245004,
+        "last_command_ns": 1798329617355450778,
+        "clock_messages": 3231,
+        "first_clock_ns": [
+          1798329552739216817,
+          8283999999
+        ],
+        "last_clock_ns": [
+          1798329617350100571,
+          72884000000
+        ],
+        "sim_s": 64.600000001,
+        "wall_s": 64.610883754,
+        "rtf": 0.9998315492318378,
+        "max_clock_gap_s": 0.035919529
+      }
+    },
+    {
+      "map": "dataset_hospital",
+      "robot": "bumperbot",
+      "recorded": "2026-12-27T01:03:54.691913+01:00",
+      "mission": {
+        "steps": {
+          "cancel_a": {
+            "sent": true,
+            "travelled_before_cancel_m": 1.002,
+            "finished_before_cancel": false,
+            "outcome": "canceled",
+            "stopped": true,
+            "stop_sim_s": 0.08,
+            "passed": true
+          },
+          "resume_a": {
+            "outcome": "succeeded",
+            "wall_s": 108.0,
+            "settled_sim_second": true,
+            "final_pose_estimate_xy": [
+              7.613,
+              16.209
+            ],
+            "final_error_estimate_m": 0.055,
+            "final_yaw_estimate_deg": 29.83,
+            "final_yaw_error_estimate_deg": 1.67,
+            "final_truth_xy": [
+              7.693,
+              16.206
+            ],
+            "truth_age_wall_s": 0.001,
+            "final_truth_yaw_deg": 30.88,
+            "final_error_truth_m": 0.062,
+            "final_yaw_error_truth_deg": 2.71,
+            "passed": true
+          },
+          "near_obstacle_b": {
+            "outcome": "succeeded",
+            "wall_s": 72.9,
+            "settled_sim_second": true,
+            "final_pose_estimate_xy": [
+              7.288,
+              12.612
+            ],
+            "final_error_estimate_m": 0.072,
+            "final_yaw_estimate_deg": -96.62,
+            "final_yaw_error_estimate_deg": -0.96,
+            "final_truth_xy": [
+              7.411,
+              12.64
+            ],
+            "truth_age_wall_s": 0.001,
+            "final_truth_yaw_deg": -96.05,
+            "final_error_truth_m": 0.184,
+            "final_yaw_error_truth_deg": -0.38,
+            "passed": true
+          }
+        },
+        "seed": 1,
+        "stack_ready_wall_s": 12.9,
+        "start": [
+          0.55,
+          12.449
+        ],
+        "goal_a": {
+          "x": 7.650000331550837,
+          "y": 16.25000079497695,
+          "path_m": 11.38700593818848,
+          "straight_m": 8.053152533297846,
+          "detour": true
+        },
+        "goal_b": {
+          "x": 7.250000325590372,
+          "y": 12.550000739842652,
+          "path_from_a_m": 3.86568548255244,
+          "clearance_m": 0.4000000059604645
+        },
+        "body": null,
+        "motion_source": "/odom/ground_truth",
+        "motion_forward_m": 14.703,
+        "motion_reverse_m": 0.0,
+        "motion_heading_travel_rad": 7.79,
+        "passed": true,
+        "trace": "/workspace/molar/robot_lab_runtime/p4-engine-20261226/implicit/bumperbot-dataset_hospital-motion.json.trace.json"
+      },
+      "reuse_counts": [
+        4591,
+        9593,
+        14595,
+        19597,
+        24599,
+        29601,
+        34607,
+        39609,
+        44611,
+        49615,
+        54617,
+        59619,
+        64621,
+        69625,
+        74627,
+        79629,
+        84631,
+        89633,
+        94629,
+        99641
+      ],
+      "raw": "/workspace/molar/robot_lab_runtime/p4-engine-20261226/implicit/bumperbot-dataset_hospital-motion.json",
+      "raw_sha256": "a55504b9f4ac43e481cb7fce4836d11665f6d4bc1471564875dd33913b73d3ae",
+      "launch_sha256": "e0dea988bd8f6c394796eef00d143cce00b50211cf91fa4396a2cd9f6ade9e9c",
+      "bag_sha256": {
+        "metadata.yaml": "f22d8b72ca85762859a3f281047d0327c31d8ca8100ceaec288f7dc569cfcfad",
+        "bumperbot-dataset_hospital-motion.json.tf.bag_0.db3": "756e1b4f040e21adcfaccefdb08af236ba67add83d0881eebd02a1ea0432399e"
+      },
+      "clock": {
+        "commands": 3789,
+        "first_command_ns": 1798329643029655246,
+        "last_command_ns": 1798329833542470766,
+        "clock_messages": 9525,
+        "first_clock_ns": [
+          1798329643047098619,
+          7683999999
+        ],
+        "last_clock_ns": [
+          1798329833527251928,
+          198164000000
+        ],
+        "sim_s": 190.480000001,
+        "wall_s": 190.480153309,
+        "rtf": 0.9999991951497449,
+        "max_clock_gap_s": 0.043006169
+      }
+    }
+  ]
+}

@@ -124,7 +124,7 @@ Work top to bottom. Each line links to its task.
 | Order | Task | Remaining implementation (short) | State |
 |---|---|---|---|
 | I0 | [R14.2](#r142--elephant-robotics-myagv-pro) myAGV Pro | Done: Gazebo source variant plus portable roller variant driving in MuJoCo, PyBullet and Isaac; Nav2 measured in Gazebo and PyBullet | implemented |
-| I0a | [R14.3](#r143--elephant-myagv-pro-mobile-manipulator) Elephant mobile manipulator | F100 short-block GUI delivery measured in Display on all four simulators and Navigation on MuJoCo and PyBullet. Both Navigation workflows hand off to direct docking. Both open-room camera deliveries used beam AMCL. MuJoCo laser docking completed in both rooms with verified withdrawal. PyBullet delivered in the open room with map approach and laser docking. MuJoCo delivered the short can on two revisions, including scan-based placement. PyBullet delivered it once. Gazebo lost the can during lift. Expand coverage across backends ([results](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-navigation-delivery)) | partial |
+| I0a | [R14.3](#r143--elephant-myagv-pro-mobile-manipulator) Elephant mobile manipulator | F100 short-block GUI delivery measured in Display on all four simulators and Navigation on MuJoCo and PyBullet. Both Navigation workflows hand off to direct docking. Both open-room camera deliveries used beam AMCL. MuJoCo laser docking completed in both rooms with verified withdrawal. PyBullet delivered in the open room with map approach and laser docking. MuJoCo delivered the short can on two revisions, including scan-based placement. PyBullet Navigation delivered it once and lost it on repeat. Isaac and PyBullet Display delivered it. Gazebo lost the can during lift. Expand coverage across backends ([results](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#pybullet-navigation-delivery)) | partial |
 | I0b | [R14.4](#r144--contributor-integration-course) Integration guide chapters | Done 2026-11-13: beginner course part 2 (chapters 9–12) in docs/learn and the GUI docs library; clean-host walkthrough remains | implemented |
 | I1 | [R13.2](#r132--vacuum-carpets-and-mopping) Vacuum carpets and mopping | Done 2026-11-10 (Gazebo mop + rug run passes) | implemented |
 | I2 | [R13.3](#r133--vacuum-camera-obstacle-recognition) Vacuum camera obstacles | Done-when met (ideal and learned). 11-17 retrain 3 installed (fewer pet/cable false positives, pet recall 54 → 60 %); learned zone job passes again (0 contacts, 0.286 m). 12-07: the remaining sock false positives were part boxes of real socks (localisation, none phantom); a compact-class part-box rule cuts them 6 → 1 and 17 → 6 on held-out sets, learned mission 2/2 ([round](docs/status/evidence/r133-part-boxes-2026-12-07/README.md)); repeats/held-out room are V1 | implemented |
@@ -145,7 +145,7 @@ Work top to bottom. Each line links to its task.
 | I15 | [R3.6](#r36--external-robot-assets-in-normal-launch) Assets | 2026-12-24: Barkour v0/vB and ROBOTIS OP3 walk with policies trained in this lab, ToddlerBot 2XC with its project's policy, 12/12 screens without a fall ([round](docs/status/evidence/r36-last-walkers-2026-12-24/README.md)); 2026-12-23: Spot and ANYmal B/C walk with NVIDIA's Isaac Lab policies ([round](docs/status/evidence/r36-isaaclab-policies-2026-12-23/README.md)); Adam Lite and Fourier N1 walk with vendor policies, a soccer robot drives and two drones fly with lab controllers ([round](docs/status/evidence/r36-native-motion-2026-12-23/README.md)); Apollo, Berkeley Humanoid, Go1, G1 and Booster T1 walk with published MuJoCo Playground policies, 15/15 screens without a fall ([round](docs/status/evidence/r36-playground-policies-2026-12-23/README.md)); 2026-11-18: Kinova Jaco 2 gets lab servos (continuous joints with a declared source range; out-of-range zeros spawn at home); MuJoCo screen passes, PyBullet joint 4 overshot until the source-mass fix (P9, 12-23: 3/3) (display-only 65 → 64); 2026-11-18: KUKA iiwa and both Valkyrie forearms also get lab servos (display-only 69 → 66; R2 refused: placeholder hand limits); 2026-11-18: robot_assets ANYmal walks with a policy trained in a legged_gym template (MuJoCo 2/2 drive screens; display-only 66 → 65); 2026-11-17: UR10, UR5, YuMi controllable with declared lab servos (display-only 73 → 69); 2026-11-15: vendor policies for Booster T1 and Unitree G1/H1/H1_2, controllable siblings named, license/mesh audit (114/163 ok). 2026-12-26 (implemented, screens queued): Cassie walks with a published policy; PR2 arms and R2 upper bodies get lab servos (display-only 64 → 59). EVE R3 and the PR2 get driven variants. Valkyrie moves its joints while hanging by the pelvis (59 → 58). Local Fetch and Ginger arm adapters await motion screens. See R3.6. | partial |
 | I16 | [R6.5](#r65--world-to-occupancy-generation) / [R6.6](#r66--external-world-library) / [R6.2](#r62--dynamic-and-sensor-disturbance-cases) Worlds | 2026-11-17: `<polyline>` geometry supported, polylines world installed (20/20 example scenes); upper floors covered by `--height` slicing. 2026-11-15: fixture review of 100 Gazebo examples, Fuel licences, 16 worlds with grids, actor collisions. Missions in new world classes are V9 | implemented |
 | I17 | [R11](#r11--molar--probot-l-family) MOLAR | CELISCA route and transfer measured; transfer on all four backends. Unladen native and Open-RMF lift round trips pass. Loose cargo and Fleet GUI option implemented; 0.5 kg loaded boarding measured; 12-07: the loaded Open-RMF lift ride and return 3/3 (box retained in every sample, 3.0 m travel, drift at most 8.6 mm) and the unladen trip repeated 3/3; the cargo-loss response 3/3 (fault latched in 0.6–0.9 s, stopped in 1.0–1.2 s, 0.07 m travel); the RMF round trip with a parked Bumperbot peer in the fleet 2/2. 12-08: two robots taking the Open-RMF lift in turn 3/3 after a fleet landing gate and an RMF start-of-path skip; 12-09: mounted sensors from the manufacturer's technical description (front scan plane 12 cm, the fitted reverse scanner at 8 cm on `/scan_rear` in Gazebo over its unobstructed ±60°, both costmaps observing it); CELISCA mission 3/3 and the Bumperbot regression run pass ([round](docs/status/evidence/r11-molar-sensors-2026-12-09/README.md)); extrinsics from CAD and the manual, a physical survey remains | implemented |
-| I18 | [P4](#p4--mujoco-large-world-speed) MuJoCo speed | [Private engine comparison](docs/status/evidence/p4-static-flex-2026-12-26/README.md) matched two 1,600-step Labbot replays. Both robots reported 1.000 RTF at rest on CELISCA floor 1 and hospital. Moving missions 3/4. Check Labbot turning in the hospital. | partial |
+| I18 | [P4](#p4--mujoco-large-world-speed) MuJoCo speed | [Private engine comparison](docs/status/evidence/p4-static-flex-2026-12-26/README.md) matched two 1,600-step Labbot replays. Both robots reported 1.000 RTF at rest on CELISCA floor 1 and hospital. Moving missions 3/4 with mesh reuse alone and 4/4 with implicitfast. Check same-integrator contacts and strict RTF. | partial |
 | I19 | [R7](#r7--algorithm-breadth) Algorithms | 2026-11-14: Gazebo `sim_seed` (300/300 repeat), sensor-fault relay on all backends, 78 per-method ledger records (9 corrected, 8 noted mismatches) | implemented |
 | I20 | [R9.1](#r91--provenance-licenses-and-clean-host-reproduction) Provenance | 2026-11-14: PX4 checkout + 25 submodules and all vendor sources scanned from their license files; 7 trees without license files listed for review | implemented |
 
@@ -333,7 +333,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     its continuous rolls, which now use velocity control. Ginger supplies
     no limits, so the separate lab model has explicit travel, rate and
     torque limits. Require motion, Stop and watchdog screens before
-    enabling each backend. Source redistribution remains unresolved.
+    enabling each backend. [Six partial runs](docs/status/evidence/r36-local-arm-bench-2026-12-27/README.md)
+    qualified neither variant. Repeat with the revised Stop and watchdog
+    checks and mounted models. Source redistribution remains unresolved.
     The other five are R2 inspection entries with placeholder joint
     efforts. Kinova already has [measured control](docs/status/evidence/r36-kinova-2026-11-18/README.md).
 - **How to do it:**
@@ -2501,7 +2503,11 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   The GUI shows the lateral correction. The qualifier checks both arm plans
   against the scans. [MuJoCo delivered the can in 228.63 s](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#two-table-pickup-and-scan-based-placement).
   [MuJoCo repeated the delivery with calibrated height](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#calibrated-height)
-  in 227.95 s. PyBullet still needs the calibration run.
+  in 227.95 s. PyBullet lost contact during Navigation recovery on repeat.
+  Its loaded Nav2 goal now waits and replans once. Repeat pending.
+- **[Short can in Display](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#short-can-across-simulators-on-december-27).**
+  Isaac and PyBullet delivered and withdrew. MuJoCo stopped on stale
+  feedback. The controller now waits for a new state after planning.
 - **Harmonic short can.** [The December 26 Display run](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#harmonic-short-can)
   lost right pad contact on lift. The controller now meters the can grip
   separately and allows extra travel only with both pads loaded.
@@ -2509,7 +2515,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   stopped before closure. Tool sampling now continues between joint
   settle events while the final target is held. A stable 10.01 mm tool
   offset then exceeded the 8 mm correction limit. The can planner now
-  rotates the arm model with the measured chassis tilt. Repeat pending.
+  rotates the arm model with the measured chassis tilt. Alignment reached
+  1.16 mm, then bilateral contact failed during lift. Repeat at 0.10 rad/s.
 - **Remaining implementation:** address failures in localized delivery,
   extend can pickup across backends and reduce simulator dependence in
   arm alignment and custody monitoring.
@@ -2616,9 +2623,11 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   map. The hospital run included 4,139 mesh contact records.
 - **[Moving missions](docs/status/evidence/p4-static-flex-2026-12-26/README.md#moving-navigation-at-62f45550).**
   Three of four passed at 0.998911–1.000001 RTF. EGL cleanup errors were
-  absent. Labbot aborted both goals in the hospital. Compare wheel
-  integration with the same controller, route and launch options. The
-  strict minimum clock target remains open.
+  absent. Labbot aborted both goals in the hospital.
+- **[Implicit wheel integration](docs/status/evidence/p4-static-flex-2026-12-26/README.md#wheel-integration-and-moving-missions-at-d0f1c8f4).**
+  Both robots passed both maps on seed 1 at 0.999832–0.999999 RTF.
+  Both GUI options are experimental. Compare contacts with and without
+  reuse under implicitfast. The strict minimum clock target remains open.
 - **Done when:** RTF ≥ 1 on the large worlds, with the same contacts.
 
 ---

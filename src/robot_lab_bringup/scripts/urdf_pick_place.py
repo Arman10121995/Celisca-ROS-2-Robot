@@ -1542,6 +1542,14 @@ class PickPlace(Node):
         task['plan']['pose_sources'][phase + '_base'] = 'table laser x/y/yaw, ' + source
         return x, y, height, yaw
 
+    def _stage_rate(self, task, stage):
+        if stage != 'lift' or not self.mobile:
+            return RATE
+        cap = self.mobile.get('lift_rate_by_object', {}).get(task['object'], RATE)
+        if type(cap) not in (float, int) or not 0. < cap <= RATE:
+            raise ValueError('Lift rate must be positive and within the arm rate limit')
+        return cap
+
     def _plan_arm(self, task, phase, *, reapproach=False):
         """Plan an arm phase from the measured arm, base and object."""
         from robot_lab_mujoco.arm_pick_place import (
@@ -1639,14 +1647,15 @@ class PickPlace(Node):
             task['plan'].update(place_centre=planned['place_centre'], place_orientation=planned['place_orientation'])
         stages = []
         for stage in planned['stages']:
-            targets = synchronised(stage['waypoints'], previous, RATE, PERIOD, self.rate_caps)
+            targets = synchronised(stage['waypoints'], previous, self._stage_rate(task, stage['stage']),
+                                   PERIOD, self.rate_caps)
             previous = dict(stage['waypoints'][-1])
             stages.append(dict(name=stage['stage'], targets=targets,
                                fingers={n: v for n, v in stage['fingers'].items() if n in self.finger_masters},
                                finger_goal=stage['fingers']))
         task.update(stages=stages, index=0, step=0, scene=scene, obj=obj, stage=stages[0]['name'],
                     stage_started=_now(), stage_started_sim=self._drive_clock())
-        if self.steady_command_timer:
+        if self.steady_command_timer or (self.workcell_rgbd and self.mobile):
             # Planning blocks this node's executor. Require new feedback
             # before sending any of the route built from the earlier pose.
             # Compare motion across the planning interval in one frame,
@@ -1861,7 +1870,7 @@ class PickPlace(Node):
         lift, closed = plan_pick_lift(scene, goal, obj, target, rotation, task['plan']['grasp_width_m'], task['lift'])
         continuation = []
         for stage, waypoints, fingers in (('align_grasp', align, opened), ('close', [goal], closed), ('lift', lift, closed)):
-            targets = synchronised(waypoints, current, RATE, PERIOD, self.rate_caps)
+            targets = synchronised(waypoints, current, self._stage_rate(task, stage), PERIOD, self.rate_caps)
             continuation.append(dict(name=stage, targets=targets,
                                      fingers={n: fingers[n] for n in self.finger_masters}, finger_goal=fingers))
             current = waypoints[-1]
@@ -2444,6 +2453,14 @@ class PickPlace(Node):
             if not phase.get('carrying'):
                 self._set_footprint(None)
             goal = self.nav_action.Goal()
+            if phase.get('carrying') and (getattr(self, 'mobile', None) or {}).get('loaded_wait_and_replan'):
+                from ament_index_python.packages import get_package_share_directory
+                tree = (Path(get_package_share_directory('robot_lab_navigation')) /
+                        'behavior_tree' / 'loaded_navigation_wait_and_replan.xml')
+                if not tree.is_file():
+                    return self._finish('failed', 'Loaded Nav2 behavior tree is missing. Rebuild robot_lab_navigation.')
+                goal.behavior_tree = str(tree)
+                task['plan']['loaded_behavior_tree'] = tree.name
             goal.pose.header.frame_id = 'map'
             goal.pose.header.stamp = self.get_clock().now().to_msg()
             goal.pose.pose.position.x, goal.pose.pose.position.y = float(target['x']), float(target['y'])

@@ -54,28 +54,29 @@ def world(path):
     return model, hashlib.sha256(xml.encode()).hexdigest()
 
 
-def _wheel_channels(model):
-    """Match the two Labbot actuators in a complete ROS bridge scene."""
+def _wheel_channels(model, robot="labbot"):
+    """Match two differential drive actuators in a complete ROS bridge scene."""
+    joint_pattern = {'labbot': 'labbot_{}_wheel_joint', 'bumperbot': 'wheel_{}_joint'}[robot]
     channels = []
     for side in ('left', 'right'):
-        joint = model.joint(f'labbot_{side}_wheel_joint')
+        joint = model.joint(joint_pattern.format(side))
         motors = np.flatnonzero((model.actuator_trnid[:, 0] == joint.id)
                                 & (model.actuator_trntype == mujoco.mjtTrn.mjTRN_JOINT))
         if len(motors) != 1:
             raise ValueError(f'Expected one velocity actuator for {joint.name}')
         channels.append((int(motors[0]), int(model.jnt_bodyid[joint.id])))
     if model.jnt_type[0] != mujoco.mjtJoint.mjJNT_FREE or model.nu != 2:
-        raise ValueError('Expected Labbot with a free base and two wheel motors')
+        raise ValueError(f'Expected {robot} with a free base and two wheel motors')
     return channels
 
 
-def compare(model, steps, spawn=None):
+def compare(model, steps, spawn=None, robot='labbot'):
     baseline, candidate = mujoco.MjData(model), mujoco.MjData(model)
     reuse = StaticFlexStep(mujoco, model, candidate)
     culling = StaticFlexCulling(model, baseline)
     timings = [[], []]
     contacts = 0
-    wheels = _wheel_channels(model) if spawn is not None else []
+    wheels = _wheel_channels(model, robot) if spawn is not None else []
     wheel_steps, travel = np.zeros((2, 2), dtype=int), [0., 0.]
     half = steps // 2
     for i in range(steps):
@@ -108,7 +109,7 @@ def compare(model, steps, spawn=None):
         contacts += np.count_nonzero(np.any(baseline.contact.flex >= 0, axis=1)) if baseline.ncon else 0
         if wheels and baseline.time > .5:
             if abs(baseline.qpos[3])**2 + abs(baseline.qpos[6])**2 < .95:
-                raise RuntimeError(f'Labbot tipped on step {i}')
+                raise RuntimeError(f'{robot} tipped on step {i}')
             if start_xy is None:
                 start_xy = baseline.qpos[:2].copy()
             travel[segment] = max(travel[segment], float(np.linalg.norm(baseline.qpos[:2]-start_xy)))
@@ -131,9 +132,9 @@ def compare(model, steps, spawn=None):
         raise RuntimeError(f'Insufficient wheel contacts {wheel_steps} or motion {travel}')
     if (not wheels and not contacts) or reuse.reused != steps-2:
         raise RuntimeError(f'Expected flex contacts and {steps-2} reuse calls, saw {contacts} and {reuse.reused}')
-    robot = dict(robot='labbot', spawn=spawn, wheel_contact_steps=wheel_steps.tolist(), peak_travel_m=travel,
+    metadata = dict(robot=robot, spawn=spawn, wheel_contact_steps=wheel_steps.tolist(), peak_travel_m=travel,
                  timestep_s=model.opt.timestep) if wheels else {}
-    return dict(**robot, steps=steps, reuse_calls=reuse.reused, flex_contacts=int(contacts),
+    return dict(**metadata, integrator=int(model.opt.integrator), steps=steps, reuse_calls=reuse.reused, flex_contacts=int(contacts),
                 baseline_median_ms=statistics.median(timings[0])/1e6,
                 reuse_median_ms=statistics.median(timings[1])/1e6)
 
@@ -142,26 +143,36 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('world', type=Path)
     parser.add_argument('--steps', type=int, default=400)
-    parser.add_argument('--labbot-spawn', nargs=4, type=float, metavar=('X', 'Y', 'Z', 'YAW'),
-                        help='Use a complete bridge XML dump including Labbot instead of adding a sphere')
+    spawns = parser.add_mutually_exclusive_group()
+    for robot in ('labbot', 'bumperbot'):
+        spawns.add_argument(f'--{robot}-spawn', nargs=4, type=float, metavar=('X', 'Y', 'Z', 'YAW'),
+                            help=f'Use a complete bridge XML dump including {robot} instead of adding a sphere')
+    parser.add_argument('--implicit-wheels', action='store_true',
+                        help='Use implicitfast for both sides of a robot comparison, as in the launch option')
     parser.add_argument('--register', action='store_true',
                         help='Offer this private engine and world in the GUI after a successful sphere comparison')
     args = parser.parse_args()
-    if args.register and args.labbot_spawn is not None:
+    robot = 'bumperbot' if args.bumperbot_spawn is not None else 'labbot'
+    spawn = args.bumperbot_spawn or args.labbot_spawn
+    if args.implicit_wheels and spawn is None:
+        parser.error('Implicit wheel integration requires a robot spawn')
+    if args.register and spawn is not None:
         parser.error('Register the original world XML using the sphere comparison')
     if args.steps < 8:
         parser.error('Use at least eight steps')
-    if args.labbot_spawn is None:
+    if spawn is None:
         model, digest = world(args.world)
     else:
-        if not np.isfinite(args.labbot_spawn).all():
+        if not np.isfinite(spawn).all():
             parser.error('Spawn must be finite')
         model = mujoco.MjModel.from_xml_path(str(args.world))
         configure_world_midphase(model, 'auto')
+        if args.implicit_wheels:
+            model.opt.integrator = int(mujoco.mjtIntegrator.mjINT_IMPLICITFAST)
         digest = hashlib.sha256(args.world.read_bytes()).hexdigest()
     result = dict(world=str(args.world), version=mujoco.mj_versionString(),
                   xml_sha256=digest, flex_elements=model.nflexelem,
-                  **compare(model, args.steps, args.labbot_spawn))
+                  **compare(model, args.steps, spawn, robot))
     if args.register:
         from robot_lab_utils.static_flex_registry import register
         register(args.world, result)

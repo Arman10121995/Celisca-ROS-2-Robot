@@ -93,6 +93,13 @@ run command. Switching to an unsupported choice clears it. If the engine,
 XML or any linked mesh has changed, repeat registration or clear the
 checkbox to use standard stepping. Only the simulator process gets the private library path.
 
+**Stabilize MuJoCo wheel speed (experimental)** adds
+`implicit_wheels:=true` for these two robots. You can use this option
+independently of mesh reuse. It changes how MuJoCo integrates the entire
+model, so record the selection when comparing runs. Use both boxes to
+repeat the [four Navigation missions](../status/evidence/p4-static-flex-2026-12-26/README.md#wheel-integration-and-moving-missions-at-d0f1c8f4).
+Switching away from these robots or MuJoCo clears wheel stabilization.
+
 ## Configure, review, then control
 
 Choose **Run a robot** (the underlying Launch workspace).

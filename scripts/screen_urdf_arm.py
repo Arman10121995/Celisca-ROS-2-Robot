@@ -28,6 +28,53 @@ from std_msgs.msg import Empty, String
 from std_srvs.srv import Trigger
 
 
+def travel_targets(home, step, low, high, *, prefer_travel=False):
+    """For a measured bench trial start toward the side with room to move."""
+    targets = [max(low, min(high, home + sign * step)) for sign in (1, -1)]
+    if prefer_travel and abs(targets[0] - home) < abs(targets[1] - home) - 1e-9:
+        targets.reverse()
+    return targets
+
+
+class ScreenIdentity:
+    """Track one model across the two intentional revocations of command authority."""
+
+    REASONS = {
+        'stop': {'stopped; holding measured positions', 'Stop requested; plan revoked'},
+        'watchdog': {'heartbeat absent; holding measured articulation'},
+    }
+
+    def __init__(self, model):
+        self.model = model
+        self.current = None
+        self.expected = None
+        self.changes = {}
+
+    def expect(self, event):
+        if not self.current or self.expected or event not in self.REASONS or event in self.changes:
+            raise RuntimeError('Invalid Stop or watchdog sequence')
+        self.expected = event
+
+    def observe(self, state):
+        generation = state.get('plant_id')
+        if not generation or state.get('model_sha256') != self.model:
+            raise RuntimeError('Unexpected articulation model or missing plant ID')
+        if self.current is None:
+            self.initial = self.current = generation
+        elif generation != self.current:
+            reason = state.get('status')
+            if (self.expected is None or reason not in self.REASONS[self.expected]
+                    or not state.get('holding') or state.get('fault')
+                    or generation == self.initial or generation in self.changes.values()):
+                raise RuntimeError('Unexpected arm plant change during screen')
+            self.changes[self.expected] = self.current = generation
+            self.expected = None
+
+    def require_transition(self):
+        if self.expected:
+            raise RuntimeError(f'Missing command revocation after {self.expected}')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--delta', type=float, default=0.5)
@@ -48,15 +95,20 @@ def main():
     stop = node.create_client(Trigger, '/molar/articulation/stop')
     beating = [True]
     last_beat = [0.0]
+    identity = ScreenIdentity(args.expect_model_sha256) if args.expect_model_sha256 else None
 
     def spin(seconds):
         end = time.monotonic() + seconds
         while time.monotonic() < end:
             rclpy.spin_once(node, timeout_sec=0.02)
-            if args.expect_model_sha256 and state.get('initialized'):
-                if (state.get('model_sha256') != args.expect_model_sha256
-                        or state.get('plant_id') != report.get('plant_id', state.get('plant_id'))):
-                    raise RuntimeError('Arm plant changed during screen')
+            if identity and state.get('initialized'):
+                try:
+                    identity.observe(state)
+                except RuntimeError as error:
+                    report.update(error=str(error), expected_event=identity.expected,
+                                  observed_status=state.get('status'), observed_id=state.get('plant_id'))
+                    save_progress()
+                    raise
             if beating[0] and time.monotonic() - last_beat[0] > 0.1:
                 heartbeat.publish(Empty())
                 last_beat[0] = time.monotonic()
@@ -85,7 +137,8 @@ def main():
         if state.get('model_sha256') != args.expect_model_sha256:
             print(json.dumps(dict(error='unexpected articulation model', passed=False)))
             return 1
-        report.update(model_sha256=state['model_sha256'], plant_id=state['plant_id'])
+        report.update(model_sha256=state['model_sha256'], plant_id=state['plant_id'],
+                      revocations=identity.changes)
     joints = [n for n, c in channels().items() if c.get('mode') == 'position' and not c.get('coupled')]
     # The measured start, inside the limits: a joint settled a hair past its
     # limit (a Valkyrie finger at -1e-6 rad on a 0 rad stop) would otherwise
@@ -131,14 +184,15 @@ def main():
         lo, hi = channels()[name]['limits']
         m = margin(lo, hi)
         step = min(args.delta, 0.5 * (hi - lo))
-        target = max(lo + m, min(hi - m, home[name] + step))
+        target, alternate = travel_targets(home[name], step, lo + m, hi - m,
+                                           prefer_travel=identity is not None)
         out = move(name, target)
         back = move(name, home[name])
         phase = dict(joint=name, out=out, back=back)
         if out['settled_s'] is None and back['settled_s'] is not None:
             # Blocked in that direction (floor, own body): the servo is tested the other way.
             phase['blocked_direction'] = dict(target=round(target, 4), reached=out.get('final'))
-            target = max(lo + m, min(hi - m, home[name] - step))
+            target = alternate
             out = phase['out'] = move(name, target)
             back = phase['back'] = move(name, home[name])
         # Settled means reached and then kept within twice the tolerance for a second.
@@ -179,39 +233,60 @@ def main():
         report['rate_phases'].append(dict(joint=name, commanded=rate, forward=round(forward, 4), stopped=round(still, 4),
                                           backward=round(backward, 4), stopped_again=round(rest, 4), passed=passed))
 
+        save_progress()
+
     # Stop part-way through a long move: the joint must hold where it is.
     # The joint with the widest range gives the longest move.
     name = max(joints, key=lambda n: channels()[n]['limits'][1] - channels()[n]['limits'][0])
     lo, hi = channels()[name]['limits']
     m = margin(lo, hi)
-    far = max(lo + m, min(hi - m, home[name] + 1.5))
+    far, _ = travel_targets(home[name], 1.5, lo + m, hi - m, prefer_travel=identity is not None)
+    start = channels()[name]['measured']
     send({name: far})
     spin(0.6)
+    before_stop = channels()[name]['measured']
     stop.wait_for_service(timeout_sec=5.0)
+    if identity:
+        identity.expect('stop')
     future = stop.call_async(Trigger.Request())
     spin(0.5)
     held = channels()[name]['measured']
     spin(2.0)
     drift = abs(channels()[name]['measured'] - held)
-    stop_ok = bool(future.done() and drift < 0.02 and abs(held - far) > 0.1)
-    report['stop'] = dict(joint=name, held_at=round(held, 4), target_was=round(far, 4),
+    if identity:
+        identity.require_transition()
+    stop_ok = bool(future.done() and not future.exception() and future.result().success and drift < 0.02 and abs(held - far) > 0.1)
+    if identity:
+        stop_ok &= math.copysign(1., far-start) * (before_stop-start) > .005
+    report['stop'] = dict(joint=name, start=start, before_stop=before_stop,
+                          held_at=round(held, 4), target_was=round(far, 4),
                           drift_after_rad=round(drift, 4), passed=stop_ok)
     ok &= stop_ok
+    save_progress()
     # Withhold the heartbeat during a long move: the plant must hold short of the target.
     spin(0.5)
     start = channels()[name]['measured']
     goal = lo + m if start - lo > hi - start else hi - m     # the far end of the range
     send({name: goal})
     spin(0.4)
+    before_timeout = channels()[name]['measured']
+    if identity:
+        identity.expect('watchdog')
     beating[0] = False
     spin(1.0)
     held = channels()[name]['measured']
     spin(2.0)
     drift = abs(channels()[name]['measured'] - held)
+    if identity:
+        identity.require_transition()
     watchdog_ok = drift < 0.02 and abs(held - goal) > 0.3
-    report['watchdog'] = dict(joint=name, held_at=round(held, 4), target_was=round(goal, 4), drift_after_rad=round(drift, 4),
+    if identity:
+        watchdog_ok &= math.copysign(1., goal-start) * (before_timeout-start) > .005
+    report['watchdog'] = dict(joint=name, start=start, before_timeout=before_timeout,
+                              held_at=round(held, 4), target_was=round(goal, 4), drift_after_rad=round(drift, 4),
                               status=state.get('status'), passed=watchdog_ok)
     ok &= watchdog_ok
+    save_progress()
     beating[0] = True
     spin(0.5)
     for n in joints:          # leave the arm at its start pose

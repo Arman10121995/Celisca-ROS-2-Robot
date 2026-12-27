@@ -554,6 +554,7 @@ class SimulationLauncherGui(tk.Tk):
         self.native_mobile_var = tk.BooleanVar(value=False)
         self.experimental_assets_var = tk.BooleanVar(value=False)
         self.static_flex_var = tk.BooleanVar(value=False)
+        self.implicit_wheels_var = tk.BooleanVar(value=False)
         self.native_task_var = tk.StringVar(value='display')
         self.px4_camera_var = tk.BooleanVar(value=False)
         self.aerial_mapping_var = tk.BooleanVar(value=False)
@@ -973,6 +974,14 @@ class SimulationLauncherGui(tk.Tk):
             command=self._update_validation_and_command,
         )
         self.go2_policy_checkbox.grid(row=23, column=0, sticky="w", pady=(6, 0))
+        self.implicit_wheels_checkbox = ttk.Checkbutton(
+            advanced, text='Stabilize MuJoCo wheel speed (experimental)',
+            variable=self.implicit_wheels_var, command=self._update_validation_and_command)
+        self.implicit_wheels_checkbox.grid(row=44, column=0, sticky='w', pady=(6, 0))
+        self.implicit_wheels_checkbox.grid_remove()
+        add_tooltip(self.implicit_wheels_checkbox,
+                    'Integrate wheel velocity feedback with implicitfast. Tested in Navigation on '
+                    'CELISCA floor 1 and dataset hospital together with static mesh reuse.')
         self.static_flex_checkbox = ttk.Checkbutton(
             advanced, text='Reuse static MuJoCo meshes (experimental)',
             variable=self.static_flex_var, command=self._update_validation_and_command)
@@ -2663,6 +2672,15 @@ class SimulationLauncherGui(tk.Tk):
             if controls.fixture.get():
                 command = [part for part in command if not part.startswith('grasp_fixture:=')]
                 command.append('grasp_fixture:=true')
+        if hasattr(self, 'implicit_wheels_checkbox'):
+            if self.simulator_var.get() == 'mujoco' and self.robot_var.get() in ('labbot', 'bumperbot'):
+                self.implicit_wheels_checkbox.grid()
+            else:
+                self.implicit_wheels_checkbox.grid_remove()
+                self.implicit_wheels_var.set(False)
+            command = [arg for arg in command if not arg.startswith('implicit_wheels:=')]
+            if command and self.implicit_wheels_var.get():
+                command.append('implicit_wheels:=true')
         if hasattr(self, 'static_flex_checkbox'):
             from robot_lab_utils.static_flex_registry import available
             if available(self.simulator_var.get(), self.robot_var.get(), self.map_var.get()):
@@ -3071,6 +3089,7 @@ class SimulationLauncherGui(tk.Tk):
                         'enable_native_mobile': bool(self.native_mobile_var.get()),
                         'allow_experimental_assets': bool(self.experimental_assets_var.get()),
                         'static_flex_engine': bool(self.static_flex_var.get()),
+                        'implicit_wheels': bool(self.implicit_wheels_var.get()),
                         'native_task': self.native_task_var.get(),
                         'enable_native_articulation': bool(self.native_articulation_var.get()),
                         'native_arm_planning': bool(self.native_arm_planning_var.get()),
@@ -3107,6 +3126,7 @@ class SimulationLauncherGui(tk.Tk):
             'enable_native_mobile': bool(self.native_mobile_var.get()),
             'allow_experimental_assets': bool(self.experimental_assets_var.get()),
             'static_flex_engine': bool(self.static_flex_var.get()),
+            'implicit_wheels': bool(self.implicit_wheels_var.get()),
             'native_task': self.native_task_var.get(),
             'enable_native_articulation': bool(self.native_articulation_var.get()),
             'native_arm_planning': bool(self.native_arm_planning_var.get()),
@@ -3142,6 +3162,7 @@ class SimulationLauncherGui(tk.Tk):
         self.native_mobile_var.set(bool(options.get('enable_native_mobile', False)))
         self.experimental_assets_var.set(bool(options.get('allow_experimental_assets', False)))
         self.static_flex_var.set(bool(options.get('static_flex_engine', False)))
+        self.implicit_wheels_var.set(bool(options.get('implicit_wheels', False)))
         self.native_task_var.set(options.get('native_task', 'display'))
         self.native_articulation_var.set(bool(options.get('enable_native_articulation', False)))
         self.native_arm_planning_var.set(bool(options.get('native_arm_planning', False)))
@@ -3206,6 +3227,7 @@ class SimulationLauncherGui(tk.Tk):
             self.native_mobile_var.set(bool(cfg.get('enable_native_mobile', False)))
             self.experimental_assets_var.set(bool(cfg.get('allow_experimental_assets', False)))
             self.static_flex_var.set(bool(cfg.get('static_flex_engine', False)))
+            self.implicit_wheels_var.set(bool(cfg.get('implicit_wheels', False)))
             self.native_task_var.set(cfg.get('native_task', 'display'))
             self.gait_task_var.set(cfg.get('gait_task', 'gait'))
             self.gait_map_yaml_var.set(cfg.get('gait_map_yaml', ''))

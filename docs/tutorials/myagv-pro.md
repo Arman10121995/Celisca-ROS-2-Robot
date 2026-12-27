@@ -504,6 +504,16 @@ The 40 g can is 40 mm across and 90 mm tall. Its round lid is fitted
 as a circle. The tables and walls match the walled block room, so both
 use the same occupancy grid. The movable objects stay out of that grid.
 
+To try the can, select the experimental **Pro 630 F100** variant,
+**Display**, **PyBullet** or **Isaac**, and
+`mobile_fetch_lab_f100_can_walled`. In **Mobile arm**, use the RGB-D
+pose source, `fetch_can` and `drop_table`. Start the delivery and leave
+Drive idle through withdrawal. Check the task result after the base clears
+the table. Both backends [completed this sequence](../status/evidence/r143-pro630-f100-2026-11-20/README.md#short-can-across-simulators-on-december-27).
+For Navigation, the calibrated MuJoCo run above has the strongest evidence.
+PyBullet lost contact in the latest loaded recovery. Its updated controller
+will wait and replan once. Gazebo and MuJoCo Display retries are pending.
+
 ### Regenerate the workcells
 
 To regenerate the three walled fixtures from source and refresh the installed

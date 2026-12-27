@@ -30,7 +30,7 @@ def prepare(kind, backend, store, run):
     contract = URDFArticulation(servo, mounted, path)
     notes = ('Fixed-base laboratory controls on the local import. ' +
              ('Source motor limits. Three unbounded rolls use velocity commands. Wheels idle.'
-              if kind == 'fetch' else 'All 49 ranges, torques and speeds are simulation estimates.') +
+              if kind == 'fetch' else 'All 49 ranges, torques and speeds are simulation estimates. Zero inertias use mesh box estimates.') +
              ' Display only. No base drive or hardware interface. Model redistribution unreviewed.')
     profile = dict(name=name, package='robot_lab_robots', xacro=str(path), external_asset=True,
                    type='arm', asset_origin='extension', source_id=source['id'], source_entry=entry,
@@ -53,6 +53,12 @@ def prepare(kind, backend, store, run):
 def complete(report, model_hash, joints):
     """Require actual movement on every channel, including short finger slides."""
     if report.get('model_sha256') != model_hash or not report.get('plant_id') or report.get('passed') is not True:
+        return False
+    changes = report.get('revocations')
+    if not isinstance(changes, dict) or set(changes) != {'stop', 'watchdog'}:
+        return False
+    generations = [report['plant_id'], changes['stop'], changes['watchdog']]
+    if not all(isinstance(g, str) and g for g in generations) or len(set(generations)) != 3:
         return False
     positions = {n for n, s in joints.items() if s['mode'] == 'position'}
     rates = set(joints) - positions

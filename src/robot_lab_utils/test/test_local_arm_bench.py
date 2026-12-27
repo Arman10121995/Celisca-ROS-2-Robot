@@ -54,7 +54,10 @@ def test_installed_arm_can_stage_in_isolation(kind, tmp_path):
     assert path.is_relative_to(tmp_path) and fixed_to_world(path.read_text())
     contract = URDFArticulation(profile['articulation'], path.read_text(), path)
     assert contract.model_sha256 == receipt['model_sha256']
-    assert len(contract.joints) == (49 if kind == 'ginger' else 13)
+    # Every movable source joint except Fetch's two passive drive wheels.
+    movable = {j.attrib['name'] for j in ET.fromstring(before).findall('joint')
+               if j.attrib['type'] in ('revolute', 'prismatic', 'continuous')}
+    assert set(contract.joints) == movable - (set(WHEELS) if kind == 'fetch' else set())
     if kind == 'fetch':
         assert all(contract.joints[n]['mode'] == 'velocity' for n in ROLLS)
         assert not set(contract.joints).intersection(WHEELS)
@@ -66,11 +69,67 @@ def test_complete_requires_external_identity_all_motion_channels_and_watchdog():
     phase = dict(joint='slide', passed=True, out=dict(target=.025, final=.024, base_inhibited_seen=True),
                  back=dict(final=.001))
     rate = dict(joint='wrist', passed=True, forward=.2, backward=-.2, stopped=0., stopped_again=0.)
-    report = dict(passed=True, model_sha256='expected', plant_id='test', initial={'slide': 0.},
+    report = dict(passed=True, model_sha256='expected', plant_id='test', revocations=dict(stop='b', watchdog='c'),
+                  initial={'slide': 0.},
                   phases=[phase], rate_phases=[rate], stop=dict(passed=True), watchdog=dict(passed=True))
     assert complete(report, 'expected', joints)
-    for change in (dict(model_sha256='wrong'), dict(phases=[]), dict(rate_phases=[]), dict(watchdog={}),
+    for change in (dict(model_sha256='wrong'), dict(revocations={}),
+                   dict(revocations=dict(stop='b', watchdog='test')),
+                   dict(revocations=dict(stop='b', watchdog='b')), dict(phases=[]), dict(rate_phases=[]), dict(watchdog={}),
                    dict(rate_phases=[dict(rate, stopped=.2)]),
                    dict(phases=[dict(phase, out=dict(phase['out'], final=.005))]),
                    dict(phases=[dict(phase, back=dict(final=.022))])):
         assert not complete(dict(report, **change), 'expected', joints)
+
+
+def test_command_revocation_does_not_authorize_an_unrelated_plant():
+    pytest.importorskip('rclpy')
+    from screen_urdf_arm import ScreenIdentity
+
+    check = ScreenIdentity('model')
+    initial = dict(plant_id='a', model_sha256='model', holding=True)
+    check.observe(initial)
+    stopped = dict(initial, plant_id='b', status='stopped; holding measured positions')
+    with pytest.raises(RuntimeError):
+        check.observe(stopped)
+    check.expect('stop')
+    check.observe(initial)
+    with pytest.raises(RuntimeError):
+        check.require_transition()
+    for change in (dict(model_sha256='other'), dict(status='reset'), dict(fault='bad'), dict(holding=False)):
+        with pytest.raises(RuntimeError):
+            check.observe(dict(stopped, **change))
+    check.observe(stopped)
+    check.require_transition()
+    check.expect('watchdog')
+    watch = dict(stopped, plant_id='c', status='heartbeat absent; holding measured articulation')
+    with pytest.raises(RuntimeError):
+        check.observe(dict(watch, plant_id='a'))
+    check.observe(watch)
+    check.require_transition()
+    assert check.changes == {'stop': 'b', 'watchdog': 'c'}
+
+
+def test_ginger_replaces_only_zero_inertia_using_mesh_box(tmp_path):
+    import struct
+    from robot_lab_utils.local_arm_bench import _restore_zero_inertias
+
+    mesh = tmp_path / 'link.stl'
+    mesh.write_bytes(bytes(80) + struct.pack('<I12fH', 1, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0, 0, 3, 0))
+    root = ET.fromstring(f'''<robot><link name="tip">
+        <inertial><origin/><mass value="12"/><inertia ixx="0" iyy="0" izz="0"/></inertial>
+        <collision><origin/><geometry><mesh filename="{mesh}"/></geometry></collision>
+        </link><link name="other"><inertial><inertia ixx="1"/></inertial></link></robot>''')
+    _restore_zero_inertias(root)
+    assert root.find('link/inertial/inertia').attrib == dict(ixx='13', iyy='10', izz='5')
+    assert root.find("link[@name='other']/inertial/inertia").attrib == dict(ixx='1')
+
+
+def test_bench_exercises_real_travel_near_joint_stop():
+    pytest.importorskip('rclpy')
+    from screen_urdf_arm import travel_targets
+
+    # Ginger's finger started 0.011 rad above the positive target.
+    assert travel_targets(.211, .15, -.2, .2, prefer_travel=True) == pytest.approx((.061, .2))
+    assert travel_targets(0., .15, -.2, .2, prefer_travel=True) == [.15, -.15]
+    assert travel_targets(.211, .15, -.2, .2) == pytest.approx((.2, .061))

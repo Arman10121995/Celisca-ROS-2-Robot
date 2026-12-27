@@ -104,3 +104,39 @@ All four runs logged increasing reuse counts. None logged the earlier
 renderer or GL context destruction errors after the cleanup change.
 The separate joy_teleop shutdown warning remains. Three clocks measured
 slightly below 1. These runs cannot establish a strict minimum RTF of 1.
+
+## Wheel integration and moving missions at d0f1c8f4
+
+A [fixed-command replay](hospital-turns-2026-12-27.json) isolated the
+two wheel servos on Labbot in the hospital. The [replay script](turn.py)
+used the same private MuJoCo library, pose, static geometry reuse and
+2 ms step for both integrators. It ramped the wheel command to the
+equivalent of ±0.15 rad/s yaw and recorded the last 1,000 samples.
+
+| Integrator | Left turn | Right turn | Wheel speed standard deviation | Peak torque |
+|---|---:|---:|---:|---:|
+| Euler | +0.086 rad | −0.221 rad | 0.74–0.77 rad/s | 5 Nm |
+| implicitfast | +0.213 rad | −0.200 rad | 0.003–0.005 rad/s | <0.25 Nm |
+
+The smaller oscillations and reduced drift explain the choice of
+implicitfast for a repeat. The integrator changes the entire model's
+dynamics. Mesh reuse is a separate option. To reproduce the turn
+diagnostic, copy the script beside the original `dataset_hospital-1.xml`
+on the SSD, put the repository's `scripts` on PYTHONPATH and select the
+private library as in the build instructions.
+
+[Four headless Navigation runs](implicit-mission-clocks-2026-12-27.json)
+used seed 1 with `static_flex_engine:=true implicit_wheels:=true`.
+Clock windows include all pauses between first and last motion commands.
+Distances use the simulator's final base position.
+
+| World | Robot | RTF | Resume A | Near obstacle B | Mission |
+|---|---|---:|---:|---:|---|
+| CELISCA floor 1 | Labbot | 0.999979 | 0.112 m | 0.057 m | Pass |
+| CELISCA floor 1 | Bumperbot | 0.999977 | 0.042 m | 0.102 m | Pass |
+| Hospital | Labbot | 0.999832 | 0.105 m | 0.161 m | Pass |
+| Hospital | Bumperbot | 0.999999 | 0.062 m | 0.184 m | Pass |
+
+Each clock ratio was slightly below 1.0. These are single-seed navigation
+results. Contact comparison with and without mesh reuse at the same
+implicit integrator is pending for both robots on both maps.

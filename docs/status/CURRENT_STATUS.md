@@ -1,5 +1,17 @@
 # Current Robot Lab status
 
+December 27 Codex
+
+- **P4** [Labbot and Bumperbot passed four MuJoCo navigation missions](evidence/p4-static-flex-2026-12-26/README.md#wheel-integration-and-moving-missions-at-d0f1c8f4)
+  on CELISCA floor 1 and the dataset hospital with both experimental options.
+  The slowest moving clock ratio was 0.999832. Contact replays under implicitfast are pending.
+- **R14.3** [Isaac and PyBullet delivered the F100 can in Display](evidence/r143-pro630-f100-2026-11-20/README.md#short-can-across-simulators-on-december-27).
+  MuJoCo stopped after planning. Gazebo lost contact on lift. PyBullet Navigation lost
+  contact during recovery. Revised control paths await repeat runs.
+- **R3.6** [Fetch and Ginger had six incomplete trials](evidence/r36-local-arm-bench-2026-12-27/README.md).
+  The updated checker expects fresh command IDs at Stop and heartbeat expiry.
+  Both local registrations still require complete motion and safety results.
+
 December 27 Claude: **V13 the TurtleBots pass all 25 repeated missions; Husky passes 9 of 15.** The
 TurtleBot 3 and 4 needed more distance from obstacles, and with it every goal ended within 0.21 m (limit
 0.25 m). Husky passed 9 of 9 on MuJoCo, PyBullet and Isaac but 0 of 6 on Gazebo. There it turns about a point

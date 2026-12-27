@@ -1327,3 +1327,23 @@ def test_private_engine_selection_updates_preview_and_resets_on_world_change(app
         assert not app.static_flex_checkbox.grid_info()
         assert not app.static_flex_var.get()
         assert flag not in app._command()
+
+
+def test_implicit_wheels_selection_is_separate_and_clears_on_backend_change(app):
+    app.robot_var.set('labbot')
+    app.simulator_var.set('mujoco')
+    app.map_var.set('nav_empty')
+    app.mode_var.set('nav')
+    app._update_from_selection()
+    assert app.implicit_wheels_checkbox.grid_info()
+    flag = 'implicit_wheels:=true'
+    assert flag not in app._command()
+    app.implicit_wheels_checkbox.invoke()
+    assert app._command().count(flag) == 1
+    assert app._command() == shlex.split(app.command_var.get())
+    assert 'static_flex_engine:=true' not in app._command()
+    app.simulator_var.set('pybullet')
+    app._update_from_selection()
+    assert not app.implicit_wheels_checkbox.grid_info()
+    assert not app.implicit_wheels_var.get()
+    assert flag not in app._command()

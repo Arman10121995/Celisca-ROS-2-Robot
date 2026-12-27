@@ -718,8 +718,15 @@ controller code and import fingerprints only.
 
 | Variant | What moves | How motion is limited |
 |---|---|---|
-| `asset_fetch_bench` | Torso, head, seven arm joints and two fingers | Ten bounded position channels. Three continuous rolls use velocity commands within source speed and effort limits. Wheels remain idle. |
+| `asset_fetch_bench` | Torso, head, seven arm joints and two fingers | Nine bounded position channels. Three continuous rolls use velocity commands within source speed and effort limits. Wheels remain idle. |
 | `asset_ginger_bench` | 49 joints including back, neck, both arms and 28 finger joints | Separate simulated model with declared lab travel, torque and rate limits. The original joints lack those limits. |
+
+The [initial trials](status/evidence/r36-local-arm-bench-2026-12-27/README.md)
+ended before either variant qualified. Ginger's simulation adapter
+estimates missing inertia tensors from the source masses and the bounding
+boxes of the collision meshes. It adds reflected inertia for light fingers
+in PyBullet and joint armature in MuJoCo. MuJoCo excludes only the adjacent
+base and torso or knee pair on the welded mount. Floor contact remains active.
 
 The base is fixed 15 cm above the floor. Use **Display** and **nav_empty**.
 Once a backend has passed, reopen the GUI, choose the robot's fixed-base
@@ -747,7 +754,9 @@ a private registry, then launches the normal simulation. It checks the
 model hash before commanding the arm. Every position channel must move
 at least halfway to its target and return. Every continuous roll must
 turn both ways and stop. The existing settling, base interlock, Stop and
-lost-heartbeat checks must all pass as well. A failed trial leaves the
+lost-heartbeat checks must all pass as well. Stop and heartbeat loss
+must interrupt measured motion and each must issue a new command ID while
+the simulated arm holds position. A failed trial leaves the
 main registry unchanged. Each successful registration retains the original
 model as a separate variant under its family.
 

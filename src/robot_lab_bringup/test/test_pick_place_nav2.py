@@ -1607,3 +1607,27 @@ def test_launch_stop_finishes_between_callbacks_before_destroy(pick_place, monke
     node.destroy_node.side_effect = lambda: events.append('destroy')
     pick_place.main()
     assert events == ['returned', 'stopped', 'cancel', 'destroy', 'shutdown']
+
+
+def test_harmonic_can_lift_cap_applies_only_to_selected_payload(pick_place):
+    node = object.__new__(pick_place.PickPlace)
+    rates = {'fetch_can': .10}
+    node.mobile = {'lift_rate_by_object': rates}
+    task = dict(object='fetch_can')
+    assert node._stage_rate(task, 'lift') == .10
+    assert node._stage_rate(task, 'close') == pick_place.RATE
+    assert node._stage_rate(dict(object='fetch_block'), 'lift') == pick_place.RATE
+    for bad in (0., -.1, .6, True, math.nan):
+        rates['fetch_can'] = bad
+        with pytest.raises(ValueError):
+            node._stage_rate(task, 'lift')
+
+
+def test_loaded_recovery_only_waits_and_replans():
+    import xml.etree.ElementTree as ET
+    tree = ET.parse(Path(__file__).resolve().parents[2] /
+                    'robot_lab_navigation/behavior_tree/loaded_navigation_wait_and_replan.xml')
+    recovery = tree.find('BehaviorTree/RecoveryNode')
+    assert recovery.get('number_of_retries') == '1'
+    assert [n.tag for n in recovery] == ['PipelineSequence', 'Wait']
+    assert [n.tag for n in recovery[0].iter() if not len(n)] == ['ComputePathToPose', 'FollowPath']

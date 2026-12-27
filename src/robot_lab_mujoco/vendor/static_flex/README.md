@@ -116,6 +116,26 @@ spawner receives the private library path. The launch checks the XML, mesh
 and library hashes and stops if either has changed. A probe does not
 qualify the robot for navigation. Clear the checkbox to run normally.
 
+## Compare wheel integration
+
+**Stabilize MuJoCo wheel speed (experimental)** passes
+`implicit_wheels:=true`. This selects implicitfast for the whole robot
+scene, independently of mesh reuse. To compare reuse under implicitfast,
+provide the complete XML saved by `ROBOT_LAB_MUJOCO_DUMP_XML`.
+The bridge applies the integrator after loading the XML, so pass it to
+the comparator explicitly. Under the same lock as the replay above, run
+
+```bash
+LD_LIBRARY_PATH="$out/build/lib:$LD_LIBRARY_PATH" \
+  python3 scripts/compare_static_flex.py "$out/scene-1.xml" \
+  --steps 1600 --labbot-spawn 0 1.32 0.5 0 --implicit-wheels
+```
+
+For Bumperbot, use its own dump and `--bumperbot-spawn`. Coordinates
+above are for CELISCA floor 1. For the dataset hospital use
+`0.55 12.45 0.1 0`. The two sides of each comparison use the same
+integrator. Robot replays cannot register an engine for GUI use.
+
 ## Time a moving mission
 
 With the qualification lock held, choose a fresh SSD output path and

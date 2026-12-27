@@ -367,6 +367,12 @@ def test_holonomic_payload_overlay_provides_explicit_dwb_limits():
                   navigation._dwb_profile_parameters(overlay, motion_scale=.5))
     for key, value in limits.items():
         assert scaled[key] == (value if key.endswith('_samples') else value / 2)
+    parameters = navigation._dwb_profile_parameters(overlay, motion_scale=.5, bidirectional=True)
+    loaded = dict(parameter.evaluate(LaunchContext()) for parameter in parameters)
+    assert len(loaded) == len(parameters)
+    assert loaded['FollowPath.min_vel_x'] == -loaded['FollowPath.max_vel_x'] == -.075
+    assert loaded['FollowPath.vx_samples'] == 11
+    assert loaded['FollowPath.vtheta_samples'] == 13
     for invalid in [0., -.1, 1.01, float('nan')]:
         with pytest.raises(ValueError, match='DWB motion scale'):
             navigation._dwb_profile_parameters(overlay, motion_scale=invalid)

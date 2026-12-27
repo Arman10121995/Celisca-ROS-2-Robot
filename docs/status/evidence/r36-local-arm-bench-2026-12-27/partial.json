@@ -1,0 +1,513 @@
+[
+  {
+    "robot": "asset_fetch_bench",
+    "simulator": "isaac",
+    "mode": "display",
+    "map": "nav_empty",
+    "model_sha256": "6539c7bee7adbca6c280f9886e1c14ae9789089b9a77fd291de11fbd573bc2d0",
+    "profile_sha256": "26f31dc34f64a7b62417d0afb4a4cd0ebb9238c6f04b20501e1d1a94d3a5f691",
+    "code_revision": "d0f1c8f4d30bf35f8e460987b27bfdfb5951d324",
+    "returncode": 1,
+    "passed": false,
+    "partial_sha256": "7029eecc711f248142956fcc7fb2486f299a4876899741b8f064c3f6239cd1b2",
+    "imported_sha256": "f673e93f93ccb7374b1c7820d3e2c43c4f371fad3568c7d2d3a78142e2372303",
+    "run": "20261227-012015-647658",
+    "receipt_sha256": "0567c50886b2c3ea49461638a1c43d1c18800bdef88b7af1598c24b84c2942f1",
+    "stderr_sha256": "6d8578030e3921e08b4f4dcb3411c2f4bd4212aba7cb6d171503ccd12b34fc4e",
+    "error": "RuntimeError: Arm plant changed during screen",
+    "trace": [
+      "Traceback (most recent call last):",
+      "  File \"/workspace/molar/ros_ws/bumperbot_ws/scripts/screen_urdf_arm.py\", line 230, in <module>",
+      "    sys.exit(main())",
+      "  File \"/workspace/molar/ros_ws/bumperbot_ws/scripts/screen_urdf_arm.py\", line 192, in main",
+      "    spin(0.5)",
+      "  File \"/workspace/molar/ros_ws/bumperbot_ws/scripts/screen_urdf_arm.py\", line 59, in spin",
+      "    raise RuntimeError('Arm plant changed during screen')"
+    ],
+    "position_passes": [
+      "elbow_flex_joint",
+      "head_pan_joint",
+      "head_tilt_joint",
+      "l_gripper_finger_joint",
+      "r_gripper_finger_joint",
+      "shoulder_lift_joint",
+      "shoulder_pan_joint",
+      "torso_lift_joint",
+      "wrist_flex_joint"
+    ],
+    "position_failures": []
+  },
+  {
+    "robot": "asset_fetch_bench",
+    "simulator": "mujoco",
+    "mode": "display",
+    "map": "nav_empty",
+    "model_sha256": "6539c7bee7adbca6c280f9886e1c14ae9789089b9a77fd291de11fbd573bc2d0",
+    "profile_sha256": "4bc8c793e51d9bce9ce4bb727bf85f0c15a4082bb8322c76d98eca8785886704",
+    "code_revision": "d0f1c8f4d30bf35f8e460987b27bfdfb5951d324",
+    "returncode": 1,
+    "passed": false,
+    "partial_sha256": "ab82bfa41c739dbda23846eb9d68f5eff28aac52bcbe401889ff8de6c58555c6",
+    "imported_sha256": "f673e93f93ccb7374b1c7820d3e2c43c4f371fad3568c7d2d3a78142e2372303",
+    "run": "20261227-010728-399041",
+    "receipt_sha256": "fbd4a351ad600305b5777e7511634ec4a954c4f26c32c9ecb48e37d9a56e4515",
+    "stderr_sha256": "6d8578030e3921e08b4f4dcb3411c2f4bd4212aba7cb6d171503ccd12b34fc4e",
+    "error": "RuntimeError: Arm plant changed during screen",
+    "trace": [
+      "Traceback (most recent call last):",
+      "  File \"/workspace/molar/ros_ws/bumperbot_ws/scripts/screen_urdf_arm.py\", line 230, in <module>",
+      "    sys.exit(main())",
+      "  File \"/workspace/molar/ros_ws/bumperbot_ws/scripts/screen_urdf_arm.py\", line 192, in main",
+      "    spin(0.5)",
+      "  File \"/workspace/molar/ros_ws/bumperbot_ws/scripts/screen_urdf_arm.py\", line 59, in spin",
+      "    raise RuntimeError('Arm plant changed during screen')"
+    ],
+    "position_passes": [
+      "elbow_flex_joint",
+      "head_pan_joint",
+      "head_tilt_joint",
+      "l_gripper_finger_joint",
+      "r_gripper_finger_joint",
+      "shoulder_lift_joint",
+      "shoulder_pan_joint",
+      "wrist_flex_joint"
+    ],
+    "position_failures": [
+      {
+        "joint": "torso_lift_joint",
+        "out": {
+          "target": 0.2361,
+          "settled_s": null,
+          "steady_error_rad": null,
+          "base_inhibited_seen": true,
+          "final": 0.3907,
+          "status": "executing bounded articulation targets"
+        },
+        "back": {
+          "target": 0.3861,
+          "settled_s": 0.06,
+          "steady_error_rad": 0.0045,
+          "base_inhibited_seen": true,
+          "final": 0.3907
+        },
+        "blocked_direction": {
+          "target": 0.3475,
+          "reached": 0.3907
+        },
+        "passed": false
+      }
+    ]
+  },
+  {
+    "robot": "asset_fetch_bench",
+    "simulator": "pybullet",
+    "mode": "display",
+    "map": "nav_empty",
+    "model_sha256": "6539c7bee7adbca6c280f9886e1c14ae9789089b9a77fd291de11fbd573bc2d0",
+    "profile_sha256": "0f91d9fc9e151045d888565bb8fb99b2f6e41091ddad98a233eaecdb9af8f240",
+    "code_revision": "d0f1c8f4d30bf35f8e460987b27bfdfb5951d324",
+    "returncode": 1,
+    "passed": false,
+    "partial_sha256": "c5c95b8ebcfefad072f189402d3ec78ea123456c7b2d3e76761829821d46dd9c",
+    "imported_sha256": "f673e93f93ccb7374b1c7820d3e2c43c4f371fad3568c7d2d3a78142e2372303",
+    "run": "20261227-011353-378776",
+    "receipt_sha256": "67ab032990216fdc5b8da2d2d512c0653a82d20c1411fd0c19c50a014f8be065",
+    "stderr_sha256": "6d8578030e3921e08b4f4dcb3411c2f4bd4212aba7cb6d171503ccd12b34fc4e",
+    "error": "RuntimeError: Arm plant changed during screen",
+    "trace": [
+      "Traceback (most recent call last):",
+      "  File \"/workspace/molar/ros_ws/bumperbot_ws/scripts/screen_urdf_arm.py\", line 230, in <module>",
+      "    sys.exit(main())",
+      "  File \"/workspace/molar/ros_ws/bumperbot_ws/scripts/screen_urdf_arm.py\", line 192, in main",
+      "    spin(0.5)",
+      "  File \"/workspace/molar/ros_ws/bumperbot_ws/scripts/screen_urdf_arm.py\", line 59, in spin",
+      "    raise RuntimeError('Arm plant changed during screen')"
+    ],
+    "position_passes": [
+      "elbow_flex_joint",
+      "head_pan_joint",
+      "head_tilt_joint",
+      "l_gripper_finger_joint",
+      "r_gripper_finger_joint",
+      "shoulder_lift_joint",
+      "shoulder_pan_joint",
+      "torso_lift_joint",
+      "wrist_flex_joint"
+    ],
+    "position_failures": []
+  },
+  {
+    "robot": "asset_ginger_bench",
+    "simulator": "isaac",
+    "mode": "display",
+    "map": "nav_empty",
+    "model_sha256": "6511f38dc80dd54ef762ece1459fa6cf39a78ade92c91a734551a3fd445f70ce",
+    "profile_sha256": "e436da492c6a4c1b6a6c8093e9c5998491207590ee70b9dce16ec59a05db4fa6",
+    "code_revision": "d0f1c8f4d30bf35f8e460987b27bfdfb5951d324",
+    "returncode": 1,
+    "passed": false,
+    "partial_sha256": "773f7854d59660440b5bdfdb3fdbc61f6ce312ef25927d9c8433eec962876230",
+    "imported_sha256": "1a4a719e12dd6708b51b5589a7fcedc82417026a7844c18c7e9dca9f8715aa40",
+    "run": "20261227-012149-685893",
+    "receipt_sha256": "eefafe8e79363d0ca01ec9a9b6060f38b2ccfd57a86304789a3ccdc256fd9d94",
+    "stderr_sha256": "9892664e647894146066e16bc7f452e2d5d06dca984d93f598e048b7a1c94ac4",
+    "error": "RuntimeError: Arm plant changed during screen",
+    "trace": [
+      "  File \"/workspace/molar/ros_ws/bumperbot_ws/scripts/screen_urdf_arm.py\", line 230, in <module>",
+      "    sys.exit(main())",
+      "  File \"/workspace/molar/ros_ws/bumperbot_ws/scripts/screen_urdf_arm.py\", line 136, in main",
+      "    back = move(name, home[name])",
+      "  File \"/workspace/molar/ros_ws/bumperbot_ws/scripts/screen_urdf_arm.py\", line 103, in move",
+      "    spin(0.05)",
+      "  File \"/workspace/molar/ros_ws/bumperbot_ws/scripts/screen_urdf_arm.py\", line 59, in spin",
+      "    raise RuntimeError('Arm plant changed during screen')"
+    ],
+    "position_passes": [
+      "Back_X",
+      "Back_Y",
+      "Back_Z",
+      "Head_Y",
+      "Knee",
+      "Left_1_2",
+      "Left_2_2",
+      "Left_2_3",
+      "Left_3_3",
+      "Left_4_2",
+      "Left_4_3"
+    ],
+    "position_failures": [
+      {
+        "joint": "Left_1_1",
+        "out": {
+          "target": 0.1526,
+          "settled_s": 1.02,
+          "steady_error_rad": 0.0341,
+          "base_inhibited_seen": true,
+          "final": 0.1867
+        },
+        "back": {
+          "target": 0.0026,
+          "settled_s": null,
+          "steady_error_rad": null,
+          "base_inhibited_seen": true,
+          "final": 0.063,
+          "status": "executing bounded articulation targets"
+        },
+        "passed": false
+      },
+      {
+        "joint": "Left_2_1",
+        "out": {
+          "target": -0.1498,
+          "settled_s": null,
+          "steady_error_rad": null,
+          "base_inhibited_seen": true,
+          "final": -0.0913,
+          "status": "executing bounded articulation targets"
+        },
+        "back": {
+          "target": 0.0002,
+          "settled_s": 1.14,
+          "steady_error_rad": 0.0223,
+          "base_inhibited_seen": true,
+          "final": 0.004
+        },
+        "blocked_direction": {
+          "target": 0.1502,
+          "reached": 0.107
+        },
+        "passed": false
+      },
+      {
+        "joint": "Left_3_1",
+        "out": {
+          "target": -0.1499,
+          "settled_s": null,
+          "steady_error_rad": null,
+          "base_inhibited_seen": true,
+          "final": -0.0993,
+          "status": "executing bounded articulation targets"
+        },
+        "back": {
+          "target": 0.0001,
+          "settled_s": 1.26,
+          "steady_error_rad": 0.0291,
+          "base_inhibited_seen": true,
+          "final": -0.0051
+        },
+        "blocked_direction": {
+          "target": 0.1501,
+          "reached": 0.0971
+        },
+        "passed": false
+      },
+      {
+        "joint": "Left_3_2",
+        "out": {
+          "target": 0.1512,
+          "settled_s": 1.32,
+          "steady_error_rad": 0.0266,
+          "base_inhibited_seen": true,
+          "final": 0.1495
+        },
+        "back": {
+          "target": 0.0012,
+          "settled_s": null,
+          "steady_error_rad": null,
+          "base_inhibited_seen": true,
+          "final": 0.0322,
+          "status": "executing bounded articulation targets"
+        },
+        "passed": false
+      },
+      {
+        "joint": "Left_4_1",
+        "out": {
+          "target": -0.1499,
+          "settled_s": null,
+          "steady_error_rad": null,
+          "base_inhibited_seen": true,
+          "final": -0.0917,
+          "status": "executing bounded articulation targets"
+        },
+        "back": {
+          "target": 0.0001,
+          "settled_s": 1.2,
+          "steady_error_rad": 0.0234,
+          "base_inhibited_seen": true,
+          "final": 0.0022
+        },
+        "blocked_direction": {
+          "target": 0.1501,
+          "reached": 0.1034
+        },
+        "passed": false
+      },
+      {
+        "joint": "Left_5_1",
+        "out": {
+          "target": -0.1497,
+          "settled_s": null,
+          "steady_error_rad": null,
+          "base_inhibited_seen": true,
+          "final": -0.073,
+          "status": "executing bounded articulation targets"
+        },
+        "back": {
+          "target": 0.0003,
+          "settled_s": 0.96,
+          "steady_error_rad": 0.023,
+          "base_inhibited_seen": true,
+          "final": 0.016
+        },
+        "blocked_direction": {
+          "target": 0.1503,
+          "reached": 0.1166
+        },
+        "passed": false
+      }
+    ]
+  },
+  {
+    "robot": "asset_ginger_bench",
+    "simulator": "mujoco",
+    "mode": "display",
+    "map": "nav_empty",
+    "model_sha256": "6511f38dc80dd54ef762ece1459fa6cf39a78ade92c91a734551a3fd445f70ce",
+    "profile_sha256": "5b8cf59e813c9c5060837abf36e195990f9e740a95a5e0ad62676d0036a66119",
+    "code_revision": "d0f1c8f4d30bf35f8e460987b27bfdfb5951d324",
+    "returncode": 1,
+    "passed": false,
+    "partial_sha256": "1797b9925583393d4194ab1d69c646bb8ce7a098eb2aec6df0aa5754fd3f4545",
+    "imported_sha256": "1a4a719e12dd6708b51b5589a7fcedc82417026a7844c18c7e9dca9f8715aa40",
+    "run": "20261227-010922-535694",
+    "receipt_sha256": "9209d6d0a97a8d9a411cbf290a105269818e2ecbadefc73e4c72ac598868de64",
+    "stderr_sha256": "6d8578030e3921e08b4f4dcb3411c2f4bd4212aba7cb6d171503ccd12b34fc4e",
+    "error": "RuntimeError: Arm plant changed during screen",
+    "trace": [
+      "Traceback (most recent call last):",
+      "  File \"/workspace/molar/ros_ws/bumperbot_ws/scripts/screen_urdf_arm.py\", line 230, in <module>",
+      "    sys.exit(main())",
+      "  File \"/workspace/molar/ros_ws/bumperbot_ws/scripts/screen_urdf_arm.py\", line 192, in main",
+      "    spin(0.5)",
+      "  File \"/workspace/molar/ros_ws/bumperbot_ws/scripts/screen_urdf_arm.py\", line 59, in spin",
+      "    raise RuntimeError('Arm plant changed during screen')"
+    ],
+    "position_passes": [
+      "Back_X",
+      "Back_Y",
+      "Back_Z",
+      "Head_Y",
+      "Left_1_1",
+      "Left_1_2",
+      "Left_2_1",
+      "Left_2_2",
+      "Left_2_3",
+      "Left_3_1",
+      "Left_3_2",
+      "Left_3_3",
+      "Left_4_1",
+      "Left_4_2",
+      "Left_4_3",
+      "Left_5_1",
+      "Left_5_2",
+      "Left_5_3",
+      "Left_Elbow_X",
+      "Left_Elbow_Z",
+      "Left_Shoulder_X",
+      "Left_Shoulder_Y",
+      "Left_Wrist_X",
+      "Left_Wrist_Y",
+      "Left_Wrist_Z",
+      "Neck_X",
+      "Neck_Z",
+      "Right_1_1",
+      "Right_1_2",
+      "Right_2_1",
+      "Right_2_2",
+      "Right_2_3",
+      "Right_3_1",
+      "Right_3_2",
+      "Right_3_3",
+      "Right_4_1",
+      "Right_4_2",
+      "Right_4_3",
+      "Right_5_1",
+      "Right_5_2",
+      "Right_5_3",
+      "Right_Elbow_X",
+      "Right_Elbow_Z",
+      "Right_Shoulder_X",
+      "Right_Shoulder_Y",
+      "Right_Wrist_X",
+      "Right_Wrist_Y",
+      "Right_Wrist_Z"
+    ],
+    "position_failures": [
+      {
+        "joint": "Knee",
+        "out": {
+          "target": -0.048,
+          "settled_s": null,
+          "steady_error_rad": null,
+          "base_inhibited_seen": true,
+          "final": -0.0166,
+          "status": "executing bounded articulation targets"
+        },
+        "back": {
+          "target": -0.0162,
+          "settled_s": 0.06,
+          "steady_error_rad": 0.0007,
+          "base_inhibited_seen": true,
+          "final": -0.0165
+        },
+        "blocked_direction": {
+          "target": 0.0438,
+          "reached": -0.0162
+        },
+        "passed": false
+      }
+    ]
+  },
+  {
+    "robot": "asset_ginger_bench",
+    "simulator": "pybullet",
+    "mode": "display",
+    "map": "nav_empty",
+    "model_sha256": "6511f38dc80dd54ef762ece1459fa6cf39a78ade92c91a734551a3fd445f70ce",
+    "profile_sha256": "a5f90507ba035e5dc241ab866daa0433d0f40d72b9d021ed291eb18445667555",
+    "code_revision": "d0f1c8f4d30bf35f8e460987b27bfdfb5951d324",
+    "returncode": 1,
+    "passed": false,
+    "partial_sha256": "8144462ff7ad99790f3667dd854f145645b569d38ffca0d0b2d9ef5b2ad48088",
+    "imported_sha256": "1a4a719e12dd6708b51b5589a7fcedc82417026a7844c18c7e9dca9f8715aa40",
+    "run": "20261227-011512-011813",
+    "receipt_sha256": "67a91d81f61319eeec4005ac601c95fa983da64ed736274ed15a6fb901944697",
+    "stderr_sha256": "6d8578030e3921e08b4f4dcb3411c2f4bd4212aba7cb6d171503ccd12b34fc4e",
+    "error": "RuntimeError: Arm plant changed during screen",
+    "trace": [
+      "Traceback (most recent call last):",
+      "  File \"/workspace/molar/ros_ws/bumperbot_ws/scripts/screen_urdf_arm.py\", line 230, in <module>",
+      "    sys.exit(main())",
+      "  File \"/workspace/molar/ros_ws/bumperbot_ws/scripts/screen_urdf_arm.py\", line 192, in main",
+      "    spin(0.5)",
+      "  File \"/workspace/molar/ros_ws/bumperbot_ws/scripts/screen_urdf_arm.py\", line 59, in spin",
+      "    raise RuntimeError('Arm plant changed during screen')"
+    ],
+    "position_passes": [
+      "Back_X",
+      "Back_Y",
+      "Back_Z",
+      "Head_Y",
+      "Knee",
+      "Left_1_1",
+      "Left_1_2",
+      "Left_2_1",
+      "Left_2_2",
+      "Left_2_3",
+      "Left_3_1",
+      "Left_3_2",
+      "Left_3_3",
+      "Left_4_1",
+      "Left_4_2",
+      "Left_4_3",
+      "Left_5_1",
+      "Left_5_2",
+      "Left_5_3",
+      "Left_Elbow_X",
+      "Left_Elbow_Z",
+      "Left_Shoulder_X",
+      "Left_Shoulder_Y",
+      "Left_Wrist_X",
+      "Left_Wrist_Y",
+      "Left_Wrist_Z",
+      "Neck_X",
+      "Neck_Z",
+      "Right_1_1",
+      "Right_1_2",
+      "Right_2_1",
+      "Right_2_2",
+      "Right_2_3",
+      "Right_3_1",
+      "Right_3_2",
+      "Right_4_1",
+      "Right_4_2",
+      "Right_4_3",
+      "Right_5_1",
+      "Right_5_2",
+      "Right_5_3",
+      "Right_Elbow_X",
+      "Right_Elbow_Z",
+      "Right_Shoulder_X",
+      "Right_Shoulder_Y",
+      "Right_Wrist_X",
+      "Right_Wrist_Y",
+      "Right_Wrist_Z"
+    ],
+    "position_failures": [
+      {
+        "joint": "Right_3_3",
+        "out": {
+          "target": 0.1,
+          "settled_s": null,
+          "steady_error_rad": null,
+          "base_inhibited_seen": true,
+          "final": 0.25,
+          "status": "executing bounded articulation targets"
+        },
+        "back": {
+          "target": 0.25,
+          "settled_s": 0.06,
+          "steady_error_rad": 0.0,
+          "base_inhibited_seen": true,
+          "final": 0.25
+        },
+        "blocked_direction": {
+          "target": 0.2,
+          "reached": 0.25
+        },
+        "passed": false
+      }
+    ]
+  }
+]

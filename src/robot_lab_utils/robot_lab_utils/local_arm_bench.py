@@ -33,10 +33,43 @@ def ginger_limits():
     return limits
 
 
+def _restore_zero_inertias(root):
+    """Approximate missing inertia from source mass and collision mesh extents.
+
+    The pinned Ginger model uses aligned binary STL meshes with unit scale.
+    Keep the source mass, centre of mass and all nonzero inertia tensors.
+    """
+    import numpy as np
+
+    for link in root.findall('link'):
+        inertia = link.find('inertial/inertia')
+        if inertia is None or any(float(v) != 0. for v in inertia.attrib.values()):
+            continue
+        mesh = link.find('collision/geometry/mesh')
+        if (mesh is None or mesh.get('scale', '1 1 1') != '1 1 1'
+                or any(link.find(tag + '/origin').get('rpy', '0 0 0') != '0 0 0'
+                       for tag in ('collision', 'inertial'))):
+            raise ValueError('Expected an aligned Ginger collision mesh')
+        raw = Path(mesh.get('filename')).read_bytes()
+        count = int.from_bytes(raw[80:84], 'little')
+        if not count or len(raw) != 84 + 50 * count:
+            raise ValueError('Invalid binary Ginger STL')
+        vertices = np.ndarray((count, 3, 3), dtype='<f4', buffer=raw, offset=96,
+                              strides=(50, 12, 4))
+        extent = np.ptp(vertices.reshape(-1, 3).astype(float), axis=0)
+        mass = float(link.find('inertial/mass').get('value'))
+        if not (np.isfinite(extent).all() and (extent > 0.).all() and np.isfinite(mass) and mass > 0.):
+            raise ValueError('Invalid dimensions or mass for Ginger inertia')
+        x, y, z = extent**2 * mass / 12.
+        for axis, value in zip(('ixx', 'iyy', 'izz'), (y + z, x + z, x + y)):
+            inertia.set(axis, format(value, '.12g'))
+
+
 def ginger_description(text):
     """Apply lab limits only to this exact set of unranged source joints."""
     root = ET.fromstring(text)
     limits = ginger_limits()
+    _restore_zero_inertias(root)
     for joint in root.findall('joint'):
         pair = limits.pop(joint.get('name'), None)
         if pair is None or joint.get('type') != 'continuous' or joint.find('limit') is not None:
@@ -64,6 +97,11 @@ def bench_model(kind, model):
     if kind == 'ginger':
         text = ginger_description(text)
         servo = lab_servo_articulation(text)
+        # On the welded base, restore the normal direct parent/child
+        # collision filtering for the knee. Keep all scenery contacts.
+        servo['mujoco_base_contact_exclusions'] = ['Knee_Link']
+        servo['pybullet_added_link_inertia'] = {
+            name: .001 for name, spec in servo['joints'].items() if spec['effort'] < 1.}
         # Stabilize the tiny distal inertias on the 2 ms simulation step.
         servo['mujoco_joint_armature'] = {
             name: .001 if spec['effort'] < 1. else .01 for name, spec in servo['joints'].items()}
@@ -71,5 +109,6 @@ def bench_model(kind, model):
         servo = lab_servo_articulation(text, rate_joints=ROLLS, idle_joints=WHEELS,
                                        home={'torso_lift_joint': .10, 'elbow_flex_joint': -.55,
                                              'shoulder_lift_joint': .35, 'wrist_flex_joint': .2})
+        servo['mujoco_base_contact_exclusions'] = ['torso_lift_link']
     servo.update(fixed_base=True, fixed_base_height=.15, spawn_at_home=True)
     return text, servo

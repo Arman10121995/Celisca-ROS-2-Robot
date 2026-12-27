@@ -1551,3 +1551,27 @@ the task and launch SIGINT, RViz exited with signal 11, joy_teleop
 reported a second shutdown and the arm executor failed while taking
 a subscription message. The launch parent returned zero. These errors
 are outside the delivery measurement.
+
+## Short can across simulators on December 27
+
+All five records use `asset_elephant_myagv_pro_pro630_f100` on
+`mobile_fetch_lab_f100_can_walled`, with overhead RGB-D targeting
+`fetch_can` and `drop_table`. Display uses direct base control.
+Navigation includes a loaded Nav2 leg. The records include the exact
+launch command, source hashes and observed stages.
+
+| Backend and mode | Revision | Time | Outcome |
+|---|---|---:|---|
+| [Isaac Display](isaac-display-can1-2026-12-27.json) | d0f1c8f4 | 225.83 s | Delivered, 47.7 mm lift, 4.4 mm peak drift, withdrawal verified |
+| [PyBullet Display](pybullet-display-can1-2026-12-27.json) | d0f1c8f4 | 258.43 s | Delivered, 45.5 mm lift, 3.3 mm peak drift, withdrawal verified |
+| [MuJoCo Display](mujoco-display-can1-2026-12-27.json) | d0f1c8f4 | 14.02 s | Stale articulation state after planning |
+| [Gazebo Display](gazebo-display-can5-2026-12-27.json) | d0f1c8f4 | 202.57 s | Corrected to 1.16 mm alignment, lost bilateral contact during lift |
+| [PyBullet Navigation](pybullet-nav-can2-2026-12-27.json) | 56c97626 | 497.85 s | Lifted 47.6 mm, lost pad contact during recovery after stalled progress |
+
+The PyBullet Navigation result leaves the [earlier success](pybullet-nav-can1-2026-12-23.json)
+specific to that run. The new PyBullet loaded-goal tree waits two seconds
+and retries once without recovery spins or backup. The slower DWB
+profile can plan a collision-checked reversal. The Gazebo can lift now
+uses a 0.10 rad/s cap. Mobile workcell planning waits for fresh feedback
+before issuing arm commands. These changes await repeat runs. The same
+pad, alignment and withdrawal checks still apply.

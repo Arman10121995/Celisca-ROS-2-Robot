@@ -478,7 +478,7 @@ def _terrain_planner_padding():
     return {"footprint_padding": 0.05}
 
 
-def _dwb_profile_parameters(overlay, additional=(), *, motion_scale=1.0):
+def _dwb_profile_parameters(overlay, additional=(), *, motion_scale=1.0, bidirectional=False):
     """Explicit robot limits take precedence over generated ROS parameter files."""
     with open(overlay, encoding='utf-8') as stream:
         data = yaml.safe_load(stream) or {}
@@ -488,6 +488,9 @@ def _dwb_profile_parameters(overlay, additional=(), *, motion_scale=1.0):
               'acc_lim_x', 'acc_lim_y', 'acc_lim_theta', 'decel_lim_x', 'decel_lim_y', 'decel_lim_theta')
     if not 0. < motion_scale <= 1.:
         raise ValueError('DWB motion scale must be in (0, 1]')
+    if bidirectional:
+        # Keep a zero sample for straight translation and in-place turns.
+        follow.update(min_vel_x=-follow['max_vel_x'], vx_samples=11, vtheta_samples=13)
     # Keep DWB's sampled twists and braking model consistent. Clipping
     # commands after planning would invalidate the rollout trajectories.
     if motion_scale != 1.:
@@ -536,7 +539,11 @@ def _setup(context, *args, **kwargs):
                 'trans_stopped_velocity', 'linear_granularity'))
         elif motion_model == 'omni':
             scale = float(LaunchConfiguration('omni_dwb_motion_scale', default='1.0').perform(context))
-            dwb_params = _dwb_profile_parameters(overlay, motion_scale=scale)
+            # The slower PyBullet roller profile stalled after turning away
+            # from a lateral goal. Let DWB plan a collision-checked reversal.
+            dwb_params = _dwb_profile_parameters(
+                overlay, motion_scale=scale,
+                bidirectional=robot_model == 'asset_elephant_myagv_pro_pro630_f100' and scale < 1.)
         elif motion_model == 'diff':
             # The generated defaults (0.3 m/s, 1 rad/s) used to win over these
             # files: Stretch 3 was sent turns its base cannot make, swung into
