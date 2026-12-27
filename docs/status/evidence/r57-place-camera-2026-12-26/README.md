@@ -1,6 +1,12 @@
 # One camera for both tables (R5.7)
 
-Not run yet. The criteria below were fixed on 2026-12-26, before any simulation.
+No result yet; the rounds are queued. The criteria below were fixed on 2026-12-26,
+before any simulation.
+
+The first attempt (FER with the 2F-85 on MuJoCo, 2026-12-27) never started. The task
+script imported a new module, `carried_payload`, that was not installed yet. The
+module is installed now and the case is queued again
+(`results/superseded/robotiq_fer-mujoco-not-started.json`).
 
 On `arm_pick_place_lab` the overhead camera sees only the pickup table, so the
 arm needs simulator truth to pick the cube up from the other one. The map
