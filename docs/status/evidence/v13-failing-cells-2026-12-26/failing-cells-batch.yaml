@@ -4829,6 +4829,52 @@ groups:
   limitations: *id009
   source_files: *id010
 - reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/vacuum_backoff/gazebo_celisca_rooms_run1.json
+  date: '2026-12-27'
+  revision: ebfd9fc3
+  hash_revision: ebfd9fc3
+  report_kind: cleaning_screen
+  identity:
+    simulator: gazebo
+    robot_id: oomwoo
+    environment_id: celisca_floor_1_furniture
+    task_type: vacuum_rooms
+  scope: Two rooms named by points, edges first, with unreachable paths tried again at the end
+  limitations: *id005
+  source_files: &id011
+  - scripts/sim_vacuum_mission.sh
+  - src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/mission.py
+  - src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/planner.py
+  - src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/vacuum_cleaner.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/vacuum_backoff/gazebo_celisca_rooms_run2.json
+  date: '2026-12-27'
+  revision: ebfd9fc3
+  hash_revision: ebfd9fc3
+  report_kind: cleaning_screen
+  identity:
+    simulator: gazebo
+    robot_id: oomwoo
+    environment_id: celisca_floor_1_furniture
+    task_type: vacuum_rooms
+  scope: Two rooms named by points, edges first, with unreachable paths tried again at the end
+  limitations: *id005
+  source_files: *id011
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/vacuum_backoff/gazebo_celisca_rooms_run3.json
+  date: '2026-12-27'
+  revision: ebfd9fc3
+  hash_revision: ebfd9fc3
+  report_kind: cleaning_screen
+  identity:
+    simulator: gazebo
+    robot_id: oomwoo
+    environment_id: celisca_floor_1_furniture
+    task_type: vacuum_rooms
+  scope: Two rooms named by points, edges first, with unreachable paths tried again at the end
+  limitations: *id005
+  source_files: *id011
+- reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration1/gazebo_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
   revision: 84fc1967
@@ -4843,7 +4889,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: &id011
+  source_files: &id012
   - scripts/r7_2_calibration_room_check.sh
   - scripts/r7_2_calibration_room_check.py
   - src/robot_lab_algorithms/robot_lab_algorithms/camera_calibration.py
@@ -4866,7 +4912,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id011
+  source_files: *id012
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration1/mujoco_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4882,7 +4928,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id011
+  source_files: *id012
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration1/pybullet_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4898,7 +4944,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id011
+  source_files: *id012
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration2/isaac_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4914,7 +4960,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id011
+  source_files: *id012
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration2/pybullet_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4930,7 +4976,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id011
+  source_files: *id012
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration3/gazebo_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4946,7 +4992,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id011
+  source_files: *id012
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration3/isaac_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4962,7 +5008,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id011
+  source_files: *id012
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration3/mujoco_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4978,7 +5024,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id011
+  source_files: *id012
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration3/pybullet_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -4994,7 +5040,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id011
+  source_files: *id012
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration4/gazebo_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -5010,7 +5056,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id011
+  source_files: *id012
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration4/isaac_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -5026,7 +5072,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id011
+  source_files: *id012
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration4/mujoco_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -5042,7 +5088,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id011
+  source_files: *id012
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration4/pybullet_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -5058,7 +5104,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id011
+  source_files: *id012
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/gazebo_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -5074,7 +5120,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id011
+  source_files: *id012
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/isaac_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -5090,7 +5136,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id011
+  source_files: *id012
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/mujoco_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -5106,7 +5152,7 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id011
+  source_files: *id012
 - reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/calibration5/pybullet_bumperbot_calibration_room_r1.json
   date: '2026-12-26'
@@ -5122,4 +5168,4 @@ groups:
   limitations:
   - One run per simulator and round
   - A simulated pinhole camera without lens distortion
-  source_files: *id011
+  source_files: *id012

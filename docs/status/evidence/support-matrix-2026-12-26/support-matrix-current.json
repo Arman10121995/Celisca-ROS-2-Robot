@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-27T11:38:08.912760+00:00",
+  "generated_utc": "2026-12-27T16:33:32.661432+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -7929,12 +7929,12 @@
       "task_type": "vacuum_rooms",
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-26",
-      "revision": "1f8d0d9c",
+      "last_tested": "2026-12-27",
+      "revision": "ebfd9fc3",
       "test_result": "failed_screen",
       "artifacts": [
-        "docs/status/evidence/v13-failing-cells-2026-12-26/vacuum/gazebo_celisca_rooms_run3.json",
-        "docs/status/evidence/v13-failing-cells-2026-12-26/vacuum/source-hashes-1f8d0d9c.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/vacuum_backoff/gazebo_celisca_rooms_run3.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/vacuum_backoff/source-hashes-ebfd9fc3.json"
       ],
       "limitations": [
         "Three runs",
@@ -12042,16 +12042,16 @@
       "task_type": "navigation_mission",
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-26",
-      "revision": "18a96174",
+      "last_tested": "2026-12-27",
+      "revision": "ebfd9fc3",
       "test_result": "failed_screen",
       "artifacts": [
-        "docs/status/evidence/v13-failing-cells-2026-12-26/skid_tiago_nav/isaac_asset_pal_tiago_nav_obstacle_seed3.json",
-        "docs/status/evidence/v13-failing-cells-2026-12-26/skid_tiago_nav/source-hashes-18a96174-1cd7146e.json"
+        "docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/isaac_asset_pal_tiago_nav_obstacle_seed3.json",
+        "docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/source-hashes-f137774a-9cac8d0a.json"
       ],
       "limitations": [
         "Three seeds; flat floor",
-        "The final heading is not scored",
+        "Arms stay folded",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
@@ -12738,20 +12738,19 @@
       "task_type": "drive",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-26",
-      "revision": "56c9f2b3",
+      "last_tested": "2026-12-27",
+      "revision": "ebfd9fc3",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/isaac_drive.json",
-        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/source-hashes-900c1721.json"
+        "docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/asset_pr2_drive_drive.json",
+        "docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/source-hashes-f137774a.json"
       ],
       "limitations": [
         "One run per cell",
         "Flat floor",
-        "The base reaches about half the commanded speed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "Truth-measured velocity-command phases at 0.6 of the standard speeds with a sideways phase on nav_empty",
+      "notes": "Truth-measured velocity-command phases on nav_empty with the arm hold",
       "steering_mode": "",
       "round_runs": 1,
       "round_passed": 1
@@ -12761,25 +12760,48 @@
       "environment_id": "nav_obstacle",
       "simulator": "isaac",
       "task_type": "navigation_mission",
-      "support_level": "partially_supported",
+      "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-26",
-      "revision": "56c9f2b3",
-      "test_result": "passed_screen",
+      "last_tested": "2026-12-27",
+      "revision": "ebfd9fc3",
+      "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/isaac_nav_obstacle_seed3.json",
-        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/source-hashes-900c1721-c22703c4.json"
+        "docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/isaac_asset_pr2_drive_nav_obstacle_seed3.json",
+        "docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/source-hashes-f137774a-fd254234.json"
       ],
       "limitations": [
         "Three seeds; flat floor",
         "Arms stay folded",
-        "The base reaches about half the commanded speed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
       "steering_mode": "",
       "round_runs": 3,
-      "round_passed": 3
+      "round_passed": 2
+    },
+    {
+      "robot_id": "asset_pal_tiago",
+      "environment_id": "nav_empty",
+      "simulator": "isaac",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-27",
+      "revision": "ebfd9fc3",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/asset_pal_tiago_drive.json",
+        "docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/source-hashes-f137774a-df167e03.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases on nav_empty with the arm hold",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
     }
   ],
   "release_gates": {

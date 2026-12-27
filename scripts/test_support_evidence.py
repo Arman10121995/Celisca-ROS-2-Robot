@@ -342,6 +342,8 @@ def test_indexer_identities_and_report_shapes_of_the_new_screens():
     assert not indexer.SHAPES['calibration_screen']({'error': 'checker produced no output'})
     assert indexer.SHAPES['command_loss_screen']({'phases': []})
     assert not indexer.SHAPES['mission_screen']({'samples': []})
+    assert indexer.SHAPES['cleaning_screen']({'result': 'no report', 'error': 'timed out or the launch exited'})
+    assert not indexer.SHAPES['cleaning_screen']({'result': 'completed'})
 
 
 def test_articulation_screen_needs_full_range_coupling_hold_and_watchdog():

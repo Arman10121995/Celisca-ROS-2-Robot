@@ -26417,3 +26417,176 @@ records:
   limitations:
   - Six seeds on Gazebo, three on MuJoCo and one on each other simulator
   - The final heading is not scored
+- robot_id: oomwoo
+  environment_id: celisca_floor_1_furniture
+  simulator: gazebo
+  task_type: vacuum_rooms
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: ebfd9fc3
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/vacuum_backoff/gazebo_celisca_rooms_run1.json
+  sha256: 5558a78bf206ac93787b65f403dae0cb36bf4958e996bc7dc436b3683050fa2c
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/vacuum_backoff/source-hashes-ebfd9fc3.json
+  source_hashes_sha256: 782872d996bbc31f960982de78a75590507fdba0669370f229f7c80f3722fad5
+  report_kind: cleaning_screen
+  scope: Two rooms named by points, edges first, with unreachable paths tried again at the end
+  limitations:
+  - Three runs
+- robot_id: oomwoo
+  environment_id: celisca_floor_1_furniture
+  simulator: gazebo
+  task_type: vacuum_rooms
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: ebfd9fc3
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/vacuum_backoff/gazebo_celisca_rooms_run2.json
+  sha256: 56108652cfdabbc324c7f59a7db3eb6628e625df7b45d628f9f20143d820a6e6
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/vacuum_backoff/source-hashes-ebfd9fc3.json
+  source_hashes_sha256: 782872d996bbc31f960982de78a75590507fdba0669370f229f7c80f3722fad5
+  report_kind: cleaning_screen
+  scope: Two rooms named by points, edges first, with unreachable paths tried again at the end
+  limitations:
+  - Three runs
+- robot_id: asset_pr2_drive
+  environment_id: nav_empty
+  simulator: isaac
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: ebfd9fc3
+  report: docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/asset_pr2_drive_drive.json
+  sha256: d845ca68276eb408ffb0f1e281873ae0cecfa867c539240cdda8579bea7860e2
+  source_hashes: docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/source-hashes-f137774a.json
+  source_hashes_sha256: bda0b4e1fd71745109f899717838050b455e9bed0ea7799ce3e1ea5bb7a998a0
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty with the arm hold
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: ebfd9fc3
+  report: docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/isaac_asset_pr2_drive_nav_obstacle_seed1.json
+  sha256: 3ee3c2578543efcfc3641f935b351b85a163ac3a82385690b4924160281665e4
+  source_hashes: docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/source-hashes-f137774a-fd254234.json
+  source_hashes_sha256: fd254234db7d225f9779874778c7637376b83d64f1e7472c02db9fdc104f19f1
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: ebfd9fc3
+  report: docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/isaac_asset_pr2_drive_nav_obstacle_seed2.json
+  sha256: 5f7eb5571218d79bfc5fcfff833b6ba4e12e295282c619d481158aff4547e5c4
+  source_hashes: docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/source-hashes-f137774a-fd254234.json
+  source_hashes_sha256: fd254234db7d225f9779874778c7637376b83d64f1e7472c02db9fdc104f19f1
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: ebfd9fc3
+  report: docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/isaac_asset_pr2_drive_nav_obstacle_seed3.json
+  sha256: ccd96d5f76112998706372593f8550bb6d421bd29ff4f4ef484e5b73a4361baa
+  source_hashes: docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/source-hashes-f137774a-fd254234.json
+  source_hashes_sha256: fd254234db7d225f9779874778c7637376b83d64f1e7472c02db9fdc104f19f1
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+- robot_id: asset_pal_tiago
+  environment_id: nav_empty
+  simulator: isaac
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: ebfd9fc3
+  report: docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/asset_pal_tiago_drive.json
+  sha256: 182ad174dcf6325e7ae83be1b165b938cabd75d5d701d0d6b7ede46a61e25688
+  source_hashes: docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/source-hashes-f137774a-df167e03.json
+  source_hashes_sha256: df167e033de939921e807681c477bcc263001e17d9b270aa98aadbc5db89952e
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty with the arm hold
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: ebfd9fc3
+  report: docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/isaac_asset_pal_tiago_nav_obstacle_seed1.json
+  sha256: 0bddd11b0b16da7e4c8b3a88e32e80762146f156e6a54899642bafd17668aa70
+  source_hashes: docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/source-hashes-f137774a-9cac8d0a.json
+  source_hashes_sha256: 9cac8d0abf5b63c333cd0e3da91f146505298649e8d2b26d89a8dcd76259f777
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: ebfd9fc3
+  report: docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/isaac_asset_pal_tiago_nav_obstacle_seed2.json
+  sha256: 0e497746e317a4e74828895c8c0d91784f968091f0b4a25b2d1b379a06fb07a3
+  source_hashes: docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/source-hashes-f137774a-9cac8d0a.json
+  source_hashes_sha256: 9cac8d0abf5b63c333cd0e3da91f146505298649e8d2b26d89a8dcd76259f777
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: ebfd9fc3
+  report: docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/isaac_asset_pal_tiago_nav_obstacle_seed3.json
+  sha256: 30e176a79ababc6f4e8f9f43594209d93410cec3abc09c860cbcbae2cd8f5ce5
+  source_hashes: docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/source-hashes-f137774a-9cac8d0a.json
+  source_hashes_sha256: 9cac8d0abf5b63c333cd0e3da91f146505298649e8d2b26d89a8dcd76259f777
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+- robot_id: oomwoo
+  environment_id: celisca_floor_1_furniture
+  simulator: gazebo
+  task_type: vacuum_rooms
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: ebfd9fc3
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/vacuum_backoff/gazebo_celisca_rooms_run3.json
+  sha256: 61ac85241a4670214e0c913496b3c6e26265d497d5e2c9eeec13cbf9fa944f0e
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/vacuum_backoff/source-hashes-ebfd9fc3.json
+  source_hashes_sha256: 782872d996bbc31f960982de78a75590507fdba0669370f229f7c80f3722fad5
+  report_kind: cleaning_screen
+  scope: Two rooms named by points, edges first, with unreachable paths tried again at the end
+  limitations:
+  - Three runs

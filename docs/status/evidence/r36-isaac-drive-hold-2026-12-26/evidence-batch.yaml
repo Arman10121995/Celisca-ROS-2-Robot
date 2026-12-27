@@ -1,0 +1,101 @@
+date: '2026-12-27'
+scope: Isaac drive and mission screens of the PR2 and TIAGo with the arm hold; unlisted
+  cells remain untested.
+source_files:
+- src/robot_lab_bringup/launch/simulated_robot.launch.py
+- src/robot_lab_robots/config/robots.yaml
+groups:
+- reports:
+  - docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/asset_pr2_drive_drive.json
+  date: '2026-12-27'
+  revision: ebfd9fc3
+  hash_revision: f137774a
+  report_kind: drive_screen
+  identity:
+    robot_id: asset_pr2_drive
+    environment_id: nav_empty
+    simulator: isaac
+    task_type: drive
+  scope: Truth-measured velocity-command phases on nav_empty with the arm hold
+  limitations:
+  - One run per cell
+  - Flat floor
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  - scripts/provision_pr2_drive.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py
+  - src/robot_lab_utils/robot_lab_utils/urdf_articulation.py
+- reports:
+  - docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/isaac_asset_pr2_drive_nav_obstacle_seed1.json
+  - docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/isaac_asset_pr2_drive_nav_obstacle_seed2.json
+  - docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/isaac_asset_pr2_drive_nav_obstacle_seed3.json
+  date: '2026-12-27'
+  revision: ebfd9fc3
+  hash_revision: f137774a
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pr2_drive
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against
+    simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_pr2_drive.yaml
+  - scripts/provision_pr2_drive.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py
+  - src/robot_lab_utils/robot_lab_utils/urdf_articulation.py
+- reports:
+  - docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/asset_pal_tiago_drive.json
+  date: '2026-12-27'
+  revision: ebfd9fc3
+  hash_revision: f137774a
+  report_kind: drive_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: nav_empty
+    simulator: isaac
+    task_type: drive
+  scope: Truth-measured velocity-command phases on nav_empty with the arm hold
+  limitations:
+  - One run per cell
+  - Flat floor
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  - src/robot_lab_robots/config/installed_overlays.yaml
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py
+  - src/robot_lab_utils/robot_lab_utils/urdf_articulation.py
+- reports:
+  - docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/isaac_asset_pal_tiago_nav_obstacle_seed1.json
+  - docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/isaac_asset_pal_tiago_nav_obstacle_seed2.json
+  - docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/isaac_asset_pal_tiago_nav_obstacle_seed3.json
+  date: '2026-12-27'
+  revision: ebfd9fc3
+  hash_revision: f137774a
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against
+    simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_pal_tiago.yaml
+  - src/robot_lab_robots/config/installed_overlays.yaml
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py
+  - src/robot_lab_utils/robot_lab_utils/urdf_articulation.py

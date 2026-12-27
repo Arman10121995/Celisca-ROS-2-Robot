@@ -1,13 +1,13 @@
 # R9.3: support matrix, December 26
 
-The [matrix](support-matrix-current.md) now covers **530 cells** (robot, map,
-simulator and task) from 1,538 evidence records. The December 8 matrix had
+The [matrix](support-matrix-current.md) now covers **531 cells** (robot, map,
+simulator and task) from 1,549 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
 | Passed | 501 | Every run of the newest round passed |
-| Mixed | 11 | Some runs of the newest round passed |
+| Mixed | 12 | Some runs of the newest round passed |
 | Failed | 17 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
@@ -85,6 +85,8 @@ Each is one run, and each robot came to rest afterwards.
 |---|---|---|---|---|
 | Husky | `nav_obstacle` | Gazebo | 0/6 | Turns about a point 0.2 m behind its centre; a slip setting is queued |
 | TIAGo | `nav_obstacle` | Isaac | 0/3 | Turns much slower than commanded; a probe is queued |
+| PR2 | `nav_obstacle` | Isaac | 2/3 | Nav2 aborted the last goal 0.108 m away; the casters blocked the base for seconds. Changed in code, a round is queued |
+| Oomwoo | `celisca_floor_1_furniture` | Gazebo | 0/3 | The robot slips into walls that only hold from one side. Changed in code, a round is queued |
 | B2 | `nav_obstacle` | MuJoCo | 0/1 | One goal error of 0.318 m; a repeat with corrected odometry is queued |
 | B2 | `nav_obstacle` | Isaac | 0/1 | One goal error of 0.570 m; a repeat with new localization settings is queued |
 | Go2, `walk_r3` | `nav_obstacle` | MuJoCo | 2/3 | One stop took 1.74 s |
@@ -125,7 +127,6 @@ the second, with errors of 0.300 and 0.270 m.
   listed rear steering on the Gazebo course and anti-Ackermann on the Isaac
   course as not repeated. They had passed on November 15; that round had not
   been indexed.
-- **Oomwoo:** the CELISCA room mission on Gazebo.
 
 ## Not in this matrix
 

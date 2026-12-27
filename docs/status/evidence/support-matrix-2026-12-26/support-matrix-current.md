@@ -535,7 +535,8 @@ Unlisted combinations are untested. No row establishes full mission support.
 | asset_pr2_drive | nav_empty | pybullet | drive /  | passed_screen | 1/1 |
 | asset_pr2_drive | nav_obstacle | pybullet | navigation_mission /  | passed_screen | 3/3 |
 | asset_pr2_drive | nav_empty | isaac | drive /  | passed_screen | 1/1 |
-| asset_pr2_drive | nav_obstacle | isaac | navigation_mission /  | passed_screen | 3/3 |
+| asset_pr2_drive | nav_obstacle | isaac | navigation_mission /  | mixed_screen | 2/3 |
+| asset_pal_tiago | nav_empty | isaac | drive /  | passed_screen | 1/1 |
 
 Full release blockers:
 
