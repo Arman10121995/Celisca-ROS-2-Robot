@@ -219,11 +219,11 @@ Unlisted combinations are untested. No row establishes full mission support.
 | unitree_go2w | nav_empty | isaac | legged_policy_drive /  | passed_screen | 1/1 |
 | unitree_go2 | nav_obstacle | gazebo | navigation_mission /  | passed_screen | 1/1 |
 | unitree_go2 | nav_obstacle | isaac | navigation_mission /  | passed_screen | 1/1 |
-| unitree_a1 | nav_obstacle | mujoco | navigation_mission /  | passed_screen | 2/2 |
+| unitree_a1 | nav_obstacle | mujoco | navigation_mission /  | passed_screen | 1/1 |
 | unitree_g1_29dof | nav_obstacle | mujoco | navigation_mission /  | passed_screen | 3/3 |
 | unitree_go2 | nav_obstacle | mujoco | navigation_mission /  | passed_screen | 1/1 |
 | unitree_b2 | nav_obstacle | mujoco | navigation_mission /  | failed_screen | 0/1 |
-| unitree_a1 | nav_obstacle | isaac | navigation_mission /  | passed_screen | 3/3 |
+| unitree_a1 | nav_obstacle | isaac | navigation_mission /  | passed_screen | 1/1 |
 | unitree_g1_29dof | nav_obstacle | isaac | navigation_mission /  | passed_screen | 3/3 |
 | ackermann_car | nav_obstacle | gazebo | navigation_mission /  | passed_screen | 2/2 |
 | anti_ackermann_car | nav_obstacle | gazebo | navigation_mission /  | passed_screen | 2/2 |
@@ -430,7 +430,7 @@ Unlisted combinations are untested. No row establishes full mission support.
 | unitree_go2 | nav_obstacle | mujoco | trained_policy_navigation_go2_walk_r3 /  | mixed_screen | 2/3 |
 | unitree_go2 | nav_obstacle | gazebo | trained_policy_navigation_go2_walk_r3 /  | passed_screen | 3/3 |
 | unitree_go2 | nav_obstacle | isaac | trained_policy_navigation_go2_walk_r3 /  | failed_screen | 0/3 |
-| unitree_a1 | generated_hills_legged | isaac | navigation_mission /  | failed_screen | 0/3 |
+| unitree_a1 | generated_hills_legged | isaac | navigation_mission /  | mixed_screen | 1/3 |
 | unitree_a1 | generated_hills_legged | mujoco | navigation_mission /  | failed_screen | 0/3 |
 | unitree_a1 | generated_hills | isaac | navigation_mission /  | passed_screen | 3/3 |
 | unitree_a1 | generated_hills | mujoco | navigation_mission /  | mixed_screen | 1/3 |
@@ -537,6 +537,12 @@ Unlisted combinations are untested. No row establishes full mission support.
 | asset_pr2_drive | nav_empty | isaac | drive /  | passed_screen | 1/1 |
 | asset_pr2_drive | nav_obstacle | isaac | navigation_mission /  | mixed_screen | 2/3 |
 | asset_pal_tiago | nav_empty | isaac | drive /  | passed_screen | 1/1 |
+| asset_halodi_eve_r3_drive | nav_empty | mujoco | drive /  | passed_screen | 1/1 |
+| asset_halodi_eve_r3_drive | nav_obstacle | mujoco | navigation_mission /  | passed_screen | 3/3 |
+| asset_halodi_eve_r3_drive | nav_empty | pybullet | drive /  | passed_screen | 1/1 |
+| asset_halodi_eve_r3_drive | nav_obstacle | pybullet | navigation_mission /  | passed_screen | 3/3 |
+| asset_halodi_eve_r3_drive | nav_empty | isaac | drive /  | failed_screen | 0/1 |
+| asset_halodi_eve_r3_drive | nav_obstacle | isaac | navigation_mission /  | failed_screen | 0/3 |
 
 Full release blockers:
 

@@ -40,6 +40,8 @@ stays at least 4.9 cm behind the axle in every arm posture sampled.
 
 ## Results of the first round (December 26)
 
+The drive and mission reports are in [results](results/).
+
 | Check | MuJoCo | PyBullet | Isaac |
 |---|---|---|---|
 | Hand-stepped probe | pass, tilt at most 0.004 rad | pass | not run |
@@ -61,7 +63,8 @@ recorded as failed.
 **Isaac.** The robot is thrown about from the start, before any command. Its
 base bounces up to 6 cm and it falls over after about 9 s. The drive script
 returned success, but the motion it recorded is meaningless, so the check
-counts as failed.
+counts as failed. It moved at 1.33 m/s when told to do 0.16 m/s. The support matrix
+now rejects a drive that is more than 1.5 times too fast.
 
 ## Results of the repeat (December 27)
 

@@ -1,14 +1,14 @@
 # R9.3: support matrix, December 26
 
-The [matrix](support-matrix-current.md) now covers **531 cells** (robot, map,
-simulator and task) from 1,549 evidence records. The December 8 matrix had
+The [matrix](support-matrix-current.md) now covers **537 cells** (robot, map,
+simulator and task) from 1,572 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
-| Passed | 501 | Every run of the newest round passed |
-| Mixed | 12 | Some runs of the newest round passed |
-| Failed | 17 | No run of the newest round passed |
+| Passed | 505 | Every run of the newest round passed |
+| Mixed | 13 | Some runs of the newest round passed |
+| Failed | 18 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
 These counts include the repeats up to December 27. The tables below describe
@@ -30,7 +30,11 @@ that task in general. Combinations that are not listed are untested.
 - **Dates decide which round is newest.** Previously the record added last
   won, so an old round indexed late would have hidden a newer one. Records of
   the same date still go by index order.
-- **The limits are unchanged.** A navigation pass needs every goal within
+- **Drive checks have an upper speed limit** since December 27. A robot that
+  moves faster than 1.5 times the commanded speed fails. Before, only half the
+  speed was required, so EVE sliding across the floor on Isaac would have
+  passed. No existing cell changed.
+- **The other limits are unchanged.** A navigation pass needs every goal within
   0.25 m by simulator truth and a stop within 1.0 s. The legged and Stretch
   missions accept 0.30 m, so their own READMEs can report a pass that this
   matrix does not.
@@ -93,19 +97,22 @@ Each is one run, and each robot came to rest afterwards.
 | Go2, `walk_r3` | `nav_obstacle` | Isaac | 0/3 | Two missions failed; one goal error of 0.251 m |
 | Bumperbot | `simple_office` | Gazebo | 5/6 | The map lacked the panels inside the table; corrected, a repeat is queued |
 | Bumperbot | `simple_office` | Isaac | 0/1 | Same cause; a repeat is queued |
+| EVE R3 | `nav_empty` | Isaac | 0/1 | Fell over: its wheels had taken over the base's zero friction. Changed in code, a round is queued |
+| EVE R3 | `nav_obstacle` | Isaac | 0/3 | Same cause |
 | ANYmal, `walk_r2` | `nav_empty` | Isaac | 2/3 | Still moving at 0.06 m/s in one stop phase; limit 0.05 |
 
 The two B2 rows show the newest round only: one run each, driven on
 December 27 to compare its policy with a trained one. The rounds before it
 passed 5 of 6 on MuJoCo and 2 of 3 on Isaac.
 
-**Generated terrain (B2 December 27, others December 25)**
+**Generated terrain (A1 and B2 December 27, others December 25)**
 
 | Robot | Map | Simulator | Runs passed |
 |---|---|---|---|
 | Go2 | `generated_hills_legged` (15°) | Gazebo | 7/8 |
 | Go2 | `generated_hills` (25°) | Gazebo | 2/3 |
-| A1 | `generated_hills_legged` | Isaac, MuJoCo | 0/3 each |
+| A1 | `generated_hills_legged` | Isaac | 1/3 |
+| A1 | `generated_hills_legged` | MuJoCo | 0/3 |
 | A1 | `generated_hills` | MuJoCo | 1/3 |
 | G1 | `generated_hills_legged` | Isaac | 1/3 |
 | G1 | `generated_hills_legged` | MuJoCo | 2/3 |

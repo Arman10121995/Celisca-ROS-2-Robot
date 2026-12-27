@@ -8,8 +8,9 @@ folder measures that and trains replacements.
 **State on December 27, 2026:** nothing is adopted yet. The second A1 run (r2)
 turns much better than the deployed policy and walks backward somewhat better.
 Forward it is 6 to 20 % too fast, where the deployed policy is 3 to 16 % too
-slow, and sideways it is 64 % too fast. It did not fall. Its hill missions in
-the simulators are queued and decide whether it is adopted. The second B2 run (r2)
+slow, and sideways it is 64 % too fast. In the simulators it crouches and
+passed 3 of 11 missions, the deployed policy 6 of the same 11, so it is not
+adopted. The second B2 run (r2)
 follows forward and turning commands much better than the deployed policy in the
 trainer, but in the simulators it crouches and passed none of its six hill
 missions. The deployed policy passed four of the same six. The third B2 run (r3)
@@ -93,7 +94,7 @@ with a reward for body height (see below).
 
 `run_hill_missions.sh` drove r2 and the deployed policy to the same goals. A
 mission passes if both goals are reached within 0.30 m of the true position and
-the robot stops within 1.0 s.
+the robot stops within 3.0 s.
 
 | Test | Deployed | r2 |
 |---|---|---|
@@ -195,8 +196,9 @@ the crouch measured here it costs a fifth of the reward for following the
 command, as for the B2. The trainings had not started when this was added. The G1
 has -10 through the rewards described under [G1 r1](#g1-r1).
 
-Whether the crouch also fails the A1 on hills is still open; its r2 missions are
-queued unchanged.
+The A1 does worse in the simulators with the crouch too
+([missions](#a1-r2-on-the-hill-missions)). That does not prove that the crouch
+is the cause.
 
 ### A1 r1
 
@@ -223,6 +225,36 @@ policy hardly turns left at 0.5 rad/s. Forward is no better, only too fast
 instead of too slow. Backward is still short, at 0.68 to 0.75 of the command.
 Told to stand, it drifts less than 3 mm/s. It is one run with one seed,
 measured on the trainer's own hills.
+
+### A1 r2 on the hill missions
+
+Both policies drove the same 11 missions, at the same goals. A mission passes
+if both goals are reached within 0.30 m of the true position and the robot
+stops within 3.0 s.
+
+| Test | Deployed | r2 |
+|---|---|---|
+| `generated_hills_legged` (15°), MuJoCo | 1 of 3 | 1 of 3 |
+| `generated_hills_legged` (15°), Isaac | 2 of 3 | 1 of 3 |
+| `generated_hills` (25°), MuJoCo | 1 of 3 | 1 of 3 |
+| Flat obstacle map, MuJoCo, one mission | passed | failed, 0.47 m from goal A |
+| Flat obstacle map, Isaac, one mission | passed | failed, 0.34 m from goal A |
+| Aborted or timed-out goals on the hills (of 18) | 4 | 5 |
+| Longest time to stop | 0.88 s | 1.38 s |
+| Median body height above the ground, per mission | 0.26 to 0.27 m | 0.20 to 0.21 m, except two runs with long stops (0.24 and 0.27 m) |
+| Lowest body height | 0.18 m | 0.12 m |
+| Stop test, MuJoCo and Isaac | passed | passed |
+
+r2 is not adopted. On the hills alone the difference is one mission in nine, too
+little to separate the two policies. On the flat map r2 fails both missions that
+the deployed policy passes. The better turning in the trainer did not help here.
+
+In seed 1 on MuJoCo both policies missed goal B by 0.49 m. Localization was off
+by 0.09 m with the deployed policy and by 0.05 to 0.30 m with r2, so it is not
+the main reason. r2 stood about 0.6 m from that goal for some 250 s.
+
+The support matrix lists the deployed policy only, and accepts 0.25 m instead of
+0.30 m. There the same nine hill missions count as 0 of 3, 1 of 3 and 1 of 3.
 
 ### G1 r1
 
@@ -305,6 +337,7 @@ those runs. B2 r2 confirms the cause for the B2 only.
 - `run_training_g1.sh`: G1 r1 from scratch on the GPU, with Unitree's rewards.
 - `hill-missions-b2-r2/`: the reports of the B2 r2 round, deployed and trained
   policy, and `matrix-batch.yaml` for the deployed one.
+- `hill-missions-a1-r2/`: the same for the A1 r2 round.
 - `run_hill_missions.sh`: saved-map hill missions, only for a policy that beats
   the deployed one in the table above at the commands navigation sends.
 - `<robot>-deployed.json`, `<robot>-r1.json`: the measurements, with logs.

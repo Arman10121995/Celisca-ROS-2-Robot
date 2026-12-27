@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+December 27 Claude: **R12 The second A1 hill policy is not adopted: 3 of 11 missions, the deployed policy 6 of the same 11.** In the trainer it turned much better. In the simulators it crouches at about two thirds of its standing height and stops 0.34 to 0.47 m short on the flat map, where the deployed policy passes. On the hills alone the two are close (3 and 4 of 9). The next A1 run has a reward for body height and is training ([missions](evidence/r12-slope-training-2026-12-26/README.md#a1-r2-on-the-hill-missions)). **R9.3** The support matrix now has 537 cells: 505 passed, 13 mixed, 18 failed and 1 not tested. New are EVE's first round, passed on MuJoCo and PyBullet and failed on Isaac, and these A1 missions. A drive check now also fails if the robot moves more than 1.5 times faster than commanded ([matrix](evidence/support-matrix-2026-12-26/README.md)).
+
 December 27 Claude: **R5.9 Stretch 3 and TIAGo now follow Nav2's path with Regulated Pure Pursuit instead of DWB; not driven yet.** DWB can stop in front of a door, and a recalculation of its scoring shows that no inflation setting cures this from every start. With pure pursuit the calculated drive through the door arrives in 6 of 6 cases for both robots, with 0.10 m of room. A round of 30 runs is queued: 15 fetches through the doorway, and 15 ordinary navigation missions to check that nothing got worse ([criteria](evidence/r59-rooms-rpp-2026-12-27/README.md)).
 
 December 27 Claude: **R3.6 the PR2 now drives at 99 % of the commanded speed on Isaac; TIAGo is still slow.** The base no longer stops when a held arm sways. The PR2 reached 0.237 of 0.24 m/s (56 % before) and passed 2 of 3 missions. Its casters still blocked the base for seconds at a time, because the steering limit lay at straight ahead and the controller ignored the real caster angles. Both are changed in code, and a round on all three simulators is queued. TIAGo stays at 52 % and 0 of 3 missions, so the arm was not its cause; a wheel probe is queued ([round](evidence/r36-isaac-drive-hold-2026-12-26/README.md), [casters](evidence/r36-pr2-casters-2026-12-27/README.md)).
@@ -411,8 +413,8 @@ The arm relay and pick-and-place node stopped cleanly on the last repeat.
 The Gazebo wrapper required SIGTERM.
 [Workcell results](evidence/r57-mesh-payload-2026-12-07/README.md#gazebo-fortress).
 
-December 26 release evidence. The support matrix has 531 robot, map, backend
-and task cells: 501 passed, 12 mixed, 17 failed and 1 not tested. It now
+December 26 release evidence. The support matrix has 537 robot, map, backend
+and task cells: 505 passed, 13 mixed, 18 failed and 1 not tested. It now
 counts every run of a cell's newest round. The December 9 clean-container run at
 `41cd4d97` reproduced the golden comparison and observed Bumperbot missions
 on MuJoCo, Gazebo and Isaac. The seven measured tutorials explain each

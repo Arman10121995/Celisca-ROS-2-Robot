@@ -1,0 +1,158 @@
+date: '2026-12-26'
+scope: Drive and mission screens of the EVE r3 on its first round
+source_files:
+- src/robot_lab_bringup/launch/simulated_robot.launch.py
+- src/robot_lab_robots/config/robots.yaml
+groups:
+- reports:
+  - docs/status/evidence/r36-eve-2026-12-26/results/mujoco_drive.json
+  date: '2026-12-26'
+  revision: 5371591b
+  hash_revision: 5371591b
+  report_kind: drive_screen
+  identity:
+    robot_id: asset_halodi_eve_r3_drive
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run
+  - Flat floor
+  - Arms stay folded
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  - src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py
+  - scripts/provision_eve_r3.py
+  - src/robot_lab_utils/robot_lab_utils/eve_source.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+- reports:
+  - docs/status/evidence/r36-eve-2026-12-26/results/mujoco_nav_obstacle_seed?.json
+  date: '2026-12-26'
+  revision: 5371591b
+  hash_revision: 5371591b
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_halodi_eve_r3_drive
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Arms stay folded
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/asset_halodi_eve_r3_drive.yaml
+  - src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py
+  - scripts/provision_eve_r3.py
+  - src/robot_lab_utils/robot_lab_utils/eve_source.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+- reports:
+  - docs/status/evidence/r36-eve-2026-12-26/results/pybullet_drive.json
+  date: '2026-12-26'
+  revision: 5371591b
+  hash_revision: 5371591b
+  report_kind: drive_screen
+  identity:
+    robot_id: asset_halodi_eve_r3_drive
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run
+  - Flat floor
+  - Arms stay folded
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+  - scripts/provision_eve_r3.py
+  - src/robot_lab_utils/robot_lab_utils/eve_source.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+- reports:
+  - docs/status/evidence/r36-eve-2026-12-26/results/pybullet_nav_obstacle_seed?.json
+  date: '2026-12-26'
+  revision: 5371591b
+  hash_revision: 5371591b
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_halodi_eve_r3_drive
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Arms stay folded
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/asset_halodi_eve_r3_drive.yaml
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+  - scripts/provision_eve_r3.py
+  - src/robot_lab_utils/robot_lab_utils/eve_source.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+- reports:
+  - docs/status/evidence/r36-eve-2026-12-26/results/isaac_drive.json
+  date: '2026-12-26'
+  revision: 5371591b
+  hash_revision: 5371591b
+  report_kind: drive_screen
+  identity:
+    robot_id: asset_halodi_eve_r3_drive
+    environment_id: nav_empty
+    simulator: isaac
+    task_type: drive
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run
+  - Flat floor
+  - Arms stay folded
+  - The wheels had the zero friction of the base link; corrected afterwards
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py
+  - scripts/provision_eve_r3.py
+  - src/robot_lab_utils/robot_lab_utils/eve_source.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+- reports:
+  - docs/status/evidence/r36-eve-2026-12-26/results/isaac_nav_obstacle_seed?.json
+  date: '2026-12-26'
+  revision: 5371591b
+  hash_revision: 5371591b
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_halodi_eve_r3_drive
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Arms stay folded
+  - The wheels had the zero friction of the base link; corrected afterwards
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/asset_halodi_eve_r3_drive.yaml
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py
+  - scripts/provision_eve_r3.py
+  - src/robot_lab_utils/robot_lab_utils/eve_source.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
