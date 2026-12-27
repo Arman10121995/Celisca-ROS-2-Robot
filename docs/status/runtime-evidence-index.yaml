@@ -1,6 +1,6 @@
 schema_version: 1
 date: '2026-12-27'
-scope: "B2 hill and obstacle missions with the deployed policy, December 27"
+scope: "Exact hashed named simulation screens of the driven PR2; unlisted cells remain untested."
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
 - robot_id: four_wheel_steer_car
@@ -25927,3 +25927,317 @@ records:
     truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/'
   limitations:
   - One seed; it ran before the B2 localization and odometry changes of December 26 and 27 were installed
+- robot_id: asset_pr2_drive
+  environment_id: nav_empty
+  simulator: mujoco
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 56c9f2b3
+  report: docs/status/evidence/r36-pr2-drive-2026-12-26/results/mujoco_drive.json
+  sha256: b3e62a31025819fc00d56cf0d0869c9509e6c9fec229c348be6eb309b90768f4
+  source_hashes: docs/status/evidence/r36-pr2-drive-2026-12-26/results/source-hashes-900c1721.json
+  source_hashes_sha256: e8375241756d4e73a3d39875cf0478ace24ec21827db567bd98f6fd88c862bdf
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases at 0.6 of the standard speeds with a sideways phase on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 56c9f2b3
+  report: docs/status/evidence/r36-pr2-drive-2026-12-26/results/mujoco_nav_obstacle_seed1.json
+  sha256: 2dbedd7a6f2d613b59436f630095eddc00bee10253936b537aa74d2843851958
+  source_hashes: docs/status/evidence/r36-pr2-drive-2026-12-26/results/source-hashes-900c1721-c22703c4.json
+  source_hashes_sha256: c22703c4c1318c9086e5cd45a26d972bc538e6d53f394c07c0ea173f29c259b6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+  - The navigation overlay was not installed for the MuJoCo runs and the first PyBullet run
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 56c9f2b3
+  report: docs/status/evidence/r36-pr2-drive-2026-12-26/results/mujoco_nav_obstacle_seed2.json
+  sha256: ecd8dc726226ab495944e12b7e8ac2ce728123fb27a9d38820151dfa3ed4517a
+  source_hashes: docs/status/evidence/r36-pr2-drive-2026-12-26/results/source-hashes-900c1721-c22703c4.json
+  source_hashes_sha256: c22703c4c1318c9086e5cd45a26d972bc538e6d53f394c07c0ea173f29c259b6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+  - The navigation overlay was not installed for the MuJoCo runs and the first PyBullet run
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 56c9f2b3
+  report: docs/status/evidence/r36-pr2-drive-2026-12-26/results/mujoco_nav_obstacle_seed3.json
+  sha256: 7994e8e2b224ccc0da97e795d82b96c80874e73a39fa43b269b2d602f407d0a8
+  source_hashes: docs/status/evidence/r36-pr2-drive-2026-12-26/results/source-hashes-900c1721-c22703c4.json
+  source_hashes_sha256: c22703c4c1318c9086e5cd45a26d972bc538e6d53f394c07c0ea173f29c259b6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+  - The navigation overlay was not installed for the MuJoCo runs and the first PyBullet run
+- robot_id: asset_pr2_drive
+  environment_id: nav_empty
+  simulator: pybullet
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 56c9f2b3
+  report: docs/status/evidence/r36-pr2-drive-2026-12-26/results/pybullet_drive.json
+  sha256: b65e7bf80f448a551bc673486ff0f957e420de3bf80b19b5ef092dd19def8d77
+  source_hashes: docs/status/evidence/r36-pr2-drive-2026-12-26/results/source-hashes-900c1721.json
+  source_hashes_sha256: e8375241756d4e73a3d39875cf0478ace24ec21827db567bd98f6fd88c862bdf
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases at 0.6 of the standard speeds with a sideways phase on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 56c9f2b3
+  report: docs/status/evidence/r36-pr2-drive-2026-12-26/results/pybullet_nav_obstacle_seed1.json
+  sha256: 20d0792212c15103c6148dd3e7846dbdd81945a84415060168ee4f379ab63aaf
+  source_hashes: docs/status/evidence/r36-pr2-drive-2026-12-26/results/source-hashes-900c1721-c22703c4.json
+  source_hashes_sha256: c22703c4c1318c9086e5cd45a26d972bc538e6d53f394c07c0ea173f29c259b6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+  - The navigation overlay was not installed for the MuJoCo runs and the first PyBullet run
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 56c9f2b3
+  report: docs/status/evidence/r36-pr2-drive-2026-12-26/results/pybullet_nav_obstacle_seed2.json
+  sha256: d80a6c3fdb3b6d6364401e43c7428ea0867eb242dde872b24ef814cc9950dea4
+  source_hashes: docs/status/evidence/r36-pr2-drive-2026-12-26/results/source-hashes-900c1721-c22703c4.json
+  source_hashes_sha256: c22703c4c1318c9086e5cd45a26d972bc538e6d53f394c07c0ea173f29c259b6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+  - The navigation overlay was not installed for the MuJoCo runs and the first PyBullet run
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 56c9f2b3
+  report: docs/status/evidence/r36-pr2-drive-2026-12-26/results/pybullet_nav_obstacle_seed3.json
+  sha256: 146291a63c10e418186b86741e43f408a8d784b92ff49708376f0d363438d159
+  source_hashes: docs/status/evidence/r36-pr2-drive-2026-12-26/results/source-hashes-900c1721-c22703c4.json
+  source_hashes_sha256: c22703c4c1318c9086e5cd45a26d972bc538e6d53f394c07c0ea173f29c259b6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+  - The navigation overlay was not installed for the MuJoCo runs and the first PyBullet run
+- robot_id: asset_pr2_drive
+  environment_id: nav_empty
+  simulator: isaac
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 56c9f2b3
+  report: docs/status/evidence/r36-pr2-drive-2026-12-26/results/isaac_drive.json
+  sha256: 4883d0622d2a05bbca6b6a68abc0e52691975a960e933452f423c1bd30190d0f
+  source_hashes: docs/status/evidence/r36-pr2-drive-2026-12-26/results/source-hashes-900c1721.json
+  source_hashes_sha256: e8375241756d4e73a3d39875cf0478ace24ec21827db567bd98f6fd88c862bdf
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases at 0.6 of the standard speeds with a sideways phase on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+  - The base reaches about half the commanded speed
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 56c9f2b3
+  report: docs/status/evidence/r36-pr2-drive-2026-12-26/results/isaac_nav_obstacle_seed1.json
+  sha256: a925aca20456a5aea0a96f63c8ea822b1cfece76c7a6f8b5152a776c9341527e
+  source_hashes: docs/status/evidence/r36-pr2-drive-2026-12-26/results/source-hashes-900c1721-c22703c4.json
+  source_hashes_sha256: c22703c4c1318c9086e5cd45a26d972bc538e6d53f394c07c0ea173f29c259b6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+  - The base reaches about half the commanded speed
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 56c9f2b3
+  report: docs/status/evidence/r36-pr2-drive-2026-12-26/results/isaac_nav_obstacle_seed2.json
+  sha256: 813ca548f9085bd99013a2544c2a73c0e4d07409cd3217845e0d3be3ce2c9ee4
+  source_hashes: docs/status/evidence/r36-pr2-drive-2026-12-26/results/source-hashes-900c1721-c22703c4.json
+  source_hashes_sha256: c22703c4c1318c9086e5cd45a26d972bc538e6d53f394c07c0ea173f29c259b6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+  - The base reaches about half the commanded speed
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-26'
+  revision: 56c9f2b3
+  report: docs/status/evidence/r36-pr2-drive-2026-12-26/results/isaac_nav_obstacle_seed3.json
+  sha256: 5a330273c74b14b1948feb4ba08852cbc50d18a93d396fba316ff881297bfcd9
+  source_hashes: docs/status/evidence/r36-pr2-drive-2026-12-26/results/source-hashes-900c1721-c22703c4.json
+  source_hashes_sha256: c22703c4c1318c9086e5cd45a26d972bc538e6d53f394c07c0ea173f29c259b6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+  - The base reaches about half the commanded speed
+- robot_id: asset_pr2_drive
+  environment_id: nav_empty
+  simulator: mujoco
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: f921b646
+  report: docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/mujoco_drive.json
+  sha256: c29522f4beda69c23f10c18b49f98866125844638e04674d977dc2ee169231ea
+  source_hashes: docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/source-hashes-469bfb1d.json
+  source_hashes_sha256: 2a6dcb78b014a0c722f0d4180ab33abb60ac11af0b8bb251ce56cc8798adb952
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases at 0.6 of the standard speeds with a sideways phase on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: f921b646
+  report: docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/mujoco_nav_obstacle_seed1.json
+  sha256: fc0fe188c3c6d03dd6b434c3f4c1dc081d078464646fa6f55ed3787957e5bcd2
+  source_hashes: docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/source-hashes-469bfb1d-83a92275.json
+  source_hashes_sha256: 83a92275a87a536c0554f2e99e2227178fac95846b6d870fb615b8d6ed97230f
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: f921b646
+  report: docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/mujoco_nav_obstacle_seed2.json
+  sha256: 636763076b4462d0eff60e2c9568ac6874d260e78ec109dbd2747c35d707bc3b
+  source_hashes: docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/source-hashes-469bfb1d-83a92275.json
+  source_hashes_sha256: 83a92275a87a536c0554f2e99e2227178fac95846b6d870fb615b8d6ed97230f
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: f921b646
+  report: docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/mujoco_nav_obstacle_seed3.json
+  sha256: bb90152ccd03777fd0c022d6af6ef24fafe7e23c1e536ec2836bbcecd394542c
+  source_hashes: docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/source-hashes-469bfb1d-83a92275.json
+  source_hashes_sha256: 83a92275a87a536c0554f2e99e2227178fac95846b6d870fb615b8d6ed97230f
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: f921b646
+  report: docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/pybullet_nav_obstacle_seed1.json
+  sha256: 58fc57f9482817302a2e61966f23bbde827cf1484e0edfbd1b97572755763811
+  source_hashes: docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/source-hashes-469bfb1d-83a92275.json
+  source_hashes_sha256: 83a92275a87a536c0554f2e99e2227178fac95846b6d870fb615b8d6ed97230f
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: f921b646
+  report: docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/pybullet_nav_obstacle_seed2.json
+  sha256: c61f8954588d495bbb594de6f35aad35ece9fd53306e8fca5326a2748052a95c
+  source_hashes: docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/source-hashes-469bfb1d-83a92275.json
+  source_hashes_sha256: 83a92275a87a536c0554f2e99e2227178fac95846b6d870fb615b8d6ed97230f
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: f921b646
+  report: docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/pybullet_nav_obstacle_seed3.json
+  sha256: c02b46f183020c4a56ac28f0c0dc36c5d987e7b1322f2508a1782f2e5041f6f8
+  source_hashes: docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/source-hashes-469bfb1d-83a92275.json
+  source_hashes_sha256: 83a92275a87a536c0554f2e99e2227178fac95846b6d870fb615b8d6ed97230f
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded

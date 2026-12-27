@@ -1,0 +1,215 @@
+date: '2026-12-27'
+scope: Exact hashed named simulation screens of the driven PR2; unlisted cells remain
+  untested.
+source_files:
+- src/robot_lab_bringup/launch/simulated_robot.launch.py
+- src/robot_lab_robots/config/robots.yaml
+groups:
+- reports:
+  - docs/status/evidence/r36-pr2-drive-2026-12-26/results/mujoco_drive.json
+  date: '2026-12-26'
+  revision: 56c9f2b3
+  hash_revision: 900c1721
+  report_kind: drive_screen
+  identity:
+    robot_id: asset_pr2_drive
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  scope: Truth-measured velocity-command phases at 0.6 of the standard speeds with
+    a sideways phase on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  - scripts/provision_pr2_drive.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+- reports:
+  - docs/status/evidence/r36-pr2-drive-2026-12-26/results/mujoco_nav_obstacle_seed1.json
+  - docs/status/evidence/r36-pr2-drive-2026-12-26/results/mujoco_nav_obstacle_seed2.json
+  - docs/status/evidence/r36-pr2-drive-2026-12-26/results/mujoco_nav_obstacle_seed3.json
+  date: '2026-12-26'
+  revision: 56c9f2b3
+  hash_revision: 900c1721
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pr2_drive
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against
+    simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+  - The navigation overlay was not installed for the MuJoCo runs and the first PyBullet
+    run
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_pr2_drive.yaml
+  - scripts/provision_pr2_drive.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+- reports:
+  - docs/status/evidence/r36-pr2-drive-2026-12-26/results/pybullet_drive.json
+  date: '2026-12-26'
+  revision: 56c9f2b3
+  hash_revision: 900c1721
+  report_kind: drive_screen
+  identity:
+    robot_id: asset_pr2_drive
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  scope: Truth-measured velocity-command phases at 0.6 of the standard speeds with
+    a sideways phase on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  - scripts/provision_pr2_drive.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+- reports:
+  - docs/status/evidence/r36-pr2-drive-2026-12-26/results/pybullet_nav_obstacle_seed1.json
+  - docs/status/evidence/r36-pr2-drive-2026-12-26/results/pybullet_nav_obstacle_seed2.json
+  - docs/status/evidence/r36-pr2-drive-2026-12-26/results/pybullet_nav_obstacle_seed3.json
+  date: '2026-12-26'
+  revision: 56c9f2b3
+  hash_revision: 900c1721
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pr2_drive
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against
+    simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+  - The navigation overlay was not installed for the MuJoCo runs and the first PyBullet
+    run
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_pr2_drive.yaml
+  - scripts/provision_pr2_drive.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+- reports:
+  - docs/status/evidence/r36-pr2-drive-2026-12-26/results/isaac_drive.json
+  date: '2026-12-26'
+  revision: 56c9f2b3
+  hash_revision: 900c1721
+  report_kind: drive_screen
+  identity:
+    robot_id: asset_pr2_drive
+    environment_id: nav_empty
+    simulator: isaac
+    task_type: drive
+  scope: Truth-measured velocity-command phases at 0.6 of the standard speeds with
+    a sideways phase on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+  - The base reaches about half the commanded speed
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  - scripts/provision_pr2_drive.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+- reports:
+  - docs/status/evidence/r36-pr2-drive-2026-12-26/results/isaac_nav_obstacle_seed1.json
+  - docs/status/evidence/r36-pr2-drive-2026-12-26/results/isaac_nav_obstacle_seed2.json
+  - docs/status/evidence/r36-pr2-drive-2026-12-26/results/isaac_nav_obstacle_seed3.json
+  date: '2026-12-26'
+  revision: 56c9f2b3
+  hash_revision: 900c1721
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pr2_drive
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against
+    simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - Arms stay folded
+  - The base reaches about half the commanded speed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_pr2_drive.yaml
+  - scripts/provision_pr2_drive.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+- reports:
+  - docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/mujoco_drive.json
+  date: '2026-12-27'
+  revision: f921b646
+  hash_revision: 469bfb1d
+  report_kind: drive_screen
+  identity:
+    robot_id: asset_pr2_drive
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  scope: Truth-measured velocity-command phases at 0.6 of the standard speeds with
+    a sideways phase on nav_empty
+  limitations:
+  - One run per cell
+  - Flat floor
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  - scripts/provision_pr2_drive.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+- reports:
+  - docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/mujoco_nav_obstacle_seed1.json
+  - docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/mujoco_nav_obstacle_seed2.json
+  - docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/mujoco_nav_obstacle_seed3.json
+  date: '2026-12-27'
+  revision: f921b646
+  hash_revision: 469bfb1d
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pr2_drive
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against
+    simulator truth
+  limitations: &id001
+  - Three seeds; flat floor
+  - Arms stay folded
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_pr2_drive.yaml
+  - scripts/provision_pr2_drive.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+- reports:
+  - docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/pybullet_nav_obstacle_seed1.json
+  - docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/pybullet_nav_obstacle_seed2.json
+  - docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/pybullet_nav_obstacle_seed3.json
+  date: '2026-12-27'
+  revision: f921b646
+  hash_revision: 469bfb1d
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pr2_drive
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against
+    simulator truth
+  limitations: *id001
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/asset_pr2_drive.yaml
+  - scripts/provision_pr2_drive.py
+  - src/robot_lab_robots/config/installed_overlays.yaml

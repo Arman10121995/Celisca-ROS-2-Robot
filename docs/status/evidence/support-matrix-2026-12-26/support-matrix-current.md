@@ -530,6 +530,12 @@ Unlisted combinations are untested. No row establishes full mission support.
 | asset_turtlebot4_standard | nav_obstacle | pybullet | navigation_mission /  | passed_screen | 1/1 |
 | molar_hri | nav_obstacle | pybullet | navigation_mission /  | passed_screen | 1/1 |
 | probot_l | nav_obstacle | pybullet | navigation_mission /  | passed_screen | 1/1 |
+| asset_pr2_drive | nav_empty | mujoco | drive /  | passed_screen | 1/1 |
+| asset_pr2_drive | nav_obstacle | mujoco | navigation_mission /  | passed_screen | 3/3 |
+| asset_pr2_drive | nav_empty | pybullet | drive /  | passed_screen | 1/1 |
+| asset_pr2_drive | nav_obstacle | pybullet | navigation_mission /  | passed_screen | 3/3 |
+| asset_pr2_drive | nav_empty | isaac | drive /  | passed_screen | 1/1 |
+| asset_pr2_drive | nav_obstacle | isaac | navigation_mission /  | passed_screen | 3/3 |
 
 Full release blockers:
 

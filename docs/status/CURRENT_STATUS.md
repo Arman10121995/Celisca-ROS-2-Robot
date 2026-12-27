@@ -397,8 +397,8 @@ The arm relay and pick-and-place node stopped cleanly on the last repeat.
 The Gazebo wrapper required SIGTERM.
 [Workcell results](evidence/r57-mesh-payload-2026-12-07/README.md#gazebo-fortress).
 
-December 26 release evidence. The support matrix has 524 robot, map, backend
-and task cells: 495 passed, 11 mixed, 17 failed and 1 not tested. It now
+December 26 release evidence. The support matrix has 530 robot, map, backend
+and task cells: 501 passed, 11 mixed, 17 failed and 1 not tested. It now
 counts every run of a cell's newest round. The December 9 clean-container run at
 `41cd4d97` reproduced the golden comparison and observed Bumperbot missions
 on MuJoCo, Gazebo and Isaac. The seven measured tutorials explain each

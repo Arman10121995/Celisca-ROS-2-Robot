@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-27T06:56:39.698510+00:00",
+  "generated_utc": "2026-12-27T10:37:52.362143+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -12634,6 +12634,152 @@
       "steering_mode": "",
       "round_runs": 1,
       "round_passed": 1
+    },
+    {
+      "robot_id": "asset_pr2_drive",
+      "environment_id": "nav_empty",
+      "simulator": "mujoco",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-27",
+      "revision": "f921b646",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/mujoco_drive.json",
+        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/source-hashes-469bfb1d.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases at 0.6 of the standard speeds with a sideways phase on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_pr2_drive",
+      "environment_id": "nav_obstacle",
+      "simulator": "mujoco",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-27",
+      "revision": "f921b646",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/mujoco_nav_obstacle_seed3.json",
+        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/source-hashes-469bfb1d-83a92275.json"
+      ],
+      "limitations": [
+        "Three seeds; flat floor",
+        "Arms stay folded",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 3
+    },
+    {
+      "robot_id": "asset_pr2_drive",
+      "environment_id": "nav_empty",
+      "simulator": "pybullet",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "56c9f2b3",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/pybullet_drive.json",
+        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/source-hashes-900c1721.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases at 0.6 of the standard speeds with a sideways phase on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_pr2_drive",
+      "environment_id": "nav_obstacle",
+      "simulator": "pybullet",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-27",
+      "revision": "f921b646",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/pybullet_nav_obstacle_seed3.json",
+        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/source-hashes-469bfb1d-83a92275.json"
+      ],
+      "limitations": [
+        "Three seeds; flat floor",
+        "Arms stay folded",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 3
+    },
+    {
+      "robot_id": "asset_pr2_drive",
+      "environment_id": "nav_empty",
+      "simulator": "isaac",
+      "task_type": "drive",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "56c9f2b3",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/isaac_drive.json",
+        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/source-hashes-900c1721.json"
+      ],
+      "limitations": [
+        "One run per cell",
+        "Flat floor",
+        "The base reaches about half the commanded speed",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Truth-measured velocity-command phases at 0.6 of the standard speeds with a sideways phase on nav_empty",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_pr2_drive",
+      "environment_id": "nav_obstacle",
+      "simulator": "isaac",
+      "task_type": "navigation_mission",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "56c9f2b3",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/isaac_nav_obstacle_seed3.json",
+        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/source-hashes-900c1721-c22703c4.json"
+      ],
+      "limitations": [
+        "Three seeds; flat floor",
+        "Arms stay folded",
+        "The base reaches about half the commanded speed",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 3
     }
   ],
   "release_gates": {
