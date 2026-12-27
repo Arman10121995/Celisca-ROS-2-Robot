@@ -1,5 +1,12 @@
 # Current Robot Lab status
 
+December 27 Claude: **R12 Valkyrie learned to stand still on command, but does not walk well enough yet.** After
+its second training it no longer runs away as after the first. It reaches 0.19 m/s when told to walk at 0.6 m/s,
+drifts sideways when it should turn right, does not step to the right, and fell once in nine commands while walking
+backward. A new training from scratch on the GPU is queued. It learns left and right alike from the start and gets
+a reward for body height. Its limits were set beforehand
+([measurements](evidence/r12-valkyrie-walk-2026-12-26/README.md)).
+
 December 27 Claude: **R12 The third B2 hill policy no longer crouches (experimental, not adopted).** It was the
 first run with a reward for body height, and it walks at 0.89 to 0.94 of its standing height. It is closer to the
 commands navigation sends than the deployed policy. It walks a third too fast, ignores slow turns, backward and

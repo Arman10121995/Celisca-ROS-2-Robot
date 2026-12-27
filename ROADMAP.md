@@ -319,8 +319,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   - **Locomotion.** Of 43 profiles needing locomotion, 36 are selectable.
     Valkyrie still needs a walking policy: its joint control only works
     while the robot hangs. Its first training learned to
-    balance but runs forward whatever the command; a second one with a wider
-    tracking tolerance is queued
+    balance but ran forward whatever the command. After a second one, with a
+    wider tracking tolerance, it stands still when told to, but walks too
+    slowly, turns unevenly and fell once when walking backward. A training
+    from scratch on the GPU is queued
     ([result](docs/status/evidence/r12-valkyrie-walk-2026-12-26/README.md)). The full NASA R2 stays
     without one: its legs are climbing arms for weightlessness. It can stand
     in a static check, but one leg then needs 79 % of its torque

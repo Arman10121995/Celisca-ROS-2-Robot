@@ -1,0 +1,136 @@
+{
+ "policy": "/workspace/molar/robot_lab_runtime/training/valkyrie_walk_r3/policy",
+ "robot": "asset_val_description_valkyrie_sim",
+ "task": "walk",
+ "phases": [
+  {
+   "command": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "measured": [
+    -0.004,
+    -0.003,
+    -0.008
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    0.3,
+    0.0,
+    0.0
+   ],
+   "measured": [
+    0.191,
+    0.032,
+    0.046
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    0.6,
+    0.0,
+    0.0
+   ],
+   "measured": [
+    0.191,
+    0.016,
+    0.018
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    -0.3,
+    0.0,
+    0.0
+   ],
+   "measured": [
+    -0.652,
+    0.416,
+    -0.028
+   ],
+   "seconds": 5.44,
+   "fallen": true
+  },
+  {
+   "command": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "measured": [
+    0.196,
+    0.338,
+    0.065
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    0.0,
+    -0.2,
+    0.0
+   ],
+   "measured": [
+    -0.001,
+    -0.002,
+    0.006
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "measured": [
+    0.269,
+    0.048,
+    0.58
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    0.0,
+    0.0,
+    -0.5
+   ],
+   "measured": [
+    0.308,
+    0.425,
+    -0.262
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    0.4,
+    0.0,
+    0.3
+   ],
+   "measured": [
+    0.224,
+    0.027,
+    0.287
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  }
+ ],
+ "terrain": "flat",
+ "simulator": "mujoco (training environment)",
+ "deployment_code": "legged_policy.LeggedPolicy"
+}

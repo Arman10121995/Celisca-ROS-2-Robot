@@ -3,8 +3,9 @@
 NASA's Valkyrie (R5) is imported and its joints answer to lab servos while it hangs by the
 pelvis ([joint control](../r36-valkyrie-2026-12-26/README.md)). It cannot walk. No walking
 policy or walking configuration for it was found in the open, so the lab trainer gets a
-template for it. **The first training learned to balance but not to follow commands. A
-second one is queued. There is no usable policy yet.**
+template for it. **The first training learned to balance but not to follow commands. The
+second stands still when told to and follows some commands, but not well enough to walk with.
+A third, on the GPU, is queued. There is no usable policy yet.**
 
 ## The template
 
@@ -65,9 +66,9 @@ slowly backward. It runs forward even when told to stand.
   0.8 % of the tracking reward. Being slightly closer earns almost nothing more, so nothing
   pulls it back to the command. The action noise also grew, from 0.50 to 0.68.
 
-## Second run (r2, then r3): queued
+## Second run (r2, then r3): stands on command, tracks badly
 
-[`run_training_r2.sh`](run_training_r2.sh) continues from iteration 550, which already
+[`run_training_r2.sh`](run_training_r2.sh) continued from iteration 550, which already
 balances and is less fast.
 
 | Stage | Iterations | Tracking tolerance | Why |
@@ -82,27 +83,43 @@ from are used; at the start that is 23 % of the mirrored ones
 A `policy_lab_valkyrie` robot is added only if
 the policy walks.
 
+Measured as before, 10 s for each command, averaged after the first second ([r2](evaluate-r2.json), [r3](evaluate-r3.json)):
 
-While r2 trains, two things already show:
+| Command (forward, left, turn) | r2 | r3 |
+| --- | --- | --- |
+| 0, 0, 0 | −0.04, −0.01, −0.03 | 0.00, 0.00, −0.01 |
+| 0.3, 0, 0 | 0.31, 0.04, **0.32** | 0.19, 0.03, 0.05 |
+| 0.6, 0, 0 | **0.37**, 0.04, 0.19 | **0.19**, 0.02, 0.02 |
+| −0.3, 0, 0 | −0.43, **−0.16**, −0.08 | **fell after 6.4 s** |
+| 0, 0.2, 0 | **0.36**, 0.07, **0.26** | **0.20**, 0.34, 0.07 |
+| 0, −0.2, 0 | **−0.51**, −0.18, −0.10 | 0.00, **0.00**, 0.01 |
+| 0, 0, 0.5 | **0.23**, 0.02, 0.37 | **0.27**, 0.05, 0.58 |
+| 0, 0, −0.5 | **−0.44**, **−0.19**, **−0.26** | **0.31**, **0.42**, **−0.26** |
+| 0.4, 0, 0.3 | **0.22**, 0.01, 0.28 | **0.22**, 0.03, 0.29 |
 
+Bold values miss the limits set for r4 below; r2 and r3 had none set beforehand.
+
+- **The wider tolerance worked.** The robot no longer runs forward at 1.3 m/s when told to stand.
+- **It is lopsided.** In r3 it turns left as told, but drifts at 0.5 m/s when it should turn right,
+  and it does not step to the right at all.
 - **The mirrored samples stop counting early.** The usable share falls from 27 % in the first
-  iteration to 1.5 % after 50 and 0.1 % after 150, because the policy becomes lopsided faster
-  than they correct it.
-- **It still ignores the command half-way.** The checkpoints at iterations 650, 700 and 800 run
+  iteration to 1.5 % after 50 iterations. From 150 iterations on to the end of r3 it stays below
+  0.3 %, because the policy becomes lopsided faster than they correct it.
+- **Following commands came late.** The checkpoints at iterations 650, 700 and 800 still ran
   forward at 0.5 to 1.8 m/s for almost every command.
 
 ## Third attempt (r4) on the GPU: queued
 
-[`run_training_gpu.sh`](run_training_gpu.sh) starts again from an untrained policy. It runs only
-if r3 does not walk.
+[`run_training_gpu.sh`](run_training_gpu.sh) starts again from an untrained policy,
+because r3 does not walk well enough.
 
 - **More samples.** 2048 robots and 3000 iterations give 147 million samples. r1 had 10 million.
   A trial of six iterations took about 2.1 s each, without overflow or divergence.
 - **Symmetric from the start.** An untrained policy has no preferred side, so all mirrored
   samples count. A mirror loss of 0.5 is added to keep it that way.
 - **Tracking tolerance of 0.5**, between the two stages above.
-- **Body height counts.** The template gets the H1 configuration's `base_height` weight of −10
-  once r3 has ended, since every four-legged policy trained here without it crouches.
+- **Body height counts.** The template now has the H1 configuration's `base_height` weight of −10,
+  added after r3 had ended, since every four-legged policy trained here without it crouches.
 
 The policy counts as walking if all of this holds, fixed before the run:
 

@@ -108,10 +108,11 @@ TEMPLATES = {
         randomization=dict(added_mass_kg=(-3.0, 8.0)),
         # The OP3's terms with a slower clock (the H1's is 1.25 Hz). The torque weight is the OP3's
         # over the square of the torques' ratio, near enough zero as in the H1's configuration.
+        # base_height is the H1's too.
         walk_task=dict(lin_vel_x=(-0.3, 0.6), lin_vel_y=(-0.2, 0.2), ang_vel_z=(-0.5, 0.5), gait_hz=1.1,
                        rewards=dict(tracking_lin_vel=1.5, tracking_ang_vel=0.8, lin_vel_z=-2.0, ang_vel_xy=-0.05,
                                     orientation=-5.0, torques=-1e-7, action_rate=-0.01, stand_still_without_cmd=-0.5,
-                                    gait_contact=0.5, feet_slide=-0.1, termination=-10.0))),
+                                    gait_contact=0.5, feet_slide=-0.1, base_height=-10.0, termination=-10.0))),
 }
 
 
