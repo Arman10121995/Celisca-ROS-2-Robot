@@ -9,6 +9,9 @@ Isaac, where it can slide back after it stops on a slope.**
 A mission sends the robot to goal A, cancels, sends it again, then sends it to goal B close to a blocked slope. It
 passes when the robot stops within 0.30 m of each goal in simulator truth. The heading is not checked.
 
+**December 27:** most later aborts on hills had the robot standing on a blocked map cell. A fix is implemented and
+its comparison is queued ([note](../v4-footprint-clearing-2026-12-27/README.md)).
+
 ## The mirrored map
 
 The terrain generator wrote each occupancy image upside down: the blocked slopes were in the wrong places. Heights,

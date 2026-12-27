@@ -466,6 +466,26 @@ def _local_static_map():
     }
 
 
+def _footprint_clearing():
+    """Free the cells under the robot's footprint in a costmap that holds the map.
+
+    A walking robot drifts a few centimetres over the edge of a blocked slope.
+    Its own cells were then lethal: BackUp, DriveOnHeading and the planner all
+    refused to start, and the goal aborted (V4, 2026-12-27).  An obstacle layer
+    without a sensor frees them and leaves every other cell alone; the static
+    layer's own footprint_clearing_enabled does not, as it clears before it
+    writes the map.  The unknown default keeps its other cells transparent.
+    """
+    return {
+        "plugins": ["static_layer", "footprint_layer", "obstacle_layer", "inflation_layer"],
+        "footprint_layer.plugin": "nav2_costmap_2d::ObstacleLayer",
+        "footprint_layer.observation_sources": "",
+        "footprint_layer.footprint_clearing_enabled": True,
+        "footprint_layer.combination_method": 0,
+        "track_unknown_space": True,
+    }
+
+
 def _terrain_planner_padding():
     """Half a terrain-map cell around the footprint in the planner's costmap.
 
@@ -514,6 +534,8 @@ def _setup(context, *args, **kwargs):
         "false", "0", "no")
     turning_radius = float(LaunchConfiguration("turning_radius").perform(context).strip() or 0.4)
     local_static_map = LaunchConfiguration("local_static_map").perform(context).strip().lower() == "true"
+    footprint_clearing = local_static_map and LaunchConfiguration(
+        "footprint_clearing").perform(context).strip().lower() == "true"
     recovery_speed = float(LaunchConfiguration("recovery_speed").perform(context).strip() or 0.0)
     compute_path_server = LaunchConfiguration("compute_path_server").perform(context).strip()
     follow_path_server = LaunchConfiguration("follow_path_server").perform(context).strip()
@@ -572,6 +594,8 @@ def _setup(context, *args, **kwargs):
             parameters.append(_local_static_map())
         if exec_name in _PLANNER_SERVERS and local_static_map:
             parameters.append(_terrain_planner_padding())
+        if exec_name in _CONTROLLER_SERVERS | _PLANNER_SERVERS and footprint_clearing:
+            parameters.append(_footprint_clearing())
         if exec_name in _CONTROLLER_SERVERS and arrival:
             parameters.append(_arrival_controller_parameters(
                 os.path.join(pkg, "config", config_file),
@@ -726,6 +750,10 @@ def generate_launch_description():
             description="true: the local costmap also holds the map (generated terrain, where the "
                         "scan has no returns from blocked slopes) and the planner keeps half "
                         "a map cell more room"),
+        DeclareLaunchArgument(
+            "footprint_clearing", default_value="false",
+            description="With local_static_map, true: both costmaps free the cells under the "
+                        "robot, so that it can leave a blocked slope it drifted onto"),
         DeclareLaunchArgument(
             "arrival_controller", default_value="auto",
             description="auto: MPPI on a differential base gets a Regulated Pure "

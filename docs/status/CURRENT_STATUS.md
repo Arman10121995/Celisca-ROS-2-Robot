@@ -1,5 +1,12 @@
 # Current Robot Lab status
 
+December 27 Claude: **V4 Most aborted hill goals have a known cause; a fix is ready to test.** In six of eight
+recent cases the robot already stood on a blocked cell of the map, so the controller and every recovery move
+refused to start. A new option frees the cells under the robot. It is off by default until 60 queued missions
+compare both settings ([rules](evidence/v4-footprint-clearing-2026-12-27/README.md)). The matrix now also counts
+the B2's eight newest runs. On hills 0 of 3 pass in MuJoCo and 2 of 3 in Isaac; on the flat obstacle map 0 of 1 in
+each. Two of the MuJoCo hill runs stopped 0.27 and 0.30 m from the goal, outside the matrix's 0.25 m limit.
+
 December 27 Claude: **R12 The second trained B2 hill policy crouches and is not adopted.** It passed 0 of 6
 hill missions in MuJoCo and Isaac; the deployed policy passed 4 of 6 at the same goals. The walking task gave
 no reward for body height. The B2's now does, and the queued third run uses it
@@ -354,7 +361,7 @@ The Gazebo wrapper required SIGTERM.
 [Workcell results](evidence/r57-mesh-payload-2026-12-07/README.md#gazebo-fortress).
 
 December 26 release evidence. The support matrix has 524 robot, map, backend
-and task cells: 495 passed, 13 mixed, 15 failed and 1 not tested. It now
+and task cells: 495 passed, 11 mixed, 17 failed and 1 not tested. It now
 counts every run of a cell's newest round. The December 9 clean-container run at
 `41cd4d97` reproduced the golden comparison and observed Bumperbot missions
 on MuJoCo, Gazebo and Isaac. The seven measured tutorials explain each

@@ -145,3 +145,20 @@ def test_terrain_planner_keeps_the_footprint_off_partly_covered_cells():
     assert 'footprint_padding' not in _server_parameters('planner_server', local_static_map='false', **common)
     # The controller must not be stricter than the planner.
     assert 'footprint_padding' not in _server_parameters('controller_server', local_static_map='true', **common)
+
+
+@pytest.mark.integration
+def test_footprint_clearing_frees_the_robot_in_both_terrain_costmaps():
+    """A robot that overlapped a blocked slope could neither back up nor plan (V4, 2026-12-27)."""
+    for executable in ('controller_server', 'planner_server'):
+        cleared = _server_parameters(executable, robot_model='unitree_b2', local_static_map='true',
+                                     footprint_clearing='true')
+        # Above the map, below the scan: the scan can still mark a cell the robot stood on.
+        assert [name.split()[0] for name in cleared['plugins']] == [
+            'static_layer', 'footprint_layer', 'obstacle_layer', 'inflation_layer']
+        assert cleared['footprint_layer.footprint_clearing_enabled'] is True
+        assert cleared['footprint_layer.combination_method'] == 0
+        assert cleared['track_unknown_space'] is True
+        for off in (dict(local_static_map='true'), dict(local_static_map='false', footprint_clearing='true')):
+            plain = _server_parameters(executable, robot_model='unitree_b2', **off)
+            assert 'footprint_layer.plugin' not in plain

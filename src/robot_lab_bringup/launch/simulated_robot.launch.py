@@ -2142,6 +2142,7 @@ def _build_simulation_actions(context):
             "recovery_speed": str(robot_config.get("recovery_speed") or 0.0),
             # Without ground returns the scan never shows a slope the map blocks.
             "local_static_map": "true" if terrain_scan_manifest else "false",
+            "footprint_clearing": _launch_value(context, "terrain_footprint_clearing"),
         }
         # A node planner that serves a Nav2 action replaces the plugin
         # server's in the navigator's tree (robot_lab_algorithms.nav2_adapters);
@@ -2593,6 +2594,11 @@ def generate_launch_description():
             description="Ground height under the spawn (m); the robot's collision geometry is "
                         "cleared above it. 'auto' uses sim_maps.yaml (spawn.ground_z, else 0).",
         ),
+        DeclareLaunchArgument(
+            "terrain_footprint_clearing", default_value="false",
+            choices=["true", "false"],
+            description="Navigation on generated terrain: true frees the costmap cells under "
+                        "the robot, so that it can leave a blocked slope it drifted onto"),
         DeclareLaunchArgument(
             "terrain_localization",
             default_value="auto",

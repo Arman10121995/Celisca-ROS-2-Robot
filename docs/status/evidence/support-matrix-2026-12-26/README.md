@@ -1,14 +1,14 @@
 # R9.3: support matrix, December 26
 
 The [matrix](support-matrix-current.md) now covers **524 cells** (robot, map,
-simulator and task) from 1,500 evidence records. The December 8 matrix had
+simulator and task) from 1,508 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
 | Passed | 495 | Every run of the newest round passed |
-| Mixed | 13 | Some runs of the newest round passed |
-| Failed | 15 | No run of the newest round passed |
+| Mixed | 11 | Some runs of the newest round passed |
+| Failed | 17 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
 These counts include the repeats up to December 27. The tables below describe
@@ -83,18 +83,21 @@ Each is one run, and each robot came to rest afterwards.
 
 | Robot | Map | Simulator | Runs passed | Cause |
 |---|---|---|---|---|
-| Husky | `nav_obstacle` | Gazebo | 0/3 | Goal errors of 0.35 to 0.51 m; fix not measured yet |
-| Husky | `nav_obstacle` | PyBullet, Isaac | 2/3 each | One aborted goal each; fix not measured yet |
-| TIAGo | `nav_obstacle` | MuJoCo, Isaac | 0/3 each | Aborted goals; MuJoCo passes 3/3 since December 27, Isaac open |
-| TIAGo | `nav_obstacle` | PyBullet | 1/3 | Aborted goals; fix not measured yet |
-| TurtleBot3 Waffle | `nav_obstacle` | Gazebo | 0/1 | One goal error of 0.257 m |
-| B2 | `nav_obstacle` | Isaac | 2/3 | One goal error of 0.346 m |
+| Husky | `nav_obstacle` | Gazebo | 0/6 | Turns about a point 0.2 m behind its centre; a slip setting is queued |
+| TIAGo | `nav_obstacle` | Isaac | 0/3 | Turns much slower than commanded; a probe is queued |
+| B2 | `nav_obstacle` | MuJoCo | 0/1 | One goal error of 0.318 m; a repeat with corrected odometry is queued |
+| B2 | `nav_obstacle` | Isaac | 0/1 | One goal error of 0.570 m; a repeat with new localization settings is queued |
 | Go2, `walk_r3` | `nav_obstacle` | MuJoCo | 2/3 | One stop took 1.74 s |
 | Go2, `walk_r3` | `nav_obstacle` | Isaac | 0/3 | Two missions failed; one goal error of 0.251 m |
-| Bumperbot | `simple_office` | Gazebo | 2/3 | Localization drifts in a room with few features (December 1) |
-| ANYmal, `walk_r2` | `nav_empty` | Isaac | 0/1 | Still moving at 0.06 m/s in the stop phase; limit 0.05 |
+| Bumperbot | `simple_office` | Gazebo | 4/6 | Localization lags behind the robot; a repeat is queued |
+| Bumperbot | `simple_office` | MuJoCo | 0/1 | Same cause; a repeat is queued |
+| ANYmal, `walk_r2` | `nav_empty` | Isaac | 2/3 | Still moving at 0.06 m/s in one stop phase; limit 0.05 |
 
-**Generated terrain (December 25)**
+The two B2 rows show the newest round only: one run each, driven on
+December 27 to compare its policy with a trained one. The rounds before it
+passed 5 of 6 on MuJoCo and 2 of 3 on Isaac.
+
+**Generated terrain (B2 December 27, others December 25)**
 
 | Robot | Map | Simulator | Runs passed |
 |---|---|---|---|
@@ -105,8 +108,12 @@ Each is one run, and each robot came to rest afterwards.
 | G1 | `generated_hills_legged` | Isaac | 1/3 |
 | G1 | `generated_hills_legged` | MuJoCo | 2/3 |
 | G1 | `generated_hills` | MuJoCo | 2/3 |
-| B2 | `generated_hills_legged` | MuJoCo | 1/3 |
-| B2 | `generated_hills_legged` | Isaac | 0/3 |
+| B2 | `generated_hills_legged` | MuJoCo | 0/3 |
+| B2 | `generated_hills_legged` | Isaac | 2/3 |
+
+The hill missions accept a stop within 0.30 m of the goal; this matrix accepts
+0.25 m. Two of the B2's three MuJoCo missions passed the first limit but not
+the second, with errors of 0.300 and 0.270 m.
 
 **Older results that have not been repeated**
 

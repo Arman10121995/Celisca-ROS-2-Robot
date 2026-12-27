@@ -1,6 +1,6 @@
 schema_version: 1
-date: '2026-12-26'
-scope: "Exact hashed named simulation screens through December 27; unlisted cells remain untested."
+date: '2026-12-27'
+scope: "B2 hill and obstacle missions with the deployed policy, December 27"
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
 - robot_id: four_wheel_steer_car
@@ -25799,3 +25799,131 @@ records:
   limitations:
   - One, three or six seeds per cell, fixed in advance; flat floor
   - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 3642c2a0 (the commit that recorded the round; it ran from the working tree of 73cfe129)
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/unitree_b2_mujoco_generated_hills_legged_seed1.json
+  sha256: 9b501b669e0e1382037e92f4d9ae5bf37888113f605144cd293a1e1229aba703
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/source-hashes-3642c2a0.json
+  source_hashes_sha256: 07ba20c6b25bb9ecf5fd0ac65da52310bfd6a4994ad71a6dc39be8a0d7bd7089
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/'
+  limitations:
+  - Goals fixed in advance, taken from round 33 on MuJoCo
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 3642c2a0 (the commit that recorded the round; it ran from the working tree of 73cfe129)
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/unitree_b2_mujoco_generated_hills_legged_seed2.json
+  sha256: d91b5ed097175328dc99a86467e6e52c425f984acbde0ec7ffe70d46c5d40552
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/source-hashes-3642c2a0.json
+  source_hashes_sha256: 07ba20c6b25bb9ecf5fd0ac65da52310bfd6a4994ad71a6dc39be8a0d7bd7089
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/'
+  limitations:
+  - Goals fixed in advance, taken from round 33 on MuJoCo
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 3642c2a0 (the commit that recorded the round; it ran from the working tree of 73cfe129)
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/unitree_b2_mujoco_generated_hills_legged_seed3.json
+  sha256: 13ea8eb7cd608a760dc95cfcb02eecb6fb22052c1e656b0f1939003f65f47fe8
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/source-hashes-3642c2a0.json
+  source_hashes_sha256: 07ba20c6b25bb9ecf5fd0ac65da52310bfd6a4994ad71a6dc39be8a0d7bd7089
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/'
+  limitations:
+  - Goals fixed in advance, taken from round 33 on MuJoCo
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 3642c2a0 (the commit that recorded the round; it ran from the working tree of 73cfe129)
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/unitree_b2_isaac_generated_hills_legged_seed1.json
+  sha256: 0e31f064fd4224847ff5b189734b3d520170a13e9398d20135b0114c5995ed32
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/source-hashes-3642c2a0.json
+  source_hashes_sha256: 07ba20c6b25bb9ecf5fd0ac65da52310bfd6a4994ad71a6dc39be8a0d7bd7089
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/'
+  limitations:
+  - Goals fixed in advance, taken from round 33 on MuJoCo
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 3642c2a0 (the commit that recorded the round; it ran from the working tree of 73cfe129)
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/unitree_b2_isaac_generated_hills_legged_seed2.json
+  sha256: 090c9a93ad42b7c039ddfbf1b372f67acc699b2710ed73a9b31014942921a39c
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/source-hashes-3642c2a0.json
+  source_hashes_sha256: 07ba20c6b25bb9ecf5fd0ac65da52310bfd6a4994ad71a6dc39be8a0d7bd7089
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/'
+  limitations:
+  - Goals fixed in advance, taken from round 33 on MuJoCo
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 3642c2a0 (the commit that recorded the round; it ran from the working tree of 73cfe129)
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/unitree_b2_isaac_generated_hills_legged_seed3.json
+  sha256: 4d5d100abc84990747c74606346fec54c647677fa58867293d3bd663603a59f2
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/source-hashes-3642c2a0.json
+  source_hashes_sha256: 07ba20c6b25bb9ecf5fd0ac65da52310bfd6a4994ad71a6dc39be8a0d7bd7089
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/'
+  limitations:
+  - Goals fixed in advance, taken from round 33 on MuJoCo
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 3642c2a0 (the commit that recorded the round; it ran from the working tree of 73cfe129)
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/unitree_b2_mujoco_nav_obstacle_seed1.json
+  sha256: 17b392bc54502147d593d14960a1ec68688e102da73875cece9c999d59ed8040
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/source-hashes-3642c2a0.json
+  source_hashes_sha256: 07ba20c6b25bb9ecf5fd0ac65da52310bfd6a4994ad71a6dc39be8a0d7bd7089
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/'
+  limitations:
+  - One seed; it ran before the B2 localization and odometry changes of December 26 and 27 were installed
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 3642c2a0 (the commit that recorded the round; it ran from the working tree of 73cfe129)
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/unitree_b2_isaac_nav_obstacle_seed1.json
+  sha256: 538a399d436450199c371ec42950505400738b19042474e9b48b75031d03a1bd
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/source-hashes-3642c2a0.json
+  source_hashes_sha256: 07ba20c6b25bb9ecf5fd0ac65da52310bfd6a4994ad71a6dc39be8a0d7bd7089
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/'
+  limitations:
+  - One seed; it ran before the B2 localization and odometry changes of December 26 and 27 were installed
