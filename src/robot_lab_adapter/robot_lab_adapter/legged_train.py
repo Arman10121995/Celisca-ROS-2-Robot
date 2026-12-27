@@ -141,7 +141,7 @@ def train(args):
                height_scan=bool(args.height_scan), riser_start=args.riser_start,
                name=name, revision=_revision(), template=env.template, policy_period_s=env.dt,
                init_onnx=args.init_onnx or None, init_std=init_std,
-               tracking_variance=env.task.tracking_variance, single_axis=env.task.single_axis,
+               rewards=dict(env.task.rewards), tracking_variance=env.task.tracking_variance, single_axis=env.task.single_axis,
                slow_share=env.task.slow_share, gait_hz=env.task.gait_hz,
                mirror_samples=bool(args.mirror_samples), mirror_loss=args.mirror_loss, quiet_share=args.quiet_share,
                critic_warmup=args.critic_warmup, normalize=init_layers is None,

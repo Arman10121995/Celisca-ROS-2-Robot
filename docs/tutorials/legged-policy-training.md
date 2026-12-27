@@ -117,6 +117,13 @@ default:
 | Left/right symmetry (flags only) | `--mirror-samples`, `--mirror-loss 1` | For a policy that turns well one way and badly the other. `--mirror-samples` also learns from the mirror image of every sample. `--mirror-loss` adds the squared difference between the policy and its mirror image to the loss, with the given weight. The joint pairs come from the model, so all trainable robots work without a name list. A robot that is not symmetric is refused. The log then shows `mirror_error`. No robot has been trained with it yet |
 | Quieter robots (flag only) | `--quiet-share 0.25` | For a policy that stands still at commands it followed during training. The training noise can keep a robot moving that would stand still without it. This share of the robots uses 0.4 times the noise, so standing still costs reward there. Measure a policy without noise before using it. No robot has been trained with it yet |
 
+Before you drive a trained policy on a map, check its body height. The walking
+task rewards body height only for the B2; other robots can learn to crouch
+while they still follow the commanded speed. `docs/status/evidence/r12-slope-training-2026-12-26/body_height.py OUT.json POLICY_DIR`
+measures the height while walking and after stopping. If a robot crouches, give
+it a `base_height` weight in `WALK_REWARDS` in `legged_training.py` and continue
+the training.
+
 ### Train on the GPU
 
 The Orin's GPU can do the policy update and the physics. Install the CUDA

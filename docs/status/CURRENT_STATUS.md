@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+December 27 Claude: **R12 The second trained B2 hill policy crouches and is not adopted.** It passed 0 of 6
+hill missions in MuJoCo and Isaac; the deployed policy passed 4 of 6 at the same goals. The walking task gave
+no reward for body height. The B2's now does, and the queued third run uses it
+([results](evidence/r12-slope-training-2026-12-26/README.md#b2-r2-on-the-hill-missions)).
+
 December 27 Codex
 
 - **P4** [Labbot and Bumperbot passed four MuJoCo navigation missions](evidence/p4-static-flex-2026-12-26/README.md#wheel-integration-and-moving-missions-at-d0f1c8f4)

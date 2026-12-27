@@ -1951,8 +1951,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     rough terrain, stairs, hills (`--terrain slopes`, 2026-12-26), noise and actuation delay.
   - `go2_walk_r1`–`r3` pass drive screens on three backends.
   - Hill training (2026-12-26): the first B2 and A1 runs failed. The second B2 run follows forward
-    and turning commands better than the deployed policy but cannot walk backward; not adopted.
-    Its hill missions, a third B2 run and new A1, Go2 and G1 runs are queued
+    and turning commands better than the deployed policy in the trainer, but crouches in the
+    simulators: 0 of 6 hill missions, the deployed policy 4 of 6 at the same goals (2026-12-27); not
+    adopted. The walking task had no reward for body height; the B2's now has one. A third B2 run
+    with it and new A1, Go2 and G1 runs are queued
     ([details](docs/status/evidence/r12-slope-training-2026-12-26/README.md)).
   - Left/right symmetry (2026-12-26, implemented, no training run yet): `--mirror-samples` and
     `--mirror-loss`, for policies that turn well one way only

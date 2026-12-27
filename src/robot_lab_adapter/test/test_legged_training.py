@@ -740,6 +740,19 @@ def test_the_b2_walks_on_its_publishers_weights():
     assert rewards['torques'] == -1e-5 and rewards['termination'] == TASKS['walk'].rewards['termination']
 
 
+def test_a_crouching_b2_loses_reward():
+    env = _env('unitree_b2', 'walk')
+    paid = []
+    for drop in (0.0, 0.15):
+        env.reset_all()
+        env.commands[:] = 0.0
+        qpos, _ = env._split(env.state)
+        qpos[:, 2] = env.stand_height - drop + env.terrain_height(qpos[:, :2])
+        paid.append(env._rewards(np.ones((env.num_envs, env.num_feet)))[1]['base_height'])
+    assert paid[0] == pytest.approx(0.0, abs=1e-6)
+    assert paid[1] == pytest.approx(-40.0 * 0.15 ** 2 * env.dt, rel=1e-3)
+
+
 @pytest.mark.parametrize('robot', sorted(TRAINABLE))
 def test_the_mirror_pairs_left_and_right_joints(robot):
     from robot_lab_adapter.legged_symmetry import mirror_map

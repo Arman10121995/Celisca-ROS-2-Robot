@@ -10,9 +10,10 @@ turns much better than the deployed policy and walks backward somewhat better.
 Forward it is 6 to 20 % too fast, where the deployed policy is 3 to 16 % too
 slow, and sideways it is 64 % too fast. It did not fall. Its hill missions in
 the simulators are queued and decide whether it is adopted. The second B2 run (r2)
-follows forward and turning commands much better than the deployed policy, but
-stands still when told to go backward, which the deployed policy can do. Hill
-missions with r2 and a third B2 run are queued. The first B2 run is worse than
+follows forward and turning commands much better than the deployed policy in the
+trainer, but in the simulators it crouches and passed none of its six hill
+missions. The deployed policy passed four of the same six. A third B2 run that
+is also rewarded for its body height is queued. The first B2 run is worse than
 the deployed policy, and the first A1 run learned to stand still. Go2 and G1
 runs are queued on the GPU.
 
@@ -73,12 +74,40 @@ suspected reason is the training noise: while it shakes the robot, a slow
 command is followed, so the trainer never sees the standing. `noise_tracking.py`
 tests this by running r2 with its own noise switched on and off.
 `run_training_b2_r3.sh` then continues from r2 with a quarter of the robots on
-0.4 times the noise (`--quiet-share 0.25`) and with left/right mirrored samples.
+0.4 times the noise (`--quiet-share 0.25`), with left/right mirrored samples and
+with a reward for body height (see below).
 
-`run_hill_missions.sh` runs r2 and the deployed policy to the same goals. The
-missions show whether better tracking fixes the failing hill cells. Whatever
-they show, r2 will not become the default while it cannot walk backward: Nav2
-backs the robot away from obstacles when it is stuck.
+### B2 r2 on the hill missions
+
+`run_hill_missions.sh` drove r2 and the deployed policy to the same goals. A
+mission passes if both goals are reached within 0.30 m of the true position and
+the robot stops within 1.0 s.
+
+| Test | Deployed | r2 |
+|---|---|---|
+| Hill missions, MuJoCo | 2 of 3 | 0 of 3 |
+| Hill missions, Isaac | 2 of 3 | 0 of 3 |
+| Aborted goals in those six missions (of 12) | 2 | 10 |
+| Longest time to stop | 0.76 s | 7.64 s |
+| Lowest body height above the ground | 0.44 to 0.52 m | 0.18 to 0.24 m |
+| Flat obstacle map, MuJoCo, one mission | failed, 0.32 m from goal B | failed, both goals aborted |
+| Flat obstacle map, Isaac, one mission | failed, 0.57 m from goal B | failed, both goals aborted |
+| Stop test, MuJoCo | failed | failed |
+| Stop test, Isaac | passed | failed |
+
+Neither policy fell. r2 is not adopted.
+
+The B2 should stand 0.52 m high. r2 walks at about 0.37 m, sinks to about 0.2 m
+when it stops, and then barely moves again. The walking task gave no reward for
+body height, and a training episode only ended below 40 % of the standing
+height, so crouching cost nothing. `slope_tracking.py` reports speed and falls
+only and did not show it.
+
+Since December 27 the B2's walking reward has a body-height weight of -40. At
+0.15 m too low this costs 0.9 points, against at most 4.5 for following the
+command. r3 is the first run with it. It changes three things at once compared
+with r2, so it will not show which one helped. `body_height.py` measures the
+body height while walking and after stopping, for any trained policy.
 
 ### A1 r1
 
@@ -147,10 +176,13 @@ those runs. B2 r2 confirms the cause for the B2 only.
   the policy it would start from falls on about half of its 15° starts.
 - `run_training_b2_r2.sh`, `run_training_b2_r3.sh`: second and third B2 run.
 - `noise_tracking.py`: the same measurement with the training noise on and off.
+- `body_height.py`: body height while walking and after stopping.
 - `run_training_low_entropy.sh`: A1 r2. Its Go2 and G1 parts were stopped
   before they began and moved to the next script.
 - `run_training_gpu.sh`: Go2 r1 and A1 r3 from `go2_rough_r1`, and G1 r1 from
   scratch with the looser default speed reward, all on the GPU.
+- `hill-missions-b2-r2/`: the reports of the B2 r2 round, deployed and trained
+  policy, and `matrix-batch.yaml` for the deployed one.
 - `run_hill_missions.sh`: saved-map hill missions, only for a policy that beats
   the deployed one in the table above at the commands navigation sends.
 - `<robot>-deployed.json`, `<robot>-r1.json`: the measurements, with logs.

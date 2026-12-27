@@ -89,8 +89,10 @@ FOOT_NAME = re.compile(r'foot$|ankle|ank_roll', re.IGNORECASE)
 # Published walk weights for provisioned robots the shared ones do not fit. The
 # 60 kg B2 would drown in the Go2-sized torque penalty: robot_lab's own weights
 # (config/quadruped/unitree_b2/rough_env_cfg.py), its stand_still at the ANYmal's -0.5.
+# base_height is the lab's: without it run r2 walked 0.15 m low and squatted when it
+# stopped (2026-12-27 hill missions). 0.15 m low now costs 0.9 of the 4.5 for tracking.
 WALK_REWARDS = {'unitree_b2': dict(tracking_lin_vel=3.0, tracking_ang_vel=1.5, torques=-1e-5, dof_acc=-1e-7,
-                                   stand_still_without_cmd=-0.5)}
+                                   stand_still_without_cmd=-0.5, base_height=-40.0)}
 DEVIATION_JOINT = re.compile(r'hip_yaw|hip_roll|ankle_roll|shoulder|elbow')
 BIPED_AIR_TIME_S = 0.5
 
