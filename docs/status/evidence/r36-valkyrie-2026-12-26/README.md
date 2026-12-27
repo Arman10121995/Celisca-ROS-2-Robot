@@ -1,7 +1,7 @@
 # NASA Valkyrie: joint control of the complete robot (R3.6, 2026-12-26)
 
-**State: implemented, experimental. PyBullet and Isaac passed. The MuJoCo cause is
-found and fixed; its screen is queued again.**
+**State: implemented, experimental. All 58 joints passed on MuJoCo, PyBullet and
+Isaac. MuJoCo passed on the repeat of December 27, after a fix.**
 
 `asset_val_description_valkyrie_sim` could only be displayed. It now has lab
 servos on its 58 limited joints: torso, neck, arms, hands and legs.
@@ -41,7 +41,8 @@ Results go to `/workspace/molar/robot_lab_runtime/r36-valkyrie-20261226`.
 | --- | --- | --- |
 | PyBullet | Passed | All 58 joints moved and came back, about 1.6 s per move. Stop and the lost heartbeat both held the robot still. Largest error at the end 0.0005 rad |
 | Isaac | Passed | All 58 joints moved and came back, about 2.6 s per move. Stop drift 0.0001 rad, no drift after the lost heartbeat. Largest error at the end 0.0079 rad |
-| MuJoCo | No result, queued again | The run hit the launcher's 30-minute limit. The screen printed its report only at the end, so nothing was kept |
+| MuJoCo, first run | No result | The run hit the launcher's 30-minute limit. The screen printed its report only at the end, so nothing was kept |
+| MuJoCo, repeat of December 27 | Passed | All 58 joints moved and came back, about 1.1 s per move. Stop and the lost heartbeat both held the robot still. No measurable error at the end |
 
 The reports are in `results/`.
 
@@ -73,8 +74,9 @@ One move still does not settle: the right hip roll to 0.417 rad swings the right
 foot into the left one. That contact is real, and the screen then tests the
 other direction.
 
-`run_mujoco_repeat.sh` runs the screen again. Until it passes, MuJoCo stays
-unproven.
+`run_mujoco_repeat.sh` ran the screen again with the fix, and it passed
+(`results/mujoco_repeat.txt`). The right hip roll was tested in the other
+direction, as expected.
 
 Of the other fixed-base arms with a mounted model, only the KUKA iiwa has such a
 contact (link 1, 10 mm). All its joints settle with and without it, so its
