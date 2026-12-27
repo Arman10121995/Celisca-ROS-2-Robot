@@ -13,7 +13,7 @@ from rclpy.serialization import deserialize_message
 from sensor_msgs.msg import JointState, Imu
 from nav_msgs.msg import Odometry
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'robot_lab_algorithms'))
-from robot_lab_algorithms.leg_odometry import LegKinematics, LegOdometry, quaternion_matrix
+from robot_lab_algorithms.leg_odometry import LegKinematics, LegOdometry, StatePairing, quaternion_matrix
 bag=sys.argv[1]; urdf=open(sys.argv[2]).read()
 db=glob.glob(bag+'/*.db3')[0]; c=sqlite3.connect(db)
 ids={n:i for i,n in c.execute('select id,name from topics')}
@@ -21,13 +21,16 @@ def load(t,T): return [(ts,deserialize_message(d,T)) for ts,d in c.execute('sele
 st=lambda h:h.stamp.sec+h.stamp.nanosec*1e-9
 js=load('/joint_states',JointState); imu=load('/imu/out',Imu); tr=load('/odom/ground_truth',Odometry)
 events=sorted([(ts,'j',m) for ts,m in js]+[(ts,'i',m) for ts,m in imu], key=lambda e:e[0])
-odo=LegOdometry(LegKinematics(urdf)); last_imu=None; out=[]
+odo=LegOdometry(LegKinematics(urdf)); pairing=StatePairing(); out=[]
 for ts,k,m in events:
     if k=='i':
-        q=m.orientation; last_imu=(quaternion_matrix(q.x,q.y,q.z,q.w),(m.angular_velocity.x,m.angular_velocity.y,m.angular_velocity.z))
-    elif last_imu is not None:
-        odo.update(st(m.header), dict(zip(m.name,m.position)), dict(zip(m.name,m.velocity)), *last_imu)
-        out.append((st(m.header), odo.x, odo.y, odo.velocity[0]))
+        q=m.orientation
+        ready=pairing.add_imu(st(m.header),(quaternion_matrix(q.x,q.y,q.z,q.w),(m.angular_velocity.x,m.angular_velocity.y,m.angular_velocity.z)))
+    else:
+        ready=pairing.add_joints(st(m.header),m)
+    for joints,matched in ready:
+        odo.update(st(joints.header), dict(zip(joints.name,joints.position)), dict(zip(joints.name,joints.velocity)), *matched)
+        out.append((st(joints.header), odo.x, odo.y, odo.velocity[0]))
 tt=np.array([st(m.header) for _,m in tr]); tp=np.array([(m.pose.pose.position.x,m.pose.pose.position.y,m.twist.twist.linear.x) for _,m in tr])
 o=np.array(out)
 i0=np.searchsorted(tt,o[0,0]); i1=min(np.searchsorted(tt,o[-1,0]),len(tt)-1)

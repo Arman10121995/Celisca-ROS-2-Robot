@@ -16,7 +16,8 @@ chosen in two steps:
 2. stance: candidates whose estimate lies within a gate of the previous
    velocity (``gate + gate_per_speed * |v|``) - a foot in swing moves at
    about twice the body speed, so its estimate is far off.  If none passes,
-   the candidate closest to the previous velocity is used.
+   the previous velocity is held for up to ``hold`` seconds, then the
+   candidate closest to it is used.
 
 A ball foot is not a point: it rolls over its contact as the leg sweeps, so
 its centre moves at w_f x (r n) in stance (w_f the foot's angular velocity in
@@ -37,6 +38,18 @@ Height alone is not enough: the Go2 himloco trot lifts its feet only a few
 millimetres, so a 2 cm height window counted swing feet as stance and the
 estimate read 34% short (MuJoCo, 2026-10-13); the velocity gate cut that to
 3.7%, the remainder being foot slip in stance.
+
+Joints and IMU must be of the same instant.  The simulators publish the joint
+states first, so the latest IMU message was always one sample (20 ms) old.  On
+MuJoCo recordings of four robots, the matching sample cut the 99th percentile
+of the error per step by 35 to 73% (2026-12-27).  ``StatePairing`` waits for
+the IMU sample that belongs to the joints.
+
+When a foot lands, the joint speeds of all legs are briefly wrong and no foot
+agrees with the last velocity.  Holding that velocity for 0.05 s cut the mean
+largest step error on MuJoCo from 53 to 38 mm on the B2, 20 to 11 mm on the A1,
+18 to 10 mm on the Go2 and 15 to 8 mm on the G1; holding it for longer made the
+error over 1 s worse on the A1 and G1 (2026-12-27).
 
 The node publishes ``nav_msgs/Odometry`` (twist in the base frame with its roll
 and pitch removed, angular z the yaw rate) for the
@@ -228,6 +241,11 @@ def ground_normal(points):
     return np.array([-a, -b, 1.0]) / math.sqrt(a * a + b * b + 1.0)
 
 
+def velocity_gate(previous, gate=0.15, gate_per_speed=0.3):
+    """Largest planar difference (m/s) from the previous velocity that a stance foot may have."""
+    return gate + gate_per_speed * float(np.linalg.norm(previous[:2]))
+
+
 def stance_velocity(feet, angular_velocity, orientation, stance_height=0.03, previous=None,
                     gate=0.15, gate_per_speed=0.3, rolling=None):
     """Base velocity (base frame) from stance feet -> (velocity or None, stance names).
@@ -251,7 +269,7 @@ def stance_velocity(feet, angular_velocity, orientation, stance_height=0.03, pre
     stance = sorted(estimates)
     if previous is not None:
         previous = np.asarray(previous, dtype=float)
-        limit = gate + gate_per_speed * float(np.linalg.norm(previous[:2]))
+        limit = velocity_gate(previous, gate, gate_per_speed)
         distance = {name: float(np.linalg.norm(e[:2] - previous[:2])) for name, e in estimates.items()}
         stance = sorted(name for name, d in distance.items() if d < limit) or [min(distance, key=distance.get)]
     return np.median(np.array([estimates[name] for name in stance]), axis=0), stance
@@ -260,10 +278,12 @@ def stance_velocity(feet, angular_velocity, orientation, stance_height=0.03, pre
 class LegOdometry:
     """Integrates the stance velocity in the plane with the IMU yaw."""
 
-    def __init__(self, kinematics, stance_height=0.03, imu_rotation=None, tau=0.02):
+    def __init__(self, kinematics, stance_height=0.03, imu_rotation=None, tau=0.02, hold=0.05):
         self.kinematics = kinematics
         self.stance_height = stance_height
         self.tau = tau
+        self.hold = hold
+        self.held = 0.0            # s since a foot last agreed with the velocity
         self.imu_rotation = np.eye(3) if imu_rotation is None else imu_rotation  # base <- imu
         self.x = self.y = 0.0
         self.last_time = None
@@ -286,6 +306,14 @@ class LegOdometry:
                 rolling[name] = np.cross(angular + w, radius * normal - centres[np.argmin(centres @ normal)])
         return rolling
 
+    def _holding(self, velocity, dt):
+        """True while no foot agrees with the last velocity and that has lasted at most ``hold``."""
+        if float(np.linalg.norm((velocity - self.velocity)[:2])) < velocity_gate(self.velocity):
+            self.held = 0.0
+            return False
+        self.held += dt
+        return dt > 0 and self.held <= self.hold + 1e-9
+
     def update(self, stamp, positions, velocities, imu_orientation, imu_angular_velocity):
         """Advance to ``stamp`` (s); orientation as a 3x3 world <- imu matrix."""
         orientation = imu_orientation @ self.imu_rotation.T          # world <- base
@@ -297,7 +325,7 @@ class LegOdometry:
                                                 previous=self.velocity,
                                                 rolling=self._rolling(motion, angular, orientation))
         dt = min(stamp - self.last_time, 0.2) if self.last_time is not None and stamp > self.last_time else 0.0
-        if velocity is not None:
+        if velocity is not None and not self._holding(velocity, dt):
             blend = 1.0 if dt <= 0 or self.tau <= 0 else min(1.0, dt / self.tau)
             self.velocity = self.velocity + blend * (velocity - self.velocity)
         world = orientation @ self.velocity
@@ -306,6 +334,43 @@ class LegOdometry:
             self.y += float(world[1]) * dt
         self.last_time = stamp
         return orientation, angular
+
+
+class StatePairing:
+    """Give each joint sample the IMU sample nearest to it in time.
+
+    A joint sample newer than the latest IMU sample waits for the next one.  If
+    another joint sample comes first (a slower IMU), it goes with the latest.
+    """
+
+    def __init__(self):
+        self.imu = None            # (stamp, data)
+        self.waiting = None        # (stamp, joints)
+
+    def add_imu(self, stamp, data):
+        """Pairs (joints, imu) that are now complete."""
+        previous, self.imu = self.imu, (stamp, data)
+        if self.waiting is None:
+            return []
+        joint_stamp, joints = self.waiting
+        if previous is not None and stamp < joint_stamp and stamp > previous[0]:
+            return []              # still older than the joints: a newer one may follow
+        self.waiting = None
+        if previous is not None and abs(previous[0] - joint_stamp) < abs(stamp - joint_stamp):
+            return [(joints, previous[1])]
+        return [(joints, data)]
+
+    def add_joints(self, stamp, joints):
+        """Pairs (joints, imu) that are now complete."""
+        if self.imu is None:
+            return []
+        ready = [] if self.waiting is None else [(self.waiting[1], self.imu[1])]
+        self.waiting = None
+        if self.imu[0] >= stamp:
+            ready.append((joints, self.imu[1]))
+        else:
+            self.waiting = (stamp, joints)
+        return ready
 
 
 # ---------------------------------------------------------------------------
@@ -345,7 +410,7 @@ def main(args=None):
                 imu_rotation = self.kinematics.frame(imu_link)[0]
             self.odometry = LegOdometry(self.kinematics, float(g('stance_height')), imu_rotation)
             self.variance = float(g('velocity_variance'))
-            self.imu = None
+            self.pairing = StatePairing()
             self.pub = self.create_publisher(Odometry, str(g('odom_topic')), 20)
             self.create_subscription(Imu, str(g('imu_topic')), self.on_imu, qos_profile_sensor_data)
             self.create_subscription(JointState, str(g('joint_states_topic')), self.on_joints, 20)
@@ -354,16 +419,23 @@ def main(args=None):
 
         def on_imu(self, msg):
             q = msg.orientation
-            self.imu = (quaternion_matrix(q.x, q.y, q.z, q.w),
-                        (msg.angular_velocity.x, msg.angular_velocity.y, msg.angular_velocity.z))
+            imu = (quaternion_matrix(q.x, q.y, q.z, q.w),
+                   (msg.angular_velocity.x, msg.angular_velocity.y, msg.angular_velocity.z))
+            for joints, matched in self.pairing.add_imu(self.seconds(msg), imu):
+                self.estimate(joints, matched)
 
         def on_joints(self, msg):
-            if self.imu is None:
-                return
+            for joints, matched in self.pairing.add_joints(self.seconds(msg), msg):
+                self.estimate(joints, matched)
+
+        @staticmethod
+        def seconds(msg):
+            return msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
+
+        def estimate(self, msg, imu):
             positions = dict(zip(msg.name, msg.position))
             velocities = dict(zip(msg.name, msg.velocity)) if len(msg.velocity) == len(msg.name) else {}
-            stamp = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
-            orientation, angular = self.odometry.update(stamp, positions, velocities, *self.imu)
+            orientation, angular = self.odometry.update(self.seconds(msg), positions, velocities, *imu)
             out = Odometry()
             out.header.stamp = msg.header.stamp
             out.header.frame_id = str(self.get_parameter('odom_frame').value)

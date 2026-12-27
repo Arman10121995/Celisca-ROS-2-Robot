@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from robot_lab_algorithms.leg_odometry import (
-    LegKinematics, LegOdometry, _axis_angle, heading_rate, quaternion_matrix, stance_velocity)
+    LegKinematics, LegOdometry, StatePairing, _axis_angle, heading_rate, quaternion_matrix, stance_velocity)
 
 _SRC = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 G1 = os.path.join(_SRC, 'robot_lab_robots', 'unitree', 'g1_description', 'g1_29dof.urdf')
@@ -118,7 +118,7 @@ def test_uphill_stance_feet_count_on_a_slope():
 def test_odometry_integrates_a_walk_without_truth():
     """Feet planted in the world, base moving: the odometry follows the base."""
     kinematics = LegKinematics(toy_robot())
-    odometry = LegOdometry(kinematics, stance_height=0.02)
+    odometry = LegOdometry(kinematics, stance_height=0.02, hold=0.0)     # full speed from the first step
     # Base moves forward at 0.25 m/s with all feet planted; solve the planar
     # two-link IK for each foot at every step.
     def ik(dx, dz):
@@ -145,6 +145,18 @@ def test_odometry_integrates_a_walk_without_truth():
 
 
 @pytest.mark.skipif(not os.path.exists(G1), reason='G1 description not present')
+def test_a_landing_foot_does_not_move_the_velocity_but_a_real_change_does():
+    """When a foot lands, all joint speeds are briefly wrong (B2 on MuJoCo, 2026-12-27)."""
+    odometry = LegOdometry(LegKinematics(toy_robot()))
+    odometry.velocity = np.array([0.5, 0.0, 0.0])
+    odometry.last_time = 0.0
+    far, dt = np.array([-1.5, 0.0, 0.0]), 0.02
+    assert odometry._holding(far, dt) and odometry._holding(far, dt)         # 0.04 s
+    assert not odometry._holding(np.array([0.45, 0.0, 0.0]), dt)             # a foot agrees again
+    assert odometry._holding(far, dt) and odometry._holding(far, dt)
+    assert not odometry._holding(far, dt)                                    # 0.06 s: the robot really changed speed
+
+
 def test_humanoid_feet_are_found_from_the_description():
     kinematics = LegKinematics(open(G1).read())
     assert kinematics.base_link == 'pelvis'
@@ -195,7 +207,8 @@ def test_a_ball_foot_rolls_over_its_contact():
     urdf = toy_robot()
     for n in ('FL', 'FR', 'RL', 'RR'):
         urdf = urdf.replace('<link name="%s_foot"/>' % n, '<link name="%s_foot">%s</link>' % (n, ball))
-    rolling, point = LegOdometry(LegKinematics(urdf)), LegOdometry(LegKinematics(toy_robot()))
+    rolling, point = (LegOdometry(LegKinematics(text), hold=0.0)          # full speed from the first step
+                      for text in (urdf, toy_robot()))
     assert rolling.kinematics.foot_balls['FL_foot'][0] == radius
     assert point.kinematics.foot_balls['FL_foot'][0] == 0.0
 
@@ -219,3 +232,35 @@ def test_a_ball_foot_rolls_over_its_contact():
             odometry.update(step * dt, q, qd, np.eye(3), (0.0, 0.0, 0.0))
     assert rolling.x == pytest.approx(speed * 20 * dt, rel=0.005)
     assert point.x < 0.95 * speed * 20 * dt
+
+
+def test_joints_get_the_imu_sample_of_their_own_instant():
+    """The simulators publish the joints before the IMU sample of the same time."""
+    pairing, pairs = StatePairing(), []
+    for i in range(5):
+        pairs += pairing.add_joints(0.02 * i, i)
+        pairs += pairing.add_imu(0.02 * i, i)
+    assert pairs == [(i, i) for i in range(1, 5)]      # nothing can be said before the first IMU sample
+
+    pairing, pairs = StatePairing(), []                 # the IMU first
+    for i in range(5):
+        pairs += pairing.add_imu(0.02 * i, i)
+        pairs += pairing.add_joints(0.02 * i, i)
+    assert pairs == [(i, i) for i in range(5)]
+
+
+def test_the_nearest_imu_sample_is_taken():
+    pairing = StatePairing()
+    pairing.add_imu(0.0, 'a')
+    assert pairing.add_joints(0.010, 'joints') == []
+    assert pairing.add_imu(0.008, 'b') == []            # a newer one may still be nearer
+    assert pairing.add_imu(0.016, 'c') == [('joints', 'b')]
+
+
+def test_a_slow_or_reset_imu_does_not_hold_the_joints_back():
+    pairing = StatePairing()
+    pairing.add_imu(0.0, 'old')
+    assert pairing.add_joints(0.02, 1) == []
+    assert pairing.add_joints(0.04, 2) == [(1, 'old')]
+    pairing.add_imu(0.0, 'reset')                       # the clock starts again
+    assert pairing.add_joints(0.0, 3) == [(3, 'reset')]
