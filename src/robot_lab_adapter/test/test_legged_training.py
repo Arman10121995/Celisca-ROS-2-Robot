@@ -740,8 +740,10 @@ def test_the_b2_walks_on_its_publishers_weights():
     assert rewards['torques'] == -1e-5 and rewards['termination'] == TASKS['walk'].rewards['termination']
 
 
-def test_a_crouching_b2_loses_reward():
-    env = _env('unitree_b2', 'walk')
+@pytest.mark.parametrize('robot, weight', [('unitree_b2', -40.0), ('unitree_go2', -40.0), ('unitree_a1', -40.0),
+                                           ('asset_anymal', -10.0)])
+def test_a_crouching_robot_loses_reward(robot, weight):
+    env = _env(robot, 'walk')
     paid = []
     for drop in (0.0, 0.15):
         env.reset_all()
@@ -750,7 +752,7 @@ def test_a_crouching_b2_loses_reward():
         qpos[:, 2] = env.stand_height - drop + env.terrain_height(qpos[:, :2])
         paid.append(env._rewards(np.ones((env.num_envs, env.num_feet)))[1]['base_height'])
     assert paid[0] == pytest.approx(0.0, abs=1e-6)
-    assert paid[1] == pytest.approx(-40.0 * 0.15 ** 2 * env.dt, rel=1e-3)
+    assert paid[1] == pytest.approx(weight * 0.15 ** 2 * env.dt, rel=1e-3)
 
 
 @pytest.mark.parametrize('robot', sorted(TRAINABLE))

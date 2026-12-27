@@ -118,11 +118,12 @@ default:
 | Quieter robots (flag only) | `--quiet-share 0.25` | For a policy that stands still at commands it followed during training. The training noise can keep a robot moving that would stand still without it. This share of the robots uses 0.4 times the noise, so standing still costs reward there. Measure a policy without noise before using it. No robot has been trained with it yet |
 
 Before you drive a trained policy on a map, check its body height. The walking
-task rewards body height only for the B2; other robots can learn to crouch
-while they still follow the commanded speed. `docs/status/evidence/r12-slope-training-2026-12-26/body_height.py OUT.json POLICY_DIR`
+task rewards body height only for the B2, A1, Go2 and ANYmal; other robots can
+learn to crouch while they still follow the commanded speed. `docs/status/evidence/r12-slope-training-2026-12-26/body_height.py OUT.json POLICY_DIR`
 measures the height while walking and after stopping. If a robot crouches, give
-it a `base_height` weight in `WALK_REWARDS` in `legged_training.py` and continue
-the training.
+it a `base_height` weight and continue the training. The weight belongs in
+`walk_rewards` in `legged_templates.py` if the robot has a template there, and in
+`WALK_REWARDS` in `legged_training.py` otherwise.
 
 ### Train on the GPU
 

@@ -1953,8 +1953,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   - Hill training (2026-12-26): the first B2 and A1 runs failed. The second B2 run follows forward
     and turning commands better than the deployed policy in the trainer, but crouches in the
     simulators: 0 of 6 hill missions, the deployed policy 4 of 6 at the same goals (2026-12-27); not
-    adopted. The walking task had no reward for body height; the B2's now has one. A third B2 run
-    with it and new A1, Go2 and G1 runs are queued
+    adopted. All four-legged policies trained here walk at about two thirds of standing height,
+    because the walking task had no reward for body height. The B2, A1, Go2 and ANYmal now have one
+    (2026-12-27). A third B2 run with it is running; new A1, Go2, G1 and ANYmal runs are queued
     ([details](docs/status/evidence/r12-slope-training-2026-12-26/README.md)).
   - Left/right symmetry (2026-12-26, implemented, no training run yet): `--mirror-samples` and
     `--mirror-loss`, for policies that turn well one way only

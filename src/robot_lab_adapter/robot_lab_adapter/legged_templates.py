@@ -72,8 +72,9 @@ TEMPLATES = {
         joints=['LF_HAA', 'LF_HFE', 'LF_KFE', 'RF_HAA', 'RF_HFE', 'RF_KFE',
                 'LH_HAA', 'LH_HFE', 'LH_KFE', 'RH_HAA', 'RH_HFE', 'RH_KFE'],
         pose=ANYMAL_POSE, kp=80.0, kd=2.0, action_scale=0.5, effort=80.0, dt=0.005, decimation=4,
-        # legged_gym AnymalCFlatCfg.rewards.scales over its LeggedRobotCfg defaults.
-        walk_rewards=dict(orientation=-5.0, torques=-2.5e-5, feet_air_time=2.0)),
+        # legged_gym AnymalCFlatCfg.rewards.scales over its LeggedRobotCfg defaults. base_height is
+        # the lab's: run r2 walked 0.17 m low, which now costs 0.3 of the 1.5 for tracking.
+        walk_rewards=dict(orientation=-5.0, torques=-2.5e-5, feet_air_time=2.0, base_height=-10.0)),
     'menagerie_google_barkour_vb': dict(BARKOUR, name='lab_barkour_vb', robot='barkour_vb', kp=50.0, kd=0.5,
                                         native=dict(model='barkour_vb_mjx.xml')),
     'menagerie_google_barkour_v0': dict(BARKOUR, name='lab_barkour_v0', robot='barkour_v0', kp=35.0, kd=0.65,

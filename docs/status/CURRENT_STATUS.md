@@ -1,5 +1,11 @@
 # Current Robot Lab status
 
+December 27 Claude: **R12 Every four-legged walking policy trained here crouches.** The B2, A1, Go2 and ANYmal
+policies walk at 0.61 to 0.75 of their standing height, while the deployed A1, B2 and Go2 policies walk at 0.87
+or more. The ANYmal has no other walking policy. The trainer now rewards body height for these four robots. The
+B2 run in progress uses it, and so will the queued A1, Go2 and ANYmal runs
+([measurements](evidence/r12-slope-training-2026-12-26/README.md#other-trained-policies-crouch-too)).
+
 December 27 Claude: **V4 Most aborted hill goals have a known cause; a fix is ready to test.** In six of eight
 recent cases the robot already stood on a blocked cell of the map, so the controller and every recovery move
 refused to start. A new option frees the cells under the robot. It is off by default until 60 queued missions

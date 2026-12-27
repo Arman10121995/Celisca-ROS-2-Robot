@@ -69,10 +69,20 @@ Navigation drives the B2 forward at 0.4 to 0.5 m/s and turns it at up to
 0.8 rad/s, and r2 is better than the deployed policy at both. It also fell 3
 times in 216 starts on 25° hills, where the deployed policy never fell.
 
-It still stands still for backward, sideways and 0.2 m/s commands. The
-suspected reason is the training noise: while it shakes the robot, a slow
-command is followed, so the trainer never sees the standing. `noise_tracking.py`
-tests this by running r2 with its own noise switched on and off.
+It still stands still for backward, sideways and 0.2 m/s commands. The training
+noise hides this from the trainer. `noise_tracking.py` ran r2 with its own noise
+at three strengths ([b2-r2-noise.json](b2-r2-noise.json)). Median share of the
+command on level ground:
+
+| Command | No noise | 0.4 × noise | Full noise |
+|---|---|---|---|
+| Forward 0.4 m/s | 0.81 | 0.89 | 0.92 |
+| Forward 0.2 m/s | 0.01 | 0.03 | 0.77 |
+| Backward 0.3 m/s | 0.00 | 0.00 | 0.29 |
+| Sideways 0.2 m/s | -0.01 | 0.00 | 0.24 |
+
+On 25° hills the pattern is the same. At 0.4 times the noise the robot stands
+still too, so the trainer can see the fault on such robots.
 `run_training_b2_r3.sh` then continues from r2 with a quarter of the robots on
 0.4 times the noise (`--quiet-share 0.25`), with left/right mirrored samples and
 with a reward for body height (see below).
@@ -106,8 +116,38 @@ only and did not show it.
 Since December 27 the B2's walking reward has a body-height weight of -40. At
 0.15 m too low this costs 0.9 points, against at most 4.5 for following the
 command. r3 is the first run with it. It changes three things at once compared
-with r2, so it will not show which one helped. `body_height.py` measures the
-body height while walking and after stopping, for any trained policy.
+with r2, so it will not show which one helped.
+
+### Other trained policies crouch too
+
+`body_height.py` measures the body height while walking and after stopping, as a
+share of the standing height the trainer uses. Each value below is the range of
+the medians over four commands (forward, turn, both, stand) on level ground, with
+12 starts each.
+
+| Robot (standing height) | Policy | Walking | After a stop |
+|---|---|---|---|
+| B2 (0.523 m) | deployed | 1.00 to 1.01 | 0.99 to 1.00 |
+| B2 | r2 | 0.68 to 0.75 | 0.51 to 0.74 |
+| A1 (0.302 m) | deployed | 0.87 to 0.96 | 0.91 to 0.94 |
+| A1 | r2 | 0.65 to 0.69 | 0.67 to 0.69 |
+| Go2 (0.320 m) | deployed `go2_moe_cts` | 1.11 to 1.21 | 1.11 to 1.14 |
+| Go2 | `go2_himloco` | 0.78 to 0.82 | 0.78 to 0.80 |
+| Go2 | `go2_rough_r1` | 0.61 to 0.69 | 0.67 to 0.70 |
+| G1 (0.778 m) | deployed | 0.97 to 0.99 | 0.99 |
+| G1 | `g1_walk_r1` | 0.93 | 0.92 to 0.93 |
+| ANYmal (0.497 m) | `anymal_walk_r2` | 0.65 to 0.67 | 0.63 to 0.64 |
+
+Every four-legged policy trained here walks at about two thirds of the standing
+height. A1 r3 and Go2 r1 start from `go2_rough_r1`, and ANYmal r3 from
+`anymal_walk_r2`, so they would have kept the crouch. These three robots now
+have a body-height weight as well: -40 for the A1 and Go2, -10 for the ANYmal. At
+the crouch measured here it costs a fifth of the reward for following the
+command, as for the B2. The trainings had not started when this was added. The G1
+keeps no weight, because its trained policy stands nearly upright.
+
+Whether the crouch also fails the A1 on hills is still open; its r2 missions are
+queued unchanged.
 
 ### A1 r1
 
@@ -151,8 +191,9 @@ samples.
 
 The GPU runs shared the machine with a CPU training. They were too short to
 judge the walking. `run_training_gpu.sh a1` therefore repeats A1 r2 as r3. The
-repeat has four times the samples per iteration, so it checks that GPU physics
-gives a usable policy, not that both paths learn the same.
+repeat has four times the samples per iteration and, since December 27, a reward
+for body height, so it checks that GPU physics gives a usable policy, not that
+both paths learn the same.
 
 The timing runs also showed a fault that the CPU path had too: the curriculum
 set its first, flat level only after the robots had been placed. About 2 % of
@@ -176,7 +217,8 @@ those runs. B2 r2 confirms the cause for the B2 only.
   the policy it would start from falls on about half of its 15° starts.
 - `run_training_b2_r2.sh`, `run_training_b2_r3.sh`: second and third B2 run.
 - `noise_tracking.py`: the same measurement with the training noise on and off.
-- `body_height.py`: body height while walking and after stopping.
+- `body_height.py`: body height while walking and after stopping, with
+  `body-height-<robot>.json`.
 - `run_training_low_entropy.sh`: A1 r2. Its Go2 and G1 parts were stopped
   before they began and moved to the next script.
 - `run_training_gpu.sh`: Go2 r1 and A1 r3 from `go2_rough_r1`, and G1 r1 from
