@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-27T01:07:50.322884+00:00",
+  "generated_utc": "2026-12-27T03:55:58.528331+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -12234,14 +12234,14 @@
       "environment_id": "nav_obstacle",
       "simulator": "mujoco",
       "task_type": "navigation_mission",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-26",
-      "revision": "18a96174",
-      "test_result": "failed_screen",
+      "last_tested": "2026-12-27",
+      "revision": "2eb91252",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/v13-failing-cells-2026-12-26/skid_tiago_nav/mujoco_asset_pal_tiago_nav_obstacle_seed3.json",
-        "docs/status/evidence/v13-failing-cells-2026-12-26/skid_tiago_nav/source-hashes-18a96174-1cd7146e.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/tiago_gain_nav/mujoco_asset_pal_tiago_nav_obstacle_seed3.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/tiago_gain_nav/source-hashes-2eb91252.json"
       ],
       "limitations": [
         "Three seeds; flat floor",
@@ -12251,7 +12251,7 @@
       "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
       "steering_mode": "",
       "round_runs": 3,
-      "round_passed": 0
+      "round_passed": 3
     },
     {
       "robot_id": "asset_turtlebot3_burger",

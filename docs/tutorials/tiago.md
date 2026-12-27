@@ -187,7 +187,9 @@ the original 6 N·m effort envelope remain intact. Until December 26 the MuJoCo
 wheel servo gain (10) was too low for the 2 N·m of dry friction in each wheel:
 0.12 m/s reached about 0.079 m/s, and a 0.1 rad/s turn about 0.03 rad/s. With
 gain 100, 0.1 m/s reaches 0.097 m/s and 0.1 rad/s reaches 0.076 rad/s. The
-effort limit still caps a turn on the spot at about 0.22 rad/s.
+effort limit still caps a turn on the spot at about 0.22 rad/s. With this gain
+TIAGo passed [3 of 3 `nav_obstacle` missions](../status/evidence/v13-failing-cells-2026-12-26/README.md#tiago-on-mujoco-with-the-corrected-wheel-gain-december-27)
+on MuJoCo. On Isaac it still turns too slowly to finish them.
 
 The Isaac TIAGo profile enables `isaac_park_wheels`. When both wheel
 commands are zero and both measured speeds fall below 0.05 rad/s, the

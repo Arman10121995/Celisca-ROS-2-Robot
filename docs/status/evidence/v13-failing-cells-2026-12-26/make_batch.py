@@ -8,7 +8,7 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 REL = 'docs/status/evidence/v13-failing-cells-2026-12-26'
 DATE = '2026-12-26'
-LATER = {'map_b2_nav': '2026-12-27'}
+LATER = {'map_b2_nav': '2026-12-27', 'tiago_gain_nav': '2026-12-27'}
 CALIBRATION_FILES = [
     'scripts/r7_2_calibration_room_check.sh', 'scripts/r7_2_calibration_room_check.py',
     'src/robot_lab_algorithms/robot_lab_algorithms/camera_calibration.py',
@@ -19,8 +19,9 @@ CALIBRATION_FILES = [
 
 # The index settles equal dates by order: a repeat comes after the round it repeats.
 MISSIONS = ('a1_nav', 'b2_nav', 'b2_quiet_nav', 'stretch_nav', 'stretch_limits_nav', 'limits_nav', 'odometry_nav',
-            'skid_tiago_nav', 'map_nav', 'map_b2_nav')
-WHEELED = ('stretch_nav', 'stretch_limits_nav', 'limits_nav', 'odometry_nav', 'skid_tiago_nav', 'map_nav')
+            'skid_tiago_nav', 'map_nav', 'map_b2_nav', 'tiago_gain_nav')
+WHEELED = ('stretch_nav', 'stretch_limits_nav', 'limits_nav', 'odometry_nav', 'skid_tiago_nav', 'map_nav',
+           'tiago_gain_nav')
 SEEDS = {'b2_quiet_nav': 'Six seeds', 'stretch_limits_nav': 'Six seeds',
          'stretch_nav': 'Up to four seeds; the round was stopped',
          'limits_nav': 'One seed, and two more after a failure',

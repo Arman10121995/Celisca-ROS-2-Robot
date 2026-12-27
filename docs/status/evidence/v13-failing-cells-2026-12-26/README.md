@@ -19,6 +19,7 @@ measured run is listed here, including the failures.
 | The same seven robots on the corrected map | 28/33 |
 | Husky, `nav_obstacle`, four simulators | 5/10, then 10/12 with the skid-steer motion model |
 | TIAGo, `nav_obstacle`, MuJoCo, PyBullet and Isaac | 1/9, then 3/9 with its arm tucked |
+| TIAGo, `nav_obstacle`, MuJoCo with the corrected wheel gain, December 27 | 3/3 |
 | Stretch 3 fetch in a walled room, PyBullet and Isaac | 3/3 |
 | Bumperbot camera calibration, final code | 4/4 simulators |
 
@@ -271,8 +272,28 @@ order as above:
 On MuJoCo the wheel servo was too weak for the wheels' own friction. Its gain
 is now 100 instead of 10. On Isaac the swaying arm probably keeps stopping the
 base ([cause, fix and queued round](../r36-isaac-drive-hold-2026-12-26/README.md)).
-[run_tiago_turns.sh](run_tiago_turns.sh) repeats the MuJoCo missions with seeds
-1 to 3 and tries six changes to the Isaac model one at a time. It is queued.
+
+### TIAGo on MuJoCo with the corrected wheel gain, December 27
+
+[tiago_gain_nav/](tiago_gain_nav/) (revision `2eb91252`,
+[run_tiago_turns.sh](run_tiago_turns.sh)) repeats the MuJoCo missions with
+seeds 1 to 3, fixed in advance. **3 of 3 pass.** The largest heading error is
+3.2° and every stop took at most 0.52 s.
+
+| Seed | First goal (m) | Goal near an obstacle (m) |
+|---|---|---|
+| 1 | 0.072 | 0.114 |
+| 2 | 0.085 | 0.158 |
+| 3 | 0.082 | 0.132 |
+
+The same script should also have tried six changes to the Isaac model, one at a
+time. That part gave no answer ([log](tiago_isaac/turns-aborted.txt)). Six of
+its seven settings, including the unchanged model, stopped at start-up because
+of an error in my friction correction for
+[EVE](../r36-eve-2026-12-26/README.md). The seventh, without the source
+friction values, ran, but the base did not move at all. The error is fixed and
+[run_tiago_isaac_turns.sh](run_tiago_isaac_turns.sh) repeats this part. It is
+queued.
 
 ## The map was drawn too large
 
@@ -355,10 +376,30 @@ The recordings show two separate faults:
   to 0.11 m, which would be 2 to 4 m/s for a robot walking at 0.5 m/s. When a
   foot lands, the joint speeds of all legs are briefly wrong. The odometry then
   followed the least wrong foot and stayed with it for 3 to 5 samples.
-  A fix is being compared on recordings of four robots and is not in the code
-  yet.
+  Part of the error was avoidable: the simulator sends the joints before the
+  attitude sensor, so the odometry combined joint speeds with an attitude that
+  was 0.02 s old. It now pairs readings of the same instant. When no foot fits,
+  it keeps the last velocity for at most 0.05 s.
 
-A repeat with both fixes is planned.
+I replayed 40 recordings through the old and the new odometry. The main columns:
+
+| Recordings | 99 % of steps below (m) | Error over 1 s, 99 % below (m) | Drift (%) |
+|---|---|---|---|
+| MuJoCo B2, 10 | 0.020 → 0.007 | 0.229 → 0.162 | 6.4 → 5.3 |
+| MuJoCo A1, 5 | 0.010 → 0.004 | 0.114 → 0.098 | 5.2 → 5.2 |
+| MuJoCo Go2, 5 | 0.004 → 0.003 | 0.076 → 0.066 | 2.4 → 2.5 |
+| MuJoCo G1, 4 | 0.012 → 0.003 | 0.097 → 0.050 | 1.2 → 1.5 |
+| Isaac B2, 5 | 0.001 → 0.001 | 0.042 → 0.012 | 0.5 → 0.5 |
+| Isaac G1, 3 | not compared | **0.266 → 0.320** | **11.5 → 12.1** |
+
+Go2 on Isaac and on Gazebo changed little. The worst single jump of the B2
+stayed at 0.114 m, and G1 on Isaac got slightly worse. Longer holds of 0.10 and
+0.20 s made A1 and G1 worse. `scripts/leg_odometry_replay.py` repeats this.
+
+**Repeat (queued).** `run_b2_repeat.sh` drives the B2 with the new room settings
+and the new odometry, seeds 1 to 6 on MuJoCo and on Isaac. These marks were set
+before the run: a mission passes when both goals end within 0.25 m of truth, and
+all 12 runs count.
 
 ### Paths too close to obstacles
 
@@ -504,6 +545,7 @@ OUT=<folder> docs/status/evidence/v13-failing-cells-2026-12-26/run_repeats.sh
 docs/status/evidence/v13-failing-cells-2026-12-26/run_office_repeat.sh
 docs/status/evidence/v13-failing-cells-2026-12-26/run_vacuum_repeat.sh
 docs/status/evidence/v13-failing-cells-2026-12-26/run_tiago_turns.sh
+docs/status/evidence/v13-failing-cells-2026-12-26/run_tiago_isaac_turns.sh
 docs/status/evidence/v13-failing-cells-2026-12-26/run_turtlebots.sh
 python3 docs/status/evidence/v13-failing-cells-2026-12-26/map_offset.py 8 <folder with the Waffle traces>
 BODY="1.10 0.50" OUT=<folder> CELLS="mujoco:unitree_b2:nav_obstacle:1" docs/status/evidence/v4-terrain-nav-moe-2026-12-25/run_round.sh

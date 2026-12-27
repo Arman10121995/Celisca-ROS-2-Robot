@@ -1,14 +1,14 @@
 # R9.3: support matrix, December 26
 
 The [matrix](support-matrix-current.md) now covers **524 cells** (robot, map,
-simulator and task) from 1,457 evidence records. The December 8 matrix had
+simulator and task) from 1,460 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
-| Passed | 490 | Every run of the newest round passed |
+| Passed | 491 | Every run of the newest round passed |
 | Mixed | 16 | Some runs of the newest round passed |
-| Failed | 17 | No run of the newest round passed |
+| Failed | 16 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
 These counts include the repeats up to December 27. The tables below describe
@@ -85,7 +85,7 @@ Each is one run, and each robot came to rest afterwards.
 |---|---|---|---|---|
 | Husky | `nav_obstacle` | Gazebo | 0/3 | Goal errors of 0.35 to 0.51 m; fix not measured yet |
 | Husky | `nav_obstacle` | PyBullet, Isaac | 2/3 each | One aborted goal each; fix not measured yet |
-| TIAGo | `nav_obstacle` | MuJoCo, Isaac | 0/3 each | Aborted goals; fixes not measured yet |
+| TIAGo | `nav_obstacle` | MuJoCo, Isaac | 0/3 each | Aborted goals; MuJoCo passes 3/3 since December 27, Isaac open |
 | TIAGo | `nav_obstacle` | PyBullet | 1/3 | Aborted goals; fix not measured yet |
 | TurtleBot3 Waffle | `nav_obstacle` | Gazebo | 0/1 | One goal error of 0.257 m |
 | B2 | `nav_obstacle` | Isaac | 2/3 | One goal error of 0.346 m |

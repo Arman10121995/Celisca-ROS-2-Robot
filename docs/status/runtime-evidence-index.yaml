@@ -25111,3 +25111,51 @@ records:
   limitations:
   - Six seeds on MuJoCo, three on Isaac; flat floor
   - The final heading is not scored
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 2eb91252
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/tiago_gain_nav/mujoco_asset_pal_tiago_nav_obstacle_seed1.json
+  sha256: 9a09ac9c4d364b3322868440706331788463f35bf7447f1c65fc6c2cc7a9ed23
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/tiago_gain_nav/source-hashes-2eb91252.json
+  source_hashes_sha256: 92941f60ad045a1ac0f100aac618fc2bf647e3fab2466e5b8c3c8e8bc57185b9
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 2eb91252
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/tiago_gain_nav/mujoco_asset_pal_tiago_nav_obstacle_seed2.json
+  sha256: 94bdd55c28dd1e2e48027efb8ec80ccf50a9e065e4b3bef9f4801e748a0535f2
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/tiago_gain_nav/source-hashes-2eb91252.json
+  source_hashes_sha256: 92941f60ad045a1ac0f100aac618fc2bf647e3fab2466e5b8c3c8e8bc57185b9
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 2eb91252
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/tiago_gain_nav/mujoco_asset_pal_tiago_nav_obstacle_seed3.json
+  sha256: 75fc08e1cb95cced605bca18cd1474d81d987b88d37aa5cf526c4faab2220421
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/tiago_gain_nav/source-hashes-2eb91252.json
+  source_hashes_sha256: 92941f60ad045a1ac0f100aac618fc2bf647e3fab2466e5b8c3c8e8bc57185b9
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
