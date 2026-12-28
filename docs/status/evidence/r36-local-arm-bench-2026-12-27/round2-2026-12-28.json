@@ -1,0 +1,1572 @@
+[
+  {
+    "robot": "asset_fetch_bench",
+    "simulator": "isaac",
+    "mode": "display",
+    "map": "nav_empty",
+    "source_revision": "24b61c71c07e831a55c5bac1e8d3e2ee83ff9b99",
+    "imported_sha256": "f673e93f93ccb7374b1c7820d3e2c43c4f371fad3568c7d2d3a78142e2372303",
+    "model_sha256": "6539c7bee7adbca6c280f9886e1c14ae9789089b9a77fd291de11fbd573bc2d0",
+    "profile_sha256": "cd9abecd7a1ea4867f7afdc32813155b2261d06b89ebb15302590d974aaa496a",
+    "code_revision": "b6d5c8713de5a78f043ff2f9b8b883f94c28da56",
+    "code_hashes": {
+      "scripts/screen_local_arm_bench.py": "a743e41c4f3535228ec1e0771beedcc20cb92d72c86d38fea156c76f87bb2dbc",
+      "scripts/screen_urdf_arm.py": "5cac327d477fbc4d5b51b1fe51ba7174e0bb95b915a30c17fe36d1ecd70f0685",
+      "scripts/run_with_launch.py": "2ffcec7d7da3526d939c23e2ff8b78a73a7a08224c6195c9bd4d853b30cd1b9e",
+      "src/robot_lab_utils/robot_lab_utils/local_arm_bench.py": "6ca0ccfe1b34d57c167679ba1ceb559ad6cbbd736e2b149d7bc23bc7bfcd6036",
+      "src/robot_lab_utils/robot_lab_utils/urdf_articulation.py": "6bb647dc85231ad802d04783c14eeb4ec118f22753dff01b0f8c9b69994a72a1",
+      "src/robot_lab_utils/robot_lab_utils/urdf_lab_servos.py": "a4fb8d14f08ebba42410f4f263dca1a513cbe60b3d5ecc0f6847c06026dc5e2f"
+    },
+    "passed": false,
+    "returncode": 1,
+    "raw_sha256": "8bedd8962a4d75c8a52fe201a565e6ed52dfda4f0593929ae857aa1afcc2ffab",
+    "partial_sha256": "8a470758a9007d166c23e766d1ddb25e7a2f428f2e9ae9e026b2af8dab1f6904",
+    "run": "20261228-023005-608009",
+    "receipt_sha256": "3c51c75d0a6f152a0414d20502b2292a4a43f66ee0fb85d8019ca0197a2aedcd",
+    "complete_report": true,
+    "position_phases": [
+      {
+        "joint": "elbow_flex_joint",
+        "passed": true,
+        "start": -0.5319,
+        "target": -0.3819,
+        "reached": -0.3715,
+        "returned": -0.5217
+      },
+      {
+        "joint": "head_pan_joint",
+        "passed": true,
+        "start": 0.0001,
+        "target": 0.1501,
+        "reached": 0.1485,
+        "returned": 0.0016
+      },
+      {
+        "joint": "head_tilt_joint",
+        "passed": true,
+        "start": 0.0007,
+        "target": 0.1507,
+        "reached": 0.1518,
+        "returned": 0.0023
+      },
+      {
+        "joint": "l_gripper_finger_joint",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.025,
+        "reached": 0.0247,
+        "returned": 0.0
+      },
+      {
+        "joint": "r_gripper_finger_joint",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.025,
+        "reached": 0.0253,
+        "returned": 0.0003
+      },
+      {
+        "joint": "shoulder_lift_joint",
+        "passed": true,
+        "start": 0.3702,
+        "target": 0.5202,
+        "reached": 0.531,
+        "returned": 0.3813
+      },
+      {
+        "joint": "shoulder_pan_joint",
+        "passed": true,
+        "start": 0.0002,
+        "target": 0.1502,
+        "reached": 0.1503,
+        "returned": 0.0
+      },
+      {
+        "joint": "torso_lift_joint",
+        "passed": true,
+        "start": 0.0859,
+        "target": 0.2359,
+        "reached": 0.236,
+        "returned": 0.0853
+      },
+      {
+        "joint": "wrist_flex_joint",
+        "passed": true,
+        "start": 0.2096,
+        "target": 0.3596,
+        "reached": 0.3617,
+        "returned": 0.2118
+      }
+    ],
+    "stop": {
+      "joint": "elbow_flex_joint",
+      "start": -0.5349671244621277,
+      "before_stop": -0.3458000123500824,
+      "held_at": -0.3304,
+      "target_was": 0.9681,
+      "drift_after_rad": 0.0003,
+      "passed": true
+    },
+    "watchdog": {
+      "joint": "elbow_flex_joint",
+      "start": -0.33069905638694763,
+      "before_timeout": -0.23192907869815826,
+      "held_at": -0.0302,
+      "target_was": 2.201,
+      "drift_after_rad": 0.0008,
+      "status": "heartbeat absent; holding measured articulation",
+      "passed": true
+    },
+    "rate_phases": [
+      {
+        "joint": "forearm_roll_joint",
+        "commanded": 0.3,
+        "forward": 0.2172,
+        "stopped": -0.0926,
+        "backward": -0.3694,
+        "stopped_again": -0.0162,
+        "passed": false
+      },
+      {
+        "joint": "upperarm_roll_joint",
+        "commanded": 0.3,
+        "forward": 0.3996,
+        "stopped": 0.0326,
+        "backward": -0.2706,
+        "stopped_again": 0.0669,
+        "passed": false
+      },
+      {
+        "joint": "wrist_roll_joint",
+        "commanded": 0.3,
+        "forward": 0.2993,
+        "stopped": -0.0019,
+        "backward": -0.3352,
+        "stopped_again": -0.0042,
+        "passed": false
+      }
+    ],
+    "revocations": {
+      "stop": "a153ad4003984828bd25170bee95eaf7",
+      "watchdog": "2866bce33a4e4a88b586ecd09920b0fc"
+    },
+    "final_error_rad": 0.0092
+  },
+  {
+    "robot": "asset_fetch_bench",
+    "simulator": "mujoco",
+    "mode": "display",
+    "map": "nav_empty",
+    "source_revision": "24b61c71c07e831a55c5bac1e8d3e2ee83ff9b99",
+    "imported_sha256": "f673e93f93ccb7374b1c7820d3e2c43c4f371fad3568c7d2d3a78142e2372303",
+    "model_sha256": "6539c7bee7adbca6c280f9886e1c14ae9789089b9a77fd291de11fbd573bc2d0",
+    "profile_sha256": "fc31284f86c497d43e220ddf756c1c602760a1bdd3cc2435e470ae55442b3997",
+    "code_revision": "b6d5c8713de5a78f043ff2f9b8b883f94c28da56",
+    "code_hashes": {
+      "scripts/screen_local_arm_bench.py": "a743e41c4f3535228ec1e0771beedcc20cb92d72c86d38fea156c76f87bb2dbc",
+      "scripts/screen_urdf_arm.py": "5cac327d477fbc4d5b51b1fe51ba7174e0bb95b915a30c17fe36d1ecd70f0685",
+      "scripts/run_with_launch.py": "2ffcec7d7da3526d939c23e2ff8b78a73a7a08224c6195c9bd4d853b30cd1b9e",
+      "src/robot_lab_utils/robot_lab_utils/local_arm_bench.py": "6ca0ccfe1b34d57c167679ba1ceb559ad6cbbd736e2b149d7bc23bc7bfcd6036",
+      "src/robot_lab_utils/robot_lab_utils/urdf_articulation.py": "6bb647dc85231ad802d04783c14eeb4ec118f22753dff01b0f8c9b69994a72a1",
+      "src/robot_lab_utils/robot_lab_utils/urdf_lab_servos.py": "a4fb8d14f08ebba42410f4f263dca1a513cbe60b3d5ecc0f6847c06026dc5e2f"
+    },
+    "passed": false,
+    "returncode": 1,
+    "raw_sha256": "851c1bd485fa6eb2457c74bb9a9b731a6e3861358223ba02e72fa01b42b3b47c",
+    "partial_sha256": "55289c4618a7a8d95ba72a81d0cc35a63f46e229940fb4e895c8f12d79653912",
+    "run": "20261228-021911-459451",
+    "receipt_sha256": "2a4db1ab73e3edda02e0c1a046e4efa00e108d7c4fff2357eb475bb79eadde67",
+    "complete_report": true,
+    "position_phases": [
+      {
+        "joint": "elbow_flex_joint",
+        "passed": true,
+        "start": -0.55,
+        "target": -0.4,
+        "reached": -0.4,
+        "returned": -0.55
+      },
+      {
+        "joint": "head_pan_joint",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1486,
+        "returned": 0.0013
+      },
+      {
+        "joint": "head_tilt_joint",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1496,
+        "returned": 0.0004
+      },
+      {
+        "joint": "l_gripper_finger_joint",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.025,
+        "reached": 0.025,
+        "returned": 0.0
+      },
+      {
+        "joint": "r_gripper_finger_joint",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.025,
+        "reached": 0.025,
+        "returned": 0.0
+      },
+      {
+        "joint": "shoulder_lift_joint",
+        "passed": true,
+        "start": 0.35,
+        "target": 0.5,
+        "reached": 0.5001,
+        "returned": 0.3499
+      },
+      {
+        "joint": "shoulder_pan_joint",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1502,
+        "returned": -0.0002
+      },
+      {
+        "joint": "torso_lift_joint",
+        "passed": true,
+        "start": 0.1,
+        "target": 0.25,
+        "reached": 0.2501,
+        "returned": 0.1
+      },
+      {
+        "joint": "wrist_flex_joint",
+        "passed": true,
+        "start": 0.2,
+        "target": 0.35,
+        "reached": 0.35,
+        "returned": 0.2
+      }
+    ],
+    "stop": {
+      "joint": "elbow_flex_joint",
+      "start": -0.5499681203413435,
+      "before_stop": -0.37852349529672064,
+      "held_at": -0.3504,
+      "target_was": 0.95,
+      "drift_after_rad": 0.0001,
+      "passed": true
+    },
+    "watchdog": {
+      "joint": "elbow_flex_joint",
+      "start": -0.3504531529794413,
+      "before_timeout": -0.23890957276209712,
+      "held_at": -0.0486,
+      "target_was": 2.201,
+      "drift_after_rad": 0.0001,
+      "status": "heartbeat absent; holding measured articulation",
+      "passed": true
+    },
+    "rate_phases": [
+      {
+        "joint": "forearm_roll_joint",
+        "commanded": 0.3,
+        "forward": 0.0561,
+        "stopped": 0.0307,
+        "backward": 0.0185,
+        "stopped_again": 0.0104,
+        "passed": false
+      },
+      {
+        "joint": "upperarm_roll_joint",
+        "commanded": 0.3,
+        "forward": 0.2793,
+        "stopped": 0.0028,
+        "backward": -0.2818,
+        "stopped_again": 0.1111,
+        "passed": false
+      },
+      {
+        "joint": "wrist_roll_joint",
+        "commanded": 0.3,
+        "forward": -0.0022,
+        "stopped": -0.0019,
+        "backward": -0.0017,
+        "stopped_again": -0.0016,
+        "passed": false
+      }
+    ],
+    "revocations": {
+      "stop": "fbe0c20375f54a5ea7191d7b700dca2b",
+      "watchdog": "a7339e37df8b4a22ab78e98195f11c83"
+    },
+    "final_error_rad": 0.0002
+  },
+  {
+    "robot": "asset_fetch_bench",
+    "simulator": "pybullet",
+    "mode": "display",
+    "map": "nav_empty",
+    "source_revision": "24b61c71c07e831a55c5bac1e8d3e2ee83ff9b99",
+    "imported_sha256": "f673e93f93ccb7374b1c7820d3e2c43c4f371fad3568c7d2d3a78142e2372303",
+    "model_sha256": "6539c7bee7adbca6c280f9886e1c14ae9789089b9a77fd291de11fbd573bc2d0",
+    "profile_sha256": "87854e21591edbf0bc177400518beebbc043dcd16db0a383b2e9ee294fd72b1b",
+    "code_revision": "b6d5c8713de5a78f043ff2f9b8b883f94c28da56",
+    "code_hashes": {
+      "scripts/screen_local_arm_bench.py": "a743e41c4f3535228ec1e0771beedcc20cb92d72c86d38fea156c76f87bb2dbc",
+      "scripts/screen_urdf_arm.py": "5cac327d477fbc4d5b51b1fe51ba7174e0bb95b915a30c17fe36d1ecd70f0685",
+      "scripts/run_with_launch.py": "2ffcec7d7da3526d939c23e2ff8b78a73a7a08224c6195c9bd4d853b30cd1b9e",
+      "src/robot_lab_utils/robot_lab_utils/local_arm_bench.py": "6ca0ccfe1b34d57c167679ba1ceb559ad6cbbd736e2b149d7bc23bc7bfcd6036",
+      "src/robot_lab_utils/robot_lab_utils/urdf_articulation.py": "6bb647dc85231ad802d04783c14eeb4ec118f22753dff01b0f8c9b69994a72a1",
+      "src/robot_lab_utils/robot_lab_utils/urdf_lab_servos.py": "a4fb8d14f08ebba42410f4f263dca1a513cbe60b3d5ecc0f6847c06026dc5e2f"
+    },
+    "passed": true,
+    "returncode": 0,
+    "raw_sha256": "24d119472c62d551ec88afd7a9ed433025a73b8f0beb94e9aa4da37ef7e6dda0",
+    "partial_sha256": "a9054588b7e59ee4cccf32779f27c4ee2503e674392c113604435fd1fcd0c963",
+    "run": "20261228-022459-937869",
+    "receipt_sha256": "aaa1f43666881f8ee736a05b647ce3810fae9ff92cc54a78923daf82a626712d",
+    "complete_report": true,
+    "position_phases": [
+      {
+        "joint": "elbow_flex_joint",
+        "passed": true,
+        "start": -0.5499,
+        "target": -0.3999,
+        "reached": -0.3997,
+        "returned": -0.5498
+      },
+      {
+        "joint": "head_pan_joint",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "head_tilt_joint",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1501,
+        "returned": 0.0001
+      },
+      {
+        "joint": "l_gripper_finger_joint",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.025,
+        "reached": 0.025,
+        "returned": -0.0
+      },
+      {
+        "joint": "r_gripper_finger_joint",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.025,
+        "reached": 0.025,
+        "returned": 0.0
+      },
+      {
+        "joint": "shoulder_lift_joint",
+        "passed": true,
+        "start": 0.3501,
+        "target": 0.5001,
+        "reached": 0.5001,
+        "returned": 0.3501
+      },
+      {
+        "joint": "shoulder_pan_joint",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "torso_lift_joint",
+        "passed": true,
+        "start": 0.1,
+        "target": 0.25,
+        "reached": 0.25,
+        "returned": 0.1
+      },
+      {
+        "joint": "wrist_flex_joint",
+        "passed": true,
+        "start": 0.2,
+        "target": 0.35,
+        "reached": 0.35,
+        "returned": 0.2
+      }
+    ],
+    "stop": {
+      "joint": "elbow_flex_joint",
+      "start": -0.549782264884379,
+      "before_stop": -0.3951449733040345,
+      "held_at": -0.3818,
+      "target_was": 0.9501,
+      "drift_after_rad": 0.0,
+      "passed": true
+    },
+    "watchdog": {
+      "joint": "elbow_flex_joint",
+      "start": -0.3818291890470199,
+      "before_timeout": -0.29866005403840085,
+      "held_at": -0.1131,
+      "target_was": 2.201,
+      "drift_after_rad": 0.0,
+      "status": "heartbeat absent; holding measured articulation",
+      "passed": true
+    },
+    "rate_phases": [
+      {
+        "joint": "forearm_roll_joint",
+        "commanded": 0.3,
+        "forward": 0.254,
+        "stopped": -0.0009,
+        "backward": -0.259,
+        "stopped_again": -0.0039,
+        "passed": true
+      },
+      {
+        "joint": "upperarm_roll_joint",
+        "commanded": 0.3,
+        "forward": 0.2535,
+        "stopped": -0.0003,
+        "backward": -0.2707,
+        "stopped_again": 0.0002,
+        "passed": true
+      },
+      {
+        "joint": "wrist_roll_joint",
+        "commanded": 0.3,
+        "forward": 0.2779,
+        "stopped": 0.0099,
+        "backward": -0.2469,
+        "stopped_again": 0.0098,
+        "passed": true
+      }
+    ],
+    "revocations": {
+      "stop": "a1a8a524445a4eb588bfb88efc7ce37a",
+      "watchdog": "282cc0885e994eb98975c5d5da082d33"
+    },
+    "final_error_rad": 0.0001
+  },
+  {
+    "robot": "asset_ginger_bench",
+    "simulator": "isaac",
+    "mode": "display",
+    "map": "nav_empty",
+    "source_revision": "24b61c71c07e831a55c5bac1e8d3e2ee83ff9b99",
+    "imported_sha256": "1a4a719e12dd6708b51b5589a7fcedc82417026a7844c18c7e9dca9f8715aa40",
+    "model_sha256": "a436f96873de1d5618b432cf6234e95efab21ebceba4eb53e7f1c378b2ef9620",
+    "profile_sha256": "ffced2797d1a8904191e6c20c09bcef3383e782ab7390d1c6bacbac9008d0ad1",
+    "code_revision": "b6d5c8713de5a78f043ff2f9b8b883f94c28da56",
+    "code_hashes": {
+      "scripts/screen_local_arm_bench.py": "a743e41c4f3535228ec1e0771beedcc20cb92d72c86d38fea156c76f87bb2dbc",
+      "scripts/screen_urdf_arm.py": "5cac327d477fbc4d5b51b1fe51ba7174e0bb95b915a30c17fe36d1ecd70f0685",
+      "scripts/run_with_launch.py": "2ffcec7d7da3526d939c23e2ff8b78a73a7a08224c6195c9bd4d853b30cd1b9e",
+      "src/robot_lab_utils/robot_lab_utils/local_arm_bench.py": "6ca0ccfe1b34d57c167679ba1ceb559ad6cbbd736e2b149d7bc23bc7bfcd6036",
+      "src/robot_lab_utils/robot_lab_utils/urdf_articulation.py": "6bb647dc85231ad802d04783c14eeb4ec118f22753dff01b0f8c9b69994a72a1",
+      "src/robot_lab_utils/robot_lab_utils/urdf_lab_servos.py": "a4fb8d14f08ebba42410f4f263dca1a513cbe60b3d5ecc0f6847c06026dc5e2f"
+    },
+    "passed": false,
+    "returncode": 1,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "partial_sha256": "9ef7081eb0092a21d8cd1fcc290c0eaa7cafa063e98a6f8ef380f8753980e79f",
+    "run": "20261228-023153-437125",
+    "receipt_sha256": "1d0175ed357d86e13a1f7add9112aa13ccf2f56ba2494128a546603aa491a4dd",
+    "complete_report": false,
+    "position_phases": [
+      {
+        "joint": "Back_X",
+        "passed": true,
+        "start": -0.0001,
+        "target": 0.08,
+        "reached": 0.0807,
+        "returned": -0.0001
+      },
+      {
+        "joint": "Back_Y",
+        "passed": true,
+        "start": 0.0,
+        "target": -0.12,
+        "reached": -0.1208,
+        "returned": 0.0
+      },
+      {
+        "joint": "Back_Z",
+        "passed": true,
+        "start": 0.0,
+        "target": -0.08,
+        "reached": -0.08,
+        "returned": 0.0
+      },
+      {
+        "joint": "Head_Y",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.1502,
+        "returned": 0.0
+      },
+      {
+        "joint": "Knee",
+        "passed": true,
+        "start": 0.0001,
+        "target": -0.048,
+        "reached": -0.0493,
+        "returned": 0.0011
+      },
+      {
+        "joint": "Left_1_1",
+        "passed": false,
+        "start": 0.0021,
+        "target": 0.1521,
+        "reached": 0.1806,
+        "returned": 0.0519
+      },
+      {
+        "joint": "Left_1_2",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.1426,
+        "returned": 0.0026
+      },
+      {
+        "joint": "Left_2_1",
+        "passed": false,
+        "start": 0.0002,
+        "target": -0.1498,
+        "reached": -0.0931,
+        "returned": 0.0023
+      },
+      {
+        "joint": "Left_2_2",
+        "passed": true,
+        "start": -0.0003,
+        "target": 0.1497,
+        "reached": 0.1263,
+        "returned": 0.0105
+      },
+      {
+        "joint": "Left_2_3",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.1415,
+        "returned": 0.0019
+      },
+      {
+        "joint": "Left_3_1",
+        "passed": false,
+        "start": 0.0,
+        "target": -0.15,
+        "reached": -0.1034,
+        "returned": -0.008
+      },
+      {
+        "joint": "Left_3_2",
+        "passed": false,
+        "start": 0.0014,
+        "target": 0.1514,
+        "reached": 0.1522,
+        "returned": 0.0384
+      },
+      {
+        "joint": "Left_3_3",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.144,
+        "returned": 0.0051
+      },
+      {
+        "joint": "Left_4_1",
+        "passed": false,
+        "start": 0.0001,
+        "target": -0.1499,
+        "reached": -0.0946,
+        "returned": -0.0012
+      },
+      {
+        "joint": "Left_4_2",
+        "passed": true,
+        "start": 0.0007,
+        "target": 0.1507,
+        "reached": 0.1376,
+        "returned": 0.0224
+      },
+      {
+        "joint": "Left_4_3",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.1457,
+        "returned": 0.0074
+      },
+      {
+        "joint": "Left_5_1",
+        "passed": false,
+        "start": 0.0002,
+        "target": -0.1498,
+        "reached": -0.0762,
+        "returned": 0.0134
+      },
+      {
+        "joint": "Left_5_2",
+        "passed": true,
+        "start": -0.0012,
+        "target": -0.1512,
+        "reached": -0.1405,
+        "returned": -0.0213
+      },
+      {
+        "joint": "Left_5_3",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.1449,
+        "returned": 0.0047
+      },
+      {
+        "joint": "Left_Elbow_X",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1496,
+        "returned": 0.0
+      },
+      {
+        "joint": "Left_Elbow_Z",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Left_Shoulder_X",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.1491,
+        "returned": -0.0001
+      },
+      {
+        "joint": "Left_Shoulder_Y",
+        "passed": true,
+        "start": -0.0002,
+        "target": 0.1498,
+        "reached": 0.1488,
+        "returned": -0.0008
+      },
+      {
+        "joint": "Left_Wrist_X",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1501,
+        "returned": 0.0002
+      }
+    ],
+    "error": "Unexpected arm plant change during screen",
+    "observed_status": "waiting for fresh simulator feedback",
+    "revocations": {}
+  },
+  {
+    "robot": "asset_ginger_bench",
+    "simulator": "mujoco",
+    "mode": "display",
+    "map": "nav_empty",
+    "source_revision": "24b61c71c07e831a55c5bac1e8d3e2ee83ff9b99",
+    "imported_sha256": "1a4a719e12dd6708b51b5589a7fcedc82417026a7844c18c7e9dca9f8715aa40",
+    "model_sha256": "a436f96873de1d5618b432cf6234e95efab21ebceba4eb53e7f1c378b2ef9620",
+    "profile_sha256": "d00023f4450dec3c645af6dd10d37b2f104ebdc7dd4a50c6becd93df2ed25e94",
+    "code_revision": "b6d5c8713de5a78f043ff2f9b8b883f94c28da56",
+    "code_hashes": {
+      "scripts/screen_local_arm_bench.py": "a743e41c4f3535228ec1e0771beedcc20cb92d72c86d38fea156c76f87bb2dbc",
+      "scripts/screen_urdf_arm.py": "5cac327d477fbc4d5b51b1fe51ba7174e0bb95b915a30c17fe36d1ecd70f0685",
+      "scripts/run_with_launch.py": "2ffcec7d7da3526d939c23e2ff8b78a73a7a08224c6195c9bd4d853b30cd1b9e",
+      "src/robot_lab_utils/robot_lab_utils/local_arm_bench.py": "6ca0ccfe1b34d57c167679ba1ceb559ad6cbbd736e2b149d7bc23bc7bfcd6036",
+      "src/robot_lab_utils/robot_lab_utils/urdf_articulation.py": "6bb647dc85231ad802d04783c14eeb4ec118f22753dff01b0f8c9b69994a72a1",
+      "src/robot_lab_utils/robot_lab_utils/urdf_lab_servos.py": "a4fb8d14f08ebba42410f4f263dca1a513cbe60b3d5ecc0f6847c06026dc5e2f"
+    },
+    "passed": true,
+    "returncode": 0,
+    "raw_sha256": "433fa8b7dfe00f5f6669e28130345ec9b6f133277140b37597b6cea258edbe42",
+    "partial_sha256": "25eff5ed7d0b947571e626cd7b19962a0e5d9dfbc9760ee5d79dafe575280272",
+    "run": "20261228-022043-881849",
+    "receipt_sha256": "ce4845296870e2eaeec68b0aa2270a74c6834a897d38f4daab475d9fdc2fcb22",
+    "complete_report": true,
+    "position_phases": [
+      {
+        "joint": "Back_X",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.08,
+        "reached": 0.08,
+        "returned": -0.0
+      },
+      {
+        "joint": "Back_Y",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.12,
+        "reached": 0.1185,
+        "returned": -0.0
+      },
+      {
+        "joint": "Back_Z",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.08,
+        "reached": 0.08,
+        "returned": 0.0
+      },
+      {
+        "joint": "Head_Y",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Knee",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.048,
+        "reached": 0.048,
+        "returned": 0.0001
+      },
+      {
+        "joint": "Left_1_1",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1479,
+        "returned": 0.0021
+      },
+      {
+        "joint": "Left_1_2",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1476,
+        "returned": 0.0023
+      },
+      {
+        "joint": "Left_2_1",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1478,
+        "returned": 0.0022
+      },
+      {
+        "joint": "Left_2_2",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1476,
+        "returned": 0.0025
+      },
+      {
+        "joint": "Left_2_3",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1476,
+        "returned": 0.0023
+      },
+      {
+        "joint": "Left_3_1",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1476,
+        "returned": 0.0023
+      },
+      {
+        "joint": "Left_3_2",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1473,
+        "returned": 0.0021
+      },
+      {
+        "joint": "Left_3_3",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.148,
+        "returned": 0.0022
+      },
+      {
+        "joint": "Left_4_1",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1477,
+        "returned": 0.002
+      },
+      {
+        "joint": "Left_4_2",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.148,
+        "returned": 0.002
+      },
+      {
+        "joint": "Left_4_3",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1477,
+        "returned": 0.0021
+      },
+      {
+        "joint": "Left_5_1",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1477,
+        "returned": 0.0023
+      },
+      {
+        "joint": "Left_5_2",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.147,
+        "returned": 0.0022
+      },
+      {
+        "joint": "Left_5_3",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.1477,
+        "returned": 0.0024
+      },
+      {
+        "joint": "Left_Elbow_X",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Left_Elbow_Z",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Left_Shoulder_X",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Left_Shoulder_Y",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Left_Wrist_X",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Left_Wrist_Y",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Left_Wrist_Z",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Neck_X",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Neck_Z",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Right_1_1",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1476,
+        "returned": 0.0025
+      },
+      {
+        "joint": "Right_1_2",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1476,
+        "returned": 0.0024
+      },
+      {
+        "joint": "Right_2_1",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1476,
+        "returned": 0.0021
+      },
+      {
+        "joint": "Right_2_2",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1478,
+        "returned": 0.0021
+      },
+      {
+        "joint": "Right_2_3",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.148,
+        "returned": 0.002
+      },
+      {
+        "joint": "Right_3_1",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1479,
+        "returned": 0.0021
+      },
+      {
+        "joint": "Right_3_2",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1479,
+        "returned": 0.0023
+      },
+      {
+        "joint": "Right_3_3",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1476,
+        "returned": 0.0021
+      },
+      {
+        "joint": "Right_4_1",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1476,
+        "returned": 0.0023
+      },
+      {
+        "joint": "Right_4_2",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.147,
+        "returned": 0.0023
+      },
+      {
+        "joint": "Right_4_3",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1476,
+        "returned": 0.0025
+      },
+      {
+        "joint": "Right_5_1",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.1475,
+        "returned": 0.0019
+      },
+      {
+        "joint": "Right_5_2",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.148,
+        "returned": 0.0021
+      },
+      {
+        "joint": "Right_5_3",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.148,
+        "returned": 0.0022
+      },
+      {
+        "joint": "Right_Elbow_X",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Right_Elbow_Z",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Right_Shoulder_X",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Right_Shoulder_Y",
+        "passed": true,
+        "start": 0.0,
+        "target": -0.15,
+        "reached": -0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Right_Wrist_X",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Right_Wrist_Y",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Right_Wrist_Z",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      }
+    ],
+    "stop": {
+      "joint": "Left_Shoulder_X",
+      "start": 7.523639675982188e-11,
+      "before_stop": 0.1268405625143525,
+      "held_at": 0.1358,
+      "target_was": 0.6,
+      "drift_after_rad": 0.0,
+      "passed": true
+    },
+    "watchdog": {
+      "joint": "Left_Shoulder_X",
+      "start": 0.13583957147830192,
+      "before_timeout": 0.06799902012387343,
+      "held_at": -0.052,
+      "target_was": -0.6,
+      "drift_after_rad": 0.0,
+      "status": "heartbeat absent; holding measured articulation",
+      "passed": true
+    },
+    "revocations": {
+      "stop": "8f63406d35b84cafb8cbfdd689f5b7d6",
+      "watchdog": "719eabf529374b399a468f0a5083608c"
+    },
+    "final_error_rad": 0.0
+  },
+  {
+    "robot": "asset_ginger_bench",
+    "simulator": "pybullet",
+    "mode": "display",
+    "map": "nav_empty",
+    "source_revision": "24b61c71c07e831a55c5bac1e8d3e2ee83ff9b99",
+    "imported_sha256": "1a4a719e12dd6708b51b5589a7fcedc82417026a7844c18c7e9dca9f8715aa40",
+    "model_sha256": "a436f96873de1d5618b432cf6234e95efab21ebceba4eb53e7f1c378b2ef9620",
+    "profile_sha256": "dd545b3cdc6b14967d5c472fffb7d8fc31fc7644cd78d21d78a6046ea1fb1dbe",
+    "code_revision": "b6d5c8713de5a78f043ff2f9b8b883f94c28da56",
+    "code_hashes": {
+      "scripts/screen_local_arm_bench.py": "a743e41c4f3535228ec1e0771beedcc20cb92d72c86d38fea156c76f87bb2dbc",
+      "scripts/screen_urdf_arm.py": "5cac327d477fbc4d5b51b1fe51ba7174e0bb95b915a30c17fe36d1ecd70f0685",
+      "scripts/run_with_launch.py": "2ffcec7d7da3526d939c23e2ff8b78a73a7a08224c6195c9bd4d853b30cd1b9e",
+      "src/robot_lab_utils/robot_lab_utils/local_arm_bench.py": "6ca0ccfe1b34d57c167679ba1ceb559ad6cbbd736e2b149d7bc23bc7bfcd6036",
+      "src/robot_lab_utils/robot_lab_utils/urdf_articulation.py": "6bb647dc85231ad802d04783c14eeb4ec118f22753dff01b0f8c9b69994a72a1",
+      "src/robot_lab_utils/robot_lab_utils/urdf_lab_servos.py": "a4fb8d14f08ebba42410f4f263dca1a513cbe60b3d5ecc0f6847c06026dc5e2f"
+    },
+    "passed": true,
+    "returncode": 0,
+    "raw_sha256": "54ad1398292c5220e5c14bad8d5cbb8f8c6b5a70d752c12fac328fa85a736fca",
+    "partial_sha256": "440370887f885bf42885e1b9b62865b34d5633354bc10d85774d5228a430a34f",
+    "run": "20261228-022635-891924",
+    "receipt_sha256": "c0ce16925517586703b046e812e2018aae2ebf41ede87c12c5dcc78ed7c6efd6",
+    "complete_report": true,
+    "position_phases": [
+      {
+        "joint": "Back_X",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.08,
+        "reached": 0.08,
+        "returned": -0.0
+      },
+      {
+        "joint": "Back_Y",
+        "passed": true,
+        "start": 0.0,
+        "target": -0.12,
+        "reached": -0.12,
+        "returned": 0.0
+      },
+      {
+        "joint": "Back_Z",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.08,
+        "reached": 0.08,
+        "returned": -0.0
+      },
+      {
+        "joint": "Head_Y",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Knee",
+        "passed": true,
+        "start": 0.0,
+        "target": -0.048,
+        "reached": -0.048,
+        "returned": 0.0
+      },
+      {
+        "joint": "Left_1_1",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Left_1_2",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Left_2_1",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Left_2_2",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Left_2_3",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Left_3_1",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Left_3_2",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Left_3_3",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Left_4_1",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Left_4_2",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Left_4_3",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Left_5_1",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Left_5_2",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Left_5_3",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Left_Elbow_X",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.1499,
+        "returned": -0.0
+      },
+      {
+        "joint": "Left_Elbow_Z",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Left_Shoulder_X",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Left_Shoulder_Y",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Left_Wrist_X",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Left_Wrist_Y",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Left_Wrist_Z",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Neck_X",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Neck_Z",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Right_1_1",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Right_1_2",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Right_2_1",
+        "passed": true,
+        "start": 0.0001,
+        "target": 0.1501,
+        "reached": 0.1502,
+        "returned": 0.0002
+      },
+      {
+        "joint": "Right_2_2",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Right_2_3",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Right_3_1",
+        "passed": true,
+        "start": 0.0001,
+        "target": 0.1501,
+        "reached": 0.1502,
+        "returned": 0.0002
+      },
+      {
+        "joint": "Right_3_2",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Right_3_3",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Right_4_1",
+        "passed": true,
+        "start": 0.0001,
+        "target": 0.1501,
+        "reached": 0.1502,
+        "returned": 0.0002
+      },
+      {
+        "joint": "Right_4_2",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Right_4_3",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Right_5_1",
+        "passed": true,
+        "start": 0.0001,
+        "target": 0.1501,
+        "reached": 0.1502,
+        "returned": 0.0002
+      },
+      {
+        "joint": "Right_5_2",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Right_5_3",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Right_Elbow_X",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Right_Elbow_Z",
+        "passed": true,
+        "start": -0.0005,
+        "target": 0.1495,
+        "reached": 0.1491,
+        "returned": -0.0009
+      },
+      {
+        "joint": "Right_Shoulder_X",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Right_Shoulder_Y",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Right_Wrist_X",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      },
+      {
+        "joint": "Right_Wrist_Y",
+        "passed": true,
+        "start": -0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": -0.0
+      },
+      {
+        "joint": "Right_Wrist_Z",
+        "passed": true,
+        "start": 0.0,
+        "target": 0.15,
+        "reached": 0.15,
+        "returned": 0.0
+      }
+    ],
+    "stop": {
+      "joint": "Left_Shoulder_X",
+      "start": -2.0538171223287121e-07,
+      "before_stop": 0.11458296723704028,
+      "held_at": 0.1292,
+      "target_was": 0.6,
+      "drift_after_rad": 0.0,
+      "passed": true
+    },
+    "watchdog": {
+      "joint": "Left_Shoulder_X",
+      "start": 0.12916584965781827,
+      "before_timeout": 0.05624695037809231,
+      "held_at": -0.0625,
+      "target_was": -0.6,
+      "drift_after_rad": 0.0,
+      "status": "heartbeat absent; holding measured articulation",
+      "passed": true
+    },
+    "revocations": {
+      "stop": "f0a049fb5efc49e380d418ec346800a5",
+      "watchdog": "2cef8b20cf5c4bcab178b86da2633517"
+    },
+    "final_error_rad": 0.0005
+  }
+]

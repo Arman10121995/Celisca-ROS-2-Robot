@@ -95,6 +95,9 @@ def test_f100_experimental_workcell_screens_match_their_reports():
                                 assert 0. <= transform['max_age_s'] <= .45
                                 assert 0. < transform['stamp'] < row['laser_alignment']['stamp']
                             approach_recorded = True
+                if 'camera and encoder footprint' in screen.get('task', ''):
+                    from robot_lab_utils.fetch_receipt import camera_footprint_verified
+                    assert report['camera_footprint_verified'] and camera_footprint_verified(result)
                 if 'two-table pickup' in screen.get('task', ''):
                     assert report['laser_arm_plans_verified'] and laser_arm_plans_verified(result)
                 if 'calibrated height' in screen.get('task', ''):

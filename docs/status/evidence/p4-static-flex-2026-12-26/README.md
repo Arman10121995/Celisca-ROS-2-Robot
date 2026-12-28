@@ -140,3 +140,21 @@ Distances use the simulator's final base position.
 Each clock ratio was slightly below 1.0. These are single-seed navigation
 results. Contact comparison with and without mesh reuse at the same
 implicit integrator is pending for both robots on both maps.
+
+## December 28 contact comparison with implicitfast
+
+[Four wheel replays](implicit-contacts-2026-12-28.json) at `b6d5c871`
+held the integrator and 2 ms timestep fixed. The comparator found no
+differences over 1,600 steps per pair with 1,598 reuse calls each.
+
+| Robot | Map | Flex contacts | Normal median ms | Reuse median ms |
+|---|---|---:|---:|---:|
+| Bumperbot | CELISCA floor 1 | 0 | 2.552 | 0.542 |
+| Labbot | CELISCA floor 1 | 0 | 2.596 | 0.609 |
+| Bumperbot | dataset_hospital | 7,276 | 6.159 | 0.841 |
+| Labbot | dataset_hospital | 4,683 | 6.092 | 0.833 |
+
+Both robots made wheel contact on both maps. The CELISCA drive used
+the floor plane and never hit a flex. The hospital runs cover direct
+flex contact. Median engine step times exclude ROS, rendering and
+navigation. The full mission minimum of 1.0 RTF remains open.

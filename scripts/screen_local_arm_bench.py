@@ -115,6 +115,18 @@ def retain_trial(store, profile, evidence, receipt):
     return model, folder/'receipt.json'
 
 
+def compatible_controller(previous, current, qualified):
+    """Only unqualified simulator overrides can change underneath retained screens."""
+    overrides = {'isaac_joint_armature': 'isaac', 'isaac_rate_damping_scale': 'isaac',
+                 'isaac_position_gain_scale': 'isaac', 'mujoco_joint_armature': 'mujoco',
+                 'mujoco_rate_damping_scale': 'mujoco'}
+    if not isinstance(previous, dict) or not isinstance(current, dict):
+        return False
+    return all((key in previous and key in current and previous[key] == current[key])
+               or (key in overrides and overrides[key] not in qualified)
+               for key in previous.keys() | current.keys())
+
+
 def publish(store, kind, source, profile, evidence):
     """Only add a backend to a matching model and controller, retaining prior screens."""
     import yaml
@@ -139,7 +151,8 @@ def publish(store, kind, source, profile, evidence):
         installed = store/'installed/robots.yaml'
         previous = yaml.safe_load(installed.read_text())['robots'].get(name)
         if previous:
-            if (previous.get('articulation') != profile['articulation']
+            if (not compatible_controller(previous.get('articulation'), profile['articulation'],
+                                          previous['supported_simulators'])
                     or digest(Path(previous['xacro'])) != digest(Path(profile['xacro']))):
                 raise ValueError('Refusing to overwrite an unrelated or modified bench')
             profile['supported_simulators'] = sorted(set(previous['supported_simulators'] + profile['supported_simulators']))

@@ -459,7 +459,9 @@ camera delivery still needs a live check.
 
 In **Gazebo Display**, watch the pad forces. The [first can lift](../status/evidence/r143-pro630-f100-2026-11-20/README.md#harmonic-short-can)
 stopped when the right pad lost contact. The revised grip requires
-1.35 N on each pad before lift. Treat this as an experiment.
+1.65 N on each pad before lift and targets 2 N during a bilateral close.
+The last run lost contact even at reduced lift speed. The next run will
+pause lift immediately on contact loss. Treat this as an experiment.
 
 The [MuJoCo Navigation delivery](../status/evidence/r143-pro630-f100-2026-11-20/README.md#short-can-in-the-walled-room)
 took about four minutes on this Jetson. Look for three frames before
@@ -505,18 +507,36 @@ as a circle. The tables and walls match the walled block room, so both
 use the same occupancy grid. The movable objects stay out of that grid.
 
 To try the can, select the experimental **Pro 630 F100** variant,
-**Display**, **PyBullet** or **Isaac**, and
+**Display**, **PyBullet**, **MuJoCo** or **Isaac**, and
 `mobile_fetch_lab_f100_can_walled`. In **Mobile arm**, use the RGB-D
 pose source, `fetch_can` and `drop_table`. Start the delivery and leave
 Drive idle through withdrawal. Check the task result after the base clears
-the table. Both backends [completed this sequence](../status/evidence/r143-pro630-f100-2026-11-20/README.md#short-can-across-simulators-on-december-27).
+the table. [PyBullet](../status/evidence/r143-pro630-f100-2026-11-20/README.md#short-can-across-simulators-on-december-27)
+and [MuJoCo and Isaac](../status/evidence/r143-pro630-f100-2026-11-20/README.md#short-can-on-december-28)
+completed this sequence.
 The launch status shows **Trial stopped** for a recorded interruption
 or **Repeat stopped** if an earlier run succeeded on the same model,
 backend, map and mode. The robot details include the failure report path.
 These messages leave the experimental launch command available.
-For Navigation, the calibrated MuJoCo run above has the strongest evidence.
-PyBullet lost contact in the latest loaded recovery. Its updated controller
-will wait and replan once. Gazebo and MuJoCo Display retries are pending.
+
+### Read the loaded Navigation footprint
+
+In **PyBullet Navigation**, use the same can, room and delivery table.
+After lift, look in **Mobile arm** for the blue polygon requested from
+Nav2 and the amber circle around the carried can. The arrow shows the
+base forward direction. Select **Zoom in on load** to inspect clearance.
+The circle accounts for the object size, pose uncertainty and allowed
+movement during transport. It follows the pickup camera measurement
+through the measured gripper motion. A simulator disagreement can stop
+the task. The simulator still supplies independent safety checks.
+
+Wait for **Both costmaps confirmed** before expecting loaded travel.
+**Recorded request** shows a previous handoff after the task finishes.
+It does not indicate current costmap readiness. The [December 28 run](../status/evidence/r143-pro630-f100-2026-11-20/README.md#short-can-on-december-28)
+used a 98.15 mm load radius and delivered in 558.27 s. For an automated
+repeat check `camera_footprint_verified` alongside `localized_fetch_verified`
+and `withdrawal_verified`. MuJoCo has a calibrated delivery, with the
+new footprint check still pending.
 
 ### Regenerate the workcells
 
@@ -546,8 +566,8 @@ If the arm flexes with a steady grip, the chassis reading may increase
 while both pad readings stay small. A rolling can or a change in contact
 load can move the pressure centre. This reading alone cannot prove slip.
 
-MuJoCo and PyBullet have recorded this measurement. The new Isaac and
-Gazebo readers still need live confirmation. Isaac uses the named pad
+MuJoCo, PyBullet and Isaac have recorded this measurement. Gazebo
+still needs a successful carry. Isaac uses the named pad
 colliders and ignores contacts elsewhere on the jaw. Gazebo requires
 the same sensor timestamp on both pads and the scene transforms. If
 these measurements are missing, the GUI leaves the shift out.

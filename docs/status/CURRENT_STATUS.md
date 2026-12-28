@@ -1,5 +1,22 @@
 # Current Robot Lab status
 
+## December 28 measured controls and delivery
+
+- [F100 short can](evidence/r143-pro630-f100-2026-11-20/README.md#short-can-on-december-28)
+  delivered in PyBullet Navigation and MuJoCo and Isaac Display. Both
+  PyBullet costmaps confirmed the camera and encoder footprint. Gazebo
+  lost right pad contact on lift. The stronger bilateral close and lift
+  pause are awaiting a run.
+- [Local arm controls](evidence/r36-local-arm-bench-2026-12-27/README.md#december-28-fixed-base-screens)
+  passed for fixed-base Fetch on PyBullet and Ginger on MuJoCo and
+  PyBullet. Three failed backend combinations are queued for revised drives.
+- [MuJoCo engine](evidence/p4-static-flex-2026-12-26/README.md#december-28-contact-comparison-with-implicitfast)
+  matched the baseline in four implicitfast wheel comparisons. The full
+  mission target of at least real time remains open.
+
+## Earlier checkpoints
+
+
 December 27 Claude: **R12 The second A1 hill policy is not adopted: 3 of 11 missions, the deployed policy 6 of the same 11.** In the trainer it turned much better. In the simulators it crouches at about two thirds of its standing height and stops 0.34 to 0.47 m short on the flat map, where the deployed policy passes. On the hills alone the two are close (3 and 4 of 9). The next A1 run has a reward for body height and is training ([missions](evidence/r12-slope-training-2026-12-26/README.md#a1-r2-on-the-hill-missions)). **R9.3** The support matrix now has 537 cells: 505 passed, 13 mixed, 18 failed and 1 not tested. New are EVE's first round, passed on MuJoCo and PyBullet and failed on Isaac, and these A1 missions. A drive check now also fails if the robot moves more than 1.5 times faster than commanded ([matrix](evidence/support-matrix-2026-12-26/README.md)).
 
 December 27 Claude: **R5.9 Stretch 3 and TIAGo now follow Nav2's path with Regulated Pure Pursuit instead of DWB; not driven yet.** DWB can stop in front of a door, and a recalculation of its scoring shows that no inflation setting cures this from every start. With pure pursuit the calculated drive through the door arrives in 6 of 6 cases for both robots, with 0.10 m of room. A round of 30 runs is queued: 15 fetches through the doorway, and 15 ordinary navigation missions to check that nothing got worse ([criteria](evidence/r59-rooms-rpp-2026-12-27/README.md)).

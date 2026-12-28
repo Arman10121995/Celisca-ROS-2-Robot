@@ -1,5 +1,16 @@
 # Agent Handoff Protocol
 
+December 28. Check the user service `lab-f100-dec28` and the SSD folder
+`$ROBOT_LAB_RUNTIME_ROOT/p4-engine-20261226/dec28` before scheduling another
+run. It waits for the shared physics lock, builds the changed packages,
+runs the focused tests, then repeats the three [failed arm screens](status/evidence/r36-local-arm-bench-2026-12-27/README.md#december-28-fixed-base-screens)
+and [F100 can](status/evidence/r143-pro630-f100-2026-11-20/README.md#short-can-on-december-28)
+on MuJoCo Navigation and Gazebo Display. Inspect `check.log`,
+`gz-pad-tests.log`, `queue.log`, the raw arm receipts and the individual
+F100 reports before updating any measured status. Keep the queue on the
+SSD. Local registrations from prior passes must remain usable.
+
+
 December 23 F100. For the [short can](tutorials/myagv-pro.md#try-the-short-can)
 use the command below with `--map mobile_fetch_lab_f100_can_walled` and
 `--pick-place fetch_can drop_table`. Keep separate evidence per payload.

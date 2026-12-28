@@ -166,3 +166,16 @@ def test_retained_files_survive_trial_cleanup_and_detect_changes(tmp_path):
     assert (evidence.parent/'robots.yaml').read_text() == 'profile'
     assert (evidence.parent/'screen.txt').read_text() == 'raw'
     assert (evidence.parent/'progress.json').read_text() == 'partial'
+
+
+def test_previous_screens_only_survive_changes_isolated_to_unqualified_simulators():
+    from screen_local_arm_bench import compatible_controller
+
+    first = dict(fixed_base=True, joints={'roll': dict(kd=12.)}, mujoco_joint_armature={'roll': .02})
+    revised = dict(first, isaac_joint_armature={'roll': .01})
+    assert compatible_controller(first, revised, ['pybullet', 'mujoco'])
+    assert not compatible_controller(first, revised, ['isaac'])
+    for change in (dict(mujoco_joint_armature={}), dict(mujoco_rate_damping_scale={'roll': .1}),
+                   dict(isaac_unreviewed=True), dict(joints={'roll': dict(kd=13.)}), dict(fixed_base=False)):
+        assert not compatible_controller(first, dict(revised, **change), ['pybullet', 'mujoco'])
+    assert not compatible_controller(None, first, [])

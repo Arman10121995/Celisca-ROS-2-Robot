@@ -2052,6 +2052,14 @@ class PickPlace(Node):
                 details += ' (pad loads left %.3f N, right %.3f N; maximum follower error %.4f rad)' % (
                     loads['left'], loads['right'], skew)
             return self._finish('failed', 'stage %s timed out%s' % (stage['name'], details))
+        if (stage['name'] == 'lift' and 'pads_lost_at' in stage
+                and task['object'] in (self.object_closure or {})):
+            # Hold the last waypoint and preload during contact dropout.
+            # Do not keep lifting or squeeze against one pad. The normal
+            # contact-loss and stage deadlines above still run.
+            if task['step']:
+                self._send(dict(stage['targets'][task['step'] - 1], **task['loaded_grip']))
+            return
         if stage['name'] == 'close':
             # Before the first closing command: a metered close only reaches
             # _settled with the fingers already on the part.
@@ -2670,7 +2678,13 @@ class PickPlace(Node):
                                          if c['name'] in self.spec.finger_joints and c.get('reference') is not None])
         if self.spec.pad_geoms:
             sample['pad_normal_force_n'] = self._pad_check(task['object'])['pad_normal_force_n']
-            non_pad = self.state.get('grip_contacts', {}).get('non_pad_jaw_normal_force_n', {}).get(task['object'])
+            contacts = self.state.get('grip_contacts', {})
+            if 'sim_time_s' in contacts:
+                sample['pad_sim_time_s'] = contacts['sim_time_s']
+            if task['object'] in contacts.get('pad_center_m', {}):
+                sample['pad_center_m'] = contacts['pad_center_m'][task['object']]
+                sample['pad_center_stamp_s'] = contacts.get('pad_center_stamp_s', contacts.get('sim_time_s'))
+            non_pad = contacts.get('non_pad_jaw_normal_force_n', {}).get(task['object'])
             if non_pad is not None:
                 sample['non_pad_jaw_normal_force_n'] = non_pad
             sample['arm_joints'] = {n: round(measured[n], 5) for n in self.spec.arm_joints if n in measured}

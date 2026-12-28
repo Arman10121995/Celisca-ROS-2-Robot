@@ -1575,3 +1575,30 @@ profile can plan a collision-checked reversal. The Gazebo can lift now
 uses a 0.10 rad/s cap. Mobile workcell planning waits for fresh feedback
 before issuing arm commands. These changes await repeat runs. The same
 pad, alignment and withdrawal checks still apply.
+
+## Short can on December 28
+
+All four headless GUI sessions selected `asset_elephant_myagv_pro_pro630_f100`,
+`mobile_fetch_lab_f100_can_walled`, overhead RGB-D, `fetch_can` and
+`drop_table`. The base revision was `b6d5c871`. The working tree included
+the load estimation and preview changes committed as `cd7b878a`.
+
+| Run | Outcome | Duration | Lift | Peak drift relative to base | Transport pressure samples |
+|---|---|---:|---:|---:|---:|
+| [PyBullet Navigation](pybullet-nav-can3-2026-12-28.json) | Delivered and withdrew | 558.27 s | 46.5 mm | 2.5 mm | 1,696 |
+| [MuJoCo Display](mujoco-display-can2-2026-12-28.json) | Delivered and withdrew | 197.45 s | 46.8 mm | 12.4 mm | 1,182 |
+| [Isaac Display](isaac-display-can2-2026-12-28.json) | Delivered and withdrew | 233.87 s | 47.7 mm | 3.8 mm | 245 |
+| [Gazebo Display](gazebo-display-can6-2026-12-28.json) | Lost right pad contact on lift | 216.39 s | 21 mm at stop | No carry | No carry |
+
+The PyBullet retry completed laser-based pickup and placement with calibrated
+height. Both Nav2 costmaps confirmed the requested polygon around a 98.15 mm
+radius load. Encoders gave a 48.95 mm rise. The estimated centre differed
+from simulated truth by 6.88 mm. Truth can veto an inconsistent estimate.
+Loaded navigation handed off to docking. This run does not establish that
+the wait and replan branch ran. Preserve the earlier aborted recovery.
+
+Isaac measured peak pressure centre shifts of 5.005 and 4.095 mm in the
+left and right pad frames. Gazebo closed at 1.704 and 1.715 N, then lost
+the right pad despite the 0.10 rad/s lift cap. The next trial will hold
+the last waypoint on the first dropout and try a 2 N bilateral close.
+The original contact timeout still applies.

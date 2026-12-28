@@ -79,13 +79,6 @@ robots:
       pybullet: [display, nav]
     experimental_backend_options:
       mujoco:
-        runtime_interruptions:
-          - backend: mujoco
-            mode: display
-            maps: [mobile_fetch_lab_f100_can_walled]
-            model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
-            report: docs/status/evidence/r143-pro630-f100-2026-11-20/mujoco-display-can1-2026-12-27.json
-            reason: F100 stopped after planning without fresh arm feedback
         pick_place:
           overhead_pickup: true
           # The round can slipped during lift after closing at 1.82 N on one pad.
@@ -97,6 +90,12 @@ robots:
             # Flat F100 rooms. Median of the December 21–26 dock measurements.
             dock_base_z_m: {pick: -0.0039, place: -0.0038}
         additional_runtime_screens:
+          - backend: mujoco
+            mode: display
+            maps: [mobile_fetch_lab_f100_can_walled]
+            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/mujoco-display-can2-2026-12-28.json]
+            model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
+            task: F100 RGB-D short-can pickup, direct carry, placement and verified withdrawal
           - backend: mujoco
             mode: nav
             maps: [mobile_fetch_lab_f100_can_walled]
@@ -132,7 +131,7 @@ robots:
             mode: display
             maps: [mobile_fetch_lab_f100_can_walled]
             model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
-            report: docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-display-can5-2026-12-27.json
+            report: docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-display-can6-2026-12-28.json
             reason: F100 lost two-sided contact while lifting the can
         supported_simulators: [mujoco, pybullet, isaac, gazebo]
         runtime_screens:
@@ -167,9 +166,9 @@ robots:
           close_pad_force_n: 0.7
           close_max_deflection_rad: 0.026
           # A 1.10 N pinch lost the right contact before completing the lift.
-          min_close_pad_force_by_object_n: {fetch_can: 1.35}
+          min_close_pad_force_by_object_n: {fetch_can: 1.65}
           bilateral_close_by_object:
-            fetch_can: {force_n: 1.65, max_deflection_rad: 0.04}
+            fetch_can: {force_n: 2.0, max_deflection_rad: 0.05}
           retry_shifted_grasp: true
           mobile:
             hold_arm_on_fetch_start: true
@@ -183,13 +182,6 @@ robots:
             carry_drive_ramp_seconds: 2.0
             dock_linear_speed_floor_mps: 0.014
       pybullet:
-        runtime_interruptions:
-          - backend: pybullet
-            mode: nav
-            maps: [mobile_fetch_lab_f100_can_walled]
-            model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
-            report: docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-nav-can2-2026-12-27.json
-            reason: F100 lost pad contact during loaded Nav2 recovery
         runtime_screens:
           - backend: pybullet
             mode: display
@@ -204,9 +196,9 @@ robots:
           - backend: pybullet
             mode: nav
             maps: [mobile_fetch_lab_f100_can_walled]
-            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-nav-can1-2026-12-23.json]
+            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-nav-can3-2026-12-28.json]
             model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
-            task: Earlier F100 can delivery with RGB-D survey, loaded Nav2 handoff, map approach, laser docking and laser-guided reversal (repeat aborted)
+            task: F100 can delivery with RGB-D survey, camera and encoder footprint, loaded Nav2 handoff, two-table pickup, calibrated height and scan-based placement
           - backend: pybullet
             mode: display
             maps: [mobile_fetch_lab_f100]
@@ -287,7 +279,9 @@ robots:
           - backend: isaac
             mode: display
             maps: [mobile_fetch_lab_f100_can_walled]
-            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/isaac-display-can1-2026-12-27.json]
+            reports:
+              - docs/status/evidence/r143-pro630-f100-2026-11-20/isaac-display-can1-2026-12-27.json
+              - docs/status/evidence/r143-pro630-f100-2026-11-20/isaac-display-can2-2026-12-28.json
             model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
             task: F100 RGB-D short-can pickup, direct carry, placement and verified withdrawal
           - backend: isaac

@@ -1,6 +1,6 @@
 # Fetch and Ginger fixed-base trials, December 27
 
-**No backend qualified.** Six isolated Display runs on `nav_empty` at
+**First round only.** Six isolated Display runs on `nav_empty` at
 `d0f1c8f4` ended with exit code 1. No variant was registered. The
 [partial records](partial.json) list position phases that met the original
 settling checks before the interruption. These counts do not verify
@@ -23,3 +23,26 @@ The original files stay on the SSD under
 `$ROBOT_LAB_RUNTIME_ROOT/local-arm-bench/<robot>/<backend>/<run>/`.
 Use the recorded hashes to check `progress.json`, `screen.err` and
 `receipt.json`. A successful registration requires a complete report.
+
+## December 28 fixed-base screens
+
+[Round 2](round2-2026-12-28.json) used revision `b6d5c871` and the same
+source import. All six sessions used Display on `nav_empty`. The three
+complete passes are now registered locally. Each pass includes Stop
+and heartbeat loss with separate new command IDs.
+
+| Variant | PyBullet | MuJoCo | Isaac |
+|---|---|---|---|
+| Fetch | 9 position and 3 roll checks passed | 9 position checks passed, all 3 rolls failed | 9 position checks passed, all 3 rolls failed |
+| Ginger | 49 position checks passed | 49 position checks passed | 18 of 24 recorded checks passed, 25 unrecorded |
+
+Fetch's MuJoCo wrist roll barely moved, and the forearm continued forward
+on a reverse command. Isaac recorded excessive speed or residual motion
+on all three. Ginger's Isaac screen ended during a feedback interruption
+with an unexpected change of command ID. Six finger checks had already
+failed. Retain the failure even if subsequent attempts succeed.
+
+The next Fetch trial adds reflected inertia on the rolls and changes
+speed feedback independently on MuJoCo and Isaac. Ginger gets reflected
+inertia and higher position gains on light Isaac fingers. Only a new
+complete screen can register a backend. The mobile bases remain fixed.

@@ -612,3 +612,28 @@ def test_base_window_uses_the_reported_velocity_until_poses_exist_and_after_a_re
         assert not window.moving(index*.02, (0., 0., 0.), _yawed(), (.025, .05), (.03, 0., 0.)) or index < 5
     assert window.moving(.01, (5., 0., 0.), _yawed(), (.025, .05), (0., 0., .06))   # time rewound
     assert not window.moving(.03, (5., 0., 0.), _yawed(), (.025, .05), still)
+
+
+def test_mujoco_rate_scaling_preserves_command_units_and_limits(controller):
+    name = 'transfer_roller_joint'
+    fixture = f'<mujoco><worldbody><body><joint name="{name}"/></body></worldbody></mujoco>'
+
+    def drive():
+        root = ET.fromstring(add_mujoco_articulation_actuators(fixture, controller))
+        return root.find(f"actuator/general[@joint='{name}']")
+
+    original = drive()
+    controller.config['mujoco_rate_damping_scale'] = {name: 1. / 14.}
+    scaled = drive()
+    gain = float(scaled.get('gainprm'))
+    assert gain == pytest.approx(float(original.get('gainprm')) / 14.)
+    assert float(scaled.get('biasprm').split()[-1]) == -gain
+    for attr in ('ctrlrange', 'forcerange'):
+        assert scaled.get(attr) == original.get(attr)
+    for invalid in [True, 0., -1., 1.1, float('nan'), '1']:
+        controller.config['mujoco_rate_damping_scale'] = {name: invalid}
+        with pytest.raises(ValueError, match='Invalid MuJoCo rate scale'):
+            drive()
+    controller.config['mujoco_rate_damping_scale'] = {'conveyor_lift_joint': .5}
+    with pytest.raises(ValueError, match='independent velocity joint'):
+        drive()

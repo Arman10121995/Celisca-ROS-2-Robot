@@ -1687,3 +1687,43 @@ def test_loaded_camera_outline_uses_kinematics_and_only_vetoes_on_disagreement(p
     task.pop('camera_close_tcp')
     with pytest.raises(ValueError, match='Missing'):
         node._carry_outline(task)
+
+
+def test_bilateral_can_lift_holds_last_target_on_contact_loss(pick_place, monkeypatch):
+    now = [10.]
+    monkeypatch.setattr(pick_place, '_now', lambda: now[0])
+    node = object.__new__(pick_place.PickPlace)
+    node.stopping_nav, node.mobile, node.steady_command_timer = None, None, False
+    node.state, node.truth = {}, {'fetch_can': []}
+    node._moved_compound = lambda task: ''
+    node._stage_expired = lambda task: False
+    node.heartbeat_pub, node._send, node._finish = Mock(), Mock(), Mock()
+    node.spec = SimpleNamespace(pad_geoms=True, aperture=None)
+    node.object_closure = {'fetch_can': {'force_n': 2.}}
+    node._pad_check = Mock(return_value={'passed': False})
+    stage = dict(name='lift', targets=[dict(arm=.1), dict(arm=.2), dict(arm=.3)])
+    node.task = dict(phases=[dict(kind='arm')], phase_index=0, object='fetch_can',
+                     stages=[stage], index=0, step=0, loaded_grip={'shaft': .49})
+
+    def tick():
+        node.state_at = node.truth_at = node.task['traced'] = now[0]
+        node._advance()
+
+    tick()
+    node._send.assert_not_called()
+    node._pad_check.return_value = {'passed': True}
+    tick()
+    assert node.task['step'] == 1
+    node._pad_check.return_value = {'passed': False}
+    tick()
+    node._send.assert_called_with(dict(arm=.1, shaft=.49))
+    assert node.task['step'] == 1
+    node._pad_check.return_value = {'passed': True}
+    tick()
+    assert node.task['step'] == 2 and 'pads_lost_at' not in stage
+    node._pad_check.return_value = {'passed': False}
+    tick()
+    now[0] += pick_place.PAD_LOSS_TIMEOUT + .01
+    tick()
+    node._finish.assert_called_once_with('failed', 'lift: lost bilateral contact with the payload')
+    assert node.task['step'] == 2

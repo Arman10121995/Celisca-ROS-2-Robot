@@ -715,6 +715,13 @@ def add_mujoco_articulation_actuators(mjcf, contract):
                 or not math.isfinite(value) or value < 0.):
             raise ValueError('Invalid MuJoCo armature for '+name)
         joints[name].set('armature', str(value))
+    rate_scales = contract.config.get('mujoco_rate_damping_scale', {})
+    powered_rates = {name for name in contract.masters if contract.joints[name]['mode'] == 'velocity'}
+    if not isinstance(rate_scales, dict) or set(rate_scales) - powered_rates:
+        raise ValueError('MuJoCo rate scaling must name an independent velocity joint')
+    for name, scale in rate_scales.items():
+        if name not in joints or type(scale) not in (int, float) or not 0. < scale <= 1.:
+            raise ValueError('Invalid MuJoCo rate scale for ' + name)
     damping = contract.config.get('mujoco_joint_servo_damping', {})
     powered_positions = {name for name in contract.masters if contract.joints[name]['mode'] == 'position'}
     if not isinstance(damping, dict) or set(damping) - powered_positions:
@@ -734,9 +741,11 @@ def add_mujoco_articulation_actuators(mjcf, contract):
             joints[name].set('solreflimit', '0.005 1')
         if contract.couplings.get(name, {}).get('passive'):
             continue
-        gain = spec['kp'] if position else spec['kd']
-        kd = damping.get(name, spec['kd'])
-        bias = '0 %g %g' % (-spec['kp'], -kd) if position else '0 0 %g' % -kd
+        # A speed drive applies kd * (requested - measured). Scale both
+        # terms together so command units and the zero-torque speed stay fixed.
+        kd = damping.get(name, spec['kd']) * rate_scales.get(name, 1.)
+        gain = spec['kp'] if position else kd
+        bias = '0 %g %g' % (-spec['kp'], -kd) if position else f'0 0 {-kd}'
         ET.SubElement(actuator, 'general', name=name+'_articulation', joint=name,
             gaintype='fixed', gainprm=str(gain), biastype='affine', biasprm=bias,
             ctrllimited='true', ctrlrange='%g %g'%(spec['lower'],spec['upper']),

@@ -721,8 +721,11 @@ controller code and import fingerprints only.
 | `asset_fetch_bench` | Torso, head, seven arm joints and two fingers | Nine bounded position channels. Three continuous rolls use velocity commands within source speed and effort limits. Wheels remain idle. |
 | `asset_ginger_bench` | 49 joints including back, neck, both arms and 28 finger joints | Separate simulated model with declared lab travel, torque and rate limits. The original joints lack those limits. |
 
-The [initial trials](status/evidence/r36-local-arm-bench-2026-12-27/README.md)
-ended before either variant qualified. Ginger's simulation adapter
+The [December 28 trials](status/evidence/r36-local-arm-bench-2026-12-27/README.md#december-28-fixed-base-screens)
+qualified **Fetch on PyBullet** and **Ginger on PyBullet and MuJoCo**.
+The local registry includes these fixed-base choices. The other attempts
+failed on Fetch roll control or Ginger finger tracking and feedback.
+Keep Isaac disabled for both pending a complete screen. Ginger's simulation adapter
 estimates missing inertia tensors from the source masses and the bounding
 boxes of the collision meshes. It adds reflected inertia for light fingers
 in PyBullet and joint armature in MuJoCo. MuJoCo excludes only the adjacent

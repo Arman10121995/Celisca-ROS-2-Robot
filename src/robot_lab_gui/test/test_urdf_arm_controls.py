@@ -649,3 +649,27 @@ def test_transport_summaries_never_call_an_incomplete_report_a_pass():
         arm = hand_arm.arm_name(importlib.import_module('robot_lab_utils.' + module))
         assert (robot, world) == ('asset_%s_%s' % (hand, arm), '%s_%s_transport' % (hand, arm))
         assert (ROOT / 'src/robot_lab_maps/maps' / world).is_dir()
+
+
+def test_load_preview_shows_only_current_confirmations_and_zoom_resets(panel):
+    view = panel.load_preview
+    points = [[-.3, -.25], [.6, -.25], [.6, .25], [-.3, .25]]
+    envelope = dict(center_base_m=[.45, 0., .59], radius_m=.095)
+    state = dict(phase='executing', drive_phase='carry', requested_xy_m=points,
+                 payload_envelope=envelope)
+    view.show(state)
+    assert 'Waiting' in view.title.cget('text')
+    view.show(dict(state, loaded_costmaps_ready=True))
+    assert 'Both costmaps confirmed' in view.title.cget('text')
+    assert view.canvas.find_withtag('load') and view.canvas.find_withtag('outline')
+    before = view.canvas.coords('load')
+    view.zoom.set(True)
+    view._draw()
+    after = view.canvas.coords('load')
+    assert after[2] - after[0] > before[2] - before[0]
+    stage = dict(phase='carry_footprint_ready', payload='fetch_can', requested_xy_m=points)
+    result = dict(object='fetch_can', plan=dict(payload_envelope=envelope), stages=[stage])
+    view.show(dict(phase='idle', last_result=result))
+    assert 'Recorded request' in view.title.cget('text')
+    view.show({})
+    assert not view.canvas.find_all() and not view.zoom.get() and not view.grid_info()

@@ -102,6 +102,9 @@ def bench_model(kind, model):
         servo['mujoco_base_contact_exclusions'] = ['Knee_Link']
         servo['pybullet_added_link_inertia'] = {
             name: .001 for name, spec in servo['joints'].items() if spec['effort'] < 1.}
+        fingers = [name for name, spec in servo['joints'].items() if spec['effort'] < 1.]
+        servo['isaac_joint_armature'] = {name: .001 for name in fingers}
+        servo['isaac_position_gain_scale'] = {name: 4. for name in fingers}
         # Stabilize the tiny distal inertias on the 2 ms simulation step.
         servo['mujoco_joint_armature'] = {
             name: .001 if spec['effort'] < 1. else .01 for name, spec in servo['joints'].items()}
@@ -110,5 +113,11 @@ def bench_model(kind, model):
                                        home={'torso_lift_joint': .10, 'elbow_flex_joint': -.55,
                                              'shoulder_lift_joint': .35, 'wrist_flex_joint': .2})
         servo['mujoco_base_contact_exclusions'] = ['torso_lift_link']
+        # The three unloaded rolls saturated or crept on MuJoCo. Model
+        # reflected inertia and soften only their speed feedback there.
+        servo['mujoco_joint_armature'] = dict(zip(ROLLS, (.16, .06, .02)))
+        servo['mujoco_rate_damping_scale'] = {name: 1. / 14. for name in ROLLS}
+        servo['isaac_joint_armature'] = {name: .01 for name in ROLLS}
+        servo['isaac_rate_damping_scale'] = {name: 4. for name in ROLLS}
     servo.update(fixed_base=True, fixed_base_height=.15, spawn_at_home=True)
     return text, servo
