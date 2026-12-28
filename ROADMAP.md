@@ -347,7 +347,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     registered Fetch on PyBullet and Ginger on PyBullet and MuJoCo in
     Display on `nav_empty`. Repeat Fetch on MuJoCo and Isaac with revised
     roll drives. Repeat Ginger on Isaac with revised finger servos and
-    investigate any further feedback interruptions. Local registrations keep models
+    investigate any further feedback interruptions. Mobile arm now supports
+    mixed roll and position controls and a joint filter. [Run the GUI
+    exercise](docs/ASSET_EXTENSION_GUIDE.md#exercise-the-actual-gui) on the
+    three registered combinations. Local registrations keep models
     and evidence outside the log directory on the SSD. Source redistribution
     remains unresolved.
     The other five are R2 inspection entries with placeholder joint

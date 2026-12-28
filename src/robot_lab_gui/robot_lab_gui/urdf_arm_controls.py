@@ -1,7 +1,7 @@
 """Owned joint controls for an arm on the URDF articulation contract.
 
 Any profile whose ``articulation`` block declares ``panel: arm`` (for example
-the myAGV Pro + myCobot Pro630) gets one row per configured position joint.
+the myAGV Pro + myCobot Pro630) gets one row per bounded position or continuous roll.
 Ownership, freshness, heartbeat and Stop are the MOLAR page's
 (``molar_controls``); only the channels, targets and feedback differ.
 """
@@ -73,13 +73,27 @@ def arm_config(profile):
     config = profile.get('articulation') if isinstance(profile, dict) else None
     if (isinstance(config, dict) and config.get('schema') == SCHEMA and config.get('panel') == 'arm'
             and isinstance(config.get('joints'), dict) and config['joints']
-            and all(spec.get('mode') == 'position' for spec in config['joints'].values())):
+            and all(isinstance(j, dict) for j in config['joints'].values())):
+        joints = config['joints']
+        if not any(j.get('mode') == 'position' for j in joints.values()):
+            return None
+        for spec in joints.values():
+            if spec.get('mode') == 'position':
+                continue
+            # Only independent, unranged speed servos alongside position
+            # channels. Never reinterpret a bounded angle as a rate.
+            cap = spec.get('max_velocity')
+            if (spec.get('mode') != 'velocity' or 'lower' in spec or 'upper' in spec
+                    or type(cap) not in (int, float) or not math.isfinite(cap) or cap <= 0.):
+                return None
         return config
     return None
 
 
 def selectable(robot, backend, mode, kind, profile):
-    return bool(backend in BACKENDS and mode in MODES and kind == 'simulation' and arm_config(profile))
+    return bool(backend in BACKENDS and mode in MODES and kind == 'simulation' and arm_config(profile)
+                and backend in profile.get('supported_simulators', BACKENDS)
+                and mode in profile.get('supported_modes', MODES))
 
 
 def validate_arm_feedback(state, model_path, config):
@@ -106,15 +120,22 @@ def validate_arm_feedback(state, model_path, config):
         name = channel.get('name')
         if name not in joints and name not in couplings or name in found:
             raise ValueError('Unexpected or duplicate arm joint.')
-        if channel.get('mode') != 'position' or channel.get('units') not in ('rad', 'm') \
-                or bool(channel.get('coupled')) != (name in couplings):
-            raise ValueError('The arm page drives independent position joints only.')
+        spec = joints.get(name) or joints[couplings[name]['joint']]
+        rate = spec['mode'] == 'velocity'
+        if (channel.get('mode') != spec['mode'] or bool(channel.get('coupled')) != (name in couplings)
+                or (rate and (name in couplings or channel.get('units') != 'rad/s'))
+                or (not rate and channel.get('units') not in ('rad', 'm'))):
+            raise ValueError('Arm joint command type, coupling or units differ from the selected profile.')
         bounds = channel.get('limits')
         if not isinstance(bounds, list) or len(bounds) != 2:
             raise ValueError('Missing source joint limits.')
         low, high = map(finite, bounds)
-        spec = joints.get(name) or joints[couplings[name]['joint']]
-        if low >= high or low < float(spec['lower']) - 1e-9 or high > float(spec['upper']) + 1e-9:
+        if rate:
+            cap = finite(spec['max_velocity'])
+            reported = finite(channel['max_velocity'])
+            if not -reported <= low < 0. < high <= reported <= cap:
+                raise ValueError('Roll speed limits differ from the selected profile.')
+        elif low >= high or low < float(spec['lower']) - 1e-9 or high > float(spec['upper']) + 1e-9:
             raise ValueError('Joint limits exceed the configured arm envelope.')
         if finite(channel['max_velocity']) <= 0:
             raise ValueError('Missing bounded joint rate.')
@@ -152,15 +173,17 @@ class UrdfArmControls(MolarControls):
         self.plan_request = ''
         self.tool_plant = None
         self.joint_names = ()
+        self.rate_names = ()
+        self.row_signature = None
         self.target_vars, self.apply_buttons, self.jog_buttons, self.scales, self.fields = {}, {}, {}, {}, []
         self.grip_buttons = []
         self.grip_openings = {}
-        self.status = tk.StringVar(value='Select a mobile manipulator, a simulator and Run.')
+        self.status = tk.StringVar(value='Select an arm, a simulator and Run.')
         self.feedback = tk.StringVar(value='Waiting for measured joint state.')
         self.step = tk.DoubleVar(value=.05)
         body = self.body
         body.columnconfigure(0, weight=1)
-        ttk.Label(body, text='Arm joints on a mobile base', style='Heading.TLabel').grid(row=0, column=0, sticky='w')
+        ttk.Label(body, text='Arm joint controls', style='Heading.TLabel').grid(row=0, column=0, sticky='w')
         ttk.Label(body, textvariable=self.status, wraplength=295).grid(row=1, column=0, sticky='ew', pady=6)
         ttk.Label(body, textvariable=self.feedback, wraplength=295, justify='left').grid(row=2, column=0, sticky='ew', pady=6)
         self.joint_frame = ttk.Frame(body)
@@ -168,7 +191,7 @@ class UrdfArmControls(MolarControls):
         self.joint_frame.columnconfigure(0, weight=1)
         step = ttk.Frame(body)
         step.grid(row=8, column=0, sticky='ew', pady=4)
-        ttk.Label(step, text='Jog step (rad or m)').grid(row=0, column=0, sticky='w')
+        ttk.Label(step, text='Jog step (rad, m or rad/s)').grid(row=0, column=0, sticky='w')
         self.step_entry = ttk.Entry(step, textvariable=self.step, width=8)
         self.step_entry.grid(row=0, column=1, sticky='w', padx=4)
         actions = ttk.Frame(body)
@@ -180,6 +203,22 @@ class UrdfArmControls(MolarControls):
         self.home_button.grid(row=0, column=1, sticky='ew', padx=2)
         self.stop_button = ttk.Button(actions, text='Stop / hold', command=self.stop, style='Danger.TButton')
         self.stop_button.grid(row=0, column=2, sticky='ew', padx=2)
+        # Long arm profiles can have dozens of rows. These controls
+        # stay outside the scrolling canvas, even when a wrist is hidden.
+        self.joint_bar = bar = ttk.Frame(self, padding=4)
+        bar.grid(row=2, column=0, columnspan=2, sticky='ew')
+        bar.columnconfigure(1, weight=1)
+        self.joint_query = tk.StringVar()
+        self.joint_rows = {}
+        self.joint_count = ttk.Label(bar, text='Find joint')
+        self.joint_count.grid(row=0, column=0, sticky='w', padx=2)
+        ttk.Entry(bar, textvariable=self.joint_query, width=12).grid(row=0, column=1, sticky='ew')
+        ttk.Button(bar, text='Clear', width=7, command=lambda: self.joint_query.set('')).grid(row=0, column=2)
+        self.joint_query.trace_add('write', self.filter_rows)
+        self.zero_rates = ttk.Button(bar, text='Zero all roll speeds', command=self.zero_rolls)
+        self.zero_rates.grid(row=1, column=0, columnspan=2, sticky='ew', pady=(4, 0))
+        self.fixed_stop = ttk.Button(bar, text='Stop / hold', command=self.stop, style='Danger.TButton')
+        self.fixed_stop.grid(row=1, column=2, sticky='ew', pady=(4, 0))
         self.hand_transport = HandTransportControls(body, self)
         self.hand_transport.grid(row=4, column=0, sticky='ew', pady=5)
         self._build_pick_place(body)
@@ -614,10 +653,24 @@ class UrdfArmControls(MolarControls):
         """One row per configured joint of the selected profile."""
         config = self.arm()
         names = tuple(config['joints']) if config else ()
-        if names == self.joint_names:
+        signature = tuple((name, config['joints'][name]['mode'], config['joints'][name].get('max_velocity'),
+                           config['joints'][name].get('lower'), config['joints'][name].get('upper'))
+                          for name in names)
+        if signature == self.row_signature:
             return
+        self.row_signature = signature
+        self.rate_names = tuple(n for n in names if config['joints'][n]['mode'] == 'velocity')
+        if self.rate_names or len(names) >= 12:
+            self.joint_bar.grid()
+        else:
+            self.joint_bar.grid_remove()
+        if self.rate_names:
+            self.zero_rates.grid()
+        else:
+            self.zero_rates.grid_remove()
         for child in self.joint_frame.winfo_children():
             child.destroy()
+        self.joint_rows.clear()
         self.joint_names = names
         self.target_vars, self.apply_buttons, self.jog_buttons, self.scales = {}, {}, {}, {}
         self.fields = [self.step_entry]
@@ -629,7 +682,10 @@ class UrdfArmControls(MolarControls):
             spec = config['joints'][name]
             presets = config.get('grip_presets', {}).get(name, {})
             label = 'Gripper' if presets else 'J%d · %s' % (row + 1, short_name(name, prefix))
+            if name in self.rate_names:
+                label += ' (rad/s)'
             frame = ttk.LabelFrame(self.joint_frame, text=label, padding=4)
+            self.joint_rows[name] = frame
             frame.grid(row=row, column=0, sticky='ew', pady=3)
             frame.columnconfigure((0, 1, 2, 3), weight=1)
             self.target_vars[name] = tk.DoubleVar(value=0.)
@@ -643,10 +699,19 @@ class UrdfArmControls(MolarControls):
             button = ttk.Button(frame, text='Apply', command=lambda n=name: self.apply(n))
             button.grid(row=0, column=3, sticky='ew', padx=2)
             self.apply_buttons[name] = button
-            scale = ttk.Scale(frame, variable=self.target_vars[name], from_=float(spec['lower']), to=float(spec['upper']))
+            if name in self.rate_names:
+                low, high = -spec['max_velocity'], spec['max_velocity']
+            else:
+                low, high = float(spec['lower']), float(spec['upper'])
+            scale = ttk.Scale(frame, variable=self.target_vars[name], from_=low, to=high)
             scale.grid(row=1, column=0, columnspan=4, sticky='ew', pady=3)
             self.scales[name] = scale
             self.fields.extend((entry, scale))
+            if name in self.rate_names:
+                ttk.Label(frame, wraplength=275, text='Apply or jog starts continuous rotation. '
+                          'A new joint command stops the other rolls.').grid(
+                              row=3, column=0, columnspan=4, sticky='w')
+                continue
             for column, action in enumerate(('open', 'close')):
                 if action in presets:
                     button = ttk.Button(frame, text=action.title(),
@@ -660,6 +725,21 @@ class UrdfArmControls(MolarControls):
                 aperture = ()
             if aperture:
                 self._build_grip_opening(frame, name, aperture)
+
+        self.joint_query.set('')
+
+    def filter_rows(self, *_):
+        words = self.joint_query.get().casefold().split()
+        self.visible_joints = set()
+        for index, (name, row) in enumerate(self.joint_rows.items(), 1):
+            key = f'j{index} {name} {row.cget("text")}'.casefold()
+            if all(word in key for word in words):
+                row.grid()
+                self.visible_joints.add(name)
+            else:
+                row.grid_remove()
+        self.joint_count.configure(text=f'{len(self.visible_joints)}/{len(self.joint_rows)} joints' if words else 'Find joint')
+        self.canvas.yview_moveto(0.)
 
     def _build_grip_opening(self, frame, name, aperture):
         feedback = tk.StringVar(value='Waiting for jaw feedback')
@@ -708,24 +788,37 @@ class UrdfArmControls(MolarControls):
 
     def show_feedback(self):
         lines = []
+        channels = self.channels()
         for index, name in enumerate(self.joint_names):
-            channel = self.channels()[name]
+            if name not in self.rate_names and name not in self.visible_joints:
+                continue
+            channel = channels[name]
+            if name in self.rate_names:
+                lines.append('J%d %.3f rad/s · target %.3f rad/s' %
+                             (index + 1, channel['measured_velocity'], channel['target']))
+                continue
             value = channel['measured']
             angle = ' (%.1f°)' % math.degrees(value) if channel['units'] == 'rad' else ''
             lines.append('J%d %.3f %s%s' % (index + 1, value, channel['units'], angle))
         if self.state.get('symmetric_grip'):
             lines.append('Gripper fingers move together. Apply either finger target.')
-        lines.append('Base Drive %s' % ('inhibited (arm moving or settling)' if self.state['base_inhibited']
-                                        else 'available'))
+        if self.arm().get('fixed_base'):
+            lines.append('Fixed base')
+        else:
+            lines.append('Base Drive %s' % ('inhibited (arm moving or settling)' if self.state['base_inhibited']
+                                            else 'available'))
         self.feedback.set('\n'.join(lines))
 
     def use_measured(self):
         if not self.ready():
             return
+        channels = self.channels()
         for name, variable in self.target_vars.items():
-            channel = self.channels()[name]
+            channel = channels[name]
             low, high = channel['limits']
-            variable.set(max(low, min(high, channel['measured'])))
+            # Never seed a continuous speed from a measured angle or a
+            # residual speed after Stop. Editing fields publishes nothing.
+            variable.set(0. if name in self.rate_names else max(low, min(high, channel['measured'])))
             self.scales[name].configure(from_=low, to=high)
 
     def planning(self):
@@ -734,7 +827,7 @@ class UrdfArmControls(MolarControls):
 
     def planning_enabled(self):
         configured = (self.arm() or {}).get('planning', {})
-        return (self.commandable() and self.planning().get('available') is True
+        return (not self.rate_names and self.commandable() and self.planning().get('available') is True
                 and configured.get('schema') == 'robot_lab.articulation_plan.v1'
                 and configured.get('backend') == self.app.simulator_var.get())
 
@@ -805,7 +898,22 @@ class UrdfArmControls(MolarControls):
             self.status.set('Stop the transport before commanding a joint.')
             return False
         self.plan_request = ''
-        return super().send(targets)
+        if self.rate_names:
+            if not isinstance(targets, dict) or not targets:
+                self.status.set('Choose a joint target.')
+                return False
+            if sum(bool(targets.get(name)) for name in self.rate_names) > 1:
+                self.status.set('Command one continuous roll at a time.')
+                return False
+            targets = {**dict.fromkeys(self.rate_names, 0.), **targets}
+        sent = super().send(targets)
+        if sent:
+            for name in self.rate_names:
+                self.target_vars[name].set(targets[name])
+        return sent
+
+    def zero_rolls(self):
+        return bool(self.rate_names) and self.send(dict.fromkeys(self.rate_names, 0.))
 
     def stop(self, reason='Stop requested; holding measured arm and revoking its plan.'):
         self.plan_request = ''
@@ -833,7 +941,8 @@ class UrdfArmControls(MolarControls):
         config = self.arm()
         if not config or not self.ready():
             return False
-        home = {name: float(config.get('home', {}).get(name, 0.)) for name in self.joint_names}
+        home = {name: 0. if name in self.rate_names else float(config.get('home', {}).get(name, 0.))
+                for name in self.joint_names}
         for name, value in home.items():
             self.target_vars[name].set(value)
         return self.send(home)
@@ -863,7 +972,7 @@ class UrdfArmControls(MolarControls):
         self.hand_transport.refresh()
         enabled = self.commandable()
         for widget in [*self.apply_buttons.values(), *self.jog_buttons.values(), *self.grip_buttons, *self.fields,
-                       self.use_measured_button, self.home_button]:
+                       self.use_measured_button, self.home_button, self.zero_rates]:
             widget.state(['!disabled'] if enabled else ['disabled'])
         if self.grip_openings:
             channels = self.channels() if enabled else {}
@@ -881,7 +990,8 @@ class UrdfArmControls(MolarControls):
                     feedback.set(text)
                 else:
                     feedback.set('Waiting for jaw feedback')
-        self.stop_button.state(['!disabled'] if self.state else ['disabled'])
+        for button in (self.stop_button, self.fixed_stop):
+            button.state(['!disabled'] if self.state else ['disabled'])
         planning = self.planning()
         can_plan = (self.planning_enabled() and not self.state['base_inhibited']
                     and planning.get('phase') not in ('requested', 'planning', 'executing'))

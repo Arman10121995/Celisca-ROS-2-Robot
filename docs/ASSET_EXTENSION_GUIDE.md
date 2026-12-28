@@ -734,8 +734,39 @@ base and torso or knee pair on the welded mount. Floor contact remains active.
 The base is fixed 15 cm above the floor. Use **Display** and **nav_empty**.
 Once a backend has passed, reopen the GUI, choose the robot's fixed-base
 variant and open **Mobile arm**. Try a small elbow jog, **Stop**, then
-**Home**. Fetch roll targets are rates in rad/s. Return the rate to zero to
-hold. Finger slides on Fetch use metres. All values are for simulation.
+**Home**. Finger slides on Fetch use metres. All values are for simulation.
+
+Use **Find joint** at the bottom of the panel. Type `left elbow` for Ginger
+or `wrist roll` for Fetch. **Clear** restores the full list. Filtering and
+editing fields send no command. **Stop / hold** stays visible when scrolling.
+
+On Fetch the upper arm, forearm and wrist rolls use rad/s. **Apply** or a
+jog starts continuous rotation. Only one roll can run at a time. Watch the
+measured speed and target. **Zero all roll speeds** stops rotation without
+changing the other joint targets. **Home** and position commands also
+zero every roll. **Use measured** prepares zero speed in the editors and
+does not send it. Use **Stop / hold** to interrupt all joint motion.
+
+### Exercise the actual GUI
+
+After building the current GUI and sourcing the workspace, run this from
+the repository root. The full controller screens above are separate from
+the GUI exercise. The latter is queued on the three registered combinations.
+
+```bash
+source scripts/ssd_env.sh
+ROS_DOMAIN_ID=175 ROS_LOCALHOST_ONLY=1 MUJOCO_GL=egl \
+  flock "$ROBOT_LAB_RUNTIME_ROOT/physics-qualification.lock" \
+  timeout --signal=INT --kill-after=60 580 xvfb-run -a \
+  python3 scripts/qualify_urdf_arm_gui.py --experimental --simulator pybullet \
+  --robot asset_fetch_bench --map nav_empty --bench-joint elbow_flex_joint \
+  --output "$ROBOT_LAB_RUNTIME_ROOT/fetch-gui-$(date +%Y%m%d-%H%M%S)"
+```
+
+For Ginger select `asset_ginger_bench` and `Left_Elbow_Z` on PyBullet or
+MuJoCo. Inspect the resolved command, elbow jog, Home and Stop in
+`report.json`. Fetch also records the start and end angles and elapsed
+time for both directions and both zero-speed intervals on every roll.
 
 ### Run a local screen
 

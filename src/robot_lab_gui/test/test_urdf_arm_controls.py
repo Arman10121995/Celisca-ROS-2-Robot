@@ -673,3 +673,80 @@ def test_load_preview_shows_only_current_confirmations_and_zoom_resets(panel):
     assert 'Recorded request' in view.title.cget('text')
     view.show({})
     assert not view.canvas.find_all() and not view.zoom.get() and not view.grid_info()
+
+
+def mixed_arm(model):
+    from robot_lab_utils.urdf_articulation import URDFArticulation
+
+    joints = dict(CONFIG['joints'])
+    extra = ''
+    for name in ('forearm_roll', 'wrist_roll'):
+        extra += f'''<link name="{name}"/><joint name="{name}" type="continuous">
+            <parent link="pro630_link2"/><child link="{name}"/>
+            <axis xyz="1 0 0"/><limit effort="10" velocity=".5"/></joint>'''
+        joints[name] = dict(mode='velocity', max_velocity=.5, effort=10., kp=0., kd=40.)
+    urdf = URDF.replace('</robot>', extra+'</robot>')
+    model.write_text(urdf)
+    config = dict(CONFIG, fixed_base=True, joints=joints)
+    contract = URDFArticulation(config, urdf, str(model))
+    contract.step({J1: .1, J2: -.2, 'forearm_roll': 1.4, 'wrist_roll': -2.},
+                  {**dict.fromkeys(joints, 0.), 'forearm_roll': .02}, .01)
+    return dict(articulation=config, supported_simulators=['isaac'], supported_modes=['display']), contract.state()
+
+
+def test_mixed_arm_requires_bounded_roll_units_and_supported_simulator(model):
+    profile, state = mixed_arm(model)
+    config = arm_config(profile)
+    assert selectable('bench', 'isaac', 'display', 'simulation', profile)
+    assert not selectable('bench', 'mujoco', 'display', 'simulation', profile)
+    assert not selectable('bench', 'isaac', 'nav', 'simulation', profile)
+    channels = validate_arm_feedback(state, str(model), config)
+    roll = channels['forearm_roll']
+    original = dict(roll)
+    for change in (dict(mode='position'), dict(units='rad'), dict(units='m/s'), dict(coupled=True),
+                   dict(limits=[-.6, .5]), dict(limits=[0., .5]), dict(max_velocity=.51),
+                   dict(measured_velocity=float('nan')), dict(target=.75)):
+        roll.update(change)
+        with pytest.raises(ValueError):
+            validate_arm_feedback(state, str(model), config)
+        roll.update(original)
+    config['joints']['forearm_roll']['max_velocity'] = float('inf')
+    assert arm_config(profile) is None
+
+
+def test_mixed_arm_edits_are_inert_and_only_one_roll_can_run(panel, model):
+    activate(panel, model)
+    profile, state = mixed_arm(model)
+    panel.app._robot_config = lambda: profile
+    panel.rebuild()
+    panel.receive(SimpleNamespace(data=json.dumps(state)),
+                  SimpleNamespace(source_timestamp=time.time_ns(), publisher_gid=b'arm-gid'))
+    assert panel.ready()
+    panel.show_feedback()
+    panel.update_buttons()
+    assert '0.020 rad/s' in panel.feedback.get() and 'Fixed base' in panel.feedback.get()
+    assert not panel.planning_enabled()
+    first, second = panel.rate_names
+    assert panel.target_vars[first].get() == 0. and panel.target_vars[second].get() == 0.
+    panel.scales[first].set(.2)
+    panel.pub.publish.assert_not_called()
+    panel.apply_buttons[first].invoke()
+    assert sent(panel)['targets'] == {first: .2, second: 0.}
+    panel.jog_buttons[second, -1].invoke()
+    assert sent(panel)['targets'] == {first: 0., second: -.05}
+    count = panel.pub.publish.call_count
+    panel.joint_query.set('forearm ROLL')
+    assert panel.joint_rows[first].grid_info() and not panel.joint_rows[second].grid_info()
+    assert panel.pub.publish.call_count == count and panel.fixed_stop.instate(['!disabled'])
+    panel.zero_rates.invoke()
+    assert sent(panel)['targets'] == {first: 0., second: 0.}
+    panel.joint_query.set('')
+    assert all(row.grid_info() for row in panel.joint_rows.values())
+    assert not panel.send({first: .51})
+    assert not panel.send({first: .1, second: -.1})
+    panel.target_vars[first].set(.1)
+    panel.apply_buttons[first].invoke()
+    panel.apply_buttons[J1].invoke()
+    assert sent(panel)['targets'] == {first: 0., second: 0., J1: .1}
+    panel.home_button.invoke()
+    assert sent(panel)['targets'] == {first: 0., second: 0., J1: 0., J2: 0.}

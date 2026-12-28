@@ -10,6 +10,9 @@
 - [Local arm controls](evidence/r36-local-arm-bench-2026-12-27/README.md#december-28-fixed-base-screens)
   passed for fixed-base Fetch on PyBullet and Ginger on MuJoCo and
   PyBullet. Three failed backend combinations are queued for revised drives.
+  The Mobile arm page now accepts bounded roll speeds alongside position
+  targets and has a joint filter and persistent Stop button for long arms.
+  [GUI exercises](../ASSET_EXTENSION_GUIDE.md#exercise-the-actual-gui) are pending.
 - [MuJoCo engine](evidence/p4-static-flex-2026-12-26/README.md#december-28-contact-comparison-with-implicitfast)
   matched the baseline in four implicitfast wheel comparisons. The full
   mission target of at least real time remains open.

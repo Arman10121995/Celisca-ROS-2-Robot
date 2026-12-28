@@ -92,6 +92,92 @@ def pick_place(app, page, args, report, press, settle, until, pump, screenshot):
                                     and report['camera_footprint_verified'])
 
 
+def bench_joints(page, report, joint, press, settle, until, pump):
+    """Measure direct elbow controls and each continuous roll through Tk."""
+    profile = page.arm()
+    if not profile.get('fixed_base') or joint not in profile['joints'] or joint in page.rate_names:
+        raise ValueError('Select an independent position joint on a fixed-base arm')
+    until(page.ready, 10., 'feedback after screen capture')
+    channel = page.channels()[joint]
+    if channel['units'] != 'rad':
+        raise ValueError('Choose a rotary position joint on the bench')
+    low, high = channel['limits']
+    start = channel['measured']
+    step = min(.15, .09 * (high - low))
+    sign = 1 if high - start >= start - low else -1
+    goal = start + sign * step
+    if step < .05 or not low <= goal <= high:
+        raise ValueError('Insufficient travel for the bench jog')
+    page.step.set(step)
+    page.target_vars[joint].set(start)
+    press(page.jog_buttons[joint, sign])
+    settle({joint: goal}, 'bench jog', tolerance=min(.03, step / 3))
+    press(page.home_button)
+    settle({joint: profile['home'][joint]}, 'bench Home')
+
+    rolls = report['rolls'] = []
+    for name in page.rate_names:
+        speed = min(.3, page.channels()[name]['max_velocity'])
+        run = dict(joint=name, samples=[])
+        rolls.append(run)
+        for rate in (speed, 0., -speed, 0.):
+            if rate:
+                page.target_vars[name].set(rate)
+                press(page.apply_buttons[name])
+            else:
+                press(page.zero_rates)
+            expected = dict.fromkeys(page.rate_names, 0.)
+            expected[name] = rate
+            until(lambda: page.ready() and all(page.channels()[n]['target'] == v
+                                                for n, v in expected.items()), 5., 'roll target echo')
+            pump(.5)
+            if not page.ready():
+                raise RuntimeError('Lost feedback before roll measurement')
+            generation = page.state['plant_id']
+            before = page.channels()[name]['measured']
+            t0 = page.state['state_monotonic']
+            pump(2.)
+            if (not page.ready() or page.state['plant_id'] != generation
+                    or any(page.channels()[n]['target'] != v for n, v in expected.items())):
+                raise RuntimeError('Roll command interrupted')
+            dt = page.state['state_monotonic'] - t0
+            if dt < 1.5:
+                raise RuntimeError('Insufficient fresh roll samples')
+            after = page.channels()[name]['measured']
+            actual = (after - before) / dt
+            passed = .1 < actual / rate < 1.1 if rate else abs(actual) < .01
+            run['samples'].append(dict(command_rad_s=rate, start_rad=before, end_rad=after,
+                                       wall_s=dt, measured_rad_s=actual, passed=passed))
+            if not passed:
+                press(page.stop_button)
+                raise RuntimeError(f'{name} measured {actual:.4f} rad/s for {rate:.3f} rad/s')
+    # Stop while moving back out from Home and require a new command ID.
+    home = page.channels()[joint]['measured']
+    far = high - step / 2 if high - home >= home - low else low + step / 2
+    page.target_vars[joint].set(far)
+    press(page.apply_buttons[joint])
+    until(lambda: page.ready() and abs(page.channels()[joint]['measured'] - home) > .025,
+          10., 'moving before Stop')
+    generation = page.state['plant_id']
+    press(page.stop_button)
+    until(lambda: page.ready() and page.state['holding'] and page.state['plant_id'] != generation,
+          10., 'fresh revoked command after Stop')
+    pump(.5)
+    held = page.channels()[joint]['measured']
+    current = page.state['plant_id']
+    pump(2.)
+    drift = abs(page.channels()[joint]['measured'] - held)
+    stopped = (page.ready() and page.state['holding'] and current == page.state['plant_id']
+               and drift < .02 and abs(held - far) > .05
+               and all(page.channels()[n]['target'] == 0. for n in page.rate_names))
+    report['stop'] = dict(joint=joint, held_rad=held, target_rad=far, drift_rad=drift, passed=stopped)
+    if not stopped:
+        raise RuntimeError('Stop failed to hold the selected joint')
+    press(page.home_button)
+    settle({joint: profile['home'][joint]}, 'bench Home after Stop')
+    report['passed'] = bool(report['page_selected'] and len(report['rows']) == len(profile['joints']))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--robot', default='asset_elephant_myagv_pro_pro630')
@@ -106,6 +192,8 @@ def main():
     task.add_argument('--pick-place', nargs=2, metavar=('OBJECT', 'SUPPORT'),
                         help='instead of the joint steps: Home, then Run pick / place of OBJECT onto SUPPORT '
                              'through the page (R5.7), judged by the node\'s truth checks')
+    task.add_argument('--bench-joint', metavar='JOINT',
+                      help='jog a fixed-base rotary joint, exercise each roll and check Stop and Home')
     task.add_argument('--gripper-presets', action='store_true',
                       help='use Open and Close and measure the leader and its linked followers')
     task.add_argument('--flange-offset', type=float, nargs=3, metavar=('DX', 'DY', 'DZ'),
@@ -222,6 +310,8 @@ def main():
         names = page.joint_names
         if args.pick_place:
             pick_place(app, page, args, report, press, settle, until, pump, screenshot)
+        elif args.bench_joint:
+            bench_joints(page, report, args.bench_joint, press, settle, until, pump)
         elif args.flange_offset:
             until(lambda: page.measured_tool() is not None, 30, 'measured source flange')
             page.use_tool_pose()
@@ -283,6 +373,8 @@ def main():
                 report['passed'] = report['passed'] and abs(inferred-requested_mm) <= 1.
                 screenshot(args.output/'opening.png')
         else:
+            if page.rate_names:
+                raise ValueError('Use --bench-joint for a fixed arm with continuous rolls')
             home = {n: round(v, 4) for n, v in measured().items()}
             report['home_measured'] = home
             # Targets inside each joint's declared range: a prismatic lift or a
