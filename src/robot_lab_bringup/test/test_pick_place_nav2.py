@@ -1651,3 +1651,39 @@ def test_interrupted_carry_records_valid_zero_and_omits_stale_force(pick_place, 
     stale = node._interrupted_carry(phase, 'can')
     assert stale['final_pad_load'] is None and stale['contact_stamp_s'] is None
     assert stale['pad_motion']['samples'] == 8 and stale['max_carry_drift_m'] == .01
+
+
+def test_loaded_camera_outline_uses_kinematics_and_only_vetoes_on_disagreement(pick_place):
+    import numpy as np
+    from shapely.geometry import Point, Polygon
+
+    node = object.__new__(pick_place.PickPlace)
+    node.mobile = {'carry_radius': .85}
+    node.base_pose = (4., -3., 0., math.pi/2)
+    node.object_sizes = dict(can=[.04, .04, .09])
+    node.truth = dict(can=[4., -2.53, .59, 1., 0., 0., 0.])
+    robot = [[-.3, 0.], [.4, -.14], [.4, .25]]
+    task = dict(
+        scene=SimpleNamespace(robot_collision_points=lambda: robot, base=node.base_pose,
+                              tcp=lambda: (np.array([4., -2.53, .62]), np.eye(3))),
+        object='can', lift=.05, survey={}, plan=dict(pickup_scans=[{}], pose_sources={}),
+        perceived=dict(position=[4., -2.53, .54], position_std_bound_m=.007),
+        camera_close_tcp=([4., -2.53, .57], np.eye(3).tolist()))
+    outline = node._carry_outline(task)
+    hull = Polygon(outline)
+    assert all(hull.covers(Point(*point)) for point in robot)
+    record = task['plan']['payload_envelope']
+    assert record['center_base_m'] == pytest.approx([.47, 0., .59])
+    assert hull.covers(Point(.47, 0.).buffer(record['radius_m'] - 1e-6))
+    node.truth['can'][0] += .005
+    assert node._carry_outline(task) == outline
+    node.truth['can'][0] += .02
+    with pytest.raises(ValueError, match='disagrees'):
+        node._carry_outline(task)
+    node.truth['can'][0] = 4.
+    task['lift'] = .08
+    with pytest.raises(ValueError, match='short'):
+        node._carry_outline(task)
+    task.pop('camera_close_tcp')
+    with pytest.raises(ValueError, match='Missing'):
+        node._carry_outline(task)

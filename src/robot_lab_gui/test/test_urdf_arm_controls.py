@@ -415,6 +415,10 @@ def test_fetch_shows_measured_lift_and_distinguishes_nav2_handoff(panel, model):
     assert 'AMCL error at scan' not in show()
     state['nav2_scan'] = None
     assert 'AMCL error at scan' not in show()
+    state['payload_envelope'] = dict(radius_m=.0942, check_error_m=.003)
+    assert 'load radius 94.2 mm · centre vs simulator 3.0 mm' in show()
+    state['payload_envelope']['check_error_m'] = float('nan')
+    assert 'load radius' not in show()
     state['carry_pads'] = dict(normal_force_n=dict(left=2.7, right=0.), bilateral=False)
     assert 'left 2.70 N' in show() and 'right 0.00 N' in show() and 'both pads' in show()
     state['carry_pads'].update(normal_force_n=dict(left=2.7, right=2.3), bilateral=True)

@@ -93,3 +93,69 @@ def test_localized_receipt_binds_camera_and_table_observations_to_the_correct_le
         broken = rows.copy()
         broken[index] = replacement
         assert not localized_fetch_verified(dict(result, stages=broken))
+
+
+def test_load_follows_tool_rotation_and_reserves_the_entire_diagonal():
+    import math
+    import numpy as np
+    from robot_lab_utils.carried_payload import covers_payload, payload_envelope
+
+    close = ([0., 0., .55], np.eye(3))
+    lifted = ([.5, 0., .6], [[0., -1., 0.], [1., 0., 0.], [0., 0., 1.]])
+    params = (close, lifted, [0., 0., 0., 0.], [.04, .04, .09])
+    envelope = payload_envelope([.02, 0., .54], .009, *params)
+    assert envelope['center_base_m'] == pytest.approx([.5, .02, .59])
+    assert envelope['rise_m'] == pytest.approx(.05)
+    assert envelope['radius_m'] == pytest.approx(.5 * math.hypot(.04, .04, .09) + .018 + .03)
+    ring = envelope['bounds_xy_m']
+    assert covers_payload(ring, [.5, .02], envelope['radius_m'])
+    assert not covers_payload(ring, [.5, .02], envelope['radius_m'] + .001)
+    for invalid in [ring[::-1], ring[:2], ring[::2] + ring[1::2], ring + [ring[0]]]:
+        assert not covers_payload(invalid, [.5, .02], envelope['radius_m'])
+    for uncertainty in [float('nan'), -.001, .013, True]:
+        with pytest.raises(ValueError):
+            payload_envelope([.02, 0., .54], uncertainty, *params)
+    with pytest.raises(ValueError, match='rotation'):
+        payload_envelope([.02, 0., .54], .009, (close[0], -np.eye(3)), *params[1:])
+
+
+def test_load_receipt_reconstructs_camera_center_and_two_oriented_costmaps():
+    import numpy as np
+    from robot_lab_utils.carried_payload import payload_envelope
+    from robot_lab_utils.fetch_receipt import camera_footprint_verified
+    from robot_lab_utils.footprint_receipts import FootprintReceipts
+
+    close = [[.45, 0., .57], np.eye(3).tolist()]
+    lifted = [[.45, 0., .62], np.eye(3).tolist()]
+    base, size = [0., 0., 0., 0.], [.04, .04, .09]
+    point = [.45, 0., .54]
+    envelope = payload_envelope(point, .007, close, lifted, base, size)
+    envelope.update(close_tcp=close, lift_tcp=lifted, pickup_base=base, size_m=size,
+                    check_base_m=[.45, 0., .59], check_error_m=0., requested_lift_m=.05)
+    receipts = FootprintReceipts()
+    receipts.expect([[-.3, -.3], [.6, -.3], [.6, .3], [-.3, .3]], 4., 'can')
+    for consumer, frame in [('global', 'map'), ('local', 'odom')]:
+        actual = receipts.expected @ np.array([[0., -1.], [1., 0.]]) + [2., 4.]
+        assert receipts.observe(consumer, frame, 4.1, actual, 4.2)
+    ready = dict(phase='carry_footprint_ready', sim_s=4.2, consumers=sorted(receipts.received),
+                 observed=receipts.observed, requested_xy_m=receipts.requested.tolist(), payload='can',
+                 generation_s=4., padding_m=receipts.padding)
+    look = dict(phase='look', frames_used=3, position=point, position_std_bound_m=.007)
+    result = dict(object='can', pose_source='rgbd', transit='nav2',
+                  plan=dict(payload_envelope=envelope, pick_base_measured=base),
+                  stages=[look, dict(stage='close', passed=True, tcp_estimate=close[0]),
+                          dict(stage='lift', passed=True, tcp_estimate=lifted[0]), ready,
+                          dict(phase='carry_nav2', status=4, handed_over=False,
+                               goal=[.4, .8, 1.57], truth=[.3, .7, 1.4]),
+                          dict(phase='carry_arrived', final_pose=[.4, 1.4, 0., 1.57], max_carry_drift_m=.01)])
+    assert camera_footprint_verified(result)
+    for source, key, value in [(look, 'position', [.49, 0., .54]), (envelope, 'radius_m', .005),
+                               (ready, 'sim_s', 7.), (ready, 'payload', 'box'), (ready, 'observed', {}),
+                               (ready, 'requested_xy_m', [[0., 0.]]), (receipts.observed['local'], 'frame', 'map'),
+                               (receipts.observed['global'], 'xy_m', [[1., 2.]] * 4)]:
+        previous = source[key]
+        source[key] = value
+        assert not camera_footprint_verified(result)
+        source[key] = previous
+    receipts.expect(receipts.requested, 5., 'other')
+    assert not receipts.observed

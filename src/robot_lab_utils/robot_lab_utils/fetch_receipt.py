@@ -164,3 +164,61 @@ def laser_arm_plans_verified(result, *, dock_base_z=None):
                     not isinstance(dock_base_z, dict) or dock_base_z.get(phase) != z):
                 return False
     return True
+
+
+def camera_footprint_verified(result):
+    """Reconstruct the projected load and compare the two stamped costmap observations.
+
+    This is additional evidence for overhead camera missions. Earlier
+    loaded_nav2_outcome and laser_arm_plans_verified records remain readable.
+    """
+    import numpy as np
+    from .carried_payload import covers_payload, payload_envelope
+    from .footprint_receipts import matching_shape
+
+    if result.get('pose_source') != 'rgbd' or not loaded_nav2_outcome(result):
+        return False
+    try:
+        plan = result['plan']
+        record = plan['payload_envelope']
+        stages = _stages(result)
+        rows = [s for s in stages if (s.get('phase') == 'look' and 'frames_used' in s)
+                or s.get('stage') in ('close', 'lift') or s.get('phase') == 'carry_footprint_ready']
+        look, close, lift, ready = rows
+        if (look.get('phase') != 'look' or ready.get('phase') != 'carry_footprint_ready'
+                or not result.get('object') or ready['payload'] != result['object']
+                or not _pose(record['pickup_base'], 4)
+                or [round(v, 4) for v in record['pickup_base']] != plan['pick_base_measured']):
+            return False
+        for row, key, label in [(close, 'close_tcp', 'close'), (lift, 'lift_tcp', 'lift')]:
+            if (row.get('stage') != label or row.get('passed') is not True
+                    or not _pose(row.get('tcp_estimate'), 3) or not _pose(record[key][0], 3)
+                    or math.dist(row['tcp_estimate'], record[key][0]) > .0001):
+                return False
+        expected = payload_envelope(look['position'], look['position_std_bound_m'], record['close_tcp'],
+                                    record['lift_tcp'], record['pickup_base'], record['size_m'])
+        for key in ('rise_m', 'margin_m', 'radius_m', 'transport_m'):
+            if not _finite(record[key]) or abs(record[key]-expected[key]) > 1e-8:
+                return False
+        center = expected['center_base_m']
+        if (not _pose(record['center_base_m'], 3) or math.dist(record['center_base_m'], center) > 1e-8
+                or not _pose(record['check_base_m'], 3) or not _finite(record['check_error_m'])
+                or abs(math.dist(record['check_base_m'][:2], center[:2]) - record['check_error_m']) > 1e-8
+                or record['check_error_m'] > expected['margin_m'] or not _finite(record['requested_lift_m'])
+                or not 0. < .8 * record['requested_lift_m'] < expected['rise_m']):
+            return False
+        polygon = np.asarray(ready['requested_xy_m'], dtype=float)
+        stamp, generation, padding = ready['sim_s'], ready['generation_s'], ready['padding_m']
+        if (not all(_finite(v) for v in (stamp, generation, padding)) or not 0 <= generation <= stamp
+                or padding < 0 or not covers_payload(polygon, center[:2], expected['radius_m'])):
+            return False
+        padded = polygon + np.sign(polygon) * padding
+        for channel, frame in [('global', 'map'), ('local', 'odom')]:
+            obs = ready['observed'][channel]
+            if (obs['frame'] != frame or not _finite(obs['stamp_s'])
+                    or not max(stamp - 2.5, generation) <= obs['stamp_s'] <= stamp
+                    or not matching_shape(padded, obs['xy_m'])):
+                return False
+    except (KeyError, ValueError, TypeError, IndexError, OverflowError, np.linalg.LinAlgError):
+        return False
+    return True

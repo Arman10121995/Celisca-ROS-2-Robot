@@ -30,6 +30,8 @@ def matching_shape(expected, observed, tolerance=.003):
 class FootprintReceipts:
     def __init__(self,padding=.01):
         self.padding=padding
+        self.observed = {}
+        self.requested=None
         self.expected=None;self.payload=None;self.generation=-math.inf
         self.received={}
         self.rejected={}
@@ -38,6 +40,7 @@ class FootprintReceipts:
         points=np.asarray(points,dtype=float)
         if points.ndim!=2 or points.shape[1]!=2 or len(points)<3 or len(points)>256 or not np.all(np.isfinite(points)) or not math.isfinite(stamp):
             raise ValueError('Finite bounded footprint polygon/stamp required')
+        self.requested = points.copy()
         padded=points+np.sign(points)*self.padding
         same_local=(self.expected is not None and self.expected.shape==padded.shape
                     and any(np.max(np.linalg.norm(self.expected-np.roll(ring,shift,axis=0),axis=1))<=.003
@@ -46,6 +49,7 @@ class FootprintReceipts:
         if changed:
             self.expected=padded.copy();self.generation=stamp;self.payload=payload;self.received={}
             self.rejected.clear()
+            self.observed.clear()
 
     def observe(self,consumer,frame,stamp,points,now,wall=None):
         frames={'local':'odom','global':'map'}
@@ -59,11 +63,13 @@ class FootprintReceipts:
         elif not matching_shape(self.expected,points):
             reason = 'Costmap polygon does not match the padded footprint'
         if reason:
+            self.observed.pop(consumer, None)
             self.received.pop(consumer,None)
             self.rejected[consumer] = dict(reason=reason, stamp=stamp if math.isfinite(stamp) else None,
                                            frame=frame, vertices=len(points))
             return False
         self.rejected.pop(consumer,None)
+        self.observed[consumer] = dict(frame=frame, stamp_s=stamp, xy_m=np.asarray(points, dtype=float).tolist())
         self.received[consumer]=(stamp,time.monotonic() if wall is None else wall)
         return True
 

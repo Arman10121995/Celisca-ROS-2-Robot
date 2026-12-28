@@ -109,6 +109,7 @@ import time
 from pathlib import Path
 
 import numpy as np
+from robot_lab_utils.carried_payload import TRANSPORT_M as CARRY_DRIFT, covers_payload, payload_envelope
 import rclpy
 from action_msgs.msg import GoalStatus
 from rclpy.clock import Clock, ClockType
@@ -161,7 +162,6 @@ OPEN_JAW_APPROACH_STAGES = ('above_object', 'down_to_grasp', 'align_grasp')
 GRASP_ALIGN_RISE_M = .025          # raised alignment: the F100 has no IK 60 mm above the grasp at full reach
 GRASP_ALIGN_STOPPED_TOLERANCE = .02  # rad: a stopped arm this near its align target counts as settled
 COMPOUND_MOTION_TOLERANCE_M = .005
-CARRY_DRIFT = 0.03      # m of object motion relative to the base while carrying
 NAV2_PATH_TIMEOUT = 20.0   # s for one path from Nav2's planner before the task starts
 NAV2_MIN_LEG = 0.5      # m: shorter transit legs stay straight (DWB circles on tiny paths)
 NAV2_HANDOFF = 0.15      # m: localization this close to the run-up point hands over to docking
@@ -844,6 +844,8 @@ class PickPlace(Node):
         current = phases[index] if 0 <= index < len(phases) else {}
         last_completed = next((entry for entry in reversed(task.get('log', ())) if 'stage' in entry), None)
         pads = None
+        envelope = task.get('plan', {}).get('payload_envelope') if current.get('carrying') and not blocker else None
+        footprint = self.footprint_receipts if envelope else None
         if current.get('carrying') and self.spec.pad_geoms and not blocker:
             pads = self._carry_pads(task['object'])
         # Only report estimates bracketed by simulator odometry during the
@@ -871,6 +873,10 @@ class PickPlace(Node):
             workcell_rgbd=self.workcell_rgbd,
             drive_phase=current.get('name'), max_carry_drift_m=current.get('max_drift'),
             carry_pads=pads, nav2_scan=scan, table_scan=table_scan,
+            payload_envelope=envelope,
+            requested_xy_m=footprint.requested.tolist() if footprint and footprint.requested is not None else None,
+            loaded_costmaps_ready=bool(footprint and footprint.payload == task['object']
+                                       and footprint.ready(self._sim_seconds())),
             pad_motion=current.get('pad_motion') if pads and pads['bilateral'] else None,
             approach_tf=(current.get('approach_tf') if not blocker and not table_scan
                          and not goal and not current.get('approach_wait') else None),
@@ -2077,7 +2083,7 @@ class PickPlace(Node):
         check = self._check(task, stage['name'])
         if check is None:
             return                              # still waiting on a timed observation
-        tcp = self._tcp(task)[0]
+        tcp, rotation = self._tcp(task)
         if (check.get('passed') and self.mobile and stage['name'] == 'above_object' and phase['name'] == 'pick'
                 and self.mobile.get('reanchor_before_descent') is True
                 and (task['pose_source'] == 'truth' or self.workcell_rgbd)):
@@ -2094,6 +2100,9 @@ class PickPlace(Node):
                                 tcp_estimate=[round(float(v), 4) for v in tcp], **check))
         if not check.get('passed', True):
             return self._finish('failed', '%s: %s' % (stage['name'], check.get('reason')))
+        if stage['name'] == 'close' and 'survey' in task:
+            # Capture the actual encoders at bilateral closure, before lift.
+            task['camera_close_tcp'] = (tcp.tolist(), rotation.tolist())
         if stage['name'] == 'close' and self.close_pad_force is not None:
             task['loaded_grip'] = dict(stage['fingers'])
             task['log'][-1]['loaded_grip'] = task['loaded_grip']
@@ -2104,7 +2113,14 @@ class PickPlace(Node):
             task.pop('finger_history', None)
             return self._plan_arm(task, phase)
         if self.mobile and stage['name'] == 'lift':
-            self.carried_footprint = self._carry_outline(task)
+            try:
+                self.carried_footprint = self._carry_outline(task)
+            except ValueError as exc:
+                # The load is already off the table. Preserve a stopped,
+                # occupied footprint even when its estimate is rejected.
+                self.carried_footprint = self._observed_outline(task)
+                self._set_footprint(self.carried_footprint, task['object'])
+                return self._finish('failed', f'Loaded footprint rejected. {exc}')
             self._set_footprint(self.carried_footprint, task['object'])
         elif self.mobile and phase['name'] == 'place' and stage['name'] == 'retreat':
             task['released_pose'] = list(self.truth[task['object']])
@@ -2463,6 +2479,12 @@ class PickPlace(Node):
                 self.message = 'Waiting for local and global costmap acknowledgement of the loaded footprint.'
                 self._twist(0.0, 0.0)
                 return self._set_footprint(self.carried_footprint, task['object'])
+        envelope = task.get('plan', {}).get('payload_envelope') if phase.get('carrying') else None
+        if envelope:
+            shape = self.footprint_receipts.requested
+            if (self.footprint_receipts.payload != task['object'] or shape is None
+                    or not covers_payload(shape, envelope['center_base_m'][:2], envelope['radius_m'])):
+                return self._finish('failed', 'Loaded costmap footprint does not cover the camera estimate')
         if phase.get('nav_goal') is None:
             if not self.nav_client.server_is_ready():
                 return self._finish('failed', 'Nav2 navigate_to_pose server lost')
@@ -2485,8 +2507,15 @@ class PickPlace(Node):
             self.nav_plan = None
             phase['nav_goal'] = dict(sent=_now(), future=self.nav_client.send_goal_async(goal), result=None)
             if phase.get('carrying'):
-                task['log'].append(dict(phase=phase['name'] + '_footprint_ready',
-                    consumers=sorted(self.footprint_receipts.received), sim_s=self._sim_seconds()))
+                ready = dict(phase=phase['name'] + '_footprint_ready',
+                             consumers=sorted(self.footprint_receipts.received), sim_s=self._sim_seconds())
+                if envelope:
+                    ready.update(payload=self.footprint_receipts.payload,
+                                 requested_xy_m=self.footprint_receipts.requested.tolist(),
+                                 padding_m=self.footprint_receipts.padding,
+                                 generation_s=self.footprint_receipts.generation,
+                                 observed=dict(self.footprint_receipts.observed))
+                task['log'].append(ready)
             self.message = 'Nav2 transit to the %s standoff' % ('place' if phase.get('carrying') else 'pick')
             return
         nav = phase['nav_goal']
@@ -2555,6 +2584,38 @@ class PickPlace(Node):
         return None
 
     def _carry_outline(self, task):
+        """Use the stopped camera and joint observations for two-table fetches."""
+        if 'survey' not in task:
+            return self._observed_outline(task)
+        from shapely.geometry import MultiPoint
+
+        scene, name = task['scene'], task['object']
+        if not task.get('camera_close_tcp') or not task['plan'].get('pickup_scans'):
+            raise ValueError('Missing measured close pose or pickup scan')
+        position, rotation = scene.tcp()
+        lifted = (position.tolist(), rotation.tolist())
+        perceived = task['perceived']
+        envelope = payload_envelope(perceived['position'], perceived['position_std_bound_m'],
+                                    task['camera_close_tcp'], lifted, scene.base, self.object_sizes[name])
+        # Only the camera and measured kinematics set the centre. Independent
+        # simulator feedback can stop a run, never reposition the outline.
+        measured = self._in_base(self.truth[name][:3])
+        error = math.dist(measured[:2], envelope['center_base_m'][:2])
+        envelope.update(close_tcp=task['camera_close_tcp'], lift_tcp=lifted, pickup_base=list(scene.base),
+                        size_m=list(self.object_sizes[name]), check_base_m=measured.tolist(),
+                        check_error_m=error, requested_lift_m=task['lift'])
+        task['plan']['payload_envelope'] = envelope
+        task['plan']['pose_sources']['footprint'] = 'RGB-D pickup, close and lift encoders, table laser'
+        if not math.isfinite(error) or error > envelope['margin_m']:
+            raise ValueError('Camera and encoder load estimate disagrees with the simulator')
+        if envelope['rise_m'] <= .8 * task['lift']:
+            raise ValueError('Encoder lift is short of the required height')
+        if max(math.hypot(*p) for p in envelope['bounds_xy_m']) > self.mobile['carry_radius']:
+            raise ValueError('Estimated load extends past the planned carry clearance')
+        robot = MultiPoint(scene.robot_collision_points()).convex_hull.buffer(CARRY_DRIFT, 2)
+        return list(robot.union(MultiPoint(envelope['bounds_xy_m'])).convex_hull.exterior.coords)[:-1]
+
+    def _observed_outline(self, task):
         """Project source robot collision bounds and measured payload pose into base XY."""
         from scipy.spatial.transform import Rotation
         from shapely.geometry import MultiPoint

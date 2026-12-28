@@ -20,6 +20,7 @@ from .molar_controls import BACKENDS, MODES, SCHEMA, MolarControls, finite, vali
 from . import molar_controls
 from .hand_transport_controls import HandTransportControls
 from .pickup_preview import PickupPreview
+from .load_preview import LoadPreview
 from .workspace_ui import ScrollPanel
 
 try:
@@ -32,6 +33,17 @@ except ImportError:
 POSE_SOURCE_LABELS = {'truth': 'Simulator truth', 'rgbd': 'RGB-D camera'}
 CARTESIAN_SCHEMA = 'robot_lab.cartesian_goal.v1'
 ORIENTATION_LABELS = {'Keep final angle': 'keep', 'Set roll / pitch / yaw': 'rpy', 'Position only': 'free'}
+
+
+def _payload_estimate(envelope):
+    if not isinstance(envelope, dict):
+        return ''
+    radius = envelope.get('radius_m')
+    error = envelope.get('check_error_m')
+    if not all(type(v) in (float, int) and math.isfinite(v) and v >= 0. for v in (radius, error)):
+        return ''
+    return ('\nCamera and encoders · load radius %.1f mm · centre vs simulator %.1f mm'
+            % (1000 * radius, 1000 * error))
 
 
 def _carry_feedback(sample, *, live=False):
@@ -350,6 +362,9 @@ class UrdfArmControls(MolarControls):
         self.pickup_preview = PickupPreview(frame)
         self.pickup_preview.grid(row=6, column=0, columnspan=2, sticky='ew')
         self.pickup_preview.grid_remove()
+        self.load_preview = LoadPreview(frame)
+        self.load_preview.grid(row=7, column=0, columnspan=2, sticky='ew')
+        self.load_preview.grid_remove()
 
     def pick_supported(self):
         profile = self.app._robot_config()
@@ -426,6 +441,7 @@ class UrdfArmControls(MolarControls):
         state = self.pick_state if fresh else {}
         overhead = state.get('mobile') and state.get('workcell_rgbd') and self.owned()
         self.pickup_preview.bind_camera(self.node if overhead else None)
+        self.load_preview.show(state if state.get('mobile') and self.owned() else {})
         for box, variable, values in ((self.pick_object_box, self.pick_object, state.get('objects', [])),
                                       (self.pick_support_box, self.pick_support, state.get('supports', []))):
             if list(box['values']) != list(values):
@@ -516,6 +532,8 @@ class UrdfArmControls(MolarControls):
                         if label and type(error) in (float, int) and math.isfinite(error) and error >= 0.:
                             text += '\n%s laser dock vs simulator · %.1f mm' % (label, 1000 * error)
                     plan = result.get('plan')
+                    if isinstance(plan, dict):
+                        text += _payload_estimate(plan.get('payload_envelope'))
                     heights = plan.get('dock_heights') if isinstance(plan, dict) else None
                     if isinstance(heights, dict):
                         for phase, label in [('pick', 'Pickup'), ('place', 'Delivery')]:
@@ -579,6 +597,7 @@ class UrdfArmControls(MolarControls):
                     rise = lift.get('rise_m')
                     if lift.get('passed') and isinstance(rise, (int, float)) and math.isfinite(rise):
                         text += '\nMeasured lift · %.1f mm' % (rise * 1000)
+                    text += _payload_estimate(state.get('payload_envelope'))
                     text += _carry_feedback(state, live=True)
             elif idle and camera_selected and not state.get('restart_required'):
                 text += ('\nThe overhead camera measures before driving and again after docking.'
@@ -791,6 +810,7 @@ class UrdfArmControls(MolarControls):
     def stop(self, reason='Stop requested; holding measured arm and revoking its plan.'):
         self.plan_request = ''
         self.pickup_preview.bind_camera(None)
+        self.load_preview.show({})
         self.hand_transport.stop()
         return super().stop(reason)
 
