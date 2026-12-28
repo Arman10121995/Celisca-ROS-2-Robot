@@ -158,6 +158,8 @@ INTEGRATION_TESTS=(
   "$GUI_TEST/test_training_tab.py"
   "$BRG_TEST/test_urdf_springs.py::test_isaac_extracts_passive_physics_before_stripping_import_extensions"
   "$BRG_TEST/test_urdf_springs.py::test_isaac_does_not_discard_malformed_physics_with_plugins"
+  "$BRG_TEST/test_wheel_navigation_contract.py::test_robot_limits_reach_dwb"
+  "$BRG_TEST/test_gazebo_physics_world.py::test_two_sided_staging_turns_a_wall_face_to_every_free_cell"
   "$BRG_TEST/test_wheel_navigation_contract.py::test_selected_urdf_root_reaches_nav2_servers_and_nested_costmaps"
   "$BRG_TEST/test_wheel_navigation_contract.py::test_car_lookahead_follows_turning_radius_arcs"
   "$BRG_TEST/test_mujoco_realtime_factor.py::test_tick_lasts_exactly_the_physics_it_advances"

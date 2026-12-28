@@ -29,6 +29,8 @@ def catalog():
     ('menagerie_franka_emika_panda', 'Manipulators', 'Single arm'),
     ('asset_yumi', 'Manipulators', 'Dual arm'),
     ('asset_fetch', 'Mobile manipulators', 'Single arm on mobile base'),
+    ('asset_fetch_bench', 'Manipulators', 'Single arm'),
+    ('asset_ginger_bench', 'Manipulators', 'Dual arm'),
     ('asset_pr2', 'Mobile manipulators', 'Dual arm on mobile base'),
     ('px4_x500', 'Drones', 'Quadrotor'),
     ('controlled_skydio_x2', 'Drones', 'Quadrotor'),

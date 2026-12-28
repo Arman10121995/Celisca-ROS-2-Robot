@@ -100,6 +100,7 @@ def _face_check():
     return module
 
 
+@pytest.mark.integration
 def test_two_sided_staging_turns_a_wall_face_to_every_free_cell(tmp_path):
     faces = _face_check()
     name = 'celisca_floor_1_furniture'

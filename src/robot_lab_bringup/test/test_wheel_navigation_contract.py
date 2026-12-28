@@ -87,6 +87,7 @@ def _controller_parameters(robot, motion_model):
     return captured['controller_server']
 
 
+@pytest.mark.integration
 @pytest.mark.parametrize('robot,motion_model', [
     ('asset_halodi_eve_r3_drive', 'diff'), ('asset_hello_stretch3', 'diff'), ('asset_husky', 'diff'),
     ('asset_pal_tiago', 'diff'), ('asset_turtlebot3_burger', 'diff'), ('asset_turtlebot4_standard', 'diff'),
