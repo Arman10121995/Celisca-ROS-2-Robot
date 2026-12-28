@@ -52,6 +52,11 @@ def _carry_feedback(sample, *, live=False):
     drift = sample.get('max_carry_drift_m')
     if type(drift) in (float, int) and math.isfinite(drift) and drift >= 0.:
         text += '\nPeak movement relative to base · %.1f mm' % (drift * 1000)
+    motion = sample.get('encoder_motion')
+    if isinstance(motion, dict):
+        shift = motion.get('peak_m')
+        if type(shift) in (float, int) and math.isfinite(shift) and shift >= 0.:
+            text += '\nPeak movement from arm encoders · %.1f mm' % (shift * 1000)
     pads = sample.get('carry_pads' if live else 'final_pad_load')
     if isinstance(pads, dict) and isinstance(pads.get('normal_force_n'), dict):
         loads = [pads['normal_force_n'].get(side) for side in ('left', 'right')]

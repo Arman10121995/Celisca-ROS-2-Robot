@@ -13,6 +13,7 @@ def load_view(state):
     """Keep live costmap status separate from the recorded handoff."""
     live = state.get('phase') == 'executing' and state.get('drive_phase') == 'carry'
     if live:
+        motion = state.get('encoder_motion')
         estimate = state.get('payload_envelope')
         points = state.get('requested_xy_m')
         confirmed = state.get('loaded_costmaps_ready') is True
@@ -28,6 +29,10 @@ def load_view(state):
         if len(ready) != 1 or not result.get('object') or ready[0].get('payload') != result['object']:
             return None
         points = ready[0].get('requested_xy_m')
+        carry = result.get('interrupted_carry')
+        if not isinstance(carry, dict):
+            carry = next((s for s in stages if isinstance(s, dict) and s.get('phase') == 'carry_arrived'), {})
+        motion = carry.get('encoder_motion')
         confirmed = False
     else:
         return None
@@ -37,7 +42,9 @@ def load_view(state):
     if (not _xy(center) or type(radius) not in (int, float) or not 0. < radius <= 5.
             or not all(_xy(p) and len(p) == 2 for p in points)):
         return None
-    return (live, confirmed, tuple(map(tuple, points)), tuple(center[:2]), radius)
+    marker = motion.get('center_base_m') if isinstance(motion, dict) else None
+    xy = tuple(marker[:2]) if _xy(marker) else None
+    return (live, confirmed, tuple(map(tuple, points)), tuple(center[:2]), radius, xy)
 
 
 class LoadPreview(ttk.Frame):
@@ -73,7 +80,7 @@ class LoadPreview(ttk.Frame):
     def _draw(self, _event=None):
         if not self.view:
             return
-        _, _, points, (cx, cy), radius = self.view
+        _, _, points, (cx, cy), radius, marker = self.view
         canvas = self.canvas
         canvas.delete('all')
         width, height = max(100, canvas.winfo_width()), 132
@@ -94,6 +101,11 @@ class LoadPreview(ttk.Frame):
                            fill='#995510', outline='#ffc56e', width=2, tags='load')
         a, b = project(cx, cy)
         canvas.create_oval(a-2, b-2, a+2, b+2, fill='white', outline='')
+        if marker is not None:
+            mx, my = project(*marker)
+            canvas.create_oval(mx-4, my-4, mx+4, my+4, outline='#73ffcb', width=2, tags='encoders')
+            if self.zoom.get():
+                canvas.create_text(6, 8, anchor='w', fill='#73ffcb', text='○ Encoder estimate')
         if not self.zoom.get():
             ox, oy = project(0., 0.)
             canvas.create_line(ox, oy, ox+20, oy, fill='white', width=2, arrow=tk.LAST)

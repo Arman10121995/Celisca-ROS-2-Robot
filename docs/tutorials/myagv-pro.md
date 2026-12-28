@@ -538,6 +538,21 @@ repeat check `camera_footprint_verified` alongside `localized_fetch_verified`
 and `withdrawal_verified`. MuJoCo has a calibrated delivery, with the
 new footprint check still pending.
 
+The new transport monitor keeps the blue polygon and amber circle
+fixed in the robot frame. A green ring within that view tracks where
+the load would be if it stayed rigidly attached to the measured gripper.
+Select **Zoom in on load** for a closer look. After the run the ring
+shows the last recorded estimate. **Peak movement from arm encoders**
+includes vertical motion. This estimate cannot detect an object sliding
+through stationary fingers. Compare it with the pressure shift and
+the separately measured object movement relative to the chassis.
+
+The controller stops if the estimate moves more than 30 mm from lift,
+if arm data is stale or if the encoder timestamp moves backwards.
+For new runs look for `encoder_carry_verified` in the GUI qualifier
+report. The check recomputes peak displacement from the stored tool
+pose. The December 28 PyBullet delivery predates this monitor.
+
 ### Regenerate the workcells
 
 To regenerate the three walled fixtures from source and refresh the installed

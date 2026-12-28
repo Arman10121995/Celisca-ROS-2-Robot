@@ -109,7 +109,7 @@ import time
 from pathlib import Path
 
 import numpy as np
-from robot_lab_utils.carried_payload import TRANSPORT_M as CARRY_DRIFT, covers_payload, payload_envelope
+from robot_lab_utils.carried_payload import TRANSPORT_M as CARRY_DRIFT, covers_payload, encoder_center, payload_envelope
 import rclpy
 from action_msgs.msg import GoalStatus
 from rclpy.clock import Clock, ClockType
@@ -874,6 +874,7 @@ class PickPlace(Node):
             drive_phase=current.get('name'), max_carry_drift_m=current.get('max_drift'),
             carry_pads=pads, nav2_scan=scan, table_scan=table_scan,
             payload_envelope=envelope,
+            encoder_motion=current.get('encoder_motion') if envelope else None,
             requested_xy_m=footprint.requested.tolist() if footprint and footprint.requested is not None else None,
             loaded_costmaps_ready=bool(footprint and footprint.payload == task['object']
                                        and footprint.ready(self._sim_seconds())),
@@ -2206,6 +2207,33 @@ class PickPlace(Node):
                     max_release_shift_m=round(phase['max_shift'], 5),
                     max_release_rotation_rad=round(phase['max_rotation'], 5))
 
+    def _track_encoder_load(self, task, phase):
+        """Guard the camera footprint throughout loaded driving, including docking."""
+        envelope = task['plan']['payload_envelope']
+        stamp = self.state['state_monotonic']
+        if type(stamp) not in (int, float) or not -.05 <= _now() - stamp <= STATE_STALE:
+            raise ValueError('stale arm encoder sample')
+        record = phase.get('encoder_motion')
+        if record:
+            if stamp < record['last_stamp_s']:
+                raise ValueError('arm encoder clock moved backwards')
+            if stamp == record['last_stamp_s']:
+                return
+        position, rotation = self._tcp(task)
+        center = encoder_center(task['perceived']['position'], envelope['close_tcp'],
+                                (position, rotation), envelope['pickup_base'])
+        shift = math.dist(center, envelope['center_base_m'])
+        if not math.isfinite(shift):
+            raise ValueError('nonfinite encoder shift')
+        if not record:
+            record = phase['encoder_motion'] = dict(first_stamp_s=stamp, samples=0)
+        record.update(last_stamp_s=stamp, center_base_m=center.tolist(), samples=record['samples'] + 1)
+        if shift > record.get('peak_m', -1.):
+            record.update(peak_m=shift, peak_stamp_s=stamp, peak_center_base_m=center.tolist(),
+                          peak_tcp=[position.tolist(), rotation.tolist()])
+        if shift > CARRY_DRIFT:
+            raise ValueError(f'encoder movement {shift * 1000:.1f} mm exceeded the transport allowance')
+
     def _drive(self, task, phase):
         """Follow the phase's waypoints on /cmd_vel; never while the articulation is active."""
         if self.base_pose is None or _now() - self.base_at > STATE_STALE:
@@ -2239,6 +2267,11 @@ class PickPlace(Node):
         interlock['drive_ticks'] += 1
         phase_label = phase['name'].replace('_', ' ').capitalize()
         if phase.get('carrying'):
+            if 'payload_envelope' in task.get('plan', {}):
+                try:
+                    self._track_encoder_load(task, phase)
+                except (KeyError, TypeError, ValueError, IndexError, OverflowError) as exc:
+                    return self._finish('failed', f'Loaded arm check failed. {exc}')
             drift = float(np.linalg.norm(self._in_tilted_base(self.truth[task['object']][:3]) - np.asarray(phase['reference'])))
             phase['max_drift'] = max(phase.get('max_drift', 0.0), drift)
             if _now() - self.truth_at > STATE_STALE or drift > CARRY_DRIFT:
@@ -2334,6 +2367,8 @@ class PickPlace(Node):
                         entry['dock_recaptures'] = phase.get('dock_recaptures', 0)
                     if phase.get('carrying'):
                         entry['max_carry_drift_m'] = round(phase.get('max_drift', 0.0), 4)
+                        if phase.get('encoder_motion'):
+                            entry['encoder_motion'] = phase['encoder_motion']
                         if phase.get('pad_motion'):
                             entry['pad_motion'] = phase['pad_motion']
                     task['log'].append(dict(phase=phase['name'] + '_arrived', **entry))
@@ -2980,6 +3015,7 @@ class PickPlace(Node):
         age = _now() - self.state_at
         fresh = 0. <= age <= STATE_STALE
         return dict(max_carry_drift_m=phase.get('max_drift'), pad_motion=phase.get('pad_motion'),
+                    encoder_motion=phase.get('encoder_motion'),
                     final_pad_load=self._carry_pads(name) if fresh else None,
                     contact_stamp_s=(self.state.get('grip_contacts') or {}).get('sim_time_s') if fresh else None,
                     state_age_s=age if math.isfinite(age) else None)

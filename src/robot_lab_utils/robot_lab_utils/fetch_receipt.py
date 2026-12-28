@@ -222,3 +222,31 @@ def camera_footprint_verified(result):
     except (KeyError, ValueError, TypeError, IndexError, OverflowError, np.linalg.LinAlgError):
         return False
     return True
+
+
+def encoder_carry_verified(result):
+    """Reconstruct peak encoder excursion relative to the verified lift pose."""
+    from .carried_payload import TRANSPORT_M, encoder_center
+
+    if not camera_footprint_verified(result):
+        return False
+    try:
+        envelope = result['plan']['payload_envelope']
+        look, = [s for s in _stages(result) if s.get('phase') == 'look' and 'frames_used' in s]
+        arrival, = [s for s in _stages(result) if s.get('phase') == 'carry_arrived']
+        motion = arrival['encoder_motion']
+        first, peak, last = (motion[k + '_stamp_s'] for k in ('first', 'peak', 'last'))
+        if (type(motion['samples']) is not int or motion['samples'] < 2
+                or not all(_finite(v) for v in (first, peak, last, motion['peak_m']))
+                or not 0 <= first <= peak <= last or first == last
+                or not 0 <= motion['peak_m'] <= TRANSPORT_M
+                or not _pose(motion['center_base_m'], 3) or not _pose(motion['peak_center_base_m'], 3)):
+            return False
+        computed = encoder_center(look['position'], envelope['close_tcp'], motion['peak_tcp'],
+                                  envelope['pickup_base'])
+        origin = envelope['center_base_m']
+        return (math.dist(computed, motion['peak_center_base_m']) <= 1e-8
+                and abs(math.dist(origin, computed) - motion['peak_m']) <= 1e-8
+                and math.dist(origin, motion['center_base_m']) <= motion['peak_m'] + 1e-8)
+    except (KeyError, ValueError, TypeError, IndexError, OverflowError):
+        return False

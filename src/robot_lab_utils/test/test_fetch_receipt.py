@@ -149,6 +149,19 @@ def test_load_receipt_reconstructs_camera_center_and_two_oriented_costmaps():
                                goal=[.4, .8, 1.57], truth=[.3, .7, 1.4]),
                           dict(phase='carry_arrived', final_pose=[.4, 1.4, 0., 1.57], max_carry_drift_m=.01)])
     assert camera_footprint_verified(result)
+    from robot_lab_utils.fetch_receipt import encoder_carry_verified
+    assert not encoder_carry_verified(result)  # previous receipts establish only the lift footprint
+    motion = result['stages'][-1]['encoder_motion'] = dict(
+        samples=3, first_stamp_s=11., peak_stamp_s=12., last_stamp_s=13.,
+        center_base_m=[.451, 0., .59], peak_center_base_m=[.453, 0., .59], peak_m=.003,
+        peak_tcp=[[.453, 0., .62], lifted[1]])
+    assert encoder_carry_verified(result)
+    for key, value in [('peak_m', .004), ('peak_tcp', lifted), ('peak_stamp_s', 14.), ('samples', 1),
+                       ('center_base_m', [.48, 0., .59]), ('peak_center_base_m', [.44, 0., .59])]:
+        previous = motion[key]
+        motion[key] = value
+        assert not encoder_carry_verified(result)
+        motion[key] = previous
     for source, key, value in [(look, 'position', [.49, 0., .54]), (envelope, 'radius_m', .005),
                                (ready, 'sim_s', 7.), (ready, 'payload', 'box'), (ready, 'observed', {}),
                                (ready, 'requested_xy_m', [[0., 0.]]), (receipts.observed['local'], 'frame', 'map'),

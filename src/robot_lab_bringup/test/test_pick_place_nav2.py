@@ -1727,3 +1727,40 @@ def test_bilateral_can_lift_holds_last_target_on_contact_loss(pick_place, monkey
     tick()
     node._finish.assert_called_once_with('failed', 'lift: lost bilateral contact with the payload')
     assert node.task['step'] == 2
+
+
+def test_encoder_transport_uses_pickup_frame_and_rejects_missing_or_excess_motion(pick_place, monkeypatch):
+    import numpy as np
+    monkeypatch.setattr(pick_place, '_now', lambda: 10.)
+    node = object.__new__(pick_place.PickPlace)
+    # No simulator object pose or current chassis pose is supplied.
+    node.state = dict(state_monotonic=9.5)
+    rotation = np.eye(3)
+    position = np.array([4., -2.53, .62])
+    node._tcp = lambda task: (position, rotation)
+    envelope = dict(close_tcp=([4., -2.53, .57], rotation.tolist()), pickup_base=[4., -3., 0., math.pi/2],
+                    center_base_m=[.47, 0., .59])
+    task = dict(plan=dict(payload_envelope=envelope), perceived=dict(position=[4., -2.53, .54]))
+    phase = {}
+    node._track_encoder_load(task, phase)
+    node._track_encoder_load(task, phase)
+    motion = phase['encoder_motion']
+    assert motion['samples'] == 1 and motion['peak_m'] < 1e-9
+    position[0] += .005
+    node.state['state_monotonic'] = 9.6
+    node._track_encoder_load(task, phase)
+    assert motion['peak_center_base_m'] == pytest.approx([.47, -.005, .59])
+    node.state['state_monotonic'] = 9.7
+    position[0] -= .004
+    node._track_encoder_load(task, phase)
+    assert motion['peak_m'] == pytest.approx(.005)
+    assert motion['center_base_m'] == pytest.approx([.47, -.001, .59])
+    for stamp in (8., 10.1, 9.6, float('nan')):
+        node.state['state_monotonic'] = stamp
+        with pytest.raises(ValueError):
+            node._track_encoder_load(task, phase)
+    node.state['state_monotonic'] = 10.
+    position[0] += .031
+    with pytest.raises(ValueError, match='transport allowance'):
+        node._track_encoder_load(task, phase)
+    assert motion['peak_m'] == pytest.approx(.032)

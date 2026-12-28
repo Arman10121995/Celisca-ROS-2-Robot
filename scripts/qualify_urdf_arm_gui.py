@@ -86,10 +86,11 @@ def pick_place(app, page, args, report, press, settle, until, pump, screenshot):
             if result.get('pose_source') == 'rgbd':
                 report['laser_arm_plans_verified'] = laser_arm_plans_verified(
                     result, dock_base_z=mobile.get('dock_base_z_m'))
-                from robot_lab_utils.fetch_receipt import camera_footprint_verified
+                from robot_lab_utils.fetch_receipt import camera_footprint_verified, encoder_carry_verified
                 report['camera_footprint_verified'] = camera_footprint_verified(result)
+                report['encoder_carry_verified'] = encoder_carry_verified(result)
                 report['passed'] = (report['passed'] and report['laser_arm_plans_verified']
-                                    and report['camera_footprint_verified'])
+                                    and report['camera_footprint_verified'] and report['encoder_carry_verified'])
 
 
 def bench_joints(page, report, joint, press, settle, until, pump):

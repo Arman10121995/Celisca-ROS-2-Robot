@@ -2544,7 +2544,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   on December 28](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#short-can-on-december-28)
   with two-table laser alignment, calibrated height and a load footprint
   derived from RGB-D and encoders. Both costmaps confirmed the polygon.
-  Repeat that footprint check on MuJoCo.
+  Repeat that footprint check on MuJoCo. Both backends now also track
+  the estimated centre throughout loaded travel from measured joints
+  and stop on stale feedback or more than 30 mm of motion. Verify
+  `encoder_carry_verified` separately on each backend.
 - **[Short can in Display](docs/status/evidence/r143-pro630-f100-2026-11-20/README.md#short-can-across-simulators-on-december-27).**
   Isaac and PyBullet delivered and withdrew. MuJoCo stopped on stale
   feedback. After waiting for fresh feedback, MuJoCo delivered and

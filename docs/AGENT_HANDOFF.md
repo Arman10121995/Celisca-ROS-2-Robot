@@ -5,7 +5,10 @@ December 28. Check the user service `lab-f100-dec28` and the SSD folder
 run. It waits for the shared physics lock, builds the changed packages,
 runs the focused tests, then repeats the three [failed arm screens](status/evidence/r36-local-arm-bench-2026-12-27/README.md#december-28-fixed-base-screens)
 and [F100 can](status/evidence/r143-pro630-f100-2026-11-20/README.md#short-can-on-december-28)
-on MuJoCo Navigation and Gazebo Display. Inspect `check.log`,
+on MuJoCo Navigation and Gazebo Display. It then runs the three
+fixed-base arm GUI exercises and PyBullet can Navigation. For both
+Navigation runs check `encoder_carry_verified` and the recorded peak
+tool transform in `carry_arrived.encoder_motion`. Inspect `check.log`,
 `gz-pad-tests.log`, `queue.log`, the raw arm receipts and the individual
 F100 reports before updating any measured status. Keep the queue on the
 SSD. Local registrations from prior passes must remain usable.

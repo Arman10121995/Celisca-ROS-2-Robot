@@ -6,7 +6,9 @@
   delivered in PyBullet Navigation and MuJoCo and Isaac Display. Both
   PyBullet costmaps confirmed the camera and encoder footprint. Gazebo
   lost right pad contact on lift. The stronger bilateral close and lift
-  pause are awaiting a run.
+  pause are awaiting a run. Continuous encoder monitoring during loaded
+  driving is implemented and queued on MuJoCo and PyBullet. The initial
+  PyBullet footprint result predates this additional check.
 - [Local arm controls](evidence/r36-local-arm-bench-2026-12-27/README.md#december-28-fixed-base-screens)
   passed for fixed-base Fetch on PyBullet and Ginger on MuJoCo and
   PyBullet. Three failed backend combinations are queued for revised drives.
