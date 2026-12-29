@@ -81,6 +81,10 @@ def test_generated_terrain_localizes_on_its_surface_in_nav():
     assert 'FL_foot' in params['robot_description']
     assert amcl['amcl_tf_broadcast'] == 'false'
     assert _navigation(context, every)['local_static_map'] == 'true'
+    assert _navigation(context, every)['footprint_clearing'] == 'true'
+    disabled, actions, *_ = _wiring(robot_model='unitree_go2', simulator='mujoco', mode='nav',
+                                   map_name='generated_hills', terrain_footprint_clearing='false')
+    assert _navigation(disabled, actions)['footprint_clearing'] == 'false'
 
 
 @pytest.mark.integration

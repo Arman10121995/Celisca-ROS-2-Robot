@@ -43,7 +43,10 @@ class GaitControls(ScrollPanel):
         ttk.Label(combo,text='Schedule').pack(side='left')
         self.combo=ttk.Combobox(combo,textvariable=self.schedule,state='readonly',values=['wave','ripple','tripod'],width=12)
         self.combo.pack(side='left',padx=5);ttk.Button(combo,text='Apply',command=lambda:self.operation('gait')).pack(side='left');ttk.Label(combo,text='Phase').pack(side='left',padx=(10,0));ttk.Scale(combo,from_=0.0,to=1.0,variable=self.phase,orient='horizontal',length=50).pack(side='left',fill='x',expand=True,padx=2)
-        ttk.Label(terrain_group,textvariable=self.feedback,wraplength=310,justify='left').grid(row=1,column=0,sticky='ew',pady=6)
+        self.seat_button = ttk.Button(terrain_group, text='Settle feet on terrain before Arm',
+                                      state='disabled', command=lambda: self.operation('seat_feet'))
+        self.seat_button.grid(row=1, column=0, sticky='ew', pady=2)
+        ttk.Label(terrain_group,textvariable=self.feedback,wraplength=310,justify='left').grid(row=2,column=0,sticky='ew',pady=6)
         ttk.Label(body,text='Connect and Arm start without travel. Use Drive for latching, ramps, WASD/joystick and Space.\n'
                   'Stop/loss halts gait phases and holds bounded joint targets; bodies remain free in physics.\n'
                   'Measured contacts are separate from planned stance. Experimental contact odometry and mapping/navigation can be selected below; terrain and backend qualification remain pending.',
@@ -137,6 +140,7 @@ class GaitControls(ScrollPanel):
             if data.get('motion_kind')=='serpentine':text+='Passive-wheel snake · source-limited spine wave; no foot IK\n'
             if data.get('terrain_error'):text+='Terrain unavailable: '+data['terrain_error']+'\n'
             if data.get('terrain_enabled'):
+                text += 'Foot adjustment · ' + data.get('terrain_stance', 'idle') + '\n'
                 text+='Measured low-relief adaptation enabled · offsets m: '+', '.join(f'{k}: {v:+.3f}' for k,v in data.get('terrain_offsets',{}).items())+'\n'
                 observation=data.get('terrain_observation') or {}
                 if observation.get('source'):text+=observation['source']+'\n'
@@ -265,10 +269,22 @@ class GaitControls(ScrollPanel):
         if not self.closed and self.selected() and focused_widget(self) is None:
             self.app._stop_drive(keep_input_enabled=True)
 
+    def can_adjust_feet(self, now):
+        data = self.runtime
+        return bool(data and now - self.runtime_at < 1. and self.selected()
+                    and data.get('robot_id') == self.app.robot_var.get()
+                    and data.get('operator_id') == self.operator and data.get('operator_fresh')
+                    and data.get('ready') and data.get('control_allowed')
+                    and not data.get('enabled') and data.get('motion_kind') != 'serpentine'
+                    and data.get('terrain_enabled') and data.get('terrain_observation')
+                    and data.get('terrain_wall_age_s') is not None and data['terrain_wall_age_s'] <= .5
+                    and data.get('terrain_stance') in ('idle', 'stopped'))
+
     def tick(self):
         if self.closed:return
         if self.executor and rclpy.ok():self.executor.spin_once(timeout_sec=0.)
         now=time.monotonic()
+        self.seat_button.state(['!disabled'] if self.can_adjust_feet(now) else ['disabled'])
         if self.runtime and now-self.runtime_at<1.:
             if self.selected() and self.runtime['robot_id']==self.app.robot_var.get():
                 if now-self.last_hb>.2:

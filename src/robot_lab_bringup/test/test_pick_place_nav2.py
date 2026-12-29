@@ -1850,3 +1850,63 @@ def test_side_arm_chooses_turn_between_pickup_and_wall(pick_place):
     assert segment_clearance(node.drive_obstacles, turn, turn)[0] > .67
     node.drive_obstacles = node.drive_obstacles[:2]
     assert node._route(*args)[0]['y'] == pytest.approx(-.979)
+
+
+def test_loaded_doorway_uses_follow_path_with_both_costmaps_and_no_goal_shortcut(pick_place):
+    from builtin_interfaces.msg import Time
+    from nav2_msgs.action import FollowPath
+    from robot_lab_utils.footprint_receipts import FootprintReceipts
+
+    node = object.__new__(pick_place.PickPlace)
+    node.follow_action, node.follow_client, node.nav_client = FollowPath, Mock(), Mock()
+    node._sim_seconds, node._twist, node._finish = lambda: 10., Mock(), Mock()
+    node.get_clock = lambda: SimpleNamespace(now=lambda: SimpleNamespace(to_msg=lambda: Time(sec=10)))
+    node.mobile = dict(pick_place.MOBILE_DEFAULTS)
+    node.footprint_pubs = [Mock(), Mock()]
+    node.footprint_receipts = FootprintReceipts(padding=.03)
+    node.carried_footprint = [(-.2, .53), (.76, -.04)]
+    task = dict(object='box', log=[])
+    entry = dict(x=-.285, y=1.05, yaw=math.pi/2, passage='entry')
+    exit_ = dict(entry, y=3.15, passage='exit')
+    phase = dict(name='carry', carrying=True, waypoints=[entry, exit_], waypoint=1)
+    node._nav2_leg(task, phase, exit_)
+    node.follow_client.send_goal_async.assert_not_called()
+    for consumer, frame in [('global', 'map'), ('local', 'odom')]:
+        assert node.footprint_receipts.observe(consumer, frame, 10., node.footprint_receipts.expected, 10.)
+    node._nav2_leg(task, phase, exit_)
+    node.nav_client.send_goal_async.assert_not_called()
+    goal, = node.follow_client.send_goal_async.call_args.args
+    assert goal.path.header.frame_id == 'map' and goal.controller_id == 'FollowPath'
+    assert all(p.pose.position.x == -.285 for p in goal.path.poses)
+    assert goal.path.poses[0].pose.position.y == 1.05 and goal.path.poses[-1].pose.position.y == 3.15
+    with pytest.raises(ValueError, match='entry'):
+        node._crossing_goal(dict(entry, x=-.40), exit_)
+    node._sim_seconds = lambda: 13.
+    node._nav2_leg(task, phase, exit_)
+    node._finish.assert_called_once_with('failed', 'Loaded footprint acknowledgement was lost during Nav2 transit')
+
+
+def test_paused_lift_allows_short_one_pad_dropout_with_hard_wall_deadline(pick_place, monkeypatch):
+    now = [5.]
+    monkeypatch.setattr(pick_place, '_now', lambda: now[0])
+    node = object.__new__(pick_place.PickPlace)
+    node.object_closure, node.min_pad_force = {'can': {'force_n': 2.}}, .1
+    pads = dict(left=1., right=0.)
+    contact = dict(sim_time_s=3., normal_force_n={'can': pads})
+    node.state = dict(grip_contacts=contact)
+    stage = dict(name='lift')
+    assert not node._pads_lost(stage, 'can')
+    now[0], contact['sim_time_s'] = 5.61, 3.06
+    assert not node._pads_lost(stage, 'can')
+    pads['left'] = 0.
+    assert node._pads_lost(stage, 'can')
+    pads['left'] = 1.
+    contact['sim_time_s'] = 3.16
+    assert node._pads_lost(stage, 'can')
+    pads['right'] = 1.
+    assert not node._pads_lost(stage, 'can')
+    assert 'pad_pause_stamp' not in stage and 'pads_lost_at' not in stage
+    pads['right'] = 0.
+    assert not node._pads_lost(stage, 'can')
+    now[0] += 1.51
+    assert node._pads_lost(stage, 'can')

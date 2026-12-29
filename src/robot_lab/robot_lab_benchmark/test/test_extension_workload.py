@@ -112,3 +112,28 @@ def test_mapping_ends_when_the_terrain_gait_stops_itself():
     node.tick();assert node.phase=='acquiring'
     node.runtime.update(enabled=False,reason='Observed relief/step exceeds source gait reach envelope')
     node.tick();assert node.phase=='failed' and 'reach envelope' in node.failure
+
+
+def test_unloaded_feet_request_stationary_stance_before_arm():
+    node = terrain_workload(sim_time=3.1, support_fraction=.25)
+    node.tick()
+    node.runtime.update(terrain_enabled=True)
+    node.tick()
+    assert node.sent == [('terrain', {'enabled': True}), ('seat_feet', {})]
+    node.phase_at = node.started
+    node.runtime.update(terrain_stance='adjusting', support_fraction=.75)
+    node.tick()
+    assert node.phase == 'seating_feet' and len(node.sent) == 2
+    node.runtime.update(terrain_stance='settled', support_fraction=.49)
+    node.tick()
+    assert len(node.sent) == 2
+    node.runtime.update(support_fraction=.5)
+    node.tick()
+    assert node.phase == 'arming' and node.sent[-1] == ('arm', {})
+
+
+def test_failed_stance_does_not_arm():
+    node = terrain_workload(terrain_enabled=True, terrain_stance='stopped', reason='Body contact')
+    node.phase = 'seating_feet'
+    node.tick()
+    assert node.phase == 'failed' and node.failure == 'Body contact' and not node.sent

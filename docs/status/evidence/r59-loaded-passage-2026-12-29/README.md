@@ -35,3 +35,13 @@ receipts, final docking, placement, withdrawal and the interlock probe.
 Shifting the targets changed the planned line. Nav2 still chooses its
 own path between them. The controller stopped the four loaded motions.
 The PyBullet TIAGo run never entered navigation.
+
+## Crossing on an explicit path
+
+The latest controller recomputes the payload outline after the arm
+retracts. The entry still uses NavigateToPose. For the crossing it
+sends FollowPath the line from entry to exit with samples at most 25 mm
+apart. Terrain checks, both costmaps and controller collision checks
+stay active. The delivery verifier requires successful entry and exit
+with both costmaps confirming the load at each end. Recheck the two
+actions separately from the final dock and release.

@@ -31,6 +31,9 @@ class GaitController(Node):
         self.cfg=self.model.config;self.robot_id=self.model.robot_id;self.session_id=uuid.uuid4().hex
         from robot_lab_utils.gait_terrain import TerrainAdaptation
         self.terrain_model=TerrainAdaptation([leg['id'] for leg in self.model.legs],self.cfg.get('terrain_relief_m',.02))
+        self.terrain_stance = None
+        self.recovery_stance = None
+        self.stance_status = 'idle'
         self.terrain_enabled=False;self.terrain_sample=None;self.terrain_at=-math.inf
         self.terrain_error=''
         self.slip_observation=None;self.slip_at=-math.inf
@@ -216,6 +219,9 @@ class GaitController(Node):
         was_active=self.enabled or self.input_owner=='navigation'
         self.enabled=False;self.command[:]=0.;self.filtered[:]=0.;self.cmd_at=-math.inf
         self.stand_requested=False
+        self.stance_status = 'stopped' if self.terrain_stance is not None else 'idle'
+        self.terrain_stance = None
+        self.recovery_stance = None
         self.reason=reason
         self.input_owner='manual'
         if (was_active or reason.startswith('Operator')) and self.get_parameter('navigation_enabled').value and self.nav_cancel.service_is_ready():
@@ -251,12 +257,15 @@ class GaitController(Node):
             if data.get('session_id')!=self.session_id:return
             op=data['op']
             if op=='stop':
-                reason='Operator Stop; current joint targets held' if self.enabled or self.stand_requested else self.reason
+                active = self.enabled or self.stand_requested or self.terrain_stance is not None
+                reason = 'Operator Stop. Current joint targets held' if active else self.reason
                 self.stop(reason);return
             if not self.get_parameter('control_allowed').value:raise ValueError('Display is stance-only; choose Gait mode')
             if data.get('operator_id')!=self.operator or time.monotonic()-self.hb_at>.8:raise ValueError('Live operator lease required')
             if not self.fresh():raise ValueError('Fresh actual joints, body, contacts and clock required')
             if op=='arm':
+                if self.terrain_stance is not None or self.stand_requested or (self.enabled and self.recovery.active):
+                    raise ValueError('Wait for the stationary foot adjustment before arming')
                 if self.terrain_enabled:
                     if not self.terrain_sample or time.monotonic()-self.terrain_at>.5:raise ValueError('Fresh terrain rays required before terrain gait Arm')
                     self.terrain_model.last_stamp=None
@@ -274,6 +283,7 @@ class GaitController(Node):
                     total=wheels+self.contacts['normal_forces_N']['body']
                     if supports<3 or wheels<.9*total:raise ValueError('Insufficient measured wheel support')
                 elif supports<len(self.model.legs)//2:raise ValueError('Insufficient measured foot support')
+                self.stance_status = 'idle'
                 self.enabled=True;self.command[:]=0.;self.filtered[:]=0.;self.cmd_at=-math.inf
                 self.support_loss_since=None;self.recovery.reset()
                 self.input_owner='navigation' if self.get_parameter('navigation_enabled').value else 'manual'
@@ -292,6 +302,17 @@ class GaitController(Node):
                     raise ValueError('Cycle/spine phase must be 0–1; spine frequency multiplier 0.1–3')
                 self.stop('Gait changed; re-arm explicitly');self.gait=data['gait']
                 self.phase,self.spine_phase,self.spine_freq=phase,spine_phase,spine_freq
+            elif op == 'seat_feet':
+                from robot_lab_utils.gait_terrain import TerrainStance
+                if self.enabled or self.stand_requested or self.terrain_stance is not None:
+                    raise ValueError('Stop motion before adjusting foot support')
+                if not self.terrain_enabled or not self.terrain_sample or time.monotonic() - self.terrain_at > .5:
+                    raise ValueError('Enable terrain mode and wait for fresh foot observations')
+                if np.max(np.abs(self.targets - self.model.initial)) > 1e-4:
+                    raise ValueError('Return to the source stance before adjusting foot support')
+                self.terrain_stance = TerrainStance(self.terrain_model.names, self.terrain_model.maximum, self.sim_time)
+                self.stance_status = 'adjusting'
+                self.reason = 'Adjusting unloaded feet with walking disarmed'
             elif op=='stand':
                 self.stop('Source stance requested; bounded joint motion')
                 self.stand_requested=True
@@ -304,6 +325,7 @@ class GaitController(Node):
         self.last_sim=self.sim_time
         if self.enabled and (not ready or now-self.hb_at>.8):self.stop('Observation/clock/operator loss; gait halted')
         terrain=None
+        slip_clear = False
         if self.enabled and self.terrain_enabled:
             try:
                 if self.terrain_sample is None or now-self.terrain_at>.5:raise ValueError(self.terrain_error or 'Terrain observations lost; explicit re-arm required')
@@ -325,9 +347,24 @@ class GaitController(Node):
             if self.enabled and self.recovery.active:
                 supports=sum(force>.2 for name,force in self.contacts['normal_forces_N'].items() if name!='body')
                 slip_clear=not (self.slip_observation and now-self.slip_at<.5 and self.slip_observation['slip_suspected'])
-                stance=float(np.max(np.abs(self.model.initial-self.targets)))<1e-3
+                stance = float(np.max(np.abs(self.model.initial - self.targets))) < 1e-3
+                # A flat stance can leave several feet in the air on relief.
+                # Only after returning to nominal, allow vertical adjustment
+                # during the existing pause. No reset of the recovery budget.
+                if (self.recovery_stance is None and stance and slip_clear and
+                        3 <= supports < len(self.model.legs) // 2 and
+                        self.sim_time - self.recovery.active['since'] >= 1.):
+                    from robot_lab_utils.gait_terrain import TerrainStance
+                    self.recovery_stance = TerrainStance(
+                        self.terrain_model.names, self.terrain_model.maximum, self.sim_time)
+                if self.recovery_stance is not None:
+                    stance = self.recovery_stance.supported_since is not None
                 outcome=self.recovery.tick(self.sim_time,stance,supports>=len(self.model.legs)//2,slip_clear)
-                if outcome=='resumed':self.reason='Recovered stance; walking resumes at half speed'
+                if outcome == 'resumed':
+                    if self.recovery_stance is not None:
+                        self.terrain_model.offsets = {k: -v for k, v in self.recovery_stance.drop.items()}
+                        self.recovery_stance = None
+                    self.reason='Recovered stance; walking resumes at half speed'
                 elif outcome=='timeout':self.stop('Stance recovery did not regain support within 10 s; explicit re-arm required')
         if (self.enabled and self.input_owner=='navigation' and self.cfg.get('kind')=='serpentine'
                 and not self.rolling_navigation_ready()):
@@ -338,14 +375,36 @@ class GaitController(Node):
             roll=math.atan2(2*(q.w*q.x+q.y*q.z),1-2*(q.x*q.x+q.y*q.y))
             pitch=math.asin(max(-1.,min(1.,2*(q.w*q.y-q.z*q.x))));tilt=max(abs(roll),abs(pitch))
             if self.enabled and (tilt>.65 or self.contacts['normal_forces_N']['body']>3.):self.stop('Measured tilt/body contact interrupted gait')
+        if self.terrain_stance is not None:
+            try:
+                if not ready or now - self.hb_at > .8 or now - self.terrain_at > .5:
+                    raise ValueError('Lost feedback or operator during foot adjustment')
+                if tilt is None or not math.isfinite(tilt) or tilt > .65:
+                    raise ValueError('Unsafe body tilt during foot adjustment')
+                self.targets, seated = self.terrain_stance.step(
+                    self.model, self.targets, self.terrain_sample, self.contacts['normal_forces_N'], self.sim_time)
+                if seated:
+                    self.terrain_model.offsets = {k: -v for k, v in self.terrain_stance.drop.items()}
+                    self.terrain_stance = None
+                    self.stance_status = 'settled'
+                    self.reason = 'Foot support settled. Walking remains disarmed'
+            except (ValueError, KeyError, TypeError) as exc:
+                self.stop('Foot adjustment stopped: ' + str(exc))
         if self.stand_requested and ready:
             step=self.model.velocity*dt
             self.targets+=np.clip(self.model.initial-self.targets,-step,step)
             if np.max(np.abs(self.model.initial-self.targets))<1e-6:self.stand_requested=False
         if self.enabled and self.recovery.active and ready and dt>0:
-            # Paused: no gait phase advance; feet return toward the source stance.
-            step=self.model.velocity*dt
-            self.targets+=np.clip(self.model.initial-self.targets,-step,step)
+            # Paused: no gait phase or commanded body motion.
+            if self.recovery_stance is None:
+                step=self.model.velocity*dt
+                self.targets+=np.clip(self.model.initial-self.targets,-step,step)
+            elif slip_clear:
+                try:
+                    self.targets, _ = self.recovery_stance.step(
+                        self.model, self.targets, self.terrain_sample, self.contacts['normal_forces_N'], self.sim_time)
+                except (ValueError, KeyError, TypeError) as exc:
+                    self.stop('Foot support recovery stopped: ' + str(exc))
         elif self.enabled:
             wanted=(self.command if now-self.cmd_at<.35 else np.zeros(3))*self.recovery.speed_scale(self.sim_time or 0.)
             if self.cfg.get('kind')=='serpentine' and np.linalg.norm(wanted)<1e-9:
@@ -378,6 +437,7 @@ class GaitController(Node):
                        actual_contacts=self.contacts,planned_stance=self.planned,max_ik_error_m=self.max_ik_error,
                        commanded_body_velocity=self.filtered.tolist(),joint_targets=self.targets.tolist(),
                        phase=self.phase,spine_phase=self.spine_phase,spine_freq=self.spine_freq,
+                       terrain_stance="recovering" if self.recovery_stance is not None else self.stance_status,
                        terrain_enabled=self.terrain_enabled,terrain_observation=self.terrain_sample,
                        terrain_error=self.terrain_error,
                        terrain_wall_age_s=now-self.terrain_at if math.isfinite(self.terrain_at) else None,

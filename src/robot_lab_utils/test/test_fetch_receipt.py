@@ -172,3 +172,31 @@ def test_load_receipt_reconstructs_camera_center_and_two_oriented_costmaps():
         source[key] = previous
     receipts.expect(receipts.requested, 5., 'other')
     assert not receipts.observed
+
+
+def test_doorway_handoff_requires_both_actions_and_both_costmaps_at_each_end():
+    from copy import deepcopy
+    from robot_lab_utils.footprint_receipts import FootprintReceipts
+
+    receipts = FootprintReceipts(padding=.03)
+    shape = [[-.3, -.3], [.6, -.3], [.6, .3], [-.3, .3]]
+    receipts.expect(shape, 4., 'block')
+    stages = []
+    for side, stamp, y, action in [('entry', 5., 1.05, 'NavigateToPose'), ('exit', 9., 3.15, 'FollowPath')]:
+        for consumer, frame in [('global', 'map'), ('local', 'odom')]:
+            assert receipts.observe(consumer, frame, stamp, receipts.expected, stamp)
+        stages.append(dict(phase=f'passage_{side}_footprint_ready', sim_s=stamp,
+                           observed=deepcopy(receipts.observed), consumers=['global', 'local'],
+                           requested_xy_m=shape, generation_s=4., padding_m=.03, payload='block'))
+        stages.append(dict(phase=f'passage_{side}_nav2', action=action, goal=[-.4, y, 1.57],
+                           truth=[-.39, y, 1.58], status=4, handed_over=False))
+    stages.extend([dict(phase='carry_footprint_ready', consumers=['global', 'local']),
+                   dict(phase='carry_nav2', status=5, handed_over=True, goal=[.4, 3.5, 1.57], truth=[.3, 3.4, 1.4]),
+                   dict(phase='carry_arrived', final_pose=[.4, 4., 0., 1.57], max_carry_drift_m=.01)])
+    result = dict(object='block', transit='nav2', stages=stages)
+    assert loaded_nav2_outcome(result) == 'handoff'
+    for index, key, value in [(0, 'observed', {}), (1, 'status', 6), (2, 'sim_s', 14.),
+                              (3, 'action', 'NavigateToPose'), (3, 'handed_over', True)]:
+        bad = deepcopy(result)
+        bad['stages'][index][key] = value
+        assert loaded_nav2_outcome(bad) is None

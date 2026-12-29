@@ -395,12 +395,31 @@ class ExtensionWorkload(Node):
                 age=self.runtime.get('terrain_wall_age_s')
                 if age is None or age>.5:return
                 # Arm counts the loaded feet, so let the robot settle on them after spawn.
-                if (self.runtime.get('sim_time') or 0.)<1. or (self.runtime.get('support_fraction') or 0.)<.5:return
+                sim = self.runtime.get('sim_time') or 0.
+                support = self.runtime.get('support_fraction')
+                if sim < 1. or support is None or (support < .5 and sim < 3.):
+                    return
                 self.send('terrain',enabled=True);self.transition('terrain');return
             self.send('arm');self.transition('arming')
         elif self.phase=='terrain':
-            if self.runtime.get('terrain_enabled'):self.send('arm');self.transition('arming')
+            if self.runtime.get('terrain_enabled'):
+                if (self.runtime.get('support_fraction') or 0.) < .5:
+                    self.send('seat_feet')
+                    self.transition('seating_feet')
+                else:
+                    self.send('arm')
+                    self.transition('arming')
             elif now-self.phase_at>10.:self.fail('Native terrain mode refused: '+str(self.runtime['reason']))
+        elif self.phase == 'seating_feet':
+            reason = str(self.runtime.get('reason', ''))
+            if self.runtime.get('terrain_stance') == 'stopped' or reason.startswith('Rejected'):
+                self.fail(reason)
+            elif now - self.phase_at > 45.:
+                self.fail('Terrain stance did not acquire stable support')
+            elif (self.runtime.get('terrain_stance') == 'settled' and self.runtime.get('terrain_enabled')
+                  and (self.runtime.get('support_fraction') or 0.) >= .5):
+                self.send('arm')
+                self.transition('arming')
         elif self.phase=='arming' and self.runtime['enabled']:self.transition('armed')
         elif self.phase=='arming' and self.spec.get('terrain') and str(self.runtime['reason']).startswith('Rejected'):
             self.fail('Native terrain Arm refused: '+self.runtime['reason'])

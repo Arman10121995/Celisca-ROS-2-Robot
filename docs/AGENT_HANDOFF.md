@@ -1,13 +1,21 @@
 # Agent Handoff Protocol
 
-December 29. The December 28 batch ended with nine individual reports.
-Use [current results](status/CURRENT_STATUS.md) and check the SSD folder
-`$ROBOT_LAB_RUNTIME_ROOT/dec29-continuation` before scheduling trials.
-The `p4/implicit/moving-progress`, `can1/progress`, `controls/progress`
-and `doors/progress` files track serial work under the shared physics
-lock. Check the user services `lab-dec29-controls` and `lab-dec29-rooms`.
-Read individual receipts even when the runner exits successfully.
-Do not start a duplicate launch or modify an active controller.
+December 29. Read the [measured scopes](status/CURRENT_STATUS.md).
+Before scheduling trials, check `systemctl --user list-units 'lab-dec29*'`
+and `$ROBOT_LAB_RUNTIME_ROOT/dec29-continuation` on the SSD. The serial
+queue uses the shared physics lock. Check the following files even if
+the service reports success.
+
+- `vacuum/progress.txt` tracks rear clearance without wall bases.
+- `checks/check.log` and `passage/check.log` gate different test sets.
+  Read `passage/progress` for the Isaac Fetch roll screen and GUI,
+  TIAGo and Stretch 3 crossings, Gazebo can 10 and PyBullet can 6.
+- `stance/*/report.json` contains separate acquisition and navigation
+  results. Require both phases for each PyBullet gait pair.
+- `guarded/progress.txt` tracks the wall bases. Require all three
+  `push_*.json` records to pass before crediting any room repeat.
+
+Do not change an active controller or start a duplicate session.
 
 For F100 require both costmap confirmations, encoder monitoring,
 placement and withdrawal. For the two-room lab retain action statuses

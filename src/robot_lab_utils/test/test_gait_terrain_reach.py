@@ -37,3 +37,37 @@ def test_one_raised_foot_is_offset_by_no_more_than_the_relief_limit():
         result = adapter.step(dict(clock_time=stamp, feet=feet), stamp)
     assert result['d']['offset'] == pytest.approx(.03)
     assert result['a']['offset'] == pytest.approx(-.03)
+
+
+@pytest.mark.parametrize('robot', ['lab_octopod', 'lab_centipede'])
+def test_stationary_support_requires_actual_load_and_holds_the_spine(robot):
+    from robot_lab_utils.gait_terrain import TerrainStance
+    folder = ROBOTS/robot
+    model = GaitModel(load_description(folder/'urdf'/(robot+'.urdf')), folder/'config/gait.yaml')
+    names = [leg['id'] for leg in model.legs]
+    stance = TerrainStance(names, model.config['terrain_relief_m'], 0.)
+    forces = dict.fromkeys(names + ['body'], 0.)
+    forces.update(dict.fromkeys(names[:3], 2.))
+    feet = {name: dict(height_offset_m=0., ahead_offset_m=0., spread_m=0.) for name in names}
+    targets = model.initial.copy()
+    for i in range(1, 21):
+        now = i * .02
+        previous = targets.copy()
+        targets, done = stance.step(model, targets, dict(clock_time=now, feet=feet), forces, now)
+        assert not done
+        assert np.all(np.abs(targets - previous) <= model.velocity * .02 + 1e-10)
+    moving = np.zeros(len(targets), dtype=bool)
+    for name in names[3:]:
+        idx = model.indices[name]
+        moving[idx] = True
+        assert model.position(name, targets[idx])[2] < model.home[name][2] - .001
+    assert np.array_equal(targets[~moving], model.initial[~moving])
+    forces.update(dict.fromkeys(names, 2.))
+    for now in (.45, .55, .66):
+        held, done = stance.step(model, targets, dict(clock_time=now, feet=feet), forces, now)
+        assert np.array_equal(held, targets)
+        assert done == (now == .66)
+    with pytest.raises(ValueError, match='Fresh'):
+        stance.step(model, targets, dict(clock_time=.5, feet=feet), forces, 1.)
+    with pytest.raises(ValueError, match='timeout'):
+        stance.step(model, targets, dict(clock_time=7., feet=feet), forces, 7.)

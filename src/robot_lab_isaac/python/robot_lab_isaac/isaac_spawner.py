@@ -105,7 +105,7 @@ def _scale_rate_drives(config):
 
 
 class _RateBrake:
-    """Hold the observed zero-command angle against steady speed-drive creep.
+    """Brake zero-speed creep and overshoot of a commanded roll trajectory.
 
     Only explicitly selected velocity channels on a fixed mount participate.
     A command revocation or stale feedback discards every previous anchor.
@@ -119,15 +119,28 @@ class _RateBrake:
                 raise ValueError(f'Invalid Isaac fixed-base rate brake for {name}')
             self.limits[name] = min(.10, float(joint['max_velocity']))
 
-    def apply(self, rates, positions, enabled):
+    def apply(self, rates, positions, enabled, dt=0.):
         for name, limit in self.limits.items():
-            value = positions.get(name)
-            if (not enabled or rates.get(name) != 0. or value is None or not math.isfinite(value)):
+            value, request = positions.get(name), rates.get(name)
+            if (not enabled or request is None or value is None or not math.isfinite(value)
+                    or not math.isfinite(request) or not 0. <= dt <= .25):
                 self.anchors.pop(name, None)
                 continue
-            anchor = self.anchors.setdefault(name, value)
+            anchor, previous = self.anchors.get(name, (value, None))
+            if request != previous:
+                anchor = value
+            else:
+                anchor += dt * request
             error = math.remainder(anchor - value, math.tau)
-            rates[name] = max(-limit, min(limit, 6. * error))
+            if request:
+                # The unloaded forearm can outrun its speed drive under
+                # gravity. Brake only the excess travel, never accelerate
+                # a lagging axis or store a trajectory to catch up later.
+                cap = min(limit, .25 * abs(request))
+                excess = max(0., min(cap / 6., -math.copysign(1., request) * error))
+                error = -math.copysign(excess, request)
+            self.anchors[name] = (value + error, request)
+            rates[name] = request + max(-limit, min(limit, 6. * error))
 
 
 def _isaac_joint_armature(config, urdf):
@@ -744,7 +757,8 @@ class IsaacSpawner(Node):
             if self._rate_brake.limits:
                 fresh = measured and now-feedback_wall <= .5 and not self._articulation.contract.holding
                 self._rate_brake.apply(articulation_targets['velocity'],
-                                       dict(zip(names, measured['jpos'])) if fresh else {}, fresh)
+                                       dict(zip(names, measured['jpos'])) if fresh else {}, fresh,
+                                       art_dt if fresh else 0.)
             if self._articulation.base_inhibited or not measured or now-feedback_wall > .5:
                 self._twist = Twist()
                 self._last_cmd_time = -math.inf

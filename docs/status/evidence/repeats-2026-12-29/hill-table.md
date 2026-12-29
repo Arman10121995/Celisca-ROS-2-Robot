@@ -1,0 +1,65 @@
+| Mission | Set | Passed | Aborted goals | Error A / B (m) | Stop (s) | Least room (m) | Lowest body (m) |
+|---|---|---|---|---|---|---|---|
+| unitree_a1_mujoco_generated_hills_seed2_run1 | off | no | 1 | 0.09 / 0.18 | 0.96 | 0.03 | 0.23 |
+| unitree_a1_mujoco_generated_hills_seed2_run1 | on | yes | 0 | 0.17 / 0.28 | 0.56 | 0.04 | 0.23 |
+| unitree_a1_mujoco_generated_hills_seed2_run2 | off | no | 1 | 0.09 / 0.51 | 0.34 | -0.03 | 0.23 |
+| unitree_a1_mujoco_generated_hills_seed2_run2 | on | no | 1 | 0.12 / 0.44 | 0.64 | -0.05 | 0.23 |
+| unitree_a1_mujoco_generated_hills_seed2_run3 | off | no | 1 | 0.13 / 0.27 | 0.78 | 0.03 | 0.23 |
+| unitree_a1_mujoco_generated_hills_seed2_run3 | on | no | 1 | 0.14 / 0.17 | 0.88 | -0.03 | 0.23 |
+| unitree_a1_mujoco_generated_hills_seed3_run1 | off | no | 2 | 0.55 / 6.74 | 0.26 | -0.15 | 0.23 |
+| unitree_a1_mujoco_generated_hills_seed3_run1 | on | no | 1 | 0.40 / 0.03 | 0.90 | -0.12 | 0.23 |
+| unitree_a1_mujoco_generated_hills_seed3_run2 | off | no | 2 | 0.61 / 6.65 | 0.80 | -0.12 | 0.23 |
+| unitree_a1_mujoco_generated_hills_seed3_run2 | on | yes | 0 | 0.13 / 0.17 | 0.46 | -0.05 | 0.23 |
+| unitree_a1_mujoco_generated_hills_seed3_run3 | off | no | 2 | 0.70 / 6.59 | 0.46 | -0.18 | 0.23 |
+| unitree_a1_mujoco_generated_hills_seed3_run3 | on | yes | 0 | 0.18 / 0.07 | 0.30 | 0.04 | 0.23 |
+| unitree_b2_isaac_generated_hills_legged_seed2_run1 | off | yes | 0 | 0.29 / 0.20 | 0.35 | 0.08 | 0.45 |
+| unitree_b2_isaac_generated_hills_legged_seed2_run1 | on | yes | 0 | 0.20 / 0.24 | 0.47 | 0.10 | 0.45 |
+| unitree_b2_isaac_generated_hills_legged_seed2_run2 | off | no | 0 | 0.32 / 0.20 | 0.29 | 0.05 | 0.42 |
+| unitree_b2_isaac_generated_hills_legged_seed2_run2 | on | yes | 0 | 0.28 / 0.17 | 0.39 | 0.08 | 0.40 |
+| unitree_b2_isaac_generated_hills_legged_seed2_run3 | off | no | 0 | 0.46 / 0.16 | 0.30 | 0.15 | 0.38 |
+| unitree_b2_isaac_generated_hills_legged_seed2_run3 | on | no | 0 | 0.32 / 0.22 | 0.31 | 0.10 | 0.43 |
+| unitree_b2_isaac_generated_hills_legged_seed3_run1 | off | no | 1 | 0.26 / 0.44 | 0.38 | 0.20 | 0.45 |
+| unitree_b2_isaac_generated_hills_legged_seed3_run1 | on | no | 1 | 0.22 / 0.50 | 0.25 | 0.20 | 0.44 |
+| unitree_b2_isaac_generated_hills_legged_seed3_run2 | off | no | 1 | 0.31 / 0.44 | 0.32 | 0.12 | 0.40 |
+| unitree_b2_isaac_generated_hills_legged_seed3_run2 | on | no | 1 | 0.20 / 0.40 | 0.28 | 0.25 | 0.44 |
+| unitree_b2_isaac_generated_hills_legged_seed3_run3 | off | no | 1 | 0.33 / 0.45 | 0.27 | 0.20 | 0.39 |
+| unitree_b2_isaac_generated_hills_legged_seed3_run3 | on | no | 1 | 0.20 / 0.39 | 0.18 | 0.03 | 0.46 |
+| unitree_b2_mujoco_generated_hills_legged_seed1_run1 | off | yes | 0 | 0.17 / 0.27 | 0.32 | 0.11 | 0.52 |
+| unitree_b2_mujoco_generated_hills_legged_seed1_run1 | on | yes | 0 | 0.13 / 0.21 | 0.38 | 0.09 | 0.52 |
+| unitree_b2_mujoco_generated_hills_legged_seed1_run2 | off | yes | 0 | 0.12 / 0.27 | 0.28 | 0.13 | 0.52 |
+| unitree_b2_mujoco_generated_hills_legged_seed1_run2 | on | yes | 0 | 0.08 / 0.24 | 0.36 | 0.08 | 0.52 |
+| unitree_b2_mujoco_generated_hills_legged_seed1_run3 | off | yes | 0 | 0.14 / 0.26 | 0.32 | 0.11 | 0.52 |
+| unitree_b2_mujoco_generated_hills_legged_seed1_run3 | on | yes | 0 | 0.10 / 0.22 | 0.70 | 0.18 | 0.52 |
+| unitree_b2_mujoco_generated_hills_legged_seed2_run1 | off | no | 0 | 0.35 / 0.28 | 0.26 | 0.06 | 0.50 |
+| unitree_b2_mujoco_generated_hills_legged_seed2_run1 | on | no | 0 | 0.36 / 0.29 | 0.30 | 0.10 | 0.49 |
+| unitree_b2_mujoco_generated_hills_legged_seed2_run2 | off | no | 1 | 0.30 / 0.47 | 0.26 | -0.03 | 0.51 |
+| unitree_b2_mujoco_generated_hills_legged_seed2_run2 | on | yes | 0 | 0.29 / 0.26 | 0.28 | 0.07 | 0.50 |
+| unitree_b2_mujoco_generated_hills_legged_seed2_run3 | off | no | 0 | 0.33 / 0.20 | 0.30 | 0.06 | 0.50 |
+| unitree_b2_mujoco_generated_hills_legged_seed2_run3 | on | no | 0 | 0.41 / 0.25 | 0.36 | 0.07 | 0.50 |
+| unitree_g1_29dof_isaac_generated_hills_legged_seed2_run1 | off | no | 1 | 0.28 / 1.20 | 0.43 | -0.08 | 0.68 |
+| unitree_g1_29dof_isaac_generated_hills_legged_seed2_run1 | on | no | 1 | 0.17 / 1.29 | 0.43 | -0.08 | 0.66 |
+| unitree_g1_29dof_isaac_generated_hills_legged_seed2_run2 | off | no | 1 | 0.25 / 1.38 | 0.50 | -0.08 | 0.69 |
+| unitree_g1_29dof_isaac_generated_hills_legged_seed2_run2 | on | no | 1 | 0.18 / 1.24 | 0.37 | -0.15 | 0.66 |
+| unitree_g1_29dof_isaac_generated_hills_legged_seed2_run3 | off | no | 0 | 0.22 / 0.96 | 0.38 | -0.12 | 0.08 |
+| unitree_g1_29dof_isaac_generated_hills_legged_seed2_run3 | on | no | 1 | 0.30 / 1.25 | 0.41 | -0.10 | 0.70 |
+| unitree_g1_29dof_mujoco_generated_hills_legged_seed1_run1 | off | yes | 0 | 0.10 / 0.12 | 0.60 | -0.23 | 0.74 |
+| unitree_g1_29dof_mujoco_generated_hills_legged_seed1_run1 | on | yes | 0 | 0.07 / 0.06 | 0.42 | -0.15 | 0.74 |
+| unitree_g1_29dof_mujoco_generated_hills_legged_seed1_run2 | off | no | 1 | 0.09 / 0.19 | 0.50 | -0.25 | 0.74 |
+| unitree_g1_29dof_mujoco_generated_hills_legged_seed1_run2 | on | yes | 0 | 0.06 / 0.04 | 0.54 | -0.20 | 0.73 |
+| unitree_g1_29dof_mujoco_generated_hills_legged_seed1_run3 | off | no | 1 | 0.10 / 0.11 | 0.56 | -0.18 | 0.74 |
+| unitree_g1_29dof_mujoco_generated_hills_legged_seed1_run3 | on | yes | 0 | 0.07 / 0.12 | 0.48 | -0.23 | 0.73 |
+| unitree_go2_mujoco_generated_hills_legged_seed3_run1 | off | no | 0 | 0.14 / 0.49 | 0.12 | -0.08 | 0.31 |
+| unitree_go2_mujoco_generated_hills_legged_seed3_run1 | on | no | 0 | 0.14 / 0.41 | 0.12 | 0.05 | 0.32 |
+| unitree_go2_mujoco_generated_hills_legged_seed3_run2 | off | no | 0 | 0.17 / 0.42 | 0.14 | 0.03 | 0.30 |
+| unitree_go2_mujoco_generated_hills_legged_seed3_run2 | on | no | 0 | 0.13 / 0.35 | 0.12 | 0.10 | 0.32 |
+| unitree_go2_mujoco_generated_hills_legged_seed3_run3 | off | no | 1 | 0.17 / 0.53 | 0.10 | -0.03 | 0.32 |
+| unitree_go2_mujoco_generated_hills_legged_seed3_run3 | on | no | 0 | 0.18 / 0.35 | 0.14 | 0.08 | 0.32 |
+| unitree_go2_mujoco_generated_hills_legged_seed5_run1 | off | yes | 0 | 0.19 / 0.27 | 0.12 | 0.03 | 0.31 |
+| unitree_go2_mujoco_generated_hills_legged_seed5_run1 | on | yes | 0 | 0.16 / 0.26 | 0.14 | 0.25 | 0.31 |
+| unitree_go2_mujoco_generated_hills_legged_seed5_run2 | off | yes | 0 | 0.17 / 0.20 | 0.12 | 0.23 | 0.31 |
+| unitree_go2_mujoco_generated_hills_legged_seed5_run2 | on | yes | 0 | 0.14 / 0.12 | 0.12 | 0.10 | 0.31 |
+| unitree_go2_mujoco_generated_hills_legged_seed5_run3 | off | yes | 0 | 0.14 / 0.24 | 0.12 | 0.09 | 0.31 |
+| unitree_go2_mujoco_generated_hills_legged_seed5_run3 | on | yes | 0 | 0.16 / 0.23 | 0.12 | 0.08 | 0.32 |
+
+off: 8 of 30 passed, 18 aborted goals, 0 falls, least room median 0.03
+on: 15 of 30 passed, 9 aborted goals, 0 falls, least room median 0.07

@@ -16,3 +16,44 @@ This is a scoped audit. It leaves the older release matrix intact.
 The gait runs used `b6d5c871` and `310fcc02` working trees. These totals count
 individual cases, including repeats. They do not imply every robot and
 simulator was exercised on each terrain.
+
+## Hill costmap decision
+
+The [per-run table](hill-table.md) uses the [original analysis](../v4-footprint-clearing-2026-12-27/table.py)
+and the [fixed list of goals](../v4-footprint-clearing-2026-12-27/cells.txt).
+The two control pairs contributed zero aborted goals in both groups.
+In the eight previously aborting pairs, aborted goals dropped from 18 to
+9. Across all ten pairs the number of successful missions grew from 8 to
+15 out of 30, with zero detected falls in either group. Median minimum
+clearance rose from 0.03 m to 0.07 m. This last number is measured against
+the saved grid. It cannot establish physical contact counts.
+
+All [four conditions](../v4-footprint-clearing-2026-12-27/README.md)
+were met. The main launch now enables clearing when using a generated
+terrain manifest. Set `terrain_footprint_clearing:=false` to compare.
+The live obstacle layer still runs after the clearing layer.
+
+## Terrain acquisition and recovery
+
+[Five failures](terrain-stops.json) explain the missing pairs. PyBullet
+never reported half the feet in contact during the three failed starts.
+Peak support was 4/12 and 3/12 for the centipede on low and rough relief,
+and 3/8 for the octopod on rough relief. Gazebo's low-relief centipede
+recovered only 5/12 contacts after slipping. On rough relief it resumed
+but ran out of mission time. The new [stationary foot adjustment](../../../tutorials/multi-leg-gaits.md#use-the-gui)
+addresses missing support. Recheck acquisition and navigation separately.
+
+## Vacuum wall contact
+
+The [original fixed push](wall-push.json) measured a closest approach of
+174.2 mm with the one-sided wall and 67.5 mm with the two-sided wall.
+The minimum permitted center distance is 150 mm. One successful approach
+does not establish that the one-sided surface blocks other approaches.
+[Rear clearance trials](vacuum-recovery.json) used the earlier mesh
+without the new wall bases.
+
+The next version adds a narrow collision box along the base of each
+floor-height wall panel for Gazebo Oomwoo on `celisca_floor_1_furniture`.
+Openings and the original meshes stay in place. Require three fixed pushes
+from (−6.26, 5.3) facing north before the next three two-room runs.
+Keep push outcomes separate from cleaning coverage.

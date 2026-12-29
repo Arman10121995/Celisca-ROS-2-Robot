@@ -140,3 +140,50 @@ class TerrainAdaptation:
             self.offsets[name]+=max(-.02*dt,min(.02*dt,wanted-self.offsets[name]))
             result[name]=dict(offset=self.offsets[name],swing_extra=min(self.maximum,max(0.,float(rise))))
         return result
+
+
+class TerrainStance:
+    """Seat unloaded feet before arming, with no stride, swing or spine motion."""
+
+    def __init__(self, names, maximum, clock):
+        self.adaptation = TerrainAdaptation(names, maximum)
+        self.started = self.last = clock
+        self.drop = {name: 0. for name in names}
+        self.supported_since = None
+
+    def step(self, model, targets, observation, forces, clock):
+        if not math.isfinite(clock) or not 0. <= clock - self.started <= 6. or clock < self.last:
+            raise ValueError('Terrain stance clock reset or timeout')
+        # Validate ray freshness, common drop, step height and local roughness
+        # against the same source envelope as the walking controller.
+        self.adaptation.step(observation, clock)
+        if not all(math.isfinite(forces[n]) and forces[n] >= 0. for n in (*self.drop, 'body')):
+            raise ValueError('Invalid stance contact measurements')
+        if forces['body'] > 2.:
+            raise ValueError('Body contact during stance adjustment')
+        supported = {name for name in self.drop if forces[name] > .2}
+        if len(supported) < 3:
+            raise ValueError('Fewer than three feet supporting the stance')
+        dt = min(.04, clock - self.last)
+        self.last = clock
+        if 2 * len(supported) >= len(self.drop):
+            if self.supported_since is None:
+                self.supported_since = clock
+            return targets.copy(), clock - self.supported_since >= .2
+        self.supported_since = None
+        candidate = targets.copy()
+        for name in self.drop:
+            if name in supported:
+                continue
+            # Lower at most 5 mm/s. Each foot stops extending as soon as
+            # measured force arrives, independently of its neighbours.
+            self.drop[name] = min(self.adaptation.maximum, self.drop[name] + .005 * dt)
+            xyz = model.home[name].copy()
+            xyz[2] -= self.drop[name]
+            indices = model.indices[name]
+            joints, error = model.solve(name, xyz, targets[indices])
+            if not math.isfinite(error) or error > .003 or not np.isfinite(joints).all():
+                raise ValueError('Terrain stance exceeds the 3 mm IK limit')
+            candidate[indices] = joints
+        limit = model.velocity * dt
+        return np.clip(targets + np.clip(candidate - targets, -limit, limit), model.lower, model.upper), False

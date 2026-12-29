@@ -171,3 +171,23 @@ def test_fixed_roll_brake_only_counters_creep_during_live_zero_rate():
         _RateBrake(dict(cfg, fixed_base=False))
     with pytest.raises(ValueError):
         _RateBrake(dict(cfg, isaac_zero_rate_brake=['bogus']))
+
+
+def test_rate_brake_uses_simulated_distance_and_never_chases_missed_travel():
+    from robot_lab_isaac.isaac_spawner import _RateBrake
+    brake = _RateBrake(dict(fixed_base=True, isaac_zero_rate_brake=['roll'],
+                             joints={'roll': dict(mode='velocity', max_velocity=1.)}))
+
+    def apply(rate, position, dt=.1):
+        command = {'roll': rate}
+        brake.apply(command, {'roll': position}, True, dt)
+        return command['roll']
+
+    assert apply(-.3, .0) == -.3
+    assert apply(-.3, -.035) == pytest.approx(-.27)
+    assert apply(-.3, -.035) == -.3
+    assert apply(-.3, -.066) == pytest.approx(-.294)
+    assert apply(.3, -.07) == .3
+    assert apply(.3, .13) == pytest.approx(.225)
+    assert apply(.3, .16, .6) == .3
+    assert apply(0., .18) == 0.

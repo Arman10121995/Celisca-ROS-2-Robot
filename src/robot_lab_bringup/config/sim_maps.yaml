@@ -271,6 +271,8 @@ maps:
   celisca_floor_1_furniture:
     gazebo:
       world_name: celisca_floor_1_furniture
+      # Fortress let this 165 mm radius cylinder enter the triangle wall.
+      wall_bases_for: [oomwoo]
       world_package: robot_lab_maps
       world_path: maps/celisca_floor_1_furniture/worlds/celisca_floor_1_furniture.world
       two_sided_collisions: true

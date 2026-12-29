@@ -1,5 +1,14 @@
 # Current Robot Lab status
 
+## December 29 navigation and contact
+
+- [Hill trials](evidence/repeats-2026-12-29/hill-table.md) passed 15/30
+  with footprint clearing and 8/30 without. The generated terrain
+  launch default now enables it. Fifteen routes still failed.
+- [Multi-leg trials and vacuum contact](evidence/repeats-2026-12-29/README.md)
+  show 18/23 paired gait missions and a failed wall push. The new
+  disarmed foot adjustment and floor-level wall collisions need repeats.
+
 ## December 29 measured controls and delivery
 
 - [F100 short can](evidence/r143-pro630-f100-2026-11-20/README.md#short-can-with-encoder-monitoring-on-december-28-and-29)
@@ -13,7 +22,8 @@
 - [Loaded room crossing](evidence/r59-loaded-passage-2026-12-29/README.md)
   remains open. TIAGo stopped in the doorway and Stretch 3 stopped turning
   after pickup. The new route uses the loaded hull to align the crossing
-  and accounts for arm clearance during the side-mounted turn.
+  and sends a straight FollowPath segment after entry. The verifier
+  now requires both actions and two costmap confirmations at each end.
 - [MuJoCo engine](evidence/p4-static-flex-2026-12-26/README.md#december-28-contact-comparison-with-implicitfast)
   matched the baseline in four implicitfast wheel comparisons. The
   [four moving missions](evidence/p4-static-flex-2026-12-26/README.md#december-29-moving-missions-above-real-time)

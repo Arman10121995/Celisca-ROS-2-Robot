@@ -221,3 +221,36 @@ def test_track_physics_engine_requires_a_matching_receipt(tmp_path):
     assert track_physics_engine(tmp_path)['engine'] == str(plugin)
     plugin.write_bytes(b'changed')                                    # differs from its build receipt
     assert track_physics_engine(tmp_path) is None
+
+
+def test_wall_bases_require_paired_upright_floor_facets():
+    import numpy as np
+    from robot_lab_utils.gazebo_physics_world import _wall_bases
+
+    vertices = np.asarray([[0., 0., 0.], [1., 0., .01], [0., 0., 2.], [1., .003, 2.]])
+    faces = np.array([[0, 1, 2], [1, 2, 3]])
+    assert not list(_wall_bases(vertices, faces[:1]))
+    assert not list(_wall_bases(vertices + [0., 0., .3], faces))
+    (mid, length, yaw), = _wall_bases(vertices, np.vstack([faces, faces[:, ::-1]]))
+    assert mid.tolist() == [.5, 0.] and length == 1. and yaw == 0.
+    vertices[3, 1] = .25
+    assert not list(_wall_bases(vertices, faces))
+
+
+def test_vacuum_wall_bases_cover_the_furnished_room_without_editing_the_original(tmp_path):
+    name = 'celisca_floor_1_furniture'
+    source = _face_check().MAPS / name / 'worlds' / f'{name}.world'
+    original = source.read_bytes()
+    plain = stage_mesh_collisions(source, tmp_path, two_sided=True)
+    guarded = stage_mesh_collisions(source, tmp_path, two_sided=True, wall_bases=True)
+    assert source.read_bytes() == original and guarded != plain
+
+    def guards(path):
+        return [c for c in ET.parse(path).iter('collision') if '_wall_base_' in c.get('name', '')]
+
+    assert not guards(plain)
+    boxes = guards(guarded)
+    poses = [list(map(float, c.findtext('pose').split())) for c in boxes]
+    assert any(-6.40 < x < -6.26 and abs(y - 5.885) < .005 for x, y, *_ in poses)
+    assert all(list(map(float, c.findtext('geometry/box/size').split()))[1:] == [.006, .15] for c in boxes)
+    assert stage_mesh_collisions(source, tmp_path, two_sided=True, wall_bases=True) == guarded

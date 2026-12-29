@@ -1,0 +1,46 @@
+[
+  {
+    "raw": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/vacuum_walls/push_one_sided.json",
+    "raw_sha256": "19ab8dbce266e32a5d9c84f86fbf45c000ce9c5aabb8217663a1553fcca31780",
+    "odom": "/odom/ground_truth",
+    "wall": [
+      [
+        -6.67,
+        5.98
+      ],
+      [
+        -5.85,
+        5.75
+      ]
+    ],
+    "limit_m": 0.15,
+    "passed": true,
+    "nearest_m": 0.1742,
+    "start_m": 0.544,
+    "end_m": 0.1884,
+    "real_time_factor": 0.853,
+    "reached": true
+  },
+  {
+    "raw": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/vacuum_walls/push_two_sided.json",
+    "raw_sha256": "4ff11e4313a22f11f8eeecbdf0f9362672f2629bb8183043ed1d68f78ddce4b9",
+    "odom": "/odom/ground_truth",
+    "wall": [
+      [
+        -6.67,
+        5.98
+      ],
+      [
+        -5.85,
+        5.75
+      ]
+    ],
+    "limit_m": 0.15,
+    "passed": false,
+    "nearest_m": 0.0675,
+    "start_m": 0.544,
+    "end_m": 0.0675,
+    "real_time_factor": 0.869,
+    "reached": true
+  }
+]

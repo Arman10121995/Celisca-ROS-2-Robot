@@ -29,6 +29,47 @@ def withdrawal_verified(result):
             and _finite(rotation) and 0 <= rotation <= round(math.radians(3), 5))
 
 
+def _confirmed_shape(ready):
+    """Both costmaps saw this generation of the requested polygon."""
+    import numpy as np
+    from .footprint_receipts import matching_shape
+
+    try:
+        polygon = np.asarray(ready['requested_xy_m'], dtype=float)
+        stamp, generation, padding = ready['sim_s'], ready['generation_s'], ready['padding_m']
+        if (not all(_finite(v) for v in (stamp, generation, padding)) or not 0 <= generation <= stamp
+                or padding < 0 or polygon.ndim != 2 or polygon.shape[1] != 2 or len(polygon) < 3):
+            return False
+        padded = polygon + np.sign(polygon) * padding
+        for channel, frame in [('global', 'map'), ('local', 'odom')]:
+            obs = ready['observed'][channel]
+            if (obs['frame'] != frame or not _finite(obs['stamp_s'])
+                    or not max(stamp - 2.5, generation) <= obs['stamp_s'] <= stamp
+                    or not matching_shape(padded, obs['xy_m'])):
+                return False
+    except (KeyError, ValueError, TypeError, IndexError, OverflowError, np.linalg.LinAlgError):
+        return False
+    return True
+
+
+def _passage_verified(result, carry_phases):
+    expected = ('passage_entry_footprint_ready', 'passage_entry_nav2',
+                'passage_exit_footprint_ready', 'passage_exit_nav2')
+    rows = [s for s in _stages(result) if s.get('phase') in expected + carry_phases]
+    if tuple(s['phase'] for s in rows) != expected + carry_phases:
+        return False
+    for ready, action, kind in ((rows[0], rows[1], 'NavigateToPose'), (rows[2], rows[3], 'FollowPath')):
+        if (not result.get('object') or ready.get('payload') != result['object']
+                or ready.get('consumers') != ['global', 'local'] or not _confirmed_shape(ready)
+                or action.get('status') != 4 or action.get('handed_over') is not False
+                or action.get('action') != kind or not _pose(action.get('goal'), 3)
+                or not _pose(action.get('truth'), 3)):
+            return False
+    start, end = rows[1]['goal'], rows[3]['goal']
+    return (rows[0]['sim_s'] < rows[2]['sim_s'] and rows[0]['requested_xy_m'] == rows[2]['requested_xy_m']
+            and start[0] == end[0] and start[2] == end[2] and (end[1] - start[1]) * math.sin(start[2]) > 0.)
+
+
 def loaded_nav2_outcome(result):
     """Return 'handoff' or 'arrived' only for a documented loaded Nav2 leg.
 
@@ -38,6 +79,9 @@ def loaded_nav2_outcome(result):
     if result.get('transit') != 'nav2':
         return None
     phases = ('carry_footprint_ready', 'carry_nav2', 'carry_arrived')
+    if any(str(s.get('phase', '')).startswith('passage_') for s in _stages(result)):
+        if not _passage_verified(result, phases):
+            return None
     rows = [s for s in _stages(result) if s.get('phase') in phases]
     if tuple(s['phase'] for s in rows) != phases:
         return None
@@ -174,7 +218,6 @@ def camera_footprint_verified(result):
     """
     import numpy as np
     from .carried_payload import covers_payload, payload_envelope
-    from .footprint_receipts import matching_shape
 
     if result.get('pose_source') != 'rgbd' or not loaded_nav2_outcome(result):
         return False
@@ -208,17 +251,8 @@ def camera_footprint_verified(result):
                 or not 0. < .8 * record['requested_lift_m'] < expected['rise_m']):
             return False
         polygon = np.asarray(ready['requested_xy_m'], dtype=float)
-        stamp, generation, padding = ready['sim_s'], ready['generation_s'], ready['padding_m']
-        if (not all(_finite(v) for v in (stamp, generation, padding)) or not 0 <= generation <= stamp
-                or padding < 0 or not covers_payload(polygon, center[:2], expected['radius_m'])):
+        if not _confirmed_shape(ready) or not covers_payload(polygon, center[:2], expected['radius_m']):
             return False
-        padded = polygon + np.sign(polygon) * padding
-        for channel, frame in [('global', 'map'), ('local', 'odom')]:
-            obs = ready['observed'][channel]
-            if (obs['frame'] != frame or not _finite(obs['stamp_s'])
-                    or not max(stamp - 2.5, generation) <= obs['stamp_s'] <= stamp
-                    or not matching_shape(padded, obs['xy_m'])):
-                return False
     except (KeyError, ValueError, TypeError, IndexError, OverflowError, np.linalg.LinAlgError):
         return False
     return True

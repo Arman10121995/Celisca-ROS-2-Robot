@@ -114,7 +114,7 @@ import rclpy
 from action_msgs.msg import GoalStatus
 from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
-from geometry_msgs.msg import Point32, Polygon, PolygonStamped, PoseWithCovarianceStamped, Twist
+from geometry_msgs.msg import Point32, Polygon, PolygonStamped, PoseStamped, PoseWithCovarianceStamped, Twist
 from nav_msgs.msg import Odometry, Path as NavPath
 from rclpy.action import ActionClient
 from std_msgs.msg import Empty, String
@@ -413,7 +413,9 @@ class PickPlace(Node):
         if self.mobile:
             self.create_subscription(Odometry, '/odom/ground_truth', self._on_odom, 10)
             self.cmd_pub = self.create_publisher(Twist, '/cmd_vel', 1)
-            from nav2_msgs.action import ComputePathToPose, NavigateToPose
+            from nav2_msgs.action import ComputePathToPose, FollowPath, NavigateToPose
+            self.follow_action = FollowPath
+            self.follow_client = ActionClient(self, FollowPath, 'follow_path')
             self.nav_action = NavigateToPose
             self.nav_client = ActionClient(self, NavigateToPose, 'navigate_to_pose')
             self.path_action = ComputePathToPose
@@ -2201,7 +2203,10 @@ class PickPlace(Node):
             task.pop('pregrasp_still_since', None)
             task.pop('finger_history', None)
             return self._plan_arm(task, phase)
-        if self.mobile and stage['name'] == 'lift':
+        # A telescoping arm can retract by tens of centimetres after lift.
+        # Keep the extended hull until the measured stow and grip checks pass,
+        # then require both costmaps to acknowledge the new occupied shape.
+        if self.mobile and stage['name'] in ('lift', 'stow_for_carry'):
             try:
                 self.carried_footprint = self._carry_outline(task)
             except ValueError as exc:
@@ -2594,6 +2599,29 @@ class PickPlace(Node):
         phase['carry_drive_command'] = (now, command)
         self._twist(command[0], command[2], vy=command[1])
 
+    def _crossing_goal(self, entry, target):
+        """Keep Nav2 on the loaded centreline instead of replanning to the base centre."""
+        if (entry.get('passage') != 'entry' or target.get('passage') != 'exit'
+                or abs(entry['x'] - target['x']) > 1e-6
+                or abs(entry['yaw'] - target['yaw']) > 1e-6
+                or (target['y'] - entry['y']) * math.sin(target['yaw']) <= 0.):
+            raise ValueError('Missing aligned doorway entry')
+        goal = self.follow_action.Goal()
+        goal.controller_id = 'FollowPath'
+        goal.goal_checker_id = 'general_goal_checker'
+        goal.path.header.frame_id = 'map'
+        goal.path.header.stamp = self.get_clock().now().to_msg()
+        count = max(1, math.ceil(abs(target['y'] - entry['y']) / .025))
+        for y in np.linspace(entry['y'], target['y'], count + 1):
+            pose = PoseStamped()
+            pose.header = goal.path.header
+            pose.pose.position.x = float(target['x'])
+            pose.pose.position.y = float(y)
+            pose.pose.orientation.z = math.sin(target['yaw'] / 2.)
+            pose.pose.orientation.w = math.cos(target['yaw'] / 2.)
+            goal.path.poses.append(pose)
+        return goal
+
     def _nav2_leg(self, task, phase, target):
         """Send one NavigateToPose goal and wait for its result; Nav2 owns /cmd_vel meanwhile."""
         if phase.get('carrying'):
@@ -2618,23 +2646,37 @@ class PickPlace(Node):
                 return self._finish('failed', 'Nav2 navigate_to_pose server lost')
             if not phase.get('carrying'):
                 self._set_footprint(None)
-            goal = self.nav_action.Goal()
-            if phase.get('carrying') and (target.get('passage') or
-                                          (getattr(self, 'mobile', None) or {}).get('loaded_wait_and_replan')):
-                from ament_index_python.packages import get_package_share_directory
-                tree = (Path(get_package_share_directory('robot_lab_navigation')) /
-                        'behavior_tree' / 'loaded_navigation_wait_and_replan.xml')
-                if not tree.is_file():
-                    return self._finish('failed', 'Loaded Nav2 behavior tree is missing. Rebuild robot_lab_navigation.')
-                goal.behavior_tree = str(tree)
-                task['plan']['loaded_behavior_tree'] = tree.name
-            goal.pose.header.frame_id = 'map'
-            goal.pose.header.stamp = self.get_clock().now().to_msg()
-            goal.pose.pose.position.x, goal.pose.pose.position.y = float(target['x']), float(target['y'])
-            goal.pose.pose.orientation.z = math.sin(target['yaw'] / 2.0)
-            goal.pose.pose.orientation.w = math.cos(target['yaw'] / 2.0)
+            if phase.get('carrying') and target.get('passage') == 'exit':
+                client = self.follow_client
+                if not client.server_is_ready() or phase['waypoint'] < 1:
+                    return self._finish('failed', 'Loaded doorway requires an active Nav2 path controller')
+                try:
+                    goal = self._crossing_goal(phase['waypoints'][phase['waypoint'] - 1], target)
+                except ValueError as exc:
+                    return self._finish('failed', str(exc))
+                obstruction = self._path_obstruction(goal.path)
+                if obstruction:
+                    return self._finish('failed', 'Doorway path crosses ' + obstruction)
+            else:
+                client = self.nav_client
+                goal = self.nav_action.Goal()
+                if phase.get('carrying') and (target.get('passage') or
+                                              (getattr(self, 'mobile', None) or {}).get('loaded_wait_and_replan')):
+                    from ament_index_python.packages import get_package_share_directory
+                    tree = (Path(get_package_share_directory('robot_lab_navigation')) /
+                            'behavior_tree' / 'loaded_navigation_wait_and_replan.xml')
+                    if not tree.is_file():
+                        return self._finish('failed', 'Loaded Nav2 behavior tree is missing. Rebuild robot_lab_navigation.')
+                    goal.behavior_tree = str(tree)
+                    task['plan']['loaded_behavior_tree'] = tree.name
+                goal.pose.header.frame_id = 'map'
+                goal.pose.header.stamp = self.get_clock().now().to_msg()
+                goal.pose.pose.position.x, goal.pose.pose.position.y = float(target['x']), float(target['y'])
+                goal.pose.pose.orientation.z = math.sin(target['yaw'] / 2.0)
+                goal.pose.pose.orientation.w = math.cos(target['yaw'] / 2.0)
             self.nav_plan = None
-            phase['nav_goal'] = dict(sent=_now(), future=self.nav_client.send_goal_async(goal), result=None)
+            phase['nav_goal'] = dict(sent=_now(), future=client.send_goal_async(goal), result=None,
+                                     action='NavigateToPose' if client is self.nav_client else 'FollowPath')
             if phase.get('carrying'):
                 leg = target.get('passage')
                 ready = dict(phase=('passage_' + leg if leg else phase['name']) + '_footprint_ready',
@@ -2678,6 +2720,7 @@ class PickPlace(Node):
         x, y, _z, yaw = self.base_pose
         label = 'passage_' + target['passage'] if target.get('passage') else phase['name']
         entry = dict(phase=label + '_nav2', status=status, handed_over=handed_over,
+                     action=nav.get('action', 'NavigateToPose'),
                      seconds=round(_now() - nav['sent'], 2),
                      goal=[round(target['x'], 3), round(target['y'], 3), round(target['yaw'], 3)],
                      truth=[round(x, 4), round(y, 4), round(yaw, 4)],
@@ -2969,13 +3012,28 @@ class PickPlace(Node):
             record['peak_shift_m'][side] = max(distance, record['peak_shift_m'][side])
 
     def _pads_lost(self, motion, name):
-        if self._pad_check(name)['passed']:
+        reading = self._pad_check(name)
+        if reading['passed']:
             motion.pop('pads_lost_at', None)
+            motion.pop('pad_pause_stamp', None)
             if motion.get('carrying'):
                 self._track_pad_motion(motion, name)
             return False
         now = _now()
-        return now-motion.setdefault('pads_lost_at', now) >= PAD_LOSS_TIMEOUT
+        wall_loss = now - motion.setdefault('pads_lost_at', now)
+        if motion.get('name') == 'lift' and name in (self.object_closure or {}):
+            # Harmonic can take 0.6 wall seconds for just 60 ms of contact
+            # time. Only while the lift is held and one pad still carries
+            # force, let the contact sensor report again. Never wait beyond
+            # the hard wall deadline, even if the simulator clock stalls.
+            forces = reading.get('pad_normal_force_n', {})
+            stamp = (self.state.get('grip_contacts') or {}).get('sim_time_s')
+            if (isinstance(stamp, (int, float)) and math.isfinite(stamp)
+                    and any(math.isfinite(v) and v >= self.min_pad_force for v in forces.values())):
+                elapsed = stamp - motion.setdefault('pad_pause_stamp', stamp)
+                if 0. <= elapsed < .15 and wall_loss < 1.5:
+                    return False
+        return wall_loss >= PAD_LOSS_TIMEOUT
 
     def _check(self, task, stage):
         """Truth checks after a stage; None while a timed observation is still running."""

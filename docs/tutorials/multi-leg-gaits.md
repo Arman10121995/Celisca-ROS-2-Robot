@@ -80,8 +80,11 @@ feet returning to the source stance. Walking resumes at half speed for 3 s
 once half the feet carry load and slip has been clear for 1 s. One pause is
 limited to 10 s and three are allowed per minute; beyond that the gait
 stops and needs re-arming. Tilt above 0.65 rad or body contact still stops
-immediately. `/gait/state` reports `slip_recovery`. This has unit tests only
-([evidence](../status/evidence/flipper-stairs-2026-11-14/README.md)).
+immediately. `/gait/state` reports `slip_recovery`. If returning to the
+source stance still leaves too few feet carrying load, the controller can
+lower unloaded feet within the same recovery window. The [terrain
+records](../status/evidence/repeats-2026-12-29/terrain-stops.json)
+show where recovery previously stopped.
 
 ## Use the GUI
 
@@ -91,7 +94,16 @@ immediately. `/gait/state` reports `slip_recovery`. This has unit tests only
    then the complete robot. MuJoCo, Gait and a compatible ground map are
    selected and the command fills automatically. Start with `nav_empty`.
 3. Run. In the right **Gait** page, Connect. Wait for fresh actual joints,
-   body and foot forces, then **Arm walking**. Both actions start neutral.
+   body and foot forces. On flat ground choose **Arm walking**.
+   On relief, if fewer than half of the feet carry load, stay disarmed.
+   Use **Return to source stance**, enable **Adapt measured low relief**
+   and wait for fresh terrain readings. Choose **Settle feet on terrain
+   before Arm**. With at least three feet supporting the body, unloaded
+   feet lower at up to 5 mm/s without a stride. Watch **Foot adjustment**
+   and the measured forces. When at least half the feet support the body
+   for 0.2 s, the panel shows **settled**. Choose **Arm walking** separately.
+   If the adjustment stops, check the reported cause and return to the
+   source stance before retrying. The adjustment times out after 6 s.
 4. Open **Drive** for the existing latched seven-button pad, WASD/gamepad,
    increments and strafe. Click again to release a latch. Space/Stop halts
    gait phases and holds the last bounded joint targets. Body momentum and

@@ -272,6 +272,8 @@ robots:
           mobile:
             # Leave 15 mm of reach for chassis drift while the arm unfolds.
             nav_pick_reach: 0.455
+            # Bound lift increments on the narrow round contact patch.
+            lift_rate_by_object: {fetch_can: 0.15}
             # Keep the round can stable during a near-half-turn after handoff.
             loaded_turn_cap_by_object: {fetch_can: 0.095}
             loaded_wait_and_replan: true

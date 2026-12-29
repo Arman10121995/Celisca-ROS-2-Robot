@@ -112,13 +112,78 @@ def _collision_mesh_file(value, folder):
     return (folder / value).resolve(strict=True)
 
 
-def stage_mesh_collisions(world_file, runtime_root=None, two_sided=False):
+def _wall_bases(vertices, faces):
+    """Foot edges of near-vertical, floor-to-wall quad pairs, in scaled metres.
+
+    Require a shared diagonal and two vertical sides. A single sloped
+    triangle or a lintel above a doorway must not fill a walkable opening.
+    """
+    import numpy as np
+
+    low_edges, high_edges = {}, {}
+    for face in faces:
+        low = [i for i in face if -.02 <= vertices[i, 2] <= .025]
+        high = [i for i in face if vertices[i, 2] >= 1.8]
+        if len(low) + len(high) != 3 or not low or not high:
+            continue
+        for bottom in low:
+            for top in high:
+                if np.linalg.norm(vertices[top, :2] - vertices[bottom, :2]) > .012:
+                    continue
+                if len(low) == 2:
+                    other = next(i for i in low if i != bottom)
+                    low_edges[(other, top)] = bottom
+                else:
+                    other = next(i for i in high if i != top)
+                    high_edges[(bottom, other)] = top
+    emitted = set()
+    for diagonal, bottom in low_edges.items():
+        if diagonal not in high_edges:
+            continue
+        edge = tuple(sorted((bottom, diagonal[0])))
+        if edge in emitted:
+            continue
+        emitted.add(edge)
+        a, b = vertices[list(edge), :2]
+        length = math.dist(a, b)
+        if length >= .025:
+            yield (a + b) / 2., length, math.atan2(b[1] - a[1], b[0] - a[0])
+
+
+def _add_wall_bases(root, uri, vertices, faces):
+    """Support small cylindrical bodies at floor level on the original wall lines."""
+    import numpy as np
+
+    for model in root.iter('model'):
+        if model.findtext('static', '').strip().lower() not in ('true', '1'):
+            continue
+        for link in model.findall('link'):
+            for collision in link.findall('collision'):
+                mesh = collision.find('geometry/mesh')
+                if mesh is None or mesh.find('uri') is not uri:
+                    continue
+                if collision.find('pose') is not None:
+                    raise ValueError('Wall bases require a link-aligned collision mesh')
+                scale = [float(v) for v in mesh.findtext('scale', '1 1 1').split()]
+                if len(scale) != 3 or not all(math.isfinite(v) and v > 0. for v in scale):
+                    raise ValueError('Invalid collision mesh scale for wall bases')
+                points = np.asarray(vertices, dtype=float) * scale
+                for index, (mid, length, yaw) in enumerate(_wall_bases(points, faces)):
+                    name = f"{collision.get('name')}_wall_base_{index}"
+                    box = ET.SubElement(link, 'collision', name=name)
+                    ET.SubElement(box, 'pose').text = f'{mid[0]} {mid[1]} .075 0 0 {yaw}'
+                    shape = ET.SubElement(ET.SubElement(box, 'geometry'), 'box')
+                    ET.SubElement(shape, 'size').text = f'{length} .006 .15'
+                return
+
+
+def stage_mesh_collisions(world_file, runtime_root=None, two_sided=False, wall_bases=False):
     """Give Fortress DART collision meshes facet normals without changing their triangles.
 
     ODE's cylinder and sphere tests skip a triangle whose normal points away
     from the body, so a round robot drives into a wall wound the wrong way
     round. ``two_sided`` stages every collision mesh with each triangle in
-    both windings.
+    both windings. Optional wall bases add narrow box contacts for low robots.
     """
     import numpy as np
 
@@ -130,7 +195,7 @@ def stage_mesh_collisions(world_file, runtime_root=None, two_sided=False):
     meshes = {}
     for uri in root.findall('.//collision/geometry/mesh/uri'):
         value = (uri.text or '').strip()
-        if two_sided or '://' not in value and Path(value).suffix.lower() == '.obj':
+        if two_sided or wall_bases or '://' not in value and Path(value).suffix.lower() == '.obj':
             meshes.setdefault(_collision_mesh_file(value, source.parent), []).append(uri)
     if not meshes:
         return str(source)
@@ -140,6 +205,8 @@ def stage_mesh_collisions(world_file, runtime_root=None, two_sided=False):
         digest.update(path.read_bytes())
     if two_sided:
         digest.update(b'two-sided')
+    if wall_bases:
+        digest.update(b'wall-bases-6mm-v1')
     root_dir = Path(runtime_root or os.environ.get('ROBOT_LAB_RUNTIME_ROOT', '/workspace/molar/robot_lab_runtime'))
     output = root_dir / 'gazebo_mesh_collisions' / digest.hexdigest()[:20]
     output.mkdir(parents=True, exist_ok=True)
@@ -152,6 +219,9 @@ def stage_mesh_collisions(world_file, runtime_root=None, two_sided=False):
         for index, (path, elements) in enumerate(meshes.items()):
             name = f'{index}-{path.stem}.stl'
             vertices, faces = _load_indexed_mesh(path)
+            if wall_bases:
+                for uri in elements:
+                    _add_wall_bases(root, uri, vertices, faces)
             if two_sided:
                 faces = np.concatenate((faces, faces[:, ::-1]))
             _write_binary_stl(staging / name, vertices, faces)

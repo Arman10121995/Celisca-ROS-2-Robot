@@ -1199,9 +1199,11 @@ def _build_simulation_actions(context):
                 "gui": gui_value,
             }
             two_sided = bool(map_config.get('gazebo', {}).get('two_sided_collisions'))
-            if two_sided or map_config.get('gazebo', {}).get('mesh_collision_stl'):
+            wall_bases = robot_model in map_config.get('gazebo', {}).get('wall_bases_for', ())
+            if wall_bases or two_sided or map_config.get('gazebo', {}).get('mesh_collision_stl'):
                 from robot_lab_utils.gazebo_physics_world import stage_mesh_collisions
-                gazebo_args['world_path'] = stage_mesh_collisions(world_path, two_sided=two_sided)
+                gazebo_args['world_path'] = stage_mesh_collisions(
+                    world_path, two_sided=two_sided, wall_bases=wall_bases)
             if workcell_pose:
                 from robot_lab_utils.camera_model import WORKCELL_RGBD_FRAME
                 gazebo_args['workcell_rgbd_pose'] = json.dumps(workcell_pose)
@@ -2143,7 +2145,8 @@ def _build_simulation_actions(context):
             "recovery_speed": str(robot_config.get("recovery_speed") or 0.0),
             # Without ground returns the scan never shows a slope the map blocks.
             "local_static_map": "true" if terrain_scan_manifest else "false",
-            "footprint_clearing": _launch_value(context, "terrain_footprint_clearing"),
+            "footprint_clearing": (_launch_value(context, "terrain_footprint_clearing")
+                                   if terrain_scan_manifest else "false"),
         }
         # A node planner that serves a Nav2 action replaces the plugin
         # server's in the navigator's tree (robot_lab_algorithms.nav2_adapters);
@@ -2598,7 +2601,7 @@ def generate_launch_description():
                         "cleared above it. 'auto' uses sim_maps.yaml (spawn.ground_z, else 0).",
         ),
         DeclareLaunchArgument(
-            "terrain_footprint_clearing", default_value="false",
+            "terrain_footprint_clearing", default_value="true",
             choices=["true", "false"],
             description="Navigation on generated terrain: true frees the costmap cells under "
                         "the robot, so that it can leave a blocked slope it drifted onto"),
