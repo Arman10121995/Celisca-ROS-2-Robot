@@ -143,3 +143,31 @@ def test_isaac_rate_gain_override_changes_only_the_named_speed_servo():
     for key, value in [('absent', 2.), ('wrist', 1.), ('roll', -1.), ('roll', math.nan), ('roll', True)]:
         with pytest.raises(ValueError, match='rate drive scale'):
             _scale_rate_drives(dict(cfg, isaac_rate_damping_scale={key: value}))
+
+
+def test_fixed_roll_brake_only_counters_creep_during_live_zero_rate():
+    from robot_lab_isaac.isaac_spawner import _RateBrake
+    cfg = dict(fixed_base=True, isaac_zero_rate_brake=['roll'],
+               joints={'roll': dict(mode='velocity', max_velocity=.08)})
+    brake = _RateBrake(cfg)
+
+    def target(value, request=0., enabled=True):
+        rates = dict(roll=request, other=0.)
+        brake.apply(rates, {'roll': value}, enabled)
+        assert rates['other'] == 0.
+        return rates['roll']
+
+    assert target(3.14) == 0.
+    assert -.08 < target(-3.14) < 0.
+    assert target(3.3) == -.08
+    assert target(3.31, .06) == .06
+    assert target(3.32) == 0.
+    assert target(3.34, enabled=False) == 0.
+    assert target(3.38) == 0.
+    assert target(3.37) == pytest.approx(.06)
+    assert target(float('nan')) == 0.
+    assert target(3.5) == 0.
+    with pytest.raises(ValueError):
+        _RateBrake(dict(cfg, fixed_base=False))
+    with pytest.raises(ValueError):
+        _RateBrake(dict(cfg, isaac_zero_rate_brake=['bogus']))

@@ -1,0 +1,37 @@
+# Carrying a block through a doorway
+
+On December 29 the RGB-D checker requested a real Nav2 transit to
+`drop_table` on `mobile_fetch_lab_rooms` with the interlock probe enabled.
+Both attempts used the working tree based on `310fcc02`. Each JSON file
+records the source hashes, raw SSD report, model, commanded goals, actual
+poses, costmap receipts and controller warnings. The two attempts used
+different revisions of the passage planner.
+
+- [TIAGo on MuJoCo](rooms2-tiago-mujoco.json) reached the staging point
+  at the doorway. RPP predicted a collision on the crossing and Nav2
+  aborted at y = 1.848 m. Both costmaps had accepted a hull extending
+  0.529 m left and 0.300 m right. Centering the base in a 1 m opening
+  left the arm over the edge. The planner now offsets the two Nav2 goals
+  by half the difference between the two extents. It reverses the sign
+  for southbound crossings and refuses a hull wider than the opening.
+- [Stretch 3 on PyBullet](rooms2-stretch3-pybullet.json) used the offset
+  goal at x = −0.540 m. Nav2 aborted during the turn away from pickup,
+  before the first staging point. The controller reported a collision
+  ahead. The next revision searches up to 20 cm farther along the
+  reverse path for the turn with the most clearance from the table
+  and wall. The measured footprint and collision checking stay active.
+
+Both stopped with the load retained. Neither result qualifies a delivery.
+Require successful entry and exit actions, fresh local and global footprint
+receipts, final docking, placement, withdrawal and the interlock probe.
+
+## Repeat with the loaded polygon and side-turn search
+
+| Robot | MuJoCo | PyBullet | Isaac |
+|---|---|---|---|
+| TIAGo | [Crossing aborted](controls-tiago-mujoco.json) | [AMCL activation timed out](doors-tiago-pybullet.json) | [Crossing aborted](doors-tiago-isaac.json) |
+| Stretch 3 | Outside this round | [Entry aborted](doors-stretch3-pybullet.json) | [Entry aborted](doors-stretch3-isaac.json) |
+
+Shifting the targets changed the planned line. Nav2 still chooses its
+own path between them. The controller stopped the four loaded motions.
+The PyBullet TIAGo run never entered navigation.

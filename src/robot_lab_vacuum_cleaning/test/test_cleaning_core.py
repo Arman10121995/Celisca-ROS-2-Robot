@@ -750,3 +750,24 @@ def test_estimate_in_a_pocket_the_map_closes_rejoins_open_floor(tmp_path):
     run(mission, world, 2500, until=lambda m: m.job is None)
     assert any('closed pocket' in e['text'] for e in mission.events)
     assert mission.last_record['coverage_pct'] > 60.0 and mission.state != 'error'
+
+
+def test_cliff_with_a_wall_behind_turns_before_reversing_even_when_wedged(tmp_path):
+    radius = RobotConfig().robot_radius
+    mission, moves, _ = _bumped(tmp_path, _wall(-radius), cliff=True)
+    assert moves[0][0] == 0. and moves[0][1] != 0.
+    assert moves[1] == [-.08, 0.]
+    for _ in range(5):
+        mission._on_blocked(mission.pose, Sense(points=mission.near_points, cliff=True), contact=True)
+    assert mission.wedges == 1
+    assert len(mission.maneuvers) == 2
+    turn, reverse = mission.maneuvers
+    assert turn[0] == 0. and 0. < abs(turn[1] * turn[2]) <= math.pi / 2
+    assert reverse[0] < 0. and reverse[1] == 0.
+
+
+def test_trapped_cliff_recovery_does_not_push_into_a_blocked_rear(tmp_path):
+    theta = np.linspace(math.pi / 2, 1.5 * math.pi, 181)
+    ring = RobotConfig().robot_radius * np.column_stack((np.cos(theta), np.sin(theta)))
+    _, moves, _ = _bumped(tmp_path, ring, cliff=True)
+    assert moves == [[0., 0.]]

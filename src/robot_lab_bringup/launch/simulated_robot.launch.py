@@ -2241,6 +2241,8 @@ def generate_launch_description():
             description='Explicitly enable bounded authored native position actuators in MuJoCo Display.'),
         DeclareLaunchArgument('implicit_wheels', default_value='false', choices=['true', 'false'],
                               description='Use implicitfast wheel velocity integration on MuJoCo Labbot or Bumperbot'),
+        DeclareLaunchArgument('flex_headroom', default_value='false', choices=['true', 'false'],
+                              description='Allow 1.05x wall-clock pacing on the private static flex engine'),
         DeclareLaunchArgument('static_flex_engine', default_value='false', choices=['true', 'false'],
                               description='Opt in to the local MuJoCo static mesh experiment'),
         DeclareLaunchArgument('allow_experimental_assets', default_value='false',

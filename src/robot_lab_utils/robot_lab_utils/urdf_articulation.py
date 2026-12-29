@@ -525,7 +525,7 @@ class URDFArticulation:
             coupling_error = self._coupling_errors()
             coupling_inhibited = self._coupling_exceeded(coupling_error)
             return dict(schema=self.config['schema'], plant_id=self.plant_id,
-                state_monotonic=time.monotonic(),
+                state_monotonic=time.monotonic(), heartbeat_ready=0. <= time.monotonic()-self.heartbeat_at <= .5,
                 model_path=self.model_path, model_sha256=self.model_sha256, urdf_sha256=self.urdf_sha256,
                 initialized=self.initialized, status=self.status+('; coupling deviation inhibits base' if coupling_inhibited else ''), fault=self.fault,
                 base_inhibited=self.base_inhibited, active=self.active, holding=self.holding,

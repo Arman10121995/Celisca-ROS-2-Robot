@@ -100,6 +100,13 @@ model, so record the selection when comparing runs. Use both boxes to
 repeat the [four Navigation missions](../status/evidence/p4-static-flex-2026-12-26/README.md#wheel-integration-and-moving-missions-at-d0f1c8f4).
 Switching away from these robots or MuJoCo clears wheel stabilization.
 
+After selecting mesh reuse, **Allow up to 1.05× real time** adds
+`flex_headroom:=true`. This changes the wall-time pacing cap. Physics
+steps, sensor intervals and the simulated clock still follow the model.
+Leave it off for normal playback. For comparisons, record `/cmd_vel`
+and `/clock` from the same run and use `scripts/nav_clock_window.py`
+to measure progress across the whole moving interval.
+
 ## Configure, review, then control
 
 Choose **Run a robot** (the underlying Launch workspace).

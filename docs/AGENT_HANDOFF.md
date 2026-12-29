@@ -1,18 +1,19 @@
 # Agent Handoff Protocol
 
-December 28. Check the user service `lab-f100-dec28` and the SSD folder
-`$ROBOT_LAB_RUNTIME_ROOT/p4-engine-20261226/dec28` before scheduling another
-run. It waits for the shared physics lock, builds the changed packages,
-runs the focused tests, then repeats the three [failed arm screens](status/evidence/r36-local-arm-bench-2026-12-27/README.md#december-28-fixed-base-screens)
-and [F100 can](status/evidence/r143-pro630-f100-2026-11-20/README.md#short-can-on-december-28)
-on MuJoCo Navigation and Gazebo Display. It then runs the three
-fixed-base arm GUI exercises and PyBullet can Navigation. For both
-Navigation runs check `encoder_carry_verified` and the recorded peak
-tool transform in `carry_arrived.encoder_motion`. Inspect `check.log`,
-`gz-pad-tests.log`, `queue.log`, the raw arm receipts and the individual
-F100 reports before updating any measured status. Keep the queue on the
-SSD. Local registrations from prior passes must remain usable.
+December 29. The December 28 batch ended with nine individual reports.
+Use [current results](status/CURRENT_STATUS.md) and check the SSD folder
+`$ROBOT_LAB_RUNTIME_ROOT/dec29-continuation` before scheduling trials.
+The `p4/implicit/moving-progress`, `can1/progress`, `controls/progress`
+and `doors/progress` files track serial work under the shared physics
+lock. Check the user services `lab-dec29-controls` and `lab-dec29-rooms`.
+Read individual receipts even when the runner exits successfully.
+Do not start a duplicate launch or modify an active controller.
 
+For F100 require both costmap confirmations, encoder monitoring,
+placement and withdrawal. For the two-room lab retain action statuses
+and the actual loaded outline. For local Fetch require both speed
+directions and both zero-speed intervals on all three rolls. Retain the
+existing fixed-base registrations and historical receipts.
 
 December 23 F100. For the [short can](tutorials/myagv-pro.md#try-the-short-can)
 use the command below with `--map mobile_fetch_lab_f100_can_walled` and

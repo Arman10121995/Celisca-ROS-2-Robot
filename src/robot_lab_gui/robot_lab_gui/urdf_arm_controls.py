@@ -658,10 +658,12 @@ class UrdfArmControls(MolarControls):
         """One row per configured joint of the selected profile."""
         config = self.arm()
         names = tuple(config['joints']) if config else ()
-        signature = tuple((name, config['joints'][name]['mode'], config['joints'][name].get('max_velocity'),
-                           config['joints'][name].get('lower'), config['joints'][name].get('upper'))
-                          for name in names)
-        if signature == self.row_signature:
+        # Gripper presets and the calibrated stroke can change while the
+        # joint names and limits stay the same. Keep a value snapshot even
+        # if a profile is edited in place.
+        signature = json.dumps({k: config.get(k) for k in ('joints', 'grip_presets', 'grip_aperture',
+                                                           'grip_joints')}) if config else ''
+        if names == self.joint_names and signature == self.row_signature:
             return
         self.row_signature = signature
         self.rate_names = tuple(n for n in names if config['joints'][n]['mode'] == 'velocity')

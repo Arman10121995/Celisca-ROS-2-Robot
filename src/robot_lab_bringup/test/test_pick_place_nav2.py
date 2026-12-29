@@ -1764,3 +1764,89 @@ def test_encoder_transport_uses_pickup_frame_and_rejects_missing_or_excess_motio
     with pytest.raises(ValueError, match='transport allowance'):
         node._track_encoder_load(task, phase)
     assert motion['peak_m'] == pytest.approx(.032)
+
+
+def test_loaded_room_crossing_uses_two_centered_nav2_goals(pick_place):
+    from robot_lab_mujoco.arm_pick_place import Box
+
+    node = object.__new__(pick_place.PickPlace)
+    node.mobile = dict(pick_place.MOBILE_DEFAULTS)
+    node.drive_obstacles = [
+        Box('partition_west', (-1.35, 2.1, .5), (1., 0., 0., 0.), (.9, .1, 1.)),
+        Box('partition_east', (1.65, 2.1, .5), (1., 0., 0., 0.), (3.1, .1, 1.))]
+    waypoints = node._route({'transit': 'nav2'}, (.45, 3.83, math.pi / 2),
+                            (.83, 0., 0., 0.), .6, .85)
+    assert [w.get('passage') for w in waypoints] == [None, 'entry', 'exit', None, None]
+    entry, exit_ = waypoints[1:3]
+    assert all(w['nav2'] and w['x'] == pytest.approx(-.4) and w['yaw'] == pytest.approx(math.pi/2)
+               for w in (entry, exit_))
+    assert entry['y'] < 1.2 and exit_['y'] > 3.
+    back = pick_place.partition_transit(node.drive_obstacles, (0., 4.), (0., 0.), .85)
+    assert back[0]['y'] > back[1]['y'] and back[0]['yaw'] == pytest.approx(-math.pi/2)
+    assert not pick_place.partition_transit(node.drive_obstacles, (0., 0.), (0., 1.), .85)
+    hull = [(-.30, -.30), (.76, -.04), (-.18, .53)]
+    node.carried_footprint = hull
+    node.footprint_receipts = SimpleNamespace(requested=hull)
+    loaded = node._route({'transit': 'nav2'}, (.45, 3.83, math.pi / 2), (.83, 0., 0., 0.), .6, .85)
+    assert [w['x'] for w in loaded[1:3]] == pytest.approx([-.285, -.285])
+    reverse = pick_place.partition_transit(node.drive_obstacles, (0., 4.), (0., 0.), .85, hull)
+    assert [w['x'] for w in reverse] == pytest.approx([-.515, -.515])
+    with pytest.raises(ValueError, match='too wide'):
+        pick_place.partition_transit(node.drive_obstacles, (0., 4.), (0., 0.), .85, hull + [(0., -.6)])
+    node.carried_footprint = None
+    node.drive_obstacles.append(Box('post', (-.4, 1.08, .5), (1., 0., 0., 0.), (.1, .1, 1.)))
+    with pytest.raises(ValueError, match='cannot turn'):
+        node._route({'transit': 'nav2'}, (.45, 3.83, math.pi / 2), (.83, 0., 0., 0.), .6, .85)
+
+
+def test_loaded_turn_limit_only_changes_loaded_yaw(pick_place):
+    node = object.__new__(pick_place.PickPlace)
+    node.mobile = {'carry_drive_speed_scale': .5}
+    node._twist = Mock()
+    phase = dict(carrying=True, loaded_turn_cap=.095)
+    node._drive_twist(phase, .14, -.30, vy=.02)
+    node._twist.assert_called_with(.07, -.095, vy=.01)
+    node._drive_twist(phase, .14, .06)
+    node._twist.assert_called_with(.07, .03, vy=0.)
+    node._drive_twist(phase, 0., 0.)
+    node._twist.assert_called_with(0., 0.)
+
+
+def test_overhead_observation_holds_only_during_brief_stationary_dropout(pick_place, monkeypatch):
+    node = object.__new__(pick_place.PickPlace)
+    node.stopping_nav = None
+    node.mobile, node.workcell_rgbd = True, True
+    node.heartbeat_pub, node._finish, node._twist = Mock(), Mock(), Mock()
+    node.base_twist = (0., 0.)
+    node.state, node.truth, node.camera = {}, {'can': []}, {'rgb': 'old'}
+    node.state_at = node.base_at = 10.
+    node.truth_at = 8.5
+    phase = dict(kind='look', started=9., estimates=[1], settled=1.)
+    node.task = dict(phases=[phase], phase_index=0, object='can')
+    monkeypatch.setattr(pick_place, '_now', lambda: 10.)
+    node._advance()
+    node._twist.assert_called_once_with(0., 0.)
+    node._finish.assert_not_called()
+    assert not node.camera and not phase['estimates'] and phase['settled'] is None
+    phase['started'] = 7.
+    node._advance()
+    node._finish.assert_called_once_with('failed', 'Selected object pose is unavailable or stale')
+
+
+def test_side_arm_chooses_turn_between_pickup_and_wall(pick_place):
+    from robot_lab_mujoco.arm_pick_place import Box, segment_clearance
+    node = object.__new__(pick_place.PickPlace)
+    node.mobile = dict(pick_place.MOBILE_DEFAULTS, optimize_side_turn=True, base_radius=.25)
+    node.drive_obstacles = [
+        Box(name, (x, y, .5), (1., 0., 0., 0.), (w, h, 1.))
+        for name, x, y, w, h in [('pickup_table', 1.6, 0., .6, 1.),
+                                  ('south', .7, -1.85, 5.2, .1),
+                                  ('partition_west', -1.35, 2.1, .9, .1),
+                                  ('partition_east', 1.65, 2.1, 3.1, .1)]]
+    args = ({'transit': 'nav2'}, (.43, 3.95, -math.pi), (.95, .021, 0., math.pi/2), 1., .30)
+    first = node._route(*args)[0]
+    turn = (first['x'], first['y'])
+    assert first['reverse'] and first['x'] == pytest.approx(.95)
+    assert segment_clearance(node.drive_obstacles, turn, turn)[0] > .67
+    node.drive_obstacles = node.drive_obstacles[:2]
+    assert node._route(*args)[0]['y'] == pytest.approx(-.979)

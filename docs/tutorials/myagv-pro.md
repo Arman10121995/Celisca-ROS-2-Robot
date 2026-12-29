@@ -535,8 +535,11 @@ Wait for **Both costmaps confirmed** before expecting loaded travel.
 It does not indicate current costmap readiness. The [December 28 run](../status/evidence/r143-pro630-f100-2026-11-20/README.md#short-can-on-december-28)
 used a 98.15 mm load radius and delivered in 558.27 s. For an automated
 repeat check `camera_footprint_verified` alongside `localized_fetch_verified`
-and `withdrawal_verified`. MuJoCo has a calibrated delivery, with the
-new footprint check still pending.
+and `withdrawal_verified`. [MuJoCo delivered in 218.32 s](../status/evidence/r143-pro630-f100-2026-11-20/mujoco-nav-can8-2026-12-28.json)
+with both costmaps confirmed. Check `encoder_carry_verified` as well.
+A later PyBullet run stopped at 31.9 mm of encoder-estimated motion.
+If the GUI reports a retained loaded footprint, restart the simulation
+before issuing another fetch request.
 
 The new transport monitor keeps the blue polygon and amber circle
 fixed in the robot frame. A green ring within that view tracks where

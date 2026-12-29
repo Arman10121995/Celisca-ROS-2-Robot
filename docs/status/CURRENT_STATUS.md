@@ -1,23 +1,26 @@
 # Current Robot Lab status
 
-## December 28 measured controls and delivery
+## December 29 measured controls and delivery
 
-- [F100 short can](evidence/r143-pro630-f100-2026-11-20/README.md#short-can-on-december-28)
-  delivered in PyBullet Navigation and MuJoCo and Isaac Display. Both
-  PyBullet costmaps confirmed the camera and encoder footprint. Gazebo
-  lost right pad contact on lift. The stronger bilateral close and lift
-  pause are awaiting a run. Continuous encoder monitoring during loaded
-  driving is implemented and queued on MuJoCo and PyBullet. The initial
-  PyBullet footprint result predates this additional check.
-- [Local arm controls](evidence/r36-local-arm-bench-2026-12-27/README.md#december-28-fixed-base-screens)
-  passed for fixed-base Fetch on PyBullet and Ginger on MuJoCo and
-  PyBullet. Three failed backend combinations are queued for revised drives.
-  The Mobile arm page now accepts bounded roll speeds alongside position
-  targets and has a joint filter and persistent Stop button for long arms.
-  [GUI exercises](../ASSET_EXTENSION_GUIDE.md#exercise-the-actual-gui) are pending.
+- [F100 short can](evidence/r143-pro630-f100-2026-11-20/README.md#short-can-with-encoder-monitoring-on-december-28-and-29)
+  passed MuJoCo Navigation with both costmaps and continuous encoder
+  monitoring. PyBullet stopped on excess motion, then a short lift.
+  Gazebo closed both pads but lost contact lifting the can. Earlier Display deliveries on MuJoCo, PyBullet
+  and Isaac remain recorded.
+- [Fixed-base controls](evidence/r36-local-arm-bench-2026-12-27/README.md#december-29-controls-and-gui)
+  passed through the GUI on all three Ginger backends and on PyBullet
+  and MuJoCo Fetch. Isaac Fetch still needs a complete roll screen.
+- [Loaded room crossing](evidence/r59-loaded-passage-2026-12-29/README.md)
+  remains open. TIAGo stopped in the doorway and Stretch 3 stopped turning
+  after pickup. The new route uses the loaded hull to align the crossing
+  and accounts for arm clearance during the side-mounted turn.
 - [MuJoCo engine](evidence/p4-static-flex-2026-12-26/README.md#december-28-contact-comparison-with-implicitfast)
-  matched the baseline in four implicitfast wheel comparisons. The full
-  mission target of at least real time remains open.
+  matched the baseline in four implicitfast wheel comparisons. The
+  [four moving missions](evidence/p4-static-flex-2026-12-26/README.md#december-29-moving-missions-above-real-time)
+  passed at 1.049–1.050× on the registered experimental engine.
+- [Other repeats](evidence/repeats-2026-12-29/README.md) include 13/13 office
+  passes, 15/30 hill passes with clearing and 18/23 paired gait missions.
+  The Gazebo vacuum remained stuck on the furnished CELISCA map.
 
 ## Earlier checkpoints
 

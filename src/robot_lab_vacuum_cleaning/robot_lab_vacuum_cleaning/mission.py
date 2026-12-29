@@ -796,10 +796,25 @@ class Mission:
         shows room behind; otherwise drive forward, or turn to the clearest
         side first.  ``front_blocked`` (a cliff, or a stall against something
         below the LiDAR) forbids every forward move."""
-        if front_blocked:
-            return [[-0.08, 0.0, seconds]]
         need = 0.08 * seconds
-        behind, ahead = self._free_travel(pose, math.pi), self._free_travel(pose, 0.0)
+        behind = self._free_travel(pose, math.pi)
+        if front_blocked:
+            # At a cliff with furniture behind us, backing straight into
+            # the same contact can exhaust every recovery attempt. Rotate
+            # the round body first, then reverse only into the rear half
+            # plane of the original heading. Prefer the smallest clear turn.
+            if behind >= need:
+                return [[-0.08, 0.0, seconds]]
+            angles = [math.radians(sign * angle) for angle in range(15, 91, 15) for sign in (1, -1)]
+            travel = [(angle, self._free_travel(pose, math.pi + angle)) for angle in angles]
+            angle, free = max(travel, key=lambda row: min(need + .02, row[1]))
+            if free > max(behind, .02) + .02:
+                return [[0.0, math.copysign(.8, angle), abs(angle) / .8],
+                        [-.08, 0., min(seconds, (free - .02) / .08)]]
+            if behind <= .02:
+                return [[0., 0., .2]]
+            return [[-.08, 0., min(seconds, (behind - .02) / .08)]]
+        ahead = self._free_travel(pose, 0.0)
         if behind >= need:
             return [[-0.08, 0.0, seconds]]
         if ahead >= need:
@@ -812,7 +827,7 @@ class Mission:
         return [[0.0, math.copysign(0.8, side), abs(side) / 0.8],
                 [0.08, 0.0, min(seconds, max(free, 0.02) / 0.08)]]
 
-    def _wedged(self, cells) -> bool:
+    def _wedged(self, cells, front_blocked: bool = False) -> bool:
         """Record a contact back-off; True when the robot is wedged (and the
         freeing manoeuvre or the stuck error has been set up)."""
         now = self.last_now or 0.0
@@ -837,8 +852,8 @@ class Mission:
             self.log('error', self.error)
             return True
         turn = 0.8 if self.wedges % 2 else -0.8
-        moves = self._back_off(self.pose, 2.0)
-        if moves[0][0] < 0:                    # the way back is free: wiggle out
+        moves = self._back_off(self.pose, 2.0, front_blocked)
+        if not front_blocked and moves[0][0] < 0:                    # the way back is free: wiggle out
             moves += [[0.0, turn, 1.2], [-0.08, 0.0, 1.5], [0.0, -turn, 0.6]]
         self.maneuvers.extend(moves)
         self.log('warn', 'Wedged: %d bumps in %.0f s; trying to back out (%d/%d)' % (
@@ -1484,7 +1499,7 @@ class Mission:
             if grid.inside(ix, iy) and not self.session_blocked[iy, ix]:
                 self.session_blocked[iy, ix] = True
                 cells.append((ix, iy))
-        if contact and self._wedged(cells):
+        if contact and self._wedged(cells, front_blocked):
             return
         self.rebuild_planning_map()
         if self.job is not None:

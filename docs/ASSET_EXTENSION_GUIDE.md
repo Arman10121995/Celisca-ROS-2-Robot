@@ -721,11 +721,11 @@ controller code and import fingerprints only.
 | `asset_fetch_bench` | Torso, head, seven arm joints and two fingers | Nine bounded position channels. Three continuous rolls use velocity commands within source speed and effort limits. Wheels remain idle. |
 | `asset_ginger_bench` | 49 joints including back, neck, both arms and 28 finger joints | Separate simulated model with declared lab travel, torque and rate limits. The original joints lack those limits. |
 
-The [December 28 trials](status/evidence/r36-local-arm-bench-2026-12-27/README.md#december-28-fixed-base-screens)
-qualified **Fetch on PyBullet** and **Ginger on PyBullet and MuJoCo**.
-The local registry includes these fixed-base choices. The other attempts
-failed on Fetch roll control or Ginger finger tracking and feedback.
-Keep Isaac disabled for both pending a complete screen. Ginger's simulation adapter
+The [December 29 screens](status/evidence/r36-local-arm-bench-2026-12-27/README.md#december-29-controls-and-gui)
+cover **Ginger on PyBullet, MuJoCo and Isaac** and **Fetch on PyBullet
+and MuJoCo**. The first MuJoCo Fetch GUI repeat exceeded the 0.01 rad/s
+zero-speed limit. The revised drive passed the full MuJoCo GUI exercise.
+Ginger's simulation adapter
 estimates missing inertia tensors from the source masses and the bounding
 boxes of the collision meshes. It adds reflected inertia for light fingers
 in PyBullet and joint armature in MuJoCo. MuJoCo excludes only the adjacent
@@ -763,8 +763,8 @@ ROS_DOMAIN_ID=175 ROS_LOCALHOST_ONLY=1 MUJOCO_GL=egl \
   --output "$ROBOT_LAB_RUNTIME_ROOT/fetch-gui-$(date +%Y%m%d-%H%M%S)"
 ```
 
-For Ginger select `asset_ginger_bench` and `Left_Elbow_Z` on PyBullet or
-MuJoCo. Inspect the resolved command, elbow jog, Home and Stop in
+For Ginger select `asset_ginger_bench` and `Left_Elbow_Z` on PyBullet,
+MuJoCo or Isaac. Inspect the resolved command, elbow jog, Home and Stop in
 `report.json`. Fetch also records the start and end angles and elapsed
 time for both directions and both zero-speed intervals on every roll.
 

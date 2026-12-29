@@ -1,0 +1,942 @@
+{
+  "object": "fetch_block",
+  "support": "drop_table",
+  "home_reached": true,
+  "result": {
+    "schema": "robot_lab.pick_place_result.v1",
+    "outcome": "failed",
+    "passed": false,
+    "object_pose_reference": "source_collision_center",
+    "message": "carry: Nav2 ended with status 6. Loaded footprint retained. Restart the simulation before another fetch.",
+    "request": {
+      "object": "fetch_block",
+      "support": "drop_table",
+      "lift": 0.1,
+      "transit": "nav2",
+      "pose_source": "rgbd"
+    },
+    "object": "fetch_block",
+    "support": "drop_table",
+    "object_start": [
+      1.4500045776367188,
+      -1.7569672081663157e-06,
+      0.5749997496604919
+    ],
+    "plan": {
+      "transit": "nav2",
+      "pick_base": [
+        0.83,
+        -0.0,
+        0.0
+      ],
+      "place_base": [
+        0.45,
+        3.83,
+        1.571
+      ],
+      "place_xy": [
+        0.45,
+        4.45
+      ],
+      "pose_sources": {
+        "navigation": "truth: the object table and standoff",
+        "grasp": "rgbd: head camera estimate",
+        "place": "rgbd: grasp-time object offset carried by the measured arm",
+        "judged_by": "truth"
+      },
+      "grasp_width_m": 0.04,
+      "pick_base_measured": [
+        0.8059,
+        0.0011,
+        0.0,
+        -0.0287
+      ],
+      "carry_direct_drive": {
+        "turn_cap_rad_s": null,
+        "ramp_clock": "wall",
+        "speed_scale": 1.0,
+        "ramp_seconds": 0.0
+      },
+      "loaded_behavior_tree": "loaded_navigation_wait_and_replan.xml"
+    },
+    "stages": [
+      {
+        "phase": "to_object_arrived",
+        "final_pose": [
+          0.8058,
+          0.0011,
+          0.0,
+          -0.029
+        ]
+      },
+      {
+        "phase": "to_object",
+        "seconds": 20.22
+      },
+      {
+        "phase": "look",
+        "seconds": 10.22,
+        "head": {
+          "head_1_joint": 0.0,
+          "head_2_joint": -0.85
+        },
+        "rejected": [],
+        "position": [
+          1.4466218948364258,
+          0.0008642822504043579,
+          0.5737249696247235
+        ],
+        "orientation_wxyz": [
+          0.9999811876180728,
+          0.0,
+          0.0,
+          -0.006133873975613729
+        ],
+        "spread_m": 0.002250648576201302,
+        "position_std_bound_m": 0.011895527437331618,
+        "accepted_stamps_s": [
+          19.199999999,
+          19.399999999,
+          19.6
+        ],
+        "frames_used": 3,
+        "camera_frame": "head_front_camera_color_optical_frame",
+        "truth": [
+          1.45,
+          -0.0,
+          0.575
+        ],
+        "error_m": 0.0037,
+        "error_xyz_m": [
+          -0.0034,
+          0.0009,
+          -0.0013
+        ]
+      },
+      {
+        "phase": "look",
+        "seconds": 10.22
+      },
+      {
+        "stage": "open",
+        "seconds": 0.23,
+        "object_truth": [
+          1.45,
+          -0.0,
+          0.575
+        ],
+        "tcp_estimate": [
+          0.9956,
+          0.1837,
+          0.7732
+        ],
+        "passed": true
+      },
+      {
+        "stage": "above_object",
+        "seconds": 21.0,
+        "object_truth": [
+          1.45,
+          -0.0,
+          0.575
+        ],
+        "tcp_estimate": [
+          1.4463,
+          0.0033,
+          0.6765
+        ],
+        "passed": true,
+        "pregrasp_shift_m": 0.0,
+        "reason": ""
+      },
+      {
+        "stage": "down_to_grasp",
+        "seconds": 3.62,
+        "object_truth": [
+          1.45,
+          -0.0,
+          0.575
+        ],
+        "tcp_estimate": [
+          1.4482,
+          0.0002,
+          0.631
+        ],
+        "passed": true
+      },
+      {
+        "stage": "close",
+        "seconds": 3.4,
+        "object_truth": [
+          1.449,
+          0.0002,
+          0.575
+        ],
+        "tcp_estimate": [
+          1.447,
+          0.0006,
+          0.6282
+        ],
+        "passed": true,
+        "finger_positions": [
+          0.0209,
+          0.0189
+        ],
+        "reason": ""
+      },
+      {
+        "stage": "lift",
+        "seconds": 7.46,
+        "object_truth": [
+          1.4479,
+          0.0008,
+          0.6738
+        ],
+        "tcp_estimate": [
+          1.4464,
+          0.0008,
+          0.7273
+        ],
+        "passed": true,
+        "rise_m": 0.0988,
+        "hold_drift_m": 0.0002,
+        "reason": ""
+      },
+      {
+        "phase": "pick",
+        "seconds": 36.96
+      },
+      {
+        "phase": "passage_entry_footprint_ready",
+        "consumers": [
+          "global",
+          "local"
+        ],
+        "sim_s": 45.7,
+        "payload": "fetch_block",
+        "requested_xy_m": [
+          [
+            -0.3,
+            3.6739403974420595e-17
+          ],
+          [
+            -0.2901931944319803,
+            -0.24987421821840466
+          ],
+          [
+            -0.2813989049096895,
+            -0.27108431496743407
+          ],
+          [
+            -0.26018260033651325,
+            -0.2798636174775018
+          ],
+          [
+            -5.510910596163089e-17,
+            -0.3
+          ],
+          [
+            0.2603828723628408,
+            -0.2796789953772584
+          ],
+          [
+            0.2735900182027332,
+            -0.276609213331761
+          ],
+          [
+            0.7419453891339273,
+            -0.04669752382596893
+          ],
+          [
+            0.7563581272636877,
+            -0.031448148204724476
+          ],
+          [
+            0.7572533128454522,
+            -0.010484629415908104
+          ],
+          [
+            0.716283873854787,
+            0.11542357322798567
+          ],
+          [
+            0.7035521748293405,
+            0.1316455041624869
+          ],
+          [
+            0.13508204032109525,
+            0.4837221171374126
+          ],
+          [
+            0.12344522740134807,
+            0.48792778869075026
+          ],
+          [
+            -0.1694123201467993,
+            0.5289257477780938
+          ],
+          [
+            -0.18471264907006982,
+            0.5270700140767757
+          ],
+          [
+            -0.18559407686176996,
+            0.5267174656447728
+          ],
+          [
+            -0.20281438112492536,
+            0.5086420085894929
+          ],
+          [
+            -0.28873109176197786,
+            0.25946559793201035
+          ],
+          [
+            -0.2903696833322895,
+            0.2496759082004814
+          ]
+        ],
+        "padding_m": 0.03,
+        "generation_s": 39.2,
+        "observed": {
+          "local": {
+            "frame": "odom",
+            "stamp_s": 45.649999999,
+            "xy_m": [
+              [
+                -0.09592945128679276,
+                0.05340707674622536
+              ],
+              [
+                -0.09384855628013611,
+                -0.2566153109073639
+              ],
+              [
+                -0.0855855867266655,
+                -0.278037965297699
+              ],
+              [
+                -0.06459467858076096,
+                -0.2873433232307434
+              ],
+              [
+                0.19500523805618286,
+                -0.31395789980888367
+              ],
+              [
+                0.5157950520515442,
+                -0.3016279637813568
+              ],
+              [
+                0.5290746092796326,
+                -0.29888826608657837
+              ],
+              [
+                1.0030144453048706,
+                -0.08072063326835632
+              ],
+              [
+                1.0178028345108032,
+                -0.06583520025014877
+              ],
+              [
+                1.0192201137542725,
+                -0.044900503009557724
+              ],
+              [
+                0.9828967452049255,
+                0.14197102189064026
+              ],
+              [
+                0.9705733060836792,
+                0.15850521624088287
+              ],
+              [
+                0.41105443239212036,
+                0.5246402025222778
+              ],
+              [
+                0.39952602982521057,
+                0.5291346311569214
+              ],
+              [
+                0.04779988154768944,
+                0.5789139866828918
+              ],
+              [
+                0.032458048313856125,
+                0.577440083026886
+              ],
+              [
+                0.03156810626387596,
+                0.5771096348762512
+              ],
+              [
+                0.013902663253247738,
+                0.5594689846038818
+              ],
+              [
+                -0.07819748669862747,
+                0.31251123547554016
+              ],
+              [
+                -0.08007954806089401,
+                0.302765429019928
+              ]
+            ]
+          },
+          "global": {
+            "frame": "map",
+            "stamp_s": 45.649999999,
+            "xy_m": [
+              [
+                -0.07734904438257217,
+                0.05047952011227608
+              ],
+              [
+                -0.07682324200868607,
+                -0.25954940915107727
+              ],
+              [
+                -0.06866783648729324,
+                -0.28101325035095215
+              ],
+              [
+                -0.04772386699914932,
+                -0.29042378067970276
+              ],
+              [
+                0.21173928678035736,
+                -0.31834015250205994
+              ],
+              [
+                0.5325868725776672,
+                -0.30761945247650146
+              ],
+              [
+                0.5458800196647644,
+                -0.3049464225769043
+              ],
+              [
+                1.020908236503601,
+                -0.0891588032245636
+              ],
+              [
+                1.035771131515503,
+                -0.07434773445129395
+              ],
+              [
+                1.0372934341430664,
+                -0.05342040956020355
+              ],
+              [
+                1.0019078254699707,
+                0.13363096117973328
+              ],
+              [
+                0.9896674752235413,
+                0.15022675693035126
+              ],
+              [
+                0.43199214339256287,
+                0.5191637277603149
+              ],
+              [
+                0.4204864799976349,
+                0.5237158536911011
+              ],
+              [
+                0.06901442259550095,
+                0.5752588510513306
+              ],
+              [
+                0.053665392100811005,
+                0.5738619565963745
+              ],
+              [
+                0.05277379974722862,
+                0.5735359787940979
+              ],
+              [
+                0.035020094364881516,
+                0.5559841394424438
+              ],
+              [
+                -0.0583176352083683,
+                0.30949148535728455
+              ],
+              [
+                -0.06024856120347977,
+                0.2997552156448364
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "phase": "passage_entry_nav2",
+        "status": 4,
+        "handed_over": false,
+        "seconds": 80.58,
+        "goal": [
+          -0.286,
+          1.05,
+          1.571
+        ],
+        "truth": [
+          -0.2353,
+          1.0307,
+          1.5748
+        ],
+        "goal_error_m": 0.0538,
+        "goal_yaw_error_rad": -0.004,
+        "localization_error_m": 0.0185,
+        "localization_yaw_error_rad": 0.0134,
+        "localization_age_s": 0.42,
+        "localization_at_sample": {
+          "stamp_s": 87.4,
+          "truth_gap_s": 0.0,
+          "age_at_stop_s": 0.3,
+          "amcl": [
+            -0.23967176525745934,
+            1.0127272873229598,
+            1.588214987031784
+          ],
+          "truth": [
+            -0.23528353601153887,
+            1.0305771862254567,
+            1.5875716566908007
+          ],
+          "error_m": 0.0184,
+          "yaw_error_rad": 0.0006,
+          "travel_to_stop_m": 0.0001
+        }
+      },
+      {
+        "phase": "passage_exit_footprint_ready",
+        "consumers": [
+          "global",
+          "local"
+        ],
+        "sim_s": 87.816666666,
+        "payload": "fetch_block",
+        "requested_xy_m": [
+          [
+            -0.3,
+            3.6739403974420595e-17
+          ],
+          [
+            -0.2901931944319803,
+            -0.24987421821840466
+          ],
+          [
+            -0.2813989049096895,
+            -0.27108431496743407
+          ],
+          [
+            -0.26018260033651325,
+            -0.2798636174775018
+          ],
+          [
+            -5.510910596163089e-17,
+            -0.3
+          ],
+          [
+            0.2603828723628408,
+            -0.2796789953772584
+          ],
+          [
+            0.2735900182027332,
+            -0.276609213331761
+          ],
+          [
+            0.7419453891339273,
+            -0.04669752382596893
+          ],
+          [
+            0.7563581272636877,
+            -0.031448148204724476
+          ],
+          [
+            0.7572533128454522,
+            -0.010484629415908104
+          ],
+          [
+            0.716283873854787,
+            0.11542357322798567
+          ],
+          [
+            0.7035521748293405,
+            0.1316455041624869
+          ],
+          [
+            0.13508204032109525,
+            0.4837221171374126
+          ],
+          [
+            0.12344522740134807,
+            0.48792778869075026
+          ],
+          [
+            -0.1694123201467993,
+            0.5289257477780938
+          ],
+          [
+            -0.18471264907006982,
+            0.5270700140767757
+          ],
+          [
+            -0.18559407686176996,
+            0.5267174656447728
+          ],
+          [
+            -0.20281438112492536,
+            0.5086420085894929
+          ],
+          [
+            -0.28873109176197786,
+            0.25946559793201035
+          ],
+          [
+            -0.2903696833322895,
+            0.2496759082004814
+          ]
+        ],
+        "padding_m": 0.03,
+        "generation_s": 39.2,
+        "observed": {
+          "local": {
+            "frame": "odom",
+            "stamp_s": 87.75,
+            "xy_m": [
+              [
+                -0.2605138421058655,
+                0.702129602432251
+              ],
+              [
+                0.0493452213704586,
+                0.7124039530754089
+              ],
+              [
+                0.07054201513528824,
+                0.7212302088737488
+              ],
+              [
+                0.07928931713104248,
+                0.742459774017334
+              ],
+              [
+                0.09903313219547272,
+                1.0026724338531494
+              ],
+              [
+                0.07822877168655396,
+                1.3230242729187012
+              ],
+              [
+                0.07513906061649323,
+                1.3362268209457397
+              ],
+              [
+                -0.15547899901866913,
+                1.8042347431182861
+              ],
+              [
+                -0.17075009644031525,
+                1.818624496459961
+              ],
+              [
+                -0.19171494245529175,
+                1.8194879293441772
+              ],
+              [
+                -0.37756112217903137,
+                1.77823805809021
+              ],
+              [
+                -0.39376381039619446,
+                1.765481948852539
+              ],
+              [
+                -0.7449823617935181,
+                1.1964813470840454
+              ],
+              [
+                -0.7491704821586609,
+                1.1848381757736206
+              ],
+              [
+                -0.7896360754966736,
+                0.8319191336631775
+              ],
+              [
+                -0.787757158279419,
+                0.8166216611862183
+              ],
+              [
+                -0.7874033451080322,
+                0.8157407641410828
+              ],
+              [
+                -0.7693018913269043,
+                0.7985477447509766
+              ],
+              [
+                -0.519996166229248,
+                0.7130070328712463
+              ],
+              [
+                -0.510204017162323,
+                0.7113832235336304
+              ]
+            ]
+          },
+          "global": {
+            "frame": "map",
+            "stamp_s": 87.349999999,
+            "xy_m": [
+              [
+                -0.26387539505958557,
+                0.6794887781143188
+              ],
+              [
+                0.04565651714801788,
+                0.697044312953949
+              ],
+              [
+                0.0666399747133255,
+                0.7063664197921753
+              ],
+              [
+                0.074885793030262,
+                0.7277957201004028
+              ],
+              [
+                0.08850717544555664,
+                0.9884006381034851
+              ],
+              [
+                0.06017784774303436,
+                1.3081748485565186
+              ],
+              [
+                0.05677863210439682,
+                1.3213011026382446
+              ],
+              [
+                -0.18477745354175568,
+                1.7837584018707275
+              ],
+              [
+                -0.20038260519504547,
+                1.7977852821350098
+              ],
+              [
+                -0.2213619500398636,
+                1.798155665397644
+              ],
+              [
+                -0.4061870872974396,
+                1.752548336982727
+              ],
+              [
+                -0.4220854341983795,
+                1.739414930343628
+              ],
+              [
+                -0.7598310708999634,
+                1.1623151302337646
+              ],
+              [
+                -0.7637443542480469,
+                1.1505767107009888
+              ],
+              [
+                -0.7959024310112,
+                0.7968040108680725
+              ],
+              [
+                -0.7936644554138184,
+                0.7815549373626709
+              ],
+              [
+                -0.7932900190353394,
+                0.7806825637817383
+              ],
+              [
+                -0.7747894525527954,
+                0.7639198303222656
+              ],
+              [
+                -0.5235416889190674,
+                0.6842634081840515
+              ],
+              [
+                -0.513714075088501,
+                0.6828702092170715
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "phase": "passage_exit_nav2",
+        "status": 6,
+        "handed_over": false,
+        "seconds": 14.2,
+        "goal": [
+          -0.286,
+          3.15,
+          1.571
+        ],
+        "truth": [
+          -0.3414,
+          1.8438,
+          1.7247
+        ],
+        "goal_error_m": 1.3074,
+        "goal_yaw_error_rad": -0.1539,
+        "localization_error_m": 0.1049,
+        "localization_yaw_error_rad": -0.0034,
+        "localization_age_s": 5.03,
+        "localization_at_sample": {
+          "stamp_s": 92.599999999,
+          "truth_gap_s": 0.0,
+          "age_at_stop_s": 2.783333,
+          "amcl": [
+            -0.317561735714272,
+            1.7417062627155535,
+            1.721308381800806
+          ],
+          "truth": [
+            -0.3292018594215191,
+            1.7660647430143421,
+            1.7273271833643549
+          ],
+          "error_m": 0.027,
+          "yaw_error_rad": -0.006,
+          "travel_to_stop_m": 0.0787
+        }
+      }
+    ],
+    "mobile": true,
+    "interlock": {
+      "max_base_speed_in_arm_phases": 0.003831479394236754,
+      "max_base_turn_in_arm_phases": 0.01162731632084868,
+      "drive_ticks_with_articulation_active": 2,
+      "drive_ticks": 670
+    },
+    "transit": "nav2",
+    "pose_source": "rgbd",
+    "perceived": {
+      "position": [
+        1.4466218948364258,
+        0.0008642822504043579,
+        0.5737249696247235
+      ],
+      "orientation_wxyz": [
+        0.9999811876180728,
+        0.0,
+        0.0,
+        -0.006133873975613729
+      ],
+      "spread_m": 0.002250648576201302,
+      "position_std_bound_m": 0.011895527437331618,
+      "accepted_stamps_s": [
+        19.199999999,
+        19.399999999,
+        19.6
+      ],
+      "frames_used": 3,
+      "camera_frame": "head_front_camera_color_optical_frame",
+      "truth": [
+        1.45,
+        -0.0,
+        0.575
+      ],
+      "error_m": 0.0037,
+      "error_xyz_m": [
+        -0.0034,
+        0.0009,
+        -0.0013
+      ]
+    },
+    "phase": "carry",
+    "seconds": 174.51,
+    "plant_id": "5b8c0aa48dd248f69f567e9e99a0fe4e",
+    "model_sha256": "6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3",
+    "finished": "2026-12-29T09:46:12",
+    "interrupted_carry": {
+      "max_carry_drift_m": 0.0063970750667031425,
+      "pad_motion": null,
+      "encoder_motion": null,
+      "final_pad_load": null,
+      "contact_stamp_s": null,
+      "state_age_s": 0.06182593107223511
+    },
+    "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261229T094612_fetch_block.json"
+  },
+  "final_message": "carry: Nav2 ended with status 6. Loaded footprint retained. Restart the simulation before another fetch.",
+  "fresh_result": true,
+  "passed": false,
+  "withdrawal_verified": false,
+  "loaded_nav2_outcome": null,
+  "interlock_probe": {
+    "cmd_vel_during_arm_motion": {
+      "peak_m": 4.5071575688567905e-05,
+      "base_inhibited": true,
+      "arm_active": true,
+      "moved_m": 0.0,
+      "fresh": true
+    },
+    "arm_target_during_carry": {
+      "peak_rad": 7.745984476059675e-07,
+      "base_travel_m": 0.10208565932909752,
+      "speed_mps": 0.13473494287774754,
+      "rejected": true,
+      "fresh": true,
+      "head_moved_rad": 0.0,
+      "status_after": "rejected: Requires current plant, fresh heartbeat and stopped base"
+    }
+  },
+  "robot": "asset_pal_tiago",
+  "simulator": "isaac",
+  "map": "mobile_fetch_lab_rooms",
+  "mode": "nav",
+  "base_revision": "310fcc02b3c08e85752e09387255daaadbdb37ea",
+  "sources": {
+    "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "77d783ea1b0680786ce45c203fc7f0e3ede911cb82388f2c45a362b17d40bf9a",
+    "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "38a52ee103dcee6019682c0b9016158c3291d4123cd5cf0702aa2eb1a499c6b5",
+    "scripts/screen_local_arm_bench.py": "1f74255decd4910fae3252cb2570b6b1fa6d372ee8f1dfdef82a00bdcf94908f",
+    "src/robot_lab_bringup/scripts/urdf_pick_place.py": "b4dcaf768d12603dd939f661e190ab7ea579816420f3794f753773c3cbd435a5",
+    "src/robot_lab_robots/config/installed_overlays.yaml": "cb0b5b3c1ace8bfe2f403f2610d204614533878cfe115d0a35963be4ef05ab35",
+    "src/robot_lab_utils/robot_lab_utils/fetch_receipt.py": "bc975e22656140555a7469f404d2cb8c925cd1a04ef41fe44b02141c5d720cc1",
+    "src/robot_lab_utils/robot_lab_utils/local_arm_bench.py": "3d35a5f922cfea2d9ba3e4ef20680bb21bf421e5fe7600f9a83ba6dd06a77d61",
+    "src/robot_lab_utils/robot_lab_utils/urdf_articulation.py": "3d6ceaaae3bbd1b6bb3701693ef696cb6922f47470f2a504dcd5fd1618247055",
+    "scripts/screen_urdf_arm.py": "1bc1cde09c0c98be7a478d3bf763511f0e285e86bc28700ad91bcb83cab01c67",
+    "scripts/qualify_urdf_arm_gui.py": "2552a5e4855647603ca40323047e1d0b28b2aa750262518761ff6e84face4bbb"
+  },
+  "raw": "/workspace/molar/robot_lab_runtime/dec29-continuation/doors/tiago-isaac.json",
+  "raw_sha256": "e1b6ee930e7f22c531f0b60a16ffa52129e48457fbca0afa4af181e3331e2fe8",
+  "launch_log_sha256": "87c3bdb251d0853969e1d55f4c6df6c9d0d993df31cb5c1e310ea22982f29363",
+  "trace_samples": 288,
+  "controller_warnings": [
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "Controller patience exceeded",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "Controller patience exceeded"
+  ]
+}

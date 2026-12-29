@@ -115,9 +115,10 @@ def bench_model(kind, model):
         servo['mujoco_base_contact_exclusions'] = ['torso_lift_link']
         # The three unloaded rolls saturated or crept on MuJoCo. Model
         # reflected inertia and soften only their speed feedback there.
-        servo['mujoco_joint_armature'] = dict(zip(ROLLS, (.16, .06, .02)))
-        servo['mujoco_rate_damping_scale'] = {name: 1. / 14. for name in ROLLS}
+        servo['mujoco_joint_armature'] = dict(zip(ROLLS, (1., .06, .02)))
+        servo['mujoco_rate_damping_scale'] = dict(zip(ROLLS, (1. / 3., 1. / 14., 1. / 14.)))
         servo['isaac_joint_armature'] = {name: .01 for name in ROLLS}
         servo['isaac_rate_damping_scale'] = {name: 4. for name in ROLLS}
+        servo['isaac_zero_rate_brake'] = list(ROLLS)
     servo.update(fixed_base=True, fixed_base_height=.15, spawn_at_home=True)
     return text, servo

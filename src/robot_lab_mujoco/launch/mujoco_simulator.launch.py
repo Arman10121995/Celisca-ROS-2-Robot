@@ -218,9 +218,13 @@ def _build_mujoco_actions(context):
         except Exception:
             pass
     engine_env = {}
+    headroom = LaunchConfiguration('flex_headroom', default='false').perform(context).lower() == 'true'
     if LaunchConfiguration('static_flex_engine', default='false').perform(context).lower() == 'true':
         from robot_lab_utils.static_flex_registry import environment
         engine_env = environment(robot_name.perform(context), mujoco_xml, context.environment)
+    elif headroom:
+        raise ValueError('flex_headroom requires static_flex_engine')
+    spawner_params['flex_headroom'] = headroom
     actions.append(
         Node(
             package="robot_lab_mujoco",
@@ -297,6 +301,8 @@ def generate_launch_description():
         DeclareLaunchArgument(
             "world_flex_culling", default_value="true",
             description="Collide static world flexes only near moving geoms (same contacts, cheaper step)."),
+        DeclareLaunchArgument('flex_headroom', default_value='false', choices=['true', 'false'],
+                              description='Allow 1.05x wall-clock pacing on the private static flex engine'),
         DeclareLaunchArgument('static_flex_engine', default_value='false', choices=['true', 'false'],
                               description='Use a locally compared private engine for this static world'),
         DeclareLaunchArgument("profile_period_s", default_value="0.0",

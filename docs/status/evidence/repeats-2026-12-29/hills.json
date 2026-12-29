@@ -1,0 +1,1695 @@
+{
+  "origin": {
+    "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/revision.txt",
+    "sha256": "76f91e071fc1c19067b395bbdd77e57e2c14dbf2072ab15737fd0b76c89f8680",
+    "revision": "cd7b878a5ae042a15ae6321a1ce0a574998e0a3a",
+    "hashes": [
+      "cda96e381be446ef64d70b0fb0cfa59ab72d05de1fc80889e420d3df1f874430  src/robot_lab_navigation/launch/navigation.launch.py",
+      "a6cff1a7085c9a741a046d5dd2dec04858f879e1ba97e4c0ca605172a606fe57  src/robot_lab_bringup/launch/simulated_robot.launch.py"
+    ]
+  },
+  "on": [
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_a1_mujoco_generated_hills_seed2_run1.json",
+      "sha256": "d64d23d68da881890a3252df3637b6cfe659d944a0e25be58a53dcbd89ec5c95",
+      "run": "unitree_a1_mujoco_generated_hills_seed2_run1",
+      "seed": 2,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.174,
+          "final_yaw_error_truth_deg": 16.03
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.284,
+          "final_yaw_error_truth_deg": 11.41
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_a1_mujoco_generated_hills_seed2_run2.json",
+      "sha256": "e063bb8c084fea18fc8ebcd829581c4074b6e8eeec40442f7095c13be78009f0",
+      "run": "unitree_a1_mujoco_generated_hills_seed2_run2",
+      "seed": 2,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.117,
+          "final_yaw_error_truth_deg": 5.82
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.44,
+          "final_yaw_error_truth_deg": 20.97
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_a1_mujoco_generated_hills_seed2_run3.json",
+      "sha256": "4e3df8792449e7681b9ba6cf7f48a03d92c2deb9eb4933cdeb3cb6bad682128c",
+      "run": "unitree_a1_mujoco_generated_hills_seed2_run3",
+      "seed": 2,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.142,
+          "final_yaw_error_truth_deg": 8.36
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.172,
+          "final_yaw_error_truth_deg": 11.88
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_a1_mujoco_generated_hills_seed3_run1.json",
+      "sha256": "3da47072875f0b68094394ec60a3de9be16f0774d146478cb92c71887e0eac77",
+      "run": "unitree_a1_mujoco_generated_hills_seed3_run1",
+      "seed": 3,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.404,
+          "final_yaw_error_truth_deg": 21.19
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.03,
+          "final_yaw_error_truth_deg": 26.55
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_a1_mujoco_generated_hills_seed3_run2.json",
+      "sha256": "5db57dabdcbd7bd91e475351c01a08ca5530b38bac068be0e7b798e38791bf47",
+      "run": "unitree_a1_mujoco_generated_hills_seed3_run2",
+      "seed": 3,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.131,
+          "final_yaw_error_truth_deg": -33.94
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.173,
+          "final_yaw_error_truth_deg": -4.31
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_a1_mujoco_generated_hills_seed3_run3.json",
+      "sha256": "6b676308423d890dec0c08a7c4d0188ae5ec6693bf087f045c0a472968896ea7",
+      "run": "unitree_a1_mujoco_generated_hills_seed3_run3",
+      "seed": 3,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.184,
+          "final_yaw_error_truth_deg": 9.04
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.065,
+          "final_yaw_error_truth_deg": 23.49
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_b2_isaac_generated_hills_legged_seed2_run1.json",
+      "sha256": "9fbb5a7d1e8b4a81fec104e09d2a4f912ab17689bccfd7fd738d049ede2d46f5",
+      "run": "unitree_b2_isaac_generated_hills_legged_seed2_run1",
+      "seed": 2,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.198,
+          "final_yaw_error_truth_deg": -24.25
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.237,
+          "final_yaw_error_truth_deg": 2.14
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_b2_isaac_generated_hills_legged_seed2_run2.json",
+      "sha256": "faaf85678ad8c1ac963923e127ce427870b61a3fe6d54ed11ca0c88484d41c12",
+      "run": "unitree_b2_isaac_generated_hills_legged_seed2_run2",
+      "seed": 2,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.28,
+          "final_yaw_error_truth_deg": 16.54
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.17,
+          "final_yaw_error_truth_deg": -13.23
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_b2_isaac_generated_hills_legged_seed2_run3.json",
+      "sha256": "86a64ae8685b7d1e20062ff5313ee6c4365f00aa2873a7fcc5bca5102b702cba",
+      "run": "unitree_b2_isaac_generated_hills_legged_seed2_run3",
+      "seed": 2,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.32,
+          "final_yaw_error_truth_deg": -20.66
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.216,
+          "final_yaw_error_truth_deg": -12.48
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_b2_isaac_generated_hills_legged_seed3_run1.json",
+      "sha256": "397586251ed11b2bdf582d132e3810c54ea6bdd4b21f7c338f5bec7cb14c2bbf",
+      "run": "unitree_b2_isaac_generated_hills_legged_seed3_run1",
+      "seed": 3,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.217,
+          "final_yaw_error_truth_deg": 12.81
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.498,
+          "final_yaw_error_truth_deg": 90.72
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_b2_isaac_generated_hills_legged_seed3_run2.json",
+      "sha256": "d05c706a1b08edd7fdb1502f84c9bae02aeb49d7af0ce4cb78a0ee5ed9f9b699",
+      "run": "unitree_b2_isaac_generated_hills_legged_seed3_run2",
+      "seed": 3,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.202,
+          "final_yaw_error_truth_deg": 11.9
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.399,
+          "final_yaw_error_truth_deg": 82.83
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_b2_isaac_generated_hills_legged_seed3_run3.json",
+      "sha256": "5688a9b849d948436f68eaeb6fdf39a3060b4829ea12d40ee4c0353fb1408b73",
+      "run": "unitree_b2_isaac_generated_hills_legged_seed3_run3",
+      "seed": 3,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.201,
+          "final_yaw_error_truth_deg": 12.19
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.389,
+          "final_yaw_error_truth_deg": 108.54
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_b2_mujoco_generated_hills_legged_seed1_run1.json",
+      "sha256": "1f7eb140734de90e403e74d31ab1abe1ddcc0f15aee5c1ab4d0a1ad52432bffa",
+      "run": "unitree_b2_mujoco_generated_hills_legged_seed1_run1",
+      "seed": 1,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.129,
+          "final_yaw_error_truth_deg": -40.64
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.207,
+          "final_yaw_error_truth_deg": -15.36
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_b2_mujoco_generated_hills_legged_seed1_run2.json",
+      "sha256": "e880042b74dfa04afe8f7e8de67b32f96bea89841071eb02753f84925ff5b342",
+      "run": "unitree_b2_mujoco_generated_hills_legged_seed1_run2",
+      "seed": 1,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.084,
+          "final_yaw_error_truth_deg": -15.11
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.238,
+          "final_yaw_error_truth_deg": -27.91
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_b2_mujoco_generated_hills_legged_seed1_run3.json",
+      "sha256": "e186a5a3b2980fc34409633144c0fec488b443f443fec50ece37e822cc2500ea",
+      "run": "unitree_b2_mujoco_generated_hills_legged_seed1_run3",
+      "seed": 1,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.104,
+          "final_yaw_error_truth_deg": -38.52
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.218,
+          "final_yaw_error_truth_deg": -15.99
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_b2_mujoco_generated_hills_legged_seed2_run1.json",
+      "sha256": "aeba3d380d2b9fc5f1674291a0b77842b720920bcb93b6ec7c0752dc80bb0ca1",
+      "run": "unitree_b2_mujoco_generated_hills_legged_seed2_run1",
+      "seed": 2,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.363,
+          "final_yaw_error_truth_deg": -11.27
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.286,
+          "final_yaw_error_truth_deg": 5.25
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_b2_mujoco_generated_hills_legged_seed2_run2.json",
+      "sha256": "6f6f7a95ce09863193b5ccda8dadedfd91ed9fa16c5ea4a6bea70c88cfb87cc4",
+      "run": "unitree_b2_mujoco_generated_hills_legged_seed2_run2",
+      "seed": 2,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.291,
+          "final_yaw_error_truth_deg": 5.59
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.263,
+          "final_yaw_error_truth_deg": 15.36
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_b2_mujoco_generated_hills_legged_seed2_run3.json",
+      "sha256": "4aeeb90464aa784582e75f9ada58436e5b75d380aca395970f642de7fa49751d",
+      "run": "unitree_b2_mujoco_generated_hills_legged_seed2_run3",
+      "seed": 2,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.413,
+          "final_yaw_error_truth_deg": -8.71
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.253,
+          "final_yaw_error_truth_deg": 15.2
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_g1_29dof_isaac_generated_hills_legged_seed2_run1.json",
+      "sha256": "177c1b6fc95b2a3d9187c84de7b9875445fcf954aac8ed55261be3ea12b34130",
+      "run": "unitree_g1_29dof_isaac_generated_hills_legged_seed2_run1",
+      "seed": 2,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.174,
+          "final_yaw_error_truth_deg": -16.51
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 1.295,
+          "final_yaw_error_truth_deg": -125.16
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_g1_29dof_isaac_generated_hills_legged_seed2_run2.json",
+      "sha256": "ffa2f2c058cb6ee3a28da89c71db752774a329ca1890edb09f6ce69702e5718e",
+      "run": "unitree_g1_29dof_isaac_generated_hills_legged_seed2_run2",
+      "seed": 2,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.181,
+          "final_yaw_error_truth_deg": -19.71
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 1.241,
+          "final_yaw_error_truth_deg": -113.43
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_g1_29dof_isaac_generated_hills_legged_seed2_run3.json",
+      "sha256": "4762136d90fa57bec2fd43699acf5fe4c3cb796f51d216efa47c94a9d52e5cd0",
+      "run": "unitree_g1_29dof_isaac_generated_hills_legged_seed2_run3",
+      "seed": 2,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.299,
+          "final_yaw_error_truth_deg": -18.76
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 1.247,
+          "final_yaw_error_truth_deg": -111.65
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_g1_29dof_mujoco_generated_hills_legged_seed1_run1.json",
+      "sha256": "ad0c8aaa3e376ce5f5bcef8ff85c7f5d3d68b493fc9d4a2c2ef09575b93bb6b1",
+      "run": "unitree_g1_29dof_mujoco_generated_hills_legged_seed1_run1",
+      "seed": 1,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.065,
+          "final_yaw_error_truth_deg": -15.81
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.056,
+          "final_yaw_error_truth_deg": 19.36
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_g1_29dof_mujoco_generated_hills_legged_seed1_run2.json",
+      "sha256": "82155c7ef2b01146ad698c03b4689e7f0e3c83eb1a358e5854ee4435d5341f8d",
+      "run": "unitree_g1_29dof_mujoco_generated_hills_legged_seed1_run2",
+      "seed": 1,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.059,
+          "final_yaw_error_truth_deg": -14.91
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.045,
+          "final_yaw_error_truth_deg": -13.79
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_g1_29dof_mujoco_generated_hills_legged_seed1_run3.json",
+      "sha256": "6048a6dab0c46cb08a30e54262814a27ca2980474febfa7983b4d277dbc06a3f",
+      "run": "unitree_g1_29dof_mujoco_generated_hills_legged_seed1_run3",
+      "seed": 1,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.065,
+          "final_yaw_error_truth_deg": -15.45
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.121,
+          "final_yaw_error_truth_deg": -15.3
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_go2_mujoco_generated_hills_legged_seed3_run1.json",
+      "sha256": "7d2763d7abc019cec59c31a132cf061981b948f6e98144d618fb6bff9b2add17",
+      "run": "unitree_go2_mujoco_generated_hills_legged_seed3_run1",
+      "seed": 3,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.142,
+          "final_yaw_error_truth_deg": 24.06
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.408,
+          "final_yaw_error_truth_deg": -5.96
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_go2_mujoco_generated_hills_legged_seed3_run2.json",
+      "sha256": "e71305ccbc49cbd7940377465023ec51ec1122eab2854d60b692845ce7facab7",
+      "run": "unitree_go2_mujoco_generated_hills_legged_seed3_run2",
+      "seed": 3,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.131,
+          "final_yaw_error_truth_deg": 15.04
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.347,
+          "final_yaw_error_truth_deg": -8.49
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_go2_mujoco_generated_hills_legged_seed3_run3.json",
+      "sha256": "27c99f4367f2a517493f7a2982c7ab6c345e7b75775a7fe3c96a0f0671c5b2f9",
+      "run": "unitree_go2_mujoco_generated_hills_legged_seed3_run3",
+      "seed": 3,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.179,
+          "final_yaw_error_truth_deg": 15.38
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.351,
+          "final_yaw_error_truth_deg": -13.45
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_go2_mujoco_generated_hills_legged_seed5_run1.json",
+      "sha256": "683874a55048d53bf6e9a69c13834f062a796e6cdc8d02e97373e05faa5399fd",
+      "run": "unitree_go2_mujoco_generated_hills_legged_seed5_run1",
+      "seed": 5,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.164,
+          "final_yaw_error_truth_deg": 48.2
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.263,
+          "final_yaw_error_truth_deg": -174.27
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_go2_mujoco_generated_hills_legged_seed5_run2.json",
+      "sha256": "640fc041a8f4bcfd8d78ae441f54f490c56ee01dc52c652d616f8ed51d2d642f",
+      "run": "unitree_go2_mujoco_generated_hills_legged_seed5_run2",
+      "seed": 5,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.136,
+          "final_yaw_error_truth_deg": 26.17
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.121,
+          "final_yaw_error_truth_deg": 166.74
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/on/unitree_go2_mujoco_generated_hills_legged_seed5_run3.json",
+      "sha256": "6d8325acdd0fdeb6238c9bd1532c1c61d7558ad3fa8452e56f87d95c4e20fae4",
+      "run": "unitree_go2_mujoco_generated_hills_legged_seed5_run3",
+      "seed": 5,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.157,
+          "final_yaw_error_truth_deg": 28.72
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.232,
+          "final_yaw_error_truth_deg": -1.88
+        }
+      }
+    }
+  ],
+  "off": [
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_a1_mujoco_generated_hills_seed2_run1.json",
+      "sha256": "6cd98f65146c97dfcd9bc0c78c7c7158260cb29f765f2653bf6886d6a6703701",
+      "run": "unitree_a1_mujoco_generated_hills_seed2_run1",
+      "seed": 2,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.091,
+          "final_yaw_error_truth_deg": 11.25
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.179,
+          "final_yaw_error_truth_deg": 10.06
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_a1_mujoco_generated_hills_seed2_run2.json",
+      "sha256": "075ba57c8e0d27a6e2bf4c3af3b483fa04d6c26c800c3f6e7d6434d7888eddf6",
+      "run": "unitree_a1_mujoco_generated_hills_seed2_run2",
+      "seed": 2,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.094,
+          "final_yaw_error_truth_deg": 6.73
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.51,
+          "final_yaw_error_truth_deg": 21.11
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_a1_mujoco_generated_hills_seed2_run3.json",
+      "sha256": "1cdcaaca6eaefb473ef528a0113d44ed79a696cf0966fcb12d82b3028c0a4a74",
+      "run": "unitree_a1_mujoco_generated_hills_seed2_run3",
+      "seed": 2,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.13,
+          "final_yaw_error_truth_deg": 9.59
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.265,
+          "final_yaw_error_truth_deg": 6.5
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_a1_mujoco_generated_hills_seed3_run1.json",
+      "sha256": "6989c88a3a32c0320a7201a15a82c504cfc3b7d6640e4401a9048a4c7e540b31",
+      "run": "unitree_a1_mujoco_generated_hills_seed3_run1",
+      "seed": 3,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.548,
+          "final_yaw_error_truth_deg": 42.89
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 6.736,
+          "final_yaw_error_truth_deg": -159.47
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_a1_mujoco_generated_hills_seed3_run2.json",
+      "sha256": "8199dae141a42d75d324adc4dd488c29aa4d7388ab90455ea7f30054b3dfd924",
+      "run": "unitree_a1_mujoco_generated_hills_seed3_run2",
+      "seed": 3,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.609,
+          "final_yaw_error_truth_deg": 33.21
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 6.651,
+          "final_yaw_error_truth_deg": -171.78
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_a1_mujoco_generated_hills_seed3_run3.json",
+      "sha256": "6c38f31db1e4dc3f3aa3a88b1250b163d3069ae1614040685f37565380c46c01",
+      "run": "unitree_a1_mujoco_generated_hills_seed3_run3",
+      "seed": 3,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.703,
+          "final_yaw_error_truth_deg": 43.56
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 6.594,
+          "final_yaw_error_truth_deg": -159.76
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_b2_isaac_generated_hills_legged_seed2_run1.json",
+      "sha256": "7ad9df3fb3a7336b000d2b1e3874d1f6125717931b00fc627642381a4eddc71b",
+      "run": "unitree_b2_isaac_generated_hills_legged_seed2_run1",
+      "seed": 2,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.286,
+          "final_yaw_error_truth_deg": 16.56
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.204,
+          "final_yaw_error_truth_deg": -9.69
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_b2_isaac_generated_hills_legged_seed2_run2.json",
+      "sha256": "54a3c3d59cfa188e690c63e4d09eb8a7fdf79094086074f8b1b3597c2be8fb3e",
+      "run": "unitree_b2_isaac_generated_hills_legged_seed2_run2",
+      "seed": 2,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.315,
+          "final_yaw_error_truth_deg": 19.9
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.204,
+          "final_yaw_error_truth_deg": -14.64
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_b2_isaac_generated_hills_legged_seed2_run3.json",
+      "sha256": "7bbf457899826653906ce443dca992aa134999920c7161b4365fb17713a9e6ac",
+      "run": "unitree_b2_isaac_generated_hills_legged_seed2_run3",
+      "seed": 2,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.463,
+          "final_yaw_error_truth_deg": 10.63
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.161,
+          "final_yaw_error_truth_deg": -1.8
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_b2_isaac_generated_hills_legged_seed3_run1.json",
+      "sha256": "13b2d1438a5391575febfcb6c6fa8a5fdb65c9b98fca9d0a4c2868e9147cda67",
+      "run": "unitree_b2_isaac_generated_hills_legged_seed3_run1",
+      "seed": 3,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.255,
+          "final_yaw_error_truth_deg": 15.93
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.442,
+          "final_yaw_error_truth_deg": 89.36
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_b2_isaac_generated_hills_legged_seed3_run2.json",
+      "sha256": "3c51b33b31d9b6ae4a2f93ca2760a19ced09adf4e1f24d6b99ba51241f4be0f4",
+      "run": "unitree_b2_isaac_generated_hills_legged_seed3_run2",
+      "seed": 3,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.313,
+          "final_yaw_error_truth_deg": 13.76
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.442,
+          "final_yaw_error_truth_deg": 90.62
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_b2_isaac_generated_hills_legged_seed3_run3.json",
+      "sha256": "aad55e6c2714db168063543f2bfdef095d213566edc7628964c2f866a2afb0dd",
+      "run": "unitree_b2_isaac_generated_hills_legged_seed3_run3",
+      "seed": 3,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.333,
+          "final_yaw_error_truth_deg": 13.84
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.449,
+          "final_yaw_error_truth_deg": 93.72
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_b2_mujoco_generated_hills_legged_seed1_run1.json",
+      "sha256": "cd5622f7a30955a08db52acf5c68a385443411c76bd414c99fc6fa0eb8a5f62a",
+      "run": "unitree_b2_mujoco_generated_hills_legged_seed1_run1",
+      "seed": 1,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.166,
+          "final_yaw_error_truth_deg": -50.13
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.268,
+          "final_yaw_error_truth_deg": -12.09
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_b2_mujoco_generated_hills_legged_seed1_run2.json",
+      "sha256": "87c80c6c5ae3355f4ecbb9285da94e9513284acd3a7a6329fc95ea88915933ee",
+      "run": "unitree_b2_mujoco_generated_hills_legged_seed1_run2",
+      "seed": 1,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.115,
+          "final_yaw_error_truth_deg": -47.57
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.267,
+          "final_yaw_error_truth_deg": -16.5
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_b2_mujoco_generated_hills_legged_seed1_run3.json",
+      "sha256": "e3a820bdc82e42c0d33988838d0cefdee3b4d752e480a2dfd169936f7229ad75",
+      "run": "unitree_b2_mujoco_generated_hills_legged_seed1_run3",
+      "seed": 1,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.137,
+          "final_yaw_error_truth_deg": -37.61
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.26,
+          "final_yaw_error_truth_deg": -0.78
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_b2_mujoco_generated_hills_legged_seed2_run1.json",
+      "sha256": "03eab3892b84c847a143285208d410ccf5dd7104daf42ce2c5218ca377aed64e",
+      "run": "unitree_b2_mujoco_generated_hills_legged_seed2_run1",
+      "seed": 2,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.349,
+          "final_yaw_error_truth_deg": -34.09
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.275,
+          "final_yaw_error_truth_deg": 1.08
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_b2_mujoco_generated_hills_legged_seed2_run2.json",
+      "sha256": "cce035e55aecc0cfa4796da1b6ad102f72a5e98e82f7fa3e9034f5c94f56c46c",
+      "run": "unitree_b2_mujoco_generated_hills_legged_seed2_run2",
+      "seed": 2,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.299,
+          "final_yaw_error_truth_deg": -35.16
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.47,
+          "final_yaw_error_truth_deg": -1.88
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_b2_mujoco_generated_hills_legged_seed2_run3.json",
+      "sha256": "bba60b6b8dca91696ed836b73a401c52f8ade6caea3cc59b520308a328d84510",
+      "run": "unitree_b2_mujoco_generated_hills_legged_seed2_run3",
+      "seed": 2,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.328,
+          "final_yaw_error_truth_deg": -15.18
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.203,
+          "final_yaw_error_truth_deg": 1.95
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_g1_29dof_isaac_generated_hills_legged_seed2_run1.json",
+      "sha256": "a7faf14cdb6b624711c5744996936e9d72db504d8e3c49a937454adc1c4fc214",
+      "run": "unitree_g1_29dof_isaac_generated_hills_legged_seed2_run1",
+      "seed": 2,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.281,
+          "final_yaw_error_truth_deg": -18.78
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 1.197,
+          "final_yaw_error_truth_deg": -134.5
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_g1_29dof_isaac_generated_hills_legged_seed2_run2.json",
+      "sha256": "f5974dd3180675bdd42318bd580df6dbb9072f2207e967dbb4a8f5be36fce329",
+      "run": "unitree_g1_29dof_isaac_generated_hills_legged_seed2_run2",
+      "seed": 2,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.251,
+          "final_yaw_error_truth_deg": -19.33
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 1.383,
+          "final_yaw_error_truth_deg": -124.8
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_g1_29dof_isaac_generated_hills_legged_seed2_run3.json",
+      "sha256": "15f2142541f77375b5e72241fef29f3ba9b3480ac62984de9e1588a166a80a27",
+      "run": "unitree_g1_29dof_isaac_generated_hills_legged_seed2_run3",
+      "seed": 2,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.219,
+          "final_yaw_error_truth_deg": -16.83
+        },
+        "near_obstacle_b": {
+          "outcome": "timeout",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.958,
+          "final_yaw_error_truth_deg": -91.58
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_g1_29dof_mujoco_generated_hills_legged_seed1_run1.json",
+      "sha256": "248557aea22a101b036a4df37d5c643c5fb59839c6d98931f085802e2f481a5d",
+      "run": "unitree_g1_29dof_mujoco_generated_hills_legged_seed1_run1",
+      "seed": 1,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.096,
+          "final_yaw_error_truth_deg": -13.7
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.117,
+          "final_yaw_error_truth_deg": -16.76
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_g1_29dof_mujoco_generated_hills_legged_seed1_run2.json",
+      "sha256": "249567d8c65239ec828b8578eb03107f9af17feb3e59b8eb59ca1d86323699ec",
+      "run": "unitree_g1_29dof_mujoco_generated_hills_legged_seed1_run2",
+      "seed": 1,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.09,
+          "final_yaw_error_truth_deg": -14.48
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.188,
+          "final_yaw_error_truth_deg": -5.79
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_g1_29dof_mujoco_generated_hills_legged_seed1_run3.json",
+      "sha256": "351c31b778d662be343c21ed153b3f401a1bd16d9b23d499346c0262e247a319",
+      "run": "unitree_g1_29dof_mujoco_generated_hills_legged_seed1_run3",
+      "seed": 1,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.1,
+          "final_yaw_error_truth_deg": -14.05
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.109,
+          "final_yaw_error_truth_deg": -122.01
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_go2_mujoco_generated_hills_legged_seed3_run1.json",
+      "sha256": "7a70a933a0bd661f6ddffaf8250c4237949578c5d07dd5fabcffc77252395e68",
+      "run": "unitree_go2_mujoco_generated_hills_legged_seed3_run1",
+      "seed": 3,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.135,
+          "final_yaw_error_truth_deg": 11.79
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.49,
+          "final_yaw_error_truth_deg": -9.9
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_go2_mujoco_generated_hills_legged_seed3_run2.json",
+      "sha256": "ee3882324d2df4aacd6382ebdac6837145cf71bd00872f0c12b524a1b9470a4b",
+      "run": "unitree_go2_mujoco_generated_hills_legged_seed3_run2",
+      "seed": 3,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.167,
+          "final_yaw_error_truth_deg": 21.31
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.425,
+          "final_yaw_error_truth_deg": -10.57
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_go2_mujoco_generated_hills_legged_seed3_run3.json",
+      "sha256": "5f892656d6f1249ae5e191437e5055e3fa720c3b0bb132b97b7ed222be263f31",
+      "run": "unitree_go2_mujoco_generated_hills_legged_seed3_run3",
+      "seed": 3,
+      "passed": false,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.169,
+          "final_yaw_error_truth_deg": 18.85
+        },
+        "near_obstacle_b": {
+          "outcome": "aborted",
+          "passed": false,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.532,
+          "final_yaw_error_truth_deg": 2.9
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_go2_mujoco_generated_hills_legged_seed5_run1.json",
+      "sha256": "e8070e0344114434da60f10056f0be5d6625432b95a899e3ad54dc4d589c1da0",
+      "run": "unitree_go2_mujoco_generated_hills_legged_seed5_run1",
+      "seed": 5,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.193,
+          "final_yaw_error_truth_deg": 35.56
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.274,
+          "final_yaw_error_truth_deg": -10.66
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_go2_mujoco_generated_hills_legged_seed5_run2.json",
+      "sha256": "00c121ab190fd1822f7ed0388985a0d5e53d6ce1ba3167ef2bf0a23fcbbc43cb",
+      "run": "unitree_go2_mujoco_generated_hills_legged_seed5_run2",
+      "seed": 5,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.168,
+          "final_yaw_error_truth_deg": 24.44
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.198,
+          "final_yaw_error_truth_deg": -179.9
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v4-footprint-clearing-20261227/off/unitree_go2_mujoco_generated_hills_legged_seed5_run3.json",
+      "sha256": "68ad873875186b1853b451d7a60acfdbae778fcb95e100d0b9c4f68f6913c252",
+      "run": "unitree_go2_mujoco_generated_hills_legged_seed5_run3",
+      "seed": 5,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.142,
+          "final_yaw_error_truth_deg": 20.08
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.245,
+          "final_yaw_error_truth_deg": -7.03
+        }
+      }
+    }
+  ]
+}

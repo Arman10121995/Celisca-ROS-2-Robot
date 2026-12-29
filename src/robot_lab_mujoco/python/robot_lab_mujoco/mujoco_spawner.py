@@ -1705,6 +1705,7 @@ class MuJoCoSpawner(Node):
         # > 0: log where the physics thread spends its time every this many
         # wall seconds (P4 profiling; off by default).
         self.declare_parameter("profile_period_s", 0.0)
+        self.declare_parameter("flex_headroom", False)
         # Cast the scan and render the camera on their own thread from a
         # snapshot of the state they are due at (stamped with that time), so
         # physics keeps stepping meanwhile; false runs them on the physics
@@ -2691,6 +2692,9 @@ class MuJoCoSpawner(Node):
             1.0 / max(self._camera["rate"], 0.1) if self._camera else 0.0)
         self._last_sensor = [0.0, 0.0, 0.0]
         from robot_lab_mujoco.static_flex_step import next_deadline
+        # The optional cap changes only the sleep deadline. The model
+        # timestep, substep count, /clock and sensor intervals stay intact.
+        flex_period = self._dt / (1.05 if self.get_parameter('flex_headroom').value else 1.)
         deadline = None
         self._profile = _LoopProfile(float(self.get_parameter("profile_period_s").value), self.get_logger())
         while self._running and rclpy.ok():
@@ -2723,7 +2727,7 @@ class MuJoCoSpawner(Node):
                 if self._sim_step <= 1:
                     deadline = None
                 finished = time.monotonic()
-                deadline = next_deadline(deadline, now, finished, self._dt, self._max_catch_up_ticks)
+                deadline = next_deadline(deadline, now, finished, flex_period, self._max_catch_up_ticks)
                 if deadline > finished:
                     with self._profile.phase("sleep"):
                         time.sleep(max(0., deadline - time.monotonic()))
@@ -2984,6 +2988,8 @@ class MuJoCoSpawner(Node):
                     self.get_logger().warning(f'{exc}. Using standard mj_step.')
                 else:
                     self._profile.flex_step = self._world_step
+                    if self.get_parameter('flex_headroom').value:
+                        self.get_logger().info('Static flex pacing cap 1.05x, simulation step unchanged')
                     self.get_logger().info('Enabled experimental static world flex reuse')
         profile = getattr(self, "_profile", _NO_PROFILE)
         if culling:

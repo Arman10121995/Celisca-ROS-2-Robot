@@ -133,10 +133,17 @@ def main():
                 json.dump(dict(report, passed=False), handle, indent=1)
 
     deadline = time.monotonic() + args.ready_timeout
-    while not (state.get('initialized') and channels()) and time.monotonic() < deadline:
-        spin(0.2)
-    if not state.get('initialized'):
-        report['error'] = 'no initialized articulation state'
+    # Initializing a plant revokes any heartbeat sent during startup.
+    # Require a fresh acknowledgement before issuing the first command.
+    def ready():
+        return (state.get('initialized') and channels() and state.get('heartbeat_ready') is True
+                and command.get_subscription_count() == 1
+                and 0. <= time.monotonic() - state['state_monotonic'] < .3)
+
+    while not ready() and time.monotonic() < deadline:
+        spin(0.1)
+    if not ready():
+        report['error'] = 'no initialized articulation with a fresh heartbeat and one command subscriber'
         print(json.dumps(report, indent=1))
         return 1
     if args.expect_model_sha256:

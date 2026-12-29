@@ -158,3 +158,28 @@ Both robots made wheel contact on both maps. The CELISCA drive used
 the floor plane and never hit a flex. The hospital runs cover direct
 flex contact. Median engine step times exclude ROS, rendering and
 navigation. The full mission minimum of 1.0 RTF remains open.
+
+## December 29 moving missions above real time
+
+All four headless seed 1 Navigation runs completed cancel, resume and
+the near-obstacle goal. The [clock and mission receipts](mission-clocks-2026-12-29.json)
+include the working-tree hashes based on `310fcc02`, launch and bag
+digests, reuse counts and goal outcomes. The interval spans the first
+and last nonzero velocity commands, including intervening stops.
+
+| Robot | World | Simulated seconds | Elapsed seconds | Real-time factor |
+|---|---|---:|---:|---:|
+| Labbot | celisca_floor_1 | 61.20 | 58.332 | 1.049159 |
+| Bumperbot | celisca_floor_1 | 83.14 | 79.182 | 1.049990 |
+| Labbot | dataset_hospital | 61.52 | 58.591 | 1.049997 |
+| Bumperbot | dataset_hospital | 189.04 | 180.037 | 1.050006 |
+
+Enable `static_flex_engine:=true implicit_wheels:=true flex_headroom:=true`
+after registering the contact comparison for the selected world.
+The added option changes only the wall-time pacing cap. The simulator still
+executes each integration step and publishes the resulting simulation clock.
+All four logs confirm activation, and every run recorded growing reuse
+counts. See the [previous same-integrator contact comparisons](#december-28-contact-comparison-with-implicitfast).
+Those replays tested identical inputs across engines. They do not prove
+identical trajectories across asynchronous ROS runs. Only these two robots,
+these two maps and this headless configuration meet the measured target.

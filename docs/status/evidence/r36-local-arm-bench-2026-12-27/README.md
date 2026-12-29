@@ -46,3 +46,21 @@ The next Fetch trial adds reflected inertia on the rolls and changes
 speed feedback independently on MuJoCo and Isaac. Ginger gets reflected
 inertia and higher position gains on light Isaac fingers. Only a new
 complete screen can register a backend. The mobile bases remain fixed.
+
+## December 29 controls and GUI
+
+[Bench screens](screens-2026-12-29.json) and [GUI runs](gui-2026-12-29.json)
+cover fixed-base Display on `nav_empty` only. The GUI launches the selected
+robot, jogs the elbow, returns Home and checks Stop. Fetch also runs the
+three continuous rolls in both directions with zero-speed intervals.
+
+| Local model | MuJoCo | PyBullet | Isaac |
+|---|---|---|---|
+| Ginger | Bench and GUI passed | Bench and GUI passed | All 49 joint checks, Stop, watchdog and GUI passed |
+| Fetch | All 9 position and 3 roll checks, Stop and watchdog passed. A GUI repeat measured 0.0103 rad/s after zero speed. Revised inertia and damping then passed the full bench and GUI. | Bench and GUI passed | Position checks passed after a startup fix. A zero-speed brake reduced measured creep to at most 0.0002 rad/s. Forearm reverse reached 0.3336 rad/s for a 0.3 request. Registration stayed disabled and the GUI refused the unavailable backend. |
+
+The screen waits for acknowledgement of its heartbeat before sending
+targets. Registration preserves evidence files on the SSD and replaces
+a backend's active measurements only after a complete screen of the
+changed drive. Other qualified backend drives must still match.
+Neither bench exercises a mobile base.

@@ -1,0 +1,735 @@
+{
+  "object": "fetch_block",
+  "support": "drop_table",
+  "home_reached": true,
+  "result": {
+    "schema": "robot_lab.pick_place_result.v1",
+    "outcome": "failed",
+    "passed": false,
+    "object_pose_reference": "source_collision_center",
+    "message": "carry: Nav2 ended with status 6. Loaded footprint retained. Restart the simulation before another fetch.",
+    "request": {
+      "object": "fetch_block",
+      "support": "drop_table",
+      "lift": 0.1,
+      "transit": "nav2",
+      "pose_source": "rgbd"
+    },
+    "object": "fetch_block",
+    "support": "drop_table",
+    "object_start": [
+      1.4500091075897217,
+      3.838413249468431e-06,
+      0.5749993324279785
+    ],
+    "plan": {
+      "transit": "nav2",
+      "pick_base": [
+        0.95,
+        0.021,
+        1.571
+      ],
+      "place_base": [
+        0.429,
+        3.95,
+        -3.142
+      ],
+      "place_xy": [
+        0.45,
+        4.45
+      ],
+      "pose_sources": {
+        "navigation": "truth: the object table and standoff",
+        "grasp": "rgbd: head camera estimate",
+        "place": "rgbd: wrist camera measurement of the held object at the drop table, carried by the measured arm",
+        "judged_by": "truth"
+      },
+      "grasp_raise_m": 0.035,
+      "grasp_width_m": 0.04,
+      "pick_base_measured": [
+        0.9497,
+        0.0247,
+        0.0003,
+        1.5628
+      ],
+      "carry_direct_drive": {
+        "turn_cap_rad_s": null,
+        "ramp_clock": "wall",
+        "speed_scale": 1.0,
+        "ramp_seconds": 0.0
+      },
+      "loaded_behavior_tree": "loaded_navigation_wait_and_replan.xml"
+    },
+    "stages": [
+      {
+        "phase": "to_object_nav2",
+        "status": 5,
+        "handed_over": true,
+        "seconds": 25.06,
+        "goal": [
+          0.95,
+          -0.579,
+          1.571
+        ],
+        "truth": [
+          0.9172,
+          -0.5289,
+          -0.7085
+        ],
+        "goal_error_m": 0.0602,
+        "goal_yaw_error_rad": 2.2793,
+        "localization_error_m": 0.0074,
+        "localization_yaw_error_rad": -0.0205,
+        "localization_age_s": 0.36,
+        "localization_at_sample": {
+          "stamp_s": 16.199999999,
+          "truth_gap_s": 0.0,
+          "age_at_stop_s": 0.216667,
+          "amcl": [
+            0.9245124919363661,
+            -0.5280182150642936,
+            -0.7290282968811536
+          ],
+          "truth": [
+            0.9138524532318115,
+            -0.5260207056999207,
+            -0.7088500523140091
+          ],
+          "error_m": 0.0108,
+          "yaw_error_rad": -0.0202,
+          "travel_to_stop_m": 0.0044
+        }
+      },
+      {
+        "phase": "to_object_arrived",
+        "final_pose": [
+          0.9497,
+          0.0177,
+          0.0001,
+          1.5661
+        ]
+      },
+      {
+        "phase": "to_object",
+        "seconds": 51.75
+      },
+      {
+        "phase": "look",
+        "seconds": 10.31,
+        "head": {
+          "joint_head_pan": -1.62,
+          "joint_head_tilt": -0.99
+        },
+        "rejected": [
+          "ValueError: Visible rectangle does not match known box dimensions",
+          "ValueError: Visible rectangle does not match known box dimensions",
+          "ValueError: Visible rectangle does not match known box dimensions",
+          "ValueError: Visible rectangle does not match known box dimensions"
+        ],
+        "position": [
+          1.4485725164413452,
+          -0.0007325522601604462,
+          0.5747436246978695
+        ],
+        "orientation_wxyz": [
+          0.9997559365646662,
+          0.0,
+          0.0,
+          -0.02209224532968989
+        ],
+        "spread_m": 0.000976520291438068,
+        "position_std_bound_m": 0.0136029549349689,
+        "accepted_stamps_s": [
+          36.399999999,
+          36.6,
+          36.799999999
+        ],
+        "frames_used": 9,
+        "camera_frame": "camera_color_optical_frame",
+        "truth": [
+          1.45,
+          0.0,
+          0.575
+        ],
+        "error_m": 0.0016,
+        "error_xyz_m": [
+          -0.0014,
+          -0.0007,
+          -0.0003
+        ]
+      },
+      {
+        "phase": "look",
+        "seconds": 10.31
+      },
+      {
+        "stage": "open",
+        "seconds": 1.45,
+        "object_truth": [
+          1.45,
+          -0.0,
+          0.575
+        ],
+        "tcp_estimate": [
+          0.8557,
+          0.0043,
+          0.2359
+        ],
+        "passed": true
+      },
+      {
+        "stage": "above_object",
+        "seconds": 15.94,
+        "object_truth": [
+          1.45,
+          -0.0,
+          0.575
+        ],
+        "tcp_estimate": [
+          1.4487,
+          -0.0011,
+          0.6792
+        ],
+        "passed": true,
+        "pregrasp_shift_m": 1e-05,
+        "reason": ""
+      },
+      {
+        "stage": "down_to_grasp",
+        "seconds": 2.74,
+        "object_truth": [
+          1.45,
+          0.0,
+          0.575
+        ],
+        "tcp_estimate": [
+          1.4483,
+          -0.0009,
+          0.6192
+        ],
+        "passed": true
+      },
+      {
+        "stage": "close",
+        "seconds": 5.44,
+        "object_truth": [
+          1.4493,
+          0.0229,
+          0.5758
+        ],
+        "tcp_estimate": [
+          1.4481,
+          -0.0009,
+          0.6098
+        ],
+        "passed": true,
+        "finger_positions": [
+          0.1119
+        ],
+        "reason": ""
+      },
+      {
+        "stage": "lift",
+        "seconds": 5.82,
+        "object_truth": [
+          1.4495,
+          0.0305,
+          0.6752
+        ],
+        "tcp_estimate": [
+          1.4484,
+          -0.0008,
+          0.7097
+        ],
+        "passed": true,
+        "rise_m": 0.1002,
+        "hold_drift_m": 0.0013,
+        "reason": ""
+      },
+      {
+        "stage": "stow_for_carry",
+        "seconds": 5.06,
+        "object_truth": [
+          1.1197,
+          0.0328,
+          0.6754
+        ],
+        "tcp_estimate": [
+          1.1187,
+          0.0018,
+          0.7097
+        ],
+        "passed": true,
+        "rise_m": null,
+        "hold_drift_m": 0.0011,
+        "reason": ""
+      },
+      {
+        "phase": "pick",
+        "seconds": 36.86
+      },
+      {
+        "phase": "passage_entry_footprint_ready",
+        "consumers": [
+          "global",
+          "local"
+        ],
+        "sim_s": 66.7,
+        "payload": "fetch_block",
+        "requested_xy_m": [
+          [
+            -0.3164999765543638,
+            0.18150017393269152
+          ],
+          [
+            -0.31649995076833093,
+            -0.18049982606730752
+          ],
+          [
+            -0.31322864508276305,
+            -0.1941224852065277
+          ],
+          [
+            -0.15021257291523632,
+            -0.5139723789216925
+          ],
+          [
+            -0.14215310612739895,
+            -0.5238329019176686
+          ],
+          [
+            -0.11867647932991167,
+            -0.5424969162250826
+          ],
+          [
+            -0.1181823911045422,
+            -0.5428813734656703
+          ],
+          [
+            -0.0779830243450994,
+            -0.5734930738418332
+          ],
+          [
+            -0.059503242373734465,
+            -0.5796238855032662
+          ],
+          [
+            0.016264784889087537,
+            -0.5788544400254428
+          ],
+          [
+            0.02817434878724718,
+            -0.5762569568688891
+          ],
+          [
+            0.06673018639942736,
+            -0.5590703768059927
+          ],
+          [
+            0.08157554223836377,
+            -0.5446224019064948
+          ],
+          [
+            0.2771638597533859,
+            -0.1148050297095271
+          ],
+          [
+            0.3,
+            0.0
+          ],
+          [
+            0.27716385975338603,
+            0.11480502970952693
+          ],
+          [
+            0.21213203435596426,
+            0.21213203435596423
+          ],
+          [
+            0.11480502970952694,
+            0.27716385975338603
+          ],
+          [
+            1.8369701987210297e-17,
+            0.3
+          ],
+          [
+            -0.11480502970952691,
+            0.27716385975338603
+          ],
+          [
+            -0.28649997869132793,
+            0.2115001760696555
+          ],
+          [
+            -0.307713181501022,
+            0.20271337799419017
+          ]
+        ],
+        "padding_m": 0.01,
+        "generation_s": 54.433333333,
+        "observed": {
+          "local": {
+            "frame": "odom",
+            "stamp_s": 66.599999999,
+            "xy_m": [
+              [
+                0.7780787348747253,
+                -1.407467007637024
+              ],
+              [
+                1.1600347757339478,
+                -1.4016746282577515
+              ],
+              [
+                1.173606276512146,
+                -1.398197054862976
+              ],
+              [
+                1.4909476041793823,
+                -1.2303497791290283
+              ],
+              [
+                1.5006847381591797,
+                -1.2221417427062988
+              ],
+              [
+                1.5189906358718872,
+                -1.1983848810195923
+              ],
+              [
+                1.5193675756454468,
+                -1.1978849172592163
+              ],
+              [
+                1.5493661165237427,
+                -1.1572260856628418
+              ],
+              [
+                1.5552160739898682,
+                -1.138655424118042
+              ],
+              [
+                1.5529946088790894,
+                -1.042910099029541
+              ],
+              [
+                1.550216794013977,
+                -1.0310412645339966
+              ],
+              [
+                1.5324474573135376,
+                -0.9927504658699036
+              ],
+              [
+                1.5177761316299438,
+                -0.9781258702278137
+              ],
+              [
+                1.0850423574447632,
+                -0.7890775203704834
+              ],
+              [
+                0.9599054455757141,
+                -0.7681364417076111
+              ],
+              [
+                0.8354610800743103,
+                -0.7928624153137207
+              ],
+              [
+                0.7391313314437866,
+                -0.8593625426292419
+              ],
+              [
+                0.675582766532898,
+                -0.9576644897460938
+              ],
+              [
+                0.654490053653717,
+                -1.0728025436401367
+              ],
+              [
+                0.6793676614761353,
+                -1.2072458267211914
+              ],
+              [
+                0.7476272583007812,
+                -1.3779253959655762
+              ],
+              [
+                0.7567347288131714,
+                -1.3990029096603394
+              ]
+            ]
+          },
+          "global": {
+            "frame": "map",
+            "stamp_s": 66.299999999,
+            "xy_m": [
+              [
+                0.7636818289756775,
+                -1.402238368988037
+              ],
+              [
+                1.1456817388534546,
+                -1.4024149179458618
+              ],
+              [
+                1.1593059301376343,
+                -1.3991498947143555
+              ],
+              [
+                1.4792311191558838,
+                -1.2362816333770752
+              ],
+              [
+                1.4890953302383423,
+                -1.2282267808914185
+              ],
+              [
+                1.5077701807022095,
+                -1.2047587633132935
+              ],
+              [
+                1.5081548690795898,
+                -1.2042648792266846
+              ],
+              [
+                1.5387852191925049,
+                -1.1640796661376953
+              ],
+              [
+                1.5449244976043701,
+                -1.1456027030944824
+              ],
+              [
+                1.5441993474960327,
+                -1.0498343706130981
+              ],
+              [
+                1.54160737991333,
+                -1.0379235744476318
+              ],
+              [
+                1.5244386196136475,
+                -0.9993597865104675
+              ],
+              [
+                1.5099974870681763,
+                -0.9845077395439148
+              ],
+              [
+                1.080270528793335,
+                -0.7887207865715027
+              ],
+              [
+                0.9554761052131653,
+                -0.7658270001411438
+              ],
+              [
+                0.8306605815887451,
+                -0.7886054515838623
+              ],
+              [
+                0.7333034873008728,
+                -0.8535922765731812
+              ],
+              [
+                0.6682267189025879,
+                -0.9508892297744751
+              ],
+              [
+                0.6453375220298767,
+                -1.0656837224960327
+              ],
+              [
+                0.6681113243103027,
+                -1.2004992961883545
+              ],
+              [
+                0.7336956262588501,
+                -1.3722245693206787
+              ],
+              [
+                0.7424726486206055,
+                -1.3934417963027954
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "phase": "passage_entry_nav2",
+        "status": 6,
+        "handed_over": false,
+        "seconds": 10.26,
+        "goal": [
+          -0.54,
+          1.05,
+          1.571
+        ],
+        "truth": [
+          0.8994,
+          -0.946,
+          2.1016
+        ],
+        "goal_error_m": 2.4608,
+        "goal_yaw_error_rad": -0.5308,
+        "localization_error_m": 0.0217,
+        "localization_yaw_error_rad": -0.0423,
+        "localization_age_s": 4.9,
+        "localization_at_sample": {
+          "stamp_s": 69.599999999,
+          "truth_gap_s": 0.0,
+          "age_at_stop_s": 2.583333,
+          "amcl": [
+            0.8980102928937779,
+            -0.9676410544096365,
+            2.059303788911044
+          ],
+          "truth": [
+            0.90611332654953,
+            -0.9574569463729858,
+            2.0857267224444187
+          ],
+          "error_m": 0.013,
+          "yaw_error_rad": -0.0264,
+          "travel_to_stop_m": 0.0133
+        }
+      }
+    ],
+    "mobile": true,
+    "interlock": {
+      "max_base_speed_in_arm_phases": 0.011395059507286037,
+      "max_base_turn_in_arm_phases": 0.05714531428629521,
+      "drive_ticks_with_articulation_active": 2,
+      "drive_ticks": 432
+    },
+    "transit": "nav2",
+    "pose_source": "rgbd",
+    "perceived": {
+      "position": [
+        1.4485725164413452,
+        -0.0007325522601604462,
+        0.5747436246978695
+      ],
+      "orientation_wxyz": [
+        0.9997559365646662,
+        0.0,
+        0.0,
+        -0.02209224532968989
+      ],
+      "spread_m": 0.000976520291438068,
+      "position_std_bound_m": 0.0136029549349689,
+      "accepted_stamps_s": [
+        36.399999999,
+        36.6,
+        36.799999999
+      ],
+      "frames_used": 9,
+      "camera_frame": "camera_color_optical_frame",
+      "truth": [
+        1.45,
+        0.0,
+        0.575
+      ],
+      "error_m": 0.0016,
+      "error_xyz_m": [
+        -0.0014,
+        -0.0007,
+        -0.0003
+      ]
+    },
+    "phase": "carry",
+    "seconds": 125.99,
+    "plant_id": "7046af6d24e1456c9220b55f963da229",
+    "model_sha256": "1b29310b4b71205bc1dbce4704f0249035d31b1f66c99f5c1dc94fdef4c893f2",
+    "finished": "2026-12-29T09:42:32",
+    "interrupted_carry": {
+      "max_carry_drift_m": 0.006008567356258968,
+      "pad_motion": null,
+      "encoder_motion": null,
+      "final_pad_load": null,
+      "contact_stamp_s": null,
+      "state_age_s": 0.04235473508015275
+    },
+    "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261229T094232_fetch_block.json"
+  },
+  "final_message": "carry: Nav2 ended with status 6. Loaded footprint retained. Restart the simulation before another fetch.",
+  "fresh_result": true,
+  "passed": false,
+  "withdrawal_verified": false,
+  "loaded_nav2_outcome": null,
+  "interlock_probe": {
+    "cmd_vel_during_arm_motion": {
+      "peak_m": 0.0012991720960517671,
+      "base_inhibited": true,
+      "arm_active": true,
+      "moved_m": 0.0013,
+      "fresh": true
+    },
+    "arm_target_during_carry": {
+      "peak_rad": 4.470348358154297e-05,
+      "base_travel_m": 0.10187114163187912,
+      "speed_mps": 0.1492372373758998,
+      "rejected": true,
+      "fresh": true,
+      "head_moved_rad": 0.0,
+      "status_after": "rejected: Requires current plant, fresh heartbeat and stopped base"
+    }
+  },
+  "robot": "asset_hello_stretch3",
+  "simulator": "isaac",
+  "map": "mobile_fetch_lab_rooms",
+  "mode": "nav",
+  "base_revision": "310fcc02b3c08e85752e09387255daaadbdb37ea",
+  "sources": {
+    "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "77d783ea1b0680786ce45c203fc7f0e3ede911cb82388f2c45a362b17d40bf9a",
+    "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "38a52ee103dcee6019682c0b9016158c3291d4123cd5cf0702aa2eb1a499c6b5",
+    "scripts/screen_local_arm_bench.py": "1f74255decd4910fae3252cb2570b6b1fa6d372ee8f1dfdef82a00bdcf94908f",
+    "src/robot_lab_bringup/scripts/urdf_pick_place.py": "b4dcaf768d12603dd939f661e190ab7ea579816420f3794f753773c3cbd435a5",
+    "src/robot_lab_robots/config/installed_overlays.yaml": "cb0b5b3c1ace8bfe2f403f2610d204614533878cfe115d0a35963be4ef05ab35",
+    "src/robot_lab_utils/robot_lab_utils/fetch_receipt.py": "bc975e22656140555a7469f404d2cb8c925cd1a04ef41fe44b02141c5d720cc1",
+    "src/robot_lab_utils/robot_lab_utils/local_arm_bench.py": "3d35a5f922cfea2d9ba3e4ef20680bb21bf421e5fe7600f9a83ba6dd06a77d61",
+    "src/robot_lab_utils/robot_lab_utils/urdf_articulation.py": "3d6ceaaae3bbd1b6bb3701693ef696cb6922f47470f2a504dcd5fd1618247055",
+    "scripts/screen_urdf_arm.py": "1bc1cde09c0c98be7a478d3bf763511f0e285e86bc28700ad91bcb83cab01c67",
+    "scripts/qualify_urdf_arm_gui.py": "2552a5e4855647603ca40323047e1d0b28b2aa750262518761ff6e84face4bbb"
+  },
+  "raw": "/workspace/molar/robot_lab_runtime/dec29-continuation/doors/stretch3-isaac.json",
+  "raw_sha256": "3c99067fd35ffcdf5b28e4c75c6afcea3f87f0733543bf5f9bff07e25026754b",
+  "launch_log_sha256": "be643374af2c3bdc9bf66bd9cce50bc1d263b2f7dc990a37810c7307c98eeea2",
+  "trace_samples": 210,
+  "controller_warnings": [
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "Controller patience exceeded",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "RegulatedPurePursuitController detected collision ahead!",
+    "Controller patience exceeded"
+  ]
+}

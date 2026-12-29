@@ -17,7 +17,9 @@ NATIVE_ARM_GAINS = {
     'pro630_joint1_to_base': (25., .5),
     'pro630_joint2_to_joint1': (70., 1.2),
     'pro630_joint3_to_joint2': (40., .45),
-    'pro630_joint4_to_joint3': (8., .06),
+    # A loaded wrist deflected 0.0101 rad during can closure. Increase
+    # pitch stiffness and damping together, retaining the URDF torque cap.
+    'pro630_joint4_to_joint3': (14., .08),
     'pro630_joint5_to_joint4': (5., .035),
     'pro630_joint6_to_joint5': (2., .025),
     'pro630_gripper_controller': (6., .10),

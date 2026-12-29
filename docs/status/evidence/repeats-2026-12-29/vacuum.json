@@ -1,0 +1,900 @@
+{
+  "origin": {
+    "path": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/vacuum_walls/revision.txt",
+    "sha256": "4ccbb58a6ea5bf722908524803a85e0f52bdefe92b03a66dd46be470acd1f547",
+    "revision": "310fcc02b3c08e85752e09387255daaadbdb37ea",
+    "hashes": [
+      "f1913e1913260afae11a8c5239253354056f25b26f0df0b3898fed6af0ddaa61  src/robot_lab_utils/robot_lab_utils/gazebo_physics_world.py",
+      "434ad8456850bf4c57632b6da8ed6cb54def3be664adc518deba050937c78056  src/robot_lab_bringup/config/sim_maps.yaml",
+      "ee2a1e6bad88d997339c97cff4983fed815c2279e13770e9c86bb02b97494727  src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/mission.py",
+      "2a9275d175dcd1a4232e7f1d74bb22844ccb4f2ec5f4c161205b200600faca5c  src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/vacuum_cleaner.py"
+    ]
+  },
+  "runs": [
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/vacuum_walls/gazebo_celisca_rooms_run1.json",
+      "sha256": "dec6cd5ba92ccfabd2c4cd5404647279e0e52a16795dad261c0552c7d3d46ec9",
+      "robot": "oomwoo",
+      "simulator": "gazebo",
+      "id": "20261228-184306-2b45",
+      "mode": "rooms",
+      "map": "celisca_floor_1_furniture",
+      "coverage_pct": 59.5,
+      "final_state": "error",
+      "result": "error: Stuck (wedged under furniture?) - move the robot free and resume",
+      "final_pose": [
+        -6.1254101020313065,
+        5.521358506240173,
+        -1.306532069335329
+      ],
+      "final_truth": [
+        -6.0254588676445096,
+        5.718983714481843,
+        -0.937218174312132
+      ],
+      "events_log": [
+        {
+          "level": "info",
+          "seq": 1,
+          "t": 1798479762.3944466,
+          "text": "Dock set at the start position"
+        },
+        {
+          "level": "info",
+          "seq": 2,
+          "t": 1798479784.7903368,
+          "text": "Divided the map into 21 rooms"
+        },
+        {
+          "level": "info",
+          "seq": 3,
+          "t": 1798479786.022152,
+          "text": "Started 2 room(s) cleaning: 93 paths, about 28 min"
+        },
+        {
+          "level": "info",
+          "seq": 4,
+          "t": 1798479869.6182249,
+          "text": "Obstacle at (2.89, -0.42); going around"
+        },
+        {
+          "level": "info",
+          "seq": 5,
+          "t": 1798479932.8175242,
+          "text": "Obstacle at (0.81, 3.54); going around"
+        },
+        {
+          "level": "info",
+          "seq": 6,
+          "t": 1798479995.1435473,
+          "text": "Obstacle at (0.65, 3.28); going around"
+        },
+        {
+          "level": "info",
+          "seq": 7,
+          "t": 1798480017.571134,
+          "text": "Obstacle at (0.10, 3.22); going around"
+        },
+        {
+          "level": "info",
+          "seq": 8,
+          "t": 1798480050.0804641,
+          "text": "Obstacle at (1.62, 3.05); going around"
+        },
+        {
+          "level": "info",
+          "seq": 9,
+          "t": 1798480065.5510256,
+          "text": "Obstacle at (0.63, 3.05); going around"
+        },
+        {
+          "level": "info",
+          "seq": 10,
+          "t": 1798480088.2122407,
+          "text": "Obstacle at (1.28, 3.00); going around"
+        },
+        {
+          "level": "info",
+          "seq": 11,
+          "t": 1798480109.1366796,
+          "text": "Bump at (3.12, 2.98); going around"
+        },
+        {
+          "level": "info",
+          "seq": 12,
+          "t": 1798480109.556934,
+          "text": "Bump at (3.34, 2.94); going around"
+        },
+        {
+          "level": "info",
+          "seq": 13,
+          "t": 1798480110.6624942,
+          "text": "Bump at (3.33, 2.93); going around"
+        },
+        {
+          "level": "info",
+          "seq": 14,
+          "t": 1798480131.4938345,
+          "text": "Obstacle at (1.71, 2.84); going around"
+        },
+        {
+          "level": "info",
+          "seq": 15,
+          "t": 1798480244.9062717,
+          "text": "Obstacle at (0.18, 2.35); going around"
+        },
+        {
+          "level": "info",
+          "seq": 16,
+          "t": 1798480296.0228572,
+          "text": "Obstacle at (0.27, 1.92); going around"
+        },
+        {
+          "level": "info",
+          "seq": 17,
+          "t": 1798480343.8296819,
+          "text": "Obstacle at (0.13, 1.46); going around"
+        },
+        {
+          "level": "info",
+          "seq": 18,
+          "t": 1798480633.5014532,
+          "text": "Obstacle at (2.95, -0.33); going around"
+        },
+        {
+          "level": "info",
+          "seq": 19,
+          "t": 1798480717.4692385,
+          "text": "Stall (no progress ahead) at (-0.76, 2.69); going around"
+        },
+        {
+          "level": "info",
+          "seq": 20,
+          "t": 1798480860.4267316,
+          "text": "Bump at (-6.65, 5.74); going around"
+        },
+        {
+          "level": "info",
+          "seq": 21,
+          "t": 1798480860.7652202,
+          "text": "Bump at (-6.64, 5.74); going around"
+        },
+        {
+          "level": "info",
+          "seq": 22,
+          "t": 1798480862.7135243,
+          "text": "Bump at (-6.46, 5.77); going around"
+        },
+        {
+          "level": "info",
+          "seq": 23,
+          "t": 1798480863.6965728,
+          "text": "Bump at (-6.42, 5.77); going around"
+        },
+        {
+          "level": "info",
+          "seq": 24,
+          "t": 1798480866.726653,
+          "text": "Cliff at (-6.42, 5.79); going around"
+        },
+        {
+          "level": "warn",
+          "seq": 25,
+          "t": 1798480867.0539246,
+          "text": "Wedged: 6 bumps in 30 s; trying to back out (1/2)"
+        },
+        {
+          "level": "info",
+          "seq": 26,
+          "t": 1798480867.434267,
+          "text": "Cliff at (-6.44, 5.80); going around"
+        },
+        {
+          "level": "info",
+          "seq": 27,
+          "t": 1798480867.4351845,
+          "text": "No way to part of the floor at the moment; trying it again at the end"
+        },
+        {
+          "level": "info",
+          "seq": 28,
+          "t": 1798480868.0214453,
+          "text": "Cliff at (-6.45, 5.80); going around"
+        },
+        {
+          "level": "info",
+          "seq": 29,
+          "t": 1798480868.9223056,
+          "text": "Bump at (-6.45, 5.80); going around"
+        },
+        {
+          "level": "info",
+          "seq": 30,
+          "t": 1798480870.8813968,
+          "text": "Bump at (-6.41, 5.75); going around"
+        },
+        {
+          "level": "info",
+          "seq": 31,
+          "t": 1798480872.9262803,
+          "text": "Bump at (-6.31, 5.72); going around"
+        },
+        {
+          "level": "warn",
+          "seq": 32,
+          "t": 1798480874.7290905,
+          "text": "Wedged: 6 bumps in 30 s; trying to back out (2/2)"
+        },
+        {
+          "level": "info",
+          "seq": 33,
+          "t": 1798480879.822576,
+          "text": "Bump at (-6.17, 5.56); going around"
+        },
+        {
+          "level": "info",
+          "seq": 34,
+          "t": 1798480880.9648192,
+          "text": "Cliff at (-6.14, 5.51); going around"
+        },
+        {
+          "level": "info",
+          "seq": 35,
+          "t": 1798480881.3301017,
+          "text": "Cliff at (-6.14, 5.51); going around"
+        },
+        {
+          "level": "info",
+          "seq": 36,
+          "t": 1798480881.9559135,
+          "text": "Cliff at (-6.14, 5.51); going around"
+        },
+        {
+          "level": "info",
+          "seq": 37,
+          "t": 1798480882.3004618,
+          "text": "Cliff at (-6.14, 5.51); going around"
+        },
+        {
+          "level": "error",
+          "seq": 38,
+          "t": 1798480882.694791,
+          "text": "Stuck (wedged under furniture?) - move the robot free and resume"
+        },
+        {
+          "level": "info",
+          "seq": 39,
+          "t": 1798480912.7192028,
+          "text": "Job 20261228-184306-2b45: error: Stuck (wedged under furniture?) - move the robot free and resume, 23.1 m2 cleaned, 60% of the target"
+        }
+      ],
+      "duration_s": 1126.7
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/vacuum_walls/gazebo_celisca_rooms_run2.json",
+      "sha256": "60dde260a5c991cbc56a705bc179097c9db2f73e013bd745cb469ed5d1cc193d",
+      "robot": "oomwoo",
+      "simulator": "gazebo",
+      "id": "20261228-190240-1eb3",
+      "mode": "rooms",
+      "map": "celisca_floor_1_furniture",
+      "coverage_pct": 59.4,
+      "final_state": "error",
+      "result": "error: Stuck (wedged under furniture?) - move the robot free and resume",
+      "final_pose": [
+        -7.2433562838034415,
+        5.8268421094339615,
+        -0.2818133791785156
+      ],
+      "final_truth": [
+        -6.456630515763616,
+        6.100451744074843,
+        0.9224541997888936
+      ],
+      "events_log": [
+        {
+          "level": "info",
+          "seq": 1,
+          "t": 1798480937.378726,
+          "text": "Dock set at the start position"
+        },
+        {
+          "level": "info",
+          "seq": 2,
+          "t": 1798480959.5266206,
+          "text": "Divided the map into 21 rooms"
+        },
+        {
+          "level": "info",
+          "seq": 3,
+          "t": 1798480960.7373388,
+          "text": "Started 2 room(s) cleaning: 93 paths, about 28 min"
+        },
+        {
+          "level": "info",
+          "seq": 4,
+          "t": 1798480977.2534502,
+          "text": "Bump at (0.18, 2.33); going around"
+        },
+        {
+          "level": "info",
+          "seq": 5,
+          "t": 1798481058.6427763,
+          "text": "Obstacle at (2.95, -0.43); going around"
+        },
+        {
+          "level": "info",
+          "seq": 6,
+          "t": 1798481123.0575511,
+          "text": "Obstacle at (0.78, 3.58); going around"
+        },
+        {
+          "level": "info",
+          "seq": 7,
+          "t": 1798481150.7078323,
+          "text": "Obstacle at (0.22, 3.71); going around"
+        },
+        {
+          "level": "info",
+          "seq": 8,
+          "t": 1798481189.9525177,
+          "text": "Obstacle at (0.62, 3.30); going around"
+        },
+        {
+          "level": "info",
+          "seq": 9,
+          "t": 1798481211.6155944,
+          "text": "Obstacle at (0.21, 3.22); going around"
+        },
+        {
+          "level": "info",
+          "seq": 10,
+          "t": 1798481250.6041925,
+          "text": "Obstacle at (0.69, 3.06); going around"
+        },
+        {
+          "level": "info",
+          "seq": 11,
+          "t": 1798481273.2985365,
+          "text": "Obstacle at (1.26, 3.00); going around"
+        },
+        {
+          "level": "info",
+          "seq": 12,
+          "t": 1798481308.035407,
+          "text": "Obstacle at (1.76, 2.85); going around"
+        },
+        {
+          "level": "info",
+          "seq": 13,
+          "t": 1798481338.9198358,
+          "text": "Obstacle at (1.25, 2.74); going around"
+        },
+        {
+          "level": "info",
+          "seq": 14,
+          "t": 1798481487.846748,
+          "text": "Obstacle at (0.43, 1.93); going around"
+        },
+        {
+          "level": "info",
+          "seq": 15,
+          "t": 1798481535.0955424,
+          "text": "Obstacle at (0.14, 1.46); going around"
+        },
+        {
+          "level": "info",
+          "seq": 16,
+          "t": 1798481581.224014,
+          "text": "Obstacle at (0.07, 1.26); going around"
+        },
+        {
+          "level": "info",
+          "seq": 17,
+          "t": 1798481696.221307,
+          "text": "Obstacle at (3.20, 0.39); going around"
+        },
+        {
+          "level": "info",
+          "seq": 18,
+          "t": 1798481721.5898404,
+          "text": "Obstacle at (-0.19, 0.31); going around"
+        },
+        {
+          "level": "info",
+          "seq": 19,
+          "t": 1798481833.0578644,
+          "text": "Obstacle at (2.99, -0.35); going around"
+        },
+        {
+          "level": "info",
+          "seq": 20,
+          "t": 1798481917.3860714,
+          "text": "Stall (no progress ahead) at (-0.73, 2.68); going around"
+        },
+        {
+          "level": "info",
+          "seq": 21,
+          "t": 1798482063.5272343,
+          "text": "Cliff at (-6.65, 5.75); going around"
+        },
+        {
+          "level": "info",
+          "seq": 22,
+          "t": 1798482066.3814774,
+          "text": "Bump at (-6.70, 5.74); going around"
+        },
+        {
+          "level": "info",
+          "seq": 23,
+          "t": 1798482069.2693741,
+          "text": "Bump at (-6.64, 5.79); going around"
+        },
+        {
+          "level": "info",
+          "seq": 24,
+          "t": 1798482071.1864684,
+          "text": "Bump at (-6.67, 5.85); going around"
+        },
+        {
+          "level": "info",
+          "seq": 25,
+          "t": 1798482073.5225816,
+          "text": "Cliff at (-6.78, 5.90); going around"
+        },
+        {
+          "level": "warn",
+          "seq": 26,
+          "t": 1798482075.1460133,
+          "text": "Wedged: 6 bumps in 30 s; trying to back out (1/2)"
+        },
+        {
+          "level": "info",
+          "seq": 27,
+          "t": 1798482082.9648669,
+          "text": "Bump at (-7.22, 5.94); going around"
+        },
+        {
+          "level": "info",
+          "seq": 28,
+          "t": 1798482082.9683828,
+          "text": "No way to part of the floor at the moment; trying it again at the end"
+        },
+        {
+          "level": "info",
+          "seq": 29,
+          "t": 1798482085.833001,
+          "text": "Bump at (-7.22, 5.91); going around"
+        },
+        {
+          "level": "info",
+          "seq": 30,
+          "t": 1798482091.2947247,
+          "text": "Bump at (-7.24, 5.75); going around"
+        },
+        {
+          "level": "info",
+          "seq": 31,
+          "t": 1798482094.3649845,
+          "text": "Bump at (-7.31, 5.75); going around"
+        },
+        {
+          "level": "info",
+          "seq": 32,
+          "t": 1798482096.6950552,
+          "text": "Bump at (-7.39, 5.70); going around"
+        },
+        {
+          "level": "warn",
+          "seq": 33,
+          "t": 1798482099.1163564,
+          "text": "Wedged: 6 bumps in 30 s; trying to back out (2/2)"
+        },
+        {
+          "level": "info",
+          "seq": 34,
+          "t": 1798482110.9146056,
+          "text": "Obstacle at (-7.46, 5.68); going around"
+        },
+        {
+          "level": "info",
+          "seq": 35,
+          "t": 1798482116.6064954,
+          "text": "Obstacle at (-7.34, 5.64); going around"
+        },
+        {
+          "level": "info",
+          "seq": 36,
+          "t": 1798482118.0164769,
+          "text": "Bump at (-7.27, 5.69); going around"
+        },
+        {
+          "level": "info",
+          "seq": 37,
+          "t": 1798482119.9308345,
+          "text": "Bump at (-7.24, 5.73); going around"
+        },
+        {
+          "level": "info",
+          "seq": 38,
+          "t": 1798482121.8157914,
+          "text": "Bump at (-7.16, 5.79); going around"
+        },
+        {
+          "level": "info",
+          "seq": 39,
+          "t": 1798482123.9240696,
+          "text": "Obstacle at (-7.15, 5.79); going around"
+        },
+        {
+          "level": "info",
+          "seq": 40,
+          "t": 1798482125.1867933,
+          "text": "Bump at (-7.20, 5.81); going around"
+        },
+        {
+          "level": "info",
+          "seq": 41,
+          "t": 1798482127.0446894,
+          "text": "Bump at (-7.15, 5.90); going around"
+        },
+        {
+          "level": "info",
+          "seq": 42,
+          "t": 1798482131.4790704,
+          "text": "Obstacle at (-7.17, 5.84); going around"
+        },
+        {
+          "level": "error",
+          "seq": 43,
+          "t": 1798482132.751136,
+          "text": "Stuck (wedged under furniture?) - move the robot free and resume"
+        },
+        {
+          "level": "info",
+          "seq": 44,
+          "t": 1798482162.9006088,
+          "text": "Job 20261228-190240-1eb3: error: Stuck (wedged under furniture?) - move the robot free and resume, 23.1 m2 cleaned, 59% of the target"
+        }
+      ],
+      "duration_s": 1202.1
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/vacuum_walls/gazebo_celisca_rooms_run3.json",
+      "sha256": "66565da8c048dbee4d342fffb3b304c65520d75e57615aaeb9da0e29aed4fd48",
+      "robot": "oomwoo",
+      "simulator": "gazebo",
+      "id": "20261228-192335-2fe7",
+      "mode": "rooms",
+      "map": "celisca_floor_1_furniture",
+      "coverage_pct": 59.5,
+      "final_state": "error",
+      "result": "error: Stuck (wedged under furniture?) - move the robot free and resume",
+      "final_pose": [
+        -7.230963712638479,
+        6.2733230894000345,
+        -1.3227668808486182
+      ],
+      "final_truth": [
+        -6.54177777421837,
+        6.12368736701847,
+        0.6038692703911387
+      ],
+      "events_log": [
+        {
+          "level": "info",
+          "seq": 1,
+          "t": 1798482192.2513144,
+          "text": "Dock set at the start position"
+        },
+        {
+          "level": "info",
+          "seq": 2,
+          "t": 1798482214.3329525,
+          "text": "Divided the map into 21 rooms"
+        },
+        {
+          "level": "info",
+          "seq": 3,
+          "t": 1798482215.6221602,
+          "text": "Started 2 room(s) cleaning: 93 paths, about 28 min"
+        },
+        {
+          "level": "info",
+          "seq": 4,
+          "t": 1798482233.2576423,
+          "text": "Bump at (0.23, 2.18); going around"
+        },
+        {
+          "level": "info",
+          "seq": 5,
+          "t": 1798482313.0893993,
+          "text": "Obstacle at (2.91, -0.42); going around"
+        },
+        {
+          "level": "info",
+          "seq": 6,
+          "t": 1798482377.2383718,
+          "text": "Obstacle at (0.81, 3.55); going around"
+        },
+        {
+          "level": "info",
+          "seq": 7,
+          "t": 1798482405.2045047,
+          "text": "Obstacle at (0.28, 3.70); going around"
+        },
+        {
+          "level": "info",
+          "seq": 8,
+          "t": 1798482444.8246355,
+          "text": "Obstacle at (0.68, 3.29); going around"
+        },
+        {
+          "level": "info",
+          "seq": 9,
+          "t": 1798482465.0491498,
+          "text": "Obstacle at (0.15, 3.22); going around"
+        },
+        {
+          "level": "info",
+          "seq": 10,
+          "t": 1798482502.843739,
+          "text": "Obstacle at (0.73, 3.07); going around"
+        },
+        {
+          "level": "info",
+          "seq": 11,
+          "t": 1798482526.3680866,
+          "text": "Obstacle at (1.34, 2.98); going around"
+        },
+        {
+          "level": "info",
+          "seq": 12,
+          "t": 1798482527.4382408,
+          "text": "Obstacle at (1.33, 2.99); going around"
+        },
+        {
+          "level": "info",
+          "seq": 13,
+          "t": 1798482566.7663953,
+          "text": "Obstacle at (1.75, 2.85); going around"
+        },
+        {
+          "level": "info",
+          "seq": 14,
+          "t": 1798482726.8927248,
+          "text": "Obstacle at (0.29, 1.93); going around"
+        },
+        {
+          "level": "info",
+          "seq": 15,
+          "t": 1798482773.740982,
+          "text": "Obstacle at (0.19, 1.46); going around"
+        },
+        {
+          "level": "info",
+          "seq": 16,
+          "t": 1798482821.0549169,
+          "text": "Obstacle at (0.12, 1.26); going around"
+        },
+        {
+          "level": "info",
+          "seq": 17,
+          "t": 1798482868.2108688,
+          "text": "Obstacle at (-0.05, 0.77); going around"
+        },
+        {
+          "level": "info",
+          "seq": 18,
+          "t": 1798482917.078516,
+          "text": "Obstacle at (-0.15, 0.52); going around"
+        },
+        {
+          "level": "info",
+          "seq": 19,
+          "t": 1798482940.679371,
+          "text": "Obstacle at (3.22, 0.36); going around"
+        },
+        {
+          "level": "info",
+          "seq": 20,
+          "t": 1798483075.828004,
+          "text": "Obstacle at (2.93, -0.34); going around"
+        },
+        {
+          "level": "info",
+          "seq": 21,
+          "t": 1798483092.8158863,
+          "text": "Bump at (1.66, -0.54); going around"
+        },
+        {
+          "level": "info",
+          "seq": 22,
+          "t": 1798483166.2887714,
+          "text": "Stall (no progress ahead) at (-1.10, 2.79); going around"
+        },
+        {
+          "level": "info",
+          "seq": 23,
+          "t": 1798483309.7486799,
+          "text": "Obstacle at (-6.63, 5.77); going around"
+        },
+        {
+          "level": "info",
+          "seq": 24,
+          "t": 1798483313.5873704,
+          "text": "Obstacle at (-6.62, 5.80); going around"
+        },
+        {
+          "level": "info",
+          "seq": 25,
+          "t": 1798483316.6245766,
+          "text": "Obstacle at (-6.62, 5.82); going around"
+        },
+        {
+          "level": "warn",
+          "seq": 26,
+          "t": 1798483319.5633206,
+          "text": "Hemmed in by obstacles found on this run; forgetting those within 45 cm to get free (1/6)"
+        },
+        {
+          "level": "warn",
+          "seq": 27,
+          "t": 1798483319.854927,
+          "text": "Hemmed in by obstacles found on this run; forgetting those within 90 cm to get free (2/6)"
+        },
+        {
+          "level": "info",
+          "seq": 28,
+          "t": 1798483320.6170843,
+          "text": "Cliff at (-6.65, 5.86); going around"
+        },
+        {
+          "level": "warn",
+          "seq": 29,
+          "t": 1798483322.425362,
+          "text": "Hemmed in by obstacles found on this run; forgetting those within 135 cm to get free (3/6)"
+        },
+        {
+          "level": "info",
+          "seq": 30,
+          "t": 1798483323.0626721,
+          "text": "Cliff at (-6.70, 5.95); going around"
+        },
+        {
+          "level": "warn",
+          "seq": 31,
+          "t": 1798483324.8795576,
+          "text": "Hemmed in by obstacles found on this run; forgetting those within 180 cm to get free (4/6)"
+        },
+        {
+          "level": "info",
+          "seq": 32,
+          "t": 1798483325.1525269,
+          "text": "Bump at (-6.81, 6.02); going around"
+        },
+        {
+          "level": "info",
+          "seq": 33,
+          "t": 1798483325.1544046,
+          "text": "No way to part of the floor at the moment; trying it again at the end"
+        },
+        {
+          "level": "info",
+          "seq": 34,
+          "t": 1798483330.1806152,
+          "text": "Bump at (-6.86, 6.06); going around"
+        },
+        {
+          "level": "warn",
+          "seq": 35,
+          "t": 1798483334.7034562,
+          "text": "Hemmed in by obstacles found on this run; forgetting those within 225 cm to get free (5/6)"
+        },
+        {
+          "level": "info",
+          "seq": 36,
+          "t": 1798483335.2385998,
+          "text": "Cliff at (-6.98, 6.10); going around"
+        },
+        {
+          "level": "info",
+          "seq": 37,
+          "t": 1798485040.704015,
+          "text": "Still no way to part of the floor; forgetting the obstacles met on this run"
+        },
+        {
+          "level": "warn",
+          "seq": 38,
+          "t": 1798485040.9693892,
+          "text": "Wedged: 6 bumps in 30 s; trying to back out (1/2)"
+        },
+        {
+          "level": "info",
+          "seq": 39,
+          "t": 1798485045.9814055,
+          "text": "Bump at (-7.06, 6.16); going around"
+        },
+        {
+          "level": "info",
+          "seq": 40,
+          "t": 1798485047.9603481,
+          "text": "Cliff at (-7.00, 6.16); going around"
+        },
+        {
+          "level": "info",
+          "seq": 41,
+          "t": 1798485049.9116285,
+          "text": "Bump at (-6.92, 6.10); going around"
+        },
+        {
+          "level": "info",
+          "seq": 42,
+          "t": 1798485051.9757483,
+          "text": "Bump at (-6.84, 6.06); going around"
+        },
+        {
+          "level": "info",
+          "seq": 43,
+          "t": 1798485055.9372241,
+          "text": "Bump at (-6.92, 5.97); going around"
+        },
+        {
+          "level": "warn",
+          "seq": 44,
+          "t": 1798485057.2609155,
+          "text": "Wedged: 6 bumps in 30 s; trying to back out (2/2)"
+        },
+        {
+          "level": "info",
+          "seq": 45,
+          "t": 1798485066.0162923,
+          "text": "Bump at (-6.96, 5.94); going around"
+        },
+        {
+          "level": "info",
+          "seq": 46,
+          "t": 1798485068.5052545,
+          "text": "Bump at (-7.08, 5.99); going around"
+        },
+        {
+          "level": "info",
+          "seq": 47,
+          "t": 1798485071.1191647,
+          "text": "Bump at (-7.14, 6.07); going around"
+        },
+        {
+          "level": "info",
+          "seq": 48,
+          "t": 1798485073.4292333,
+          "text": "Obstacle at (-7.16, 6.10); going around"
+        },
+        {
+          "level": "info",
+          "seq": 49,
+          "t": 1798485075.4981093,
+          "text": "Cliff at (-7.18, 6.08); going around"
+        },
+        {
+          "level": "info",
+          "seq": 50,
+          "t": 1798485078.0087192,
+          "text": "Bump at (-7.20, 6.17); going around"
+        },
+        {
+          "level": "error",
+          "seq": 51,
+          "t": 1798485080.5235176,
+          "text": "Stuck (wedged under furniture?) - move the robot free and resume"
+        },
+        {
+          "level": "info",
+          "seq": 52,
+          "t": 1798485110.5870268,
+          "text": "Job 20261228-192335-2fe7: error: Stuck (wedged under furniture?) - move the robot free and resume, 23.2 m2 cleaned, 60% of the target"
+        }
+      ],
+      "duration_s": 2894.9
+    }
+  ]
+}

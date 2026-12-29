@@ -1,0 +1,73 @@
+{
+  "object": "fetch_block",
+  "support": "drop_table",
+  "home_reached": true,
+  "passed": false,
+  "error": "Nav2 never became active",
+  "state": {
+    "schema": "robot_lab.pick_place_state.v1",
+    "phase": "idle",
+    "stage": null,
+    "message": "Select an object and a support, then request a pick and place.",
+    "objects": [
+      "fetch_block"
+    ],
+    "supports": [
+      "cabinet",
+      "drop_table",
+      "partition_west",
+      "pickup_table",
+      "pillar"
+    ],
+    "mobile": true,
+    "pose_sources": [
+      "truth",
+      "rgbd"
+    ],
+    "nav2_available": false,
+    "rgbd_objects": [
+      "fetch_block"
+    ],
+    "pose_source": null,
+    "workcell_rgbd": false,
+    "drive_phase": null,
+    "max_carry_drift_m": null,
+    "carry_pads": null,
+    "nav2_scan": null,
+    "table_scan": null,
+    "payload_envelope": null,
+    "encoder_motion": null,
+    "requested_xy_m": null,
+    "loaded_costmaps_ready": false,
+    "pad_motion": null,
+    "approach_tf": null,
+    "restart_required": false,
+    "ready": true,
+    "feedback_blocker": "",
+    "last_completed": null,
+    "last_result": null,
+    "truth_age_s": 0.05
+  },
+  "robot": "asset_pal_tiago",
+  "simulator": "pybullet",
+  "map": "mobile_fetch_lab_rooms",
+  "mode": "nav",
+  "base_revision": "310fcc02b3c08e85752e09387255daaadbdb37ea",
+  "sources": {
+    "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "77d783ea1b0680786ce45c203fc7f0e3ede911cb82388f2c45a362b17d40bf9a",
+    "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "38a52ee103dcee6019682c0b9016158c3291d4123cd5cf0702aa2eb1a499c6b5",
+    "scripts/screen_local_arm_bench.py": "1f74255decd4910fae3252cb2570b6b1fa6d372ee8f1dfdef82a00bdcf94908f",
+    "src/robot_lab_bringup/scripts/urdf_pick_place.py": "b4dcaf768d12603dd939f661e190ab7ea579816420f3794f753773c3cbd435a5",
+    "src/robot_lab_robots/config/installed_overlays.yaml": "cb0b5b3c1ace8bfe2f403f2610d204614533878cfe115d0a35963be4ef05ab35",
+    "src/robot_lab_utils/robot_lab_utils/fetch_receipt.py": "bc975e22656140555a7469f404d2cb8c925cd1a04ef41fe44b02141c5d720cc1",
+    "src/robot_lab_utils/robot_lab_utils/local_arm_bench.py": "3d35a5f922cfea2d9ba3e4ef20680bb21bf421e5fe7600f9a83ba6dd06a77d61",
+    "src/robot_lab_utils/robot_lab_utils/urdf_articulation.py": "3d6ceaaae3bbd1b6bb3701693ef696cb6922f47470f2a504dcd5fd1618247055",
+    "scripts/screen_urdf_arm.py": "1bc1cde09c0c98be7a478d3bf763511f0e285e86bc28700ad91bcb83cab01c67",
+    "scripts/qualify_urdf_arm_gui.py": "2552a5e4855647603ca40323047e1d0b28b2aa750262518761ff6e84face4bbb"
+  },
+  "raw": "/workspace/molar/robot_lab_runtime/dec29-continuation/doors/tiago-pybullet.json",
+  "raw_sha256": "48b5ad362c569a9e82e7861c1dbd6bd92696ac11d0146c2c69cc9df3a29fa3c2",
+  "launch_log_sha256": "a5818e1979ca61936504bccf78411b1a056d044abf7acd7715a3eae1d99d0605",
+  "trace_samples": 0,
+  "controller_warnings": []
+}

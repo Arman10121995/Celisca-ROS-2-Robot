@@ -1328,11 +1328,16 @@ def test_private_engine_selection_updates_preview_and_resets_on_world_change(app
         assert app._command() and flag not in app._command()
         app.static_flex_checkbox.invoke()
         assert app._command().count(flag) == 1
+        assert 'flex_headroom:=true' not in app._command()
+        app.flex_headroom_checkbox.invoke()
+        assert app._command().count('flex_headroom:=true') == 1
         assert app._command() == shlex.split(app.command_var.get())
         app.map_var.set('nav_empty')
         app._update_from_selection()
         assert not app.static_flex_checkbox.grid_info()
         assert not app.static_flex_var.get()
+        assert not app.flex_headroom_var.get()
+        assert 'flex_headroom:=true' not in app._command()
         assert flag not in app._command()
 
 

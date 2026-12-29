@@ -104,6 +104,32 @@ def _scale_rate_drives(config):
         spec['kd'] *= scale
 
 
+class _RateBrake:
+    """Hold the observed zero-command angle against steady speed-drive creep.
+
+    Only explicitly selected velocity channels on a fixed mount participate.
+    A command revocation or stale feedback discards every previous anchor.
+    """
+    def __init__(self, config):
+        self.anchors = {}
+        self.limits = {}
+        for name in config.get('isaac_zero_rate_brake', ()):
+            joint = config['joints'].get(name, {})
+            if config.get('fixed_base') is not True or joint.get('mode') != 'velocity':
+                raise ValueError(f'Invalid Isaac fixed-base rate brake for {name}')
+            self.limits[name] = min(.10, float(joint['max_velocity']))
+
+    def apply(self, rates, positions, enabled):
+        for name, limit in self.limits.items():
+            value = positions.get(name)
+            if (not enabled or rates.get(name) != 0. or value is None or not math.isfinite(value)):
+                self.anchors.pop(name, None)
+                continue
+            anchor = self.anchors.setdefault(name, value)
+            error = math.remainder(anchor - value, math.tau)
+            rates[name] = max(-limit, min(limit, 6. * error))
+
+
 def _isaac_joint_armature(config, urdf):
     """Declared PhysX joint armature for configured articulation joints and their coupled followers, as
     mujoco_joint_armature: at most 0.01 kg m^2 on a rotary joint, and 1 kg on a slide (the UMI fingers' source
@@ -715,6 +741,10 @@ class IsaacSpawner(Node):
                     self._articulation.contract.stop('waiting for fresh simulator feedback')
                 articulation_targets = {kind: {name: value for name, value in self._articulation.contract.references.items()
                     if self._articulation.contract.joints[name]['mode'] == kind} for kind in ('position','velocity')}
+            if self._rate_brake.limits:
+                fresh = measured and now-feedback_wall <= .5 and not self._articulation.contract.holding
+                self._rate_brake.apply(articulation_targets['velocity'],
+                                       dict(zip(names, measured['jpos'])) if fresh else {}, fresh)
             if self._articulation.base_inhibited or not measured or now-feedback_wall > .5:
                 self._twist = Twist()
                 self._last_cmd_time = -math.inf
@@ -1031,6 +1061,7 @@ class IsaacSpawner(Node):
                 config = json.loads(articulation_config)
                 _scale_position_drives(config)
                 _scale_rate_drives(config)
+                self._rate_brake = _RateBrake(config)
                 self._articulation_armature = _isaac_joint_armature(config, urdf)
                 park_wheels = config.get('isaac_park_wheels', False)
                 if not isinstance(park_wheels, bool) or (park_wheels and len(self._drive.wheel_joints) != 2):

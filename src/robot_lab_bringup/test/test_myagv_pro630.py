@@ -98,6 +98,9 @@ def test_f100_experimental_workcell_screens_match_their_reports():
                 if 'camera and encoder footprint' in screen.get('task', ''):
                     from robot_lab_utils.fetch_receipt import camera_footprint_verified
                     assert report['camera_footprint_verified'] and camera_footprint_verified(result)
+                if 'encoder carry' in screen.get('task', ''):
+                    from robot_lab_utils.fetch_receipt import encoder_carry_verified
+                    assert report['encoder_carry_verified'] and encoder_carry_verified(result)
                 if 'two-table pickup' in screen.get('task', ''):
                     assert report['laser_arm_plans_verified'] and laser_arm_plans_verified(result)
                 if 'calibrated height' in screen.get('task', ''):

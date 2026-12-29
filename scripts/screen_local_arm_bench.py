@@ -118,6 +118,7 @@ def retain_trial(store, profile, evidence, receipt):
 def compatible_controller(previous, current, qualified):
     """Only unqualified simulator overrides can change underneath retained screens."""
     overrides = {'isaac_joint_armature': 'isaac', 'isaac_rate_damping_scale': 'isaac',
+                 'isaac_zero_rate_brake': 'isaac',
                  'isaac_position_gain_scale': 'isaac', 'mujoco_joint_armature': 'mujoco',
                  'mujoco_rate_damping_scale': 'mujoco'}
     if not isinstance(previous, dict) or not isinstance(current, dict):
@@ -150,12 +151,16 @@ def publish(store, kind, source, profile, evidence):
             raise ValueError('The staged controller differs from the profile to be registered')
         installed = store/'installed/robots.yaml'
         previous = yaml.safe_load(installed.read_text())['robots'].get(name)
+        changed_drive = False
         if previous:
-            if (not compatible_controller(previous.get('articulation'), profile['articulation'],
-                                          previous['supported_simulators'])
+            # This exact backend has just passed the full screen with the
+            # staged controller. Other installed drives must remain intact.
+            retained = set(previous['supported_simulators']) - {backend}
+            if (not compatible_controller(previous.get('articulation'), profile['articulation'], retained)
                     or digest(Path(previous['xacro'])) != digest(Path(profile['xacro']))):
                 raise ValueError('Refusing to overwrite an unrelated or modified bench')
-            profile['supported_simulators'] = sorted(set(previous['supported_simulators'] + profile['supported_simulators']))
+            changed_drive = not compatible_controller(previous['articulation'], profile['articulation'], [backend])
+            profile['supported_simulators'] = sorted(retained | {backend})
         model, evidence = retain_trial(store, profile, evidence, receipt)
         profile['xacro'] = str(model)
         screens = list((previous or {}).get('runtime_screens', []))
@@ -166,7 +171,10 @@ def publish(store, kind, source, profile, evidence):
         other = []
         for prior in screens:
             if prior['backend'] == backend:
-                current['reports'] = list(dict.fromkeys([*prior['reports'], *current['reports']]))
+                # Historical evidence stays in the SSD store. Only group
+                # repeats using the same controller under the active badge.
+                if not changed_drive:
+                    current['reports'] = list(dict.fromkeys([*prior['reports'], *current['reports']]))
             else:
                 other.append(prior)
         profile['runtime_screens'] = [*other, current]

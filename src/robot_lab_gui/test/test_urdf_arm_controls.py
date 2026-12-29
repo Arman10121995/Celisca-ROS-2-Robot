@@ -484,7 +484,6 @@ def test_gripper_presets_are_explicit_and_held_joints_are_excluded_from_plans(pa
     config = dict(CONFIG, planning={'joints': [J1]}, grip_presets={J2: {'open': .3, 'close': 0.}},
                   grip_joints=[J2], grip_aperture={J2: [[0., 0.], [.3, .06]]})
     panel.app._robot_config = lambda: {'articulation': config}
-    panel.joint_names = ()
     panel.rebuild()
     assert [button.cget('text') for button in panel.grip_buttons] == ['Open', 'Close']
     assert not panel.apply_grip_preset(J2, .3)
@@ -506,7 +505,6 @@ def test_gripper_presets_are_explicit_and_held_joints_are_excluded_from_plans(pa
 def test_gripper_opening_follows_a_jaw_that_closes_with_its_shaft_angle(panel, model):
     config = dict(CONFIG, planning={'joints': [J1]}, grip_joints=[J2], grip_aperture={J2: [[0., .06], [.3, 0.]]})
     panel.app._robot_config = lambda: {'articulation': config}
-    panel.joint_names = ()
     panel.rebuild()
     activate(panel, model)
     opening, _feedback, _aperture, button = panel.grip_openings[J2]

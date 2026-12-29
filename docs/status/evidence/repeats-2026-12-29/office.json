@@ -1,0 +1,377 @@
+{
+  "origin": {
+    "path": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/office_panels/revision.txt",
+    "sha256": "556c2cdd878edb8b836a6bb8de69a2cfb39bf6d366d350e4455ee420ec1d590c",
+    "revision": "310fcc02b3c08e85752e09387255daaadbdb37ea",
+    "hashes": [
+      "f779d09dcc43159d6cbb3c9f2935cc18b927374081e523623b885a90624444ba  install/robot_lab_maps/share/robot_lab_maps/maps/simple_office/maps/map.pgm",
+      "2fc56fc30bd9317d7af1056b8cfc84d7b333af66f7af21c0345177b5f722d67d  install/robot_lab_localization/share/robot_lab_localization/config/robots/bumperbot/simple_office.yaml"
+    ]
+  },
+  "runs": [
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/office_panels/gazebo_bumperbot_simple_office_seed1.json",
+      "sha256": "c587cfd0d6831bab5a138477240431b5f8ed1080e5bddc9d2bbcd14f295b1a60",
+      "run": "gazebo_bumperbot_simple_office_seed1",
+      "seed": 1,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.086,
+          "final_yaw_error_truth_deg": -2.33
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.054,
+          "final_yaw_error_truth_deg": -1.11
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/office_panels/gazebo_bumperbot_simple_office_seed2.json",
+      "sha256": "fde42ea114ba663e5d0e08f01413ff40d8c2441a87537d287e083d2deefdd2a9",
+      "run": "gazebo_bumperbot_simple_office_seed2",
+      "seed": 2,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.097,
+          "final_yaw_error_truth_deg": -2.0
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.108,
+          "final_yaw_error_truth_deg": -0.29
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/office_panels/gazebo_bumperbot_simple_office_seed3.json",
+      "sha256": "42ee7f8ed2e30a8b5ec0586cdd09a1622ce92e66c386213fec57dd1ce3e38ae5",
+      "run": "gazebo_bumperbot_simple_office_seed3",
+      "seed": 3,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.068,
+          "final_yaw_error_truth_deg": 1.08
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.073,
+          "final_yaw_error_truth_deg": -1.1
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/office_panels/gazebo_bumperbot_simple_office_seed4.json",
+      "sha256": "713d4683c24b6cf6d106a43d1cbfeba3c31ff1eb840ae78cc52a474a466a2ed0",
+      "run": "gazebo_bumperbot_simple_office_seed4",
+      "seed": 4,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.057,
+          "final_yaw_error_truth_deg": 0.78
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.085,
+          "final_yaw_error_truth_deg": -0.47
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/office_panels/gazebo_bumperbot_simple_office_seed5.json",
+      "sha256": "ea073cd59ae669e8e704efcf6c1502b99331299e77541d8a24e821fb8f01eb95",
+      "run": "gazebo_bumperbot_simple_office_seed5",
+      "seed": 5,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.012,
+          "final_yaw_error_truth_deg": -0.82
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.121,
+          "final_yaw_error_truth_deg": 1.27
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/office_panels/gazebo_bumperbot_simple_office_seed6.json",
+      "sha256": "8217ff33992cfddc3ebed354b316b93a35dcc0953d887de35c69ba441e151af5",
+      "run": "gazebo_bumperbot_simple_office_seed6",
+      "seed": 6,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.072,
+          "final_yaw_error_truth_deg": -0.42
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.059,
+          "final_yaw_error_truth_deg": -1.47
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/office_panels/isaac_bumperbot_simple_office_seed1.json",
+      "sha256": "a4fa0e7e1cea54a5b88520c2c031287e76f074f71810bfdd9ef72d9456c9c62a",
+      "run": "isaac_bumperbot_simple_office_seed1",
+      "seed": 1,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.093,
+          "final_yaw_error_truth_deg": -0.98
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.056,
+          "final_yaw_error_truth_deg": -0.27
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/office_panels/isaac_bumperbot_simple_office_seed2.json",
+      "sha256": "353e882dde374474b90824da30722f333fda945e880e07bbf3d0eacd83788d16",
+      "run": "isaac_bumperbot_simple_office_seed2",
+      "seed": 2,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.069,
+          "final_yaw_error_truth_deg": -1.72
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.109,
+          "final_yaw_error_truth_deg": -0.65
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/office_panels/isaac_bumperbot_simple_office_seed3.json",
+      "sha256": "9b25dd58684eb7a998cfc077eebd2b74b6883c583ea3f12b373f42ff1728be03",
+      "run": "isaac_bumperbot_simple_office_seed3",
+      "seed": 3,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.072,
+          "final_yaw_error_truth_deg": 0.52
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.091,
+          "final_yaw_error_truth_deg": -1.31
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/office_panels/mujoco_bumperbot_simple_office_seed1.json",
+      "sha256": "f310655a87388cd0e5085d9893f433a896535ebbe90942588a195eea35b54860",
+      "run": "mujoco_bumperbot_simple_office_seed1",
+      "seed": 1,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.128,
+          "final_yaw_error_truth_deg": -2.4
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.077,
+          "final_yaw_error_truth_deg": -0.66
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/office_panels/mujoco_bumperbot_simple_office_seed2.json",
+      "sha256": "0bcd251b5fab6cfc70327e956353b0b7119f346876a25d115a545eee01c41485",
+      "run": "mujoco_bumperbot_simple_office_seed2",
+      "seed": 2,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.157,
+          "final_yaw_error_truth_deg": -2.68
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.097,
+          "final_yaw_error_truth_deg": 1.58
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/office_panels/mujoco_bumperbot_simple_office_seed3.json",
+      "sha256": "a34c8842c8072326cc894cc24d90ae26f68b27da4ee77f514948f3e1a217d9a6",
+      "run": "mujoco_bumperbot_simple_office_seed3",
+      "seed": 3,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.033,
+          "final_yaw_error_truth_deg": 1.93
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.094,
+          "final_yaw_error_truth_deg": -0.95
+        }
+      }
+    },
+    {
+      "path": "/workspace/molar/robot_lab_runtime/v13-failing-cells-20261226/office_panels/pybullet_bumperbot_simple_office_seed1.json",
+      "sha256": "664cac6ec7799acdc19e0c0ec1eff4651f33d2b54fab96ba5ad952e47660355c",
+      "run": "pybullet_bumperbot_simple_office_seed1",
+      "seed": 1,
+      "passed": true,
+      "steps": {
+        "cancel_a": {
+          "outcome": "canceled",
+          "passed": true,
+          "stopped": true
+        },
+        "resume_a": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.017,
+          "final_yaw_error_truth_deg": 0.99
+        },
+        "near_obstacle_b": {
+          "outcome": "succeeded",
+          "passed": true,
+          "settled_sim_second": true,
+          "final_error_truth_m": 0.109,
+          "final_yaw_error_truth_deg": 0.72
+        }
+      }
+    }
+  ]
+}

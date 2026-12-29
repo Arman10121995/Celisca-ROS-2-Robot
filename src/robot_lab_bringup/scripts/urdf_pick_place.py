@@ -241,6 +241,44 @@ def _drive_footprint(obstacle):
                (*footprint, obstacle.size[2]))
 
 
+def partition_transit(boxes, start, end, clearance, footprint=None):
+    """Align before the two-room opening and finish crossing before turning.
+
+    Only the named opposing partition panels define this corridor. Both
+    staging poses are full Nav2 goals with the loaded costmaps active.
+    """
+    sides = {b.name: b for b in boxes if b.name in ('partition_west', 'partition_east')}
+    if len(sides) != 2:
+        return []
+    west, east = sides['partition_west'], sides['partition_east']
+    if (abs(west.position[1] - east.position[1]) > .001
+            or any(abs(panel.rotation()[0, 0]) < .99999 for panel in (west, east))):
+        return []
+    y = west.position[1]
+    if (start[1] - y) * (end[1] - y) >= 0.:
+        return []
+    left, right = west.position[0] + west.size[0] / 2., east.position[0] - east.size[0] / 2.
+    if left >= right:
+        raise ValueError('The partition has no open passage')
+    x = (left + right) / 2.
+    gap = max(1., clearance + .15) + max(west.size[1], east.size[1]) / 2.
+    sign = 1 if end[1] > start[1] else -1
+    if min(abs(start[1] - y), abs(end[1] - y)) < gap:
+        return []
+    # Centre the actual loaded hull. A side-mounted arm can extend well
+    # beyond the base on just one side (TIAGo reached +0.529 and -0.300 m).
+    # At heading +/- pi/2 a point's world x is base_x - sign * local_y.
+    if footprint is not None:
+        lateral = [float(point[1]) for point in footprint]
+        if len(lateral) < 3 or not all(math.isfinite(v) for v in lateral):
+            raise ValueError('Invalid loaded footprint at the passage')
+        if max(lateral) - min(lateral) >= right - left:
+            raise ValueError('Loaded footprint is too wide for the passage')
+        x += sign * (max(lateral) + min(lateral)) / 2.
+    return [dict(x=x, y=y + sign * offset, yaw=sign * math.pi / 2., nav2=True, passage=label)
+            for offset, label in ((-gap, 'entry'), (gap, 'exit'))]
+
+
 class PickPlace(Node):
     steady_command_timer = False
     workcell_rgbd = False
@@ -359,6 +397,10 @@ class PickPlace(Node):
                 raise ValueError('Live grasp alignment tolerance must be between 0.5 and 2 mm')
             speed_scale = float(self.mobile.get('carry_drive_speed_scale', 1.0))
             ramp_seconds = float(self.mobile.get('carry_drive_ramp_seconds', 0.0))
+            caps = self.mobile.get('loaded_turn_cap_by_object', {})
+            if not isinstance(caps, dict) or any(type(v) not in (int, float) or not 0. < v <= TURN_SPEED
+                                                 for v in caps.values()):
+                raise ValueError('Loaded turn limits must be positive and within the drive turn limit')
             dock_speed_floor = float(self.mobile.get('dock_linear_speed_floor_mps', 0.0))
             if not 0.0 < speed_scale <= 1.0 or not math.isfinite(ramp_seconds) or ramp_seconds < 0.0:
                 raise ValueError('Loaded direct drive requires a speed scale in (0, 1] and a nonnegative ramp')
@@ -1182,11 +1224,33 @@ class PickPlace(Node):
             points.append(out)
         transit_from = points[-1]
         nav2 = task.get('transit') == 'nav2' and math.hypot(pre[0] - transit_from[0], pre[1] - transit_from[1]) >= NAV2_MIN_LEG
+        boxes = task.get('drive_obstacles', self.drive_obstacles)
+        if nav2 and back_off:
+            # Preflight precedes grasp. Recompute the route after lift with
+            # the same full polygon that was requested from both costmaps.
+            footprint = None
+            if getattr(self, 'carried_footprint', None) is not None:
+                footprint = self.footprint_receipts.requested
+            passage = partition_transit(boxes, transit_from, pre, clearance, footprint)
+            if passage and self.mobile.get('optimize_side_turn') is True:
+                # A stowed side arm still sweeps past the pickup table.
+                # Search only along the checked reverse leg, stopping before
+                # the opposite wall. Keep the shortest distance on ties.
+                best, _ = segment_clearance(boxes, out, out)
+                for i in range(1, 11):
+                    candidate = (out[0] - .02 * i * math.cos(start[3]),
+                                 out[1] - .02 * i * math.sin(start[3]))
+                    room, _ = segment_clearance(boxes, candidate, candidate)
+                    if room > best and segment_clearance(boxes, out, candidate)[0] >= self.mobile['base_radius']:
+                        best = room
+                        points[-1] = candidate
+                        waypoints[-1].update(x=candidate[0], y=candidate[1])
+            waypoints.extend(passage)
+            points.extend((p['x'], p['y']) for p in passage)
         waypoints += [dict(x=pre[0], y=pre[1], yaw=yaw, nav2=True) if nav2 else dict(x=pre[0], y=pre[1]),
                       dict(x=x, y=y, yaw=yaw)]
         points.append(pre)
         points.append((x, y))
-        boxes = task.get('drive_obstacles', self.drive_obstacles)
         # Legs between turns keep ``clearance`` (the carried arm's sweep). The
         # straight back-off and the last leg in run along the arm, which stays
         # over the table, so they keep the base's own clearance.
@@ -1253,7 +1317,11 @@ class PickPlace(Node):
             task['plan']['place_xy'] = [round(v, 3) for v in xy]
             phase['sim_ramp'] = bool(self.steady_command_timer and task.get('transit') == 'nav2'
                                      and phase['started_sim'] > 0.)
+            cap = self.mobile.get('loaded_turn_cap_by_object', {}).get(task.get('object'))
+            if cap and task.get('transit') == 'nav2':
+                phase['loaded_turn_cap'] = cap
             task['plan']['carry_direct_drive'] = dict(
+                turn_cap_rad_s=phase.get('loaded_turn_cap'),
                 ramp_clock='simulation' if phase['sim_ramp'] else 'wall',
                 speed_scale=self.mobile.get('carry_drive_speed_scale', 1.0),
                 ramp_seconds=self.mobile.get('carry_drive_ramp_seconds', 0.0))
@@ -2009,6 +2077,18 @@ class PickPlace(Node):
             return self._finish('failed', 'articulation state stale or faulted: %s' % (
                 self.state.get('fault') or self.state.get('status')))
         if _now() - self.truth_at > STATE_STALE or task['object'] not in self.truth:
+            # When the workcell cameras subscribe, Gazebo can briefly lag
+            # publishing model poses. Stay parked with no arm command and
+            # discard buffered images until a new pose arrives.
+            phase = task['phases'][task['phase_index']]
+            if (self.mobile and self.workcell_rgbd and phase['kind'] == 'look'
+                    and _now() - phase['started'] < 3. and max(self.base_twist) < STILL_SPEED
+                    and _now() - self.base_at <= STATE_STALE):
+                self.camera.clear()
+                phase['estimates'] = []
+                phase['settled'] = None
+                self.message = 'Parked while waiting for fresh object feedback.'
+                return self._twist(0., 0.)
             return self._finish('failed', 'Selected object pose is unavailable or stale')
         if obstacle := self._moved_compound(task):
             return self._finish('failed', f'Loose compound obstacle {obstacle} moved or lost feedback')
@@ -2489,6 +2569,11 @@ class PickPlace(Node):
             return self._twist(0.0, 0.0)
         scale = self.mobile.get('carry_drive_speed_scale', 1.0)
         ramp = self.mobile.get('carry_drive_ramp_seconds', 0.0)
+        # Limit only the loaded turn during the post-Nav2 approach. Keep
+        # translation, minimum docking speed and immediate Stop independent.
+        if 'loaded_turn_cap' in phase:
+            limit = phase['loaded_turn_cap'] / scale
+            angular = max(-limit, min(limit, angular))
         if ramp == 0.:
             return self._twist(scale * linear, scale * angular, vy=scale * vy)
         # Renew commands on the steady timer but bound acceleration by
@@ -2534,7 +2619,8 @@ class PickPlace(Node):
             if not phase.get('carrying'):
                 self._set_footprint(None)
             goal = self.nav_action.Goal()
-            if phase.get('carrying') and (getattr(self, 'mobile', None) or {}).get('loaded_wait_and_replan'):
+            if phase.get('carrying') and (target.get('passage') or
+                                          (getattr(self, 'mobile', None) or {}).get('loaded_wait_and_replan')):
                 from ament_index_python.packages import get_package_share_directory
                 tree = (Path(get_package_share_directory('robot_lab_navigation')) /
                         'behavior_tree' / 'loaded_navigation_wait_and_replan.xml')
@@ -2550,9 +2636,10 @@ class PickPlace(Node):
             self.nav_plan = None
             phase['nav_goal'] = dict(sent=_now(), future=self.nav_client.send_goal_async(goal), result=None)
             if phase.get('carrying'):
-                ready = dict(phase=phase['name'] + '_footprint_ready',
+                leg = target.get('passage')
+                ready = dict(phase=('passage_' + leg if leg else phase['name']) + '_footprint_ready',
                              consumers=sorted(self.footprint_receipts.received), sim_s=self._sim_seconds())
-                if envelope:
+                if envelope or leg:
                     ready.update(payload=self.footprint_receipts.payload,
                                  requested_xy_m=self.footprint_receipts.requested.tolist(),
                                  padding_m=self.footprint_receipts.padding,
@@ -2569,7 +2656,7 @@ class PickPlace(Node):
         now = _now()
         located = self.amcl_pose is not None and now-self.amcl_at < 2.0
         near_standoff = located and math.hypot(self.amcl_pose[0]-target['x'], self.amcl_pose[1]-target['y']) < NAV2_HANDOFF
-        if near_standoff and nav.get('handle') and not nav['result'].done():
+        if near_standoff and not target.get('passage') and nav.get('handle') and not nav['result'].done():
             nav.setdefault('handoff_requested', now)
         handed_over = 'handoff_requested' in nav
         status = self._nav_status(nav, cancel=handed_over)
@@ -2589,7 +2676,8 @@ class PickPlace(Node):
                     self._finish('failed', 'Base did not settle after Nav2 released the action')
                 return
         x, y, _z, yaw = self.base_pose
-        entry = dict(phase=phase['name'] + '_nav2', status=status, handed_over=handed_over,
+        label = 'passage_' + target['passage'] if target.get('passage') else phase['name']
+        entry = dict(phase=label + '_nav2', status=status, handed_over=handed_over,
                      seconds=round(_now() - nav['sent'], 2),
                      goal=[round(target['x'], 3), round(target['y'], 3), round(target['yaw'], 3)],
                      truth=[round(x, 4), round(y, 4), round(yaw, 4)],

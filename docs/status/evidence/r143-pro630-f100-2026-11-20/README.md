@@ -1602,3 +1602,30 @@ left and right pad frames. Gazebo closed at 1.704 and 1.715 N, then lost
 the right pad despite the 0.10 rad/s lift cap. The next trial will hold
 the last waypoint on the first dropout and try a 2 N bilateral close.
 The original contact timeout still applies.
+
+## Short can with encoder monitoring on December 28 and 29
+
+All four runs selected `asset_elephant_myagv_pro_pro630_f100` on
+`mobile_fetch_lab_f100_can_walled` through the GUI with RGB-D, using
+`fetch_can` and `drop_table`. The records include the working tree
+source hashes based on `310fcc02` and the raw SSD report hashes.
+
+| Backend and mode | Observed outcome |
+|---|---|
+| [MuJoCo Navigation](mujoco-nav-can8-2026-12-28.json) | Delivered and withdrew in 218.32 s. Both costmaps acknowledged the camera and encoder polygon. The encoder estimate moved at most 3.19 mm across 1,565 samples. The separate timing helper failed, so timings here use the task receipt. |
+| [PyBullet Navigation](pybullet-nav-can4-2026-12-28.json) | Stopped after handoff at 31.9 mm of predicted movement against a 30 mm limit. The earlier completed run predates this check. Direct loaded turns for this can now have a 0.095 rad/s cap. |
+| [Gazebo Display](gazebo-display-can7-2026-12-28.json) | Lost pose feedback during observation. The camera can now wait up to three seconds for a fresh observation with the base stopped. |
+| [Gazebo Display repeat](gazebo-display-can8-2026-12-29.json) | Timed out closing the jaws. Joint 4 was 0.0101 rad from target. Both final pad readings were zero. The next wrist tuning increases stiffness and damping within the existing torque cap. |
+
+For a loaded run, check `encoder_carry_verified` in addition to
+`camera_footprint_verified`, laser alignment, placement and withdrawal.
+Encoder motion measures the gripper transform. It cannot detect all
+object slip. The simulator object check remains independent.
+
+### December 29 lift repeats
+
+The [PyBullet repeat](pybullet-nav-can5-2026-12-29.json) stopped at
+39.4 mm of lift against the 40 mm minimum. It never tested the new
+loaded turn limit. [Gazebo](gazebo-display-can9-2026-12-29.json)
+completed closure with 2.64 N on both pads after wrist tuning, then
+lost bilateral contact during lift. Neither completed delivery.

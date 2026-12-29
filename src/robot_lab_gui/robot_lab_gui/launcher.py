@@ -560,6 +560,7 @@ class SimulationLauncherGui(tk.Tk):
         self.experimental_assets_var = tk.BooleanVar(value=False)
         self.static_flex_var = tk.BooleanVar(value=False)
         self.implicit_wheels_var = tk.BooleanVar(value=False)
+        self.flex_headroom_var = tk.BooleanVar(value=False)
         self.native_task_var = tk.StringVar(value='display')
         self.px4_camera_var = tk.BooleanVar(value=False)
         self.aerial_mapping_var = tk.BooleanVar(value=False)
@@ -995,6 +996,14 @@ class SimulationLauncherGui(tk.Tk):
         add_tooltip(self.static_flex_checkbox,
                     'Uses the private engine compared on this map. The comparison checks mesh contacts. '
                     'Navigation performance depends on this robot and scene. Clear to use normal stepping.')
+        self.flex_headroom_checkbox = ttk.Checkbutton(
+            advanced, text='Allow up to 1.05× real time',
+            variable=self.flex_headroom_var, command=self._update_validation_and_command)
+        self.flex_headroom_checkbox.grid(row=45, column=0, sticky='w', pady=(6, 0))
+        self.flex_headroom_checkbox.grid_remove()
+        add_tooltip(self.flex_headroom_checkbox,
+                    'Test spare computing capacity with static mesh reuse. Changes only wall-clock pacing. '
+                    'Leave off for real-time teleoperation.')
         self.experimental_assets_checkbox = ttk.Checkbutton(advanced,
             text='Enable experimental robot workflows',
             variable=self.experimental_assets_var, command=self._update_from_selection)
@@ -2693,9 +2702,16 @@ class SimulationLauncherGui(tk.Tk):
             else:
                 self.static_flex_checkbox.grid_remove()
                 self.static_flex_var.set(False)
-            command = [arg for arg in command if not arg.startswith('static_flex_engine:=')]
+            if self.static_flex_var.get():
+                self.flex_headroom_checkbox.grid()
+            else:
+                self.flex_headroom_checkbox.grid_remove()
+                self.flex_headroom_var.set(False)
+            command = [arg for arg in command if not arg.startswith(('static_flex_engine:=', 'flex_headroom:='))]
             if command and self.static_flex_var.get():
                 command.append('static_flex_engine:=true')
+                if self.flex_headroom_var.get():
+                    command.append('flex_headroom:=true')
         self._prepared_command = list(command)
         self.command_var.set(shlex.join(command))
         self.command_preview.configure(state="normal")
@@ -3097,6 +3113,7 @@ class SimulationLauncherGui(tk.Tk):
                         'enable_native_mobile': bool(self.native_mobile_var.get()),
                         'allow_experimental_assets': bool(self.experimental_assets_var.get()),
                         'static_flex_engine': bool(self.static_flex_var.get()),
+                        'flex_headroom': bool(self.flex_headroom_var.get()),
                         'implicit_wheels': bool(self.implicit_wheels_var.get()),
                         'native_task': self.native_task_var.get(),
                         'enable_native_articulation': bool(self.native_articulation_var.get()),
@@ -3134,6 +3151,7 @@ class SimulationLauncherGui(tk.Tk):
             'enable_native_mobile': bool(self.native_mobile_var.get()),
             'allow_experimental_assets': bool(self.experimental_assets_var.get()),
             'static_flex_engine': bool(self.static_flex_var.get()),
+            'flex_headroom': bool(self.flex_headroom_var.get()),
             'implicit_wheels': bool(self.implicit_wheels_var.get()),
             'native_task': self.native_task_var.get(),
             'enable_native_articulation': bool(self.native_articulation_var.get()),
@@ -3170,6 +3188,7 @@ class SimulationLauncherGui(tk.Tk):
         self.native_mobile_var.set(bool(options.get('enable_native_mobile', False)))
         self.experimental_assets_var.set(bool(options.get('allow_experimental_assets', False)))
         self.static_flex_var.set(bool(options.get('static_flex_engine', False)))
+        self.flex_headroom_var.set(bool(options.get('flex_headroom', False)))
         self.implicit_wheels_var.set(bool(options.get('implicit_wheels', False)))
         self.native_task_var.set(options.get('native_task', 'display'))
         self.native_articulation_var.set(bool(options.get('enable_native_articulation', False)))
@@ -3235,6 +3254,7 @@ class SimulationLauncherGui(tk.Tk):
             self.native_mobile_var.set(bool(cfg.get('enable_native_mobile', False)))
             self.experimental_assets_var.set(bool(cfg.get('allow_experimental_assets', False)))
             self.static_flex_var.set(bool(cfg.get('static_flex_engine', False)))
+            self.flex_headroom_var.set(bool(cfg.get('flex_headroom', False)))
             self.implicit_wheels_var.set(bool(cfg.get('implicit_wheels', False)))
             self.native_task_var.set(cfg.get('native_task', 'display'))
             self.gait_task_var.set(cfg.get('gait_task', 'gait'))
