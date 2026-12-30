@@ -669,6 +669,7 @@ robots:
       mobile:
         reach: 0.62            # base centre to the object, torso at Home (0.15 m)
         release_retreat_m: 0.15  # lift the open fingers above the block before reversing
+        search_place_inset: true  # replan the entire placement at nearby supported points
         cylinder_approach_m: {isaac: 0.18}  # clear the lid during the wrist turn
         max_depth: 0.3
         back_off: 0.6

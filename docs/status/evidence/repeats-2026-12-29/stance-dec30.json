@@ -1,0 +1,263 @@
+{
+  "revision": "78d7e2fcdca163e554a2319e1aa3b16cff61d0ab",
+  "reports": [
+    {
+      "raw": "/workspace/molar/robot_lab_runtime/dec30/stance/gazebo_gait_low_relief_room/report.json",
+      "raw_sha256": "ef7b8c5fca3714f483bb6f71fcb219187596c74bd14b42f26779a6d979626ccd",
+      "pairs": [
+        {
+          "robot": "lab_centipede",
+          "map": "gait_low_relief_room",
+          "spawn": null,
+          "simulator": "gazebo",
+          "terrain": true,
+          "acquisition": {
+            "run": "/workspace/molar/robot_lab_runtime/dec30/stance/gazebo_gait_low_relief_room/runs/3fefbf0ef3d545ac8a165b3d1be24b06",
+            "success": true,
+            "reason": "Actual travel and nonempty acquired map archived",
+            "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/lab_centipede-kbyb8q3p/saved_maps/map-6df25c5649/map.yaml",
+            "known_cells": 10984,
+            "start": [
+              -1.2724851791085547,
+              0.04099011027101052,
+              0.09551898134411901
+            ]
+          },
+          "navigation": {
+            "run": "/workspace/molar/robot_lab_runtime/dec30/stance/gazebo_gait_low_relief_room/runs/b833cca30cf7484b8b29b8499d3a5c95",
+            "goal": [
+              -0.7747644143120507,
+              0.08867700879023718,
+              0.09551898134411901
+            ],
+            "success": false,
+            "reason": "Measured extension workload timed out",
+            "measurements": []
+          }
+        }
+      ]
+    },
+    {
+      "raw": "/workspace/molar/robot_lab_runtime/dec30/stance/gazebo_gait_rough_relief_room/report.json",
+      "raw_sha256": "4623e9d9f8ad5baf25247388246db6268ca938f4b1224138f6749bbf164ab9ea",
+      "pairs": [
+        {
+          "robot": "lab_centipede",
+          "map": "gait_rough_relief_room",
+          "spawn": null,
+          "simulator": "gazebo",
+          "terrain": true,
+          "acquisition": {
+            "run": "/workspace/molar/robot_lab_runtime/dec30/stance/gazebo_gait_rough_relief_room/runs/2e65b8c3a9874e49b9cdb2cecc7a4c7a",
+            "success": true,
+            "reason": "Actual travel and nonempty acquired map archived",
+            "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/lab_centipede-o92nwdxo/saved_maps/map-675e3eb096/map.yaml",
+            "known_cells": 11267,
+            "start": [
+              -1.2851973088468496,
+              0.03124835716473981,
+              0.045232465925360746
+            ]
+          },
+          "navigation": {
+            "run": "/workspace/molar/robot_lab_runtime/dec30/stance/gazebo_gait_rough_relief_room/runs/5d5ce47915704c31a308f408a290de00",
+            "goal": [
+              -0.7857087156375173,
+              0.053856878871438515,
+              0.045232465925360746
+            ],
+            "success": true,
+            "reason": "Every native goal physically settled",
+            "measurements": [
+              {
+                "requested": [
+                  -0.7857087156375173,
+                  0.053856878871438515,
+                  0.045232465925360746
+                ],
+                "physical_pose": [
+                  -0.8557118208595742,
+                  0.023232121649374143,
+                  0.02273542895727758
+                ],
+                "linear_m_s": 0.0,
+                "angular_rad_s": 0.0,
+                "settled_sim_s": 1.0,
+                "member_id": "body",
+                "index": 0,
+                "native_terminal": true,
+                "nav2_status": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "raw": "/workspace/molar/robot_lab_runtime/dec30/stance/pybullet_gait_low_relief_room/report.json",
+      "raw_sha256": "58a786eed96432429588a9f368fb809d6242d3b619f7e634d15e6f19ed044c6d",
+      "pairs": [
+        {
+          "robot": "hexapod_ros2",
+          "map": "gait_low_relief_room",
+          "spawn": null,
+          "simulator": "pybullet",
+          "terrain": true,
+          "acquisition": {
+            "run": "/workspace/molar/robot_lab_runtime/dec30/stance/pybullet_gait_low_relief_room/runs/e279c375eb3341948f8eb5112fe62eff",
+            "success": true,
+            "reason": "Actual travel and nonempty acquired map archived",
+            "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/hexapod_ros2-r662n1zg/saved_maps/map-16e51f18ba/map.yaml",
+            "known_cells": 10730,
+            "start": [
+              -1.28007609065568,
+              0.0005593620255248816,
+              -0.01715563854501223
+            ]
+          },
+          "navigation": {
+            "run": "/workspace/molar/robot_lab_runtime/dec30/stance/pybullet_gait_low_relief_room/runs/bceef35d7c6c435abb0c430f7aa056f2",
+            "goal": [
+              -0.7801496678345472,
+              -0.008018036488358096,
+              -0.01715563854501223
+            ],
+            "success": true,
+            "reason": "Every native goal physically settled",
+            "measurements": [
+              {
+                "requested": [
+                  -0.7801496678345472,
+                  -0.008018036488358096,
+                  -0.01715563854501223
+                ],
+                "physical_pose": [
+                  -0.8507825445237164,
+                  -0.012224464527363463,
+                  -0.14535564582980617
+                ],
+                "linear_m_s": 0.0018681985914831513,
+                "angular_rad_s": 0.004719504255461494,
+                "settled_sim_s": 1.0180000000000007,
+                "member_id": "body",
+                "index": 0,
+                "native_terminal": true,
+                "nav2_status": 4
+              }
+            ]
+          }
+        },
+        {
+          "robot": "lab_octopod",
+          "map": "gait_low_relief_room",
+          "spawn": null,
+          "simulator": "pybullet",
+          "terrain": true,
+          "acquisition": {
+            "run": "/workspace/molar/robot_lab_runtime/dec30/stance/pybullet_gait_low_relief_room/runs/c2001092324f4efd818cddaa7c11b4db",
+            "success": true,
+            "reason": "Actual travel and nonempty acquired map archived",
+            "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/lab_octopod-rvoj_qwm/saved_maps/map-f46d27c861/map.yaml",
+            "known_cells": 10699,
+            "start": [
+              -1.279233703176458,
+              -0.0010964025977618082,
+              -0.00426438505871621
+            ]
+          },
+          "navigation": {
+            "run": "/workspace/molar/robot_lab_runtime/dec30/stance/pybullet_gait_low_relief_room/runs/95e90c1a2bcb4875b44852c2f12d3fc5",
+            "goal": [
+              -0.7792382494145509,
+              -0.00322858866481273,
+              -0.00426438505871621
+            ],
+            "success": false,
+            "reason": "Measured extension workload timed out",
+            "measurements": []
+          }
+        },
+        {
+          "robot": "lab_centipede",
+          "map": "gait_low_relief_room",
+          "spawn": null,
+          "simulator": "pybullet",
+          "terrain": true,
+          "acquisition": {
+            "run": "/workspace/molar/robot_lab_runtime/dec30/stance/pybullet_gait_low_relief_room/runs/c329e4856f344bbe9c901bb3e5af1c88",
+            "success": false,
+            "reason": "Native terrain gait stopped: Foot support recovery stopped: Fewer than three feet supporting the stance"
+          }
+        }
+      ]
+    },
+    {
+      "raw": "/workspace/molar/robot_lab_runtime/dec30/stance/pybullet_gait_rough_relief_room/report.json",
+      "raw_sha256": "1026788c48adcaf98beafe683ea56aa3e400e9721a146323deb21eeeb16179c3",
+      "pairs": [
+        {
+          "robot": "lab_octopod",
+          "map": "gait_rough_relief_room",
+          "spawn": null,
+          "simulator": "pybullet",
+          "terrain": true,
+          "acquisition": {
+            "run": "/workspace/molar/robot_lab_runtime/dec30/stance/pybullet_gait_rough_relief_room/runs/a4dab546f0a045cd851bbc28511e7d4f",
+            "success": true,
+            "reason": "Actual travel and nonempty acquired map archived",
+            "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/lab_octopod-kf5o6vxn/saved_maps/map-866803a298/map.yaml",
+            "known_cells": 10698,
+            "start": [
+              -1.2842155026082553,
+              -0.0011101064843435909,
+              -0.002766062617781512
+            ]
+          },
+          "navigation": {
+            "run": "/workspace/molar/robot_lab_runtime/dec30/stance/pybullet_gait_rough_relief_room/runs/528a820c67fb474c9fabe6b8c34f3d0c",
+            "goal": [
+              -0.7842174153826371,
+              -0.0024931360296159923,
+              -0.002766062617781512
+            ],
+            "success": true,
+            "reason": "Every native goal physically settled",
+            "measurements": [
+              {
+                "requested": [
+                  -0.7842174153826371,
+                  -0.0024931360296159923,
+                  -0.002766062617781512
+                ],
+                "physical_pose": [
+                  -0.8488035112084583,
+                  -0.012015292058086362,
+                  -0.10575321669382343
+                ],
+                "linear_m_s": 3.7501860961595e-05,
+                "angular_rad_s": 0.0002685522637748384,
+                "settled_sim_s": 1.016999999999996,
+                "member_id": "body",
+                "index": 0,
+                "native_terminal": true,
+                "nav2_status": 4
+              }
+            ]
+          }
+        },
+        {
+          "robot": "lab_centipede",
+          "map": "gait_rough_relief_room",
+          "spawn": null,
+          "simulator": "pybullet",
+          "terrain": true,
+          "acquisition": {
+            "run": "/workspace/molar/robot_lab_runtime/dec30/stance/pybullet_gait_rough_relief_room/runs/88485c26455f41119a80da12e9870ff4",
+            "success": false,
+            "reason": "Native terrain gait stopped: Insufficient actual terrain foot support for 80 ms; recovery budget exhausted"
+          }
+        }
+      ]
+    }
+  ]
+}

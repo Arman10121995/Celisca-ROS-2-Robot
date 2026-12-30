@@ -1044,6 +1044,17 @@ def _build_simulation_actions(context):
     from robot_lab_utils.gazebo_physics_world import bounded_world_for_robot
     world_path = bounded_world_for_robot(
         world_path, robot_config, _launch_value(context, "simulator"))
+    # Both the Display and active simulator includes need the staged
+    # collisions. Keep the original path for sensors and planning scenes.
+    simulator_world = world_path
+    if _launch_value(context, 'simulator') == 'gazebo' and world_path and not map_free:
+        gazebo_map = map_config.get('gazebo', {})
+        two_sided = bool(gazebo_map.get('two_sided_collisions'))
+        wall_bases = robot_model in gazebo_map.get('wall_bases_for', ())
+        if wall_bases or two_sided or gazebo_map.get('mesh_collision_stl'):
+            from robot_lab_utils.gazebo_physics_world import stage_mesh_collisions
+            simulator_world = stage_mesh_collisions(
+                world_path, two_sided=two_sided, wall_bases=wall_bases)
     configured_map_yaml = "" if map_free else _resolve_map_yaml(map_name, map_config)
     map_yaml = _resolve_asset_override(
         _config_value(context, "map_yaml", configured_map_yaml),
@@ -1194,16 +1205,10 @@ def _build_simulation_actions(context):
             gazebo_args = {
                 "world_name": world_name,
                 "world_package": world_package,
-                "world_path": world_path,
+                "world_path": simulator_world,
                 "use_sim_time": use_sim_time,
                 "gui": gui_value,
             }
-            two_sided = bool(map_config.get('gazebo', {}).get('two_sided_collisions'))
-            wall_bases = robot_model in map_config.get('gazebo', {}).get('wall_bases_for', ())
-            if wall_bases or two_sided or map_config.get('gazebo', {}).get('mesh_collision_stl'):
-                from robot_lab_utils.gazebo_physics_world import stage_mesh_collisions
-                gazebo_args['world_path'] = stage_mesh_collisions(
-                    world_path, two_sided=two_sided, wall_bases=wall_bases)
             if workcell_pose:
                 from robot_lab_utils.camera_model import WORKCELL_RGBD_FRAME
                 gazebo_args['workcell_rgbd_pose'] = json.dumps(workcell_pose)
@@ -1756,7 +1761,7 @@ def _build_simulation_actions(context):
                 launch_arguments={
                     "world_name": world_name,
                     "world_package": world_package,
-                    "world_path": world_path,
+                    "world_path": simulator_world,
                     "model": model_path,
                     "robot_package": robot_package,
                     "robot_xacro": robot_xacro,

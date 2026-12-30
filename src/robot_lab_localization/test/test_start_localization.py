@@ -18,6 +18,9 @@ def response(payload=None):
 def test_start_once_after_both_servers_answer(monkeypatch, active, ack):
     node = Mock()
     manager, grid, amcl = Mock(), Mock(), Mock()
+    manager.srv_name = "lifecycle_manager_localization/manage_nodes"
+    grid.srv_name = "map_server/get_state"
+    amcl.srv_name = "amcl/get_state"
     node.create_client.side_effect = [manager, grid, amcl]
     manager.call_async.return_value = response(SimpleNamespace(success=True) if ack else None)
     ready = response(SimpleNamespace(current_state=State(id=State.PRIMARY_STATE_UNCONFIGURED)))

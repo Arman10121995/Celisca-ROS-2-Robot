@@ -1912,3 +1912,26 @@ def test_paused_lift_allows_short_one_pad_dropout_with_hard_wall_deadline(pick_p
     assert not node._pads_lost(stage, 'can')
     now[0] += 1.51
     assert node._pads_lost(stage, 'can')
+
+
+def test_replan_from_original_grasp_after_release_collision(pick_place, monkeypatch):
+    from robot_lab_mujoco import arm_pick_place as planner
+    scene = SimpleNamespace(attached='grasp', held_jaw_depths={5: -.001}, set_joints=Mock())
+    attempts = []
+
+    def plan(scene, start, obj, support, place_xy, **options):
+        assert scene.attached == 'grasp' and scene.held_jaw_depths == {5: -.001}
+        attempts.append(place_xy)
+        scene.attached = None
+        scene.held_jaw_depths.clear()
+        if len(attempts) == 1:
+            raise planner.PlanningError('retreat collision')
+        return {'stages': ['release', 'retreat']}
+
+    monkeypatch.setattr(planner, 'plan_place', plan)
+    result, point, failures = pick_place._place_on_support(
+        scene, {'elbow': 1.}, 'block', 'table', [.45, 4.45], (0., 0., 0., math.pi/2), True,
+        measured_fingers={'grip': .02})
+    assert point == pytest.approx([.45, 4.425]) and len(failures) == 1
+    assert result['stages'][-1] == 'retreat'
+    scene.set_joints.assert_called_once_with({'elbow': 1., 'grip': .02})

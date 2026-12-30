@@ -78,3 +78,20 @@ def test_stationary_support_requires_actual_load_and_holds_the_spine(robot):
         stance.step(model, targets, dict(clock_time=.5, feet=feet), forces, 1.)
     with pytest.raises(ValueError, match='timeout'):
         stance.step(model, targets, dict(clock_time=7., feet=feet), forces, 7.)
+
+
+def test_segmented_stance_trim_respects_swing_support_and_reach():
+    from robot_lab_utils.gait_terrain import balance_stance
+    forces = dict(a=0., b=9., c=1., d=2., e=0., body=0.)
+    mask = dict(a=True, b=True, c=True, d=True, e=False)
+    trim = {'e': -.001}
+    for _ in range(50):
+        terrain = {n: {'offset': .029 if n == 'b' else 0.} for n in mask}
+        balance_stance(terrain, trim, mask, forces, .02, .03)
+    assert trim['a'] == -.004
+    assert terrain['b']['offset'] == pytest.approx(.03)
+    assert trim['e'] == 0.
+    frozen = trim.copy()
+    forces['c'] = 0.
+    balance_stance({n: {'offset': 0.} for n in mask}, trim, mask, forces, .02, .03)
+    assert trim == frozen

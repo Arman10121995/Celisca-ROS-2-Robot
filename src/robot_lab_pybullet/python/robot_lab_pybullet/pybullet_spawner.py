@@ -1324,6 +1324,16 @@ class PyBulletSpawner(Node):
             from robot_lab_utils.urdf_articulation import ArticulationROS, BaseMotionWindow
             self._articulation = ArticulationROS(self, articulation_config, urdf, str(model))
             self._base_motion = BaseMotionWindow()
+            supports = self._articulation.contract.config.get('pybullet_support_contacts', [])
+            if not isinstance(supports, list) or not all(isinstance(s, str) for s in supports):
+                raise ValueError('Expected passive support link names')
+            for name in supports:
+                index = self._link_idx.get(name, -1)
+                if index < 0 or p.getJointInfo(self._robot_id, index)[2] != p.JOINT_FIXED:
+                    raise ValueError('A compliant support must be a fixed link: ' + name)
+                # About 1 mm deflection under a 300 N load. Native normal
+                # forces still determine traction on the two drive wheels.
+                p.changeDynamics(self._robot_id, index, contactStiffness=300000., contactDamping=3000.)
             added_inertia = self._articulation.contract.config.get('pybullet_added_link_inertia', {})
             if not isinstance(added_inertia, dict):
                 raise ValueError('pybullet_added_link_inertia must map joint names to positive inertia')

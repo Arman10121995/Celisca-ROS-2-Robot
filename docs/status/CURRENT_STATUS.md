@@ -3,20 +3,22 @@
 ## December 30 follow-up
 
 - [Fixed-base Fetch on Isaac](evidence/r36-local-arm-bench-2026-12-27/README.md#december-30-fetch)
-  passed all 12 channels, Stop, command loss and the GUI exercise. [Mobile Fetch](evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-hold.json)
-  drove and stopped on MuJoCo but the arm session was revoked after
-  six position checks. PyBullet recorded zero travel and wrist drift.
-  Both need repeats on the corrected model.
-- [Doorway deliveries](evidence/r59-loaded-passage-2026-12-29/README.md#december-29-delivery-results)
-  passed for Stretch 3 on PyBullet and Isaac and TIAGo on Isaac.
-  TIAGo aborted at the exit on MuJoCo and PyBullet.
-- [Contact repeats](evidence/repeats-2026-12-29/README.md#december-29-contact-repeats)
-  passed 2/5 PyBullet gait pairs. The Gazebo vacuum held 174.2 mm
-  from the wall on one push. The next launch failed before spawn.
+  passed all 12 channels, Stop, command loss and the GUI exercise.
+- [Mobile Fetch](evidence/r36-local-arm-bench-2026-12-27/README.md#mobile-registration-on-december-30)
+  passed driving, command loss and arm checks on MuJoCo and Isaac in
+  Display on `nav_empty`. Both are registered locally. PyBullet wheels
+  spun without moving the base and the wrist drifted after Stop.
+- [Doorway deliveries](evidence/r59-loaded-passage-2026-12-29/README.md#december-30-earlier-alignment)
+  passed for Stretch 3 and TIAGo on PyBullet and Isaac. MuJoCo TIAGo
+  crossed and docked but stopped at placement planning.
+- [Contact repeats](evidence/repeats-2026-12-29/README.md#december-30-contact-audit)
+  passed 3/7 paired gait missions. The previous wall-push trials used
+  unreinforced geometry because SLAM skipped staging. The launcher
+  now forwards the prepared world to active Gazebo modes.
 - The [F100 can](evidence/r143-pro630-f100-2026-11-20/README.md#december-29-short-can-repeats)
   slipped again on Gazebo. [PyBullet](evidence/r143-pro630-f100-2026-11-20/pybullet-localization-2026-12-30.json)
-  lost two lifecycle service replies before AMCL started. A new F100
-  startup probe needs a fresh Navigation trial.
+  lost two lifecycle service replies before AMCL started. The startup probe now covers
+  both lifecycle managers. A new run reached pickup and carry.
 
 ## December 29 navigation and contact
 

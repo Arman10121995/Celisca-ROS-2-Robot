@@ -107,6 +107,19 @@ def passed(receipt, profile):
             and complete(trials['arm']['report'], receipt['model_sha256'], profile['articulation']['joints']))
 
 
+def compatible_profile(previous, profile, backend):
+    """Keep earlier registrations only when their physical settings are intact."""
+    if any(previous.get(k) != profile[k] for k in profile
+           if k not in ('xacro', 'supported_simulators', 'notes', 'articulation')):
+        return False
+    old, new = previous.get('articulation'), profile['articulation']
+    if not isinstance(old, dict):
+        return False
+    changes = {key for key in old.keys() | new.keys() if old.get(key) != new.get(key)}
+    return not changes or (backend == 'pybullet' and 'pybullet' not in previous['supported_simulators']
+                           and changes <= {'pybullet_support_contacts', 'pybullet_added_link_inertia'})
+
+
 def register(store, source, profile, evidence):
     receipt = json.loads(evidence.read_text())
     backend = receipt['simulator']
@@ -124,8 +137,7 @@ def register(store, source, profile, evidence):
                 or any(digest(ROOT/file) != sha for file, sha in receipt['code_hashes'].items())):
             raise ValueError('Mobile Fetch sources changed during screening')
         previous = yaml.safe_load((store/'installed/robots.yaml').read_text())['robots'].get(NAME)
-        if previous and (any(previous.get(key) != profile[key] for key in profile if key not in
-                            ('xacro', 'supported_simulators', 'notes'))
+        if previous and (not compatible_profile(previous, profile, backend)
                          or digest(Path(previous['xacro'])) != receipt['model_sha256']):
             raise ValueError('Refusing to overwrite an unrelated mobile Fetch configuration')
         model, record = retain_trial(store, profile, evidence, receipt)

@@ -62,6 +62,10 @@ def mobile_model(model):
         servo.pop(key)
     servo.pop('isaac_zero_rate_brake')  # The brake requires a welded base.
     servo['mujoco_drive_hold'] = True
+    # Four perfectly coplanar rigid contacts can leave both wheels
+    # unloaded in Bullet. Give only the passive supports compliance.
+    servo['pybullet_support_contacts'] = ['lab_front_support', 'lab_back_support']
+    servo['pybullet_added_link_inertia'] = {'wrist_roll_joint': .01}
     servo['base_motion_limits'] = [.045, .08]
     servo['isaac_native_gravity_compensation'] = True
     right, left = WHEELS

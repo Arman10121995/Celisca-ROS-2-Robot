@@ -197,3 +197,34 @@ class TerrainStance:
             candidate[indices] = joints
         limit = model.velocity * dt
         return np.clip(targets + np.clip(candidate - targets, -limit, limit), model.lower, model.upper), False
+
+
+def balance_stance(terrain, corrections, stance, forces, dt, reach):
+    """Trim segmented stance heights using load sharing, within the ray envelope.
+
+    A rigid segment can rock on two diagonal feet even when all of the
+    nominal support points are on the terrain. Use the previous tick's
+    stance mask so a swinging leg is never treated as missing support.
+    """
+    planted = [name for name in terrain if stance.get(name)]
+    if not planted or dt <= 0.:
+        return
+    loads = [forces[name] for name in planted]
+    if not all(math.isfinite(f) and f >= 0. for f in loads):
+        raise ValueError('Invalid stance force')
+    mean = sum(loads) / len(loads)
+    stable = sum(f > .2 for f in loads) >= 3 and forces['body'] <= 2.
+    limit = min(.004, reach)
+    for name, adjustment in terrain.items():
+        offset = adjustment['offset']
+        trim = corrections.get(name, 0.)
+        # Lower an unloaded foot, relieve a heavily loaded foot. Forget
+        # corrections during swing to approach the next patch at ray height.
+        if name not in planted:
+            trim = math.copysign(max(0., abs(trim) - .025 * dt), trim)
+        elif stable:
+            error = max(-1., min(1., (forces[name] - mean) / mean))
+            trim += error * .01 * min(.04, dt)
+        trim = min(limit, reach-offset, max(-limit, -reach-offset, trim))
+        corrections[name] = trim
+        adjustment['offset'] = offset + trim

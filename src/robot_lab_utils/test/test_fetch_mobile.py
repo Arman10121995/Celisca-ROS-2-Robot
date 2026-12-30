@@ -72,3 +72,16 @@ def test_silence_stays_on_simulation_clock_at_half_speed(monkeypatch):
     result = check.DriveCheck.run_silence(node, 3., use_sim_time=True)
     assert result['duration_s'] == 3. and wall[0] == 6.
     assert result['coast_distance_m'] == .1 and result['tail_vx_mps'] == 0.
+
+
+def test_bullet_contact_change_preserves_only_other_backends():
+    from screen_fetch_mobile import compatible_profile
+    prior = dict(supported_simulators=['isaac', 'mujoco'], articulation=dict(joints={'arm': {}}))
+    current = dict(articulation=dict(prior['articulation'], pybullet_support_contacts=['caster']))
+    assert compatible_profile(prior, current, 'pybullet')
+    assert not compatible_profile(prior, current, 'mujoco')
+    prior['supported_simulators'].append('pybullet')
+    assert not compatible_profile(prior, current, 'pybullet')
+    prior['supported_simulators'].pop()
+    current['articulation']['joints'] = {}
+    assert not compatible_profile(prior, current, 'pybullet')

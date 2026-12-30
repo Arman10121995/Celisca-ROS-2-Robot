@@ -241,6 +241,33 @@ def _drive_footprint(obstacle):
                (*footprint, obstacle.size[2]))
 
 
+def _place_on_support(scene, start, obj, support, xy, base, inset_search, **options):
+    """Try nearby placements on the selected support, with every collision check active."""
+    from robot_lab_mujoco.arm_pick_place import PlanningError, plan_place
+    if not inset_search:
+        return plan_place(scene, start, obj, support, place_xy=xy, **options), xy, []
+    # The task specifies a support. Try a shorter reach first, then
+    # small shifts along the edge.
+    offsets = [(0., 0.), (-.025, 0.), (0., -.03), (0., .03), (-.045, 0.)]
+    attachment = scene.attached
+    depths = dict(scene.held_jaw_depths)
+    c, s = math.cos(base[3]), math.sin(base[3])
+    failures = []
+    for dx, dy in offsets:
+        point = [xy[0] + c*dx - s*dy, xy[1] + s*dx + c*dy]
+        try:
+            plan = plan_place(scene, start, obj, support, place_xy=point, **options)
+            return plan, point, failures
+        except PlanningError as exc:
+            failures.append(dict(point=point, reason=str(exc)))
+            # The retreat planner can fail after detaching in the private
+            # scene. Restore the original grasp for the next full plan.
+            scene.attached = attachment
+            scene.held_jaw_depths = depths.copy()
+            scene.set_joints(dict(start, **options['measured_fingers']))
+    raise PlanningError('No collision-free placement on support: ' + str(failures))
+
+
 def partition_transit(boxes, start, end, clearance, footprint=None):
     """Align before the two-room opening and finish crossing before turning.
 
@@ -1654,7 +1681,7 @@ class PickPlace(Node):
     def _plan_arm(self, task, phase, *, reapproach=False):
         """Plan an arm phase from the measured arm, base and object."""
         from robot_lab_mujoco.arm_pick_place import (
-            ArmScene, Box, from_box_frame, plan_grasp_retraction, plan_pick, plan_pick_place, plan_place, synchronised)
+            ArmScene, Box, from_box_frame, plan_grasp_retraction, plan_pick, plan_pick_place, synchronised)
         measured = self.measured()
         name = task['object']
         base = self.base if not self.mobile else self.base_pose
@@ -1743,8 +1770,12 @@ class PickPlace(Node):
                 projected = origin + direction * float((planned_xy - origin) @ direction)
                 task['plan']['place_xy_planned'] = task['plan']['place_xy']
                 task['plan']['place_xy'] = [round(float(v), 4) for v in projected]
-            planned = plan_place(scene, start, obj, support, place_xy=task['plan']['place_xy'],
-                                 grasp_width=task['plan']['grasp_width_m'], measured_fingers=fingers, **options)
+            planned, point, rejected = _place_on_support(
+                scene, start, obj, support, task['plan']['place_xy'], base,
+                self.mobile.get('search_place_inset') is True,
+                grasp_width=task['plan']['grasp_width_m'], measured_fingers=fingers, **options)
+            if rejected:
+                task['plan'].update(place_xy=point, rejected_placements=rejected)
             task['plan'].update(place_centre=planned['place_centre'], place_orientation=planned['place_orientation'])
         stages = []
         for stage in planned['stages']:

@@ -650,15 +650,17 @@ def _setup(context, *args, **kwargs):
         server("behavior_server", "behavior_server", "behavior_server.yaml"),
     ]
 
+    probe = robot_model == 'asset_elephant_myagv_pro_pro630_f100'
+    managed = ["controller_server", "planner_server", "smoother_server", "bt_navigator", "behavior_server"]
     lifecycle = Node(
         package="nav2_lifecycle_manager",
         executable="lifecycle_manager",
         name="lifecycle_manager_navigation",
         output="screen",
         parameters=[
-            {"node_names": ["controller_server", "planner_server", "smoother_server", "bt_navigator", "behavior_server"]},
+            {"node_names": managed},
             {"use_sim_time": use_sim_time},
-            {"autostart": True},
+            {"autostart": not probe},
         ],
     )
 
@@ -677,6 +679,10 @@ def _setup(context, *args, **kwargs):
     )
 
     nodes = controllers + [goal_relay, lifecycle]
+    if probe:
+        nodes.append(Node(package='robot_lab_localization', executable='start_localization.py',
+                          name='start_navigation', output='screen',
+                          parameters=[{'manager_group': 'navigation', 'servers': managed}]))
     if motion_model == "ackermann":
         # Park-at-heading runtime: Nav2 goal, then the measured forward/reverse
         # heading shuffle and straight depth trim (robot_lab_utils.car_parking).

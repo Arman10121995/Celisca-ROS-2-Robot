@@ -1650,3 +1650,8 @@ wall time. It can repeat an unanswered state query, but sends STARTUP
 only once to avoid issuing duplicate transitions. The GUI still
 requires Nav2 readiness. Check the manager confirmation before
 interpreting the next lift trial.
+
+The [first startup probe](pb-can8-startup.json) recovered after a missing
+map-server state reply and confirmed localization startup. The behavior
+tree navigator then lost its transition response. The navigation manager
+now uses the same service checks for the F100.

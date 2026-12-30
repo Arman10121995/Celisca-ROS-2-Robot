@@ -69,6 +69,23 @@ target through a contact loss shorter than 80 ms. Zero contacts still
 stop the adjustment immediately.
 
 The third [rear clearance repeat](vacuum-recovery.json) produced no report.
-With wall bases the first push held 174.2 mm. The second launch failed
+The first SLAM push held 174.2 mm. The second launch failed
 to spawn the robot from robot_description and produced no odometry.
 The gate stopped the batch before the third push or any cleaning runs.
+
+## December 30 contact audit
+
+[Seven gait pairs](stance-dec30.json) included five successful acquisitions
+and three completed navigation missions. Gazebo centipede passed rough
+relief. Its low-relief navigation and PyBullet octopod low-relief navigation
+timed out. PyBullet hexapod passed low relief and octopod passed rough
+relief. The PyBullet centipede stopped on support loss in both acquisitions.
+A bounded per-foot adjustment now shares load during centipede stance.
+
+**Correction to the wall results.** Both December 29 and December 30
+push launches loaded `robot_lab_world_371548d074f8_celisca_floor_1_furniture.world`.
+It contained zero wall-base boxes. The earlier 174.2 mm result and the
+[later crossing](guarded-dec30.json) both used the original collision
+geometry. Only Display forwarded the staged world. The launch now
+forwards it to active Gazebo modes as well. Check the actual simulator
+world file before attributing results to wall reinforcement.

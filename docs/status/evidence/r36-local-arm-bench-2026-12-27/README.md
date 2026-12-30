@@ -99,3 +99,18 @@ speeds of 0.0127 and 0.0129 rad/s. These are separate failures. Repeat
 both checks with the repaired model. The first loss run measured only
 2.396 simulated seconds in three wall seconds, so the repeat measures
 the full interval by odometry stamps.
+
+## Mobile registration on December 30
+
+The corrected local Fetch model passed three independent Display checks
+on `nav_empty` in [Isaac](mobile-isaac-r2.json) and [MuJoCo](mobile-mujoco-r3.json).
+The checks cover the commanded driving sequence, loss of command while
+moving and the full arm screen with Stop and heartbeat loss. Both are now
+in the local registry under **Fetch → Mobile base**. These receipts
+cover direct ROS commands. GUI driving and higher modes remain separate.
+
+[PyBullet](mobile-pybullet-r3.json) still failed to drive. In a separate
+diagnostic the wheels turned over 15 radians while the body displaced
+less than a millimetre. The wrist still moved at 0.0127 rad/s after the
+second stop. The next trial adds compliance at the passive supports and
+0.01 kg m² of simulation inertia at the wrist on this backend only.

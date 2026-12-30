@@ -59,3 +59,13 @@ reached the entry and aborted at the exit with the loaded footprint retained.
 Their bases stopped at y = 1.808 and 1.592 m respectively. The next revision
 starts the straight segment earlier to allow 60 cm of alignment before the
 leading edge of a long load reaches the partition when approach space permits.
+
+## December 30 earlier alignment
+
+[PyBullet TIAGo](lead-tiago-pybullet.json) delivered and withdrew after
+both doorway actions succeeded. [MuJoCo TIAGo](lead-tiago-mujoco.json)
+also crossed and docked, but the arm planner reported 2.1 mm of collision
+at arm link 5. The next revision tries nearby locations on the same table
+when the robot is asked to select the placement point. Each attempt starts
+with the original grasp and must pass the complete collision and support
+checks through retreat.

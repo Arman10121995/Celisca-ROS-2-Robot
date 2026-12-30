@@ -166,3 +166,14 @@ def test_footprint_clearing_frees_the_robot_in_both_terrain_costmaps():
         for off in (dict(local_static_map='true'), dict(local_static_map='false', footprint_clearing='true')):
             plain = _server_parameters(executable, robot_model='unitree_b2', **off)
             assert 'footprint_layer.plugin' not in plain
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize('mode', ['display', 'slam', 'nav'])
+def test_furnished_gazebo_world_reaches_vacuum_include(mode):
+    import xml.etree.ElementTree as ET
+    context, actions = _build(robot_model='oomwoo', simulator='gazebo', mode=mode,
+                              map_name='celisca_floor_1_furniture')
+    gazebo, = _includes(context, list(_walk(actions)), 'gazebo.launch.py')
+    args = {_text(context, k): _text(context, v) for k, v in gazebo.launch_arguments}
+    assert any('_wall_base_' in c.get('name', '') for c in ET.parse(args['world_path']).iter('collision'))

@@ -34,6 +34,7 @@ class GaitController(Node):
         self.terrain_stance = None
         self.recovery_stance = None
         self.stance_status = 'idle'
+        self.stance_trim = {}
         self.terrain_enabled=False;self.terrain_sample=None;self.terrain_at=-math.inf
         self.terrain_error=''
         self.slip_observation=None;self.slip_at=-math.inf
@@ -219,6 +220,7 @@ class GaitController(Node):
         was_active=self.enabled or self.input_owner=='navigation'
         self.enabled=False;self.command[:]=0.;self.filtered[:]=0.;self.cmd_at=-math.inf
         self.stand_requested=False
+        self.stance_trim.clear()
         self.stance_status = 'stopped' if self.terrain_stance is not None else 'idle'
         self.terrain_stance = None
         self.recovery_stance = None
@@ -336,12 +338,18 @@ class GaitController(Node):
                     self.support_loss_since=self.sim_time if self.support_loss_since is None else self.support_loss_since
                     if self.sim_time-self.support_loss_since>.08:raise ValueError('Insufficient actual terrain foot support for 80 ms')
                 else:self.support_loss_since=None
-                if not self.recovery.active:terrain=self.terrain_model.step(self.terrain_sample,self.sim_time)
+                if not self.recovery.active:
+                    terrain = self.terrain_model.step(self.terrain_sample, self.sim_time)
+                    if self.robot_id == 'lab_centipede':
+                        from robot_lab_utils.gait_terrain import balance_stance
+                        balance_stance(terrain, self.stance_trim, self.planned,
+                                       self.contacts['normal_forces_N'], dt, self.terrain_model.maximum)
             except (ValueError,KeyError,TypeError) as exc:
                 # Slip/support loss pauses into a bounded stance recovery; missing
                 # observations and exhausted budgets still stop.
                 recoverable=str(exc).startswith(('Measured contact-kinematic slip','Insufficient actual terrain foot support'))
                 if recoverable and self.recovery.fault(str(exc),self.sim_time)=='recover':
+                    self.stance_trim.clear()
                     self.filtered[:]=0.;self.reason='Recovering stance after: '+str(exc)
                 else:self.stop(str(exc)+('; recovery budget exhausted' if recoverable else ''))
             if self.enabled and self.recovery.active:
@@ -441,6 +449,7 @@ class GaitController(Node):
                        terrain_enabled=self.terrain_enabled,terrain_observation=self.terrain_sample,
                        terrain_error=self.terrain_error,
                        terrain_wall_age_s=now-self.terrain_at if math.isfinite(self.terrain_at) else None,
+                       terrain_stance_trim=self.stance_trim,
                        terrain_offsets=self.terrain_model.offsets,support_fraction=sum(force>.2 for name,force in self.contacts['normal_forces_N'].items() if name!='body')/max(1,len(self.model.legs)) if self.contacts else None,
                        terrain_support_loss_since=self.support_loss_since,
                        slip_recovery=self.recovery.state(self.sim_time or 0.),
