@@ -182,14 +182,13 @@ robots:
             carry_drive_ramp_seconds: 2.0
             dock_linear_speed_floor_mps: 0.014
       pybullet:
-        runtime_interruptions:
+        runtime_screens:
           - backend: pybullet
             mode: nav
             maps: [mobile_fetch_lab_f100_can_walled]
+            reports: [docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-nav-can9-2026-12-30.json]
             model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
-            report: docs/status/evidence/r143-pro630-f100-2026-11-20/pybullet-nav-can5-2026-12-29.json
-            reason: F100 can lifted 39.4 mm, below the 40 mm minimum
-        runtime_screens:
+            task: F100 RGB-D short-can delivery with camera and encoder footprint, encoder carry and verified withdrawal
           - backend: pybullet
             mode: display
             maps: [mobile_fetch_lab_f100_can_walled]

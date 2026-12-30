@@ -1,0 +1,504 @@
+{
+  "receipt": {
+    "raw": "/workspace/molar/robot_lab_runtime/fetch-mobile/pybullet/20261230-101454-365148/receipt.json",
+    "raw_sha256": "f562dd1bf528a71a8bedf8a10ca4a6f04ec425225db72ed7df8828fcc0de8efc"
+  },
+  "robot": "asset_fetch_drive",
+  "original": "asset_fetch",
+  "simulator": "pybullet",
+  "mode": "display",
+  "map": "nav_empty",
+  "model_sha256": "7ab3518f45b36f02a463b6313ef0431e4362ad7ed6585967ca8bbfcb4494fc0b",
+  "imported_sha256": "f673e93f93ccb7374b1c7820d3e2c43c4f371fad3568c7d2d3a78142e2372303",
+  "profile_sha256": "c97bce38b550eced5d9775ca26e80240bf87d91e7e3059b0fe760c5fbf5bd705",
+  "source_entry": "urdfs/robots/fetch/robots/fetch.urdf",
+  "source_revision": "24b61c71c07e831a55c5bac1e8d3e2ee83ff9b99",
+  "code_revision": "fcf459abf23f86b7624aa894f64bd5129e2873db",
+  "code_hashes": {
+    "scripts/screen_fetch_mobile.py": "ed96787ad5de0b5970235d0b15318772cef6b4d1c5a76cc328b545baa21cd7fe",
+    "scripts/screen_local_arm_bench.py": "1f74255decd4910fae3252cb2570b6b1fa6d372ee8f1dfdef82a00bdcf94908f",
+    "scripts/sim_drive_check.py": "c3922de35ac286ce368617a66cc6bfe7de8a82544ed735b377f5486e003f2b94",
+    "scripts/screen_urdf_arm.py": "1bc1cde09c0c98be7a478d3bf763511f0e285e86bc28700ad91bcb83cab01c67",
+    "scripts/run_with_launch.py": "2ffcec7d7da3526d939c23e2ff8b78a73a7a08224c6195c9bd4d853b30cd1b9e",
+    "src/robot_lab_utils/robot_lab_utils/fetch_mobile.py": "1ac2248df73a97ca2a4ac71ca9fb9804daf2f03f1ca4c37f10b7ec57f05bfe9a",
+    "src/robot_lab_utils/robot_lab_utils/local_arm_bench.py": "3d35a5f922cfea2d9ba3e4ef20680bb21bf421e5fe7600f9a83ba6dd06a77d61",
+    "src/robot_lab_utils/robot_lab_utils/urdf_articulation.py": "3d6ceaaae3bbd1b6bb3701693ef696cb6922f47470f2a504dcd5fd1618247055",
+    "src/robot_lab_utils/robot_lab_utils/urdf_lab_servos.py": "a4fb8d14f08ebba42410f4f263dca1a513cbe60b3d5ecc0f6847c06026dc5e2f",
+    "src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py": "e2ef5e527f435f9342a92d58021e374be2cc497675fca9ffc3d48ad862bd9e00"
+  },
+  "trials": {
+    "drive": {
+      "command": [
+        "/usr/bin/python3",
+        "scripts/run_with_launch.py",
+        "--log",
+        "/workspace/molar/robot_lab_runtime/fetch-mobile/pybullet/20261230-101454-365148/drive.launch.log",
+        "--timeout",
+        "420",
+        "--launch",
+        "robot_model:=asset_fetch_drive simulator:=pybullet mode:=display map_name:=nav_empty",
+        "--",
+        "/usr/bin/python3",
+        "scripts/sim_drive_check.py",
+        "--speed-scale",
+        ".5"
+      ],
+      "returncode": 0,
+      "report": {
+        "odom": "/odom/ground_truth",
+        "cmd_topic": "/cmd_vel",
+        "phase_clock": "sim",
+        "speed_scale": 0.5,
+        "phases": [
+          {
+            "phase": "straight",
+            "command": [
+              0.2,
+              0.0
+            ],
+            "lateral_command": 0.0,
+            "measured": {
+              "vx": 0.199,
+              "vy": 0.0,
+              "wz": -0.0,
+              "distance": 0.594,
+              "measured_sim_s": 2.979,
+              "wall_s": 5.13,
+              "steering_positions_rad": {}
+            }
+          },
+          {
+            "phase": "left_arc",
+            "command": [
+              0.2,
+              0.5
+            ],
+            "lateral_command": 0.0,
+            "measured": {
+              "vx": 0.179,
+              "vy": -0.001,
+              "wz": 0.4,
+              "distance": 0.716,
+              "measured_sim_s": 4.0,
+              "wall_s": 6.439,
+              "steering_positions_rad": {}
+            }
+          },
+          {
+            "phase": "right_arc",
+            "command": [
+              0.2,
+              -0.5
+            ],
+            "lateral_command": 0.0,
+            "measured": {
+              "vx": 0.18,
+              "vy": 0.016,
+              "wz": -0.348,
+              "distance": 0.724,
+              "measured_sim_s": 4.0,
+              "wall_s": 6.437,
+              "steering_positions_rad": {}
+            }
+          },
+          {
+            "phase": "reverse_left",
+            "command": [
+              -0.15,
+              0.3
+            ],
+            "lateral_command": 0.0,
+            "measured": {
+              "vx": -0.127,
+              "vy": -0.0,
+              "wz": 0.261,
+              "distance": 0.382,
+              "measured_sim_s": 3.0,
+              "wall_s": 5.129,
+              "steering_positions_rad": {}
+            }
+          },
+          {
+            "phase": "tight_left",
+            "command": [
+              0.15,
+              1.5
+            ],
+            "lateral_command": 0.0,
+            "measured": {
+              "vx": 0.133,
+              "vy": 0.004,
+              "wz": 0.4,
+              "distance": 0.4,
+              "measured_sim_s": 3.0,
+              "wall_s": 5.131,
+              "steering_positions_rad": {}
+            }
+          },
+          {
+            "phase": "spin_in_place",
+            "command": [
+              0.0,
+              1.0
+            ],
+            "lateral_command": 0.0,
+            "measured": {
+              "vx": -0.0,
+              "vy": -0.0,
+              "wz": 0.4,
+              "distance": 0.001,
+              "measured_sim_s": 2.0,
+              "wall_s": 3.922,
+              "steering_positions_rad": {}
+            }
+          },
+          {
+            "phase": "stop",
+            "command": [
+              0.0,
+              0.0
+            ],
+            "lateral_command": 0.0,
+            "measured": {
+              "vx": -0.0,
+              "vy": -0.0,
+              "wz": 0.0,
+              "distance": 0.0,
+              "measured_sim_s": 1.0,
+              "wall_s": 2.615,
+              "steering_positions_rad": {}
+            }
+          }
+        ]
+      },
+      "sha256": "1d7db15607f61c322ae1fbb561441be101ed1faa80c9f4fe2099c6486ec6b76e"
+    },
+    "loss": {
+      "command": [
+        "/usr/bin/python3",
+        "scripts/run_with_launch.py",
+        "--log",
+        "/workspace/molar/robot_lab_runtime/fetch-mobile/pybullet/20261230-101454-365148/loss.launch.log",
+        "--timeout",
+        "420",
+        "--launch",
+        "robot_model:=asset_fetch_drive simulator:=pybullet mode:=display map_name:=nav_empty",
+        "--",
+        "/usr/bin/python3",
+        "scripts/sim_drive_check.py",
+        "--speed-scale",
+        ".5",
+        "--quick",
+        "--command-loss",
+        "--loss-sim-time"
+      ],
+      "returncode": 0,
+      "report": {
+        "odom": "/odom/ground_truth",
+        "cmd_topic": "/cmd_vel",
+        "phase_clock": "sim",
+        "speed_scale": 0.5,
+        "phases": [
+          {
+            "phase": "straight",
+            "command": [
+              0.2,
+              0.0
+            ],
+            "lateral_command": 0.0,
+            "measured": {
+              "vx": 0.199,
+              "vy": 0.0,
+              "wz": -0.0,
+              "distance": 0.598,
+              "measured_sim_s": 3.0,
+              "wall_s": 5.131,
+              "steering_positions_rad": {}
+            }
+          }
+        ],
+        "publisher_loss": {
+          "duration_s": 3.0,
+          "coast_distance_m": 0.077,
+          "coast_yaw_change_rad": -0.0,
+          "tail_vx_mps": -0.0,
+          "tail_wz_rps": -0.0
+        }
+      },
+      "sha256": "e95d98dbdc8dd8f06a567cc8b59f392f75eaee7800a3a8ec413dbb5cdb0a2233"
+    },
+    "arm": {
+      "command": [
+        "/usr/bin/python3",
+        "scripts/run_with_launch.py",
+        "--log",
+        "/workspace/molar/robot_lab_runtime/fetch-mobile/pybullet/20261230-101454-365148/arm.launch.log",
+        "--timeout",
+        "420",
+        "--launch",
+        "robot_model:=asset_fetch_drive simulator:=pybullet mode:=display map_name:=nav_empty",
+        "--",
+        "/usr/bin/python3",
+        "scripts/screen_urdf_arm.py",
+        "--delta",
+        ".15",
+        "--ready-timeout",
+        "150",
+        "--expect-model-sha256",
+        "7ab3518f45b36f02a463b6313ef0431e4362ad7ed6585967ca8bbfcb4494fc0b",
+        "--progress",
+        "/workspace/molar/robot_lab_runtime/fetch-mobile/pybullet/20261230-101454-365148/progress.json"
+      ],
+      "returncode": 0,
+      "report": {
+        "phases": [
+          {
+            "joint": "elbow_flex_joint",
+            "out": {
+              "target": -0.3999,
+              "settled_s": 0.55,
+              "steady_error_rad": 0.0129,
+              "base_inhibited_seen": true,
+              "final": -0.3998
+            },
+            "back": {
+              "target": -0.5499,
+              "settled_s": 0.55,
+              "steady_error_rad": 0.0193,
+              "base_inhibited_seen": true,
+              "final": -0.5498
+            },
+            "passed": true
+          },
+          {
+            "joint": "head_pan_joint",
+            "out": {
+              "target": 0.15,
+              "settled_s": 0.61,
+              "steady_error_rad": 0.0055,
+              "base_inhibited_seen": true,
+              "final": 0.15
+            },
+            "back": {
+              "target": 0.0,
+              "settled_s": 0.49,
+              "steady_error_rad": 0.029,
+              "base_inhibited_seen": true,
+              "final": 0.0
+            },
+            "passed": true
+          },
+          {
+            "joint": "head_tilt_joint",
+            "out": {
+              "target": 0.15,
+              "settled_s": 0.49,
+              "steady_error_rad": 0.029,
+              "base_inhibited_seen": true,
+              "final": 0.15
+            },
+            "back": {
+              "target": 0.0,
+              "settled_s": 0.49,
+              "steady_error_rad": 0.029,
+              "base_inhibited_seen": true,
+              "final": 0.0
+            },
+            "passed": true
+          },
+          {
+            "joint": "l_gripper_finger_joint",
+            "out": {
+              "target": 0.025,
+              "settled_s": 0.06,
+              "steady_error_rad": 0.025,
+              "base_inhibited_seen": true,
+              "final": 0.025
+            },
+            "back": {
+              "target": 0.0,
+              "settled_s": 0.06,
+              "steady_error_rad": 0.025,
+              "base_inhibited_seen": true,
+              "final": -0.0
+            },
+            "passed": true
+          },
+          {
+            "joint": "r_gripper_finger_joint",
+            "out": {
+              "target": 0.025,
+              "settled_s": 0.06,
+              "steady_error_rad": 0.0249,
+              "base_inhibited_seen": true,
+              "final": 0.025
+            },
+            "back": {
+              "target": 0.0,
+              "settled_s": 0.06,
+              "steady_error_rad": 0.0244,
+              "base_inhibited_seen": true,
+              "final": 0.0
+            },
+            "passed": true
+          },
+          {
+            "joint": "shoulder_lift_joint",
+            "out": {
+              "target": 0.5,
+              "settled_s": 0.54,
+              "steady_error_rad": 0.029,
+              "base_inhibited_seen": true,
+              "final": 0.5001
+            },
+            "back": {
+              "target": 0.35,
+              "settled_s": 0.55,
+              "steady_error_rad": 0.0086,
+              "base_inhibited_seen": true,
+              "final": 0.3501
+            },
+            "passed": true
+          },
+          {
+            "joint": "shoulder_pan_joint",
+            "out": {
+              "target": 0.15,
+              "settled_s": 1.4,
+              "steady_error_rad": 0.0195,
+              "base_inhibited_seen": true,
+              "final": 0.15
+            },
+            "back": {
+              "target": 0.0,
+              "settled_s": 1.41,
+              "steady_error_rad": 0.0216,
+              "base_inhibited_seen": true,
+              "final": 0.0
+            },
+            "passed": true
+          },
+          {
+            "joint": "torso_lift_joint",
+            "out": {
+              "target": 0.25,
+              "settled_s": 3.11,
+              "steady_error_rad": 0.0271,
+              "base_inhibited_seen": true,
+              "final": 0.25
+            },
+            "back": {
+              "target": 0.1,
+              "settled_s": 3.13,
+              "steady_error_rad": 0.0279,
+              "base_inhibited_seen": true,
+              "final": 0.1
+            },
+            "passed": true
+          },
+          {
+            "joint": "wrist_flex_joint",
+            "out": {
+              "target": 0.35,
+              "settled_s": 0.55,
+              "steady_error_rad": 0.0094,
+              "base_inhibited_seen": true,
+              "final": 0.35
+            },
+            "back": {
+              "target": 0.2,
+              "settled_s": 0.49,
+              "steady_error_rad": 0.029,
+              "base_inhibited_seen": true,
+              "final": 0.2
+            },
+            "passed": true
+          }
+        ],
+        "passed": true,
+        "model_sha256": "7ab3518f45b36f02a463b6313ef0431e4362ad7ed6585967ca8bbfcb4494fc0b",
+        "plant_id": "6b250982170d46399a37277c98b0e8e7",
+        "revocations": {
+          "stop": "64cab195a39c408ebf4f620b0114e727",
+          "watchdog": "1b3273e90621445baf5bc513a50236e3"
+        },
+        "joints": [
+          "elbow_flex_joint",
+          "head_pan_joint",
+          "head_tilt_joint",
+          "l_gripper_finger_joint",
+          "r_gripper_finger_joint",
+          "shoulder_lift_joint",
+          "shoulder_pan_joint",
+          "torso_lift_joint",
+          "wrist_flex_joint"
+        ],
+        "initial": {
+          "elbow_flex_joint": -0.5499,
+          "head_pan_joint": 0.0,
+          "head_tilt_joint": 0.0,
+          "l_gripper_finger_joint": 0.0,
+          "r_gripper_finger_joint": 0.0,
+          "shoulder_lift_joint": 0.35,
+          "shoulder_pan_joint": 0.0,
+          "torso_lift_joint": 0.1,
+          "wrist_flex_joint": 0.2
+        },
+        "rate_phases": [
+          {
+            "joint": "forearm_roll_joint",
+            "commanded": 0.3,
+            "forward": 0.234,
+            "stopped": -0.0005,
+            "backward": -0.2312,
+            "stopped_again": -0.0024,
+            "passed": true
+          },
+          {
+            "joint": "upperarm_roll_joint",
+            "commanded": 0.3,
+            "forward": 0.2324,
+            "stopped": -0.0004,
+            "backward": -0.2299,
+            "stopped_again": -0.0002,
+            "passed": true
+          },
+          {
+            "joint": "wrist_roll_joint",
+            "commanded": 0.3,
+            "forward": 0.2346,
+            "stopped": 0.0075,
+            "backward": -0.2335,
+            "stopped_again": 0.008,
+            "passed": true
+          }
+        ],
+        "stop": {
+          "joint": "elbow_flex_joint",
+          "start": -0.5498085035834983,
+          "before_stop": -0.41997564495063017,
+          "held_at": -0.3936,
+          "target_was": 0.9501,
+          "drift_after_rad": 0.0,
+          "passed": true
+        },
+        "watchdog": {
+          "joint": "elbow_flex_joint",
+          "start": -0.3935537541733375,
+          "before_timeout": -0.3016409840229812,
+          "held_at": -0.1657,
+          "target_was": 2.201,
+          "drift_after_rad": 0.0,
+          "status": "heartbeat absent; holding measured articulation",
+          "passed": true
+        },
+        "final_error_rad": 0.0001
+      },
+      "sha256": "60d0e0b1ae9163a046be63485c25179d9c2ae50beeb2fbc42821ff8b59de0ba1"
+    }
+  },
+  "passed": true,
+  "status": "ended",
+  "raw_sha256": "20aad74c4a5f4c6ec1b7ccd3c7fcc8049a83ab3057ba25790fc5805a1416d9cc",
+  "partial_sha256": "d5258fc30682c4e9e8b3e3e5a4c8ac8afbdd49939a24193a743e13658aa2031b"
+}

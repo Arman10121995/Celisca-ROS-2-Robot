@@ -89,3 +89,16 @@ It contained zero wall-base boxes. The earlier 174.2 mm result and the
 geometry. Only Display forwarded the staged world. The launch now
 forwards it to active Gazebo modes as well. Check the actual simulator
 world file before attributing results to wall reinforcement.
+
+## December 30 staged world and gait trim
+
+[All three wall pushes](staged-dec30.json) passed with the staged wall bases.
+[All three room runs](trim-rooms-dec30.json) remained at zero coverage. The
+Gazebo controller manager timed out after five seconds in each launch.
+The bags contain reverse and turn commands but ground truth stayed at
+(0.35, 1.17) m. Controller spawners now allow 60 seconds for the switch
+and 90 seconds for its reply. Repeat the room run before judging coverage.
+
+The same report records four centipede acquisition and navigation pairs.
+Only Gazebo rough relief passed both stages. Gazebo low relief navigation
+timed out. PyBullet low relief lacked support and rough relief exhausted recovery.

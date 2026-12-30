@@ -1655,3 +1655,11 @@ The [first startup probe](pb-can8-startup.json) recovered after a missing
 map-server state reply and confirmed localization startup. The behavior
 tree navigator then lost its transition response. The navigation manager
 now uses the same service checks for the F100.
+
+## December 30 PyBullet Navigation
+
+[Can run 9](pybullet-nav-can9-2026-12-30.json) completed the walled short-can
+mission in 615.3 s with RGB-D, encoder monitoring during carry, laser docking,
+both costmap confirmations, placement and verified withdrawal.
+[Startup timing](pb-can9-startup.json) covers both lifecycle managers.
+The overlay now points to this successful run. Earlier failures remain in this folder.

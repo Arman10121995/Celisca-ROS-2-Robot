@@ -5,12 +5,11 @@
 - [Fixed-base Fetch on Isaac](evidence/r36-local-arm-bench-2026-12-27/README.md#december-30-fetch)
   passed all 12 channels, Stop, command loss and the GUI exercise.
 - [Mobile Fetch](evidence/r36-local-arm-bench-2026-12-27/README.md#mobile-registration-on-december-30)
-  passed driving, command loss and arm checks on MuJoCo and Isaac in
-  Display on `nav_empty`. Both are registered locally. PyBullet wheels
-  spun without moving the base and the wrist drifted after Stop.
+  passed driving, command loss and arm checks on MuJoCo, Isaac and PyBullet in
+  Display on `nav_empty`. All three are registered locally.
 - [Doorway deliveries](evidence/r59-loaded-passage-2026-12-29/README.md#december-30-earlier-alignment)
   passed for Stretch 3 and TIAGo on PyBullet and Isaac. MuJoCo TIAGo
-  crossed and docked but stopped at placement planning.
+  crossed and docked but stopped at placement planning. A retry aborted during carry.
 - [Contact repeats](evidence/repeats-2026-12-29/README.md#december-30-contact-audit)
   passed 3/7 paired gait missions. The previous wall-push trials used
   unreinforced geometry because SLAM skipped staging. The launcher
@@ -18,7 +17,16 @@
 - The [F100 can](evidence/r143-pro630-f100-2026-11-20/README.md#december-29-short-can-repeats)
   slipped again on Gazebo. [PyBullet](evidence/r143-pro630-f100-2026-11-20/pybullet-localization-2026-12-30.json)
   lost two lifecycle service replies before AMCL started. The startup probe now covers
-  both lifecycle managers. A new run reached pickup and carry.
+  both lifecycle managers. [Can 9](evidence/r143-pro630-f100-2026-11-20/pybullet-nav-can9-2026-12-30.json) completed delivery and withdrawal.
+- [Staged wall pushes](evidence/repeats-2026-12-29/README.md#december-30-staged-world-and-gait-trim)
+  passed 3/3. All three cleaning runs failed controller activation. Centipede passed one of four pairs.
+- Camera-guided arms passed [14/20](evidence/r57-camera-arms-2026-12-26/README.md),
+  two-table [8/12](evidence/r57-place-camera-2026-12-26/README.md), compound parts
+  [27/32](evidence/r57-compound-arms-2026-12-26/README.md) and 2F-140 repeats
+  [1/4](evidence/r57-robotiq140-pick-place-2026-12-26/README.md).
+- [Valkyrie r4](evidence/r12-valkyrie-walk-2026-12-26/README.md) failed tracking.
+  [ANYmal r3](evidence/r12-anymal-r3-2026-12-27/README.md) lost forward speed.
+  [Slope comparisons](evidence/r12-slope-training-2026-12-26/README.md) retain deployed policies.
 
 ## December 29 navigation and contact
 

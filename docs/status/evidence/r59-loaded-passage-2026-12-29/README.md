@@ -69,3 +69,6 @@ at arm link 5. The next revision tries nearby locations on the same table
 when the robot is asked to select the placement point. Each attempt starts
 with the original grasp and must pass the complete collision and support
 checks through retreat.
+
+The [first nearby-placement run](activation3-tiago-mujoco.json) ended during
+carry with Nav2 status 6. The alternate placement points remain untested.

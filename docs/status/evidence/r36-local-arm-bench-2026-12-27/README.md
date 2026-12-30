@@ -114,3 +114,10 @@ diagnostic the wheels turned over 15 radians while the body displaced
 less than a millimetre. The wrist still moved at 0.0127 rad/s after the
 second stop. The next trial adds compliance at the passive supports and
 0.01 kg m² of simulation inertia at the wrist on this backend only.
+
+## PyBullet mobile Fetch follow-up
+
+[Round four](mobile-pybullet-r4.json) passed the drive, command-loss and arm checks
+together after the support and wrist changes. Local registration for
+`asset_fetch_drive` now covers PyBullet, MuJoCo and Isaac in Display on
+`nav_empty`. The original imported model is unchanged.

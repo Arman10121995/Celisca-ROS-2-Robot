@@ -839,3 +839,7 @@ the source collision dimensions and masses. These are simulation estimates.
 Shoulder pan is limited to 0.12 rad/s on this variant. The publisher-loss
 test uses three seconds of odometry time with a wall-clock timeout, so a
 slow backend still has to demonstrate a complete stop.
+
+As of December 30 the mobile Fetch checks passed and registered locally
+on MuJoCo, Isaac and [PyBullet](status/evidence/r36-local-arm-bench-2026-12-27/mobile-pybullet-r4.json).
+Select `asset_fetch_drive`, Display and `nav_empty` to reproduce that scope.

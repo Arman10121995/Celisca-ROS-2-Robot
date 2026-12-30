@@ -6,6 +6,15 @@ from launch.substitutions import LaunchConfiguration, PythonExpression
 from launch.conditions import UnlessCondition, IfCondition
 
 
+# Gazebo can spend more than five seconds preparing a dense world before
+# the first physics update. Keep the service client alive through the switch.
+SPAWNER_OPTIONS = [
+    "--controller-manager", "/controller_manager",
+    "--switch-timeout", "60",
+    "--service-call-timeout", "90",
+]
+
+
 def noisy_controller(context, *args, **kwargs):
     use_sim_time = LaunchConfiguration("use_sim_time")
     use_python = LaunchConfiguration("use_python")
@@ -54,7 +63,7 @@ def holonomic_controller_nodes(context, *args, **kwargs):
             period=3.0,
             actions=[Node(
                 package="controller_manager", executable="spawner",
-                arguments=names + ["--controller-manager", "/controller_manager"],
+                arguments=names + SPAWNER_OPTIONS,
                 parameters=[{"use_sim_time": use_sim_time}],
             )],
         ),
@@ -118,11 +127,7 @@ def generate_launch_description():
             Node(
                 package="controller_manager",
                 executable="spawner",
-                arguments=[
-                    "joint_state_broadcaster",
-                    "--controller-manager",
-                    "/controller_manager",
-                ],
+                arguments=["joint_state_broadcaster"] + SPAWNER_OPTIONS,
                 parameters=[{"use_sim_time": use_sim_time}]
             )
         ]
@@ -156,8 +161,7 @@ def generate_launch_description():
                     Node(
                         package="controller_manager",
                         executable="spawner",
-                        arguments=["car_steering_controller", "car_wheel_controller",
-                                   "--controller-manager", "/controller_manager"],
+                        arguments=["car_steering_controller", "car_wheel_controller"] + SPAWNER_OPTIONS,
                         parameters=[{"use_sim_time": use_sim_time}],
                     ),
                 ],
@@ -180,10 +184,7 @@ def generate_launch_description():
             Node(
                 package="controller_manager",
                 executable="spawner",
-                arguments=["robot_lab_controller", 
-                           "--controller-manager", 
-                           "/controller_manager"
-                ],
+                arguments=["robot_lab_controller"] + SPAWNER_OPTIONS,
                 parameters=[{"use_sim_time": use_sim_time}],
                 condition=UnlessCondition(use_simple_controller),
             )
@@ -201,10 +202,7 @@ def generate_launch_description():
                     Node(
                         package="controller_manager",
                         executable="spawner",
-                        arguments=["simple_velocity_controller", 
-                                "--controller-manager", 
-                                "/controller_manager"
-                        ],
+                        arguments=["simple_velocity_controller"] + SPAWNER_OPTIONS,
                         parameters=[{"use_sim_time": use_sim_time}]
                     ),
                 ]

@@ -4,16 +4,12 @@ December 30. Read [current results](status/CURRENT_STATUS.md) and check
 `systemctl --user list-units 'lab-dec30*'` before scheduling trials.
 All jobs share the physics lock. Look under `$ROBOT_LAB_RUNTIME_ROOT`.
 
-- `dec30/activation3` covers PyBullet F100 can 9 after both startup
-  probes and MuJoCo TIAGo with nearby placement candidates.
-- Mobile Fetch is registered on MuJoCo and Isaac. See `dec30/round4`
-  for PyBullet with compliant supports and wrist inertia. Require all
-  checks in the same receipt and confirm registry installation.
-- `dec30/staged` repeats the Gazebo wall pushes before cleaning. Read
-  the SDF file named in the launch log and check for wall-base boxes.
-  The earlier `guarded` runs never loaded them.
-- `dec30/trim` tests the centipede force adjustment. Read acquisition
-  and navigation separately for each map and simulator.
+- F100 PyBullet can 9 passed. TIAGo MuJoCo aborted during carry before placement.
+- Mobile Fetch is registered on MuJoCo, PyBullet and Isaac for Display.
+- Staged wall pushes passed. All three room runs hit the controller switch
+  timeout. Inspect `dec30/activation4` for the retry and confirm controller activation.
+- Check `dec30/probe.log` for A1 and Go2 probes before scheduling hill trials.
+- Centipede trim passed only the Gazebo rough relief pair.
 
 Do not change an active controller or start a duplicate session.
 
