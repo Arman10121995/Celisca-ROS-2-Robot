@@ -27,7 +27,12 @@ def test_local_fetch_drive_and_joint_ownership(tmp_path, backend):
     root = ET.fromstring(model)
     for end in ('front', 'back'):
         assert root.find(f"link[@name='lab_{end}_support']/collision/geometry/sphere") is not None
+    for link in ('base_link', 'l_gripper_finger_link', 'r_gripper_finger_link'):
+        inertia = root.find(f"link[@name='{link}']/inertial/inertia")
+        axes = [float(inertia.get(k)) for k in ('ixx', 'iyy', 'izz')]
+        assert min(axes) > 0 and 2 * max(axes) < sum(axes)
     servo = profile['articulation']
+    assert servo['joints']['shoulder_pan_joint']['max_velocity'] == .12
     assert not servo.get('fixed_base') and not servo.get('isaac_zero_rate_brake')
     assert set(servo['joints']).isdisjoint(WHEELS)
     assert len(servo['joints']) == 12
@@ -47,3 +52,23 @@ def test_loss_screen_requires_motion_before_silence():
     assert not drive_complete(report)
     report['publisher_loss']['tail_wz_rps'] = .2
     assert not drive_complete(report, True)
+
+
+def test_silence_stays_on_simulation_clock_at_half_speed(monkeypatch):
+    from types import SimpleNamespace
+    pytest.importorskip('rclpy')
+    import sim_drive_check as check
+
+    node = SimpleNamespace(samples=[(0., 0., 0., 0., 0.)], _dt=check.DriveCheck._dt)
+    wall = [0.]
+    monkeypatch.setattr(check, 'time', SimpleNamespace(monotonic=lambda: wall[0]))
+
+    def advance(node, timeout_sec):
+        wall[0] += .25
+        stamp = wall[0] / 2.
+        node.samples.append((wall[0], stamp, .1 * min(stamp, 1.), 0., 0.))
+
+    monkeypatch.setattr(check.rclpy, 'spin_once', advance)
+    result = check.DriveCheck.run_silence(node, 3., use_sim_time=True)
+    assert result['duration_s'] == 3. and wall[0] == 6.
+    assert result['coast_distance_m'] == .1 and result['tail_vx_mps'] == 0.

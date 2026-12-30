@@ -1636,3 +1636,17 @@ lost bilateral contact during lift. Neither completed delivery.
 again during the lift. The [PyBullet Navigation GUI](pybullet-nav-can6-2026-12-29.json)
 timed out waiting for the pick button to enable. This leaves the slower
 PyBullet lift unmeasured.
+
+## PyBullet localization startup on December 30
+
+[Two consecutive GUI attempts](pybullet-localization-2026-12-30.json)
+loaded the map image and then logged a timeout sending the
+`/map_server/change_state` reply. AMCL did not reach configuration.
+Both jobs stopped before the pick request. Neither tests lift speed.
+
+The F100 launch now creates the localization manager with autostart
+disabled. A helper checks the map server and AMCL state services using
+wall time. It can repeat an unanswered state query, but sends STARTUP
+only once to avoid issuing duplicate transitions. The GUI still
+requires Nav2 readiness. Check the manager confirmation before
+interpreting the next lift trial.

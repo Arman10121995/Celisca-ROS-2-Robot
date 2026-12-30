@@ -84,3 +84,18 @@ Velocity channels still block driving when moving.
 
 The [Isaac GUI exercise](isaac-gui-2026-12-30.json) then passed for the
 registered fixed-base profile. Elbow Stop drift was 0.00113 rad.
+
+[MuJoCo with DriveHold](mobile-mujoco-hold.json) measured 0.182 m/s
+straight, 0.171 and 0.170 m/s in the two arcs, −0.120 m/s reversing,
+0.342 rad/s spinning and zero at Stop. In the separate command-loss
+trial it coasted 0.088 m and settled. The arm passed six position
+checks before the controller revoked the session. The last completed
+check was shoulder lift. The whole mobile screen remains failed.
+
+[PyBullet before inertia correction](mobile-pybullet-first.json) stayed
+stationary throughout the driving sequence. The importer reported zeroing
+the base and both finger inertias. The wrist roll also failed with residual
+speeds of 0.0127 and 0.0129 rad/s. These are separate failures. Repeat
+both checks with the repaired model. The first loss run measured only
+2.396 simulated seconds in three wall seconds, so the repeat measures
+the full interval by odometry stamps.

@@ -164,7 +164,7 @@ def main():
     env = dict(os.environ, ROBOT_LAB_RUNTIME_ROOT=str(run), ROS_LOCALHOST_ONLY='1')
     launch = f'robot_model:={NAME} simulator:={args.backend} mode:=display map_name:=nav_empty'
     checks = dict(drive=['scripts/sim_drive_check.py', '--speed-scale', '.5'],
-                  loss=['scripts/sim_drive_check.py', '--speed-scale', '.5', '--quick', '--command-loss'],
+                  loss=['scripts/sim_drive_check.py', '--speed-scale', '.5', '--quick', '--command-loss', '--loss-sim-time'],
                   arm=['scripts/screen_urdf_arm.py', '--delta', '.15', '--ready-timeout', '150',
                        '--expect-model-sha256', receipt['model_sha256'], '--progress', str(run/'progress.json')])
     for key, args_list in checks.items():

@@ -171,17 +171,20 @@ def generate_launch_description():
 
     nav2_amcl = OpaqueFunction(function=create_amcl)
 
-    nav2_lifecycle_manager = Node(
-        package="nav2_lifecycle_manager",
-        executable="lifecycle_manager",
-        name="lifecycle_manager_localization",
-        output="screen",
-        parameters=[
-            {"node_names": lifecycle_nodes},
-            {"use_sim_time": use_sim_time},
-            {"autostart": True}
-        ],
-    )
+    def start_manager(context):
+        # The F100 graph can lose the very first change_state response
+        # while discovering endpoints. Let the manager create its clients
+        # before requesting STARTUP. Other profiles retain ordinary autostart.
+        probe = robot_model.perform(context) == 'asset_elephant_myagv_pro_pro630_f100'
+        actions = [Node(
+            package='nav2_lifecycle_manager', executable='lifecycle_manager',
+            name='lifecycle_manager_localization', output='screen',
+            parameters=[{'node_names': lifecycle_nodes}, {'use_sim_time': use_sim_time},
+                        {'autostart': not probe}])]
+        if probe:
+            actions.append(Node(package='robot_lab_localization', executable='start_localization.py',
+                                output='screen'))
+        return actions
 
     return LaunchDescription([
         map_name_arg,
@@ -214,5 +217,5 @@ def generate_launch_description():
         initial_pose_yaw_arg,
         nav2_map_server,
         nav2_amcl,
-        nav2_lifecycle_manager,
+        OpaqueFunction(function=start_manager),
     ])

@@ -831,3 +831,11 @@ together. Reopen the GUI after successful registration. Select **Fetch**
 and **Mobile base** in Display on **nav_empty**. Stop the base before
 using **Mobile arm**. Wait for the arm to settle before driving again.
 Mapping and navigation remain outside this screen.
+
+The separate mobile model corrects the import's two zero chassis inertia
+components. It retains yaw inertia and estimates roll and pitch from the
+collision cylinder height. For the fingers, it derives box inertias from
+the source collision dimensions and masses. These are simulation estimates.
+Shoulder pan is limited to 0.12 rad/s on this variant. The publisher-loss
+test uses three seconds of odometry time with a wall-clock timeout, so a
+slow backend still has to demonstrate a complete stop.

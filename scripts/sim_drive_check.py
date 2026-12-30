@@ -124,15 +124,23 @@ class DriveCheck(Node):
             "wall_s": round(time.monotonic() - start, 3),
             "steering_positions_rad": self._steering_positions()}
 
-    def run_silence(self, duration):
+    def run_silence(self, duration, *, use_sim_time=False):
         """Stop publishing and measure coast plus final odometry speed."""
         if not self.samples:
             return None
         before = self.samples[-1]
         start = time.monotonic()
-        while time.monotonic() - start < duration:
+        # Keep the existing wall-clock watchdog trials unchanged. A
+        # simulation-time screen also needs a full simulated settling window.
+        index = 1 if use_sim_time else 0
+        baseline = before[1] if use_sim_time else start
+        while (self.samples[-1][1] if use_sim_time else time.monotonic()) - baseline < duration:
+            if time.monotonic() - start > 10. + 10. * duration:
+                return None
             rclpy.spin_once(self, timeout_sec=0.02)
         window = [sample for sample in self.samples if sample[0] >= start]
+        if use_sim_time and any(a[1] > b[1] for a, b in zip([before] + window, window)):
+            return None
         if not window:
             return None
         points = [before] + window
@@ -141,8 +149,8 @@ class DriveCheck(Node):
             math.atan2(math.sin(b[4] - a[4]), math.cos(b[4] - a[4]))
             for a, b in zip(points, points[1:]))
         coast = math.hypot(last[2] - first[2], last[3] - first[3])
-        tail_start = last[0] - min(0.5, duration)
-        tail = [sample for sample in points if sample[0] >= tail_start]
+        tail_start = last[index] - min(0.5, duration)
+        tail = [sample for sample in points if sample[index] >= tail_start]
         if len(tail) < 2:
             tail_vx = tail_wz = None
         else:
@@ -174,6 +182,8 @@ def main():
                         help="Run the straight and stop phases only")
     parser.add_argument("--command-loss", action="store_true",
                         help="Stop publishing after the final moving phase")
+    parser.add_argument("--loss-sim-time", action="store_true",
+                        help="Measure the silence interval and final half second in odometry time")
     parser.add_argument("--command-loss-duration", type=float, default=3.0,
                         help="Seconds to measure motion after publisher loss")
     parser.add_argument("--speed-scale", type=float, default=1.0,
@@ -218,7 +228,7 @@ def main():
                                      "measured": measured})
         if args.command_loss:
             result["publisher_loss"] = node.run_silence(
-                args.command_loss_duration)
+                args.command_loss_duration, use_sim_time=args.loss_sim_time)
     print(json.dumps(result, indent=1))
     node.destroy_node()
     rclpy.shutdown()

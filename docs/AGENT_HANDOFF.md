@@ -6,12 +6,13 @@ All jobs share the physics lock. Look under `$ROBOT_LAB_RUNTIME_ROOT`.
 
 - `dec29-continuation/dec30` holds the Isaac Fetch fixed bench and GUI
   run and the next PyBullet F100 can attempt. Check each report separately.
-- `dec30/round2` logs the mobile Fetch trials. Each simulator log points
+- `dec30/round2` and `dec30/round3` log mobile Fetch trials. Each simulator log points
   to a private `fetch-mobile` run. Require all three checks and successful
   registration before listing a backend. Preserve the fixed bench.
 - `dec30/stance` repeats PyBullet and Gazebo after contact filtering.
   Read both phases of every report. `dec30/guarded` separates the three
   Gazebo wall pushes by ROS domain before any cleaning repeat.
+- `dec30/activation` builds localization and runs the F100 PyBullet can 8 trial. Check the STARTUP response and AMCL activation separately from the lift.
 - `dec29-continuation/lead` repeats TIAGo on MuJoCo and PyBullet with
   earlier alignment. Check both crossing actions and withdrawal.
 

@@ -1,0 +1,402 @@
+{
+  "robot": "asset_fetch_drive",
+  "original": "asset_fetch",
+  "simulator": "mujoco",
+  "mode": "display",
+  "map": "nav_empty",
+  "model_sha256": "df12e42b07b661f7cbd2d7933300e6ca905f3a9a2fd2df49dd893c1c46b65c2d",
+  "imported_sha256": "f673e93f93ccb7374b1c7820d3e2c43c4f371fad3568c7d2d3a78142e2372303",
+  "profile_sha256": "ccf66318bdac8cbd853003deed8409ec6c99e71dc1ce88507993596972e34490",
+  "source_entry": "urdfs/robots/fetch/robots/fetch.urdf",
+  "source_revision": "24b61c71c07e831a55c5bac1e8d3e2ee83ff9b99",
+  "code_revision": "576b8cbe6e7eb2321749f0fdcb7f856945781469",
+  "code_hashes": {
+    "scripts/screen_fetch_mobile.py": "1947d59cfe813fa3b892e812787ce1b52d0244aaab9821b9ec4a3a19fc202ad2",
+    "scripts/screen_local_arm_bench.py": "1f74255decd4910fae3252cb2570b6b1fa6d372ee8f1dfdef82a00bdcf94908f",
+    "scripts/sim_drive_check.py": "a97c7495b281d89b933ce8beececf88afe184c98d73b49830ec475535de22298",
+    "scripts/screen_urdf_arm.py": "1bc1cde09c0c98be7a478d3bf763511f0e285e86bc28700ad91bcb83cab01c67",
+    "scripts/run_with_launch.py": "2ffcec7d7da3526d939c23e2ff8b78a73a7a08224c6195c9bd4d853b30cd1b9e",
+    "src/robot_lab_utils/robot_lab_utils/fetch_mobile.py": "07b3bc6457f5548eb7d8de6e4807063f9464c54a69dfa69e180cb18c9914d08f",
+    "src/robot_lab_utils/robot_lab_utils/local_arm_bench.py": "3d35a5f922cfea2d9ba3e4ef20680bb21bf421e5fe7600f9a83ba6dd06a77d61",
+    "src/robot_lab_utils/robot_lab_utils/urdf_articulation.py": "3d6ceaaae3bbd1b6bb3701693ef696cb6922f47470f2a504dcd5fd1618247055",
+    "src/robot_lab_utils/robot_lab_utils/urdf_lab_servos.py": "a4fb8d14f08ebba42410f4f263dca1a513cbe60b3d5ecc0f6847c06026dc5e2f",
+    "src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py": "044cfa2d7df5d8cfc4ad5d79778b2fc507e2aeb3cee699d8815c20b3aeb75203"
+  },
+  "trials": {
+    "drive": {
+      "command": [
+        "/usr/bin/python3",
+        "scripts/run_with_launch.py",
+        "--log",
+        "/workspace/molar/robot_lab_runtime/fetch-mobile/mujoco/20261230-053844-666997/drive.launch.log",
+        "--timeout",
+        "420",
+        "--launch",
+        "robot_model:=asset_fetch_drive simulator:=mujoco mode:=display map_name:=nav_empty",
+        "--",
+        "/usr/bin/python3",
+        "scripts/sim_drive_check.py",
+        "--speed-scale",
+        ".5"
+      ],
+      "returncode": 0,
+      "report": {
+        "odom": "/odom/ground_truth",
+        "cmd_topic": "/cmd_vel",
+        "phase_clock": "sim",
+        "speed_scale": 0.5,
+        "phases": [
+          {
+            "phase": "straight",
+            "command": [
+              0.2,
+              0.0
+            ],
+            "lateral_command": 0.0,
+            "measured": {
+              "vx": 0.182,
+              "vy": -0.0,
+              "wz": -0.009,
+              "distance": 0.545,
+              "measured_sim_s": 3.0,
+              "wall_s": 4.124,
+              "steering_positions_rad": {}
+            }
+          },
+          {
+            "phase": "left_arc",
+            "command": [
+              0.2,
+              0.5
+            ],
+            "lateral_command": 0.0,
+            "measured": {
+              "vx": 0.171,
+              "vy": -0.003,
+              "wz": 0.348,
+              "distance": 0.686,
+              "measured_sim_s": 4.0,
+              "wall_s": 5.132,
+              "steering_positions_rad": {}
+            }
+          },
+          {
+            "phase": "right_arc",
+            "command": [
+              0.2,
+              -0.5
+            ],
+            "lateral_command": 0.0,
+            "measured": {
+              "vx": 0.17,
+              "vy": 0.01,
+              "wz": -0.315,
+              "distance": 0.682,
+              "measured_sim_s": 4.0,
+              "wall_s": 5.131,
+              "steering_positions_rad": {}
+            }
+          },
+          {
+            "phase": "reverse_left",
+            "command": [
+              -0.15,
+              0.3
+            ],
+            "lateral_command": 0.0,
+            "measured": {
+              "vx": -0.12,
+              "vy": -0.0,
+              "wz": 0.209,
+              "distance": 0.359,
+              "measured_sim_s": 3.0,
+              "wall_s": 4.124,
+              "steering_positions_rad": {}
+            }
+          },
+          {
+            "phase": "tight_left",
+            "command": [
+              0.15,
+              1.5
+            ],
+            "lateral_command": 0.0,
+            "measured": {
+              "vx": 0.123,
+              "vy": 0.004,
+              "wz": 0.353,
+              "distance": 0.369,
+              "measured_sim_s": 3.0,
+              "wall_s": 4.119,
+              "steering_positions_rad": {}
+            }
+          },
+          {
+            "phase": "spin_in_place",
+            "command": [
+              0.0,
+              1.0
+            ],
+            "lateral_command": 0.0,
+            "measured": {
+              "vx": -0.002,
+              "vy": -0.002,
+              "wz": 0.342,
+              "distance": 0.005,
+              "measured_sim_s": 1.98,
+              "wall_s": 3.114,
+              "steering_positions_rad": {}
+            }
+          },
+          {
+            "phase": "stop",
+            "command": [
+              0.0,
+              0.0
+            ],
+            "lateral_command": 0.0,
+            "measured": {
+              "vx": 0.0,
+              "vy": -0.0,
+              "wz": -0.0,
+              "distance": 0.0,
+              "measured_sim_s": 1.0,
+              "wall_s": 2.113,
+              "steering_positions_rad": {}
+            }
+          }
+        ]
+      },
+      "sha256": "760fdfbb9fde78e779babbb707afb95df9a0f9c8ea0e36c1cf22c12438adca2c"
+    },
+    "loss": {
+      "command": [
+        "/usr/bin/python3",
+        "scripts/run_with_launch.py",
+        "--log",
+        "/workspace/molar/robot_lab_runtime/fetch-mobile/mujoco/20261230-053844-666997/loss.launch.log",
+        "--timeout",
+        "420",
+        "--launch",
+        "robot_model:=asset_fetch_drive simulator:=mujoco mode:=display map_name:=nav_empty",
+        "--",
+        "/usr/bin/python3",
+        "scripts/sim_drive_check.py",
+        "--speed-scale",
+        ".5",
+        "--quick",
+        "--command-loss"
+      ],
+      "returncode": 0,
+      "report": {
+        "odom": "/odom/ground_truth",
+        "cmd_topic": "/cmd_vel",
+        "phase_clock": "sim",
+        "speed_scale": 0.5,
+        "phases": [
+          {
+            "phase": "straight",
+            "command": [
+              0.2,
+              0.0
+            ],
+            "lateral_command": 0.0,
+            "measured": {
+              "vx": 0.182,
+              "vy": -0.0,
+              "wz": -0.009,
+              "distance": 0.545,
+              "measured_sim_s": 3.0,
+              "wall_s": 4.129,
+              "steering_positions_rad": {}
+            }
+          }
+        ],
+        "publisher_loss": {
+          "duration_s": 2.98,
+          "coast_distance_m": 0.088,
+          "coast_yaw_change_rad": -0.006,
+          "tail_vx_mps": -0.0,
+          "tail_wz_rps": 0.0
+        }
+      },
+      "sha256": "177974a9c313163d3fda61ab29059235250e242847e1a302e69d8a41d22b3a95"
+    },
+    "arm": {
+      "command": [
+        "/usr/bin/python3",
+        "scripts/run_with_launch.py",
+        "--log",
+        "/workspace/molar/robot_lab_runtime/fetch-mobile/mujoco/20261230-053844-666997/arm.launch.log",
+        "--timeout",
+        "420",
+        "--launch",
+        "robot_model:=asset_fetch_drive simulator:=mujoco mode:=display map_name:=nav_empty",
+        "--",
+        "/usr/bin/python3",
+        "scripts/screen_urdf_arm.py",
+        "--delta",
+        ".15",
+        "--ready-timeout",
+        "150",
+        "--expect-model-sha256",
+        "df12e42b07b661f7cbd2d7933300e6ca905f3a9a2fd2df49dd893c1c46b65c2d",
+        "--progress",
+        "/workspace/molar/robot_lab_runtime/fetch-mobile/mujoco/20261230-053844-666997/progress.json"
+      ],
+      "returncode": 1,
+      "report": {
+        "error": "Missing or incomplete report"
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "passed": false,
+  "status": "ended",
+  "raw_sha256": "1cf8622baedf98f38f1fd3827e33e2fa9e098db66ee5ce0d86d5f739749376bd",
+  "partial_sha256": "9363fd762f37774beb2549304b1ac3172b9fb53427cb8bb5c9184315dfa46c24",
+  "raw": "/workspace/molar/robot_lab_runtime/fetch-mobile/mujoco/20261230-053844-666997/receipt.json",
+  "sha256": "94e1f0b44e7e319a98dfb8eb6c9f4cf24586a8e39605fd083cb89194824b4fa4",
+  "progress": {
+    "phases": [
+      {
+        "joint": "elbow_flex_joint",
+        "out": {
+          "target": -0.4,
+          "settled_s": 0.49,
+          "steady_error_rad": 0.0057,
+          "base_inhibited_seen": true,
+          "final": -0.4
+        },
+        "back": {
+          "target": -0.55,
+          "settled_s": 0.49,
+          "steady_error_rad": 0.0056,
+          "base_inhibited_seen": true,
+          "final": -0.55
+        },
+        "passed": true
+      },
+      {
+        "joint": "head_pan_joint",
+        "out": {
+          "target": 0.15,
+          "settled_s": 0.85,
+          "steady_error_rad": 0.0266,
+          "base_inhibited_seen": true,
+          "final": 0.1486
+        },
+        "back": {
+          "target": 0.0,
+          "settled_s": 0.91,
+          "steady_error_rad": 0.0236,
+          "base_inhibited_seen": true,
+          "final": 0.0013
+        },
+        "passed": true
+      },
+      {
+        "joint": "head_tilt_joint",
+        "out": {
+          "target": 0.15,
+          "settled_s": 0.67,
+          "steady_error_rad": 0.0271,
+          "base_inhibited_seen": true,
+          "final": 0.1496
+        },
+        "back": {
+          "target": -0.0,
+          "settled_s": 0.73,
+          "steady_error_rad": 0.0249,
+          "base_inhibited_seen": true,
+          "final": 0.0004
+        },
+        "passed": true
+      },
+      {
+        "joint": "l_gripper_finger_joint",
+        "out": {
+          "target": 0.025,
+          "settled_s": 0.06,
+          "steady_error_rad": 0.0246,
+          "base_inhibited_seen": true,
+          "final": 0.025
+        },
+        "back": {
+          "target": 0.0,
+          "settled_s": 0.06,
+          "steady_error_rad": 0.024,
+          "base_inhibited_seen": true,
+          "final": 0.0
+        },
+        "passed": true
+      },
+      {
+        "joint": "r_gripper_finger_joint",
+        "out": {
+          "target": 0.025,
+          "settled_s": 0.06,
+          "steady_error_rad": 0.025,
+          "base_inhibited_seen": true,
+          "final": 0.025
+        },
+        "back": {
+          "target": 0.0,
+          "settled_s": 0.06,
+          "steady_error_rad": 0.025,
+          "base_inhibited_seen": true,
+          "final": 0.0
+        },
+        "passed": true
+      },
+      {
+        "joint": "shoulder_lift_joint",
+        "out": {
+          "target": 0.5,
+          "settled_s": 0.42,
+          "steady_error_rad": 0.0115,
+          "base_inhibited_seen": true,
+          "final": 0.5
+        },
+        "back": {
+          "target": 0.35,
+          "settled_s": 0.43,
+          "steady_error_rad": 0.0243,
+          "base_inhibited_seen": true,
+          "final": 0.3499
+        },
+        "passed": true
+      }
+    ],
+    "passed": false,
+    "model_sha256": "df12e42b07b661f7cbd2d7933300e6ca905f3a9a2fd2df49dd893c1c46b65c2d",
+    "plant_id": "9cbb62e7aa654ab8a207104145831734",
+    "revocations": {},
+    "joints": [
+      "elbow_flex_joint",
+      "head_pan_joint",
+      "head_tilt_joint",
+      "l_gripper_finger_joint",
+      "r_gripper_finger_joint",
+      "shoulder_lift_joint",
+      "shoulder_pan_joint",
+      "torso_lift_joint",
+      "wrist_flex_joint"
+    ],
+    "initial": {
+      "elbow_flex_joint": -0.55,
+      "head_pan_joint": 0.0,
+      "head_tilt_joint": -0.0,
+      "l_gripper_finger_joint": 0.0,
+      "r_gripper_finger_joint": 0.0,
+      "shoulder_lift_joint": 0.35,
+      "shoulder_pan_joint": 0.0,
+      "torso_lift_joint": 0.1,
+      "wrist_flex_joint": 0.2
+    },
+    "error": "Unexpected arm plant change during screen",
+    "expected_event": null,
+    "observed_status": "fault/ownership/watchdog hold",
+    "observed_id": "c17dd65f57054d15977f1a7fa3d7548f"
+  }
+}

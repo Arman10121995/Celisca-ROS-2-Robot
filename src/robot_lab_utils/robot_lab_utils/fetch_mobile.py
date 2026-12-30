@@ -30,10 +30,34 @@ def _support(root, name, x):
         ET.SubElement(contact, key).text = '0.025'
 
 
+def _restore_inertias(root):
+    """Repair only three nonphysical tensors in the hash-pinned local import."""
+    base = root.find("link[@name='base_link']")
+    inertia = base.find('inertial/inertia')
+    mass = float(base.find('inertial/mass').get('value'))
+    height = float(base.find('collision/geometry/cylinder').get('length'))
+    # Retain the source yaw inertia. For an axisymmetric body with mass
+    # distributed uniformly through its height, Ixx = Iyy = Izz/2 + mh²/12.
+    transverse = float(inertia.get('izz')) / 2. + mass * height**2 / 12.
+    for key in ('ixx', 'iyy'):
+        inertia.set(key, format(transverse, '.12g'))
+    for side in ('r', 'l'):
+        link = root.find(f"link[@name='{side}_gripper_finger_link']")
+        mass = float(link.find('inertial/mass').get('value'))
+        dimensions = list(map(float, link.find('collision/geometry/box').get('size').split()))
+        moments = [mass * length**2 / 12. for length in dimensions]
+        tensor = link.find('inertial/inertia')
+        for key, axial in zip(('ixx', 'iyy', 'izz'), moments):
+            tensor.set(key, format(sum(moments) - axial, '.12g'))
+
+
 def mobile_model(model):
     """Reuse the local joint servos without the weld or the bench pedestal."""
     text, servo = bench_model('fetch', model)
     root = ET.fromstring(text)
+    _restore_inertias(root)
+    # Reduce the horizontal reaction on the free base during pan.
+    servo['joints']['shoulder_pan_joint']['max_velocity'] = .12
     for key in ('fixed_base', 'fixed_base_height', 'mujoco_base_contact_exclusions'):
         servo.pop(key)
     servo.pop('isaac_zero_rate_brake')  # The brake requires a welded base.
