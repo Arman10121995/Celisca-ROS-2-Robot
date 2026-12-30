@@ -7,7 +7,10 @@ All jobs share the physics lock. Look under `$ROBOT_LAB_RUNTIME_ROOT`.
 - F100 PyBullet can 9 passed. TIAGo MuJoCo aborted during carry before placement.
 - Mobile Fetch is registered on MuJoCo, PyBullet and Isaac for Display.
 - Staged wall pushes passed. All three room runs hit the controller switch
-  timeout. Inspect `dec30/activation4` for the retry and confirm controller activation.
+  timeout. The retry moved 1.06 m. Check `dec30/activation4` for coverage.
+  Recording restarted in `resumed.bag` after a SQLite lock. Use live topic
+  subscriptions for observation and only query SQLite after the recorder exits.
+  TIAGo MuJoCo follows in `dec30/center`, then Go2 r1 hill comparisons.
 - Check `dec30/probe.log` for A1 and Go2 probes before scheduling hill trials.
 - Centipede trim passed only the Gazebo rough relief pair.
 

@@ -102,3 +102,10 @@ and 90 seconds for its reply. Repeat the room run before judging coverage.
 The same report records four centipede acquisition and navigation pairs.
 Only Gazebo rough relief passed both stages. Gazebo low relief navigation
 timed out. PyBullet low relief lacked support and rough relief exhausted recovery.
+
+[Activation retry](activation4-startup.json) at `ea0983b7` activated both
+controllers. The joint state broadcaster took 7.41 seconds. Oomwoo moved
+1.06 m from the dock after starting the two-room plan. Reading the live
+SQLite bag interrupted recording. The recorder restarted in `resumed.bag`
+after a gap. The position sample came directly from `/odom/ground_truth`.
+This establishes startup and movement only. Full coverage remains open.

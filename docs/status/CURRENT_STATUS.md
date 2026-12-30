@@ -19,7 +19,9 @@
   lost two lifecycle service replies before AMCL started. The startup probe now covers
   both lifecycle managers. [Can 9](evidence/r143-pro630-f100-2026-11-20/pybullet-nav-can9-2026-12-30.json) completed delivery and withdrawal.
 - [Staged wall pushes](evidence/repeats-2026-12-29/README.md#december-30-staged-world-and-gait-trim)
-  passed 3/3. All three cleaning runs failed controller activation. Centipede passed one of four pairs.
+  passed 3/3. All three cleaning runs failed controller activation. The [longer timeout](evidence/repeats-2026-12-29/activation4-startup.json)
+  restored motion (1.06 m). Recording resumed after a gap. Coverage remains open.
+  Centipede passed one of four pairs.
 - Camera-guided arms passed [14/20](evidence/r57-camera-arms-2026-12-26/README.md),
   two-table [8/12](evidence/r57-place-camera-2026-12-26/README.md), compound parts
   [27/32](evidence/r57-compound-arms-2026-12-26/README.md) and 2F-140 repeats

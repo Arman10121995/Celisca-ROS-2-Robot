@@ -1,0 +1,147 @@
+{
+  "revision": [
+    "ea0983b7ec97c701f7c83bbaf6e3d92a98a1195e",
+    "0468a7b7806fb7a95b025919275fe785cb0944daa2d272055e2a34081d0dce65  src/robot_lab_controller/launch/controller.launch.py"
+  ],
+  "robot": "oomwoo",
+  "simulator": "gazebo",
+  "map": "celisca_floor_1_furniture",
+  "scope": "Controller startup and movement only. Coverage pending.",
+  "launch": "/workspace/molar/robot_lab_runtime/dec30/activation4/gazebo_celisca_rooms_run1.json.launch.log",
+  "prefix_bytes": 62733,
+  "prefix_sha256": "78ce1a6bb97d9667725fd31979b3f2655f100cc20ffa2008c5a93898973d463f",
+  "milestones": [
+    "[vacuum_cleaner-26] [INFO] [1798657009.430749702] [vacuum_cleaner]: Vacuum cleaner ready for oomwoo (radius 0.17 m, width 0.26 m)",
+    "[spawner-29] [INFO] [1798657011.502866479] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster",
+    "[spawner-29] [INFO] [1798657018.912622440] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster",
+    "[spawner-30] [INFO] [1798657019.066117746] [spawner_robot_lab_controller]: Loaded robot_lab_controller",
+    "[spawner-30] [INFO] [1798657019.425894803] [spawner_robot_lab_controller]: Configured and activated robot_lab_controller",
+    "[vacuum_cleaner-26] [INFO] [1798657019.606769116] [vacuum_cleaner]: Map 1998x860 at 0.023 m",
+    "[vacuum_cleaner-26] [INFO] [1798657033.207383222] [vacuum_cleaner]: Dock set at the start position",
+    "[vacuum_cleaner-26] [INFO] [1798657051.715459117] [vacuum_cleaner]: Divided the map into 21 rooms",
+    "[vacuum_cleaner-26] [INFO] [1798657052.806458244] [vacuum_cleaner]: Started 2 room(s) cleaning: 93 paths, about 28 min"
+  ],
+  "topic": "/odom/ground_truth",
+  "initial_xy": [
+    0.35,
+    1.17
+  ],
+  "initial_source": "/workspace/molar/robot_lab_runtime/dec30/activation4/gazebo_celisca_rooms_run1.bag",
+  "recording": "Initial recorder stopped on SQLite lock during inspection. Gap before resumed.bag. The second sample is from ros2 topic echo --once.",
+  "sample": {
+    "header": {
+      "stamp": {
+        "sec": 7,
+        "nanosec": 640000000
+      },
+      "frame_id": "world"
+    },
+    "child_frame_id": "base_footprint",
+    "pose": {
+      "pose": {
+        "position": {
+          "x": 0.4305063419742059,
+          "y": 2.229733368745074,
+          "z": -2.122417916791077e-06
+        },
+        "orientation": {
+          "x": 0.003930382159761482,
+          "y": -0.003220322864338311,
+          "z": 0.7753790625502373,
+          "w": 0.6314756455916907
+        }
+      },
+      "covariance": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "twist": {
+      "twist": {
+        "linear": {
+          "x": 0.27325484671678696,
+          "y": 8.404376831518343e-05,
+          "z": -0.0028315951001164413
+        },
+        "angular": {
+          "x": 0.0003476142978797725,
+          "y": 0.060543139625224285,
+          "z": 0.8941843349020928
+        }
+      },
+      "covariance": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "displacement_m": 1.0627869419266738
+}
