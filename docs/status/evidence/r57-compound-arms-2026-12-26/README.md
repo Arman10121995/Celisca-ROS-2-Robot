@@ -27,4 +27,43 @@ tables. It does not test the grip.
 
 ## Results
 
-The rounds are queued and have not run yet.
+See the individual rounds below.
+
+## December 30 review
+
+27 of 32 rounds passed in `results`. Each link contains the individual attempts and measured errors.
+
+| Robot, task and simulator | Successful attempts | Round |
+|---|---:|---|
+| [robotiq140_fer-arch-gazebo](results/robotiq140_fer-arch-gazebo.json) | 10/10 | Pass |
+| [robotiq140_fer-arch-isaac](results/robotiq140_fer-arch-isaac.json) | 10/10 | Pass |
+| [robotiq140_fer-arch-mujoco](results/robotiq140_fer-arch-mujoco.json) | 8/10 | Fail |
+| [robotiq140_fer-arch-pybullet](results/robotiq140_fer-arch-pybullet.json) | 9/10 | Fail |
+| [robotiq140_fer-offset-gazebo](results/robotiq140_fer-offset-gazebo.json) | 10/10 | Pass |
+| [robotiq140_fer-offset-isaac](results/robotiq140_fer-offset-isaac.json) | 10/10 | Pass |
+| [robotiq140_fer-offset-mujoco](results/robotiq140_fer-offset-mujoco.json) | 10/10 | Pass |
+| [robotiq140_fer-offset-pybullet](results/robotiq140_fer-offset-pybullet.json) | 5/10 | Fail |
+| [robotiq_fer-arch-gazebo](results/robotiq_fer-arch-gazebo.json) | 10/10 | Pass |
+| [robotiq_fer-arch-isaac](results/robotiq_fer-arch-isaac.json) | 10/10 | Pass |
+| [robotiq_fer-arch-mujoco](results/robotiq_fer-arch-mujoco.json) | 10/10 | Pass |
+| [robotiq_fer-arch-pybullet](results/robotiq_fer-arch-pybullet.json) | 10/10 | Pass |
+| [robotiq_fer-offset-gazebo](results/robotiq_fer-offset-gazebo.json) | 10/10 | Pass |
+| [robotiq_fer-offset-isaac](results/robotiq_fer-offset-isaac.json) | 10/10 | Pass |
+| [robotiq_fer-offset-mujoco](results/robotiq_fer-offset-mujoco.json) | 10/10 | Pass |
+| [robotiq_fer-offset-pybullet](results/robotiq_fer-offset-pybullet.json) | 10/10 | Pass |
+| [umi_fer-arch-gazebo](results/umi_fer-arch-gazebo.json) | 10/10 | Pass |
+| [umi_fer-arch-isaac](results/umi_fer-arch-isaac.json) | 10/10 | Pass |
+| [umi_fer-arch-mujoco](results/umi_fer-arch-mujoco.json) | 10/10 | Pass |
+| [umi_fer-arch-pybullet](results/umi_fer-arch-pybullet.json) | 10/10 | Pass |
+| [umi_fer-offset-gazebo](results/umi_fer-offset-gazebo.json) | 10/10 | Pass |
+| [umi_fer-offset-isaac](results/umi_fer-offset-isaac.json) | 10/10 | Pass |
+| [umi_fer-offset-mujoco](results/umi_fer-offset-mujoco.json) | 10/10 | Pass |
+| [umi_fer-offset-pybullet](results/umi_fer-offset-pybullet.json) | 10/10 | Pass |
+| [yumi-arch-gazebo](results/yumi-arch-gazebo.json) | 10/10 | Pass |
+| [yumi-arch-isaac](results/yumi-arch-isaac.json) | 8/10 | Fail |
+| [yumi-arch-mujoco](results/yumi-arch-mujoco.json) | 10/10 | Pass |
+| [yumi-arch-pybullet](results/yumi-arch-pybullet.json) | 10/10 | Pass |
+| [yumi-offset-gazebo](results/yumi-offset-gazebo.json) | 10/10 | Pass |
+| [yumi-offset-isaac](results/yumi-offset-isaac.json) | 8/10 | Fail |
+| [yumi-offset-mujoco](results/yumi-offset-mujoco.json) | 10/10 | Pass |
+| [yumi-offset-pybullet](results/yumi-offset-pybullet.json) | 10/10 | Pass |

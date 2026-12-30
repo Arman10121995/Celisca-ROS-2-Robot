@@ -1,11 +1,11 @@
 # One camera for both tables (R5.7)
 
-No result yet; the rounds are queued. The criteria below were fixed on 2026-12-26,
+The criteria below were fixed on 2026-12-26,
 before any simulation.
 
 The first attempt (FER with the 2F-85 on MuJoCo, 2026-12-27) never started. The task
 script imported a new module, `carried_payload`, that was not installed yet. The
-module is installed now and the case is queued again
+module is installed now and the case was rerun
 (`results/superseded/robotiq_fer-mujoco-not-started.json`).
 
 On `arm_pick_place_lab` the overhead camera sees only the pickup table, so the
@@ -47,3 +47,22 @@ every grasp can be planned from the camera.
 `run_all.sh [robotiq_fer-mujoco yumi-isaac ...]` runs the rounds under the
 physics lock. `table.py` prints one line per round. `view_check.py` repeats the
 ray-cast check.
+
+## December 30 review
+
+8 of 12 rounds passed in `results`. Each link contains the individual attempts and measured errors.
+
+| Robot, task and simulator | Successful attempts | Round |
+|---|---:|---|
+| [franka_panda_panda-gazebo](results/franka_panda_panda-gazebo.json) | 18/19 | Fail |
+| [franka_panda_panda-isaac](results/franka_panda_panda-isaac.json) | 18/19 | Fail |
+| [franka_panda_panda-mujoco](results/franka_panda_panda-mujoco.json) | 18/19 | Fail |
+| [franka_panda_panda-pybullet](results/franka_panda_panda-pybullet.json) | 18/19 | Fail |
+| [robotiq_fer-gazebo](results/robotiq_fer-gazebo.json) | 20/20 | Pass |
+| [robotiq_fer-isaac](results/robotiq_fer-isaac.json) | 20/20 | Pass |
+| [robotiq_fer-mujoco](results/robotiq_fer-mujoco.json) | 20/20 | Pass |
+| [robotiq_fer-pybullet](results/robotiq_fer-pybullet.json) | 20/20 | Pass |
+| [yumi-gazebo](results/yumi-gazebo.json) | 20/20 | Pass |
+| [yumi-isaac](results/yumi-isaac.json) | 20/20 | Pass |
+| [yumi-mujoco](results/yumi-mujoco.json) | 20/20 | Pass |
+| [yumi-pybullet](results/yumi-pybullet.json) | 20/20 | Pass |

@@ -5,7 +5,7 @@ pelvis ([joint control](../r36-valkyrie-2026-12-26/README.md)). It cannot walk. 
 policy or walking configuration for it was found in the open, so the lab trainer gets a
 template for it. **The first training learned to balance but not to follow commands. The
 second stands still when told to and follows some commands, but not well enough to walk with.
-A third, on the GPU, is queued. There is no usable policy yet.**
+A third GPU run also failed command tracking. There is no usable policy yet.**
 
 ## The template
 
@@ -108,7 +108,7 @@ Bold values miss the limits set for r4 below; r2 and r3 had none set beforehand.
 - **Following commands came late.** The checkpoints at iterations 650, 700 and 800 still ran
   forward at 0.5 to 1.8 m/s for almost every command.
 
-## Third attempt (r4) on the GPU: queued
+## Third attempt (r4) on the GPU
 
 [`run_training_gpu.sh`](run_training_gpu.sh) starts again from an untrained policy,
 because r3 does not walk well enough.
@@ -130,3 +130,10 @@ The policy counts as walking if all of this holds, fixed before the run:
 | Error of the turning speed, for each command | at most 0.2 rad/s |
 | Falls in the body-height check (4 commands, 12 starts each) | none |
 | Median body height there, walking and stopped | at least 0.9 of standing height |
+
+## Decision after 3,000 iterations
+
+Keep r4 unpublished. There were no falls in the [nine commands](evaluate-r4.json),
+but seven missed the tracking tolerances. The robot backed up at 0.397 m/s on Stop
+and reached just 0.342 m/s when asked for 0.6. The lowest median [height](body-height-r4.json)
+was 99.6% of standing height. Balance alone cannot qualify this policy.

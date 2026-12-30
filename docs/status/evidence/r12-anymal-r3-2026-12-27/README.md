@@ -43,4 +43,7 @@ policy replaces the old one only if:
 
 ## Results
 
-None yet. The round is queued.
+Keep r2. Forward tracking at 0.4 m/s dropped from [87.2%](results/r2.json)
+to [64.3%](results/r3.json) of the command. Neither fell in that evaluation.
+Both revisions also crouched in the [level height comparison](results/body-height-r2-r3.json).
+The three Isaac drive recordings and one MuJoCo recording are in [results](results/).

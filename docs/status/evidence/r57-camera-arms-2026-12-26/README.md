@@ -1,6 +1,6 @@
 # Camera-guided grasps with five fixed arms (R5.7)
 
-No valid round yet; the first one was stopped by a fault in the test script (see
+The first round was stopped by a fault in the test script (see
 below). The criteria below were fixed on 2026-12-26, before any simulation.
 
 Until now only the URDF Panda had picked up objects from a camera estimate, one
@@ -44,7 +44,7 @@ use the same function and would have failed the same way.
 
 `move_home` now reads the current id first, and reports Home only when every
 joint is measured there. The robot software and the pass criteria are unchanged.
-The round is queued again; its first result is kept in
+The rerun is below. The first result is kept in
 `results/superseded/robotiq_fer-mujoco-home-refused.json`.
 
 ## Offline check
@@ -57,3 +57,30 @@ meshes of the source models at the declared Home joints.
 
 `run_all.sh [robotiq_fer-mujoco yumi-isaac ...]` runs the rounds under the
 physics lock. `table.py` prints one line per round.
+
+## December 30 review
+
+14 of 20 rounds passed in `results`. Each link contains the individual attempts and measured errors.
+
+| Robot, task and simulator | Successful attempts | Round |
+|---|---:|---|
+| [franka_panda_panda-gazebo](results/franka_panda_panda-gazebo.json) | 4/5 | Fail |
+| [franka_panda_panda-isaac](results/franka_panda_panda-isaac.json) | 4/5 | Fail |
+| [franka_panda_panda-mujoco](results/franka_panda_panda-mujoco.json) | 4/5 | Fail |
+| [franka_panda_panda-pybullet](results/franka_panda_panda-pybullet.json) | 20/20 | Pass |
+| [robotiq140_fer-gazebo](results/robotiq140_fer-gazebo.json) | 14/20 | Fail |
+| [robotiq140_fer-isaac](results/robotiq140_fer-isaac.json) | 20/20 | Pass |
+| [robotiq140_fer-mujoco](results/robotiq140_fer-mujoco.json) | 20/20 | Pass |
+| [robotiq140_fer-pybullet](results/robotiq140_fer-pybullet.json) | 14/16 | Fail |
+| [robotiq_fer-gazebo](results/robotiq_fer-gazebo.json) | 20/20 | Pass |
+| [robotiq_fer-isaac](results/robotiq_fer-isaac.json) | 20/20 | Pass |
+| [robotiq_fer-mujoco](results/robotiq_fer-mujoco.json) | 20/20 | Pass |
+| [robotiq_fer-pybullet](results/robotiq_fer-pybullet.json) | 20/20 | Pass |
+| [umi_fer-gazebo](results/umi_fer-gazebo.json) | 20/20 | Pass |
+| [umi_fer-isaac](results/umi_fer-isaac.json) | 20/20 | Pass |
+| [umi_fer-mujoco](results/umi_fer-mujoco.json) | 20/20 | Pass |
+| [umi_fer-pybullet](results/umi_fer-pybullet.json) | 20/20 | Pass |
+| [yumi-gazebo](results/yumi-gazebo.json) | 20/20 | Pass |
+| [yumi-isaac](results/yumi-isaac.json) | 19/20 | Fail |
+| [yumi-mujoco](results/yumi-mujoco.json) | 20/20 | Pass |
+| [yumi-pybullet](results/yumi-pybullet.json) | 20/20 | Pass |

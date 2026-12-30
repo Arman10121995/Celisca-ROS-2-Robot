@@ -2,7 +2,7 @@
 
 First round, December 27, 2026: **four of eight rounds passed.** MuJoCo and
 Isaac placed both objects 10 of 10 times. PyBullet managed 9 of 10 with each
-object, Gazebo none. The four failed rounds are queued again with three
+object, Gazebo none. The four failed rounds were repeated with three
 corrections.
 
 The criteria were fixed on 2026-12-26, before any simulation:
@@ -60,10 +60,21 @@ affect a fixed arm's plan. The second round records the file's hash.
 
 ## Second round
 
-Queued: both objects on Gazebo and PyBullet, with the same criteria and seed.
+Repeated both objects on Gazebo and PyBullet, with the same criteria and seed.
 
 ## Reproduce
 
 `run_all.sh [cube-mujoco box-isaac ...]` runs the rounds under the physics
 lock, `run_repeat.sh` the second round. `table.py [results-r2]` prints every
 cycle.
+
+## December 30 review
+
+1 of 4 rounds passed in `results-r2`. Each link contains the individual attempts and measured errors.
+
+| Robot, task and simulator | Successful attempts | Round |
+|---|---:|---|
+| [box-gazebo](results-r2/box-gazebo.json) | 0/1 | Fail |
+| [box-pybullet](results-r2/box-pybullet.json) | 9/10 | Fail |
+| [cube-gazebo](results-r2/cube-gazebo.json) | 8/10 | Fail |
+| [cube-pybullet](results-r2/cube-pybullet.json) | 10/10 | Pass |

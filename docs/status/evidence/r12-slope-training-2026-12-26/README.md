@@ -18,7 +18,7 @@ no longer crouches. It is closer to the commands that navigation sends than the
 deployed policy, but walks a third too fast and ignores slow turns, backward and
 sideways commands. Its hill missions are queued. The first B2 run is worse than
 the deployed policy, and the first A1 run learned to stand still. Go2 and G1
-runs are queued on the GPU.
+GPU runs completed. See the December 30 comparison below.
 
 ## Measurement
 
@@ -342,3 +342,17 @@ those runs. B2 r2 confirms the cause for the B2 only.
   the deployed one in the table above at the commands navigation sends.
 - `<robot>-deployed.json`, `<robot>-r1.json`: the measurements, with logs.
 - `a1-go2-network.json`: the Go2 network on the A1.
+
+## December 30 comparison
+
+Each slope has 216 starts across nine commands. The last column shows the
+median fraction of the requested 0.4 m/s forward speed on level ground.
+
+| Candidate | Falls at 0° | 15° | 25° | Speed fraction |
+|---|---:|---:|---:|---:|
+| A1 r3 | 0 | 0 | 2 | 1.412 |
+| Go2 r1 | 0 | 0 | 1 | 1.191 |
+| G1 r1 | 0 | 190 | 183 | 3.001 |
+
+Keep the deployed policies pending mission results. A1 r3's minimum median
+height was 87.3% on level ground and 87.5% at 15°.

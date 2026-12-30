@@ -1,6 +1,6 @@
 # Through the doorway with a path-following controller (R5.9)
 
-Not run yet; the round is queued (December 27, 2026). The conditions below were
+December 27 baseline in [results](results/) — 15/15 nav_obstacle routes passed and 0/15 mobile_fetch_lab_rooms deliveries passed. See the [later FollowPath trials](../r59-loaded-passage-2026-12-29/README.md) for the revised controller. The conditions below were
 written before the round.
 
 In the [first round](../r59-rooms-fetch-2026-12-26/README.md) Stretch 3 stopped
