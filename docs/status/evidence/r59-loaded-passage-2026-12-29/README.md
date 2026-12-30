@@ -45,3 +45,17 @@ apart. Terrain checks, both costmaps and controller collision checks
 stay active. The delivery verifier requires successful entry and exit
 with both costmaps confirming the load at each end. Recheck the two
 actions separately from the final dock and release.
+
+## December 29 delivery results
+
+At `1a54a44c` the real RGB-D fetch of `fetch_block` to `drop_table` in
+`mobile_fetch_lab_rooms` passed on [Stretch 3 PyBullet](passage-stretch3-pybullet.json),
+[Stretch 3 Isaac](passage-stretch3-isaac.json) and [TIAGo Isaac](passage-tiago-isaac.json).
+Each report has two successful doorway actions, both costmap confirmations,
+a final docking handoff, withdrawal and the interlock probe.
+
+[TIAGo MuJoCo](passage-tiago-mujoco.json) and [TIAGo PyBullet](passage-tiago-pybullet.json)
+reached the entry and aborted at the exit with the loaded footprint retained.
+Their bases stopped at y = 1.808 and 1.592 m respectively. The next revision
+starts the straight segment earlier to allow 60 cm of alignment before the
+leading edge of a long load reaches the partition when approach space permits.

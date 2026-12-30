@@ -132,15 +132,16 @@ class _RateBrake:
             else:
                 anchor += dt * request
             error = math.remainder(anchor - value, math.tau)
+            gain = 12. if request else 6.
             if request:
                 # The unloaded forearm can outrun its speed drive under
                 # gravity. Brake only the excess travel, never accelerate
                 # a lagging axis or store a trajectory to catch up later.
                 cap = min(limit, .25 * abs(request))
-                excess = max(0., min(cap / 6., -math.copysign(1., request) * error))
+                excess = max(0., min(cap / gain, -math.copysign(1., request) * error))
                 error = -math.copysign(excess, request)
             self.anchors[name] = (value + error, request)
-            rates[name] = request + max(-limit, min(limit, 6. * error))
+            rates[name] = request + max(-limit, min(limit, gain * error))
 
 
 def _isaac_joint_armature(config, urdf):

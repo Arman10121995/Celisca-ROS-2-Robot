@@ -268,6 +268,7 @@ def partition_transit(boxes, start, end, clearance, footprint=None):
     # Centre the actual loaded hull. A side-mounted arm can extend well
     # beyond the base on just one side (TIAGo reached +0.529 and -0.300 m).
     # At heading +/- pi/2 a point's world x is base_x - sign * local_y.
+    entry_gap = gap
     if footprint is not None:
         lateral = [float(point[1]) for point in footprint]
         if len(lateral) < 3 or not all(math.isfinite(v) for v in lateral):
@@ -275,8 +276,15 @@ def partition_transit(boxes, start, end, clearance, footprint=None):
         if max(lateral) - min(lateral) >= right - left:
             raise ValueError('Loaded footprint is too wide for the passage')
         x += sign * (max(lateral) + min(lateral)) / 2.
+        # Leave room to converge on the straight path before the leading
+        # edge of a long load reaches the wall. Keep the exit and dock fixed.
+        forward = [float(point[0]) for point in footprint]
+        if not all(math.isfinite(v) for v in forward):
+            raise ValueError('Invalid forward reach at the passage')
+        lead = max(forward) + .60 + max(west.size[1], east.size[1]) / 2.
+        entry_gap = max(gap, min(lead, abs(start[1] - y) - .15))
     return [dict(x=x, y=y + sign * offset, yaw=sign * math.pi / 2., nav2=True, passage=label)
-            for offset, label in ((-gap, 'entry'), (gap, 'exit'))]
+            for offset, label in ((-entry_gap, 'entry'), (gap, 'exit'))]
 
 
 class PickPlace(Node):

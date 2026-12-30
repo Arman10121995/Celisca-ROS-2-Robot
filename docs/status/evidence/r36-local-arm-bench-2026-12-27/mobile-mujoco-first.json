@@ -1,0 +1,263 @@
+{
+  "raw": "/workspace/molar/robot_lab_runtime/fetch-mobile/mujoco/20261230-053048-254391/receipt.json",
+  "raw_sha256": "f9f308286c3f1951c7e4a795e84ae89a5568dc670d88d23c96d9feaffd60b9e3",
+  "report": {
+    "robot": "asset_fetch_drive",
+    "original": "asset_fetch",
+    "simulator": "mujoco",
+    "mode": "display",
+    "map": "nav_empty",
+    "model_sha256": "df12e42b07b661f7cbd2d7933300e6ca905f3a9a2fd2df49dd893c1c46b65c2d",
+    "imported_sha256": "f673e93f93ccb7374b1c7820d3e2c43c4f371fad3568c7d2d3a78142e2372303",
+    "profile_sha256": "b3fb168f267a25dbe837fdfcd3d225940cc50c2c84306cb1eb1a2de5cf439973",
+    "source_entry": "urdfs/robots/fetch/robots/fetch.urdf",
+    "source_revision": "24b61c71c07e831a55c5bac1e8d3e2ee83ff9b99",
+    "code_revision": "1a54a44c6bcb66aff8fe7360e3df8b8d082cd889",
+    "code_hashes": {
+      "scripts/screen_fetch_mobile.py": "1947d59cfe813fa3b892e812787ce1b52d0244aaab9821b9ec4a3a19fc202ad2",
+      "scripts/screen_local_arm_bench.py": "1f74255decd4910fae3252cb2570b6b1fa6d372ee8f1dfdef82a00bdcf94908f",
+      "scripts/sim_drive_check.py": "a97c7495b281d89b933ce8beececf88afe184c98d73b49830ec475535de22298",
+      "scripts/screen_urdf_arm.py": "1bc1cde09c0c98be7a478d3bf763511f0e285e86bc28700ad91bcb83cab01c67",
+      "scripts/run_with_launch.py": "2ffcec7d7da3526d939c23e2ff8b78a73a7a08224c6195c9bd4d853b30cd1b9e",
+      "src/robot_lab_utils/robot_lab_utils/fetch_mobile.py": "178d2185513bedd77c9c10d6b2c5b3d7908d9740f868fed7eae0343b594efdc3",
+      "src/robot_lab_utils/robot_lab_utils/local_arm_bench.py": "3d35a5f922cfea2d9ba3e4ef20680bb21bf421e5fe7600f9a83ba6dd06a77d61",
+      "src/robot_lab_utils/robot_lab_utils/urdf_articulation.py": "3d6ceaaae3bbd1b6bb3701693ef696cb6922f47470f2a504dcd5fd1618247055",
+      "src/robot_lab_utils/robot_lab_utils/urdf_lab_servos.py": "a4fb8d14f08ebba42410f4f263dca1a513cbe60b3d5ecc0f6847c06026dc5e2f",
+      "src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py": "888b655021987e6146483605e0a1be51af046d6f55cb2d425b06b16dc66c6261"
+    },
+    "trials": {
+      "drive": {
+        "command": [
+          "/usr/bin/python3",
+          "scripts/run_with_launch.py",
+          "--log",
+          "/workspace/molar/robot_lab_runtime/fetch-mobile/mujoco/20261230-053048-254391/drive.launch.log",
+          "--timeout",
+          "420",
+          "--launch",
+          "robot_model:=asset_fetch_drive simulator:=mujoco mode:=display map_name:=nav_empty",
+          "--",
+          "/usr/bin/python3",
+          "scripts/sim_drive_check.py",
+          "--speed-scale",
+          ".5"
+        ],
+        "returncode": 0,
+        "report": {
+          "odom": "/odom/ground_truth",
+          "cmd_topic": "/cmd_vel",
+          "phase_clock": "sim",
+          "speed_scale": 0.5,
+          "phases": [
+            {
+              "phase": "straight",
+              "command": [
+                0.2,
+                0.0
+              ],
+              "lateral_command": 0.0,
+              "measured": {
+                "vx": 0.158,
+                "vy": -0.001,
+                "wz": -0.011,
+                "distance": 0.471,
+                "measured_sim_s": 2.98,
+                "wall_s": 4.131,
+                "steering_positions_rad": {}
+              }
+            },
+            {
+              "phase": "left_arc",
+              "command": [
+                0.2,
+                0.5
+              ],
+              "lateral_command": 0.0,
+              "measured": {
+                "vx": 0.025,
+                "vy": -0.0,
+                "wz": 0.056,
+                "distance": 0.101,
+                "measured_sim_s": 4.0,
+                "wall_s": 5.139,
+                "steering_positions_rad": {}
+              }
+            },
+            {
+              "phase": "right_arc",
+              "command": [
+                0.2,
+                -0.5
+              ],
+              "lateral_command": 0.0,
+              "measured": {
+                "vx": 0.028,
+                "vy": 0.001,
+                "wz": -0.068,
+                "distance": 0.11,
+                "measured_sim_s": 4.0,
+                "wall_s": 5.142,
+                "steering_positions_rad": {}
+              }
+            },
+            {
+              "phase": "reverse_left",
+              "command": [
+                -0.15,
+                0.3
+              ],
+              "lateral_command": 0.0,
+              "measured": {
+                "vx": -0.019,
+                "vy": 0.0,
+                "wz": 0.052,
+                "distance": 0.057,
+                "measured_sim_s": 3.0,
+                "wall_s": 4.133,
+                "steering_positions_rad": {}
+              }
+            },
+            {
+              "phase": "tight_left",
+              "command": [
+                0.15,
+                1.5
+              ],
+              "lateral_command": 0.0,
+              "measured": {
+                "vx": 0.007,
+                "vy": -0.0,
+                "wz": 0.013,
+                "distance": 0.021,
+                "measured_sim_s": 3.0,
+                "wall_s": 4.132,
+                "steering_positions_rad": {}
+              }
+            },
+            {
+              "phase": "spin_in_place",
+              "command": [
+                0.0,
+                1.0
+              ],
+              "lateral_command": 0.0,
+              "measured": {
+                "vx": 0.0,
+                "vy": -0.0,
+                "wz": 0.055,
+                "distance": 0.001,
+                "measured_sim_s": 1.98,
+                "wall_s": 3.123,
+                "steering_positions_rad": {}
+              }
+            },
+            {
+              "phase": "stop",
+              "command": [
+                0.0,
+                0.0
+              ],
+              "lateral_command": 0.0,
+              "measured": {
+                "vx": 0.0,
+                "vy": 0.0,
+                "wz": -0.0,
+                "distance": 0.0,
+                "measured_sim_s": 1.0,
+                "wall_s": 2.014,
+                "steering_positions_rad": {}
+              }
+            }
+          ]
+        },
+        "sha256": "f576505d8cbd0d01ec954933fc46ff98c09d18f820a9f98cc4bf9280a59a716b"
+      },
+      "loss": {
+        "command": [
+          "/usr/bin/python3",
+          "scripts/run_with_launch.py",
+          "--log",
+          "/workspace/molar/robot_lab_runtime/fetch-mobile/mujoco/20261230-053048-254391/loss.launch.log",
+          "--timeout",
+          "420",
+          "--launch",
+          "robot_model:=asset_fetch_drive simulator:=mujoco mode:=display map_name:=nav_empty",
+          "--",
+          "/usr/bin/python3",
+          "scripts/sim_drive_check.py",
+          "--speed-scale",
+          ".5",
+          "--quick",
+          "--command-loss"
+        ],
+        "returncode": 0,
+        "report": {
+          "odom": "/odom/ground_truth",
+          "cmd_topic": "/cmd_vel",
+          "phase_clock": "sim",
+          "speed_scale": 0.5,
+          "phases": [
+            {
+              "phase": "straight",
+              "command": [
+                0.2,
+                0.0
+              ],
+              "lateral_command": 0.0,
+              "measured": {
+                "vx": 0.052,
+                "vy": -0.0,
+                "wz": -0.006,
+                "distance": 0.155,
+                "measured_sim_s": 3.0,
+                "wall_s": 4.131,
+                "steering_positions_rad": {}
+              }
+            }
+          ],
+          "publisher_loss": {
+            "duration_s": 2.96,
+            "coast_distance_m": 0.0,
+            "coast_yaw_change_rad": 0.0,
+            "tail_vx_mps": -0.0,
+            "tail_wz_rps": 0.0
+          }
+        },
+        "sha256": "0315b27c7ab3a17b9945b7a2c0479bcfffc19d7ee16c7cb2a0b7efc52eda199f"
+      },
+      "arm": {
+        "command": [
+          "/usr/bin/python3",
+          "scripts/run_with_launch.py",
+          "--log",
+          "/workspace/molar/robot_lab_runtime/fetch-mobile/mujoco/20261230-053048-254391/arm.launch.log",
+          "--timeout",
+          "420",
+          "--launch",
+          "robot_model:=asset_fetch_drive simulator:=mujoco mode:=display map_name:=nav_empty",
+          "--",
+          "/usr/bin/python3",
+          "scripts/screen_urdf_arm.py",
+          "--delta",
+          ".15",
+          "--ready-timeout",
+          "150",
+          "--expect-model-sha256",
+          "df12e42b07b661f7cbd2d7933300e6ca905f3a9a2fd2df49dd893c1c46b65c2d",
+          "--progress",
+          "/workspace/molar/robot_lab_runtime/fetch-mobile/mujoco/20261230-053048-254391/progress.json"
+        ],
+        "returncode": 1,
+        "report": {
+          "error": "Missing or incomplete report"
+        },
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "passed": false,
+    "status": "ended",
+    "raw_sha256": "326421c11bd7d133de10d45a52b86b3fb701ee1f74f1d9230c219ba1be523eb9",
+    "partial_sha256": "fed87634c70740d69bf8bb40c21e507491993c15e88083af06d2b6aab4de7fac"
+  },
+  "arm_error": "RuntimeError: Unexpected arm plant change during screen"
+}

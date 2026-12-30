@@ -1629,3 +1629,10 @@ The [PyBullet repeat](pybullet-nav-can5-2026-12-29.json) stopped at
 loaded turn limit. [Gazebo](gazebo-display-can9-2026-12-29.json)
 completed closure with 2.64 N on both pads after wrist tuning, then
 lost bilateral contact during lift. Neither completed delivery.
+
+## December 29 short can repeats
+
+[Gazebo Display](gazebo-display-can10-2026-12-29.json) lost pad contact
+again during the lift. The [PyBullet Navigation GUI](pybullet-nav-can6-2026-12-29.json)
+timed out waiting for the pick button to enable. This leaves the slower
+PyBullet lift unmeasured.

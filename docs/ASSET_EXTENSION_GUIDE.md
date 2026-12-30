@@ -725,6 +725,7 @@ The [December 29 screens](status/evidence/r36-local-arm-bench-2026-12-27/README.
 cover **Ginger on PyBullet, MuJoCo and Isaac** and **Fetch on PyBullet
 and MuJoCo**. The first MuJoCo Fetch GUI repeat exceeded the 0.01 rad/s
 zero-speed limit. The revised drive passed the full MuJoCo GUI exercise.
+The [December 30 Isaac Fetch screen](status/evidence/r36-local-arm-bench-2026-12-27/isaac-fixed-2026-12-30.json) also passed.
 Ginger's simulation adapter
 estimates missing inertia tensors from the source masses and the bounding
 boxes of the collision meshes. It adds reflected inertia for light fingers
@@ -751,7 +752,7 @@ does not send it. Use **Stop / hold** to interrupt all joint motion.
 
 After building the current GUI and sourcing the workspace, run this from
 the repository root. The full controller screens above are separate from
-the GUI exercise. The latter is queued on the three registered combinations.
+the GUI exercise. See the [latest records](status/evidence/r36-local-arm-bench-2026-12-27/README.md) for each backend.
 
 ```bash
 source scripts/ssd_env.sh
@@ -806,3 +807,27 @@ these persistent paths. Retain the original import for its meshes.
 Multiple successful trials share the same model and one entry per backend.
 The check covers only the arm in the stated simulator. It does not cover walking,
 driving, picking up objects or hardware.
+
+### Mobile Fetch
+
+The local `asset_fetch_drive` variant keeps the imported drive wheels,
+8.85 Nm effort limit and 0.37476 m track. Two low-friction simulation
+supports prevent pitching. The lab adds an upright lidar frame, IMU and
+head RGB-D camera. The imported description remains unchanged.
+
+After sourcing the SSD, ROS and workspace environments and rebuilding
+the affected packages, screen one simulator at a time. Use the same
+command with `pybullet` or `isaac` in place of `mujoco`.
+
+```bash
+flock "$ROBOT_LAB_RUNTIME_ROOT/physics-qualification.lock" \
+  python3 scripts/screen_fetch_mobile.py mujoco --register-on-pass
+```
+
+Each attempt writes three separate launch logs and a receipt under
+`$ROBOT_LAB_RUNTIME_ROOT/fetch-mobile`. Registration requires the driving
+sequence, publisher loss after forward motion and all arm checks to pass
+together. Reopen the GUI after successful registration. Select **Fetch**
+and **Mobile base** in Display on **nav_empty**. Stop the base before
+using **Mobile arm**. Wait for the arm to settle before driving again.
+Mapping and navigation remain outside this screen.

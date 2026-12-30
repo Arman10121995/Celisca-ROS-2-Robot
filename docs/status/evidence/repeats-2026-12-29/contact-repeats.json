@@ -1,0 +1,735 @@
+{
+  "revision": [
+    "1a54a44c6bcb66aff8fe7360e3df8b8d082cd889",
+    "5390fb493c7045b5c9fe2a7498b799231460c8efadbe8ae614b1d5451f929f90  src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/mission.py",
+    "2a9275d175dcd1a4232e7f1d74bb22844ccb4f2ec5f4c161205b200600faca5c  src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/vacuum_cleaner.py",
+    "50b6339902d339300b3e92fef3d59935428b8084c6c4c5c587831c0400bbb817  src/robot_lab_utils/robot_lab_utils/gazebo_physics_world.py",
+    "79bc1e5b9d2b99b1dfd280139471974ed88587e223334009187a7328088f7dac  src/robot_lab_bringup/config/sim_maps.yaml",
+    "189b4e26370447a9f431dcea7cc31a87950fb2d1c7d93417080e47678aef230d  src/robot_lab_bringup/launch/simulated_robot.launch.py"
+  ],
+  "push": [
+    {
+      "raw": "/workspace/molar/robot_lab_runtime/dec29-continuation/guarded/push_1.json",
+      "raw_sha256": "e12672d4dab25d26b7a2185ce37adb40547e5eb14ebb6e21a5c8d523266fb4d7",
+      "report": {
+        "odom": "/odom/ground_truth",
+        "wall": [
+          [
+            -6.67,
+            5.98
+          ],
+          [
+            -5.85,
+            5.75
+          ]
+        ],
+        "limit_m": 0.15,
+        "passed": true,
+        "start": [
+          -6.26,
+          5.3,
+          1.5708000000000006
+        ],
+        "end": [
+          -6.250754133336989,
+          5.666759507382629,
+          1.6326938586749393
+        ],
+        "nearest_m": 0.1742,
+        "start_m": 0.544,
+        "end_m": 0.1884,
+        "real_time_factor": 0.869,
+        "trail": [
+          [
+            3.08,
+            -6.26,
+            5.3,
+            1.571
+          ],
+          [
+            3.28,
+            -6.26,
+            5.32,
+            1.571
+          ],
+          [
+            3.48,
+            -6.26,
+            5.35,
+            1.571
+          ],
+          [
+            3.68,
+            -6.26,
+            5.38,
+            1.571
+          ],
+          [
+            3.88,
+            -6.26,
+            5.41,
+            1.571
+          ],
+          [
+            4.08,
+            -6.26,
+            5.44,
+            1.571
+          ],
+          [
+            4.28,
+            -6.26,
+            5.47,
+            1.571
+          ],
+          [
+            4.48,
+            -6.26,
+            5.5,
+            1.571
+          ],
+          [
+            4.68,
+            -6.26,
+            5.53,
+            1.571
+          ],
+          [
+            4.88,
+            -6.26,
+            5.56,
+            1.571
+          ],
+          [
+            5.08,
+            -6.26,
+            5.59,
+            1.571
+          ],
+          [
+            5.28,
+            -6.26,
+            5.62,
+            1.571
+          ],
+          [
+            5.48,
+            -6.26,
+            5.65,
+            1.571
+          ],
+          [
+            5.68,
+            -6.26,
+            5.675,
+            1.582
+          ],
+          [
+            5.88,
+            -6.26,
+            5.673,
+            1.646
+          ],
+          [
+            6.08,
+            -6.262,
+            5.676,
+            1.706
+          ],
+          [
+            6.28,
+            -6.262,
+            5.668,
+            1.703
+          ],
+          [
+            6.48,
+            -6.263,
+            5.676,
+            1.66
+          ],
+          [
+            6.68,
+            -6.264,
+            5.675,
+            1.639
+          ],
+          [
+            6.88,
+            -6.264,
+            5.674,
+            1.62
+          ],
+          [
+            7.08,
+            -6.264,
+            5.675,
+            1.666
+          ],
+          [
+            7.28,
+            -6.263,
+            5.675,
+            1.574
+          ],
+          [
+            7.48,
+            -6.262,
+            5.674,
+            1.481
+          ],
+          [
+            7.68,
+            -6.261,
+            5.674,
+            1.426
+          ],
+          [
+            7.88,
+            -6.26,
+            5.67,
+            1.433
+          ],
+          [
+            8.08,
+            -6.259,
+            5.665,
+            1.441
+          ],
+          [
+            8.28,
+            -6.258,
+            5.671,
+            1.444
+          ],
+          [
+            8.48,
+            -6.257,
+            5.674,
+            1.453
+          ],
+          [
+            8.68,
+            -6.258,
+            5.675,
+            1.468
+          ],
+          [
+            8.88,
+            -6.256,
+            5.673,
+            1.468
+          ],
+          [
+            9.08,
+            -6.256,
+            5.672,
+            1.473
+          ],
+          [
+            9.28,
+            -6.255,
+            5.666,
+            1.479
+          ],
+          [
+            9.48,
+            -6.254,
+            5.667,
+            1.479
+          ],
+          [
+            9.68,
+            -6.253,
+            5.674,
+            1.425
+          ],
+          [
+            9.88,
+            -6.25,
+            5.665,
+            1.448
+          ],
+          [
+            10.08,
+            -6.247,
+            5.674,
+            1.476
+          ],
+          [
+            10.28,
+            -6.247,
+            5.673,
+            1.488
+          ],
+          [
+            10.48,
+            -6.248,
+            5.676,
+            1.53
+          ],
+          [
+            10.68,
+            -6.247,
+            5.669,
+            1.514
+          ],
+          [
+            10.88,
+            -6.247,
+            5.669,
+            1.524
+          ],
+          [
+            11.08,
+            -6.247,
+            5.676,
+            1.521
+          ],
+          [
+            11.28,
+            -6.246,
+            5.667,
+            1.523
+          ],
+          [
+            11.48,
+            -6.245,
+            5.676,
+            1.485
+          ],
+          [
+            11.68,
+            -6.243,
+            5.669,
+            1.498
+          ],
+          [
+            11.88,
+            -6.24,
+            5.673,
+            1.526
+          ],
+          [
+            12.08,
+            -6.24,
+            5.676,
+            1.535
+          ],
+          [
+            12.28,
+            -6.238,
+            5.67,
+            1.518
+          ],
+          [
+            12.48,
+            -6.238,
+            5.67,
+            1.579
+          ],
+          [
+            12.68,
+            -6.236,
+            5.669,
+            1.564
+          ],
+          [
+            12.88,
+            -6.237,
+            5.67,
+            1.613
+          ],
+          [
+            13.08,
+            -6.238,
+            5.676,
+            1.615
+          ],
+          [
+            13.28,
+            -6.238,
+            5.671,
+            1.618
+          ],
+          [
+            13.48,
+            -6.238,
+            5.669,
+            1.627
+          ],
+          [
+            13.68,
+            -6.239,
+            5.676,
+            1.627
+          ],
+          [
+            13.88,
+            -6.239,
+            5.672,
+            1.627
+          ],
+          [
+            14.08,
+            -6.24,
+            5.669,
+            1.629
+          ],
+          [
+            14.28,
+            -6.24,
+            5.675,
+            1.63
+          ],
+          [
+            14.48,
+            -6.241,
+            5.668,
+            1.63
+          ],
+          [
+            14.68,
+            -6.242,
+            5.672,
+            1.635
+          ],
+          [
+            14.88,
+            -6.242,
+            5.673,
+            1.635
+          ],
+          [
+            15.08,
+            -6.242,
+            5.666,
+            1.633
+          ],
+          [
+            15.28,
+            -6.243,
+            5.671,
+            1.636
+          ],
+          [
+            15.48,
+            -6.244,
+            5.675,
+            1.637
+          ],
+          [
+            15.68,
+            -6.244,
+            5.669,
+            1.636
+          ],
+          [
+            15.88,
+            -6.245,
+            5.665,
+            1.637
+          ],
+          [
+            16.08,
+            -6.245,
+            5.67,
+            1.637
+          ],
+          [
+            16.28,
+            -6.246,
+            5.675,
+            1.635
+          ],
+          [
+            16.48,
+            -6.246,
+            5.668,
+            1.634
+          ],
+          [
+            16.68,
+            -6.247,
+            5.667,
+            1.635
+          ],
+          [
+            16.88,
+            -6.248,
+            5.674,
+            1.634
+          ],
+          [
+            17.08,
+            -6.248,
+            5.672,
+            1.633
+          ],
+          [
+            17.28,
+            -6.248,
+            5.663,
+            1.632
+          ],
+          [
+            17.48,
+            -6.249,
+            5.67,
+            1.635
+          ],
+          [
+            17.68,
+            -6.25,
+            5.674,
+            1.635
+          ],
+          [
+            17.88,
+            -6.25,
+            5.667,
+            1.632
+          ],
+          [
+            18.08,
+            -6.25,
+            5.666,
+            1.634
+          ],
+          [
+            18.28,
+            -6.251,
+            5.667,
+            1.633
+          ],
+          [
+            18.48,
+            -6.251,
+            5.667,
+            1.633
+          ],
+          [
+            18.68,
+            -6.251,
+            5.667,
+            1.633
+          ],
+          [
+            18.88,
+            -6.251,
+            5.667,
+            1.633
+          ],
+          [
+            19.08,
+            -6.251,
+            5.667,
+            1.633
+          ],
+          [
+            19.28,
+            -6.251,
+            5.667,
+            1.633
+          ],
+          [
+            19.48,
+            -6.251,
+            5.667,
+            1.633
+          ],
+          [
+            19.68,
+            -6.251,
+            5.667,
+            1.633
+          ],
+          [
+            19.88,
+            -6.251,
+            5.667,
+            1.633
+          ],
+          [
+            20.08,
+            -6.251,
+            5.667,
+            1.633
+          ]
+        ],
+        "reached": true
+      }
+    },
+    {
+      "raw": "/workspace/molar/robot_lab_runtime/dec29-continuation/guarded/push_2.json",
+      "raw_sha256": "e6b7eb9689602dd80d1fb5477132ca53571f4ccfccc605aebda828ba56af4cd4",
+      "report": {
+        "odom": "/odom/ground_truth",
+        "wall": [
+          [
+            -6.67,
+            5.98
+          ],
+          [
+            -5.85,
+            5.75
+          ]
+        ],
+        "limit_m": 0.15,
+        "passed": false,
+        "error": "no odometry on /odom/ground_truth"
+      }
+    }
+  ],
+  "stance_revision": "1a54a44c6bcb66aff8fe7360e3df8b8d082cd889",
+  "stance": [
+    {
+      "raw": "/workspace/molar/robot_lab_runtime/dec29-continuation/stance/pybullet_gait_low_relief_room/report.json",
+      "raw_sha256": "500021eef3d6296305e606c1ee57a77bc4a87ac3aa9e5e33df3a4dc465291d68",
+      "report": [
+        {
+          "robot": "hexapod_ros2",
+          "map": "gait_low_relief_room",
+          "spawn": null,
+          "simulator": "pybullet",
+          "terrain": true,
+          "acquisition": {
+            "run": "/workspace/molar/robot_lab_runtime/dec29-continuation/stance/pybullet_gait_low_relief_room/runs/1dead38e13e54336b40a4d47ae18330a",
+            "success": true,
+            "reason": "Actual travel and nonempty acquired map archived",
+            "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/hexapod_ros2-z2ez5q73/saved_maps/map-47c39277fb/map.yaml",
+            "known_cells": 10650,
+            "start": [
+              -1.28003372744339,
+              -1.0031686428782494e-05,
+              -0.018481464817998283
+            ]
+          },
+          "navigation": {
+            "run": "/workspace/molar/robot_lab_runtime/dec29-continuation/stance/pybullet_gait_low_relief_room/runs/4396a29b39124906a8a4d72bade91109",
+            "goal": [
+              -0.7801191161483236,
+              -0.009250238053323312,
+              -0.018481464817998283
+            ],
+            "success": true,
+            "reason": "Every native goal physically settled",
+            "measurements": [
+              {
+                "requested": [
+                  -0.7801191161483236,
+                  -0.009250238053323312,
+                  -0.018481464817998283
+                ],
+                "physical_pose": [
+                  -0.8558442617895536,
+                  -0.011709857521906314,
+                  -0.16222901538344714
+                ],
+                "linear_m_s": 0.0017428191115843594,
+                "angular_rad_s": -0.0008193762823556055,
+                "settled_sim_s": 1.0170000009999995,
+                "member_id": "body",
+                "index": 0,
+                "native_terminal": true,
+                "nav2_status": 4
+              }
+            ]
+          }
+        },
+        {
+          "robot": "lab_octopod",
+          "map": "gait_low_relief_room",
+          "spawn": null,
+          "simulator": "pybullet",
+          "terrain": true,
+          "acquisition": {
+            "run": "/workspace/molar/robot_lab_runtime/dec29-continuation/stance/pybullet_gait_low_relief_room/runs/7ad2651c2e664cdb9a2de3ba2ee91fa0",
+            "success": false,
+            "reason": "Foot adjustment stopped: Fewer than three feet supporting the stance"
+          }
+        },
+        {
+          "robot": "lab_centipede",
+          "map": "gait_low_relief_room",
+          "spawn": null,
+          "simulator": "pybullet",
+          "terrain": true,
+          "acquisition": {
+            "run": "/workspace/molar/robot_lab_runtime/dec29-continuation/stance/pybullet_gait_low_relief_room/runs/40781135bf764f32bd072b08059f30f6",
+            "success": false,
+            "reason": "Foot adjustment stopped: Fewer than three feet supporting the stance"
+          }
+        }
+      ]
+    },
+    {
+      "raw": "/workspace/molar/robot_lab_runtime/dec29-continuation/stance/pybullet_gait_rough_relief_room/report.json",
+      "raw_sha256": "3b191ee91cb7df3245c732e1e48f061eebe367800ad5325cdad245668003b248",
+      "report": [
+        {
+          "robot": "lab_octopod",
+          "map": "gait_rough_relief_room",
+          "spawn": null,
+          "simulator": "pybullet",
+          "terrain": true,
+          "acquisition": {
+            "run": "/workspace/molar/robot_lab_runtime/dec29-continuation/stance/pybullet_gait_rough_relief_room/runs/043c8f06a44a450aa963737146297cab",
+            "success": true,
+            "reason": "Actual travel and nonempty acquired map archived",
+            "map_yaml": "/workspace/molar/robot_lab_runtime/gait_sessions/lab_octopod-e212s7i2/saved_maps/map-3a053936aa/map.yaml",
+            "known_cells": 10792,
+            "start": [
+              -1.2829721789415678,
+              -0.0022177850275733853,
+              -0.009429049098925031
+            ]
+          },
+          "navigation": {
+            "run": "/workspace/molar/robot_lab_runtime/dec29-continuation/stance/pybullet_gait_rough_relief_room/runs/a4962a15a587450b9b09257c198fafb3",
+            "goal": [
+              -0.7829944055186198,
+              -0.006932239718333429,
+              -0.009429049098925031
+            ],
+            "success": true,
+            "reason": "Every native goal physically settled",
+            "measurements": [
+              {
+                "requested": [
+                  -0.7829944055186198,
+                  -0.006932239718333429,
+                  -0.009429049098925031
+                ],
+                "physical_pose": [
+                  -0.7610380127591202,
+                  0.01862216523072238,
+                  0.07012071728619097
+                ],
+                "linear_m_s": 0.00013827953629360774,
+                "angular_rad_s": 2.8949643043208115e-05,
+                "settled_sim_s": 1.016999999999996,
+                "member_id": "body",
+                "index": 0,
+                "native_terminal": true,
+                "nav2_status": 4
+              }
+            ]
+          }
+        },
+        {
+          "robot": "lab_centipede",
+          "map": "gait_rough_relief_room",
+          "spawn": null,
+          "simulator": "pybullet",
+          "terrain": true,
+          "acquisition": {
+            "run": "/workspace/molar/robot_lab_runtime/dec29-continuation/stance/pybullet_gait_rough_relief_room/runs/7e2c4777f9ed49fd9c94772019193311",
+            "success": false,
+            "reason": "Native terrain gait stopped: Foot support recovery stopped: Fewer than three feet supporting the stance"
+          }
+        }
+      ]
+    }
+  ]
+}

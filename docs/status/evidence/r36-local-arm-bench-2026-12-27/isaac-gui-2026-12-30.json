@@ -1,0 +1,297 @@
+{
+  "robot": "asset_fetch_bench",
+  "simulator": "isaac",
+  "map": "nav_empty",
+  "mode": "display",
+  "experimental": true,
+  "steps": [
+    {
+      "pressed": "+",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "bench jog",
+      "targets": {
+        "elbow_flex_joint": -0.3899098992347717
+      },
+      "settled_s": 0.74,
+      "measured": {
+        "elbow_flex_joint": -0.4191,
+        "forearm_roll_joint": -0.052,
+        "head_pan_joint": 0.0003,
+        "head_tilt_joint": 0.0013,
+        "l_gripper_finger_joint": -0.0,
+        "r_gripper_finger_joint": 0.0,
+        "shoulder_lift_joint": 0.3613,
+        "shoulder_pan_joint": 0.0,
+        "torso_lift_joint": 0.0976,
+        "upperarm_roll_joint": 0.0106,
+        "wrist_flex_joint": 0.2054,
+        "wrist_roll_joint": -0.0
+      }
+    },
+    {
+      "pressed": "Home (direct)",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "bench Home",
+      "targets": {
+        "elbow_flex_joint": -0.55
+      },
+      "settled_s": 0.79,
+      "measured": {
+        "elbow_flex_joint": -0.5273,
+        "forearm_roll_joint": -0.0524,
+        "head_pan_joint": 0.0003,
+        "head_tilt_joint": 0.0013,
+        "l_gripper_finger_joint": -0.0,
+        "r_gripper_finger_joint": 0.0,
+        "shoulder_lift_joint": 0.362,
+        "shoulder_pan_joint": 0.0,
+        "torso_lift_joint": 0.0991,
+        "upperarm_roll_joint": 0.0106,
+        "wrist_flex_joint": 0.206,
+        "wrist_roll_joint": -0.0
+      }
+    },
+    {
+      "pressed": "Apply",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "pressed": "Zero all roll speeds",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "pressed": "Apply",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "pressed": "Zero all roll speeds",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "pressed": "Apply",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "pressed": "Zero all roll speeds",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "pressed": "Apply",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "pressed": "Zero all roll speeds",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "pressed": "Apply",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "pressed": "Zero all roll speeds",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "pressed": "Apply",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "pressed": "Zero all roll speeds",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "pressed": "Apply",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "pressed": "Stop / hold",
+      "button_state": "()",
+      "page_status": "Stop requested; holding measured arm and revoking its plan."
+    },
+    {
+      "pressed": "Home (direct)",
+      "button_state": "()",
+      "page_status": "Target requested; inspect actual feedback."
+    },
+    {
+      "step": "bench Home after Stop",
+      "targets": {
+        "elbow_flex_joint": -0.55
+      },
+      "settled_s": 0.45,
+      "measured": {
+        "elbow_flex_joint": -0.5383,
+        "forearm_roll_joint": -0.1385,
+        "head_pan_joint": 0.0004,
+        "head_tilt_joint": 0.0018,
+        "l_gripper_finger_joint": -0.0,
+        "r_gripper_finger_joint": 0.0,
+        "shoulder_lift_joint": 0.3591,
+        "shoulder_pan_joint": -0.0,
+        "torso_lift_joint": 0.1008,
+        "upperarm_roll_joint": 0.026,
+        "wrist_flex_joint": 0.2044,
+        "wrist_roll_joint": 0.04
+      }
+    }
+  ],
+  "passed": true,
+  "page_selected": true,
+  "rows": [
+    "J1 \u00b7 torso_lift_joint",
+    "J2 \u00b7 head_pan_joint",
+    "J3 \u00b7 head_tilt_joint",
+    "J4 \u00b7 shoulder_pan_joint",
+    "J5 \u00b7 shoulder_lift_joint",
+    "J6 \u00b7 upperarm_roll_joint (rad/s)",
+    "J7 \u00b7 elbow_flex_joint",
+    "J8 \u00b7 forearm_roll_joint (rad/s)",
+    "J9 \u00b7 wrist_flex_joint",
+    "J10 \u00b7 wrist_roll_joint (rad/s)",
+    "J11 \u00b7 r_gripper_finger_joint",
+    "J12 \u00b7 l_gripper_finger_joint"
+  ],
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py robot_model:=asset_fetch_bench simulator:=isaac use_sim_time:=true map_name:=nav_empty world_package:=robot_lab_maps world_name:=nav_empty world_path:=maps/nav_empty/worlds/nav_empty.world map_yaml:=maps/nav_empty/maps/map.yaml mode:=display gui:=false perception:=none",
+  "launch_profile_sha256": "d7acb84951dda751de17e65cffcabef0327d099c299736f40bb0b109da33c5e3",
+  "model_sha256": "6539c7bee7adbca6c280f9886e1c14ae9789089b9a77fd291de11fbd573bc2d0",
+  "rolls": [
+    {
+      "joint": "upperarm_roll_joint",
+      "samples": [
+        {
+          "command_rad_s": 0.3,
+          "start_rad": 0.09554517269134521,
+          "end_rad": 0.45594456791877747,
+          "wall_s": 2.040095563046634,
+          "measured_rad_s": 0.17665809472631747,
+          "passed": true
+        },
+        {
+          "command_rad_s": 0.0,
+          "start_rad": 0.4706888496875763,
+          "end_rad": 0.46943819522857666,
+          "wall_s": 2.0600339150987566,
+          "measured_rad_s": -0.0006071038199095272,
+          "passed": true
+        },
+        {
+          "command_rad_s": -0.3,
+          "start_rad": 0.4039047956466675,
+          "end_rad": 0.04467248171567917,
+          "wall_s": 2.1200747929979116,
+          "measured_rad_s": -0.16944322677551035,
+          "passed": true
+        },
+        {
+          "command_rad_s": 0.0,
+          "start_rad": 0.01832062005996704,
+          "end_rad": 0.02035699225962162,
+          "wall_s": 2.059608954936266,
+          "measured_rad_s": 0.000988717880049028,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "joint": "forearm_roll_joint",
+      "samples": [
+        {
+          "command_rad_s": 0.3,
+          "start_rad": 0.022742073982954025,
+          "end_rad": 0.4201526641845703,
+          "wall_s": 1.9601131519302726,
+          "measured_rad_s": 0.2027488003997401,
+          "passed": true
+        },
+        {
+          "command_rad_s": 0.0,
+          "start_rad": 0.46407386660575867,
+          "end_rad": 0.46296125650405884,
+          "wall_s": 1.9801562039647251,
+          "measured_rad_s": -0.0005618799665764395,
+          "passed": true
+        },
+        {
+          "command_rad_s": -0.3,
+          "start_rad": 0.35723909735679626,
+          "end_rad": -0.06866505742073059,
+          "wall_s": 2.040055319899693,
+          "measured_rad_s": -0.2087708850946591,
+          "passed": true
+        },
+        {
+          "command_rad_s": 0.0,
+          "start_rad": -0.10286714136600494,
+          "end_rad": -0.1021655946969986,
+          "wall_s": 1.940121579915285,
+          "measured_rad_s": 0.0003615993328814891,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "joint": "wrist_roll_joint",
+      "samples": [
+        {
+          "command_rad_s": 0.3,
+          "start_rad": 0.10998693853616714,
+          "end_rad": 0.4749908745288849,
+          "wall_s": 2.040753958048299,
+          "measured_rad_s": 0.17885739461791558,
+          "passed": true
+        },
+        {
+          "command_rad_s": 0.0,
+          "start_rad": 0.5055811405181885,
+          "end_rad": 0.5049977898597717,
+          "wall_s": 2.016806044848636,
+          "measured_rad_s": -0.0002892447986789574,
+          "passed": true
+        },
+        {
+          "command_rad_s": -0.3,
+          "start_rad": 0.420016884803772,
+          "end_rad": 0.055042993277311325,
+          "wall_s": 2.120080129010603,
+          "measured_rad_s": -0.17215098926321543,
+          "passed": true
+        },
+        {
+          "command_rad_s": 0.0,
+          "start_rad": 0.038850463926792145,
+          "end_rad": 0.0400417186319828,
+          "wall_s": 2.0999828360509127,
+          "measured_rad_s": 0.0005672687817919752,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "stop": {
+    "joint": "elbow_flex_joint",
+    "held_rad": -0.4676993489265442,
+    "target_rad": 2.1759999999999997,
+    "drift_rad": 0.0011345148086547852,
+    "passed": true
+  },
+  "launch_returncode": 0
+}

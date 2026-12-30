@@ -1,5 +1,19 @@
 # Current Robot Lab status
 
+## December 30 follow-up
+
+- [Fixed-base Fetch on Isaac](evidence/r36-local-arm-bench-2026-12-27/README.md#december-30-fetch)
+  passed all 12 channels, Stop, command loss and the GUI exercise. The separate mobile
+  Fetch slowed on turns. Registration requires a full drive and arm pass.
+- [Doorway deliveries](evidence/r59-loaded-passage-2026-12-29/README.md#december-29-delivery-results)
+  passed for Stretch 3 on PyBullet and Isaac and TIAGo on Isaac.
+  TIAGo aborted at the exit on MuJoCo and PyBullet.
+- [Contact repeats](evidence/repeats-2026-12-29/README.md#december-29-contact-repeats)
+  passed 2/5 PyBullet gait pairs. The Gazebo vacuum held 174.2 mm
+  from the wall on one push. The next launch failed before spawn.
+- The [F100 can](evidence/r143-pro630-f100-2026-11-20/README.md#december-29-short-can-repeats)
+  slipped again on Gazebo. PyBullet timed out before picking.
+
 ## December 29 navigation and contact
 
 - [Hill trials](evidence/repeats-2026-12-29/hill-table.md) passed 15/30
@@ -18,7 +32,7 @@
   and Isaac remain recorded.
 - [Fixed-base controls](evidence/r36-local-arm-bench-2026-12-27/README.md#december-29-controls-and-gui)
   passed through the GUI on all three Ginger backends and on PyBullet
-  and MuJoCo Fetch. Isaac Fetch still needs a complete roll screen.
+  and MuJoCo Fetch. Isaac Fetch subsequently passed the [December 30 GUI run](evidence/r36-local-arm-bench-2026-12-27/isaac-gui-2026-12-30.json).
 - [Loaded room crossing](evidence/r59-loaded-passage-2026-12-29/README.md)
   remains open. TIAGo stopped in the doorway and Stretch 3 stopped turning
   after pickup. The new route uses the loaded hull to align the crossing

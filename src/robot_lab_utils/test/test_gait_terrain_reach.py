@@ -50,6 +50,9 @@ def test_stationary_support_requires_actual_load_and_holds_the_spine(robot):
     forces.update(dict.fromkeys(names[:3], 2.))
     feet = {name: dict(height_offset_m=0., ahead_offset_m=0., spread_m=0.) for name in names}
     targets = model.initial.copy()
+    transient = dict(forces, **{names[2]: 0.})
+    frozen, done = stance.step(model, targets, dict(clock_time=.005, feet=feet), transient, .005)
+    assert not done and np.array_equal(frozen, targets)
     for i in range(1, 21):
         now = i * .02
         previous = targets.copy()
@@ -67,6 +70,10 @@ def test_stationary_support_requires_actual_load_and_holds_the_spine(robot):
         held, done = stance.step(model, targets, dict(clock_time=now, feet=feet), forces, now)
         assert np.array_equal(held, targets)
         assert done == (now == .66)
+    held, done = stance.step(model, targets, dict(clock_time=.68, feet=feet), transient, .68)
+    assert not done and np.array_equal(held, targets)
+    with pytest.raises(ValueError, match='Fewer than three'):
+        stance.step(model, targets, dict(clock_time=.77, feet=feet), transient, .77)
     with pytest.raises(ValueError, match='Fresh'):
         stance.step(model, targets, dict(clock_time=.5, feet=feet), forces, 1.)
     with pytest.raises(ValueError, match='timeout'):

@@ -150,6 +150,7 @@ class TerrainStance:
         self.started = self.last = clock
         self.drop = {name: 0. for name in names}
         self.supported_since = None
+        self.underloaded_since = None
 
     def step(self, model, targets, observation, forces, clock):
         if not math.isfinite(clock) or not 0. <= clock - self.started <= 6. or clock < self.last:
@@ -163,7 +164,16 @@ class TerrainStance:
             raise ValueError('Body contact during stance adjustment')
         supported = {name for name in self.drop if forces[name] > .2}
         if len(supported) < 3:
-            raise ValueError('Fewer than three feet supporting the stance')
+            # A contact can unload between solver steps. Freeze every target
+            # while support is missing and restart the stable-support timer.
+            self.last = clock
+            self.supported_since = None
+            if self.underloaded_since is None:
+                self.underloaded_since = clock
+            if not supported or clock - self.underloaded_since >= .08:
+                raise ValueError('Fewer than three feet supporting the stance')
+            return targets.copy(), False
+        self.underloaded_since = None
         dt = min(.04, clock - self.last)
         self.last = clock
         if 2 * len(supported) >= len(self.drop):

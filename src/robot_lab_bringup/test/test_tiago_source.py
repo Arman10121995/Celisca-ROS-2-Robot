@@ -184,9 +184,9 @@ def test_rate_brake_uses_simulated_distance_and_never_chases_missed_travel():
         return command['roll']
 
     assert apply(-.3, .0) == -.3
-    assert apply(-.3, -.035) == pytest.approx(-.27)
+    assert apply(-.3, -.035) == pytest.approx(-.24)
     assert apply(-.3, -.035) == -.3
-    assert apply(-.3, -.066) == pytest.approx(-.294)
+    assert apply(-.3, -.066) == pytest.approx(-.288)
     assert apply(.3, -.07) == .3
     assert apply(.3, .13) == pytest.approx(.225)
     assert apply(.3, .16, .6) == .3

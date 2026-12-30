@@ -1,19 +1,19 @@
 # Agent Handoff Protocol
 
-December 29. Read the [measured scopes](status/CURRENT_STATUS.md).
-Before scheduling trials, check `systemctl --user list-units 'lab-dec29*'`
-and `$ROBOT_LAB_RUNTIME_ROOT/dec29-continuation` on the SSD. The serial
-queue uses the shared physics lock. Check the following files even if
-the service reports success.
+December 30. Read [current results](status/CURRENT_STATUS.md) and check
+`systemctl --user list-units 'lab-dec30*'` before scheduling trials.
+All jobs share the physics lock. Look under `$ROBOT_LAB_RUNTIME_ROOT`.
 
-- `vacuum/progress.txt` tracks rear clearance without wall bases.
-- `checks/check.log` and `passage/check.log` gate different test sets.
-  Read `passage/progress` for the Isaac Fetch roll screen and GUI,
-  TIAGo and Stretch 3 crossings, Gazebo can 10 and PyBullet can 6.
-- `stance/*/report.json` contains separate acquisition and navigation
-  results. Require both phases for each PyBullet gait pair.
-- `guarded/progress.txt` tracks the wall bases. Require all three
-  `push_*.json` records to pass before crediting any room repeat.
+- `dec29-continuation/dec30` holds the Isaac Fetch fixed bench and GUI
+  run and the next PyBullet F100 can attempt. Check each report separately.
+- `dec30/round2` logs the mobile Fetch trials. Each simulator log points
+  to a private `fetch-mobile` run. Require all three checks and successful
+  registration before listing a backend. Preserve the fixed bench.
+- `dec30/stance` repeats PyBullet and Gazebo after contact filtering.
+  Read both phases of every report. `dec30/guarded` separates the three
+  Gazebo wall pushes by ROS domain before any cleaning repeat.
+- `dec29-continuation/lead` repeats TIAGo on MuJoCo and PyBullet with
+  earlier alignment. Check both crossing actions and withdrawal.
 
 Do not change an active controller or start a duplicate session.
 

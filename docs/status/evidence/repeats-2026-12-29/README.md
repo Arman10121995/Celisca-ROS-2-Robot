@@ -57,3 +57,18 @@ floor-height wall panel for Gazebo Oomwoo on `celisca_floor_1_furniture`.
 Openings and the original meshes stay in place. Require three fixed pushes
 from (−6.26, 5.3) facing north before the next three two-room runs.
 Keep push outcomes separate from cleaning coverage.
+
+## December 29 contact repeats
+
+[The new run records](contact-repeats.json) come from `1a54a44c`.
+PyBullet completed both phases with the low-relief hexapod and the
+rough-relief octopod. The low-relief octopod and centipede lost support
+while adjusting. The rough-relief centipede lost support during recovery.
+All three stopped during acquisition. The next change holds every joint
+target through a contact loss shorter than 80 ms. Zero contacts still
+stop the adjustment immediately.
+
+The third [rear clearance repeat](vacuum-recovery.json) produced no report.
+With wall bases the first push held 174.2 mm. The second launch failed
+to spawn the robot from robot_description and produced no odometry.
+The gate stopped the batch before the third push or any cleaning runs.

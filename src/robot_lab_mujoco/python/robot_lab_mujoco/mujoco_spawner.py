@@ -2314,6 +2314,12 @@ class MuJoCoSpawner(Node):
             from robot_lab_utils.urdf_articulation import ArticulationROS, BaseMotionWindow
             self._articulation = ArticulationROS(self, articulation_contract, urdf, str(model))
             self._base_motion = BaseMotionWindow()
+            self._drive_hold = None
+            if articulation_contract.config.get('mujoco_drive_hold') is True:
+                from robot_lab_utils.urdf_articulation import DriveHold
+                self._drive_hold = DriveHold(
+                    name for name in articulation_contract.joints
+                    if self._model.joint(name).type[0] == mujoco.mjtJoint.mjJNT_SLIDE)
             planning = articulation_contract.config.get('planning')
             if planning:
                 if (not isinstance(planning, dict) or set(planning)-{'schema', 'backend', 'joints', 'rate_scale'}
@@ -2938,10 +2944,15 @@ class MuJoCoSpawner(Node):
             names = self._articulation.contract.joints
             positions = {name: float(self._data.qpos[self._joint_name2id[name]]) for name in names}
             velocities = {name: float(self._data.qvel[self._joint_name2dofadr[name]]) for name in names}
+            moving = self._base_motion.moving(
+                float(self._data.time), self._bpos, self._born, self._articulation.base_limits,
+                (*self._blin[:2], self._bang[2]))
+            hold = None
+            if getattr(self, '_drive_hold', None) is not None:
+                requested = any((command.linear.x, command.linear.y, command.angular.z))
+                hold = self._drive_hold.update(self._articulation.contract, positions, requested, moving)
             targets = self._articulation.step(positions, velocities, self._dt,
-                base_moving=self._base_motion.moving(
-                    float(self._data.time), self._bpos, self._born, self._articulation.base_limits,
-                    (*self._blin[:2], self._bang[2])))
+                base_moving=moving or hold is not None, base_hold=hold)
             for values in targets.values():
                 for name, value in values.items():
                     self._set_actuator(name, '_articulation', value)
@@ -3096,6 +3107,8 @@ class MuJoCoSpawner(Node):
                 self._pd_command.clear()
             if self._articulation is not None:
                 self._articulation.reset()
+                if getattr(self, "_drive_hold", None) is not None:
+                    self._drive_hold.reset()
         self._sim_step = 0
         # Physics episode time restarts; ROS time continues from the offset.
         # Discard accumulated wall debt from the previous physical episode.

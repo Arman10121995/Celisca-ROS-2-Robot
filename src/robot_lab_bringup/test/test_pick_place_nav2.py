@@ -1789,6 +1789,8 @@ def test_loaded_room_crossing_uses_two_centered_nav2_goals(pick_place):
     node.footprint_receipts = SimpleNamespace(requested=hull)
     loaded = node._route({'transit': 'nav2'}, (.45, 3.83, math.pi / 2), (.83, 0., 0., 0.), .6, .85)
     assert [w['x'] for w in loaded[1:3]] == pytest.approx([-.285, -.285])
+    assert loaded[1]['y'] == pytest.approx(.69)
+    assert loaded[2]['y'] == pytest.approx(exit_['y'])
     reverse = pick_place.partition_transit(node.drive_obstacles, (0., 4.), (0., 0.), .85, hull)
     assert [w['x'] for w in reverse] == pytest.approx([-.515, -.515])
     with pytest.raises(ValueError, match='too wide'):

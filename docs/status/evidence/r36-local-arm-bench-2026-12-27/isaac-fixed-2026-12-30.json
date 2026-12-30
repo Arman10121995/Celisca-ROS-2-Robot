@@ -1,0 +1,289 @@
+{
+  "robot": "asset_fetch_bench",
+  "original": "asset_fetch",
+  "simulator": "isaac",
+  "mode": "display",
+  "map": "nav_empty",
+  "model_sha256": "6539c7bee7adbca6c280f9886e1c14ae9789089b9a77fd291de11fbd573bc2d0",
+  "imported_sha256": "f673e93f93ccb7374b1c7820d3e2c43c4f371fad3568c7d2d3a78142e2372303",
+  "profile_sha256": "c348b2104399751115e3132584b7b07ccb8a524875d27d8dbcd5e74b28450d33",
+  "source_entry": "urdfs/robots/fetch/robots/fetch.urdf",
+  "source_revision": "24b61c71c07e831a55c5bac1e8d3e2ee83ff9b99",
+  "code_revision": "1a54a44c6bcb66aff8fe7360e3df8b8d082cd889",
+  "code_hashes": {
+    "scripts/screen_local_arm_bench.py": "1f74255decd4910fae3252cb2570b6b1fa6d372ee8f1dfdef82a00bdcf94908f",
+    "scripts/screen_urdf_arm.py": "1bc1cde09c0c98be7a478d3bf763511f0e285e86bc28700ad91bcb83cab01c67",
+    "scripts/run_with_launch.py": "2ffcec7d7da3526d939c23e2ff8b78a73a7a08224c6195c9bd4d853b30cd1b9e",
+    "src/robot_lab_utils/robot_lab_utils/local_arm_bench.py": "3d35a5f922cfea2d9ba3e4ef20680bb21bf421e5fe7600f9a83ba6dd06a77d61",
+    "src/robot_lab_utils/robot_lab_utils/urdf_articulation.py": "3d6ceaaae3bbd1b6bb3701693ef696cb6922f47470f2a504dcd5fd1618247055",
+    "src/robot_lab_utils/robot_lab_utils/urdf_lab_servos.py": "a4fb8d14f08ebba42410f4f263dca1a513cbe60b3d5ecc0f6847c06026dc5e2f"
+  },
+  "command": [
+    "/usr/bin/python3",
+    "scripts/run_with_launch.py",
+    "--log",
+    "/workspace/molar/robot_lab_runtime/local-arm-bench/fetch/isaac/20261230-053312-501458/launch.log",
+    "--launch",
+    "robot_model:=asset_fetch_bench simulator:=isaac mode:=display map_name:=nav_empty",
+    "--",
+    "/usr/bin/python3",
+    "scripts/screen_urdf_arm.py",
+    "--delta",
+    ".15",
+    "--ready-timeout",
+    "150",
+    "--expect-model-sha256",
+    "6539c7bee7adbca6c280f9886e1c14ae9789089b9a77fd291de11fbd573bc2d0",
+    "--progress",
+    "/workspace/molar/robot_lab_runtime/local-arm-bench/fetch/isaac/20261230-053312-501458/progress.json"
+  ],
+  "status": "ended",
+  "returncode": 0,
+  "raw_sha256": "119d1c4579b3479954c42ab67f480914df81ddc51f48348ac664d915e5392d03",
+  "partial_sha256": "5f53b132efedbf42dfa026661237169b305220b5f497c48017392ebb8ff79874",
+  "report": {
+    "phases": [
+      {
+        "joint": "elbow_flex_joint",
+        "out": {
+          "target": -0.3832,
+          "settled_s": 0.62,
+          "steady_error_rad": 0.0114,
+          "base_inhibited_seen": true,
+          "final": -0.3727
+        },
+        "back": {
+          "target": -0.5332,
+          "settled_s": 0.66,
+          "steady_error_rad": 0.0166,
+          "base_inhibited_seen": true,
+          "final": -0.5231
+        },
+        "passed": true
+      },
+      {
+        "joint": "head_pan_joint",
+        "out": {
+          "target": 0.1501,
+          "settled_s": 1.08,
+          "steady_error_rad": 0.0293,
+          "base_inhibited_seen": true,
+          "final": 0.1481
+        },
+        "back": {
+          "target": 0.0001,
+          "settled_s": 1.0,
+          "steady_error_rad": 0.026,
+          "base_inhibited_seen": true,
+          "final": 0.0023
+        },
+        "passed": true
+      },
+      {
+        "joint": "head_tilt_joint",
+        "out": {
+          "target": 0.1505,
+          "settled_s": 0.84,
+          "steady_error_rad": 0.0185,
+          "base_inhibited_seen": true,
+          "final": 0.1516
+        },
+        "back": {
+          "target": 0.0005,
+          "settled_s": 0.72,
+          "steady_error_rad": 0.0263,
+          "base_inhibited_seen": true,
+          "final": 0.002
+        },
+        "passed": true
+      },
+      {
+        "joint": "l_gripper_finger_joint",
+        "out": {
+          "target": 0.025,
+          "settled_s": 0.06,
+          "steady_error_rad": 0.0238,
+          "base_inhibited_seen": true,
+          "final": 0.025
+        },
+        "back": {
+          "target": 0.0,
+          "settled_s": 0.06,
+          "steady_error_rad": 0.025,
+          "base_inhibited_seen": true,
+          "final": -0.0
+        },
+        "passed": true
+      },
+      {
+        "joint": "r_gripper_finger_joint",
+        "out": {
+          "target": 0.025,
+          "settled_s": 0.06,
+          "steady_error_rad": 0.025,
+          "base_inhibited_seen": true,
+          "final": 0.025
+        },
+        "back": {
+          "target": 0.0,
+          "settled_s": 0.06,
+          "steady_error_rad": 0.025,
+          "base_inhibited_seen": true,
+          "final": 0.0
+        },
+        "passed": true
+      },
+      {
+        "joint": "shoulder_lift_joint",
+        "out": {
+          "target": 0.5199,
+          "settled_s": 0.42,
+          "steady_error_rad": 0.0145,
+          "base_inhibited_seen": true,
+          "final": 0.5305
+        },
+        "back": {
+          "target": 0.3699,
+          "settled_s": 0.6,
+          "steady_error_rad": 0.0126,
+          "base_inhibited_seen": true,
+          "final": 0.3809
+        },
+        "passed": true
+      },
+      {
+        "joint": "shoulder_pan_joint",
+        "out": {
+          "target": 0.1501,
+          "settled_s": 0.42,
+          "steady_error_rad": 0.021,
+          "base_inhibited_seen": true,
+          "final": 0.1502
+        },
+        "back": {
+          "target": 0.0001,
+          "settled_s": 0.48,
+          "steady_error_rad": 0.0096,
+          "base_inhibited_seen": true,
+          "final": -0.0001
+        },
+        "passed": true
+      },
+      {
+        "joint": "torso_lift_joint",
+        "out": {
+          "target": 0.2421,
+          "settled_s": 2.46,
+          "steady_error_rad": 0.0253,
+          "base_inhibited_seen": true,
+          "final": 0.2418
+        },
+        "back": {
+          "target": 0.0921,
+          "settled_s": 2.58,
+          "steady_error_rad": 0.0252,
+          "base_inhibited_seen": true,
+          "final": 0.0918
+        },
+        "passed": true
+      },
+      {
+        "joint": "wrist_flex_joint",
+        "out": {
+          "target": 0.3577,
+          "settled_s": 0.48,
+          "steady_error_rad": 0.0058,
+          "base_inhibited_seen": true,
+          "final": 0.3631
+        },
+        "back": {
+          "target": 0.2077,
+          "settled_s": 0.54,
+          "steady_error_rad": 0.0156,
+          "base_inhibited_seen": true,
+          "final": 0.2132
+        },
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "model_sha256": "6539c7bee7adbca6c280f9886e1c14ae9789089b9a77fd291de11fbd573bc2d0",
+    "plant_id": "e3d4d2f8a6d448dba8310fa80b018260",
+    "revocations": {
+      "stop": "d04c64cd39174509bc890e3dbdb68cc5",
+      "watchdog": "5350743c9fef47b6b69048a61f3f9489"
+    },
+    "joints": [
+      "elbow_flex_joint",
+      "head_pan_joint",
+      "head_tilt_joint",
+      "l_gripper_finger_joint",
+      "r_gripper_finger_joint",
+      "shoulder_lift_joint",
+      "shoulder_pan_joint",
+      "torso_lift_joint",
+      "wrist_flex_joint"
+    ],
+    "initial": {
+      "elbow_flex_joint": -0.5332,
+      "head_pan_joint": 0.0001,
+      "head_tilt_joint": 0.0005,
+      "l_gripper_finger_joint": 0.0,
+      "r_gripper_finger_joint": 0.0,
+      "shoulder_lift_joint": 0.3699,
+      "shoulder_pan_joint": 0.0001,
+      "torso_lift_joint": 0.0921,
+      "wrist_flex_joint": 0.2077
+    },
+    "rate_phases": [
+      {
+        "joint": "forearm_roll_joint",
+        "commanded": 0.3,
+        "forward": 0.2967,
+        "stopped": -0.0002,
+        "backward": -0.3077,
+        "stopped_again": 0.0001,
+        "passed": true
+      },
+      {
+        "joint": "upperarm_roll_joint",
+        "commanded": 0.3,
+        "forward": 0.2726,
+        "stopped": -0.0002,
+        "backward": -0.2891,
+        "stopped_again": 0.0001,
+        "passed": true
+      },
+      {
+        "joint": "wrist_roll_joint",
+        "commanded": 0.3,
+        "forward": 0.3199,
+        "stopped": 0.0,
+        "backward": -0.3093,
+        "stopped_again": 0.0002,
+        "passed": true
+      }
+    ],
+    "stop": {
+      "joint": "elbow_flex_joint",
+      "start": -0.5231152176856995,
+      "before_stop": -0.39647093415260315,
+      "held_at": -0.3747,
+      "target_was": 0.9668,
+      "drift_after_rad": 0.0012,
+      "passed": true
+    },
+    "watchdog": {
+      "joint": "elbow_flex_joint",
+      "start": -0.37355706095695496,
+      "before_timeout": -0.2757348120212555,
+      "held_at": -0.0689,
+      "target_was": 2.201,
+      "drift_after_rad": 0.0002,
+      "status": "heartbeat absent; holding measured articulation",
+      "passed": true
+    },
+    "final_error_rad": 0.011
+  },
+  "passed": true
+}

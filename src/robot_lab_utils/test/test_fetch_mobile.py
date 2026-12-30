@@ -1,0 +1,49 @@
+"""Mobile Fetch stays private until both controllers pass on the same backend."""
+import os
+from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
+
+import pytest
+
+from robot_lab_utils.urdf_base import fixed_to_world
+from robot_lab_utils.local_arm_bench import REVISION, WHEELS
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts'))
+from screen_fetch_mobile import drive_complete, prepare
+
+
+@pytest.mark.parametrize('backend', ['mujoco', 'pybullet', 'isaac'])
+def test_local_fetch_drive_and_joint_ownership(tmp_path, backend):
+    store = Path(os.environ.get('ROBOT_LAB_RUNTIME_ROOT', '/workspace/molar/robot_lab_runtime'))/'external_assets'
+    original = store/'models/asset_fetch'/REVISION/'model.urdf'
+    if not original.exists():
+        pytest.skip('Pinned local import absent')
+    before = original.read_bytes()
+    _, profile, _ = prepare(store, tmp_path, backend)
+    assert original.read_bytes() == before
+    model = Path(profile['xacro']).read_text()
+    assert not fixed_to_world(model)
+    root = ET.fromstring(model)
+    for end in ('front', 'back'):
+        assert root.find(f"link[@name='lab_{end}_support']/collision/geometry/sphere") is not None
+    servo = profile['articulation']
+    assert not servo.get('fixed_base') and not servo.get('isaac_zero_rate_brake')
+    assert set(servo['joints']).isdisjoint(WHEELS)
+    assert len(servo['joints']) == 12
+    drive = profile['drive']
+    assert drive['left_wheel_joint'] == 'l_wheel_joint'
+    assert drive['wheel_separation'] == .37476 and drive['wheel_force_limit'] == 8.85
+    assert profile['supported_modes'] == ['display']
+
+
+def test_loss_screen_requires_motion_before_silence():
+    row = dict(phase='straight', measured=dict(vx=0., vy=0., wz=0.))
+    report = dict(odom='/odom/ground_truth', cmd_topic='/cmd_vel', phase_clock='sim', phases=[row],
+                  publisher_loss=dict(duration_s=3., tail_vx_mps=0., tail_wz_rps=0., coast_distance_m=.05))
+    assert not drive_complete(report, True)
+    row['measured']['vx'] = .18
+    assert drive_complete(report, True)
+    assert not drive_complete(report)
+    report['publisher_loss']['tail_wz_rps'] = .2
+    assert not drive_complete(report, True)

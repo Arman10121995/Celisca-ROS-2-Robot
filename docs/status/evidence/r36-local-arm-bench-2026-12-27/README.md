@@ -64,3 +64,23 @@ targets. Registration preserves evidence files on the SSD and replaces
 a backend's active measurements only after a complete screen of the
 changed drive. Other qualified backend drives must still match.
 Neither bench exercises a mobile base.
+
+## December 30 Fetch
+
+[Isaac fixed-base screen](isaac-fixed-2026-12-30.json) passed on
+`nav_empty` in Display. The previous wrist reverse reached 0.3318 rad/s.
+Doubling the correction gain for excess travel during commanded motion
+kept the same correction cap and zero-speed brake. All nine positions,
+three bidirectional rolls, Stop and heartbeat loss passed. The largest
+residual roll speed at rest was 0.0002 rad/s.
+
+[First mobile MuJoCo attempt](mobile-mujoco-first.json) used a free
+chassis with two sliding supports. Straight travel reached 0.158 m/s
+but arcs slowed to 0.025 and 0.028 m/s. The separate loss trial began
+at just 0.052 m/s and the arm session changed command IDs mid-screen.
+No registration was made. The follow-up opts into DriveHold, which
+holds settled position joints through bounded chassis reactions.
+Velocity channels still block driving when moving.
+
+The [Isaac GUI exercise](isaac-gui-2026-12-30.json) then passed for the
+registered fixed-base profile. Elbow Stop drift was 0.00113 rad.
