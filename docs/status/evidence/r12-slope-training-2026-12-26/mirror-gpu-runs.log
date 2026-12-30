@@ -1,0 +1,6 @@
+/workspace/molar/ros_ws/bumperbot_ws/docs/status/evidence/r12-slope-training-2026-12-26/mirror_reach.py:35: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  print(p.name if layers else p.parent.parent.name + ' ' + p.name, 'error %.3f' % err, 'std %.3f' % m.log_std.exp().mean(),
+a1_slopes_r3 latest.pt error 2.549 std 0.271 log ratio 10/50/90 [-431.2, -219.2, -117.2] share within e^-3: 0.000
+go2_slopes_r1 latest.pt error 4.150 std 0.258 log ratio 10/50/90 [-644.9, -401.0, -265.0] share within e^-3: 0.000
+b2_robot_lab error 0.169 std 0.300 log ratio 10/50/90 [-22.7, -9.1, -2.2] share within e^-3: 0.136

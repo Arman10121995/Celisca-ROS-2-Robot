@@ -16,7 +16,7 @@ trainer, but in the simulators it crouches and passed none of its six hill
 missions. The deployed policy passed four of the same six. The third B2 run (r3)
 no longer crouches. It is closer to the commands that navigation sends than the
 deployed policy, but walks a third too fast and ignores slow turns, backward and
-sideways commands. Its hill missions are queued. The first B2 run is worse than
+sideways commands. It passed one of six hill missions. The first B2 run is worse than
 the deployed policy, and the first A1 run learned to stand still. Go2 and G1
 GPU runs completed. See the December 30 comparison below.
 
@@ -139,7 +139,7 @@ robots on less noise and with mirrored samples.
   0.09 m/s.
 
 r3 beats the deployed policy at the commands navigation sends, which is the rule
-for driving the hill missions. They are queued at the same goals as before
+for driving the hill missions. The [paired trials](hill-missions-b2-r3/) used the same goals as before
 (`run_hill_missions.sh b2`). r3 is one run with one seed.
 
 ### Why the mirrored samples did not help
@@ -356,3 +356,19 @@ median fraction of the requested 0.4 m/s forward speed on level ground.
 
 Keep the deployed policies pending mission results. A1 r3's minimum median
 height was 87.3% on level ground and 87.5% at 15°.
+
+B2 r3 passed only MuJoCo seed 1 on hills (1/6 versus 4/6 deployed).
+It failed both flat missions (deployed 1/2) and both Stop checks
+(deployed 2/2). See [deployed](hill-missions-b2-r3/deployed/) and
+[trained](hill-missions-b2-r3/trained/) reports. Retain the deployed policy.
+
+Go2 r1 passed the [height screen](body-height-go2-r1.json) with minimum
+walking or stopped medians of 86.7% at 0° and 87.1% at 15°. This clears
+the 85% threshold to attempt the hill comparisons.
+
+Across noise scales 0, 0.4 and 1, [A1 r3](a1-r3-noise.json) fell 3, 1
+and 4 times at 25°. [Go2 r1](go2-r1-noise.json) fell 1, 0 and 0 times.
+Each group had 216 starts. Both had zero falls in the level groups.
+These are separate trials from the table above. In the [mirror probe](mirror-gpu-runs.log),
+the fractions of samples within the likelihood cutoff were 0 for A1 r3
+and Go2 r1 and 0.136 for deployed B2 at the assumed standard deviation 0.3.

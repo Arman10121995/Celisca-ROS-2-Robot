@@ -30,6 +30,10 @@ controller_server:
       movement_time_allowance: 30.0
     FollowPath:
       desired_linear_vel: 0.2
+      # The loaded gripper reaches the partition about 0.6 m after entry.
+      # Correct lateral error before the leading edge enters the doorway.
+      # Keep the lookahead beyond the 0.2 m one-second collision horizon.
+      lookahead_dist: 0.38
       # Nav2 stops commanding at the goal heading and the drive ramps down at
       # 0.4 rad/s^2: from 0.4 rad/s it would turn 11 degrees too far.
       rotate_to_heading_angular_vel: 0.2

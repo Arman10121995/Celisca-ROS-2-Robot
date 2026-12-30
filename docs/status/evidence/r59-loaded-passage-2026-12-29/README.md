@@ -72,3 +72,10 @@ checks through retreat.
 
 The [first nearby-placement run](activation3-tiago-mujoco.json) ended during
 carry with Nav2 status 6. The alternate placement points remain untested.
+
+The MuJoCo entry action succeeded 14 cm from the target. During the exit
+action the controller predicted a collision four times before aborting.
+TIAGo now uses a 38 cm pure pursuit lookahead in place of 60 cm so it
+can steer toward the centreline sooner. At the configured 0.2 m/s this
+still exceeds the one-second collision projection. Both costmap checks
+and the loaded footprint remain required. Check the next run in `dec30/center`.
