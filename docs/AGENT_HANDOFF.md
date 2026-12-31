@@ -6,7 +6,9 @@ Under `$ROBOT_LAB_RUNTIME_ROOT`, inspect the following in order.
 
 - Oomwoo charged 2/3. Inspect `dec30/stall-local` for the three new runs
   after the local stall budget change. Use progress JSON only while recording.
-  Preserve the previous reports separately. Check for test failures before trials.
+  After the runs exit, use
+  `python3 docs/status/evidence/repeats-2026-12-29/collect_rooms.py --stall-local`
+  to preserve the previous reports separately.
 - Gazebo F100 can 14 stopped before closing at 2000 Hz. Check paired object
   and tool update intervals. Retain all freshness and contact guards.
 - The recorded MuJoCo TIAGo repeat passed with simulator-assisted docking.

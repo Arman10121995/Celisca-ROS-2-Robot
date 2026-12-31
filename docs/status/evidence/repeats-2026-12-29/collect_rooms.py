@@ -1,5 +1,6 @@
 """Summarise the three 5 ms Gazebo trials from completed SSD reports."""
 
+import argparse
 import hashlib
 import json
 import math
@@ -35,10 +36,19 @@ def collect(folder, run):
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--stall-local', action='store_true',
+                        help='collect the bounded stall recovery round separately')
+    args = parser.parse_args()
     root = Path(os.environ['ROBOT_LAB_RUNTIME_ROOT']) / 'dec30'
-    rows = [collect(root / ('step5' if run == 1 else 'rooms-repeat'), run) for run in (1, 2, 3)]
+    if args.stall_local:
+        rows = [collect(root / 'stall-local', run) for run in (1, 2, 3)]
+        filename = 'rooms-stall-local-dec31.json'
+    else:
+        rows = [collect(root / ('step5' if run == 1 else 'rooms-repeat'), run) for run in (1, 2, 3)]
+        filename = 'rooms-dec31.json'
     result = {'planned_runs': 3, 'completed_reports': [row for row in rows if row]}
-    output = Path(__file__).with_name('rooms-dec31.json')
+    output = Path(__file__).with_name(filename)
     if not rows[0]:
         raise SystemExit('Missing the first recorded run')
     output.write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')

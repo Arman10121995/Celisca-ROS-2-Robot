@@ -129,5 +129,7 @@ The interlock rejected the competing arm target. The two passage actions
 succeeded and the final NavigateToPose was canceled for the docking handoff.
 There were no controller warnings. The [recording index](costmap-bag.txt)
 identifies 316 full local costmaps, 947 footprint messages, 924 scans and TF.
-This is a successful comparison for future failures. It does not explain the
-preceding collision stops or establish which placement seed was used.
+This is a successful comparison for future failures. The planner records
+`rejected_placements` after a rejected candidate and `placement_ik_seed`
+for alternate elbow solutions. Both are absent from this completed plan.
+The first candidate succeeded. The preceding collision stops remain unexplained.
