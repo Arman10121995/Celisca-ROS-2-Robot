@@ -1,0 +1,46 @@
+--- a/src/robot_lab_bringup/launch/simulated_robot.launch.py
++++ b/src/robot_lab_bringup/launch/simulated_robot.launch.py
+@@ -1008,6 +1008,9 @@
+         _links = [_place["tool_body"]] + [j.find("child").get("link") for j in
+                   _ET.fromstring(load_description(model_path)).findall("joint") if j.get("name") in _fingers]
+         drive_args["trace_links"] = ",".join(_links)
++    if _launch_value(context, "simulator") == "isaac" and robot_config.get("isaac_physics_rate"):
++        # A heavy robot on a few hard contacts needs a finer step than the default 60 Hz.
++        drive_args["physics_rate"] = str(robot_config["isaac_physics_rate"])
+     drive_type = str(drive_config.get("type", "diff"))
+     # Localization runs in the robot's own root frame (base_footprint for
+     # the wheeled bases, 'base' or 'pelvis' for legged and humanoid ones).
+--- a/src/robot_lab_bringup/test/test_isaac_policy_pd.py
++++ b/src/robot_lab_bringup/test/test_isaac_policy_pd.py
+@@ -137,6 +137,18 @@
+ 
+ 
+ @pytest.mark.integration
++def test_a_robot_without_a_policy_can_ask_for_its_own_physics_rate():
++    from robot_lab_utils.installed_assets import installed_profiles
++    robot = 'asset_halodi_eve_r3_drive'
++    if robot not in installed_profiles('robots'):
++        pytest.skip('installed EVE R3 required')
++    for simulator, mode, rate in (('isaac', 'display', '240'), ('isaac', 'nav', '240'), ('mujoco', 'nav', None)):
++        context, actions = _launch_actions(robot_model=robot, simulator=simulator, mode=mode,
++                                           allow_experimental_assets='true')
++        assert _simulator_arguments(context, actions).get('physics_rate') == rate
++
++
++@pytest.mark.integration
+ def test_isaac_contact_settings_default_to_physx_and_can_be_set():
+     context, actions = _launch_actions()
+     arguments = _simulator_arguments(context, actions)
+--- a/src/robot_lab_robots/config/installed_overlays.yaml
++++ b/src/robot_lab_robots/config/installed_overlays.yaml
+@@ -1222,6 +1222,10 @@
+   # are so light (0.01-0.03 kg m^2) that at the stiffer gain MuJoCo's servo hit
+   # the effort limit every step with the sign flipping, and the joint stood
+   # still on average (measured 2026-12-26).
++  asset_halodi_eve_r3_drive:
++    # At 60 Hz the robot crept and turned while standing; at 240 Hz it stays within
++    # 0.02 m and 0.02 rad in 10 s (R3.6, 2026-12-31).
++    isaac_physics_rate: 240
+   asset_pr2:
+     type: arm
+     features: [articulated_arm, joint_control]

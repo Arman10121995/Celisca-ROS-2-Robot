@@ -1,9 +1,8 @@
 # PR2 on Isaac: the casters blocked the base
 
-**State on December 31, 2026: Isaac meets all three marks and PyBullet is no
-worse than before. MuJoCo has no result: the robot did not spawn because of an
-error in its profile. That is corrected and MuJoCo is queued again, so the fix is
-not confirmed yet.**
+**State on December 31, 2026: the fix is confirmed. Isaac meets all three marks,
+and MuJoCo and PyBullet are no worse than before. The PR2 passes 3 of 3 missions
+on each of the three simulators.**
 
 ## Cause
 
@@ -61,18 +60,20 @@ no worse than before.
 
 ## Result
 
-The round ran on December 28 ([reports](results/)). Speeds are averages by
-simulator truth; the commands were 0.24 m/s forward and 0.3 m/s sideways.
+Isaac and PyBullet ran on December 28 ([reports](results/)), MuJoCo on December 31
+([reports](results/mujoco/)). Speeds are averages by simulator truth; the
+commands were 0.24 m/s forward and 0.3 m/s sideways.
 
-| | Isaac | PyBullet |
-|---|---|---|
-| Forward | 0.237 m/s | 0.240 m/s |
-| Turning on the spot | 0.276 rad/s (0.094 before) | 0.337 rad/s |
-| Sideways | 0.276 m/s | 0.273 m/s |
-| Missions | 3 of 3 (2 of 3 before) | 3 of 3 |
-| Largest goal error | 0.121 m | 0.146 m |
+| | Isaac | PyBullet | MuJoCo |
+|---|---|---|---|
+| Forward | 0.237 m/s | 0.240 m/s | 0.232 m/s |
+| Turning on the spot | 0.276 rad/s (0.094 before) | 0.337 rad/s | 0.219 rad/s (0.213 before) |
+| Sideways | 0.276 m/s | 0.273 m/s | 0.232 m/s |
+| Missions | 3 of 3 (2 of 3 before) | 3 of 3 | 3 of 3 |
+| Largest goal error | 0.121 m | 0.146 m | 0.131 m |
 
-**MuJoCo: the robot never appeared**, on December 28 and again on December 31.
+**MuJoCo needed a third start.** On December 28 and in the first run of
+December 31 the robot never appeared.
 The driven PR2 takes its arm servos from the variant that is fixed to the world.
 On December 27 that variant got a list of links whose contact with the fixed base
 MuJoCo should ignore. `run_all.sh` rebuilt the driven profile and copied the list
@@ -82,4 +83,4 @@ allows a freely moving base only at the top level.
 The generator now drops the list for the driven PR2, and the spawner refuses it
 on any robot that is free to move. Both are covered by tests. No other installed
 profile has this combination. [run_mujoco_corrected.sh](run_mujoco_corrected.sh)
-repeats the MuJoCo part with the marks above.
+then ran the MuJoCo part with the marks above.

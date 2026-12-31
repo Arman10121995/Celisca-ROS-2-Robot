@@ -2,10 +2,10 @@
 
 The PR2 has two arms, a lifting torso and a base on four steered casters. It
 can drive in any direction without turning first. Control is **experimental**.
-Driving passed on MuJoCo, PyBullet and Isaac. Navigation passed 3 of 3 missions
-on MuJoCo and PyBullet and 2 of 3 in the newest round on Isaac. There the base
-can stand still for some seconds while its casters turn, and it turns slowly on
-the spot ([fix queued for a test](../status/evidence/r36-pr2-casters-2026-12-27/README.md)).
+Driving passed on MuJoCo, PyBullet and Isaac, and navigation passed 3 of 3
+missions on each ([newest round](../status/evidence/r36-pr2-casters-2026-12-27/README.md)).
+It turns slowly on the spot, at 0.2 to 0.35 rad/s, and can wait a few seconds
+while its casters turn.
 All 20 lab joints follow their commands
 ([results](../status/evidence/r36-pr2-drive-2026-12-26/README.md)).
 

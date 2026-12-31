@@ -293,9 +293,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     swaying arms used to stop the base; with that changed it drives at 99 %
     instead of 56 % of the commanded speed, but passed only 2 of 3 missions
     in that round, because its casters blocked the base for seconds at a time.
-    With that corrected it passed 3/3 on Isaac and on PyBullet (December 28).
-    The MuJoCo repeat did not spawn because of an error in the regenerated
-    profile; that is corrected and MuJoCo is queued again.
+    With that corrected it passed 3/3 on Isaac and PyBullet (December 28) and
+    on MuJoCo (December 31), so the caster fix is confirmed.
     TIAGo's slow turning on Isaac has another cause: physics at 240 Hz helps most of six changes
     tried, but does not remove it
     ([results](docs/status/evidence/r36-pr2-drive-2026-12-26/README.md),
@@ -315,7 +314,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     rest. After the windowed base-motion interlock both arm screens passed 19/19.
     On Isaac the wheels had taken over the zero friction of the rear ball; that
     is corrected and EVE stays upright, but on December 27 it still crept and turned while standing
-    and passed 0/3 missions there. A comparison of solver settings is queued
+    and passed 0/3 missions there. With physics at 240 instead of 60 Hz it stands still
+    (December 31); the arm, drive and mission repeat with that setting is queued
     ([results](docs/status/evidence/r36-eve-2026-12-26/README.md)).
   - **Valkyrie:** the complete robot moves all 58 limited joints while it
     hangs by the pelvis. It does not stand or walk. The joint screen passed on
@@ -1498,7 +1498,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **Have:** seven [measured comparison tutorials](docs/tutorials/README.md#measured-comparisons)
   covering simulator missions, recorded simulator streams and controlled
   offline inputs. The December 26 [support matrix](docs/status/evidence/support-matrix-2026-12-26/README.md)
-  has 1,650 evidence records and 537 cells: 508 passed, 13 mixed, 15 failed
+  has 1,654 evidence records and 537 cells: 508 passed, 13 mixed, 15 failed
   and 1 not tested. It counts every run of a cell's newest round.
 - **2026-12-19 (implemented, experimental):** one experiment manifest for
   the GUI queue and `robot-lab-concurrent`, with replay of finished runs, and
@@ -1510,6 +1510,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **December 31:** the Go2's failed flat mission on Gazebo is explained by a 0.23 m
   localization error next to a goal; room settings and a
   [before/after round](docs/status/evidence/v13-go2-gazebo-flat-2026-12-31/README.md) are queued.
+- **December 31:** a small sideways wheel slip (0.001) stops Husky on Gazebo from turning
+  about a point behind its centre. Six missions with it are
+  [queued](docs/status/evidence/v13-failing-cells-2026-12-26/README.md#husky-on-gazebo-turns-about-the-wrong-point).
 - **Remaining:** the 29 cells that do not pass, and the robot, map, backend and
   task combinations without a cell.
 - **Done when:** every release claim maps to artifacts; failures and limits

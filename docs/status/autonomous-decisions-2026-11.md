@@ -704,3 +704,5 @@ choices.
 | 12-31 | R12 | No slope-graded costs in the hill maps | Offline, routes over the 25° map keep the same steepest slopes (18.1° on average) and cross 21.8 instead of 24.7 m of ground above 15° |
 | 12-31 | R9.1 | Treat the factory's ARIAC models and `HOSPI` as Apache-2.0, and the two Kinova meshes as BSD-2-Clause | 199 of 204 factory files and 13 of 14 `HOSPI` files equal files in repositories that state this (seven after renaming) |
 | 12-31 | R9.1 | Treat UR5 and UR10 as BSD-3-Clause; keep Ginger and the PR2 as open questions | universal_robot added the text to `ur_description` in April 2025; the PR2 and Ginger packages still have only a `BSD` tag |
+| 12-31 | V13 | Husky's wheel slip of 0.001 becomes a Gazebo launch setting, not a change of its model | The installed model's checksum is part of its measured certificates on all four simulators, and only Gazebo needs the slip |
+| 12-31 | R3.6 | EVE runs Isaac physics at 240 Hz; other robots keep their rate | It is the simplest of seven settings that meets all three standing marks; more iterations alone made the robot worse |

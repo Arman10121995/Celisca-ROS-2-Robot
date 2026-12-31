@@ -1,0 +1,53 @@
+{
+ "odom": "/odom/ground_truth",
+ "phases": [
+  {
+   "phase": "straight",
+   "command": [
+    0.4,
+    0.0
+   ],
+   "measured": {
+    "vx": 0.4,
+    "vy": 0.0,
+    "wz": -0.0,
+    "distance": 1.6,
+    "measured_sim_s": 4.0,
+    "wall_s": 6.049,
+    "steering_positions_rad": {}
+   }
+  },
+  {
+   "phase": "reverse",
+   "command": [
+    -0.3,
+    0.0
+   ],
+   "measured": {
+    "vx": -0.3,
+    "vy": 0.0,
+    "wz": 0.0,
+    "distance": 1.2,
+    "measured_sim_s": 4.0,
+    "wall_s": 6.05,
+    "steering_positions_rad": {}
+   }
+  },
+  {
+   "phase": "stop",
+   "command": [
+    0.0,
+    0.0
+   ],
+   "measured": {
+    "vx": 0.0,
+    "vy": 0.0,
+    "wz": 0.0,
+    "distance": 0.0,
+    "measured_sim_s": 1.0,
+    "wall_s": 3.026,
+    "steering_positions_rad": {}
+   }
+  }
+ ]
+}

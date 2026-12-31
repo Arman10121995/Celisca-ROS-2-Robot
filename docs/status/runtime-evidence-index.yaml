@@ -1,6 +1,6 @@
 schema_version: 1
-date: '2026-12-26'
-scope: "Exact hashed named simulation screens through December 27; unlisted cells remain untested."
+date: '2026-12-28'
+scope: "Exact hashed named simulation screens of the driven PR2 with corrected caster steering"
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
 - robot_id: four_wheel_steer_car
@@ -28252,4 +28252,72 @@ records:
   scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
   limitations:
   - Six seeds on Gazebo, three on MuJoCo and Isaac and one on PyBullet
+  - The final heading is not scored
+- robot_id: asset_pr2_drive
+  environment_id: nav_empty
+  simulator: mujoco
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 1c11a2fc
+  report: docs/status/evidence/r36-pr2-casters-2026-12-27/results/mujoco/mujoco_drive.json
+  sha256: e0df37d9bd1118da82d052630086d88ec2f8ccb8407d1f5267630a871994dc6f
+  source_hashes: docs/status/evidence/r36-pr2-casters-2026-12-27/results/mujoco/source-hashes-1c11a2fc.json
+  source_hashes_sha256: 3f292f490ee20c8eafc29fbee3c23e784436ed8d261212d7b7e2d97f4f4ac8a0
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases at 0.6 of the standard speeds with a sideways phase on nav_empty,
+    with the caster angle limit removed
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 1c11a2fc
+  report: docs/status/evidence/r36-pr2-casters-2026-12-27/results/mujoco/mujoco_nav_obstacle_seed1.json
+  sha256: 7bd9d075735d9b4e5fde20e01ed87c5c5103de5e5282b6895d016b53690b91c7
+  source_hashes: docs/status/evidence/r36-pr2-casters-2026-12-27/results/mujoco/source-hashes-1c11a2fc-58436107.json
+  source_hashes_sha256: 58436107669c7c83e5bf0b8f0e2a52fbf0a6092898fd4675f21a571a32b5c924
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth, with the
+    caster angle limit removed
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 1c11a2fc
+  report: docs/status/evidence/r36-pr2-casters-2026-12-27/results/mujoco/mujoco_nav_obstacle_seed2.json
+  sha256: e69b87e8b4d8339adddb775516b5a1dd2591c9f0d09484700c59469eff9abf6e
+  source_hashes: docs/status/evidence/r36-pr2-casters-2026-12-27/results/mujoco/source-hashes-1c11a2fc-58436107.json
+  source_hashes_sha256: 58436107669c7c83e5bf0b8f0e2a52fbf0a6092898fd4675f21a571a32b5c924
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth, with the
+    caster angle limit removed
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 1c11a2fc
+  report: docs/status/evidence/r36-pr2-casters-2026-12-27/results/mujoco/mujoco_nav_obstacle_seed3.json
+  sha256: f83f945e128786449e9747bbb61c6f017774075a6100f894081902cea8b8fdb3
+  source_hashes: docs/status/evidence/r36-pr2-casters-2026-12-27/results/mujoco/source-hashes-1c11a2fc-58436107.json
+  source_hashes_sha256: 58436107669c7c83e5bf0b8f0e2a52fbf0a6092898fd4675f21a571a32b5c924
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth, with the
+    caster angle limit removed
+  limitations:
+  - Three seeds; flat floor
   - The final heading is not scored

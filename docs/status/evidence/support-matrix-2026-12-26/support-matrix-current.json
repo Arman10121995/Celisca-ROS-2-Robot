@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-31T10:15:01.680440+00:00",
+  "generated_utc": "2026-12-31T14:17:11.041735+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -12641,19 +12641,19 @@
       "task_type": "drive",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-27",
-      "revision": "f921b646",
+      "last_tested": "2026-12-31",
+      "revision": "1c11a2fc",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/mujoco_drive.json",
-        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/source-hashes-469bfb1d.json"
+        "docs/status/evidence/r36-pr2-casters-2026-12-27/results/mujoco/mujoco_drive.json",
+        "docs/status/evidence/r36-pr2-casters-2026-12-27/results/mujoco/source-hashes-1c11a2fc.json"
       ],
       "limitations": [
         "One run per cell",
         "Flat floor",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "Truth-measured velocity-command phases at 0.6 of the standard speeds with a sideways phase on nav_empty",
+      "notes": "Truth-measured velocity-command phases at 0.6 of the standard speeds with a sideways phase on nav_empty, with the caster angle limit removed",
       "steering_mode": "",
       "round_runs": 1,
       "round_passed": 1
@@ -12665,19 +12665,19 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-27",
-      "revision": "f921b646",
+      "last_tested": "2026-12-31",
+      "revision": "1c11a2fc",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/mujoco_nav_obstacle_seed3.json",
-        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/source-hashes-469bfb1d-83a92275.json"
+        "docs/status/evidence/r36-pr2-casters-2026-12-27/results/mujoco/mujoco_nav_obstacle_seed3.json",
+        "docs/status/evidence/r36-pr2-casters-2026-12-27/results/mujoco/source-hashes-1c11a2fc-58436107.json"
       ],
       "limitations": [
         "Three seeds; flat floor",
-        "Arms stay folded",
+        "The final heading is not scored",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth, with the caster angle limit removed",
       "steering_mode": "",
       "round_runs": 3,
       "round_passed": 3

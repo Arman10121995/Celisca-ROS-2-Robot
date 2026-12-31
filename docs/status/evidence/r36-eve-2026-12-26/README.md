@@ -1,9 +1,10 @@
 # EVE R3 on lab servos (R3.6)
 
-**State on December 27, 2026: EVE drives, navigates and moves its arms on MuJoCo
-and PyBullet. Do not use it on Isaac yet. It no longer falls over there, but it
-creeps and turns while it should stand still, and all three missions failed. A
-comparison of solver settings is queued.**
+**State on December 31, 2026: EVE drives, navigates and moves its arms on MuJoCo
+and PyBullet. Do not use it on Isaac yet. It crept and turned there while it
+should stand still, and all three missions failed. With 240 instead of 60
+physics steps per second it stands still. The arm, drive and mission checks with
+that setting are queued.**
 
 `asset_halodi_eve_r3_drive` drives the Halodi EVE R3 wheeled humanoid. EVE
 stands on two driven wheels and a rear ball, so it does not balance and needs
@@ -129,7 +130,7 @@ marks were set before the run, and every run counts:
 The robot stays upright now, so the friction correction works. It still turns
 by itself, and it kept moving at 0.13 m/s after the stop command.
 
-## Solver comparison (queued)
+## Solver comparison
 
 A likely cause is that the contact solver does not converge at 60 steps per
 second. The robot is heavy and stands on three contacts.
@@ -137,3 +138,25 @@ second. The robot is heavy and stands on three contacts.
 settings: unchanged, more iterations, 120 and 240 Hz, both together, and
 without the gravity compensation. The marks for standing still stay the same.
 A setting is used only if it meets all three.
+
+**Result (December 31, [measurements](solver-isaac/)): 240 Hz meets all three.**
+
+| Setting | Tilt (rad) | Turn (rad) | Movement (m) | All marks met |
+|---|---|---|---|---|
+| Mark | 0.01 | 0.02 | 0.02 | |
+| Unchanged, 60 Hz | 0.001 | 0.164 | 0.032 | no |
+| More iterations | 0.025 | 0.709 | 0.574 | no |
+| Without gravity compensation | 0.001 | 0.044 | 0.062 | no |
+| 120 Hz | 0.001 | 0.047 | 0.021 | no |
+| **240 Hz** | 0.002 | 0.014 | 0.015 | **yes** |
+| 120 Hz, more iterations | 0.002 | 0.026 | 0.009 | no |
+| 240 Hz, more iterations | 0.002 | 0.013 | 0.015 | yes |
+
+I take 240 Hz alone, because the extra iterations gain nothing there. EVE gets it
+as `isaac_physics_rate` in its lab settings; other robots keep their rate. Four
+times as many steps cost computing time, which this check did not measure.
+
+The change is [eve_rate.patch](eve_rate.patch).
+[run_isaac_240hz.sh](run_isaac_240hz.sh) applies it and repeats the arm screen,
+the drive check and the three missions with the marks of the December 27 round.
+It is queued.

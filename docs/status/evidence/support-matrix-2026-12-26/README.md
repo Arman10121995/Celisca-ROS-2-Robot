@@ -1,7 +1,7 @@
 # R9.3: support matrix, December 26
 
 The [matrix](support-matrix-current.md) now covers **537 cells** (robot, map,
-simulator and task) from 1,650 evidence records. The December 8 matrix had
+simulator and task) from 1,654 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
@@ -44,6 +44,9 @@ its three missions.
 Finally the 13 `simple_office` missions of December 28 were added. Bumperbot changed
 from 5/6 to 6/6 on Gazebo and from 0/1 to 3/3 on Isaac. The map now has the panels
 inside the table.
+
+Four PR2 reports on MuJoCo with the corrected casters followed. The PR2's cells
+stay passed.
 
 ## What changed in the counting
 

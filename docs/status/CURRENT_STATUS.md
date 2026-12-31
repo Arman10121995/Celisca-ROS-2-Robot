@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+December 31 Claude: **V13/R3.6 the PR2 casters are confirmed; Husky on Gazebo and EVE on Isaac have a measured fix.** The PR2 passed 3/3 missions on MuJoCo too, so it passes on all three simulators ([report](evidence/r36-pr2-casters-2026-12-27/README.md)). On Gazebo a sideways wheel slip of 0.001 makes Husky turn about its centre at 0.15 rad/s, instead of drifting 0.25 m per radian; its speed ahead and in reverse stays the same ([report](evidence/v13-failing-cells-2026-12-26/README.md#husky-on-gazebo-turns-about-the-wrong-point)). On Isaac EVE stands still with physics at 240 instead of 60 Hz ([report](evidence/r36-eve-2026-12-26/README.md#solver-comparison)). Missions for both robots are queued, so neither counts as repaired yet.
+
 December 31 Claude: **R9.1 every imported model is now traced to its source.** The ten open factory models and the other ARIAC models come from OSRF's ARIAC 2018 software (Apache-2.0). The hospital's `HOSPI` robot is Open-RMF's `HospitalRobot` (Apache-2.0). Two Kinova meshes rest on the BSD-2-Clause licence of example-robot-data. The owner decisions stay open: Fetch is non-commercial, the experiment rooms and dynamic world have no licence, NASA's originals are offline, and Ginger and the PR2 have a BSD tag but no licence file ([report](evidence/r91-model-licences-2026-12-26/README.md)).
 
 December 31 Claude: **R5.7 the Robotiq hands grip more softly on MuJoCo; the repeats are queued.** The finger motors were asked for more torque than they have, so the grip shook and light parts crept up the 2F-85's pads. With a lower stiffness the largest creep in a hand-only check fell from 1.8 to 0.5 mm. That check does not reproduce the 2F-140's two arch failures, so its setting stays only if the arch round improves on 8/10 ([cause, check and rules](evidence/r57-robotiq-mujoco-grip-2026-12-31/README.md)).
@@ -13,15 +15,14 @@ December 31 Claude: **R5.7 the causes of the failed Panda and 2F-140 rounds are 
 - [Lab servos](evidence/r36-lab-servos-2026-12-26/README.md) for the fixed PR2, three
   R2 upper bodies and the R2 foot gripper: all 15 joint screens now pass.
 - [Driven PR2](evidence/r36-pr2-casters-2026-12-27/README.md): with the casters corrected it
-  passed 3/3 missions on Isaac and PyBullet. MuJoCo did not spawn; the profile error is
-  corrected and the round is queued.
+  passed 3/3 missions on Isaac, PyBullet and MuJoCo. The fix is confirmed.
 - [B2 on nav_obstacle](evidence/v13-failing-cells-2026-12-26/README.md): 8 of 12 missions
   passed. On Isaac the planner ignored the robot's length near a wall. It now uses the
   real outline there; the Isaac repeat is queued.
-- [Support matrix](evidence/support-matrix-2026-12-26/README.md): 78 reports added, 1,650
+- [Support matrix](evidence/support-matrix-2026-12-26/README.md): 82 reports added, 1,654
   records in 537 cells. Bumperbot now passes `simple_office` on all four simulators, 13/13. TIAGo now passes `nav_obstacle` on Isaac, 3/3.
 - [EVE on Isaac](evidence/r36-eve-2026-12-26/README.md): it stays upright after the friction
-  correction but still creeps, and failed its drive check and 3/3 missions. A solver comparison is queued.
+  correction but still creeps, and failed its drive check and 3/3 missions. With physics at 240 Hz it stands still; the full repeat is queued.
 - [Multi-leg walking on open relief](evidence/r106-gait-terrain-2026-12-26/README.md): 11 of 24
   cases passed. The hexapod and centipede were asked to turn faster than their stride allows; a
   round at reachable rates is queued.
@@ -196,7 +197,7 @@ December 27 Claude: **V13 the TurtleBots pass all 25 repeated missions; Husky pa
 TurtleBot 3 and 4 needed more distance from obstacles, and with it every goal ended within 0.21 m (limit
 0.25 m). Husky passed 9 of 9 on MuJoCo, PyBullet and Isaac but 0 of 6 on Gazebo. There it turns about a point
 0.2 m behind its centre, so it leaves its goal while turning to the final heading. The likely cause is
-Gazebo's friction rule for sliding wheels; a small wheel-slip setting is to be tried. The matrix now has 495
+Gazebo's friction rule for sliding wheels; a small wheel-slip setting was to be tried (measured on December 31, see the newest entry). The matrix now has 495
 of 524 cells passed ([results and cause](evidence/v13-failing-cells-2026-12-26/README.md#husky-on-gazebo-turns-about-the-wrong-point)).
 
 December 27 Claude: **R12 ANYmal's walking policy is queued for more training.** It passes the drive

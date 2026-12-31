@@ -3,8 +3,9 @@
 EVE R3 is a humanoid upper body on a wheeled base. It stands on two driven
 wheels and a rear ball, so you can drive it like any other wheeled robot.
 Control is **experimental**. Driving, navigation and arm moves work on MuJoCo
-and PyBullet. **Do not use Isaac for this robot yet:** it fell over there, and
-the correction has not been run
+and PyBullet. **Do not use Isaac for this robot yet:** it failed its arm, drive
+and navigation checks there. A setting that lets it stand still is found, but
+the checks have not been repeated with it
 ([results](../status/evidence/r36-eve-2026-12-26/README.md)).
 
 ## Install

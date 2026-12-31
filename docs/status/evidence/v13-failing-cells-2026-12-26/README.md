@@ -518,15 +518,42 @@ slip in the wheels, a setting that DART supports, the model gives about zero.
 
 [run_husky_slip.sh](run_husky_slip.sh) tries this in Gazebo with six slip
 values. Each one uses its own copy of the model, so the installed robot stays as
-it is. The round is queued. Fixed beforehand: I take the smallest value for which
+it is. Fixed beforehand: I take the smallest value for which
 
 - the sideways movement at 0.15 rad/s is at most 0.03 m per radian in both
   directions, and no larger than without slip at 0.5 and 1.0 rad/s;
 - the speed straight ahead and in reverse differs by at most 2 % from the run
   without slip.
 
-If no value does this, the setting is not used. If one does, Husky gets it in its
-generator and drives six new missions with seeds 1 to 6.
+If no value does this, the setting is not used. If one does, Husky gets it and
+drives six new missions with seeds 1 to 6.
+
+**Result (December 28 and 31): 0.001 is the smallest value that meets both.**
+Sideways movement in metres per radian, left turn and right turn, by simulator
+truth ([reports](husky_slip/)):
+
+| Slip | 0.15 rad/s | 0.5 rad/s | 1.0 rad/s | Rule |
+|---|---|---|---|---|
+| 0 | 0.250, 0.254 | -0.024, 0.215 | -0.166, -0.090 | |
+| 0.0003 | 0.021, 0.014 | -0.026, 0.168 | -0.041, -0.072 | left turn at 0.5 rad/s slightly larger |
+| 0.0006 | -0.001, -0.001 | -0.029, 0.110 | -0.028, -0.071 | left turn at 0.5 rad/s slightly larger |
+| **0.001** | 0.000, 0.000 | -0.009, 0.021 | -0.049, -0.062 | **met** |
+| 0.002 | 0.000, 0.000 | -0.002, 0.000 | -0.030, 0.025 | met |
+| 0.02 | -0.002, 0.003 | -0.011, 0.010 | -0.020, 0.023 | met |
+
+In the first round the model without slip had turned itself against an obstacle
+and could not drive straight. [run_husky_slip_straight.sh](run_husky_slip_straight.sh)
+repeated that part from the start position: with and without slip, Husky drove
+0.400 m/s ahead and 0.300 m/s in reverse.
+
+The slip is a launch setting for Gazebo (`gazebo_wheel_slip` in the robot's lab
+settings), not a change of the Husky model. The model's checksum is part of its
+measured certificates for all four simulators, and the other three do not need
+the slip. The change is [husky_slip.patch](husky_slip.patch).
+[run_husky_slip_nav.sh](run_husky_slip_nav.sh) applies it and drives the six
+missions; it is queued. A goal passes with a true error of 0.25 m or less, as
+before, and every run counts. The setting stays if more of the six pass than
+the 0 of 6 without it.
 
 ### The position offset stays
 

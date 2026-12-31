@@ -98,3 +98,50 @@ groups:
   - scripts/provision_pr2_drive.py
   - src/robot_lab_utils/robot_lab_utils/drive_kinematics.py
   - src/robot_lab_robots/config/installed_overlays.yaml
+- reports:
+  - docs/status/evidence/r36-pr2-casters-2026-12-27/results/mujoco/mujoco_drive.json
+  date: '2026-12-31'
+  revision: 1c11a2fc
+  hash_revision: 1c11a2fc
+  report_kind: drive_screen
+  identity:
+    robot_id: asset_pr2_drive
+    environment_id: nav_empty
+    simulator: mujoco
+    task_type: drive
+  scope: Truth-measured velocity-command phases at 0.6 of the standard speeds with a sideways phase on nav_empty, with the
+    caster angle limit removed
+  limitations:
+  - One run per cell
+  - Flat floor
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  - scripts/provision_pr2_drive.py
+  - src/robot_lab_utils/robot_lab_utils/drive_kinematics.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+- reports:
+  - docs/status/evidence/r36-pr2-casters-2026-12-27/results/mujoco/mujoco_nav_obstacle_seed?.json
+  date: '2026-12-31'
+  revision: 1c11a2fc
+  hash_revision: 1c11a2fc
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pr2_drive
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth, with the caster
+    angle limit removed
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - scripts/provision_pr2_drive.py
+  - src/robot_lab_utils/robot_lab_utils/drive_kinematics.py
+  - src/robot_lab_robots/config/installed_overlays.yaml

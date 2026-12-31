@@ -1,0 +1,174 @@
+--- a/src/robot_lab_bringup/launch/simulated_robot.launch.py
++++ b/src/robot_lab_bringup/launch/simulated_robot.launch.py
+@@ -325,6 +325,15 @@
+     return json.dumps(groups, sort_keys=True) if groups else ""
+ 
+ 
++def _wheel_slip(robot_config):
++    """gazebo.launch.py ``wheel_slip``: the drive wheels and their sideways slip, or empty."""
++    slip = robot_config.get("gazebo_wheel_slip")
++    if slip is None:
++        return ""
++    drive = robot_config["drive"]
++    return json.dumps({"joints": [*drive["left_wheel_joints"], *drive["right_wheel_joints"]], "slip": slip})
++
++
+ def _is_auto(value):
+     return str(value).strip().lower() in ("", "auto")
+ 
+@@ -1230,6 +1239,7 @@
+                     "coupled_joints": _coupled_joints(robot_config),
+                     "box_collisions": ",".join(
+                         (robot_config.get("articulation") or {}).get("gazebo_box_collisions") or ()),
++                    "wheel_slip": _wheel_slip(robot_config),
+                     "model": model_path,
+                     "robot_package": robot_package,
+                     "robot_xacro": robot_xacro,
+@@ -1841,6 +1851,7 @@
+                         context, "bhl_physics_timestep")}
+                        if bhl_policy_active else {}),
+                     **({"scan_topic": "/scan_raw"} if terrain_scan_manifest and simulator == "gazebo" else {}),
++                    **({"wheel_slip": _wheel_slip(robot_config)} if simulator == "gazebo" else {}),
+                     **drive_args,
+                 }.items(),
+             )
+--- a/src/robot_lab_bringup/test/test_description_resources.py
++++ b/src/robot_lab_bringup/test/test_description_resources.py
+@@ -12,7 +12,7 @@
+ sys.path.insert(0, str(SRC / 'robot_lab_utils'))
+ from robot_lab_utils.robot_description import load_description, resolve_relative_assets
+ from robot_lab_utils.gazebo_display import (
+-    add_display_plugins, balance_inertias, box_collisions, hold_command_topic, mechanical_groups)
++    add_display_plugins, balance_inertias, box_collisions, hold_command_topic, mechanical_groups, wheel_slip)
+ 
+ 
+ def test_h1_resources_are_absolute_and_exist():
+@@ -233,3 +233,19 @@
+     for name in ('bare', 'missing'):
+         with pytest.raises(ValueError):
+             box_collisions(urdf, [name])
++
++
++def test_skid_steer_wheels_slip_in_their_contact_surface():
++    text = ('<robot name="r"><link name="a"/><link name="b"/><link name="base"/>'
++            '<joint name="ja" type="continuous"><parent link="base"/><child link="a"/></joint>'
++            '<joint name="jb" type="continuous"><parent link="base"/><child link="b"/></joint>'
++            '<gazebo reference="a"><material>Black</material></gazebo>'
++            '<gazebo reference="a"><mu1>1.0</mu1><mu2>0.5</mu2></gazebo></robot>')
++    assert wheel_slip(text, [], 0) == text
++    root = ET.fromstring(wheel_slip(text, ['ja', 'jb'], .001))
++    surface = 'collision/surface/friction/ode/slip2'
++    assert [(b.get('reference'), b.findtext('mu1'), b.findtext(surface)) for b in root.findall('gazebo')] == [
++        ('a', None, None), ('a', '1.0', '0.001'), ('b', None, '0.001')]
++    for joints, slip in ((['missing'], .001), (['ja'], 0.), (['ja'], 2.)):
++        with pytest.raises(ValueError, match='gazebo_wheel_slip'):
++            wheel_slip(text, joints, slip)
+--- a/src/robot_lab_bringup/test/test_isaac_policy_pd.py
++++ b/src/robot_lab_bringup/test/test_isaac_policy_pd.py
+@@ -150,6 +150,18 @@
+ 
+ 
+ @pytest.mark.integration
++def test_husky_wheels_slip_sideways_in_every_gazebo_mode():
++    from robot_lab_utils.installed_assets import installed_profiles
++    if 'asset_husky' not in installed_profiles('robots'):
++        pytest.skip('installed Husky required')
++    for mode in ('display', 'nav'):
++        context, actions = _launch_actions(robot_model='asset_husky', simulator='gazebo', mode=mode,
++                                           allow_experimental_assets='true')
++        value = json.loads(_simulator_arguments(context, actions)['wheel_slip'])
++        assert value['slip'] == .001 and len(value['joints']) == 4
++
++
++@pytest.mark.integration
+ def test_isaac_policy_can_be_turned_off():
+     context, actions = _launch_actions(legged_policy='none')
+     arguments = _simulator_arguments(context, actions)
+--- a/src/robot_lab_description/launch/gazebo.launch.py
++++ b/src/robot_lab_description/launch/gazebo.launch.py
+@@ -397,11 +397,12 @@
+                 parameters=[{"robot_description": ParameterValue(urdf, value_type=str),
+                              "use_sim_time": use_sim_time}])]
+         from robot_lab_utils.gazebo_display import (
+-            add_display_plugins, balance_inertias, box_collisions, has_ros2_control, joint_state_topic)
++            add_display_plugins, balance_inertias, box_collisions, has_ros2_control, joint_state_topic, wheel_slip)
+         from robot_lab_utils.urdf_extent import package_resolver
+         urdf = box_collisions(
+             urdf, [link for link in LaunchConfiguration("box_collisions").perform(context).split(",") if link],
+             package_resolver(get_package_share_directory, os.path.dirname(LaunchConfiguration("model").perform(context))))
++        urdf = wheel_slip(urdf, **json.loads(LaunchConfiguration("wheel_slip").perform(context) or '{"joints": [], "slip": 0}'))
+         urdf, balanced = balance_inertias(urdf)
+         groups = json.loads(LaunchConfiguration("coupled_joints").perform(context) or "{}")
+         coupled_library = ""
+@@ -897,6 +898,8 @@
+                               description='JSON of robot_lab_utils.gazebo_display.mechanical_groups'),
+         DeclareLaunchArgument('box_collisions', default_value='',
+                               description='Comma-separated links that collide as the bounding box of their mesh'),
++        DeclareLaunchArgument('wheel_slip', default_value='',
++                              description='JSON arguments of robot_lab_utils.gazebo_display.wheel_slip'),
+         world_name_arg,
+         sensor_faults_arg,
+         sim_seed_arg,
+--- a/src/robot_lab_robots/config/installed_overlays.yaml
++++ b/src/robot_lab_robots/config/installed_overlays.yaml
+@@ -34,6 +34,10 @@
+   asset_light_robotics_octopod:
+     measured_screens:
+     - {simulator: mujoco, mode: display, map: none, evidence: docs/status/evidence/counterparts-2026-11-12/README.md}
++  asset_husky:
++    # On Gazebo the robot turned about a point 0.2 m behind its centre. This is the smallest
++    # slip that turns it about its centre at Nav2's 0.15 rad/s (V13, 2026-12-31).
++    gazebo_wheel_slip: 0.001
+   asset_turtlebot4_lite_cleaning:
+     measured_screens:
+     - {simulator: gazebo, mode: nav, map: nav_empty, evidence: docs/status/evidence/counterparts-2026-11-12/README.md}
+--- a/src/robot_lab_utils/robot_lab_utils/gazebo_display.py
++++ b/src/robot_lab_utils/robot_lab_utils/gazebo_display.py
+@@ -23,8 +23,9 @@
+   and for every position joint of contracts that ask for it
+   (``gazebo_smooth_servo``).
+ 
+-``balance_inertias`` repairs link inertias Gazebo would refuse, and
+-``box_collisions`` replaces finely meshed finger pads that stall its solver.
++``balance_inertias`` repairs link inertias Gazebo would refuse,
++``box_collisions`` replaces finely meshed finger pads that stall its solver, and
++``wheel_slip`` lets skid-steer tires slip sideways, so the robot turns about its centre.
+ 
+ Pure Python; the plugin blocks are inserted as text so the rest of the
+ description is passed through byte for byte.
+@@ -217,6 +218,35 @@
+     return ET.tostring(root, encoding='unicode')
+ 
+ 
++def wheel_slip(urdf_text, joints, slip):
++    """URDF text whose wheels (the child links of *joints*) slip sideways by *slip* (m/s per N).
++
++    DART limits the friction of each axis on its own: four scrubbing tires push
++    equally hard, and the robot turns about a point near its rear axle instead
++    of its centre (``gazebo_wheel_slip``, measured with the Husky 2026-12-31).
++    """
++    if not joints:
++        return urdf_text
++    slip = float(slip)
++    if not 0. < slip < 1.:
++        raise ValueError('gazebo_wheel_slip needs a value between 0 and 1')
++    root = ET.fromstring(urdf_text)
++    wheels = {joint.get('name'): joint.find('child').get('link') for joint in root.findall('joint')
++              if joint.find('child') is not None}
++    for name in joints:
++        if name not in wheels:
++            raise ValueError('gazebo_wheel_slip: the robot has no wheel joint ' + name)
++        blocks = [b for b in root.findall('gazebo') if b.get('reference') == wheels[name]]
++        node = next((b for b in blocks if b.find('mu1') is not None), None)
++        if node is None:
++            node = ET.SubElement(root, 'gazebo', reference=wheels[name])
++        # A plain <slip2> would land on the link instead of the contact surface.
++        for tag in ('collision', 'surface', 'friction', 'ode', 'slip2'):
++            node = ET.SubElement(node, tag)
++        node.text = '%.10g' % slip
++    return ET.tostring(root, encoding='unicode')
++
++
+ def _linkage_pads(articulation, driver, pads):
+     """Pad links, closing axis and direction, and the least pad force (N) of a linkage gripper.
+ 

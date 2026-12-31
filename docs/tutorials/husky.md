@@ -33,6 +33,12 @@ tires' lower axial friction ([measurement](../status/evidence/p9-mujoco-source-m
 Driving never
 writes the base pose or anchors the chassis.
 
+**Avoid Gazebo for precise goals with Husky.** It turns there about a point
+behind its centre and failed 6 of 6 navigation missions on `nav_obstacle`. A
+correction is measured and its missions are queued
+([cause and state](../status/evidence/v13-failing-cells-2026-12-26/README.md#husky-on-gazebo-turns-about-the-wrong-point)).
+Husky passed 9 of 9 on MuJoCo, PyBullet and Isaac.
+
 The default source has no enabled lidar/camera. The **lab kit** adds a 360-ray
 0.1–12 m lidar at `(0.30, 0, 0.40)` in `base_link`, a 320×240 RGB-D camera at
 `(0.35, 0, 0.45)` and the source IMU frame. Lidar/RGB-D run at 5 Hz, IMU at
