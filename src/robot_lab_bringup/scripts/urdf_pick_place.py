@@ -241,7 +241,7 @@ def _drive_footprint(obstacle):
                (*footprint, obstacle.size[2]))
 
 
-def _place_on_support(scene, start, obj, support, xy, base, inset_search, **options):
+def _place_on_support(scene, start, obj, support, xy, base, inset_search, seed_joint=None, **options):
     """Try nearby placements on the selected support, with every collision check active."""
     from robot_lab_mujoco.arm_pick_place import PlanningError, plan_place
     if not inset_search:
@@ -253,13 +253,25 @@ def _place_on_support(scene, start, obj, support, xy, base, inset_search, **opti
     depths = dict(scene.held_jaw_depths)
     c, s = math.cos(base[3]), math.sin(base[3])
     failures = []
-    for dx, dy in offsets:
+    attempts = [(dx, dy, None) for dx, dy in offsets]
+    if seed_joint:
+        if seed_joint not in start or seed_joint not in scene.limits:
+            raise PlanningError('Unknown placement seed joint')
+        # A redundant arm can reach the same tool pose with a different
+        # elbow swivel. Try the original point before shifting inwards.
+        low, high = scene.limits[seed_joint]
+        seeds = [dict(start, **{seed_joint: start[seed_joint] + delta})
+                 for delta in (.35, -.35) if low <= start[seed_joint] + delta <= high]
+        attempts.extend((dx, 0., seed) for dx in (0., -.025) for seed in seeds)
+    for dx, dy, seed in attempts:
         point = [xy[0] + c*dx - s*dy, xy[1] + s*dx + c*dy]
         try:
-            plan = plan_place(scene, start, obj, support, place_xy=point, **options)
+            plan = plan_place(scene, start, obj, support, place_xy=point, over_seed=seed, **options)
+            if seed is not None:
+                plan['placement_ik_seed'] = {seed_joint: seed[seed_joint]}
             return plan, point, failures
         except PlanningError as exc:
-            failures.append(dict(point=point, reason=str(exc)))
+            failures.append(dict(point=point, reason=str(exc), over_seed=seed))
             # The retreat planner can fail after detaching in the private
             # scene. Restore the original grasp for the next full plan.
             scene.attached = attachment
@@ -1774,9 +1786,12 @@ class PickPlace(Node):
             planned, point, rejected = _place_on_support(
                 scene, start, obj, support, task['plan']['place_xy'], base,
                 self.mobile.get('search_place_inset') is True,
+                seed_joint=self.mobile.get('placement_seed_joint'),
                 grasp_width=task['plan']['grasp_width_m'], measured_fingers=fingers, **options)
             if rejected:
                 task['plan'].update(place_xy=point, rejected_placements=rejected)
+            if 'placement_ik_seed' in planned:
+                task['plan']['placement_ik_seed'] = planned['placement_ik_seed']
             task['plan'].update(place_centre=planned['place_centre'], place_orientation=planned['place_orientation'])
         stages = []
         for stage in planned['stages']:
@@ -1924,16 +1939,25 @@ class PickPlace(Node):
             return dict(passed=True, **checks)
         corrections = task.get('grasp_alignment_corrections', 0)
         previous_error = task.get('grasp_alignment_previous_error', math.inf)
+        # A compliant mount can cross the camera centre on the first move.
+        # If the residual reversed and shrank by at least 10%, permit one
+        # half-step, then require fresh measurements before closing as usual.
+        previous_shift = task.get('grasp_alignment_previous_shift')
+        damped = (harmonic and corrections == 1 and previous_shift is not None
+                  and error <= .9 * previous_error and np.dot(previous_shift, shift) < 0.)
         if (error > GRASP_ALIGN_MAX_M or corrections >= GRASP_ALIGN_MAX_CORRECTIONS
-                or error + GRASP_ALIGN_MIN_IMPROVEMENT_M >= previous_error):
+                or (not damped and error + GRASP_ALIGN_MIN_IMPROVEMENT_M >= previous_error)):
             return dict(passed=False, reason='measured TCP is outside the grasp alignment tolerance', **checks)
         from robot_lab_mujoco.arm_pick_place import PlanningError
 
         try:
-            self._plan_grasp_alignment(task, tcp, actual_tcp, shift)
+            correction = .5 * shift if damped else shift
+            checks['planned_shift_xy_m'] = correction.tolist()
+            self._plan_grasp_alignment(task, tcp, actual_tcp, correction)
         except (PlanningError, ValueError) as exc:
             return dict(passed=False, reason=str(exc), **checks)
-        task.update(grasp_alignment_corrections=corrections + 1, grasp_alignment_previous_error=error)
+        task.update(grasp_alignment_corrections=corrections + 1, grasp_alignment_previous_error=error,
+                    grasp_alignment_previous_shift=shift.tolist())
         task.pop('grasp_alignment_started')
         task.pop('grasp_alignment_sim_start', None)
         samples.clear()

@@ -1953,3 +1953,63 @@ def test_steady_loaded_phase_uses_physics_time_in_both_modes(pick_place, transit
     node._start_phase(task)
     assert phase['sim_ramp']
     assert task['plan']['carry_direct_drive']['ramp_clock'] == 'simulation'
+
+
+@pytest.mark.parametrize('previous,attempt,allow', [
+    ((-.00143, .00096), 1, True),  # Gazebo can 11 crossed the camera target
+    ((.00143, -.00096), 1, False),
+    ((-.00143, .00096), 2, False),
+    ((-.00145, .00065), 1, False),  # too little improvement
+])
+def test_compliant_grasp_retry_after_overshoot(pick_place, monkeypatch, previous, attempt, allow):
+    import numpy as np
+    node = object.__new__(pick_place.PickPlace)
+    node.steady_command_timer = True
+    node.close_max_deflection = .026
+    node.mobile = dict(align_live_grasp=True, grasp_alignment_tolerance_m=.00125)
+    node.spec = SimpleNamespace(pad_geoms=('left', 'right'))
+    node._table_under = Mock(return_value=SimpleNamespace(name='pickup'))
+    node._plan_grasp_alignment = Mock()
+    node._tcp_truth = Mock(return_value=np.array([1.000595, .0014, .57]))
+    node.truth = {'payload': [1., 0., .54]}
+    node.base_twist = (0., 0.)
+    task = dict(object='payload', table='pickup', pose_source='truth',
+                grasp_alignment_previous_shift=previous, grasp_alignment_previous_error=math.hypot(*previous),
+                grasp_alignment_corrections=attempt)
+    monkeypatch.setattr(pick_place, '_now', lambda: node.base_at)
+    node._sim_seconds = lambda: node.base_at
+    for stamp in (1., 1.3, 1.6, 1.9, 2.2):
+        node.link_poses_at = node.truth_at = node.base_at = stamp
+        result = node._check_grasp_alignment(task, 'align_grasp', np.array([1., 0., .57]))
+    assert result['passed'] is allow
+    if allow:
+        assert result['align'] and result['alignment_correction'] == 2
+        assert node._plan_grasp_alignment.call_args.args[3] == pytest.approx([-.0002975, -.0007])
+        assert not task['grasp_alignment_samples']
+    else:
+        node._plan_grasp_alignment.assert_not_called()
+
+
+def test_redundant_placement_preserves_grasp_and_joint_limits(pick_place, monkeypatch):
+    from robot_lab_mujoco import arm_pick_place as planner
+    scene = SimpleNamespace(attached='grasp', held_jaw_depths={}, set_joints=Mock(),
+                            limits={'swivel': (-1., 1.)})
+    start = {'swivel': .9, 'wrist': .1}
+    attempts = []
+
+    def plan(scene, current, obj, support, place_xy, over_seed, **options):
+        assert current == start and scene.attached == 'grasp'
+        attempts.append(over_seed)
+        if over_seed is None:
+            scene.attached = None
+            raise planner.PlanningError('forearm collision')
+        assert over_seed == pytest.approx({'swivel': .55, 'wrist': .1})
+        return {'stages': ['release', 'retreat']}
+
+    monkeypatch.setattr(planner, 'plan_place', plan)
+    result, point, failures = pick_place._place_on_support(
+        scene, start, 'block', 'table', [.45, 4.45], (0., 0., 0., 0.), True,
+        seed_joint='swivel', measured_fingers={'grip': .02})
+    assert point == [.45, 4.45] and len(failures) == 5 and len(attempts) == 6
+    assert result['placement_ik_seed'] == pytest.approx({'swivel': .55})
+    assert scene.set_joints.call_count == 5

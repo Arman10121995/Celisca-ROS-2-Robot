@@ -4,12 +4,19 @@ December 31. See [current results](status/CURRENT_STATUS.md). Check
 `systemctl --user list-units 'lab-dec31*'` and the physics lock before trials.
 Under `$ROBOT_LAB_RUNTIME_ROOT`, inspect the following in order.
 
-- `dec30/step5` runs Oomwoo wall checks then two-room cleaning. Only read
-  SQLite bags after recording stops. Use ROS topics during a trial.
-- `dec30/f100-tests.log` and `f100-laser-20261223/gz-can11` cover Gazebo
-  Display with the physics-time ramp. Check lift separately from carry.
-- `dec30/fine` tests MuJoCo TIAGo with 2.5 cm local cells. Preserve both
-  costmap receipts and the loaded hull. A carry abort leaves placement untested.
+- Oomwoo run 1 completed with 94.0% and 6.4 cm dock error. Check
+  `dec30/rooms-repeat` for runs 2 and 3. Use progress JSON while running.
+  After both jobs exit, run `python3 docs/status/evidence/repeats-2026-12-29/collect_rooms.py`.
+  Preserve any failures. Only query SQLite after recording stops.
+- Gazebo F100 can 11 stopped before closure. Check `dec30/f100b-tests.log`
+  and `f100-laser-20261223/gz-can12` for the damped correction trial.
+  Use `python3 "$ROBOT_LAB_RUNTIME_ROOT/f100-laser-20261223/extract-room.py" gz-can12`
+  on this host after the GUI report completes. Review every carry and release check.
+- MuJoCo TIAGo crossed twice with the finer grid. The second delivery
+  failed at placement. Inspect `dec30/swivel` for the alternate IK trial.
+  Confirm withdrawal, interlock, both costmap receipts and loaded actions.
+  Keep the simulator-assisted docking label until a sensor-only run passes.
+- `dec30/gui-refresh/tests.log` covers the new room badges and progress snapshots.
 - Go2 r1 lost 11 hill successes. Keep deployed weights and retain both sets of reports.
 - Mobile Fetch is registered on MuJoCo, PyBullet and Isaac for Display.
 - Centipede trim passed only the Gazebo rough relief pair.

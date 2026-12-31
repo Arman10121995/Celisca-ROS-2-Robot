@@ -88,3 +88,17 @@ With [38 cm lookahead](center-tiago-mujoco.json), entry error fell to
 produced 21 consecutive collision warnings and the same abort. The longer
 tolerance was reverted. Test a 2.5 cm local costmap grid with the original
 3 cm padding and full payload polygon. Neither run tested placement.
+
+With a 2.5 cm local costmap grid, [TIAGo on MuJoCo](fine-tiago-mujoco.json)
+passed both loaded doorway actions. The final navigation action handed off
+to direct docking. The arm placed the block and withdrew. The interlock
+probe also passed. The head camera estimated the grasp, while simulator
+poses still supplied the table and standoff. The GUI records this scope
+under Navigation on `mobile_fetch_lab_rooms`.
+
+[The repeat](fine2-tiago-mujoco.json) again cleared the doorway but failed
+placement planning. All five points failed either support containment or
+collision checks. TIAGo now tries additional IK seeds for arm joint 3
+at ±0.35 rad from its measured value, within joint limits. Each candidate
+retains the measured start, the attached object and the original tool
+orientation. The planner still checks the entire route through retreat.

@@ -1669,3 +1669,10 @@ The overlay now points to this successful run. Earlier failures remain in this f
 ramp. Gazebo advanced much more slowly. Apply the ramp in simulation time
 in Display as well as Navigation and retain steady command renewal, contact
 checks and immediate Stop. A full delivery still needs a measured repeat.
+
+[Run 11](gazebo-display-can11-2026-12-31.json) stopped before closing.
+The first correction reduced the measured horizontal error from 1.73 to
+1.52 mm but crossed the target. For a compliant Gazebo mount, allow a
+single half-step after the first correction if the error reverses direction
+and decreases by at least 10%. The planner still checks the path and the
+jaws stay open until a fresh measurement meets the 1.25 mm tolerance.

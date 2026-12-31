@@ -891,7 +891,7 @@ def plan_pick_lift(scene, grasp, obj, grasp_point, rotation, width, lift):
 
 def plan_place(scene: ArmScene, current: Dict[str, float], obj: Box, support: Box, *, place_xy=None, turn=0.,
                approach=0.10, lift=0.10, seeds: Sequence[Dict[str, float]] = (), grasp_width=0.,
-               measured_fingers: Optional[Dict[str, float]] = None):
+               measured_fingers: Optional[Dict[str, float]] = None, over_seed=None):
     """Stages over the support -> down to the place height -> open -> retreat up.
 
     The scene must already hold the object (``ArmScene.attach``) at the arm
@@ -926,7 +926,9 @@ def plan_place(scene: ArmScene, current: Dict[str, float], obj: Box, support: Bo
     place_point = place_centre - rotation @ scene.attached[0]
     above_place = place_point + [0, 0, lift]
     seeds = _seeds(current, seeds)
-    over = scene.solve_seeded(above_place, rotation, seeds, holding_f)
+    # Only vary the IK initial guess. Keep the actual grasp, commanded
+    # orientation, route start and collision-checked descent unchanged.
+    over = scene.solve_seeded(above_place, rotation, [over_seed] if over_seed is not None else seeds, holding_f)
     if over is None:
         raise PlanningError('no IK above the support')
     high = _high_vias(scene, above_place, rotation, over, holding_f)

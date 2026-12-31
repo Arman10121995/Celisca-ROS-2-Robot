@@ -200,3 +200,31 @@ def test_doorway_handoff_requires_both_actions_and_both_costmaps_at_each_end():
         bad = deepcopy(result)
         bad['stages'][index][key] = value
         assert loaded_nav2_outcome(bad) is None
+
+
+def test_room_delivery_badges_have_matching_loaded_passage_receipts():
+    import json
+    from pathlib import Path
+    import yaml
+
+    root = Path(__file__).resolve().parents[3]
+    overlays = root / 'src/robot_lab_robots/config/installed_overlays.yaml'
+    robots = yaml.safe_load(overlays.read_text())['robots']
+    for robot in ('asset_pal_tiago', 'asset_hello_stretch3'):
+        screens = [row for row in robots[robot]['runtime_screens']
+                   if 'mobile_fetch_lab_rooms' in row['maps'] and row['mode'] == 'nav']
+        assert screens
+        for row in screens:
+            assert row['reports']
+            for path in row['reports']:
+                receipt = json.loads((root / path).read_text())
+                result = receipt['result']
+                assert receipt['passed'] and receipt['robot'] == robot
+                assert receipt['mode'] == row['mode'] and receipt['map'] in row['maps']
+                assert receipt['simulator'] == row['backend']
+                assert result['model_sha256'] == row['model_sha256']
+                assert result['pose_source'] == 'rgbd'
+                assert loaded_nav2_outcome(result) == 'handoff'
+                assert withdrawal_verified(result)
+                assert {'passage_entry_nav2', 'passage_exit_nav2'} <= {
+                    stage.get('phase') for stage in result['stages'] if stage.get('status') == 4}

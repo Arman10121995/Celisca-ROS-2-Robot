@@ -126,3 +126,15 @@ centre distances were 0.1713, 0.1777 and 0.1713 m against the original
 0.150 m minimum. Each launch loaded 4,349 wall bases. The median real-time
 factor rose from [0.089](staged-dec30.json) to 0.426 (4.8×) on this SLAM
 push test. This measures neither room coverage nor docking.
+
+## Two-room cleaning at 5 ms
+
+[Run 1](rooms-dec31.json) completed at 02:41 CET on December 31. Oomwoo
+covered 94.0% (36.54 m²), drove 349.3 m and finished charging. The measured
+return was 0.0641 m and 1.32° from the dock. The job reports 14 skipped
+segments. The first run meets the 85%, 0.10 m and 10° criteria. Two repeats
+are required for the round.
+
+Use `python3 docs/status/evidence/repeats-2026-12-29/collect_rooms.py`
+after sourcing the SSD settings to collect the finished runs. Only final
+job files with recorded exits count. The progress snapshots are excluded.

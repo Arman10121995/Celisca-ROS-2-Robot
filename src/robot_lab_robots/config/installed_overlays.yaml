@@ -131,8 +131,8 @@ robots:
             mode: display
             maps: [mobile_fetch_lab_f100_can_walled]
             model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
-            report: docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-display-can10-2026-12-29.json
-            reason: F100 lost two-sided contact while lifting the can
+            report: docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-display-can11-2026-12-31.json
+            reason: F100 stopped before closure with 1.52 mm alignment error
         supported_simulators: [mujoco, pybullet, isaac, gazebo]
         runtime_screens:
           - backend: gazebo
@@ -569,7 +569,32 @@ robots:
         mode: display
         map: mobile_fetch_lab
         evidence: docs/status/evidence/r57-workcell-rgbd-2026-12-18/tiago-camera3.json
+    runtime_interruptions:
+      - backend: mujoco
+        mode: nav
+        maps: [mobile_fetch_lab_rooms]
+        report: docs/status/evidence/r59-loaded-passage-2026-12-29/fine2-tiago-mujoco.json
+        model_sha256: 6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3
+        reason: TIAGo crossed the doorway but found no collision-free placement on repeat
     runtime_screens:
+      - backend: mujoco
+        mode: nav
+        maps: [mobile_fetch_lab_rooms]
+        reports: [docs/status/evidence/r59-loaded-passage-2026-12-29/fine-tiago-mujoco.json]
+        model_sha256: 6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3
+        task: RGB-D block delivery through the doorway with Nav2, simulator-assisted docking and verified withdrawal
+      - backend: pybullet
+        mode: nav
+        maps: [mobile_fetch_lab_rooms]
+        reports: [docs/status/evidence/r59-loaded-passage-2026-12-29/lead-tiago-pybullet.json]
+        model_sha256: 6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3
+        task: RGB-D block delivery through the doorway with Nav2, simulator-assisted docking and verified withdrawal
+      - backend: isaac
+        mode: nav
+        maps: [mobile_fetch_lab_rooms]
+        reports: [docs/status/evidence/r59-loaded-passage-2026-12-29/passage-tiago-isaac.json]
+        model_sha256: 6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3
+        task: RGB-D block delivery through the doorway with Nav2, simulator-assisted docking and verified withdrawal
       - backend: isaac
         mode: nav
         maps: [mobile_fetch_lab_can]
@@ -668,6 +693,7 @@ robots:
       mobile:
         reach: 0.62            # base centre to the object, torso at Home (0.15 m)
         release_retreat_m: 0.15  # lift the open fingers above the block before reversing
+        placement_seed_joint: arm_3_joint
         search_place_inset: true  # replan the entire placement at nearby supported points
         cylinder_approach_m: {isaac: 0.18}  # clear the lid during the wrist turn
         max_depth: 0.3
@@ -1319,6 +1345,19 @@ robots:
     # As for asset_pal_tiago: DWB stopped in front of the doorway.
     default_algorithms:
       local_planning: pure_pursuit
+    runtime_screens:
+      - backend: pybullet
+        mode: nav
+        maps: [mobile_fetch_lab_rooms]
+        reports: [docs/status/evidence/r59-loaded-passage-2026-12-29/passage-stretch3-pybullet.json]
+        model_sha256: 1b29310b4b71205bc1dbce4704f0249035d31b1f66c99f5c1dc94fdef4c893f2
+        task: RGB-D block delivery through the doorway with Nav2, simulator-assisted docking and verified withdrawal
+      - backend: isaac
+        mode: nav
+        maps: [mobile_fetch_lab_rooms]
+        reports: [docs/status/evidence/r59-loaded-passage-2026-12-29/passage-stretch3-isaac.json]
+        model_sha256: 1b29310b4b71205bc1dbce4704f0249035d31b1f66c99f5c1dc94fdef4c893f2
+        task: RGB-D block delivery through the doorway with Nav2, simulator-assisted docking and verified withdrawal
     pick_place:
       arm_joints: [joint_lift, joint_arm_l3, joint_wrist_yaw, joint_wrist_pitch, joint_wrist_roll]
       finger_joints: [joint_gripper_finger_right]
