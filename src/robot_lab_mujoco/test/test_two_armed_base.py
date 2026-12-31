@@ -50,6 +50,13 @@ def test_unknown_links_are_refused():
         _exclude_fixed_base_contacts(ROBOT, ['elbow'])
 
 
+def test_a_free_base_is_refused():
+    # The wrapper would nest the free joint, which MuJoCo only accepts at the top.
+    free = '<mujoco><worldbody><body name="base"><freejoint/><geom size=".1"/></body></worldbody></mujoco>'
+    with pytest.raises(ValueError, match='welded to the world'):
+        _exclude_fixed_base_contacts(free, ['base'])
+
+
 def test_named_pairs_of_links_stop_colliding_with_each_other():
     neck = ROBOT.replace('</frame>', """<body name="head" pos=".1 0 0"><joint type="hinge" axis="0 0 1"/>
       <geom type="sphere" size=".05" mass="1"/></body></frame>""")

@@ -58,6 +58,7 @@ def test_the_declared_counterbalance_is_the_only_changed_servo(source, fixed, tm
         assert servo['effort'] == pr2.SHOULDER_EFFORT+pr2.SPRING_EFFORT
         assert (servo['kp'], servo['kd']) == (40.*servo['effort'], pytest.approx(8.*math.sqrt(servo['effort'])))
     assert 'fixed_base' not in config and fixed['fixed_base'] is True
+    assert 'mujoco_base_contact_exclusions' not in config and fixed['mujoco_base_contact_exclusions']
     model = tmp_path/'pr2.urdf'
     model.write_text(ET.tostring(source, encoding='unicode'))
     arm = URDFArticulation(config, model.read_text(), model)

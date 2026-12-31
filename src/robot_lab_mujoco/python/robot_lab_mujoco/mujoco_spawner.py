@@ -481,6 +481,8 @@ def _exclude_fixed_base_contacts(mjcf_text, links):
         return mjcf_text
     root = ET.fromstring(mjcf_text)
     worldbody = root.find("worldbody")
+    if worldbody.find(".//freejoint") is not None:
+        raise ValueError("mujoco_base_contact_exclusions is for a robot welded to the world")
     known = {body.get("name") for body in worldbody.iter("body")}
     if not set(links) <= known:
         raise ValueError("Base contact exclusion names unknown links: %s" % sorted(set(links) - known))

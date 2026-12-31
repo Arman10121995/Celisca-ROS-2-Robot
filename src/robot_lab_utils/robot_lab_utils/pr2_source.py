@@ -121,6 +121,8 @@ def contracts(root, fixed_articulation):
     articulation = copy.deepcopy(fixed_articulation)
     if articulation.pop('fixed_base', None) is not True:
         raise ValueError('The PR2 servos are expected from the fixed-base variant')
+    # Only a base welded to the world needs these; MuJoCo refuses them on a free one.
+    articulation.pop('mujoco_base_contact_exclusions')
     for name in SHOULDERS:
         # The gains of urdf_lab_servos for the raised effort.
         effort = SHOULDER_EFFORT+SPRING_EFFORT
