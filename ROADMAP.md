@@ -1745,8 +1745,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     sets how far a foot may adapt (hexapod ±7.5 mm, octopod and centipede ±30 mm), and the world `gait_rough_relief`
     has 40 mm relief, which the hexapod must refuse. The first round passed 11 of 24, because it asked the hexapod
     and centipede for up to 3.4 times the turn rate their stride allows. At reachable rates 8 of 13 repeats passed. The
-    hexapod and octopod now pass all their cases. Open for the centipede (3 of 8): it turns right too slowly on 40 mm
-    relief, and on PyBullet too few feet carry load when it starts to walk ([results](docs/status/evidence/r106-gait-terrain-2026-12-26/README.md)).
+    hexapod and octopod now pass all their cases. Open for the centipede (3 of 8): on some patches of 40 mm
+    relief it turns right at just under half the commanded rate, and on PyBullet too few feet carry load when it starts to walk ([results](docs/status/evidence/r106-gait-terrain-2026-12-26/README.md)).
     **Saved-map goals on relief, implemented 2026-12-26, first full round 10 of 20, latest batch 18 of 23 including flat repeats:** `gait_low_relief_room` (8 mm) and
     `gait_rough_relief_room` (40 mm) put the relief in a 6 m walled room with four boxes, because the open relief
     worlds gave the lidar nothing to map. The gait workload turns terrain mode on before Arm

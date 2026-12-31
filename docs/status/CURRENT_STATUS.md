@@ -42,7 +42,7 @@ December 31 Claude: **R5.7 the causes of the failed Panda and 2F-140 rounds are 
   arm screen, the drive check and 3/3 missions. It runs at about a fifth of real time there.
 - [Multi-leg walking on open relief](evidence/r106-gait-terrain-2026-12-26/README.md): 19 of 24
   cases pass by their newest run. The hexapod and octopod pass all theirs. The centipede passes 3 of 8:
-  it turns right too slowly on 40 mm relief and cannot start walking on PyBullet.
+  it turns right too slowly on some patches of 40 mm relief and cannot start walking on PyBullet.
 
 - [Centipede seating](evidence/repeats-2026-12-29/README.md#centipede-foot-adjustment) now requests smaller unloaded foot adjustments. Both Gazebo [terrain repeats](evidence/repeats-2026-12-29/precision-dec31.json) passed acquisition and one goal. PyBullet stopped twice on inadequate support.
 

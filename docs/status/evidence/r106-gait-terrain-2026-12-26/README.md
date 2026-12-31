@@ -116,14 +116,41 @@ at most 0.002 m after the stop.
   finished. The left turn before it passed each time. MuJoCo missed the limit of
   0.5 by 0.001, and that counts as a failure. Because the three simulators agree,
   the cause is more likely the gait on this patch of ground than one physics
-  engine. [run_turn_order.sh](run_turn_order.sh), queued, swaps the turns on MuJoCo to
-  tell the direction from the ground. Its runs count towards no verdict. On Isaac a slipping foot also caused one pause,
+  engine. The [turn-order check](#centipede-turns-in-another-order-december-31) below
+  looks into it. On Isaac a slipping foot also caused one pause,
   after which the robot walks at half speed for 3 s.
 - **On PyBullet the centipede cannot start walking.** It arms, but within 0.6 s
   too few feet carry load. It recovers and tries again, three times, and then
   stops as designed. This happens on 8 mm as well, so the height of the relief is
   not the cause. The same stop appears in the
   [saved-map repeats](../repeats-2026-12-29/README.md#centipede-foot-adjustment).
+
+## Centipede turns in another order (December 31)
+
+[run_turn_order.sh](run_turn_order.sh) drove the centipede over the 40 mm relief on
+MuJoCo with the turns in other orders. These runs are a diagnosis and change no
+verdict above. Each entry is the share of the commanded rate, in driving order
+([reports](results-turn-order/)).
+
+| Order | Shares |
+|---|---|
+| forward, right, left | 0.96 / 0.69 / 0.71 |
+| forward, left, right, right, left | 0.97 / 0.74 / **0.49** / 0.57 / 0.73 |
+| right, left, right | 0.62 / 0.93 / 0.79 |
+
+- **The ground matters most.** The same right turn covers between 0.49 and 0.79 of
+  its command, depending on where the robot stands. A right turn straight after
+  walking forward passes.
+- **Right is weaker on average**, 0.63 against 0.78 for left. The robot also drifts
+  left by about 0.002 rad/s when it should walk straight. A drift of that size
+  explains most of the gap.
+- **There is no reserve.** The commanded 0.035 rad/s is already the most its stride
+  allows, so a faster command cannot make up for the lost quarter.
+
+So the 0.5 limit is missed on some patches of ground, not in every right turn. The
+limit stays, and the centipede's 40 mm cases stay failed. Navigation corrects
+the heading as it drives. This open-loop check does not. Why it drifts left is
+not known.
 
 ## Reproduce
 

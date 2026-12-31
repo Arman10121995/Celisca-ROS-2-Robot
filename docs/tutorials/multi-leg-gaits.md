@@ -82,7 +82,7 @@ These values are computed from each robot's `gait.yaml`
 simulation on uneven ground the robots came close to these rates or stayed below.
 
 On uneven ground the hexapod and octopod passed every case on all four simulators.
-The centipede does not: it turns right too slowly on 40 mm relief, and on PyBullet
+The centipede does not: on some patches of 40 mm relief it turns right too slowly, and on PyBullet
 it stops as soon as it starts to walk. Use it on the 8 mm map with MuJoCo, Gazebo
 or Isaac ([results](../status/evidence/r106-gait-terrain-2026-12-26/README.md#second-round-december-31)).
 
