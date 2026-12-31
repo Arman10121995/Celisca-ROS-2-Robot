@@ -84,3 +84,6 @@ physics lock. `table.py` prints one line per round.
 | [yumi-isaac](results/yumi-isaac.json) | 19/20 | Fail |
 | [yumi-mujoco](results/yumi-mujoco.json) | 20/20 | Pass |
 | [yumi-pybullet](results/yumi-pybullet.json) | 20/20 | Pass |
+
+The Panda and 2F-140 Gazebo failures have a known cause and a correction in code
+([December 31](../r57-arm-repairs-2026-12-31/README.md)); the repeat is recorded there.

@@ -704,6 +704,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     and returns the cube to a new random pose, ten times. The arms are the FER with the 2F-85, UMI and 2F-140 grippers,
     the YuMi and the Panda, on all four simulators ([criteria](docs/status/evidence/r57-camera-arms-2026-12-26/README.md); the
     first round stopped on a test-script fault, now fixed and rerun);
+  - 2026-12-31: repairs for the Panda and 2F-140 failures (implemented, repeat queued). The arm can return Home around the
+    placed object (`return_home`, GUI option), the planner tries another grasp when an object cannot be placed with the first,
+    and Gazebo's grip friction also works for turning fingers ([causes and limits](docs/status/evidence/r57-arm-repairs-2026-12-31/README.md));
   - 2026-12-26: the same four arms besides the Panda accept the stepped, mesh-foot, arch and off-centre parts
     (implemented, experimental, 27/32 rounds passed). Offline plans passed 80 of 80
     ([criteria](docs/status/evidence/r57-compound-arms-2026-12-26/README.md));

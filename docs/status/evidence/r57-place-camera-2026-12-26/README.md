@@ -66,3 +66,6 @@ ray-cast check.
 | [yumi-isaac](results/yumi-isaac.json) | 20/20 | Pass |
 | [yumi-mujoco](results/yumi-mujoco.json) | 20/20 | Pass |
 | [yumi-pybullet](results/yumi-pybullet.json) | 20/20 | Pass |
+
+The Panda failures have a known cause and a correction in code
+([December 31](../r57-arm-repairs-2026-12-31/README.md)); the repeat is recorded there.

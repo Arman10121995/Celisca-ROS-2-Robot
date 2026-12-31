@@ -150,6 +150,30 @@ def test_grip_torsion_is_an_opt_in_of_coupled_finger_pairs():
             mechanical_groups(wrong)
 
 
+def test_grip_torsion_takes_a_linkage_grippers_pads_from_the_overlay():
+    knuckle = dict(mode='position', max_velocity=.35, effort=4., lower=0., upper=.7)
+    contract = dict(joints=dict(knuckle=knuckle), gazebo_mechanical_coupling=True, gazebo_grip_torsion=.005,
+                    couplings={name: dict(joint='knuckle', mechanical=True) for name in ('a', 'b', 'c')},
+                    grip_aperture=dict(knuckle=[[0., .12], [.3, .08], [.6, .02]]),
+                    gazebo_grip_pads=dict(links=['left', 'right'], axis=[0, 0, 1]))
+    group = mechanical_groups(contract)['knuckle']
+    assert group['grip_closing'] == 1 and group['grip_force'] == pytest.approx(4./.2)  # the gap's steepest part
+    held = ET.fromstring(add_display_plugins('<robot name="test"></robot>', hold=True, model_name='arm',
+                                             groups=json.loads(json.dumps(dict(knuckle=group))),
+                                             coupled_library='/lib/coupled.so'))
+    plugin = held.find('.//plugin[@name="robot_lab::CoupledJoints"]')
+    assert [pad.text for pad in plugin.findall('grip_pad')] == ['left', 'right']
+    assert plugin.findtext('grip_axis') == '0 0 1' and float(plugin.findtext('grip_force')) == pytest.approx(20.)
+    opens = dict(contract, grip_aperture=dict(knuckle=[[0., .02], [.3, .08]]))
+    assert mechanical_groups(opens)['knuckle']['grip_closing'] == -1
+    for wrong in (dict(gazebo_grip_pads=None), dict(grip_aperture=None),
+                  dict(grip_aperture=dict(knuckle=[[0., .1], [.1, .12], [.2, .05]])),
+                  dict(gazebo_grip_pads=dict(links=['left'], axis=[0, 0, 1])),
+                  dict(gazebo_grip_pads=dict(links=['left', 'right'], axis=[0, 0, 0]))):
+        with pytest.raises(ValueError, match='gazebo_grip'):
+            mechanical_groups(dict(contract, **wrong))
+
+
 def test_symmetric_grip_moves_two_separate_channels_as_one_group():
     finger = dict(mode='position', lower=0., upper=.05, max_velocity=.05)
     contract = dict(joints=dict(left=finger, right=dict(finger)), grip_joints=['left', 'right'], gazebo_smooth_servo=True)

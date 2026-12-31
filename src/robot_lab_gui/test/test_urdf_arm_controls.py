@@ -281,6 +281,9 @@ def test_pick_place_runs_only_on_request_with_fresh_idle_node(panel, model):
     assert panel.run_pick_place()
     request = json.loads(panel.pick_pub.publish.call_args.args[0].data)
     assert request == dict(object='pickup_cube', support='place_table', lift=.1, pose_source='truth')
+    panel.pick_home.set(True)
+    assert panel.run_pick_place()
+    assert json.loads(panel.pick_pub.publish.call_args.args[0].data) == dict(request, return_home=True)
     panel.receive_pick_place(SimpleNamespace(data=json.dumps(dict(state, phase='executing'))))
     panel.update_pick_place()
     assert not panel.run_pick_place() and panel.pick_stop_button.instate(['!disabled'])
@@ -365,8 +368,11 @@ def test_mobile_node_labels_the_section_as_fetch(panel, model):
     panel.receive_pick_place(SimpleNamespace(data=json.dumps(dict(state, nav2_available=True))))
     panel.update_pick_place()
     assert panel.pick_run_button.instate(['!disabled'])
+    panel.pick_home.set(True)                                       # hidden for a mobile robot, never sent
+    assert not panel.pick_home_box.winfo_manager()
     assert panel.run_pick_place()
-    assert json.loads(panel.pick_pub.publish.call_args.args[0].data)['transit'] == 'nav2'
+    request = json.loads(panel.pick_pub.publish.call_args.args[0].data)
+    assert request['transit'] == 'nav2' and 'return_home' not in request
     panel.pick_pub.reset_mock()
     panel.app.mode_var.set('display')
     activate(panel, model)

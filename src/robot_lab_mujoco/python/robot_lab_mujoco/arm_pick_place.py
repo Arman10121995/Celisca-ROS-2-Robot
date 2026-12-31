@@ -755,7 +755,7 @@ def plan_grasp_retraction(scene: ArmScene, current, measured_fingers, approach_h
 
 
 def plan_pick(scene: ArmScene, current: Dict[str, float], obj: Box, *, approach=0.10, lift=0.10,
-              seeds: Sequence[Dict[str, float]] = (), grasp_raise=0.0, preferred_tool_yaw=None):
+              seeds: Sequence[Dict[str, float]] = (), grasp_raise=0.0, preferred_tool_yaw=None, then=None):
     """Stages open -> above the object -> down to the grasp -> close -> lift.
 
     The object is grasped top-down at its centre, or *grasp_raise* metres
@@ -763,6 +763,9 @@ def plan_pick(scene: ArmScene, current: Dict[str, float], obj: Box, *, approach=
     object's x or y extent (whichever is narrower, within the gripper), or
     across a cylinder's diameter. For a lying cylinder, the fingers close
     perpendicular to its horizontal axis. The scene holds the lifted object.
+
+    ``then(pick)`` plans what follows the lift; a grasp that it refuses with a
+    PlanningError is dropped for the next one. Its result is kept as ``then``.
     """
     spec = scene.spec
     open_f = {n: spec.finger_open for n in spec.finger_joints}
@@ -808,7 +811,8 @@ def plan_pick(scene: ArmScene, current: Dict[str, float], obj: Box, *, approach=
     errors = []
     for _rank, width, candidate in candidates:
         try:
-            return _plan_pick_at(scene, current, obj, candidate, width, approach, lift, seeds, grasp_raise)
+            pick = _plan_pick_at(scene, current, obj, candidate, width, approach, lift, seeds, grasp_raise)
+            return dict(pick, then=then(pick)) if then else pick
         except PlanningError as exc:
             errors.append(str(exc))
     raise PlanningError(' / '.join(errors))
@@ -891,7 +895,7 @@ def plan_pick_lift(scene, grasp, obj, grasp_point, rotation, width, lift):
 
 def plan_place(scene: ArmScene, current: Dict[str, float], obj: Box, support: Box, *, place_xy=None, turn=0.,
                approach=0.10, lift=0.10, seeds: Sequence[Dict[str, float]] = (), grasp_width=0.,
-               measured_fingers: Optional[Dict[str, float]] = None, over_seed=None):
+               measured_fingers: Optional[Dict[str, float]] = None, over_seed=None, home=None):
     """Stages over the support -> down to the place height -> open -> retreat up.
 
     The scene must already hold the object (``ArmScene.attach``) at the arm
@@ -903,6 +907,9 @@ def plan_place(scene: ArmScene, current: Dict[str, float], obj: Box, support: Bo
     A calibrated jaw may stop against the object before reaching its commanded
     angle. Plan the loaded motion at the measured geometry while retaining the
     closing reference for custody.
+
+    With ``home`` (arm joints) a last stage takes the arm there around the
+    placed object: a plain joint target swept the Panda's finger through it.
     """
     spec = scene.spec
     if scene.attached is None:
@@ -944,6 +951,9 @@ def plan_place(scene: ArmScene, current: Dict[str, float], obj: Box, support: Bo
     scene.move_object(place_centre, orientation)
     retreat = scene.straight_line(lower[-1], place_point + [0, 0, approach], rotation, open_f, allow_fingers=True)
     stages.append(dict(stage='retreat', waypoints=retreat, fingers=open_f))
+    if home is not None:
+        above = _high_vias(scene, place_point + [0, 0, approach], rotation, retreat[-1], open_f)
+        stages.append(dict(stage='return_home', waypoints=scene.joint_route(retreat[-1], home, above, open_f), fingers=open_f))
     return dict(stages=stages, place_centre=place_centre.tolist(), place_orientation=orientation.tolist())
 
 
@@ -967,12 +977,17 @@ def _seeds(current, seeds):
 
 
 def plan_pick_place(scene: ArmScene, current: Dict[str, float], obj: Box, support: Box, *,
-                    approach=0.10, lift=0.10, seeds: Sequence[Dict[str, float]] = (), place_xy=None, turn=0.):
+                    approach=0.10, lift=0.10, seeds: Sequence[Dict[str, float]] = (), place_xy=None, turn=0.,
+                    home=None):
     """Stage list [{stage, waypoints (arm joints), fingers}] for one pick and place
-    from a fixed base: ``plan_pick`` then ``plan_place`` (default: at the support's centre)."""
-    pick = plan_pick(scene, current, obj, approach=approach, lift=lift, seeds=seeds)
-    place = plan_place(scene, pick['stages'][-1]['waypoints'][-1], obj, support, approach=approach, lift=lift,
-                       seeds=seeds, grasp_width=pick['grasp_width_m'], place_xy=place_xy, turn=turn)
+    from a fixed base: ``plan_pick`` then ``plan_place`` (default: at the support's centre).
+    The wrist may have no room left for the turn: then the next grasp is tried."""
+    def set_down(pick):
+        return plan_place(scene, pick['stages'][-1]['waypoints'][-1], obj, support, approach=approach, lift=lift,
+                          seeds=seeds, grasp_width=pick['grasp_width_m'], place_xy=place_xy, turn=turn, home=home)
+
+    pick = plan_pick(scene, current, obj, approach=approach, lift=lift, seeds=seeds, then=set_down)
+    place = pick['then']
     return dict(stages=pick['stages'] + place['stages'], grasp_width_m=pick['grasp_width_m'],
                 tool_yaw=pick['tool_yaw'], place_centre=place['place_centre'],
                 place_orientation=place['place_orientation'], grasp_point=pick['grasp_point'])

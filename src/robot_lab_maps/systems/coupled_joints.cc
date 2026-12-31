@@ -22,7 +22,9 @@
 // zero, which lies outside some joints' ranges (the Franka FER's fourth).
 // With <grip_torsion> two prismatic fingers also get the torsional friction of
 // their grip while they squeeze; see grip_torsion.hh. They close towards lower
-// positions, or with <grip_closing> 1 towards higher ones.
+// positions, or with <grip_closing> 1 towards higher ones. A linkage gripper
+// names its two pad links (<grip_pad>), their closing axis in the first one's
+// frame (<grip_axis>) and the force they press with (<grip_force>, N).
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -100,7 +102,7 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
     if (!this->node.Subscribe(topic, &CoupledJoints::OnCommand, this))
       throw std::runtime_error("robot_lab::CoupledJoints cannot subscribe to " + topic);
     if (const double torsion = sdf->Get<double>("grip_torsion", 0.0).first; torsion != 0.0)
-      this->ConfigureTorsion(model, ecm, torsion);
+      this->ConfigureTorsion(model, ecm, torsion, *copy);
     this->closing = sdf->Get<double>("grip_closing", this->closing).first;
     if (std::abs(this->closing) != 1.0) throw std::runtime_error("robot_lab::CoupledJoints: grip_closing is 1 or -1");
     ignmsg << "Robot Lab coupled joints: " << this->joints.size() << " joints on " << topic << std::endl;
@@ -160,11 +162,25 @@ class CoupledJoints final : public gz::System, public gz::ISystemConfigure, publ
   };
 
   static constexpr double LEAD = 0.05;  // of max_speed per step: a free group is at speed after 20 steps
-  static constexpr double SQUEEZE = 0.001;  // m between the command and blocked fingers
+  static constexpr double SQUEEZE = 0.001;  // m or rad between the command and blocked fingers
 
-  void ConfigureTorsion(gz::Model &model, gz::EntityComponentManager &ecm, double coefficient) {
+  void ConfigureTorsion(gz::Model &model, gz::EntityComponentManager &ecm, double coefficient, sdf::Element &sdf) {
     std::vector<gz::Entity> links;
     ignition::math::Vector3d axis;
+    if (sdf.HasElement("grip_pad")) {
+      for (auto pad = sdf.GetElement("grip_pad"); pad; pad = pad->GetNextElement("grip_pad")) {
+        links.push_back(model.LinkByName(ecm, pad->Get<std::string>()));
+        if (links.back() == gz::kNullEntity)
+          throw std::runtime_error("robot_lab::CoupledJoints: no link " + pad->Get<std::string>());
+      }
+      axis = sdf.Get<ignition::math::Vector3d>("grip_axis", axis).first;
+      const double force = sdf.Get<double>("grip_force", 0.0).first;
+      if (!(coefficient > 0) || !(force > 0) || !std::isfinite(force))
+        throw std::runtime_error("robot_lab::CoupledJoints: grip_pad needs grip_torsion and grip_force > 0");
+      this->torsion.emplace();
+      this->torsion->Configure(ecm, links, axis, coefficient * force);
+      return;
+    }
     double effort = std::numeric_limits<double>::infinity();
     for (const auto &joint : this->joints) {
       const auto type = ecm.Component<gz::components::JointType>(joint.entity);

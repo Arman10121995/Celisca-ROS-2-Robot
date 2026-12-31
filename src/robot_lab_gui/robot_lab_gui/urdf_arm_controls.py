@@ -391,8 +391,11 @@ class UrdfArmControls(MolarControls):
         self.pick_source_box = ttk.Combobox(frame, textvariable=self.pick_source, state='readonly', width=18,
                                             values=[POSE_SOURCE_LABELS['truth']])
         self.pick_source_box.grid(row=3, column=1, sticky='ew', padx=2)
+        self.pick_home = tk.BooleanVar(value=False)
+        self.pick_home_box = ttk.Checkbutton(frame, text='Return Home afterwards', variable=self.pick_home)
+        self.pick_home_box.grid(row=4, column=0, columnspan=2, sticky='w')
         buttons = ttk.Frame(frame)
-        buttons.grid(row=4, column=0, columnspan=2, sticky='ew', pady=3)
+        buttons.grid(row=5, column=0, columnspan=2, sticky='ew', pady=3)
         buttons.columnconfigure((0, 1), weight=1)
         self.pick_run_button = ttk.Button(buttons, text='Run pick / place', command=self.run_pick_place)
         self.pick_run_button.grid(row=0, column=0, sticky='ew', padx=2)
@@ -401,13 +404,13 @@ class UrdfArmControls(MolarControls):
         self.pick_stop_button.grid(row=0, column=1, sticky='ew', padx=2)
         self.pick_status = tk.StringVar(value='Available for fixed arms with a pick_place description.')
         ttk.Label(frame, textvariable=self.pick_status, wraplength=290, justify='left').grid(
-            row=5, column=0, columnspan=2, sticky='ew')
+            row=6, column=0, columnspan=2, sticky='ew')
 
         self.pickup_preview = PickupPreview(frame)
-        self.pickup_preview.grid(row=6, column=0, columnspan=2, sticky='ew')
+        self.pickup_preview.grid(row=7, column=0, columnspan=2, sticky='ew')
         self.pickup_preview.grid_remove()
         self.load_preview = LoadPreview(frame)
-        self.load_preview.grid(row=7, column=0, columnspan=2, sticky='ew')
+        self.load_preview.grid(row=8, column=0, columnspan=2, sticky='ew')
         self.load_preview.grid_remove()
 
     def pick_supported(self):
@@ -471,6 +474,8 @@ class UrdfArmControls(MolarControls):
         request = dict(object=self.pick_object.get(), support=self.pick_support.get(), lift=lift, pose_source=source)
         if use_nav:
             request['transit'] = 'nav2'
+        if self.pick_home.get() and not self.pick_state.get('mobile'):
+            request['return_home'] = True
         self.pick_pub.publish(String(data=json.dumps(request)))
         self.pick_status.set('Requested: %s onto %s.' % (self.pick_object.get(), self.pick_support.get()))
         return True
@@ -504,6 +509,7 @@ class UrdfArmControls(MolarControls):
         if self.pick_frame.cget('text') != title:
             self.pick_frame.configure(text=title)
             self.pick_run_button.configure(text='Run fetch' if mobile else 'Run pick / place')
+            (self.pick_home_box.grid_remove if mobile else self.pick_home_box.grid)()
         waiting_for_nav2 = self._pick_uses_nav2() and not state.get('nav2_available')
         camera_selected = self.pick_source.get() == POSE_SOURCE_LABELS['rgbd']
         missing_target = camera_selected and self.pick_object.get() not in state.get('rgbd_objects', [])

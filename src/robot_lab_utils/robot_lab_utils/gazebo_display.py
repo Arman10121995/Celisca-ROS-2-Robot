@@ -95,6 +95,9 @@ def mechanical_groups(articulation):
     ``gazebo_grip_torsion`` (m) gives each pair of coupled fingers the torsional
     friction DART's contacts lack; see ``systems/grip_torsion.hh``. Fingers close
     towards lower positions unless ``gazebo_grip_closes_up`` says otherwise.
+    A linkage gripper (one driver, any number of followers) names its pads in
+    ``gazebo_grip_pads``: ``links`` and the closing ``axis`` in the first one's
+    frame. Its closing direction and pad force come from ``grip_aperture``.
 
     ``gazebo_contract_effort`` limits coupled joints to their driver's
     contract effort. The servo otherwise uses the source ``<limit>``, and
@@ -121,12 +124,17 @@ def mechanical_groups(articulation):
                                followers={grip[1]: (1., 0.)})
     if articulation.get('gazebo_grip_torsion') is not None:
         torsion = float(articulation['gazebo_grip_torsion'])
-        if not 0. < torsion < .1 or {len(group['followers']) for group in groups.values()} != {1}:
-            raise ValueError('gazebo_grip_torsion needs a coefficient in metres and pairs of coupled fingers')
-        for group in groups.values():
+        pads = articulation.get('gazebo_grip_pads')
+        if not 0. < torsion < .1 or (len(groups) != 1 if pads else
+                                     {len(group['followers']) for group in groups.values()} != {1}):
+            raise ValueError('gazebo_grip_torsion needs a coefficient in metres and pairs of coupled fingers'
+                             ' or one linkage gripper with gazebo_grip_pads')
+        for driver, group in groups.items():
             group['grip_torsion'] = torsion
             if articulation.get('gazebo_grip_closes_up'):
                 group['grip_closing'] = 1
+            if pads:
+                group.update(_linkage_pads(articulation, driver, pads))
     if articulation.get('gazebo_contract_effort'):
         if not groups:
             raise ValueError('gazebo_contract_effort needs coupled joints')
@@ -209,6 +217,21 @@ def box_collisions(urdf_text, links, resolve_mesh=lambda uri: uri):
     return ET.tostring(root, encoding='unicode')
 
 
+def _linkage_pads(articulation, driver, pads):
+    """Pad links, closing axis and direction, and the least pad force (N) of a linkage gripper.
+
+    By virtual work the pads press with the driver's effort over the change of
+    the gap per radian; its steepest part gives the least force.
+    """
+    links, axis = list(pads['links']), [float(v) for v in pads['axis']]
+    samples = np.asarray((articulation.get('grip_aperture') or {}).get(driver) or [], dtype=float)
+    slopes = np.diff(samples[:, 1])/np.diff(samples[:, 0]) if samples.ndim == 2 and len(samples) > 1 else np.zeros(1)
+    if len(set(links)) != 2 or len(axis) != 3 or not any(axis) or not (np.all(slopes < 0) or np.all(slopes > 0)):
+        raise ValueError('gazebo_grip_pads needs two links, a closing axis and a monotonic grip_aperture')
+    return dict(grip_pads=links, grip_axis=axis, grip_closing=1 if slopes[0] < 0 else -1,
+                grip_force=float(articulation['joints'][driver]['effort'])/float(np.abs(slopes).max()))
+
+
 def limit_efforts(urdf_text, groups):
     """URDF text whose joints get at most their group's ``effort``; unchanged without one."""
     limits = {name: group['effort'] for driver, group in (groups or {}).items() if group.get('effort')
@@ -259,6 +282,11 @@ def add_display_plugins(urdf_text, hold=False, model_name='', groups=None, coupl
                 ET.SubElement(plugin, 'grip_torsion').text = '%g' % group['grip_torsion']
             if group.get('grip_closing'):
                 ET.SubElement(plugin, 'grip_closing').text = '%g' % group['grip_closing']
+            for link in group.get('grip_pads') or ():
+                ET.SubElement(plugin, 'grip_pad').text = link
+            if group.get('grip_pads'):
+                ET.SubElement(plugin, 'grip_axis').text = '%.10g %.10g %.10g' % tuple(group['grip_axis'])
+                ET.SubElement(plugin, 'grip_force').text = '%.6g' % group['grip_force']
             for follower, (multiplier, offset) in group['followers'].items():
                 entry = ET.SubElement(plugin, 'follower')
                 for key, value in (('joint_name', follower), ('multiplier', '%.10g' % multiplier),

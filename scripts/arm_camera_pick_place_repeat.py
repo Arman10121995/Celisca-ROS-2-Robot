@@ -4,10 +4,13 @@
 On most maps the workcell camera looks at the pickup table only. So the moves
 come in pairs:
 
-- away: the arm goes Home, out of the camera's view, and the grasp is planned
-  from the camera's estimate (``"pose_source": "rgbd"``);
+- away: the grasp is planned from the camera's estimate
+  (``"pose_source": "rgbd"``) with the arm at Home, out of the camera's view;
 - back: the object returns to a new random pose on the pickup table, planned
   from simulator truth.
+
+Every move ends at Home, planned around the object just placed: a plain joint
+target to Home swept the Panda's finger through the cube.
 
 ``--camera-both-ways`` plans the way back from the camera too. It needs a map
 whose camera sees both tables, such as arm_pick_place_two_view.
@@ -97,7 +100,8 @@ def main():
             time.sleep(1.0)
         previous = state.get('last_result')
         request.publish(String(data=json.dumps(dict(object=args.object, support=support, place_offset=offset,
-                                                    place_turn=turn, pose_source=source))))
+                                                    place_turn=turn, pose_source=source,
+                                                    return_home=True))))
         end = time.monotonic() + args.task_timeout
         while time.monotonic() < end:
             rclpy.spin_once(node, timeout_sec=0.05)

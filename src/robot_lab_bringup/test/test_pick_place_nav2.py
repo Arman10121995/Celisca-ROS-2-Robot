@@ -74,6 +74,23 @@ def test_compound_release_accepts_a_settled_heading_but_rejects_rotation(pick_pl
     assert node._check(task, 'retreat')['passed'] is False
 
 
+def test_return_home_needs_a_fixed_base_and_an_untouched_object(pick_place, monkeypatch):
+    node = object.__new__(pick_place.PickPlace)
+    monkeypatch.setattr(pick_place, '_now', lambda: 2.)
+    node.truth, node.truth_at, node.supports = {'cube': [.5, .2, .32, 1., 0., 0., 0.]}, 2., {'table': None}
+    node._feedback_blocker = lambda source: None
+    node.measured, node.config = dict, {}
+    node.spec = SimpleNamespace(arm_joints=[], finger_joints=[])
+    for node.mobile, value in ((True, True), (False, 'yes'), (False, 1)):
+        with pytest.raises(ValueError, match='return_home'):
+            node._plan(dict(object='cube', support='table', return_home=value))
+    task = dict(object='cube', support='table', log=[dict(phase='start'), dict(stage='retreat', final_pose=[.5, .2, .32])])
+    assert node._check(task, 'return_home')['passed'] is True
+    node.truth['cube'][0] = .51
+    moved = node._check(task, 'return_home')
+    assert moved['passed'] is False and '10.0 mm' in moved['reason']
+
+
 def test_loaded_steady_timer_renews_without_accelerating_on_a_paused_clock(pick_place):
     node = object.__new__(pick_place.PickPlace)
     node.mobile = {'carry_drive_speed_scale': .5, 'carry_drive_ramp_seconds': 2.}

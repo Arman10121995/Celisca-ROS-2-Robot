@@ -32,6 +32,8 @@ or, for the grasp of a mobile fetch, from the robot's RGB-D camera
 - **Lift:** the object rises with the tool and keeps its offset to it.
 - **Release:** after the retreat, the object rests on the selected support:
   at its top, inside its footprint, not moving.
+- **Return Home** (``"return_home": true``, fixed-base arms): the arm goes
+  Home around the placed object, which must stay where it was released.
 
 **Mobile manipulators** (profile ``pick_place.mobile``; R5.9)
 
@@ -1059,6 +1061,9 @@ class PickPlace(Node):
         offset = [float(v) for v in offset or (0., 0.)]
         if len(offset) != 2 or not np.isfinite(offset + [turn]).all():
             raise ValueError('place_offset must be two finite numbers and place_turn one')
+        return_home = request.get('return_home', False)
+        if not isinstance(return_home, bool) or (return_home and self.mobile):
+            raise ValueError('return_home must be true or false, and needs a fixed-base arm')
         pose_source = request.get('pose_source', 'truth')
         if pose_source not in POSE_SOURCES:
             raise ValueError('pose_source must be one of %s' % (POSE_SOURCES,))
@@ -1076,6 +1081,7 @@ class PickPlace(Node):
         task = dict(phase='executing', request=request, object=name, support=support_name, lift=lift,
                     approach=approach, started=_now(), log=[], plan={}, phase_index=0, pose_source=pose_source,
                     object_start=list(self.truth[name][:3]), place_offset=offset, place_turn=turn,
+                    return_home=return_home,
                     interlock=dict(max_base_speed_in_arm_phases=0.0, max_base_turn_in_arm_phases=0.0,
                                    drive_ticks_with_articulation_active=0, drive_ticks=0))
         if self.compound_shapes:
@@ -1724,6 +1730,8 @@ class PickPlace(Node):
             planned = dict(stages=plan_grasp_retraction(scene, start,
                 {n: measured[n] for n in self.spec.finger_joints}, obj.position[2] + task['approach']))
         elif phase['name'] == 'pick_place':
+            if task.get('return_home'):
+                options['home'] = self.seeds[0]
             planned = plan_pick_place(scene, start, obj, support, place_xy=from_box_frame(support, task['place_offset']),
                                       turn=task['place_turn'], **options)
             task['plan'].update(grasp_width_m=planned['grasp_width_m'], place_centre=planned['place_centre'],
@@ -3254,6 +3262,12 @@ class PickPlace(Node):
                         inside_support=inside, orientation_aligned=aligned, moved_last_s_m=round(speed, 4),
                         reason='' if passed else 'object not resting on %s' % support.name,
                         **orientation_receipt)
+        if stage == 'return_home':
+            released = next(s for s in reversed(task['log']) if s.get('stage') == 'retreat')
+            shift = math.dist(released['final_pose'], pose)
+            passed = shift < 0.005
+            return dict(passed=passed, object_shift_m=round(shift, 4),
+                        reason='' if passed else 'the arm moved the placed object %.1f mm' % (1000 * shift))
         return dict(passed=True)
 
     def _interrupted_carry(self, phase, name):

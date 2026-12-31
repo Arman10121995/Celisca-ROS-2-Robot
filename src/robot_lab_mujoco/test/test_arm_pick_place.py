@@ -116,6 +116,45 @@ def test_place_offset_and_turn_move_and_turn_the_placed_object(panda):
     assert math.atan2(math.sin(change), math.cos(change)) == pytest.approx(.6, abs=.01)
 
 
+def test_a_turn_beyond_the_wrist_is_placed_with_another_grasp(panda):
+    """The 19th move of the 2026-12-26 place-camera round: its first grasp left no wrist angle for the turn."""
+    from robot_lab_mujoco.arm_pick_place import from_box_frame, plan_pick, plan_place
+
+    cube = Box('pickup_cube', (.51397, -.18877, .31989), (.99299, 0., 0., .1182), (.04,)*3)
+    scene, spec, obstacles, _, profile = scene_for(panda, cube)
+    home = {name: profile['articulation']['home'][name] for name in spec.arm_joints}
+    support = next(box for box in obstacles if box.name == 'place_table')
+    move = dict(place_xy=from_box_frame(support, (.0008, .0142)), turn=-.7312, seeds=[home])
+    pick = plan_pick(scene, home, cube, seeds=[home])
+    with pytest.raises(PlanningError, match='no IK'):
+        plan_place(scene, pick['stages'][-1]['waypoints'][-1], cube, support, grasp_width=pick['grasp_width_m'], **move)
+    scene, _, _, _, _ = scene_for(panda, cube)
+    plan = plan_pick_place(scene, home, cube, support, **move)
+    assert abs(math.remainder(plan['tool_yaw'] - pick['tool_yaw'], 2*math.pi)) > 1.
+
+
+def test_return_home_goes_around_the_placed_object(panda):
+    """The 4th move of the 2026-12-26 camera round: straight Home, a finger went 13 mm into the cube."""
+    from robot_lab_mujoco.arm_pick_place import from_box_frame
+
+    cube = Box('pickup_cube', (.5243, .2966, .3199), (.9876, 0., 0., -.1572), (.04,)*3)
+    scene, spec, obstacles, _, profile = scene_for(panda, cube)
+    home = {name: profile['articulation']['home'][name] for name in spec.arm_joints}
+    start = dict(zip(spec.arm_joints, (1.6701, .4208, -1.3812, -1.6557, .418, 1.7256, 2.8973)))
+    support = next(box for box in obstacles if box.name == 'pickup_table')
+    plan = plan_pick_place(scene, start, cube, support, seeds=[home], home=home, turn=-.1056,
+                           place_xy=from_box_frame(support, (-.0755, .0537)))
+    retreat, back = plan['stages'][-2:]
+    assert (retreat['stage'], back['stage']) == ('retreat', 'return_home')
+    with pytest.raises(PlanningError, match='object'):
+        scene.joint_segment(retreat['waypoints'][-1], home, back['fingers'])
+    assert back['waypoints'][-1] == pytest.approx(home)
+    at = retreat['waypoints'][-1]
+    for waypoint in back['waypoints']:
+        scene.joint_segment(at, waypoint, back['fingers'])
+        at = waypoint
+
+
 def test_pick_lift_exempts_only_the_payloads_starting_support(panda, monkeypatch):
     from robot_lab_mujoco.arm_pick_place import plan_pick
 

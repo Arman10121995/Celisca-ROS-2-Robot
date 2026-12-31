@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+December 31 Claude: **R5.7 the causes of the failed Panda and 2F-140 rounds are found and corrected in code; the repeat is queued.** The Panda pushed a placed cube on its straight way Home, and its planner did not try a second grasp when the first one could not be placed. On Gazebo parts swung in the 2F-140 because the physics engine has no friction against twisting. The arm panel has a new option **Return Home afterwards**. Nothing of this has run in a simulator yet ([causes, changes and limits](evidence/r57-arm-repairs-2026-12-31/README.md)).
+
 ## December 31 review
 
 - [Lab servos](evidence/r36-lab-servos-2026-12-26/README.md) for the fixed PR2, three

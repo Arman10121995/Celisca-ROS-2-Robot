@@ -1,0 +1,29 @@
+diff --git a/src/robot_lab_robots/config/installed_overlays.yaml b/src/robot_lab_robots/config/installed_overlays.yaml
+index 0fc2fd59..f73d5437 100644
+--- a/src/robot_lab_robots/config/installed_overlays.yaml
++++ b/src/robot_lab_robots/config/installed_overlays.yaml
+@@ -1425,6 +1425,12 @@ robots:
+       # On Gazebo the fingertips collide as the boxes around their meshes. The flat pad lies in
+       # the box face; its 13 triangles slowed the contacts (longest carry 33 s, now 10 s).
+       gazebo_box_collisions: [robotiq_85_left_finger_tip_link, robotiq_85_right_finger_tip_link]
++      # As for the Panda. DART has no torsional friction: a held cube swung up to
++      # 24 degrees about the closing axis. The axis is in the left pad's frame.
++      gazebo_grip_torsion: 0.005
++      gazebo_grip_pads:
++        links: [robotiq_85_left_finger_tip_link, robotiq_85_right_finger_tip_link]
++        axis: [1, 0, 0]
+       mujoco_grasp_contacts: true
+       # The FER's own controller carries the arm's weight. Without this it sagged
+       # 10 mrad at the shoulder under the 2F-85 on Isaac.
+@@ -1484,6 +1490,11 @@ robots:
+       # joints drift 19-22 mrad apart around a part.
+       pybullet_gear_erp: 0.9
+       gazebo_smooth_servo: true
++      # As for the 2F-85; here the cube swung up to 52 degrees and was dropped.
++      gazebo_grip_torsion: 0.005
++      gazebo_grip_pads:
++        links: [robotiq_140_left_inner_finger, robotiq_140_right_inner_finger]
++        axis: [0, 0, 1]
+       mujoco_grasp_contacts: true
+       isaac_native_gravity_compensation: true
+       mujoco_firm_pads: [robotiq_140_left_inner_finger, robotiq_140_right_inner_finger]

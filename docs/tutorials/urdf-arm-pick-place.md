@@ -64,14 +64,20 @@ python3 scripts/arm_camera_pick_place_repeat.py --robot asset_robotiq_fer --seed
 ```
 
 The camera sees the pickup table only. So the arm grasps from the camera's
-estimate there, and brings the cube back using simulator truth. The script sends
-the arm Home before each camera grasp, so that it does not block the view. The rounds for the
-2F-85, UMI, 2F-140, YuMi and Panda [have not run yet](../status/evidence/r57-camera-arms-2026-12-26/README.md).
+estimate there, and brings the cube back using simulator truth. The arm goes
+Home after each move, so that it does not block the view. [14 of 20 rounds](../status/evidence/r57-camera-arms-2026-12-26/README.md)
+with the 2F-85, UMI, 2F-140, YuMi and Panda passed on the four simulators.
 
 To plan every move from the camera, choose the map variant **Cube, camera over
-both tables** (`arm_pick_place_two_view`) and add `--camera-both-ways`. Its
-[rounds](../status/evidence/r57-place-camera-2026-12-26/README.md) have not run
-yet either.
+both tables** (`arm_pick_place_two_view`) and add `--camera-both-ways`.
+[8 of 12 rounds](../status/evidence/r57-place-camera-2026-12-26/README.md) passed; the
+Panda failed on all four simulators. Its planner is
+[corrected](../status/evidence/r57-arm-repairs-2026-12-31/README.md), and the repeat is queued.
+
+**Return Home.** Tick **Return Home afterwards** in the arm panel, or add
+`"return_home": true` to the request, to send a fixed arm Home around the object
+it has just placed. The task fails if the object moves more than 5 mm. The Home
+button takes the straight joint path and does not know about the object.
 
 To add a stationary camera to another fixed-arm workcell, set
 `workcell_rgbd_pose` on the map entry in `sim_maps.yaml`. Give the camera's
@@ -264,9 +270,19 @@ second finger has its own hold controller and can carry the part sideways.
 **Parts that swing in the hand.** Gazebo's contacts have no torsional
 friction, so a part held beside its centre of mass can swing. The Panda sets
 `gazebo_grip_torsion: 0.005` (metres, times the finger force) in the overlay.
-It needs grippers of two sliding fingers each, joined by
-`gazebo_mechanical_coupling` or `gazebo_symmetric_grip`. Add
-`gazebo_grip_closes_up: true` if the fingers close towards higher positions. On
+The gripper's two fingers must be joined by
+`gazebo_mechanical_coupling` or `gazebo_symmetric_grip`. For sliding fingers, add
+`gazebo_grip_closes_up: true` if they close towards higher positions. For turning
+fingers, such as the Robotiq grippers', name the pads and the closing axis:
+
+```yaml
+gazebo_grip_torsion: 0.005
+gazebo_grip_pads:
+  links: [robotiq_140_left_inner_finger, robotiq_140_right_inner_finger]
+  axis: [0, 0, 1]   # closing direction in the first pad's frame
+```
+
+One gripper of this kind per robot is supported. On
 MuJoCo, `mujoco_firm_pads` does the same job.
 
 **Fingers that press into the part.** On Gazebo each finger joint may use the
