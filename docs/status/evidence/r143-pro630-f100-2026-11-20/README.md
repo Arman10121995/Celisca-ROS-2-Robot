@@ -1696,3 +1696,12 @@ stayed at 0.425 rad during the dropout. Keep the failed result and the
 bilateral requirement. The queued 2000 Hz comparison uses the same
 geometry, contact thresholds and controller settings. Verify the session's
 actual rate before comparing attempts. The default remains 1000 Hz.
+
+### December 31 higher-rate can trial
+
+[Gazebo Display run 14](gazebo-display-can14-2026-12-31.json) confirmed
+2000 Hz in the staged session. The five horizontal offsets were within
+0.632 mm of the latest one. The oldest observation was 4.644 seconds old
+at timeout, beyond the 4 second window. Closure was correctly withheld.
+This leaves lift retention at 2000 Hz unmeasured. Inspect the cadence of
+paired tool and object feedback before changing the controller.

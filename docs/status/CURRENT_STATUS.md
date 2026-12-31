@@ -2,16 +2,16 @@
 
 ## December 31 review
 
-- [Centipede seating](evidence/repeats-2026-12-29/README.md#centipede-foot-adjustment) now requests smaller unloaded foot adjustments. Terrain repeats are pending.
+- [Centipede seating](evidence/repeats-2026-12-29/README.md#centipede-foot-adjustment) now requests smaller unloaded foot adjustments. Both Gazebo [terrain repeats](evidence/repeats-2026-12-29/precision-dec31.json) passed acquisition and one goal. PyBullet stopped twice on inadequate support.
 
 - [Go2 r1](evidence/r12-slope-training-2026-12-26/README.md#december-31-go2-decision)
   improved stopping on both simulators but lost 11 hill successes. Keep the deployed policy.
 - [Oomwoo](evidence/repeats-2026-12-29/README.md#december-31-vacuum-timeout)
-  moved but timed out at 0.085× real time. All three [5 ms wall pushes](evidence/repeats-2026-12-29/step5-dec31.json) passed at median 0.426×. [The first room run](evidence/repeats-2026-12-29/rooms-dec31.json) cleaned 94.0% and finished charging. Two repeats remain.
+  moved but timed out at 0.085× real time. All three [5 ms wall pushes](evidence/repeats-2026-12-29/step5-dec31.json) passed at median 0.426×. [The first room run](evidence/repeats-2026-12-29/rooms-dec31.json) cleaned 94.0% and finished charging. Run 2 stopped at 90.2% and run 3 charged at 92.6%. Bounded local stall recovery awaits new trials.
 - [TIAGo](evidence/r59-loaded-passage-2026-12-29/README.md#december-31-tiago-doorway)
-  delivered and withdrew on MuJoCo with the finer grid. A second crossing passed but placement planning stopped. Two subsequent attempts aborted during carry, including the room-specific AMCL trial. Alternate placement seeds remain untested in simulation. The GUI lists five simulator-assisted doorway deliveries across TIAGo and Stretch 3.
+  delivered and withdrew on MuJoCo with the finer grid. A second crossing passed but placement planning stopped. Two subsequent attempts aborted during carry, including the room-specific AMCL trial. The [next repeat](evidence/r59-loaded-passage-2026-12-29/costmap-tiago-mujoco.json) delivered and withdrew without warnings. The chosen placement seed was not logged. The GUI lists five simulator-assisted doorway deliveries across TIAGo and Stretch 3.
 - [Gazebo F100](evidence/r143-pro630-f100-2026-11-20/README.md#december-31-gazebo-carry-timing)
-  lost contact after lifting. Display now ramps loaded drive commands in simulation time. Run 11 stopped before closing. Runs 12 and 13 lost contact during lift. Bounded grip adjustment alone did not resolve it. A 2000 Hz comparison is queued.
+  lost contact after lifting. Display now ramps loaded drive commands in simulation time. Run 11 stopped before closing. Runs 12 and 13 lost contact during lift. Bounded grip adjustment alone did not resolve it. At 2000 Hz, run 14 timed out before closure on stale alignment samples.
 
 ## December 30 follow-up
 

@@ -119,3 +119,15 @@ was 2.4 cm. Fresher samples alone did not resolve the crossing. Neither
 this attempt nor the previous one reached the alternate placement seeds.
 For the next diagnostic capture the local costmap, loaded footprint,
 scan and transforms together at the predicted collision.
+
+### December 31 recorded doorway repeat
+
+The [MuJoCo TIAGo repeat](costmap-tiago-mujoco.json) on
+`mobile_fetch_lab_rooms` completed RGB-D pickup, loaded doorway travel,
+simulator-assisted final docking, placement and verified withdrawal.
+The interlock rejected the competing arm target. The two passage actions
+succeeded and the final NavigateToPose was canceled for the docking handoff.
+There were no controller warnings. The [recording index](costmap-bag.txt)
+identifies 316 full local costmaps, 947 footprint messages, 924 scans and TF.
+This is a successful comparison for future failures. It does not explain the
+preceding collision stops or establish which placement seed was used.

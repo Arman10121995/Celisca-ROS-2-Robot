@@ -148,3 +148,22 @@ by 0.10 mm, smaller than the 0.15 mm walking IK tolerance. The new
 stationary centipede adjustment requests 0.02 mm precision so an individual
 increment can be resolved. Support, tilt, body contact, travel and speed
 limits stay active. The effect on terrain missions still needs measurement.
+
+### December 31 completed repeats
+
+[Centipede](precision-dec31.json) at revision 2997c012 completed Gazebo
+acquisition and one settled native goal each in gait_low_relief_room
+and gait_rough_relief_room. Both PyBullet acquisitions exhausted recovery
+on the 80 ms terrain support guard. Neither reached navigation.
+
+[Oomwoo on Gazebo](rooms-dec31.json) cleaned rooms 5 and 4 of
+celisca_floor_1_furniture with 5 ms physics. Runs 1 and 3 reached charging
+at 94.0% and 92.6% coverage with 6.4 and 3.0 cm position error. Run 2
+cleaned 90.2% but stopped 2.50 m from the dock. Its four no-motion stops
+were separated by 278, 592 and 224 seconds of wall time. The previous
+counter accumulated all stalls until the job ended or a user resumed.
+
+The next round resets the local count between cleaning stalls at least
+1 m apart. Three recoveries remain available at one obstacle, with eight
+overall before operator intervention. Recheck all three room runs, including
+charging, ground-truth dock error and skipped segments.

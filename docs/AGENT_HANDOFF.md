@@ -4,25 +4,17 @@ December 31. See [current results](status/CURRENT_STATUS.md). Check
 `systemctl --user list-units 'lab-dec31*'` and the physics lock before trials.
 Under `$ROBOT_LAB_RUNTIME_ROOT`, inspect the following in order.
 
-- Oomwoo run 1 completed with 94.0% and 6.4 cm dock error. Check
-  `dec30/rooms-repeat` for runs 2 and 3. Use progress JSON while running.
-  After both jobs exit, run `python3 docs/status/evidence/repeats-2026-12-29/collect_rooms.py`.
-  Preserve any failures. Only query SQLite after recording stops.
-- Gazebo F100 can 13 lost contact during lift. Check `dec30/f100d-tests.log`
-  and `f100-laser-20261223/gz-can14` for the 2000 Hz comparison.
-  Use `python3 "$ROBOT_LAB_RUNTIME_ROOT/f100-laser-20261223/extract-room.py" gz-can14`
-  on this host after the GUI report completes. Review every carry and release check.
-- MuJoCo TIAGo crossed twice with the finer grid. The second delivery
-  failed at placement. The alternate-seed trial stopped during carry. The AMCL trial
-  `dec30/room-amcl` also aborted. Record the local costmap, loaded footprint,
-  scan and transforms together to diagnose the collision warning.
-  Confirm withdrawal, interlock, both costmap receipts and loaded actions.
-  Keep the simulator-assisted docking label until a sensor-only run passes.
-- `dec30/gui-refresh/tests.log` covers the new room badges and progress snapshots.
+- Oomwoo charged 2/3. Inspect `dec30/stall-local` for the three new runs
+  after the local stall budget change. Use progress JSON only while recording.
+  Preserve the previous reports separately. Check for test failures before trials.
+- Gazebo F100 can 14 stopped before closing at 2000 Hz. Check paired object
+  and tool update intervals. Retain all freshness and contact guards.
+- The recorded MuJoCo TIAGo repeat passed with simulator-assisted docking.
+  Compare future stops with `dec30/costmap/collision` on the SSD.
+- Centipede passed Gazebo low and rough relief in `dec30/precision`.
+  Inspect both PyBullet support failures before changing the stance solver.
 - Go2 r1 lost 11 hill successes. Keep deployed weights and retain both sets of reports.
 - Mobile Fetch is registered on MuJoCo, PyBullet and Isaac for Display.
-- Centipede trim passed only the Gazebo rough relief pair. Check
-  `dec30/precision` for the finer stance solver tests and four pairs.
 
 Do not change an active controller or start a duplicate session.
 
