@@ -1,0 +1,66 @@
+{
+  "robot": "lab_octopod",
+  "simulator": "mujoco",
+  "world": "gait_rough_relief",
+  "expect": "walk",
+  "passed": true,
+  "reason": "completed",
+  "phase": "holding",
+  "segments": [
+    {
+      "segment": "forward",
+      "seconds": 40.08,
+      "vx": 0.045,
+      "wz": 0.0,
+      "along_m": 1.6030918229033262,
+      "across_m": -0.0010315008632718942,
+      "turned_rad": -0.0024939560193469284,
+      "share_of_command": 0.8888289104587083,
+      "passed": true
+    },
+    {
+      "segment": "left",
+      "seconds": 12.059999999999995,
+      "vx": 0.0,
+      "wz": 0.12,
+      "along_m": 0.02445784266746379,
+      "across_m": -0.008835059355536447,
+      "turned_rad": 1.2702935115835006,
+      "share_of_command": 0.877759474560186,
+      "passed": true
+    },
+    {
+      "segment": "right",
+      "seconds": 12.02000000000001,
+      "vx": 0.0,
+      "wz": -0.12,
+      "along_m": -0.005216725292848498,
+      "across_m": -0.020831733897624508,
+      "turned_rad": -0.9917774579796056,
+      "share_of_command": 0.6875883652104858,
+      "passed": true
+    }
+  ],
+  "held_drift_m": 0.00035784448519051766,
+  "max_tilt_rad": 0.016733808088666702,
+  "max_ik_error_m": 0.00014978725437610776,
+  "max_terrain_offset_m": 0.014199085220675187,
+  "recoveries": [],
+  "wall_seconds": 81.3,
+  "limits": {
+    "min_share": 0.5,
+    "max_tilt_rad": 0.3,
+    "max_held_drift_m": 0.03
+  },
+  "command": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "gait_simulator.launch.py",
+    "robot_model:=lab_octopod",
+    "simulator:=mujoco",
+    "map_name:=gait_rough_relief",
+    "gui:=false",
+    "rviz:=false"
+  ]
+}

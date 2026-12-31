@@ -1,0 +1,148 @@
+{
+ "phases": [
+  {
+   "joint": "j_ankle_x",
+   "out": {
+    "target": 0.008,
+    "settled_s": 0.06,
+    "steady_error_rad": 0.0083,
+    "base_inhibited_seen": true,
+    "final": 0.0059
+   },
+   "back": {
+    "target": -0.0003,
+    "settled_s": 0.06,
+    "steady_error_rad": 0.0151,
+    "base_inhibited_seen": true,
+    "final": 0.0107
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_hip_x",
+   "out": {
+    "target": 0.008,
+    "settled_s": 0.06,
+    "steady_error_rad": 0.0066,
+    "base_inhibited_seen": true,
+    "final": 0.0081
+   },
+   "back": {
+    "target": -0.0002,
+    "settled_s": 0.06,
+    "steady_error_rad": 0.0073,
+    "base_inhibited_seen": true,
+    "final": 0.0059
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_hip_z",
+   "out": {
+    "target": 0.4998,
+    "settled_s": 2.58,
+    "steady_error_rad": 0.0293,
+    "base_inhibited_seen": true,
+    "final": 0.4995
+   },
+   "back": {
+    "target": -0.0002,
+    "settled_s": 2.7,
+    "steady_error_rad": 0.0093,
+    "base_inhibited_seen": true,
+    "final": -0.0004
+   },
+   "passed": true
+  },
+  {
+   "joint": "j_knee_y",
+   "out": {
+    "target": 1.1061,
+    "settled_s": null,
+    "steady_error_rad": null,
+    "base_inhibited_seen": true,
+    "final": 0.7149,
+    "status": "fault; holding last finite measured articulation"
+   },
+   "back": {
+    "target": 0.6061,
+    "settled_s": null,
+    "steady_error_rad": null,
+    "base_inhibited_seen": true,
+    "final": 0.7149,
+    "status": "fault; holding last finite measured articulation"
+   },
+   "passed": false
+  }
+ ],
+ "passed": false,
+ "joints": [
+  "j_ankle_x",
+  "j_hip_x",
+  "j_hip_z",
+  "j_knee_y",
+  "j_l_elbow_y",
+  "j_l_elbow_z",
+  "j_l_shoulder_x",
+  "j_l_shoulder_y",
+  "j_l_shoulder_z",
+  "j_l_wrist_x",
+  "j_l_wrist_y",
+  "j_neck_y",
+  "j_r_elbow_y",
+  "j_r_elbow_z",
+  "j_r_shoulder_x",
+  "j_r_shoulder_y",
+  "j_r_shoulder_z",
+  "j_r_wrist_x",
+  "j_r_wrist_y"
+ ],
+ "initial": {
+  "j_ankle_x": -0.0003,
+  "j_hip_x": -0.0002,
+  "j_hip_z": -0.0002,
+  "j_knee_y": 0.6061,
+  "j_l_elbow_y": -0.4,
+  "j_l_elbow_z": -0.0,
+  "j_l_shoulder_x": -0.0001,
+  "j_l_shoulder_y": 0.0004,
+  "j_l_shoulder_z": 0.0001,
+  "j_l_wrist_x": -0.0004,
+  "j_l_wrist_y": -0.0002,
+  "j_neck_y": -0.0014,
+  "j_r_elbow_y": -0.4002,
+  "j_r_elbow_z": 0.0,
+  "j_r_shoulder_x": 0.0001,
+  "j_r_shoulder_y": 0.0003,
+  "j_r_shoulder_z": -0.0001,
+  "j_r_wrist_x": 0.0003,
+  "j_r_wrist_y": -0.0001
+ },
+ "fault": {
+  "joint": "j_knee_y",
+  "reason": "Measured articulation outside source bounds: j_ankle_x",
+  "measured": {
+   "j_ankle_x": 0.0189,
+   "j_hip_x": 0.0064,
+   "j_hip_z": -0.0006,
+   "j_knee_y": 0.7149,
+   "j_l_elbow_y": -0.399,
+   "j_l_elbow_z": -0.0,
+   "j_l_shoulder_x": 0.0014,
+   "j_l_shoulder_y": 0.0025,
+   "j_l_shoulder_z": 0.0005,
+   "j_l_wrist_x": -0.0018,
+   "j_l_wrist_y": -0.0007,
+   "j_neck_y": -0.0046,
+   "j_r_elbow_y": -0.3998,
+   "j_r_elbow_z": 0.0,
+   "j_r_shoulder_x": 0.0025,
+   "j_r_shoulder_y": 0.0005,
+   "j_r_shoulder_z": 0.0001,
+   "j_r_wrist_x": 0.0013,
+   "j_r_wrist_y": -0.0003,
+   "j_ankle_y": -0.3717,
+   "j_hip_y": -0.3599
+  }
+ }
+}

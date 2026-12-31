@@ -1,8 +1,9 @@
 # EVE R3 on lab servos (R3.6)
 
 **State on December 27, 2026: EVE drives, navigates and moves its arms on MuJoCo
-and PyBullet. On Isaac it does not stand still, so do not use it there yet. The
-cause is found and corrected in the code, and an Isaac round is queued.**
+and PyBullet. Do not use it on Isaac yet. It no longer falls over there, but it
+creeps and turns while it should stand still, and all three missions failed. A
+comparison of solver settings is queued.**
 
 `asset_halodi_eve_r3_drive` drives the Halodi EVE R3 wheeled humanoid. EVE
 stands on two driven wheels and a rear ball, so it does not balance and needs
@@ -102,7 +103,7 @@ fixed links and did not start with it. No EVE run used that version. A check of
 all 16 robots with source friction finds a collider for every value. Besides
 EVE only TIAGo changes, on its lift and its head.
 
-## Isaac round (queued)
+## Isaac round after the friction correction
 
 `run_isaac_repeat.sh` builds the correction and runs EVE on Isaac only. These
 marks were set before the run, and every run counts:
@@ -111,3 +112,28 @@ marks were set before the run, and every run counts:
    most 0.02 rad, movement at most 0.02 m.
 2. Arm screen, drive check at 40 % speed, and `nav_obstacle` seeds 1 to 3 with
    the criteria of the first round (goal error 0.25 m or less).
+
+**Result (December 27, revision `b6d5c871`): not passed.** Reports are in
+[repeat-isaac](repeat-isaac/).
+
+| Check | Measured | Mark | Result |
+|---|---|---|---|
+| Standing, tilt | 0.0008 rad | 0.01 rad | pass |
+| Standing, turn | 0.164 rad | 0.02 rad | **fail** |
+| Standing, movement | 0.032 m | 0.02 m | **fail** |
+| Arm screen | stopped at `j_knee_y`: `j_ankle_x` left its range | all 19 joints | **fail** |
+| Drive, straight | 0.065 m/s of 0.16 m/s | 0.08 m/s | **fail** |
+| Drive, spin | 0.35 rad/s of 1.0 rad/s | | **fail** |
+| `nav_obstacle`, seeds 1 to 3 | every goal aborted, errors 4.4 to 9.9 m | 0.25 m | **0/3** |
+
+The robot stays upright now, so the friction correction works. It still turns
+by itself, and it kept moving at 0.13 m/s after the stop command.
+
+## Solver comparison (queued)
+
+A likely cause is that the contact solver does not converge at 60 steps per
+second. The robot is heavy and stands on three contacts.
+[run_isaac_solver.sh](run_isaac_solver.sh) lets EVE stand for 10 s under seven
+settings: unchanged, more iterations, 120 and 240 Hz, both together, and
+without the gravity compensation. The marks for standing still stay the same.
+A setting is used only if it meets all three.

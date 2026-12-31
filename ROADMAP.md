@@ -168,7 +168,7 @@ Blocked: [R9.4](#r94--optional-physical-bumperbot-hil) physical hardware
 | V10 | R7.1–R7.8 | Fair five-method comparisons per category. **2026-11-22:** global (Dijkstra, A*, PRM, RRT, RRT*) and local (Nav2 RPP, DWB, MPPI; robot_lab RPP, Follow-the-Gap) planners on the R7.6/R7.7 Gazebo maze protocol at one revision, 145/150 goals; MPPI 15/15 only with its Arrival fallback ([round](docs/status/evidence/v10-planner-comparisons-2026-11-22/README.md)); the offline R7.2–R7.5/R7.8 benchmarks reproduce October's accuracy exactly ([round](docs/status/evidence/v10-offline-benchmarks-2026-11-22/README.md)); Gazebo control round 6 × 15/15 as in October, cross-track 3–14 % higher ([round](docs/status/evidence/v10-control-comparison-2026-11-22/README.md)); **2026-11-28:** NavFn 15/15, Voronoi 15/15, State Lattice 10/15 and Hybrid-A* 8/15, with A* 15/15 and Dijkstra 14/15 re-run at the same revision; Hybrid-A* circled because a diff-drive base got the car DUBIN 0.4 m search, and 15/15 after diff bases get a 0.15 m radius; Lattice replans fail near the goal ([round](docs/status/evidence/v10-more-planners-2026-11-28/README.md)); **2026-12-01:** State Lattice 14/15 with a near-goal Smac 2D fallback (five failed lattice replans finished by the 2D planner; the one abort was an RPP collision stop) ([round](docs/status/evidence/v10-lattice-fallback-2026-12-01/README.md)); the R7.3 live scan replays (Gazebo and MuJoCo bags; plain, biased odometry, wrong-pose recovery) repeated with every accuracy value identical to October ([round](docs/status/evidence/v10-live-replays-2026-12-01/README.md)); the Gazebo control cross-track rise split by source: +0.44 cm mean over 30 paired trials (t 3.3), not in plans, sensor rates or average AMCL error; MPC/NMPC command rates fell ~1 Hz ([analysis](docs/status/evidence/v10-control-crosstrack-2026-12-01/README.md)); **2026-12-06:** MPPI alone (no Arrival fallback) re-run on the R7.7 protocol, 10/15 (October 7/15); every failure parked 0.07–0.18 m out by estimate with zero commands, so the goal checker is not what fails and a goal-latching wrapper (`robot_lab_controller::GoalLatching`, `mppi_goal_latch:=true`, opt-in) did not help (8/15); the Arrival fallback stays the remedy ([round](docs/status/evidence/v10-mppi-latch-2026-12-06/README.md)); **2026-12-09:** a bisect of the cross-track rise in a separate test clone (nine steps × 30 paired trials) was inconclusive: it named `d6638c11`, a fleet-only commit the run never loads, whose step is 0.17 ± 0.15 cm; the good end itself re-measured +0.125 cm, so part of the rise is the host, and the rest (about 0.3 cm, steps before November 2 at +0.12 cm, later at +0.35 cm) is below what 30 trials per step resolve ([bisect](docs/status/evidence/v10-bisect-2026-12-09/README.md)) |
 | V11 | R8.1, R8.3 | Backend mission matrix; concurrent experiments with budgets. **2026-11-21:** support matrix regenerated, 342 measured cells ([matrix](docs/status/evidence/support-matrix-2026-11-21/README.md)); **2026-11-22:** the October concurrency protocol repeated (serial, paired, budget stop) and Gazebo + MuJoCo + PyBullet Nav2 jobs at once 6/6, after fixing `enable_joystick:=false` removing Gazebo's velocity mux ([round](docs/status/evidence/v11-concurrency-2026-11-22/README.md)); **2026-11-28:** Isaac alone and Isaac + MuJoCo 5/5 with a 1200 % Isaac CPU budget (800 % stopped it) ([round](docs/status/evidence/v11-isaac-concurrency-2026-11-28/README.md)); **2026-12-01:** coordinator reset 20 s into a Nav2 workload 6/6 on MuJoCo ×2, PyBullet ×2, Gazebo and Isaac: acknowledged, robot back at spawn by truth (≤ 0.6 mm), result invalidated, cleanup complete; the job ends about 2 s after the reset ([round](docs/status/evidence/v11-reset-during-workload-2026-12-01/README.md)); the coordinator now applies the job seed to Gazebo (`sim_seed`), refuses a conflicting one and records why MuJoCo/PyBullet/Isaac take none; two seeded Gazebo jobs passed with "simulation seed 42" logged ([round](docs/status/evidence/v11-simulator-seed-2026-12-01/README.md)); **2026-12-26:** support matrix regenerated, 524 cells, of which 491 passed every run of their newest round ([matrix](docs/status/evidence/support-matrix-2026-12-26/README.md)) |
 | V12 | P2 | Physical joystick trial. **2026-12-10:** trial kit ready: a recorder that times each operator event (enable, neutral, unplug, Space, close) to the mux output reaching zero and the base stopping by truth, an eight-step checklist, and a dry run without a gamepad (GUI `/key_vel` stand-in on MuJoCo: stopped 0.33 s after the unplug event); the physical trial waits for a gamepad (this host has only its touch panel as `js0` and no `uinput`); **2026-12-17 correction:** the ROS `joy_node` path opens SDL index 0, not `js0`, and SDL excludes the touch panel, so a gamepad plugged in also reaches the deadman (button 5) path; GUI Space does not override a held deadman (mux priority 99 over 90), recorded as checklist step 8 ([kit](docs/status/evidence/v12-joystick-trial/README.md)) |
-| V13 | R9.1–R9.3 | [December 29 review](docs/status/evidence/repeats-2026-12-29/README.md) Bumperbot simple_office passed 13/13 on the four simulators. **2026-12-09:** reproduction at `41cd4d97` passed in a fresh ROS 2 Humble container: 25 packages built, 1535 fast tests passed, Bumperbot missions passed on MuJoCo, Gazebo and Isaac, and all 25 golden-comparison figures matched the host ([round](docs/status/evidence/r91-clean-host-2026-12-09/README.md)). Seven [measured comparison guides](docs/tutorials/README.md#measured-comparisons) link the original and repeated experiments. **2026-12-19 (implemented, experimental):** the GUI queue and `robot-lab-concurrent` share one experiment manifest, and a finished `run.json` or run folder replays its recorded job; `scripts/check_documented_commands.py` checks every documented command against the source at a revision - at `7ae8c978` all 260 checkable commands name existing packages, launch arguments, executables, scripts and flags ([receipt](docs/status/evidence/v13-commands-manifests-2026-12-19/README.md)). **2026-12-26 (measured as a start-up check, not missions):** all 66 documented launches come up and stop cleanly, each in its latest run, and 89 documented nodes and tools start or print help. This exposed wrong tutorials, two crashes in the perception nodes, and launches that ran AMCL when RTAB-Map was asked for; all are fixed ([receipt](docs/status/evidence/v13-documented-launches-2026-12-25/README.md)). The [support matrix](docs/status/evidence/support-matrix-2026-12-26/README.md) now counts whole rounds: 537 cells, with 505 passed, 14 mixed, 17 failed and 1 not tested. Nine wheeled robots with working speed limits passed 33 of 47 `nav_obstacle` missions; Husky and TIAGo failed most; with fixes, Husky passes 10 of 12 and TIAGo 3 of 9 (PyBullet only). With a stronger wheel servo TIAGo then passes 3 of 3 on MuJoCo; the slow turn on Isaac is open. The generated arena maps drew obstacles 5–10 cm too large and are redrawn. On the true-size map seven robots pass 28 of 33, because the TurtleBot 3 and 4 kept too little distance from obstacles; with a wider margin they pass 25 of 25. Husky passes 9 of 9 there on MuJoCo, PyBullet and Isaac but 0 of 6 on Gazebo, where it turns about a point 0.2 m behind its centre; a wheel-slip setting is to be tried. The B2 passes 5 of 6 on MuJoCo and 2 of 3 on Isaac there; AMCL jumped during a turn on Isaac (new settings for this room, not measured yet) and its leg odometry jumped on MuJoCo when a foot landed (reduced in replays). With both changes 8 of 12 passed on December 27: MuJoCo 4 of 6, Isaac 4 of 6. On Isaac the planner ignored the robot's length near a wall; it now plans with the real outline there, and the Isaac repeat is queued. Four older failing cells were repeated: the four-wheel-steer crab goal passes 3 of 3, Bumperbot's office 4 of 6 on Gazebo, ANYmal's stop 2 of 3 and the CELISCA vacuum 0 of 3. In its second round the office passes 5 of 6 on Gazebo, 3 of 3 on MuJoCo, 1 of 1 on PyBullet and 0 of 1 on Isaac: its map lacked the panels inside the table, which the lidar sees; they are drawn now and a third round is queued. The vacuum's second round is 0 of 3 again: on Gazebo the lab's walls held from one side only, and the robot slipped into one. Three staged wall pushes passed. All three room trials failed controller activation. The longer timeout restored motion (1.06 m). The hour expired at 0.085× real time. [5 ms pushes](docs/status/evidence/repeats-2026-12-29/step5-dec31.json) passed 3/3 at median 0.426×. [Room trials](docs/status/evidence/repeats-2026-12-29/rooms-dec31.json) docked 2/3. Repeat with bounded local stall recovery after run 2 stopped at 90.2% ([round](docs/status/evidence/v13-failing-cells-2026-12-26/README.md)). Full release qualification remains. |
+| V13 | R9.1–R9.3 | [December 29 review](docs/status/evidence/repeats-2026-12-29/README.md) Bumperbot simple_office passed 13/13 on the four simulators. **2026-12-09:** reproduction at `41cd4d97` passed in a fresh ROS 2 Humble container: 25 packages built, 1535 fast tests passed, Bumperbot missions passed on MuJoCo, Gazebo and Isaac, and all 25 golden-comparison figures matched the host ([round](docs/status/evidence/r91-clean-host-2026-12-09/README.md)). Seven [measured comparison guides](docs/tutorials/README.md#measured-comparisons) link the original and repeated experiments. **2026-12-19 (implemented, experimental):** the GUI queue and `robot-lab-concurrent` share one experiment manifest, and a finished `run.json` or run folder replays its recorded job; `scripts/check_documented_commands.py` checks every documented command against the source at a revision - at `7ae8c978` all 260 checkable commands name existing packages, launch arguments, executables, scripts and flags ([receipt](docs/status/evidence/v13-commands-manifests-2026-12-19/README.md)). **2026-12-26 (measured as a start-up check, not missions):** all 66 documented launches come up and stop cleanly, each in its latest run, and 89 documented nodes and tools start or print help. This exposed wrong tutorials, two crashes in the perception nodes, and launches that ran AMCL when RTAB-Map was asked for; all are fixed ([receipt](docs/status/evidence/v13-documented-launches-2026-12-25/README.md)). The [support matrix](docs/status/evidence/support-matrix-2026-12-26/README.md) now counts whole rounds: 537 cells, with 506 passed, 14 mixed, 16 failed and 1 not tested. Nine wheeled robots with working speed limits passed 33 of 47 `nav_obstacle` missions; Husky and TIAGo failed most; with fixes, Husky passes 10 of 12 and TIAGo 3 of 9 (PyBullet only). With a stronger wheel servo TIAGo then passes 3 of 3 on MuJoCo; the slow turn on Isaac is open. The generated arena maps drew obstacles 5–10 cm too large and are redrawn. On the true-size map seven robots pass 28 of 33, because the TurtleBot 3 and 4 kept too little distance from obstacles; with a wider margin they pass 25 of 25. Husky passes 9 of 9 there on MuJoCo, PyBullet and Isaac but 0 of 6 on Gazebo, where it turns about a point 0.2 m behind its centre; a wheel-slip setting is to be tried. The B2 passes 5 of 6 on MuJoCo and 2 of 3 on Isaac there; AMCL jumped during a turn on Isaac (new settings for this room, not measured yet) and its leg odometry jumped on MuJoCo when a foot landed (reduced in replays). With both changes 8 of 12 passed on December 27: MuJoCo 4 of 6, Isaac 4 of 6. On Isaac the planner ignored the robot's length near a wall; it now plans with the real outline there, and the Isaac repeat is queued. Four older failing cells were repeated: the four-wheel-steer crab goal passes 3 of 3, Bumperbot's office 4 of 6 on Gazebo, ANYmal's stop 2 of 3 and the CELISCA vacuum 0 of 3. In its second round the office passes 5 of 6 on Gazebo, 3 of 3 on MuJoCo, 1 of 1 on PyBullet and 0 of 1 on Isaac: its map lacked the panels inside the table, which the lidar sees; they are drawn now and a third round is queued. The vacuum's second round is 0 of 3 again: on Gazebo the lab's walls held from one side only, and the robot slipped into one. Three staged wall pushes passed. All three room trials failed controller activation. The longer timeout restored motion (1.06 m). The hour expired at 0.085× real time. [5 ms pushes](docs/status/evidence/repeats-2026-12-29/step5-dec31.json) passed 3/3 at median 0.426×. [Room trials](docs/status/evidence/repeats-2026-12-29/rooms-dec31.json) docked 2/3. Repeat with bounded local stall recovery after run 2 stopped at 90.2% ([round](docs/status/evidence/v13-failing-cells-2026-12-26/README.md)). Full release qualification remains. |
 
 ---
 
@@ -296,7 +296,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     With that corrected it passed 3/3 on Isaac and on PyBullet (December 28).
     The MuJoCo repeat did not spawn because of an error in the regenerated
     profile; that is corrected and MuJoCo is queued again.
-    TIAGo's slow driving on Isaac has another cause, still open
+    TIAGo's slow turning on Isaac has another cause: physics at 240 Hz helps most of six changes
+    tried, but does not remove it
     ([results](docs/status/evidence/r36-pr2-drive-2026-12-26/README.md),
     [Isaac round](docs/status/evidence/r36-isaac-drive-hold-2026-12-26/README.md),
     [casters](docs/status/evidence/r36-pr2-casters-2026-12-27/README.md)).
@@ -313,7 +314,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     (9 joints on MuJoCo, 1 on PyBullet), and on Isaac the robot falls over at
     rest. After the windowed base-motion interlock both arm screens passed 19/19.
     On Isaac the wheels had taken over the zero friction of the rear ball; that
-    is corrected and the Isaac round is queued
+    is corrected and EVE stays upright, but on December 27 it still crept and turned while standing
+    and passed 0/3 missions there. A comparison of solver settings is queued
     ([results](docs/status/evidence/r36-eve-2026-12-26/README.md)).
   - **Valkyrie:** the complete robot moves all 58 limited joints while it
     hangs by the pelvis. It does not stand or walk. The joint screen passed on
@@ -548,8 +550,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   115 mm wide. The map `arm_pick_place_wide` holds a 100 mm box that the
   2F-85 cannot grip. It placed the cube and the box 10 of 10 times each on
   MuJoCo and Isaac, 9 of 10 on PyBullet and never on Gazebo, where the fingers
-  pressed into the part. Fixes are in code; the four failed rounds are queued
-  again. [Results](docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/README.md).
+  pressed into the part. After the fixes the four failed rounds ran again:
+  the cube passed 10 of 10 on PyBullet; the box got 9 of 10 there, and Gazebo 8 of 10 cubes
+  and no box. [Results](docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/README.md).
 - **2026-12-25:** the UMI gripper on the FER made the same cube moves on all
   four simulators, 70/70 with four seeds on Gazebo. The cube still slips up to
   a few millimetres in the hand on Gazebo, cause unknown.
@@ -1485,7 +1488,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **Have:** seven [measured comparison tutorials](docs/tutorials/README.md#measured-comparisons)
   covering simulator missions, recorded simulator streams and controlled
   offline inputs. The December 26 [support matrix](docs/status/evidence/support-matrix-2026-12-26/README.md)
-  has 1,618 evidence records and 537 cells: 505 passed, 14 mixed, 17 failed
+  has 1,637 evidence records and 537 cells: 506 passed, 14 mixed, 16 failed
   and 1 not tested. It counts every run of a cell's newest round.
 - **2026-12-19 (implemented, experimental):** one experiment manifest for
   the GUI queue and `robot-lab-concurrent`, with replay of finished runs, and
@@ -1714,9 +1717,11 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   gait's 2 cm terrain envelope, and the gait stops before them. The recovery stays unit-tested.
   [Receipt](docs/status/evidence/r106-gait-slip-2026-11-19/README.md).
 - **Remaining implementation:**
-  - per-model terrain measurements. **Implemented 2026-12-26, rounds queued:** `terrain_relief_m` in each `gait.yaml`
+  - per-model terrain measurements. **Measured 2026-12-27, 11 of 24 cases passed:** `terrain_relief_m` in each `gait.yaml`
     sets how far a foot may adapt (hexapod ±7.5 mm, octopod and centipede ±30 mm), and the world `gait_rough_relief`
-    has 40 mm relief, which the hexapod must refuse ([scripts](docs/status/evidence/r106-gait-terrain-2026-12-26/)).
+    has 40 mm relief, which the hexapod must refuse. The octopod passed 7 of 8 and the hexapod refused 4 of 4. The hexapod
+    and centipede failed on turning, because the round asked for up to 3.4 times the rate their stride allows; a round at
+    reachable rates is queued ([results](docs/status/evidence/r106-gait-terrain-2026-12-26/README.md)).
     **Saved-map goals on relief, implemented 2026-12-26, first full round 10 of 20, latest batch 18 of 23 including flat repeats:** `gait_low_relief_room` (8 mm) and
     `gait_rough_relief_room` (40 mm) put the relief in a 6 m walled room with four boxes, because the open relief
     worlds gave the lidar nothing to map. The gait workload turns terrain mode on before Arm
@@ -1981,8 +1986,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     because the walking task had no reward for body height. The B2, A1, Go2 and ANYmal now have one
     (2026-12-27). The third B2 run has it and no longer crouches. It is closer to the commands
     navigation sends than the deployed policy, but a third too fast forward, and it ignores slow
-    turns, backward and sideways commands. Its hill missions are queued. A new A1 run is training,
-    and Go2, G1 and ANYmal runs are queued
+    turns, backward and sideways commands. In the simulators it passed 1 of 6 hill missions, the
+    deployed policy 4 of 6. The later A1, Go2, G1 and ANYmal runs are finished too, and none is adopted
     ([details](docs/status/evidence/r12-slope-training-2026-12-26/README.md)).
   - Left/right symmetry (2026-12-26): `--mirror-samples` and `--mirror-loss`, for policies that turn
     well one way only. Mirrored samples teach a lopsided policy nothing (B2 r3 used 0 % of them);
@@ -2009,8 +2014,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     command, spin 0.97 rad/s, weak strafe; Isaac drives except a stalled first phase
     ([receipt](docs/status/evidence/anymal-walk-2026-11-18/README.md)). r2 passes the drive check on
     Isaac in 2 of 3 runs: once it kept moving after the stop. It was trained at 53.8 kg, and the
-    model now weighs 30.4 kg. A continuation at the present mass (r3) is queued, with its criteria
-    fixed beforehand ([evidence](docs/status/evidence/r12-anymal-r3-2026-12-27/README.md));
+    model now weighs 30.4 kg. A continuation at the present mass (r3) reached only 64 % of the
+    0.4 m/s command (r2 87 %), so r2 stays ([evidence](docs/status/evidence/r12-anymal-r3-2026-12-27/README.md));
   - Go2 stairs: the stairs curriculum is now judged against the commanded distance (2026-11-18).
     The old fixed 3 m rule held r1 at 4.4 cm rises; r2 reached level 0.5 (10 cm) by iteration 8205,
     but does not climb in deployment (see R5.2);
@@ -2018,8 +2023,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     `scripts/provision_jetson_torch.sh`), 0.37 s instead of 1.40 s per iteration. Since 2026-12-27 the
     physics can run there too (`--physics warp`, MuJoCo Warp, after
     `scripts/provision_mujoco_warp.sh`). 2048 robots take 2.0–2.35 s per iteration, 512 on the CPU
-    2.45 s: about four times the samples per hour. Open: a full-length GPU run (Go2, A1 and G1 hill
-    trainings are queued), and robots other than the A1 and Go2 on the GPU;
+    2.45 s: about four times the samples per hour. The Go2, A1 and G1 hill trainings ran there in full;
+    none was adopted. Open: robots other than the A1 and Go2 on the GPU;
   - A1 on hills: r2 turns at 0.98–1.18 of the command (the deployed policy reaches 0.02 of a
     0.5 rad/s left turn). It is 6–20 % too fast forward and 64 % sideways, without falls, in the
     trainer's measurement. In the simulators it walks at about two thirds of standing height and passed
@@ -2071,8 +2076,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   **2026-12-27 (measured, 0 of 3):** 59 % cleaned twice, then stuck; the third
   run timed out. The cause is the simulated building: Gazebo's walls held from
   one side only, and the robot slipped into one and once right through it.
-  **Fixed in code, not measured yet:** on Gazebo the walls now hold from both
-  sides. A third round is queued
+  On Gazebo the walls now hold from both sides. The third round also
+  stopped 3 of 3 times at 59 %. Later repeats are in the
+  [December 29 review](docs/status/evidence/repeats-2026-12-29/README.md#december-31-wall-checks)
   ([cause and limits](docs/status/evidence/v13-failing-cells-2026-12-26/README.md#on-gazebo-the-celisca-walls-held-from-one-side-only)).
 - **Validation later:** more repeats; other houses.
 

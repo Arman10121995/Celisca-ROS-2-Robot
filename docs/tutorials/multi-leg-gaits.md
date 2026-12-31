@@ -68,6 +68,19 @@ independent estimation, SLAM, navigation or other-backend support is implied.
 | `lab_octopod` | Eight legs, 24 actuators | First-party primitive geometry; alternating tetrapod |
 | `lab_centipede` | Twelve legs, six bodies, five spine joints; 41 actuators | First-party segmented geometry; propagated wave |
 
+The stride length limits how fast each robot can really move. A command above
+these rates is scaled down, so the robot turns more slowly than you asked:
+
+| Robot | Highest speed | Highest turn rate on the spot |
+|---|---:|---:|
+| `hexapod_ros2` | 0.024 m/s | 0.050 rad/s |
+| `lab_octopod` | 0.043 m/s | 0.115 rad/s |
+| `lab_centipede` | 0.033 m/s | 0.035 rad/s |
+
+These values are computed from each robot's `gait.yaml`
+([script](../status/evidence/r106-gait-terrain-2026-12-26/turn_limit.py)). In
+simulation on uneven ground the robots came close to these rates or stayed below.
+
 Legs and segments stay nested under these complete families. Registry
 **Preview 3D** uses the configured source stance. Structural leg-count tags
 never grant another robot's controller or mission support.

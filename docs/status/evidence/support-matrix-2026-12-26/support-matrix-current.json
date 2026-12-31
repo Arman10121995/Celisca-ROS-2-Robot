@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-31T09:59:38.794790+00:00",
+  "generated_utc": "2026-12-31T10:08:27.490262+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -9414,22 +9414,23 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-26",
-      "revision": "f1fb3c5b",
+      "last_tested": "2026-12-27",
+      "revision": "310fcc02",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/isaac_asset_hello_stretch3_nav_obstacle_seed6.json",
-        "docs/status/evidence/v13-failing-cells-2026-12-26/stretch_limits_nav/source-hashes-f1fb3c5b.json"
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-stretch3-isaac-3.json",
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02-93f1cd4b.json"
       ],
       "limitations": [
-        "Six seeds; flat floor",
-        "The final heading is not scored",
+        "Three seeds",
+        "Flat floor",
+        "Controller GoalLatchingRPP; later controller revisions are not covered",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
       "steering_mode": "",
-      "round_runs": 6,
-      "round_passed": 6
+      "round_runs": 3,
+      "round_passed": 3
     },
     {
       "robot_id": "asset_hello_stretch3",
@@ -9462,22 +9463,23 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-26",
-      "revision": "97865654",
+      "last_tested": "2026-12-27",
+      "revision": "310fcc02",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/pybullet_asset_hello_stretch3_nav_obstacle_seed6.json",
-        "docs/status/evidence/v13-failing-cells-2026-12-26/odometry_nav/source-hashes-97865654.json"
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-stretch3-pybullet-3.json",
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02.json"
       ],
       "limitations": [
-        "Stretch 3 six seeds; TurtleBot 4 one, and two more after a failure; flat floor",
-        "The final heading is not scored",
+        "Three seeds",
+        "Flat floor",
+        "Controller GoalLatchingRPP; later controller revisions are not covered",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
       "steering_mode": "",
-      "round_runs": 6,
-      "round_passed": 6
+      "round_runs": 3,
+      "round_passed": 3
     },
     {
       "robot_id": "asset_hello_stretch3",
@@ -12034,24 +12036,25 @@
       "environment_id": "nav_obstacle",
       "simulator": "isaac",
       "task_type": "navigation_mission",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
       "last_tested": "2026-12-27",
-      "revision": "ebfd9fc3",
-      "test_result": "failed_screen",
+      "revision": "310fcc02",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/isaac_asset_pal_tiago_nav_obstacle_seed3.json",
-        "docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/source-hashes-f137774a-9cac8d0a.json"
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-tiago-isaac-3.json",
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02-5be91a6e.json"
       ],
       "limitations": [
-        "Three seeds; flat floor",
-        "Arms stay folded",
+        "Three seeds",
+        "Flat floor",
+        "Controller GoalLatchingRPP; later controller revisions are not covered",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
       "steering_mode": "",
       "round_runs": 3,
-      "round_passed": 0
+      "round_passed": 3
     },
     {
       "robot_id": "asset_turtlebot3_burger",
@@ -12229,15 +12232,16 @@
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
       "last_tested": "2026-12-27",
-      "revision": "2eb91252",
+      "revision": "310fcc02",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/v13-failing-cells-2026-12-26/tiago_gain_nav/mujoco_asset_pal_tiago_nav_obstacle_seed3.json",
-        "docs/status/evidence/v13-failing-cells-2026-12-26/tiago_gain_nav/source-hashes-2eb91252.json"
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-tiago-mujoco-3.json",
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02-2a7d4e1f.json"
       ],
       "limitations": [
-        "Three seeds; flat floor",
-        "The final heading is not scored",
+        "Three seeds",
+        "Flat floor",
+        "Controller GoalLatchingRPP; later controller revisions are not covered",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
@@ -12444,16 +12448,17 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-26",
-      "revision": "18a96174",
+      "last_tested": "2026-12-27",
+      "revision": "310fcc02",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/v13-failing-cells-2026-12-26/skid_tiago_nav/pybullet_asset_pal_tiago_nav_obstacle_seed3.json",
-        "docs/status/evidence/v13-failing-cells-2026-12-26/skid_tiago_nav/source-hashes-18a96174-fec8f277.json"
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-tiago-pybullet-3.json",
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02-b64fe066.json"
       ],
       "limitations": [
-        "Three seeds; flat floor",
-        "The final heading is not scored",
+        "Three seeds",
+        "Flat floor",
+        "Controller GoalLatchingRPP; later controller revisions are not covered",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
@@ -12904,12 +12909,12 @@
       "task_type": "drive",
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-26",
-      "revision": "5371591b",
+      "last_tested": "2026-12-27",
+      "revision": "b6d5c871",
       "test_result": "failed_screen",
       "artifacts": [
-        "docs/status/evidence/r36-eve-2026-12-26/results/isaac_drive.json",
-        "docs/status/evidence/r36-eve-2026-12-26/results/source-hashes-5371591b-d5d4d74e.json"
+        "docs/status/evidence/r36-eve-2026-12-26/repeat-isaac/isaac_drive.json",
+        "docs/status/evidence/r36-eve-2026-12-26/repeat-isaac/source-hashes-b6d5c871.json"
       ],
       "limitations": [
         "One run",
@@ -12930,12 +12935,12 @@
       "task_type": "navigation_mission",
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-26",
-      "revision": "5371591b",
+      "last_tested": "2026-12-27",
+      "revision": "b6d5c871",
       "test_result": "failed_screen",
       "artifacts": [
-        "docs/status/evidence/r36-eve-2026-12-26/results/isaac_nav_obstacle_seed3.json",
-        "docs/status/evidence/r36-eve-2026-12-26/results/source-hashes-5371591b-fbeec742.json"
+        "docs/status/evidence/r36-eve-2026-12-26/repeat-isaac/isaac_nav_obstacle_seed3.json",
+        "docs/status/evidence/r36-eve-2026-12-26/repeat-isaac/source-hashes-b6d5c871-3785ca6e.json"
       ],
       "limitations": [
         "Three seeds",

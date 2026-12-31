@@ -1,0 +1,127 @@
+date: '2026-12-31'
+scope: Stretch 3 and TIAGo on nav_obstacle with the path-following controller
+source_files:
+- src/robot_lab_bringup/launch/simulated_robot.launch.py
+- src/robot_lab_robots/config/robots.yaml
+- src/robot_lab_robots/config/installed_overlays.yaml
+groups:
+- reports:
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-stretch3-pybullet-?.json
+  date: '2026-12-27'
+  revision: 310fcc02
+  hash_revision: 310fcc02
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/asset_hello_stretch3.yaml
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-stretch3-isaac-?.json
+  date: '2026-12-27'
+  revision: 310fcc02
+  hash_revision: 310fcc02
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/asset_hello_stretch3.yaml
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py
+- reports:
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-tiago-mujoco-?.json
+  date: '2026-12-27'
+  revision: 310fcc02
+  hash_revision: 310fcc02
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/asset_pal_tiago.yaml
+  - src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py
+- reports:
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-tiago-pybullet-?.json
+  date: '2026-12-27'
+  revision: 310fcc02
+  hash_revision: 310fcc02
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/asset_pal_tiago.yaml
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+- reports:
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-tiago-isaac-?.json
+  date: '2026-12-27'
+  revision: 310fcc02
+  hash_revision: 310fcc02
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/asset_pal_tiago.yaml
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py

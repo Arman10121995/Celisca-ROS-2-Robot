@@ -1,0 +1,46 @@
+{
+  "robot": "lab_centipede",
+  "simulator": "gazebo",
+  "world": "gait_rough_relief",
+  "expect": "walk",
+  "passed": false,
+  "reason": "RuntimeError: gait stopped in left: Stance recovery did not regain support within 10 s; explicit re-arm required",
+  "phase": "walking",
+  "segments": [
+    {
+      "segment": "forward",
+      "seconds": 40.0,
+      "vx": 0.045,
+      "wz": 0.0,
+      "along_m": 0.9541976169900375,
+      "across_m": 0.17469785854299152,
+      "turned_rad": 0.17945437831566405,
+      "share_of_command": 0.5301097872166876,
+      "passed": true
+    }
+  ],
+  "held_drift_m": null,
+  "max_tilt_rad": 0.014027308349743974,
+  "max_ik_error_m": 0.000149913676260602,
+  "max_terrain_offset_m": 0.015600224415190933,
+  "recoveries": [
+    "Measured contact-kinematic slip persisted for 80 ms; terrain gait halted"
+  ],
+  "wall_seconds": 233.2,
+  "limits": {
+    "min_share": 0.5,
+    "max_tilt_rad": 0.3,
+    "max_held_drift_m": 0.03
+  },
+  "command": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "gait_simulator.launch.py",
+    "robot_model:=lab_centipede",
+    "simulator:=gazebo",
+    "map_name:=gait_rough_relief",
+    "gui:=false",
+    "rviz:=false"
+  ]
+}

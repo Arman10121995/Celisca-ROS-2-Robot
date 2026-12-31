@@ -1,0 +1,66 @@
+{
+  "robot": "hexapod_ros2",
+  "simulator": "isaac",
+  "world": "gait_low_relief",
+  "expect": "walk",
+  "passed": false,
+  "reason": "completed",
+  "phase": "holding",
+  "segments": [
+    {
+      "segment": "forward",
+      "seconds": 40.008,
+      "vx": 0.025,
+      "wz": 0.0,
+      "along_m": -0.8075451354105092,
+      "across_m": -0.0010842827626035426,
+      "turned_rad": -0.003462189010031924,
+      "share_of_command": -0.8073836586787733,
+      "passed": false
+    },
+    {
+      "segment": "left",
+      "seconds": 12.012,
+      "vx": 0.0,
+      "wz": 0.1,
+      "along_m": -0.006608114849405748,
+      "across_m": 0.003572191239767295,
+      "turned_rad": 0.48432277117870215,
+      "share_of_command": 0.40319911020537974,
+      "passed": false
+    },
+    {
+      "segment": "right",
+      "seconds": 12.015999999000002,
+      "vx": 0.0,
+      "wz": -0.1,
+      "along_m": -0.0012509564986667677,
+      "across_m": -0.0072766399680670845,
+      "turned_rad": -0.448270610996061,
+      "share_of_command": 0.37306142729141734,
+      "passed": false
+    }
+  ],
+  "held_drift_m": 1.3431725187092979e-08,
+  "max_tilt_rad": 0.008726552441191917,
+  "max_ik_error_m": 0.00014987103095617088,
+  "max_terrain_offset_m": 0.003962410923263222,
+  "recoveries": [],
+  "wall_seconds": 323.6,
+  "limits": {
+    "min_share": 0.5,
+    "max_tilt_rad": 0.3,
+    "max_held_drift_m": 0.03
+  },
+  "command": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "gait_simulator.launch.py",
+    "robot_model:=hexapod_ros2",
+    "simulator:=isaac",
+    "map_name:=gait_low_relief",
+    "gui:=false",
+    "rviz:=false"
+  ]
+}

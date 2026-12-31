@@ -1,0 +1,57 @@
+{
+  "robot": "lab_centipede",
+  "simulator": "isaac",
+  "world": "gait_rough_relief",
+  "expect": "walk",
+  "passed": false,
+  "reason": "RuntimeError: gait stopped in right: Measured contact-kinematic slip persisted for 80 ms; terrain gait halted; recovery budget exhausted",
+  "phase": "walking",
+  "segments": [
+    {
+      "segment": "forward",
+      "seconds": 40.003999999,
+      "vx": 0.045,
+      "wz": 0.0,
+      "along_m": 1.2542500865654345,
+      "across_m": 0.06609923444137418,
+      "turned_rad": 0.05117876878133425,
+      "share_of_command": 0.6967359300718748,
+      "passed": true
+    },
+    {
+      "segment": "left",
+      "seconds": 12.012,
+      "vx": 0.0,
+      "wz": 0.12,
+      "along_m": 0.00783031166169125,
+      "across_m": -0.010214486789411106,
+      "turned_rad": 0.1866962515105518,
+      "share_of_command": 0.1295206540060993,
+      "passed": false
+    }
+  ],
+  "held_drift_m": null,
+  "max_tilt_rad": 0.009189411689446604,
+  "max_ik_error_m": 0.00014994507860934314,
+  "max_terrain_offset_m": 0.009846481629614193,
+  "recoveries": [
+    "Measured contact-kinematic slip persisted for 80 ms; terrain gait halted"
+  ],
+  "wall_seconds": 353.0,
+  "limits": {
+    "min_share": 0.5,
+    "max_tilt_rad": 0.3,
+    "max_held_drift_m": 0.03
+  },
+  "command": [
+    "ros2",
+    "launch",
+    "robot_lab_bringup",
+    "gait_simulator.launch.py",
+    "robot_model:=lab_centipede",
+    "simulator:=isaac",
+    "map_name:=gait_rough_relief",
+    "gui:=false",
+    "rviz:=false"
+  ]
+}

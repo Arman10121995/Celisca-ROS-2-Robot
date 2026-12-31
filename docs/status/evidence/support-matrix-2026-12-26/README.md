@@ -1,14 +1,14 @@
 # R9.3: support matrix, December 26
 
 The [matrix](support-matrix-current.md) now covers **537 cells** (robot, map,
-simulator and task) from 1,618 evidence records. The December 8 matrix had
+simulator and task) from 1,637 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
-| Passed | 505 | Every run of the newest round passed |
+| Passed | 506 | Every run of the newest round passed |
 | Mixed | 14 | Some runs of the newest round passed |
-| Failed | 17 | No run of the newest round passed |
+| Failed | 16 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
 These counts include the repeats up to December 30. The tables below describe
@@ -35,6 +35,11 @@ existing cells changed.
 The Go2 and B2 drove with their deployed policies. Because only the newest round
 counts, the single B2 runs of December 28 on `nav_obstacle` hide the longer
 round of the day before, which passed 8 of 12.
+
+19 more reports from December 27 were added later the same day. TIAGo on
+`nav_obstacle` in Isaac changed from 0/3 to 3/3 with the path-following
+controller. EVE in Isaac was measured again and still fails its drive check and
+its three missions.
 
 ## What changed in the counting
 
@@ -106,7 +111,7 @@ Each is one run, and each robot came to rest afterwards.
 | Robot | Map | Simulator | Runs passed | Cause |
 |---|---|---|---|---|
 | Husky | `nav_obstacle` | Gazebo | 0/6 | Turns about a point 0.2 m behind its centre; a slip setting is queued |
-| TIAGo | `nav_obstacle` | Isaac | 0/3 | Turns much slower than commanded; a probe is queued |
+| TIAGo | `nav_obstacle` | Isaac | 0/3 | Turned much slower than commanded. 3/3 since December 27 with a path-following controller |
 | PR2 | `nav_obstacle` | Isaac | 2/3 | Nav2 aborted the last goal 0.108 m away; the casters blocked the base for seconds. Changed in code, a round is queued |
 | Oomwoo | `celisca_floor_1_furniture` | Gazebo | 0/3 | The robot slips into walls that only hold from one side. Changed in code, a round is queued |
 | B2 | `nav_obstacle` | MuJoCo | 0/1 | One goal error of 0.318 m; a repeat with corrected odometry is queued |

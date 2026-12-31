@@ -18,6 +18,7 @@ robot, backend, world, output = sys.argv[1:5]
 speed, yaw = float(os.environ['GAIT_SPEED']), float(os.environ['GAIT_YAW'])
 expect = os.environ.get('GAIT_EXPECT', 'walk')
 budget = float(os.environ.get('GAIT_WALL_BUDGET', '600'))
+seat = os.environ.get('GAIT_SEAT') == '1'  # lower unloaded feet before Arm, as the gait workload does
 # (name, simulated seconds, forward speed, yaw rate); fixed before the first run.
 SEGMENTS = [('forward', 40., speed, 0.), ('left', 12., 0., yaw), ('right', 12., 0., -yaw)]
 MIN_SHARE, MAX_TILT, MAX_HELD_DRIFT = .5, .3, .03
@@ -53,7 +54,8 @@ def send(op, **values):
 
 
 def judge(name, begin, duration, vx, wz):
-    heading = begin['yaw']-float(state.get('drive_forward_yaw_rad', 0.))
+    # Until 2026-12-31 this subtracted the offset, so the hexapod's forward walk was recorded as backwards.
+    heading = begin['yaw']+float(state.get('drive_forward_yaw_rad', 0.))
     dx, dy = truth['x']-begin['x'], truth['y']-begin['y']
     along = dx*math.cos(heading)+dy*math.sin(heading)
     turned = truth['turned']-begin['turned']
@@ -87,16 +89,24 @@ try:
                                 offsets=state['terrain_offsets'], **truth))
         refused = 'envelope' in state['reason']
         if phase == 'waiting':
-            if state['ready'] and state.get('operator_id') == operator and now > 1. and (state.get('support_fraction') or 0.) >= .5 \
+            if state['ready'] and state.get('operator_id') == operator and now > 1. \
+                    and ((state.get('support_fraction') or 0.) >= .5 or seat and now > 3.) \
                     and (state.get('terrain_observation') or state.get('terrain_error')):
                 send('terrain', enabled=True)
                 phase, asked = 'terrain', now
         elif phase == 'terrain':
             if state.get('terrain_enabled'):
-                send('arm')
-                phase, asked = 'arming', now
+                low = seat and (state.get('support_fraction') or 0.) < .5
+                send('seat_feet' if low else 'arm')
+                phase, asked = 'seating' if low else 'arming', now
             elif refused or now-asked > 10.:
                 raise RuntimeError('terrain mode refused: '+state['reason'])
+        elif phase == 'seating':
+            if state.get('terrain_stance') == 'settled' and (state.get('support_fraction') or 0.) >= .5:
+                send('arm')
+                phase, asked = 'arming', now
+            elif state.get('terrain_stance') == 'stopped' or state['reason'].startswith('Rejected') or now-asked > 10.:
+                raise RuntimeError('seating failed: '+state['reason'])
         elif phase == 'arming':
             if state['enabled']:
                 index, begin, begun = 0, dict(truth), now

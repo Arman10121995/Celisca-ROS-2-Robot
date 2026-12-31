@@ -293,9 +293,32 @@ time. That part gave no answer ([log](tiago_isaac/turns-aborted.txt)). Six of
 its seven settings, including the unchanged model, stopped at start-up because
 of an error in my friction correction for
 [EVE](../r36-eve-2026-12-26/README.md). The seventh, without the source
-friction values, ran, but the base did not move at all. The error is fixed and
-[run_tiago_isaac_turns.sh](run_tiago_isaac_turns.sh) repeats this part. It is
-queued.
+friction values, ran, but the base did not move at all. The error is fixed, and
+[run_tiago_isaac_turns.sh](run_tiago_isaac_turns.sh) repeated this part.
+
+### TIAGo on Isaac: six changes to the model, December 27
+
+Revision `b6d5c871`, one run per setting ([log](tiago_isaac/turns.txt)). The
+table shows the true speed of the base for each command.
+
+| Setting | Turn 0.05 | Turn 0.10 | Turn 0.20 | Turn 0.40 rad/s | Drive 0.10 m/s |
+|---|---:|---:|---:|---:|---:|
+| Unchanged | 0.004 | 0.030 | 0.107 | 0.281 | 0.085 |
+| No losses in the wheel joints | 0.020 | 0.057 | 0.146 | 0.341 | 0.096 |
+| Wheel motor limit 60 | 0.004 | 0.030 | 0.105 | 0.290 | 0.086 |
+| Narrow tyres | 0.008 | 0.044 | 0.138 | 0.324 | 0.086 |
+| 64 position, 16 velocity iterations | 0.018 | 0.056 | 0.140 | 0.299 | 0.091 |
+| **Physics at 240 Hz** | 0.032 | 0.071 | 0.151 | 0.345 | 0.095 |
+| Without the source friction values | 0 | 0 | 0 | 0 | 0 |
+
+- More motor torque changes nothing, so the motors are not too weak.
+- 240 Hz helps most, but the base still reaches only 64 to 86 % of the turn
+  command. No single setting is a full correction.
+- The model is unchanged. No setting was adopted.
+
+TIAGo passes its missions on Isaac all the same since it follows the path with
+Regulated Pure Pursuit instead of DWB: 3 of 3 on `nav_obstacle`
+([round](../r59-rooms-rpp-2026-12-27/README.md)). Slow turning remains a limit.
 
 ## The map was drawn too large
 

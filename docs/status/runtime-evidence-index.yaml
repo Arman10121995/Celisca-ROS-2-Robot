@@ -1,6 +1,6 @@
 schema_version: 1
-date: '2026-12-28'
-scope: "Exact hashed named simulation screens of the driven PR2 with corrected caster steering"
+date: '2026-12-31'
+scope: "Stretch 3 and TIAGo on nav_obstacle with the path-following controller"
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
 - robot_id: four_wheel_steer_car
@@ -27718,3 +27718,330 @@ records:
   limitations:
   - Three seeds; flat floor
   - The final heading is not scored
+- robot_id: asset_halodi_eve_r3_drive
+  environment_id: nav_empty
+  simulator: isaac
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: b6d5c871
+  report: docs/status/evidence/r36-eve-2026-12-26/repeat-isaac/isaac_drive.json
+  sha256: a026e38a312b7f30de3142a17bf457aacd1ed0908a3f5fb348d3770ca1ea5e74
+  source_hashes: docs/status/evidence/r36-eve-2026-12-26/repeat-isaac/source-hashes-b6d5c871.json
+  source_hashes_sha256: 936ed96b646524c985758c52683e6be90daf5546793fa497d67326c074d46ee4
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run
+  - Flat floor
+  - Arms stay folded
+  - The wheels had the zero friction of the base link; corrected afterwards
+- robot_id: asset_halodi_eve_r3_drive
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: b6d5c871
+  report: docs/status/evidence/r36-eve-2026-12-26/repeat-isaac/isaac_nav_obstacle_seed1.json
+  sha256: 56427c3d82dc200bc5460fb864e62f054e41334af1f896e57c78c5cf47cc5dca
+  source_hashes: docs/status/evidence/r36-eve-2026-12-26/repeat-isaac/source-hashes-b6d5c871-3785ca6e.json
+  source_hashes_sha256: 3785ca6e249e18650fb8c01aaa48ca9e50e677028fd2bb7e52ba06f0958bb2fd
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Arms stay folded
+  - The wheels had the zero friction of the base link; corrected afterwards
+- robot_id: asset_halodi_eve_r3_drive
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: b6d5c871
+  report: docs/status/evidence/r36-eve-2026-12-26/repeat-isaac/isaac_nav_obstacle_seed2.json
+  sha256: 1f1a3b6f46c4ef8233029b93cfbf59c36a3d0365e41e4d91337f57e94aae3117
+  source_hashes: docs/status/evidence/r36-eve-2026-12-26/repeat-isaac/source-hashes-b6d5c871-3785ca6e.json
+  source_hashes_sha256: 3785ca6e249e18650fb8c01aaa48ca9e50e677028fd2bb7e52ba06f0958bb2fd
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Arms stay folded
+  - The wheels had the zero friction of the base link; corrected afterwards
+- robot_id: asset_halodi_eve_r3_drive
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: b6d5c871
+  report: docs/status/evidence/r36-eve-2026-12-26/repeat-isaac/isaac_nav_obstacle_seed3.json
+  sha256: abd3c99c0f37fa402a802331f7eb1e2fd096004b12470ebbd8b8497551d07552
+  source_hashes: docs/status/evidence/r36-eve-2026-12-26/repeat-isaac/source-hashes-b6d5c871-3785ca6e.json
+  source_hashes_sha256: 3785ca6e249e18650fb8c01aaa48ca9e50e677028fd2bb7e52ba06f0958bb2fd
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Arms stay folded
+  - The wheels had the zero friction of the base link; corrected afterwards
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 310fcc02
+  report: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-stretch3-pybullet-1.json
+  sha256: 515025506b256ec529f91e61e1a73a91271f11eb0b3428be5106a4e604110ae7
+  source_hashes: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02.json
+  source_hashes_sha256: 7c31613b0ebe24c4a29dde8d0050c0b667f2d596f6a1e2147cd50145dafe4ff9
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 310fcc02
+  report: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-stretch3-pybullet-2.json
+  sha256: 678285c4aa6fc8d3d9ff59b9e46fa7d59ffd10e9a39f8bfe6dca0f997d3d7430
+  source_hashes: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02.json
+  source_hashes_sha256: 7c31613b0ebe24c4a29dde8d0050c0b667f2d596f6a1e2147cd50145dafe4ff9
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 310fcc02
+  report: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-stretch3-pybullet-3.json
+  sha256: 4281b5bc3efc842950dbae4d27f8f8f29e8b31665d2759e66603e22ca7a0a63a
+  source_hashes: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02.json
+  source_hashes_sha256: 7c31613b0ebe24c4a29dde8d0050c0b667f2d596f6a1e2147cd50145dafe4ff9
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 310fcc02
+  report: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-stretch3-isaac-1.json
+  sha256: f602bb9749aaedc506f66e39910d38748f9b1f873f4a39b4754fc929d2d8805e
+  source_hashes: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02-93f1cd4b.json
+  source_hashes_sha256: 93f1cd4b5f1f7ffcf768c6ea95a7f5015ec71d98f88b5208a56e42b92737554a
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 310fcc02
+  report: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-stretch3-isaac-2.json
+  sha256: 83a8b791b21c411b35d1be00aa4007d8ab2e6d03ef8aafe228fb7641b3a767d7
+  source_hashes: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02-93f1cd4b.json
+  source_hashes_sha256: 93f1cd4b5f1f7ffcf768c6ea95a7f5015ec71d98f88b5208a56e42b92737554a
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered
+- robot_id: asset_hello_stretch3
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 310fcc02
+  report: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-stretch3-isaac-3.json
+  sha256: 69b4e17b0a830bd34a50cc40fd2dcc9819b0e43825218c301f7533b3d0d618e1
+  source_hashes: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02-93f1cd4b.json
+  source_hashes_sha256: 93f1cd4b5f1f7ffcf768c6ea95a7f5015ec71d98f88b5208a56e42b92737554a
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 310fcc02
+  report: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-tiago-mujoco-1.json
+  sha256: c9efd61190c64dceb4e989bc04bba72eb5751a92a6b6564f8111037dd8ecc8c4
+  source_hashes: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02-2a7d4e1f.json
+  source_hashes_sha256: 2a7d4e1fbfe3f23920978c4248b5e11d8ff58017fdc622f5d834b5366e6f53d9
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 310fcc02
+  report: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-tiago-mujoco-2.json
+  sha256: 56599cbb2383f984079598d1c4bcb9d73339287ed5c7851b3eac1c1e6ee4c0d1
+  source_hashes: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02-2a7d4e1f.json
+  source_hashes_sha256: 2a7d4e1fbfe3f23920978c4248b5e11d8ff58017fdc622f5d834b5366e6f53d9
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 310fcc02
+  report: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-tiago-mujoco-3.json
+  sha256: 42384b6c4dacd8142954f4d36c71d83b382a885a7e9fb31e0128fedd992a434f
+  source_hashes: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02-2a7d4e1f.json
+  source_hashes_sha256: 2a7d4e1fbfe3f23920978c4248b5e11d8ff58017fdc622f5d834b5366e6f53d9
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 310fcc02
+  report: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-tiago-pybullet-1.json
+  sha256: 5846ab94f7cfc3657a5293995f5fd0b9bd18a3b79a065edfc06a8039452bbf8e
+  source_hashes: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02-b64fe066.json
+  source_hashes_sha256: b64fe06653c6ab8e27a9024c3efa87cb42f123b69ceb15370a61d21b5d3d2bbb
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 310fcc02
+  report: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-tiago-pybullet-2.json
+  sha256: 79c8e23b6af944d367ca9f680dcd0c4d1939dad90d1aa4fc3f2ebebe1ef62a35
+  source_hashes: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02-b64fe066.json
+  source_hashes_sha256: b64fe06653c6ab8e27a9024c3efa87cb42f123b69ceb15370a61d21b5d3d2bbb
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 310fcc02
+  report: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-tiago-pybullet-3.json
+  sha256: fc0dad53169a7b7673566d4419b51bf80eb9a5125e213a82deaaf543f30f20a2
+  source_hashes: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02-b64fe066.json
+  source_hashes_sha256: b64fe06653c6ab8e27a9024c3efa87cb42f123b69ceb15370a61d21b5d3d2bbb
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 310fcc02
+  report: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-tiago-isaac-1.json
+  sha256: 54b48cd6fead944afc4a8aa34425e7b44f778fca805362204887976cefe1aba6
+  source_hashes: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02-5be91a6e.json
+  source_hashes_sha256: 5be91a6e04bb6a2c930b9aa70fea27360bb1beec66f2cf85c25d40e3bd185fa1
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 310fcc02
+  report: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-tiago-isaac-2.json
+  sha256: 912db7d1ca9c63c6640cfee8976d606da755e17113c988227dc3d7ca4a1f1bf9
+  source_hashes: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02-5be91a6e.json
+  source_hashes_sha256: 5be91a6e04bb6a2c930b9aa70fea27360bb1beec66f2cf85c25d40e3bd185fa1
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered
+- robot_id: asset_pal_tiago
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: 310fcc02
+  report: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/nav-tiago-isaac-3.json
+  sha256: a2d90c5c8525ed9b8ffbc3de2689f729e7d75263913aca0d3647447da6f8a9d8
+  source_hashes: docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-310fcc02-5be91a6e.json
+  source_hashes_sha256: 5be91a6e04bb6a2c930b9aa70fea27360bb1beec66f2cf85c25d40e3bd185fa1
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Controller GoalLatchingRPP; later controller revisions are not covered

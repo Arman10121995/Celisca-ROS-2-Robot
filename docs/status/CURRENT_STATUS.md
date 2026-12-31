@@ -10,8 +10,13 @@
 - [B2 on nav_obstacle](evidence/v13-failing-cells-2026-12-26/README.md): 8 of 12 missions
   passed. On Isaac the planner ignored the robot's length near a wall. It now uses the
   real outline there; the Isaac repeat is queued.
-- [Support matrix](evidence/support-matrix-2026-12-26/README.md): 46 reports added, 1,618
-  records in 537 cells.
+- [Support matrix](evidence/support-matrix-2026-12-26/README.md): 65 reports added, 1,637
+  records in 537 cells. TIAGo now passes `nav_obstacle` on Isaac, 3/3.
+- [EVE on Isaac](evidence/r36-eve-2026-12-26/README.md): it stays upright after the friction
+  correction but still creeps, and failed its drive check and 3/3 missions. A solver comparison is queued.
+- [Multi-leg walking on open relief](evidence/r106-gait-terrain-2026-12-26/README.md): 11 of 24
+  cases passed. The hexapod and centipede were asked to turn faster than their stride allows; a
+  round at reachable rates is queued.
 
 - [Centipede seating](evidence/repeats-2026-12-29/README.md#centipede-foot-adjustment) now requests smaller unloaded foot adjustments. Both Gazebo [terrain repeats](evidence/repeats-2026-12-29/precision-dec31.json) passed acquisition and one goal. PyBullet stopped twice on inadequate support.
 
@@ -503,7 +508,7 @@ The Gazebo wrapper required SIGTERM.
 [Workcell results](evidence/r57-mesh-payload-2026-12-07/README.md#gazebo-fortress).
 
 December 26 release evidence. The support matrix has 537 robot, map, backend
-and task cells: 505 passed, 14 mixed, 17 failed and 1 not tested. It now
+and task cells: 506 passed, 14 mixed, 16 failed and 1 not tested. It now
 counts every run of a cell's newest round. The December 9 clean-container run at
 `41cd4d97` reproduced the golden comparison and observed Bumperbot missions
 on MuJoCo, Gazebo and Isaac. The seven measured tutorials explain each
