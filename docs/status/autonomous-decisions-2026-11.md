@@ -706,3 +706,4 @@ choices.
 | 12-31 | R9.1 | Treat UR5 and UR10 as BSD-3-Clause; keep Ginger and the PR2 as open questions | universal_robot added the text to `ur_description` in April 2025; the PR2 and Ginger packages still have only a `BSD` tag |
 | 12-31 | V13 | Husky's wheel slip of 0.001 becomes a Gazebo launch setting, not a change of its model | The installed model's checksum is part of its measured certificates on all four simulators, and only Gazebo needs the slip |
 | 12-31 | R3.6 | EVE runs Isaac physics at 240 Hz; other robots keep their rate | It is the simplest of seven settings that meets all three standing marks; more iterations alone made the robot worse |
+| 12-31 | R12 | The walking trainer gets an opt-in `--sticking-contacts` flag, off by default | Policies trained on creeping feet may rely on sliding; earlier runs stay reproducible, and the default waits for the before/after round |

@@ -105,7 +105,8 @@ def train(args):
                             randomization=Randomization(**randomization) if args.randomize else None,
                             terrain=args.terrain, roughness=args.roughness, obs_noise=args.obs_noise,
                             latency_s=args.latency_ms / 1000.0, height_scan=args.height_scan,
-                            riser_start=args.riser_start, slope_deg=args.slope_deg, physics=args.physics)
+                            riser_start=args.riser_start, slope_deg=args.slope_deg, physics=args.physics,
+                            sticking_contacts=args.sticking_contacts)
     tracking = {key: value for key, value in (('tracking_variance', args.tracking_variance),
                                               ('single_axis', args.single_axis),
                                               ('slow_share', args.slow_share)) if value is not None}
@@ -138,7 +139,7 @@ def train(args):
                iterations=args.iterations, learning_rate=args.learning_rate, desired_kl=args.desired_kl, entropy=args.entropy, seed=args.seed,
                episode_s=args.episode_s, randomize=bool(args.randomize), terrain=args.terrain,
                roughness=args.roughness, slope_deg=args.slope_deg, obs_noise=args.obs_noise, latency_ms=args.latency_ms, obs_dim=env.obs_dim, act_dim=env.act_dim, hidden=list(hidden),
-               height_scan=bool(args.height_scan), riser_start=args.riser_start,
+               height_scan=bool(args.height_scan), riser_start=args.riser_start, sticking_contacts=bool(args.sticking_contacts),
                name=name, revision=_revision(), template=env.template, policy_period_s=env.dt,
                init_onnx=args.init_onnx or None, init_std=init_std,
                rewards=dict(env.task.rewards), tracking_variance=env.task.tracking_variance, single_axis=env.task.single_axis,
@@ -241,7 +242,7 @@ def evaluate(args):
     policy = LeggedPolicy(contract, model_path=str(directory / 'policy.onnx'))
     env = LeggedTrainingEnv(robot, args.task, 1, seed=args.seed, threads=1, episode_s=1e9,
                             terrain=args.terrain, roughness=args.roughness, slope_deg=args.slope_deg,
-                            height_scan=contract.height_scan is not None)
+                            height_scan=contract.height_scan is not None, sticking_contacts=args.sticking_contacts)
     commands = [tuple(float(v) for v in item.split(',')) for item in args.commands.split(';') if item.strip()]
     phases = []
     for command in commands:
@@ -315,6 +316,8 @@ def main(argv=None):
     t.add_argument('--slope-deg', type=float, default=25.0, help='steepest grade of the slopes terrain')
     t.add_argument('--curriculum', action='store_true',
                    help='start easy: roughness grows over training; stairs and slopes as the robots keep up')
+    t.add_argument('--sticking-contacts', action='store_true',
+                   help='feet that do not creep down a slope (elliptic friction cone, impratio 10)')
     t.add_argument('--obs-noise', type=float, default=0.0, help='observation noise level (1: legged_gym)')
     t.add_argument('--latency-ms', type=float, default=0.0,
                    help='largest actuation delay, drawn per episode (at most one policy step)')
@@ -355,6 +358,7 @@ def main(argv=None):
     v.add_argument('--terrain', choices=('flat', 'rough', 'slopes', 'stairs'), default='flat')
     v.add_argument('--roughness', type=float, default=0.03)
     v.add_argument('--slope-deg', type=float, default=25.0)
+    v.add_argument('--sticking-contacts', action='store_true')
     v.add_argument('--out', default='')
     args = parser.parse_args(argv)
     if args.command == 'train':

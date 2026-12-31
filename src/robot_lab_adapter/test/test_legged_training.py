@@ -222,6 +222,17 @@ def test_go2_environment_shapes_feet_and_a_held_default_stance(go2_env):
     assert set(info['terms']) >= set(TASKS['stand'].rewards)
 
 
+def test_feet_only_get_the_sticking_contacts_when_asked(go2_env):
+    import mujoco
+    from robot_lab_adapter.legged_training import LeggedTrainingEnv, Randomization
+    pyramidal, elliptic = int(mujoco.mjtCone.mjCONE_PYRAMIDAL), int(mujoco.mjtCone.mjCONE_ELLIPTIC)
+    assert all((m.opt.cone, m.opt.impratio) == (pyramidal, 1.) for m in go2_env.models)
+    env = LeggedTrainingEnv('unitree_go2', 'stand', num_envs=2, seed=0, threads=1,
+                            randomization=Randomization(variants=2), sticking_contacts=True)
+    assert len(env.models) == 2
+    assert all((m.opt.cone, m.opt.impratio) == (elliptic, 10.) for m in env.models)
+
+
 def test_episodes_time_out_and_reset(go2_env):
     env = go2_env
     env.reset_all()

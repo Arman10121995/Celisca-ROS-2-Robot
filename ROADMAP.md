@@ -1991,7 +1991,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 
 **December 31:** the feet of walking robots creep downhill on MuJoCo with its default
 contacts. [Measurement, patch and rules](docs/status/evidence/r12-mujoco-foot-creep-2026-12-31/README.md);
-the before/after round is queued. At 0.4 m/s the B2 walks 0.26–0.30 m/s on
+the before/after round is queued. The trainer has the same contacts behind
+`--sticking-contacts` (off by default, no policy trained with it yet). At 0.4 m/s the B2 walks 0.26–0.30 m/s on
 the flat and stood still down a 20° plane; at the 0.5 m/s of its missions it walks about 0.4 m/s.
 
 - **State:** partial · **Priority:** I13

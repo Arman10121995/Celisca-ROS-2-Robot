@@ -210,6 +210,8 @@ class Randomization:
 # legged_gym's noise_scales, multiplied by the contract's observation scales.
 OBS_NOISE = dict(ang_vel=0.2, gravity_vec=0.05, dof_pos=0.01, dof_vel=1.5, height_scan=0.1)
 
+STICKING_IMPRATIO = 10.0       # robot_lab_mujoco.mujoco_spawner.GRASP_IMPRATIO
+
 TERRAIN_HALF_SIZE_M = 25.0
 TERRAIN_RESOLUTION_M = 0.1
 TERRAIN_FLAT_RADIUS_M = 1.0
@@ -465,7 +467,7 @@ class LeggedTrainingEnv:
     def __init__(self, robot, task='walk', num_envs=256, seed=0, threads=None, episode_s=20.0,
                  model_xml=None, randomization: Optional[Randomization] = None, terrain='flat',
                  roughness=0.03, obs_noise=0.0, latency_s=0.0, height_scan=False,
-                 riser_start=RISER_START_FRACTION, slope_deg=25.0, physics='mujoco'):
+                 riser_start=RISER_START_FRACTION, slope_deg=25.0, physics='mujoco', sticking_contacts=False):
         import mujoco
         self.mujoco = mujoco
         self.robot = robot
@@ -487,6 +489,11 @@ class LeggedTrainingEnv:
         xml, self.num_feet = add_foot_sensors(xml)
         self.model_xml = xml
         self.model = mujoco.MjModel.from_xml_string(xml)
+        if sticking_contacts:
+            # Loaded feet creep down a slope with MuJoCo's default contacts (up to 78 mm/s
+            # at 20 degrees); these are the bridge's grasping contacts (2026-12-31).
+            self.model.opt.cone = int(mujoco.mjtCone.mjCONE_ELLIPTIC)
+            self.model.opt.impratio = STICKING_IMPRATIO
         self.num_envs = int(num_envs)
         self.rng = np.random.default_rng(seed)
         self.heights = None

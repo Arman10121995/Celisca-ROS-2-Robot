@@ -34,7 +34,8 @@ December 31 Claude: **R5.7 the causes of the failed Panda and 2F-140 rounds are 
 - [Walking robots on MuJoCo hills](evidence/r12-mujoco-foot-creep-2026-12-31/README.md): their feet
   creep downhill, up to 58 mm/s for the Go2 above 20°, while odometry sees nothing. On a tilted plane stiffer
   contacts cut the standing creep of the A1, B2 and G1 from 13–48 to 1–4 mm/s. The change is a patch;
-  a before/after round with 26 hill missions is queued.
+  a before/after round with 26 hill missions is queued. The trainer offers the same contacts
+  as `--sticking-contacts`; no policy has been trained with them yet.
 - [Go2 on the flat obstacle map on Gazebo](evidence/v13-go2-gazebo-flat-2026-12-31/README.md): a 0.23 m
   localization error put the scanned obstacle on the goal, so no path was found. Replayed with the B2's
   localization settings for this room, the mean end error falls from 0.154 to 0.040 m. A before/after round is queued.
