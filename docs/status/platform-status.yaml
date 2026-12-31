@@ -2923,6 +2923,11 @@ tasks:
         local_bench_20261227: 'Codex. Six incomplete Display trials at d0f1c8f4 on nav_empty. No local registration. Updated identity checks, joint travel, welded-base contact filters and Ginger inertia. See docs/status/evidence/r36-local-arm-bench-2026-12-27/README.md.'
         local_bench_owner_20261226: 'Codex owns fixed-base simulation adapters for the already installed Ginger and Fetch. Keep assets local, original profiles unchanged and arm controls isolated until measured.'
         bench_20261229: 'Display nav_empty fixed-base GUI controls measured on Fetch MuJoCo and PyBullet plus Ginger on MuJoCo, PyBullet and Isaac. Isaac Fetch disabled after 0.3336 rad/s reverse against 0.3 request. See docs/status/evidence/r36-local-arm-bench-2026-12-27/README.md.'
+        local_recovery_20261231: >-
+          At 65470863 Gazebo Oomwoo charged 3/3 on celisca_floor_1_furniture rooms 5 then 4.
+          Coverage 95.0, 92.5 and 94.7 percent using a saved map and ideal labels. Dock errors under 5.1 cm.
+          GUI demo and steady-timer Gazebo F100 observation capture added at 38d0bf84, awaiting checks.
+        afternoon_20261231: 'Codex owns Oomwoo stall-local results and F100 paired feedback cadence.'
         repeats_20261231: >-
           Oomwoo charged twice in three room runs. Codex owns bounded stall recovery repeats.
           Centipede acquisition and one goal passed on Gazebo low and rough relief. PyBullet stopped on support twice.

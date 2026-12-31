@@ -42,11 +42,11 @@ December 31 Claude: **R5.7 the causes of the failed Panda and 2F-140 rounds are 
 - [Rear-steer car in the warehouse](evidence/v13-rear-steer-warehouse-2026-12-31/README.md): no tested
   planner or controller setting passes the narrow gap from more than half of the new starts. The cell stays failed.
 - [Oomwoo](evidence/repeats-2026-12-29/README.md#december-31-vacuum-timeout)
-  moved but timed out at 0.085× real time. All three [5 ms wall pushes](evidence/repeats-2026-12-29/step5-dec31.json) passed at median 0.426×. [The first room run](evidence/repeats-2026-12-29/rooms-dec31.json) cleaned 94.0% and finished charging. Run 2 stopped at 90.2% and run 3 charged at 92.6%. Bounded local stall recovery awaits new trials.
+  moved but timed out at 0.085× real time. All three [5 ms wall pushes](evidence/repeats-2026-12-29/step5-dec31.json) passed at median 0.426×. [The first room run](evidence/repeats-2026-12-29/rooms-dec31.json) cleaned 94.0% and finished charging. Run 2 stopped at 90.2% and run 3 charged at 92.6%. With bounded recovery, [all three repeats](evidence/repeats-2026-12-29/rooms-stall-local-dec31.json) charged at 92.5–95% coverage on the same room pair. The GUI demo awaits validation.
 - [TIAGo](evidence/r59-loaded-passage-2026-12-29/README.md#december-31-tiago-doorway)
   delivered and withdrew on MuJoCo with the finer grid. A second crossing passed but placement planning stopped. Two subsequent attempts aborted during carry, including the room-specific AMCL trial. The [next repeat](evidence/r59-loaded-passage-2026-12-29/costmap-tiago-mujoco.json) delivered and withdrew without warnings. The first candidate succeeded without an alternate elbow seed. The GUI lists five simulator-assisted doorway deliveries across TIAGo and Stretch 3.
 - [Gazebo F100](evidence/r143-pro630-f100-2026-11-20/README.md#december-31-gazebo-carry-timing)
-  lost contact after lifting. Display now ramps loaded drive commands in simulation time. Run 11 stopped before closing. Runs 12 and 13 lost contact during lift. Bounded grip adjustment alone did not resolve it. At 2000 Hz, run 14 timed out before closure on stale alignment samples.
+  lost contact after lifting. Display now ramps loaded drive commands in simulation time. Run 11 stopped before closing. Runs 12 and 13 lost contact during lift. Bounded grip adjustment alone did not resolve it. At 2000 Hz, run 14 timed out before closure on stale alignment samples. Run 15 is queued with paired observation ages and sampling between waypoints.
 
 ## December 30 follow-up
 

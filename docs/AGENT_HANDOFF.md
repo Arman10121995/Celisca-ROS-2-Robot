@@ -4,13 +4,13 @@ December 31. See [current results](status/CURRENT_STATUS.md). Check
 `systemctl --user list-units 'lab-dec31*'` and the physics lock before trials.
 Under `$ROBOT_LAB_RUNTIME_ROOT`, inspect the following in order.
 
-- Oomwoo charged 2/3. Inspect `dec30/stall-local` for the three new runs
-  after the local stall budget change. Use progress JSON only while recording.
-  After the runs exit, use
-  `python3 docs/status/evidence/repeats-2026-12-29/collect_rooms.py --stall-local`
-  to preserve the previous reports separately.
-- Gazebo F100 can 14 stopped before closing at 2000 Hz. Check paired object
-  and tool update intervals. Retain all freshness and contact guards.
+- Oomwoo charged in all three `dec30/stall-local` runs. The reports are
+  archived separately. No fourth no-motion retry was needed.
+- Check `lab-dec31-can15`, `dec30/f100e-gui-tests.log` (cleaning demo),
+  `dec30/f100e-tests.log` (manipulation) and `f100-laser-20261223/gz-can15`.
+  Once finished, run `python3 "$ROBOT_LAB_RUNTIME_ROOT/f100-laser-20261223/extract-room.py" gz-can15`.
+  Compare alignment_pair_ages_s to the 4.644 second window on run 14.
+  Check closure, lift, carry and release separately. Retain the freshness and contact guards.
 - The recorded MuJoCo TIAGo repeat passed with simulator-assisted docking.
   Compare future stops with `dec30/costmap/collision` on the SSD.
 - Centipede passed Gazebo low and rough relief in `dec30/precision`.
