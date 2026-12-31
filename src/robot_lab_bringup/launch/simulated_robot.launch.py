@@ -1008,6 +1008,9 @@ def _build_simulation_actions(context):
         _links = [_place["tool_body"]] + [j.find("child").get("link") for j in
                   _ET.fromstring(load_description(model_path)).findall("joint") if j.get("name") in _fingers]
         drive_args["trace_links"] = ",".join(_links)
+    if _launch_value(context, "simulator") == "isaac" and robot_config.get("isaac_physics_rate"):
+        # A heavy robot on a few hard contacts needs a finer step than the default 60 Hz.
+        drive_args["physics_rate"] = str(robot_config["isaac_physics_rate"])
     drive_type = str(drive_config.get("type", "diff"))
     # Localization runs in the robot's own root frame (base_footprint for
     # the wheeled bases, 'base' or 'pelvis' for legged and humanoid ones).

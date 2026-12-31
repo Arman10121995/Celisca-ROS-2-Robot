@@ -137,6 +137,18 @@ def test_isaac_localization_selects_the_robots_policy_and_its_physics_rate():
 
 
 @pytest.mark.integration
+def test_a_robot_without_a_policy_can_ask_for_its_own_physics_rate():
+    from robot_lab_utils.installed_assets import installed_profiles
+    robot = 'asset_halodi_eve_r3_drive'
+    if robot not in installed_profiles('robots'):
+        pytest.skip('installed EVE R3 required')
+    for simulator, mode, rate in (('isaac', 'display', '240'), ('isaac', 'nav', '240'), ('mujoco', 'nav', None)):
+        context, actions = _launch_actions(robot_model=robot, simulator=simulator, mode=mode,
+                                           allow_experimental_assets='true')
+        assert _simulator_arguments(context, actions).get('physics_rate') == rate
+
+
+@pytest.mark.integration
 def test_isaac_contact_settings_default_to_physx_and_can_be_set():
     context, actions = _launch_actions()
     arguments = _simulator_arguments(context, actions)

@@ -1222,6 +1222,10 @@ robots:
   # are so light (0.01-0.03 kg m^2) that at the stiffer gain MuJoCo's servo hit
   # the effort limit every step with the sign flipping, and the joint stood
   # still on average (measured 2026-12-26).
+  asset_halodi_eve_r3_drive:
+    # At 60 Hz the robot crept and turned while standing; at 240 Hz it stays within
+    # 0.02 m and 0.02 rad in 10 s (R3.6, 2026-12-31).
+    isaac_physics_rate: 240
   asset_pr2:
     type: arm
     features: [articulated_arm, joint_control]
