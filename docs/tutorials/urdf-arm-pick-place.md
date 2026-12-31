@@ -118,8 +118,9 @@ Besides the Panda, the profiles `asset_robotiq_fer`, `asset_umi_fer`,
 `asset_robotiq140_fer` and `asset_yumi` accept the four parts of these maps:
 `arm_pick_place_compound`, `arm_pick_place_compound_mesh`,
 `arm_pick_place_compound_arch` and `arm_pick_place_offset`. This is
-experimental: the plans were checked offline and the simulator rounds are
-[queued](../status/evidence/r57-compound-arms-2026-12-26/README.md).
+experimental: [27 of 32 rounds](../status/evidence/r57-compound-arms-2026-12-26/README.md)
+of ten moves passed. The 2F-140 lost arches on MuJoCo and PyBullet and off-centre
+parts on PyBullet, the YuMi lost both on Isaac. These five are being repeated.
 
 The camera variant uses the single red body rendered by these two
 backends. A round lid reveals the center of the post but gives no
