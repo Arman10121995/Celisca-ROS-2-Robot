@@ -1,0 +1,100 @@
+diff --git a/src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py b/src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py
+index 6409170..fd3ee5f 100644
+--- a/src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py
++++ b/src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py
+@@ -66,7 +66,7 @@ _CAMERA_NAME = "robot_lab_rgbd"
+ _PICKUP_CAMERA_NAME = "robot_lab_pickup_rgbd"
+ 
+ # TF is published by the EKF (odom→base_footprint), not by the simulator spawner.
+-GRASP_IMPRATIO = 10.0   # friction-to-normal impedance ratio for robots with grip_joints
++GRASP_IMPRATIO = 10.0   # friction-to-normal impedance ratio of _sticking_contacts
+ PAD_TIME_CONSTANT = 0.004  # s, contact time constant of the links in mujoco_firm_pads
+ 
+ 
+@@ -1373,6 +1373,17 @@ def _firm_pads(model, links):
+             model.geom_solmix[geom] = 1000.
+ 
+ 
++def _sticking_contacts(model):
++    """Contacts that hold a tangential load without creeping: elliptic friction cone, impratio 10.
++
++    With MuJoCo's default pyramidal cone and impratio 1 a 100 g block crept
++    1.7 mm/s down TIAGo's fingers (2026-11-17), and the standing feet of the
++    Go2, A1 and B2 crept 30-80 mm/s down a 20 degree slope (2026-12-31).
++    """
++    model.opt.cone = int(mujoco.mjtCone.mjCONE_ELLIPTIC)
++    model.opt.impratio = GRASP_IMPRATIO
++
++
+ def _soft_grip(model, contract, links):
+     """Keep a linkage gripper's servos below their force limit while they hold.
+ 
+@@ -2211,6 +2222,9 @@ class MuJoCoSpawner(Node):
+         if noslip_iterations >= 0:
+             self._model.opt.noslip_iterations = noslip_iterations
+             self.get_logger().info(f'MuJoCo NoSlip iterations: {noslip_iterations}')
++        if self._pd_command is not None:
++            # A walking policy: the feet have to stand still on a slope.
++            _sticking_contacts(self._model)
+         implicit_wheels = parse_drive_config(self.get_parameter('drive_config').value).get(
+             'mujoco_implicit_wheel_control', False)
+         if not isinstance(implicit_wheels, bool):
+@@ -2337,12 +2351,8 @@ class MuJoCoSpawner(Node):
+             # robot MJCF's <option> is not carried into a merged world.
+             self._model.opt.integrator = int(mujoco.mjtIntegrator.mjINT_IMPLICITFAST)
+             if articulation_contract.grip or articulation_contract.config.get('mujoco_grasp_contacts'):
+-                # A robot that holds objects: MuJoCo's grasping contacts
+-                # (elliptic cone, impratio 10). With the default pyramidal
+-                # cone a 100 g block crept 1.7 mm/s down TIAGo's fingers
+-                # at the 16 N source limit (2026-11-17).
+-                self._model.opt.cone = int(mujoco.mjtCone.mjCONE_ELLIPTIC)
+-                self._model.opt.impratio = GRASP_IMPRATIO
++                # A robot that holds objects.
++                _sticking_contacts(self._model)
+             pads = articulation_contract.config.get('mujoco_firm_pads', ())
+             _firm_pads(self._model, pads)
+             _soft_grip(self._model, articulation_contract, pads)
+diff --git b/src/robot_lab_mujoco/test/test_sticking_contacts.py b/src/robot_lab_mujoco/test/test_sticking_contacts.py
+new file mode 100644
+index 0000000..796c21a
+--- /dev/null
++++ b/src/robot_lab_mujoco/test/test_sticking_contacts.py
+@@ -0,0 +1,38 @@
++"""A foot on a slope stands still with the contacts the walking robots use."""
++import math
++from pathlib import Path
++import sys
++
++import pytest
++
++mujoco = pytest.importorskip('mujoco')
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'python'))
++from robot_lab_mujoco.mujoco_spawner import _sticking_contacts  # noqa: E402
++
++SLOPE = math.radians(20.)
++LOAD = 40.  # N on a light foot: its share of the robot's weight
++SCENE = f'''<mujoco><option timestep=".005" integrator="implicitfast"/><worldbody>
++<geom name="floor" type="plane" size="5 5 .1" euler="0 {math.degrees(SLOPE)} 0"/>
++<body name="foot" pos="0 0 .03" euler="0 {math.degrees(SLOPE)} 0"><freejoint/>
++  <geom type="box" size=".03 .03 .02" mass=".2"/></body>
++</worldbody></mujoco>'''
++
++
++def _creep(model):
++    """Speed along the slope once the box has settled, m/s."""
++    data = mujoco.MjData(model)
++    data.xfrc_applied[1, 2] = -LOAD
++    mujoco.mj_step(model, data, 400)
++    start = data.qpos[:3].copy()
++    mujoco.mj_step(model, data, 400)
++    return math.dist(start, data.qpos[:3]) / (400 * model.opt.timestep)
++
++
++def test_a_foot_on_a_slope_stops_creeping():
++    model = mujoco.MjModel.from_xml_string(SCENE)
++    before = _creep(model)
++    _sticking_contacts(model)
++    assert model.opt.cone == mujoco.mjtCone.mjCONE_ELLIPTIC
++    assert before > .01
++    assert _creep(model) < .2 * before

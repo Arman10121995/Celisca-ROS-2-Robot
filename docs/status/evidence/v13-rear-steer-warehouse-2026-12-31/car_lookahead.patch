@@ -1,0 +1,97 @@
+--- a/src/robot_lab_navigation/launch/navigation.launch.py
++++ b/src/robot_lab_navigation/launch/navigation.launch.py
+@@ -498,6 +498,16 @@
+     return {"footprint_padding": 0.05}
+ 
+ 
++def _own_follow_path_keys(overlay):
++    """FollowPath parameter names the robot's overlay sets itself."""
++    if not os.path.exists(overlay):
++        return set()
++    with open(overlay, encoding='utf-8') as stream:
++        config = yaml.safe_load(stream) or {}
++    follow = ((config.get('controller_server') or {}).get('ros__parameters') or {}).get('FollowPath') or {}
++    return {'FollowPath.' + key for key in follow}
++
++
+ def _dwb_profile_parameters(overlay, additional=(), *, motion_scale=1.0, bidirectional=False):
+     """Explicit robot limits take precedence over generated ROS parameter files."""
+     with open(overlay, encoding='utf-8') as stream:
+@@ -585,7 +595,14 @@
+         # generic plugin defaults.
+         parameters += overlay_params
+         parameters.append({"use_sim_time": use_sim_time})
+-        parameters.extend(_motion_model_overrides(exec_name, motion_model, global_planner_plugin, turning_radius))
++        motion_params = _motion_model_overrides(exec_name, motion_model, global_planner_plugin, turning_radius)
++        if motion_model == 'ackermann' and exec_name in _CONTROLLER_SERVERS:
++            # Launch dictionaries outrank the overlay, so a car's own path
++            # follower setting only counts when the shared one is left out.
++            own = _own_follow_path_keys(overlay)
++            motion_params = [{key: value for key, value in params.items() if key not in own}
++                             for params in motion_params]
++        parameters.extend(motion_params)
+         if exec_name in _CONTROLLER_SERVERS:
+             parameters.extend(dwb_params)
+         if exec_name == 'planner_server' and car_search_model != 'auto':
+--- a/src/robot_lab_navigation/config/robots/rear_steer_car.yaml
++++ b/src/robot_lab_navigation/config/robots/rear_steer_car.yaml
+@@ -10,6 +10,12 @@
+     # without turning on the spot.
+     general_goal_checker:
+       xy_goal_tolerance: 0.1
++    # 2026-12-31 (nav_warehouse, MuJoCo): with the cars' 0.6 m this one
++    # turned late beside the pallet and stopped with "collision ahead" until
++    # its recoveries ran out. The rear axle steers, so the tail swings out
++    # while the front still cuts the corner.
++    FollowPath:
++      lookahead_dist: 0.45
+ planner_server:
+   ros__parameters:
+     # 2026-10-19 (car course, MuJoCo and Gazebo): Hybrid-A*'s analytic
+--- a/src/robot_lab_bringup/test/test_wheel_navigation_contract.py
++++ b/src/robot_lab_bringup/test/test_wheel_navigation_contract.py
+@@ -59,7 +59,8 @@
+     assert controller['FollowPath']['rotate_to_heading_angular_vel'] <= 0.5
+ 
+ 
+-def _controller_parameters(robot, motion_model):
++def _controller_parameters(robot, motion_model, local_plugin='dwb_core::DWBLocalPlanner',
++                           global_plugin='nav2_smac_planner/SmacPlanner2D'):
+     """What the launch gives controller_server, in order: overlay paths, dicts and explicit parameters."""
+     from launch import LaunchContext
+     from launch_ros.actions import Node
+@@ -81,8 +82,7 @@
+             entity.execute(context)
+     context.launch_configurations.update(
+         robot_model=robot, motion_model=motion_model,
+-        local_planner_plugin='dwb_core::DWBLocalPlanner',
+-        global_planner_plugin='nav2_smac_planner/SmacPlanner2D')
++        local_planner_plugin=local_plugin, global_planner_plugin=global_plugin)
+     module._setup(context)
+     return captured['controller_server']
+ 
+@@ -197,3 +197,24 @@
+     params = module.CAR_PARAMS['controller_server']
+     assert params['FollowPath.lookahead_dist'] <= 1.25 * module.CAR_TURNING_RADIUS
+     assert params['FollowPath.min_lookahead_dist'] < params['FollowPath.lookahead_dist'] < params['FollowPath.max_lookahead_dist']
++
++
++@pytest.mark.parametrize('robot,lookahead', [
++    ('rear_steer_car', 0.45), ('ackermann_car', 0.6), ('anti_ackermann_car', 0.6)])
++def test_a_cars_own_lookahead_outranks_the_shared_one(robot, lookahead):
++    # A launch dictionary lands under /**, which outranks the overlay's node name.
++    from launch_ros.descriptions import Parameter
++    src = Path(__file__).resolve().parents[2]
++    own = yaml.safe_load((src/'robot_lab_navigation/config/robots'/(robot+'.yaml')).read_text())[
++        'controller_server']['ros__parameters'].get('FollowPath', {}).get('lookahead_dist')
++    explicit = {}
++    for parameter in _controller_parameters(
++            robot, 'ackermann', 'nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController',
++            'nav2_smac_planner/SmacPlannerHybrid'):
++        if isinstance(parameter, Parameter):
++            explicit[''.join(part.text for part in parameter.name)] = parameter.value
++        elif isinstance(parameter, dict):
++            explicit.update({''.join(getattr(part, 'text', part) for part in key): value
++                             for key, value in parameter.items()})
++    assert (own is None) == ('FollowPath.lookahead_dist' in explicit)
++    assert (own or explicit['FollowPath.lookahead_dist']) == lookahead

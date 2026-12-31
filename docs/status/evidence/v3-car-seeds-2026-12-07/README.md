@@ -67,6 +67,8 @@ the same, 1.85 m short.
 - The selector stays unchanged. A tolerance or a per-car radius would move
   every seeded goal already recorded.
 - The cell stays a failure, with this cause recorded.
+- December 31: other planner and controller settings were
+  [tried offline](../v13-rear-steer-warehouse-2026-12-31/README.md); none is adopted.
 
 ## Index and matrix
 

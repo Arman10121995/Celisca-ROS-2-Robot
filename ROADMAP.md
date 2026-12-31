@@ -1982,6 +1982,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 
 ### R12 — Legged policy training
 
+**December 31:** the feet of walking robots creep downhill on MuJoCo with its default
+contacts. [Measurement, patch and rules](docs/status/evidence/r12-mujoco-foot-creep-2026-12-31/README.md);
+the before/after round is queued. The B2 policy hardly moves below about 0.5 m/s.
+
 - **State:** partial · **Priority:** I13
 - **Have:**
   - The GUI Training page and `legged-train` (PPO, ONNX export) for Go2, A1 and B2.

@@ -28,6 +28,12 @@ December 31 Claude: **R5.7 the causes of the failed Panda and 2F-140 rounds are 
 
 - [Go2 r1](evidence/r12-slope-training-2026-12-26/README.md#december-31-go2-decision)
   improved stopping on both simulators but lost 11 hill successes. Keep the deployed policy.
+- [Walking robots on MuJoCo hills](evidence/r12-mujoco-foot-creep-2026-12-31/README.md): their feet
+  creep downhill, up to 58 mm/s for the Go2 above 20°, while odometry sees nothing. On a tilted plane stiffer
+  contacts cut the standing creep of the A1, B2 and G1 from 13–48 to 1–4 mm/s. The change is a patch;
+  a before/after round with 26 hill missions is queued.
+- [Rear-steer car in the warehouse](evidence/v13-rear-steer-warehouse-2026-12-31/README.md): no tested
+  planner or controller setting passes the narrow gap from more than half of the new starts. The cell stays failed.
 - [Oomwoo](evidence/repeats-2026-12-29/README.md#december-31-vacuum-timeout)
   moved but timed out at 0.085× real time. All three [5 ms wall pushes](evidence/repeats-2026-12-29/step5-dec31.json) passed at median 0.426×. [The first room run](evidence/repeats-2026-12-29/rooms-dec31.json) cleaned 94.0% and finished charging. Run 2 stopped at 90.2% and run 3 charged at 92.6%. Bounded local stall recovery awaits new trials.
 - [TIAGo](evidence/r59-loaded-passage-2026-12-29/README.md#december-31-tiago-doorway)
