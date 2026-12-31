@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+December 31 Claude: **R10.6 the hexapod and octopod now pass every relief case on all four simulators; the centipede passes 3 of 8.** The repeat asked only for turn rates that each robot's stride allows and passed 8 of 13 cases. By the newest run of each case, 19 of 24 pass. On 40 mm relief the centipede's right turn covers 0.43 to 0.50 of the command (limit 0.5) on MuJoCo, Gazebo and Isaac. On PyBullet too few of its feet carry load when it starts to walk, so it stops ([report](evidence/r106-gait-terrain-2026-12-26/README.md#second-round-december-31)).
+
 December 31 Claude: **V13 the B2 passes `nav_obstacle` on Isaac, 6/6.** Before, two of six missions were aborted about 0.5 m short of a goal near a wall, because the planner treated the 1.1 m long robot as a circle. It now plans forward curves with the robot's real outline, as on MuJoCo. The largest goal error was 0.234 m, against a limit of 0.25 m. The support matrix now has 509 of 537 cells passing ([report](evidence/v13-failing-cells-2026-12-26/README.md)).
 
 December 31 Claude: **V13/R3.6 the PR2 casters are confirmed; Husky on Gazebo and EVE on Isaac have a measured fix.** The PR2 passed 3/3 missions on MuJoCo too, so it passes on all three simulators ([report](evidence/r36-pr2-casters-2026-12-27/README.md)). On Gazebo a sideways wheel slip of 0.001 makes Husky turn about its centre at 0.15 rad/s, instead of drifting 0.25 m per radian; its speed ahead and in reverse stays the same ([report](evidence/v13-failing-cells-2026-12-26/README.md#husky-on-gazebo-turns-about-the-wrong-point)). On Isaac EVE stands still with physics at 240 instead of 60 Hz ([report](evidence/r36-eve-2026-12-26/README.md#solver-comparison)). Missions for both robots are queued, so neither counts as repaired yet.
@@ -24,9 +26,9 @@ December 31 Claude: **R5.7 the causes of the failed Panda and 2F-140 rounds are 
   records in 537 cells. Bumperbot now passes `simple_office` on all four simulators, 13/13. TIAGo now passes `nav_obstacle` on Isaac, 3/3.
 - [EVE on Isaac](evidence/r36-eve-2026-12-26/README.md): it stays upright after the friction
   correction but still creeps, and failed its drive check and 3/3 missions. With physics at 240 Hz it stands still; the full repeat is queued.
-- [Multi-leg walking on open relief](evidence/r106-gait-terrain-2026-12-26/README.md): 11 of 24
-  cases passed. The hexapod and centipede were asked to turn faster than their stride allows; a
-  round at reachable rates is queued.
+- [Multi-leg walking on open relief](evidence/r106-gait-terrain-2026-12-26/README.md): 19 of 24
+  cases pass by their newest run. The hexapod and octopod pass all theirs. The centipede passes 3 of 8:
+  it turns right too slowly on 40 mm relief and cannot start walking on PyBullet.
 
 - [Centipede seating](evidence/repeats-2026-12-29/README.md#centipede-foot-adjustment) now requests smaller unloaded foot adjustments. Both Gazebo [terrain repeats](evidence/repeats-2026-12-29/precision-dec31.json) passed acquisition and one goal. PyBullet stopped twice on inadequate support.
 

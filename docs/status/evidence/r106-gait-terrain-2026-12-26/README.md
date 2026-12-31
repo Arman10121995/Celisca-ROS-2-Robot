@@ -3,8 +3,11 @@
 Experimental. In the first round (December 27, revision `b6d5c871`) **11 of 24
 cases passed**. The octopod walks and the hexapod refuses the steep relief as it
 should. The hexapod and the centipede turned too slowly, mainly because the round
-asked for turn rates their gaits cannot reach. A second round at reachable rates
-is queued. The criteria below were fixed before the first run.
+asked for turn rates their gaits cannot reach. The
+[second round](#second-round-december-31) at reachable rates passed 8 of 13. By the
+newest run of each case, 19 of 24 pass: all eight of the hexapod, all eight of the
+octopod and three of the centipede's eight. The criteria below were fixed before
+the first run.
 
 | World | Relief | Robots |
 |---|---|---|
@@ -82,7 +85,7 @@ The gait has since gained a step that lowers unloaded feet before arming.
 **Centipede stops on 40 mm.** Gazebo and PyBullet stopped because the feet did
 not regain support within 10 s. Isaac stopped because a foot kept slipping.
 
-## Second round (queued)
+## Second round, December 31
 
 [run_turns.sh](run_turns.sh) was written before any of its results. It repeats
 the failed robots and maps with the same pass marks. Three things change:
@@ -94,6 +97,32 @@ the failed robots and maps with the same pass marks. Three things change:
 
 It has 13 cases, one run each: the hexapod on 8 mm and the centipede on 8 and
 40 mm on all four simulators, and the octopod on 40 mm on PyBullet. Every run counts.
+
+**8 of 13 passed** (revision `73144da0`, [reports](results-turns/)). Each entry is
+the share of the command that the body covered: forward / left / right.
+
+| Case | MuJoCo | PyBullet | Gazebo | Isaac |
+|---|---|---|---|---|
+| Hexapod, 8 mm | 0.89 / 0.85 / 0.83 | 0.85 / 0.93 / 0.82 | 0.82 / 0.78 / 0.75 | 0.84 / 0.80 / 0.79 |
+| Centipede, 8 mm | 0.97 / 0.62 / 0.61 | **stopped, forward** | 0.97 / 0.71 / 0.68 | 0.96 / 0.66 / 0.70 |
+| Centipede, 40 mm | 0.97 / 0.70 / **0.499** | **stopped, forward** | 0.96 / 0.88 / **0.43** | 0.96 / 0.78 / **0.47** |
+| Octopod, 40 mm | not repeated | 0.72 / 0.71 / 0.72 | not repeated | not repeated |
+
+In every completed case the tilt stayed at or below 0.025 rad and the robot moved
+at most 0.002 m after the stop.
+
+- **The hexapod now passes everywhere**, so the turn rate was the whole problem.
+- **The centipede turns right too slowly on 40 mm**, on all three simulators that
+  finished. The left turn before it passed each time. MuJoCo missed the limit of
+  0.5 by 0.001, and that counts as a failure. Because the three simulators agree,
+  the cause is more likely the gait on this patch of ground than one physics
+  engine. It has not been traced. On Isaac a slipping foot also caused one pause,
+  after which the robot walks at half speed for 3 s.
+- **On PyBullet the centipede cannot start walking.** It arms, but within 0.6 s
+  too few feet carry load. It recovers and tries again, three times, and then
+  stops as designed. This happens on 8 mm as well, so the height of the relief is
+  not the cause. The same stop appears in the
+  [saved-map repeats](../repeats-2026-12-29/README.md#centipede-foot-adjustment).
 
 ## Reproduce
 
