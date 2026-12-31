@@ -1350,6 +1350,12 @@ class PyBulletSpawner(Node):
             gear_erp = self._articulation.contract.config.get('pybullet_gear_erp', .1)
             if type(gear_erp) not in (int, float) or not 0. < gear_erp <= 1.:
                 raise ValueError('pybullet_gear_erp must be a finite number in (0, 1]')
+            # Finger couplings need more than Bullet's 50 iterations to stay together under a part's weight.
+            solver = bullet_contact_parameters({
+                'pybullet_solver_iterations': self._articulation.contract.config.get('pybullet_solver_iterations')})
+            if solver:
+                p.setPhysicsEngineParameter(**solver)
+                self.get_logger().info('PyBullet solver iterations: %d' % p.getPhysicsEngineParameters()['numSolverIterations'])
             named_pads = self._articulation.contract.config.get('grip_contact_geoms')
             if named_pads:
                 from robot_lab_pybullet.grip_contacts import GripContacts

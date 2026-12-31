@@ -57,8 +57,36 @@ with the friction than without it is not explained; each round is a single seed.
 
 The hand-only check above missed this because it held a 40 mm, 50 g box and drove only one joint.
 
+## What closes the gap
+
+[coupling_probe.py](coupling_probe.py) holds the real 100 mm, 200 g box and the cube in the hand
+alone, with the arm's own finger motors, and sways them at 0.2 g
+([output](coupling-probe.txt)). It reproduces the lean: 2 degrees per pad, with only the top edge
+touching. The lean and grip force below are for the box.
+
+| Setting | Lean, left and right | Grip force | Contact |
+|---|---|---|---|
+| As in the round, 50 solver iterations | 1.95°, 2.05° | 13 N | top edge |
+| Follower motors held to the driving joint's force limit | 1.95°, 2.05° | 13 N | top edge |
+| 200 iterations | 1.49°, 1.87° | 52 N | top edge |
+| **1000 iterations** | **0.75°, 0.85°** | **160 N** | **both edges** |
+| 960 Hz physics, 50 iterations | 0.76°, 0.95° | 101 N | both edges |
+
+- **The solver stops too early.** Bullet's default 50 iterations do not bring the coupled finger
+  joints and the contacts into agreement. More iterations or smaller steps more than halve the lean and
+  grip the box along its whole height.
+- **The follower motors are not the cause.** Limiting them changed nothing.
+- **Softer couplings are worse.** At 0.1 instead of 0.9 the box fell out.
+- Without the pad friction the box turned by 59 degrees, so the friction stays.
+
 ## Next
 
-[coupling_probe.py](coupling_probe.py) holds the real 100 mm, 200 g box with the arm's own finger
-motors and tries stiffer couplings and finer solver settings. It is queued. The friction stays in
-the overlay until that is settled, because it fixed the off-centre part.
+[solver_iterations.patch](solver_iterations.patch) sets 1000 iterations for this arm only.
+[run_solver.sh](run_solver.sh), queued, repeats all five tasks with seeds 1 and 2 and checks the
+count in the simulator's own log. Rules, fixed before any result:
+
+1. The limits stay: 10 mm and 5 degrees, 10 of 10 moves, 20 of 20 with the camera.
+2. The setting stays only if box and arch together place more than the 15 of 20 above with seed 1
+   and the cube and the off-centre part still pass with seed 1.
+3. A task counts as solved only if both seeds pass.
+4. Every run counts.

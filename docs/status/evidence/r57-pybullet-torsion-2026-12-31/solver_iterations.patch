@@ -1,0 +1,11 @@
+--- a/src/robot_lab_robots/config/installed_overlays.yaml	2026-12-31 23:25:56.967875798 +0100
++++ b/src/robot_lab_robots/config/installed_overlays.yaml	2026-12-31 23:25:56.971876008 +0100
+@@ -1503,6 +1503,8 @@
+       # The 2F-140 hand bench's value. The default .1 let the six finger
+       # joints drift 19-22 mrad apart around a part.
+       pybullet_gear_erp: 0.9
++      # At Bullet's default 50 the inner fingers opened 2-4 degrees past their coupling under a part.
++      pybullet_solver_iterations: 1000
+       gazebo_smooth_servo: true
+       # As for the 2F-85; here the cube swung up to 52 degrees and was dropped.
+       gazebo_grip_torsion: 0.005
