@@ -389,3 +389,23 @@ The [revision and policy hash](hill-missions-go2-r1/revision.txt) and
 
 The deployed policy exceeded the 0.020 m/s Stop threshold in one phase per
 simulator. r1 improved stopping but completed only two of sixteen hill routes.
+
+## Routes over gentler ground (December 31)
+
+The navigation map knows only free ground and slopes above its limit. The G1
+slips on Isaac on a 17–22° rise of the 25° map (seed 2, 3/3 missions aborted), so
+costs that grow with the slope were tried offline. [graded_routes.py](graded_routes.py)
+plans the 26 recorded hill missions with Nav2-like step costs. It treats the robot
+as a point with its inflation and ignores turning radius.
+
+| Map | Costs | Total route | On ground above 15° | Mean of each route's steepest point |
+|---|---|---:|---:|---:|
+| 25°, 17 missions | free or blocked | 246.8 m | 24.7 m | 18.1° |
+| 25°, 17 missions | rising from 8° to 25° | 244.9 m | 21.8 m | 18.1° |
+| 25°, 17 missions | rising from 5° to 20° | 243.5 m | 25.6 m | 18.7° |
+| 15°, 9 missions | free or blocked | 157.0 m | 0 | 11.7° |
+| 15°, 9 missions | rising from 8° to 25° | 156.6 m | 0 | 11.6° |
+
+The goals lie behind steep rises, so there is little to choose. The G1's failing
+mission still climbs 21° to its first goal. Graded costs are not built. The G1
+stays on the 15° map, as the tutorial says.
