@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+December 31 Claude: **R5.7 two more grip repairs are in code; their repeats are queued.** On PyBullet parts twisted in the Robotiq 2F-140, because that engine has no friction against twisting by default. With the new setting the worst turn in a hand-only check fell from 90 to 4.6 degrees ([check and round](evidence/r57-pybullet-torsion-2026-12-31/README.md)). On Isaac parts slid about 10 mm down the YuMi's fingers in every lift of the offset part and the arch. Its finger pads now collide as boxes, which has not run in a simulator yet ([cause and round](evidence/r57-yumi-isaac-2026-12-31/README.md)).
+
 December 31 Claude: **R5.7 the causes of the failed Panda and 2F-140 rounds are found and corrected in code; the repeat is queued.** The Panda pushed a placed cube on its straight way Home, and its planner did not try a second grasp when the first one could not be placed. On Gazebo parts swung in the 2F-140 because the physics engine has no friction against twisting. The arm panel has a new option **Return Home afterwards**. Nothing of this has run in a simulator yet ([causes, changes and limits](evidence/r57-arm-repairs-2026-12-31/README.md)).
 
 ## December 31 review

@@ -187,7 +187,7 @@ def box_collisions(urdf_text, links, resolve_mesh=lambda uri: uri):
 
     A flat pad cut into dozens of triangles gives DART a contact point for
     each, and one grasp then slows Gazebo until the arm's feedback is stale
-    (the YuMi, ``gazebo_box_collisions``). Boxes are aligned with the mesh, so
+    (the YuMi, ``gazebo_box_collisions``; Isaac: ``isaac_box_collisions``). Boxes are aligned with the mesh, so
     a pad lying in a mesh plane stays where it is. Visuals are untouched.
     """
     if not links:
@@ -199,12 +199,12 @@ def box_collisions(urdf_text, links, resolve_mesh=lambda uri: uri):
         link = next((link for link in root.findall('link') if link.get('name') == name), None)
         meshes = [] if link is None else [c for c in link.findall('collision') if c.find('geometry/mesh') is not None]
         if not meshes:
-            raise ValueError('gazebo_box_collisions: %s has no mesh collision' % name)
+            raise ValueError('box collisions: %s has no mesh collision' % name)
         for collision in meshes:
             geometry = collision.find('geometry')
             points = np.asarray(_local_points(geometry, resolve_mesh)[0], dtype=float)
             if not len(points):
-                raise ValueError('gazebo_box_collisions: cannot read the mesh of %s' % name)
+                raise ValueError('box collisions: cannot read the mesh of %s' % name)
             low, high = points.min(axis=0), points.max(axis=0)
             position, quaternion = _origin(collision)
             centre = np.add(position, rotate(tuple((low + high) / 2.), quaternion))

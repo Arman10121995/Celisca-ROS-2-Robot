@@ -286,6 +286,21 @@ def _usd_names(urdf_text, joints):
     return ET.tostring(root, encoding="unicode"), names
 
 
+def _box_collisions(config, urdf, names):
+    """The import copy with the links of ``isaac_box_collisions`` colliding as their bounding boxes.
+
+    PhysX cooks a mesh to a convex hull of at most 64 vertices. A rounded finger
+    has far more (the YuMi 588), so its flat pad loses its corners and the part
+    slides and turns in the hand (2026-12-31).
+    """
+    links = config.get('isaac_box_collisions', [])
+    if not isinstance(links, list) or not all(isinstance(name, str) for name in links):
+        raise ValueError('isaac_box_collisions must list link names')
+    from robot_lab_utils.gazebo_display import box_collisions
+    return box_collisions(urdf, [names.get(name, name) for name in links],
+                          lambda uri: uri[7:] if uri.startswith('file://') else uri)
+
+
 def _renamed(value, names):
     """A JSON value with every key and string that is in ``names`` replaced."""
     if not names:
@@ -1098,6 +1113,7 @@ class IsaacSpawner(Node):
                 self._articulation_loads = gravity_loads(urdf, self._articulation.contract)
                 import_urdf, self._usd_names = _usd_names(urdf, contract.joints)
                 self._source_names = {new: name for name, new in self._usd_names.items()}
+                import_urdf = _box_collisions(config, import_urdf, self._usd_names)
             # Odometry child frame: the description's root link (was fixed to
             # base_footprint, which most non-wheeled robots do not have).
             self._base_frame = urdf_link_frames(urdf)[1] or "base_footprint"

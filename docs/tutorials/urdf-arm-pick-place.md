@@ -283,7 +283,20 @@ gazebo_grip_pads:
 ```
 
 One gripper of this kind per robot is supported. On
-MuJoCo, `mujoco_firm_pads` does the same job.
+MuJoCo, `mujoco_firm_pads` does the same job. PyBullet has no torsional friction
+either. Name the pads and the same length there:
+
+```yaml
+pybullet_grip_pads:
+  links: [robotiq_140_left_inner_finger, robotiq_140_right_inner_finger]
+  torsion: 0.005
+```
+
+**Finely meshed fingers on Isaac.** Isaac keeps at most 64 corners of a convex
+collision shape, which can round off a flat pad. `isaac_box_collisions: [link, ...]`
+lets the named links collide as the box around their mesh, as
+`gazebo_box_collisions` does on Gazebo. The YuMi's fingers use it; its
+[round](../status/evidence/r57-yumi-isaac-2026-12-31/README.md) is queued.
 
 **Fingers that press into the part.** On Gazebo each finger joint may use the
 full effort limit of its source URDF. The 2F-140's is 1000 N·m, and its pads

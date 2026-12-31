@@ -1,5 +1,6 @@
-"""Measure free-object contact on two named URDF pads in PyBullet."""
+"""Set up and measure free-object contact on a gripper's two pads in PyBullet."""
 
+import math
 import xml.etree.ElementTree as ET
 from urllib.parse import unquote
 
@@ -12,6 +13,22 @@ from robot_lab_utils.urdf_contact import pad_centers
 # Allow for the convex contact margin when comparing the point on the robot
 # with the source pad's bounds.
 PAD_POINT_MARGIN_M = 0.0015
+
+
+def set_grip_friction(bullet, body, links, settings):
+    """Give two pad links torsional friction, which Bullet leaves at zero.
+
+    ``torsion`` is in metres: times the finger force and the part's friction
+    coefficient, it is the moment that keeps a part from swinging in the hand.
+    """
+    names, torsion = (settings.get('links'), settings.get('torsion')) if isinstance(settings, dict) else (None, None)
+    if (not isinstance(names, list) or len(names) != 2 or not all(isinstance(name, str) for name in names)
+            or len(set(names)) != 2 or any(links.get(name, -1) < 0 for name in names)):
+        raise ValueError('pybullet_grip_pads needs two distinct articulated links')
+    if type(torsion) not in (int, float) or not math.isfinite(torsion) or torsion <= 0.:
+        raise ValueError('pybullet_grip_pads needs a positive torsion in metres')
+    for name in names:
+        bullet.changeDynamics(body, links[name], spinningFriction=float(torsion))
 
 
 class GripContacts:

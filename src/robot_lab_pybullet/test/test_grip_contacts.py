@@ -2,7 +2,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from robot_lab_pybullet.grip_contacts import GripContacts
+from robot_lab_pybullet.grip_contacts import GripContacts, set_grip_friction
 
 
 def test_force_reader_distinguishes_pad_points_from_the_same_links_hull(tmp_path):
@@ -52,3 +52,54 @@ def test_force_reader_distinguishes_pad_points_from_the_same_links_hull(tmp_path
     plant.getContactPoints.return_value.append(contact(8, 3, (1.001, 2.008, .5), 6.))
     center = reader.measure({'block': 8}, 3.6)['pad_center_m']['block']['right']
     assert center == pytest.approx([.001, .006, 0.], abs=1e-6)
+
+
+def _swing_after_pinch(settings):
+    """Pinch a bar 3 cm beside its centre of mass and return how far it turns about the closing axis."""
+    bullet = pytest.importorskip('pybullet')
+    client = bullet.connect(bullet.DIRECT)
+    try:
+        bullet.setGravity(0., 0., -9.81)
+        bullet.setTimeStep(1. / 240.)
+        # Round pads: tilted or curved fingertips touch at one point, where only torsional friction resists turning.
+        pad = bullet.createCollisionShape(bullet.GEOM_SPHERE, radius=.01)
+        # The pad links slide along y towards the bar from a fixed base.
+        gripper = bullet.createMultiBody(
+            0., basePosition=(0., 0., 1.), linkMasses=[.1, .1], linkCollisionShapeIndices=[pad, pad],
+            linkVisualShapeIndices=[-1, -1], linkPositions=[(0., .0305, 0.), (0., -.0305, 0.)],
+            linkOrientations=[(0., 0., 0., 1.)] * 2, linkInertialFramePositions=[(0., 0., 0.)] * 2,
+            linkInertialFrameOrientations=[(0., 0., 0., 1.)] * 2, linkParentIndices=[0, 0],
+            linkJointTypes=[bullet.JOINT_PRISMATIC] * 2, linkJointAxis=[(0., -1., 0.), (0., 1., 0.)])
+        for link in (0, 1):
+            bullet.changeDynamics(gripper, link, lateralFriction=1.)
+            bullet.setJointMotorControl2(gripper, link, bullet.VELOCITY_CONTROL, targetVelocity=.05, force=20.)
+        if settings:
+            set_grip_friction(bullet, gripper, {'left': 0, 'right': 1}, settings)
+        bar = bullet.createMultiBody(
+            .1, bullet.createCollisionShape(bullet.GEOM_BOX, halfExtents=(.06, .02, .01)), basePosition=(.03, 0., 1.))
+        bullet.changeDynamics(bar, -1, lateralFriction=1., frictionAnchor=True)
+        for _ in range(240):
+            bullet.stepSimulation()
+        position, orientation = bullet.getBasePositionAndOrientation(bar)
+        return position[2] - 1., abs(bullet.getEulerFromQuaternion(orientation)[1])
+    finally:
+        bullet.disconnect(client)
+
+
+def test_grip_torsion_stops_a_part_swinging_about_the_closing_axis():
+    _, free = _swing_after_pinch(None)
+    drop, held = _swing_after_pinch({'links': ['left', 'right'], 'torsion': .005})
+    assert free > .3
+    assert held < .05 and abs(drop) < .003
+
+
+@pytest.mark.parametrize('settings', [
+    None, {}, {'links': ['left', 'right']}, {'links': ['left', 'left'], 'torsion': .005},
+    {'links': ['left', 'missing'], 'torsion': .005}, {'links': ['left', 'base'], 'torsion': .005},
+    {'links': 'lr', 'torsion': .005}, {'links': ['left', 'right'], 'torsion': 0.},
+    {'links': ['left', 'right'], 'torsion': True}, {'links': ['left', 'right'], 'torsion': float('nan')}])
+def test_grip_friction_refuses_incomplete_settings(settings):
+    plant = Mock()
+    with pytest.raises(ValueError, match='pybullet_grip_pads'):
+        set_grip_friction(plant, 4, {'left': 0, 'right': 1, 'base': -1}, settings)
+    plant.changeDynamics.assert_not_called()

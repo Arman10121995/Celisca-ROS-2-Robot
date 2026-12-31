@@ -783,6 +783,9 @@ robots:
       mujoco_firm_pads: [gripper_r_finger_r, gripper_r_finger_l, gripper_l_finger_r, gripper_l_finger_l]
       # 1190 triangles per finger; the flat pad alone has 62.
       gazebo_box_collisions: [gripper_r_finger_r, gripper_r_finger_l, gripper_l_finger_r, gripper_l_finger_l]
+      # The convex hull has 588 vertices, PhysX keeps 64: parts slid 10 mm down
+      # the fingers on every lift and turned up to 31 degrees.
+      isaac_box_collisions: [gripper_r_finger_r, gripper_r_finger_l, gripper_l_finger_r, gripper_l_finger_l]
       # The convex hull of the concave torso encloses both shoulders.
       mujoco_base_contact_exclusions: [yumi_link_1_r, yumi_link_2_r, yumi_link_1_l, yumi_link_2_l]
       joints:
@@ -1496,6 +1499,11 @@ robots:
         robotiq_140_left_inner_finger_joint: 0.001
         robotiq_140_right_inner_finger_joint: 0.001
       mujoco_stiff_couplings: true
+      # Bullet has no torsional friction either: in the hand alone a held box turned 90 degrees
+      # at 0.3 g without this and 0.2 degrees with it.
+      pybullet_grip_pads:
+        links: [robotiq_140_left_inner_finger, robotiq_140_right_inner_finger]
+        torsion: 0.005
       # Knuckle angle (rad) and gap between the pads (m); they meet at 0.7.
       grip_aperture:
         robotiq_140_finger_joint:

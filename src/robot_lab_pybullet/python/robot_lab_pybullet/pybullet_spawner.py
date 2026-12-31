@@ -1357,6 +1357,10 @@ class PyBulletSpawner(Node):
                 self._articulation.grip_contacts = lambda: pads.measure(self._free_bodies, self._sim_t)
                 for link in pads.pads:
                     p.changeDynamics(self._robot_id, link, frictionAnchor=True)
+            if 'pybullet_grip_pads' in self._articulation.contract.config:
+                from robot_lab_pybullet.grip_contacts import set_grip_friction
+                set_grip_friction(p, self._robot_id, self._link_idx,
+                                  self._articulation.contract.config['pybullet_grip_pads'])
             if set(self._articulation.contract.joints) & set(self._drive.wheel_joints):
                 raise ValueError('Articulation cannot own drive wheels')
             # Joints whose range excludes 0, or every joint with spawn_at_home, start at their home (contract).

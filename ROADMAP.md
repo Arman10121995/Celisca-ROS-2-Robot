@@ -707,6 +707,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   - 2026-12-31: repairs for the Panda and 2F-140 failures (implemented, repeat queued). The arm can return Home around the
     placed object (`return_home`, GUI option), the planner tries another grasp when an object cannot be placed with the first,
     and Gazebo's grip friction also works for turning fingers ([causes and limits](docs/status/evidence/r57-arm-repairs-2026-12-31/README.md));
+  - 2026-12-31: two more grip repairs (implemented, repeats queued): friction against twisting for the 2F-140 on PyBullet
+    ([hand check](docs/status/evidence/r57-pybullet-torsion-2026-12-31/README.md)) and box-shaped finger pads for the YuMi on Isaac
+    ([cause](docs/status/evidence/r57-yumi-isaac-2026-12-31/README.md));
   - 2026-12-26: the same four arms besides the Panda accept the stepped, mesh-foot, arch and off-centre parts
     (implemented, experimental, 27/32 rounds passed). Offline plans passed 80 of 80
     ([criteria](docs/status/evidence/r57-compound-arms-2026-12-26/README.md));
