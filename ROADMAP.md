@@ -715,8 +715,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     tasks passed (off-centre part and arch 8/10 to 10/10, cube 10/10, camera 19/20 as before)
     ([results](docs/status/evidence/r57-yumi-isaac-2026-12-31/README.md));
   - 2026-12-31: the overhead camera misjudges the turn of the 4 cm cube, by up to 4° on MuJoCo and 13° on Isaac.
-    That caused the YuMi's failed camera moves. A better estimate is prepared (1.0° to 0.3° mean error on drawn images); six
-    camera tasks are queued ([cause and rules](docs/status/evidence/r57-camera-heading-2026-12-31/README.md));
+    That caused the YuMi's failed camera moves. With a better estimate (2027-01-01) all six repeat tasks placed 20 of 20 cubes,
+    the YuMi on Isaac with two seeds. On Isaac single headings are still up to 5.7° off ([cause and results](docs/status/evidence/r57-camera-heading-2026-12-31/README.md));
   - 2026-12-31: a softer grip for both Robotiq hands on MuJoCo (experimental, 8 of 9 cases passed). The finger motors sat at
     their torque limit and light parts crept up the 2F-85's pads. The 2F-85 passed all four cases and its parts shift at most
     1.3 mm instead of 14.5 mm. The 2F-140 placed the arch 10/10 (before 8/10) but the cube 9/10: one move was refused before

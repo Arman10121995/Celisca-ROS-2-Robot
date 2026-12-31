@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+January 1 Claude: **R5.7 the YuMi's camera task on Isaac is solved.** The overhead camera now reads the turn of the small cube from all its pixels instead of a few corners. All six repeat tasks placed 20 of 20 cubes, at most 1.9 mm and 1.6° off. 19 of the 20 camera rounds now pass; the 2F-140 on PyBullet is left, and its repeat is queued. On Isaac the camera still misjudged two turns by about 5°, which the closing gripper corrected ([results](evidence/r57-camera-heading-2026-12-31/README.md)).
+
 December 31 Claude: **R5.7 why the 2F-140's pads lean on PyBullet is known, and a fix is queued.** The engine's default of 50 solver iterations is too few to keep the coupled finger joints together under a part. With 1000 iterations the hand alone leans about 0.8° instead of 2° and grips the 100 mm box along its whole height. Ten arm runs, five tasks with two seeds each, will decide whether the setting stays ([cause and rules](evidence/r57-pybullet-torsion-2026-12-31/README.md)).
 
 December 31 Claude: **R3.6 EVE R3 now passes all its checks on Isaac.** With physics at 240 instead of 60 Hz, all 19 joints pass the arm screen, it drives at 0.161 of 0.16 m/s, and it passes 3 of 3 missions with goal errors up to 0.096 m (limit 0.25 m). On December 27 it had failed all three checks. The cost is speed: Isaac runs at about 0.19 times real time in the drive check, before 0.61. Two cells of the support matrix change from failed to passed ([results](evidence/r36-eve-2026-12-26/README.md#isaac-at-240-hz-december-31-all-checks-passed)).

@@ -67,11 +67,11 @@ The camera sees the pickup table only. So the arm grasps from the camera's
 estimate there, and brings the cube back using simulator truth. The arm goes
 Home after each move, so that it does not block the view. [14 of 20 rounds](../status/evidence/r57-camera-arms-2026-12-26/README.md)
 with the 2F-85, UMI, 2F-140, YuMi and Panda passed on the four simulators. After
-[repairs](../status/evidence/r57-arm-repairs-2026-12-31/README.md) 18 of 20 pass;
-the 2F-140 on PyBullet and the YuMi on Isaac each missed one of 20 moves again.
-The YuMi's miss came from the camera: it can misjudge the turn of the small cube
-by up to 13°. A [fix](../status/evidence/r57-camera-heading-2026-12-31/README.md)
-is queued for testing.
+[repairs](../status/evidence/r57-arm-repairs-2026-12-31/README.md) and a
+[better heading estimate](../status/evidence/r57-camera-heading-2026-12-31/README.md)
+19 of 20 pass; the 2F-140 on PyBullet missed one of 20 moves again. On Isaac the
+camera can still misjudge the turn of the small cube by up to 6°. The closing
+gripper has corrected that so far.
 
 To plan every move from the camera, choose the map variant **Cube, camera over
 both tables** (`arm_pick_place_two_view`) and add `--camera-both-ways`.

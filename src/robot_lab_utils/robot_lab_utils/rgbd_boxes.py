@@ -142,6 +142,7 @@ def estimate_primitive(rgb,depth,k,distortion,world_from_camera,binding,*,held=F
         rgb = cv2.medianBlur(rgb, 3)
     hsv=cv2.cvtColor(rgb,cv2.COLOR_RGB2HSV)
     mask=cv2.inRange(hsv,np.asarray(binding['hsv_low'],dtype=np.uint8),np.asarray(binding['hsv_high'],dtype=np.uint8))
+    coloured=mask
     mask=cv2.morphologyEx(mask,cv2.MORPH_OPEN,np.ones((3,3),dtype=np.uint8))
     count,labels,stats,_=cv2.connectedComponentsWithStats(mask)
     candidates=[i for i in range(1,count) if stats[i,cv2.CC_STAT_AREA]>=80]
@@ -194,6 +195,16 @@ def estimate_primitive(rgb,depth,k,distortion,world_from_camera,binding,*,held=F
                 raise
             centre, observed, yaw, symmetry, hidden = _complete_held_top(
                 top, known, depth, k, distortion, world, band)
+        if symmetry == 4 and not held and 'foot_collision' not in binding:
+            # The opening above removes speckle but also trims the corners.
+            # Give the target back its own border pixels for the heading.
+            whole = (coloured > 0) & (cv2.dilate((labels == label).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0)
+            whole &= np.isfinite(depth) & (depth >= .08) & (depth <= 3.)
+            ys, xs = np.nonzero(whole)
+            rays = cv2.undistortPoints(np.column_stack((xs, ys)).astype(float).reshape(-1, 1, 2), k, distortion)
+            face = (np.column_stack((rays.reshape(-1, 2), np.ones(len(xs)))) * depth[ys, xs].astype(float)[:, None]
+                    ) @ world[:3, :3].T + world[:3, 3]
+            yaw = _square_heading(face[np.abs(face[:, 2] - np.median(top[:, 2])) <= band, :2])
         shape, description = 'box', 'Known-size upright colored box'
     position = [float(centre[0]), float(centre[1]), float(np.median(top[:, 2]) - known[2] / 2)]
     pixel_bound = float(np.max(values) / min(k[0, 0], k[1, 1]))
@@ -243,6 +254,18 @@ def _fit_cylinder_lid(hull, known_diameter):
     if cv2.contourArea(hull) < .80 * expected_area:
         raise ValueError('Cylinder lid is incomplete or occluded')
     return centre, diameter
+
+
+def _square_heading(points):
+    """Heading of a square face from its area, modulo a quarter turn.
+
+    A rectangle around the outermost pixels snaps to the pixel grid: a 4 cm
+    cube is 14 pixels wide in the overhead camera, and 12 degrees read as 0.
+    The fourth moment uses every pixel. For a square it is real and negative
+    along the edges, so its phase is four times the heading.
+    """
+    local = (points - points.mean(axis=0)) @ np.array([1., 1j])
+    return float(np.angle(-np.mean(local ** 4))) / 4
 
 
 def _complete_held_top(top, known, depth, k, distortion, world, band):

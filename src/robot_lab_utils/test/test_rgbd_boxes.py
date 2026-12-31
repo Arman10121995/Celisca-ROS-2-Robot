@@ -42,6 +42,39 @@ def test_color_depth_and_camera_transform_recover_unmarked_box_center_and_symmet
     assert result['position_std_bound_m']<.02 and result['pose_reference']=='collision_box_center'
 
 
+def overhead_cube(yaw, centre):
+    # The arm lab's 320x240 overhead camera, 0.61 m above the top of a 4 cm cube.
+    k = np.array([[221.77, 0., 160.], [0., 221.77, 120.], [0., 0., 1.]])
+    world = np.eye(4)
+    world[:3, :3] = np.diag([1., -1., -1.])
+    world[:3, 3] = [0., 0., .65]
+    y, x = np.mgrid[:240, :320]
+    points = np.stack(((x - 160.) / 221.77 * .61, -(y - 120.) / 221.77 * .61), axis=-1)
+    local = (points - centre) @ Rotation.from_euler('z', yaw).as_matrix()[:2, :2]
+    inside = np.abs(local).max(axis=-1) <= .02
+    rgb = np.full((240, 320, 3), 80, dtype=np.uint8)
+    rgb[inside] = [255, 115, 13]
+    return rgb, np.where(inside, .61, .65), k, world
+
+
+def test_heading_of_a_small_square_top_does_not_snap_to_the_pixel_grid():
+    config = configuration()
+    config['boxes'][0]['size_m'] = [.04, .04, .04]
+    binding = bindings(config)['cube']
+    rng = np.random.default_rng(7)
+    errors = []
+    for _ in range(60):
+        yaw, centre = rng.uniform(-math.pi / 4, math.pi / 4), rng.uniform(-.1, .1, 2)
+        rgb, depth, k, world = overhead_cube(yaw, centre)
+        result = estimate_box(rgb, depth, k, [], world, binding)
+        np.testing.assert_allclose(result['position'], [*centre, .02], atol=.004)
+        assert result['yaw_symmetry_order'] == 4
+        measured = 2 * math.atan2(result['orientation_wxyz'][3], result['orientation_wxyz'][0])
+        errors.append(abs((measured - yaw + math.pi / 4) % (math.pi / 2) - math.pi / 4))
+    # The rectangle around the outer pixels was almost 8 degrees off on such images.
+    assert math.degrees(max(errors)) < 3. and math.degrees(np.mean(errors)) < .5
+
+
 def test_offline_replay_reuses_depth_and_allows_only_a_color_change(tmp_path):
     replay = runpy.run_path(str(Path(__file__).resolve().parents[3] / 'scripts/replay_pick_place_rgbd.py'))['replay']
     rgb, depth, k, world = projected_face()

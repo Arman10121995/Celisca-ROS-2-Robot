@@ -1,7 +1,7 @@
 # Cube heading from the overhead camera (December 31, 2026)
 
-**Status: fix prepared, not in the code yet.** `heading.patch` is applied by the queued round
-below, because other arm rounds are using the same module now. The rules were fixed before any result.
+**Status: fixed and in the code since January 1, 2027.** All six camera tasks placed 20 of 20 cubes.
+The YuMi's camera task on Isaac counts as solved. On Isaac the camera can still misjudge the turn by up to 5.7 degrees.
 
 ## What failed
 
@@ -41,10 +41,10 @@ On 400 drawn cube tops (`heading_check.py`):
 
 | Heading from | Mean error | 95 % below | Largest |
 |---|---|---|---|
-| Rectangle (now) | 1.00 deg | 3.38 deg | 7.68 deg |
+| Rectangle (before) | 1.00 deg | 3.38 deg | 7.68 deg |
 | All pixels (patch) | 0.28 deg | 0.78 deg | 1.78 deg |
 
-These images have perfect edges. The simulators' cameras do not, so the round decides.
+These images have perfect edges. The simulators' cameras do not, so the round below decided.
 
 ## Round
 
@@ -60,3 +60,25 @@ Gazebo and the 2F-140 on MuJoCo (seed 1 each).
 
 One thing differs from the runs before: the pick-place node now waits for fresh feedback after planning
 ([reason](../r57-robotiq-mujoco-grip-2026-12-31/README.md)). It does not change the camera estimate or the grip.
+
+## Results (January 1, 2027)
+
+Receipts are in [results](results). Camera error is the largest difference between the camera's
+heading and simulator truth over the ten moves planned from the camera.
+
+| Task | Placed before | Placed now | Camera error before | Camera error now | Largest placement error now |
+|---|---|---|---|---|---|
+| YuMi, Isaac, seed 1 | 19 of 20 | 20 of 20 | 9.2° | 2.5° | 1.6 mm, 1.6° |
+| YuMi, Isaac, seed 2 | not run | 20 of 20 | | **5.7°** | 1.9 mm, 1.6° |
+| UMI, Isaac | 20 of 20 | 20 of 20 | 6.1° | 2.4° | 1.0 mm, 1.0° |
+| UMI, PyBullet | 20 of 20 | 20 of 20 | 5.8° | 0.8° | 0.7 mm, 1.0° |
+| 2F-85, Gazebo | 20 of 20 | 20 of 20 | 4.8° | 1.2° | 0.8 mm, 0.0° |
+| 2F-140, MuJoCo | 20 of 20 | 20 of 20 | 1.1° | 1.0° | 1.0 mm, 0.0° |
+
+- **Rule 1 is met:** no task placed fewer cubes, and the largest error fell in all five tasks. On
+  the 2F-140 the gain is too small to mean much. The patch stays.
+- **Rule 2 is met:** both YuMi seeds placed 20 of 20.
+- **Rule 3, still open:** two moves of the YuMi's second seed were misjudged by 5.7 and 4.9 degrees.
+  Both cubes were placed correctly, because the closing gripper turned them straight. The mean error on
+  Isaac is 1.1 to 1.8 degrees, against about 0.3 on the other three simulators. It does not follow
+  the cube's angle or place, so Isaac's images are the likely source. That was not examined further.
