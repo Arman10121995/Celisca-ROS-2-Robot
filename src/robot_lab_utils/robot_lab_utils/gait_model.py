@@ -101,13 +101,15 @@ class GaitModel:
         frame=kdl.Frame();self.fk[leg].JntToCart(self.array(q),frame)
         return np.array([frame.p.x(),frame.p.y(),frame.p.z()])
 
-    def solve(self,leg,target,seed):
+    def solve(self, leg, target, seed, *, precision_m=.00015):
+        if not math.isfinite(precision_m) or not 0. < precision_m <= .00015:
+            raise ValueError('Foot IK precision must be positive and at most 0.15 mm')
         target=np.array(target,dtype=float)
         if target.shape!=(3,) or not np.isfinite(target).all():raise ValueError('Finite XYZ foot target required')
         indices=self.indices[leg];q=np.array(seed,dtype=float)
         for _ in range(45):
             error=target-self.position(leg,q)
-            if np.linalg.norm(error)<.00015:return q,float(np.linalg.norm(error))
+            if np.linalg.norm(error)<precision_m:return q,float(np.linalg.norm(error))
             jac=kdl.Jacobian(3);self.jac[leg].JntToJac(self.array(q),jac)
             matrix=np.array([[jac[r,c] for c in range(3)] for r in range(3)])
             step=matrix.T@np.linalg.solve(matrix@matrix.T+.0001*np.eye(3),error)

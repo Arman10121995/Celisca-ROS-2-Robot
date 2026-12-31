@@ -95,3 +95,23 @@ def test_segmented_stance_trim_respects_swing_support_and_reach():
     forces['c'] = 0.
     balance_stance({n: {'offset': 0.} for n in mask}, trim, mask, forces, .02, .03)
     assert trim == frozen
+
+
+def test_centipede_resolves_one_seating_increment_without_moving_loaded_feet():
+    from robot_lab_utils.gait_terrain import TerrainStance
+    folder = ROBOTS / 'lab_centipede'
+    model = GaitModel(load_description(folder/'urdf/lab_centipede.urdf'), folder/'config/gait.yaml')
+    names = [leg['id'] for leg in model.legs]
+    stance = TerrainStance(names, model.config['terrain_relief_m'], 0.)
+    forces = dict.fromkeys(names + ['body'], 0.)
+    forces.update(dict.fromkeys(names[:4], 20.))
+    feet = {name: dict(height_offset_m=0., ahead_offset_m=0., spread_m=0.) for name in names}
+    targets, seated = stance.step(model, model.initial.copy(), dict(clock_time=.02, feet=feet), forces, .02)
+    assert not seated
+    for name in names:
+        indices = model.indices[name]
+        if forces[name]:
+            assert np.array_equal(targets[indices], model.initial[indices])
+        else:
+            dz = model.home[name][2] - model.position(name, targets[indices])[2]
+            assert dz == pytest.approx(.0001, abs=.00002)

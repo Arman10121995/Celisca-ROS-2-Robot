@@ -2,6 +2,8 @@
 
 ## December 31 review
 
+- [Centipede seating](evidence/repeats-2026-12-29/README.md#centipede-foot-adjustment) now requests smaller unloaded foot adjustments. Terrain repeats are pending.
+
 - [Go2 r1](evidence/r12-slope-training-2026-12-26/README.md#december-31-go2-decision)
   improved stopping on both simulators but lost 11 hill successes. Keep the deployed policy.
 - [Oomwoo](evidence/repeats-2026-12-29/README.md#december-31-vacuum-timeout)

@@ -20,7 +20,8 @@ Under `$ROBOT_LAB_RUNTIME_ROOT`, inspect the following in order.
 - `dec30/gui-refresh/tests.log` covers the new room badges and progress snapshots.
 - Go2 r1 lost 11 hill successes. Keep deployed weights and retain both sets of reports.
 - Mobile Fetch is registered on MuJoCo, PyBullet and Isaac for Display.
-- Centipede trim passed only the Gazebo rough relief pair.
+- Centipede trim passed only the Gazebo rough relief pair. Check
+  `dec30/precision` for the finer stance solver tests and four pairs.
 
 Do not change an active controller or start a duplicate session.
 

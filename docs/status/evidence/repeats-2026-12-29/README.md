@@ -138,3 +138,13 @@ are required for the round.
 Use `python3 docs/status/evidence/repeats-2026-12-29/collect_rooms.py`
 after sourcing the SSD settings to collect the finished runs. Only final
 job files with recorded exits count. The progress snapshots are excluded.
+
+## Centipede foot adjustment
+
+The last PyBullet low-relief stance sample recorded force on only the
+second left and fifth right feet, about 40 N each. The controller stopped
+on insufficient support. A 20 ms seating update lowers an unloaded foot
+by 0.10 mm, smaller than the 0.15 mm walking IK tolerance. The new
+stationary centipede adjustment requests 0.02 mm precision so an individual
+increment can be resolved. Support, tilt, body contact, travel and speed
+limits stay active. The effect on terrain missions still needs measurement.

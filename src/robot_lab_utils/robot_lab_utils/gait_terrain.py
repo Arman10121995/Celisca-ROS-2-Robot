@@ -181,6 +181,10 @@ class TerrainStance:
                 self.supported_since = clock
             return targets.copy(), clock - self.supported_since >= .2
         self.supported_since = None
+        # A centipede seating update at 5 mm/s over 20 ms is just
+        # 0.1 mm. The walking IK tolerance would accumulate several
+        # ticks before moving the foot, disturbing the other supports.
+        precision = .00002 if model.config.get('robot_id') == 'lab_centipede' else .00015
         candidate = targets.copy()
         for name in self.drop:
             if name in supported:
@@ -191,7 +195,7 @@ class TerrainStance:
             xyz = model.home[name].copy()
             xyz[2] -= self.drop[name]
             indices = model.indices[name]
-            joints, error = model.solve(name, xyz, targets[indices])
+            joints, error = model.solve(name, xyz, targets[indices], precision_m=precision)
             if not math.isfinite(error) or error > .003 or not np.isfinite(joints).all():
                 raise ValueError('Terrain stance exceeds the 3 mm IK limit')
             candidate[indices] = joints
