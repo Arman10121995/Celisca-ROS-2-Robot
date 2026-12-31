@@ -1506,6 +1506,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **2026-12-26 (start-up check):** every documented launch (66) and 89
   documented nodes and tools were run; the defects found are fixed.
   [Receipt](docs/status/evidence/v13-documented-launches-2026-12-25/README.md).
+- **December 31:** the Go2's failed flat mission on Gazebo is explained by a 0.23 m
+  localization error next to a goal; room settings and a
+  [before/after round](docs/status/evidence/v13-go2-gazebo-flat-2026-12-31/README.md) are queued.
 - **Remaining:** the 29 cells that do not pass, and the robot, map, backend and
   task combinations without a cell.
 - **Done when:** every release claim maps to artifacts; failures and limits
@@ -1984,7 +1987,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 
 **December 31:** the feet of walking robots creep downhill on MuJoCo with its default
 contacts. [Measurement, patch and rules](docs/status/evidence/r12-mujoco-foot-creep-2026-12-31/README.md);
-the before/after round is queued. The B2 policy hardly moves below about 0.5 m/s.
+the before/after round is queued. At 0.4 m/s the B2 walks 0.26–0.30 m/s on
+the flat and stood still down a 20° plane; at the 0.5 m/s of its missions it walks about 0.4 m/s.
 
 - **State:** partial · **Priority:** I13
 - **Have:**

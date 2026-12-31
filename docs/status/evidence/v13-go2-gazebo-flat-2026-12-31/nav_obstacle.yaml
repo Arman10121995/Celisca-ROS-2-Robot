@@ -1,0 +1,8 @@
+# This arena is mostly open, and goals lie 0.3 m from its obstacles. With the
+# default alpha4 and 60 of 360 beams the estimate settled 0.23 m off after a turn
+# (Gazebo, 2026-12-30): the scanned obstacle then covered the goal. Same values as
+# the B2's for this room.
+amcl:
+  ros__parameters:
+    max_beams: 180
+    alpha4: 0.002

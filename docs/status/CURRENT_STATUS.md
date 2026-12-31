@@ -32,6 +32,9 @@ December 31 Claude: **R5.7 the causes of the failed Panda and 2F-140 rounds are 
   creep downhill, up to 58 mm/s for the Go2 above 20°, while odometry sees nothing. On a tilted plane stiffer
   contacts cut the standing creep of the A1, B2 and G1 from 13–48 to 1–4 mm/s. The change is a patch;
   a before/after round with 26 hill missions is queued.
+- [Go2 on the flat obstacle map on Gazebo](evidence/v13-go2-gazebo-flat-2026-12-31/README.md): a 0.23 m
+  localization error put the scanned obstacle on the goal, so no path was found. Replayed with the B2's
+  localization settings for this room, the mean end error falls from 0.154 to 0.040 m. A before/after round is queued.
 - [Rear-steer car in the warehouse](evidence/v13-rear-steer-warehouse-2026-12-31/README.md): no tested
   planner or controller setting passes the narrow gap from more than half of the new starts. The cell stays failed.
 - [Oomwoo](evidence/repeats-2026-12-29/README.md#december-31-vacuum-timeout)

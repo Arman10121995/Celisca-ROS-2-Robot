@@ -700,3 +700,4 @@ choices.
 | 12-31 | R5.7 | Lower the Robotiq finger stiffness on MuJoCo instead of closing less far past contact | All simulators share the closing distance, so changing it would mean repeating every arm round |
 | 12-31 | R12 | All policy-walking robots get the grippers' elliptic cone and impratio 10 on MuJoCo, if a before/after round with rules fixed beforehand confirms it | Their feet creep downhill with the default contacts. This replaces the December scoping of these settings to hands; earlier results stay as recorded |
 | 12-31 | V13 | No new setting for the rear-steer car in the warehouse; the cell stays failed | The best look-ahead reached 14 of the 16 starts it was chosen on and 6 of 12 new ones |
+| 12-31 | V13 | The Go2 gets the B2's AMCL settings for `nav_obstacle` only if a before/after round passes more Gazebo missions and no fewer MuJoCo missions | The settings were chosen on B2 missions, so the Go2 replays are an independent check |

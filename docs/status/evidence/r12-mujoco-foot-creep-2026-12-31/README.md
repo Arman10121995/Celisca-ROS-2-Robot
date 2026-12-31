@@ -54,10 +54,14 @@ then zero. At 20°, walking uphill, downhill and across
 - `impratio` 100 is little better than 10, and the G1 stumbles with it.
 - Five extra no-slip iterations with the default cone do not help at 20°.
 - The Go2's −60 is not sliding: it steps uphill by itself when it stops.
-- **B2:** its policy hardly moves below about 0.5 m/s. At 0.4 m/s down a 20°
+- **B2:** its policy responds weakly to slow commands. At 0.4 m/s down a 20°
   slope it "walked" at 0.39 of the command only because it slid. Without the
   sliding it stands ([creep_b2.py](creep_b2.py)). It may therefore do worse with
   the change.
+  In the recorded missions Nav2 mostly commands 0.5 m/s. There it walks 0.39 to
+  0.42 m/s on Isaac, where it does not slide, on slopes from 18° down to 12° up,
+  without standing still ([b2_response.py](b2_response.py)). Its speed setting
+  therefore stays as it is.
 
 Earlier versions of the probe tilted the floor after the model was compiled.
 MuJoCo then keeps using contact boxes of the level floor. Those tables were
