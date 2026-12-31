@@ -23,6 +23,10 @@ are not part of this repository.
   published versions there, ignoring Windows line endings
   ([hospital_fuel.json](hospital_fuel.json), [factory_fuel.json](factory_fuel.json)).
 
+- **Second pass, December 31:** the models still open were compared with the
+  full histories of eight repositories, seven of them new
+  ([factory_sources.json](factory_sources.json)).
+
 The scripts are in [tools/](tools/).
 
 ## Robots (`robot_assets` 24b61c71)
@@ -34,7 +38,7 @@ The scripts are in [tools/](tools/).
 | EVE R3 | the lab's copy of Halodi's own models `ba9e7c8c`, all 16 OBJ meshes and 32 textures; the 16 material files differ | Apache-2.0, `License.md` and the URDF header | Allowed with the notice |
 | KUKA iiwa | bulletphysics/bullet3 `d3afe761`, 28 of 28 (not the repository the dataset names, 0 of 28) | URDF header BSD-2-Clause (Örebro University, 2015); Bullet's own licence is zlib; the mesh folder states none | URDF allowed with the notice; mesh terms rest on Bullet's root licence |
 | UR5, UR10 | example-robot-data history `039e41e3`, 14 of 14 each. Collision meshes are byte-identical to ros-industrial/universal_robot `06d8b9e2`; the visual meshes have identical vertices | BSD, `package.xml` tag only | Licence text missing |
-| Kinova Jaco | example-robot-data history `039e41e3`, 13 of 13. 11 share about 79–100 % of their vertices with Kinovarobotics/kinova-ros `924781d3` | BSD in kinova-ros (LICENSE file) | Two meshes unresolved: `jaco_front_hatch_support_v2.dae`, `jaco_mounting_block.dae` |
+| Kinova Jaco | example-robot-data history `039e41e3`, 13 of 13. 11 share about 79–100 % of their vertices with Kinovarobotics/kinova-ros `924781d3` | BSD in kinova-ros (LICENSE file) | Allowed with the notice. `jaco_front_hatch_support_v2.dae` and `jaco_mounting_block.dae` rest on example-robot-data's root licence, see below |
 | Franka Panda | gym-ignition-models `dcd5d292`, 20 of 20. The 10 collision meshes are also in franka_ros | Visual meshes: LGPL 2.1 or later (that repository's README). Collision meshes: Apache-2.0 (franka_ros) | Allowed under those terms. The lab's Apache-2.0 `franka_description` 2.9.0 avoids the LGPL |
 | PR2 | PR2/pr2_common `6f969937`, 116 of 116 | BSD, `package.xml` tag only | Licence text missing |
 | Ginger | Rayckey/GingerURDF `6a1307cd`, 50 of 50 | BSD, `package.xml` tag only | Licence text missing |
@@ -55,8 +59,8 @@ Inc." All 21 meshes of the lab's revision are byte-identical there.
 | Small house | 395 of 396 | AWS RoboMaker small house: MIT-0 | Resolved except one world file |
 | Bookstore | 204 of 205 | AWS RoboMaker bookstore: MIT-0; TurtleBot3 models: Apache-2.0 | Resolved except one world file |
 | Office | 228 of 229 | OSRF ServiceSim: Apache-2.0 | Resolved except one world file |
-| Hospital | all except the 14 of `HOSPI`, of 1002 | 37 models from AWS RoboMaker: MIT-0. 62 models by Open Robotics on Gazebo Fuel, every file equal to a published version: 61 CC BY 4.0, `Male visitor` CC0 | Resolved except `HOSPI` (author Roselle Carmen, Open Robotics; not found on Fuel) |
-| Factory | 159 of 204 | Gazebo model database: CC BY 3.0. `part1` to `part4` on Gazebo Fuel: CC BY 4.0. NIST ARIAC: mixed (package tags Apache 2.0, BSD or TODO, depending on the branch). TurtleBot3: Apache-2.0 | 10 models not traced |
+| Hospital | all except one settings file of `HOSPI`, of 1002 | 37 models from AWS RoboMaker: MIT-0. 62 models by Open Robotics on Gazebo Fuel, every file equal to a published version: 61 CC BY 4.0, `Male visitor` CC0 | Resolved. `HOSPI` is Open-RMF's `HospitalRobot`: Apache-2.0 |
+| Factory | 199 of 204 | Gazebo model database: CC BY 3.0. `part1` to `part4` on Gazebo Fuel: CC BY 4.0. ARIAC 2018 (GEAR): Apache-2.0. TurtleBot3: Apache-2.0 | Resolved except the two world files; three `model.sdf` files are edited copies |
 | Experiment rooms, dynamic world | 0 of 29 | Made by the dataset's author | **No licence** |
 
 The dataset's author states no licence for the world files they wrote
@@ -65,6 +69,38 @@ themselves, so the unmatched world files have none either.
 The other Gazebo sets do have licence files: `gazebo_classic_models` CC BY 3.0
 (the lab uses only `coke_can`; attribution required), `servicesim_models`
 Apache-2.0 and `gazebo_examples` Apache-2.0.
+
+### The models traced on December 31
+
+**Factory.** All `*_ariac` models come from the ARIAC 2018 competition software
+(GEAR) of the Open Source Robotics Foundation. That includes the ten models
+that were not traced before: the closed box, two conveyor belts, three drone
+models and four shipping containers. The original Bitbucket repository is
+gone; the copy used here is dgerod/ariac-2018_gear `812c23ff`, with the full
+history. Its LICENSE file states Apache-2.0, "Copyright 2016 Open Source
+Robotics Foundation", and so does the package that holds the models. This also
+settles the models that had matched NIST's later ARIAC repository, whose
+package tags differ from branch to branch: they were already in this one,
+except one file of `workcell`.
+`part1` to `part4` are published under both Apache-2.0 and CC BY 4.0.
+
+Five factory files have no equal: the two world files, and the `model.sdf` of
+the tall conveyor belt, the gasket and the pulley. Those three differ from the
+ARIAC files in their collision shapes.
+
+**`HOSPI`.** Open-RMF publishes the same robot as `HospitalRobot`
+(osrf/rmf_demos, added on September 15, 2020, commit `4da9d6e0`). Six of the 14
+files are equal. Seven more are equal once the name is replaced and
+line endings and leading spaces are ignored. Only `model.sdf` differs in
+content: Open-RMF added drive settings. That repository's LICENSE file and
+package tag state Apache-2.0.
+
+**Two Kinova meshes.** The oldest public copy found is in example-robot-data,
+added on October 28, 2019 (`7cadd0a5`). They are not in Kinova's own
+repositories or in five other Jaco and Husky ones. The package was tagged
+`BSD` then. Since 2020 it has a LICENSE file: BSD-2-Clause, LAAS-CNRS,
+University of Edinburgh and INRIA, "unless otherwise stated in individual
+files". The two files state nothing. Who drew them is not recorded.
 
 ## What this leaves open
 
@@ -75,6 +111,6 @@ Apache-2.0 and `gazebo_examples` Apache-2.0.
 3. **Robonaut 2 and Valkyrie:** NASA's original licence text cannot be checked.
 4. **UR5, UR10, PR2 and Ginger:** only a `BSD` tag, without a licence text or a
    copyright line to reproduce.
-5. **Hospital and factory:** `HOSPI` and 10 factory models (conveyor belts,
-   shipping containers, drones and the closed box) are not traced. The factory
-   models that match NIST ARIAC need their terms checked one by one.
+5. **World files:** the dataset's author states no licence for the world files
+   of the small house, bookstore, office and factory. The models in them are
+   traced.

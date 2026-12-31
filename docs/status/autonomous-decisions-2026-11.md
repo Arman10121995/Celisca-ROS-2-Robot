@@ -702,3 +702,4 @@ choices.
 | 12-31 | V13 | No new setting for the rear-steer car in the warehouse; the cell stays failed | The best look-ahead reached 14 of the 16 starts it was chosen on and 6 of 12 new ones |
 | 12-31 | V13 | The Go2 gets the B2's AMCL settings for `nav_obstacle` only if a before/after round passes more Gazebo missions and no fewer MuJoCo missions | The settings were chosen on B2 missions, so the Go2 replays are an independent check |
 | 12-31 | R12 | No slope-graded costs in the hill maps | Offline, routes over the 25° map keep the same steepest slopes (18.1° on average) and cross 21.8 instead of 24.7 m of ground above 15° |
+| 12-31 | R9.1 | Treat the factory's ARIAC models and `HOSPI` as Apache-2.0, and the two Kinova meshes as BSD-2-Clause | 199 of 204 factory files and 13 of 14 `HOSPI` files equal files in repositories that state this (seven after renaming) |

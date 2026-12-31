@@ -1,0 +1,612 @@
+{
+ "(world files)": {
+  "files": 2,
+  "matched": {},
+  "unmatched": [
+   "factory.model",
+   "factory.jpg"
+  ],
+  "example": {}
+ },
+ "HOSPI": {
+  "files": 14,
+  "matched": {
+   "open-rmf/rmf_demos": 6,
+   "osrf/rmf_demos": 6
+  },
+  "unmatched": [
+   "models_part2/HOSPI/meshes/FatWheel.mtl",
+   "models_part2/HOSPI/meshes/FatWheel.obj",
+   "models_part2/HOSPI/meshes/HOSPI.mtl",
+   "models_part2/HOSPI/meshes/HOSPI.obj",
+   "models_part2/HOSPI/meshes/SmallWheel.mtl",
+   "models_part2/HOSPI/meshes/SmallWheel.obj",
+   "models_part2/HOSPI/model.config",
+   "models_part2/HOSPI/model.sdf"
+  ],
+  "example": {
+   "open-rmf/rmf_demos": "rmf_demos_assets/models/HospitalRobot/meshes/HospitalRobot_Diffuse.png",
+   "osrf/rmf_demos": "rmf_demo_assets/models/HospitalRobot/meshes/HospitalRobot_Diffuse.png"
+  }
+ },
+ "arm_part_ariac": {
+  "files": 5,
+  "matched": {
+   "dgerod/ariac-2018_gear": 5,
+   "usnistgov/ARIAC": 5
+  },
+  "unmatched": [],
+  "example": {
+   "dgerod/ariac-2018_gear": "osrf_gear/models/arm_part_ariac/model.config",
+   "usnistgov/ARIAC": "nist_gear/models/arm_part_ariac/model.config"
+  }
+ },
+ "cabinet": {
+  "files": 5,
+  "matched": {},
+  "unmatched": [
+   "models/cabinet/model.config",
+   "models/cabinet/model-1_4.sdf",
+   "models/cabinet/model-1_3.sdf",
+   "models/cabinet/model.sdf",
+   "models/cabinet/model-1_2.sdf"
+  ],
+  "example": {}
+ },
+ "closed_box_ariac": {
+  "files": 5,
+  "matched": {
+   "dgerod/ariac-2018_gear": 5,
+   "usnistgov/ARIAC": 1
+  },
+  "unmatched": [],
+  "example": {
+   "dgerod/ariac-2018_gear": "osrf_gear/models/closed_box_ariac/model.config",
+   "usnistgov/ARIAC": "ariac_gazebo/models/open_box_ariac/materials/textures/open_box.png"
+  }
+ },
+ "construction_barrel": {
+  "files": 7,
+  "matched": {},
+  "unmatched": [
+   "models/construction_barrel/model.config",
+   "models/construction_barrel/model-1_4.sdf",
+   "models/construction_barrel/model-1_3.sdf",
+   "models/construction_barrel/model.sdf",
+   "models/construction_barrel/meshes/construction_barrel.dae",
+   "models/construction_barrel/materials/textures/Construction_Barrel_Spec.png",
+   "models/construction_barrel/materials/textures/Construction_Barrel_Diffuse.png"
+  ],
+  "example": {}
+ },
+ "construction_cone": {
+  "files": 6,
+  "matched": {},
+  "unmatched": [
+   "models/construction_cone/model.config",
+   "models/construction_cone/model-1_4.sdf",
+   "models/construction_cone/model-1_3.sdf",
+   "models/construction_cone/model.sdf",
+   "models/construction_cone/meshes/construction_cone.dae",
+   "models/construction_cone/materials/textures/Construction_Cone_Diffuse.png"
+  ],
+  "example": {}
+ },
+ "control_console": {
+  "files": 5,
+  "matched": {},
+  "unmatched": [
+   "models/control_console/model.config",
+   "models/control_console/model.sdf",
+   "models/control_console/meshes/console.dae",
+   "models/control_console/materials/textures/light.png",
+   "models/control_console/materials/textures/console.png"
+  ],
+  "example": {}
+ },
+ "conveyor_belt_ariac": {
+  "files": 2,
+  "matched": {
+   "dgerod/ariac-2018_gear": 2
+  },
+  "unmatched": [],
+  "example": {
+   "dgerod/ariac-2018_gear": "osrf_gear/models/conveyor_belt_tall_ariac/model.config"
+  }
+ },
+ "conveyor_belt_tall_ariac": {
+  "files": 2,
+  "matched": {
+   "dgerod/ariac-2018_gear": 1
+  },
+  "unmatched": [
+   "models/conveyor_belt_tall_ariac/model.sdf"
+  ],
+  "example": {
+   "dgerod/ariac-2018_gear": "osrf_gear/models/conveyor_belt_tall_ariac/model.config"
+  }
+ },
+ "cordless_drill": {
+  "files": 8,
+  "matched": {},
+  "unmatched": [
+   "models/cordless_drill/model.config",
+   "models/cordless_drill/model-1_4.sdf",
+   "models/cordless_drill/model-1_3.sdf",
+   "models/cordless_drill/model.sdf",
+   "models/cordless_drill/model-1_2.sdf",
+   "models/cordless_drill/meshes/cordless_drill.dae",
+   "models/cordless_drill/meshes/cordless_drill.stl",
+   "models/cordless_drill/materials/textures/cordless_drill.png"
+  ],
+  "example": {}
+ },
+ "deletion_wall": {
+  "files": 2,
+  "matched": {
+   "fujimo-t/gazebo_factory_world": 2,
+   "dgerod/ariac-2018_gear": 2,
+   "ShinYuFish/DelftX_ROS1x_hrwros": 2,
+   "usnistgov/ARIAC": 2
+  },
+  "unmatched": [],
+  "example": {
+   "fujimo-t/gazebo_factory_world": "models/deletion_wall/model.config",
+   "dgerod/ariac-2018_gear": "osrf_gear/models/deletion_wall/model.config",
+   "ShinYuFish/DelftX_ROS1x_hrwros": "hrwros_gazebo/models/deletion_wall/model.config",
+   "usnistgov/ARIAC": "nist_gear/models/deletion_wall/model.config"
+  }
+ },
+ "disk_part_ariac": {
+  "files": 3,
+  "matched": {
+   "fujimo-t/gazebo_factory_world": 2,
+   "dgerod/ariac-2018_gear": 3,
+   "usnistgov/ARIAC": 1
+  },
+  "unmatched": [],
+  "example": {
+   "fujimo-t/gazebo_factory_world": "models/disk_part_ariac/model.config",
+   "dgerod/ariac-2018_gear": "osrf_gear/models/disk_part_ariac/model.config",
+   "usnistgov/ARIAC": "nist_gear/models/disk_part_blue_ariac/meshes/disk.dae"
+  }
+ },
+ "drone_ariac": {
+  "files": 5,
+  "matched": {
+   "dgerod/ariac-2018_gear": 5
+  },
+  "unmatched": [],
+  "example": {
+   "dgerod/ariac-2018_gear": "osrf_gear/models/drone_ariac/model.config"
+  }
+ },
+ "drone_collection_zone_ariac": {
+  "files": 2,
+  "matched": {
+   "dgerod/ariac-2018_gear": 2
+  },
+  "unmatched": [],
+  "example": {
+   "dgerod/ariac-2018_gear": "osrf_gear/models/drone_collection_zone_ariac/model.config"
+  }
+ },
+ "drone_with_box_ariac": {
+  "files": 2,
+  "matched": {
+   "dgerod/ariac-2018_gear": 2
+  },
+  "unmatched": [],
+  "example": {
+   "dgerod/ariac-2018_gear": "osrf_gear/models/drone_with_box_ariac/model.config"
+  }
+ },
+ "dumpster": {
+  "files": 8,
+  "matched": {},
+  "unmatched": [
+   "models/dumpster/model.config",
+   "models/dumpster/model-1_4.sdf",
+   "models/dumpster/model-1_3.sdf",
+   "models/dumpster/model.sdf",
+   "models/dumpster/meshes/dumpster.dae",
+   "models/dumpster/materials/scripts/dumpster.material",
+   "models/dumpster/materials/textures/Dumpster_Diffuse.png",
+   "models/dumpster/materials/textures/Dumpster_Spec.png"
+  ],
+  "example": {}
+ },
+ "euro_pallet": {
+  "files": 3,
+  "matched": {},
+  "unmatched": [
+   "models/euro_pallet/model.config",
+   "models/euro_pallet/model.sdf",
+   "models/euro_pallet/meshes/pallet.dae"
+  ],
+  "example": {}
+ },
+ "first_2015_trash_can": {
+  "files": 3,
+  "matched": {},
+  "unmatched": [
+   "models/first_2015_trash_can/model.config",
+   "models/first_2015_trash_can/model.sdf",
+   "models/first_2015_trash_can/meshes/trash_can.dae"
+  ],
+  "example": {}
+ },
+ "gasket_part_ariac": {
+  "files": 3,
+  "matched": {
+   "fujimo-t/gazebo_factory_world": 2,
+   "dgerod/ariac-2018_gear": 2,
+   "usnistgov/ARIAC": 1
+  },
+  "unmatched": [
+   "models/gasket_part_ariac/model.sdf"
+  ],
+  "example": {
+   "fujimo-t/gazebo_factory_world": "models/gasket_part_ariac/model.config",
+   "dgerod/ariac-2018_gear": "osrf_gear/models/gasket_part_ariac/model.config",
+   "usnistgov/ARIAC": "nist_gear/models/gasket_part_blue_ariac/meshes/gasket.dae"
+  }
+ },
+ "gear_part_ariac": {
+  "files": 3,
+  "matched": {
+   "fujimo-t/gazebo_factory_world": 2,
+   "dgerod/ariac-2018_gear": 3,
+   "usnistgov/ARIAC": 1
+  },
+  "unmatched": [],
+  "example": {
+   "fujimo-t/gazebo_factory_world": "models/gear_part_ariac/model.config",
+   "dgerod/ariac-2018_gear": "osrf_gear/models/gear_part_ariac/model.config",
+   "usnistgov/ARIAC": "nist_gear/models/gear_part_blue_ariac/meshes/gear.dae"
+  }
+ },
+ "grey_wall": {
+  "files": 6,
+  "matched": {},
+  "unmatched": [
+   "models/grey_wall/model.config",
+   "models/grey_wall/model-1_4.sdf",
+   "models/grey_wall/model-1_3.sdf",
+   "models/grey_wall/model.sdf",
+   "models/grey_wall/materials/scripts/grey_wall.material",
+   "models/grey_wall/materials/textures/grey_wall.png"
+  ],
+  "example": {}
+ },
+ "ground_plane": {
+  "files": 5,
+  "matched": {},
+  "unmatched": [
+   "models/ground_plane/model.config",
+   "models/ground_plane/model-1_4.sdf",
+   "models/ground_plane/model-1_3.sdf",
+   "models/ground_plane/model.sdf",
+   "models/ground_plane/model-1_2.sdf"
+  ],
+  "example": {}
+ },
+ "hokuyo_ariac": {
+  "files": 4,
+  "matched": {
+   "dgerod/ariac-2018_gear": 4,
+   "usnistgov/ARIAC": 4,
+   "fujimo-t/gazebo_factory_world": 2,
+   "romb-technologies/ariac_environment": 2,
+   "ShinYuFish/DelftX_ROS1x_hrwros": 1
+  },
+  "unmatched": [],
+  "example": {
+   "dgerod/ariac-2018_gear": "osrf_gear/models/hokuyo_ariac/model.config",
+   "usnistgov/ARIAC": "nist_gear/models/hokuyo_ariac/model.config",
+   "fujimo-t/gazebo_factory_world": "models/hokuyo/meshes/hokuyo_convex.stl",
+   "romb-technologies/ariac_environment": "models/hokuyo/meshes/hokuyo_convex.stl",
+   "ShinYuFish/DelftX_ROS1x_hrwros": "hrwros_support/meshes/break_beam/visual/hokuyo.dae"
+  }
+ },
+ "kit_tray_ariac": {
+  "files": 2,
+  "matched": {
+   "fujimo-t/gazebo_factory_world": 2,
+   "dgerod/ariac-2018_gear": 2,
+   "usnistgov/ARIAC": 2
+  },
+  "unmatched": [],
+  "example": {
+   "fujimo-t/gazebo_factory_world": "models/kit_tray_ariac/model.config",
+   "dgerod/ariac-2018_gear": "osrf_gear/models/kit_tray_ariac/model.config",
+   "usnistgov/ARIAC": "nist_gear/models/kit_tray_ariac/model.config"
+  }
+ },
+ "ladder_75deg_0rails": {
+  "files": 3,
+  "matched": {},
+  "unmatched": [
+   "models/ladder_75deg_0rails/model.config",
+   "models/ladder_75deg_0rails/model.sdf",
+   "models/ladder_75deg_0rails/model.rsdf"
+  ],
+  "example": {}
+ },
+ "logical_camera_ariac": {
+  "files": 4,
+  "matched": {
+   "fujimo-t/gazebo_factory_world": 3,
+   "dgerod/ariac-2018_gear": 4,
+   "ShinYuFish/DelftX_ROS1x_hrwros": 3,
+   "usnistgov/ARIAC": 4
+  },
+  "unmatched": [],
+  "example": {
+   "fujimo-t/gazebo_factory_world": "models/logical_camera/model.config",
+   "dgerod/ariac-2018_gear": "osrf_gear/models/logical_camera_ariac/model.config",
+   "ShinYuFish/DelftX_ROS1x_hrwros": "hrwros_gazebo/models/logical_camera1/model.config",
+   "usnistgov/ARIAC": "nist_gear/models/logical_camera_ariac/model.config"
+  }
+ },
+ "open_box_ariac": {
+  "files": 5,
+  "matched": {
+   "dgerod/ariac-2018_gear": 5,
+   "usnistgov/ARIAC": 5
+  },
+  "unmatched": [],
+  "example": {
+   "dgerod/ariac-2018_gear": "osrf_gear/models/open_box_ariac/model.config",
+   "usnistgov/ARIAC": "ariac_gazebo/models/open_box_ariac/model.config"
+  }
+ },
+ "part1_ariac": {
+  "files": 2,
+  "matched": {
+   "fujimo-t/gazebo_factory_world": 1,
+   "dgerod/ariac-2018_gear": 2
+  },
+  "unmatched": [],
+  "example": {
+   "fujimo-t/gazebo_factory_world": "models/part1_ariac/model.config",
+   "dgerod/ariac-2018_gear": "osrf_gear/models/part1_ariac/model.config"
+  }
+ },
+ "part2_ariac": {
+  "files": 2,
+  "matched": {
+   "fujimo-t/gazebo_factory_world": 1,
+   "dgerod/ariac-2018_gear": 2
+  },
+  "unmatched": [],
+  "example": {
+   "fujimo-t/gazebo_factory_world": "models/part2_ariac/model.config",
+   "dgerod/ariac-2018_gear": "osrf_gear/models/part2_ariac/model.config"
+  }
+ },
+ "part3_ariac": {
+  "files": 2,
+  "matched": {
+   "fujimo-t/gazebo_factory_world": 1,
+   "dgerod/ariac-2018_gear": 2
+  },
+  "unmatched": [],
+  "example": {
+   "fujimo-t/gazebo_factory_world": "models/part3_ariac/model.config",
+   "dgerod/ariac-2018_gear": "osrf_gear/models/part3_ariac/model.config"
+  }
+ },
+ "part4_ariac": {
+  "files": 2,
+  "matched": {
+   "fujimo-t/gazebo_factory_world": 1,
+   "dgerod/ariac-2018_gear": 2
+  },
+  "unmatched": [],
+  "example": {
+   "fujimo-t/gazebo_factory_world": "models/part4_ariac/model.config",
+   "dgerod/ariac-2018_gear": "osrf_gear/models/part4_ariac/model.config"
+  }
+ },
+ "piston_rod_part_ariac": {
+  "files": 3,
+  "matched": {
+   "fujimo-t/gazebo_factory_world": 2,
+   "dgerod/ariac-2018_gear": 3,
+   "usnistgov/ARIAC": 1
+  },
+  "unmatched": [],
+  "example": {
+   "fujimo-t/gazebo_factory_world": "models/piston_rod_part_ariac/model.config",
+   "dgerod/ariac-2018_gear": "osrf_gear/models/piston_rod_part_ariac/model.config",
+   "usnistgov/ARIAC": "nist_gear/models/piston_rod_part_blue_ariac/meshes/piston_rod.dae"
+  }
+ },
+ "plastic_cup": {
+  "files": 4,
+  "matched": {},
+  "unmatched": [
+   "models/plastic_cup/model.config",
+   "models/plastic_cup/model.sdf",
+   "models/plastic_cup/model.rsdf",
+   "models/plastic_cup/meshes/plastic_cup.dae"
+  ],
+  "example": {}
+ },
+ "pulley_part_ariac": {
+  "files": 3,
+  "matched": {
+   "fujimo-t/gazebo_factory_world": 2,
+   "dgerod/ariac-2018_gear": 2,
+   "usnistgov/ARIAC": 1
+  },
+  "unmatched": [
+   "models/pulley_part_ariac/model.sdf"
+  ],
+  "example": {
+   "fujimo-t/gazebo_factory_world": "models/pulley_part_ariac/model.config",
+   "dgerod/ariac-2018_gear": "osrf_gear/models/pulley_part_ariac/model.config",
+   "usnistgov/ARIAC": "nist_gear/models/pulley_part_blue_ariac/meshes/pulley.dae"
+  }
+ },
+ "shipping_container_ariac": {
+  "files": 5,
+  "matched": {
+   "dgerod/ariac-2018_gear": 5
+  },
+  "unmatched": [],
+  "example": {
+   "dgerod/ariac-2018_gear": "osrf_gear/models/shipping_container_short_ariac/model.config"
+  }
+ },
+ "shipping_container_conveyor_ariac": {
+  "files": 5,
+  "matched": {
+   "dgerod/ariac-2018_gear": 5
+  },
+  "unmatched": [],
+  "example": {
+   "dgerod/ariac-2018_gear": "osrf_gear/models/shipping_container_conveyor_tall_ariac/model.config"
+  }
+ },
+ "shipping_container_conveyor_tall_ariac": {
+  "files": 5,
+  "matched": {
+   "dgerod/ariac-2018_gear": 5
+  },
+  "unmatched": [],
+  "example": {
+   "dgerod/ariac-2018_gear": "osrf_gear/models/shipping_container_conveyor_tall_ariac/model.config"
+  }
+ },
+ "shipping_container_short_ariac": {
+  "files": 5,
+  "matched": {
+   "dgerod/ariac-2018_gear": 5
+  },
+  "unmatched": [],
+  "example": {
+   "dgerod/ariac-2018_gear": "osrf_gear/models/shipping_container_short_ariac/model.config"
+  }
+ },
+ "sun": {
+  "files": 5,
+  "matched": {
+   "fujimo-t/gazebo_factory_world": 5,
+   "dgerod/ariac-2018_gear": 5
+  },
+  "unmatched": [],
+  "example": {
+   "fujimo-t/gazebo_factory_world": "models/sun/model.config",
+   "dgerod/ariac-2018_gear": "osrf_gear/models/sun/model.config"
+  }
+ },
+ "swissranger_camera_ariac": {
+  "files": 4,
+  "matched": {
+   "dgerod/ariac-2018_gear": 4,
+   "usnistgov/ARIAC": 4
+  },
+  "unmatched": [],
+  "example": {
+   "dgerod/ariac-2018_gear": "osrf_gear/models/swissranger_camera_ariac/model.config",
+   "usnistgov/ARIAC": "nist_gear/models/swissranger_camera_ariac/model.config"
+  }
+ },
+ "table": {
+  "files": 5,
+  "matched": {
+   "usnistgov/ARIAC": 4
+  },
+  "unmatched": [
+   "models/table/model.sdf"
+  ],
+  "example": {
+   "usnistgov/ARIAC": "nist_gear/models/table/model.config"
+  }
+ },
+ "tube_2_25cm": {
+  "files": 4,
+  "matched": {},
+  "unmatched": [
+   "models/tube_2_25cm/model.config",
+   "models/tube_2_25cm/model.sdf",
+   "models/tube_2_25cm/model.rsdf",
+   "models/tube_2_25cm/meshes/tube_2_25.dae"
+  ],
+  "example": {}
+ },
+ "warehouse_robot_ariac": {
+  "files": 4,
+  "matched": {
+   "fujimo-t/gazebo_factory_world": 4,
+   "dgerod/ariac-2018_gear": 4,
+   "usnistgov/ARIAC": 3
+  },
+  "unmatched": [],
+  "example": {
+   "fujimo-t/gazebo_factory_world": "models/warehouse_robot_ariac/model.config",
+   "dgerod/ariac-2018_gear": "osrf_gear/models/warehouse_robot_ariac/model.config",
+   "usnistgov/ARIAC": "nist_gear/models/warehouse_robot_ariac/model.config"
+  }
+ },
+ "wooden_case": {
+  "files": 3,
+  "matched": {},
+  "unmatched": [
+   "models/wooden_case/model.config",
+   "models/wooden_case/model.sdf",
+   "models/wooden_case/model.rsdf"
+  ],
+  "example": {}
+ },
+ "workcell": {
+  "files": 22,
+  "matched": {
+   "fujimo-t/gazebo_factory_world": 21,
+   "dgerod/ariac-2018_gear": 21,
+   "usnistgov/ARIAC": 22,
+   "ShinYuFish/DelftX_ROS1x_hrwros": 20,
+   "romb-technologies/ariac_environment": 19
+  },
+  "unmatched": [],
+  "example": {
+   "fujimo-t/gazebo_factory_world": "models/workcell/model.config",
+   "dgerod/ariac-2018_gear": "osrf_gear/models/workcell_ariac/model.config",
+   "usnistgov/ARIAC": "nist_gear/models/workcell/model.config",
+   "ShinYuFish/DelftX_ROS1x_hrwros": "hrwros_support/meshes/workcell/visual/workcell.dae",
+   "romb-technologies/ariac_environment": "models/ariac/materials/textures/Stairs.png"
+  }
+ },
+ "workcell_bin": {
+  "files": 4,
+  "matched": {
+   "fujimo-t/gazebo_factory_world": 4,
+   "dgerod/ariac-2018_gear": 4,
+   "usnistgov/ARIAC": 4,
+   "ShinYuFish/DelftX_ROS1x_hrwros": 2,
+   "romb-technologies/ariac_environment": 1
+  },
+  "unmatched": [],
+  "example": {
+   "fujimo-t/gazebo_factory_world": "models/workcell_bin/model.config",
+   "dgerod/ariac-2018_gear": "osrf_gear/models/workcell_bin/model.config",
+   "usnistgov/ARIAC": "nist_gear/models/workcell_bin/model.config",
+   "ShinYuFish/DelftX_ROS1x_hrwros": "hrwros_support/meshes/bin/visual/bin.dae",
+   "romb-technologies/ariac_environment": "models/ariac/materials/textures/Bin.png"
+  }
+ },
+ "yellow_bin_ariac": {
+  "files": 5,
+  "matched": {
+   "dgerod/ariac-2018_gear": 5,
+   "usnistgov/ARIAC": 5
+  },
+  "unmatched": [],
+  "example": {
+   "dgerod/ariac-2018_gear": "osrf_gear/models/yellow_bin_ariac/model.config",
+   "usnistgov/ARIAC": "nist_gear/models/yellow_bin_ariac/model.config"
+  }
+ }
+}

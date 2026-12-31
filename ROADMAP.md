@@ -1484,9 +1484,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   (BSD-3-Clause), as are ANYmal B, YuMi, EVE R3 and, except one world file each, the
   small house, bookstore and office. Fetch is non-commercial only.
   [Report](docs/status/evidence/r91-model-licences-2026-12-26/README.md).
-  The hospital is resolved except its `HOSPI` robot.
-- **Remaining implementation:** before redistribution, trace 10 factory models,
-  `HOSPI` and two Kinova meshes, and check the factory's NIST ARIAC models one by one. Owner decisions: Fetch (non-commercial), the experiment rooms and dynamic
+- **Done 2026-12-31:** the remaining models are traced. The factory's ARIAC models
+  (10 were open) and the hospital's `HOSPI` robot are Apache-2.0; two Kinova meshes rest on
+  the BSD-2-Clause licence of example-robot-data.
+- **Remaining implementation:** none for the model licences. Owner decisions: Fetch (non-commercial), the experiment rooms and dynamic
   world (no licence), Robonaut 2 and Valkyrie (NASA's originals are offline), and
   UR5, UR10, PR2 and Ginger (BSD tag without a text).
 - **Done when:** a fresh host reproduces the golden comparison, and provenance is recorded.
