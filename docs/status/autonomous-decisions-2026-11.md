@@ -709,3 +709,4 @@ choices.
 | 12-31 | R12 | The walking trainer gets an opt-in `--sticking-contacts` flag, off by default | Policies trained on creeping feet may rely on sliding; earlier runs stay reproducible, and the default waits for the before/after round |
 | 12-31 | V13 | The B2 keeps planning forward curves with its real outline on Isaac | 6/6 missions passed against 4/6 before; the rule set beforehand asked for more than four |
 | 12-31 | R10.6 | The centipede's right turn on MuJoCo counts as failed at 0.499 of the command | The limit of 0.5 was fixed before the run and is not rounded |
+| 12-31 | R5.7 | Keep the Gazebo grip friction for both Robotiq hands, the planned way Home and the second grasp try | 12 of 12 repeat cases passed under the limits fixed beforehand; the 2F-85, which passed before, still does |

@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+December 31 Claude: **R5.7 the Panda now passes its camera tasks on all four simulators, and the 2F-140 holds parts on Gazebo.** All 12 repeat cases passed: 220 moves, at most 2.2 mm and 3.9° off. Before, the Panda stopped early in seven of its eight rounds and the 2F-140 placed no box at all on Gazebo. Of the 20 camera rounds 18 now pass; the 2F-140 on PyBullet and the YuMi on Isaac are being repeated. Each case is one random seed ([results](evidence/r57-arm-repairs-2026-12-31/README.md)).
+
 December 31 Claude: **R10.6 the hexapod and octopod now pass every relief case on all four simulators; the centipede passes 3 of 8.** The repeat asked only for turn rates that each robot's stride allows and passed 8 of 13 cases. By the newest run of each case, 19 of 24 pass. On 40 mm relief the centipede's right turn covers 0.43 to 0.50 of the command (limit 0.5) on MuJoCo, Gazebo and Isaac. On PyBullet too few of its feet carry load when it starts to walk, so it stops ([report](evidence/r106-gait-terrain-2026-12-26/README.md#second-round-december-31)).
 
 December 31 Claude: **V13 the B2 passes `nav_obstacle` on Isaac, 6/6.** Before, two of six missions were aborted about 0.5 m short of a goal near a wall, because the planner treated the 1.1 m long robot as a circle. It now plans forward curves with the robot's real outline, as on MuJoCo. The largest goal error was 0.234 m, against a limit of 0.25 m. The support matrix now has 509 of 537 cells passing ([report](evidence/v13-failing-cells-2026-12-26/README.md)).
@@ -12,7 +14,7 @@ December 31 Claude: **R5.7 the Robotiq hands grip more softly on MuJoCo; the rep
 
 December 31 Claude: **R5.7 two more grip repairs are in code; their repeats are queued.** On PyBullet parts twisted in the Robotiq 2F-140, because that engine has no friction against twisting by default. With the new setting the worst turn in a hand-only check fell from 90 to 4.6 degrees ([check and round](evidence/r57-pybullet-torsion-2026-12-31/README.md)). On Isaac parts slid about 10 mm down the YuMi's fingers in every lift of the offset part and the arch. Its finger pads now collide as boxes, which has not run in a simulator yet ([cause and round](evidence/r57-yumi-isaac-2026-12-31/README.md)).
 
-December 31 Claude: **R5.7 the causes of the failed Panda and 2F-140 rounds are found and corrected in code; the repeat is queued.** The Panda pushed a placed cube on its straight way Home, and its planner did not try a second grasp when the first one could not be placed. On Gazebo parts swung in the 2F-140 because the physics engine has no friction against twisting. The arm panel has a new option **Return Home afterwards**. Nothing of this has run in a simulator yet ([causes, changes and limits](evidence/r57-arm-repairs-2026-12-31/README.md)).
+December 31 Claude: **R5.7 the causes of the failed Panda and 2F-140 rounds are found and corrected in code.** The Panda pushed a placed cube on its straight way Home, and its planner did not try a second grasp when the first one could not be placed. On Gazebo parts swung in the 2F-140 because the physics engine has no friction against twisting. The arm panel has a new option **Return Home afterwards**. The repeat has passed since, see the entry above ([causes, changes and limits](evidence/r57-arm-repairs-2026-12-31/README.md)).
 
 ## December 31 review
 

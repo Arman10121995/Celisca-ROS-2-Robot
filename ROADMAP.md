@@ -704,9 +704,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     and returns the cube to a new random pose, ten times. The arms are the FER with the 2F-85, UMI and 2F-140 grippers,
     the YuMi and the Panda, on all four simulators ([criteria](docs/status/evidence/r57-camera-arms-2026-12-26/README.md); the
     first round stopped on a test-script fault, now fixed and rerun);
-  - 2026-12-31: repairs for the Panda and 2F-140 failures (implemented, repeat queued). The arm can return Home around the
+  - 2026-12-31: repairs for the Panda and 2F-140 failures (12/12 repeat cases passed). The arm can return Home around the
     placed object (`return_home`, GUI option), the planner tries another grasp when an object cannot be placed with the first,
-    and Gazebo's grip friction also works for turning fingers ([causes and limits](docs/status/evidence/r57-arm-repairs-2026-12-31/README.md));
+    and Gazebo's grip friction also works for turning fingers. All placements were within 2.2 mm and 3.9° ([causes and results](docs/status/evidence/r57-arm-repairs-2026-12-31/README.md));
   - 2026-12-31: two more grip repairs (implemented, repeats queued): friction against twisting for the 2F-140 on PyBullet
     ([hand check](docs/status/evidence/r57-pybullet-torsion-2026-12-31/README.md)) and box-shaped finger pads for the YuMi on Isaac
     ([cause](docs/status/evidence/r57-yumi-isaac-2026-12-31/README.md));

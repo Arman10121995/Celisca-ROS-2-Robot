@@ -66,13 +66,15 @@ python3 scripts/arm_camera_pick_place_repeat.py --robot asset_robotiq_fer --seed
 The camera sees the pickup table only. So the arm grasps from the camera's
 estimate there, and brings the cube back using simulator truth. The arm goes
 Home after each move, so that it does not block the view. [14 of 20 rounds](../status/evidence/r57-camera-arms-2026-12-26/README.md)
-with the 2F-85, UMI, 2F-140, YuMi and Panda passed on the four simulators.
+with the 2F-85, UMI, 2F-140, YuMi and Panda passed on the four simulators. After
+[repairs](../status/evidence/r57-arm-repairs-2026-12-31/README.md) 18 of 20 pass;
+the 2F-140 on PyBullet and the YuMi on Isaac are being repeated.
 
 To plan every move from the camera, choose the map variant **Cube, camera over
 both tables** (`arm_pick_place_two_view`) and add `--camera-both-ways`.
-[8 of 12 rounds](../status/evidence/r57-place-camera-2026-12-26/README.md) passed; the
-Panda failed on all four simulators. Its planner is
-[corrected](../status/evidence/r57-arm-repairs-2026-12-31/README.md), and the repeat is queued.
+[8 of 12 rounds](../status/evidence/r57-place-camera-2026-12-26/README.md) passed at
+first. The Panda failed on all four simulators; with its planner
+[corrected](../status/evidence/r57-arm-repairs-2026-12-31/README.md) it passes on all four.
 
 **Return Home.** Tick **Return Home afterwards** in the arm panel, or add
 `"return_home": true` to the request, to send a fixed arm Home around the object
@@ -386,9 +388,9 @@ python3 scripts/provision_hand_arm.py robotiq140 --download
 python3 scripts/arm_pick_place_repeat.py --robot asset_robotiq140_fer --object pickup_box --seed 1 --spread 0.06
 ```
 
-It places the cube and the box 10 of 10 times on MuJoCo and Isaac. PyBullet lost one
-move in ten and Gazebo never gripped; both are
-[queued again after a fix](../status/evidence/r57-robotiq140-pick-place-2026-12-26/README.md).
+It places the cube and the box 10 of 10 times on MuJoCo and Isaac. Gazebo
+does too since its [grip friction was corrected](../status/evidence/r57-arm-repairs-2026-12-31/README.md).
+PyBullet lost one box in ten and is being [repeated after a fix](../status/evidence/r57-pybullet-torsion-2026-12-31/README.md).
 
 To set up another gripper whose pads travel on an arc, copy these overlay
 settings from `asset_robotiq_fer`:
