@@ -710,6 +710,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   - 2026-12-31: two more grip repairs (implemented, repeats queued): friction against twisting for the 2F-140 on PyBullet
     ([hand check](docs/status/evidence/r57-pybullet-torsion-2026-12-31/README.md)) and box-shaped finger pads for the YuMi on Isaac
     ([cause](docs/status/evidence/r57-yumi-isaac-2026-12-31/README.md));
+  - 2026-12-31: a softer grip for both Robotiq hands on MuJoCo (implemented, 9 repeat cases queued). The finger motors sat at
+    their torque limit and light parts crept up the 2F-85's pads; in the hand alone the largest creep fell from 1.8 to 0.5 mm.
+    The 2F-140's arch failures are not explained yet ([cause and rules](docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/README.md));
   - 2026-12-26: the same four arms besides the Panda accept the stepped, mesh-foot, arch and off-centre parts
     (implemented, experimental, 27/32 rounds passed). Offline plans passed 80 of 80
     ([criteria](docs/status/evidence/r57-compound-arms-2026-12-26/README.md));

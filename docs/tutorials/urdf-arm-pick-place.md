@@ -292,6 +292,17 @@ pybullet_grip_pads:
   torsion: 0.005
 ```
 
+**Parts that climb the pads on MuJoCo.** The task closes 45 mrad past contact. If
+that asks more torque than a finger motor has, the grip shakes and light parts
+move up the pads. A lower finger stiffness avoids it. The Robotiq grippers use it;
+their [round](../status/evidence/r57-robotiq-mujoco-grip-2026-12-31/README.md) is queued:
+
+```yaml
+mujoco_soft_grip: {stiffness: 40.0, pad_time_constant: 0.008}   # N m/rad, s
+```
+
+It needs `mujoco_firm_pads` and a `grip_aperture` joint. The finger damping stays the same.
+
 **Finely meshed fingers on Isaac.** Isaac keeps at most 64 corners of a convex
 collision shape, which can round off a flat pad. `isaac_box_collisions: [link, ...]`
 lets the named links collide as the box around their mesh, as

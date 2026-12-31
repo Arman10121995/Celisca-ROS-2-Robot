@@ -697,3 +697,4 @@ choices.
 | 12-31 | V13 | The 13 office missions of December 28 are indexed after the older rounds; the earlier 5 of 6 and 0 of 1 stay in the index | The newest round decides a cell; the third round used the corrected map with limits fixed beforehand |
 | 12-31 | R5.7 | A failed way Home after a placement is corrected with a planned return, not by a wider clearance or a looser limit; the 2F-85 is repeated along with the 2F-140 | The straight joint path does not know the placed object. The 2F-85 passed before, but its Gazebo friction changes too |
 | 12-31 | R5.7 | The YuMi's fingers collide as boxes on Isaac as well as on Gazebo; the cube is repeated although it passed | Isaac keeps 64 of the 588 corners of the finger's convex shape. The cube's contacts change too |
+| 12-31 | R5.7 | Lower the Robotiq finger stiffness on MuJoCo instead of closing less far past contact | All simulators share the closing distance, so changing it would mean repeating every arm round |

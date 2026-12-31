@@ -1433,6 +1433,9 @@ robots:
       # 10 mrad at the shoulder under the 2F-85 on Isaac.
       isaac_native_gravity_compensation: true
       mujoco_firm_pads: [robotiq_85_left_finger_tip_link, robotiq_85_right_finger_tip_link]
+      # Holding a part must not saturate the finger servos (2 N m at 45 mrad past contact),
+      # or the grip shakes undamped and light parts climb the pads.
+      mujoco_soft_grip: {stiffness: 40.0, pad_time_constant: 0.008}
       # MuJoCo Menagerie's 2F-85 (driver 0.005, other links 0.001 kg m^2). The
       # source URDF has none, and a held cube then slid up the pads as they closed.
       mujoco_joint_armature:
@@ -1490,6 +1493,8 @@ robots:
       mujoco_grasp_contacts: true
       isaac_native_gravity_compensation: true
       mujoco_firm_pads: [robotiq_140_left_inner_finger, robotiq_140_right_inner_finger]
+      # As for the 2F-85; the limit here is 4 N m.
+      mujoco_soft_grip: {stiffness: 60.0, pad_time_constant: 0.008}
       # As for the 2F-85: MuJoCo Menagerie's values, the source has none.
       mujoco_joint_armature:
         robotiq_140_finger_joint: 0.005

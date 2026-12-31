@@ -1373,6 +1373,37 @@ def _firm_pads(model, links):
             model.geom_solmix[geom] = 1000.
 
 
+def _soft_grip(model, contract, links):
+    """Keep a linkage gripper's servos below their force limit while they hold.
+
+    The task closes 45 mrad past contact. At the contract's stiffness the
+    Robotiq servos then sat at their limit, where the velocity term damps
+    nothing: the 2F-85's grip opened and closed by 1 mrad and walked a light
+    part up the pads (2026-12-31). The lower stiffness holds with a smaller
+    force; the damping stays as it is."""
+    settings = contract.config.get('mujoco_soft_grip')
+    if settings is None:
+        return
+    if (not isinstance(settings, dict) or set(settings) != {'stiffness', 'pad_time_constant'}
+            or any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0.
+                   for v in settings.values()) or not links):
+        raise ValueError('mujoco_soft_grip needs a positive stiffness and pad_time_constant, and mujoco_firm_pads')
+    drivers = set(contract.config.get('grip_aperture', {}))
+    fingers = drivers | {name for name, c in contract.couplings.items() if c['joint'] in drivers}
+    if not fingers:
+        raise ValueError('mujoco_soft_grip needs a grip_aperture joint')
+    for name in fingers:
+        actuator = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, name + '_articulation')
+        if actuator < 0:
+            continue   # an unpowered follower
+        model.actuator_gainprm[actuator, 0] = settings['stiffness']
+        model.actuator_biasprm[actuator, 1] = -settings['stiffness']
+    pads = {mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, link) for link in links}
+    for geom in range(model.ngeom):
+        if model.geom_bodyid[geom] in pads and model.geom_contype[geom]:
+            model.geom_solref[geom, 0] = settings['pad_time_constant']
+
+
 def _world_normal_contact_force(model, data, geom_ids):
     """Total normal contact force [N] for named geoms against the world.
 
@@ -2312,7 +2343,9 @@ class MuJoCoSpawner(Node):
                 # at the 16 N source limit (2026-11-17).
                 self._model.opt.cone = int(mujoco.mjtCone.mjCONE_ELLIPTIC)
                 self._model.opt.impratio = GRASP_IMPRATIO
-            _firm_pads(self._model, articulation_contract.config.get('mujoco_firm_pads', ()))
+            pads = articulation_contract.config.get('mujoco_firm_pads', ())
+            _firm_pads(self._model, pads)
+            _soft_grip(self._model, articulation_contract, pads)
             from robot_lab_utils.urdf_articulation import ArticulationROS, BaseMotionWindow
             self._articulation = ArticulationROS(self, articulation_contract, urdf, str(model))
             self._base_motion = BaseMotionWindow()
