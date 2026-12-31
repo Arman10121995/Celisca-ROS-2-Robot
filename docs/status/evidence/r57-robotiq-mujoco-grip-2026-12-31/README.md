@@ -120,3 +120,7 @@ No move was refused.
 
 Still open: the arch slides 3.0 to 4.0 mm during the lift in three of ten moves, and shifts up to 9.2 mm in the hand
 over a whole move. The placements stay accurate, but the cause of the slide is not known.
+
+A clue from the receipts of both arch runs: the part always moves towards the palm, and 7 of the 8 lift slides of 1.8 mm
+or more happened in moves that start at the pickup post. The hand-only probe does not replay the arm's real motion, so
+the next check should.
