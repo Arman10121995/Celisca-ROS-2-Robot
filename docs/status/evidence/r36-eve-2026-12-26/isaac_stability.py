@@ -19,6 +19,9 @@ VARIANTS = {   # changes to the recorded configuration; 'probe_iterations' is ap
     'armature_iterations': dict(articulation_armature='arms', probe_iterations=[32, 8]),
     'no_gravity_iterations': dict(articulation_native_gravity=False, probe_iterations=[32, 8]),
     'physics_240hz': dict(physics_rate=240.),
+    'physics_120hz': dict(physics_rate=120.),
+    'physics_120hz_iterations': dict(physics_rate=120., probe_iterations=[32, 8]),
+    'physics_240hz_iterations': dict(physics_rate=240., probe_iterations=[32, 8]),
     'no_source_friction': dict(source_link_friction={}),
 }
 
