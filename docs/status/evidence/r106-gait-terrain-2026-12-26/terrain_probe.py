@@ -21,6 +21,8 @@ budget = float(os.environ.get('GAIT_WALL_BUDGET', '600'))
 seat = os.environ.get('GAIT_SEAT') == '1'  # lower unloaded feet before Arm, as the gait workload does
 # (name, simulated seconds, forward speed, yaw rate); fixed before the first run.
 SEGMENTS = [('forward', 40., speed, 0.), ('left', 12., 0., yaw), ('right', 12., 0., -yaw)]
+if os.environ.get('GAIT_ORDER'):  # diagnosis only, e.g. 'forward right left'
+    SEGMENTS = [{row[0]: row for row in SEGMENTS}[name] for name in os.environ['GAIT_ORDER'].split()]
 MIN_SHARE, MAX_TILT, MAX_HELD_DRIFT = .5, .3, .03
 
 root = Path(output)

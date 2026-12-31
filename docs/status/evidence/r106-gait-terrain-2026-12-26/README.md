@@ -116,7 +116,8 @@ at most 0.002 m after the stop.
   finished. The left turn before it passed each time. MuJoCo missed the limit of
   0.5 by 0.001, and that counts as a failure. Because the three simulators agree,
   the cause is more likely the gait on this patch of ground than one physics
-  engine. It has not been traced. On Isaac a slipping foot also caused one pause,
+  engine. [run_turn_order.sh](run_turn_order.sh), queued, swaps the turns on MuJoCo to
+  tell the direction from the ground. Its runs count towards no verdict. On Isaac a slipping foot also caused one pause,
   after which the robot walks at half speed for 3 s.
 - **On PyBullet the centipede cannot start walking.** It arms, but within 0.6 s
   too few feet carry load. It recovers and tries again, three times, and then
