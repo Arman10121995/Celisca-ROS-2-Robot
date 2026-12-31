@@ -68,8 +68,10 @@ estimate there, and brings the cube back using simulator truth. The arm goes
 Home after each move, so that it does not block the view. [14 of 20 rounds](../status/evidence/r57-camera-arms-2026-12-26/README.md)
 with the 2F-85, UMI, 2F-140, YuMi and Panda passed on the four simulators. After
 [repairs](../status/evidence/r57-arm-repairs-2026-12-31/README.md) 18 of 20 pass;
-the 2F-140 on PyBullet missed one of 20 moves again, and the YuMi on Isaac is
-being repeated.
+the 2F-140 on PyBullet and the YuMi on Isaac each missed one of 20 moves again.
+The YuMi's miss came from the camera: it can misjudge the turn of the small cube
+by up to 13°. A [fix](../status/evidence/r57-camera-heading-2026-12-31/README.md)
+is queued for testing.
 
 To plan every move from the camera, choose the map variant **Cube, camera over
 both tables** (`arm_pick_place_two_view`) and add `--camera-both-ways`.
@@ -122,8 +124,9 @@ Besides the Panda, the profiles `asset_robotiq_fer`, `asset_umi_fer`,
 experimental: [27 of 32 rounds](../status/evidence/r57-compound-arms-2026-12-26/README.md)
 of ten moves passed. The 2F-140 lost arches on MuJoCo and PyBullet and off-centre
 parts on PyBullet, the YuMi lost both on Isaac. In the repeat on PyBullet the
-2F-140 placed the off-centre part 10 of 10 times and the arch 9 of 10. The other
-three are being repeated.
+2F-140 placed the off-centre part 10 of 10 times and the arch 9 of 10. The YuMi
+placed both parts 10 of 10 times in its repeat on Isaac. The 2F-140's arches on
+MuJoCo are being repeated.
 
 The camera variant uses the single red body rendered by these two
 backends. A round lid reveals the center of the post but gives no
@@ -313,7 +316,8 @@ It needs `mujoco_firm_pads` and a `grip_aperture` joint. The finger damping stay
 collision shape, which can round off a flat pad. `isaac_box_collisions: [link, ...]`
 lets the named links collide as the box around their mesh, as
 `gazebo_box_collisions` does on Gazebo. The YuMi's fingers use it; its
-[round](../status/evidence/r57-yumi-isaac-2026-12-31/README.md) is queued.
+parts now slide at most 6 mm in the grip instead of 13 mm
+([results](../status/evidence/r57-yumi-isaac-2026-12-31/README.md)).
 
 **Fingers that press into the part.** On Gazebo each finger joint may use the
 full effort limit of its source URDF. The 2F-140's is 1000 N·m, and its pads

@@ -709,8 +709,12 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     and Gazebo's grip friction also works for turning fingers. All placements were within 2.2 mm and 3.9° ([causes and results](docs/status/evidence/r57-arm-repairs-2026-12-31/README.md));
   - 2026-12-31: two more grip repairs. Friction against twisting for the 2F-140 on PyBullet: 2 of 5 repeat tasks passed
     (off-centre part 5/10 to 10/10, box 9/10 to 6/10). Its coupled finger joints give way under load, so the pads lean outward
-    ([results](docs/status/evidence/r57-pybullet-torsion-2026-12-31/README.md)). Box-shaped finger pads for the YuMi on Isaac: repeat running
-    ([cause](docs/status/evidence/r57-yumi-isaac-2026-12-31/README.md));
+    ([results](docs/status/evidence/r57-pybullet-torsion-2026-12-31/README.md)). Box-shaped finger pads for the YuMi on Isaac: 3 of 4 repeat
+    tasks passed (off-centre part and arch 8/10 to 10/10, cube 10/10, camera 19/20 as before)
+    ([results](docs/status/evidence/r57-yumi-isaac-2026-12-31/README.md));
+  - 2026-12-31: the overhead camera misjudges the turn of the 4 cm cube, by up to 4° on MuJoCo and 13° on Isaac.
+    That caused the YuMi's failed camera moves. A better estimate is prepared (1.0° to 0.3° mean error on drawn images); six
+    camera tasks are queued ([cause and rules](docs/status/evidence/r57-camera-heading-2026-12-31/README.md));
   - 2026-12-31: a softer grip for both Robotiq hands on MuJoCo (implemented, 9 repeat cases queued). The finger motors sat at
     their torque limit and light parts crept up the 2F-85's pads; in the hand alone the largest creep fell from 1.8 to 0.5 mm.
     The 2F-140's arch failures are not explained yet ([cause and rules](docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/README.md));

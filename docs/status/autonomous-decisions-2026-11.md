@@ -711,3 +711,5 @@ choices.
 | 12-31 | R10.6 | The centipede's right turn on MuJoCo counts as failed at 0.499 of the command | The limit of 0.5 was fixed before the run and is not rounded |
 | 12-31 | R5.7 | Keep the Gazebo grip friction for both Robotiq hands, the planned way Home and the second grasp try | 12 of 12 repeat cases passed under the limits fixed beforehand; the 2F-85, which passed before, still does |
 | 12-31 | R5.7 | Keep the 2F-140 friction against twisting on PyBullet for now, and record the round as failed | It fixed the off-centre part (5 to 10 of 10), but the box fell from 9 to 6 of 10; the pads also leaned before the change, so the finger coupling is examined next |
+| 12-31 | R5.7 | Keep the YuMi's box-shaped finger pads on Isaac | Off-centre part and arch went from 8 to 10 of 10, the cube still passes; the one failed camera move comes from the heading estimate |
+| 12-31 | R5.7 | Take the heading of a square top from all its pixels, applied by the queued round | The rectangle around 14 pixels snaps to the pixel grid (up to 12.8° off); the patch is kept only if the camera tasks improve and none gets worse |
