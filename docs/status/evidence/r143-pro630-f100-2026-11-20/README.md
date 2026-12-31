@@ -1676,3 +1676,15 @@ The first correction reduced the measured horizontal error from 1.73 to
 single half-step after the first correction if the error reverses direction
 and decreases by at least 10%. The planner still checks the path and the
 jaws stay open until a fresh measurement meets the 1.25 mm tolerance.
+
+[Run 12](gazebo-display-can12-2026-12-31.json) went directly from descent
+to closure without needing the new alignment retry. Both pads loaded above
+2 N. As the joint angle dropped from 0.476 to 0.465 rad against the
+unchanged 0.427 rad reference, the measured loads fell below 1.4 N.
+Both pads lost contact during lift. The stored lift samples retain the
+individual forces, shaft readings and references.
+
+The next trial meters small additional closing commands during lift only
+when both pads still have fresh contact and both loads are below the target.
+Take-up is bounded by the planned closure, the 0.05 rad shaft deflection
+limit and a total of 0.012 rad at no more than 0.01 rad/s of contact time.

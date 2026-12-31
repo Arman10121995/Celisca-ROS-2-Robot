@@ -499,3 +499,16 @@ def test_a_get_up_policy_selects_the_walk_it_hands_back_to():
     with pytest.raises(RuntimeError, match='needs a walk policy'):
         _build(robot_model='unitree_go2', simulator='mujoco', mode='loc', map_name='nav_empty',
                legged_policy='none', legged_recovery_policy=recovery)
+
+
+def test_tiago_doorway_amcl_is_limited_to_the_two_room_lab():
+    import yaml
+    resolve = _localization_launch().amcl_overlays
+    config = os.path.join(_BRINGUP, '..', 'robot_lab_localization', 'config')
+    path, = resolve(config, 'asset_pal_tiago', 'mobile_fetch_lab_rooms')
+    with open(path) as stream:
+        params = yaml.safe_load(stream)['amcl']['ros__parameters']
+    assert 0 < params['update_min_d'] < .055
+    assert 0 < params['update_min_a'] < .05
+    assert path not in resolve(config, 'asset_pal_tiago', 'mobile_fetch_lab_can')
+    assert path not in resolve(config, 'asset_hello_stretch3', 'mobile_fetch_lab_rooms')

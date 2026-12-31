@@ -102,3 +102,12 @@ collision checks. TIAGo now tries additional IK seeds for arm joint 3
 at ±0.35 rad from its measured value, within joint limits. Each candidate
 retains the measured start, the attached object and the original tool
 orientation. The planner still checks the entire route through retreat.
+
+[The first alternate-seed trial](swivel-tiago-mujoco.json) aborted before
+placement. The exit action predicted a collision and retained the loaded
+footprint. The last AMCL sample differed from simultaneous ground truth
+by 6.08 cm, including 5.77 cm in x. The robot then travelled another
+9.44 cm before stopping. That travel is distinct from the localization
+error and does not prove that stale localization caused the abort.
+The TIAGo room overlay now tests 3 cm and 0.035 rad update thresholds,
+120 beams and 7.5 cm hit sigma without changing the footprint.

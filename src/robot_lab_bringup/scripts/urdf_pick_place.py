@@ -1817,7 +1817,42 @@ class PickPlace(Node):
     def _send(self, targets):
         self.command_pub.publish(String(data=json.dumps(dict(plant_id=self.state.get('plant_id'), targets=targets))))
 
+    def _maintain_lift_grip(self, stage):
+        """Take up small shaft drift during lift, only with fresh bilateral contact."""
+        name = self.task['object']
+        settings = (self.object_closure or {}).get(name)
+        planned = self.task.get('planned_close')
+        if not settings or not planned:
+            return
+        contact = self.state.get('grip_contacts') or {}
+        stamp = contact.get('sim_time_s')
+        if not isinstance(stamp, (int, float)) or not math.isfinite(stamp):
+            return
+        previous = stage.get('grip_stamp')
+        if previous is not None and stamp <= previous:
+            return
+        stage['grip_stamp'] = stamp
+        if previous is None or not 0. <= self._sim_seconds() - stamp <= .15:
+            return
+        reading = self._pad_check(name)
+        if not reading['passed'] or max(reading['pad_normal_force_n'].values()) >= settings['force_n']:
+            return
+        shaft, = planned
+        current = self.task['loaded_grip'][shaft]
+        measured = self.measured()[shaft]
+        if not math.isfinite(measured):
+            return
+        # The controller closes towards smaller angles. Never exceed the
+        # planned closure, original compliance bound or 12 mrad of take-up.
+        start = stage.setdefault('initial_grip_rad', current)
+        target = max(planned[shaft], measured - settings['max_deflection_rad'],
+                     start - .012, current - .01 * min(stamp - previous, .1))
+        if target < current:
+            self.task['loaded_grip'] = {shaft: target}
+
     def _stage_fingers(self, stage):
+        if stage['name'] == 'lift' and 'loaded_grip' in self.task:
+            self._maintain_lift_grip(stage)
         if stage['name'] in ('lift', 'over_support', 'lower') and 'loaded_grip' in self.task:
             stage['fingers'] = self.task['loaded_grip']
         goals = stage['fingers']
@@ -2260,7 +2295,8 @@ class PickPlace(Node):
             task['camera_close_tcp'] = (tcp.tolist(), rotation.tolist())
         if stage['name'] == 'close' and self.close_pad_force is not None:
             task['loaded_grip'] = dict(stage['fingers'])
-            task['log'][-1]['loaded_grip'] = task['loaded_grip']
+            task['log'][-1]['loaded_grip'] = dict(task['loaded_grip'])
+            task['planned_close'] = stage.get('planned_close')
         if check.get('replan'):
             task['pregrasp_replans'] = task.get('pregrasp_replans', 0) + 1
             task['pregrasp_previous_drift'] = max(check['projected_tool_drift_m'], check['payload_drift_m'])

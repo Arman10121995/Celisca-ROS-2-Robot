@@ -2013,3 +2013,36 @@ def test_redundant_placement_preserves_grasp_and_joint_limits(pick_place, monkey
     assert point == [.45, 4.45] and len(failures) == 5 and len(attempts) == 6
     assert result['placement_ik_seed'] == pytest.approx({'swivel': .55})
     assert scene.set_joints.call_count == 5
+
+
+def test_lift_grip_take_up_needs_two_fresh_loads_and_stays_bounded(pick_place):
+    node = object.__new__(pick_place.PickPlace)
+    node.spec = SimpleNamespace(aperture=[(0., 0.), (1., .10)])
+    node.task = dict(object='can', loaded_grip={'shaft': .427}, planned_close={'shaft': .31})
+    node.object_closure = {'can': dict(force_n=2., max_deflection_rad=.05)}
+    node.min_pad_force = .1
+    pads = dict(left=1.5, right=1.6)
+    contact = dict(normal_force_n={'can': pads})
+    node.state = dict(grip_contacts=contact)
+    stage = dict(name='lift', fingers={'shaft': .31})
+    node.measured = Mock(return_value={'shaft': .4765})
+
+    def tick(t, age=0.):
+        contact['sim_time_s'] = t
+        node._sim_seconds = lambda: t + age
+        return node._stage_fingers(stage)['shaft']
+
+    assert tick(1.) == tick(1.1, age=.3) == .427
+    pads['left'] = 0.
+    assert tick(1.2) == .427
+    pads['left'] = 2.2
+    assert tick(1.3) == .427
+    pads['left'] = 1.5
+    assert tick(1.4) == pytest.approx(.4265)
+    node.measured.return_value = {'shaft': .46}
+    assert tick(1.4) == pytest.approx(.4265)
+    assert tick(1.45) == pytest.approx(.426)
+    for k in range(25):
+        tick(1.5 + .1*k)
+    assert tick(4.) == pytest.approx(.415)
+    assert node._stage_fingers(dict(name='release', fingers={'shaft': .8})) == {'shaft': .8}
