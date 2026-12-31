@@ -18,7 +18,9 @@ no longer crouches. It is closer to the commands that navigation sends than the
 deployed policy, but walks a third too fast and ignores slow turns, backward and
 sideways commands. It passed one of six hill missions. The first B2 run is worse than
 the deployed policy, and the first A1 run learned to stand still. Go2 and G1
-GPU runs completed. See the December 30 comparison below.
+GPU runs completed. See the December 30 comparison below. The third A1 run (r3)
+passed 2 of 11 missions on December 31, the deployed policy 5 of the same 11, so
+it is [not adopted](#a1-r3-on-the-hill-missions-december-31) either.
 
 ## Measurement
 
@@ -338,6 +340,7 @@ those runs. B2 r2 confirms the cause for the B2 only.
 - `hill-missions-b2-r2/`: the reports of the B2 r2 round, deployed and trained
   policy, and `matrix-batch.yaml` for the deployed one.
 - `hill-missions-a1-r2/`: the same for the A1 r2 round.
+- `hill-missions-a1-r3/`: the same for the A1 r3 round.
 - `run_hill_missions.sh`: saved-map hill missions, only for a policy that beats
   the deployed one in the table above at the commands navigation sends.
 - `<robot>-deployed.json`, `<robot>-r1.json`: the measurements, with logs.
@@ -389,6 +392,42 @@ The [revision and policy hash](hill-missions-go2-r1/revision.txt) and
 
 The deployed policy exceeded the 0.020 m/s Stop threshold in one phase per
 simulator. r1 improved stopping but completed only two of sixteen hill routes.
+
+## A1 r3 on the hill missions (December 31)
+
+r3 is not adopted. Both policies drove the same nine hill missions at the same
+goals, and one flat mission per simulator. A mission passes if both goals are reached within
+0.30 m of the true position and the robot stops within 3.0 s.
+
+| Test | Deployed | r3 |
+|---|---|---|
+| `generated_hills_legged` (15°), MuJoCo | 1 of 3 | 0 of 3 |
+| `generated_hills_legged` (15°), Isaac | 2 of 3 | 0 of 3 |
+| `generated_hills` (25°), MuJoCo | 0 of 3 | 0 of 3 |
+| Flat obstacle map, MuJoCo, one mission | passed | passed, 0.300 m from goal A |
+| Flat obstacle map, Isaac, one mission | passed | passed |
+| Aborted or timed-out goals on the hills (of 18) | 4 | 7 |
+| Longest time to stop | 0.90 s | 0.64 s |
+| Stop test, MuJoCo and Isaac | passed | passed |
+
+r3 no longer crouches and turns well, but it walks 41 % faster than a 0.4 m/s
+command. In two missions it walked and turned near goal B until the 600 s limit.
+The deployed policy never ran out of time.
+
+The deployed policy passed fewer hill missions than on December 27 at the same
+goals (3 of 9 now, 4 of 9 then), so one mission more or less means nothing here.
+Five of its goals were reported as reached and were still more than 0.25 m off, all
+at goal B. On Isaac the robot once stalled 0.5 m short of goal B while climbing 16 to
+18°, and slid from 0.59 m to 1.13 m within about 1.5 s of the last command. On
+MuJoCo, feet that [slide slowly downhill](../r12-mujoco-foot-creep-2026-12-31/README.md)
+contribute to that. A comparison with better foot contacts is queued. No further
+A1 or B2 training starts before it is judged, because the policies train with the same
+sliding contacts.
+
+The [reports](hill-missions-a1-r3/), [run order](hill-missions-a1-r3/progress.txt)
+and [revision and policy hash](hill-missions-a1-r3/revision.txt) are included. The
+support matrix lists the deployed policy only and accepts 0.25 m. There its nine hill
+missions count as 0 of 3, 1 of 3 and 0 of 3.
 
 ## Routes over gentler ground (December 31)
 

@@ -1,14 +1,14 @@
 # R9.3: support matrix, December 26
 
 The [matrix](support-matrix-current.md) now covers **537 cells** (robot, map,
-simulator and task) from 1,660 evidence records. The December 8 matrix had
+simulator and task) from 1,671 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
 | Passed | 509 | Every run of the newest round passed |
-| Mixed | 13 | Some runs of the newest round passed |
-| Failed | 14 | No run of the newest round passed |
+| Mixed | 12 | Some runs of the newest round passed |
+| Failed | 15 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
 These counts include the repeats up to December 31. The tables below describe
@@ -44,7 +44,11 @@ its three missions.
 The B2 on `nav_obstacle` in Isaac changed from 0/1 to 6/6 after a repeat on
 December 31, in which it plans forward curves for its whole body.
 
-Finally the 13 `simple_office` missions of December 28 were added. Bumperbot changed
+Eleven missions of the deployed A1 policy were added in the evening. The A1 on
+`generated_hills` in MuJoCo changed from 1/3 to 0/3 at the same goals, so that cell
+now counts as failed. See the [A1 r3 round](../r12-slope-training-2026-12-26/README.md#a1-r3-on-the-hill-missions-december-31).
+
+The 13 `simple_office` missions of December 28 were added too. Bumperbot changed
 from 5/6 to 6/6 on Gazebo and from 0/1 to 3/3 on Isaac. The map now has the panels
 inside the table.
 

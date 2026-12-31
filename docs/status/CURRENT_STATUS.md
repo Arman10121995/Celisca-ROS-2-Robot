@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+December 31 Claude: **R12 the third A1 hill policy is not adopted: 2 of 11 missions, the deployed policy 5 of the same 11.** It no longer crouches and turns well, but it walks 41 % faster than commanded and gave up on 7 of 18 hill goals (deployed 4). The deployed policy also did worse than on December 27 at the same goals, 3 instead of 4 of 9 hill missions, so the A1 on the 25° map in MuJoCo now counts as failed in the support matrix. Sliding feet contribute to this on MuJoCo. A comparison with better foot contacts is queued, and further A1 and B2 training waits for it ([results](evidence/r12-slope-training-2026-12-26/README.md#a1-r3-on-the-hill-missions-december-31)).
+
 December 31 Claude: **R5.7 softer Robotiq grip on MuJoCo: 8 of 9 cases passed.** The 2F-85 passed all four and its parts shift at most 1.3 mm in the hand instead of 14.5 mm. The 2F-140 placed the arch 10/10 (before 8/10) but the cube 9/10: the node refused one move before the arm moved, because planning had kept it from reading the arm's state. That is corrected for every fixed arm, and three cases that decide the 2F-140's setting are queued ([results](evidence/r57-robotiq-mujoco-grip-2026-12-31/README.md)).
 
 December 31 Claude: **R5.7 the YuMi on Isaac now places off-centre parts and arches, but still misses one camera move.** With box-shaped finger pads both parts went from 8 to 10 of 10 moves, and the cube stayed at 10 of 10 ([results](evidence/r57-yumi-isaac-2026-12-31/README.md)). The camera task placed 19 of 20 again. The grip was not the cause: the overhead camera reported a cube turned by 9.2° as straight. This estimate is up to 4° off on MuJoCo and up to 13° on Isaac. A better one is prepared and cuts the mean error on drawn images from 1.0° to 0.3°; six camera tasks are queued to test it ([cause and rules](evidence/r57-camera-heading-2026-12-31/README.md)).
@@ -30,7 +32,7 @@ December 31 Claude: **R5.7 the causes of the failed Panda and 2F-140 rounds are 
   passed 3/3 missions on Isaac, PyBullet and MuJoCo. The fix is confirmed.
 - [B2 on nav_obstacle](evidence/v13-failing-cells-2026-12-26/README.md): with the robot's real
   outline in the planner it passed 6/6 missions on Isaac (4/6 before). MuJoCo stays at 4/6.
-- [Support matrix](evidence/support-matrix-2026-12-26/README.md): 88 reports added, 1,660
+- [Support matrix](evidence/support-matrix-2026-12-26/README.md): 99 reports added, 1,671
   records in 537 cells. Bumperbot now passes `simple_office` on all four simulators, 13/13. TIAGo now passes `nav_obstacle` on Isaac, 3/3.
 - [EVE on Isaac](evidence/r36-eve-2026-12-26/README.md): it stays upright after the friction
   correction but still creeps, and failed its drive check and 3/3 missions. With physics at 240 Hz it stands still; the full repeat is queued.
@@ -538,7 +540,7 @@ The Gazebo wrapper required SIGTERM.
 [Workcell results](evidence/r57-mesh-payload-2026-12-07/README.md#gazebo-fortress).
 
 December 26 release evidence. The support matrix has 537 robot, map, backend
-and task cells: 509 passed, 13 mixed, 14 failed and 1 not tested. It now
+and task cells: 509 passed, 12 mixed, 15 failed and 1 not tested. It now
 counts every run of a cell's newest round. The December 9 clean-container run at
 `41cd4d97` reproduced the golden comparison and observed Bumperbot missions
 on MuJoCo, Gazebo and Isaac. The seven measured tutorials explain each

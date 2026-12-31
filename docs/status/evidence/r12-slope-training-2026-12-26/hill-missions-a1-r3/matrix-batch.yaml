@@ -1,0 +1,117 @@
+# The deployed policy only; the trained r3 is not adopted and has no matrix cell.
+date: '2026-12-31'
+scope: A1 hill and obstacle missions with the deployed policy, December 31
+source_files:
+- src/robot_lab_bringup/launch/simulated_robot.launch.py
+- src/robot_lab_robots/config/robots.yaml
+groups:
+- reports:
+  - docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-a1-r3/deployed/unitree_a1_mujoco_generated_hills_legged_seed?.json
+  date: '2026-12-31'
+  revision: f1b99a7e
+  hash_revision: f1b99a7e
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_a1
+    environment_id: generated_hills_legged
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-a1-r3/deployed/'
+  limitations:
+  - Goals fixed in advance
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_a1.yaml
+- reports:
+  - docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-a1-r3/deployed/unitree_a1_isaac_generated_hills_legged_seed?.json
+  date: '2026-12-31'
+  revision: f1b99a7e
+  hash_revision: f1b99a7e
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_a1
+    environment_id: generated_hills_legged
+    simulator: isaac
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-a1-r3/deployed/'
+  limitations:
+  - Goals fixed in advance
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_a1.yaml
+- reports:
+  - docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-a1-r3/deployed/unitree_a1_mujoco_generated_hills_seed?.json
+  date: '2026-12-31'
+  revision: f1b99a7e
+  hash_revision: f1b99a7e
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_a1
+    environment_id: generated_hills
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-a1-r3/deployed/'
+  limitations:
+  - Goals fixed in advance
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_a1.yaml
+- reports:
+  - docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-a1-r3/deployed/unitree_a1_mujoco_nav_obstacle_seed?.json
+  date: '2026-12-31'
+  revision: f1b99a7e
+  hash_revision: f1b99a7e
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_a1
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-a1-r3/deployed/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_a1.yaml
+- reports:
+  - docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-a1-r3/deployed/unitree_a1_isaac_nav_obstacle_seed?.json
+  date: '2026-12-31'
+  revision: f1b99a7e
+  hash_revision: f1b99a7e
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_a1
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-a1-r3/deployed/'
+  limitations:
+  - One seed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_a1.yaml
