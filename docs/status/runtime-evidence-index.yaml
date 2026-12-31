@@ -1,6 +1,6 @@
 schema_version: 1
-date: '2026-12-31'
-scope: "Stretch 3 and TIAGo on nav_obstacle with the path-following controller"
+date: '2026-12-26'
+scope: "Exact hashed named simulation screens through December 27; unlisted cells remain untested."
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
 - robot_id: four_wheel_steer_car
@@ -28045,3 +28045,211 @@ records:
   - Three seeds
   - Flat floor
   - Controller GoalLatchingRPP; later controller revisions are not covered
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/gazebo_bumperbot_simple_office_seed1.json
+  sha256: c587cfd0d6831bab5a138477240431b5f8ed1080e5bddc9d2bbcd14f295b1a60
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/source-hashes-310fcc02.json
+  source_hashes_sha256: 838685fd89527baaf37dd2631d6d9e1d14558ff14c86a63481a328465e173ca2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations:
+  - Six seeds on Gazebo, three on MuJoCo and Isaac and one on PyBullet
+  - The final heading is not scored
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/gazebo_bumperbot_simple_office_seed2.json
+  sha256: fde42ea114ba663e5d0e08f01413ff40d8c2441a87537d287e083d2deefdd2a9
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/source-hashes-310fcc02.json
+  source_hashes_sha256: 838685fd89527baaf37dd2631d6d9e1d14558ff14c86a63481a328465e173ca2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations:
+  - Six seeds on Gazebo, three on MuJoCo and Isaac and one on PyBullet
+  - The final heading is not scored
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/gazebo_bumperbot_simple_office_seed3.json
+  sha256: 42ee7f8ed2e30a8b5ec0586cdd09a1622ce92e66c386213fec57dd1ce3e38ae5
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/source-hashes-310fcc02.json
+  source_hashes_sha256: 838685fd89527baaf37dd2631d6d9e1d14558ff14c86a63481a328465e173ca2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations:
+  - Six seeds on Gazebo, three on MuJoCo and Isaac and one on PyBullet
+  - The final heading is not scored
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/gazebo_bumperbot_simple_office_seed4.json
+  sha256: 713d4683c24b6cf6d106a43d1cbfeba3c31ff1eb840ae78cc52a474a466a2ed0
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/source-hashes-310fcc02.json
+  source_hashes_sha256: 838685fd89527baaf37dd2631d6d9e1d14558ff14c86a63481a328465e173ca2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations:
+  - Six seeds on Gazebo, three on MuJoCo and Isaac and one on PyBullet
+  - The final heading is not scored
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/gazebo_bumperbot_simple_office_seed5.json
+  sha256: ea073cd59ae669e8e704efcf6c1502b99331299e77541d8a24e821fb8f01eb95
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/source-hashes-310fcc02.json
+  source_hashes_sha256: 838685fd89527baaf37dd2631d6d9e1d14558ff14c86a63481a328465e173ca2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations:
+  - Six seeds on Gazebo, three on MuJoCo and Isaac and one on PyBullet
+  - The final heading is not scored
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/gazebo_bumperbot_simple_office_seed6.json
+  sha256: 8217ff33992cfddc3ebed354b316b93a35dcc0953d887de35c69ba441e151af5
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/source-hashes-310fcc02.json
+  source_hashes_sha256: 838685fd89527baaf37dd2631d6d9e1d14558ff14c86a63481a328465e173ca2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations:
+  - Six seeds on Gazebo, three on MuJoCo and Isaac and one on PyBullet
+  - The final heading is not scored
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/isaac_bumperbot_simple_office_seed1.json
+  sha256: a4fa0e7e1cea54a5b88520c2c031287e76f074f71810bfdd9ef72d9456c9c62a
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/source-hashes-310fcc02.json
+  source_hashes_sha256: 838685fd89527baaf37dd2631d6d9e1d14558ff14c86a63481a328465e173ca2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations:
+  - Six seeds on Gazebo, three on MuJoCo and Isaac and one on PyBullet
+  - The final heading is not scored
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/isaac_bumperbot_simple_office_seed2.json
+  sha256: 353e882dde374474b90824da30722f333fda945e880e07bbf3d0eacd83788d16
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/source-hashes-310fcc02.json
+  source_hashes_sha256: 838685fd89527baaf37dd2631d6d9e1d14558ff14c86a63481a328465e173ca2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations:
+  - Six seeds on Gazebo, three on MuJoCo and Isaac and one on PyBullet
+  - The final heading is not scored
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/isaac_bumperbot_simple_office_seed3.json
+  sha256: 9b25dd58684eb7a998cfc077eebd2b74b6883c583ea3f12b373f42ff1728be03
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/source-hashes-310fcc02.json
+  source_hashes_sha256: 838685fd89527baaf37dd2631d6d9e1d14558ff14c86a63481a328465e173ca2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations:
+  - Six seeds on Gazebo, three on MuJoCo and Isaac and one on PyBullet
+  - The final heading is not scored
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/mujoco_bumperbot_simple_office_seed1.json
+  sha256: f310655a87388cd0e5085d9893f433a896535ebbe90942588a195eea35b54860
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/source-hashes-310fcc02.json
+  source_hashes_sha256: 838685fd89527baaf37dd2631d6d9e1d14558ff14c86a63481a328465e173ca2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations:
+  - Six seeds on Gazebo, three on MuJoCo and Isaac and one on PyBullet
+  - The final heading is not scored
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/mujoco_bumperbot_simple_office_seed2.json
+  sha256: 0bcd251b5fab6cfc70327e956353b0b7119f346876a25d115a545eee01c41485
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/source-hashes-310fcc02.json
+  source_hashes_sha256: 838685fd89527baaf37dd2631d6d9e1d14558ff14c86a63481a328465e173ca2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations:
+  - Six seeds on Gazebo, three on MuJoCo and Isaac and one on PyBullet
+  - The final heading is not scored
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/mujoco_bumperbot_simple_office_seed3.json
+  sha256: a34c8842c8072326cc894cc24d90ae26f68b27da4ee77f514948f3e1a217d9a6
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/source-hashes-310fcc02.json
+  source_hashes_sha256: 838685fd89527baaf37dd2631d6d9e1d14558ff14c86a63481a328465e173ca2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations:
+  - Six seeds on Gazebo, three on MuJoCo and Isaac and one on PyBullet
+  - The final heading is not scored
+- robot_id: bumperbot
+  environment_id: simple_office
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/pybullet_bumperbot_simple_office_seed1.json
+  sha256: 664cac6ec7799acdc19e0c0ec1eff4651f33d2b54fab96ba5ad952e47660355c
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/office_panels/source-hashes-310fcc02.json
+  source_hashes_sha256: 838685fd89527baaf37dd2631d6d9e1d14558ff14c86a63481a328465e173ca2
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle in simple_office, scored against simulator truth
+  limitations:
+  - Six seeds on Gazebo, three on MuJoCo and Isaac and one on PyBullet
+  - The final heading is not scored

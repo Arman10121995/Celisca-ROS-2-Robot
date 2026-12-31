@@ -9,8 +9,9 @@ Isaac, where it can slide back after it stops on a slope.**
 A mission sends the robot to goal A, cancels, sends it again, then sends it to goal B close to a blocked slope. It
 passes when the robot stops within 0.30 m of each goal in simulator truth. The heading is not checked.
 
-**December 27:** most later aborts on hills had the robot standing on a blocked map cell. A fix is implemented and
-its comparison is queued ([note](../v4-footprint-clearing-2026-12-27/README.md)).
+**December 27:** most later aborts on hills had the robot standing on a blocked map cell. Clearing
+those cells raised the passes from 8 to 15 of 30 and is now on by default
+([rules](../v4-footprint-clearing-2026-12-27/README.md), [result](../repeats-2026-12-29/README.md#hill-costmap-decision)).
 
 ## The mirrored map
 

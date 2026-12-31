@@ -2,8 +2,9 @@
 
 **State on December 27, 2026: 10 of 20 cases passed in the first full round.**
 MuJoCo passed 5 of 5, Isaac 3 of 5, Gazebo 2 of 5 and PyBullet 0 of 5. The
-causes found on Isaac, Gazebo and PyBullet are corrected in the code, and a
-third round of all 20 cases is queued. Implemented, experimental.
+causes found on Isaac, Gazebo and PyBullet are corrected in the code. In the
+third round 20 of 23 map acquisitions and 18 of those 20 navigations passed
+([review](../repeats-2026-12-29/README.md)). Implemented, experimental.
 
 The gait adapts each foot to the measured ground, but no multi-leg robot had
 mapped and navigated on relief. The open relief worlds gave the lidar nothing
@@ -119,7 +120,9 @@ An earlier measurement ([`pybullet-step-cost.json`](step_cost/pybullet-step-cost
 had only the relief under the robot, and there a step cost 0.4 to 1.3 ms with or
 without relief.
 
-## Third round (queued)
+## Third round
+
+The result is in the [December 29 review](../repeats-2026-12-29/README.md). The plan was:
 
 `FLAT=3 run_all.sh mujoco gazebo isaac` repeats those 15 cases with the three
 corrections, then three saved-map goals of the hexapod on Gazebo's flat floor.

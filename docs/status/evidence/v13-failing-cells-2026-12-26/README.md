@@ -656,7 +656,16 @@ Two things changed, one kept:
 **Third round, fixed before any result.**
 [run_office_map_repeat.sh](run_office_map_repeat.sh) repeats the office with the
 new map: Gazebo seeds 1 to 6, MuJoCo and Isaac 1 to 3, PyBullet 1. All runs
-count and the limits are unchanged. It is queued and has not run yet.
+count and the limits are unchanged.
+
+**All 13 pass** ([office_panels/](office_panels/), revision `310fcc02`, December 28):
+
+| Simulator | Passed | Largest goal error (m) | Longest stop (s) |
+|---|---:|---:|---:|
+| Gazebo | 6 of 6 | 0.121 | 0.44 |
+| MuJoCo | 3 of 3 | 0.157 | 0.14 |
+| Isaac | 3 of 3 | 0.109 | 0.23 |
+| PyBullet | 1 of 1 | 0.109 | 0.15 |
 
 <a id="on-gazebo-the-celisca-walls-held-from-one-side-only"></a>
 ### On Gazebo the CELISCA walls held from one side only
@@ -693,7 +702,8 @@ Earlier Gazebo runs in these labs may also have slipped into walls; I have not
 rechecked them.
 
 **Third round, fixed before any result.** [run_vacuum_walls.sh](run_vacuum_walls.sh)
-is queued. All runs count.
+holds the rules below. The wall model changed again before it finished; the pushes and
+room runs since then are in the [December 29 to 31 review](../repeats-2026-12-29/README.md#vacuum-wall-contact).
 
 1. The robot drives against that wall for 15 s, once with the old walls and once
    with the new ones. With the new walls its centre must stay at least 0.15 m

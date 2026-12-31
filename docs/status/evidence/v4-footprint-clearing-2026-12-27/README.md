@@ -1,6 +1,7 @@
 # Hill missions: free the cells under the robot
 
-**Status: round not run yet.** The rules below were fixed before any result.
+**Status: run on December 27 and adopted.** 15 of 30 missions passed with clearing and 8 of 30 without
+([result](../repeats-2026-12-29/README.md#hill-costmap-decision)). The rules below were fixed before any result.
 
 ## Why robots stop for "collision ahead"
 
