@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+January 1 Claude: **R5.7 both Robotiq hands keep the softer grip on MuJoCo.** The three cases that decided the 2F-140's setting all placed 10 of 10, at most 1.1 mm and 1.1° off: the cube with two seeds and the arch with a second seed. The arch still slides up to 9 mm in the 2F-140's hand during a move; the cause is not known ([results](evidence/r57-robotiq-mujoco-grip-2026-12-31/README.md#results-january-1-2027)).
+
 January 1 Claude: **R5.7 the YuMi's camera task on Isaac is solved.** The overhead camera now reads the turn of the small cube from all its pixels instead of a few corners. All six repeat tasks placed 20 of 20 cubes, at most 1.9 mm and 1.6° off. 19 of the 20 camera rounds now pass; the 2F-140 on PyBullet is left, and its repeat is queued. On Isaac the camera still misjudged two turns by about 5°, which the closing gripper corrected ([results](evidence/r57-camera-heading-2026-12-31/README.md)).
 
 December 31 Claude: **R5.7 why the 2F-140's pads lean on PyBullet is known, and a fix is queued.** The engine's default of 50 solver iterations is too few to keep the coupled finger joints together under a part. With 1000 iterations the hand alone leans about 0.8° instead of 2° and grips the 100 mm box along its whole height. Ten arm runs, five tasks with two seeds each, will decide whether the setting stays ([cause and rules](evidence/r57-pybullet-torsion-2026-12-31/README.md)).

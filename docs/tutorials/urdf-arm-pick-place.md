@@ -304,8 +304,8 @@ pybullet_grip_pads:
 **Parts that climb the pads on MuJoCo.** The task closes 45 mrad past contact. If
 that asks more torque than a finger motor has, the grip shakes and light parts
 move up the pads. A lower finger stiffness avoids it. The Robotiq grippers use it.
-With it the 2F-85's parts shift at most 1.3 mm in the hand instead of 14.5 mm; the
-2F-140's setting is still being checked
+With it the 2F-85's parts shift at most 1.3 mm in the hand instead of 14.5 mm. The
+2F-140 places all parts, but the arch still slides up to 9 mm in its hand
 ([results](../status/evidence/r57-robotiq-mujoco-grip-2026-12-31/README.md)):
 
 ```yaml

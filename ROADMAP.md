@@ -717,10 +717,11 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   - 2026-12-31: the overhead camera misjudges the turn of the 4 cm cube, by up to 4° on MuJoCo and 13° on Isaac.
     That caused the YuMi's failed camera moves. With a better estimate (2027-01-01) all six repeat tasks placed 20 of 20 cubes,
     the YuMi on Isaac with two seeds. On Isaac single headings are still up to 5.7° off ([cause and results](docs/status/evidence/r57-camera-heading-2026-12-31/README.md));
-  - 2026-12-31: a softer grip for both Robotiq hands on MuJoCo (experimental, 8 of 9 cases passed). The finger motors sat at
+  - 2026-12-31: a softer grip for both Robotiq hands on MuJoCo (experimental, both keep it). The finger motors sat at
     their torque limit and light parts crept up the 2F-85's pads. The 2F-85 passed all four cases and its parts shift at most
     1.3 mm instead of 14.5 mm. The 2F-140 placed the arch 10/10 (before 8/10) but the cube 9/10: one move was refused before
-    the arm moved. The cause is corrected and three cases that decide its setting are queued ([results](docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/README.md));
+    the arm moved. With that corrected, three repeat cases placed 10/10 each (2027-01-01).
+    The arch still slides up to 9 mm in the 2F-140's hand ([results](docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/README.md));
   - 2026-12-26: the same four arms besides the Panda accept the stepped, mesh-foot, arch and off-centre parts
     (implemented, experimental, 27/32 rounds passed). Offline plans passed 80 of 80
     ([criteria](docs/status/evidence/r57-compound-arms-2026-12-26/README.md));

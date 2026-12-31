@@ -1,7 +1,7 @@
 # R5.7: a softer grip for the Robotiq hands on MuJoCo
 
-December 31, 2026. Implemented, experimental. Eight of nine cases passed. The 2F-85 keeps the setting; the
-2F-140's is decided by a repeat, which is queued.
+December 31, 2026. Implemented, experimental. Both hands keep the setting. Eight of nine cases passed in the
+round, and all three 2F-140 cases of the repeat on January 1, 2027. The arch still slides a few millimetres in the 2F-140.
 
 ## Problem
 
@@ -107,4 +107,16 @@ This departs from the rules above, which would remove the 2F-140's setting now. 
 before the hand was used. Both cube results stay on record. New rule, set before the repeat: the setting stays only if
 all three cases place 10/10; otherwise it is removed.
 
-Results: pending.
+### Results, January 1, 2027
+
+| Case | Placed | Largest error |
+|---|---|---|
+| cube, seed 1 | 10/10 | 0.8 mm, 0.10° |
+| cube, seed 2 | 10/10 | 1.1 mm, 1.12° |
+| arch, seed 2 | 10/10 | 0.9 mm, 0.26° |
+
+All three cases meet the rule, so **the 2F-140 keeps the setting** ([receipts](repeat/), [progress](repeat/progress.txt)).
+No move was refused.
+
+Still open: the arch slides 3.0 to 4.0 mm during the lift in three of ten moves, and shifts up to 9.2 mm in the hand
+over a whole move. The placements stay accurate, but the cause of the slide is not known.
