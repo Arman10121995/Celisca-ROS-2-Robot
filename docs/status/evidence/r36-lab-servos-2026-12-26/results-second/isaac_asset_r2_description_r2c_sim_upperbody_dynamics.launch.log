@@ -1,0 +1,74 @@
+[INFO] [launch]: All log files can be found below /workspace/molar/robot_lab_runtime/ros/log/2026-12-28-18-10-08-528193-molar1-3508610
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [3508655]
+[INFO] [isaac_spawner-2]: process started with pid [3508657]
+[INFO] [sensor_bridge-3]: process started with pid [3508659]
+[robot_state_publisher-1] [INFO] [1798477811.518008065] [robot_state_publisher]: got segment r2/backpack
+[robot_state_publisher-1] [INFO] [1798477811.518140509] [robot_state_publisher]: got segment r2/body_cover
+[robot_state_publisher-1] [INFO] [1798477811.518160829] [robot_state_publisher]: got segment r2/head
+[robot_state_publisher-1] [INFO] [1798477811.518172764] [robot_state_publisher]: got segment r2/imu
+[robot_state_publisher-1] [INFO] [1798477811.518182812] [robot_state_publisher]: got segment r2/left_arm/forearm/jr3
+[robot_state_publisher-1] [INFO] [1798477811.518192156] [robot_state_publisher]: got segment r2/left_arm/shoulder/jr3
+[robot_state_publisher-1] [INFO] [1798477811.518201820] [robot_state_publisher]: got segment r2/left_elbow
+[robot_state_publisher-1] [INFO] [1798477811.518210619] [robot_state_publisher]: got segment r2/left_index_base
+[robot_state_publisher-1] [INFO] [1798477811.518219707] [robot_state_publisher]: got segment r2/left_joint4_output
+[robot_state_publisher-1] [INFO] [1798477811.518228443] [robot_state_publisher]: got segment r2/left_lower_arm
+[robot_state_publisher-1] [INFO] [1798477811.518236923] [robot_state_publisher]: got segment r2/left_shoulder_pitch
+[robot_state_publisher-1] [INFO] [1798477811.518245210] [robot_state_publisher]: got segment r2/left_shoulder_roll
+[robot_state_publisher-1] [INFO] [1798477811.518253626] [robot_state_publisher]: got segment r2/left_upper_arm
+[robot_state_publisher-1] [INFO] [1798477811.518261978] [robot_state_publisher]: got segment r2/left_wrist_pitch
+[robot_state_publisher-1] [INFO] [1798477811.518270522] [robot_state_publisher]: got segment r2/left_wrist_yaw
+[robot_state_publisher-1] [INFO] [1798477811.518279194] [robot_state_publisher]: got segment r2/neck_lower
+[robot_state_publisher-1] [INFO] [1798477811.518287833] [robot_state_publisher]: got segment r2/neck_upper
+[robot_state_publisher-1] [INFO] [1798477811.518296217] [robot_state_publisher]: got segment r2/right_arm/forearm/jr3
+[robot_state_publisher-1] [INFO] [1798477811.518304633] [robot_state_publisher]: got segment r2/right_arm/shoulder/jr3
+[robot_state_publisher-1] [INFO] [1798477811.518312985] [robot_state_publisher]: got segment r2/right_elbow
+[robot_state_publisher-1] [INFO] [1798477811.518321304] [robot_state_publisher]: got segment r2/right_index_base
+[robot_state_publisher-1] [INFO] [1798477811.518329752] [robot_state_publisher]: got segment r2/right_joint4_output
+[robot_state_publisher-1] [INFO] [1798477811.518337976] [robot_state_publisher]: got segment r2/right_lower_arm
+[robot_state_publisher-1] [INFO] [1798477811.518346264] [robot_state_publisher]: got segment r2/right_shoulder_pitch
+[robot_state_publisher-1] [INFO] [1798477811.518354935] [robot_state_publisher]: got segment r2/right_shoulder_roll
+[robot_state_publisher-1] [INFO] [1798477811.518363159] [robot_state_publisher]: got segment r2/right_upper_arm
+[robot_state_publisher-1] [INFO] [1798477811.518371191] [robot_state_publisher]: got segment r2/right_wrist_pitch
+[robot_state_publisher-1] [INFO] [1798477811.518379703] [robot_state_publisher]: got segment r2/right_wrist_yaw
+[robot_state_publisher-1] [INFO] [1798477811.518387959] [robot_state_publisher]: got segment r2/robot_base
+[robot_state_publisher-1] [INFO] [1798477811.518396182] [robot_state_publisher]: got segment r2/robot_reference
+[robot_state_publisher-1] [INFO] [1798477811.518404438] [robot_state_publisher]: got segment r2/robot_world
+[robot_state_publisher-1] [INFO] [1798477811.518412726] [robot_state_publisher]: got segment r2/waist_center
+[robot_state_publisher-1] [INFO] [1798477811.518421526] [robot_state_publisher]: got segment r2/waist_mass
+[robot_state_publisher-1] [INFO] [1798477811.518430613] [robot_state_publisher]: got segment r2/world_ref
+[robot_state_publisher-1] [INFO] [1798477811.518439029] [robot_state_publisher]: got segment world
+[sensor_bridge-3] [WARN] [1798477811.919954952] [isaac_sensor_bridge]: Isaac Sim Python API not available. Sensor bridge running in offline mode.
+[isaac_spawner-2] [INFO] [1798477813.140404098] [isaac_spawner]: URDF written to /workspace/molar/robot_lab_runtime/tmp/tmp8eb46fwg.urdf
+[isaac_spawner-2] [WARN] [1798477813.146852853] [isaac_spawner]: Robot has no 'laser_link' link; /scan originates 0.12 m above the base, as in the PyBullet and MuJoCo bridges.
+[isaac_spawner-2] [INFO] [1798477813.152575420] [isaac_spawner]: Robot has no 'oakd_rgb_camera_frame' link; no RGB-D camera is published.
+[isaac_spawner-2] [INFO] [1798477813.156342103] [isaac_spawner]: World 'nav_empty.world': 9 static shape(s) for Isaac, 0 skipped
+[isaac_spawner-2] [INFO] [1798477813.157895566] [isaac_spawner]: Launching Isaac runtime: /workspace/molar/installs/IsaacSim-6.0.1/_build/linux-aarch64/release/python.sh /workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_isaac/lib/python3.10/site-packages/robot_lab_isaac/isaac_runtime.py (gui=False)
+[isaac_spawner-2] [INFO] [1798477813.158626426] [isaac_spawner]: Isaac runtime LD_PRELOAD: /workspace/molar/installs/IsaacSim-6.0.1/_build/linux-aarch64/release/extsDeprecated/omni.isaac.ml_archive/pip_prebundle/nvidia/nvjitlink/lib/libnvJitLink.so.12 /lib/aarch64-linux-gnu/libgomp.so.1
+[isaac_spawner-2] [INFO] [1798477832.958952444] [isaac_spawner]: Isaac runtime: World shapes created: 9 box
+[isaac_spawner-2] [INFO] [1798477833.126774197] [isaac_spawner]: Isaac runtime: Default lighting added: ['/World/robot_lab_lights/dome', '/World/robot_lab_lights/sun']
+[isaac_spawner-2] [INFO] [1798477836.182456722] [isaac_spawner]: Isaac runtime: Wheel velocity drives: none found
+[isaac_spawner-2] [INFO] [1798477836.248058043] [isaac_spawner]: Isaac runtime: Passive caster bearing joints: []
+[isaac_spawner-2] [INFO] [1798477837.386216192] [isaac_spawner]: Isaac runtime: Initial articulation pose (array([-0.5, -0.5,  0.1], dtype=float32), array([1., 0., 0., 0.], dtype=float32)); root body r2_robot_world; URDF offset [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0]]
+[isaac_spawner-2] [INFO] [1798477837.390083383] [isaac_spawner]: Isaac reports root body 'r2/robot_world'; odometry is re-expressed at URDF root 'world' (offset [0.0, 0.0, 0.0])
+[isaac_spawner-2] [INFO] [1798477837.391305334] [isaac_spawner]: Isaac runtime ready (dofs=['r2/waist/joint0', 'r2/neck/joint0', 'r2/left_arm/joint0', 'r2/right_arm/joint0', 'r2/neck/joint1', 'r2/left_arm/joint1', 'r2/right_arm/joint1', 'r2/neck/joint2', 'r2/left_arm/joint2', 'r2/right_arm/joint2', 'r2/left_arm/joint3', 'r2/right_arm/joint3', 'r2/left_arm/joint4', 'r2/right_arm/joint4', 'r2/left_arm/wrist/pitch', 'r2/right_arm/wrist/pitch', 'r2/left_arm/wrist/yaw', 'r2/right_arm/wrist/yaw'])
+[isaac_spawner-2] [INFO] [1798477837.392903498] [isaac_spawner]: Isaac runtime: Scan: 360 rays every 12 steps from offset [0.0, 0.0, 0.12] of 'world' (root body 'r2_robot_world'); 33 robot bodies ignored
+[isaac_spawner-2] [INFO] [1798477837.394833878] [isaac_spawner]: Isaac runtime: Headless rendering every 6 physics steps; physics dt remains 0.016667 s
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [sensor_bridge-3]: sending signal 'SIGINT' to process[sensor_bridge-3]
+[INFO] [isaac_spawner-2]: sending signal 'SIGINT' to process[isaac_spawner-2]
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[robot_state_publisher-1] [INFO] [1798477950.736777520] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-1] [INFO] [1798477950.742265329] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[sensor_bridge-3] Traceback (most recent call last):
+[sensor_bridge-3]   File "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_isaac/lib/robot_lab_isaac/sensor_bridge", line 33, in <module>
+[sensor_bridge-3]     sys.exit(load_entry_point('robot_lab_isaac==0.1.0', 'console_scripts', 'sensor_bridge')())
+[sensor_bridge-3]   File "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_isaac/lib/python3.10/site-packages/robot_lab_isaac/sensor_bridge.py", line 39, in main
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 3508655]
+[sensor_bridge-3]     node.destroy_node()
+[sensor_bridge-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1696, in destroy_node
+[sensor_bridge-3]     self.__node.destroy_when_not_in_use()
+[sensor_bridge-3] KeyboardInterrupt
+[ERROR] [sensor_bridge-3]: process has died [pid 3508659, exit code -2, cmd '/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_isaac/lib/robot_lab_isaac/sensor_bridge --ros-args -r __node:=isaac_sensor_bridge --params-file /workspace/molar/robot_lab_runtime/tmp/launch_params_9zakdp0q'].
+[isaac_spawner-2] [INFO] [1798477951.745097078] [isaac_spawner]: Isaac runtime stopped (graceful)
+[INFO] [isaac_spawner-2]: process has finished cleanly [pid 3508657]

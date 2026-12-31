@@ -932,8 +932,10 @@ robots:
     # b2_robot_lab spins (0.89 rad/s), but its 1.1 m footprint cannot rotate
     # within about 0.6 m of a wall: turning on the spot beside the block at
     # the nav_obstacle start, the first goal aborted in 2 of 3 runs
-    # (2026-10-13).  In MuJoCo it plans forward curves instead.
-    no_spin_in_place: [mujoco]
+    # (2026-10-13).  It plans forward curves with its real footprint instead,
+    # since 2026-12-31 on Isaac too: the 2D planner ignored its length, and
+    # two of six missions stopped 0.5 m short of a goal beside a wall.
+    no_spin_in_place: [mujoco, isaac]
     forward_arc_radius: 0.5
     # It stands still at 0.3 m/s, so Nav2's 0.25 m/s recovery moves timed out.
     recovery_speed: 0.4

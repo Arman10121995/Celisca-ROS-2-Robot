@@ -398,10 +398,38 @@ Go2 on Isaac and on Gazebo changed little. The worst single jump of the B2
 stayed at 0.114 m, and G1 on Isaac got slightly worse. Longer holds of 0.10 and
 0.20 s made A1 and G1 worse. `scripts/leg_odometry_replay.py` repeats this.
 
-**Repeat (queued).** `run_b2_repeat.sh` drives the B2 with the new room settings
-and the new odometry, seeds 1 to 6 on MuJoCo and on Isaac. These marks were set
-before the run: a mission passes when both goals end within 0.25 m of truth, and
-all 12 runs count.
+**Repeat: 8 of 12 passed.** `run_b2_repeat.sh` drove the B2 with the new room
+settings and the new odometry, seeds 1 to 6 on MuJoCo and on Isaac
+([reports](b2_amcl_odometry/)). These marks were set before the run: a mission
+passes when both goals end within 0.25 m of truth, and all 12 runs count. The
+table gives the true error at the first and second goal in metres.
+
+| Seed | MuJoCo | Isaac |
+|---|---|---|
+| 1 | 0.118 / 0.212 | 0.033 / 0.112 |
+| 2 | 0.071 / **0.264** | 0.100 / **0.569** |
+| 3 | 0.056 / 0.145 | 0.060 / 0.171 |
+| 4 | 0.052 / **0.327** | 0.093 / 0.184 |
+| 5 | 0.152 / 0.110 | 0.081 / **0.495** |
+| 6 | 0.131 / 0.235 | 0.057 / 0.170 |
+
+The two simulators fail for different reasons.
+
+- **Isaac: the planner ignored the robot's length.** Seeds 2 and 5 were aborted
+  about 0.5 m short of a goal 0.35 to 0.40 m from a wall. The B2 is 1.1 m long.
+  Its 2D planner treats it as a circle and led it to the goal at an angle where
+  its nose would have touched the wall. The path follower refused to go on
+  ("collision ahead" 53 and 51 times). On MuJoCo the B2 already plans forward
+  curves with its real outline, and that warning came up six times in six runs.
+  Since December 31 it does so on Isaac too (`no_spin_in_place` in `robots.yaml`).
+- **MuJoCo: two errors add up.** Nav2 stops within 0.15 m of the goal, and the
+  position estimate was up to 0.16 m off. About 0.05 m of that in x and in y is
+  the [constant AMCL offset](#the-position-offset-stays). Nothing was changed
+  here.
+
+**Isaac again (queued).** `run_b2_isaac_curves.sh` repeats seeds 1 to 6 on Isaac
+with the new planner. Set before the run: both goals within 0.25 m of truth, all
+six runs count, and the change is kept only if more than four pass.
 
 ### Paths too close to obstacles
 

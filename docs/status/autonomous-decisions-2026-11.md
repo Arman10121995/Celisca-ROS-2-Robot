@@ -691,3 +691,4 @@ choices.
 | 12-27 | R12 | A1 r2 is not adopted, r3 trains on | 3 of 11 missions against 6 of 11 at the same goals, and it fails the flat map that the deployed policy passes |
 | 12-27 | R9.3 | A drive check fails above 1.5 times the commanded speed | EVE slid across the floor on Isaac at 1.33 m/s for a 0.16 m/s command, which the old one-sided rule would have passed; no existing cell changed |
 | 12-27 | R3.6 | The arm screen moves a joint down first when less than half the test step is left above it | TIAGo's fingers failed on a 0.4 mm move and the PR2's shoulder lift passed on a 4 mrad one; pass rules unchanged, no stored pass depended on it |
+| 12-31 | V13 | The B2 plans forward curves with its real outline on Isaac as well as on MuJoCo; kept only if more than 4 of 6 missions pass | The 2D planner treats the 1.1 m long robot as a circle and led it to a wall-side goal at an angle where its nose would touch; 2 of 6 missions stopped 0.5 m short |

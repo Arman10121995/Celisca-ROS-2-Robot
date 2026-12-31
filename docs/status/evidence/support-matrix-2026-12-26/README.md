@@ -1,22 +1,40 @@
 # R9.3: support matrix, December 26
 
 The [matrix](support-matrix-current.md) now covers **537 cells** (robot, map,
-simulator and task) from 1,572 evidence records. The December 8 matrix had
+simulator and task) from 1,618 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
 | Passed | 505 | Every run of the newest round passed |
-| Mixed | 13 | Some runs of the newest round passed |
-| Failed | 18 | No run of the newest round passed |
+| Mixed | 14 | Some runs of the newest round passed |
+| Failed | 17 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
-These counts include the repeats up to December 27. The tables below describe
+These counts include the repeats up to December 30. The tables below describe
 the first version of this matrix, with 1,376 records. Later results are in the
 [repeat of failing cells](../v13-failing-cells-2026-12-26/README.md).
 
 A passed cell is a short simulator screen. It does not qualify the robot for
 that task in general. Combinations that are not listed are untested.
+
+## Changes on December 31
+
+46 reports from December 27 to 30 were added. No new cell appeared, and six
+existing cells changed.
+
+| Robot | Map and simulator | Before | Now |
+|---|---|---|---|
+| PR2 | `nav_obstacle`, Isaac | 2/3 | 3/3 |
+| B2 | `nav_obstacle`, MuJoCo | 0/1 | 1/1 |
+| B2 | `generated_hills_legged`, MuJoCo | 0/3 | 1/3 |
+| B2 | `generated_hills_legged`, Isaac | 2/3 | 1/3 |
+| Go2 | `nav_obstacle`, Gazebo | 1/1 | 0/1 |
+| Go2 | `generated_hills_legged`, MuJoCo | 3/3 | 3/8 |
+
+The Go2 and B2 drove with their deployed policies. Because only the newest round
+counts, the single B2 runs of December 28 on `nav_obstacle` hide the longer
+round of the day before, which passed 8 of 12.
 
 ## What changed in the counting
 

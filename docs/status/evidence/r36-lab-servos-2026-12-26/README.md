@@ -1,7 +1,8 @@
 # R2 upper bodies, R2 gripper and PR2 arms on lab servos (R3.6)
 
-First round, December 27, 2026: **4 of 15 screens passed.** Every cause is
-found and corrected in code; the 11 failed screens are queued again.
+**State on December 31, 2026: all 15 screens pass.** In the first round
+(December 27) 4 of 15 passed. The causes were corrected, and the 11 failed
+screens passed when repeated on December 28.
 
 The five imported models came without a controller. The lab adds position
 servos sized from each joint's own effort limit.
@@ -56,12 +57,21 @@ home pose is therefore folded.
    MuJoCo. Isaac now gets the original stiffness, with which the driven PR2's
    first round crept at most 0.0008 rad/s.
 
-The names in item 4 and the contacts in items 1 and 2 are checked without a
-simulator run. Whether the screens pass is open.
-
 ## Second round
 
-Queued. The 11 failed screens run once more with the same criteria.
+The 11 failed screens ran once more on December 28 with the same criteria.
+**All 11 passed** ([reports](results-second/)). The limit for the final position
+is 0.03 rad.
+
+| Profile | Simulators repeated | Largest final position error (rad) |
+|---|---|---|
+| R2C upper body | MuJoCo, Isaac | 0.017 (Isaac) |
+| R2B upper body | MuJoCo, Isaac | 0.018 (Isaac) |
+| R2C5 upper body | MuJoCo, Isaac | 0.017 (Isaac) |
+| R2 foot gripper | MuJoCo, PyBullet, Isaac | 0.000 |
+| PR2 | MuJoCo, Isaac | 0.008 (Isaac) |
+
+The four PyBullet screens that passed in the first round were not repeated.
 
 One detail of the screen changed on 2026-12-27, before this round. A joint that
 starts close to its upper limit now moves down first, so it makes a real move.

@@ -1,0 +1,100 @@
+date: '2026-12-28'
+scope: Exact hashed named simulation screens of the driven PR2 with corrected caster steering
+source_files:
+- src/robot_lab_bringup/launch/simulated_robot.launch.py
+- src/robot_lab_robots/config/robots.yaml
+groups:
+- reports:
+  - docs/status/evidence/r36-pr2-casters-2026-12-27/results/isaac_drive.json
+  date: '2026-12-28'
+  revision: 310fcc02
+  hash_revision: 310fcc02
+  report_kind: drive_screen
+  identity:
+    robot_id: asset_pr2_drive
+    environment_id: nav_empty
+    simulator: isaac
+    task_type: drive
+  scope: Truth-measured velocity-command phases at 0.6 of the standard speeds with a sideways phase on nav_empty, with the
+    caster angle limit removed
+  limitations:
+  - One run per cell
+  - Flat floor
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  - scripts/provision_pr2_drive.py
+  - src/robot_lab_utils/robot_lab_utils/drive_kinematics.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+- reports:
+  - docs/status/evidence/r36-pr2-casters-2026-12-27/results/isaac_nav_obstacle_seed?.json
+  date: '2026-12-28'
+  revision: 310fcc02
+  hash_revision: 310fcc02
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pr2_drive
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth, with the caster
+    angle limit removed
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - scripts/provision_pr2_drive.py
+  - src/robot_lab_utils/robot_lab_utils/drive_kinematics.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+- reports:
+  - docs/status/evidence/r36-pr2-casters-2026-12-27/results/pybullet_drive.json
+  date: '2026-12-28'
+  revision: 310fcc02
+  hash_revision: 310fcc02
+  report_kind: drive_screen
+  identity:
+    robot_id: asset_pr2_drive
+    environment_id: nav_empty
+    simulator: pybullet
+    task_type: drive
+  scope: Truth-measured velocity-command phases at 0.6 of the standard speeds with a sideways phase on nav_empty, with the
+    caster angle limit removed
+  limitations:
+  - One run per cell
+  - Flat floor
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  - scripts/provision_pr2_drive.py
+  - src/robot_lab_utils/robot_lab_utils/drive_kinematics.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+- reports:
+  - docs/status/evidence/r36-pr2-casters-2026-12-27/results/pybullet_nav_obstacle_seed?.json
+  date: '2026-12-28'
+  revision: 310fcc02
+  hash_revision: 310fcc02
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_pr2_drive
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth, with the caster
+    angle limit removed
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - scripts/provision_pr2_drive.py
+  - src/robot_lab_utils/robot_lab_utils/drive_kinematics.py
+  - src/robot_lab_robots/config/installed_overlays.yaml

@@ -1,0 +1,56 @@
+[INFO] [launch]: All log files can be found below /workspace/molar/robot_lab_runtime/ros/log/2026-12-28-18-18-36-586331-molar1-3513618
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [3513663]
+[INFO] [isaac_spawner-2]: process started with pid [3513665]
+[INFO] [sensor_bridge-3]: process started with pid [3513667]
+[robot_state_publisher-1] [INFO] [1798478319.464030866] [robot_state_publisher]: got segment r2/left_leg/ati
+[robot_state_publisher-1] [INFO] [1798478319.464182317] [robot_state_publisher]: got segment r2/left_leg/flea_physical
+[robot_state_publisher-1] [INFO] [1798478319.464202157] [robot_state_publisher]: got segment r2/left_leg/gripper/jaw_left
+[robot_state_publisher-1] [INFO] [1798478319.464213132] [robot_state_publisher]: got segment r2/left_leg/gripper/jaw_right
+[robot_state_publisher-1] [INFO] [1798478319.464221772] [robot_state_publisher]: got segment r2/left_leg/gripper/link0
+[robot_state_publisher-1] [INFO] [1798478319.464229900] [robot_state_publisher]: got segment r2/left_leg/gripper/st_tip
+[robot_state_publisher-1] [INFO] [1798478319.464237388] [robot_state_publisher]: got segment r2/left_leg/gripper/tip
+[robot_state_publisher-1] [INFO] [1798478319.464244683] [robot_state_publisher]: got segment r2/left_leg/nano_physical
+[robot_state_publisher-1] [INFO] [1798478319.464252555] [robot_state_publisher]: got segment r2/left_leg_foot
+[robot_state_publisher-1] [INFO] [1798478319.464260459] [robot_state_publisher]: got segment r2/robot_base
+[robot_state_publisher-1] [INFO] [1798478319.464268235] [robot_state_publisher]: got segment r2/robot_world
+[robot_state_publisher-1] [INFO] [1798478319.464275818] [robot_state_publisher]: got segment r2/world_ref
+[robot_state_publisher-1] [INFO] [1798478319.464283114] [robot_state_publisher]: got segment world
+[sensor_bridge-3] [WARN] [1798478319.864865373] [isaac_sensor_bridge]: Isaac Sim Python API not available. Sensor bridge running in offline mode.
+[isaac_spawner-2] [INFO] [1798478321.002822575] [isaac_spawner]: URDF written to /workspace/molar/robot_lab_runtime/tmp/tmpzlupg9cp.urdf
+[isaac_spawner-2] [WARN] [1798478321.005863628] [isaac_spawner]: Robot has no 'laser_link' link; /scan originates 0.12 m above the base, as in the PyBullet and MuJoCo bridges.
+[isaac_spawner-2] [INFO] [1798478321.010035780] [isaac_spawner]: Robot has no 'oakd_rgb_camera_frame' link; no RGB-D camera is published.
+[isaac_spawner-2] [INFO] [1798478321.013851879] [isaac_spawner]: World 'nav_empty.world': 9 static shape(s) for Isaac, 0 skipped
+[isaac_spawner-2] [INFO] [1798478321.015462930] [isaac_spawner]: Launching Isaac runtime: /workspace/molar/installs/IsaacSim-6.0.1/_build/linux-aarch64/release/python.sh /workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_isaac/lib/python3.10/site-packages/robot_lab_isaac/isaac_runtime.py (gui=False)
+[isaac_spawner-2] [INFO] [1798478321.016208026] [isaac_spawner]: Isaac runtime LD_PRELOAD: /workspace/molar/installs/IsaacSim-6.0.1/_build/linux-aarch64/release/extsDeprecated/omni.isaac.ml_archive/pip_prebundle/nvidia/nvjitlink/lib/libnvJitLink.so.12 /lib/aarch64-linux-gnu/libgomp.so.1
+[isaac_spawner-2] [INFO] [1798478341.336709831] [isaac_spawner]: Isaac runtime: World shapes created: 9 box
+[isaac_spawner-2] [INFO] [1798478341.469400875] [isaac_spawner]: Isaac runtime: Default lighting added: ['/World/robot_lab_lights/dome', '/World/robot_lab_lights/sun']
+[isaac_spawner-2] [INFO] [1798478343.113452140] [isaac_spawner]: Isaac runtime: Wheel velocity drives: none found
+[isaac_spawner-2] [INFO] [1798478343.128174153] [isaac_spawner]: Isaac runtime: Passive caster bearing joints: []
+[isaac_spawner-2] [INFO] [1798478344.449492047] [isaac_spawner]: Isaac runtime: Initial articulation pose (array([-0.5, -0.5,  0.6], dtype=float32), array([1., 0., 0., 0.], dtype=float32)); root body r2_robot_world; URDF offset [[0.0, 0.0, 0.5], [1.0, 0.0, 0.0, 0.0]]
+[isaac_spawner-2] [INFO] [1798478344.452534027] [isaac_spawner]: Isaac reports root body 'r2/robot_world'; odometry is re-expressed at URDF root 'world' (offset [0.0, 0.0, 0.5])
+[isaac_spawner-2] [INFO] [1798478344.454580776] [isaac_spawner]: Isaac runtime ready (dofs=['r2/left_leg/gripper/joint0', 'r2/left_leg/gripper/jawLeft', 'r2/left_leg/gripper/jawRight'])
+[isaac_spawner-2] [INFO] [1798478344.455497354] [isaac_spawner]: Isaac runtime: Scan: 360 rays every 12 steps from offset [0.0, 0.0, 0.12] of 'world' (root body 'r2_robot_world'); 11 robot bodies ignored
+[isaac_spawner-2] [INFO] [1798478344.457133972] [isaac_spawner]: Isaac runtime: Headless rendering every 6 physics steps; physics dt remains 0.016667 s
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [sensor_bridge-3]: sending signal 'SIGINT' to process[sensor_bridge-3]
+[INFO] [isaac_spawner-2]: sending signal 'SIGINT' to process[isaac_spawner-2]
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[robot_state_publisher-1] [INFO] [1798478400.770019359] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[sensor_bridge-3] Traceback (most recent call last):
+[sensor_bridge-3]   File "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_isaac/lib/robot_lab_isaac/sensor_bridge", line 33, in <module>
+[sensor_bridge-3]     sys.exit(load_entry_point('robot_lab_isaac==0.1.0', 'console_scripts', 'sensor_bridge')())
+[sensor_bridge-3]   File "/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_isaac/lib/python3.10/site-packages/robot_lab_isaac/sensor_bridge.py", line 39, in main
+[sensor_bridge-3]     node.destroy_node()
+[sensor_bridge-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[sensor_bridge-3]     self.destroy_service(self._services[0])
+[sensor_bridge-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[sensor_bridge-3]     service.destroy()
+[sensor_bridge-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[sensor_bridge-3]     self.__service.destroy_when_not_in_use()
+[sensor_bridge-3] KeyboardInterrupt
+[robot_state_publisher-1] [INFO] [1798478400.775404525] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 3513663]
+[ERROR] [sensor_bridge-3]: process has died [pid 3513667, exit code -2, cmd '/workspace/molar/ros_ws/bumperbot_ws/install/robot_lab_isaac/lib/robot_lab_isaac/sensor_bridge --ros-args -r __node:=isaac_sensor_bridge --params-file /workspace/molar/robot_lab_runtime/tmp/launch_params_pm_4ggkk'].
+[isaac_spawner-2] [INFO] [1798478401.982163798] [isaac_spawner]: Isaac runtime stopped (graceful)
+[INFO] [isaac_spawner-2]: process has finished cleanly [pid 3513665]

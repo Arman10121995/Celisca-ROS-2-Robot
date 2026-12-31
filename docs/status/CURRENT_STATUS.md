@@ -2,6 +2,17 @@
 
 ## December 31 review
 
+- [Lab servos](evidence/r36-lab-servos-2026-12-26/README.md) for the fixed PR2, three
+  R2 upper bodies and the R2 foot gripper: all 15 joint screens now pass.
+- [Driven PR2](evidence/r36-pr2-casters-2026-12-27/README.md): with the casters corrected it
+  passed 3/3 missions on Isaac and PyBullet. MuJoCo did not spawn; the profile error is
+  corrected and the round is queued.
+- [B2 on nav_obstacle](evidence/v13-failing-cells-2026-12-26/README.md): 8 of 12 missions
+  passed. On Isaac the planner ignored the robot's length near a wall. It now uses the
+  real outline there; the Isaac repeat is queued.
+- [Support matrix](evidence/support-matrix-2026-12-26/README.md): 46 reports added, 1,618
+  records in 537 cells.
+
 - [Centipede seating](evidence/repeats-2026-12-29/README.md#centipede-foot-adjustment) now requests smaller unloaded foot adjustments. Both Gazebo [terrain repeats](evidence/repeats-2026-12-29/precision-dec31.json) passed acquisition and one goal. PyBullet stopped twice on inadequate support.
 
 - [Go2 r1](evidence/r12-slope-training-2026-12-26/README.md#december-31-go2-decision)
@@ -492,7 +503,7 @@ The Gazebo wrapper required SIGTERM.
 [Workcell results](evidence/r57-mesh-payload-2026-12-07/README.md#gazebo-fortress).
 
 December 26 release evidence. The support matrix has 537 robot, map, backend
-and task cells: 505 passed, 13 mixed, 18 failed and 1 not tested. It now
+and task cells: 505 passed, 14 mixed, 17 failed and 1 not tested. It now
 counts every run of a cell's newest round. The December 9 clean-container run at
 `41cd4d97` reproduced the golden comparison and observed Bumperbot missions
 on MuJoCo, Gazebo and Isaac. The seven measured tutorials explain each

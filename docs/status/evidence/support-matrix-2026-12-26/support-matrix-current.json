@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-27T17:17:03.649373+00:00",
+  "generated_utc": "2026-12-31T09:59:38.794790+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -5289,24 +5289,23 @@
       "environment_id": "nav_obstacle",
       "simulator": "gazebo",
       "task_type": "navigation_mission",
-      "support_level": "partially_supported",
+      "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-25",
-      "revision": "35739464 (the commit that recorded the round; it ran from the working tree committed there)",
-      "test_result": "passed_screen",
+      "last_tested": "2026-12-30",
+      "revision": "5be75895",
+      "test_result": "failed_screen",
       "artifacts": [
-        "docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round23/unitree_go2_gazebo_nav_obstacle_seed1.json",
-        "docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round23/source-hashes-35739464.json"
+        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_gazebo_nav_obstacle_seed1.json",
+        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json"
       ],
       "limitations": [
-        "Goals differ between rounds even for one seed",
-        "Before the planner checked the path Nav2 returns",
+        "One seed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round23/",
+      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from truth; heading not checked",
       "steering_mode": "",
       "round_runs": 1,
-      "round_passed": 1
+      "round_passed": 0
     },
     {
       "robot_id": "unitree_go2",
@@ -5385,19 +5384,18 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-25",
-      "revision": "35739464 (the commit that recorded the round; it ran from the working tree committed there)",
+      "last_tested": "2026-12-30",
+      "revision": "5be75895",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round23/unitree_go2_mujoco_nav_obstacle_seed1.json",
-        "docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round23/source-hashes-35739464.json"
+        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_mujoco_nav_obstacle_seed1.json",
+        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json"
       ],
       "limitations": [
-        "Goals differ between rounds even for one seed",
-        "Before the planner checked the path Nav2 returns",
+        "One seed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round23/",
+      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from truth; heading not checked",
       "steering_mode": "",
       "round_runs": 1,
       "round_passed": 1
@@ -5407,23 +5405,23 @@
       "environment_id": "nav_obstacle",
       "simulator": "mujoco",
       "task_type": "navigation_mission",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-27",
-      "revision": "3642c2a0 (the commit that recorded the round; it ran from the working tree of 73cfe129)",
-      "test_result": "failed_screen",
+      "last_tested": "2026-12-28",
+      "revision": "310fcc02",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/unitree_b2_mujoco_nav_obstacle_seed1.json",
-        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/source-hashes-3642c2a0.json"
+        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/unitree_b2_mujoco_nav_obstacle_seed1.json",
+        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/source-hashes-310fcc02.json"
       ],
       "limitations": [
-        "One seed; it ran before the B2 localization and odometry changes of December 26 and 27 were installed",
+        "One seed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/",
+      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from truth; heading not checked",
       "steering_mode": "",
       "round_runs": 1,
-      "round_passed": 0
+      "round_passed": 1
     },
     {
       "robot_id": "unitree_a1",
@@ -6214,18 +6212,18 @@
       "task_type": "navigation_mission",
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-27",
-      "revision": "3642c2a0 (the commit that recorded the round; it ran from the working tree of 73cfe129)",
+      "last_tested": "2026-12-28",
+      "revision": "310fcc02",
       "test_result": "failed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/unitree_b2_isaac_nav_obstacle_seed1.json",
-        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/source-hashes-3642c2a0.json"
+        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/unitree_b2_isaac_nav_obstacle_seed1.json",
+        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/source-hashes-310fcc02.json"
       ],
       "limitations": [
-        "One seed; it ran before the B2 localization and odometry changes of December 26 and 27 were installed",
+        "One seed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/",
+      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from truth; heading not checked",
       "steering_mode": "",
       "round_runs": 1,
       "round_passed": 0
@@ -10368,18 +10366,18 @@
       "task_type": "navigation_mission",
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-25",
-      "revision": "3735fd29 (the commit that recorded the round; it ran from the working tree committed there)",
+      "last_tested": "2026-12-30",
+      "revision": "5be75895",
       "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round30b/unitree_go2_gazebo_generated_hills_legged_seed8.json",
-        "docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round30b/source-hashes-3735fd29.json"
+        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_gazebo_generated_hills_legged_seed8.json",
+        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json"
       ],
       "limitations": [
-        "Eight fixed goal pairs, all 0.30-0.32 m from a blocked slope",
+        "8 seeds with goals fixed in advance",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round30b/",
+      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from truth; heading not checked",
       "steering_mode": "",
       "round_runs": 8,
       "round_passed": 7
@@ -10412,22 +10410,22 @@
       "environment_id": "generated_hills_legged",
       "simulator": "mujoco",
       "task_type": "navigation_mission",
-      "support_level": "partially_supported",
+      "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-25",
-      "revision": "3735fd29 (the commit that recorded the round; it ran from the working tree committed there)",
-      "test_result": "passed_screen",
+      "last_tested": "2026-12-30",
+      "revision": "5be75895",
+      "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round31/unitree_go2_mujoco_generated_hills_legged_seed3.json",
-        "docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round31/source-hashes-3735fd29.json"
+        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_mujoco_generated_hills_legged_seed8.json",
+        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json"
       ],
       "limitations": [
-        "Goals differ between rounds even for one seed",
+        "8 seeds with goals fixed in advance",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round31/",
+      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from truth; heading not checked",
       "steering_mode": "",
-      "round_runs": 3,
+      "round_runs": 8,
       "round_passed": 3
     },
     {
@@ -10437,21 +10435,21 @@
       "task_type": "navigation_mission",
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-27",
-      "revision": "3642c2a0 (the commit that recorded the round; it ran from the working tree of 73cfe129)",
-      "test_result": "failed_screen",
+      "last_tested": "2026-12-28",
+      "revision": "310fcc02",
+      "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/unitree_b2_mujoco_generated_hills_legged_seed3.json",
-        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/source-hashes-3642c2a0.json"
+        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/unitree_b2_mujoco_generated_hills_legged_seed3.json",
+        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/source-hashes-310fcc02.json"
       ],
       "limitations": [
-        "Goals fixed in advance, taken from round 33 on MuJoCo",
+        "3 seeds with goals fixed in advance",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/",
+      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from truth; heading not checked",
       "steering_mode": "",
       "round_runs": 3,
-      "round_passed": 0
+      "round_passed": 1
     },
     {
       "robot_id": "unitree_go2",
@@ -10600,21 +10598,21 @@
       "task_type": "navigation_mission",
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-27",
-      "revision": "3642c2a0 (the commit that recorded the round; it ran from the working tree of 73cfe129)",
+      "last_tested": "2026-12-28",
+      "revision": "310fcc02",
       "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/unitree_b2_isaac_generated_hills_legged_seed3.json",
-        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/source-hashes-3642c2a0.json"
+        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/unitree_b2_isaac_generated_hills_legged_seed3.json",
+        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/source-hashes-310fcc02.json"
       ],
       "limitations": [
-        "Goals fixed in advance, taken from round 33 on MuJoCo",
+        "3 seeds with goals fixed in advance",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-b2-r2/deployed/",
+      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from truth; heading not checked",
       "steering_mode": "",
       "round_runs": 3,
-      "round_passed": 2
+      "round_passed": 1
     },
     {
       "robot_id": "asset_elephant_myagv_pro_rollers",
@@ -12686,19 +12684,19 @@
       "task_type": "drive",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-26",
-      "revision": "56c9f2b3",
+      "last_tested": "2026-12-28",
+      "revision": "310fcc02",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/pybullet_drive.json",
-        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/source-hashes-900c1721.json"
+        "docs/status/evidence/r36-pr2-casters-2026-12-27/results/pybullet_drive.json",
+        "docs/status/evidence/r36-pr2-casters-2026-12-27/results/source-hashes-310fcc02.json"
       ],
       "limitations": [
         "One run per cell",
         "Flat floor",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "Truth-measured velocity-command phases at 0.6 of the standard speeds with a sideways phase on nav_empty",
+      "notes": "Truth-measured velocity-command phases at 0.6 of the standard speeds with a sideways phase on nav_empty, with the caster angle limit removed",
       "steering_mode": "",
       "round_runs": 1,
       "round_passed": 1
@@ -12710,19 +12708,19 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-27",
-      "revision": "f921b646",
+      "last_tested": "2026-12-28",
+      "revision": "310fcc02",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/pybullet_nav_obstacle_seed3.json",
-        "docs/status/evidence/r36-pr2-drive-2026-12-26/results/repeat/source-hashes-469bfb1d-83a92275.json"
+        "docs/status/evidence/r36-pr2-casters-2026-12-27/results/pybullet_nav_obstacle_seed3.json",
+        "docs/status/evidence/r36-pr2-casters-2026-12-27/results/source-hashes-310fcc02-4cbde6cd.json"
       ],
       "limitations": [
         "Three seeds; flat floor",
-        "Arms stay folded",
+        "The final heading is not scored",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth, with the caster angle limit removed",
       "steering_mode": "",
       "round_runs": 3,
       "round_passed": 3
@@ -12734,19 +12732,19 @@
       "task_type": "drive",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-27",
-      "revision": "ebfd9fc3",
+      "last_tested": "2026-12-28",
+      "revision": "310fcc02",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/asset_pr2_drive_drive.json",
-        "docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/source-hashes-f137774a.json"
+        "docs/status/evidence/r36-pr2-casters-2026-12-27/results/isaac_drive.json",
+        "docs/status/evidence/r36-pr2-casters-2026-12-27/results/source-hashes-310fcc02.json"
       ],
       "limitations": [
         "One run per cell",
         "Flat floor",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "Truth-measured velocity-command phases on nav_empty with the arm hold",
+      "notes": "Truth-measured velocity-command phases at 0.6 of the standard speeds with a sideways phase on nav_empty, with the caster angle limit removed",
       "steering_mode": "",
       "round_runs": 1,
       "round_passed": 1
@@ -12756,24 +12754,24 @@
       "environment_id": "nav_obstacle",
       "simulator": "isaac",
       "task_type": "navigation_mission",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-27",
-      "revision": "ebfd9fc3",
-      "test_result": "mixed_screen",
+      "last_tested": "2026-12-28",
+      "revision": "310fcc02",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/isaac_asset_pr2_drive_nav_obstacle_seed3.json",
-        "docs/status/evidence/r36-isaac-drive-hold-2026-12-26/results/source-hashes-f137774a-fd254234.json"
+        "docs/status/evidence/r36-pr2-casters-2026-12-27/results/isaac_nav_obstacle_seed3.json",
+        "docs/status/evidence/r36-pr2-casters-2026-12-27/results/source-hashes-310fcc02-4cbde6cd.json"
       ],
       "limitations": [
         "Three seeds; flat floor",
-        "Arms stay folded",
+        "The final heading is not scored",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth, with the caster angle limit removed",
       "steering_mode": "",
       "round_runs": 3,
-      "round_passed": 2
+      "round_passed": 3
     },
     {
       "robot_id": "asset_pal_tiago",

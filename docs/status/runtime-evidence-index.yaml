@@ -1,6 +1,6 @@
 schema_version: 1
-date: '2026-12-27'
-scope: "A1 hill and obstacle missions with the deployed policy, December 27"
+date: '2026-12-28'
+scope: "Exact hashed named simulation screens of the driven PR2 with corrected caster steering"
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
 - robot_id: four_wheel_steer_car
@@ -26974,3 +26974,747 @@ records:
     truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-a1-r2/deployed/'
   limitations:
   - One seed
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: b6d5c871
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/unitree_b2_isaac_nav_obstacle_seed1.json
+  sha256: d5a4f6d6b9c96fecae9b9d1d0573c20501a758fd31d48c01669c6072f492a999
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/source-hashes-b6d5c871.json
+  source_hashes_sha256: 9bf94ee467fb14f85c36e4bd1acba856f5d49fd2e8a657a3d0aae9abcfbf82a8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: b6d5c871
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/unitree_b2_isaac_nav_obstacle_seed2.json
+  sha256: 79f004ce42988f9b4dadc97905f6df90019706b2de5b9d67c49eef757e3455c6
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/source-hashes-b6d5c871.json
+  source_hashes_sha256: 9bf94ee467fb14f85c36e4bd1acba856f5d49fd2e8a657a3d0aae9abcfbf82a8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: b6d5c871
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/unitree_b2_isaac_nav_obstacle_seed3.json
+  sha256: bec7b952db7f2e607bbde7ecbde0942301a5b365ab83d777cb6f8157d48535eb
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/source-hashes-b6d5c871.json
+  source_hashes_sha256: 9bf94ee467fb14f85c36e4bd1acba856f5d49fd2e8a657a3d0aae9abcfbf82a8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: b6d5c871
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/unitree_b2_isaac_nav_obstacle_seed4.json
+  sha256: 02894da5dd81964858f4cdf90fda12ecddd8aaa62f55e7ce5bd3c8156ba9bd39
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/source-hashes-b6d5c871.json
+  source_hashes_sha256: 9bf94ee467fb14f85c36e4bd1acba856f5d49fd2e8a657a3d0aae9abcfbf82a8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: b6d5c871
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/unitree_b2_isaac_nav_obstacle_seed5.json
+  sha256: 7423ac238611c56f16da0101faa9acbfe8e6a36f6d399ed3e81641b500a65746
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/source-hashes-b6d5c871.json
+  source_hashes_sha256: 9bf94ee467fb14f85c36e4bd1acba856f5d49fd2e8a657a3d0aae9abcfbf82a8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: b6d5c871
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/unitree_b2_isaac_nav_obstacle_seed6.json
+  sha256: d1337b6cda72e835484dc460ca8580a3db42214461f1aa41746c04f59b02548e
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/source-hashes-b6d5c871.json
+  source_hashes_sha256: 9bf94ee467fb14f85c36e4bd1acba856f5d49fd2e8a657a3d0aae9abcfbf82a8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: b6d5c871
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/unitree_b2_mujoco_nav_obstacle_seed1.json
+  sha256: 44baa07d7734902ea20cece7e88bc2b8b13fd77f22cdc37bc43d18b46522d440
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/source-hashes-b6d5c871.json
+  source_hashes_sha256: 9bf94ee467fb14f85c36e4bd1acba856f5d49fd2e8a657a3d0aae9abcfbf82a8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: b6d5c871
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/unitree_b2_mujoco_nav_obstacle_seed2.json
+  sha256: a3d11744714a11f90cf3075356db30896ea9f7176a1ffc12005bd50a362470b0
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/source-hashes-b6d5c871.json
+  source_hashes_sha256: 9bf94ee467fb14f85c36e4bd1acba856f5d49fd2e8a657a3d0aae9abcfbf82a8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: b6d5c871
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/unitree_b2_mujoco_nav_obstacle_seed3.json
+  sha256: 57a249c8a395056484e665c0a5594f6af20d4f7c56d1cc7bf4bd4dc574c46e84
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/source-hashes-b6d5c871.json
+  source_hashes_sha256: 9bf94ee467fb14f85c36e4bd1acba856f5d49fd2e8a657a3d0aae9abcfbf82a8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: b6d5c871
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/unitree_b2_mujoco_nav_obstacle_seed4.json
+  sha256: fff61c58dd11d31bb04d575541dac6ee7556826f19460403cf12904b0209aa2e
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/source-hashes-b6d5c871.json
+  source_hashes_sha256: 9bf94ee467fb14f85c36e4bd1acba856f5d49fd2e8a657a3d0aae9abcfbf82a8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: b6d5c871
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/unitree_b2_mujoco_nav_obstacle_seed5.json
+  sha256: afbaf43d3f8596b0250844882b263f8093e1e8676548a904cbca52b2b701b0b0
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/source-hashes-b6d5c871.json
+  source_hashes_sha256: 9bf94ee467fb14f85c36e4bd1acba856f5d49fd2e8a657a3d0aae9abcfbf82a8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-27'
+  revision: b6d5c871
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/unitree_b2_mujoco_nav_obstacle_seed6.json
+  sha256: a51c2bc34acb19518504d4fa6117b48e1c0e41b27f0d66f7deb414066a99adee
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_amcl_odometry/source-hashes-b6d5c871.json
+  source_hashes_sha256: 9bf94ee467fb14f85c36e4bd1acba856f5d49fd2e8a657a3d0aae9abcfbf82a8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/unitree_b2_mujoco_generated_hills_legged_seed1.json
+  sha256: 37cd441eb6b095ab3db89b68a05848f3fc4bf087f268cc4783368d4fdf5202e4
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/source-hashes-310fcc02.json
+  source_hashes_sha256: 4c0b1f583b4d8bd30884eb7b5c8b79142aa1a5fa5cef7cf9d40fd83ed1e8a207
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/unitree_b2_mujoco_generated_hills_legged_seed2.json
+  sha256: b5db868f50e767cba3226344e53a515f2ef76b66691228cfe7627223cc547ae9
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/source-hashes-310fcc02.json
+  source_hashes_sha256: 4c0b1f583b4d8bd30884eb7b5c8b79142aa1a5fa5cef7cf9d40fd83ed1e8a207
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/unitree_b2_mujoco_generated_hills_legged_seed3.json
+  sha256: 4b13a6284bc6c6d8b5084c577c2cee5f6e1b5d3b517ac6213ac0314ce92be6ee
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/source-hashes-310fcc02.json
+  source_hashes_sha256: 4c0b1f583b4d8bd30884eb7b5c8b79142aa1a5fa5cef7cf9d40fd83ed1e8a207
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/unitree_b2_isaac_generated_hills_legged_seed1.json
+  sha256: 2dd60cb2b86ef746f8a9ebf548ec05436f17f1b8b487c1b2a8b231c1e380302c
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/source-hashes-310fcc02.json
+  source_hashes_sha256: 4c0b1f583b4d8bd30884eb7b5c8b79142aa1a5fa5cef7cf9d40fd83ed1e8a207
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/unitree_b2_isaac_generated_hills_legged_seed2.json
+  sha256: b7582bf7cf2e5616d3ce84e3c2051526be780cdf8bd5ec690d6dfa7d82971cd3
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/source-hashes-310fcc02.json
+  source_hashes_sha256: 4c0b1f583b4d8bd30884eb7b5c8b79142aa1a5fa5cef7cf9d40fd83ed1e8a207
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/unitree_b2_isaac_generated_hills_legged_seed3.json
+  sha256: 7185b3994b1597df241e7485017a6469698ab5f7167baabeec4b04bc37a80a1c
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/source-hashes-310fcc02.json
+  source_hashes_sha256: 4c0b1f583b4d8bd30884eb7b5c8b79142aa1a5fa5cef7cf9d40fd83ed1e8a207
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/unitree_b2_mujoco_nav_obstacle_seed1.json
+  sha256: f7e4d5f44d6332e51a8bdd015e5396744b2780c9ec0e6763672014aebb7291c8
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/source-hashes-310fcc02.json
+  source_hashes_sha256: 4c0b1f583b4d8bd30884eb7b5c8b79142aa1a5fa5cef7cf9d40fd83ed1e8a207
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - One seed
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/unitree_b2_isaac_nav_obstacle_seed1.json
+  sha256: 52535c1d55eb6cbc5827705d2ef9a6dde07903fcdcac34062614908feaa80239
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/source-hashes-310fcc02.json
+  source_hashes_sha256: 4c0b1f583b4d8bd30884eb7b5c8b79142aa1a5fa5cef7cf9d40fd83ed1e8a207
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - One seed
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 5be75895
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_mujoco_generated_hills_legged_seed1.json
+  sha256: df12e092e0c9932af3bb81493931d6899c3c11e0215c98f9f855e229906bf0bd
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json
+  source_hashes_sha256: 25425f5387615e61c7828ffc5741c9e436f1d87aa3eecd982407a2e43dfecb64
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 8 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 5be75895
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_mujoco_generated_hills_legged_seed2.json
+  sha256: abf2665921e7fbcec767a35c420a889ed10611fb1b1d14adf816196e13098cab
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json
+  source_hashes_sha256: 25425f5387615e61c7828ffc5741c9e436f1d87aa3eecd982407a2e43dfecb64
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 8 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 5be75895
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_mujoco_generated_hills_legged_seed3.json
+  sha256: 74681e3cef35f8f170683a16e65c9eb44bbb6df884664322cddf98936e0bdaba
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json
+  source_hashes_sha256: 25425f5387615e61c7828ffc5741c9e436f1d87aa3eecd982407a2e43dfecb64
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 8 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 5be75895
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_mujoco_generated_hills_legged_seed4.json
+  sha256: 8db442c65d5be56d949321e10eda50c9ef081f893d1631620fc34abf98a6ade0
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json
+  source_hashes_sha256: 25425f5387615e61c7828ffc5741c9e436f1d87aa3eecd982407a2e43dfecb64
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 8 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 5be75895
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_mujoco_generated_hills_legged_seed5.json
+  sha256: 292d2ff32daf84bb14768779aacb3cd9d8e82a8ca84401c34add2df727e07576
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json
+  source_hashes_sha256: 25425f5387615e61c7828ffc5741c9e436f1d87aa3eecd982407a2e43dfecb64
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 8 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 5be75895
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_mujoco_generated_hills_legged_seed6.json
+  sha256: 446490502d4fb453bc80c009be4bc14c0da7010ccd63f822a4efd4daf0cd86bc
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json
+  source_hashes_sha256: 25425f5387615e61c7828ffc5741c9e436f1d87aa3eecd982407a2e43dfecb64
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 8 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 5be75895
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_mujoco_generated_hills_legged_seed7.json
+  sha256: 42e7eac347ace3b736f02d80598b81b8aac8fe92136d760cbb8ea233b8c7a251
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json
+  source_hashes_sha256: 25425f5387615e61c7828ffc5741c9e436f1d87aa3eecd982407a2e43dfecb64
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 8 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 5be75895
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_mujoco_generated_hills_legged_seed8.json
+  sha256: 00e7ed1f9e413558febe3e1c8db702ee93347ea4f46d86b1fcd47ed5059f3f50
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json
+  source_hashes_sha256: 25425f5387615e61c7828ffc5741c9e436f1d87aa3eecd982407a2e43dfecb64
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 8 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 5be75895
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_gazebo_generated_hills_legged_seed1.json
+  sha256: 387adaa1cc0319fed02c95ead7e53da4c43b247aac58c8b96070cba5d917c9fb
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json
+  source_hashes_sha256: 25425f5387615e61c7828ffc5741c9e436f1d87aa3eecd982407a2e43dfecb64
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 8 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 5be75895
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_gazebo_generated_hills_legged_seed2.json
+  sha256: 25d4247768c0f539864e431816af3cc9418853c85b2535d8aa9bc6d2efe5280f
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json
+  source_hashes_sha256: 25425f5387615e61c7828ffc5741c9e436f1d87aa3eecd982407a2e43dfecb64
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 8 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 5be75895
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_gazebo_generated_hills_legged_seed3.json
+  sha256: 61d4a757cf4325f5fce7dc9a8012f261b3ec18e5faacae5c7814f60b2534ad42
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json
+  source_hashes_sha256: 25425f5387615e61c7828ffc5741c9e436f1d87aa3eecd982407a2e43dfecb64
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 8 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 5be75895
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_gazebo_generated_hills_legged_seed4.json
+  sha256: d4a11de41e52c1a3b1472e7f001027a1ad4ddf9e57405151a620f9489aa25297
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json
+  source_hashes_sha256: 25425f5387615e61c7828ffc5741c9e436f1d87aa3eecd982407a2e43dfecb64
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 8 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 5be75895
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_gazebo_generated_hills_legged_seed5.json
+  sha256: f3b73d2d1dc6c328ae03af0196712b3411f4a083fd74ffcd371e0a091ff69223
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json
+  source_hashes_sha256: 25425f5387615e61c7828ffc5741c9e436f1d87aa3eecd982407a2e43dfecb64
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 8 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 5be75895
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_gazebo_generated_hills_legged_seed6.json
+  sha256: e8929f771ed79762cb220cc05499c39a6d8a1dee03f3075415ce7f319fe557d4
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json
+  source_hashes_sha256: 25425f5387615e61c7828ffc5741c9e436f1d87aa3eecd982407a2e43dfecb64
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 8 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 5be75895
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_gazebo_generated_hills_legged_seed7.json
+  sha256: ef2cb4db1392b04cc5cce39baf3bc1dd7dc9bbfe9297d618dea33a143c9030c7
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json
+  source_hashes_sha256: 25425f5387615e61c7828ffc5741c9e436f1d87aa3eecd982407a2e43dfecb64
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 8 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 5be75895
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_gazebo_generated_hills_legged_seed8.json
+  sha256: 467a75e0f6797cf7f026a7f2dc8d63dd7992d8bc220deb56fc52299246ca25e6
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json
+  source_hashes_sha256: 25425f5387615e61c7828ffc5741c9e436f1d87aa3eecd982407a2e43dfecb64
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - 8 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 5be75895
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_mujoco_nav_obstacle_seed1.json
+  sha256: 47f3366c052be6b4616b055ad1c7cf75f34f6f3482780b34aa2414064afbcb6c
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json
+  source_hashes_sha256: 25425f5387615e61c7828ffc5741c9e436f1d87aa3eecd982407a2e43dfecb64
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - One seed
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 5be75895
+  report: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_gazebo_nav_obstacle_seed1.json
+  sha256: 9cd258d704fcf023ca20a32f8cc3d1fcc444143a35b30c41fceba6a07d106f91
+  source_hashes: docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json
+  source_hashes_sha256: 25425f5387615e61c7828ffc5741c9e436f1d87aa3eecd982407a2e43dfecb64
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from
+    truth; heading not checked'
+  limitations:
+  - One seed
+- robot_id: asset_pr2_drive
+  environment_id: nav_empty
+  simulator: isaac
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/r36-pr2-casters-2026-12-27/results/isaac_drive.json
+  sha256: 05a430ade6a482e2d6442d809b477a6bade5e80f1b70dcff5559adb73d1596ca
+  source_hashes: docs/status/evidence/r36-pr2-casters-2026-12-27/results/source-hashes-310fcc02.json
+  source_hashes_sha256: 8f13e0431516e34d2aba695436808b836129be92fe47d7255737aa73f4f6fb6e
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases at 0.6 of the standard speeds with a sideways phase on nav_empty,
+    with the caster angle limit removed
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/r36-pr2-casters-2026-12-27/results/isaac_nav_obstacle_seed1.json
+  sha256: 474082fa5e45ee081d61e7109606faad257d6bbbf9e6249e708764104da7bc3f
+  source_hashes: docs/status/evidence/r36-pr2-casters-2026-12-27/results/source-hashes-310fcc02-4cbde6cd.json
+  source_hashes_sha256: 4cbde6cd81972cb1d759e308006047d96b4ec13e82cb18362ad1f53cd2129ab7
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth, with the
+    caster angle limit removed
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/r36-pr2-casters-2026-12-27/results/isaac_nav_obstacle_seed2.json
+  sha256: ebd851d7dd9878ae6f81785c5b4e7ab688a59539b491a7c4f4b91fcd992600c1
+  source_hashes: docs/status/evidence/r36-pr2-casters-2026-12-27/results/source-hashes-310fcc02-4cbde6cd.json
+  source_hashes_sha256: 4cbde6cd81972cb1d759e308006047d96b4ec13e82cb18362ad1f53cd2129ab7
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth, with the
+    caster angle limit removed
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/r36-pr2-casters-2026-12-27/results/isaac_nav_obstacle_seed3.json
+  sha256: f29212dbefd27d981ffa2b13d55965b7d1effc6d1813093f70e1522d9d65fa14
+  source_hashes: docs/status/evidence/r36-pr2-casters-2026-12-27/results/source-hashes-310fcc02-4cbde6cd.json
+  source_hashes_sha256: 4cbde6cd81972cb1d759e308006047d96b4ec13e82cb18362ad1f53cd2129ab7
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth, with the
+    caster angle limit removed
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_pr2_drive
+  environment_id: nav_empty
+  simulator: pybullet
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/r36-pr2-casters-2026-12-27/results/pybullet_drive.json
+  sha256: 216a0f0bf64afea10aa003a019879d79af24386cd2580d1f025c92856d372d19
+  source_hashes: docs/status/evidence/r36-pr2-casters-2026-12-27/results/source-hashes-310fcc02.json
+  source_hashes_sha256: 8f13e0431516e34d2aba695436808b836129be92fe47d7255737aa73f4f6fb6e
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases at 0.6 of the standard speeds with a sideways phase on nav_empty,
+    with the caster angle limit removed
+  limitations:
+  - One run per cell
+  - Flat floor
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/r36-pr2-casters-2026-12-27/results/pybullet_nav_obstacle_seed1.json
+  sha256: b828c23804201d8620576136af889f8aef2c0a99bba9c8d2cccd676a5ae7f009
+  source_hashes: docs/status/evidence/r36-pr2-casters-2026-12-27/results/source-hashes-310fcc02-4cbde6cd.json
+  source_hashes_sha256: 4cbde6cd81972cb1d759e308006047d96b4ec13e82cb18362ad1f53cd2129ab7
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth, with the
+    caster angle limit removed
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/r36-pr2-casters-2026-12-27/results/pybullet_nav_obstacle_seed2.json
+  sha256: 63fa389f8c6a82b47b7e7574f331d9213e2df85e4d0e4201d239ab79d6c05ff8
+  source_hashes: docs/status/evidence/r36-pr2-casters-2026-12-27/results/source-hashes-310fcc02-4cbde6cd.json
+  source_hashes_sha256: 4cbde6cd81972cb1d759e308006047d96b4ec13e82cb18362ad1f53cd2129ab7
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth, with the
+    caster angle limit removed
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
+- robot_id: asset_pr2_drive
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-28'
+  revision: 310fcc02
+  report: docs/status/evidence/r36-pr2-casters-2026-12-27/results/pybullet_nav_obstacle_seed3.json
+  sha256: b6f81aa9facbad1832239d042c26ccac46885c6c4ab47e2f01eacd036cefaff6
+  source_hashes: docs/status/evidence/r36-pr2-casters-2026-12-27/results/source-hashes-310fcc02-4cbde6cd.json
+  source_hashes_sha256: 4cbde6cd81972cb1d759e308006047d96b4ec13e82cb18362ad1f53cd2129ab7
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth, with the
+    caster angle limit removed
+  limitations:
+  - Three seeds; flat floor
+  - The final heading is not scored
