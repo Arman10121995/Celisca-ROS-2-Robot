@@ -710,3 +710,4 @@ choices.
 | 12-31 | V13 | The B2 keeps planning forward curves with its real outline on Isaac | 6/6 missions passed against 4/6 before; the rule set beforehand asked for more than four |
 | 12-31 | R10.6 | The centipede's right turn on MuJoCo counts as failed at 0.499 of the command | The limit of 0.5 was fixed before the run and is not rounded |
 | 12-31 | R5.7 | Keep the Gazebo grip friction for both Robotiq hands, the planned way Home and the second grasp try | 12 of 12 repeat cases passed under the limits fixed beforehand; the 2F-85, which passed before, still does |
+| 12-31 | R5.7 | Keep the 2F-140 friction against twisting on PyBullet for now, and record the round as failed | It fixed the off-centre part (5 to 10 of 10), but the box fell from 9 to 6 of 10; the pads also leaned before the change, so the finger coupling is examined next |

@@ -707,8 +707,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   - 2026-12-31: repairs for the Panda and 2F-140 failures (12/12 repeat cases passed). The arm can return Home around the
     placed object (`return_home`, GUI option), the planner tries another grasp when an object cannot be placed with the first,
     and Gazebo's grip friction also works for turning fingers. All placements were within 2.2 mm and 3.9° ([causes and results](docs/status/evidence/r57-arm-repairs-2026-12-31/README.md));
-  - 2026-12-31: two more grip repairs (implemented, repeats queued): friction against twisting for the 2F-140 on PyBullet
-    ([hand check](docs/status/evidence/r57-pybullet-torsion-2026-12-31/README.md)) and box-shaped finger pads for the YuMi on Isaac
+  - 2026-12-31: two more grip repairs. Friction against twisting for the 2F-140 on PyBullet: 2 of 5 repeat tasks passed
+    (off-centre part 5/10 to 10/10, box 9/10 to 6/10). Its coupled finger joints give way under load, so the pads lean outward
+    ([results](docs/status/evidence/r57-pybullet-torsion-2026-12-31/README.md)). Box-shaped finger pads for the YuMi on Isaac: repeat running
     ([cause](docs/status/evidence/r57-yumi-isaac-2026-12-31/README.md));
   - 2026-12-31: a softer grip for both Robotiq hands on MuJoCo (implemented, 9 repeat cases queued). The finger motors sat at
     their torque limit and light parts crept up the 2F-85's pads; in the hand alone the largest creep fell from 1.8 to 0.5 mm.
@@ -722,7 +723,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     ([criteria](docs/status/evidence/r57-place-camera-2026-12-26/README.md));
   - broader compound and mesh payload geometry and additional gripper-specific pipelines;
   - coupled mechanisms beyond gear-coupled fingers: the 2F-85's mimic linkage is
-    done (12-24, [receipt](docs/status/evidence/r57-robotiq-pick-place-2026-12-24/README.md)); the 2F-140's passes on MuJoCo and Isaac, with only the PyBullet cube passing the repeats; others are open;
+    done (12-24, [receipt](docs/status/evidence/r57-robotiq-pick-place-2026-12-24/README.md)); the 2F-140's passes on MuJoCo and Isaac, with the cube and the off-centre part passing on PyBullet; others are open;
   - Done 2026-11-17: Isaac and Gazebo pick and place for the URDF Panda.
     On Isaac, loose world objects are dynamic bodies that publish on
     `/simulation/free_bodies` (20.2 s, place error 0.0 mm;

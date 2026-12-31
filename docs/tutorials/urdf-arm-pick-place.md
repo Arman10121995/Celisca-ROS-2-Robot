@@ -68,7 +68,8 @@ estimate there, and brings the cube back using simulator truth. The arm goes
 Home after each move, so that it does not block the view. [14 of 20 rounds](../status/evidence/r57-camera-arms-2026-12-26/README.md)
 with the 2F-85, UMI, 2F-140, YuMi and Panda passed on the four simulators. After
 [repairs](../status/evidence/r57-arm-repairs-2026-12-31/README.md) 18 of 20 pass;
-the 2F-140 on PyBullet and the YuMi on Isaac are being repeated.
+the 2F-140 on PyBullet missed one of 20 moves again, and the YuMi on Isaac is
+being repeated.
 
 To plan every move from the camera, choose the map variant **Cube, camera over
 both tables** (`arm_pick_place_two_view`) and add `--camera-both-ways`.
@@ -120,7 +121,9 @@ Besides the Panda, the profiles `asset_robotiq_fer`, `asset_umi_fer`,
 `arm_pick_place_compound_arch` and `arm_pick_place_offset`. This is
 experimental: [27 of 32 rounds](../status/evidence/r57-compound-arms-2026-12-26/README.md)
 of ten moves passed. The 2F-140 lost arches on MuJoCo and PyBullet and off-centre
-parts on PyBullet, the YuMi lost both on Isaac. These five are being repeated.
+parts on PyBullet, the YuMi lost both on Isaac. In the repeat on PyBullet the
+2F-140 placed the off-centre part 10 of 10 times and the arch 9 of 10. The other
+three are being repeated.
 
 The camera variant uses the single red body rendered by these two
 backends. A round lid reveals the center of the post but gives no
@@ -320,6 +323,8 @@ driving joint in the articulation contract instead (4 N·m there).
 
 **Fingers that spread unevenly.** On PyBullet the coupled finger joints follow
 the driving joint softly. `pybullet_gear_erp: 0.9` stiffens them (default 0.1).
+That is not enough for the 2F-140: with a part in the hand its pads still lean
+outward by up to 4 degrees.
 
 **Gazebo.** URDF arms without `<ros2_control>` get one JointPositionController
 per joint (the display hold, on `/model/<robot>/joint/<joint>/cmd_pos`).
@@ -391,7 +396,8 @@ python3 scripts/arm_pick_place_repeat.py --robot asset_robotiq140_fer --object p
 
 It places the cube and the box 10 of 10 times on MuJoCo and Isaac. Gazebo
 does too since its [grip friction was corrected](../status/evidence/r57-arm-repairs-2026-12-31/README.md).
-PyBullet lost one box in ten and is being [repeated after a fix](../status/evidence/r57-pybullet-torsion-2026-12-31/README.md).
+Do not use PyBullet for the box with this hand: it placed only 6 of 10 in the
+[latest round](../status/evidence/r57-pybullet-torsion-2026-12-31/README.md).
 
 To set up another gripper whose pads travel on an arc, copy these overlay
 settings from `asset_robotiq_fer`:
