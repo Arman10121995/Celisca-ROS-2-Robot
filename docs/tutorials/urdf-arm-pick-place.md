@@ -125,8 +125,8 @@ experimental: [27 of 32 rounds](../status/evidence/r57-compound-arms-2026-12-26/
 of ten moves passed. The 2F-140 lost arches on MuJoCo and PyBullet and off-centre
 parts on PyBullet, the YuMi lost both on Isaac. In the repeat on PyBullet the
 2F-140 placed the off-centre part 10 of 10 times and the arch 9 of 10. The YuMi
-placed both parts 10 of 10 times in its repeat on Isaac. The 2F-140's arches on
-MuJoCo are being repeated.
+placed both parts 10 of 10 times in its repeat on Isaac. The 2F-140
+placed the arch 10 of 10 times in its repeat on MuJoCo.
 
 The camera variant uses the single red body rendered by these two
 backends. A round lid reveals the center of the post but gives no
@@ -303,8 +303,10 @@ pybullet_grip_pads:
 
 **Parts that climb the pads on MuJoCo.** The task closes 45 mrad past contact. If
 that asks more torque than a finger motor has, the grip shakes and light parts
-move up the pads. A lower finger stiffness avoids it. The Robotiq grippers use it;
-their [round](../status/evidence/r57-robotiq-mujoco-grip-2026-12-31/README.md) is queued:
+move up the pads. A lower finger stiffness avoids it. The Robotiq grippers use it.
+With it the 2F-85's parts shift at most 1.3 mm in the hand instead of 14.5 mm; the
+2F-140's setting is still being checked
+([results](../status/evidence/r57-robotiq-mujoco-grip-2026-12-31/README.md)):
 
 ```yaml
 mujoco_soft_grip: {stiffness: 40.0, pad_time_constant: 0.008}   # N m/rad, s

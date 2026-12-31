@@ -936,6 +936,35 @@ def test_arm_plan_waits_for_feedback_and_rejects_moved_payload(pick_place, monke
     node._finish.assert_called_once_with('failed', 'The base or payload moved while planning the arm route')
 
 
+def test_a_fixed_arm_reads_the_state_queued_while_it_planned(pick_place, monkeypatch):
+    clock = [10.95]
+    monkeypatch.setattr(pick_place, '_now', lambda: clock[0])
+    node = object.__new__(pick_place.PickPlace)
+    node.stopping_nav, node.mobile, node.workcell_rgbd = None, {}, False
+    node.base, node.base_pose, node.base_at = (0., 0., 0., 0.), None, -math.inf
+    # The last messages arrived just before a planning step of 1.05 s.
+    node.state, node.truth = {'status': 'heartbeat absent'}, {'block': [.46, -.25, .32]}
+    node.state_at = node.truth_at = 9.88
+    node.heartbeat_pub, node._finish, node._twist, node._trace = Mock(), Mock(), Mock(), Mock()
+    node._moved_compound = Mock(return_value=None)
+    node._check_ground = Mock()
+    node.task = dict(object='block', stage_started=10.94, phases=[dict(kind='ground')], phase_index=0)
+    node._require_feedback_after_planning(node.task)
+    node._advance()
+    node._finish.assert_not_called()
+    node._check_ground.assert_not_called()
+    clock[0] = 10.97
+    node.state_at = node.truth_at = 10.96
+    node._advance()
+    node._finish.assert_not_called()
+    node._check_ground.assert_called_once()
+    # Feedback that never returns still ends the task.
+    node.task['arm_plan_feedback'] = (11., node.base, (.46, -.25, .32))
+    clock[0] = 12.1
+    node._advance()
+    node._finish.assert_called_once_with('failed', 'Fresh feedback did not return after arm planning')
+
+
 def test_pick_limits_respect_exact_tiago_wrist_bounds_and_tighter_scene(pick_place):
     source = math.radians(120.)
     limits = {'arm_5_joint': (-2.0944, 2.0944), 'slide': (0., .3), 'finger': (0., .04)}

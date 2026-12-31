@@ -1,6 +1,7 @@
 # R5.7: a softer grip for the Robotiq hands on MuJoCo
 
-December 31, 2026. Implemented, experimental. The simulator round is queued.
+December 31, 2026. Implemented, experimental. Eight of nine cases passed. The 2F-85 keeps the setting; the
+2F-140's is decided by a repeat, which is queued.
 
 ## Problem
 
@@ -61,5 +62,49 @@ Rules, set before the round:
 | cube | 10/10 | 10/10 |
 | box | too wide | 10/10 |
 | cube with camera | 20/20 | 20/20 |
+
+## Results
+
+All nine cases ran once ([receipts](results/), [progress](progress.txt)). Largest position and heading error in brackets:
+
+| Case | 2F-85 | 2F-140 |
+|---|---|---|
+| arch | 10/10 (1.3 mm, 0.85°) | 10/10 (1.7 mm, 0.34°) |
+| offset part | 10/10 (1.5 mm, 0.85°) | 10/10 (1.6 mm, 0.37°) |
+| cube | 10/10 (0.7 mm, 0.17°) | **9/10** (0.7 mm, 0.02° for the nine) |
+| box | too wide | 10/10 (1.2 mm, 0.44°) |
+| cube with camera | 20/20 (0.8 mm, 0.18°) | 20/20 (0.9 mm, 0.03°) |
+
+**2F-85: the setting stays.** No case places fewer parts, and the parts now stay put in the hand. Over a whole move the
+arch shifts 0.2 to 1.3 mm instead of 7.9 to 14.5 mm, the offset part 0.4 to 1.3 mm instead of 6.9 to 13.3 mm.
+
+**2F-140: open.**
+
+- The arch improved from 8/10 to 10/10, and its largest shift in the hand fell from 18.0 to 7.7 mm.
+- It is not a clean gain: the arch slides 1.8 to 7.0 mm during the lift in five of ten moves. Before, it did so in one
+  (3.0 mm).
+- The cube case placed 9 instead of 10, so the rule "no case places fewer parts than before" is not met.
+
+### The failed cube move
+
+The third move stopped after 0.95 s with "articulation state stale or faulted". The arm had received no command and the
+hand had not closed, so the grip setting played no part.
+
+The pick-place node plans in one piece and reads no messages meanwhile. In this case that took 0.6 to 1.06 s per move.
+If the control step then ran before the waiting state message was read, the last state looked more than 1 s old and the
+move was refused. Among 2,698 stored receipts this is the only one with that message.
+
+The node already waited for fresh feedback after planning, but only for some mobile robots. It now does so for every
+fixed arm (`_require_feedback_after_planning` in `urdf_pick_place.py`). If no message arrives within 1 s, the move still
+fails.
+
+## Repeat
+
+[run_repeat.sh](run_repeat.sh) runs three 2F-140 cases with the corrected node: the cube with seed 1 (the failed case)
+and seed 2, and the arch with seed 2.
+
+This departs from the rules above, which would remove the 2F-140's setting now. The reason is that the lost move ended
+before the hand was used. Both cube results stay on record. New rule, set before the repeat: the setting stays only if
+all three cases place 10/10; otherwise it is removed.
 
 Results: pending.

@@ -57,3 +57,6 @@ Gazebo and the 2F-140 on MuJoCo (seed 1 each).
 2. The YuMi's camera task on Isaac counts as solved only if both seeds place 20 of 20.
 3. A camera heading error above 3 degrees is reported as still open, also if the move passed.
 4. Every run counts. A placement passes within 10 mm and 5 degrees, as before.
+
+One thing differs from the runs before: the pick-place node now waits for fresh feedback after planning
+([reason](../r57-robotiq-mujoco-grip-2026-12-31/README.md)). It does not change the camera estimate or the grip.

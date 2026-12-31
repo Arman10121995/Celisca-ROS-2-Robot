@@ -1811,15 +1811,20 @@ class PickPlace(Node):
                                finger_goal=stage['fingers']))
         task.update(stages=stages, index=0, step=0, scene=scene, obj=obj, stage=stages[0]['name'],
                     stage_started=_now(), stage_started_sim=self._drive_clock())
-        if self.steady_command_timer or (self.workcell_rgbd and self.mobile):
-            # Planning blocks this node's executor. Require new feedback
-            # before sending any of the route built from the earlier pose.
-            # Compare motion across the planning interval in one frame,
-            # independent of the difference between the scan and simulator.
-            task['arm_plan_feedback'] = (task['stage_started'], self.base_pose if self.mobile else base,
-                                         tuple(self.truth[name][:3]))
+        self._require_feedback_after_planning(task)
         task.pop('wait_until', None)
         self.message = 'Planned %d %s stages; executing.' % (len(stages), phase['name'])
+
+    def _require_feedback_after_planning(self, task):
+        if self.mobile and not self.steady_command_timer and not self.workcell_rgbd:
+            return
+        # Planning blocks this node's executor, for up to a second on a fixed
+        # arm: the last state then looks stale until the queued one is read.
+        # Require new feedback before sending any of the route built from the
+        # earlier pose. Compare motion across the planning interval in one
+        # frame, independent of the difference between the scan and simulator.
+        task['arm_plan_feedback'] = (task['stage_started'], self.base_pose if self.mobile else self.base,
+                                     tuple(self.truth[task['object']][:3]))
 
     # --- execution ----------------------------------------------------------------
     def _send(self, targets):
