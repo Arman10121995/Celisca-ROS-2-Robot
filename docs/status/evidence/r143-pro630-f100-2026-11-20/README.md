@@ -1632,8 +1632,7 @@ lost bilateral contact during lift. Neither completed delivery.
 
 ## December 29 short can repeats
 
-[Gazebo Display](gazebo-display-can10-2026-12-29.json) lost pad contact
-again during the lift. The [PyBullet Navigation GUI](pybullet-nav-can6-2026-12-29.json)
+[Gazebo Display](gazebo-display-can10-2026-12-29.json) lifted the can 45.8 mm with both pads loaded, then lost left contact during carry. The [PyBullet Navigation GUI](pybullet-nav-can6-2026-12-29.json)
 timed out waiting for the pick button to enable. This leaves the slower
 PyBullet lift unmeasured.
 
@@ -1663,3 +1662,10 @@ mission in 615.3 s with RGB-D, encoder monitoring during carry, laser docking,
 both costmap confirmations, placement and verified withdrawal.
 [Startup timing](pb-can9-startup.json) covers both lifecycle managers.
 The overlay now points to this successful run. Earlier failures remain in this folder.
+
+## December 31 Gazebo carry timing
+
+[Run 10](gazebo-display-can10-2026-12-29.json) used a two-second wall-clock
+ramp. Gazebo advanced much more slowly. Apply the ramp in simulation time
+in Display as well as Navigation and retain steady command renewal, contact
+checks and immediate Stop. A full delivery still needs a measured repeat.

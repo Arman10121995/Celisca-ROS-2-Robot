@@ -254,3 +254,25 @@ def test_vacuum_wall_bases_cover_the_furnished_room_without_editing_the_original
     assert any(-6.40 < x < -6.26 and abs(y - 5.885) < .005 for x, y, *_ in poses)
     assert all(list(map(float, c.findtext('geometry/box/size').split()))[1:] == [.006, .15] for c in boxes)
     assert stage_mesh_collisions(source, tmp_path, two_sided=True, wall_bases=True) == guarded
+
+
+def test_mesh_step_is_opt_in_cached_and_respects_authored_physics(tmp_path):
+    obj = tmp_path / 'wall.obj'
+    obj.write_text('v 0 0 0\nv 0 1 0\nv 0 0 2\nf 1 2 3\n')
+    world = tmp_path / 'test.world'
+    sdf = ('<sdf><world name="test"><model name="wall"><link name="body">'
+           '<collision name="wall"><geometry><mesh><uri>wall.obj</uri></mesh></geometry>'
+           '</collision></link></model></world></sdf>')
+    world.write_text(sdf)
+    plain = stage_mesh_collisions(world, tmp_path)
+    fast = stage_mesh_collisions(world, tmp_path, default_step_s=.005)
+    assert fast != plain and world.read_text() == sdf
+    assert ET.parse(plain).find('world/physics') is None
+    assert ET.parse(fast).findtext('world/physics/max_step_size') == '0.005'
+    assert fast == stage_mesh_collisions(world, tmp_path, default_step_s=.005)
+    for step in (0., -.001, .01, float('nan')):
+        with pytest.raises(ValueError):
+            stage_mesh_collisions(world, tmp_path, default_step_s=step)
+    world.write_text(sdf.replace('</world>', '<physics><max_step_size>0.002</max_step_size></physics></world>'))
+    authored = stage_mesh_collisions(world, tmp_path, default_step_s=.005)
+    assert ET.parse(authored).findtext('world/physics/max_step_size') == '0.002'

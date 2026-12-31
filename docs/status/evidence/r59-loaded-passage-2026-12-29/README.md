@@ -79,3 +79,12 @@ TIAGo now uses a 38 cm pure pursuit lookahead in place of 60 cm so it
 can steer toward the centreline sooner. At the configured 0.2 m/s this
 still exceeds the one-second collision projection. Both costmap checks
 and the loaded footprint remain required. Check the next run in `dec30/center`.
+
+## December 31 TIAGo doorway
+
+With [38 cm lookahead](center-tiago-mujoco.json), entry error fell to
+4.98 cm. The base reached y = 1.8625 m but FollowPath predicted a collision.
+[Allowing two seconds](refresh-tiago-mujoco.json) instead of 0.3 seconds
+produced 21 consecutive collision warnings and the same abort. The longer
+tolerance was reverted. Test a 2.5 cm local costmap grid with the original
+3 cm padding and full payload polygon. Neither run tested placement.

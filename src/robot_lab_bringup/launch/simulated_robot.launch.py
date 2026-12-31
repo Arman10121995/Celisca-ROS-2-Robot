@@ -1054,7 +1054,8 @@ def _build_simulation_actions(context):
         if wall_bases or two_sided or gazebo_map.get('mesh_collision_stl'):
             from robot_lab_utils.gazebo_physics_world import stage_mesh_collisions
             simulator_world = stage_mesh_collisions(
-                world_path, two_sided=two_sided, wall_bases=wall_bases)
+                world_path, two_sided=two_sided, wall_bases=wall_bases,
+                default_step_s=gazebo_map.get('mesh_step_by_robot', {}).get(robot_model))
     configured_map_yaml = "" if map_free else _resolve_map_yaml(map_name, map_config)
     map_yaml = _resolve_asset_override(
         _config_value(context, "map_yaml", configured_map_yaml),

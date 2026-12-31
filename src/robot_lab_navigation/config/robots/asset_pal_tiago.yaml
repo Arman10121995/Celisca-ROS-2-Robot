@@ -14,6 +14,9 @@ global_costmap:
 local_costmap:
   local_costmap:
     ros__parameters:
+      # The loaded hull leaves about 8.5 cm on each side before padding.
+      # Resolve the doorposts more finely without shrinking the safety margin.
+      resolution: 0.025
       robot_radius: 0.3
       footprint_padding: 0.03
       inflation_layer:

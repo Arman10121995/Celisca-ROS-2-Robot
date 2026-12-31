@@ -372,3 +372,20 @@ Each group had 216 starts. Both had zero falls in the level groups.
 These are separate trials from the table above. In the [mirror probe](mirror-gpu-runs.log),
 the fractions of samples within the likelihood cutoff were 0 for A1 r3
 and Go2 r1 and 0.136 for deployed B2 at the assumed standard deviation 0.3.
+
+## December 31 Go2 decision
+
+Keep the deployed policy. Each simulator used eight paired hill seeds,
+one flat route and one Stop screen with twelve movement phases.
+The [revision and policy hash](hill-missions-go2-r1/revision.txt) and
+[run order](hill-missions-go2-r1/progress.txt) identify the comparison.
+
+| Simulator | Policy and reports | Hills | Flat | Stop | Peak late speed |
+|---|---|---:|---|---|---:|
+| MuJoCo | [Deployed](hill-missions-go2-r1/deployed/) | 6/8 | Pass | Fail | 0.021 m/s |
+| MuJoCo | [r1](hill-missions-go2-r1/trained/) | 2/8 | Pass | Pass | 0.008 m/s |
+| Gazebo | [Deployed](hill-missions-go2-r1/deployed/) | 7/8 | Fail | Fail | 0.027 m/s |
+| Gazebo | [r1](hill-missions-go2-r1/trained/) | 0/8 | Fail | Pass | 0.001 m/s |
+
+The deployed policy exceeded the 0.020 m/s Stop threshold in one phase per
+simulator. r1 improved stopping but completed only two of sixteen hill routes.

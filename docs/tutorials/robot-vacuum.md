@@ -96,12 +96,31 @@ ros2 topic pub --once /vacuum/command std_msgs/String \
   "data: '{\"cmd\": \"start\", \"mode\": \"rooms\", \"rooms\": [2, 4], \"suction\": \"turbo\"}'"
 ```
 
-A recorded, headless run of one job:
+### Monitor a headless cleaning job
+
+From the workspace root, source the ROS overlay and SSD settings, then run one job.
 
 ```bash
-scripts/sim_vacuum_mission.sh gazebo oomwoo small_house out.json \
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+source scripts/ssd_env.sh
+out="$ROBOT_LAB_RUNTIME_ROOT/vacuum-$(date +%Y%m%d-%H%M%S).json"
+echo "$out"
+scripts/sim_vacuum_mission.sh gazebo oomwoo small_house "$out" \
   '{"mode": "zones", "zones": [[4.0, -3.5, 7.5, -0.5]]}'
 ```
+
+Append `.progress.json` to the printed filename and open it in a second
+terminal. The recorder samples `/vacuum/status` during an active job and
+replaces this file at most once every five wall seconds. Check `stamp` for
+freshness and compare `sim_s` with wall time. A stale snapshot can remain
+after shutdown. Only the original output file contains the final result.
+
+The default limit is 3,600 wall seconds. Set `TIMEOUT=9000` before the
+command for a longer trial. For Oomwoo on Gazebo's furnished CELISCA
+floor 1, the launch configuration selects a 5 ms integration step when
+the world has no authored physics profile. Check wall contact and coverage
+separately. Avoid querying an active SQLite bag while recording.
 
 ## Camera inspection and learned recognition
 

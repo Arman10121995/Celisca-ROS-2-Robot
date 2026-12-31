@@ -109,3 +109,12 @@ controllers. The joint state broadcaster took 7.41 seconds. Oomwoo moved
 SQLite bag interrupted recording. The recorder restarted in `resumed.bag`
 after a gap. The position sample came directly from `/odom/ground_truth`.
 This establishes startup and movement only. Full coverage remains open.
+
+## December 31 vacuum timeout
+
+The [resumed recording](activation4-timeout.json) advanced 298.3 simulation
+seconds in 3,495 wall seconds, about 0.085× real time. The one-hour launch
+limit expired before the two-room mission produced a coverage report.
+The next trial selects a 5 ms integration step only for Oomwoo on Gazebo
+`celisca_floor_1_furniture` when no physics profile is authored.
+Keep all wall bases and require three successful wall pushes before cleaning.

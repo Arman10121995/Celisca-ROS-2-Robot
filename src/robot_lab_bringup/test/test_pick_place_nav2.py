@@ -1935,3 +1935,21 @@ def test_replan_from_original_grasp_after_release_collision(pick_place, monkeypa
     assert point == pytest.approx([.45, 4.425]) and len(failures) == 1
     assert result['stages'][-1] == 'retreat'
     scene.set_joints.assert_called_once_with({'elbow': 1., 'grip': .02})
+
+
+@pytest.mark.parametrize('transit', ['direct', 'nav2'])
+def test_steady_loaded_phase_uses_physics_time_in_both_modes(pick_place, transit):
+    node = object.__new__(pick_place.PickPlace)
+    node.steady_command_timer = True
+    node.mobile = dict(carry_radius=.8, carry_drive_ramp_seconds=2.)
+    node.base_pose = (0., 0., 0., 0.)
+    node.truth = {'can': (1., 0., .6)}
+    node._drive_clock = Mock(return_value=4.)
+    node._place_standoff = Mock(return_value=((1., 0., 0.), (2., 0.)))
+    node._carry_back_off = Mock(return_value=.1)
+    node._route = Mock(return_value=[])
+    phase = dict(kind='drive', name='carry', carrying=True)
+    task = dict(phases=[phase], phase_index=0, object='can', transit=transit, plan={})
+    node._start_phase(task)
+    assert phase['sim_ramp']
+    assert task['plan']['carry_direct_drive']['ramp_clock'] == 'simulation'

@@ -1,5 +1,16 @@
 # Current Robot Lab status
 
+## December 31 review
+
+- [Go2 r1](evidence/r12-slope-training-2026-12-26/README.md#december-31-go2-decision)
+  improved stopping on both simulators but lost 11 hill successes. Keep the deployed policy.
+- [Oomwoo](evidence/repeats-2026-12-29/README.md#december-31-vacuum-timeout)
+  moved but timed out at 0.085× real time. The 5 ms trial retains the wall guards.
+- [TIAGo](evidence/r59-loaded-passage-2026-12-29/README.md#december-31-tiago-doorway)
+  still aborted during crossing. The next local grid halves cell size while keeping clearance.
+- [Gazebo F100](evidence/r143-pro630-f100-2026-11-20/README.md#december-31-gazebo-carry-timing)
+  lost contact after lifting. Display now ramps loaded drive commands in simulation time.
+
 ## December 30 follow-up
 
 - [Fixed-base Fetch on Isaac](evidence/r36-local-arm-bench-2026-12-27/README.md#december-30-fetch)

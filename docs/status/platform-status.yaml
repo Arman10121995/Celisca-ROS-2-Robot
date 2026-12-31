@@ -2922,6 +2922,12 @@ tasks:
         local_bench_20261227: 'Codex. Six incomplete Display trials at d0f1c8f4 on nav_empty. No local registration. Updated identity checks, joint travel, welded-base contact filters and Ginger inertia. See docs/status/evidence/r36-local-arm-bench-2026-12-27/README.md.'
         local_bench_owner_20261226: 'Codex owns fixed-base simulation adapters for the already installed Ginger and Fetch. Keep assets local, original profiles unchanged and arm controls isolated until measured.'
         bench_20261229: 'Display nav_empty fixed-base GUI controls measured on Fetch MuJoCo and PyBullet plus Ginger on MuJoCo, PyBullet and Isaac. Isaac Fetch disabled after 0.3336 rad/s reverse against 0.3 request. See docs/status/evidence/r36-local-arm-bench-2026-12-27/README.md.'
+        results_20261231: >-
+          Go2 r1 passed 2/16 hills and 2/2 Stop screens versus deployed 13/16 and 0/2.
+          Oomwoo timed out at 0.085x. TIAGo aborted twice on FollowPath.
+          Gazebo F100 run 10 lost contact during carry after a successful lift.
+          See docs/status/CURRENT_STATUS.md for follow-ups.
+        followup_20261231: 'Codex owns Gazebo F100 carry timing, TIAGo doorway retry, CELISCA wall collision performance and Go2 r1 evidence review.'
         queue_review_20261230: >-
           PyBullet F100 can 9 completed Navigation and withdrawal. Mobile Fetch passed and registered
           on PyBullet in nav_empty Display. TIAGo MuJoCo carry aborted before placement.

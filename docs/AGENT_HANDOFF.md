@@ -1,17 +1,17 @@
 # Agent Handoff Protocol
 
-December 30. Read [current results](status/CURRENT_STATUS.md) and check
-`systemctl --user list-units 'lab-dec30*'` before scheduling trials.
-All jobs share the physics lock. Look under `$ROBOT_LAB_RUNTIME_ROOT`.
+December 31. See [current results](status/CURRENT_STATUS.md). Check
+`systemctl --user list-units 'lab-dec31*'` and the physics lock before trials.
+Under `$ROBOT_LAB_RUNTIME_ROOT`, inspect the following in order.
 
-- F100 PyBullet can 9 passed. TIAGo MuJoCo aborted during carry before placement.
+- `dec30/step5` runs Oomwoo wall checks then two-room cleaning. Only read
+  SQLite bags after recording stops. Use ROS topics during a trial.
+- `dec30/f100-tests.log` and `f100-laser-20261223/gz-can11` cover Gazebo
+  Display with the physics-time ramp. Check lift separately from carry.
+- `dec30/fine` tests MuJoCo TIAGo with 2.5 cm local cells. Preserve both
+  costmap receipts and the loaded hull. A carry abort leaves placement untested.
+- Go2 r1 lost 11 hill successes. Keep deployed weights and retain both sets of reports.
 - Mobile Fetch is registered on MuJoCo, PyBullet and Isaac for Display.
-- Staged wall pushes passed. All three room runs hit the controller switch
-  timeout. The retry moved 1.06 m. Check `dec30/activation4` for coverage.
-  Recording restarted in `resumed.bag` after a SQLite lock. Use live topic
-  subscriptions for observation and only query SQLite after the recorder exits.
-  TIAGo MuJoCo follows in `dec30/center`, then Go2 r1 hill comparisons.
-- Check `dec30/probe.log` for A1 and Go2 probes before scheduling hill trials.
 - Centipede trim passed only the Gazebo rough relief pair.
 
 Do not change an active controller or start a duplicate session.

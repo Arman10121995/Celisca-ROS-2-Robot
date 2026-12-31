@@ -177,7 +177,8 @@ def _add_wall_bases(root, uri, vertices, faces):
                 return
 
 
-def stage_mesh_collisions(world_file, runtime_root=None, two_sided=False, wall_bases=False):
+def stage_mesh_collisions(world_file, runtime_root=None, two_sided=False, wall_bases=False,
+                          default_step_s=None):
     """Give Fortress DART collision meshes facet normals without changing their triangles.
 
     ODE's cylinder and sphere tests skip a triangle whose normal points away
@@ -201,6 +202,19 @@ def stage_mesh_collisions(world_file, runtime_root=None, two_sided=False, wall_b
         return str(source)
 
     digest = hashlib.sha256(data + str(source).encode())
+    # Only opt-in map/robot pairs can override the implicit 1 ms SDF default.
+    # Preserve authored physics profiles, including ones with no explicit step.
+    if default_step_s is not None:
+        step = float(default_step_s)
+        if not math.isfinite(step) or not 0 < step <= .005:
+            raise ValueError('Mesh world step must be within (0, 0.005] seconds')
+        worlds = root.findall('world')
+        if len(worlds) != 1:
+            raise ValueError('Mesh world step requires one SDF world')
+        if worlds[0].find('physics') is None:
+            physics = ET.SubElement(worlds[0], 'physics', name='robot_lab_mesh', type='ode')
+            ET.SubElement(physics, 'max_step_size').text = format(step, '.12g')
+            digest.update(b'default-step:' + ET.tostring(physics))
     for path in meshes:
         digest.update(path.read_bytes())
     if two_sided:

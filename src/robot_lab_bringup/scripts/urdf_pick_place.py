@@ -1352,8 +1352,9 @@ class PickPlace(Node):
         elif phase['name'] == 'carry':
             goal, xy = self._place_standoff(task, pose[:2])
             task['plan']['place_xy'] = [round(v, 3) for v in xy]
-            phase['sim_ramp'] = bool(self.steady_command_timer and task.get('transit') == 'nav2'
-                                     and phase['started_sim'] > 0.)
+            # The steady timer keeps the base watchdog alive in Display too.
+            # Ramp loaded motion over physics time even when Gazebo runs slowly.
+            phase['sim_ramp'] = bool(self.steady_command_timer and phase['started_sim'] > 0.)
             cap = self.mobile.get('loaded_turn_cap_by_object', {}).get(task.get('object'))
             if cap and task.get('transit') == 'nav2':
                 phase['loaded_turn_cap'] = cap
