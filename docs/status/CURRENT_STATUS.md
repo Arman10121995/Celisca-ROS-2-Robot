@@ -5,7 +5,7 @@
 - [Go2 r1](evidence/r12-slope-training-2026-12-26/README.md#december-31-go2-decision)
   improved stopping on both simulators but lost 11 hill successes. Keep the deployed policy.
 - [Oomwoo](evidence/repeats-2026-12-29/README.md#december-31-vacuum-timeout)
-  moved but timed out at 0.085× real time. The 5 ms trial retains the wall guards.
+  moved but timed out at 0.085× real time. All three [5 ms wall pushes](evidence/repeats-2026-12-29/step5-dec31.json) passed at median 0.426×. Full cleaning remains open.
 - [TIAGo](evidence/r59-loaded-passage-2026-12-29/README.md#december-31-tiago-doorway)
   still aborted during crossing. The next local grid halves cell size while keeping clearance.
 - [Gazebo F100](evidence/r143-pro630-f100-2026-11-20/README.md#december-31-gazebo-carry-timing)

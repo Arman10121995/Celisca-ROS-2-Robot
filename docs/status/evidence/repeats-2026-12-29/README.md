@@ -118,3 +118,11 @@ limit expired before the two-room mission produced a coverage report.
 The next trial selects a 5 ms integration step only for Oomwoo on Gazebo
 `celisca_floor_1_furniture` when no physics profile is authored.
 Keep all wall bases and require three successful wall pushes before cleaning.
+
+## December 31 wall checks
+
+All three [5 ms pushes](step5-dec31.json) reached the wall. The nearest
+centre distances were 0.1713, 0.1777 and 0.1713 m against the original
+0.150 m minimum. Each launch loaded 4,349 wall bases. The median real-time
+factor rose from [0.089](staged-dec30.json) to 0.426 (4.8×) on this SLAM
+push test. This measures neither room coverage nor docking.
