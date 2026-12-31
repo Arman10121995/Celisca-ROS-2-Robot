@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REL = 'docs/status/evidence/v13-failing-cells-2026-12-26'
 DATE = '2026-12-26'
 LATER = {'map_b2_nav': '2026-12-27', 'tiago_gain_nav': '2026-12-27'}
-QUEUED = ('turtlebot_nav', 'office_amcl', 'office_panels', 'vacuum_backoff', 'b2_amcl_odometry')   # dated by their last run
+QUEUED = ('turtlebot_nav', 'office_amcl', 'office_panels', 'vacuum_backoff', 'b2_amcl_odometry', 'b2_isaac_curves')   # dated by their last run
 CALIBRATION_FILES = [
     'scripts/r7_2_calibration_room_check.sh', 'scripts/r7_2_calibration_room_check.py',
     'src/robot_lab_algorithms/robot_lab_algorithms/camera_calibration.py',
@@ -20,7 +20,8 @@ CALIBRATION_FILES = [
 
 # The index settles equal dates by order: a repeat comes after the round it repeats.
 MISSIONS = ('a1_nav', 'b2_nav', 'b2_quiet_nav', 'stretch_nav', 'stretch_limits_nav', 'limits_nav', 'odometry_nav',
-            'skid_tiago_nav', 'map_nav', 'map_b2_nav', 'tiago_gain_nav', 'turtlebot_nav', 'b2_amcl_odometry')
+            'skid_tiago_nav', 'map_nav', 'map_b2_nav', 'tiago_gain_nav', 'turtlebot_nav', 'b2_amcl_odometry',
+            'b2_isaac_curves')
 WHEELED = ('stretch_nav', 'stretch_limits_nav', 'limits_nav', 'odometry_nav', 'skid_tiago_nav', 'map_nav',
            'tiago_gain_nav', 'turtlebot_nav')
 SEEDS = {'b2_quiet_nav': 'Six seeds', 'stretch_limits_nav': 'Six seeds',
@@ -30,7 +31,7 @@ SEEDS = {'b2_quiet_nav': 'Six seeds', 'stretch_limits_nav': 'Six seeds',
          'map_nav': 'One seed; the TurtleBot3 Waffle on Gazebo six',
          'map_b2_nav': 'Six seeds on MuJoCo, three on Isaac',
          'turtlebot_nav': 'One, three or six seeds per cell, fixed in advance',
-         'b2_amcl_odometry': 'Six seeds'}
+         'b2_amcl_odometry': 'Six seeds', 'b2_isaac_curves': 'Six seeds'}
 
 # The repeats of four older failing cells: folder, file pattern, kind, identity, scope, limitations, source files.
 REPEATS = (

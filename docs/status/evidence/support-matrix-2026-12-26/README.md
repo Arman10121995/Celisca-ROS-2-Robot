@@ -1,17 +1,17 @@
 # R9.3: support matrix, December 26
 
 The [matrix](support-matrix-current.md) now covers **537 cells** (robot, map,
-simulator and task) from 1,654 evidence records. The December 8 matrix had
+simulator and task) from 1,660 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
-| Passed | 508 | Every run of the newest round passed |
+| Passed | 509 | Every run of the newest round passed |
 | Mixed | 13 | Some runs of the newest round passed |
-| Failed | 15 | No run of the newest round passed |
+| Failed | 14 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
-These counts include the repeats up to December 30. The tables below describe
+These counts include the repeats up to December 31. The tables below describe
 the first version of this matrix, with 1,376 records. Later results are in the
 [repeat of failing cells](../v13-failing-cells-2026-12-26/README.md).
 
@@ -40,6 +40,9 @@ round of the day before, which passed 8 of 12.
 `nav_obstacle` in Isaac changed from 0/3 to 3/3 with the path-following
 controller. EVE in Isaac was measured again and still fails its drive check and
 its three missions.
+
+The B2 on `nav_obstacle` in Isaac changed from 0/1 to 6/6 after a repeat on
+December 31, in which it plans forward curves for its whole body.
 
 Finally the 13 `simple_office` missions of December 28 were added. Bumperbot changed
 from 5/6 to 6/6 on Gazebo and from 0/1 to 3/3 on Isaac. The map now has the panels
@@ -124,7 +127,7 @@ The rows below are the December 27 state. The last column says what has changed 
 | PR2 | `nav_obstacle` | Isaac | 2/3 | Nav2 aborted the last goal 0.108 m away; the casters blocked the base for seconds. 3/3 since, with corrected casters |
 | Oomwoo | `celisca_floor_1_furniture` | Gazebo | 0/3 | The robot slips into walls that only hold from one side. Later rounds: [review](../repeats-2026-12-29/README.md) |
 | B2 | `nav_obstacle` | MuJoCo | 0/1 | One goal error of 0.318 m; 4/6 with corrected odometry on December 27 |
-| B2 | `nav_obstacle` | Isaac | 0/1 | One goal error of 0.570 m; 4/6 with new localization settings. A repeat with a new planner setting is queued |
+| B2 | `nav_obstacle` | Isaac | 0/1 | One goal error of 0.570 m; 4/6 with new localization settings. 6/6 since December 31, planning forward curves |
 | Go2, `walk_r3` | `nav_obstacle` | MuJoCo | 2/3 | One stop took 1.74 s |
 | Go2, `walk_r3` | `nav_obstacle` | Isaac | 0/3 | Two missions failed; one goal error of 0.251 m |
 | Bumperbot | `simple_office` | Gazebo | 5/6 | The map lacked the panels inside the table; 6/6 with the corrected map |

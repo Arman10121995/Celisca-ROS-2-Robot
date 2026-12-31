@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+December 31 Claude: **V13 the B2 passes `nav_obstacle` on Isaac, 6/6.** Before, two of six missions were aborted about 0.5 m short of a goal near a wall, because the planner treated the 1.1 m long robot as a circle. It now plans forward curves with the robot's real outline, as on MuJoCo. The largest goal error was 0.234 m, against a limit of 0.25 m. The support matrix now has 509 of 537 cells passing ([report](evidence/v13-failing-cells-2026-12-26/README.md)).
+
 December 31 Claude: **V13/R3.6 the PR2 casters are confirmed; Husky on Gazebo and EVE on Isaac have a measured fix.** The PR2 passed 3/3 missions on MuJoCo too, so it passes on all three simulators ([report](evidence/r36-pr2-casters-2026-12-27/README.md)). On Gazebo a sideways wheel slip of 0.001 makes Husky turn about its centre at 0.15 rad/s, instead of drifting 0.25 m per radian; its speed ahead and in reverse stays the same ([report](evidence/v13-failing-cells-2026-12-26/README.md#husky-on-gazebo-turns-about-the-wrong-point)). On Isaac EVE stands still with physics at 240 instead of 60 Hz ([report](evidence/r36-eve-2026-12-26/README.md#solver-comparison)). Missions for both robots are queued, so neither counts as repaired yet.
 
 December 31 Claude: **R9.1 every imported model is now traced to its source.** The ten open factory models and the other ARIAC models come from OSRF's ARIAC 2018 software (Apache-2.0). The hospital's `HOSPI` robot is Open-RMF's `HospitalRobot` (Apache-2.0). Two Kinova meshes rest on the BSD-2-Clause licence of example-robot-data. The owner decisions stay open: Fetch is non-commercial, the experiment rooms and dynamic world have no licence, NASA's originals are offline, and Ginger and the PR2 have a BSD tag but no licence file ([report](evidence/r91-model-licences-2026-12-26/README.md)).
@@ -16,10 +18,9 @@ December 31 Claude: **R5.7 the causes of the failed Panda and 2F-140 rounds are 
   R2 upper bodies and the R2 foot gripper: all 15 joint screens now pass.
 - [Driven PR2](evidence/r36-pr2-casters-2026-12-27/README.md): with the casters corrected it
   passed 3/3 missions on Isaac, PyBullet and MuJoCo. The fix is confirmed.
-- [B2 on nav_obstacle](evidence/v13-failing-cells-2026-12-26/README.md): 8 of 12 missions
-  passed. On Isaac the planner ignored the robot's length near a wall. It now uses the
-  real outline there; the Isaac repeat is queued.
-- [Support matrix](evidence/support-matrix-2026-12-26/README.md): 82 reports added, 1,654
+- [B2 on nav_obstacle](evidence/v13-failing-cells-2026-12-26/README.md): with the robot's real
+  outline in the planner it passed 6/6 missions on Isaac (4/6 before). MuJoCo stays at 4/6.
+- [Support matrix](evidence/support-matrix-2026-12-26/README.md): 88 reports added, 1,660
   records in 537 cells. Bumperbot now passes `simple_office` on all four simulators, 13/13. TIAGo now passes `nav_obstacle` on Isaac, 3/3.
 - [EVE on Isaac](evidence/r36-eve-2026-12-26/README.md): it stays upright after the friction
   correction but still creeps, and failed its drive check and 3/3 missions. With physics at 240 Hz it stands still; the full repeat is queued.
@@ -527,7 +528,7 @@ The Gazebo wrapper required SIGTERM.
 [Workcell results](evidence/r57-mesh-payload-2026-12-07/README.md#gazebo-fortress).
 
 December 26 release evidence. The support matrix has 537 robot, map, backend
-and task cells: 508 passed, 13 mixed, 15 failed and 1 not tested. It now
+and task cells: 509 passed, 13 mixed, 14 failed and 1 not tested. It now
 counts every run of a cell's newest round. The December 9 clean-container run at
 `41cd4d97` reproduced the golden comparison and observed Bumperbot missions
 on MuJoCo, Gazebo and Isaac. The seven measured tutorials explain each

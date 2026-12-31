@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-31T14:17:11.041735+00:00",
+  "generated_utc": "2026-12-31T14:36:49.317778+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -6210,23 +6210,24 @@
       "environment_id": "nav_obstacle",
       "simulator": "isaac",
       "task_type": "navigation_mission",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-28",
-      "revision": "310fcc02",
-      "test_result": "failed_screen",
+      "last_tested": "2026-12-31",
+      "revision": "1c11a2fc",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/unitree_b2_isaac_nav_obstacle_seed1.json",
-        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/source-hashes-310fcc02.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/unitree_b2_isaac_nav_obstacle_seed6.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/source-hashes-1c11a2fc.json"
       ],
       "limitations": [
-        "One seed",
+        "Six seeds; flat floor",
+        "The final heading is not scored",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from truth; heading not checked",
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
       "steering_mode": "",
-      "round_runs": 1,
-      "round_passed": 0
+      "round_runs": 6,
+      "round_passed": 6
     },
     {
       "robot_id": "bumperbot",

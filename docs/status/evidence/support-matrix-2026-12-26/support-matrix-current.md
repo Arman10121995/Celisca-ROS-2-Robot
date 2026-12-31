@@ -257,7 +257,7 @@ Unlisted combinations are untested. No row establishes full mission support.
 | four_wheel_steer_car | nav_obstacle | pybullet | navigation_mission / in_phase | passed_screen | 1/1 |
 | mecanum_car | nav_obstacle | pybullet | navigation_mission /  | passed_screen | 1/1 |
 | four_wheel_steer_car | nav_obstacle | pybullet | navigation_mission / pivot | passed_screen | 1/1 |
-| unitree_b2 | nav_obstacle | isaac | navigation_mission /  | failed_screen | 0/1 |
+| unitree_b2 | nav_obstacle | isaac | navigation_mission /  | passed_screen | 6/6 |
 | bumperbot | nav_obstacle | gazebo | navigation_mission /  | passed_screen | 1/1 |
 | molar_hri | celisca_floor_1_detailed | gazebo | gui_articulation /  | passed_screen | 1/1 |
 | molar_hri | celisca_floor_2_detailed | gazebo | gui_articulation /  | passed_screen | 1/1 |

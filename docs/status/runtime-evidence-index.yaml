@@ -1,6 +1,6 @@
 schema_version: 1
-date: '2026-12-28'
-scope: "Exact hashed named simulation screens of the driven PR2 with corrected caster steering"
+date: '2026-12-26'
+scope: "Exact hashed named simulation screens through December 27; unlisted cells remain untested."
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
 - robot_id: four_wheel_steer_car
@@ -28320,4 +28320,100 @@ records:
     caster angle limit removed
   limitations:
   - Three seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 1c11a2fc
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/unitree_b2_isaac_nav_obstacle_seed1.json
+  sha256: eca3fbd4d1e60aa336fd5a348c8b892bfde15730126af13ab72f147b7e0186bd
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/source-hashes-1c11a2fc.json
+  source_hashes_sha256: 09e8adfd3876fef2256a648ee637d1a2a95034d35558d8f1f9af9183d1673ed8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 1c11a2fc
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/unitree_b2_isaac_nav_obstacle_seed2.json
+  sha256: 0dfd0846d0b7794bdef98b136f70853067ae8365a53e283efc4b27dcc7b45456
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/source-hashes-1c11a2fc.json
+  source_hashes_sha256: 09e8adfd3876fef2256a648ee637d1a2a95034d35558d8f1f9af9183d1673ed8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 1c11a2fc
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/unitree_b2_isaac_nav_obstacle_seed3.json
+  sha256: c1a941e184596641f203939b851be0a05c7ddd319e087e565cc727cd33980672
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/source-hashes-1c11a2fc.json
+  source_hashes_sha256: 09e8adfd3876fef2256a648ee637d1a2a95034d35558d8f1f9af9183d1673ed8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 1c11a2fc
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/unitree_b2_isaac_nav_obstacle_seed4.json
+  sha256: d7f4797c0d0630f216b5e95849a8c68273f8c74405bbc28d58854374e3d3ebf8
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/source-hashes-1c11a2fc.json
+  source_hashes_sha256: 09e8adfd3876fef2256a648ee637d1a2a95034d35558d8f1f9af9183d1673ed8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 1c11a2fc
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/unitree_b2_isaac_nav_obstacle_seed5.json
+  sha256: 40787f8d4080f91457bff1178683872ea3c498396efbb6fc6e2b3787a96192da
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/source-hashes-1c11a2fc.json
+  source_hashes_sha256: 09e8adfd3876fef2256a648ee637d1a2a95034d35558d8f1f9af9183d1673ed8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 1c11a2fc
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/unitree_b2_isaac_nav_obstacle_seed6.json
+  sha256: 80be54e563f48ab294f2ea5f1822c34ad922a0bd42656f0e33aaf7c7f7711c49
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/source-hashes-1c11a2fc.json
+  source_hashes_sha256: 09e8adfd3876fef2256a648ee637d1a2a95034d35558d8f1f9af9183d1673ed8
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
   - The final heading is not scored

@@ -4648,6 +4648,132 @@ groups:
   - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
   - src/robot_lab_adapter/robot_lab_adapter/legged_policy_controller.py
 - reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/unitree_b2_isaac_nav_obstacle_seed1.json
+  date: '2026-12-31'
+  revision: 1c11a2fc
+  hash_revision: 1c11a2fc
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_b2
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/unitree_b2.yaml
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy_controller.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/unitree_b2_isaac_nav_obstacle_seed2.json
+  date: '2026-12-31'
+  revision: 1c11a2fc
+  hash_revision: 1c11a2fc
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_b2
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/unitree_b2.yaml
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy_controller.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/unitree_b2_isaac_nav_obstacle_seed3.json
+  date: '2026-12-31'
+  revision: 1c11a2fc
+  hash_revision: 1c11a2fc
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_b2
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/unitree_b2.yaml
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy_controller.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/unitree_b2_isaac_nav_obstacle_seed4.json
+  date: '2026-12-31'
+  revision: 1c11a2fc
+  hash_revision: 1c11a2fc
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_b2
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/unitree_b2.yaml
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy_controller.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/unitree_b2_isaac_nav_obstacle_seed5.json
+  date: '2026-12-31'
+  revision: 1c11a2fc
+  hash_revision: 1c11a2fc
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_b2
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/unitree_b2.yaml
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy_controller.py
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/unitree_b2_isaac_nav_obstacle_seed6.json
+  date: '2026-12-31'
+  revision: 1c11a2fc
+  hash_revision: 1c11a2fc
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_b2
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds; flat floor
+  - The final heading is not scored
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/config/robots/unitree_b2.yaml
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy.py
+  - src/robot_lab_adapter/robot_lab_adapter/legged_policy_controller.py
+- reports:
   - docs/status/evidence/v13-failing-cells-2026-12-26/office_nav/gazebo_bumperbot_simple_office_seed1.json
   date: '2026-12-26'
   revision: 1f8d0d9c

@@ -12,6 +12,7 @@ measured run is listed here, including the failures.
 | B2, `nav_obstacle`, Isaac | 2/3 |
 | B2, `nav_obstacle`, MuJoCo | 1/3 in the first round, 6/6 in the repeat |
 | B2 on the corrected map, December 27 | MuJoCo 5/6, Isaac 2/3 |
+| B2 on Isaac, planning forward curves, December 31 | 6/6 |
 | Stretch 3, `nav_obstacle`, Isaac | 4/4 in the stopped round, 6/6 with working limits |
 | Stretch 3, `nav_obstacle`, PyBullet | 2/4 in the stopped round, 3/6 with working limits, 6/6 with corrected odometry |
 | TurtleBot 4 standard and lite, `nav_obstacle`, PyBullet, corrected odometry | 2/2 |
@@ -450,9 +451,22 @@ The two simulators fail for different reasons.
   the [constant AMCL offset](#the-position-offset-stays). Nothing was changed
   here.
 
-**Isaac again (queued).** `run_b2_isaac_curves.sh` repeats seeds 1 to 6 on Isaac
-with the new planner. Set before the run: both goals within 0.25 m of truth, all
-six runs count, and the change is kept only if more than four pass.
+**Isaac again, December 31: 6/6.** `run_b2_isaac_curves.sh` repeated seeds 1 to 6
+on Isaac with the new planner ([reports](b2_isaac_curves/)). Set before the run:
+both goals within 0.25 m of truth, all six runs count, and the change is kept
+only if more than four pass. All six passed, so it stays.
+
+| Seed | True error at the two goals (m) | Time to stop (s) |
+|---|---|---|
+| 1 | 0.108 / 0.159 | 0.38 |
+| 2 | 0.036 / 0.163 | 0.79 |
+| 3 | 0.113 / 0.234 | 0.31 |
+| 4 | 0.202 / 0.173 | 0.32 |
+| 5 | 0.085 / 0.116 | 0.34 |
+| 6 | 0.077 / 0.181 | 0.33 |
+
+Seeds 2 and 5, which had been aborted about 0.5 m short, now reach both goals.
+The largest error, 0.234 m, is close to the limit.
 
 ### Paths too close to obstacles
 
