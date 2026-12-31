@@ -703,3 +703,4 @@ choices.
 | 12-31 | V13 | The Go2 gets the B2's AMCL settings for `nav_obstacle` only if a before/after round passes more Gazebo missions and no fewer MuJoCo missions | The settings were chosen on B2 missions, so the Go2 replays are an independent check |
 | 12-31 | R12 | No slope-graded costs in the hill maps | Offline, routes over the 25° map keep the same steepest slopes (18.1° on average) and cross 21.8 instead of 24.7 m of ground above 15° |
 | 12-31 | R9.1 | Treat the factory's ARIAC models and `HOSPI` as Apache-2.0, and the two Kinova meshes as BSD-2-Clause | 199 of 204 factory files and 13 of 14 `HOSPI` files equal files in repositories that state this (seven after renaming) |
+| 12-31 | R9.1 | Treat UR5 and UR10 as BSD-3-Clause; keep Ginger and the PR2 as open questions | universal_robot added the text to `ur_description` in April 2025; the PR2 and Ginger packages still have only a `BSD` tag |

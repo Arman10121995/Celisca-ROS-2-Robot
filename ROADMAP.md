@@ -1489,7 +1489,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   the BSD-2-Clause licence of example-robot-data.
 - **Remaining implementation:** none for the model licences. Owner decisions: Fetch (non-commercial), the experiment rooms and dynamic
   world (no licence), Robonaut 2 and Valkyrie (NASA's originals are offline), and
-  UR5, UR10, PR2 and Ginger (BSD tag without a text).
+  Ginger and PR2 (BSD tag without a licence file; UR5 and UR10 have a text since April 2025).
 - **Done when:** a fresh host reproduces the golden comparison, and provenance is recorded.
 
 ### R9.2 / R9.3 — Comparison tutorials and release gate

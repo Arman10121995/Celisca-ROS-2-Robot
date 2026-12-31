@@ -37,10 +37,10 @@ The scripts are in [tools/](tools/).
 | YuMi | OrebroUniversity/yumi `fb7f57df`, 20 of 20 | BSD-2-Clause, `license.dat` | Allowed with the notice |
 | EVE R3 | the lab's copy of Halodi's own models `ba9e7c8c`, all 16 OBJ meshes and 32 textures; the 16 material files differ | Apache-2.0, `License.md` and the URDF header | Allowed with the notice |
 | KUKA iiwa | bulletphysics/bullet3 `d3afe761`, 28 of 28 (not the repository the dataset names, 0 of 28) | URDF header BSD-2-Clause (Örebro University, 2015); Bullet's own licence is zlib; the mesh folder states none | URDF allowed with the notice; mesh terms rest on Bullet's root licence |
-| UR5, UR10 | example-robot-data history `039e41e3`, 14 of 14 each. Collision meshes are byte-identical to ros-industrial/universal_robot `06d8b9e2`; the visual meshes have identical vertices | BSD, `package.xml` tag only | Licence text missing |
+| UR5, UR10 | example-robot-data history `039e41e3`, 14 of 14 each. Collision meshes are byte-identical to ros-industrial/universal_robot `06d8b9e2`; the visual meshes have identical vertices | BSD-3-Clause, `ur_description/LICENSE` since April 2025 (`82cc04e`); no copyright line | Allowed with that text, see below |
 | Kinova Jaco | example-robot-data history `039e41e3`, 13 of 13. 11 share about 79–100 % of their vertices with Kinovarobotics/kinova-ros `924781d3` | BSD in kinova-ros (LICENSE file) | Allowed with the notice. `jaco_front_hatch_support_v2.dae` and `jaco_mounting_block.dae` rest on example-robot-data's root licence, see below |
 | Franka Panda | gym-ignition-models `dcd5d292`, 20 of 20. The 10 collision meshes are also in franka_ros | Visual meshes: LGPL 2.1 or later (that repository's README). Collision meshes: Apache-2.0 (franka_ros) | Allowed under those terms. The lab's Apache-2.0 `franka_description` 2.9.0 avoids the LGPL |
-| PR2 | PR2/pr2_common `6f969937`, 116 of 116 | BSD, `package.xml` tag only | Licence text missing |
+| PR2 | PR2/pr2_common `6f969937`, 116 of 116 | BSD, `package.xml` tag; the only source file of that package with a header has BSD-3-Clause, "Copyright (c) 2008, Willow Garage, Inc." | No licence file, see below |
 | Ginger | Rayckey/GingerURDF `6a1307cd`, 50 of 50 | BSD, `package.xml` tag only | Licence text missing |
 | NASA Robonaut 2, Valkyrie | gkjohnson/nasa-urdf-robots `1f89ecba`, 76 of 76 and 113 of 113 | Its README says NASA-1.3, "the same license as their original sources". NASA's own repositories are no longer public, so the original text could not be read | Not confirmed at the source |
 | **Fetch** | ZebraDevs/fetch_ros `d22b98f6`, 49 of 49 | **CC BY-NC-SA 4.0** since July 2019 (`package.xml`); before that CC BY-NC-ND 4.0 | **Non-commercial only** |
@@ -102,6 +102,16 @@ repositories or in five other Jaco and Husky ones. The package was tagged
 University of Edinburgh and INRIA, "unless otherwise stated in individual
 files". The two files state nothing. Who drew them is not recorded.
 
+**UR5, UR10 and PR2.** They had been recorded with a `BSD` tag and no text.
+ros-industrial/universal_robot added the BSD-3-Clause text to `ur_description`
+in April 2025. It names no copyright holder, and it covers the current branch:
+13 of the 14 collision meshes are there unchanged, the base of the UR5 only in
+the history. Universal Robots' own ROS 2 package states BSD-3-Clause too.
+Its separate terms apply to its newer arms (UR8 long, UR15,
+UR18, UR20 and UR30), not to these two. For the PR2, the test program in
+`pr2_description` carries the full BSD-3-Clause text. That supports the
+package's `BSD` tag but does not name the meshes. Ginger still has the tag only.
+
 ## What this leaves open
 
 1. **Fetch:** its licence excludes commercial use. Whether to keep it is the
@@ -109,8 +119,9 @@ files". The two files state nothing. Who drew them is not recorded.
 2. **Experiment rooms and dynamic world:** do not redistribute them without
    the author's permission.
 3. **Robonaut 2 and Valkyrie:** NASA's original licence text cannot be checked.
-4. **UR5, UR10, PR2 and Ginger:** only a `BSD` tag, without a licence text or a
-   copyright line to reproduce.
+4. **Ginger and PR2:** Ginger has only a `BSD` tag, without a licence text or a
+   copyright line to reproduce. The PR2 has the text in one source file, not
+   for the whole package.
 5. **World files:** the dataset's author states no licence for the world files
    of the small house, bookstore, office and factory. The models in them are
    traced.
