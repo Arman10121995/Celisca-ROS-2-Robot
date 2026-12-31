@@ -111,3 +111,11 @@ by 6.08 cm, including 5.77 cm in x. The robot then travelled another
 error and does not prove that stale localization caused the abort.
 The TIAGo room overlay now tests 3 cm and 0.035 rad update thresholds,
 120 beams and 7.5 cm hit sigma without changing the footprint.
+
+[The AMCL run](room-amcl-tiago-mujoco.json) stopped at y = 1.822 m after
+four collision warnings. The final pose update was 0.2 s old. Its
+time-matched position error was 5.18 cm and travel after the update
+was 2.4 cm. Fresher samples alone did not resolve the crossing. Neither
+this attempt nor the previous one reached the alternate placement seeds.
+For the next diagnostic capture the local costmap, loaded footprint,
+scan and transforms together at the predicted collision.

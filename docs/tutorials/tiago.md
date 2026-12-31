@@ -156,12 +156,24 @@ Short legs can stay on direct drive. In that case the panel reports
 the panel stays in **stopping** until the previous action ends, including
 when its acceptance arrives after Stop.
 
-The map `mobile_fetch_lab_rooms` puts the drop table in a second room behind a
-1.0 m doorway. TIAGo has not completed this carry yet: 0 of 9 rounds, because
-the room was too small for its turn. The room is now larger and TIAGo follows
-the path with another controller; the next round is queued
-([first round](../status/evidence/r59-rooms-fetch-2026-12-26/README.md),
-[next round](../status/evidence/r59-rooms-rpp-2026-12-27/README.md)).
+## Carry a block through a doorway
+
+1. Enable experimental assets and select **PAL Robotics TIAGo**, **Navigation**
+   and `mobile_fetch_lab_rooms`. Choose PyBullet, Isaac or MuJoCo.
+2. Launch, open **Mobile arm**, then press **Home (direct)**. In **Fetch**,
+   select `fetch_block`, `drop_table` and **RGB-D camera**, then **Run fetch**.
+3. Watch the loaded outline in RViz. The arm projects farther on one side,
+   so the base should cross slightly off centre. Both costmaps must confirm
+   the loaded outline before each doorway action.
+4. Watch for both the entry goal and the straight crossing to succeed. The
+   final approach can hand off to direct docking. Check that the gripper
+   releases the block and the robot backs away without dragging it.
+
+The [room records](../status/evidence/r59-loaded-passage-2026-12-29/README.md)
+include a full delivery on each of these simulators. MuJoCo repeats have
+also stopped on collision warnings and placement checks. If a loaded run
+stops, restart the simulation before another fetch. The head camera finds
+the grasp. Table and docking poses still use simulator data.
 
 ## What stays original, and what the lab supplies
 

@@ -176,6 +176,9 @@ To carry the block through a door, use `mode:=nav` with
 behind a 1.0 m doorway. This passed 2 of 3 rounds each on PyBullet and Isaac;
 in the other two the robot stopped in front of the door
 ([results](../status/evidence/r59-rooms-fetch-2026-12-26/README.md)).
-Stretch 3 has since changed to a controller that follows the path; that has
-not run in a simulator yet
-([planned round](../status/evidence/r59-rooms-rpp-2026-12-27/README.md)).
+After the controller change, both [PyBullet](../status/evidence/r59-loaded-passage-2026-12-29/passage-stretch3-pybullet.json)
+and [Isaac](../status/evidence/r59-loaded-passage-2026-12-29/passage-stretch3-isaac.json)
+completed the loaded crossing, direct docking and withdrawal. Select
+**Navigation** and **RGB-D camera** for these trials. Docking still uses
+simulator poses. See the [doorway walkthrough](tiago.md#carry-a-block-through-a-doorway)
+for the shared Nav2 handoff checks.

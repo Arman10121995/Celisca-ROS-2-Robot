@@ -410,6 +410,9 @@ Settings to copy for a similar gripper:
 
 ## Fetch with TIAGo (mobile manipulation)
 
+For a loaded Nav2 crossing, use the [two-room walkthrough](tiago.md#carry-a-block-through-a-doorway).
+For a first pickup in one room, follow the steps below.
+
 From the GUI: choose **Mobile manipulators → PAL Robotics TIAGo** (official source variant),
 world **mobile_fetch_lab**, simulator **MuJoCo**, **PyBullet** or **Isaac**, task
 **Display**, and launch. On the **Mobile arm** page press **Home (direct)**,

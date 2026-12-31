@@ -131,7 +131,7 @@ robots:
             mode: display
             maps: [mobile_fetch_lab_f100_can_walled]
             model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
-            report: docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-display-can12-2026-12-31.json
+            report: docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-display-can13-2026-12-31.json
             reason: F100 lost bilateral contact during the can lift
         supported_simulators: [mujoco, pybullet, isaac, gazebo]
         runtime_screens:
@@ -573,7 +573,7 @@ robots:
       - backend: mujoco
         mode: nav
         maps: [mobile_fetch_lab_rooms]
-        report: docs/status/evidence/r59-loaded-passage-2026-12-29/swivel-tiago-mujoco.json
+        report: docs/status/evidence/r59-loaded-passage-2026-12-29/room-amcl-tiago-mujoco.json
         model_sha256: 6860985f4c8af74f9e35603fa3adc2838e58e46f0c5e337f3576fd9a18cefbc3
         reason: TIAGo stopped during loaded passage on repeat after a collision warning
     runtime_screens:

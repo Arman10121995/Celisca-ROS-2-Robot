@@ -1688,3 +1688,11 @@ The next trial meters small additional closing commands during lift only
 when both pads still have fresh contact and both loads are below the target.
 Take-up is bounded by the planned closure, the 0.05 rad shaft deflection
 limit and a total of 0.012 rad at no more than 0.01 rad/s of contact time.
+
+[Run 13 at 1000 Hz](gazebo-display-can13-2026-12-31.json) stopped during
+lift. The command moved from 0.426 to 0.425 rad while both pads still
+reported contact. The left load then fell to zero. The logged command
+stayed at 0.425 rad during the dropout. Keep the failed result and the
+bilateral requirement. The queued 2000 Hz comparison uses the same
+geometry, contact thresholds and controller settings. Verify the session's
+actual rate before comparing attempts. The default remains 1000 Hz.

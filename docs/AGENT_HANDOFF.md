@@ -8,13 +8,14 @@ Under `$ROBOT_LAB_RUNTIME_ROOT`, inspect the following in order.
   `dec30/rooms-repeat` for runs 2 and 3. Use progress JSON while running.
   After both jobs exit, run `python3 docs/status/evidence/repeats-2026-12-29/collect_rooms.py`.
   Preserve any failures. Only query SQLite after recording stops.
-- Gazebo F100 can 12 lost both pads during lift. Check `dec30/f100c-tests.log`
-  and `f100-laser-20261223/gz-can13` for the load feedback trial.
-  Use `python3 "$ROBOT_LAB_RUNTIME_ROOT/f100-laser-20261223/extract-room.py" gz-can13`
+- Gazebo F100 can 13 lost contact during lift. Check `dec30/f100d-tests.log`
+  and `f100-laser-20261223/gz-can14` for the 2000 Hz comparison.
+  Use `python3 "$ROBOT_LAB_RUNTIME_ROOT/f100-laser-20261223/extract-room.py" gz-can14`
   on this host after the GUI report completes. Review every carry and release check.
 - MuJoCo TIAGo crossed twice with the finer grid. The second delivery
-  failed at placement. The alternate-seed trial stopped during carry. Inspect
-  `dec30/room-amcl` for the finer localization trial.
+  failed at placement. The alternate-seed trial stopped during carry. The AMCL trial
+  `dec30/room-amcl` also aborted. Record the local costmap, loaded footprint,
+  scan and transforms together to diagnose the collision warning.
   Confirm withdrawal, interlock, both costmap receipts and loaded actions.
   Keep the simulator-assisted docking label until a sensor-only run passes.
 - `dec30/gui-refresh/tests.log` covers the new room badges and progress snapshots.
