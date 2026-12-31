@@ -1,6 +1,6 @@
 schema_version: 1
 date: '2026-12-31'
-scope: "A1 hill and obstacle missions with the deployed policy, December 31"
+scope: "EVE R3 on Isaac with 240 Hz physics"
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
 - robot_id: four_wheel_steer_car
@@ -28593,3 +28593,79 @@ records:
     truth; heading not checked. r12-slope-training-2026-12-26/hill-missions-a1-r3/deployed/'
   limitations:
   - One seed
+- robot_id: asset_halodi_eve_r3_drive
+  environment_id: nav_empty
+  simulator: isaac
+  task_type: drive
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 3250a715
+  report: docs/status/evidence/r36-eve-2026-12-26/isaac-240hz/isaac_drive.json
+  sha256: fba48ee3fe1ccf0685edeb39a6fb8fd51076d74fd8d41e54df03a52f0ecbb071
+  source_hashes: docs/status/evidence/r36-eve-2026-12-26/isaac-240hz/source-hashes-a6c2688c.json
+  source_hashes_sha256: ac391dbcae2c09333641edac1914c3cc1f89a7c64a91f2b3f1157e705dcb67e1
+  report_kind: drive_screen
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run
+  - Flat floor
+  - Arms stay folded
+  - Ran on 3250a715 with eve_rate.patch before it was committed as a6c2688c; another uncommitted change (Husky wheel
+    slip on Gazebo) was present
+- robot_id: asset_halodi_eve_r3_drive
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 3250a715
+  report: docs/status/evidence/r36-eve-2026-12-26/isaac-240hz/isaac_nav_obstacle_seed1.json
+  sha256: 214ec4683da4aafd8fcd4542e72dfec66ba27ab82e3879abd7a80bdae9ab5abd
+  source_hashes: docs/status/evidence/r36-eve-2026-12-26/isaac-240hz/source-hashes-a6c2688c-a02aff8d.json
+  source_hashes_sha256: a02aff8d6348ae2832041862df9c42a8b00b1c760bc92d9b69d14360776be7d3
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Arms stay folded
+  - Ran on 3250a715 with eve_rate.patch before it was committed as a6c2688c; another uncommitted change (Husky wheel
+    slip on Gazebo) was present
+- robot_id: asset_halodi_eve_r3_drive
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 3250a715
+  report: docs/status/evidence/r36-eve-2026-12-26/isaac-240hz/isaac_nav_obstacle_seed2.json
+  sha256: f22751e678904375fb68d26eff2a12eae6a9951b2a8f9d002728bd801f3dcedd
+  source_hashes: docs/status/evidence/r36-eve-2026-12-26/isaac-240hz/source-hashes-a6c2688c-a02aff8d.json
+  source_hashes_sha256: a02aff8d6348ae2832041862df9c42a8b00b1c760bc92d9b69d14360776be7d3
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Arms stay folded
+  - Ran on 3250a715 with eve_rate.patch before it was committed as a6c2688c; another uncommitted change (Husky wheel
+    slip on Gazebo) was present
+- robot_id: asset_halodi_eve_r3_drive
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 3250a715
+  report: docs/status/evidence/r36-eve-2026-12-26/isaac-240hz/isaac_nav_obstacle_seed3.json
+  sha256: e905acad90a5a6be48cba3354635a5a469f8b023e9bf5658ac81ddb64c6ca006
+  source_hashes: docs/status/evidence/r36-eve-2026-12-26/isaac-240hz/source-hashes-a6c2688c-a02aff8d.json
+  source_hashes_sha256: a02aff8d6348ae2832041862df9c42a8b00b1c760bc92d9b69d14360776be7d3
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Arms stay folded
+  - Ran on 3250a715 with eve_rate.patch before it was committed as a6c2688c; another uncommitted change (Husky wheel
+    slip on Gazebo) was present

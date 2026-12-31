@@ -1,10 +1,8 @@
 # EVE R3 on lab servos (R3.6)
 
-**State on December 31, 2026: EVE drives, navigates and moves its arms on MuJoCo
-and PyBullet. Do not use it on Isaac yet. It crept and turned there while it
-should stand still, and all three missions failed. With 240 instead of 60
-physics steps per second it stands still. The arm, drive and mission checks with
-that setting are queued.**
+**State on December 31, 2026: EVE drives, navigates and moves its arms on MuJoCo,
+PyBullet and Isaac. On Isaac it needs 240 instead of 60 physics steps per second,
+which makes that simulator slow: about a fifth of real time in the drive check.**
 
 `asset_halodi_eve_r3_drive` drives the Halodi EVE R3 wheeled humanoid. EVE
 stands on two driven wheels and a rear ball, so it does not balance and needs
@@ -154,9 +152,25 @@ A setting is used only if it meets all three.
 
 I take 240 Hz alone, because the extra iterations gain nothing there. EVE gets it
 as `isaac_physics_rate` in its lab settings; other robots keep their rate. Four
-times as many steps cost computing time, which this check did not measure.
+times as many steps cost computing time (measured below).
 
 The change is [eve_rate.patch](eve_rate.patch).
 [run_isaac_240hz.sh](run_isaac_240hz.sh) applies it and repeats the arm screen,
 the drive check and the three missions with the marks of the December 27 round.
-It is queued.
+
+## Isaac at 240 Hz (December 31): all checks passed
+
+| Check | Measured | Mark | Result |
+|---|---|---|---|
+| Arm screen | 19 of 19 joints; Stop and lost heartbeat held | all 19 | pass |
+| Drive, straight | 0.161 m/s of 0.16 m/s | 0.08 m/s | pass |
+| Drive, spin | 0.385 rad/s of 1.0 rad/s | | same as MuJoCo and PyBullet; the lab cap is 0.4 rad/s |
+| After the stop command | 0.001 m/s | | stands still |
+| `nav_obstacle`, seeds 1 to 3 | goal errors 0.042 to 0.096 m, stops within 0.17 s | 0.25 m | **3/3** |
+
+The [reports](isaac-240hz/) and the [revision](isaac-240hz/revision.txt) are
+included. The round ran with the patch before it was committed as `a6c2688c`.
+
+**Cost.** Three simulated seconds of driving took 15.8 s, about 0.19 times real
+time. At 60 Hz they took 4.9 s, 0.61 times real time. MuJoCo or PyBullet are the
+better choice when Isaac is not needed.

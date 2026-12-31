@@ -1,0 +1,60 @@
+date: '2026-12-31'
+scope: EVE R3 on Isaac with 240 Hz physics
+source_files:
+- src/robot_lab_bringup/launch/simulated_robot.launch.py
+- src/robot_lab_robots/config/robots.yaml
+groups:
+- reports:
+  - docs/status/evidence/r36-eve-2026-12-26/isaac-240hz/isaac_drive.json
+  date: '2026-12-31'
+  revision: 3250a715
+  hash_revision: a6c2688c
+  report_kind: drive_screen
+  identity:
+    robot_id: asset_halodi_eve_r3_drive
+    environment_id: nav_empty
+    simulator: isaac
+    task_type: drive
+  scope: Truth-measured velocity-command phases on nav_empty
+  limitations:
+  - One run
+  - Flat floor
+  - Arms stay folded
+  - Ran on 3250a715 with eve_rate.patch before it was committed as a6c2688c; another uncommitted change (Husky wheel slip on Gazebo) was present
+  source_files:
+  - scripts/sim_drive_check.py
+  - scripts/sim_drive_check.sh
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py
+  - scripts/provision_eve_r3.py
+  - src/robot_lab_utils/robot_lab_utils/eve_source.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
+- reports:
+  - docs/status/evidence/r36-eve-2026-12-26/isaac-240hz/isaac_nav_obstacle_seed?.json
+  date: '2026-12-31'
+  revision: 3250a715
+  hash_revision: a6c2688c
+  report_kind: mission_screen
+  identity:
+    robot_id: asset_halodi_eve_r3_drive
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Three seeds
+  - Flat floor
+  - Arms stay folded
+  - Ran on 3250a715 with eve_rate.patch before it was committed as a6c2688c; another uncommitted change (Husky wheel slip on Gazebo) was present
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/asset_halodi_eve_r3_drive.yaml
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py
+  - scripts/provision_eve_r3.py
+  - src/robot_lab_utils/robot_lab_utils/eve_source.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py

@@ -1,14 +1,14 @@
 # R9.3: support matrix, December 26
 
 The [matrix](support-matrix-current.md) now covers **537 cells** (robot, map,
-simulator and task) from 1,671 evidence records. The December 8 matrix had
+simulator and task) from 1,675 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
-| Passed | 509 | Every run of the newest round passed |
+| Passed | 511 | Every run of the newest round passed |
 | Mixed | 12 | Some runs of the newest round passed |
-| Failed | 15 | No run of the newest round passed |
+| Failed | 13 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
 These counts include the repeats up to December 31. The tables below describe
@@ -54,6 +54,9 @@ inside the table.
 
 Four PR2 reports on MuJoCo with the corrected casters followed. The PR2's cells
 stay passed.
+
+EVE in Isaac passes since the evening of December 31: the drive check changed from
+0/1 to 1/1 and `nav_obstacle` from 0/3 to 3/3, with physics at 240 Hz.
 
 ## What changed in the counting
 
@@ -136,8 +139,8 @@ The rows below are the December 27 state. The last column says what has changed 
 | Go2, `walk_r3` | `nav_obstacle` | Isaac | 0/3 | Two missions failed; one goal error of 0.251 m |
 | Bumperbot | `simple_office` | Gazebo | 5/6 | The map lacked the panels inside the table; 6/6 with the corrected map |
 | Bumperbot | `simple_office` | Isaac | 0/1 | Same cause; 3/3 with the corrected map |
-| EVE R3 | `nav_empty` | Isaac | 0/1 | Fell over: its wheels had taken over the base's zero friction. It now stands but still creeps; a solver comparison is queued |
-| EVE R3 | `nav_obstacle` | Isaac | 0/3 | Same cause |
+| EVE R3 | `nav_empty` | Isaac | 0/1 | Fell over: its wheels had taken over the base's zero friction. 1/1 since December 31, with physics at 240 Hz |
+| EVE R3 | `nav_obstacle` | Isaac | 0/3 | Same cause; 3/3 since December 31 |
 | ANYmal, `walk_r2` | `nav_empty` | Isaac | 2/3 | Still moving at 0.06 m/s in one stop phase; limit 0.05 |
 
 The two B2 rows show the newest round only: one run each, driven on

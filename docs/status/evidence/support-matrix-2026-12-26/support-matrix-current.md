@@ -541,8 +541,8 @@ Unlisted combinations are untested. No row establishes full mission support.
 | asset_halodi_eve_r3_drive | nav_obstacle | mujoco | navigation_mission /  | passed_screen | 3/3 |
 | asset_halodi_eve_r3_drive | nav_empty | pybullet | drive /  | passed_screen | 1/1 |
 | asset_halodi_eve_r3_drive | nav_obstacle | pybullet | navigation_mission /  | passed_screen | 3/3 |
-| asset_halodi_eve_r3_drive | nav_empty | isaac | drive /  | failed_screen | 0/1 |
-| asset_halodi_eve_r3_drive | nav_obstacle | isaac | navigation_mission /  | failed_screen | 0/3 |
+| asset_halodi_eve_r3_drive | nav_empty | isaac | drive /  | passed_screen | 1/1 |
+| asset_halodi_eve_r3_drive | nav_obstacle | isaac | navigation_mission /  | passed_screen | 3/3 |
 
 Full release blockers:
 

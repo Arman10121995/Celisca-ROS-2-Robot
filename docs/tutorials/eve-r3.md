@@ -2,10 +2,9 @@
 
 EVE R3 is a humanoid upper body on a wheeled base. It stands on two driven
 wheels and a rear ball, so you can drive it like any other wheeled robot.
-Control is **experimental**. Driving, navigation and arm moves work on MuJoCo
-and PyBullet. **Do not use Isaac for this robot yet:** it failed its arm, drive
-and navigation checks there. A setting that lets it stand still is found, but
-the checks have not been repeated with it
+Control is **experimental**. Driving, navigation and arm moves work on MuJoCo,
+PyBullet and Isaac. Isaac is slow with this robot, about a fifth of real time,
+because it needs four times as many physics steps to stand still
 ([results](../status/evidence/r36-eve-2026-12-26/README.md)).
 
 ## Install
@@ -18,7 +17,7 @@ python3 scripts/provision_eve_r3.py --download
 ## Run
 
 In **Launch**, choose **Mobile manipulators → Dual arm on mobile base → Halodi EVE R3**,
-the driven base variant, a simulator (MuJoCo or PyBullet) and `nav_empty`. Or use a terminal:
+the driven base variant, a simulator (MuJoCo, PyBullet or Isaac) and `nav_empty`. Or use a terminal:
 
 ```bash
 source /opt/ros/humble/setup.bash

@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-31T21:11:27.291405+00:00",
+  "generated_utc": "2026-12-31T22:10:27.299370+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -12908,52 +12908,52 @@
       "environment_id": "nav_empty",
       "simulator": "isaac",
       "task_type": "drive",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-27",
-      "revision": "b6d5c871",
-      "test_result": "failed_screen",
+      "last_tested": "2026-12-31",
+      "revision": "3250a715",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r36-eve-2026-12-26/repeat-isaac/isaac_drive.json",
-        "docs/status/evidence/r36-eve-2026-12-26/repeat-isaac/source-hashes-b6d5c871.json"
+        "docs/status/evidence/r36-eve-2026-12-26/isaac-240hz/isaac_drive.json",
+        "docs/status/evidence/r36-eve-2026-12-26/isaac-240hz/source-hashes-a6c2688c.json"
       ],
       "limitations": [
         "One run",
         "Flat floor",
         "Arms stay folded",
-        "The wheels had the zero friction of the base link; corrected afterwards",
+        "Ran on 3250a715 with eve_rate.patch before it was committed as a6c2688c; another uncommitted change (Husky wheel slip on Gazebo) was present",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "Truth-measured velocity-command phases on nav_empty",
       "steering_mode": "",
       "round_runs": 1,
-      "round_passed": 0
+      "round_passed": 1
     },
     {
       "robot_id": "asset_halodi_eve_r3_drive",
       "environment_id": "nav_obstacle",
       "simulator": "isaac",
       "task_type": "navigation_mission",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-27",
-      "revision": "b6d5c871",
-      "test_result": "failed_screen",
+      "last_tested": "2026-12-31",
+      "revision": "3250a715",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r36-eve-2026-12-26/repeat-isaac/isaac_nav_obstacle_seed3.json",
-        "docs/status/evidence/r36-eve-2026-12-26/repeat-isaac/source-hashes-b6d5c871-3785ca6e.json"
+        "docs/status/evidence/r36-eve-2026-12-26/isaac-240hz/isaac_nav_obstacle_seed3.json",
+        "docs/status/evidence/r36-eve-2026-12-26/isaac-240hz/source-hashes-a6c2688c-a02aff8d.json"
       ],
       "limitations": [
         "Three seeds",
         "Flat floor",
         "Arms stay folded",
-        "The wheels had the zero friction of the base link; corrected afterwards",
+        "Ran on 3250a715 with eve_rate.patch before it was committed as a6c2688c; another uncommitted change (Husky wheel slip on Gazebo) was present",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
       "steering_mode": "",
       "round_runs": 3,
-      "round_passed": 0
+      "round_passed": 3
     }
   ],
   "release_gates": {
