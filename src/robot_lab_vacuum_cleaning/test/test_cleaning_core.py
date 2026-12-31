@@ -771,3 +771,30 @@ def test_trapped_cliff_recovery_does_not_push_into_a_blocked_rear(tmp_path):
     ring = RobotConfig().robot_radius * np.column_stack((np.cos(theta), np.sin(theta)))
     _, moves, _ = _bumped(tmp_path, ring, cliff=True)
     assert moves == [[0., 0.]]
+
+
+def _stationary_attempt(mission, index, x, yaw=0.0):
+    mission.maneuvers.clear()
+    pose = (x, 1.0, yaw)
+    assert not mission._stuck(index * 10, pose, 0.1, 0.0)
+    assert mission._stuck(index * 10 + 6, pose, 0.1, 0.0)
+
+
+def test_separate_cleaning_stalls_have_a_bounded_job_budget(tmp_path):
+    mission = make_mission(tmp_path, two_rooms(), (1.0, 1.0, 0.0))
+    mission.state = 'cleaning'
+    for i in range(8):
+        _stationary_attempt(mission, i, 1.0 + 1.5 * (i % 2))
+        assert mission.stuck_count == 1 and mission.state == 'cleaning'
+    _stationary_attempt(mission, 8, 1.0)
+    assert mission.state == 'error' and not mission.maneuvers
+    mission.command({'cmd': 'resume'})
+    assert mission.stall_total == 0 and mission.last_stall_xy is None
+
+
+def test_stall_turns_and_short_backoffs_still_stop(tmp_path):
+    mission = make_mission(tmp_path, two_rooms(), (1.0, 1.0, 0.0))
+    mission.state = 'cleaning'
+    for i in range(4):
+        _stationary_attempt(mission, i, 1.0 + 0.15 * (i % 2), i)
+    assert mission.state == 'error' and mission.stuck_count == 4

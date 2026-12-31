@@ -1,0 +1,383 @@
+{
+  "robot": "asset_elephant_myagv_pro_pro630_f100",
+  "simulator": "gazebo",
+  "mode": "display",
+  "map": "mobile_fetch_lab_f100_can_walled",
+  "command": "ros2 launch robot_lab_bringup simulated_robot.launch.py mode:=display map_name:=mobile_fetch_lab_f100_can_walled robot_model:=asset_elephant_myagv_pro_pro630_f100 simulator:=gazebo gui:=false perception:=none allow_experimental_assets:=true",
+  "model_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+  "launch_profile_sha256": "cf80d34f613011231505a1069a31abce26eea30ae3a2c5a6f57ba2a818d60708",
+  "page_selected": true,
+  "passed": false,
+  "launch_returncode": 0,
+  "request": {
+    "object": "fetch_can",
+    "support": "drop_table",
+    "pose_source": "rgbd",
+    "wall_timeout_s": 820.0
+  },
+  "withdrawal_verified": false,
+  "date": "2026-12-31",
+  "base_revision": "2997c012ba7f81b02a808fb1997e70e4bce9fd1c",
+  "raw_report": "/workspace/molar/robot_lab_runtime/f100-laser-20261223/gz-can14/report.json",
+  "raw_sha256": "2edcf15567979db971fa81aa47bdb183677f0d986fdbdbf453ec697e27530d71",
+  "launch_profile": "/workspace/molar/robot_lab_runtime/f100-laser-20261223/gz-can14/launch-profile.json",
+  "observed_stage_file": "/workspace/molar/robot_lab_runtime/f100-laser-20261223/gz-can14/task-stages.jsonl",
+  "stages_sha256": "23f213aba388b7bbbe3b60e02524570e50412bf6db1e5bd1eb30e91fc63759d1",
+  "sources": {
+    "src/robot_lab_adapter/robot_lab_adapter/prepare_f100_harmonic.py": "c667b54bcbef634d2c27145ffb9e2fae3531ae0038195599e3d8a633c1814ffc",
+    "src/robot_lab_adapter/robot_lab_adapter/gz_f100_display.py": "d03487799c9303a3df2d53b667056a5d9b494cbee1bd3417e701a43c6883ccec",
+    "src/robot_lab_adapter/robot_lab_adapter/gz_f100_control.py": "448038cdf4149bbfa51ba6011c07de41cbbfd2233175ce7169db0b2f531002c5",
+    "src/robot_lab_adapter/robot_lab_adapter/gz_f100_contacts.py": "71005b9c92216f2ad54f211ba82e0e4e1b9e6a65c398d6ccfd47e423bda02771",
+    "src/robot_lab_adapter/robot_lab_adapter/gz_f100_poses.py": "e27bf11c38c9f63a15dd962f0dcb3e6327bf3eb087facbae97f96a44fdbab145",
+    "src/robot_lab_adapter/robot_lab_adapter/gz_f100_camera.py": "38a160bce70af015354fa9daca798ff0f83dbc573f3889163d913c72ba6d0c2f",
+    "scripts/qualify_urdf_arm_gui.py": "2552a5e4855647603ca40323047e1d0b28b2aa750262518761ff6e84face4bbb",
+    "scripts/pick_place_receipt.py": "096233c8e6f2054802d6602967450a1c8cf4e1b8056d624ca56c18bac2d407b0",
+    "src/robot_lab_bringup/scripts/urdf_pick_place.py": "7c5b74f177b1077078b4af14218a5a4d7c97beec782fb72d23de27402887c911",
+    "src/robot_lab_bringup/launch/simulated_robot.launch.py": "4881f2eab98284642154714f9ca513980e7a52640a72c483e1bad5f002d9a50e",
+    "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "38a52ee103dcee6019682c0b9016158c3291d4123cd5cf0702aa2eb1a499c6b5",
+    "src/robot_lab_robots/config/installed_overlays.yaml": "5e0172b6b7c86fbf8b1ebdabf87f6977d0ed7a02cfbe5e96f9a9b0c7350dabde",
+    "src/robot_lab_utils/robot_lab_utils/camera_model.py": "ca0edac5919cb78dfbd5e461f883a3baf63b408fe70559849f288afd3bcfb182",
+    "src/robot_lab_utils/robot_lab_utils/gazebo_physics_world.py": "fc57d08e1d6083c5321020188c07ed639c2a817150cfea175b61f50580552ef0",
+    "src/robot_lab_utils/robot_lab_utils/rgbd_boxes.py": "b571b65ef21bbea1f552e4bcfda7ca1ec28ca69c42729145cabd4f1af11074b6",
+    "src/robot_lab_maps/maps/mobile_fetch_lab_f100_can_walled/pickup_rgbd.yaml": "bf79f99577ed342c8631d0c77d4d1efcb781ab9eab4d11c9cbdd1cd68775add9"
+  },
+  "result": {
+    "schema": "robot_lab.pick_place_result.v1",
+    "outcome": "failed",
+    "passed": false,
+    "object_pose_reference": "source_collision_center",
+    "message": "down_to_grasp: no stable measured tool alignment",
+    "request": {
+      "object": "fetch_can",
+      "support": "drop_table",
+      "lift": 0.05,
+      "pose_source": "rgbd"
+    },
+    "object": "fetch_can",
+    "support": "drop_table",
+    "object_start": [
+      1.3600032329559326,
+      -1.273087832487363e-06,
+      0.5449999570846558
+    ],
+    "plan": {
+      "transit": "straight",
+      "pick_base": [
+        0.89,
+        -0.0,
+        0.0
+      ],
+      "place_base": [
+        0.45,
+        1.515,
+        1.571
+      ],
+      "place_xy": [
+        0.45,
+        1.96
+      ],
+      "pose_sources": {
+        "navigation": "truth: the object table and standoff",
+        "grasp": "rgbd: overhead pickup camera estimate",
+        "place": "rgbd: grasp-time object offset carried by the measured arm",
+        "judged_by": "truth"
+      },
+      "pick_base_up": [
+        -0.010276825955250726,
+        -3.759609103449984e-05,
+        0.9999471913233229
+      ],
+      "grasp_width_m": 0.04,
+      "pick_base_measured": [
+        0.8837,
+        -0.0002,
+        0.0073,
+        0.0035
+      ]
+    },
+    "stages": [
+      {
+        "phase": "to_object_arrived",
+        "final_pose": [
+          0.8853,
+          -0.0006,
+          0.0073,
+          0.0032
+        ],
+        "dock_recaptures": 0
+      },
+      {
+        "phase": "to_object",
+        "seconds": 89.99
+      },
+      {
+        "phase": "look",
+        "seconds": 9.81,
+        "head": {},
+        "rejected": [],
+        "position": [
+          1.3600000143051147,
+          -2.3283064365386963e-10,
+          0.5449998557567596
+        ],
+        "orientation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spread_m": 1.1641532182693481e-10,
+        "position_std_bound_m": 0.006454646105680451,
+        "accepted_stamps_s": [
+          10.4,
+          10.6,
+          10.8
+        ],
+        "frames_used": 3,
+        "camera_frame": "workcell_rgbd_optical_frame",
+        "truth": [
+          1.36,
+          -0.0,
+          0.545
+        ],
+        "error_m": 0.0,
+        "error_xyz_m": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      },
+      {
+        "phase": "look",
+        "seconds": 9.81
+      },
+      {
+        "stage": "open",
+        "seconds": 49.4,
+        "object_truth": [
+          1.36,
+          -0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          0.874,
+          0.2865,
+          1.0816
+        ],
+        "passed": true
+      },
+      {
+        "stage": "above_object",
+        "seconds": 85.3,
+        "object_truth": [
+          1.36,
+          -0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          1.3609,
+          -0.0017,
+          0.5986
+        ],
+        "passed": true,
+        "pregrasp_shift_m": 0.0,
+        "reason": "",
+        "replan": true,
+        "pregrasp_base": [
+          0.8837170063179655,
+          -0.00018300783992673697,
+          0.007326710209991136,
+          0.0035394586858710263
+        ],
+        "projected_tool_drift_m": 0.00857,
+        "payload_drift_m": 0.0
+      },
+      {
+        "stage": "open",
+        "seconds": 11.96,
+        "object_truth": [
+          1.36,
+          -0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          1.3665,
+          -0.0032,
+          0.5942
+        ],
+        "passed": true
+      },
+      {
+        "stage": "above_object",
+        "seconds": 4.6,
+        "object_truth": [
+          1.36,
+          -0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          1.3602,
+          0.0003,
+          0.6074
+        ],
+        "passed": true,
+        "pregrasp_shift_m": 0.0,
+        "reason": "",
+        "replan": false,
+        "pregrasp_base": [
+          0.8835937111257122,
+          -0.00021257428818730723,
+          0.007345732703124663,
+          0.003789528061930656
+        ],
+        "projected_tool_drift_m": 0.00149,
+        "payload_drift_m": 0.0
+      },
+      {
+        "stage": "down_to_grasp",
+        "seconds": 51.5,
+        "object_truth": [
+          1.36,
+          -0.0,
+          0.545
+        ],
+        "tcp_estimate": [
+          1.3603,
+          -0.0001,
+          0.5755
+        ],
+        "passed": false,
+        "reason": "no stable measured tool alignment",
+        "alignment_samples": 5,
+        "alignment_oldest_age_s": 4.644375381991267,
+        "alignment_spread_m": 0.0006318891902940739,
+        "settling": false,
+        "tool_feedback_age_s": 0.037,
+        "base_twist": [
+          0.00011202301861852486,
+          0.00020985458699848914
+        ]
+      }
+    ],
+    "mobile": true,
+    "interlock": {
+      "max_base_speed_in_arm_phases": 0.00035875143810455327,
+      "max_base_turn_in_arm_phases": 0.0006075865123045102,
+      "drive_ticks_with_articulation_active": 16,
+      "drive_ticks": 900
+    },
+    "transit": "straight",
+    "pose_source": "rgbd",
+    "perceived": {
+      "position": [
+        1.3600000143051147,
+        -2.3283064365386963e-10,
+        0.5449998557567596
+      ],
+      "orientation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "spread_m": 1.1641532182693481e-10,
+      "position_std_bound_m": 0.006454646105680451,
+      "accepted_stamps_s": [
+        10.4,
+        10.6,
+        10.8
+      ],
+      "frames_used": 3,
+      "camera_frame": "workcell_rgbd_optical_frame",
+      "truth": [
+        1.36,
+        -0.0,
+        0.545
+      ],
+      "error_m": 0.0,
+      "error_xyz_m": [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "phase": "pick",
+    "seconds": 304.38,
+    "plant_id": "ad784ea5f23a467bbf005152f1ad185c",
+    "model_sha256": "bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d",
+    "finished": "2026-12-31T10:32:10",
+    "receipt": "/workspace/molar/robot_lab_runtime/pick-place/20261231T103210_fetch_can.json"
+  },
+  "trace_samples": 536,
+  "last_sample": {
+    "t": 304.08,
+    "stage": "down_to_grasp",
+    "object": [
+      1.36,
+      -0.0,
+      0.545,
+      1.0,
+      0.0,
+      -0.0,
+      0.0012
+    ],
+    "fingers": [
+      0.9971,
+      0.9971,
+      0.9971,
+      0.9971,
+      0.9971,
+      0.9971
+    ],
+    "finger_references": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "pad_normal_force_n": {
+      "left": 0.0,
+      "right": 0.0
+    },
+    "pad_sim_time_s": 28.72,
+    "arm_joints": {
+      "pro630_joint1_to_base": -0.19203,
+      "pro630_joint2_to_joint1": 1.26256,
+      "pro630_joint3_to_joint2": -0.8408,
+      "pro630_joint4_to_joint3": 1.1389,
+      "pro630_joint5_to_joint4": -1.56853,
+      "pro630_joint6_to_joint5": 2.15179
+    },
+    "tcp_truth": [
+      1.3593,
+      0.0002,
+      0.5759
+    ],
+    "finger_links": {},
+    "tcp_estimate": [
+      1.3603,
+      -0.0001,
+      0.5755
+    ],
+    "base": [
+      0.8832,
+      -0.0004,
+      0.0073,
+      0.0048
+    ],
+    "object_in_base": [
+      0.4717,
+      -0.0018,
+      0.5422
+    ],
+    "base_tilt_deg": 0.54
+  },
+  "model_directory": "/workspace/molar/robot_lab_runtime/gazebo_harmonic/f100-display-02pot243",
+  "physics_hz": 2000,
+  "staged_world_sha256": "b70098aeed45a002ef7f1a06e18169a1ff81424eb7ac423dd09a547119321a62",
+  "roller_count": 60,
+  "bullet_friction": "1.0",
+  "bullet_friction2": "0.2"
+}

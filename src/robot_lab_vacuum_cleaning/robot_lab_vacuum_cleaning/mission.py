@@ -370,8 +370,7 @@ class Mission:
         self.target_mask: Optional[np.ndarray] = None
         self.last_now: Optional[float] = None
         self.last_paint: Optional[Point] = None
-        self.watch: Optional[Tuple[float, Pose]] = None
-        self.stuck_count = 0
+        self._reset_stall_budget()
         self.explore_blacklist: List[Point] = []
         self.distance_m = 0.0
         self.plan_points: List[Point] = []
@@ -574,7 +573,7 @@ class Mission:
             return True, 'Resumed'
         if self.state == 'error':
             self.error = ''
-            self.stuck_count = 0
+            self._reset_stall_budget()
             self.dock_blocks = 0
             if self.job is not None and (self.tasks or self.job['mode'] == 'explore'):
                 self.state = 'mapping' if self.job['mode'] == 'explore' else 'cleaning'
@@ -1037,7 +1036,7 @@ class Mission:
         self.bump_log.clear()
         self.water_start_ml = self.water_ml
         self.distance_m = 0.0
-        self.stuck_count = 0
+        self._reset_stall_budget()
         self.explore_blacklist = []
         self.explore_started = None
         self.explore_empty_checks = 0
@@ -1543,6 +1542,12 @@ class Mission:
         elif self.job is not None:
             self.job['skipped'] += 1
 
+    def _reset_stall_budget(self):
+        self.watch = None
+        self.stuck_count = 0
+        self.stall_total = 0
+        self.last_stall_xy = None
+
     def _stuck(self, now, pose, v, w) -> bool:
         if abs(v) < 0.02 and abs(w) < 0.1:
             self.watch = None
@@ -1557,8 +1562,15 @@ class Mission:
         if now - t0 < 6.0:
             return False
         self.watch = None
+        # A long cleaning job can hit unrelated obstacles in different rooms.
+        # Turns and short back-offs at the same obstacle must not buy retries.
+        if (self.state == 'cleaning' and self.last_stall_xy is not None
+                and math.dist(pose[:2], self.last_stall_xy) >= 1.0):
+            self.stuck_count = 0
+        self.last_stall_xy = pose[:2]
+        self.stall_total += 1
         self.stuck_count += 1
-        if self.stuck_count > 3:
+        if self.stuck_count > 3 or self.stall_total > 8:
             self._park_active()
             self.paused_from = self.state
             self.state = 'error'
