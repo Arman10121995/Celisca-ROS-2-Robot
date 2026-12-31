@@ -34,8 +34,8 @@ Driving never
 writes the base pose or anchors the chassis.
 
 **Avoid Gazebo for precise goals with Husky.** It turns there about a point
-behind its centre and failed 6 of 6 navigation missions on `nav_obstacle`. A
-correction is measured and its missions are queued
+behind its centre and failed 12 of 12 navigation missions on `nav_obstacle`. A
+correction works in drive tests; its missions are queued
 ([cause and state](../status/evidence/v13-failing-cells-2026-12-26/README.md#husky-on-gazebo-turns-about-the-wrong-point)).
 Husky passed 9 of 9 on MuJoCo, PyBullet and Isaac.
 

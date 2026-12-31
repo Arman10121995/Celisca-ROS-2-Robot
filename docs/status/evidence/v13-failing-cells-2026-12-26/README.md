@@ -565,9 +565,34 @@ settings), not a change of the Husky model. The model's checksum is part of its
 measured certificates for all four simulators, and the other three do not need
 the slip. The change is [husky_slip.patch](husky_slip.patch).
 [run_husky_slip_nav.sh](run_husky_slip_nav.sh) applies it and drives the six
-missions; it is queued. A goal passes with a true error of 0.25 m or less, as
-before, and every run counts. The setting stays if more of the six pass than
-the 0 of 6 without it.
+missions. A goal passes with a true error of 0.25 m or less, as before, and
+every run counts. The setting stays if more of the six pass than the 0 of 6
+without it.
+
+**First mission round (December 31): not a test of the slip.** The six missions
+ran without it. The launch file added the slip only when a robot is displayed,
+not when it navigates. My test had checked that the setting reached the launch
+file, not that the spawned model contained it. The runs count as a second round
+of the old behaviour ([reports](husky_slip_nav/)): 0 of 6 passed.
+
+| Seed | Goal A, true error (m) | Goal B, true error (m) | Sideways per radian (m) |
+|---|---|---|---|
+| 1 | 0.300 | 0.034, aborted | 0.199 |
+| 2 | 0.355 | 0.172 | 0.221 |
+| 3 | 0.389 | 0.187 | 0.220 |
+| 4 | 0.276 | 0.121, aborted | 0.199 |
+| 5 | 0.032, aborted | 0.261 | 0.211 |
+| 6 | 0.413 | 1.642, aborted | 0.104 |
+
+Three goals were aborted within 0.13 m of the target. Those runs have 14 to 16
+separate turns on the spot, the others 2 to 6: the robot reaches the goal,
+leaves it while turning to the final heading and starts again.
+
+[husky_slip_navigation.patch](husky_slip_navigation.patch) adds the slip in
+navigation launches too, with a test of the published model.
+[run_husky_slip_nav2.sh](run_husky_slip_nav2.sh) drives the same six seeds with
+it and saves the model Gazebo receives. The rule is unchanged; the round is
+queued.
 
 ### The position offset stays
 

@@ -1517,7 +1517,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   localization error next to a goal; room settings and a
   [before/after round](docs/status/evidence/v13-go2-gazebo-flat-2026-12-31/README.md) are queued.
 - **December 31:** a small sideways wheel slip (0.001) stops Husky on Gazebo from turning
-  about a point behind its centre. Six missions with it are
+  about a point behind its centre in drive tests. A first round of six missions ran without
+  it by mistake (0 of 6, as before); the corrected round is
   [queued](docs/status/evidence/v13-failing-cells-2026-12-26/README.md#husky-on-gazebo-turns-about-the-wrong-point).
 - **Remaining:** the 28 cells that do not pass, and the robot, map, backend and
   task combinations without a cell.

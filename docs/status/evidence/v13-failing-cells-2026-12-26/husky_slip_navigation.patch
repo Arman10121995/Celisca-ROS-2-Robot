@@ -1,0 +1,55 @@
+--- a/src/robot_lab_description/launch/gazebo.launch.py
++++ b/src/robot_lab_description/launch/gazebo.launch.py
+@@ -390,6 +390,9 @@
+             moved = controller_remappings(scenario_remappings(faults), ros2_control_controllers(urdf))
+             if moved:
+                 urdf = remap_ros2_control(urdf, moved)
++        # Navigation runs without the display plugins, so this comes before that return.
++        from robot_lab_utils.gazebo_display import wheel_slip
++        urdf = wheel_slip(urdf, **json.loads(LaunchConfiguration("wheel_slip").perform(context) or '{"joints": [], "slip": 0}'))
+         if not _truthy("display_plugins", context):
+             return [Node(
+                 package="robot_state_publisher",
+@@ -397,12 +400,11 @@
+                 parameters=[{"robot_description": ParameterValue(urdf, value_type=str),
+                              "use_sim_time": use_sim_time}])]
+         from robot_lab_utils.gazebo_display import (
+-            add_display_plugins, balance_inertias, box_collisions, has_ros2_control, joint_state_topic, wheel_slip)
++            add_display_plugins, balance_inertias, box_collisions, has_ros2_control, joint_state_topic)
+         from robot_lab_utils.urdf_extent import package_resolver
+         urdf = box_collisions(
+             urdf, [link for link in LaunchConfiguration("box_collisions").perform(context).split(",") if link],
+             package_resolver(get_package_share_directory, os.path.dirname(LaunchConfiguration("model").perform(context))))
+-        urdf = wheel_slip(urdf, **json.loads(LaunchConfiguration("wheel_slip").perform(context) or '{"joints": [], "slip": 0}'))
+         urdf, balanced = balance_inertias(urdf)
+         groups = json.loads(LaunchConfiguration("coupled_joints").perform(context) or "{}")
+         coupled_library = ""
+--- a/src/robot_lab_bringup/test/test_world_copy_paths.py
++++ b/src/robot_lab_bringup/test/test_world_copy_paths.py
+@@ -144,3 +144,26 @@
+     assert module.unpause('w', 10, control, lambda world: next(seen), wait_s=0.) == (True, 3)
+     assert requests == [('w', 'pause: false')] * 3
+     assert module.unpause('w', 10, control, lambda world: 10, tries=2, wait_s=0.) == (False, 2)
++
++
++def test_wheel_slip_is_in_the_spawned_model_without_display_plugins(tmp_path):
++    """V13: navigation launches spawn without the display plugins and still need the slip."""
++    from launch import LaunchContext
++    from launch.actions import OpaqueFunction
++    from launch_ros.utilities import evaluate_parameters
++    urdf = tmp_path / 'cart.urdf'
++    urdf.write_text('<robot name="cart"><link name="base"/><link name="wheel"><collision><geometry>'
++                    '<cylinder radius="0.1" length="0.05"/></geometry></collision></link>'
++                    '<joint name="wheel_joint" type="continuous"><parent link="base"/><child link="wheel"/>'
++                    '<axis xyz="0 1 0"/></joint></robot>')
++    publisher = next(action for action in load_launch().generate_launch_description().entities
++                     if isinstance(action, OpaqueFunction)
++                     and action._OpaqueFunction__function.__name__ == 'make_robot_state_publisher')
++    for slip, expected in (('', False), ('{"joints": ["wheel_joint"], "slip": 0.001}', True)):
++        context = LaunchContext()
++        context.launch_configurations.update(
++            spawn_robot='true', model=str(urdf), robot_name='cart', sensor_faults='', display_plugins='false',
++            wheel_slip=slip, use_sim_time='true')
++        node, = publisher.execute(context)
++        text = evaluate_parameters(context, node._Node__parameters)[0]['robot_description']
++        assert ('slip2' in text) is expected, slip
