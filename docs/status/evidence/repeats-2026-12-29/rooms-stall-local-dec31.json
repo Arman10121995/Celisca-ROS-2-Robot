@@ -1,0 +1,348 @@
+{
+  "planned_runs": 3,
+  "completed_reports": [
+    {
+      "run": 1,
+      "raw": {
+        "path": "/workspace/molar/robot_lab_runtime/dec30/stall-local/gazebo_celisca_rooms_run1.json",
+        "sha256": "f44d17dd7d98c3a4e886bf550906609d54d8a3e05c608f9848766349368483fa"
+      },
+      "launch": {
+        "path": "/workspace/molar/robot_lab_runtime/dec30/stall-local/gazebo_celisca_rooms_run1.json.launch.log",
+        "sha256": "2dfa7fc187cc952cfe08a41042e24cfb99a54c9bda453a9e930bf0947fc84231"
+      },
+      "revision": [
+        "65470863ac32e9610e593716ef4e360ac7bb0186",
+        "7bdc64057cd314c00f8d8738a59e7d0088f884c97cda3b0bd5f91313eedb01b8  src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/mission.py",
+        "2a9275d175dcd1a4232e7f1d74bb22844ccb4f2ec5f4c161205b200600faca5c  src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/vacuum_cleaner.py",
+        "fc57d08e1d6083c5321020188c07ed639c2a817150cfea175b61f50580552ef0  src/robot_lab_utils/robot_lab_utils/gazebo_physics_world.py",
+        "b60c76f073abe2e12b0891cad1d8fdd53c77dc66288b1a631cff6c665a8d95ab  src/robot_lab_bringup/config/sim_maps.yaml",
+        "4881f2eab98284642154714f9ca513980e7a52640a72c483e1bad5f002d9a50e  src/robot_lab_bringup/launch/simulated_robot.launch.py"
+      ],
+      "simulator": "gazebo",
+      "result": "completed",
+      "area_m2": 36.96,
+      "battery_end": 81.3,
+      "battery_start": 100.0,
+      "bin_empties": 0,
+      "carpet_m2": 0.0,
+      "clean_mode": "vacuum",
+      "coverage_pct": 95.0,
+      "deferred": 1,
+      "distance_m": 314.8,
+      "dock": [
+        0.35000000000001263,
+        1.1700000000000366,
+        -6.372456026193518e-07
+      ],
+      "duration_s": 4387.9,
+      "edge": true,
+      "ended": 1798715342.790327,
+      "estimate_s": 1708.7,
+      "events": 53,
+      "final_pose": [
+        0.3241360798677213,
+        1.1713125581193866,
+        -0.05568321830993579
+      ],
+      "final_state": "charging",
+      "final_truth": [
+        0.3531503071453593,
+        1.2085214917438827,
+        -0.02491590670401151
+      ],
+      "final_truth_age_s": 0.010000000000218279,
+      "id": "20261231-105554-2e4f",
+      "map": "celisca_floor_1_furniture",
+      "mode": "rooms",
+      "mopped_m2": 0.0,
+      "object_detector": "segmentation (ideal: simulator labels)",
+      "objects_avoided": [],
+      "passes": 1,
+      "recharges": 0,
+      "refills": 0,
+      "request": {
+        "cmd": "start",
+        "edge": true,
+        "mode": "rooms",
+        "room_points": [
+          [
+            1.721,
+            1.629
+          ],
+          [
+            -6.11,
+            3.384
+          ]
+        ]
+      },
+      "robot_model": "oomwoo",
+      "robot_radius": 0.165,
+      "room_names": [
+        "Room 5",
+        "Room 4"
+      ],
+      "sensors": {
+        "bumper_contacts": 531,
+        "bumper_messages": 531,
+        "cliff": {
+          "front_left": {
+            "age_s": 0.24,
+            "drop": false,
+            "floor_m": 0.0597,
+            "reading_m": 0.0096
+          },
+          "front_right": {
+            "age_s": 0.23,
+            "drop": false,
+            "floor_m": 0.0597,
+            "reading_m": 0.0096
+          }
+        },
+        "scan_age_s": 0.31,
+        "stall_events": 15,
+        "stall_tests": 5067,
+        "stall_tf_fallbacks": 11
+      },
+      "signature": "1998x860@0.023:-23.008,-10.072",
+      "skipped": 11,
+      "source": "auto",
+      "started": 1798710954.8687665,
+      "suction": "standard",
+      "water_flow": null,
+      "water_used_ml": 0.0,
+      "wedged": 1,
+      "trail_samples": 4157,
+      "dock_error_m": 0.03865009393625359,
+      "dock_yaw_error_deg": -1.4275397853980298
+    },
+    {
+      "run": 2,
+      "raw": {
+        "path": "/workspace/molar/robot_lab_runtime/dec30/stall-local/gazebo_celisca_rooms_run2.json",
+        "sha256": "3288271658aefe1872327f93a2f0db379b97f40c14fd720c0ca0707134c7989c"
+      },
+      "launch": {
+        "path": "/workspace/molar/robot_lab_runtime/dec30/stall-local/gazebo_celisca_rooms_run2.json.launch.log",
+        "sha256": "44fe2126165f54cdb5483d48c5a97c8ff7f8c4c0571ae4909866bc3d01d5fc4f"
+      },
+      "revision": [
+        "65470863ac32e9610e593716ef4e360ac7bb0186",
+        "7bdc64057cd314c00f8d8738a59e7d0088f884c97cda3b0bd5f91313eedb01b8  src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/mission.py",
+        "2a9275d175dcd1a4232e7f1d74bb22844ccb4f2ec5f4c161205b200600faca5c  src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/vacuum_cleaner.py",
+        "fc57d08e1d6083c5321020188c07ed639c2a817150cfea175b61f50580552ef0  src/robot_lab_utils/robot_lab_utils/gazebo_physics_world.py",
+        "b60c76f073abe2e12b0891cad1d8fdd53c77dc66288b1a631cff6c665a8d95ab  src/robot_lab_bringup/config/sim_maps.yaml",
+        "4881f2eab98284642154714f9ca513980e7a52640a72c483e1bad5f002d9a50e  src/robot_lab_bringup/launch/simulated_robot.launch.py"
+      ],
+      "simulator": "gazebo",
+      "result": "completed",
+      "area_m2": 35.97,
+      "battery_end": 78.5,
+      "battery_start": 100.0,
+      "bin_empties": 0,
+      "carpet_m2": 0.0,
+      "clean_mode": "vacuum",
+      "coverage_pct": 92.5,
+      "deferred": 0,
+      "distance_m": 387.2,
+      "dock": [
+        0.3500000000000127,
+        1.1700000000000366,
+        -1.3886069564206221e-06
+      ],
+      "duration_s": 5246.0,
+      "edge": true,
+      "ended": 1798720707.774838,
+      "estimate_s": 1708.7,
+      "events": 61,
+      "final_pose": [
+        0.33377977094945815,
+        1.1872779850576216,
+        -0.0506663500552892
+      ],
+      "final_state": "charging",
+      "final_truth": [
+        0.30592009036187634,
+        1.1508682247544983,
+        0.01034569776593142
+      ],
+      "final_truth_age_s": 0.010000000000218279,
+      "id": "20261231-121101-5149",
+      "map": "celisca_floor_1_furniture",
+      "mode": "rooms",
+      "mopped_m2": 0.0,
+      "object_detector": "segmentation (ideal: simulator labels)",
+      "objects_avoided": [],
+      "passes": 1,
+      "recharges": 0,
+      "refills": 0,
+      "request": {
+        "cmd": "start",
+        "edge": true,
+        "mode": "rooms",
+        "room_points": [
+          [
+            1.721,
+            1.629
+          ],
+          [
+            -6.11,
+            3.384
+          ]
+        ]
+      },
+      "robot_model": "oomwoo",
+      "robot_radius": 0.165,
+      "room_names": [
+        "Room 5",
+        "Room 4"
+      ],
+      "sensors": {
+        "bumper_contacts": 208,
+        "bumper_messages": 208,
+        "cliff": {
+          "front_left": {
+            "age_s": 0.22,
+            "drop": false,
+            "floor_m": 0.0597,
+            "reading_m": 0.0057
+          },
+          "front_right": {
+            "age_s": 0.19,
+            "drop": false,
+            "floor_m": 0.0597,
+            "reading_m": 0.0058
+          }
+        },
+        "scan_age_s": 0.39,
+        "stall_events": 20,
+        "stall_tests": 6144,
+        "stall_tf_fallbacks": 28
+      },
+      "signature": "1998x860@0.023:-23.008,-10.072",
+      "skipped": 13,
+      "source": "auto",
+      "started": 1798715461.824153,
+      "suction": "standard",
+      "water_flow": null,
+      "water_used_ml": 0.0,
+      "trail_samples": 4892,
+      "dock_error_m": 0.04805271332351645,
+      "dock_yaw_error_deg": 0.5928443794238004
+    },
+    {
+      "run": 3,
+      "raw": {
+        "path": "/workspace/molar/robot_lab_runtime/dec30/stall-local/gazebo_celisca_rooms_run3.json",
+        "sha256": "779344ae86d6d8cb19622a711c3fcdf88d016442ef34573650d85aafb7890779"
+      },
+      "launch": {
+        "path": "/workspace/molar/robot_lab_runtime/dec30/stall-local/gazebo_celisca_rooms_run3.json.launch.log",
+        "sha256": "6589a8023f5a27767d6ca3f90d55b94fd75a333172ffcadf9c5f4880ae58b116"
+      },
+      "revision": [
+        "65470863ac32e9610e593716ef4e360ac7bb0186",
+        "7bdc64057cd314c00f8d8738a59e7d0088f884c97cda3b0bd5f91313eedb01b8  src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/mission.py",
+        "2a9275d175dcd1a4232e7f1d74bb22844ccb4f2ec5f4c161205b200600faca5c  src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/vacuum_cleaner.py",
+        "fc57d08e1d6083c5321020188c07ed639c2a817150cfea175b61f50580552ef0  src/robot_lab_utils/robot_lab_utils/gazebo_physics_world.py",
+        "b60c76f073abe2e12b0891cad1d8fdd53c77dc66288b1a631cff6c665a8d95ab  src/robot_lab_bringup/config/sim_maps.yaml",
+        "4881f2eab98284642154714f9ca513980e7a52640a72c483e1bad5f002d9a50e  src/robot_lab_bringup/launch/simulated_robot.launch.py"
+      ],
+      "simulator": "gazebo",
+      "result": "completed",
+      "area_m2": 36.82,
+      "battery_end": 79.8,
+      "battery_start": 100.0,
+      "bin_empties": 0,
+      "carpet_m2": 0.0,
+      "clean_mode": "vacuum",
+      "coverage_pct": 94.7,
+      "deferred": 31,
+      "distance_m": 351.6,
+      "dock": [
+        0.3500000000000127,
+        1.1700000000000366,
+        -1.6424333034725794e-05
+      ],
+      "duration_s": 4588.2,
+      "edge": true,
+      "ended": 1798725394.258293,
+      "estimate_s": 1708.7,
+      "events": 59,
+      "final_pose": [
+        0.3250464566063488,
+        1.1805599593267702,
+        -0.0580729014440505
+      ],
+      "final_state": "charging",
+      "final_truth": [
+        0.3278802272051403,
+        1.2156390528509318,
+        -0.014460681739751437
+      ],
+      "final_truth_age_s": 0.020000000000209184,
+      "id": "20261231-134006-97e4",
+      "map": "celisca_floor_1_furniture",
+      "mode": "rooms",
+      "mopped_m2": 0.0,
+      "object_detector": "segmentation (ideal: simulator labels)",
+      "objects_avoided": [],
+      "passes": 1,
+      "recharges": 0,
+      "refills": 0,
+      "request": {
+        "cmd": "start",
+        "edge": true,
+        "mode": "rooms",
+        "room_points": [
+          [
+            1.721,
+            1.629
+          ],
+          [
+            -6.11,
+            3.384
+          ]
+        ]
+      },
+      "robot_model": "oomwoo",
+      "robot_radius": 0.165,
+      "room_names": [
+        "Room 5",
+        "Room 4"
+      ],
+      "sensors": {
+        "bumper_contacts": 400,
+        "bumper_messages": 400,
+        "cliff": {
+          "front_left": {
+            "age_s": 0.24,
+            "drop": false,
+            "floor_m": 0.0597,
+            "reading_m": 0.0057
+          },
+          "front_right": {
+            "age_s": 0.22,
+            "drop": false,
+            "floor_m": 0.0597,
+            "reading_m": 0.0057
+          }
+        },
+        "scan_age_s": 0.33,
+        "stall_events": 12,
+        "stall_tests": 5618,
+        "stall_tf_fallbacks": 16
+      },
+      "signature": "1998x860@0.023:-23.008,-10.072",
+      "skipped": 16,
+      "source": "auto",
+      "started": 1798720806.0491726,
+      "suction": "standard",
+      "water_flow": null,
+      "water_used_ml": 0.0,
+      "trail_samples": 4284,
+      "dock_error_m": 0.05071693497860041,
+      "dock_yaw_error_deg": -0.8275949876054469
+    }
+  ]
+}

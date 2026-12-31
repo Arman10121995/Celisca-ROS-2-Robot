@@ -8,6 +8,21 @@ itself. Status: **implemented and experimental**. See the bottom of this
 page for what has been measured. How it works inside, with figures and
 animations: [Inside the robot vacuum](../learn/07-robot-vacuum-inside.md).
 
+## Try the furnished CELISCA lab
+
+Open **Cleaning missions → Setup → Launch CELISCA two-room demo**.
+This button starts Oomwoo on Gazebo with the saved furnished floor 1 map,
+ideal segmentation and edge cleaning. The robot begins automatically after
+the rooms are ready. Keep the drive pad idle and watch the coverage overlay.
+The two interior points select the rooms even if the room numbers change.
+
+The demo uses a fresh layout every time. Its history and dock settings are
+separate from your usual home. Look under
+`$ROBOT_LAB_RUNTIME_ROOT/vacuum-demos/<run-id>/report.json` after docking.
+The [three headless trials](../status/evidence/repeats-2026-12-29/rooms-stall-local-dec31.json)
+took 73–87 minutes each on the Jetson and ended charging at 92.5–95% coverage.
+For another robot or map, use the normal launch button below.
+
 ## Run the cleaning system
 
 1. **Setup** page: robot `oomwoo`, home map `small_house`, simulator

@@ -1929,6 +1929,17 @@ class PickPlace(Node):
         else:
             samples.clear()
 
+    def _observe_open_hold(self, task, phase):
+        """Observe fresh pairs between slow Gazebo waypoints without advancing the arm."""
+        if (self.close_max_deflection is None or phase['kind'] != 'arm' or phase['name'] != 'pick'
+                or not self.mobile or self.mobile.get('align_live_grasp') is not True
+                or not self.spec.pad_geoms or (task['pose_source'] != 'truth' and not self.workcell_rgbd)):
+            return
+        stage = task['stages'][task['index']]
+        if stage['name'] in ('down_to_grasp', 'align_grasp') and task['step'] == len(stage['targets']):
+            self._sample_open_tool(task, task.setdefault('grasp_alignment_samples', []),
+                                   self._tcp_truth(), _now(), 5)
+
     def _check_grasp_alignment(self, task, stage, tcp):
         """Measure tool/payload alignment with the jaws open and the base held."""
         if (not self.mobile or self.mobile.get('align_live_grasp') is not True
@@ -1963,11 +1974,16 @@ class PickPlace(Node):
             if samples:
                 timeout = sim-started > GRASP_ALIGN_TIMEOUT_S or elapsed > 10 * GRASP_ALIGN_TIMEOUT_S
         oldest_age = now-min(samples[0][0]) if samples else None
+        timing = {}
+        if harmonic:
+            # Keep the actual age of each paired observation for slow-clock diagnostics.
+            timing['alignment_pair_ages_s'] = [
+                [round(now-tool, 4), round(now-payload, 4)] for (tool, payload), _ in samples]
         spread = max((float(np.linalg.norm(offset-samples[-1][1])) for _, offset in samples), default=None)
         if (len(samples) < required or settling
                 or oldest_age > required * GRASP_ALIGN_FEEDBACK_AGE_S or spread > .001):
             return (dict(passed=False, reason='no stable measured tool alignment', alignment_samples=len(samples),
-                         alignment_oldest_age_s=oldest_age, alignment_spread_m=spread, settling=settling,
+                         alignment_oldest_age_s=oldest_age, alignment_spread_m=spread, settling=settling, **timing,
                          tool_feedback_age_s=(round(now-self.link_poses_at, 3)
                                               if math.isfinite(self.link_poses_at) else None),
                          base_twist=list(self.base_twist))
@@ -1977,7 +1993,7 @@ class PickPlace(Node):
         tolerance = self.mobile.get('grasp_alignment_tolerance_m', GRASP_ALIGN_TOLERANCE_M)
         checks = dict(live_grasp_error_m=round(error, 5), alignment_target_source=task['pose_source'],
                       measured_tool_xyz_m=actual_tcp.tolist(),
-                      correction_xy_m=shift.tolist(), grasp_alignment_tolerance_m=tolerance)
+                      correction_xy_m=shift.tolist(), grasp_alignment_tolerance_m=tolerance, **timing)
         if error <= tolerance:
             return dict(passed=True, **checks)
         corrections = task.get('grasp_alignment_corrections', 0)
@@ -2215,6 +2231,10 @@ class PickPlace(Node):
             previous = phase.get('last_executor_sim_time', -math.inf)
             if sim < previous:
                 return self._finish('failed', 'Simulation clock reset during manipulation')
+            # At 0.1x, a 100 ms arm waypoint takes a wall second. Read
+            # independent tool/object updates on the steady timer. Only a
+            # settled simulation tick may start the dwell or close the jaws.
+            self._observe_open_hold(task, phase)
             if (sim - previous < PERIOD - 1e-6 and
                     (phase['kind'] != 'arm' or not self._stage_expired(task))):
                 return
@@ -2264,18 +2284,6 @@ class PickPlace(Node):
             self._send(dict(stage['targets'][-1], **fingers))
             return
         if not self._settled(stage):
-            # Gazebo's compliant joints can cross the settle threshold
-            # intermittently. Sample every hold tick so that the five
-            # observations describe consecutive motion, not isolated
-            # crossings seconds apart. Only the settled branch below can
-            # start the dwell, plan a correction or authorize closure.
-            if (self.steady_command_timer and self.close_max_deflection is not None
-                    and self.mobile and self.mobile.get('align_live_grasp') is True
-                    and self.spec.pad_geoms and phase['name'] == 'pick'
-                    and stage['name'] in ('down_to_grasp', 'align_grasp')
-                    and (task['pose_source'] == 'truth' or self.workcell_rgbd)):
-                self._sample_open_tool(task, task.setdefault('grasp_alignment_samples', []),
-                                       self._tcp_truth(), _now(), 5)
             self._send(dict(stage['targets'][-1], **stage['fingers']))
             return
         check = self._check(task, stage['name'])

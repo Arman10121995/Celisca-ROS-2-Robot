@@ -14,6 +14,7 @@ from io import BytesIO
 import math
 import os
 import time
+import uuid
 import tkinter as tk
 from tkinter import filedialog, scrolledtext, simpledialog, ttk
 
@@ -593,8 +594,17 @@ class VacuumTab(LabTab):
         ttk.Button(row, text='▶  Launch robot + cleaning', style='Accent.TButton',
                    command=self._launch).grid(row=0, column=0, padx=(0, 4))
         ttk.Button(row, text='Stop simulation', command=self.app.stop_launch).grid(row=0, column=1, padx=4)
-        ttk.Label(page, text='With "Build a new map", run a Mapping run first; rooms are divided when it ends.',
-                  style='Muted.TLabel', wraplength=360, justify='left').grid(row=3, column=0, sticky='w', pady=(6, 0))
+        hint = ttk.Frame(page)
+        hint.grid(row=3, column=0, sticky='ew', pady=(6, 0))
+        ttk.Label(hint, text='With "Build a new map", run a Mapping run first; rooms are divided when it ends.',
+                  style='Muted.TLabel', wraplength=360, justify='left').pack(anchor='w')
+        if 'oomwoo' in capable and 'celisca_floor_1_furniture' in maps:
+            demo = ttk.Frame(hint)
+            demo.pack(anchor='w', pady=(6, 0))
+            ttk.Button(demo, text='Launch CELISCA two-room demo', command=self._launch_celisca).pack(anchor='w')
+            ttk.Label(demo, text='Oomwoo · Gazebo · furnished floor 1 · saved map with ideal labels. '
+                      'Three recorded runs cleaned 92.5–95% and docked. Starts automatically with a fresh layout.',
+                      style='Muted.TLabel', wraplength=350, justify='left').pack(anchor='w')
         ttk.Label(page, text='Already running a simulation?', style='Section.TLabel').grid(row=4, column=0, sticky='w', pady=(12, 0))
         row2 = ttk.Frame(page)
         row2.grid(row=5, column=0, sticky='ew', pady=(4, 0))
@@ -643,6 +653,20 @@ class VacuumTab(LabTab):
         if path:
             self.vacuum_detector_model_var.set(path)
             self.vacuum_detector_var.set('learned')
+
+    def _launch_celisca(self):
+        """Start the recorded two-room route without changing the saved home layout."""
+        self.vacuum_robot_var.set('oomwoo')
+        self.vacuum_map_var.set('celisca_floor_1_furniture')
+        self.vacuum_sim_var.set('gazebo')
+        self.vacuum_mode_var.set('nav')
+        self.vacuum_detector_var.set('segmentation')
+        root = os.environ.get('ROBOT_LAB_RUNTIME_ROOT') or '/workspace/molar/robot_lab_runtime'
+        run = os.path.join(root, 'vacuum-demos', uuid.uuid4().hex)
+        job = dict(cmd='start', mode='rooms', edge=True, room_points=[[1.721, 1.629], [-6.11, 3.384]])
+        self._launch(['vacuum_auto_start:=' + json.dumps(job, separators=(',', ':')),
+                      'vacuum_store_dir:=' + os.path.join(run, 'layout'),
+                      'vacuum_report:=' + os.path.join(run, 'report.json')])
 
     def _launch(self, extra=()):
         if self.vacuum_detector_var.get() == 'learned' and not os.path.isfile(

@@ -249,3 +249,24 @@ def test_recognised_objects_are_drawn_and_can_be_ignored(tab):
     count = len(tab.sent)
     tab.apply_tool('erase', (2.0, 1.0), (2.0, 1.0), moved=False)      # already ignored: nothing to send
     assert len(tab.sent) == count
+
+
+def test_celisca_demo_uses_fresh_storage_and_only_autostarts_the_demo(tab, tmp_path, monkeypatch):
+    from ros2launch.api.api import parse_launch_arguments
+
+    monkeypatch.setenv('ROBOT_LAB_RUNTIME_ROOT', str(tmp_path))
+    commands = []
+    tab.app.start_launch_command = commands.append
+    tab.vacuum_detector_var.set('learned')
+    tab._launch_celisca()
+    tab._launch_celisca()
+    first, second = [dict(parse_launch_arguments(cmd[4:])) for cmd in commands]
+    assert (first['robot_model'], first['simulator'], first['map_name'], first['mode']) == (
+        'oomwoo', 'gazebo', 'celisca_floor_1_furniture', 'nav')
+    assert first['vacuum_detector'] == 'segmentation'
+    assert json.loads(first['vacuum_auto_start']) == dict(
+        cmd='start', mode='rooms', edge=True, room_points=[[1.721, 1.629], [-6.11, 3.384]])
+    assert first['vacuum_store_dir'].startswith(str(tmp_path) + os.sep)
+    assert first['vacuum_store_dir'] != second['vacuum_store_dir']
+    assert first['vacuum_report'] != second['vacuum_report']
+    assert 'vacuum_auto_start' not in dict(parse_launch_arguments(tab.launch_command()[4:]))

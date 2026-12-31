@@ -167,3 +167,22 @@ The next round resets the local count between cleaning stalls at least
 1 m apart. Three recoveries remain available at one obstacle, with eight
 overall before operator intervention. Recheck all three room runs, including
 charging, ground-truth dock error and skipped segments.
+
+### December 31 bounded recovery round
+
+[All three Gazebo runs](rooms-stall-local-dec31.json) of Oomwoo on
+`celisca_floor_1_furniture` used 5 ms physics, the saved map and ideal
+segmentation. Revision `65470863` selected rooms 5 then 4 by interior
+points, with edge cleaning. All returned to charging above 85% coverage
+and within 10 cm and 10 degrees of the dock. Final truth was at most
+20 ms old.
+
+| Run | Cleaned | Skipped segments | Travel | Dock error | Heading error | No-motion retries |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 95.0% | 11 | 314.8 m | 3.87 cm | −1.43° | 1 |
+| 2 | 92.5% | 13 | 387.2 m | 4.81 cm | +0.59° | 2 |
+| 3 | 94.7% | 16 | 351.6 m | 5.07 cm | −0.83° | 0 |
+
+Counts use the launch log's “trying to free itself” messages. None needed
+a fourth recovery. This measures mission repeatability without establishing
+whether the previous run 2 would have recovered under the new budget.

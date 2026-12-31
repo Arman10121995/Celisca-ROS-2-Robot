@@ -2063,3 +2063,37 @@ def test_lift_grip_take_up_needs_two_fresh_loads_and_stays_bounded(pick_place):
         tick(1.5 + .1*k)
     assert tick(4.) == pytest.approx(.415)
     assert node._stage_fingers(dict(name='release', fingers={'shaft': .8})) == {'shaft': .8}
+
+
+def test_slow_gazebo_hold_collects_pairs_without_advancing_or_closing(pick_place, monkeypatch):
+    import numpy as np
+
+    node = object.__new__(pick_place.PickPlace)
+    node.steady_command_timer = True
+    node.close_max_deflection = .01
+    node.mobile = {'align_live_grasp': True}
+    node.spec = SimpleNamespace(pad_geoms=('left', 'right'))
+    node.truth = {'payload': [1., 0., .54]}
+    node.base_twist = (0., 0.)
+    node._tcp_truth = Mock(return_value=np.array([1., 0., .57]))
+    node._table_under = Mock(return_value=SimpleNamespace(name='pickup'))
+    node._send = Mock()
+    phase = dict(kind='arm', name='pick')
+    task = dict(index=0, step=0, stages=[dict(name='down_to_grasp', targets=[{}])],
+                table='pickup', object='payload', pose_source='truth')
+    node._observe_open_hold(task, phase)
+    node._tcp_truth.assert_not_called()
+    task['step'] = 1
+    monkeypatch.setattr(pick_place, '_now', lambda: node.base_at)
+    for t in (1., 1.2, 1.4, 1.6, 1.8):
+        node.link_poses_at = node.truth_at = node.base_at = t
+        node._observe_open_hold(task, phase)
+        node._observe_open_hold(task, phase)
+    assert len(task['grasp_alignment_samples']) == 5
+    assert 'grasp_alignment_started' not in task and task['step'] == 1
+    node._sim_seconds = Mock(side_effect=[10., 11.])
+    assert node._check_grasp_alignment(task, 'down_to_grasp', None) is None
+    node.link_poses_at = node.truth_at = node.base_at = 2.
+    result = node._check_grasp_alignment(task, 'down_to_grasp', None)
+    assert result['passed'] and result['alignment_pair_ages_s'][0] == [.8, .8]
+    node._send.assert_not_called()
