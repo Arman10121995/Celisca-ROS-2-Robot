@@ -1,14 +1,14 @@
 # R9.3: support matrix, December 26
 
 The [matrix](support-matrix-current.md) now covers **537 cells** (robot, map,
-simulator and task) from 1,696 evidence records. The December 8 matrix had
+simulator and task) from 1,751 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
-| Passed | 512 | Every run of the newest round passed |
-| Mixed | 13 | Some runs of the newest round passed |
-| Failed | 11 | No run of the newest round passed |
+| Passed | 518 | Every run of the newest round passed |
+| Mixed | 9 | Some runs of the newest round passed |
+| Failed | 9 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
 These counts include the repeats up to January 1. The tables below describe
@@ -17,6 +17,28 @@ the first version of this matrix, with 1,376 records. Later results are in the
 
 A passed cell is a short simulator screen. It does not qualify the robot for
 that task in general. Combinations that are not listed are untested.
+
+## Changes on January 1
+
+55 hill missions of the four walking robots were added. They use the settings
+adopted this week: contacts that hold the feet on MuJoCo, walking on to the
+closest approach at a goal, and the declared ground friction on Isaac.
+
+| Robot | Map and simulator | Before | Now |
+|---|---|---|---|
+| A1 | `generated_hills`, MuJoCo | 0/3 | 3/3 |
+| A1 | `generated_hills_legged`, MuJoCo | 0/3 | 2/3 |
+| A1 | `generated_hills_legged`, Isaac | 1/3 | 2/3 |
+| B2 | `generated_hills_legged`, MuJoCo | 1/3 | 3/3 |
+| B2 | `generated_hills_legged`, Isaac | 1/3 | 2/3 |
+| Go2 | `generated_hills`, Gazebo | 2/3 | 3/3 |
+| Go2 | `generated_hills_legged`, MuJoCo | 3/8 | 8/8 |
+| Go2 | `generated_hills_legged`, Gazebo | 7/8 | 5/8 |
+| G1 | `generated_hills_legged`, Isaac | 1/3 | 3/3 |
+| G1 | `generated_hills_legged`, MuJoCo | 2/3 | 3/3 |
+
+The G1 on `generated_hills` in MuJoCo stays at 2/3, and the Go2 on Gazebo got worse.
+Cells with fewer than all runs passed stay mixed.
 
 ## Changes on December 31
 
