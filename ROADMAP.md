@@ -710,7 +710,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     and Gazebo's grip friction also works for turning fingers. All placements were within 2.2 mm and 3.9° ([causes and results](docs/status/evidence/r57-arm-repairs-2026-12-31/README.md));
   - 2026-12-31: two more grip repairs. Friction against twisting for the 2F-140 on PyBullet: 2 of 5 repeat tasks passed
     (off-centre part 5/10 to 10/10, box 9/10 to 6/10). Its coupled finger joints give way under load, so the pads lean outward.
-    The cause is Bullet's 50 solver iterations: 1000 more than halve the lean in the hand alone. Ten runs with that setting are queued
+    The cause is Bullet's 50 solver iterations: 1000 more than halve the lean in the hand alone. On the arm it did not help:
+    box and arch together 10 of 20 instead of 15, so it was not kept
     ([results](docs/status/evidence/r57-pybullet-torsion-2026-12-31/README.md)). Box-shaped finger pads for the YuMi on Isaac: 3 of 4 repeat
     tasks passed (off-centre part and arch 8/10 to 10/10, cube 10/10, camera 19/20 as before)
     ([results](docs/status/evidence/r57-yumi-isaac-2026-12-31/README.md));

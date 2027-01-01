@@ -1,7 +1,7 @@
 # Grip friction against twisting on PyBullet (December 31, 2026)
 
 **Status: 2 of 5 tasks passed on December 31, so the 2F-140 on PyBullet is still experimental.**
-The off-centre part is fixed, but the box got worse. The results and the next step are at the end.
+The off-centre part is fixed, but the box got worse. More solver iterations did not help either and were not kept. The results are at the end.
 
 ## What failed
 
@@ -57,7 +57,7 @@ with the friction than without it is not explained; each round is a single seed.
 
 The hand-only check above missed this because it held a 40 mm, 50 g box and drove only one joint.
 
-## What closes the gap
+## What closes the gap in the hand alone
 
 [coupling_probe.py](coupling_probe.py) holds the real 100 mm, 200 g box and the cube in the hand
 alone, with the arm's own finger motors, and sways them at 0.2 g
@@ -79,10 +79,10 @@ touching. The lean and grip force below are for the box.
 - **Softer couplings are worse.** At 0.1 instead of 0.9 the box fell out.
 - Without the pad friction the box turned by 59 degrees, so the friction stays.
 
-## Next
+## Second round: 1000 iterations
 
 [solver_iterations.patch](solver_iterations.patch) sets 1000 iterations for this arm only.
-[run_solver.sh](run_solver.sh), queued, repeats all five tasks with seeds 1 and 2 and checks the
+[run_solver.sh](run_solver.sh) repeats all five tasks with seeds 1 and 2 and checks the
 count in the simulator's own log. Rules, fixed before any result:
 
 1. The limits stay: 10 mm and 5 degrees, 10 of 10 moves, 20 of 20 with the camera.
@@ -90,3 +90,28 @@ count in the simulator's own log. Rules, fixed before any result:
    and the cube and the off-centre part still pass with seed 1.
 3. A task counts as solved only if both seeds pass.
 4. Every run counts.
+
+### Results
+
+The setting failed rule 2 and was taken out again. Seed 1 ([receipts](results-solver)):
+
+| Task | 50 iterations | 1000 iterations | What went wrong |
+|---|---|---|---|
+| Box | 6 of 10 | 2 of 10 | third move: the arm stopped while lowering, with the box tilted 5.6° |
+| Arch | 9 of 10 | 8 of 10 | 10.5 mm in the first move, 13.1 mm and 7.8° in the last |
+| Box and arch together | 15 of 20 | 10 of 20 | the rule needs more than 15 |
+
+After the box only 12 of 20 were still possible. The other eight runs were therefore not started.
+The arch ran because it had already begun.
+
+- **The pads do lean less.** Around the box they lean by 1.3 to 1.7 degrees instead of 2.6 to 4.3,
+  around the arch by 1.0 to 1.8 instead of 1.4 to 3.4. But the two failed arch moves did not lean more than
+  the eight good ones, so the lean is not what decides a move.
+- **The parts still tilt.** In the three failed moves the box or arch was 6 to 11 degrees off level while the
+  arm lowered it. The box tilted mostly about the same axis in
+  both rounds.
+- The hand-only check had promised 0.8 degrees of lean and contact on both edges. The arm does not
+  reach that, and why is open.
+
+The 2F-140 on PyBullet therefore stays experimental: cube and off-centre part pass, box, arch and
+camera do not. The same hand passes its box and arch rounds on MuJoCo.

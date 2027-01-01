@@ -32,4 +32,4 @@ if __name__=='__main__':
             tr=[t for t in c['result'].get('trace',[]) if t['stage']=='over_support']
             if not tr: continue
             t=tr[len(tr)//2]; r=info(t['fingers'])
-            print(i+1,'err',round(1000*c['error_m'],1),'fingers',[round(v,3) for v in t['fingers']],'pad tilt deg (+ = closed at tip)',[round(a[0],2) for a in r],'gap tip/top mm',round(-1000*(r[0][4]+r[1][4]),1),round(-1000*(r[0][3]+r[1][3]),1))
+            print(i+1,'err',round(1000*(c['error_m'] or float('nan')),1),'fingers',[round(v,3) for v in t['fingers']],'pad tilt deg (+ = closed at tip)',[round(a[0],2) for a in r],'gap tip/top mm',round(-1000*(r[0][4]+r[1][4]),1),round(-1000*(r[0][3]+r[1][3]),1))

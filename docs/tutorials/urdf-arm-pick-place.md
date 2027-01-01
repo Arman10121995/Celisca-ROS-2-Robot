@@ -330,7 +330,8 @@ driving joint in the articulation contract instead (4 N·m there).
 **Fingers that spread unevenly.** On PyBullet the coupled finger joints follow
 the driving joint softly. `pybullet_gear_erp: 0.9` stiffens them (default 0.1).
 That is not enough for the 2F-140: with a part in the hand its pads still lean
-outward by up to 4 degrees.
+outward by up to 4 degrees. More solver iterations (`pybullet_solver_iterations`)
+halve the lean but placed fewer boxes and arches, so the arm does not use them.
 
 **Gazebo.** URDF arms without `<ros2_control>` get one JointPositionController
 per joint (the display hold, on `/model/<robot>/joint/<joint>/cmd_pos`).

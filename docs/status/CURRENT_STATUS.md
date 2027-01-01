@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+January 1 Claude: **R5.7 more solver iterations do not repair the 2F-140 on PyBullet.** The pads lean less, but the
+parts still tilt in the hand: box and arch together placed 10 of 20 instead of 15. The setting was taken out again
+and the other eight runs were not started, because its rule could no longer be met. This gripper stays experimental
+on PyBullet ([results](evidence/r57-pybullet-torsion-2026-12-31/README.md#results-1)).
+
 January 1 Claude: **R12 the A1's aborted hill mission was a fall.** It tipped over while turning across a slope of
 about 20°, the only fall in the 60 missions of the foot-contact round. The cause is not known. Navigation kept
 commanding the fallen robot for about 100 s
