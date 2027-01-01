@@ -1,0 +1,76 @@
+date: '2027-01-01'
+scope: Exact hashed named simulation screens through January 1, 2027; unlisted cells remain untested.
+source_files:
+- src/robot_lab_bringup/launch/simulated_robot.launch.py
+- src/robot_lab_robots/config/robots.yaml
+groups:
+- reports:
+  - docs/status/evidence/v13-go2-flat-goal-stop-2027-01-01/reports/after/unitree_go2_gazebo_nav_obstacle_seed*.json
+  date: '2027-01-01'
+  revision: 601ff468
+  hash_revision: 601ff468
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_go2
+    environment_id: nav_obstacle
+    simulator: gazebo
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 11 seeds with goals fixed in advance
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_go2.yaml
+  - src/robot_lab_controller/src/closest_approach_goal_checker.cpp
+- reports:
+  - docs/status/evidence/v13-go2-flat-goal-stop-2027-01-01/reports/after/unitree_go2_isaac_nav_obstacle_seed*.json
+  date: '2027-01-01'
+  revision: 601ff468
+  hash_revision: 601ff468
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_go2
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_go2.yaml
+  - src/robot_lab_controller/src/closest_approach_goal_checker.cpp
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
+- reports:
+  - docs/status/evidence/v13-go2-flat-goal-stop-2027-01-01/reports/after/unitree_go2_mujoco_nav_obstacle_seed*.json
+  date: '2027-01-01'
+  revision: 601ff468
+  hash_revision: 601ff468
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_go2
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_go2.yaml
+  - src/robot_lab_controller/src/closest_approach_goal_checker.cpp

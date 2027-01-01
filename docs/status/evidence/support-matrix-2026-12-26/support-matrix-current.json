@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2027-01-01T20:51:15.835098+00:00",
+  "generated_utc": "2027-01-01T21:32:21.476814+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -5292,21 +5292,20 @@
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
       "last_tested": "2027-01-01",
-      "revision": "4a2f6261",
+      "revision": "601ff468",
       "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/v13-failing-cells-2026-12-26/go2_amcl_nav/unitree_go2_gazebo_nav_obstacle_seed6.json",
-        "docs/status/evidence/v13-failing-cells-2026-12-26/go2_amcl_nav/source-hashes-4a2f6261.json"
+        "docs/status/evidence/v13-go2-flat-goal-stop-2027-01-01/reports/after/unitree_go2_gazebo_nav_obstacle_seed9.json",
+        "docs/status/evidence/v13-go2-flat-goal-stop-2027-01-01/reports/after/source-hashes-601ff468.json"
       ],
       "limitations": [
-        "Six seeds on Gazebo, three on MuJoCo; flat floor",
-        "The final heading is not scored",
+        "11 seeds with goals fixed in advance",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
-      "round_runs": 6,
-      "round_passed": 3
+      "round_runs": 11,
+      "round_passed": 10
     },
     {
       "robot_id": "unitree_go2",
@@ -5315,22 +5314,21 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-25",
-      "revision": "35739464 (the commit that recorded the round; it ran from the working tree committed there)",
+      "last_tested": "2027-01-01",
+      "revision": "601ff468",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round23/unitree_go2_isaac_nav_obstacle_seed1.json",
-        "docs/status/evidence/v4-terrain-nav-moe-2026-12-25/results/round23/source-hashes-35739464.json"
+        "docs/status/evidence/v13-go2-flat-goal-stop-2027-01-01/reports/after/unitree_go2_isaac_nav_obstacle_seed3.json",
+        "docs/status/evidence/v13-go2-flat-goal-stop-2027-01-01/reports/after/source-hashes-601ff468-18241992.json"
       ],
       "limitations": [
-        "Goals differ between rounds even for one seed",
-        "Before the planner checked the path Nav2 returns",
+        "3 seeds with goals fixed in advance",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal. Default planner and policy of the round, 0.30 m from truth in the mission; heading not checked. v4-terrain-nav-moe-2026-12-25/results/round23/",
+      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
-      "round_runs": 1,
-      "round_passed": 1
+      "round_runs": 3,
+      "round_passed": 3
     },
     {
       "robot_id": "unitree_a1",
@@ -5386,18 +5384,17 @@
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
       "last_tested": "2027-01-01",
-      "revision": "4a2f6261",
+      "revision": "601ff468",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/v13-failing-cells-2026-12-26/go2_amcl_nav/unitree_go2_mujoco_nav_obstacle_seed3.json",
-        "docs/status/evidence/v13-failing-cells-2026-12-26/go2_amcl_nav/source-hashes-4a2f6261.json"
+        "docs/status/evidence/v13-go2-flat-goal-stop-2027-01-01/reports/after/unitree_go2_mujoco_nav_obstacle_seed3.json",
+        "docs/status/evidence/v13-go2-flat-goal-stop-2027-01-01/reports/after/source-hashes-601ff468.json"
       ],
       "limitations": [
-        "Six seeds on Gazebo, three on MuJoCo; flat floor",
-        "The final heading is not scored",
+        "3 seeds with goals fixed in advance",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
       "round_runs": 3,
       "round_passed": 3

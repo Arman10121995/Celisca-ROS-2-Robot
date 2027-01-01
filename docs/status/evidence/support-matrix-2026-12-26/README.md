@@ -1,7 +1,7 @@
 # R9.3: support matrix, December 26
 
 The [matrix](support-matrix-current.md) now covers **682 cells** (robot, map,
-simulator and task) from 2,032 evidence records. The December 8 matrix had
+simulator and task) from 2,049 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |

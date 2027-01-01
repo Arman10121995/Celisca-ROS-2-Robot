@@ -1508,7 +1508,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **Have:** seven [measured comparison tutorials](docs/tutorials/README.md#measured-comparisons)
   covering simulator missions, recorded simulator streams and controlled
   offline inputs. The December 26 [support matrix](docs/status/evidence/support-matrix-2026-12-26/README.md)
-  has 2,032 evidence records and 682 cells: 643 passed, 12 mixed, 26 failed
+  has 2,049 evidence records and 682 cells: 643 passed, 12 mixed, 26 failed
   and 1 not tested. It counts every run of a cell's newest round. Since January 1 it also
   holds the repeated arm moves, mobile fetches and walking-gait terrain runs.
 - **2026-12-19 (implemented, experimental):** one experiment manifest for
