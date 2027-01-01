@@ -6,6 +6,8 @@ OUT=/workspace/molar/robot_lab_runtime/r12-sidestep-20270101; mkdir -p "$OUT/aft
 source /opt/ros/humble/setup.bash; source scripts/ssd_env.sh >/dev/null 2>&1; source install/setup.bash; export ROS_DOMAIN_ID=117
 exec 9>/workspace/molar/robot_lab_runtime/physics-qualification.lock; flock 9
 note() { echo "$* $(date -Is)" >> "$OUT/progress.txt"; }
+FEET=/workspace/molar/robot_lab_runtime/r12-heightfield-feet-20270101
+/usr/bin/grep -q ALLDONE "$FEET/progress.txt" || { note "HEIGHTFIELD ROUND IS NOT COMPLETE"; exit 1; }
 colcon build --symlink-install --packages-select robot_lab_controller --cmake-args -DBUILD_TESTING=ON > "$OUT/build.log" 2>&1 9>&- || { note "BUILD FAILED"; exit 1; }
 ctest --test-dir build/robot_lab_controller -R "sidestep|closest_approach|goal_latch|goal_poses" --output-on-failure > "$OUT/ctest.txt" 2>&1 9>&- \
   || { note "TESTS FAILED"; exit 1; }
@@ -20,4 +22,6 @@ while read -r simulator robot map seed ax ay bx by; do
     > "$OUT/after/$name.txt" 2>&1 < /dev/null 9>&-
   note "after $name exit=$?"
 done < $E/cells.txt
+# The setting waits for the verdict, so the rounds behind this one run without it.
+git apply -R $E/sidestep.patch || note "PATCH NOT REMOVED"
 note ALLDONE

@@ -78,8 +78,12 @@ the earlier rounds, so each has a recorded run to compare with: the same checker
 
 | Missions | Compared with |
 |---|---|
-| Hills on MuJoCo and Gazebo | goal-arrival round, corrected version |
+| Hills on Gazebo | goal-arrival round, corrected version |
+| Hills on MuJoCo | [heightfield round](../r12-heightfield-feet-2027-01-01/README.md), which corrects how feet stand on MuJoCo's hills |
 | Hills on Isaac | [terrain friction round](../r12-isaac-terrain-friction-2027-01-01/README.md), with friction |
+
+The MuJoCo row changed on January 1, before any sidestep mission ran: the ground there is corrected first. The numbers
+below are from the rounds before that correction. The results will give the new baseline.
 
 The recorded runs pass 32 of the 37. All five misses are robots that reached the second goal by their own estimate and
 stood 0.252–0.328 m from it:
