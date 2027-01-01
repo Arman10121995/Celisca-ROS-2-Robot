@@ -2027,7 +2027,7 @@ G1 none; 15 in a first round whose cut clock stamps made the policy miss a fifth
 stays on offer. On the hills it still drifts while it turns at the goal. The trainer has the same contacts behind
 `--sticking-contacts` (off by default). MuJoCo's hills also pushed deeply pressed feet sideways;
 [that is corrected](docs/status/evidence/r12-heightfield-feet-2027-01-01/README.md) in the trainer and, for these four robots, in the
-launch, with the 26 hill missions queued again. At 0.4 m/s the B2 walks 0.26–0.30 m/s on
+launch: 23 of the 26 hill missions pass with it, 24 before. At 0.4 m/s the B2 walks 0.26–0.30 m/s on
 the flat and stood still down a 20° plane; at the 0.5 m/s of its missions it walks about 0.4 m/s.
 
 - **State:** partial · **Priority:** I13

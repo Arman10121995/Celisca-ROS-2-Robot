@@ -1,7 +1,7 @@
 # Feet sink sideways into MuJoCo's hills (January 1, 2027)
 
-**Status: cause found, corrected in the trainer and in the MuJoCo bridge for walking policies; the missions with the
-correction are queued. Policies whose feet press deep into the ground get stuck; the four deployed policies hardly do.**
+**Status: cause found, corrected in the trainer and in the MuJoCo bridge for walking policies. With the
+correction 23 of 26 hill missions pass (24 before it), none with a fall. Policies whose feet press deep into the ground get stuck; the four deployed policies hardly do.**
 
 ## What is wrong
 
@@ -100,7 +100,26 @@ are therefore not limited by how the policy follows commands.
 
 ### Rule 2: missions
 
-Pending.
+January 1, 2027. All 26 missions ran once ([after/](after/)). Before: the newest runs on the faulty ground, the G1's from the
+[foot creep round](../r12-mujoco-foot-creep-2026-12-31/README.md), the others from the [goal arrival
+round](../r12-goal-arrival-2027-01-01/README.md).
+
+| Robot | Before, passed | Corrected ground, passed | Error at goal B, median, before / corrected |
+|---|---|---|---|
+| A1 | 5 of 6 | 4 of 6 | 0.19 / 0.16 m |
+| B2 | 3 of 3 | 3 of 3 | 0.08 / 0.06 m |
+| G1 | 5 of 6 | 5 of 6 | 0.18 / 0.16 m |
+| Go2 | 11 of 11 | 11 of 11 | 0.18 / 0.14 m |
+| **All** | **24 of 26** | **23 of 26** | |
+
+- **No robot fell** (`falls.py`; largest tilt 22°, the slope included).
+- **The two A1 misses** (15° map pair 3, 25° map pair 2) are route stops, not ground faults. Near goal B Nav2 reports
+  "collision ahead" 22 and 29 times and gives the goal up 0.51 and 0.42 m away. No A1 mission before had one such stop. With
+  one run per goal pair this does not show whether the correction made the A1 worse.
+- **The G1's miss** (25° map pair 1) ends 0.26 m from goal B; the limit is 0.25 m.
+- One miss of the A1 and one of the G1 from before pass now.
+
+By the rule the correction stays and these results replace the old ones.
 
 ### Rule 3: trained policies on the corrected ground
 
