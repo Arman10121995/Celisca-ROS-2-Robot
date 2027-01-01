@@ -94,6 +94,10 @@ The G1's remaining fall is within the rule (one more than on the plane, in one c
 uses ([that run](shape-go2_himloco.json): 0.96 / 0.29 / 0.84 on the plane, 0.97 / 0.23 / 0.84 with MPR, no falls). The
 row above is the default policy, `go2_moe_cts`, with its own joint gains. The verdict is the same.
 
+On corrected ground `go2_moe_cts` holds 80-99 % of every commanded speed at 0, 15 and 25 degrees, sideways at 0.2 m/s
+and turning on the spot included, with no fall in 648 runs ([tracking](rejudge/go2_moe_cts-tracking.json)). Its hill missions
+are therefore not limited by how the policy follows commands.
+
 ### Rule 2: missions
 
 Pending.
