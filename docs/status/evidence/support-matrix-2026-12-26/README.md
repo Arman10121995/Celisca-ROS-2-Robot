@@ -1,14 +1,14 @@
 # R9.3: support matrix, December 26
 
-The [matrix](support-matrix-current.md) now covers **537 cells** (robot, map,
-simulator and task) from 1,751 evidence records. The December 8 matrix had
+The [matrix](support-matrix-current.md) now covers **545 cells** (robot, map,
+simulator and task) from 1,775 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
-| Passed | 518 | Every run of the newest round passed |
-| Mixed | 9 | Some runs of the newest round passed |
-| Failed | 9 | No run of the newest round passed |
+| Passed | 521 | Every run of the newest round passed |
+| Mixed | 12 | Some runs of the newest round passed |
+| Failed | 11 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
 These counts include the repeats up to January 1. The tables below describe
@@ -39,6 +39,16 @@ closest approach at a goal, and the declared ground friction on Isaac.
 
 The G1 on `generated_hills` in MuJoCo stays at 2/3, and the Go2 on Gazebo got worse.
 Cells with fewer than all runs passed stay mixed.
+
+Eight cells are new: the four walking robots on PyBullet
+([24 missions](../r12-pybullet-clock-2027-01-01/README.md#results)).
+
+| Robot | `nav_obstacle` | `generated_hills_legged` |
+|---|---|---|
+| Go2 | 2/3 | 3/3 |
+| A1 | 3/3 | 2/3 |
+| B2 | 3/3 | 1/3 |
+| G1 | 0/3 | 0/3 |
 
 ## Changes on December 31
 

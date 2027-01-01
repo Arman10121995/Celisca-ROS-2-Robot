@@ -543,6 +543,14 @@ Unlisted combinations are untested. No row establishes full mission support.
 | asset_halodi_eve_r3_drive | nav_obstacle | pybullet | navigation_mission /  | passed_screen | 3/3 |
 | asset_halodi_eve_r3_drive | nav_empty | isaac | drive /  | passed_screen | 1/1 |
 | asset_halodi_eve_r3_drive | nav_obstacle | isaac | navigation_mission /  | passed_screen | 3/3 |
+| unitree_a1 | generated_hills_legged | pybullet | navigation_mission /  | mixed_screen | 2/3 |
+| unitree_a1 | nav_obstacle | pybullet | navigation_mission /  | passed_screen | 3/3 |
+| unitree_b2 | generated_hills_legged | pybullet | navigation_mission /  | mixed_screen | 1/3 |
+| unitree_b2 | nav_obstacle | pybullet | navigation_mission /  | passed_screen | 3/3 |
+| unitree_g1_29dof | generated_hills_legged | pybullet | navigation_mission /  | failed_screen | 0/3 |
+| unitree_g1_29dof | nav_obstacle | pybullet | navigation_mission /  | failed_screen | 0/3 |
+| unitree_go2 | generated_hills_legged | pybullet | navigation_mission /  | passed_screen | 3/3 |
+| unitree_go2 | nav_obstacle | pybullet | navigation_mission /  | mixed_screen | 2/3 |
 
 Full release blockers:
 

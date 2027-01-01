@@ -1,6 +1,6 @@
 schema_version: 1
 date: '2027-01-01'
-scope: "Hill missions of the A1, B2, Go2 and G1 with the settings installed on January 1, 2027"
+scope: "Legged walking policies on PyBullet with rounded clock stamps, second round"
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
 - robot_id: four_wheel_steer_car
@@ -29891,3 +29891,411 @@ records:
   limitations:
   - 3 seeds with goals fixed in advance
   - Run on December 31 with the later committed contact setting as a local patch
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_a1_pybullet_generated_hills_legged_seed1.json
+  sha256: 5a34ee2d1a7739d95f89975428e7b6f938bd7122d733a891f2b9abbf8dff932d
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9.json
+  source_hashes_sha256: 115fc7954f8b18508af76c6d5bbe297f7618871e9d2359547d2aa3e56033ab69
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_a1_pybullet_generated_hills_legged_seed2.json
+  sha256: 35fbebfb97693667c9190577abb6f23623f7f712ab35aa1b3ed39124424ba20b
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9.json
+  source_hashes_sha256: 115fc7954f8b18508af76c6d5bbe297f7618871e9d2359547d2aa3e56033ab69
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_a1_pybullet_generated_hills_legged_seed3.json
+  sha256: 505db19c3d11f6191c39aae96ce13cb924718795f9027220ad15f29aa59ce93e
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9.json
+  source_hashes_sha256: 115fc7954f8b18508af76c6d5bbe297f7618871e9d2359547d2aa3e56033ab69
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_a1
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_a1_pybullet_nav_obstacle_seed1.json
+  sha256: ac0a2be59b06e1a35814ebc74a747f32d99ac54309646a43a31065afb936cd63
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9.json
+  source_hashes_sha256: 115fc7954f8b18508af76c6d5bbe297f7618871e9d2359547d2aa3e56033ab69
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_a1
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_a1_pybullet_nav_obstacle_seed2.json
+  sha256: 13328ca9722503e2c734074d5b998593e8125c9b82fb36d9f6d208cf6b886aa1
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9.json
+  source_hashes_sha256: 115fc7954f8b18508af76c6d5bbe297f7618871e9d2359547d2aa3e56033ab69
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_a1
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_a1_pybullet_nav_obstacle_seed3.json
+  sha256: 38efa2908e6a2f3fe9da7a4ba24d5615afd200d0cf2d7fb7f8c9cd9e31b4cbfd
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9.json
+  source_hashes_sha256: 115fc7954f8b18508af76c6d5bbe297f7618871e9d2359547d2aa3e56033ab69
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_b2_pybullet_generated_hills_legged_seed1.json
+  sha256: 02f35ab468444a795c7dc84645d08ba8af1babfdf299b64b92ccf555a45be090
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-90f7e11d.json
+  source_hashes_sha256: 90f7e11d9f997f6f2d183e450fc3b211996f9965e3e5731b07d46cb4f7739547
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_b2_pybullet_generated_hills_legged_seed2.json
+  sha256: 441e52fb3c5d4e52200aa6e686f9b070e952a693852eed153342c7d3dd233c35
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-90f7e11d.json
+  source_hashes_sha256: 90f7e11d9f997f6f2d183e450fc3b211996f9965e3e5731b07d46cb4f7739547
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_b2_pybullet_generated_hills_legged_seed3.json
+  sha256: 5677a5a3a78a05b0978d9f07c04633a011ae423ba64d839755d5a8676a87a1fc
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-90f7e11d.json
+  source_hashes_sha256: 90f7e11d9f997f6f2d183e450fc3b211996f9965e3e5731b07d46cb4f7739547
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_b2_pybullet_nav_obstacle_seed1.json
+  sha256: df36901d5b08a637fa231beaab44a45c9e065dd15ff11928afbc65397c94e720
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-90f7e11d.json
+  source_hashes_sha256: 90f7e11d9f997f6f2d183e450fc3b211996f9965e3e5731b07d46cb4f7739547
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_b2_pybullet_nav_obstacle_seed2.json
+  sha256: d16b21c338b7e55a5a596de49503e179e9af17e8da513fe13861fff0b4d2c3c1
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-90f7e11d.json
+  source_hashes_sha256: 90f7e11d9f997f6f2d183e450fc3b211996f9965e3e5731b07d46cb4f7739547
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_b2_pybullet_nav_obstacle_seed3.json
+  sha256: 3907d09928d20fc53d9278c2a040cd850c5b081d82aa755f4fc50f53a6d2bddd
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-90f7e11d.json
+  source_hashes_sha256: 90f7e11d9f997f6f2d183e450fc3b211996f9965e3e5731b07d46cb4f7739547
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_g1_29dof_pybullet_generated_hills_legged_seed1.json
+  sha256: 1f4005ff4d6f290faeafa29dcd95344a5050086a4561269a9ebcf7b07f8c0004
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-9c22ae3a.json
+  source_hashes_sha256: 9c22ae3a2c6e4ab7e94e7a5dd4556c3a3507f2943fe3dedf5a9a154d6ad7bbc8
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_g1_29dof_pybullet_generated_hills_legged_seed2.json
+  sha256: c98b93244408cbb66ecd1cf8d075bb94c2aa20eab0404045b0cfa3d565b331ad
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-9c22ae3a.json
+  source_hashes_sha256: 9c22ae3a2c6e4ab7e94e7a5dd4556c3a3507f2943fe3dedf5a9a154d6ad7bbc8
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_g1_29dof_pybullet_generated_hills_legged_seed3.json
+  sha256: 9def1a570b0b2068bf73863d5786ee2bf9acb5f8442b6f6541dc577afaa175d7
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-9c22ae3a.json
+  source_hashes_sha256: 9c22ae3a2c6e4ab7e94e7a5dd4556c3a3507f2943fe3dedf5a9a154d6ad7bbc8
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_g1_29dof
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_g1_29dof_pybullet_nav_obstacle_seed1.json
+  sha256: 99650dd0a3cd3920920f8941a3d862935a4a2bc6c96c3af0b42b3cf7271216ce
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-9c22ae3a.json
+  source_hashes_sha256: 9c22ae3a2c6e4ab7e94e7a5dd4556c3a3507f2943fe3dedf5a9a154d6ad7bbc8
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_g1_29dof
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_g1_29dof_pybullet_nav_obstacle_seed2.json
+  sha256: c79d0d171ea79508982b8590b83d3637bed757a9c9c9d509363a96c55fcb0781
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-9c22ae3a.json
+  source_hashes_sha256: 9c22ae3a2c6e4ab7e94e7a5dd4556c3a3507f2943fe3dedf5a9a154d6ad7bbc8
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_g1_29dof
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_g1_29dof_pybullet_nav_obstacle_seed3.json
+  sha256: 70cf2c166d297bc9a9047d46b00f52fbcb11a252a20b49c7be91bad006560614
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-9c22ae3a.json
+  source_hashes_sha256: 9c22ae3a2c6e4ab7e94e7a5dd4556c3a3507f2943fe3dedf5a9a154d6ad7bbc8
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_go2_pybullet_generated_hills_legged_seed1.json
+  sha256: 808dd6f73533d0be545c9460e22caf82ba641117dd0bc0dbfcda8a123f5c3bf7
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-475ec6d9.json
+  source_hashes_sha256: 475ec6d9b41e95edc709266ec147b50edab27bdcde730a3e82cecf08ec1a2a91
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_go2_pybullet_generated_hills_legged_seed2.json
+  sha256: 24ab2b620e33f6f49dc8575022ab7dc09938ab1aaa1a1de27ce48a99691aa7e3
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-475ec6d9.json
+  source_hashes_sha256: 475ec6d9b41e95edc709266ec147b50edab27bdcde730a3e82cecf08ec1a2a91
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_go2_pybullet_generated_hills_legged_seed3.json
+  sha256: bd34e43e5728f93478eac941eb388e0dbf94820031e3d6530da70dcfdf41a463
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-475ec6d9.json
+  source_hashes_sha256: 475ec6d9b41e95edc709266ec147b50edab27bdcde730a3e82cecf08ec1a2a91
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_go2_pybullet_nav_obstacle_seed1.json
+  sha256: 0d6b4bb386ba0d8126b87660931a8add827efc846aada1d8048a684ae8b8b53c
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-475ec6d9.json
+  source_hashes_sha256: 475ec6d9b41e95edc709266ec147b50edab27bdcde730a3e82cecf08ec1a2a91
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_go2_pybullet_nav_obstacle_seed2.json
+  sha256: 598ef59a42a2dee0b615ba7f80f1ef976cb4ff57d7b9b1980f40f887efbb6d63
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-475ec6d9.json
+  source_hashes_sha256: 475ec6d9b41e95edc709266ec147b50edab27bdcde730a3e82cecf08ec1a2a91
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 38999d5a9a10686c39eb1483f598fc34056046a9
+  report: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_go2_pybullet_nav_obstacle_seed3.json
+  sha256: be5c58c6856016ae98a47383f917cf382772c9d0cadeec9b06cf29f600381125
+  source_hashes: docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-475ec6d9.json
+  source_hashes_sha256: 475ec6d9b41e95edc709266ec147b50edab27bdcde730a3e82cecf08ec1a2a91
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
