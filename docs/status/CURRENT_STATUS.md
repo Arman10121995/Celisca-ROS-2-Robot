@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+January 1 Claude: **R12 the A1's aborted hill mission was a fall.** It tipped over while turning across a slope of
+about 20°, the only fall in the 60 missions of the foot-contact round. The cause is not known. Navigation kept
+commanding the fallen robot for about 100 s
+([results](evidence/r12-mujoco-foot-creep-2026-12-31/README.md#results-of-the-round)).
+
 January 1 Claude: **V13 Husky passes 6 of 6 missions on Gazebo.** With a sideways wheel slip of 0.001 it turns about its own centre, and its goal errors are at most 0.126 m. Without the slip it failed all 12 missions. Husky now passes `nav_obstacle` on all four simulators; the support matrix has 512 of 537 cells passing ([results](evidence/v13-failing-cells-2026-12-26/README.md#husky-on-gazebo-turns-about-the-wrong-point)).
 
 January 1 Claude: **R12/V13 why three dogs still stop too far from their hill goal is known, and a fix is queued.** The

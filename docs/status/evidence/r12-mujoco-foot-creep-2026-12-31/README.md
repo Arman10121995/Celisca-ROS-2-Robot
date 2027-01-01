@@ -105,12 +105,20 @@ Hill missions that pass:
 | Robot | Missions | Before | After | Still failing after (error at the missed goal) |
 |---|---:|---:|---:|---|
 | Go2 | 11 | 8 | 10 | `hills_legged` seed 2 (0.274 m) |
-| A1 | 6 | 2 | 4 | `hills_legged` seed 2 (0.267 m), seed 3 (aborted) |
+| A1 | 6 | 2 | 4 | `hills_legged` seed 2 (0.267 m), seed 3 (fell) |
 | B2 | 3 | 1 | 2 | `hills_legged` seed 2 (0.270 m) |
 | G1 | 6 | 4 | 5 | `hills` seed 2 (0.253 m) |
 | **Total** | **26** | **15** | **21** | |
 
 Rules 1 and 2 are met: the total rises and no robot passes fewer.
+
+The A1's seed 3 was a fall, not a navigation error. Just after the first goal it
+turned at 0.8–0.9 rad/s while walking at 0.3–0.4 m/s across a slope of about 20°,
+tipped over and rolled 1.8 m downhill onto its back. The walking controller
+stopped the legs, as it should, but Navigation kept commanding the fallen robot
+for about 100 s before it gave up. [falls.py](falls.py) finds the moment a robot
+tips past 60° in a mission recording. This is the only fall in the 60 missions of
+the two halves. What tipped it is not known.
 
 Other checks:
 

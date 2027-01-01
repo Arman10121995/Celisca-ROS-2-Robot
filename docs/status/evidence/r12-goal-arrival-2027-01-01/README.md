@@ -4,7 +4,7 @@
 
 With [stiffer foot contacts on MuJoCo](../r12-mujoco-foot-creep-2026-12-31/README.md) 21 of 26 hill missions stop
 within 0.25 m of both goals. Four of the five misses are dogs at the second goal, which lies beside an obstacle. One
-of them (A1, seed 3) aborted 3.9 m away and is a different problem. The other three walked to the goal with a good
+of them (A1, seed 3) [fell on a slope](../r12-mujoco-foot-creep-2026-12-31/README.md#results-of-the-round) 3.9 m away, a different problem. The other three walked to the goal with a good
 position estimate and stopped too early.
 
 ## Cause
