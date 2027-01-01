@@ -1,5 +1,11 @@
 # Current Robot Lab status
 
+January 1 Claude: **R12/V13 why three dogs still stop too far from their hill goal is known, and a fix is queued.** The
+planner may end a path 0.10 m from a goal with little room, and the goal checker stops the robot 0.15 m before that
+end, so together they use up the whole 0.25 m. The fix lets the Go2, A1 and B2 walk on inside the tolerance to their
+closest approach. 41 missions on MuJoCo, Gazebo and Isaac, each before and after, will decide whether it stays
+([cause and rules](evidence/r12-goal-arrival-2027-01-01/README.md)).
+
 January 1 Claude: **R12/V13 stiffer foot contacts on MuJoCo pass 21 of 26 hill missions instead of 15.** No robot
 passes fewer. Two other checks were lost: the B2's flat mission (0.296 m from its goal) and the G1's get-up from its
 front. Both are queued three times with each setting; a robot that does worse keeps the old contacts

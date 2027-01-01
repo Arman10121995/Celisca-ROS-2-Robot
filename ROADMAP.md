@@ -2003,7 +2003,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 **December 31:** the feet of walking robots creep downhill on MuJoCo with its default
 contacts. [Measurement, patch and rules](docs/status/evidence/r12-mujoco-foot-creep-2026-12-31/README.md);
 with stiffer contacts 21 of 26 hill missions pass instead of 15. Two other checks were lost (the B2's flat
-mission and the G1's get-up from its front) and are queued again with both settings. The trainer has the same contacts behind
+mission and the G1's get-up from its front) and are queued again with both settings. **January 1:** three of the
+five hill misses left are dogs that stop early: the planner ends the path up to 0.10 m from the goal and the goal
+checker stops the robot 0.15 m before that end. A checker that lets them walk on to their closest approach is written;
+[its 41 missions, before and after, are queued](docs/status/evidence/r12-goal-arrival-2027-01-01/README.md). The trainer has the same contacts behind
 `--sticking-contacts` (off by default, no policy trained with it yet). At 0.4 m/s the B2 walks 0.26–0.30 m/s on
 the flat and stood still down a 20° plane; at the 0.5 m/s of its missions it walks about 0.4 m/s.
 

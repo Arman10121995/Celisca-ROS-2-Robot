@@ -74,7 +74,8 @@ public:
   {
     geometry_msgs::msg::Pose pose_tolerance;
     geometry_msgs::msg::Twist vel_tolerance;
-    if (!goal_checker || global_plan_.poses.empty() ||
+    // A robot that does not turn to the goal heading has nothing to latch.
+    if (!use_rotate_to_heading_ || !goal_checker || global_plan_.poses.empty() ||
       !goal_checker->getTolerances(pose_tolerance, vel_tolerance))
     {
       return Base::computeVelocityCommands(pose, velocity, goal_checker);

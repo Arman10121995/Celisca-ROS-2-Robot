@@ -37,6 +37,12 @@ ament_target_dependencies(any_pose_planner nav2_core nav2_costmap_2d nav2_util p
 pluginlib_export_plugin_description_file(nav2_core any_pose_planner_plugin.xml)
 install(TARGETS any_pose_planner LIBRARY DESTINATION lib)
 
+add_library(closest_approach_goal_checker SHARED src/closest_approach_goal_checker.cpp)
+target_include_directories(closest_approach_goal_checker PRIVATE include)
+ament_target_dependencies(closest_approach_goal_checker nav2_core nav2_costmap_2d nav2_util pluginlib)
+pluginlib_export_plugin_description_file(nav2_core closest_approach_goal_checker_plugin.xml)
+install(TARGETS closest_approach_goal_checker LIBRARY DESTINATION lib)
+
 include_directories(include)
 include_directories(${EIGEN3_INCLUDE_DIR})
 
@@ -85,6 +91,8 @@ if(BUILD_TESTING)
   target_include_directories(goal_latch_test PRIVATE include)
   ament_add_gtest(goal_poses_test test/test_goal_poses.cpp)
   target_include_directories(goal_poses_test PRIVATE include)
+  ament_add_gtest(closest_approach_test test/test_closest_approach.cpp)
+  target_include_directories(closest_approach_test PRIVATE include)
   # This host's user site carries an anyio pytest plugin that needs a newer
   # pytest than Humble's, so `python3 -m pytest --version` failed and ament
   # silently registered none of these tests.  None of them uses an

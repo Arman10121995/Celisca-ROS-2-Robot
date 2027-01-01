@@ -1,0 +1,7 @@
+<library path="closest_approach_goal_checker">
+  <class name="robot_lab_controller::ClosestApproachGoalChecker"
+         type="robot_lab_controller::ClosestApproachGoalChecker"
+         base_class_type="nav2_core::GoalChecker">
+    <description>Position goals for a robot that turns only while moving: reached at the closest approach inside the XY tolerance, not at its edge.</description>
+  </class>
+</library>

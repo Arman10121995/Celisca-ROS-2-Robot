@@ -1,0 +1,33 @@
+--- a/src/robot_lab_navigation/launch/navigation.launch.py
++++ b/src/robot_lab_navigation/launch/navigation.launch.py
+@@ -162,6 +162,9 @@
+     },
+ }
+ 
++CLOSEST_APPROACH_PLUGIN = "robot_lab_controller::ClosestApproachGoalChecker"
++
++
+ # What a robot that turns only while moving forward (motion_model:=
+ # forward_arc) changes.  Go2 himloco does not turn on the spot in MuJoCo or
+ # Gazebo and does not walk slowly backwards; on grid plans Regulated Pure
+@@ -204,6 +207,9 @@
+             "FollowPath.lookahead_dist": lookahead,
+             "FollowPath.min_lookahead_dist": round(0.7 * lookahead, 3),
+             "FollowPath.max_lookahead_dist": round(1.6 * lookahead, 3),
++            # Walk on inside the tolerance to the path's end: stopping at its
++            # edge added 0.15 m to the planner's goal shift (2026-12-31).
++            "general_goal_checker.plugin": CLOSEST_APPROACH_PLUGIN,
+             "general_goal_checker.yaw_goal_tolerance": 6.3,
+         },
+     }
+--- a/src/robot_lab_bringup/test/test_legged_navigation_launch.py
++++ b/src/robot_lab_bringup/test/test_legged_navigation_launch.py
+@@ -223,6 +223,8 @@
+     follow = navigation._motion_model_overrides('controller_server', 'forward_arc', planner, 0.4)[0]
+     assert follow['FollowPath.use_rotate_to_heading'] is False
+     assert follow['FollowPath.allow_reversing'] is False
++    # The goal is reached at the closest approach, not at the tolerance's edge.
++    assert follow['general_goal_checker.plugin'] == 'robot_lab_controller::ClosestApproachGoalChecker'
+ 
+ 
+     # A turn-in-place base keeps the forward search but with a tight radius.
