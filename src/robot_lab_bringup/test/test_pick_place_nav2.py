@@ -2137,3 +2137,59 @@ def test_slow_gazebo_hold_collects_pairs_without_advancing_or_closing(pick_place
     result = node._check_grasp_alignment(task, 'down_to_grasp', None)
     assert result['passed'] and result['alignment_pair_ages_s'][0] == [.8, .8]
     node._send.assert_not_called()
+
+
+def test_tiago_room_laser_refits_selected_edge_and_rejects_stale_scans(pick_place, monkeypatch):
+    from robot_lab_utils import table_docking
+
+    node = object.__new__(pick_place.PickPlace)
+    node.room_laser = True
+    node.dock_mount = ((.202, 0., .0945), (1., 0., 0., 0.))
+    node.dock_base_z = dict(pick=0., place=0.)
+    node.dock_tolerance = node.dock_yaw_tolerance = .03
+    node.base_twist = (0., 0.)
+    node.base_pose = (.801, .002, -.0001, .001)
+    node._drive_clock = lambda: 10.
+    node.supports = {'pickup': Mock(), 'delivery': Mock()}
+    task = dict(table='pickup', support='delivery', plan={'pose_sources': {}},
+                last_table_dock=dict(support='pickup', stamp=9.9, x=.83, y=0., yaw=0.))
+    monkeypatch.setattr(pick_place, '_now', lambda: 22.)
+    fit = Mock(return_value=dict(pose=[.8, .0, .0], beams=210))
+    monkeypatch.setattr(table_docking, 'table_pose', fit)
+    scan = Mock()
+    for stamp, received in [(9.8, 22.), (10., 19.), (10.2, 22.)]:
+        node.dock_scan = (scan, stamp, received)
+        with pytest.raises(ValueError, match='stale'):
+            node._room_dock_base(task, 'pick')
+    node.dock_scan = (scan, 10., 21.9)
+    with pytest.raises(ValueError, match='selected table'):
+        node._room_dock_base(task, 'place')
+    fit.assert_not_called()
+    assert node._room_dock_base(task, 'pick') == (.8, 0., 0., 0.)
+    fit.assert_called_once_with(scan, node.dock_mount, node.supports['pickup'], task['last_table_dock'],
+                                require_frontal=True)
+    assert task['plan']['pick_edge_fit']['beams'] == 210
+    node.base_pose = (.705, .002, -.0001, .001)
+    with pytest.raises(ValueError, match='disagrees'):
+        node._room_dock_base(task, 'pick')
+
+
+def test_room_laser_differential_dock_turns_without_strafing(pick_place, monkeypatch):
+    node = object.__new__(pick_place.PickPlace)
+    node.room_laser = True
+    node.dock_tolerance = .03
+    node.base_pose, node.base_at = (.83, 0., 0., 0.), 10.
+    node.base_twist, node.state = (0., 0.), {}
+    node.drive_obstacles, node.mobile = [], {'nav_table_laser': 'base_laser_link', 'base_radius': .35}
+    node._twist = Mock()
+    node._approach_pose = Mock(return_value=(.83, 0., 0.))
+    node._table_alignment = Mock(return_value=(.78, .02, 0.))
+    node._drive_clock = lambda: 10.
+    monkeypatch.setattr(pick_place, '_now', lambda: 10.)
+    task = dict(interlock={'drive_ticks': 0}, log=[], transit='nav2', table='pickup')
+    goal = dict(x=.83, y=0., yaw=0.)
+    phase = dict(name='to_object', started=9., waypoints=[goal], waypoint=0)
+    node._drive(task, phase)
+    assert node._twist.call_args.args[1] < 0.
+    assert not node._twist.call_args.kwargs.get('vy')
+    assert phase['precision_dock'] == goal

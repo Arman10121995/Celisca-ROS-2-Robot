@@ -336,6 +336,7 @@ class PickPlace(Node):
     close_max_deflection = None
     object_closure = None
     dock_base_z = None
+    room_laser = False
 
     def __init__(self):
         super().__init__('urdf_pick_place')
@@ -409,6 +410,7 @@ class PickPlace(Node):
                 for name, value in self.close_preloads.items()):
             raise ValueError('Closure force must reach the configured pre-lift pad load')
         self.base = tuple(float(self.get_parameter(k).value) for k in ('base_x', 'base_y', 'base_z', 'base_yaw'))
+        self.room_laser = os.environ.get('ROBOT_LAB_TIAGO_TABLE_LASER') == '1'
         self.object_shapes = {}
         self.object_collision_frames = {}
         self.supports, self.object_sizes = self._world_boxes()
@@ -427,6 +429,12 @@ class PickPlace(Node):
         if self.mobile and Path(self.get_parameter('world_path').value or '').stem in self.mobile.get('fixed_base_maps', ()):
             # A map laid out for the arm alone (Stretch 3: stretch_side_reach) keeps the fixed-base pick.
             self.mobile = None
+        if self.room_laser:
+            if (not self.mobile or self.spec.tool_body != 'arm_7_link'
+                    or Path(self.get_parameter('world_path').value).stem != 'mobile_fetch_lab_rooms'
+                    or self.get_parameter('rgbd_simulator').value != 'mujoco'):
+                raise ValueError('Experimental TIAGo laser docking requires the MuJoCo two-room lab')
+            self.mobile.update(nav_table_laser='base_laser_link', dock_base_z_m={'pick': 0., 'place': 0.})
         self.dock_base_z = (self.mobile or {}).get('dock_base_z_m')
         if self.dock_base_z is not None and (
                 not isinstance(self.dock_base_z, dict) or set(self.dock_base_z) != {'pick', 'place'}
@@ -542,6 +550,7 @@ class PickPlace(Node):
         from robot_lab_mujoco.arm_pick_place import Box, CompoundPayload, MeshObstacle
         from robot_lab_utils.sdf_world import extract_dynamic_bodies, extract_static_shapes, uri_resolver
         path = self.get_parameter('world_path').value
+        self.authored_payloads = {}
         self.arm_obstacles = []
         self.drive_obstacles = []
         self.drive_terrain = []
@@ -596,6 +605,10 @@ class PickPlace(Node):
             else:
                 continue
             self.object_collision_frames[name] = (shape['position'], shape['orientation'])
+            if self.room_laser:
+                from robot_lab_utils.sdf_world import compose
+                xyz, quat = compose((body['position'], body['orientation']), self.object_collision_frames[name])
+                self.authored_payloads[name] = [*xyz, *quat]
         shapes, skipped = extract_static_shapes(path, resolve, collision_only=True, exclude_dynamic=True,
                                                 exclude_dynamic_meshes=True)
         collision_errors = ('unresolved mesh ', 'unresolved heightmap ') if config.get('mobile') else ('unresolved mesh ',)
@@ -1108,6 +1121,13 @@ class PickPlace(Node):
             raise ValueError('Nav2 is still starting; wait until its navigation nodes are active')
         task['transit'] = 'nav2' if nav2 else 'straight'
         task['plan']['transit'] = task['transit']
+        if self.room_laser:
+            if not nav2 or pose_source != 'rgbd' or self.workcell_rgbd or name not in self.authored_payloads:
+                raise ValueError('TIAGo table laser requires Nav2 and the head camera on a mapped payload')
+            expected = self._table_under(name, self.authored_payloads[name])
+            if expected is None or expected.name != table.name:
+                raise ValueError('Pickup support disagrees with the map')
+            task['mapped_pickup'] = self.authored_payloads[name][:2]
         survey = nav2 and self.mobile.get('nav_table_laser') and pose_source == 'rgbd' and self.workcell_rgbd
         if not survey:
             self._plan_stops(task)
@@ -1121,6 +1141,8 @@ class PickPlace(Node):
                 navigation='truth: the object table and standoff',
                 grasp='rgbd: overhead pickup camera estimate' if self.workcell_rgbd else 'rgbd: head camera estimate',
                 place='rgbd: grasp-time object offset carried by the measured arm', judged_by='truth')
+            if self.room_laser:
+                task['plan']['pose_sources']['navigation'] = 'mapped pickup, map TF and measured table edges'
             if survey:
                 task['phases'].insert(0, dict(kind='look', name='survey', camera='pickup'))
                 task['plan']['pose_sources']['navigation'] = 'rgbd: overhead survey and localized base'
@@ -1174,7 +1196,10 @@ class PickPlace(Node):
             if not 0. < reach <= self.mobile['reach']:
                 raise ValueError('Nav2 pickup distance must be positive and within the nominal reach')
         start = task.get('approach_start', self.base_pose)
-        location = task['survey']['position'] if 'survey' in task else self.truth[task['object']]
+        if 'mapped_pickup' in task:
+            location = task['mapped_pickup']
+        else:
+            location = task['survey']['position'] if 'survey' in task else self.truth[task['object']]
         x, y, yaw, depth = standoff(table, location[:2], reach, start[:2])
         if depth > self.mobile['max_depth']:
             raise ValueError('object %.2f m inside the table edge; out of reach (%.2f m)' % (depth, self.mobile['max_depth']))
@@ -1580,7 +1605,7 @@ class PickPlace(Node):
             if not self.base_frame or self.base_pose is None or _now() - self.base_at > STATE_STALE:
                 raise ValueError('no fresh base pose')
             base_frame = self.base_frame
-            x, y, z, yaw = self.base_pose
+            x, y, z, yaw = self._room_dock_base(self.task, 'pick') if self.room_laser else self.base_pose
             world_from_base[:3, :3] = Rotation.from_euler('z', yaw).as_matrix()
             world_from_base[:3, 3] = [x, y, z]
         # The camera and its carrier are still here, so the latest transform is the image's.
@@ -1658,6 +1683,24 @@ class PickPlace(Node):
             fit, support=task['table'], stamp=stamp))
         return base
 
+    def _room_dock_base(self, task, phase):
+        # The partition hides the other table. Refit the entire near edge
+        # while stationary instead of using the F100 two-table estimator.
+        from robot_lab_utils.table_docking import table_pose
+        dock = task.get('last_table_dock') or {}
+        support = task['table'] if phase == 'pick' else task['support']
+        if (dock.get('support') != support or self.dock_scan is None
+                or max(self.base_twist) >= STILL_SPEED):
+            raise ValueError('Need a stopped scan at the selected table')
+        scan, stamp, received = self.dock_scan
+        if (not stamp >= dock['stamp'] or not -.05 <= self._drive_clock() - stamp <= .45
+                or not 0. <= _now() - received <= 2.):
+            raise ValueError('Missing or stale stopped table scan')
+        fit = table_pose(scan, self.dock_mount, self.supports[support], dock, require_frontal=True)
+        base = self._laser_arm_base(task, phase, fit['pose'], stamp)
+        task['plan'][phase + '_edge_fit'] = dict(fit, support=support, stamp=stamp)
+        return base
+
     def _placement_base(self, task):
         """Use the stopped delivery scan for both held-object FK and arm planning."""
         dock = task.get('last_table_dock') or {}
@@ -1704,7 +1747,9 @@ class PickPlace(Node):
         measured = self.measured()
         name = task['object']
         base = self.base if not self.mobile else self.base_pose
-        if 'survey' in task:
+        if self.room_laser:
+            base = self._room_dock_base(task, phase['name'])
+        elif 'survey' in task:
             if phase['name'] == 'pick':
                 base = self._pickup_base(task)
             elif phase['name'] == 'place':
@@ -2607,7 +2652,9 @@ class PickPlace(Node):
                      and phase['waypoint'] == len(phase['waypoints'])-1)
         if precision:
             phase['precision_dock'] = target
-        if precision and (phase.get('precision_scan') or distance <= HOLONOMIC_DOCK_CAPTURE_M):
+        # TIAGo has no lateral wheel authority. Keep the final scan
+        # recheck but approach by steering and driving along the heading.
+        if precision and not self.room_laser and (phase.get('precision_scan') or distance <= HOLONOMIC_DOCK_CAPTURE_M):
             from robot_lab_mujoco.arm_pick_place import segment_clearance
 
             boxes = task.get('drive_obstacles', self.drive_obstacles)
