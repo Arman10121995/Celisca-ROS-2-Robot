@@ -843,3 +843,21 @@ slow backend still has to demonstrate a complete stop.
 As of December 30 the mobile Fetch checks passed and registered locally
 on MuJoCo, Isaac and [PyBullet](status/evidence/r36-local-arm-bench-2026-12-27/mobile-pybullet-r4.json).
 Select `asset_fetch_drive`, Display and `nav_empty` to reproduce that scope.
+
+### Mobile Fetch mapping and navigation
+
+In Launch, select the mobile Fetch variant (`asset_fetch_drive`), a simulator
+with a local drive receipt, and a map. In Advanced, select **Enable experimental
+robot workflows**. Choose Localization, SLAM, 3D SLAM or Navigation. For a first
+trial use MuJoCo and `nav_empty`. Check the generated command for
+`allow_experimental_assets:=true`. Navigation defaults to A* and regulated
+pure pursuit. A saved occupancy grid is needed for localization and navigation.
+
+The original Fetch stays display-only. The mobile variant requires the matching
+model hash and a local Display receipt on each simulator before these options
+appear. No higher mode has been qualified by the Display checks. The costmaps
+use a fixed outline extending 1.25 m ahead for the unloaded arm at Home.
+Leave the arm at Home when driving. Stop navigation before manipulating it
+and return it to Home before restarting. No carried payload is modeled in
+this footprint. Ginger's separate fixed-base profile controls the arms and
+fingers only. Its original description has no driven wheel joints.

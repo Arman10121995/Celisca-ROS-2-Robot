@@ -42,6 +42,9 @@ def installed_profiles(kind):
                     profile = dict(profile, native_arm_planning=dict(source_frame=ARM_FRAMES[name],
                         implementation_state='experimental', validation_state='pending', backend='mujoco',
                         algorithms='MoveIt KDL + OMPL RRTConnect + native position trajectory'))
+            if kind == 'robots' and name == 'asset_fetch_drive':
+                from .fetch_mobile import experimental_workflows
+                profile = experimental_workflows(profile)
             available[name] = profile
     return _apply_overlays(available, kind)
 

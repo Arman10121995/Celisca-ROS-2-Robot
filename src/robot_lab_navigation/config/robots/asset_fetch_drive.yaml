@@ -1,0 +1,58 @@
+# Mobile Fetch at the registered Home pose. The source wheels and
+# cylindrical base fit inside 0.32 m. Include the forward arm and
+# fingers out to 1.25 m. This is a fixed, unloaded travel footprint.
+# Match the 0.20 m/s and 0.40 rad/s differential-drive limits.
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      footprint: '[[1.25,0.16],[1.25,-0.16],[0.30,-0.32],[-0.32,-0.32],[-0.32,0.32],[0.30,0.32]]'
+      footprint_padding: 0.03
+      inflation_layer:
+        inflation_radius: 0.75
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      resolution: 0.025
+      footprint: '[[1.25,0.16],[1.25,-0.16],[0.30,-0.32],[-0.32,-0.32],[-0.32,0.32],[0.30,0.32]]'
+      footprint_padding: 0.03
+      inflation_layer:
+        inflation_radius: 0.75
+controller_server:
+  ros__parameters:
+    controller_frequency: 10.0
+    general_goal_checker:
+      xy_goal_tolerance: 0.07
+      yaw_goal_tolerance: 0.05
+      stateful: true
+    progress_checker:
+      required_movement_radius: 0.04
+      movement_time_allowance: 30.0
+    FollowPath:
+      desired_linear_vel: 0.2
+      lookahead_dist: 0.38
+      rotate_to_heading_angular_vel: 0.2
+      max_angular_accel: 2.0
+      min_approach_linear_velocity: 0.04
+      regulated_linear_scaling_min_speed: 0.1
+      xy_goal_tolerance: 0.07
+      trans_stopped_velocity: 0.02
+      vx_samples: 12
+      vy_samples: 1
+      vtheta_samples: 16
+      sim_time: 1.5
+      min_vel_x: -0.1
+      max_vel_x: 0.2
+      min_vel_y: 0.0
+      max_vel_y: 0.0
+      max_vel_theta: 0.4
+      max_speed_xy: 0.2
+      acc_lim_x: 0.2
+      acc_lim_y: 0.0
+      acc_lim_theta: 0.4
+      decel_lim_x: -0.2
+      decel_lim_y: 0.0
+      decel_lim_theta: -0.4
+behavior_server:
+  ros__parameters:
+    max_rotational_vel: 0.4
+    rotational_acc_lim: 0.4

@@ -383,6 +383,8 @@ def experimental_status(config, simulator, mode, world):
             prefix = 'Repeat stopped' if matches else 'Trial stopped'
             return f"Experimental · {prefix} · {row['reason']}"
     if not matches:
+        if config.get('name') == 'asset_fetch_drive' and mode != 'display':
+            return 'Experimental · Unverified on this map · Keep the Fetch arm at Home while driving'
         return 'Experimental · No matching run listed for this simulator, mode and map'
     task = next((row['task'] for row in matches if row.get('task')), None)
     return 'Experimental · Recorded run · ' + (task or 'See the robot details for scope')

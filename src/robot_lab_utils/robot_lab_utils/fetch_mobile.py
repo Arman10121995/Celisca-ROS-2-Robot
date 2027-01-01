@@ -120,3 +120,42 @@ def mobile_model(model):
         mujoco_expected_mass_kg=mass, pybullet_explicit_massless_frames=True,
         isaac_source_friction=True)
     return text, servo, drive, sensors
+
+
+def experimental_workflows(profile):
+    """Offer the lab workflow stack only for locally screened mobile Fetch plants."""
+    import hashlib
+    import json
+    from pathlib import Path
+    from .local_arm_bench import REVISION
+
+    if (profile.get('source_revision') != REVISION or not profile.get('drive_in_display')
+            or profile.get('drive', {}).get('type') != 'diff'
+            or not {'lidar_2d', 'rgbd_camera', 'imu'} <= set(profile.get('features', []))):
+        return profile
+    digest = hashlib.sha256(Path(profile['xacro']).read_bytes()).hexdigest()
+    candidates = {}
+    for screen in profile.get('runtime_screens', []):
+        backend = screen.get('backend')
+        if (backend not in ('isaac', 'mujoco', 'pybullet') or backend not in profile['supported_simulators']
+                or screen.get('mode') != 'display' or screen.get('model_sha256') != digest):
+            continue
+        for path in screen.get('reports', []):
+            try:
+                report = json.loads(Path(path).read_text())
+            except (OSError, ValueError, TypeError):
+                continue
+            if (isinstance(report, dict) and report.get('passed') is True
+                    and report.get('robot') == 'asset_fetch_drive' and report.get('simulator') == backend
+                    and report.get('mode') == 'display' and report.get('map') == 'nav_empty'
+                    and report.get('model_sha256') == digest and report.get('source_revision') == REVISION):
+                candidates[backend] = ['display', 'loc', 'slam', '3d_slam', 'nav']
+                break
+    if not candidates:
+        return profile
+    return dict(profile, experimental_modes_by_simulator=candidates,
+                supported_modes_by_simulator={sim: ['display'] for sim in profile['supported_simulators']},
+                default_algorithms=dict(global_planning='a_star_planner', local_planning='pure_pursuit'),
+                notes='Mobile Fetch. Drive and arm controls screened separately in Display. '
+                      'Experimental mapping and navigation require the arm at Home. '
+                      'Stop navigation before moving the arm. No hardware qualification.')

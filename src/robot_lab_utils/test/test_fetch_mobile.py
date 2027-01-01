@@ -85,3 +85,21 @@ def test_bullet_contact_change_preserves_only_other_backends():
     prior['supported_simulators'].pop()
     current['articulation']['joints'] = {}
     assert not compatible_profile(prior, current, 'pybullet')
+
+
+def test_fetch_workflows_are_opt_in_and_bound_to_local_display_receipts():
+    from robot_lab_utils.asset_support import experimental_asset_profile
+    from robot_lab_utils.installed_assets import installed_profiles
+    from robot_lab_utils.fetch_mobile import experimental_workflows
+
+    profile = installed_profiles('robots').get('asset_fetch_drive')
+    if not profile:
+        pytest.skip('Mobile Fetch has not been registered here')
+    assert experimental_asset_profile(profile)['supported_modes'] == ['display']
+    enabled = experimental_asset_profile(profile, True)
+    for backend in profile['supported_simulators']:
+        assert set(enabled['supported_modes_by_simulator'][backend]) == {'display', 'loc', 'slam', '3d_slam', 'nav'}
+    assert 'gazebo' not in enabled['supported_modes_by_simulator']
+    raw = {key: value for key, value in profile.items() if key != 'experimental_modes_by_simulator'}
+    changed = [dict(screen, model_sha256='0'*64) for screen in raw['runtime_screens']]
+    assert 'experimental_modes_by_simulator' not in experimental_workflows(dict(raw, runtime_screens=changed))

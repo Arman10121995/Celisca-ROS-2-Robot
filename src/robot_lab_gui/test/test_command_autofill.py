@@ -1372,3 +1372,19 @@ def test_implicit_wheels_selection_is_separate_and_clears_on_backend_change(app)
     assert not app.implicit_wheels_checkbox.grid_info()
     assert not app.implicit_wheels_var.get()
     assert flag not in app._command()
+
+
+def test_mobile_fetch_experimental_navigation_autofill(app):
+    if 'asset_fetch_drive' not in app.robot_profiles:
+        pytest.skip('Local mobile Fetch not registered')
+    app.experimental_assets_var.set(True)
+    app.robot_var.set('asset_fetch_drive')
+    app.map_var.set('nav_empty')
+    app.simulator_var.set('mujoco')
+    app.mode_var.set('nav')
+    app._update_from_selection()
+    app.update()
+    command = displayed_command(app)
+    for token in ('robot_model:=asset_fetch_drive', 'mode:=nav', 'allow_experimental_assets:=true',
+                  'localization:=amcl', 'local_planning:=pure_pursuit'):
+        assert token in command
