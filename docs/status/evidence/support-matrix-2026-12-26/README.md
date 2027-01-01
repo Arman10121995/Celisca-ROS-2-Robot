@@ -261,6 +261,9 @@ the second, with errors of 0.300 and 0.270 m.
   rounds: car controller trials, goal-latching variants, floor and map-fix
   trials, loaded-host runs, vacuum diagnosis runs and learned-detector vacuum
   missions. Their own receipts report them.
+- **Multi-leg navigation on the relief maps.** One file lists several robots,
+  and the newest repeats are summaries: [18 of the 20 acquired maps were
+  navigated](../repeats-2026-12-29/README.md).
 - **Reports the indexer cannot read:** single picks, hand rounds, stairs
   and get-up rounds, BlueROV2, and the walking-policy screens.
   Their receipts are in the [ledger](../../platform-status.yaml).
