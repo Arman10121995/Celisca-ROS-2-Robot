@@ -216,6 +216,7 @@ def test_forward_arc_navigation_plans_curves_and_never_spins():
     assert plan['GridBased.inner_plugin'] == planner
     # The shift and Smac's own stop short of a blocked pose add to the goal error.
     assert plan['GridBased.goal_shift'] + plan['GridBased.tolerance'] <= 0.15 + 1e-9
+    assert plan['GridBased.arrived_distance'] <= 0.15
     tree = os.path.join(_BRINGUP, '..', 'robot_lab_navigation', 'behavior_tree',
                         'forward_navigation_w_replanning_and_recovery.xml')
     text = open(navigation._tree_with_action_servers(tree, recovery_speed=0.4)).read()
@@ -223,6 +224,8 @@ def test_forward_arc_navigation_plans_curves_and_never_spins():
     follow = navigation._motion_model_overrides('controller_server', 'forward_arc', planner, 0.4)[0]
     assert follow['FollowPath.use_rotate_to_heading'] is False
     assert follow['FollowPath.allow_reversing'] is False
+    # The goal is reached at the closest approach, not at the tolerance's edge.
+    assert follow['general_goal_checker.plugin'] == 'robot_lab_controller::ClosestApproachGoalChecker'
 
 
     # A turn-in-place base keeps the forward search but with a tight radius.

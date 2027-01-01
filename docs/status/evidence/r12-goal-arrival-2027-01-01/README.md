@@ -1,7 +1,8 @@
 # Where the dogs stop on a hill goal (January 1, 2027)
 
-**Status: the first version passed 35 of 41 missions instead of 31, but it cost the A1 a mission on MuJoCo through
-a fault of its own. A corrected version is queued.** No committed robot setting uses either yet.
+**Status: adopted for the Go2, A1 and B2. The corrected version passed 34 of 41 missions, the old goal checker 31.**
+The three missions the Go2 lost on Gazebo passed 9 of 9 repeats with either checker, so for the Go2 on Gazebo no
+difference is shown.
 
 With [stiffer foot contacts on MuJoCo](../r12-mujoco-foot-creep-2026-12-31/README.md) 21 of 26 hill missions stop
 within 0.25 m of both goals. Four of the five misses are dogs at the second goal, which lies beside an obstacle. One
@@ -108,4 +109,49 @@ The flat missions of the Go2 and the A1 do not use this checker. The Go2's is no
 [turn-first setting](../v13-go2-turn-first-2027-01-01/README.md) may have changed by then. All other missions run with
 the same foot contacts as before.
 
-Results: pending.
+### Results
+
+January 1, 2027, the same 41 goals, one run each. "Before" is the half of the first round above.
+
+| Robot | Simulator | Missions | Before | Corrected |
+|---|---|---|---|---|
+| Go2 | Gazebo | 11 | 9 | **8** |
+| Go2 | MuJoCo | 12 | 11 | 12 |
+| A1 | MuJoCo | 7 | 6 | 6 |
+| A1 | Isaac | 3 | 0 | 1 |
+| B2 | MuJoCo | 4 | 3 | 4 |
+| B2 | Isaac | 4 | 2 | 3 |
+| **Total** | | **41** | **31** | **34** |
+
+No drive was broken off within the tolerance any more, which was the fault of the first version. The A1 and the B2
+pass as many or more on both simulators, so they keep the checker by rule 2. The Go2 on Gazebo gained two goals
+(seeds 2 and 7) and lost three (seeds 3, 6 and 8, at 0.328, 0.270 and 0.252 m), so rule 3 applies to it:
+[run_repeats.sh](run_repeats.sh) drives the three lost goals three times with each checker.
+
+Two misses on Isaac were not near ones. The A1's seed 1 ended 0.58 m away; it passes once the terrain has
+[the friction the world declares](../r12-isaac-terrain-friction-2027-01-01/README.md), which Isaac had not applied.
+The B2's seed 2 reached both goals but took 14 s to stop. That did not recur in the next run of the same goal (0.29 s),
+and its cause is not known.
+
+### Repeats of the lost goals
+
+January 1, 2027, the Go2's seeds 3, 6 and 8 on Gazebo, three runs each ([reports](reports/repeats/)):
+
+| Checker | Passed | Error at the second goal, mean | Largest |
+|---|---|---|---|
+| New | 9 of 9 | 0.159 m | 0.231 m |
+| Old | 9 of 9 | 0.186 m | 0.224 m |
+
+The new checker does not pass fewer, so by rule 3 the Go2 keeps it on Gazebo too. The losses in the 41 missions were
+scatter from run to run, and the two gains there (seeds 2 and 7) may be as well: they were not repeated. The largest
+error is no smaller with the new checker. On all robots together the gain is three missions in 41, one run each.
+
+**Decision:** `navigation.launch.py` uses the new checker, and the planner's `arrived_distance`, for every robot that
+plans forward arcs.
+
+## What is left
+
+The checker now lets the dogs walk to the nearest point of their path's end, and that point is the limit. The path
+may end 0.10 m from a goal beside an obstacle, the dogs pass its end 0.11–0.16 m to one side because they only walk
+forward and turn, and they walk on for 3–7 cm. A [sidestep to the goal](../r12-sidestep-2027-01-01/README.md) is meant
+to remove the second part.
