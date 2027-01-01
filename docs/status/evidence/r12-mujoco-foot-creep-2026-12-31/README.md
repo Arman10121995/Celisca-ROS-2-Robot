@@ -1,7 +1,8 @@
 # Feet of the walking robots creep downhill on MuJoCo (December 31, 2026)
 
-**Status: cause measured, change prepared as a patch, comparison queued.
-Nothing is changed in the package yet.**
+**Status: more hill missions pass with the change (21 of 26 instead of 15).
+Two other checks were lost and are being repeated. Nothing is committed in the
+package yet.**
 
 ## What was seen
 
@@ -96,5 +97,41 @@ Rules:
    three times with both settings; the change is dropped for that robot if it
    passes less often.
 4. All runs count, also those that fail for another reason.
+
+## Results of the round
+
+Hill missions that pass:
+
+| Robot | Missions | Before | After | Still failing after (error at the missed goal) |
+|---|---:|---:|---:|---|
+| Go2 | 11 | 8 | 10 | `hills_legged` seed 2 (0.274 m) |
+| A1 | 6 | 2 | 4 | `hills_legged` seed 2 (0.267 m), seed 3 (aborted) |
+| B2 | 3 | 1 | 2 | `hills_legged` seed 2 (0.270 m) |
+| G1 | 6 | 4 | 5 | `hills` seed 2 (0.253 m) |
+| **Total** | **26** | **15** | **21** | |
+
+Rules 1 and 2 are met: the total rises and no robot passes fewer.
+
+Other checks:
+
+- **Gained:** the A1's walking screen and the Stop tests of the Go2 and the B2
+  failed before and pass after.
+- **Unchanged:** the 18 cm stairs at all three speeds, the Go2's get-up, and the
+  G1's walking screen and Stop test pass in both halves.
+- **Lost: B2, flat mission.** It stopped 0.296 m from its second goal; before it
+  was 0.157 m. The two halves had chosen different goals, so this pair does not
+  compare the contacts alone.
+- **Lost: G1, getting up from its front.** Before it stood after 15.2 s and two
+  retries. After it was still down after eight.
+- **Not run: the Go2W's walking screen.** The screen starts robots in mode
+  `slam`, which the Go2W does not have. It failed to launch in both halves.
+
+## Repeats
+
+Rule 3 asks for three repeats of each lost check with both settings.
+[run_repeat.sh](run_repeat.sh) runs them, and the Go2W's screen in mode `loc`.
+The B2 drives to the goals of its lost run every time: (−3.325, −3.925) and
+(−7.175, −4.775). A robot that passes less often with the change keeps the old
+contacts.
 
 Results: pending.

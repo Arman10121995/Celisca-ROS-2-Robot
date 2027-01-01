@@ -50,6 +50,7 @@ def main():
     parser.add_argument('--robot', required=True)
     parser.add_argument('--simulator', required=True)
     parser.add_argument('--map', default='nav_empty')
+    parser.add_argument('--mode', default='slam', help='launch mode; the Go2W walks in loc only')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--timeout', type=float, default=600.)
     parser.add_argument('--forward', type=float, default=.3, help='forward command, m/s (a robot floor may be higher)')
@@ -60,7 +61,7 @@ def main():
     from geometry_msgs.msg import Twist
     from nav_msgs.msg import Odometry
     command = ['ros2', 'launch', 'robot_lab_bringup', 'simulated_robot.launch.py', 'robot_model:=' + args.robot,
-               'simulator:=' + args.simulator, 'mode:=slam', 'map_name:=' + args.map, 'gui:=false',
+               'simulator:=' + args.simulator, 'mode:=' + args.mode, 'map_name:=' + args.map, 'gui:=false',
                'start_rviz:=false']
     report = dict(robot=args.robot, simulator=args.simulator, map=args.map, command=command, phases=[],
                   forward=args.forward, turn=args.turn, passed=False)

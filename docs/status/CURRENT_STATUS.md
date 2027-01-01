@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+January 1 Claude: **R12/V13 stiffer foot contacts on MuJoCo pass 21 of 26 hill missions instead of 15.** No robot
+passes fewer. Two other checks were lost: the B2's flat mission (0.296 m from its goal) and the G1's get-up from its
+front. Both are queued three times with each setting; a robot that does worse keeps the old contacts
+([results](evidence/r12-mujoco-foot-creep-2026-12-31/README.md#results-of-the-round)).
+
 January 1 Claude: **R5.7 both Robotiq hands keep the softer grip on MuJoCo.** The three cases that decided the 2F-140's setting all placed 10 of 10, at most 1.1 mm and 1.1° off: the cube with two seeds and the arch with a second seed. The arch still slides up to 9 mm in the 2F-140's hand during a move; the cause is not known ([results](evidence/r57-robotiq-mujoco-grip-2026-12-31/README.md#results-january-1-2027)).
 
 January 1 Claude: **R5.7 the YuMi's camera task on Isaac is solved.** The overhead camera now reads the turn of the small cube from all its pixels instead of a few corners. All six repeat tasks placed 20 of 20 cubes, at most 1.9 mm and 1.6° off. 19 of the 20 camera rounds now pass; the 2F-140 on PyBullet is left, and its repeat is queued. On Isaac the camera still misjudged two turns by about 5°, which the closing gripper corrected ([results](evidence/r57-camera-heading-2026-12-31/README.md)).
@@ -57,7 +62,7 @@ December 31 Claude: **R5.7 the causes of the failed Panda and 2F-140 rounds are 
 - [Walking robots on MuJoCo hills](evidence/r12-mujoco-foot-creep-2026-12-31/README.md): their feet
   creep downhill, up to 58 mm/s for the Go2 above 20°, while odometry sees nothing. On a tilted plane stiffer
   contacts cut the standing creep of the A1, B2 and G1 from 13–48 to 1–4 mm/s. The change is a patch;
-  a before/after round with 26 hill missions is queued. The trainer offers the same contacts
+  its round of 26 hill missions is finished (January 1 entry above). The trainer offers the same contacts
   as `--sticking-contacts`; no policy has been trained with them yet.
 - [Go2 on the flat obstacle map on Gazebo](evidence/v13-go2-gazebo-flat-2026-12-31/README.md): a 0.23 m
   localization error put the scanned obstacle on the goal, so no path was found. Replayed with the B2's
