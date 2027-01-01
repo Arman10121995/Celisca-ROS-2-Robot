@@ -112,4 +112,5 @@ The Go2's third flat run missed by 4 mm (0.254 m), the G1's first by 3 mm (0.253
 **By rule 3** the Go2, A1, B2 and G1 stay available on PyBullet. The Go2W waits for its screens in round 2.
 
 **The G1 walks forward far too slowly here**, 9 % of the commanded distance, while the same policy on the same Bullet
-settings reaches 0.40 m/s offline. `launch_gap_probe.py` looks for the difference; its result is in round 2.
+settings reaches 0.40 m/s offline. In the missions it does follow its commands. The search for the difference is in
+[round 2](../r12-pybullet-clock-2027-01-01/README.md#the-g1s-slow-walking-screen).

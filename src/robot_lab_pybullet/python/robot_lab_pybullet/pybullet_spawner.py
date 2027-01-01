@@ -28,7 +28,6 @@ from robot_lab_utils.process_lifetime import exit_with_parent
 from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
 from rclpy.executors import ExternalShutdownException
-from builtin_interfaces.msg import Time
 from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus, KeyValue
 from geometry_msgs.msg import Point, Quaternion, TransformStamped, Twist, Vector3
 from nav_msgs.msg import Odometry
@@ -44,7 +43,7 @@ from robot_lab_utils.camera_msgs import camera_info_msg, image_msg
 from robot_lab_utils.sim_frames import body_odometry, rotate, urdf_link_frames, wxyz_from_xyzw
 from robot_lab_utils.urdf_contact import gazebo_link_friction
 from robot_lab_utils.urdf_joints import driven_assembly_joints
-from robot_lab_utils.ros_frames import publish_fallback_scan_frame
+from robot_lab_utils.ros_frames import publish_fallback_scan_frame, sim_stamp
 
 # Display-hold motor force for joints whose URDF declares no effort limit.
 _HOLD_FORCE = 200.0
@@ -1779,9 +1778,7 @@ class PyBulletSpawner(Node):
                 time.sleep(self._dt - dt)
 
     def _stamp(self):
-        s = int(self._sim_t)
-        ns = int((self._sim_t - s) * 1e9)
-        return Time(sec=s, nanosec=ns)
+        return sim_stamp(self._sim_t)
 
     def _pub_joint_states(self):
         m = JointState()

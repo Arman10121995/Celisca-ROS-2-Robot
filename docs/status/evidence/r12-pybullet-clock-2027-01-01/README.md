@@ -34,6 +34,24 @@ Rules, fixed before the round:
    least one mission. For the Go2W the screen alone counts, and all three repeats must end without a fall.
 4. No setting changes between missions and every run counts.
 
+## The G1's slow walking screen
+
+In round 1's walking screen the G1 covered 9 % of the commanded distance at 0.4 m/s. `launch_gap_probe.py` adds the
+launch's differences to the offline run one at a time (0.4 m/s, `launch-gap.json`):
+
+| Difference | Speed in m/s |
+|---|---|
+| none | 0.40 |
+| 30 s standing still first | 0.40 |
+| targets 4, 10 or 20 ms late | 0.40, 0.40, 0.42 |
+| a second floor at the same height | 0.40 |
+| short stamps: 26 % of the ticks missed, then run twice | 0.47, and it leans up to 7.9° instead of 4.4° |
+| all together | 0.42 |
+
+None of them explains the slow screen. The short stamps make the walk rougher, not slower. In round 1's missions the G1
+also followed its commands: 0.35 to 0.36 m/s at 0.3 m/s on the flat (`command_response.py`). What is left is the way the
+screen starts, after the G1 has stepped on the spot for minutes. Round 2 repeats the screen.
+
 ## Results
 
 Pending.
