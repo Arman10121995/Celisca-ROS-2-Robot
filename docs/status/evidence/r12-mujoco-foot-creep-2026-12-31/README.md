@@ -120,6 +120,10 @@ for about 100 s before it gave up. [falls.py](falls.py) finds the moment a robot
 tips past 60° in a mission recording. This is the only fall in the 60 missions of
 the two halves. What tipped it is not known.
 
+*January 1, 2027:* the fall has not come back. The A1 drove the same goals three more times in the
+[goal-arrival rounds](../r12-goal-arrival-2027-01-01/README.md) and stayed within 18° of upright, and all 123 missions
+of those rounds ended upright. Its cause is still unknown.
+
 Other checks:
 
 - **Gained:** the A1's walking screen and the Stop tests of the Go2 and the B2

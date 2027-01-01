@@ -1,0 +1,24 @@
+--- a/src/robot_lab_navigation/config/robots/unitree_a1.yaml
++++ b/src/robot_lab_navigation/config/robots/unitree_a1.yaml
+@@ -37,6 +37,9 @@
+       # At 0.2 m/s the A1 slipped in place on a 21 deg slope 0.38 m from its
+       # goal (MuJoCo 2026-12-25); at 0.3 it climbs one (V9, 2026-12-07).
+       min_approach_linear_velocity: 0.3
++      # Walk straight to the end of the path when it is near, sideways too.  At
++      # 0.2 m/s the A1 hardly moves sideways (sidestep probe, 2027-01-01).
++      sidestep_speed: 0.4
+       lookahead_dist: 0.8
+       min_lookahead_dist: 0.5
+       max_lookahead_dist: 1.2
+--- a/src/robot_lab_navigation/config/robots/unitree_go2.yaml
++++ b/src/robot_lab_navigation/config/robots/unitree_go2.yaml
+@@ -50,6 +50,9 @@
+       # Learned gaits barely move below ~0.15 m/s (G1 stalled 0.5 m short of
+       # a goal at the 0.1 m/s approach speed, MuJoCo 2026-10-13).
+       min_approach_linear_velocity: 0.2
++      # Walk straight to the end of the path when it is near, sideways too
++      # (only on hills, where it does not turn on the spot; 2027-01-01).
++      sidestep_speed: 0.3
+       lookahead_dist: 0.8
+       min_lookahead_dist: 0.5
+       max_lookahead_dist: 1.2

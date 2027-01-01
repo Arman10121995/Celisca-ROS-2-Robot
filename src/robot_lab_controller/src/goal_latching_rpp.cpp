@@ -16,8 +16,16 @@
 // 2026-12-06).  While latched, every cycle re-latches the checker's XY by
 // asking it about the robot's heading at the goal position.  The server's
 // own check follows this call in the same control cycle.
+//
+// ``sidestep_speed`` (m/s, 0 = off) is for walkers that do not turn on the
+// spot but can step sideways.  Following a curve, they pass the end of the
+// path 0.11-0.16 m to one side and cannot correct that any more (hill
+// missions, 2027-01-01).  Within ``sidestep_distance`` of the end such a robot
+// keeps its heading and walks straight to it, as long as its footprint is
+// free along that line; otherwise it follows the path as usual.
 #include <cmath>
 #include <memory>
+#include <mutex>
 #include <string>
 
 #include "nav2_core/goal_checker.hpp"
@@ -26,6 +34,7 @@
 #include "nav2_util/robot_utils.hpp"
 #include "pluginlib/class_list_macros.hpp"
 #include "robot_lab_controller/goal_latch.hpp"
+#include "robot_lab_controller/sidestep.hpp"
 #include "robot_lab_controller/widened_tolerance.hpp"
 #include "tf2/time.h"
 #include "tf2/utils.h"
@@ -50,6 +59,12 @@ public:
       node, name + ".goal_latch_release", rclcpp::ParameterValue(release));
     node->get_parameter(name + ".goal_latch_release", release);
     latch_ = GoalLatch(release);
+    nav2_util::declare_parameter_if_not_declared(
+      node, name + ".sidestep_speed", rclcpp::ParameterValue(0.0));
+    nav2_util::declare_parameter_if_not_declared(
+      node, name + ".sidestep_distance", rclcpp::ParameterValue(0.35));
+    node->get_parameter(name + ".sidestep_speed", sidestep_speed_);
+    node->get_parameter(name + ".sidestep_distance", sidestep_distance_);
   }
 
   void activate() override
@@ -74,20 +89,18 @@ public:
   {
     geometry_msgs::msg::Pose pose_tolerance;
     geometry_msgs::msg::Twist vel_tolerance;
+    geometry_msgs::msg::TwistStamped step;
+    if (!use_rotate_to_heading_ && sidestep_speed_ > 0.0 && sidestep(pose, step)) {
+      return step;
+    }
     // A robot that does not turn to the goal heading has nothing to latch.
     if (!use_rotate_to_heading_ || !goal_checker || global_plan_.poses.empty() ||
       !goal_checker->getTolerances(pose_tolerance, vel_tolerance))
     {
       return Base::computeVelocityCommands(pose, velocity, goal_checker);
     }
-    geometry_msgs::msg::PoseStamped goal = global_plan_.poses.back();
-    goal.header.frame_id = global_plan_.header.frame_id;
-    goal.header.stamp = rclcpp::Time(0);
     geometry_msgs::msg::PoseStamped goal_here;
-    if (!nav2_util::transformPoseInTargetFrame(
-        goal, goal_here, *tf_, pose.header.frame_id,
-        tf2::durationToSec(transform_tolerance_)))
-    {
+    if (!goalIn(pose.header.frame_id, goal_here)) {
       return Base::computeVelocityCommands(pose, velocity, goal_checker);
     }
     const bool was_latched = latch_.latched();
@@ -111,6 +124,48 @@ public:
   }
 
 private:
+  // The end of the path in another frame, at the newest transform.
+  bool goalIn(const std::string & frame, geometry_msgs::msg::PoseStamped & goal_here)
+  {
+    geometry_msgs::msg::PoseStamped goal = global_plan_.poses.back();
+    goal.header.frame_id = global_plan_.header.frame_id;
+    goal.header.stamp = rclcpp::Time(0);
+    return nav2_util::transformPoseInTargetFrame(
+      goal, goal_here, *tf_, frame, tf2::durationToSec(transform_tolerance_));
+  }
+
+  // The velocity straight to the end of the path, when that is near and free.
+  bool sidestep(
+    const geometry_msgs::msg::PoseStamped & pose, geometry_msgs::msg::TwistStamped & command)
+  {
+    geometry_msgs::msg::PoseStamped goal;
+    if (global_plan_.poses.empty() || !goalIn(pose.header.frame_id, goal)) {
+      return false;
+    }
+    const auto & from = pose.pose.position;
+    const auto & to = goal.pose.position;
+    if (std::hypot(to.x - from.x, to.y - from.y) > sidestep_distance_) {
+      return false;
+    }
+    const double yaw = tf2::getYaw(pose.pose.orientation);
+    {
+      std::lock_guard<nav2_costmap_2d::Costmap2D::mutex_t> lock(*costmap_->getMutex());
+      for (const auto & p :
+        sidestepLine(from.x, from.y, to.x, to.y, costmap_->getResolution()))
+      {
+        if (inCollision(p.x, p.y, yaw)) {
+          return false;
+        }
+      }
+    }
+    const auto v = sidestepVelocity(from.x, from.y, yaw, to.x, to.y, sidestep_speed_);
+    command.header = pose.header;
+    command.twist.linear.x = v.x;
+    command.twist.linear.y = v.y;
+    return true;
+  }
+
+  double sidestep_speed_{0.0}, sidestep_distance_{0.35};
   GoalLatch latch_;
 };
 
