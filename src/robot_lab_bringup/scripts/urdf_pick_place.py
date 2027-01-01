@@ -1878,6 +1878,7 @@ class PickPlace(Node):
         reference = stage['metered_close']
         name, = goals
         limit = self.close_max_deflection
+        step = CALIBRATED_CLOSE_RATE * PERIOD
         if self.close_pad_force is not None:
             # A mesh contact margin can stop the jaws well before the nominal
             # aperture. Hold the last command as soon as both named pads load.
@@ -1892,12 +1893,22 @@ class PickPlace(Node):
                 goals = stage['fingers'] = stage.setdefault('planned_close', dict(goals))
                 target_force = settings['force_n']
                 if reading['passed']:
+                    # Only use the wider compliance range on a new contact
+                    # frame. As the pinch builds, meter the remaining load
+                    # in small increments instead of jumping 10 mrad.
+                    stamp = self.state['grip_contacts'].get('sim_time_s')
+                    if (type(stamp) not in (int, float) or not math.isfinite(stamp)
+                            or not 0. <= self._sim_seconds() - stamp <= .15
+                            or stamp <= stage.get('close_stamp', -math.inf)):
+                        return reference
+                    stage['close_stamp'] = stamp
                     limit = settings['max_deflection_rad']
+                    deficit = target_force - min(reading['pad_normal_force_n'].values())
+                    step = min(step, max(.001, .004 * deficit / target_force))
             if reading['passed'] and min(reading['pad_normal_force_n'].values()) >= target_force:
                 stage['fingers'] = dict(reference)
                 return reference
         error = goals[name]-reference[name]
-        step = CALIBRATED_CLOSE_RATE * PERIOD
         if limit is not None:
             # Harmonic's F100 makes first contact near 0.52 rad. Take up
             # free travel at most at the native shaft rate, then meter.

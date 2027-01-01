@@ -104,6 +104,7 @@ def setup(context):
     controller=Node(package='robot_lab_utils',executable='gait_controller.py',parameters=[{
         'use_sim_time':True,'description_file':str(description),'gait_config':str(config),'control_allowed':value('control')=='true',
         'goal_world_to_map':json.dumps(world_to_map),
+        'blend_seated_start':backend == 'pybullet' and name == 'lab_centipede',
         'navigation_enabled':task=='nav','task':task,'session_directory':str(folder)}],output='screen')
     if backend=='gazebo':
         if floor_reference:

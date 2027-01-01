@@ -135,8 +135,8 @@ robots:
             mode: display
             maps: [mobile_fetch_lab_f100_can_walled]
             model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
-            report: docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-display-can14-2026-12-31.json
-            reason: F100 stopped before closure at 2000 Hz after losing lift contact in prior runs
+            report: docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-display-can15-2026-12-31.json
+            reason: F100 aligned but timed out closing on the can at 2000 Hz. Earlier lifts lost contact.
         supported_simulators: [mujoco, pybullet, isaac, gazebo]
         runtime_screens:
           - backend: gazebo

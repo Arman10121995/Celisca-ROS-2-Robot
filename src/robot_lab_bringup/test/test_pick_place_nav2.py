@@ -1553,9 +1553,20 @@ def test_round_can_only_uses_extra_deflection_with_both_pads_loaded(pick_place):
     for _ in range(10):
         assert node._stage_fingers(stage)['shaft'] >= .494
     pads['left'] = 1.1
-    for _ in range(4):
-        assert node._stage_fingers(stage)['shaft'] >= .48
+    node._sim_seconds = lambda: t
+    t = 1.
+    contact = node.state['grip_contacts']
+    assert node._stage_fingers(stage)['shaft'] == pytest.approx(.494)
+    contact['sim_time_s'] = .7
+    assert node._stage_fingers(stage)['shaft'] == pytest.approx(.494)
+    for i in range(12):
+        contact['sim_time_s'] = t = 1. + .1*i
+        before = stage['metered_close']['shaft']
+        target = node._stage_fingers(stage)['shaft']
+        assert .48 <= target <= before and before - target <= .004
+        assert node._stage_fingers(stage)['shaft'] == target
     assert stage['fingers'] == {'shaft': .31}
+    contact['sim_time_s'] = t = 2.2
     pads.update(left=1.7, right=1.8)
     assert node._stage_fingers(stage)['shaft'] == pytest.approx(.48)
     assert stage['fingers']['shaft'] == pytest.approx(.48)

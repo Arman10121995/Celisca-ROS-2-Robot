@@ -128,18 +128,27 @@ class GaitModel:
         if gait=='wave':return ((pair+(.5 if side=='r' else 0.))/(len(self.legs)/2))%1.,.85
         raise ValueError('Unsupported gait schedule')
 
-    def targets(self,phase,command,previous,gait,spine_phase=0.,spine_freq=1.,terrain=None):
+    def targets(self,phase,command,previous,gait,spine_phase=0.,spine_freq=1.,terrain=None, start_from=None, start_fraction=1.):
         vx,vy,wz=map(float,command)
         if not all(math.isfinite(v) for v in (vx,vy,wz,phase,spine_phase,spine_freq)):raise ValueError('Finite gait inputs required')
         if not 0<=spine_phase<=1 or not .1<=spine_freq<=3:raise ValueError('Spine phase must be 0–1 and frequency 0.1–3')
         result=np.array(previous,dtype=float).copy();errors=[];planned={}
         yaw=self.config['forward_yaw'];c,s=math.cos(yaw),math.sin(yaw)
         body_velocity=np.array([c*vx-s*vy,s*vx+c*vy])
+        # During the first part of a terrain cycle, interpolate foot
+        # positions from the actual seated targets before solving IK.
+        # This keeps the IK residual and the normal velocity limits valid.
+        if not 0. <= start_fraction <= 1.:
+            raise ValueError('Invalid gait entry fraction')
+        blend = start_fraction**2 * (3. - 2.*start_fraction)
         spine_angles={}
         for spine in self.config.get('spines',[]):
             index=self.names.index(spine['joint'])
             # Authored limited curvature plus a small propagated body wave.
             result[index]=spine_angles[spine['joint']]=max(-.12,min(.12,-.5*wz+.015*math.sin(2*math.pi*(phase*spine_freq+spine_phase)-spine['index']*.6)))
+            if start_from is not None:
+                result[index] = spine_angles[spine['joint']] = (
+                    (1.-blend)*start_from[index] + blend*result[index])
         # The twist is the URDF root frame's, as Nav2 and odometry read it:
         # each foot moves with v + wz x r, r measured from the root origin.
         # Turning about body_center instead (2026-11-20) swung hexapod_ros2's
@@ -171,6 +180,9 @@ class GaitModel:
                 target[:2]+=(-.5+smooth)*stride
                 target[2]+=(self.config['step_height']+float(adjustment.get('swing_extra',0.)))*math.sin(math.pi*swing)**2
                 planned[name]=False
-            indices=self.indices[name];q,error=self.solve(name,target,previous[indices])
+            indices=self.indices[name]
+            if start_from is not None:
+                target = (1.-blend)*self.position(name,start_from[indices]) + blend*target
+            q,error=self.solve(name,target,previous[indices])
             result[indices]=q;errors.append(error)
         return result,max(errors),planned

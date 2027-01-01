@@ -25,7 +25,7 @@ from robot_lab_utils.gait_model import load_model
 class GaitController(Node):
     def __init__(self):
         super().__init__('source_gait_controller')
-        for key,value in dict(description_file='',gait_config='',control_allowed=True,navigation_enabled=False,
+        for key,value in dict(description_file='',gait_config='',blend_seated_start=False,control_allowed=True,navigation_enabled=False,
                               session_directory='',task='gait',goal_world_to_map='[0.0,0.0,0.0]').items():self.declare_parameter(key,value)
         self.model=load_model(Path(self.get_parameter('description_file').value).read_text(),self.get_parameter('gait_config').value)
         self.cfg=self.model.config;self.robot_id=self.model.robot_id;self.session_id=uuid.uuid4().hex
@@ -35,6 +35,9 @@ class GaitController(Node):
         self.recovery_stance = None
         self.stance_status = 'idle'
         self.stance_trim = {}
+        self.blend_seated_start = self.get_parameter('blend_seated_start').value
+        self.entry_targets = None
+        self.entry_elapsed = 0.
         self.terrain_enabled=False;self.terrain_sample=None;self.terrain_at=-math.inf
         self.terrain_error=''
         self.slip_observation=None;self.slip_at=-math.inf
@@ -221,6 +224,7 @@ class GaitController(Node):
         self.enabled=False;self.command[:]=0.;self.filtered[:]=0.;self.cmd_at=-math.inf
         self.stand_requested=False
         self.stance_trim.clear()
+        self.entry_targets = None
         self.stance_status = 'stopped' if self.terrain_stance is not None else 'idle'
         self.terrain_stance = None
         self.recovery_stance = None
@@ -286,6 +290,7 @@ class GaitController(Node):
                     if supports<3 or wheels<.9*total:raise ValueError('Insufficient measured wheel support')
                 elif supports<len(self.model.legs)//2:raise ValueError('Insufficient measured foot support')
                 self.stance_status = 'idle'
+                self._begin_terrain_entry()
                 self.enabled=True;self.command[:]=0.;self.filtered[:]=0.;self.cmd_at=-math.inf
                 self.support_loss_since=None;self.recovery.reset()
                 self.input_owner='navigation' if self.get_parameter('navigation_enabled').value else 'manual'
@@ -320,6 +325,13 @@ class GaitController(Node):
                 self.stand_requested=True
             else:raise ValueError('Unknown gait operation')
         except (ValueError,KeyError,TypeError) as exc:self.reason='Rejected: '+str(exc)
+
+    def _begin_terrain_entry(self):
+        if self.blend_seated_start and self.robot_id == 'lab_centipede' and self.terrain_enabled:
+            self.entry_targets = self.targets.copy()
+            self.entry_elapsed = 0.
+            self.planned = {leg['id']: True for leg in self.model.legs}
+            self.stance_trim.clear()
 
     def tick(self):
         now=time.monotonic();ready=self.fresh()
@@ -372,6 +384,7 @@ class GaitController(Node):
                     if self.recovery_stance is not None:
                         self.terrain_model.offsets = {k: -v for k, v in self.recovery_stance.drop.items()}
                         self.recovery_stance = None
+                    self._begin_terrain_entry()
                     self.reason='Recovered stance; walking resumes at half speed'
                 elif outcome=='timeout':self.stop('Stance recovery did not regain support within 10 s; explicit re-arm required')
         if (self.enabled and self.input_owner=='navigation' and self.cfg.get('kind')=='serpentine'
@@ -420,8 +433,17 @@ class GaitController(Node):
             else:self.filtered+=np.clip(wanted-self.filtered,-np.array([.06,.06,.25])*dt,np.array([.06,.06,.25])*dt)
             if np.linalg.norm(self.filtered)>.001 and dt>0:
                 self.phase=(self.phase+dt/self.cfg['cycle_s']*(self.spine_freq*self.model.phase_rate(self.filtered) if self.cfg.get('kind')=='serpentine' else 1.))%1.
+                options = {'terrain': terrain} if self.terrain_enabled else {}
+                if self.entry_targets is not None:
+                    # Only consume the ramp while walking. Arm, a paused
+                    # clock and recovery waits must not skip the first step.
+                    self.entry_elapsed += dt
+                    fraction = min(1., self.entry_elapsed / (.5*self.cfg['cycle_s']))
+                    options.update(start_from=self.entry_targets, start_fraction=fraction)
+                    if fraction == 1.:
+                        self.entry_targets = None
                 candidate,error,self.planned=self.model.targets(self.phase,self.filtered,self.targets,self.gait,
-                    spine_phase=self.spine_phase,spine_freq=self.spine_freq,**({'terrain':terrain} if self.terrain_enabled else {}))
+                    spine_phase=self.spine_phase,spine_freq=self.spine_freq,**options)
                 self.max_ik_error=error
                 if error is not None and error>.003:self.stop('Foot IK error exceeds 3 mm; gait halted')
                 else:
@@ -449,7 +471,7 @@ class GaitController(Node):
                        terrain_enabled=self.terrain_enabled,terrain_observation=self.terrain_sample,
                        terrain_error=self.terrain_error,
                        terrain_wall_age_s=now-self.terrain_at if math.isfinite(self.terrain_at) else None,
-                       terrain_stance_trim=self.stance_trim,
+                       terrain_stance_trim=self.stance_trim,terrain_entry_active=self.entry_targets is not None,
                        terrain_offsets=self.terrain_model.offsets,support_fraction=sum(force>.2 for name,force in self.contacts['normal_forces_N'].items() if name!='body')/max(1,len(self.model.legs)) if self.contacts else None,
                        terrain_support_loss_since=self.support_loss_since,
                        slip_recovery=self.recovery.state(self.sim_time or 0.),

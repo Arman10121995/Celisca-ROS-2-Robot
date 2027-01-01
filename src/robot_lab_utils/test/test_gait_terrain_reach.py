@@ -115,3 +115,24 @@ def test_centipede_resolves_one_seating_increment_without_moving_loaded_feet():
         else:
             dz = model.home[name][2] - model.position(name, targets[indices])[2]
             assert dz == pytest.approx(.0001, abs=.00002)
+
+
+def test_centipede_blends_seated_feet_and_spine_only_at_entry():
+    folder = ROBOTS / 'lab_centipede'
+    model = GaitModel(load_description(folder/'urdf/lab_centipede.urdf'), folder/'config/gait.yaml')
+    seated = model.initial.copy()
+    seated[model.indices['leg_l1'][1]] += .01
+    terrain = {n: dict(offset=-.001, swing_extra=.002) for n in model.home}
+    args = (.11, [.02, 0., .02], seated, 'wave')
+    normal, _, stance = model.targets(*args, terrain=terrain)
+    first, error, _ = model.targets(*args, terrain=terrain, start_from=seated, start_fraction=0.)
+    assert np.allclose(first, seated) and error <= .00015
+    middle, error, _ = model.targets(*args, terrain=terrain, start_from=seated, start_fraction=.5)
+    assert error <= .003
+    for spine in model.config['spines']:
+        i = model.names.index(spine['joint'])
+        assert middle[i] == pytest.approx((seated[i]+normal[i])/2)
+    last, error, planned = model.targets(*args, terrain=terrain, start_from=seated, start_fraction=1.)
+    assert np.allclose(last, normal) and planned == stance and error <= .003
+    with pytest.raises(ValueError):
+        model.targets(*args, start_from=seated, start_fraction=float('nan'))
