@@ -978,8 +978,8 @@ robots:
     package: robot_lab_robots
     xacro: unitree/g1_description/g1_29dof.urdf
     name: unitree_g1_29dof
-    # No mujoco_sticking_contacts: with them its get-up policy failed 3/3 on
-    # MuJoCo and passed 3/3 without (2027-01-01).
+    # MuJoCo (2027-01-01): contacts that keep the feet from creeping downhill.
+    mujoco_sticking_contacts: true
     # slam/nav (2026-10-13, experimental): the policy walks on /cmd_vel
     # and leg kinematic odometry (robot_lab_algorithms/leg_odometry)
     # replaces wheel odometry; Nav2 drives with Regulated Pure Pursuit.

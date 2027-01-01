@@ -1636,8 +1636,8 @@ def _build_simulation_actions(context):
                     % (legged_policy_name, bound_model or "<unrecorded>",
                        robot_model))
             legged_policy_dir = policy_dir
-            # Contacts that hold the feet on a slope (MuJoCo), per robot: the
-            # G1's get-up policy fails with them (robots.yaml).
+            # Contacts that hold the feet on a slope (MuJoCo), per robot
+            # (robots.yaml).
             sticking = (_launch_value(context, "mujoco_sticking_contacts").strip().lower()
                         or str(robot_config.get("mujoco_sticking_contacts", False)).lower())
             if sticking not in ("true", "false"):
@@ -1773,6 +1773,7 @@ def _build_simulation_actions(context):
                         _launch_value(context, "legged_policy_fall_tilt_rad"),
                         1.0),
                     "recovery_policy": _launch_value(context, "legged_recovery_policy").strip(),
+                    "gains_in_targets": simulator == "mujoco",
                 }],
             ))
 

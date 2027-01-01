@@ -1,0 +1,79 @@
+{
+ "stand_height_m": 0.76,
+ "samples": 437,
+ "passed": true,
+ "controller": {
+  "state": "running",
+  "policy": "g1/robomimic/locomotion",
+  "recovery_policy": "get_up_v8",
+  "switches": [
+   {
+    "t": 11.144,
+    "to": "recovery",
+    "tilt_rad": 1.043
+   },
+   {
+    "t": 12.424,
+    "to": "attempt"
+   },
+   {
+    "t": 17.444,
+    "to": "retry",
+    "tilt_rad": 1.323
+   },
+   {
+    "t": 22.144,
+    "to": "main",
+    "tilt_rad": 0.07
+   }
+  ]
+ },
+ "start": {
+  "t": 0.004,
+  "up_z": 1.0,
+  "height": 0.7804,
+  "xy": [
+   -0.5,
+   -3.0
+  ]
+ },
+ "end": {
+  "t": 50.064,
+  "up_z": 0.9999,
+  "height": 0.7679,
+  "xy": [
+   -2.606,
+   0.96
+  ]
+ },
+ "fell": true,
+ "min_up_z": -0.5241,
+ "min_height_m": 0.0598,
+ "fell_at_s": 11.124,
+ "got_up": true,
+ "upright_at_s": 20.744,
+ "time_to_get_up_s": 9.62,
+ "upright_at_end": true,
+ "walked_m": 1.261,
+ "drive": {
+  "command_mps": 0.3,
+  "start": {
+   "t": 22.424,
+   "up_z": 0.9988,
+   "height": 0.7556,
+   "xy": [
+    -1.288,
+    0.748
+   ]
+  },
+  "end": {
+   "t": 27.464,
+   "up_z": 0.9981,
+   "height": 0.7573,
+   "xy": [
+    -2.534,
+    0.942
+   ]
+  }
+ }
+}

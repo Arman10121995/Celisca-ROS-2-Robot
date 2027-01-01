@@ -2009,8 +2009,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 **December 31:** the feet of walking robots creep downhill on MuJoCo with its default
 contacts. [Measurement, patch and rules](docs/status/evidence/r12-mujoco-foot-creep-2026-12-31/README.md);
 with stiffer contacts 21 of 26 hill missions pass instead of 15. **January 1:** the A1, B2 and Go2 get these
-contacts. The G1 keeps the old ones, because it got up from its front 3 of 3 times with them and 0 of 3 with the
-new; that leaves 20 of 26. The setting is per robot (`mujoco_sticking_contacts`) and installed. Three of the
+contacts. The G1 got them later the same day: its get-up had failed with them because its joint gains reached MuJoCo up to 20 ms
+late. With the gains applied in MuJoCo it got up in [all 25 falls](docs/status/evidence/r12-g1-get-up-contacts-2027-01-01/README.md).
+The setting is per robot (`mujoco_sticking_contacts`) and installed. Three of the
 five hill misses left are dogs that stop early: the planner ends the path up to 0.10 m from the goal and the goal
 checker stops the robot 0.15 m before that end. A fourth, the A1's seed 3, was a fall while turning across a 20° slope. A checker that lets them walk on to their closest approach
 [passed 35 of 41 missions instead of 31](docs/status/evidence/r12-goal-arrival-2027-01-01/README.md#first-round), but aborted two drives

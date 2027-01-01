@@ -1,5 +1,11 @@
 # Current Robot Lab status
 
+January 1 Claude: **R12 the G1 gets up on MuJoCo with the contacts that hold its feet, and now has them.** Its get-up
+had failed with them because the get-up policy's joint gains took effect up to 20 ms late. MuJoCo now applies them at
+every physics step. The G1 got up and walked on in all 25 falls, 13 of them with these contacts. The Go2 got up in all
+9 falls; two of them miss the walking check because the push left it beside a wall, so its rule was not met as
+written ([results](evidence/r12-g1-get-up-contacts-2027-01-01/README.md#results)).
+
 January 1 Claude: **V13 the Go2 turns towards its route first: 11 of 14 flat missions, 9 before.** Gazebo goes from 3
 to 5 of 8; MuJoCo and Isaac stay at 3 of 3. No drive is aborted any more. The three missions that still fail on Gazebo
 end 0.28 to 0.30 m from the second goal, just over the 0.25 m limit

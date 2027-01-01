@@ -123,6 +123,12 @@ def is_ready(policy, gyro, positions):
     return math.hypot(*gyro) < ready['max_gyro'] and max(off) < ready['max_joint_error']
 
 
+def targets_with_gains(targets, names):
+    """Positions, then kp, then kd, in ``names`` order, for a simulator that applies them itself."""
+    index = [targets.names.index(name) for name in names]
+    return [float(values[i]) for values in (targets.position, targets.kp, targets.kd) for i in index]
+
+
 def matched_targets(targets, names, kp, kd, q, dq):
     """``targets`` in ``names`` order, for a simulator that runs gains ``kp``/``kd``.
 
@@ -205,6 +211,8 @@ class LeggedPolicyController(Node):
         # Successful get-ups took under 4 s (2026-12-23); a longer attempt is stuck.
         self.declare_parameter('get_up_retry_s', 5.0)
         self.declare_parameter('get_up_retry_pose_s', 0.8)
+        # The simulator takes gains with the targets (MuJoCo, robot_lab_mujoco/joint_pd.py).
+        self.declare_parameter('gains_in_targets', False)
         self.declare_parameter('yaw_rate_trim_gain', -1.0)
         directory = policy_directory(self.get_parameter('policy').value)
         self.contract = PolicyContract.load(directory)
@@ -273,7 +281,7 @@ class LeggedPolicyController(Node):
         self.joints[1].update({name: velocities.get(name, 0.0) for name in positions})
         self.joint_time = self.now()
         if self.recovery is not None and self.state == 'recovering' and self.recovery_matched \
-                and self.recovery_targets is not None:
+                and self.recovery_targets is not None and not self.get_parameter('gains_in_targets').value:
             self.publish_recovery()
 
     def on_imu(self, message):
@@ -306,6 +314,9 @@ class LeggedPolicyController(Node):
 
     def publish_recovery(self):
         names = self.policy.names
+        if self.recovery_matched and self.get_parameter('gains_in_targets').value:
+            self.targets_pub.publish(Float64MultiArray(data=targets_with_gains(self.recovery_targets, names)))
+            return
         self.publish(matched_targets(
             self.recovery_targets, names, self.contract.rl_kp, self.contract.rl_kd,
             [self.joints[0][name] for name in names], [self.joints[1][name] for name in names]))

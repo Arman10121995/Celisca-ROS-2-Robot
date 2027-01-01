@@ -556,6 +556,47 @@ def test_g1_get_up_waits_for_a_still_robot_and_hands_back_near_the_default_pose(
     assert is_ready(SimpleNamespace(contract=_load('go2_get_up')), (0., 9., 0.), {})
 
 
+def test_mujoco_applies_the_gains_that_come_with_the_targets():
+    mujoco = pytest.importorskip('mujoco')
+    from robot_lab_adapter.legged_policy import LeggedPolicy
+    from robot_lab_adapter.legged_policy_controller import targets_with_gains, with_held_joints
+    from robot_lab_mujoco.joint_pd import JointPDCommand
+    main, own = _load('g1_robomimic_locomotion'), _load('g1_get_up')
+    names = main.training_joint_names()
+    bridge = JointPDCommand(json.dumps(mujoco_pd_config(main)))
+    chain = ''.join('<body pos="0 %d 0"><joint name="%s" type="hinge"/><geom size=".1"/></body>' % (i, name)
+                    for i, name in enumerate(names))
+    model = mujoco.MjModel.from_xml_string(
+        bridge.add_actuators('<mujoco><worldbody>%s</worldbody></mujoco>' % chain))
+    data = mujoco.MjData(model)
+    model.actuator_forcelimited[:] = 0
+    actuators = [model.actuator(name + '_pd').id for name in names]
+    rng = np.random.default_rng(1)
+    data.qpos[:], data.qvel[:] = rng.uniform(-1., 1., 29), rng.uniform(-5., 5., 29)
+
+    def torque(now):
+        data.ctrl[actuators] = bridge.command(now)
+        bridge.set_gains(model, actuators, now)
+        mujoco.mj_forward(model, data)
+        return data.actuator_force[actuators]
+
+    def law(position, kp, kd):
+        return kp*(position-data.qpos)-kd*data.qvel
+
+    policy = LeggedPolicy(own, model_path=str(POLICY_ROOT / 'g1_get_up' / 'policy.onnx'))
+    message = targets_with_gains(with_held_joints(policy.targets(), main), names)
+    position, kp, kd = np.reshape(message, (3, 29))
+    assert not np.allclose(kp, main.rl_kp)
+    assert bridge.receive(message, 1.)
+    np.testing.assert_allclose(torque(1.1), law(position, kp, kd), rtol=1e-4, atol=1e-4)
+    # Without gains, and after command loss, the walking policy's own apply again.
+    assert bridge.receive(position, 2.)
+    np.testing.assert_allclose(torque(2.1), law(position, main.rl_kp, main.rl_kd), rtol=1e-4, atol=1e-4)
+    assert bridge.receive(message, 3.)
+    np.testing.assert_allclose(torque(9.), law(bridge.default, main.rl_kp, main.rl_kd), rtol=1e-4, atol=1e-4)
+    assert not bridge.receive(message[:58]+[-1.]*29, 4.)
+
+
 def test_matched_targets_give_the_recovery_policy_its_own_torque():
     """The simulator's softer law reproduces the get-up policy's torque at the measured state."""
     pytest.importorskip('trajectory_msgs')

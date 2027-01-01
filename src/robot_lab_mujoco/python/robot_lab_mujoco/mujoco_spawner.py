@@ -1998,7 +1998,7 @@ class MuJoCoSpawner(Node):
             valid = self._pd_command.receive(msg.data, time.monotonic())
         if not valid:
             self.get_logger().warning(
-                "Rejected joint PD targets: expected %d finite values"
+                "Rejected joint PD targets: expected %d finite values, or also as many kp and kd"
                 % len(self._pd_command.names), throttle_duration_sec=2.0)
 
     def _on_joint_effort(self, msg):
@@ -3030,6 +3030,7 @@ class MuJoCoSpawner(Node):
         if self._pd_command is not None:
             with self._twist_lock:
                 values = self._pd_command.command(time.monotonic())
+                self._pd_command.set_gains(self._model, self._pd_actuators, time.monotonic())
             self._data.ctrl[self._pd_actuators] = values
         culling = getattr(self, "_flex_culling", None)
         if culling is None and self._model.nflex and self.get_parameter("world_flex_culling").value:

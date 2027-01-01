@@ -21,7 +21,10 @@ Config (JSON, the ``joint_pd_config`` bridge parameter)::
      and after command loss],
      "sticking_contacts": false (true: feet that do not creep on a slope)}
 
-Messages are Float64MultiArray targets in the config joint order.
+Messages are Float64MultiArray targets in the config joint order.  A message
+three times as long also carries the gains that go with its targets: all
+targets, then all kp, then all kd (a get-up policy on a robot whose walking
+policy set the config gains).  They hold until the next message.
 """
 import json
 import math
@@ -69,13 +72,20 @@ class JointPDCommand:
 
     def clear(self):
         self.values = self.default.copy()
+        self.gains = (self.kp, self.kd)
         self.received_at = None
 
     def receive(self, values, now):
         values = np.asarray(values, dtype=float)
-        if values.shape != self.default.shape or not np.all(np.isfinite(values)):
+        count = self.default.size
+        if values.shape not in ((count,), (3*count,)) or not np.all(np.isfinite(values)):
             return False
-        self.values = values
+        gains = (self.kp, self.kd)
+        if values.size > count:
+            gains = (values[count:2*count], values[2*count:])
+            if np.any(values[count:] < 0):
+                return False
+        self.values, self.gains = values[:count], gains
         self.received_at = now
         return True
 
@@ -84,6 +94,14 @@ class JointPDCommand:
         if self.received_at is None or (now - self.received_at > self.timeout and self.stale_mode != 'hold'):
             return self.default.copy()
         return self.values.copy()
+
+    def set_gains(self, model, actuators, now):
+        """The gains of this physics step: those of the latest command, else the config's."""
+        kp, kd = (self.kp, self.kd) if self.stale(now) and self.stale_mode != 'hold' else self.gains
+        position = np.array([mode == 'position' for mode in self.mode])
+        model.actuator_gainprm[actuators, 0] = np.where(position, kp, kd)
+        model.actuator_biasprm[actuators, 1] = np.where(position, -kp, 0.)
+        model.actuator_biasprm[actuators, 2] = -kd
 
     def stale(self, now):
         return self.received_at is not None and now - self.received_at > self.timeout

@@ -368,6 +368,16 @@ Measured on a flat, empty floor (2026-12-24):
   its front it always needs one to three retries
   ([receipt](../status/evidence/g1-get-up-2026-12-24/README.md)).
 
+On MuJoCo the get-up policy's joint gains now act at every physics step (2027-01-01). The G1 was
+up in all 25 falls, usually in about 9.5 s, and in 27.9 s at worst
+([receipt](../status/evidence/r12-g1-get-up-contacts-2027-01-01/README.md)).
+
+### Feet that hold on a slope (MuJoCo)
+
+With MuJoCo's default contacts a loaded foot creeps downhill. The A1, B2, Go2 and G1 therefore use
+stiffer contacts (`mujoco_sticking_contacts: true` in `robots.yaml`). To change it for one launch, add
+`mujoco_sticking_contacts:=false` (or `true` for another robot with a walking policy).
+
 ## Berkeley Humanoid Lite (MuJoCo)
 
 The Berkeley Humanoid Lite walks with its own controller, in MuJoCo `loc` mode only:

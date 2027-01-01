@@ -1,0 +1,174 @@
+--- a/src/robot_lab_adapter/robot_lab_adapter/legged_policy_controller.py
++++ b/src/robot_lab_adapter/robot_lab_adapter/legged_policy_controller.py
+@@ -123,6 +123,12 @@
+     return math.hypot(*gyro) < ready['max_gyro'] and max(off) < ready['max_joint_error']
+ 
+ 
++def targets_with_gains(targets, names):
++    """Positions, then kp, then kd, in ``names`` order, for a simulator that applies them itself."""
++    index = [targets.names.index(name) for name in names]
++    return [float(values[i]) for values in (targets.position, targets.kp, targets.kd) for i in index]
++
++
+ def matched_targets(targets, names, kp, kd, q, dq):
+     """``targets`` in ``names`` order, for a simulator that runs gains ``kp``/``kd``.
+ 
+@@ -205,6 +211,8 @@
+         # Successful get-ups took under 4 s (2026-12-23); a longer attempt is stuck.
+         self.declare_parameter('get_up_retry_s', 5.0)
+         self.declare_parameter('get_up_retry_pose_s', 0.8)
++        # The simulator takes gains with the targets (MuJoCo, robot_lab_mujoco/joint_pd.py).
++        self.declare_parameter('gains_in_targets', False)
+         self.declare_parameter('yaw_rate_trim_gain', -1.0)
+         directory = policy_directory(self.get_parameter('policy').value)
+         self.contract = PolicyContract.load(directory)
+@@ -273,7 +281,7 @@
+         self.joints[1].update({name: velocities.get(name, 0.0) for name in positions})
+         self.joint_time = self.now()
+         if self.recovery is not None and self.state == 'recovering' and self.recovery_matched \
+-                and self.recovery_targets is not None:
++                and self.recovery_targets is not None and not self.get_parameter('gains_in_targets').value:
+             self.publish_recovery()
+ 
+     def on_imu(self, message):
+@@ -306,6 +314,9 @@
+ 
+     def publish_recovery(self):
+         names = self.policy.names
++        if self.recovery_matched and self.get_parameter('gains_in_targets').value:
++            self.targets_pub.publish(Float64MultiArray(data=targets_with_gains(self.recovery_targets, names)))
++            return
+         self.publish(matched_targets(
+             self.recovery_targets, names, self.contract.rl_kp, self.contract.rl_kd,
+             [self.joints[0][name] for name in names], [self.joints[1][name] for name in names]))
+--- a/src/robot_lab_adapter/test/test_r5_2_legged_policy.py
++++ b/src/robot_lab_adapter/test/test_r5_2_legged_policy.py
+@@ -556,6 +556,47 @@
+     assert is_ready(SimpleNamespace(contract=_load('go2_get_up')), (0., 9., 0.), {})
+ 
+ 
++def test_mujoco_applies_the_gains_that_come_with_the_targets():
++    mujoco = pytest.importorskip('mujoco')
++    from robot_lab_adapter.legged_policy import LeggedPolicy
++    from robot_lab_adapter.legged_policy_controller import targets_with_gains, with_held_joints
++    from robot_lab_mujoco.joint_pd import JointPDCommand
++    main, own = _load('g1_robomimic_locomotion'), _load('g1_get_up')
++    names = main.training_joint_names()
++    bridge = JointPDCommand(json.dumps(mujoco_pd_config(main)))
++    chain = ''.join('<body pos="0 %d 0"><joint name="%s" type="hinge"/><geom size=".1"/></body>' % (i, name)
++                    for i, name in enumerate(names))
++    model = mujoco.MjModel.from_xml_string(
++        bridge.add_actuators('<mujoco><worldbody>%s</worldbody></mujoco>' % chain))
++    data = mujoco.MjData(model)
++    model.actuator_forcelimited[:] = 0
++    actuators = [model.actuator(name + '_pd').id for name in names]
++    rng = np.random.default_rng(1)
++    data.qpos[:], data.qvel[:] = rng.uniform(-1., 1., 29), rng.uniform(-5., 5., 29)
++
++    def torque(now):
++        data.ctrl[actuators] = bridge.command(now)
++        bridge.set_gains(model, actuators, now)
++        mujoco.mj_forward(model, data)
++        return data.actuator_force[actuators]
++
++    def law(position, kp, kd):
++        return kp*(position-data.qpos)-kd*data.qvel
++
++    policy = LeggedPolicy(own, model_path=str(POLICY_ROOT / 'g1_get_up' / 'policy.onnx'))
++    message = targets_with_gains(with_held_joints(policy.targets(), main), names)
++    position, kp, kd = np.reshape(message, (3, 29))
++    assert not np.allclose(kp, main.rl_kp)
++    assert bridge.receive(message, 1.)
++    np.testing.assert_allclose(torque(1.1), law(position, kp, kd), rtol=1e-4, atol=1e-4)
++    # Without gains, and after command loss, the walking policy's own apply again.
++    assert bridge.receive(position, 2.)
++    np.testing.assert_allclose(torque(2.1), law(position, main.rl_kp, main.rl_kd), rtol=1e-4, atol=1e-4)
++    assert bridge.receive(message, 3.)
++    np.testing.assert_allclose(torque(9.), law(bridge.default, main.rl_kp, main.rl_kd), rtol=1e-4, atol=1e-4)
++    assert not bridge.receive(message[:58]+[-1.]*29, 4.)
++
++
+ def test_matched_targets_give_the_recovery_policy_its_own_torque():
+     """The simulator's softer law reproduces the get-up policy's torque at the measured state."""
+     pytest.importorskip('trajectory_msgs')
+--- a/src/robot_lab_bringup/launch/simulated_robot.launch.py
++++ b/src/robot_lab_bringup/launch/simulated_robot.launch.py
+@@ -1766,6 +1766,7 @@
+                         _launch_value(context, "legged_policy_fall_tilt_rad"),
+                         1.0),
+                     "recovery_policy": _launch_value(context, "legged_recovery_policy").strip(),
++                    "gains_in_targets": simulator == "mujoco",
+                 }],
+             ))
+ 
+--- a/src/robot_lab_mujoco/python/robot_lab_mujoco/joint_pd.py
++++ b/src/robot_lab_mujoco/python/robot_lab_mujoco/joint_pd.py
+@@ -21,7 +21,10 @@
+      and after command loss],
+      "sticking_contacts": false (true: feet that do not creep on a slope)}
+ 
+-Messages are Float64MultiArray targets in the config joint order.
++Messages are Float64MultiArray targets in the config joint order.  A message
++three times as long also carries the gains that go with its targets: all
++targets, then all kp, then all kd (a get-up policy on a robot whose walking
++policy set the config gains).  They hold until the next message.
+ """
+ import json
+ import math
+@@ -69,13 +72,20 @@
+ 
+     def clear(self):
+         self.values = self.default.copy()
++        self.gains = (self.kp, self.kd)
+         self.received_at = None
+ 
+     def receive(self, values, now):
+         values = np.asarray(values, dtype=float)
+-        if values.shape != self.default.shape or not np.all(np.isfinite(values)):
++        count = self.default.size
++        if values.shape not in ((count,), (3*count,)) or not np.all(np.isfinite(values)):
+             return False
+-        self.values = values
++        gains = (self.kp, self.kd)
++        if values.size > count:
++            gains = (values[count:2*count], values[2*count:])
++            if np.any(values[count:] < 0):
++                return False
++        self.values, self.gains = values[:count], gains
+         self.received_at = now
+         return True
+ 
+@@ -85,6 +95,14 @@
+             return self.default.copy()
+         return self.values.copy()
+ 
++    def set_gains(self, model, actuators, now):
++        """The gains of this physics step: those of the latest command, else the config's."""
++        kp, kd = (self.kp, self.kd) if self.stale(now) and self.stale_mode != 'hold' else self.gains
++        position = np.array([mode == 'position' for mode in self.mode])
++        model.actuator_gainprm[actuators, 0] = np.where(position, kp, kd)
++        model.actuator_biasprm[actuators, 1] = np.where(position, -kp, 0.)
++        model.actuator_biasprm[actuators, 2] = -kd
++
+     def stale(self, now):
+         return self.received_at is not None and now - self.received_at > self.timeout
+ 
+--- a/src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py
++++ b/src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py
+@@ -1998,7 +1998,7 @@
+             valid = self._pd_command.receive(msg.data, time.monotonic())
+         if not valid:
+             self.get_logger().warning(
+-                "Rejected joint PD targets: expected %d finite values"
++                "Rejected joint PD targets: expected %d finite values, or also as many kp and kd"
+                 % len(self._pd_command.names), throttle_duration_sec=2.0)
+ 
+     def _on_joint_effort(self, msg):
+@@ -3030,6 +3030,7 @@
+         if self._pd_command is not None:
+             with self._twist_lock:
+                 values = self._pd_command.command(time.monotonic())
++                self._pd_command.set_gains(self._model, self._pd_actuators, time.monotonic())
+             self._data.ctrl[self._pd_actuators] = values
+         culling = getattr(self, "_flex_culling", None)
+         if culling is None and self._model.nflex and self.get_parameter("world_flex_culling").value:
