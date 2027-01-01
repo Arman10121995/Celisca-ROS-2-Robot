@@ -1514,7 +1514,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **2026-12-19 (implemented, experimental):** one experiment manifest for
   the GUI queue and `robot-lab-concurrent`, with replay of finished runs, and
   a static check of every documented command at a revision (260/260 at
-  `7ae8c978`). [Receipt](docs/status/evidence/v13-commands-manifests-2026-12-19/README.md).
+  `7ae8c978`, 319/319 at `7924005c` on January 1). [Receipt](docs/status/evidence/v13-commands-manifests-2026-12-19/README.md).
 - **2026-12-26 (start-up check):** every documented launch (66) and 89
   documented nodes and tools were run; the defects found are fixed.
   [Receipt](docs/status/evidence/v13-documented-launches-2026-12-25/README.md).

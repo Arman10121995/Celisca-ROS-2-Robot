@@ -32,6 +32,10 @@ lines, `ros2 topic`/`service` calls on a running graph, `git`, `cd`,
 | `python3 -m` | 8 |
 | `colcon --packages-select` | 3 |
 
+**Repeated January 1, 2027, at `7924005c`, no documents modified:** 84 documents, 319 commands
+checked, all pass; 165 lines are not statically checkable
+([report](documented-commands-2027-01-01.json)).
+
 Without `scripts/ssd_env.sh` sourced, one command fails: the
 `pointcloud_to_laserscan` converter in the scan-cloud tutorial comes from the
 provisioned perception overlay, which that script puts on the path
