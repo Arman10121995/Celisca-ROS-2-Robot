@@ -1526,7 +1526,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   leftover setting: the robot walks an arc into a block instead of turning first. Turning first
   is now set: 11 of 14 missions pass on Gazebo, MuJoCo and Isaac, 9 before, and none is aborted. The three
   failures, all on Gazebo, miss the second goal by 0.28 to 0.30 m; the limit is 0.25 m
-  ([round](docs/status/evidence/v13-go2-turn-first-2027-01-01/README.md#results)).
+  ([round](docs/status/evidence/v13-go2-turn-first-2027-01-01/README.md#results)). The Go2 now also walks on
+  to its closest approach at flat goals: 16 of 17 missions pass, 14 before. One Gazebo goal beside a block still
+  fails ([round](docs/status/evidence/v13-go2-flat-goal-stop-2027-01-01/README.md#results)).
 - **January 1:** with a small sideways wheel slip (0.001) on Gazebo, Husky turns about its
   centre and passes 6 of 6 missions; without it, 0 of 12
   ([round](docs/status/evidence/v13-failing-cells-2026-12-26/README.md#husky-on-gazebo-turns-about-the-wrong-point)).

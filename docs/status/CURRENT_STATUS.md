@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+January 1 Claude: **V13 the Go2 stops nearer to flat goals: 16 of 17 missions, 14 before.** It now walks on to its closest
+approach instead of stopping on entering the 0.15 m tolerance. Gazebo goes from 8 to 10 of 11; MuJoCo and Isaac stay at 3 of
+3. The median error at the second goal fell from 0.20 m to 0.10 m. One Gazebo goal beside a block still fails
+([results](evidence/v13-go2-flat-goal-stop-2027-01-01/README.md#results)).
+
 January 1 Claude: **R9.3 arms, mobile fetches and multi-leg terrain in the support matrix (254 earlier reports, no new runs).** They had been measured but could not be read by the indexer. They add 137 cells: 121 pass and 16 fail. Repeated arm moves pass in 89 of 92 cells; the three failures are the Robotiq 2F-140 on PyBullet. Mobile fetches pass in 17 of 25: Stretch 3 passes everywhere except through the doorway, and TIAGo passes on level ground only. Walking gaits cross the relief in 15 of 20; all five failures are the centipede. The matrix now has 682 cells, of which 643 pass ([matrix](evidence/support-matrix-2026-12-26/README.md#arms-mobile-fetches-and-walking-gaits)).
 
 January 1 Claude: **R12/V4, the walking policies on PyBullet measured with correct clock stamps.** 14 of 24 missions pass: Go2 5 of

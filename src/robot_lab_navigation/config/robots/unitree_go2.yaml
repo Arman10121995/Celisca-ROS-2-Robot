@@ -33,7 +33,10 @@ controller_server:
     general_goal_checker:
       # 0.25 m until 2026-12-25: it stopped 0.25 m from the goal by its own
       # estimate, so 0.05-0.1 m of estimate error on uneven ground put it past
-      # the missions' 0.30 m (MuJoCo 0/3).
+      # the missions' 0.30 m (MuJoCo 0/3).  At 0.15 m it still stopped on entering
+      # the tolerance and missed 3 of 14 flat goals by 3-5 cm; this checker lets it
+      # walk on to its closest approach (2027-01-01).
+      plugin: "robot_lab_controller::ClosestApproachGoalChecker"
       xy_goal_tolerance: 0.15
       yaw_goal_tolerance: 3.2
     FollowPath:

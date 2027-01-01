@@ -37,9 +37,9 @@ public:
         return node->get_parameter(plugin_name + "." + name).as_double();
       };
     tolerance_ = parameter("xy_goal_tolerance", 0.25);
-    const double close = parameter("close_distance", 0.05);
+    close_ = std::min(parameter("close_distance", 0.05), tolerance_);
     const double rise = parameter("moving_away", 0.01);
-    approach_ = ClosestApproach(std::min(close, tolerance_), rise, parameter("patience", 1.0));
+    approach_ = ClosestApproach(close_, rise, parameter("patience", 1.0));
   }
 
   // The controller server calls this for every new path too, the 1 Hz replans
@@ -68,8 +68,10 @@ public:
     geometry_msgs::msg::Pose & pose_tolerance, geometry_msgs::msg::Twist & vel_tolerance) override
   {
     const double unmeasured = std::numeric_limits<double>::lowest();
-    pose_tolerance.position.x = tolerance_;
-    pose_tolerance.position.y = tolerance_;
+    // Within this distance a follower turns to the goal heading instead of
+    // walking on, so it is told the distance at which the approach ends.
+    pose_tolerance.position.x = close_;
+    pose_tolerance.position.y = close_;
     pose_tolerance.position.z = unmeasured;
     // Any heading will do.
     pose_tolerance.orientation.x = 0.0;
@@ -87,6 +89,7 @@ public:
 
 private:
   double tolerance_{0.25};
+  double close_{0.05};
   ClosestApproach approach_;
   rclcpp::Clock::SharedPtr clock_;
   rclcpp::Logger logger_{rclcpp::get_logger("closest_approach_goal_checker")};

@@ -174,6 +174,11 @@ beside the nav_obstacle start and stopped on "collision ahead". Over the same 14
 missions, 11 pass with it and 9 without
 ([round](../status/evidence/v13-go2-turn-first-2027-01-01/README.md)).
 
+At a flat goal the Go2 also walks on to its closest approach, as on hills, instead
+of stopping on entering the 0.15 m tolerance. 16 of 17 missions pass with it and
+14 without; the median error at the second goal fell from 0.20 m to 0.10 m
+([round](../status/evidence/v13-go2-flat-goal-stop-2027-01-01/README.md)).
+
 Forward curves fixed the aborts beside that block for `go2_himloco`. Until
 December 3 the recovery did not back up, and a Go2 stopped facing a wall
 after a cancel could never replan; with the back-up Go2 passed 12/12 on

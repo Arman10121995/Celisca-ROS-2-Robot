@@ -1,6 +1,6 @@
 # Go2: stop nearer to flat goals
 
-**Date:** January 1, 2027. **Status:** patch written and syntax-checked; its round is queued.
+**Date:** January 1, 2027. **Status:** adopted. 16 of 17 missions pass, 14 before.
 
 ## Why
 
@@ -36,4 +36,24 @@ the round:
    if they pass at least as often with it.
 4. All runs count. If the log of an "after" mission shows no closest-approach stop, the second half is invalid.
 
-Results: pending.
+## Results
+
+January 1, 2027. All 34 missions ran ([reports](reports/)). Passed missions:
+
+| Simulator | Missions | Before | After |
+|---|---|---|---|
+| Gazebo | 11 | 8 | 10 |
+| MuJoCo | 3 | 3 | 3 |
+| Isaac | 3 | 3 | 3 |
+| **Total** | **17** | **14** | **16** |
+
+By rule 2 the checker stays.
+
+- **The robot ends nearer to the second goal.** The median true error there fell from 0.20 m to 0.10 m.
+- **Gained:** Gazebo 4 and 5. **Lost:** none.
+- **Still failing:** Gazebo 1, in both halves. Its second goal is beside a block. The follower reports "collision
+  ahead" there until Nav2 gives up, with the robot 0.32 m from the goal. Its own estimate was 0.14 m off at that point.
+- **More collision stops near goals.** The eleven Gazebo missions logged 42 "collision ahead" lines after the change
+  and 27 before. Walking on brings the robot nearer to blocks beside the goal. Only Gazebo 1 was aborted, in either half.
+- **The second half is valid (rule 4).** Every "after" log shows at least one closest-approach stop.
+
