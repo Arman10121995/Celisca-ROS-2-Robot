@@ -1,0 +1,3384 @@
+date: '2027-01-01'
+scope: Navigation, driving, cleaning, fixed-arm pick-and-place, mobile fetch and walking-gait terrain rounds, each judged by its own screen
+source_files: []
+groups:
+- reports:
+  - docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/2/gazebo.json
+  date: '2026-12-24'
+  revision: commit 433eed3c, which added the reports
+  hash_revision: 433eed3c
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_lab
+    simulator: gazebo
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/2
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: &id001
+  - src/robot_lab_bringup/scripts/urdf_pick_place.py
+  - src/robot_lab_robots/config/installed_overlays.yaml
+  - scripts/arm_pick_place_repeat.py
+  - scripts/arm_camera_pick_place_repeat.py
+  - scripts/arm_pick_place_check.py
+- reports:
+  - docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/2/isaac.json
+  date: '2026-12-24'
+  revision: commit 433eed3c, which added the reports
+  hash_revision: 433eed3c
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_lab
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/2
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/2/mujoco.json
+  date: '2026-12-24'
+  revision: commit 433eed3c, which added the reports
+  hash_revision: 433eed3c
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_lab
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/2
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/2/pybullet.json
+  date: '2026-12-24'
+  revision: commit 433eed3c, which added the reports
+  hash_revision: 433eed3c
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_lab
+    simulator: pybullet
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/2
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/5/gazebo.json
+  date: '2026-12-25'
+  revision: commit 433eed3c, which added the reports
+  hash_revision: 433eed3c
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_lab
+    simulator: gazebo
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/5
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results/robotiq-gazebo.json
+  date: '2026-12-24'
+  revision: commit 54411cd9, which added the reports
+  hash_revision: 54411cd9
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_lab
+    simulator: gazebo
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results/robotiq-isaac.json
+  date: '2026-12-24'
+  revision: commit 54411cd9, which added the reports
+  hash_revision: 54411cd9
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_lab
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results/robotiq-mujoco.json
+  date: '2026-12-24'
+  revision: commit 54411cd9, which added the reports
+  hash_revision: 54411cd9
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_lab
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results/robotiq-pybullet.json
+  date: '2026-12-24'
+  revision: commit 54411cd9, which added the reports
+  hash_revision: 54411cd9
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_lab
+    simulator: pybullet
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/recheck/asset_robotiq_fer-gazebo-seed2.json
+  - docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/recheck/asset_robotiq_fer-gazebo-seed3.json
+  - docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/recheck/asset_robotiq_fer-gazebo-seed4.json
+  - docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/recheck/asset_robotiq_fer-gazebo.json
+  date: '2026-12-25'
+  revision: commit 433eed3c, which added the reports
+  hash_revision: 433eed3c
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_lab
+    simulator: gazebo
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/recheck
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/cube-gazebo.json
+  date: '2026-12-24'
+  revision: commit e4212576, which added the reports
+  hash_revision: e4212576
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_lab
+    simulator: gazebo
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-repeat-offcentre-2026-12-24/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/cube-isaac.json
+  date: '2026-12-24'
+  revision: commit e4212576, which added the reports
+  hash_revision: e4212576
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_lab
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-repeat-offcentre-2026-12-24/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/cube-mujoco.json
+  date: '2026-12-24'
+  revision: commit e4212576, which added the reports
+  hash_revision: e4212576
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_lab
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-repeat-offcentre-2026-12-24/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/cube-pybullet.json
+  date: '2026-12-24'
+  revision: commit e4212576, which added the reports
+  hash_revision: e4212576
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_lab
+    simulator: pybullet
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-repeat-offcentre-2026-12-24/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/offset-gazebo.json
+  date: '2026-12-24'
+  revision: commit e4212576, which added the reports
+  hash_revision: e4212576
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_offset
+    simulator: gazebo
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-repeat-offcentre-2026-12-24/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/offset-isaac.json
+  date: '2026-12-24'
+  revision: commit e4212576, which added the reports
+  hash_revision: e4212576
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_offset
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-repeat-offcentre-2026-12-24/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/offset-mujoco.json
+  date: '2026-12-24'
+  revision: commit e4212576, which added the reports
+  hash_revision: e4212576
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_offset
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-repeat-offcentre-2026-12-24/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/offset-pybullet.json
+  date: '2026-12-24'
+  revision: commit e4212576, which added the reports
+  hash_revision: e4212576
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_offset
+    simulator: pybullet
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-repeat-offcentre-2026-12-24/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-panda-isaac-gravity-2026-12-24/results/cube.json
+  date: '2026-12-24'
+  revision: commit 7f865424, which added the reports
+  hash_revision: 7f865424
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_lab
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-panda-isaac-gravity-2026-12-24/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-panda-isaac-gravity-2026-12-24/results/offset.json
+  date: '2026-12-24'
+  revision: commit 7f865424, which added the reports
+  hash_revision: 7f865424
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_offset
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-panda-isaac-gravity-2026-12-24/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-umi-pick-place-2026-12-25/results/2/gazebo-seed2.json
+  - docs/status/evidence/r57-umi-pick-place-2026-12-25/results/2/gazebo-seed3.json
+  - docs/status/evidence/r57-umi-pick-place-2026-12-25/results/2/gazebo-seed4.json
+  - docs/status/evidence/r57-umi-pick-place-2026-12-25/results/2/gazebo.json
+  date: '2026-12-25'
+  revision: commit 0b03d4b7, which added the reports
+  hash_revision: 0b03d4b7
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_umi_fer
+    environment_id: arm_pick_place_lab
+    simulator: gazebo
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-umi-pick-place-2026-12-25/results/2
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-umi-pick-place-2026-12-25/results/2/isaac.json
+  date: '2026-12-25'
+  revision: commit 0b03d4b7, which added the reports
+  hash_revision: 0b03d4b7
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_umi_fer
+    environment_id: arm_pick_place_lab
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-umi-pick-place-2026-12-25/results/2
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-umi-pick-place-2026-12-25/results/2/mujoco.json
+  date: '2026-12-25'
+  revision: commit 0b03d4b7, which added the reports
+  hash_revision: 0b03d4b7
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_umi_fer
+    environment_id: arm_pick_place_lab
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-umi-pick-place-2026-12-25/results/2
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-umi-pick-place-2026-12-25/results/2/pybullet.json
+  date: '2026-12-25'
+  revision: commit 0b03d4b7, which added the reports
+  hash_revision: 0b03d4b7
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_umi_fer
+    environment_id: arm_pick_place_lab
+    simulator: pybullet
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-umi-pick-place-2026-12-25/results/2
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results/box-gazebo.json
+  date: '2026-12-27'
+  revision: commit 25952cb3, which added the reports
+  hash_revision: 25952cb3
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_wide
+    simulator: gazebo
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results/box-isaac.json
+  date: '2026-12-27'
+  revision: commit 25952cb3, which added the reports
+  hash_revision: 25952cb3
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_wide
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results/box-mujoco.json
+  date: '2026-12-27'
+  revision: commit 25952cb3, which added the reports
+  hash_revision: 25952cb3
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_wide
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results/box-pybullet.json
+  date: '2026-12-27'
+  revision: commit 25952cb3, which added the reports
+  hash_revision: 25952cb3
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_wide
+    simulator: pybullet
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results/cube-gazebo.json
+  date: '2026-12-27'
+  revision: commit 25952cb3, which added the reports
+  hash_revision: 25952cb3
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_lab
+    simulator: gazebo
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results/cube-isaac.json
+  date: '2026-12-27'
+  revision: commit 25952cb3, which added the reports
+  hash_revision: 25952cb3
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_lab
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results/cube-mujoco.json
+  date: '2026-12-27'
+  revision: commit 25952cb3, which added the reports
+  hash_revision: 25952cb3
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_lab
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results/cube-pybullet.json
+  date: '2026-12-27'
+  revision: commit 25952cb3, which added the reports
+  hash_revision: 25952cb3
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_lab
+    simulator: pybullet
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq140_fer-arch-gazebo.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_compound_arch
+    simulator: gazebo
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq140_fer-arch-isaac.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_compound_arch
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq140_fer-arch-mujoco.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_compound_arch
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq140_fer-arch-pybullet.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_compound_arch
+    simulator: pybullet
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq140_fer-offset-gazebo.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_offset
+    simulator: gazebo
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq140_fer-offset-isaac.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_offset
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq140_fer-offset-mujoco.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_offset
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq140_fer-offset-pybullet.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_offset
+    simulator: pybullet
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq_fer-arch-gazebo.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_compound_arch
+    simulator: gazebo
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq_fer-arch-isaac.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_compound_arch
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq_fer-arch-mujoco.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_compound_arch
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq_fer-arch-pybullet.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_compound_arch
+    simulator: pybullet
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq_fer-offset-gazebo.json
+  date: '2026-12-28'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_offset
+    simulator: gazebo
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq_fer-offset-isaac.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_offset
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq_fer-offset-mujoco.json
+  date: '2026-12-27'
+  revision: commit a0c2b5e1, which added the reports
+  hash_revision: a0c2b5e1
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_offset
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq_fer-offset-pybullet.json
+  date: '2026-12-27'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_offset
+    simulator: pybullet
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/umi_fer-arch-gazebo.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_umi_fer
+    environment_id: arm_pick_place_compound_arch
+    simulator: gazebo
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/umi_fer-arch-isaac.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_umi_fer
+    environment_id: arm_pick_place_compound_arch
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/umi_fer-arch-mujoco.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_umi_fer
+    environment_id: arm_pick_place_compound_arch
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/umi_fer-arch-pybullet.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_umi_fer
+    environment_id: arm_pick_place_compound_arch
+    simulator: pybullet
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/umi_fer-offset-gazebo.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_umi_fer
+    environment_id: arm_pick_place_offset
+    simulator: gazebo
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/umi_fer-offset-isaac.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_umi_fer
+    environment_id: arm_pick_place_offset
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/umi_fer-offset-mujoco.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_umi_fer
+    environment_id: arm_pick_place_offset
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/umi_fer-offset-pybullet.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_umi_fer
+    environment_id: arm_pick_place_offset
+    simulator: pybullet
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/yumi-arch-gazebo.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_compound_arch
+    simulator: gazebo
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/yumi-arch-isaac.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_compound_arch
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/yumi-arch-mujoco.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_compound_arch
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/yumi-arch-pybullet.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_compound_arch
+    simulator: pybullet
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/yumi-offset-gazebo.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_offset
+    simulator: gazebo
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/yumi-offset-isaac.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_offset
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/yumi-offset-mujoco.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_offset
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-compound-arms-2026-12-26/results/yumi-offset-pybullet.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_offset
+    simulator: pybullet
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-compound-arms-2026-12-26/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/franka_panda_panda-gazebo.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_lab
+    simulator: gazebo
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/franka_panda_panda-isaac.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_lab
+    simulator: isaac
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/franka_panda_panda-mujoco.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_lab
+    simulator: mujoco
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/franka_panda_panda-pybullet.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_lab
+    simulator: pybullet
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/robotiq140_fer-gazebo.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_lab
+    simulator: gazebo
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/robotiq140_fer-isaac.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_lab
+    simulator: isaac
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/robotiq140_fer-mujoco.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_lab
+    simulator: mujoco
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/robotiq140_fer-pybullet.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_lab
+    simulator: pybullet
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/robotiq_fer-gazebo.json
+  date: '2026-12-28'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_lab
+    simulator: gazebo
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/robotiq_fer-isaac.json
+  date: '2026-12-28'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_lab
+    simulator: isaac
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/robotiq_fer-mujoco.json
+  date: '2026-12-27'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_lab
+    simulator: mujoco
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/robotiq_fer-pybullet.json
+  date: '2026-12-27'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_lab
+    simulator: pybullet
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/umi_fer-gazebo.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_umi_fer
+    environment_id: arm_pick_place_lab
+    simulator: gazebo
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/umi_fer-isaac.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_umi_fer
+    environment_id: arm_pick_place_lab
+    simulator: isaac
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/umi_fer-mujoco.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_umi_fer
+    environment_id: arm_pick_place_lab
+    simulator: mujoco
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/umi_fer-pybullet.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_umi_fer
+    environment_id: arm_pick_place_lab
+    simulator: pybullet
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/yumi-gazebo.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_lab
+    simulator: gazebo
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/yumi-isaac.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_lab
+    simulator: isaac
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/yumi-mujoco.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_lab
+    simulator: mujoco
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-arms-2026-12-26/results/yumi-pybullet.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_lab
+    simulator: pybullet
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-arms-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-place-camera-2026-12-26/results/franka_panda_panda-gazebo.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_two_view
+    simulator: gazebo
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-place-camera-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-place-camera-2026-12-26/results/franka_panda_panda-isaac.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_two_view
+    simulator: isaac
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-place-camera-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-place-camera-2026-12-26/results/franka_panda_panda-mujoco.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_two_view
+    simulator: mujoco
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-place-camera-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-place-camera-2026-12-26/results/franka_panda_panda-pybullet.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_two_view
+    simulator: pybullet
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-place-camera-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-place-camera-2026-12-26/results/robotiq_fer-gazebo.json
+  date: '2026-12-28'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_two_view
+    simulator: gazebo
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-place-camera-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-place-camera-2026-12-26/results/robotiq_fer-isaac.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_two_view
+    simulator: isaac
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-place-camera-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-place-camera-2026-12-26/results/robotiq_fer-mujoco.json
+  date: '2026-12-28'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_two_view
+    simulator: mujoco
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-place-camera-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-place-camera-2026-12-26/results/robotiq_fer-pybullet.json
+  date: '2026-12-28'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_two_view
+    simulator: pybullet
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-place-camera-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-place-camera-2026-12-26/results/yumi-gazebo.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_two_view
+    simulator: gazebo
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-place-camera-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-place-camera-2026-12-26/results/yumi-isaac.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_two_view
+    simulator: isaac
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-place-camera-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-place-camera-2026-12-26/results/yumi-mujoco.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_two_view
+    simulator: mujoco
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-place-camera-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-place-camera-2026-12-26/results/yumi-pybullet.json
+  date: '2026-12-29'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_two_view
+    simulator: pybullet
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-place-camera-2026-12-26/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-arm-repairs-2026-12-31/results/both-franka_panda_panda-gazebo.json
+  date: '2026-12-31'
+  revision: commit dfc55a66, which added the reports
+  hash_revision: dfc55a66
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_two_view
+    simulator: gazebo
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-arm-repairs-2026-12-31/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-arm-repairs-2026-12-31/results/both-franka_panda_panda-isaac.json
+  date: '2026-12-31'
+  revision: commit dfc55a66, which added the reports
+  hash_revision: dfc55a66
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_two_view
+    simulator: isaac
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-arm-repairs-2026-12-31/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-arm-repairs-2026-12-31/results/both-franka_panda_panda-mujoco.json
+  date: '2026-12-31'
+  revision: commit dfc55a66, which added the reports
+  hash_revision: dfc55a66
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_two_view
+    simulator: mujoco
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-arm-repairs-2026-12-31/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-arm-repairs-2026-12-31/results/both-franka_panda_panda-pybullet.json
+  date: '2026-12-31'
+  revision: commit dfc55a66, which added the reports
+  hash_revision: dfc55a66
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_two_view
+    simulator: pybullet
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-arm-repairs-2026-12-31/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-arm-repairs-2026-12-31/results/box-robotiq140_fer-gazebo.json
+  date: '2026-12-31'
+  revision: commit dfc55a66, which added the reports
+  hash_revision: dfc55a66
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_wide
+    simulator: gazebo
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-arm-repairs-2026-12-31/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-arm-repairs-2026-12-31/results/camera-franka_panda_panda-gazebo.json
+  date: '2026-12-31'
+  revision: commit dfc55a66, which added the reports
+  hash_revision: dfc55a66
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_lab
+    simulator: gazebo
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-arm-repairs-2026-12-31/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-arm-repairs-2026-12-31/results/camera-franka_panda_panda-isaac.json
+  date: '2026-12-31'
+  revision: commit dfc55a66, which added the reports
+  hash_revision: dfc55a66
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_lab
+    simulator: isaac
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-arm-repairs-2026-12-31/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-arm-repairs-2026-12-31/results/camera-franka_panda_panda-mujoco.json
+  date: '2026-12-31'
+  revision: commit dfc55a66, which added the reports
+  hash_revision: dfc55a66
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_lab
+    simulator: mujoco
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-arm-repairs-2026-12-31/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-arm-repairs-2026-12-31/results/camera-franka_panda_panda-pybullet.json
+  date: '2026-12-31'
+  revision: commit dfc55a66, which added the reports
+  hash_revision: dfc55a66
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_franka_panda_panda
+    environment_id: arm_pick_place_lab
+    simulator: pybullet
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-arm-repairs-2026-12-31/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-arm-repairs-2026-12-31/results/camera-robotiq140_fer-gazebo.json
+  date: '2026-12-31'
+  revision: commit dfc55a66, which added the reports
+  hash_revision: dfc55a66
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_lab
+    simulator: gazebo
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-arm-repairs-2026-12-31/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-arm-repairs-2026-12-31/results/camera-robotiq_fer-gazebo.json
+  date: '2026-12-31'
+  revision: commit dfc55a66, which added the reports
+  hash_revision: dfc55a66
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_lab
+    simulator: gazebo
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-arm-repairs-2026-12-31/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-arm-repairs-2026-12-31/results/cube-robotiq140_fer-gazebo.json
+  date: '2026-12-31'
+  revision: commit dfc55a66, which added the reports
+  hash_revision: dfc55a66
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_lab
+    simulator: gazebo
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-arm-repairs-2026-12-31/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-yumi-isaac-2026-12-31/results/arch.json
+  date: '2026-12-31'
+  revision: commit f1b99a7e, which added the reports
+  hash_revision: f1b99a7e
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_compound_arch
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-yumi-isaac-2026-12-31/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-yumi-isaac-2026-12-31/results/camera.json
+  date: '2026-12-31'
+  revision: commit f1b99a7e, which added the reports
+  hash_revision: f1b99a7e
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_lab
+    simulator: isaac
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-yumi-isaac-2026-12-31/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-yumi-isaac-2026-12-31/results/cube.json
+  date: '2026-12-31'
+  revision: commit f1b99a7e, which added the reports
+  hash_revision: f1b99a7e
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_lab
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-yumi-isaac-2026-12-31/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-yumi-isaac-2026-12-31/results/offset.json
+  date: '2026-12-31'
+  revision: commit f1b99a7e, which added the reports
+  hash_revision: f1b99a7e
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_offset
+    simulator: isaac
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-yumi-isaac-2026-12-31/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/robotiq140_fer-arch.json
+  date: '2026-12-31'
+  revision: commit 74aef15c, which added the reports
+  hash_revision: 74aef15c
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_compound_arch
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/robotiq140_fer-box.json
+  date: '2026-12-31'
+  revision: commit 74aef15c, which added the reports
+  hash_revision: 74aef15c
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_wide
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/robotiq140_fer-camera.json
+  date: '2026-12-31'
+  revision: commit 74aef15c, which added the reports
+  hash_revision: 74aef15c
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_lab
+    simulator: mujoco
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/robotiq140_fer-cube.json
+  date: '2026-12-31'
+  revision: commit 74aef15c, which added the reports
+  hash_revision: 74aef15c
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_lab
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/robotiq140_fer-offset.json
+  date: '2026-12-31'
+  revision: commit 74aef15c, which added the reports
+  hash_revision: 74aef15c
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_offset
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/robotiq_fer-arch.json
+  date: '2026-12-31'
+  revision: commit 74aef15c, which added the reports
+  hash_revision: 74aef15c
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_compound_arch
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/robotiq_fer-camera.json
+  date: '2026-12-31'
+  revision: commit 74aef15c, which added the reports
+  hash_revision: 74aef15c
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_lab
+    simulator: mujoco
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/robotiq_fer-cube.json
+  date: '2026-12-31'
+  revision: commit 74aef15c, which added the reports
+  hash_revision: 74aef15c
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_lab
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/robotiq_fer-offset.json
+  date: '2026-12-31'
+  revision: commit 74aef15c, which added the reports
+  hash_revision: 74aef15c
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_offset
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-pybullet-torsion-2026-12-31/results/arch.json
+  date: '2026-12-31'
+  revision: commit 7209807a, which added the reports
+  hash_revision: 7209807a
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_compound_arch
+    simulator: pybullet
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-pybullet-torsion-2026-12-31/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-pybullet-torsion-2026-12-31/results/box.json
+  date: '2026-12-31'
+  revision: commit 7209807a, which added the reports
+  hash_revision: 7209807a
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_wide
+    simulator: pybullet
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-pybullet-torsion-2026-12-31/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-pybullet-torsion-2026-12-31/results/camera.json
+  date: '2026-12-31'
+  revision: commit 7209807a, which added the reports
+  hash_revision: 7209807a
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_lab
+    simulator: pybullet
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-pybullet-torsion-2026-12-31/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-pybullet-torsion-2026-12-31/results/cube.json
+  date: '2026-12-31'
+  revision: commit 7209807a, which added the reports
+  hash_revision: 7209807a
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_lab
+    simulator: pybullet
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-pybullet-torsion-2026-12-31/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-pybullet-torsion-2026-12-31/results/offset.json
+  date: '2026-12-31'
+  revision: commit 7209807a, which added the reports
+  hash_revision: 7209807a
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_offset
+    simulator: pybullet
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-pybullet-torsion-2026-12-31/results
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-heading-2026-12-31/results/robotiq140_fer-mujoco-1.json
+  date: '2027-01-01'
+  revision: commit 6419daaf, which added the reports
+  hash_revision: 6419daaf
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_lab
+    simulator: mujoco
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-heading-2026-12-31/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-heading-2026-12-31/results/robotiq_fer-gazebo-1.json
+  date: '2027-01-01'
+  revision: commit 6419daaf, which added the reports
+  hash_revision: 6419daaf
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq_fer
+    environment_id: arm_pick_place_lab
+    simulator: gazebo
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-heading-2026-12-31/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-heading-2026-12-31/results/umi_fer-isaac-1.json
+  date: '2026-12-31'
+  revision: commit 6419daaf, which added the reports
+  hash_revision: 6419daaf
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_umi_fer
+    environment_id: arm_pick_place_lab
+    simulator: isaac
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-heading-2026-12-31/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-heading-2026-12-31/results/umi_fer-pybullet-1.json
+  date: '2027-01-01'
+  revision: commit 6419daaf, which added the reports
+  hash_revision: 6419daaf
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_umi_fer
+    environment_id: arm_pick_place_lab
+    simulator: pybullet
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-heading-2026-12-31/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-camera-heading-2026-12-31/results/yumi-isaac-1.json
+  - docs/status/evidence/r57-camera-heading-2026-12-31/results/yumi-isaac-2.json
+  date: '2026-12-31'
+  revision: commit 6419daaf, which added the reports
+  hash_revision: 6419daaf
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_yumi
+    environment_id: arm_pick_place_lab
+    simulator: isaac
+    task_type: camera_pick_place_repeat
+  round: docs/status/evidence/r57-camera-heading-2026-12-31/results
+  scope: Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/repeat/arch-2.json
+  date: '2027-01-01'
+  revision: commit 4050218e, which added the reports
+  hash_revision: 4050218e
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_compound_arch
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/repeat
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  - The round before, with the earlier pick node, moved the cube 9 of 10 times (results/ of the same folder, also indexed)
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/repeat/cube-1.json
+  - docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/repeat/cube-2.json
+  date: '2027-01-01'
+  revision: commit 4050218e, which added the reports
+  hash_revision: 4050218e
+  report_kind: arm_repeat_screen
+  identity:
+    robot_id: asset_robotiq140_fer
+    environment_id: arm_pick_place_lab
+    simulator: mujoco
+    task_type: pick_place_repeat
+  round: docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/repeat
+  scope: Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  - The round before, with the earlier pick node, moved the cube 9 of 10 times (results/ of the same folder, also indexed)
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch/isaac-1/report.json
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch/isaac-2/report.json
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch/isaac-3/report.json
+  date: '2026-12-19'
+  revision: commit ef2cfbcb, which added the reports
+  hash_revision: ef2cfbcb
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab
+    simulator: isaac
+    task_type: mobile_fetch
+  round: docs/status/evidence/r59-stretch-grasp-2026-12-19/results
+  scope: One block fetched from one table to another, pose from simulator truth, straight transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch/pybullet-1/report.json
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch/pybullet-2/report.json
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch/pybullet-3/report.json
+  date: '2026-12-19'
+  revision: commit ef2cfbcb, which added the reports
+  hash_revision: ef2cfbcb
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab
+    simulator: pybullet
+    task_type: mobile_fetch
+  round: docs/status/evidence/r59-stretch-grasp-2026-12-19/results
+  scope: One block fetched from one table to another, pose from simulator truth, straight transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch-nav2-walled/isaac-1/report.json
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch-nav2-walled/isaac-2/report.json
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch-nav2-walled/isaac-3/report.json
+  date: '2026-12-19'
+  revision: commit c627dc32, which added the reports
+  hash_revision: c627dc32
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab_walled
+    simulator: isaac
+    task_type: mobile_fetch_nav2
+  round: docs/status/evidence/r59-stretch-grasp-2026-12-19/results
+  scope: One block fetched from one table to another, pose from simulator truth, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch-nav2-walled/pybullet-1/report.json
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch-nav2-walled/pybullet-2/report.json
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch-nav2-walled/pybullet-3/report.json
+  date: '2026-12-19'
+  revision: commit c627dc32, which added the reports
+  hash_revision: c627dc32
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab_walled
+    simulator: pybullet
+    task_type: mobile_fetch_nav2
+  round: docs/status/evidence/r59-stretch-grasp-2026-12-19/results
+  scope: One block fetched from one table to another, pose from simulator truth, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch-rgbd/isaac-1-walled/report.json
+  date: '2026-12-20'
+  revision: commit 7bea7159, which added the reports
+  hash_revision: 7bea7159
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab_walled
+    simulator: isaac
+    task_type: mobile_fetch_rgbd_nav2
+  round: docs/status/evidence/r59-stretch-grasp-2026-12-19/results
+  scope: One block fetched from one table to another, pose from the wrist camera, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch-rgbd/isaac-1/report.json
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch-rgbd/isaac-2/report.json
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch-rgbd/isaac-3/report.json
+  date: '2026-12-20'
+  revision: commit 7bea7159, which added the reports
+  hash_revision: 7bea7159
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab
+    simulator: isaac
+    task_type: mobile_fetch_rgbd
+  round: docs/status/evidence/r59-stretch-grasp-2026-12-19/results
+  scope: One block fetched from one table to another, pose from the wrist camera, straight transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch-rgbd/pybullet-1-walled/report.json
+  date: '2026-12-20'
+  revision: commit 7bea7159, which added the reports
+  hash_revision: 7bea7159
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab_walled
+    simulator: pybullet
+    task_type: mobile_fetch_rgbd_nav2
+  round: docs/status/evidence/r59-stretch-grasp-2026-12-19/results
+  scope: One block fetched from one table to another, pose from the wrist camera, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch-rgbd/pybullet-1/report.json
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch-rgbd/pybullet-2/report.json
+  - docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch-rgbd/pybullet-3/report.json
+  date: '2026-12-20'
+  revision: commit 7bea7159, which added the reports
+  hash_revision: 7bea7159
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab
+    simulator: pybullet
+    task_type: mobile_fetch_rgbd
+  round: docs/status/evidence/r59-stretch-grasp-2026-12-19/results
+  scope: One block fetched from one table to another, pose from the wrist camera, straight transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-stretch-held-look-2026-12-20/results/isaac-1/report.json
+  - docs/status/evidence/r59-stretch-held-look-2026-12-20/results/isaac-2/report.json
+  - docs/status/evidence/r59-stretch-held-look-2026-12-20/results/isaac-3/report.json
+  date: '2026-12-20'
+  revision: commit 1dd70396, which added the reports
+  hash_revision: 1dd70396
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab
+    simulator: isaac
+    task_type: mobile_fetch_rgbd
+  round: docs/status/evidence/r59-stretch-held-look-2026-12-20/results
+  scope: One block fetched from one table to another, pose from the wrist camera, straight transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-stretch-held-look-2026-12-20/results/pybullet-2/report.json
+  - docs/status/evidence/r59-stretch-held-look-2026-12-20/results/pybullet-3/report.json
+  date: '2026-12-20'
+  revision: commit 1dd70396, which added the reports
+  hash_revision: 1dd70396
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab
+    simulator: pybullet
+    task_type: mobile_fetch_rgbd
+  round: docs/status/evidence/r59-stretch-held-look-2026-12-20/results
+  scope: One block fetched from one table to another, pose from the wrist camera, straight transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-stretch-held-look-2026-12-20/results/isaac-1-walled/report.json
+  date: '2026-12-20'
+  revision: commit 1dd70396, which added the reports
+  hash_revision: 1dd70396
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab_walled
+    simulator: isaac
+    task_type: mobile_fetch_rgbd_nav2
+  round: docs/status/evidence/r59-stretch-held-look-2026-12-20/results
+  scope: One block fetched from one table to another, pose from the wrist camera, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-stretch-held-look-2026-12-20/results/pybullet-1-walled/report.json
+  - docs/status/evidence/r59-stretch-held-look-2026-12-20/results/pybullet-2-walled/report.json
+  - docs/status/evidence/r59-stretch-held-look-2026-12-20/results/pybullet-3-walled/report.json
+  date: '2026-12-20'
+  revision: commit 1dd70396, which added the reports (before the corrected held look)
+  hash_revision: 1dd70396
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab_walled
+    simulator: pybullet
+    task_type: mobile_fetch_rgbd_nav2
+  round: docs/status/evidence/r59-stretch-held-look-2026-12-20/results
+  scope: One block fetched from one table to another, pose from the wrist camera, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  - Before the held look
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-stretch-held-look-2026-12-20/results/pybullet-4-walled/report.json
+  - docs/status/evidence/r59-stretch-held-look-2026-12-20/results/pybullet-5-walled/report.json
+  - docs/status/evidence/r59-stretch-held-look-2026-12-20/results/pybullet-6-walled/report.json
+  date: '2026-12-20'
+  revision: commit 1dd70396, which added the reports (after the corrected held look)
+  hash_revision: 1dd70396
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab_walled
+    simulator: pybullet
+    task_type: mobile_fetch_rgbd_nav2
+  round: docs/status/evidence/r59-stretch-held-look-2026-12-20/results
+  scope: One block fetched from one table to another, pose from the wrist camera, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  - Runs 1 to 3, before the held look was corrected, failed and are also indexed
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results/recheck/tiago-mujoco.json
+  date: '2026-12-24'
+  revision: commit 54411cd9, which added the reports
+  hash_revision: 54411cd9
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: mobile_fetch_lab
+    simulator: mujoco
+    task_type: mobile_fetch_rgbd
+  round: docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results
+  scope: One block fetched from one table to another, pose from the wrist camera, straight transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results/recheck/tiago-pybullet.json
+  date: '2026-12-24'
+  revision: commit 54411cd9, which added the reports
+  hash_revision: 54411cd9
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: mobile_fetch_lab
+    simulator: pybullet
+    task_type: mobile_fetch_rgbd
+  round: docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results
+  scope: One block fetched from one table to another, pose from the wrist camera, straight transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-stretch-open-nav2-2026-12-24/results/isaac-1.json
+  - docs/status/evidence/r59-stretch-open-nav2-2026-12-24/results/isaac-2.json
+  - docs/status/evidence/r59-stretch-open-nav2-2026-12-24/results/isaac-3.json
+  date: '2026-12-24'
+  revision: commit 64118b30, which added the reports
+  hash_revision: 64118b30
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab
+    simulator: isaac
+    task_type: mobile_fetch_rgbd_nav2
+  round: docs/status/evidence/r59-stretch-open-nav2-2026-12-24/results
+  scope: One block fetched from one table to another, pose from the wrist camera, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-stretch-open-nav2-2026-12-24/results/pybullet-1.json
+  - docs/status/evidence/r59-stretch-open-nav2-2026-12-24/results/pybullet-2.json
+  - docs/status/evidence/r59-stretch-open-nav2-2026-12-24/results/pybullet-3.json
+  date: '2026-12-24'
+  revision: commit 64118b30, which added the reports
+  hash_revision: 64118b30
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab
+    simulator: pybullet
+    task_type: mobile_fetch_rgbd_nav2
+  round: docs/status/evidence/r59-stretch-open-nav2-2026-12-24/results
+  scope: One block fetched from one table to another, pose from the wrist camera, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/1/asset_hello_stretch3-isaac.json
+  - docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/2/asset_hello_stretch3-isaac.json
+  - docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/3/asset_hello_stretch3-isaac.json
+  - docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/4/asset_hello_stretch3-isaac.json
+  date: '2026-12-25'
+  revision: commit cea15a67, which added the reports
+  hash_revision: cea15a67
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab_uneven
+    simulator: isaac
+    task_type: mobile_fetch
+  round: docs/status/evidence/r59-uneven-fetch-2026-12-25/results
+  scope: One block fetched from one table to another, pose from simulator truth, straight transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/1/asset_hello_stretch3-pybullet.json
+  - docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/2/asset_hello_stretch3-pybullet.json
+  - docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/3/asset_hello_stretch3-pybullet.json
+  - docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/4/asset_hello_stretch3-pybullet.json
+  date: '2026-12-25'
+  revision: commit cea15a67, which added the reports
+  hash_revision: cea15a67
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab_uneven
+    simulator: pybullet
+    task_type: mobile_fetch
+  round: docs/status/evidence/r59-uneven-fetch-2026-12-25/results
+  scope: One block fetched from one table to another, pose from simulator truth, straight transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/1/asset_pal_tiago-isaac.json
+  date: '2026-12-25'
+  revision: commit cea15a67, which added the reports
+  hash_revision: cea15a67
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: mobile_fetch_lab_uneven
+    simulator: isaac
+    task_type: mobile_fetch
+  round: docs/status/evidence/r59-uneven-fetch-2026-12-25/results
+  scope: One block fetched from one table to another, pose from simulator truth, straight transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/1/asset_pal_tiago-mujoco.json
+  date: '2026-12-25'
+  revision: commit cea15a67, which added the reports
+  hash_revision: cea15a67
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: mobile_fetch_lab_uneven
+    simulator: mujoco
+    task_type: mobile_fetch
+  round: docs/status/evidence/r59-uneven-fetch-2026-12-25/results
+  scope: One block fetched from one table to another, pose from simulator truth, straight transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/1/asset_pal_tiago-pybullet.json
+  date: '2026-12-25'
+  revision: commit cea15a67, which added the reports
+  hash_revision: cea15a67
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: mobile_fetch_lab_uneven
+    simulator: pybullet
+    task_type: mobile_fetch
+  round: docs/status/evidence/r59-uneven-fetch-2026-12-25/results
+  scope: One block fetched from one table to another, pose from simulator truth, straight transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab/flat/asset_hello_stretch3-isaac.json
+  date: '2026-12-25'
+  revision: commit cea15a67, which added the reports
+  hash_revision: cea15a67
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab
+    simulator: isaac
+    task_type: mobile_fetch
+  round: docs/status/evidence/r59-uneven-fetch-2026-12-25/results
+  scope: One block fetched from one table to another, pose from simulator truth, straight transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab/flat/asset_hello_stretch3-pybullet.json
+  date: '2026-12-25'
+  revision: commit cea15a67, which added the reports
+  hash_revision: cea15a67
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab
+    simulator: pybullet
+    task_type: mobile_fetch
+  round: docs/status/evidence/r59-uneven-fetch-2026-12-25/results
+  scope: One block fetched from one table to another, pose from simulator truth, straight transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab/flat/asset_pal_tiago-mujoco.json
+  date: '2026-12-25'
+  revision: commit cea15a67, which added the reports
+  hash_revision: cea15a67
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: mobile_fetch_lab
+    simulator: mujoco
+    task_type: mobile_fetch
+  round: docs/status/evidence/r59-uneven-fetch-2026-12-25/results
+  scope: One block fetched from one table to another, pose from simulator truth, straight transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-uneven-nav2-2026-12-25/results/mobile_fetch_lab_uneven/2/asset_hello_stretch3-isaac.json
+  - docs/status/evidence/r59-uneven-nav2-2026-12-25/results/mobile_fetch_lab_uneven/3/asset_hello_stretch3-isaac.json
+  - docs/status/evidence/r59-uneven-nav2-2026-12-25/results/mobile_fetch_lab_uneven/4/asset_hello_stretch3-isaac.json
+  date: '2026-12-25'
+  revision: commit d14562c5, which added the reports
+  hash_revision: d14562c5
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab_uneven
+    simulator: isaac
+    task_type: mobile_fetch_nav2
+  round: docs/status/evidence/r59-uneven-nav2-2026-12-25/results
+  scope: One block fetched from one table to another, pose from simulator truth, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  - "One earlier run per simulator failed before this map had its own AMCL settings (results/\u2026/1)"
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-uneven-nav2-2026-12-25/results/mobile_fetch_lab_uneven/2/asset_hello_stretch3-pybullet.json
+  - docs/status/evidence/r59-uneven-nav2-2026-12-25/results/mobile_fetch_lab_uneven/3/asset_hello_stretch3-pybullet.json
+  - docs/status/evidence/r59-uneven-nav2-2026-12-25/results/mobile_fetch_lab_uneven/4/asset_hello_stretch3-pybullet.json
+  date: '2026-12-25'
+  revision: commit d14562c5, which added the reports
+  hash_revision: d14562c5
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab_uneven
+    simulator: pybullet
+    task_type: mobile_fetch_nav2
+  round: docs/status/evidence/r59-uneven-nav2-2026-12-25/results
+  scope: One block fetched from one table to another, pose from simulator truth, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  - "One earlier run per simulator failed before this map had its own AMCL settings (results/\u2026/1)"
+  source_files: *id001
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/stretch_fetch/isaac_walled_nav2_r1.json
+  date: '2026-12-26'
+  revision: commit fe4d71ff, which added the reports
+  hash_revision: fe4d71ff
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab_walled
+    simulator: isaac
+    task_type: mobile_fetch_nav2
+  round: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_fetch
+  scope: One block fetched from one table to another, pose from simulator truth, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  - Run without the interlock probe
+  source_files: *id001
+- reports:
+  - docs/status/evidence/v13-failing-cells-2026-12-26/stretch_fetch/pybullet_walled_nav2_r1.json
+  - docs/status/evidence/v13-failing-cells-2026-12-26/stretch_fetch/pybullet_walled_nav2_r2.json
+  date: '2026-12-26'
+  revision: commit fe4d71ff, which added the reports
+  hash_revision: fe4d71ff
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab_walled
+    simulator: pybullet
+    task_type: mobile_fetch_nav2
+  round: docs/status/evidence/v13-failing-cells-2026-12-26/stretch_fetch
+  scope: One block fetched from one table to another, pose from simulator truth, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  - Run without the interlock probe
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-rooms-fetch-2026-12-26/results/stretch3-isaac-1.json
+  - docs/status/evidence/r59-rooms-fetch-2026-12-26/results/stretch3-isaac-2.json
+  - docs/status/evidence/r59-rooms-fetch-2026-12-26/results/stretch3-isaac-3.json
+  date: '2026-12-27'
+  revision: commit ebfd9fc3, which added the reports
+  hash_revision: ebfd9fc3
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab_rooms
+    simulator: isaac
+    task_type: mobile_fetch_rgbd_nav2
+  round: docs/status/evidence/r59-rooms-fetch-2026-12-26/results
+  scope: One block fetched from one table to another, pose from the wrist camera, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-rooms-fetch-2026-12-26/results/stretch3-pybullet-1.json
+  date: '2026-12-27'
+  revision: commit 900c1721, which added the reports
+  hash_revision: 900c1721
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab_rooms
+    simulator: pybullet
+    task_type: mobile_fetch_rgbd_nav2
+  round: docs/status/evidence/r59-rooms-fetch-2026-12-26/results
+  scope: One block fetched from one table to another, pose from the wrist camera, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-rooms-fetch-2026-12-26/results/stretch3-pybullet-2.json
+  - docs/status/evidence/r59-rooms-fetch-2026-12-26/results/stretch3-pybullet-3.json
+  date: '2026-12-27'
+  revision: commit ebfd9fc3, which added the reports
+  hash_revision: ebfd9fc3
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab_rooms
+    simulator: pybullet
+    task_type: mobile_fetch_rgbd_nav2
+  round: docs/status/evidence/r59-rooms-fetch-2026-12-26/results
+  scope: One block fetched from one table to another, pose from the wrist camera, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-rooms-fetch-2026-12-26/results/tiago-isaac-1.json
+  - docs/status/evidence/r59-rooms-fetch-2026-12-26/results/tiago-isaac-2.json
+  - docs/status/evidence/r59-rooms-fetch-2026-12-26/results/tiago-isaac-3.json
+  date: '2026-12-27'
+  revision: commit ebfd9fc3, which added the reports
+  hash_revision: ebfd9fc3
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: mobile_fetch_lab_rooms
+    simulator: isaac
+    task_type: mobile_fetch_rgbd_nav2
+  round: docs/status/evidence/r59-rooms-fetch-2026-12-26/results
+  scope: One block fetched from one table to another, pose from the wrist camera, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-rooms-fetch-2026-12-26/results/tiago-mujoco-1.json
+  - docs/status/evidence/r59-rooms-fetch-2026-12-26/results/tiago-mujoco-2.json
+  - docs/status/evidence/r59-rooms-fetch-2026-12-26/results/tiago-mujoco-3.json
+  date: '2026-12-27'
+  revision: commit ebfd9fc3, which added the reports
+  hash_revision: ebfd9fc3
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: mobile_fetch_lab_rooms
+    simulator: mujoco
+    task_type: mobile_fetch_rgbd_nav2
+  round: docs/status/evidence/r59-rooms-fetch-2026-12-26/results
+  scope: One block fetched from one table to another, pose from the wrist camera, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-rooms-fetch-2026-12-26/results/tiago-pybullet-1.json
+  - docs/status/evidence/r59-rooms-fetch-2026-12-26/results/tiago-pybullet-2.json
+  - docs/status/evidence/r59-rooms-fetch-2026-12-26/results/tiago-pybullet-3.json
+  date: '2026-12-27'
+  revision: commit ebfd9fc3, which added the reports
+  hash_revision: ebfd9fc3
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: mobile_fetch_lab_rooms
+    simulator: pybullet
+    task_type: mobile_fetch_rgbd_nav2
+  round: docs/status/evidence/r59-rooms-fetch-2026-12-26/results
+  scope: One block fetched from one table to another, pose from the wrist camera, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-stretch3-isaac-1.json
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-stretch3-isaac-2.json
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-stretch3-isaac-3.json
+  date: '2026-12-28'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab_rooms
+    simulator: isaac
+    task_type: mobile_fetch_rgbd_nav2
+  round: docs/status/evidence/r59-rooms-rpp-2026-12-27/results
+  scope: One block fetched from one table to another, pose from the wrist camera, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  - Codex continues this doorway mission in r59-loaded-passage-2026-12-29, not indexed here
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-stretch3-pybullet-1.json
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-stretch3-pybullet-2.json
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-stretch3-pybullet-3.json
+  date: '2026-12-28'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_hello_stretch3
+    environment_id: mobile_fetch_lab_rooms
+    simulator: pybullet
+    task_type: mobile_fetch_rgbd_nav2
+  round: docs/status/evidence/r59-rooms-rpp-2026-12-27/results
+  scope: One block fetched from one table to another, pose from the wrist camera, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  - Codex continues this doorway mission in r59-loaded-passage-2026-12-29, not indexed here
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-tiago-isaac-1.json
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-tiago-isaac-2.json
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-tiago-isaac-3.json
+  date: '2026-12-28'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: mobile_fetch_lab_rooms
+    simulator: isaac
+    task_type: mobile_fetch_rgbd_nav2
+  round: docs/status/evidence/r59-rooms-rpp-2026-12-27/results
+  scope: One block fetched from one table to another, pose from the wrist camera, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  - Codex continues this doorway mission in r59-loaded-passage-2026-12-29, not indexed here
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-tiago-mujoco-1.json
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-tiago-mujoco-2.json
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-tiago-mujoco-3.json
+  date: '2026-12-28'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: mobile_fetch_lab_rooms
+    simulator: mujoco
+    task_type: mobile_fetch_rgbd_nav2
+  round: docs/status/evidence/r59-rooms-rpp-2026-12-27/results
+  scope: One block fetched from one table to another, pose from the wrist camera, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  - Codex continues this doorway mission in r59-loaded-passage-2026-12-29, not indexed here
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-tiago-pybullet-1.json
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-tiago-pybullet-2.json
+  - docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-tiago-pybullet-3.json
+  date: '2026-12-28'
+  revision: commit 49f1f573, which added the reports
+  hash_revision: 49f1f573
+  report_kind: mobile_fetch_screen
+  identity:
+    robot_id: asset_pal_tiago
+    environment_id: mobile_fetch_lab_rooms
+    simulator: pybullet
+    task_type: mobile_fetch_rgbd_nav2
+  round: docs/status/evidence/r59-rooms-rpp-2026-12-27/results
+  scope: One block fetched from one table to another, pose from the wrist camera, Nav2 transit
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  - Codex continues this doorway mission in r59-loaded-passage-2026-12-29, not indexed here
+  source_files: *id001
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/gazebo_hexapod_ros2_gait_low_relief.json
+  date: '2026-12-31'
+  revision: commit e1fbb73e, which added the reports
+  hash_revision: e1fbb73e
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: hexapod_ros2
+    environment_id: gait_low_relief
+    simulator: gazebo
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/gazebo_lab_centipede_gait_low_relief.json
+  date: '2026-12-31'
+  revision: commit e1fbb73e, which added the reports
+  hash_revision: e1fbb73e
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: lab_centipede
+    environment_id: gait_low_relief
+    simulator: gazebo
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/gazebo_lab_centipede_gait_rough_relief.json
+  date: '2026-12-31'
+  revision: commit e1fbb73e, which added the reports
+  hash_revision: e1fbb73e
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: lab_centipede
+    environment_id: gait_rough_relief
+    simulator: gazebo
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/isaac_hexapod_ros2_gait_low_relief.json
+  date: '2026-12-31'
+  revision: commit e1fbb73e, which added the reports
+  hash_revision: e1fbb73e
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: hexapod_ros2
+    environment_id: gait_low_relief
+    simulator: isaac
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/isaac_lab_centipede_gait_low_relief.json
+  date: '2026-12-31'
+  revision: commit e1fbb73e, which added the reports
+  hash_revision: e1fbb73e
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: lab_centipede
+    environment_id: gait_low_relief
+    simulator: isaac
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/isaac_lab_centipede_gait_rough_relief.json
+  date: '2026-12-31'
+  revision: commit e1fbb73e, which added the reports
+  hash_revision: e1fbb73e
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: lab_centipede
+    environment_id: gait_rough_relief
+    simulator: isaac
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/mujoco_hexapod_ros2_gait_low_relief.json
+  date: '2026-12-31'
+  revision: commit e1fbb73e, which added the reports
+  hash_revision: e1fbb73e
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: hexapod_ros2
+    environment_id: gait_low_relief
+    simulator: mujoco
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/mujoco_lab_centipede_gait_low_relief.json
+  date: '2026-12-31'
+  revision: commit e1fbb73e, which added the reports
+  hash_revision: e1fbb73e
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: lab_centipede
+    environment_id: gait_low_relief
+    simulator: mujoco
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/mujoco_lab_centipede_gait_rough_relief.json
+  date: '2026-12-31'
+  revision: commit e1fbb73e, which added the reports
+  hash_revision: e1fbb73e
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: lab_centipede
+    environment_id: gait_rough_relief
+    simulator: mujoco
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/pybullet_hexapod_ros2_gait_low_relief.json
+  date: '2026-12-31'
+  revision: commit e1fbb73e, which added the reports
+  hash_revision: e1fbb73e
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: hexapod_ros2
+    environment_id: gait_low_relief
+    simulator: pybullet
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/pybullet_lab_centipede_gait_low_relief.json
+  date: '2026-12-31'
+  revision: commit e1fbb73e, which added the reports
+  hash_revision: e1fbb73e
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: lab_centipede
+    environment_id: gait_low_relief
+    simulator: pybullet
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/pybullet_lab_centipede_gait_rough_relief.json
+  date: '2026-12-31'
+  revision: commit e1fbb73e, which added the reports
+  hash_revision: e1fbb73e
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: lab_centipede
+    environment_id: gait_rough_relief
+    simulator: pybullet
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/pybullet_lab_octopod_gait_rough_relief.json
+  date: '2026-12-31'
+  revision: commit e1fbb73e, which added the reports
+  hash_revision: e1fbb73e
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: lab_octopod
+    environment_id: gait_rough_relief
+    simulator: pybullet
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results/gazebo_lab_octopod_gait_low_relief.json
+  date: '2026-12-27'
+  revision: commit 27a889c0, which added the reports
+  hash_revision: 27a889c0
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: lab_octopod
+    environment_id: gait_low_relief
+    simulator: gazebo
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results/gazebo_lab_octopod_gait_rough_relief.json
+  date: '2026-12-27'
+  revision: commit 27a889c0, which added the reports
+  hash_revision: 27a889c0
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: lab_octopod
+    environment_id: gait_rough_relief
+    simulator: gazebo
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results/isaac_lab_octopod_gait_low_relief.json
+  date: '2026-12-27'
+  revision: commit 27a889c0, which added the reports
+  hash_revision: 27a889c0
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: lab_octopod
+    environment_id: gait_low_relief
+    simulator: isaac
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results/isaac_lab_octopod_gait_rough_relief.json
+  date: '2026-12-27'
+  revision: commit 27a889c0, which added the reports
+  hash_revision: 27a889c0
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: lab_octopod
+    environment_id: gait_rough_relief
+    simulator: isaac
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results/mujoco_lab_octopod_gait_low_relief.json
+  date: '2026-12-27'
+  revision: commit 27a889c0, which added the reports
+  hash_revision: 27a889c0
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: lab_octopod
+    environment_id: gait_low_relief
+    simulator: mujoco
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results/mujoco_lab_octopod_gait_rough_relief.json
+  date: '2026-12-27'
+  revision: commit 27a889c0, which added the reports
+  hash_revision: 27a889c0
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: lab_octopod
+    environment_id: gait_rough_relief
+    simulator: mujoco
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml
+- reports:
+  - docs/status/evidence/r106-gait-terrain-2026-12-26/results/pybullet_lab_octopod_gait_low_relief.json
+  date: '2026-12-27'
+  revision: commit 27a889c0, which added the reports
+  hash_revision: 27a889c0
+  report_kind: gait_terrain_screen
+  identity:
+    robot_id: lab_octopod
+    environment_id: gait_low_relief
+    simulator: pybullet
+    task_type: gait_terrain
+  round: docs/status/evidence/r106-gait-terrain-2026-12-26/results
+  scope: 'One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing'
+  limitations:
+  - One seeded start set; simulator truth is the judge
+  - The source is hashed at the commit that added the reports; working-tree changes at run time are not captured
+  source_files:
+  - src/robot_lab_robots/config/robots.yaml

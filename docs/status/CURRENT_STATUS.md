@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+January 1 Claude: **R9.3 arms, mobile fetches and multi-leg terrain in the support matrix (254 earlier reports, no new runs).** They had been measured but could not be read by the indexer. They add 137 cells: 121 pass and 16 fail. Repeated arm moves pass in 89 of 92 cells; the three failures are the Robotiq 2F-140 on PyBullet. Mobile fetches pass in 17 of 25: Stretch 3 passes everywhere except through the doorway, and TIAGo passes on level ground only. Walking gaits cross the relief in 15 of 20; all five failures are the centipede. The matrix now has 682 cells, of which 643 pass ([matrix](evidence/support-matrix-2026-12-26/README.md#arms-mobile-fetches-and-walking-gaits)).
+
 January 1 Claude: **R12/V4, the walking policies on PyBullet measured with correct clock stamps.** 14 of 24 missions pass: Go2 5 of
 6, A1 5 of 6, B2 4 of 6, G1 none. The policy no longer misses ticks, which the first round (15 of 24) still did; the passes hardly
 changed. The Go2W passes its walking screen three times out of three. The G1 creeps forward at the 500 Hz physics rate; a queued round
@@ -136,8 +138,8 @@ December 31 Claude: **R5.7 the causes of the failed Panda and 2F-140 rounds are 
   passed 3/3 missions on Isaac, PyBullet and MuJoCo. The fix is confirmed.
 - [B2 on nav_obstacle](evidence/v13-failing-cells-2026-12-26/README.md): with the robot's real
   outline in the planner it passed 6/6 missions on Isaac (4/6 before). MuJoCo stays at 4/6.
-- [Support matrix](evidence/support-matrix-2026-12-26/README.md): 206 reports added, 1,778
-  records in 545 cells. Bumperbot now passes `simple_office` on all four simulators, 13/13. TIAGo now passes `nav_obstacle` on Isaac, 3/3.
+- [Support matrix](evidence/support-matrix-2026-12-26/README.md): 460 reports added, 2,032
+  records in 682 cells. Bumperbot now passes `simple_office` on all four simulators, 13/13. TIAGo now passes `nav_obstacle` on Isaac, 3/3.
 - [EVE on Isaac](evidence/r36-eve-2026-12-26/README.md): with physics at 240 Hz it passes the
   arm screen, the drive check and 3/3 missions. It runs at about a fifth of real time there.
 - [Multi-leg walking on open relief](evidence/r106-gait-terrain-2026-12-26/README.md): 19 of 24
@@ -643,8 +645,8 @@ The arm relay and pick-and-place node stopped cleanly on the last repeat.
 The Gazebo wrapper required SIGTERM.
 [Workcell results](evidence/r57-mesh-payload-2026-12-07/README.md#gazebo-fortress).
 
-December 26 release evidence. The support matrix has 545 robot, map, backend
-and task cells: 522 passed, 12 mixed, 10 failed and 1 not tested. It now
+December 26 release evidence. The support matrix has 682 robot, map, backend
+and task cells: 643 passed, 12 mixed, 26 failed and 1 not tested. It now
 counts every run of a cell's newest round. The December 9 clean-container run at
 `41cd4d97` reproduced the golden comparison and observed Bumperbot missions
 on MuJoCo, Gazebo and Isaac. The seven measured tutorials explain each

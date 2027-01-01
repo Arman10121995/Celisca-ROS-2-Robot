@@ -1,14 +1,14 @@
 # R9.3: support matrix, December 26
 
-The [matrix](support-matrix-current.md) now covers **545 cells** (robot, map,
-simulator and task) from 1,778 evidence records. The December 8 matrix had
+The [matrix](support-matrix-current.md) now covers **682 cells** (robot, map,
+simulator and task) from 2,032 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
-| Passed | 522 | Every run of the newest round passed |
+| Passed | 643 | Every run of the newest round passed |
 | Mixed | 12 | Some runs of the newest round passed |
-| Failed | 10 | No run of the newest round passed |
+| Failed | 26 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
 These counts include the repeats up to January 1. The tables below describe
@@ -158,6 +158,41 @@ commands 0.18 m/s instead. The pass rule is the same.
 
 Each is one run, and each robot came to rest afterwards.
 
+## Arms, mobile fetches and walking gaits
+
+[arm-fetch-gait-batch.yaml](arm-fetch-gait-batch.yaml) adds 254 reports measured
+between December 19 and January 1. The indexer could not read them before. They
+give 137 cells. No simulation was run for this.
+
+| Task | Judged by | Cells passed |
+|---|---|---|
+| `pick_place_repeat` | Ten moves of one object in a row, each within 1 cm and 5° of its plan | 58 of 60 |
+| `camera_pick_place_repeat` | Ten pairs of moves, one from the wrist camera and one from simulator truth; same limits | 31 of 32 |
+| `mobile_fetch`, also with `_rgbd` and `_nav2` | One fetch from table to table; the block rests within 3 cm | 17 of 25 |
+| `gait_terrain` | Forward and both turns over relief, each at least half the commanded motion | 15 of 20 |
+
+`_rgbd` means that the camera measured the block, `_nav2` that Nav2 drove the carry.
+An arm repeat passes only if every move in it passes, so 19 of 20 is a failure.
+The errors are computed again from the recorded poses. They agree with the
+verdicts of the original scripts.
+
+| Robot | Map | Simulator | Result | Cause |
+|---|---|---|---|---|
+| Panda with Robotiq 2F-140 | wide box, arch, camera | PyBullet | 6/10, 9/10 and 19/20 moves | Not found; [round](../r57-pybullet-torsion-2026-12-31/README.md) |
+| TIAGo | `mobile_fetch_lab_uneven` | MuJoCo, PyBullet, Isaac | 0/1 each | It cannot cross this ground, and now refuses it; [round](../r59-uneven-fetch-2026-12-25/README.md#tiago) |
+| Stretch 3 | `mobile_fetch_lab_rooms` | PyBullet, Isaac | 0/3 each | Loaded passage through a doorway; [round](../r59-rooms-rpp-2026-12-27/README.md), [later trials](../r59-loaded-passage-2026-12-29/README.md) |
+| TIAGo | `mobile_fetch_lab_rooms` | MuJoCo, PyBullet, Isaac | 0/3 each | The same |
+| Centipede | `gait_rough_relief` (40 mm) | all four | 0/1 each | [round](../r106-gait-terrain-2026-12-26/README.md) |
+| Centipede | `gait_low_relief` (8 mm) | PyBullet | 0/1 | The same |
+
+Most of these cells have one report per simulator; a fetch or gait cell
+can therefore rest on a single run.
+
+Left out: trials of settings that were not kept, the hexapod on 40 mm relief (it
+must refuse, which is a safety check and not a walk), fetches from November
+in an older report format, and the rounds on the F100 and the loaded doorway, which are
+still being worked on.
+
 ## Cells that do not pass
 
 The rows below are the December 27 state. The last column says what has changed since.
@@ -226,8 +261,8 @@ the second, with errors of 0.300 and 0.270 m.
   rounds: car controller trials, goal-latching variants, floor and map-fix
   trials, loaded-host runs, vacuum diagnosis runs and learned-detector vacuum
   missions. Their own receipts report them.
-- **Reports the indexer cannot read:** pick-and-place and hand rounds, stairs
-  and get-up rounds, BlueROV2, and the walking-gait and policy screens.
+- **Reports the indexer cannot read:** single picks, hand rounds, stairs
+  and get-up rounds, BlueROV2, and the walking-policy screens.
   Their receipts are in the [ledger](../../platform-status.yaml).
 
 ## Regenerate

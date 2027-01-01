@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2027-01-01T20:35:43.728625+00:00",
+  "generated_utc": "2027-01-01T20:51:15.835098+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -13148,6 +13148,3306 @@
       "steering_mode": "",
       "round_runs": 3,
       "round_passed": 2
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "gazebo",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-25",
+      "revision": "commit 433eed3c, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/5/gazebo.json",
+        "docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/5/source-hashes-433eed3c.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "isaac",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit f1b99a7e, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-yumi-isaac-2026-12-31/results/cube.json",
+        "docs/status/evidence/r57-yumi-isaac-2026-12-31/results/source-hashes-f1b99a7e.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "mujoco",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-24",
+      "revision": "commit 433eed3c, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/2/mujoco.json",
+        "docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/2/source-hashes-433eed3c.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "pybullet",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-24",
+      "revision": "commit 433eed3c, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/2/pybullet.json",
+        "docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/2/source-hashes-433eed3c.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "gazebo",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-25",
+      "revision": "commit 433eed3c, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/recheck/asset_robotiq_fer-gazebo.json",
+        "docs/status/evidence/r57-yumi-pick-place-2026-12-24/results/recheck/source-hashes-433eed3c.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 4,
+      "round_passed": 4
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "isaac",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-24",
+      "revision": "commit 54411cd9, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results/robotiq-isaac.json",
+        "docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results/source-hashes-54411cd9.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "mujoco",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit 74aef15c, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/robotiq_fer-cube.json",
+        "docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/source-hashes-74aef15c.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "pybullet",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-24",
+      "revision": "commit 54411cd9, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results/robotiq-pybullet.json",
+        "docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results/source-hashes-54411cd9.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_franka_panda_panda",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "gazebo",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-24",
+      "revision": "commit e4212576, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/cube-gazebo.json",
+        "docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/source-hashes-e4212576.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_franka_panda_panda",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "isaac",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-24",
+      "revision": "commit 7f865424, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-panda-isaac-gravity-2026-12-24/results/cube.json",
+        "docs/status/evidence/r57-panda-isaac-gravity-2026-12-24/results/source-hashes-7f865424.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_franka_panda_panda",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "mujoco",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-24",
+      "revision": "commit e4212576, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/cube-mujoco.json",
+        "docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/source-hashes-e4212576.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_franka_panda_panda",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "pybullet",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-24",
+      "revision": "commit e4212576, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/cube-pybullet.json",
+        "docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/source-hashes-e4212576.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_franka_panda_panda",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "gazebo",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-24",
+      "revision": "commit e4212576, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/offset-gazebo.json",
+        "docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/source-hashes-e4212576.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_franka_panda_panda",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "isaac",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-24",
+      "revision": "commit 7f865424, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-panda-isaac-gravity-2026-12-24/results/offset.json",
+        "docs/status/evidence/r57-panda-isaac-gravity-2026-12-24/results/source-hashes-7f865424.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_franka_panda_panda",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "mujoco",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-24",
+      "revision": "commit e4212576, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/offset-mujoco.json",
+        "docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/source-hashes-e4212576.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_franka_panda_panda",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "pybullet",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-24",
+      "revision": "commit e4212576, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/offset-pybullet.json",
+        "docs/status/evidence/r57-repeat-offcentre-2026-12-24/results/source-hashes-e4212576.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_umi_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "gazebo",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-25",
+      "revision": "commit 0b03d4b7, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-umi-pick-place-2026-12-25/results/2/gazebo.json",
+        "docs/status/evidence/r57-umi-pick-place-2026-12-25/results/2/source-hashes-0b03d4b7.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 4,
+      "round_passed": 4
+    },
+    {
+      "robot_id": "asset_umi_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "isaac",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-25",
+      "revision": "commit 0b03d4b7, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-umi-pick-place-2026-12-25/results/2/isaac.json",
+        "docs/status/evidence/r57-umi-pick-place-2026-12-25/results/2/source-hashes-0b03d4b7.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_umi_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "mujoco",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-25",
+      "revision": "commit 0b03d4b7, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-umi-pick-place-2026-12-25/results/2/mujoco.json",
+        "docs/status/evidence/r57-umi-pick-place-2026-12-25/results/2/source-hashes-0b03d4b7.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_umi_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "pybullet",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-25",
+      "revision": "commit 0b03d4b7, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-umi-pick-place-2026-12-25/results/2/pybullet.json",
+        "docs/status/evidence/r57-umi-pick-place-2026-12-25/results/2/source-hashes-0b03d4b7.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_wide",
+      "simulator": "gazebo",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit dfc55a66, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/box-robotiq140_fer-gazebo.json",
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/source-hashes-dfc55a66.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_wide",
+      "simulator": "isaac",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-27",
+      "revision": "commit 25952cb3, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results/box-isaac.json",
+        "docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results/source-hashes-25952cb3.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_wide",
+      "simulator": "mujoco",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit 74aef15c, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/robotiq140_fer-box.json",
+        "docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/source-hashes-74aef15c.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_wide",
+      "simulator": "pybullet",
+      "task_type": "pick_place_repeat",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit 7209807a, which added the reports",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-pybullet-torsion-2026-12-31/results/box.json",
+        "docs/status/evidence/r57-pybullet-torsion-2026-12-31/results/source-hashes-7209807a.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "gazebo",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit dfc55a66, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/cube-robotiq140_fer-gazebo.json",
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/source-hashes-dfc55a66.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "isaac",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-27",
+      "revision": "commit 25952cb3, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results/cube-isaac.json",
+        "docs/status/evidence/r57-robotiq140-pick-place-2026-12-26/results/source-hashes-25952cb3.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "mujoco",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2027-01-01",
+      "revision": "commit 4050218e, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/repeat/cube-2.json",
+        "docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/repeat/source-hashes-4050218e.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "The round before, with the earlier pick node, moved the cube 9 of 10 times (results/ of the same folder, also indexed)",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 2,
+      "round_passed": 2
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "pybullet",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit 7209807a, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-pybullet-torsion-2026-12-31/results/cube.json",
+        "docs/status/evidence/r57-pybullet-torsion-2026-12-31/results/source-hashes-7209807a.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_compound_arch",
+      "simulator": "gazebo",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq140_fer-arch-gazebo.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_compound_arch",
+      "simulator": "isaac",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq140_fer-arch-isaac.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_compound_arch",
+      "simulator": "mujoco",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2027-01-01",
+      "revision": "commit 4050218e, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/repeat/arch-2.json",
+        "docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/repeat/source-hashes-4050218e.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "The round before, with the earlier pick node, moved the cube 9 of 10 times (results/ of the same folder, also indexed)",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_compound_arch",
+      "simulator": "pybullet",
+      "task_type": "pick_place_repeat",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit 7209807a, which added the reports",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-pybullet-torsion-2026-12-31/results/arch.json",
+        "docs/status/evidence/r57-pybullet-torsion-2026-12-31/results/source-hashes-7209807a.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "gazebo",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq140_fer-offset-gazebo.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "isaac",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq140_fer-offset-isaac.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "mujoco",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit 74aef15c, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/robotiq140_fer-offset.json",
+        "docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/source-hashes-74aef15c.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "pybullet",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit 7209807a, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-pybullet-torsion-2026-12-31/results/offset.json",
+        "docs/status/evidence/r57-pybullet-torsion-2026-12-31/results/source-hashes-7209807a.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_compound_arch",
+      "simulator": "gazebo",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq_fer-arch-gazebo.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_compound_arch",
+      "simulator": "isaac",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq_fer-arch-isaac.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_compound_arch",
+      "simulator": "mujoco",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit 74aef15c, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/robotiq_fer-arch.json",
+        "docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/source-hashes-74aef15c.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_compound_arch",
+      "simulator": "pybullet",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq_fer-arch-pybullet.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "gazebo",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-28",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq_fer-offset-gazebo.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "isaac",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq_fer-offset-isaac.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "mujoco",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit 74aef15c, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/robotiq_fer-offset.json",
+        "docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/source-hashes-74aef15c.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "pybullet",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-27",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/robotiq_fer-offset-pybullet.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_umi_fer",
+      "environment_id": "arm_pick_place_compound_arch",
+      "simulator": "gazebo",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/umi_fer-arch-gazebo.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_umi_fer",
+      "environment_id": "arm_pick_place_compound_arch",
+      "simulator": "isaac",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/umi_fer-arch-isaac.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_umi_fer",
+      "environment_id": "arm_pick_place_compound_arch",
+      "simulator": "mujoco",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/umi_fer-arch-mujoco.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_umi_fer",
+      "environment_id": "arm_pick_place_compound_arch",
+      "simulator": "pybullet",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/umi_fer-arch-pybullet.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_umi_fer",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "gazebo",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/umi_fer-offset-gazebo.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_umi_fer",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "isaac",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/umi_fer-offset-isaac.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_umi_fer",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "mujoco",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/umi_fer-offset-mujoco.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_umi_fer",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "pybullet",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/umi_fer-offset-pybullet.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_compound_arch",
+      "simulator": "gazebo",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/yumi-arch-gazebo.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_compound_arch",
+      "simulator": "isaac",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit f1b99a7e, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-yumi-isaac-2026-12-31/results/arch.json",
+        "docs/status/evidence/r57-yumi-isaac-2026-12-31/results/source-hashes-f1b99a7e.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_compound_arch",
+      "simulator": "mujoco",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/yumi-arch-mujoco.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_compound_arch",
+      "simulator": "pybullet",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/yumi-arch-pybullet.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "gazebo",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/yumi-offset-gazebo.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "isaac",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit f1b99a7e, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-yumi-isaac-2026-12-31/results/offset.json",
+        "docs/status/evidence/r57-yumi-isaac-2026-12-31/results/source-hashes-f1b99a7e.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "mujoco",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/yumi-offset-mujoco.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_offset",
+      "simulator": "pybullet",
+      "task_type": "pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/yumi-offset-pybullet.json",
+        "docs/status/evidence/r57-compound-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten moves of one object in a row from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_franka_panda_panda",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "gazebo",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit dfc55a66, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/camera-franka_panda_panda-gazebo.json",
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/source-hashes-dfc55a66.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_franka_panda_panda",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "isaac",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit dfc55a66, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/camera-franka_panda_panda-isaac.json",
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/source-hashes-dfc55a66.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_franka_panda_panda",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "mujoco",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit dfc55a66, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/camera-franka_panda_panda-mujoco.json",
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/source-hashes-dfc55a66.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_franka_panda_panda",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "pybullet",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit dfc55a66, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/camera-franka_panda_panda-pybullet.json",
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/source-hashes-dfc55a66.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "gazebo",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit dfc55a66, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/camera-robotiq140_fer-gazebo.json",
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/source-hashes-dfc55a66.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "isaac",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-camera-arms-2026-12-26/results/robotiq140_fer-isaac.json",
+        "docs/status/evidence/r57-camera-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "mujoco",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2027-01-01",
+      "revision": "commit 6419daaf, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-camera-heading-2026-12-31/results/robotiq140_fer-mujoco-1.json",
+        "docs/status/evidence/r57-camera-heading-2026-12-31/results/source-hashes-6419daaf.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq140_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "pybullet",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit 7209807a, which added the reports",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-pybullet-torsion-2026-12-31/results/camera.json",
+        "docs/status/evidence/r57-pybullet-torsion-2026-12-31/results/source-hashes-7209807a.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "gazebo",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2027-01-01",
+      "revision": "commit 6419daaf, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-camera-heading-2026-12-31/results/robotiq_fer-gazebo-1.json",
+        "docs/status/evidence/r57-camera-heading-2026-12-31/results/source-hashes-6419daaf.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "isaac",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-28",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-camera-arms-2026-12-26/results/robotiq_fer-isaac.json",
+        "docs/status/evidence/r57-camera-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "mujoco",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit 74aef15c, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/robotiq_fer-camera.json",
+        "docs/status/evidence/r57-robotiq-mujoco-grip-2026-12-31/results/source-hashes-74aef15c.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "pybullet",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-27",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-camera-arms-2026-12-26/results/robotiq_fer-pybullet.json",
+        "docs/status/evidence/r57-camera-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_umi_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "gazebo",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-camera-arms-2026-12-26/results/umi_fer-gazebo.json",
+        "docs/status/evidence/r57-camera-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_umi_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "isaac",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit 6419daaf, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-camera-heading-2026-12-31/results/umi_fer-isaac-1.json",
+        "docs/status/evidence/r57-camera-heading-2026-12-31/results/source-hashes-6419daaf.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_umi_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "mujoco",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-camera-arms-2026-12-26/results/umi_fer-mujoco.json",
+        "docs/status/evidence/r57-camera-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_umi_fer",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "pybullet",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2027-01-01",
+      "revision": "commit 6419daaf, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-camera-heading-2026-12-31/results/umi_fer-pybullet-1.json",
+        "docs/status/evidence/r57-camera-heading-2026-12-31/results/source-hashes-6419daaf.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "gazebo",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-camera-arms-2026-12-26/results/yumi-gazebo.json",
+        "docs/status/evidence/r57-camera-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "isaac",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit 6419daaf, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-camera-heading-2026-12-31/results/yumi-isaac-2.json",
+        "docs/status/evidence/r57-camera-heading-2026-12-31/results/source-hashes-6419daaf.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 2,
+      "round_passed": 2
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "mujoco",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-camera-arms-2026-12-26/results/yumi-mujoco.json",
+        "docs/status/evidence/r57-camera-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_lab",
+      "simulator": "pybullet",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-camera-arms-2026-12-26/results/yumi-pybullet.json",
+        "docs/status/evidence/r57-camera-arms-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_franka_panda_panda",
+      "environment_id": "arm_pick_place_two_view",
+      "simulator": "gazebo",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit dfc55a66, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/both-franka_panda_panda-gazebo.json",
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/source-hashes-dfc55a66.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_franka_panda_panda",
+      "environment_id": "arm_pick_place_two_view",
+      "simulator": "isaac",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit dfc55a66, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/both-franka_panda_panda-isaac.json",
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/source-hashes-dfc55a66.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_franka_panda_panda",
+      "environment_id": "arm_pick_place_two_view",
+      "simulator": "mujoco",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit dfc55a66, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/both-franka_panda_panda-mujoco.json",
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/source-hashes-dfc55a66.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_franka_panda_panda",
+      "environment_id": "arm_pick_place_two_view",
+      "simulator": "pybullet",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit dfc55a66, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/both-franka_panda_panda-pybullet.json",
+        "docs/status/evidence/r57-arm-repairs-2026-12-31/results/source-hashes-dfc55a66.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_two_view",
+      "simulator": "gazebo",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-28",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-place-camera-2026-12-26/results/robotiq_fer-gazebo.json",
+        "docs/status/evidence/r57-place-camera-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_two_view",
+      "simulator": "isaac",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-place-camera-2026-12-26/results/robotiq_fer-isaac.json",
+        "docs/status/evidence/r57-place-camera-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_two_view",
+      "simulator": "mujoco",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-28",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-place-camera-2026-12-26/results/robotiq_fer-mujoco.json",
+        "docs/status/evidence/r57-place-camera-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_robotiq_fer",
+      "environment_id": "arm_pick_place_two_view",
+      "simulator": "pybullet",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-28",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-place-camera-2026-12-26/results/robotiq_fer-pybullet.json",
+        "docs/status/evidence/r57-place-camera-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_two_view",
+      "simulator": "gazebo",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-place-camera-2026-12-26/results/yumi-gazebo.json",
+        "docs/status/evidence/r57-place-camera-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_two_view",
+      "simulator": "isaac",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-place-camera-2026-12-26/results/yumi-isaac.json",
+        "docs/status/evidence/r57-place-camera-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_two_view",
+      "simulator": "mujoco",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-place-camera-2026-12-26/results/yumi-mujoco.json",
+        "docs/status/evidence/r57-place-camera-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_yumi",
+      "environment_id": "arm_pick_place_two_view",
+      "simulator": "pybullet",
+      "task_type": "camera_pick_place_repeat",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-29",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-place-camera-2026-12-26/results/yumi-pybullet.json",
+        "docs/status/evidence/r57-place-camera-2026-12-26/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Ten pairs of moves of one object, one placed from the wrist camera pose and one from simulator truth, each at rest within 1 cm and 5 degrees of its plan",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_hello_stretch3",
+      "environment_id": "mobile_fetch_lab",
+      "simulator": "isaac",
+      "task_type": "mobile_fetch",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-25",
+      "revision": "commit cea15a67, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab/flat/asset_hello_stretch3-isaac.json",
+        "docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab/flat/source-hashes-cea15a67.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from simulator truth, straight transit",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_hello_stretch3",
+      "environment_id": "mobile_fetch_lab",
+      "simulator": "pybullet",
+      "task_type": "mobile_fetch",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-25",
+      "revision": "commit cea15a67, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab/flat/asset_hello_stretch3-pybullet.json",
+        "docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab/flat/source-hashes-cea15a67.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from simulator truth, straight transit",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_hello_stretch3",
+      "environment_id": "mobile_fetch_lab_walled",
+      "simulator": "isaac",
+      "task_type": "mobile_fetch_nav2",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "commit fe4d71ff, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/stretch_fetch/isaac_walled_nav2_r1.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/stretch_fetch/source-hashes-fe4d71ff.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Run without the interlock probe",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from simulator truth, Nav2 transit",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_hello_stretch3",
+      "environment_id": "mobile_fetch_lab_walled",
+      "simulator": "pybullet",
+      "task_type": "mobile_fetch_nav2",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-26",
+      "revision": "commit fe4d71ff, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/v13-failing-cells-2026-12-26/stretch_fetch/pybullet_walled_nav2_r2.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/stretch_fetch/source-hashes-fe4d71ff.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Run without the interlock probe",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from simulator truth, Nav2 transit",
+      "steering_mode": "",
+      "round_runs": 2,
+      "round_passed": 2
+    },
+    {
+      "robot_id": "asset_hello_stretch3",
+      "environment_id": "mobile_fetch_lab_walled",
+      "simulator": "isaac",
+      "task_type": "mobile_fetch_rgbd_nav2",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-20",
+      "revision": "commit 1dd70396, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-stretch-held-look-2026-12-20/results/isaac-1-walled/report.json",
+        "docs/status/evidence/r59-stretch-held-look-2026-12-20/results/isaac-1-walled/source-hashes-1dd70396.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from the wrist camera, Nav2 transit",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_hello_stretch3",
+      "environment_id": "mobile_fetch_lab",
+      "simulator": "isaac",
+      "task_type": "mobile_fetch_rgbd",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-20",
+      "revision": "commit 1dd70396, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-stretch-held-look-2026-12-20/results/isaac-3/report.json",
+        "docs/status/evidence/r59-stretch-held-look-2026-12-20/results/isaac-1/source-hashes-1dd70396.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from the wrist camera, straight transit",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 3
+    },
+    {
+      "robot_id": "asset_hello_stretch3",
+      "environment_id": "mobile_fetch_lab_walled",
+      "simulator": "pybullet",
+      "task_type": "mobile_fetch_rgbd_nav2",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-20",
+      "revision": "commit 1dd70396, which added the reports (after the corrected held look)",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-stretch-held-look-2026-12-20/results/pybullet-6-walled/report.json",
+        "docs/status/evidence/r59-stretch-held-look-2026-12-20/results/pybullet-4-walled/source-hashes-1dd70396.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Runs 1 to 3, before the held look was corrected, failed and are also indexed",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from the wrist camera, Nav2 transit",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 3
+    },
+    {
+      "robot_id": "asset_hello_stretch3",
+      "environment_id": "mobile_fetch_lab",
+      "simulator": "pybullet",
+      "task_type": "mobile_fetch_rgbd",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-20",
+      "revision": "commit 1dd70396, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-stretch-held-look-2026-12-20/results/pybullet-3/report.json",
+        "docs/status/evidence/r59-stretch-held-look-2026-12-20/results/pybullet-2/source-hashes-1dd70396.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from the wrist camera, straight transit",
+      "steering_mode": "",
+      "round_runs": 2,
+      "round_passed": 2
+    },
+    {
+      "robot_id": "asset_pal_tiago",
+      "environment_id": "mobile_fetch_lab",
+      "simulator": "mujoco",
+      "task_type": "mobile_fetch_rgbd",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-24",
+      "revision": "commit 54411cd9, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results/recheck/tiago-mujoco.json",
+        "docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results/recheck/source-hashes-54411cd9.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from the wrist camera, straight transit",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_pal_tiago",
+      "environment_id": "mobile_fetch_lab",
+      "simulator": "pybullet",
+      "task_type": "mobile_fetch_rgbd",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-24",
+      "revision": "commit 54411cd9, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results/recheck/tiago-pybullet.json",
+        "docs/status/evidence/r57-robotiq-pick-place-2026-12-24/results/recheck/source-hashes-54411cd9.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from the wrist camera, straight transit",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_hello_stretch3",
+      "environment_id": "mobile_fetch_lab",
+      "simulator": "isaac",
+      "task_type": "mobile_fetch_rgbd_nav2",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-24",
+      "revision": "commit 64118b30, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-stretch-open-nav2-2026-12-24/results/isaac-3.json",
+        "docs/status/evidence/r59-stretch-open-nav2-2026-12-24/results/source-hashes-64118b30.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from the wrist camera, Nav2 transit",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 3
+    },
+    {
+      "robot_id": "asset_hello_stretch3",
+      "environment_id": "mobile_fetch_lab",
+      "simulator": "pybullet",
+      "task_type": "mobile_fetch_rgbd_nav2",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-24",
+      "revision": "commit 64118b30, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-stretch-open-nav2-2026-12-24/results/pybullet-3.json",
+        "docs/status/evidence/r59-stretch-open-nav2-2026-12-24/results/source-hashes-64118b30.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from the wrist camera, Nav2 transit",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 3
+    },
+    {
+      "robot_id": "asset_hello_stretch3",
+      "environment_id": "mobile_fetch_lab_uneven",
+      "simulator": "isaac",
+      "task_type": "mobile_fetch",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-25",
+      "revision": "commit cea15a67, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/4/asset_hello_stretch3-isaac.json",
+        "docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/1/source-hashes-cea15a67.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from simulator truth, straight transit",
+      "steering_mode": "",
+      "round_runs": 4,
+      "round_passed": 4
+    },
+    {
+      "robot_id": "asset_hello_stretch3",
+      "environment_id": "mobile_fetch_lab_uneven",
+      "simulator": "pybullet",
+      "task_type": "mobile_fetch",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-25",
+      "revision": "commit cea15a67, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/4/asset_hello_stretch3-pybullet.json",
+        "docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/1/source-hashes-cea15a67.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from simulator truth, straight transit",
+      "steering_mode": "",
+      "round_runs": 4,
+      "round_passed": 4
+    },
+    {
+      "robot_id": "asset_pal_tiago",
+      "environment_id": "mobile_fetch_lab_uneven",
+      "simulator": "isaac",
+      "task_type": "mobile_fetch",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-25",
+      "revision": "commit cea15a67, which added the reports",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/1/asset_pal_tiago-isaac.json",
+        "docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/1/source-hashes-cea15a67.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from simulator truth, straight transit",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "asset_pal_tiago",
+      "environment_id": "mobile_fetch_lab_uneven",
+      "simulator": "mujoco",
+      "task_type": "mobile_fetch",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-25",
+      "revision": "commit cea15a67, which added the reports",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/1/asset_pal_tiago-mujoco.json",
+        "docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/1/source-hashes-cea15a67.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from simulator truth, straight transit",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "asset_pal_tiago",
+      "environment_id": "mobile_fetch_lab_uneven",
+      "simulator": "pybullet",
+      "task_type": "mobile_fetch",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-25",
+      "revision": "commit cea15a67, which added the reports",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/1/asset_pal_tiago-pybullet.json",
+        "docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab_uneven/1/source-hashes-cea15a67.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from simulator truth, straight transit",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "asset_pal_tiago",
+      "environment_id": "mobile_fetch_lab",
+      "simulator": "mujoco",
+      "task_type": "mobile_fetch",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-25",
+      "revision": "commit cea15a67, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab/flat/asset_pal_tiago-mujoco.json",
+        "docs/status/evidence/r59-uneven-fetch-2026-12-25/results/mobile_fetch_lab/flat/source-hashes-cea15a67.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from simulator truth, straight transit",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_hello_stretch3",
+      "environment_id": "mobile_fetch_lab_uneven",
+      "simulator": "isaac",
+      "task_type": "mobile_fetch_nav2",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-25",
+      "revision": "commit d14562c5, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-uneven-nav2-2026-12-25/results/mobile_fetch_lab_uneven/4/asset_hello_stretch3-isaac.json",
+        "docs/status/evidence/r59-uneven-nav2-2026-12-25/results/mobile_fetch_lab_uneven/2/source-hashes-d14562c5.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "One earlier run per simulator failed before this map had its own AMCL settings (results/\u2026/1)",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from simulator truth, Nav2 transit",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 3
+    },
+    {
+      "robot_id": "asset_hello_stretch3",
+      "environment_id": "mobile_fetch_lab_uneven",
+      "simulator": "pybullet",
+      "task_type": "mobile_fetch_nav2",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-25",
+      "revision": "commit d14562c5, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-uneven-nav2-2026-12-25/results/mobile_fetch_lab_uneven/4/asset_hello_stretch3-pybullet.json",
+        "docs/status/evidence/r59-uneven-nav2-2026-12-25/results/mobile_fetch_lab_uneven/2/source-hashes-d14562c5.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "One earlier run per simulator failed before this map had its own AMCL settings (results/\u2026/1)",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from simulator truth, Nav2 transit",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 3
+    },
+    {
+      "robot_id": "asset_hello_stretch3",
+      "environment_id": "mobile_fetch_lab_rooms",
+      "simulator": "isaac",
+      "task_type": "mobile_fetch_rgbd_nav2",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-28",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-stretch3-isaac-3.json",
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Codex continues this doorway mission in r59-loaded-passage-2026-12-29, not indexed here",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from the wrist camera, Nav2 transit",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "asset_hello_stretch3",
+      "environment_id": "mobile_fetch_lab_rooms",
+      "simulator": "pybullet",
+      "task_type": "mobile_fetch_rgbd_nav2",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-28",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-stretch3-pybullet-3.json",
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Codex continues this doorway mission in r59-loaded-passage-2026-12-29, not indexed here",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from the wrist camera, Nav2 transit",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "asset_pal_tiago",
+      "environment_id": "mobile_fetch_lab_rooms",
+      "simulator": "isaac",
+      "task_type": "mobile_fetch_rgbd_nav2",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-28",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-tiago-isaac-3.json",
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Codex continues this doorway mission in r59-loaded-passage-2026-12-29, not indexed here",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from the wrist camera, Nav2 transit",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "asset_pal_tiago",
+      "environment_id": "mobile_fetch_lab_rooms",
+      "simulator": "mujoco",
+      "task_type": "mobile_fetch_rgbd_nav2",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-28",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-tiago-mujoco-3.json",
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Codex continues this doorway mission in r59-loaded-passage-2026-12-29, not indexed here",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from the wrist camera, Nav2 transit",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "asset_pal_tiago",
+      "environment_id": "mobile_fetch_lab_rooms",
+      "simulator": "pybullet",
+      "task_type": "mobile_fetch_rgbd_nav2",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-28",
+      "revision": "commit 49f1f573, which added the reports",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-tiago-pybullet-3.json",
+        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-49f1f573.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Codex continues this doorway mission in r59-loaded-passage-2026-12-29, not indexed here",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One block fetched from one table to another, pose from the wrist camera, Nav2 transit",
+      "steering_mode": "",
+      "round_runs": 3,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "hexapod_ros2",
+      "environment_id": "gait_low_relief",
+      "simulator": "gazebo",
+      "task_type": "gait_terrain",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit e1fbb73e, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/gazebo_hexapod_ros2_gait_low_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/source-hashes-e1fbb73e.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "lab_centipede",
+      "environment_id": "gait_low_relief",
+      "simulator": "gazebo",
+      "task_type": "gait_terrain",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit e1fbb73e, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/gazebo_lab_centipede_gait_low_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/source-hashes-e1fbb73e.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "lab_centipede",
+      "environment_id": "gait_rough_relief",
+      "simulator": "gazebo",
+      "task_type": "gait_terrain",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit e1fbb73e, which added the reports",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/gazebo_lab_centipede_gait_rough_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/source-hashes-e1fbb73e.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "hexapod_ros2",
+      "environment_id": "gait_low_relief",
+      "simulator": "isaac",
+      "task_type": "gait_terrain",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit e1fbb73e, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/isaac_hexapod_ros2_gait_low_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/source-hashes-e1fbb73e.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "lab_centipede",
+      "environment_id": "gait_low_relief",
+      "simulator": "isaac",
+      "task_type": "gait_terrain",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit e1fbb73e, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/isaac_lab_centipede_gait_low_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/source-hashes-e1fbb73e.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "lab_centipede",
+      "environment_id": "gait_rough_relief",
+      "simulator": "isaac",
+      "task_type": "gait_terrain",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit e1fbb73e, which added the reports",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/isaac_lab_centipede_gait_rough_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/source-hashes-e1fbb73e.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "hexapod_ros2",
+      "environment_id": "gait_low_relief",
+      "simulator": "mujoco",
+      "task_type": "gait_terrain",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit e1fbb73e, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/mujoco_hexapod_ros2_gait_low_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/source-hashes-e1fbb73e.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "lab_centipede",
+      "environment_id": "gait_low_relief",
+      "simulator": "mujoco",
+      "task_type": "gait_terrain",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit e1fbb73e, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/mujoco_lab_centipede_gait_low_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/source-hashes-e1fbb73e.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "lab_centipede",
+      "environment_id": "gait_rough_relief",
+      "simulator": "mujoco",
+      "task_type": "gait_terrain",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit e1fbb73e, which added the reports",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/mujoco_lab_centipede_gait_rough_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/source-hashes-e1fbb73e.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "hexapod_ros2",
+      "environment_id": "gait_low_relief",
+      "simulator": "pybullet",
+      "task_type": "gait_terrain",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit e1fbb73e, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/pybullet_hexapod_ros2_gait_low_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/source-hashes-e1fbb73e.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "lab_centipede",
+      "environment_id": "gait_low_relief",
+      "simulator": "pybullet",
+      "task_type": "gait_terrain",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit e1fbb73e, which added the reports",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/pybullet_lab_centipede_gait_low_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/source-hashes-e1fbb73e.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "lab_centipede",
+      "environment_id": "gait_rough_relief",
+      "simulator": "pybullet",
+      "task_type": "gait_terrain",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit e1fbb73e, which added the reports",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/pybullet_lab_centipede_gait_rough_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/source-hashes-e1fbb73e.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 0
+    },
+    {
+      "robot_id": "lab_octopod",
+      "environment_id": "gait_rough_relief",
+      "simulator": "pybullet",
+      "task_type": "gait_terrain",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-31",
+      "revision": "commit e1fbb73e, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/pybullet_lab_octopod_gait_rough_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results-turns/source-hashes-e1fbb73e.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "lab_octopod",
+      "environment_id": "gait_low_relief",
+      "simulator": "gazebo",
+      "task_type": "gait_terrain",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-27",
+      "revision": "commit 27a889c0, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results/gazebo_lab_octopod_gait_low_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results/source-hashes-27a889c0.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "lab_octopod",
+      "environment_id": "gait_rough_relief",
+      "simulator": "gazebo",
+      "task_type": "gait_terrain",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-27",
+      "revision": "commit 27a889c0, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results/gazebo_lab_octopod_gait_rough_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results/source-hashes-27a889c0.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "lab_octopod",
+      "environment_id": "gait_low_relief",
+      "simulator": "isaac",
+      "task_type": "gait_terrain",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-27",
+      "revision": "commit 27a889c0, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results/isaac_lab_octopod_gait_low_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results/source-hashes-27a889c0.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "lab_octopod",
+      "environment_id": "gait_rough_relief",
+      "simulator": "isaac",
+      "task_type": "gait_terrain",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-27",
+      "revision": "commit 27a889c0, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results/isaac_lab_octopod_gait_rough_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results/source-hashes-27a889c0.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "lab_octopod",
+      "environment_id": "gait_low_relief",
+      "simulator": "mujoco",
+      "task_type": "gait_terrain",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-27",
+      "revision": "commit 27a889c0, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results/mujoco_lab_octopod_gait_low_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results/source-hashes-27a889c0.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "lab_octopod",
+      "environment_id": "gait_rough_relief",
+      "simulator": "mujoco",
+      "task_type": "gait_terrain",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-27",
+      "revision": "commit 27a889c0, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results/mujoco_lab_octopod_gait_rough_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results/source-hashes-27a889c0.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "lab_octopod",
+      "environment_id": "gait_low_relief",
+      "simulator": "pybullet",
+      "task_type": "gait_terrain",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2026-12-27",
+      "revision": "commit 27a889c0, which added the reports",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results/pybullet_lab_octopod_gait_low_relief.json",
+        "docs/status/evidence/r106-gait-terrain-2026-12-26/results/source-hashes-27a889c0.json"
+      ],
+      "limitations": [
+        "One seeded start set; simulator truth is the judge",
+        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "One crossing of the relief: forward, a left and a right turn with at least half the commanded motion, tilt at most 0.3 rad, then standing",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
     }
   ],
   "release_gates": {

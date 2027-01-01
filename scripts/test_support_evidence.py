@@ -2,6 +2,7 @@
 import hashlib
 import importlib.util
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -364,3 +365,83 @@ def test_articulation_screen_needs_full_range_coupling_hold_and_watchdog():
     assert not module.measured_result(report, 'articulation_screen')
     del report['full_range']
     assert not module.measured_result(report, 'articulation_screen')
+
+
+def moved(offset=0., heading=0., **more):
+    """A pick-and-place result that rests `offset` m and `heading` rad off its plan."""
+    half = heading/2
+    return dict({'passed': True, 'object': 'cube',
+                 'plan': {'place_centre': [.5, .2, .1], 'place_orientation': [1., 0., 0., 0.]},
+                 'stages': [{'stage': 'grasp', 'final_pose': [0., 0., 0.]},
+                            {'stage': 'retreat', 'final_pose': [.5 + offset, .2, .1],
+                             'final_orientation': [math.cos(half), 0., 0., math.sin(half)]}]}, **more)
+
+
+def test_arm_repeat_screen_judges_every_move_by_its_recorded_poses():
+    def report(row, **more):
+        return dict({'object': 'cube', 'max_error_m': .01, 'max_heading_deg': 5., 'symmetry': 4,
+                     'cycles': [{'result': moved()} for _ in range(9)] + [{'result': row}]}, **more)
+
+    def passes(content):
+        return module.measured_result(content, 'arm_repeat_screen')
+    assert passes(report(moved(.009, math.radians(4))))
+    assert passes(report(moved(0., math.pi/2)))  # a quarter turn of a cube
+    assert not passes(report(moved(0., math.pi/2), symmetry=2))
+    assert not passes(report(moved(.011)))
+    assert not passes(report(moved(0., math.radians(6))))
+    assert not passes(report(moved(passed=False)))
+    assert not passes(report(moved(object='box')))
+    assert not passes(report(moved(.011), max_error_m=.02))  # a looser limit is not this screen
+    short = report(moved())
+    short['cycles'] = short['cycles'][:9]
+    assert not passes(short)
+    pairs = [{'pose_source': s, 'result': moved(pose_source=s)} for s in ('truth', 'camera')*10]
+    camera = {'object': 'cube', 'max_error_m': .01, 'max_heading_deg': 5., 'symmetry': 4, 'moves': pairs}
+    assert passes(camera)
+    pairs[1]['result']['pose_source'] = 'truth'
+    assert not passes(camera)
+
+
+def test_gait_terrain_screen_needs_half_the_motion_both_turns_and_a_level_body():
+    report = {'expect': 'walk', 'reason': 'completed', 'limits': {}, 'max_tilt_rad': .1, 'held_drift_m': .01,
+              'segments': [{'segment': 'forward', 'vx': .05, 'wz': 0., 'seconds': 20., 'along_m': .8},
+                           {'segment': 'left', 'vx': 0., 'wz': .2, 'seconds': 10., 'turned_rad': 1.5},
+                           {'segment': 'right', 'vx': 0., 'wz': -.2, 'seconds': 10., 'turned_rad': -1.5}]}
+    assert module.measured_result(report, 'gait_terrain_screen')
+    for key, value in (('max_tilt_rad', .31), ('held_drift_m', .04), ('reason', 'fell'), ('expect', 'refuse'),
+                       ('segments', report['segments'][:2])):
+        assert not module.measured_result(dict(report, **{key: value}), 'gait_terrain_screen')
+    report['segments'][2]['turned_rad'] = 1.5  # the wrong way
+    assert not module.measured_result(report, 'gait_terrain_screen')
+
+
+def test_repeats_in_separate_folders_count_as_one_named_round(tmp_path):
+    record = dict(framework(tmp_path, measured_nav()).records[0], date='2026-12-02')
+    records = []
+    for number, outcome in enumerate(('aborted', 'succeeded')):
+        name = f'{number}/report.json'
+        (tmp_path/str(number)).mkdir()
+        (tmp_path/name).write_text(json.dumps(dict(measured_nav(), outcome=outcome)))
+        records.append(dict(record, report=name, sha256=hashlib.sha256((tmp_path/name).read_bytes()).hexdigest()))
+    for named, counts in ((False, (1, 1)), (True, (1, 2))):
+        rows = [dict(r, round='fetch') for r in records] if named else records
+        (tmp_path/'index.yaml').write_text(yaml.safe_dump({'records': rows}))
+        matrix = module.SupportMatrixFramework(tmp_path/'index.yaml', root=tmp_path)
+        matrix.generate_support_matrix()
+        cell, = matrix.support_matrix.values()
+        assert (cell.round_passed, cell.round_runs) == counts
+
+
+def test_mobile_fetch_screen_rechecks_a_measured_fetch():
+    source = ROOT/'docs/status/evidence/r59-stretch-grasp-2026-12-19/results/fetch-nav2-walled/isaac-1/report.json'
+
+    def passes(change):
+        report = json.loads(source.read_text())
+        change(report)
+        return module.measured_result(report, 'mobile_fetch_screen')
+    assert passes(lambda r: None)
+    assert passes(lambda r: r.pop('interlock_probe'))  # not part of every run
+    assert not passes(lambda r: r.update(fresh_result=False))
+    assert not passes(lambda r: r['result']['plan']['place_centre'].__setitem__(0, 9.))
+    assert not passes(lambda r: r['interlock_probe']['cmd_vel_during_arm_motion'].update(peak_m=.02))
+    assert not passes(lambda r: r['interlock_probe'].pop('arm_target_during_carry'))

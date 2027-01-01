@@ -17,8 +17,9 @@ file name: <simulator>_<robot>[_seedN]_<map>.json, or, for the 4WS rounds,
 <simulator>_<pattern>[_seedN]_<map>.json (pattern mecanum means the mecanum
 car), unless the group gives an explicit ``identity: {robot_id,
 environment_id, simulator, task_type}``.  A group's ``identity`` may also
-give only the task_type (default navigation_mission).  Records already
-indexed (same report path) are skipped.
+give only the task_type (default navigation_mission).  A group whose
+repeats each wrote their own folder names them together with ``round``.
+Records already indexed (same report path) are skipped.
 
   python3 scripts/r9_3_index_missions.py batch.yaml
 """
@@ -53,6 +54,14 @@ SHAPES = {
     # or its note that the mission ended without one, which is a failed run
     'cleaning_screen': lambda content: 'result' in content and (isinstance(content.get('trail'), list)
                                                                or content['result'] == 'no report'),
+    # scripts/arm_pick_place_repeat.py ('cycles'), scripts/arm_camera_pick_place_repeat.py ('moves')
+    'arm_repeat_screen': lambda content: isinstance(content.get('cycles', content.get('moves')), list)
+                                         and 'max_error_m' in content,
+    # scripts/arm_pick_place_check.py with a mobile manipulator
+    'mobile_fetch_screen': lambda content: isinstance(content.get('result'), dict)
+                                           and content['result'].get('mobile') is True and 'passed' in content,
+    # terrain_probe.py of r106-gait-terrain-2026-12-26
+    'gait_terrain_screen': lambda content: isinstance(content.get('segments'), list) and 'limits' in content,
     # scripts/qualify_px4_drive_gui.py report.json
     'flight_manual_screen': lambda content: isinstance(content.get('directions'), dict) and 'takeoff_height_m' in content,
 }
@@ -142,7 +151,8 @@ def main():
                 'source_hashes': os.path.relpath(manifest, ROOT),
                 'source_hashes_sha256': hashlib.sha256(text.encode()).hexdigest(),
                 'report_kind': kind, 'scope': group['scope'],
-                'limitations': list(group['limitations'])})
+                'limitations': list(group['limitations']),
+                **({'round': group['round']} if 'round' in group else {})})
             known.add(relative)
             added += 1
     if not new_records:

@@ -77,8 +77,9 @@ class ReleaseGate:
 
 
 def round_of(record):
-    """The repeats of one cell measured together: same date, revision and folder."""
-    return record.get('date'),record.get('revision'),str(Path(record['report']).parent)
+    """The repeats of one cell measured together: same date, revision and folder,
+    or the same named round where each repeat wrote its own folder."""
+    return record.get('date'),record.get('revision'),record.get('round') or str(Path(record['report']).parent)
 
 
 def flatten_tasks(tasks):
@@ -395,7 +396,96 @@ def measured_result(report,kind):
                     and abs(report['watchdog_roller_velocity']) < .1)
     if kind == 'cleaning_screen':
         return cleaning_screen(report)
+    if kind == 'arm_repeat_screen':
+        return arm_repeat_screen(report)
+    if kind == 'mobile_fetch_screen':
+        return mobile_fetch_screen(report)
+    if kind == 'gait_terrain_screen':
+        return gait_terrain_screen(report)
     raise ValueError(f'Unrecognized measured report kind: {kind}')
+
+
+def _yaw(quaternion):
+    w, x, y, z = quaternion
+    return math.atan2(2*(w*z + x*y), 1 - 2*(y*y + z*z))
+
+
+def pick_place_errors(result, symmetry=1):
+    """(distance m, heading rad) between the planned and the final object pose
+    after the hand retreated, by simulator truth; None for what the report does
+    not record (a mobile fetch has no final heading). `symmetry` equal turns
+    leave the object looking the same."""
+    plan = result.get('plan') or {}
+    last = next((s for s in reversed(result.get('stages') or []) if s.get('stage') == 'retreat'), {})
+    poses = (last.get('final_pose'), plan.get('place_centre'))
+    turns = (last.get('final_orientation'), plan.get('place_orientation'))
+    placed = all(valid_position(p) for p in poses)
+    turned = all(isinstance(q, list) and len(q) == 4 and all(finite(v) for v in q) for q in turns)
+    return (math.dist(poses[0][:2], poses[1][:2]) if placed else None,
+            abs(math.remainder(_yaw(turns[0]) - _yaw(turns[1]), 2*math.pi/symmetry)) if turned else None)
+
+
+def arm_repeat_screen(report):
+    """A fixed arm moves one object ten or more times in a row
+    (arm_pick_place_repeat.py, or ten pairs of moves for
+    arm_camera_pick_place_repeat.py). Every move must have passed in the node
+    and rest within 1 cm and 5 degrees of its plan; a round object has no
+    heading to judge. The errors come from the recorded poses, not from the
+    script's own verdict."""
+    rows = report.get('cycles', report.get('moves')) or []
+    limit, turn, symmetry = report.get('max_error_m'), report.get('max_heading_deg'), report.get('symmetry', 1)
+    if (len(rows) < (20 if 'moves' in report else 10) or not finite(limit) or not 0 < limit <= .01
+            or turn is not None and not (finite(turn) and 0 < turn <= 5.) or symmetry not in (1, 2, 4)):
+        return False
+    for row in rows:
+        result = row.get('result') or {}
+        error, heading = pick_place_errors(result, symmetry)
+        if (result.get('passed') is not True or result.get('object') != report.get('object') or error is None
+                or error > limit or turn is not None and (heading is None or heading > math.radians(turn))
+                or 'moves' in report and result.get('pose_source') != row.get('pose_source')):
+            return False
+    return True
+
+
+def mobile_fetch_screen(report):
+    """arm_pick_place_check.py: one fetch by a mobile manipulator. The node
+    passed a fresh result, the object rests within 3 cm of its plan, stayed
+    put while the robot withdrew, and a Nav2 transit really ran. With
+    --probe-interlock the two interlocks must have held too: the base ignored
+    a drive command while the arm moved (< 1 cm) and the arm refused a target
+    while the base drove (< 0.01 rad)."""
+    sys.path.insert(0, str(ROOT/'src/robot_lab_utils'))
+    from robot_lab_utils.fetch_receipt import loaded_nav2_outcome, withdrawal_verified
+    result, probe = report.get('result') or {}, report.get('interlock_probe')
+    base, arm = (probe or {}).get('cmd_vel_during_arm_motion') or {}, (probe or {}).get('arm_target_during_carry') or {}
+    error, _ = pick_place_errors(result)
+    return bool(report.get('fresh_result') is True and result.get('passed') is True
+                and result.get('mobile') is True and error is not None and error <= .03
+                and withdrawal_verified(result)
+                and (result.get('transit') != 'nav2' or loaded_nav2_outcome(result) is not None)
+                and (probe is None or base.get('fresh') is True and base.get('base_inhibited') is True
+                     and finite(base.get('peak_m')) and base['peak_m'] < .01
+                     and arm.get('fresh') is True and arm.get('rejected')
+                     and finite(arm.get('peak_rad')) and arm['peak_rad'] < .01))
+
+
+def gait_terrain_screen(report):
+    """terrain_probe.py: a walking gait crosses relief forward and turns
+    both ways, each with at least half the commanded motion, tilts at most
+    0.3 rad and then stands within 3 cm. A case that expects a refusal is a
+    safety check, not a walk."""
+    if report.get('expect') != 'walk' or report.get('reason') != 'completed':
+        return False
+    shares = {}
+    for row in report.get('segments') or []:
+        turning = row.get('segment') in ('left', 'right')
+        moved, rate = row.get('turned_rad' if turning else 'along_m'), row.get('wz' if turning else 'vx')
+        if not all(finite(v) for v in (moved, rate, row.get('seconds'))) or not rate*row['seconds']:
+            return False
+        shares[row['segment']] = min(moved/(rate*row['seconds']), shares.get(row['segment'], math.inf))
+    return bool(all(shares.get(name, 0.) >= .5 for name in ('forward', 'left', 'right'))
+                and finite(report.get('max_tilt_rad')) and report['max_tilt_rad'] <= .3
+                and finite(report.get('held_drift_m')) and report['held_drift_m'] <= .03)
 
 
 def cleaning_screen(report):
