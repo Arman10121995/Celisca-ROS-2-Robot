@@ -12,7 +12,7 @@ SRC = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(SRC / 'robot_lab_utils'))
 from robot_lab_utils.robot_description import load_description, resolve_relative_assets
 from robot_lab_utils.gazebo_display import (
-    add_display_plugins, balance_inertias, box_collisions, hold_command_topic, mechanical_groups)
+    add_display_plugins, balance_inertias, box_collisions, hold_command_topic, mechanical_groups, wheel_slip)
 
 
 def test_h1_resources_are_absolute_and_exist():
@@ -233,3 +233,19 @@ def test_box_collisions_keep_the_mesh_extent_and_leave_the_visual(tmp_path):
     for name in ('bare', 'missing'):
         with pytest.raises(ValueError):
             box_collisions(urdf, [name])
+
+
+def test_skid_steer_wheels_slip_in_their_contact_surface():
+    text = ('<robot name="r"><link name="a"/><link name="b"/><link name="base"/>'
+            '<joint name="ja" type="continuous"><parent link="base"/><child link="a"/></joint>'
+            '<joint name="jb" type="continuous"><parent link="base"/><child link="b"/></joint>'
+            '<gazebo reference="a"><material>Black</material></gazebo>'
+            '<gazebo reference="a"><mu1>1.0</mu1><mu2>0.5</mu2></gazebo></robot>')
+    assert wheel_slip(text, [], 0) == text
+    root = ET.fromstring(wheel_slip(text, ['ja', 'jb'], .001))
+    surface = 'collision/surface/friction/ode/slip2'
+    assert [(b.get('reference'), b.findtext('mu1'), b.findtext(surface)) for b in root.findall('gazebo')] == [
+        ('a', None, None), ('a', '1.0', '0.001'), ('b', None, '0.001')]
+    for joints, slip in ((['missing'], .001), (['ja'], 0.), (['ja'], 2.)):
+        with pytest.raises(ValueError, match='gazebo_wheel_slip'):
+            wheel_slip(text, joints, slip)

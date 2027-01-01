@@ -390,6 +390,9 @@ def generate_launch_description():
             moved = controller_remappings(scenario_remappings(faults), ros2_control_controllers(urdf))
             if moved:
                 urdf = remap_ros2_control(urdf, moved)
+        # Navigation runs without the display plugins, so this comes before that return.
+        from robot_lab_utils.gazebo_display import wheel_slip
+        urdf = wheel_slip(urdf, **json.loads(LaunchConfiguration("wheel_slip").perform(context) or '{"joints": [], "slip": 0}'))
         if not _truthy("display_plugins", context):
             return [Node(
                 package="robot_state_publisher",
@@ -897,6 +900,8 @@ def generate_launch_description():
                               description='JSON of robot_lab_utils.gazebo_display.mechanical_groups'),
         DeclareLaunchArgument('box_collisions', default_value='',
                               description='Comma-separated links that collide as the bounding box of their mesh'),
+        DeclareLaunchArgument('wheel_slip', default_value='',
+                              description='JSON arguments of robot_lab_utils.gazebo_display.wheel_slip'),
         world_name_arg,
         sensor_faults_arg,
         sim_seed_arg,

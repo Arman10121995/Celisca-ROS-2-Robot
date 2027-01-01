@@ -162,6 +162,18 @@ def test_isaac_contact_settings_default_to_physx_and_can_be_set():
 
 
 @pytest.mark.integration
+def test_husky_wheels_slip_sideways_in_every_gazebo_mode():
+    from robot_lab_utils.installed_assets import installed_profiles
+    if 'asset_husky' not in installed_profiles('robots'):
+        pytest.skip('installed Husky required')
+    for mode in ('display', 'nav'):
+        context, actions = _launch_actions(robot_model='asset_husky', simulator='gazebo', mode=mode,
+                                           allow_experimental_assets='true')
+        value = json.loads(_simulator_arguments(context, actions)['wheel_slip'])
+        assert value['slip'] == .001 and len(value['joints']) == 4
+
+
+@pytest.mark.integration
 def test_isaac_policy_can_be_turned_off():
     context, actions = _launch_actions(legged_policy='none')
     arguments = _simulator_arguments(context, actions)

@@ -34,6 +34,10 @@ robots:
   asset_light_robotics_octopod:
     measured_screens:
     - {simulator: mujoco, mode: display, map: none, evidence: docs/status/evidence/counterparts-2026-11-12/README.md}
+  asset_husky:
+    # On Gazebo the robot turned about a point 0.2 m behind its centre. This is the smallest
+    # slip that turns it about its centre at Nav2's 0.15 rad/s (V13, 2026-12-31).
+    gazebo_wheel_slip: 0.001
   asset_turtlebot4_lite_cleaning:
     measured_screens:
     - {simulator: gazebo, mode: nav, map: nav_empty, evidence: docs/status/evidence/counterparts-2026-11-12/README.md}

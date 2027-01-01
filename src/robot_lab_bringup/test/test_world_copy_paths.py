@@ -144,3 +144,26 @@ def test_gazebo_unpause_is_repeated_when_a_step_batch_pauses_the_world_again():
     assert module.unpause('w', 10, control, lambda world: next(seen), wait_s=0.) == (True, 3)
     assert requests == [('w', 'pause: false')] * 3
     assert module.unpause('w', 10, control, lambda world: 10, tries=2, wait_s=0.) == (False, 2)
+
+
+def test_wheel_slip_is_in_the_spawned_model_without_display_plugins(tmp_path):
+    """V13: navigation launches spawn without the display plugins and still need the slip."""
+    from launch import LaunchContext
+    from launch.actions import OpaqueFunction
+    from launch_ros.utilities import evaluate_parameters
+    urdf = tmp_path / 'cart.urdf'
+    urdf.write_text('<robot name="cart"><link name="base"/><link name="wheel"><collision><geometry>'
+                    '<cylinder radius="0.1" length="0.05"/></geometry></collision></link>'
+                    '<joint name="wheel_joint" type="continuous"><parent link="base"/><child link="wheel"/>'
+                    '<axis xyz="0 1 0"/></joint></robot>')
+    publisher = next(action for action in load_launch().generate_launch_description().entities
+                     if isinstance(action, OpaqueFunction)
+                     and action._OpaqueFunction__function.__name__ == 'make_robot_state_publisher')
+    for slip, expected in (('', False), ('{"joints": ["wheel_joint"], "slip": 0.001}', True)):
+        context = LaunchContext()
+        context.launch_configurations.update(
+            spawn_robot='true', model=str(urdf), robot_name='cart', sensor_faults='', display_plugins='false',
+            wheel_slip=slip, use_sim_time='true')
+        node, = publisher.execute(context)
+        text = evaluate_parameters(context, node._Node__parameters)[0]['robot_description']
+        assert ('slip2' in text) is expected, slip

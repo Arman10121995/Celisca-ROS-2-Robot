@@ -23,8 +23,9 @@ adds, by editing the URDF text before it is spawned:
   and for every position joint of contracts that ask for it
   (``gazebo_smooth_servo``).
 
-``balance_inertias`` repairs link inertias Gazebo would refuse, and
-``box_collisions`` replaces finely meshed finger pads that stall its solver.
+``balance_inertias`` repairs link inertias Gazebo would refuse,
+``box_collisions`` replaces finely meshed finger pads that stall its solver, and
+``wheel_slip`` lets skid-steer tires slip sideways, so the robot turns about its centre.
 
 Pure Python; the plugin blocks are inserted as text so the rest of the
 description is passed through byte for byte.
@@ -214,6 +215,35 @@ def box_collisions(urdf_text, links, resolve_mesh=lambda uri: uri):
             origin.set('xyz', ' '.join('%.10g' % v for v in centre))
             geometry.clear()
             ET.SubElement(geometry, 'box', size=' '.join('%.10g' % v for v in high - low))
+    return ET.tostring(root, encoding='unicode')
+
+
+def wheel_slip(urdf_text, joints, slip):
+    """URDF text whose wheels (the child links of *joints*) slip sideways by *slip* (m/s per N).
+
+    DART limits the friction of each axis on its own: four scrubbing tires push
+    equally hard, and the robot turns about a point near its rear axle instead
+    of its centre (``gazebo_wheel_slip``, measured with the Husky 2026-12-31).
+    """
+    if not joints:
+        return urdf_text
+    slip = float(slip)
+    if not 0. < slip < 1.:
+        raise ValueError('gazebo_wheel_slip needs a value between 0 and 1')
+    root = ET.fromstring(urdf_text)
+    wheels = {joint.get('name'): joint.find('child').get('link') for joint in root.findall('joint')
+              if joint.find('child') is not None}
+    for name in joints:
+        if name not in wheels:
+            raise ValueError('gazebo_wheel_slip: the robot has no wheel joint ' + name)
+        blocks = [b for b in root.findall('gazebo') if b.get('reference') == wheels[name]]
+        node = next((b for b in blocks if b.find('mu1') is not None), None)
+        if node is None:
+            node = ET.SubElement(root, 'gazebo', reference=wheels[name])
+        # A plain <slip2> would land on the link instead of the contact surface.
+        for tag in ('collision', 'surface', 'friction', 'ode', 'slip2'):
+            node = ET.SubElement(node, tag)
+        node.text = '%.10g' % slip
     return ET.tostring(root, encoding='unicode')
 
 

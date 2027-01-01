@@ -325,6 +325,15 @@ def _coupled_joints(robot_config):
     return json.dumps(groups, sort_keys=True) if groups else ""
 
 
+def _wheel_slip(robot_config):
+    """gazebo.launch.py ``wheel_slip``: the drive wheels and their sideways slip, or empty."""
+    slip = robot_config.get("gazebo_wheel_slip")
+    if slip is None:
+        return ""
+    drive = robot_config["drive"]
+    return json.dumps({"joints": [*drive["left_wheel_joints"], *drive["right_wheel_joints"]], "slip": slip})
+
+
 def _is_auto(value):
     return str(value).strip().lower() in ("", "auto")
 
@@ -1233,6 +1242,7 @@ def _build_simulation_actions(context):
                     "coupled_joints": _coupled_joints(robot_config),
                     "box_collisions": ",".join(
                         (robot_config.get("articulation") or {}).get("gazebo_box_collisions") or ()),
+                    "wheel_slip": _wheel_slip(robot_config),
                     "model": model_path,
                     "robot_package": robot_package,
                     "robot_xacro": robot_xacro,
@@ -1844,6 +1854,7 @@ def _build_simulation_actions(context):
                         context, "bhl_physics_timestep")}
                        if bhl_policy_active else {}),
                     **({"scan_topic": "/scan_raw"} if terrain_scan_manifest and simulator == "gazebo" else {}),
+                    **({"wheel_slip": _wheel_slip(robot_config)} if simulator == "gazebo" else {}),
                     **drive_args,
                 }.items(),
             )
