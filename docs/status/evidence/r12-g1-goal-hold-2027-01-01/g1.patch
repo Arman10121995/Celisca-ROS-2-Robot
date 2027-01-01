@@ -1,0 +1,20 @@
+diff --git a/src/robot_lab_navigation/config/robots/unitree_g1_29dof.yaml b/src/robot_lab_navigation/config/robots/unitree_g1_29dof.yaml
+index ceb4c07..3e672d1 100644
+--- a/src/robot_lab_navigation/config/robots/unitree_g1_29dof.yaml
++++ b/src/robot_lab_navigation/config/robots/unitree_g1_29dof.yaml
+@@ -32,6 +32,9 @@ controller_server:
+       # and Isaac seed 3 ended goal B 0.256 m from truth.
+       xy_goal_tolerance: 0.12
+       yaw_goal_tolerance: 0.35
++      # Look at the position again after the turn to the goal heading, on which
++      # the G1 drifts 0.14-0.31 m on hills (PyBullet, 2027-01-01).
++      stateful: false
+     FollowPath:
+       desired_linear_vel: 0.35
+       vx_max: 0.35
+@@ -53,3 +56,5 @@ controller_server:
+       # never ramps up (B2 and A1 turned at 0.03 rad/s and failed to make
+       # progress, MuJoCo 2026-10-13), so the ramp is effectively removed.
+       max_angular_accel: 20.0
++      # Step back to the goal while turning there.
++      hold_speed: 0.3

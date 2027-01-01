@@ -1,0 +1,246 @@
+diff --git a/src/robot_lab_controller/CMakeLists.txt b/src/robot_lab_controller/CMakeLists.txt
+index 56a129c..99c8753 100644
+--- a/src/robot_lab_controller/CMakeLists.txt
++++ b/src/robot_lab_controller/CMakeLists.txt
+@@ -95,6 +95,8 @@ if(BUILD_TESTING)
+   target_include_directories(closest_approach_test PRIVATE include)
+   ament_add_gtest(sidestep_test test/test_sidestep.cpp)
+   target_include_directories(sidestep_test PRIVATE include)
++  ament_add_gtest(goal_hold_test test/test_goal_hold.cpp)
++  target_include_directories(goal_hold_test PRIVATE include)
+   # This host's user site carries an anyio pytest plugin that needs a newer
+   # pytest than Humble's, so `python3 -m pytest --version` failed and ament
+   # silently registered none of these tests.  None of them uses an
+diff --git a/src/robot_lab_controller/include/robot_lab_controller/goal_hold.hpp b/src/robot_lab_controller/include/robot_lab_controller/goal_hold.hpp
+new file mode 100644
+index 0000000..e01df09
+--- /dev/null
++++ b/src/robot_lab_controller/include/robot_lab_controller/goal_hold.hpp
+@@ -0,0 +1,42 @@
++#ifndef ROBOT_LAB_CONTROLLER__GOAL_HOLD_HPP_
++#define ROBOT_LAB_CONTROLLER__GOAL_HOLD_HPP_
++
++#include <cmath>
++
++namespace robot_lab_controller
++{
++
++// Decides when a robot that turns to the goal heading also has to step back to
++// the goal: once its distance exceeds the XY tolerance, and until it is within
++// half of it, so that it does not start again at the edge.
++class GoalHold
++{
++public:
++  bool update(double distance, double xy_tolerance)
++  {
++    if (distance > xy_tolerance) {
++      stepping_ = true;
++    } else if (distance <= 0.5 * xy_tolerance) {
++      stepping_ = false;
++    }
++    return stepping_;
++  }
++
++  void reset() {stepping_ = false;}
++
++private:
++  bool stepping_{false};
++};
++
++// Regulated Pure Pursuit turns to the goal heading at a constant rate for as
++// long as it is asked.  While the robot still steps towards the goal, the turn
++// ends within half the heading tolerance instead of swinging through it.
++inline double holdTurn(double turn, double heading_error, double yaw_tolerance)
++{
++  const double error = std::fabs(std::remainder(heading_error, 2.0 * M_PI));
++  return error <= 0.5 * yaw_tolerance ? 0.0 : turn;
++}
++
++}  // namespace robot_lab_controller
++
++#endif  // ROBOT_LAB_CONTROLLER__GOAL_HOLD_HPP_
+diff --git a/src/robot_lab_controller/src/goal_latching_rpp.cpp b/src/robot_lab_controller/src/goal_latching_rpp.cpp
+index c665fd3..d8568d1 100644
+--- a/src/robot_lab_controller/src/goal_latching_rpp.cpp
++++ b/src/robot_lab_controller/src/goal_latching_rpp.cpp
+@@ -23,6 +23,13 @@
+ // missions, 2027-01-01).  Within ``sidestep_distance`` of the end such a robot
+ // keeps its heading and walks straight to it, as long as its footprint is
+ // free along that line; otherwise it follows the path as usual.
++//
++// ``hold_speed`` (m/s, 0 = off) is for walkers that do turn on the spot and
++// drift while doing so: the G1 entered the tolerance on hills, moved 0.14-
++// 0.31 m during the turn and was told it had arrived (PyBullet, 2027-01-01).
++// While such a robot turns to the goal heading it also steps back to the goal
++// whenever its estimate leaves the real tolerance.  The checker has to look at
++// the position again after the turn, so it needs ``stateful: false``.
+ #include <cmath>
+ #include <memory>
+ #include <mutex>
+@@ -33,6 +40,7 @@
+ #include "nav2_util/node_utils.hpp"
+ #include "nav2_util/robot_utils.hpp"
+ #include "pluginlib/class_list_macros.hpp"
++#include "robot_lab_controller/goal_hold.hpp"
+ #include "robot_lab_controller/goal_latch.hpp"
+ #include "robot_lab_controller/sidestep.hpp"
+ #include "robot_lab_controller/widened_tolerance.hpp"
+@@ -65,11 +73,15 @@ public:
+       node, name + ".sidestep_distance", rclcpp::ParameterValue(0.35));
+     node->get_parameter(name + ".sidestep_speed", sidestep_speed_);
+     node->get_parameter(name + ".sidestep_distance", sidestep_distance_);
++    nav2_util::declare_parameter_if_not_declared(
++      node, name + ".hold_speed", rclcpp::ParameterValue(0.0));
++    node->get_parameter(name + ".hold_speed", hold_speed_);
+   }
+ 
+   void activate() override
+   {
+     latch_.reset();
++    hold_.reset();
+     Base::activate();
+   }
+ 
+@@ -104,12 +116,16 @@ public:
+       return Base::computeVelocityCommands(pose, velocity, goal_checker);
+     }
+     const bool was_latched = latch_.latched();
+-    const double xy = latch_.update(
+-      std::hypot(
+-        goal_here.pose.position.x - pose.pose.position.x,
+-        goal_here.pose.position.y - pose.pose.position.y),
+-      pose_tolerance.position.x);
+-    if (latch_.latched()) {
++    const double distance = std::hypot(
++      goal_here.pose.position.x - pose.pose.position.x,
++      goal_here.pose.position.y - pose.pose.position.y);
++    const double xy = latch_.update(distance, pose_tolerance.position.x);
++    if (!latch_.latched()) {
++      hold_.reset();
++    }
++    const bool stepping = hold_speed_ > 0.0 && latch_.latched() &&
++      hold_.update(distance, pose_tolerance.position.x);
++    if (latch_.latched() && !stepping) {
+       geometry_msgs::msg::Pose at_goal = goal_here.pose;
+       at_goal.orientation = pose.pose.orientation;
+       goal_checker->isGoalReached(at_goal, goal_here.pose, velocity);
+@@ -119,8 +135,23 @@ public:
+         logger_, "Goal position %s: turning to the goal heading within %.2f m",
+         latch_.latched() ? "reached" : "left", xy);
+     }
++    if (stepping && !freeLine(pose, goal_here)) {
++      return Base::computeVelocityCommands(pose, velocity, goal_checker);
++    }
+     WidenedTolerance widened(goal_checker, xy);
+-    return Base::computeVelocityCommands(pose, velocity, &widened);
++    auto command = Base::computeVelocityCommands(pose, velocity, &widened);
++    if (stepping) {
++      const double yaw = tf2::getYaw(pose.pose.orientation);
++      const auto v = sidestepVelocity(
++        pose.pose.position.x, pose.pose.position.y, yaw,
++        goal_here.pose.position.x, goal_here.pose.position.y, hold_speed_);
++      command.twist.linear.x = v.x;
++      command.twist.linear.y = v.y;
++      command.twist.angular.z = holdTurn(
++        command.twist.angular.z, tf2::getYaw(goal_here.pose.orientation) - yaw,
++        tf2::getYaw(pose_tolerance.orientation));
++    }
++    return command;
+   }
+ 
+ private:
+@@ -134,6 +165,24 @@ private:
+       goal, goal_here, *tf_, frame, tf2::durationToSec(transform_tolerance_));
+   }
+ 
++  // Whether the robot fits all along the straight line to a goal in its frame.
++  bool freeLine(
++    const geometry_msgs::msg::PoseStamped & pose, const geometry_msgs::msg::PoseStamped & goal)
++  {
++    const auto & from = pose.pose.position;
++    const auto & to = goal.pose.position;
++    const double yaw = tf2::getYaw(pose.pose.orientation);
++    std::lock_guard<nav2_costmap_2d::Costmap2D::mutex_t> lock(*costmap_->getMutex());
++    for (const auto & p :
++      sidestepLine(from.x, from.y, to.x, to.y, costmap_->getResolution()))
++    {
++      if (inCollision(p.x, p.y, yaw)) {
++        return false;
++      }
++    }
++    return true;
++  }
++
+   // The velocity straight to the end of the path, when that is near and free.
+   bool sidestep(
+     const geometry_msgs::msg::PoseStamped & pose, geometry_msgs::msg::TwistStamped & command)
+@@ -147,17 +196,10 @@ private:
+     if (std::hypot(to.x - from.x, to.y - from.y) > sidestep_distance_) {
+       return false;
+     }
+-    const double yaw = tf2::getYaw(pose.pose.orientation);
+-    {
+-      std::lock_guard<nav2_costmap_2d::Costmap2D::mutex_t> lock(*costmap_->getMutex());
+-      for (const auto & p :
+-        sidestepLine(from.x, from.y, to.x, to.y, costmap_->getResolution()))
+-      {
+-        if (inCollision(p.x, p.y, yaw)) {
+-          return false;
+-        }
+-      }
++    if (!freeLine(pose, goal)) {
++      return false;
+     }
++    const double yaw = tf2::getYaw(pose.pose.orientation);
+     const auto v = sidestepVelocity(from.x, from.y, yaw, to.x, to.y, sidestep_speed_);
+     command.header = pose.header;
+     command.twist.linear.x = v.x;
+@@ -165,8 +207,9 @@ private:
+     return true;
+   }
+ 
+-  double sidestep_speed_{0.0}, sidestep_distance_{0.35};
++  double sidestep_speed_{0.0}, sidestep_distance_{0.35}, hold_speed_{0.0};
+   GoalLatch latch_;
++  GoalHold hold_;
+ };
+ 
+ }  // namespace robot_lab_controller
+diff --git a/src/robot_lab_controller/test/test_goal_hold.cpp b/src/robot_lab_controller/test/test_goal_hold.cpp
+new file mode 100644
+index 0000000..f91022f
+--- /dev/null
++++ b/src/robot_lab_controller/test/test_goal_hold.cpp
+@@ -0,0 +1,32 @@
++#include <gtest/gtest.h>
++
++#include "robot_lab_controller/goal_hold.hpp"
++
++using robot_lab_controller::GoalHold;
++using robot_lab_controller::holdTurn;
++
++TEST(GoalHold, StepsFromTheToleranceUntilHalfOfIt)
++{
++  GoalHold hold;
++  EXPECT_FALSE(hold.update(0.11, 0.12));
++  EXPECT_TRUE(hold.update(0.13, 0.12));
++  EXPECT_TRUE(hold.update(0.08, 0.12));
++  EXPECT_FALSE(hold.update(0.06, 0.12));
++  EXPECT_FALSE(hold.update(0.11, 0.12));
++}
++
++TEST(GoalHold, ForgetsTheLastGoal)
++{
++  GoalHold hold;
++  hold.update(0.2, 0.12);
++  hold.reset();
++  EXPECT_FALSE(hold.update(0.1, 0.12));
++}
++
++TEST(GoalHold, TurnEndsWithinHalfTheHeadingTolerance)
++{
++  EXPECT_DOUBLE_EQ(holdTurn(0.8, 1.0, 0.35), 0.8);
++  EXPECT_DOUBLE_EQ(holdTurn(-0.8, -0.2, 0.35), -0.8);
++  EXPECT_DOUBLE_EQ(holdTurn(0.8, 0.17, 0.35), 0.0);
++  EXPECT_DOUBLE_EQ(holdTurn(0.8, 2.0 * M_PI - 0.1, 0.35), 0.0);
++}
