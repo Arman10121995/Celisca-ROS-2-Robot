@@ -85,11 +85,13 @@ def test_go2_walks_with_leg_odometry_in_mujoco(mode):
 
 
 @pytest.mark.integration
-@pytest.mark.parametrize('simulator,gains,rate', [('pybullet', True, '500'), ('mujoco', True, ''), ('isaac', False, '200')])
-def test_a_walking_robot_gets_the_simulators_gains_and_step(simulator, gains, rate):
+@pytest.mark.parametrize('robot,simulator,gains,rate', [
+    ('unitree_go2', 'pybullet', True, '500'), ('unitree_g1_29dof', 'pybullet', True, '1000'),
+    ('unitree_go2', 'mujoco', True, ''), ('unitree_go2', 'isaac', False, '200')])
+def test_a_walking_robot_gets_the_simulators_gains_and_step(robot, simulator, gains, rate):
     from launch.actions import IncludeLaunchDescription
     from launch_ros.actions import Node
-    context, actions = _build(robot_model='unitree_go2', simulator=simulator, mode='nav', map_name='nav_obstacle')
+    context, actions = _build(robot_model=robot, simulator=simulator, mode='nav', map_name='nav_obstacle')
     every = list(_walk(actions))
     policy = next(a for a in every if isinstance(a, Node) and a._Node__node_executable == 'legged-policy-controller')
     assert _parameters(context, policy)['gains_in_targets'] is gains

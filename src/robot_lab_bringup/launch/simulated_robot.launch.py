@@ -57,7 +57,8 @@ _DEFAULT_GLOBAL_PLANNER_PLUGIN = "nav2_smac_planner/SmacPlanner2D"
 _LEGGED_POLICY_SIMULATORS = ("mujoco", "isaac", "gazebo", "pybullet")
 # Bullet's contacts need shorter steps than the policies were trained with: at
 # 200 Hz the Go2 reached half the commanded speed and sank to 0.21 m, at 500 Hz
-# three quarters and 0.31 m (2027-01-01).
+# three quarters and 0.31 m (2027-01-01).  robots.yaml pybullet_legged_physics_rate
+# raises it for one robot.
 _PYBULLET_LEGGED_PHYSICS_RATE = 500.0
 _LEGGED_WALKING_MODES = ("slam", "nav")
 _DEFAULT_LOCAL_PLANNER_PLUGIN = (
@@ -1653,7 +1654,8 @@ def _build_simulation_actions(context):
                 for name, value in zip(legged_contract.training_joint_names(),
                                        legged_contract.default_dof_pos)})
             legged_physics_rate = "%g" % (
-                max(1.0/legged_contract.dt, _PYBULLET_LEGGED_PHYSICS_RATE)
+                max(1.0/legged_contract.dt,
+                    float(robot_config.get("pybullet_legged_physics_rate", _PYBULLET_LEGGED_PHYSICS_RATE)))
                 if simulator == "pybullet" else 1.0/legged_contract.dt)
             legged_active = True
             if legged_contract.height_scan is not None:

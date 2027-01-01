@@ -981,6 +981,9 @@ robots:
     name: unitree_g1_29dof
     # MuJoCo (2027-01-01): contacts that keep the feet from creeping downhill.
     mujoco_sticking_contacts: true
+    # PyBullet (2027-01-01): at the walking robots' 500 Hz its joints give way
+    # and it creeps forward at 0.07 m/s, also when told to stand still.
+    pybullet_legged_physics_rate: 1000
     # slam/nav (2026-10-13, experimental): the policy walks on /cmd_vel
     # and leg kinematic odometry (robot_lab_algorithms/leg_odometry)
     # replaces wheel odometry; Nav2 drives with Regulated Pure Pursuit.

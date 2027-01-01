@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+January 1 Claude: **R12/V4 the G1 walks usefully on PyBullet at 1000 Hz physics: 6 of 12 missions pass, none of 12 at 500 Hz.**
+It no longer creeps forward, does not fall and stops within 0.82 s. Five of six missions pass on flat ground and one of six on the
+hills, where it drifts off the goal while it turns to the requested heading. The G1 stays on offer on PyBullet
+([results](evidence/r12-pybullet-g1-rate-2027-01-01/README.md#results)).
+
 January 1 Claude: **V13 the Go2 stops nearer to flat goals: 16 of 17 missions, 14 before.** It now walks on to its closest
 approach instead of stopping on entering the 0.15 m tolerance. Gazebo goes from 8 to 10 of 11; MuJoCo and Isaac stay at 3 of
 3. The median error at the second goal fell from 0.20 m to 0.10 m. One Gazebo goal beside a block still fails

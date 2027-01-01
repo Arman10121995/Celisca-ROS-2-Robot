@@ -1,6 +1,6 @@
 # The G1's physics rate on PyBullet
 
-Status: planned.
+Status: adopted. At 1000 Hz 6 of 12 missions pass without a fall; at 500 Hz none of 12, with one fall.
 
 ## The fault
 
@@ -56,4 +56,27 @@ Rules, fixed before the round:
 
 ## Results
 
-Pending.
+January 1, 2027. All 24 missions ran (`500/`, `1000/`; the first runs at 500 Hz are in the
+[clock round](../r12-pybullet-clock-2027-01-01/README.md)). Errors are the distance to the goal by simulator truth.
+
+| Map, goal pair | 500 Hz, two runs: error at A / B in m | 1000 Hz, two runs: error at A / B in m |
+|---|---|---|
+| nav_obstacle 1 | 0.23 / 0.25, 0.33 / 0.17 | **0.07 / 0.10**, **0.14 / 0.09** |
+| nav_obstacle 2 | 0.13 / 0.14, 4.25 / 0.20 | **0.09 / 0.17**, 0.04 / 0.32 |
+| nav_obstacle 3 | 0.29 / 0.34, 0.14 / 0.11 | **0.07 / 0.17**, **0.09 / 0.12** |
+| hills 1 | 0.33 / 2.48, 0.29 / 3.52 (fell) | 0.32 / 0.09, 0.31 / 0.03 |
+| hills 2 | 0.39 / 0.90, 0.06 / 1.26 | 0.34 / 0.09, 0.32 / 0.31 |
+| hills 3 | 0.23 / 0.50, 0.35 / 1.00 | 0.26 / 0.21, **0.14 / 0.24** |
+| **Passed** | **0 of 12** | **6 of 12** (flat 5 of 6, hills 1 of 6) |
+
+Passed missions are bold. By rule 2 the G1 keeps 1000 Hz, and by rule 3 these 12 missions go into the support matrix.
+
+- **It stops properly now.** It comes to rest in 0.58 to 0.82 s; at 500 Hz it took 1.04 s or more in every mission. Two
+  missions at 500 Hz kept their errors within 0.25 m and failed on that alone.
+- **Every goal is reported as reached.** At 500 Hz Nav2 gave up on 9 of 24.
+- **It costs little speed.** The missions run at 0.61 of real time instead of 0.64.
+- **The screen is at its limit.** One of the two walking screens passes. The robot covers 0.70 of the commanded distance
+  forward, and 0.70 is the limit. At 500 Hz it covered 0.11.
+- **What still fails on the hills is the turn at the goal.** `turn_drift.py` shows that the robot comes within 0.12 m of
+  the goal in five of the six misses and then moves 0.14 to 0.31 m while it turns on the spot to the requested heading.
+  Nav2 does not check the position again after that. In the sixth it never came that close.
