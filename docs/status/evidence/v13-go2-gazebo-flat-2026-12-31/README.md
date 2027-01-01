@@ -74,7 +74,9 @@ robot had gone the 1 m after which the test cancels it. All four cases, two in e
 half, look the same: within about a second of starting, the path follower reports
 "collision ahead" and stops, the recovery turn and the back-up do not clear it, and
 the first goal is given up after 0.9 m. The repeated goal then succeeds. This does
-not depend on the localization settings.
+not depend on the localization settings. The cause was found later: the robot walks
+an arc into the block beside its start instead of turning first
+([analysis](../v13-go2-turn-first-2027-01-01/README.md)).
 
 **Limit.** The installed MuJoCo simulator already had the
 [foot-contact change](../r12-mujoco-foot-creep-2026-12-31/README.md) in both halves.

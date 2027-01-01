@@ -1520,8 +1520,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **December 31:** the Go2's failed flat mission on Gazebo is explained by a 0.23 m
   localization error next to a goal. With finer localization settings for this map it passes
   3 of 6 missions on Gazebo (2 of 6 without) and 3 of 3 on MuJoCo, so they stay (January 1).
-  Two of the three failures are a "collision ahead" stop just after the start, cause open
-  ([round](docs/status/evidence/v13-go2-gazebo-flat-2026-12-31/README.md)).
+  Two of the three failures are a "collision ahead" stop just after the start
+  ([round](docs/status/evidence/v13-go2-gazebo-flat-2026-12-31/README.md)). Its cause is a
+  leftover setting: the robot walks an arc into a block instead of turning first. Turning first
+  works in all 74 offline drives; [the simulator round is queued](docs/status/evidence/v13-go2-turn-first-2027-01-01/README.md).
 - **January 1:** with a small sideways wheel slip (0.001) on Gazebo, Husky turns about its
   centre and passes 6 of 6 missions; without it, 0 of 12
   ([round](docs/status/evidence/v13-failing-cells-2026-12-26/README.md#husky-on-gazebo-turns-about-the-wrong-point)).
@@ -2004,8 +2006,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 
 **December 31:** the feet of walking robots creep downhill on MuJoCo with its default
 contacts. [Measurement, patch and rules](docs/status/evidence/r12-mujoco-foot-creep-2026-12-31/README.md);
-with stiffer contacts 21 of 26 hill missions pass instead of 15. Two other checks were lost (the B2's flat
-mission and the G1's get-up from its front) and are queued again with both settings. **January 1:** three of the
+with stiffer contacts 21 of 26 hill missions pass instead of 15. **January 1:** the A1, B2 and Go2 get these
+contacts. The G1 keeps the old ones, because it got up from its front 3 of 3 times with them and 0 of 3 with the
+new; that leaves 20 of 26. The setting is per robot (`mujoco_sticking_contacts`) and its installation is queued. Three of the
 five hill misses left are dogs that stop early: the planner ends the path up to 0.10 m from the goal and the goal
 checker stops the robot 0.15 m before that end. A fourth, the A1's seed 3, was a fall while turning across a 20° slope. A checker that lets them walk on to their closest approach is written;
 [its 41 missions, before and after, are queued](docs/status/evidence/r12-goal-arrival-2027-01-01/README.md). The trainer has the same contacts behind

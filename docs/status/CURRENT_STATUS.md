@@ -1,5 +1,17 @@
 # Current Robot Lab status
 
+January 1 Claude: **R12 stiffer foot contacts on MuJoCo for the A1, B2 and Go2, not for the G1.** In three repeats
+with each setting the B2's flat mission came out equal. The G1 got up from its front 3 of 3 times with the old
+contacts and 0 of 3 with the new, so it keeps the old ones. With this choice 20 of 26 hill missions pass, 15
+before. The setting is now per robot, because the first patch would also have changed robots that were not
+measured; its installation is queued ([results](evidence/r12-mujoco-foot-creep-2026-12-31/README.md#repeats)).
+
+January 1 Claude: **V13 why the Go2 stops just after the start on the flat obstacle map.** It walks an arc into the
+block beside it instead of turning towards the route first. The setting dates from an older walking policy that
+could not turn on the spot. When it turns first, all 18 recorded first drives and 56 random ones reach the goal in an
+offline replay, against 10 and 42 now. The simulator round is queued
+([analysis](evidence/v13-go2-turn-first-2027-01-01/README.md)).
+
 January 1 Claude: **V13 Go2 on the flat obstacle map on Gazebo: 3 of 6 missions, 2 of 6 before.** The finer localization settings for this map stay, and MuJoCo stays at 3 of 3. No goal was aborted with them, but one mission in six is a small gain. Two of the three failures start with a "collision ahead" stop within about a second of the start; it happened as often without the settings, and its cause is open. One goal was missed by 2 cm (0.271 m, limit 0.25 m) ([results](evidence/v13-go2-gazebo-flat-2026-12-31/README.md#results)).
 
 January 1 Claude: **R5.7 more solver iterations do not repair the 2F-140 on PyBullet.** The pads lean less, but the
@@ -81,8 +93,8 @@ December 31 Claude: **R5.7 the causes of the failed Panda and 2F-140 rounds are 
   improved stopping on both simulators but lost 11 hill successes. Keep the deployed policy.
 - [Walking robots on MuJoCo hills](evidence/r12-mujoco-foot-creep-2026-12-31/README.md): their feet
   creep downhill, up to 58 mm/s for the Go2 above 20°, while odometry sees nothing. On a tilted plane stiffer
-  contacts cut the standing creep of the A1, B2 and G1 from 13–48 to 1–4 mm/s. The change is a patch;
-  its round of 26 hill missions is finished (January 1 entry above). The trainer offers the same contacts
+  contacts cut the standing creep of the A1, B2 and G1 from 13–48 to 1–4 mm/s. The A1, B2 and
+  Go2 get them, the G1 does not (January 1 entry above). The trainer offers the same contacts
   as `--sticking-contacts`; no policy has been trained with them yet.
 - [Go2 on the flat obstacle map on Gazebo](evidence/v13-go2-gazebo-flat-2026-12-31/README.md): a 0.23 m
   localization error put the scanned obstacle on the goal, so no path was found. Replayed with the B2's

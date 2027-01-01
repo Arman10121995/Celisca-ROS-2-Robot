@@ -18,7 +18,8 @@ Config (JSON, the ``joint_pd_config`` bridge parameter)::
     {"topic": "/legged_policy/joint_targets", "timeout_s": 0.5,
      "joints": [names], "mode": ["position"|"velocity"], "kp": [], "kd": [],
      "torque_limit": [], "default": [targets used before the first command
-     and after command loss]}
+     and after command loss],
+     "sticking_contacts": false (true: feet that do not creep on a slope)}
 
 Messages are Float64MultiArray targets in the config joint order.
 """
@@ -38,6 +39,9 @@ class JointPDCommand:
         self.stale_mode = config.get('stale_mode','default')
         if self.stale_mode not in ('default','hold'):
             raise ValueError('PD stale_mode must be default or hold')
+        self.sticking_contacts = config.get('sticking_contacts', False)
+        if not isinstance(self.sticking_contacts, bool):
+            raise ValueError('sticking_contacts must be a boolean')
         self.names = tuple(config['joints'])
         count = len(self.names)
         if not count or len(set(self.names)) != count:

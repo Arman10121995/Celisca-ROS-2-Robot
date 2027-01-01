@@ -1,0 +1,87 @@
+--- a/src/robot_lab_bringup/launch/simulated_robot.launch.py
++++ b/src/robot_lab_bringup/launch/simulated_robot.launch.py
+@@ -1636,7 +1636,14 @@
+                     % (legged_policy_name, bound_model or "<unrecorded>",
+                        robot_model))
+             legged_policy_dir = policy_dir
+-            legged_pd_config = json.dumps(mujoco_pd_config(legged_contract))
++            # Contacts that hold the feet on a slope (MuJoCo), per robot: the
++            # G1's get-up policy fails with them (robots.yaml).
++            sticking = (_launch_value(context, "mujoco_sticking_contacts").strip().lower()
++                        or str(robot_config.get("mujoco_sticking_contacts", False)).lower())
++            if sticking not in ("true", "false"):
++                raise RuntimeError("mujoco_sticking_contacts must be true or false")
++            legged_pd_config = json.dumps(dict(mujoco_pd_config(legged_contract),
++                                               sticking_contacts=sticking == "true"))
+             legged_initial_positions = json.dumps({
+                 name: float(value)
+                 for name, value in zip(legged_contract.training_joint_names(),
+@@ -2413,6 +2420,10 @@
+             description="Joint armature added for the legged policy's PD "
+                         "joints that have none in the model."),
+         DeclareLaunchArgument(
++            "mujoco_sticking_contacts", default_value="",
++            description="MuJoCo: true or false, contacts that hold a legged policy's feet on a "
++                        "slope; empty uses robots.yaml mujoco_sticking_contacts (default false)."),
++        DeclareLaunchArgument(
+             "isaac_legged_pd_armature", default_value="",
+             description="Isaac: armature for the legged policy's PD joints; "
+                         "empty uses robots.yaml isaac_pd_joint_armature (default 0)."),
+--- a/src/robot_lab_bringup/test/test_isaac_policy_pd.py
++++ b/src/robot_lab_bringup/test/test_isaac_policy_pd.py
+@@ -162,6 +162,17 @@
+ 
+ 
+ @pytest.mark.integration
++def test_feet_hold_on_slopes_in_mujoco_only_for_the_robots_that_gained_from_it():
++    def sticking(robot, **extra):
++        context, actions = _launch_actions(robot_model=robot, simulator='mujoco', mode='slam', **extra)
++        return json.loads(_simulator_arguments(context, actions)['joint_pd_config'])['sticking_contacts']
++    for robot in ('unitree_a1', 'unitree_b2', 'unitree_go2'):
++        assert sticking(robot) is True
++    assert sticking('unitree_g1_29dof') is False           # its get-up fails with them
++    assert sticking('unitree_go2', mujoco_sticking_contacts='false') is False
++
++
++@pytest.mark.integration
+ def test_husky_wheels_slip_sideways_in_every_gazebo_mode():
+     from robot_lab_utils.installed_assets import installed_profiles
+     if 'asset_husky' not in installed_profiles('robots'):
+--- a/src/robot_lab_robots/config/robots.yaml
++++ b/src/robot_lab_robots/config/robots.yaml
+@@ -880,6 +880,8 @@
+     package: robot_lab_robots
+     xacro: unitree/a1_description/xacro/robot.xacro
+     name: unitree_a1
++    # MuJoCo (2027-01-01): contacts that keep the feet from creeping downhill.
++    mujoco_sticking_contacts: true
+     # slam/nav (2026-10-13, experimental): the policy walks on /cmd_vel
+     # and leg kinematic odometry (robot_lab_algorithms/leg_odometry)
+     # replaces wheel odometry; Nav2 drives with Regulated Pure Pursuit.
+@@ -918,6 +920,8 @@
+     package: robot_lab_robots
+     xacro: unitree/b2_description/xacro/robot.xacro
+     name: unitree_b2
++    # MuJoCo (2027-01-01): contacts that keep the feet from creeping downhill.
++    mujoco_sticking_contacts: true
+     # slam/nav (2026-10-13, experimental): the policy walks on /cmd_vel
+     # and leg kinematic odometry (robot_lab_algorithms/leg_odometry)
+     # replaces wheel odometry; Nav2 drives with Regulated Pure Pursuit.
+@@ -974,6 +978,8 @@
+     package: robot_lab_robots
+     xacro: unitree/g1_description/g1_29dof.urdf
+     name: unitree_g1_29dof
++    # No mujoco_sticking_contacts: with them its get-up policy failed 3/3 on
++    # MuJoCo and passed 3/3 without (2027-01-01).
+     # slam/nav (2026-10-13, experimental): the policy walks on /cmd_vel
+     # and leg kinematic odometry (robot_lab_algorithms/leg_odometry)
+     # replaces wheel odometry; Nav2 drives with Regulated Pure Pursuit.
+@@ -997,6 +1003,8 @@
+     package: robot_lab_robots
+     xacro: unitree/go2_description/xacro/go2_sim.xacro
+     name: unitree_go2
++    # MuJoCo (2027-01-01): contacts that keep the feet from creeping downhill.
++    mujoco_sticking_contacts: true
+     # slam/nav (2026-10-13, experimental): the policy walks on /cmd_vel
+     # and leg kinematic odometry (robot_lab_algorithms/leg_odometry)
+     # replaces wheel odometry; Nav2 drives with Regulated Pure Pursuit.

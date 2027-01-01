@@ -1,8 +1,8 @@
 # Feet of the walking robots creep downhill on MuJoCo (December 31, 2026)
 
-**Status: more hill missions pass with the change (21 of 26 instead of 15).
-Two other checks were lost and are being repeated. Nothing is committed in the
-package yet.**
+**Status: the A1, B2 and Go2 get the change, the G1 does not. With that choice 20
+of 26 hill missions pass instead of 15. The setting is switched on by
+[per_robot.patch](per_robot.patch), whose installation is queued.**
 
 ## What was seen
 
@@ -137,9 +137,37 @@ Other checks:
 ## Repeats
 
 Rule 3 asks for three repeats of each lost check with both settings.
-[run_repeat.sh](run_repeat.sh) runs them, and the Go2W's screen in mode `loc`.
+[run_repeat.sh](run_repeat.sh) ran them, and the Go2W's screen in mode `loc`.
 The B2 drives to the goals of its lost run every time: (−3.325, −3.925) and
 (−7.175, −4.775). A robot that passes less often with the change keeps the old
 contacts.
 
-Results: pending.
+January 1, 2027, three runs each ([reports](repeat/)):
+
+| Check | Before | After | Decision |
+|---|---|---|---|
+| B2, flat mission: error at the second goal | 0.268, 0.320, 0.260 m | 0.292, 0.294, 0.321 m | equal, keeps the change |
+| G1, getting up from its front | 3 of 3, after 15–22 s | 0 of 3 | keeps the old contacts |
+
+- **B2:** the mission script (limit 0.30 m) passes two of three runs with either
+  setting. None meets the 0.25 m of rule 1. So this mission misses its goal with and
+  without the change; its one pass before the round was at other goals.
+- **G1:** with the change it was still down after 50 s in every run. Why its get-up
+  needs the softer contacts was not examined.
+- **Go2W: still not measured.** In mode `loc` on MuJoCo a walking policy starts only
+  if it is named, which the script did not do. The robot stood still in both halves.
+  It keeps the default contacts.
+
+## Per-robot setting
+
+The patch of the round changed every robot with joint PD control on MuJoCo. That
+includes ANYmal, Valkyrie and the multi-legged gait robots, which nobody had
+measured. The contacts are therefore off by default now and switched on per robot
+with `mujoco_sticking_contacts: true` in `robots.yaml` (A1, B2 and Go2), or for one launch
+with `mujoco_sticking_contacts:=true`.
+
+The G1 loses the one hill mission it had gained, so the total is Go2 10, A1 4,
+B2 2 and G1 4: 20 of 26.
+
+[run_per_robot.sh](run_per_robot.sh) installs the setting, runs its tests and
+repeats the G1's get-up three times. Results: pending.
