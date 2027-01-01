@@ -920,3 +920,36 @@ def test_a_share_of_the_robots_explores_with_less_noise():
     assert PPO(4, 2, **options).noise_scale is None
     with pytest.raises(ValueError, match='quiet_share'):
         PPO(4, 2, **options, quiet_share=1.5)
+
+
+def test_trot_pairs_are_the_diagonal_feet():
+    from robot_lab_adapter.legged_training import trot_pairs
+    # Order of the feet in the model: front right, front left, rear right, rear left.
+    assert trot_pairs([[.3, -.1, 0], [.3, .1, 0], [-.3, -.1, 0], [-.3, .1, 0]]) == ((1, 2), (0, 3))
+    with pytest.raises(ValueError):
+        trot_pairs(np.zeros((2, 3)))
+
+
+def test_gait_rewards_pay_for_a_trot_and_not_for_standing_under_a_command():
+    from robot_lab_adapter.legged_training import stepping_reward, trot_reward
+    pairs = ((0, 3), (1, 2))
+    # Standing for a while, and the middle of a trot: one diagonal in the air, the other down.
+    air = np.array([[0., 0., 0., 0.], [.15, 0., 0., .15], [.15, .15, 0., 0.]])
+    contact = np.array([[2., 2., 2., 2.], [0., .15, .15, 0.], [0., 0., .15, .15]])
+    moving, resting = np.ones(3, dtype=bool), np.zeros(3, dtype=bool)
+    assert stepping_reward(air, contact, moving) == pytest.approx([0., .6, .6])
+    assert stepping_reward(air, contact, resting)[0] == pytest.approx(1.2)
+    trot = trot_reward(air, contact, pairs, moving)
+    assert trot[1] == pytest.approx(1.) and trot[0] < .05 and trot[2] < .5
+    assert not trot_reward(air, contact, pairs, resting).any()
+
+
+def test_gait_rewards_are_off_unless_asked_for():
+    from robot_lab_adapter.legged_training import _feet
+    env = _env('unitree_go2', 'walk')
+    assert not {'stepping', 'trot'} & set(env.task.rewards)
+    bodies = [env.model.body(body).name for body, _, _, _ in _feet(env.model)]
+    assert [{bodies[i][:2].upper() for i in pair} for pair in env.trot_pairs] == [{'FL', 'RR'}, {'FR', 'RL'}]
+    env.set_rewards(dict(env.task.rewards, stepping=5., trot=10.))
+    env.step(np.zeros((2, env.act_dim)))
+    assert {'stepping', 'trot'} <= set(env.term_sums)

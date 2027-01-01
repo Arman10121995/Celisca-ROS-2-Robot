@@ -44,7 +44,7 @@ import math
 import os
 import re
 import xml.etree.ElementTree as ET
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Dict, List, Optional
 
 import numpy as np
@@ -209,6 +209,15 @@ class Randomization:
 
 # legged_gym's noise_scales, multiplied by the contract's observation scales.
 OBS_NOISE = dict(ang_vel=0.2, gravity_vec=0.05, dof_pos=0.01, dof_vel=1.5, height_scan=0.1)
+
+# Isaac Lab's Spot task (isaac-sim/IsaacLab v2.1.0, config/spot, BSD-3-Clause) pays
+# for stepping in a trot at any commanded speed. Speed tracking alone hardly misses
+# a slow command, so without these terms standing still is a local optimum.
+SPOT_GAIT_REWARDS = dict(stepping=5.0, trot=10.0)
+SPOT_MODE_TIME_S = 0.3         # longest swing or stance that pays while moving
+SPOT_GAIT_STD = 0.1
+SPOT_GAIT_MAX_ERROR_S = 0.2
+SPOT_BODY_SPEED = 0.5          # a faster body counts as moving without a command
 
 STICKING_IMPRATIO = 10.0       # robot_lab_mujoco.mujoco_spawner.GRASP_IMPRATIO
 
@@ -420,6 +429,36 @@ def _feet(model):
     return feet
 
 
+def trot_pairs(positions):
+    """Indices ((front left, rear right), (front right, rear left)) of four foot positions (x ahead, y left)."""
+    positions = np.asarray(positions)
+    if len(positions) != 4:
+        raise ValueError('The trot reward is for robots with four feet, not %d' % len(positions))
+    order = np.argsort(positions[:, 0])
+    rear, front = (sorted(order[part], key=lambda i: -positions[i, 1]) for part in (slice(0, 2), slice(2, 4)))
+    return (int(front[0]), int(rear[1])), (int(front[1]), int(rear[0]))
+
+
+def stepping_reward(air, contact, moving):
+    """Spot's air_time_reward: short swings and stances while moving, all feet down otherwise."""
+    longest = np.maximum(air, contact)
+    steps = np.where(longest < SPOT_MODE_TIME_S, longest, 0.0)
+    stance = np.clip(contact - air, -SPOT_MODE_TIME_S, SPOT_MODE_TIME_S)
+    return np.sum(np.where(moving[:, None], steps, stance), axis=1)
+
+
+def trot_reward(air, contact, pairs, moving):
+    """Spot's GaitReward: diagonal feet swing together, the two diagonals alternate."""
+    def error(a, b):
+        return np.minimum((a - b) ** 2, SPOT_GAIT_MAX_ERROR_S ** 2)
+
+    (a, b), (c, d) = pairs
+    total = sum(error(air[:, i], air[:, j]) + error(contact[:, i], contact[:, j]) for i, j in pairs)
+    total = total + sum(error(air[:, i], contact[:, j]) + error(contact[:, i], air[:, j])
+                        for i, j in ((a, c), (b, d), (a, d), (c, b)))
+    return np.exp(-total / SPOT_GAIT_STD) * moving
+
+
 def add_foot_sensors(xml):
     """Touch sensors on spheres around each foot; returns (xml, foot count)."""
     import mujoco
@@ -537,6 +576,9 @@ class LeggedTrainingEnv:
         feet = _feet(self.model)
         foot_bottom = min((_geom_bottom_z(self.model, self._scratch, g) for _, geoms, _, _ in feet for g in geoms),
                           default=lowest)
+        # Diagonal pairs of a four-legged robot, for the trot reward.
+        self.trot_pairs = (trot_pairs([self._scratch.geom_xpos[geoms].mean(axis=0) for _, geoms, _, _ in feet])
+                           if len(feet) == 4 else None)
         # spawn_height places the root frame; stand_height is the standing height
         # of the point base_height() measures.  That point is the root frame,
         # except where the root frame sits at the soles (the BHL sim model): there
@@ -596,6 +638,11 @@ class LeggedTrainingEnv:
         elif physics != 'mujoco':
             raise ValueError("physics must be 'mujoco' or 'warp', not %r" % (physics,))
         self.reset_all()
+
+    def set_rewards(self, rewards):
+        """Use these reward weights from now on, in place of the task's."""
+        self.task = replace(self.task, rewards=dict(rewards))
+        self.term_sums = {name: np.zeros(self.num_envs) for name in rewards}
 
     def _variant_model(self, r):
         """A copy of the model with drawn friction, base mass and motor strength."""
@@ -920,12 +967,17 @@ class LeggedTrainingEnv:
         self.feet_air[contact] = 0.0
         slide = (np.sum(foot_speed * contact, axis=1) if foot_speed is not None and self.num_feet
                  else np.zeros(self.num_envs))
+        # The gait terms also apply to a robot that is pushed or still rolling out.
+        in_motion = moving | (np.linalg.norm(lin_vel[:, :2], axis=1) > SPOT_BODY_SPEED)
         gait_contact = np.zeros(self.num_envs)
         if task.gait_hz:
             swing = gait_phase(self.clock, cmd)[:, :2] > np.cos(np.pi * GAIT_SWING)
             gait_contact = np.sum(contact != swing, axis=1)
         values = dict(
             gait_contact=gait_contact,
+            stepping=stepping_reward(self.feet_air, self.feet_contact, in_motion),
+            trot=(trot_reward(self.feet_air, self.feet_contact, self.trot_pairs, in_motion)
+                  if self.trot_pairs else np.zeros(self.num_envs)),
             tracking_lin_vel=np.exp(-np.sum((cmd[:, :2] - lin_vel[:, :2]) ** 2, axis=1) / task.tracking_variance),
             tracking_ang_vel=np.exp(-(cmd[:, 2] - ang_vel[:, 2]) ** 2 / task.tracking_variance),
             lin_vel_z=lin_vel[:, 2] ** 2,

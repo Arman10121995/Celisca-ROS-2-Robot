@@ -92,7 +92,7 @@ def export_policy(checkpoint, out_dir):
 def train(args):
     import torch
     from .legged_templates import TEMPLATES
-    from .legged_training import LeggedTrainingEnv, Randomization
+    from .legged_training import SPOT_GAIT_REWARDS, LeggedTrainingEnv, Randomization
     from .ppo import PPO
     torch.set_num_threads(args.torch_threads or max(1, (os.cpu_count() or 2) - 2))
     torch.manual_seed(args.seed)
@@ -111,6 +111,12 @@ def train(args):
                                               ('single_axis', args.single_axis),
                                               ('slow_share', args.slow_share)) if value is not None}
     env.task = dataclasses.replace(env.task, **tracking)
+    if args.gait_reward:
+        if env.trot_pairs is None:
+            raise SystemExit('--gait-reward is for robots with four feet')
+        rewards = {name: weight for name, weight in env.task.rewards.items() if name != 'feet_air_time'}
+        rewards.update({name: args.gait_reward * weight for name, weight in SPOT_GAIT_REWARDS.items()})
+        env.set_rewards(rewards)
     hidden = (512, 256, 128)
     init_std = args.init_std or (0.3 if args.init_onnx else 1.0)
     init_layers = None
@@ -145,7 +151,7 @@ def train(args):
                rewards=dict(env.task.rewards), tracking_variance=env.task.tracking_variance, single_axis=env.task.single_axis,
                slow_share=env.task.slow_share, gait_hz=env.task.gait_hz,
                mirror_samples=bool(args.mirror_samples), mirror_loss=args.mirror_loss, quiet_share=args.quiet_share,
-               critic_warmup=args.critic_warmup, normalize=init_layers is None,
+               gait_reward=args.gait_reward, critic_warmup=args.critic_warmup, normalize=init_layers is None,
                stand_height_m=env.stand_height, feet=env.num_feet, started=time.strftime('%Y-%m-%dT%H:%M:%S'),
                device=args.device, torch=str(torch.__version__), physics=args.physics, pid=os.getpid())
     start_iteration, steps_done = 0, 0
@@ -331,6 +337,9 @@ def main(argv=None):
                    help='share of walk commands on one axis only: pure turns, sideways or straight (default 0)')
     t.add_argument('--slow-share', type=float, default=None,
                    help='share of walk commands scaled to 15-50 %% of their value (default 0)')
+    t.add_argument('--gait-reward', type=float, default=0.0,
+                   help="scale of Isaac Lab's Spot gait rewards, in place of feet_air_time: pays a four-legged robot "
+                        'for trotting at any commanded speed, against standing still under slow commands (default 0)')
     t.add_argument('--mirror-samples', action='store_true',
                    help='learn from the left/right mirror image of the samples as well; needs a policy that is '
                         'nearly symmetric already (mirror_used in progress.jsonl), else use --mirror-loss')

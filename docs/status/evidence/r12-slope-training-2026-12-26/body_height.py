@@ -18,10 +18,10 @@ from robot_lab_adapter.legged_policy import LeggedPolicy, LeggedState, PolicyCon
 COMMANDS = [(.4, 0, 0), (0, 0, .5), (.4, 0, .4), (0, 0, 0)]
 
 
-def measure(directory, slope, starts):
+def measure(directory, slope, starts, sticking=False):
     contract = PolicyContract.load(directory)
     env = lt.LeggedTrainingEnv(contract.source['profile'], 'walk', starts, seed=11, episode_s=1e9,
-                               terrain='slopes' if slope else 'flat', slope_deg=slope or 25.)
+                               terrain='slopes' if slope else 'flat', slope_deg=slope or 25., sticking_contacts=sticking)
     policies = [LeggedPolicy(contract, model_path=str(Path(directory) / 'policy.onnx')) for _ in range(starts)]
     rows = []
     for command in COMMANDS:
@@ -57,11 +57,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('out'); parser.add_argument('policies', nargs='+')
     parser.add_argument('--slopes', default='0,15'); parser.add_argument('--starts', type=int, default=12)
+    parser.add_argument('--sticking-contacts', action='store_true', help='the contacts the launch uses since 2027-01-01')
     args = parser.parse_args()
     report = []
     for directory in args.policies:
         for slope in map(float, args.slopes.split(',')):
-            stand, rows = measure(directory, slope, args.starts)
+            stand, rows = measure(directory, slope, args.starts, sticking=args.sticking_contacts)
             report.append(dict(policy=directory, slope_deg=slope, stand_height_m=round(stand, 4), rows=rows))
             print('==', directory, slope, 'standing height %.3f m' % stand, flush=True)
             for row in rows:
