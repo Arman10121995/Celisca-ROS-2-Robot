@@ -1,0 +1,191 @@
+--- a/src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py
++++ b/src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py
+@@ -40,7 +40,6 @@
+ from rclpy.clock import Clock, ClockType
+ from rclpy.executors import ExternalShutdownException
+ from rclpy.node import Node
+-from builtin_interfaces.msg import Time
+ from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus, KeyValue
+ from geometry_msgs.msg import Point, Quaternion, TransformStamped, Twist, Vector3
+ from nav_msgs.msg import Odometry
+@@ -52,7 +51,7 @@
+ from robot_lab_utils import camera_model
+ from robot_lab_mujoco.joint_effort import JointEffortCommand, mjcf_joint_dynamics
+ from robot_lab_utils.camera_msgs import camera_info_msg, image_msg
+-from robot_lab_utils.ros_frames import publish_fallback_scan_frame
++from robot_lab_utils.ros_frames import publish_fallback_scan_frame, sim_stamp
+ from robot_lab_utils.urdf_joints import driven_assembly_joints
+ from robot_lab_utils.urdf_articulation import effort_budget
+ from robot_lab_utils.urdf_base import fixed_to_world as _urdf_fixed_to_world
+@@ -3266,9 +3265,7 @@
+     # ROS 2 publishers
+     # ------------------------------------------------------------------
+     def _stamp(self):
+-        s = int(self._sim_t)
+-        ns = int((self._sim_t - s) * 1e9)
+-        return Time(sec=s, nanosec=ns)
++        return sim_stamp(self._sim_t)
+ 
+     def _pub_joint_states(self):
+         m = JointState()
+--- a/src/robot_lab_mujoco/python/robot_lab_mujoco/native_asset_display.py
++++ b/src/robot_lab_mujoco/python/robot_lab_mujoco/native_asset_display.py
+@@ -28,6 +28,7 @@
+ from robot_lab_utils.native_hand_object import object_geometry
+ from robot_lab_utils.native_mjcf_assets import body_frame
+ from robot_lab_utils.process_lifetime import exit_with_parent
++from robot_lab_utils.ros_frames import sim_stamp
+ 
+ 
+ # Lab support stage under the native-hand grasp object (see the fixture below).
+@@ -435,9 +436,7 @@
+                 spatial_velocity=self.data.cvel[body].tolist()))))
+         if not np.all(np.isfinite(self.data.qpos)):
+             raise RuntimeError('Native model produced non-finite state')
+-        clock = ClockMsg()
+-        clock.clock.sec = int(self.data.time)
+-        clock.clock.nanosec = int((self.data.time - int(self.data.time)) * 1e9)
++        clock = ClockMsg(clock=sim_stamp(self.data.time))
+         self.clock_pub.publish(clock)
+         if self.sensors:
+             self.sensors.publish(clock.clock)
+--- a/src/robot_lab_mujoco/python/robot_lab_mujoco/native_arm_control.py
++++ b/src/robot_lab_mujoco/python/robot_lab_mujoco/native_arm_control.py
+@@ -15,6 +15,7 @@
+ from trajectory_msgs.msg import JointTrajectoryPoint
+ 
+ from robot_lab_utils.arm_trajectory import position_trajectory
++from robot_lab_utils.ros_frames import sim_stamp
+ 
+ 
+ def seconds(duration):
+@@ -240,6 +241,5 @@
+             feedback.desired = JointTrajectoryPoint(positions=desired.tolist(), velocities=desired_velocity.tolist())
+             feedback.error = JointTrajectoryPoint(positions=(desired-actual).tolist(),
+                                                   velocities=(desired_velocity-velocity).tolist())
+-            feedback.header.stamp.sec = int(self.data.time)
+-            feedback.header.stamp.nanosec = int((self.data.time-int(self.data.time))*1e9)
++            feedback.header.stamp = sim_stamp(self.data.time)
+             self.goal.publish_feedback(feedback)
+--- a/src/robot_lab_mujoco/python/robot_lab_mujoco/native_joint_planning.py
++++ b/src/robot_lab_mujoco/python/robot_lab_mujoco/native_joint_planning.py
+@@ -16,6 +16,7 @@
+ 
+ from robot_lab_utils.native_arm_trajectory import checked_arm_path
+ from robot_lab_utils.native_planning_description import arm_contract, compiled_arm_sha256
++from robot_lab_utils.ros_frames import sim_stamp
+ 
+ 
+ def seconds(duration):
+@@ -212,6 +213,5 @@
+                 desired=JointTrajectoryPoint(positions=desired.tolist(), velocities=velocity.tolist()),
+                 actual=JointTrajectoryPoint(positions=actual.tolist(), velocities=self.data.qvel[self.dofs].tolist()),
+                 error=JointTrajectoryPoint(positions=(desired-actual).tolist()))
+-            feedback.header.stamp.sec = int(self.data.time)
+-            feedback.header.stamp.nanosec = int((self.data.time-int(self.data.time))*1e9)
++            feedback.header.stamp = sim_stamp(self.data.time)
+             self.goal.publish_feedback(feedback)
+--- a/src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py
++++ b/src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py
+@@ -40,7 +40,6 @@
+ from robot_lab_utils.process_lifetime import exit_with_parent
+ from rclpy.clock import Clock, ClockType
+ from rclpy.node import Node
+-from builtin_interfaces.msg import Time
+ from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus, KeyValue
+ from geometry_msgs.msg import Point, Quaternion, TransformStamped, Twist, Vector3
+ from nav_msgs.msg import Odometry
+@@ -56,7 +55,7 @@
+ 
+ from robot_lab_utils import camera_model
+ from robot_lab_utils.camera_msgs import camera_info_msg, image_msg
+-from robot_lab_utils.ros_frames import publish_fallback_scan_frame
++from robot_lab_utils.ros_frames import publish_fallback_scan_frame, sim_stamp
+ from robot_lab_utils.sim_frames import (
+     PoseTwist, body_odometry, mounted_sensor_offsets, relative_frame, urdf_link_frames)
+ 
+@@ -911,7 +910,7 @@
+     def _publish_amphibious(self, msg):
+         """Gazebo's /marine/odometry (map -> base_link, body-frame twist), /marine/imu and /amphibious/plant."""
+         t = float(msg['t'])
+-        stamp = Time(sec=int(t), nanosec=int((t - int(t)) * 1e9))
++        stamp = sim_stamp(t)
+         x, y, z, w = (float(v) for v in msg['quaternion_xyzw'])
+         q = Quaternion(x=x, y=y, z=z, w=w)
+         linear, angular = msg['body_linear'], msg['body_angular']
+@@ -957,7 +956,7 @@
+             measured_yaw_rate=None if measured is None else round(measured, 4)))))
+         x, y, yaw = self._tracks.pose
+         m = Odometry()
+-        m.header.stamp = Time(sec=int(sim_time), nanosec=int((sim_time - int(sim_time)) * 1e9))
++        m.header.stamp = sim_stamp(sim_time)
+         m.header.frame_id = "odom"
+         m.child_frame_id = self._base_frame
+         m.pose.pose.position.x, m.pose.pose.position.y = x, y
+@@ -1779,7 +1778,7 @@
+                                        "runtime: %s" % exc)
+             return
+         t, rgb, depth = frame
+-        stamp = Time(sec=int(t), nanosec=int((t - int(t)) * 1e9))
++        stamp = sim_stamp(t)
+         optical = (camera_model.WORKCELL_RGBD_FRAME if 'workcell_pose' in camera
+                    else self.get_parameter("wrist_camera_optical_frame").value if wrist
+                    else self.get_parameter("camera_optical_frame").value)
+@@ -1797,7 +1796,7 @@
+             return
+         t = float(event.get("t", 0.0))
+         msg = LaserScan()
+-        msg.header.stamp = Time(sec=int(t), nanosec=int((t - int(t)) * 1e9))
++        msg.header.stamp = sim_stamp(t)
+         msg.header.frame_id = self.get_parameter("laser_link_name").value
+         msg.angle_increment = 2.0 * math.pi / len(ranges)
+         msg.angle_min = -math.pi
+@@ -1867,7 +1866,7 @@
+         if state is None:
+             return
+         t = float(state.get("t", 0.0))
+-        stamp = Time(sec=int(t), nanosec=int((t - int(t)) * 1e9))
++        stamp = sim_stamp(t)
+         jpos = state.get("jpos", [])
+         jvel = state.get("jvel", [])
+ 
+--- a/src/robot_lab_utils/robot_lab_utils/marine_mujoco_plant.py
++++ b/src/robot_lab_utils/robot_lab_utils/marine_mujoco_plant.py
+@@ -198,6 +198,7 @@
+     from geometry_msgs.msg import Vector3
+     from nav_msgs.msg import Odometry
+     from rosgraph_msgs.msg import Clock
++    from robot_lab_utils.ros_frames import sim_stamp
+     from std_msgs.msg import Float64, String
+     node = Node(node_name)
+     stamps = [-math.inf] * len(plant.forces)
+@@ -226,8 +227,7 @@
+                 if now - at > .5:
+                     plant.forces[index] = 0.            # stale thruster commands are zero
+             sim = plant.step(period)
+-            message = Clock()
+-            message.clock.sec, message.clock.nanosec = int(sim), int((sim % 1) * 1e9)
++            message = Clock(clock=sim_stamp(sim))
+             clock.publish(message)
+             if sim - last_odom >= .02:
+                 last_odom = sim
+--- a/src/robot_lab_utils/robot_lab_utils/marine_tethys_plant.py
++++ b/src/robot_lab_utils/robot_lab_utils/marine_tethys_plant.py
+@@ -456,6 +456,7 @@
+     from geometry_msgs.msg import Vector3
+     from nav_msgs.msg import Odometry
+     from rosgraph_msgs.msg import Clock
++    from robot_lab_utils.ros_frames import sim_stamp
+     from sensor_msgs.msg import JointState
+     from std_msgs.msg import Float64, String
+     from robot_lab_utils.process_lifetime import exit_with_parent
+@@ -495,8 +496,7 @@
+             if now - stamps['thrust'] > .5:
+                 plant.thrust = 0.                       # a stale thrust command is zero
+             sim = plant.step(period)
+-            stamp = Clock()
+-            stamp.clock.sec, stamp.clock.nanosec = int(sim), int((sim % 1) * 1e9)
++            stamp = Clock(clock=sim_stamp(sim))
+             clock.publish(stamp)
+             if sim - last_odom >= .02:
+                 last_odom = sim

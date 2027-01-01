@@ -55,6 +55,7 @@ def main():
     parser.add_argument('--timeout', type=float, default=600.)
     parser.add_argument('--forward', type=float, default=.3, help='forward command, m/s (a robot floor may be higher)')
     parser.add_argument('--turn', type=float, default=.5, help='turn-in-place command, rad/s')
+    parser.add_argument('launch_args', nargs='*', help='more launch arguments, e.g. legged_policy:=go2w_robot_lab')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     import rclpy
@@ -62,7 +63,7 @@ def main():
     from nav_msgs.msg import Odometry
     command = ['ros2', 'launch', 'robot_lab_bringup', 'simulated_robot.launch.py', 'robot_model:=' + args.robot,
                'simulator:=' + args.simulator, 'mode:=' + args.mode, 'map_name:=' + args.map, 'gui:=false',
-               'start_rviz:=false']
+               'start_rviz:=false', *args.launch_args]
     report = dict(robot=args.robot, simulator=args.simulator, map=args.map, command=command, phases=[],
                   forward=args.forward, turn=args.turn, passed=False)
     launch = subprocess.Popen(command, stdout=open(args.output / 'launch.log', 'w'), stderr=subprocess.STDOUT,

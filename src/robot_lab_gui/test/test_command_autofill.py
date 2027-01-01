@@ -820,7 +820,7 @@ def test_go2_policy_opt_in_autofills_only_its_supported_launch(app):
 
 
 def test_legged_policy_opt_in_autofills_per_robot(app):
-    """The rl_sar legged policy is an opt-in on MuJoCo loc for its four bound
+    """The rl_sar legged policy is an opt-in on MuJoCo and PyBullet loc for its bound
     robots, always on in Isaac/Gazebo loc where it is the only stance, and
     the command carries that robot's exact policy name."""
     from robot_lab_gui.launcher import LEGGED_POLICY_PROFILES
@@ -833,7 +833,20 @@ def test_legged_policy_opt_in_autofills_per_robot(app):
     # Another bound robot carries its own exact-model policy.
     select(app, app.robot_combo, "unitree_go2w")
     assert "legged_policy:=go2w_robot_lab" in displayed_command(app)
-    # Unbound robots and non-MuJoCo/loc launches never carry the flag.
+    # PyBullet offers the same choice, and needs the policy to navigate.
+    select(app, app.simulator_combo, "pybullet")
+    assert app.legged_policy_checkbox.instate(["!disabled"])
+    assert "legged_policy:=go2w_robot_lab" in displayed_command(app)
+    app.legged_policy_checkbox.invoke()
+    assert "legged_policy" not in displayed_command(app)
+    select(app, app.robot_combo, "unitree_go2")
+    app.mode_buttons["nav"].invoke()
+    assert "legged_policy:=go2_moe_cts" in displayed_command(app)
+    app.mode_buttons["loc"].invoke()
+    app.legged_policy_checkbox.invoke()
+    select(app, app.robot_combo, "unitree_go2w")
+    select(app, app.simulator_combo, "mujoco")
+    # Unbound robots and launches without the policy never carry the flag.
     select(app, app.robot_combo, "bumperbot")
     assert "legged_policy" not in displayed_command(app)
     # Isaac (and Gazebo for Go2) have no other stance: the policy always

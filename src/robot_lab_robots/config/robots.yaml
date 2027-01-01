@@ -897,8 +897,9 @@ robots:
     # (generated_hills_legged, MuJoCo, 2026-12-25).
     recovery_speed: 0.4
     # On a generated terrain it plans forward curves with its whole body, as the
-    # Go2 does (generated_hills: 4 of 6 runs passed, 2 of 6 without).  Its gait
-    # stalls uphill on 18-24 deg slopes, so use a map blocked above 15 deg.
+    # Go2 does (generated_hills: 4 of 6 runs passed, 2 of 6 without).  It
+    # stalled uphill on 18-24 deg slopes until MuJoCo's contacts and Isaac's
+    # terrain friction were repaired (2027-01-01); 5 of 6 pass on Isaac now.
     forward_arc_radius: 0.4
     forward_arcs_on_terrain: true
 
@@ -939,7 +940,7 @@ robots:
     # (2026-10-13).  It plans forward curves with its real footprint instead,
     # since 2026-12-31 on Isaac too: the 2D planner ignored its length, and
     # two of six missions stopped 0.5 m short of a goal beside a wall.
-    no_spin_in_place: [mujoco, isaac]
+    no_spin_in_place: [mujoco, isaac, pybullet]
     forward_arc_radius: 0.5
     # It stands still at 0.3 m/s, so Nav2's 0.25 m/s recovery moves timed out.
     recovery_speed: 0.4

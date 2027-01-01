@@ -408,8 +408,8 @@ def subprocess_env():
 # Model-matched rl_sar legged policies surfaced in Launch (loc mode).
 # Mirrors robot_lab_adapter/legged_policy.POLICY_PROFILES; a fast test pins
 # the two mappings equal because the GUI runs without the adapter package
-# importable.  MuJoCo: opt-in.  Isaac, and Gazebo for descriptions with a
-# ros2_control block, have no other stance, so there the policy always runs.
+# importable.  MuJoCo and PyBullet: opt-in.  Isaac, and Gazebo for descriptions
+# with a ros2_control block, have no other stance, so there the policy always runs.
 LEGGED_POLICY_PROFILES = {
     'unitree_a1': 'a1_legged_gym',
     'unitree_b2': 'b2_robot_lab',
@@ -1135,8 +1135,8 @@ class SimulationLauncherGui(tk.Tk):
                     "body twist. Gazebo always uses wheel odometry.")
         add_tooltip(self.legged_policy_checkbox,
                     "Localization, for Go2/A1/B2/Go2W. Runs the policy's own "
-                    "PD law inside the simulator. MuJoCo: optional, replaces "
-                    "the Go2 stance controller and the passive hold. Isaac "
+                    "PD law inside the simulator. MuJoCo and PyBullet: optional, "
+                    "replaces the stance controller and the passive hold. Isaac "
                     "(and Gazebo for Go2): always on, it is the stance. "
                     "Measured walks: MuJoCo all four, Isaac Go2; Stop/neutral "
                     "still applies.")
@@ -2330,9 +2330,9 @@ class SimulationLauncherGui(tk.Tk):
                 and self.launch_kind_var.get() == "simulation")
 
     def _legged_policy_selectable(self):
-        """MuJoCo loc: the operator may switch the policy on."""
+        """MuJoCo or PyBullet loc: the operator may switch the policy on."""
         return (self.robot_var.get() in LEGGED_POLICY_PROFILES
-                and self.simulator_var.get() == "mujoco"
+                and self.simulator_var.get() in ("mujoco", "pybullet")
                 and self.mode_var.get() == "loc"
                 and self.launch_kind_var.get() == "simulation")
 
@@ -2361,7 +2361,7 @@ class SimulationLauncherGui(tk.Tk):
 
     def _legged_policy_required(self):
         """The policy is the robot's only stance (Isaac/Gazebo loc) or its
-        only way to walk for mapping and navigation (MuJoCo/Isaac/Gazebo)."""
+        only way to walk for mapping and navigation (all simulators)."""
         simulator = self.simulator_var.get()
         robot = self.robot_var.get()
         mode = self.mode_var.get()
@@ -2370,7 +2370,7 @@ class SimulationLauncherGui(tk.Tk):
         backend = (simulator == "isaac"
                    or (simulator == "gazebo" and robot in LEGGED_POLICY_GAZEBO))
         return (mode == "loc" and backend) or (
-            mode in ("slam", "nav") and (backend or simulator == "mujoco"))
+            mode in ("slam", "nav") and (backend or simulator in ("mujoco", "pybullet")))
 
     def _wheel_odometry_selectable(self):
         """A wheeled robot in a self-contained backend, in a mode with the EKF."""

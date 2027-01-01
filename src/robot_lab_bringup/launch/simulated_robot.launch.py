@@ -54,7 +54,11 @@ _DEFAULT_GLOBAL_PLANNER_PLUGIN = "nav2_smac_planner/SmacPlanner2D"
 # Backends whose in-step PD path runs an rl_sar legged policy, and the modes
 # in which the policy walks the robot on /cmd_vel for mapping/navigation
 # (localization keeps its own per-backend default, see the policy block).
-_LEGGED_POLICY_SIMULATORS = ("mujoco", "isaac", "gazebo")
+_LEGGED_POLICY_SIMULATORS = ("mujoco", "isaac", "gazebo", "pybullet")
+# Bullet's contacts need shorter steps than the policies were trained with: at
+# 200 Hz the Go2 reached half the commanded speed and sank to 0.21 m, at 500 Hz
+# three quarters and 0.31 m (2027-01-01).
+_PYBULLET_LEGGED_PHYSICS_RATE = 500.0
 _LEGGED_WALKING_MODES = ("slam", "nav")
 _DEFAULT_LOCAL_PLANNER_PLUGIN = (
     "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
@@ -1606,8 +1610,8 @@ def _build_simulation_actions(context):
                     or mode_name not in ("loc",) + _LEGGED_WALKING_MODES):
                 raise RuntimeError(
                     "legged_policy:=%s needs mode:=loc, slam or nav in MuJoCo, "
-                    "Isaac or Gazebo; the rl_sar contract runs through their "
-                    "in-step PD paths only. Other backends/modes have no "
+                    "Isaac, Gazebo or PyBullet; the rl_sar contract runs through "
+                    "their in-step PD paths only. Other backends/modes have no "
                     "actuation path for it." % legged_policy_name)
             if simulator == "gazebo" and not _description_has_ros2_control(model_path):
                 raise RuntimeError(
@@ -1648,7 +1652,9 @@ def _build_simulation_actions(context):
                 name: float(value)
                 for name, value in zip(legged_contract.training_joint_names(),
                                        legged_contract.default_dof_pos)})
-            legged_physics_rate = "%g" % (1.0/legged_contract.dt)
+            legged_physics_rate = "%g" % (
+                max(1.0/legged_contract.dt, _PYBULLET_LEGGED_PHYSICS_RATE)
+                if simulator == "pybullet" else 1.0/legged_contract.dt)
             legged_active = True
             if legged_contract.height_scan is not None:
                 # A policy that observes terrain heights needs the simulator's
@@ -1773,7 +1779,7 @@ def _build_simulation_actions(context):
                         _launch_value(context, "legged_policy_fall_tilt_rad"),
                         1.0),
                     "recovery_policy": _launch_value(context, "legged_recovery_policy").strip(),
-                    "gains_in_targets": simulator == "mujoco",
+                    "gains_in_targets": simulator in ("mujoco", "pybullet"),
                 }],
             ))
 
@@ -1824,7 +1830,7 @@ def _build_simulation_actions(context):
                             context, "legged_policy_pd_armature")}
                        if legged_active else {}),
                     **({"physics_rate": legged_physics_rate}
-                       if legged_active and simulator == "isaac" else {}),
+                       if legged_active and simulator in ("isaac", "pybullet") else {}),
                     # Per-robot Isaac contact/actuator settings (robots.yaml
                     # isaac_pd_joint_armature / isaac_ground_material), which
                     # the launch arguments override.

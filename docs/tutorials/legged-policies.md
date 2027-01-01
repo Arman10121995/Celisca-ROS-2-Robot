@@ -525,8 +525,10 @@ Known limits:
 - B2 can slide back after it stops on a slope, mostly in Isaac. On flat ground it stands
   (2026-12-25; in October it kept drifting there).
 - Only Go2's description has the ros2_control block Gazebo needs.
-- PyBullet and hardware have no actuation path for these policies; the
-  launch rejects them.
+- On PyBullet the policies run since 2027-01-01 at a 500 Hz physics rate, for mapping and navigation
+  (`mode:=slam` or `nav`). In the [first round](../status/evidence/r12-pybullet-walking-2027-01-01/README.md) the Go2, A1 and B2
+  pass 14 of 18 missions and the G1 1 of 6. Policies that read terrain heights stay on MuJoCo.
+- Hardware has no actuation path for these policies; the launch rejects them.
 
 Pure-logic contracts live in
 `src/robot_lab_adapter/test/test_r5_2_legged_policy.py` (fast tier): policy

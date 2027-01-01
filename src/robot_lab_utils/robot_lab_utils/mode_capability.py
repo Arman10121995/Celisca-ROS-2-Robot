@@ -22,7 +22,7 @@ follows /cmd_vel:
   unless they have a learned policy.
 * ``legged_policy`` - a model-matched learned locomotion policy is
   provisioned (robot_lab_adapter.legged_policy).  Its PD law runs inside
-  the MuJoCo and Isaac physics steps, so in Isaac it provides the stance
+  the MuJoCo, PyBullet and Isaac physics steps, so in Isaac it provides the stance
   the pose hold cannot; in Gazebo an effort joint_trajectory_controller
   carries it for descriptions with a ``ros2_control`` block (implemented
   2026-10-12; validation per robot/backend pending).  The policy walks on
@@ -42,7 +42,7 @@ BRIDGE_FEATURES = {
 
 # Backends whose in-step PD bridge runs a robot's learned policy; there a
 # robot with ``legged_policy`` stands on it.
-POLICY_STANCE_SIMULATORS = ("mujoco", "isaac")
+POLICY_STANCE_SIMULATORS = ("mujoco", "isaac", "pybullet")
 
 # What each mode needs from the robot (sim_modes.yaml may add more).
 MODE_ROBOT_FEATURES = {
@@ -61,7 +61,7 @@ FEATURE_LABELS = {
                 "PyBullet, MuJoCo and Isaac bridges cast one for any robot)",
     "rgbd_camera": "an RGB-D camera link",
     "velocity_base": "a base that follows /cmd_vel (wheels, or a provisioned "
-                     "walking policy in MuJoCo, Isaac or Gazebo)",
+                     "walking policy)",
     "stands": "a stable stance without a controller (the PyBullet and "
               "MuJoCo bridges hold its joints; Isaac's hold does not)",
     "car_steering": "a car-like base that cannot turn on the spot",

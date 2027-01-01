@@ -399,6 +399,7 @@ class PyBulletSpawner(Node):
         self.declare_parameter('amphibious_config','')
         self._amphibious=None
         self._gait_plant=None
+        self._policy_plant=None
         self._tracks=None
         self.get_logger().info("Parameters declared")
         self.declare_parameter("gui", True)
@@ -1462,7 +1463,22 @@ class PyBulletSpawner(Node):
                     self._robot_id, i, p.VELOCITY_CONTROL,
                     targetVelocity=0, force=0)
 
-        if self.get_parameter('joint_pd_config').value:
+        from robot_lab_pybullet.joint_pd import JointPDPlant, fixed_bodies, is_policy_config
+        if is_policy_config(self.get_parameter('joint_pd_config').value):
+            from std_msgs.msg import Float64MultiArray
+            self._policy_plant = JointPDPlant(
+                p, self._robot_id, self.get_parameter('joint_pd_config').value, self._dt)
+            world = fixed_bodies(p, self._robot_id)
+            self._policy_plant.grip(world)
+            lowered = self._policy_plant.land(world)
+            self._spawn_base_pose = p.getBasePositionAndOrientation(self._robot_id)
+            self._hold_joints = False
+            self.create_subscription(
+                Float64MultiArray, self._policy_plant.command.topic,
+                lambda msg: self._policy_plant.command.receive(msg.data, self._sim_t), 10)
+            self.get_logger().info('PyBullet walking policy: PD torques on %d joints at %g Hz, lowered %.3f m' % (
+                len(self._policy_plant.indices), 1./self._dt, lowered))
+        elif self.get_parameter('joint_pd_config').value:
             from robot_lab_pybullet.gait_plant import GaitPlant
             from std_msgs.msg import Float64MultiArray,String
             self._gait_plant=GaitPlant(p,self._robot_id,urdf,self.get_parameter('joint_pd_config').value,
@@ -1554,6 +1570,10 @@ class PyBulletSpawner(Node):
     def _loop(self):
         pub_dt = 1.0 / max(self.get_parameter("publish_rate").value, 1.0)
         scan_dt = 1.0 / max(self.get_parameter("scan_rate").value, 0.1)
+        if self._policy_plant is not None:
+            # Summed step times round down, so most states would come one step
+            # late; a walking policy reads them at exactly this rate.
+            pub_dt -= 1e-6
         last_pub = 0.0
         last_scan = 0.0
         t0 = time.monotonic()
@@ -1672,6 +1692,8 @@ class PyBulletSpawner(Node):
                             targetPosition=angle, force=self._steer_force_limit, maxVelocity=3.0)
 
             if self._gait_plant is not None:self._gait_plant.step(self._sim_t)
+            if self._policy_plant is not None:
+                self._policy_plant.step(self._sim_t)
             if getattr(self, '_belt', None) is not None:
                 forces = self._belt.step()
                 if forces and self._sim_step % int(round(2.0 / self._dt)) == 0:
@@ -1881,6 +1903,8 @@ class PyBulletSpawner(Node):
                             p.resetJointState(self._robot_id, self._joint_idx[name], value, 0.0)
                 if self._gait_plant is not None:
                     self._gait_plant.seed();self._gait_plant.at=None
+                if self._policy_plant is not None:
+                    self._policy_plant.seed()
                 if self._tracks is not None:
                     self._tracks.reset()
                 if self._amphibious is not None:

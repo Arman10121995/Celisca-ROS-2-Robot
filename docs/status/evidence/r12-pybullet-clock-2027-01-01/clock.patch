@@ -1,0 +1,83 @@
+--- a/src/robot_lab_utils/robot_lab_utils/ros_frames.py
++++ b/src/robot_lab_utils/robot_lab_utils/ros_frames.py
+@@ -1,4 +1,4 @@
+-"""Static frames the simulator bridges publish for synthesized sensors.
++"""Static frames and clock stamps the simulator bridges publish.
+ 
+ PyBullet, MuJoCo and Isaac cast a 2D scan for every robot; a robot with no
+ laser link in its description is scanned from 0.12 m above its root link.
+@@ -7,6 +7,7 @@
+ transform cache") and localization never started.  Publishing the frame
+ the scan is actually taken from fixes that.
+ """
++from builtin_interfaces.msg import Time
+ from geometry_msgs.msg import TransformStamped
+ from tf2_ros import StaticTransformBroadcaster
+ 
+@@ -14,6 +15,17 @@
+ FALLBACK_SCAN_HEIGHT = 0.12
+ 
+ 
++def sim_stamp(seconds):
++    """Simulated *seconds* as a stamp, rounded to the nanosecond.
++
++    Cutting the fraction instead leaves a third of the stamps 1 ns short.  A
++    node's timer on the same grid then misses that tick and fires twice at the
++    next one.
++    """
++    sec, nanosec = divmod(round(float(seconds) * 1e9), 10**9)
++    return Time(sec=sec, nanosec=nanosec)
++
++
+ def publish_fallback_scan_frame(node, parent, child, height=FALLBACK_SCAN_HEIGHT):
+     """Latch ``parent`` -> ``child`` at *height* on /tf_static; returns the broadcaster."""
+     broadcaster = StaticTransformBroadcaster(node)
+--- a/src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
++++ b/src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+@@ -28,7 +28,6 @@
+ from rclpy.clock import Clock, ClockType
+ from rclpy.node import Node
+ from rclpy.executors import ExternalShutdownException
+-from builtin_interfaces.msg import Time
+ from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus, KeyValue
+ from geometry_msgs.msg import Point, Quaternion, TransformStamped, Twist, Vector3
+ from nav_msgs.msg import Odometry
+@@ -44,7 +43,7 @@
+ from robot_lab_utils.sim_frames import body_odometry, rotate, urdf_link_frames, wxyz_from_xyzw
+ from robot_lab_utils.urdf_contact import gazebo_link_friction
+ from robot_lab_utils.urdf_joints import driven_assembly_joints
+-from robot_lab_utils.ros_frames import publish_fallback_scan_frame
++from robot_lab_utils.ros_frames import publish_fallback_scan_frame, sim_stamp
+ 
+ # Display-hold motor force for joints whose URDF declares no effort limit.
+ _HOLD_FORCE = 200.0
+@@ -1779,9 +1778,7 @@
+                 time.sleep(self._dt - dt)
+ 
+     def _stamp(self):
+-        s = int(self._sim_t)
+-        ns = int((self._sim_t - s) * 1e9)
+-        return Time(sec=s, nanosec=ns)
++        return sim_stamp(self._sim_t)
+ 
+     def _pub_joint_states(self):
+         m = JointState()
+--- /dev/null
++++ b/src/robot_lab_utils/test/test_sim_stamp.py
+@@ -0,0 +1,16 @@
++"""Simulated clock stamps lie on the whole nanosecond, so a timer on the same grid fires every time."""
++import pytest
++
++from robot_lab_utils.ros_frames import sim_stamp
++
++
++@pytest.mark.parametrize('period_ns', [5_000_000, 20_000_000])
++def test_stamps_are_rounded_to_the_grid(period_ns):
++    for tick in range(20000):
++        stamp = sim_stamp(tick * (period_ns / 1e9))
++        assert stamp.sec * 10**9 + stamp.nanosec == tick * period_ns
++
++
++def test_a_stamp_just_below_a_second_carries_over():
++    stamp = sim_stamp(2.9999999999)
++    assert (stamp.sec, stamp.nanosec) == (3, 0)

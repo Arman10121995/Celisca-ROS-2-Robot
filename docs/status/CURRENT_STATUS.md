@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+January 1 Claude: **R12/V4 walking policies run on PyBullet too, 15 of 24 missions pass.** Until now the launch rejected
+them there. The Go2, A1 and B2 pass 14 of 18, the G1 1 of 6 with one fall on the hills. The round ran with a clock fault that made the policy miss
+a fifth of its ticks, so it is repeated before anything goes into the support matrix
+([results](evidence/r12-pybullet-walking-2027-01-01/README.md#results)).
+
 January 1 Claude: **R12/V13 hills on Isaac have their declared friction again: 16 of 18 missions pass, 12 before.** The
 terrain had been built without it, so walking robots stood still on 19–20° slopes. The A1 passes 5 of 6 instead of 2 and
 the G1 6 of 6 instead of 4. The B2 missed one goal by 0.02 m and then passed 3 of 3 repeats. What is left is one sideways miss of the A1,

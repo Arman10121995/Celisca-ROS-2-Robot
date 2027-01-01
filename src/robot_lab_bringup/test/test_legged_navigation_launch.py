@@ -84,6 +84,22 @@ def test_go2_walks_with_leg_odometry_in_mujoco(mode):
     assert arguments['odom0'] == '/leg_odometry'
 
 
+@pytest.mark.integration
+@pytest.mark.parametrize('simulator,gains,rate', [('pybullet', True, '500'), ('mujoco', True, ''), ('isaac', False, '200')])
+def test_a_walking_robot_gets_the_simulators_gains_and_step(simulator, gains, rate):
+    from launch.actions import IncludeLaunchDescription
+    from launch_ros.actions import Node
+    context, actions = _build(robot_model='unitree_go2', simulator=simulator, mode='nav', map_name='nav_obstacle')
+    every = list(_walk(actions))
+    policy = next(a for a in every if isinstance(a, Node) and a._Node__node_executable == 'legged-policy-controller')
+    assert _parameters(context, policy)['gains_in_targets'] is gains
+    display = next(a for a in every if isinstance(a, IncludeLaunchDescription) and _text(
+        context, a.launch_description_source._LaunchDescriptionSource__location).endswith('%s_simulator.launch.py' % simulator))
+    arguments = {_text(context, k): _text(context, v) for k, v in display.launch_arguments}
+    assert arguments.get('physics_rate', '') == rate
+    assert '/legged_policy/joint_targets' in arguments['joint_pd_config']
+
+
 @pytest.mark.parametrize('odom0,gyro', [('/leg_odometry', False), ('/odom/ground_truth', True)])
 def test_the_ekf_takes_a_walking_robots_yaw_rate_from_leg_odometry(odom0, gyro):
     """The planar filter would read a swaying body's gyro z as its yaw rate."""
@@ -163,7 +179,7 @@ def test_robots_that_cannot_spin_back_up_instead(robot, simulator, spin, overrid
 @pytest.mark.parametrize('robot,simulator,model,radius,override,policy', [
     ('unitree_go2', 'mujoco', 'forward_arc', '0.4', 'auto', 'go2_himloco'),
     ('unitree_go2', 'isaac', 'forward_arc', '0.4', 'auto', 'go2_himloco'),
-    ('unitree_b2', 'mujoco', 'forward_arc', '0.5', 'auto', ''), ('bumperbot', 'mujoco', 'diff', None, 'auto', ''),
+    ('unitree_b2', 'mujoco', 'forward_arc', '0.5', 'auto', ''), ('unitree_b2', 'pybullet', 'forward_arc', '0.5', 'auto', ''), ('bumperbot', 'mujoco', 'diff', None, 'auto', ''),
     ('unitree_go2', 'isaac', 'diff', None, 'true', 'go2_himloco'), ('unitree_go2', 'mujoco', 'diff', None, 'auto', '')])
 def test_robots_that_cannot_turn_on_the_spot_plan_forward_arcs(robot, simulator, model, radius, override, policy):
     from launch.actions import IncludeLaunchDescription
