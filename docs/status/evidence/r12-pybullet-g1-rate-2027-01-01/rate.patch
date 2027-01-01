@@ -1,0 +1,56 @@
+diff -ru a/src/robot_lab_bringup/launch/simulated_robot.launch.py b/src/robot_lab_bringup/launch/simulated_robot.launch.py
+--- a/src/robot_lab_bringup/launch/simulated_robot.launch.py	2027-01-01 17:47:46.387745170 +0100
++++ b/src/robot_lab_bringup/launch/simulated_robot.launch.py	2027-01-01 17:47:59.403357795 +0100
+@@ -57,7 +57,8 @@
+ _LEGGED_POLICY_SIMULATORS = ("mujoco", "isaac", "gazebo", "pybullet")
+ # Bullet's contacts need shorter steps than the policies were trained with: at
+ # 200 Hz the Go2 reached half the commanded speed and sank to 0.21 m, at 500 Hz
+-# three quarters and 0.31 m (2027-01-01).
++# three quarters and 0.31 m (2027-01-01).  robots.yaml pybullet_legged_physics_rate
++# raises it for one robot.
+ _PYBULLET_LEGGED_PHYSICS_RATE = 500.0
+ _LEGGED_WALKING_MODES = ("slam", "nav")
+ _DEFAULT_LOCAL_PLANNER_PLUGIN = (
+@@ -1653,7 +1654,8 @@
+                 for name, value in zip(legged_contract.training_joint_names(),
+                                        legged_contract.default_dof_pos)})
+             legged_physics_rate = "%g" % (
+-                max(1.0/legged_contract.dt, _PYBULLET_LEGGED_PHYSICS_RATE)
++                max(1.0/legged_contract.dt,
++                    float(robot_config.get("pybullet_legged_physics_rate", _PYBULLET_LEGGED_PHYSICS_RATE)))
+                 if simulator == "pybullet" else 1.0/legged_contract.dt)
+             legged_active = True
+             if legged_contract.height_scan is not None:
+diff -ru a/src/robot_lab_bringup/test/test_legged_navigation_launch.py b/src/robot_lab_bringup/test/test_legged_navigation_launch.py
+--- a/src/robot_lab_bringup/test/test_legged_navigation_launch.py	2027-01-01 17:47:46.403744692 +0100
++++ b/src/robot_lab_bringup/test/test_legged_navigation_launch.py	2027-01-01 17:47:59.403357795 +0100
+@@ -85,11 +85,13 @@
+ 
+ 
+ @pytest.mark.integration
+-@pytest.mark.parametrize('simulator,gains,rate', [('pybullet', True, '500'), ('mujoco', True, ''), ('isaac', False, '200')])
+-def test_a_walking_robot_gets_the_simulators_gains_and_step(simulator, gains, rate):
++@pytest.mark.parametrize('robot,simulator,gains,rate', [
++    ('unitree_go2', 'pybullet', True, '500'), ('unitree_g1_29dof', 'pybullet', True, '1000'),
++    ('unitree_go2', 'mujoco', True, ''), ('unitree_go2', 'isaac', False, '200')])
++def test_a_walking_robot_gets_the_simulators_gains_and_step(robot, simulator, gains, rate):
+     from launch.actions import IncludeLaunchDescription
+     from launch_ros.actions import Node
+-    context, actions = _build(robot_model='unitree_go2', simulator=simulator, mode='nav', map_name='nav_obstacle')
++    context, actions = _build(robot_model=robot, simulator=simulator, mode='nav', map_name='nav_obstacle')
+     every = list(_walk(actions))
+     policy = next(a for a in every if isinstance(a, Node) and a._Node__node_executable == 'legged-policy-controller')
+     assert _parameters(context, policy)['gains_in_targets'] is gains
+diff -ru a/src/robot_lab_robots/config/robots.yaml b/src/robot_lab_robots/config/robots.yaml
+--- a/src/robot_lab_robots/config/robots.yaml	2027-01-01 17:47:46.371745648 +0100
++++ b/src/robot_lab_robots/config/robots.yaml	2027-01-01 17:47:59.403357795 +0100
+@@ -981,6 +981,9 @@
+     name: unitree_g1_29dof
+     # MuJoCo (2027-01-01): contacts that keep the feet from creeping downhill.
+     mujoco_sticking_contacts: true
++    # PyBullet (2027-01-01): at the walking robots' 500 Hz its joints give way
++    # and it creeps forward at 0.07 m/s, also when told to stand still.
++    pybullet_legged_physics_rate: 1000
+     # slam/nav (2026-10-13, experimental): the policy walks on /cmd_vel
+     # and leg kinematic odometry (robot_lab_algorithms/leg_odometry)
+     # replaces wheel odometry; Nav2 drives with Regulated Pure Pursuit.
