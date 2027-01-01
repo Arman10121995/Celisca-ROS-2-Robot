@@ -9,9 +9,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REL = 'docs/status/evidence/v13-failing-cells-2026-12-26'
 DATE = '2026-12-26'
 LATER = {'map_b2_nav': '2026-12-27', 'tiago_gain_nav': '2026-12-27', 'husky_slip_nav': '2026-12-31',
-         'husky_slip_nav2': '2027-01-01'}
+         'husky_slip_nav2': '2027-01-01', 'go2_amcl_nav': '2027-01-01'}
 # Rounds driven with a patch applied: the commit that holds the files as they ran.
-PATCHED = {'husky_slip_nav2': '755db6c4'}
+PATCHED = {'husky_slip_nav2': '755db6c4', 'go2_amcl_nav': '4a2f6261'}
 QUEUED = ('turtlebot_nav', 'office_amcl', 'office_panels', 'vacuum_backoff', 'b2_amcl_odometry', 'b2_isaac_curves')   # dated by their last run
 CALIBRATION_FILES = [
     'scripts/r7_2_calibration_room_check.sh', 'scripts/r7_2_calibration_room_check.py',
@@ -24,7 +24,7 @@ CALIBRATION_FILES = [
 # The index settles equal dates by order: a repeat comes after the round it repeats.
 MISSIONS = ('a1_nav', 'b2_nav', 'b2_quiet_nav', 'stretch_nav', 'stretch_limits_nav', 'limits_nav', 'odometry_nav',
             'skid_tiago_nav', 'map_nav', 'map_b2_nav', 'tiago_gain_nav', 'turtlebot_nav', 'b2_amcl_odometry',
-            'b2_isaac_curves', 'husky_slip_nav', 'husky_slip_nav2')
+            'b2_isaac_curves', 'husky_slip_nav', 'husky_slip_nav2', 'go2_amcl_nav')
 WHEELED = ('stretch_nav', 'stretch_limits_nav', 'limits_nav', 'odometry_nav', 'skid_tiago_nav', 'map_nav',
            'tiago_gain_nav', 'turtlebot_nav', 'husky_slip_nav', 'husky_slip_nav2')
 SEEDS = {'b2_quiet_nav': 'Six seeds', 'stretch_limits_nav': 'Six seeds',
@@ -36,7 +36,8 @@ SEEDS = {'b2_quiet_nav': 'Six seeds', 'stretch_limits_nav': 'Six seeds',
          'turtlebot_nav': 'One, three or six seeds per cell, fixed in advance',
          'b2_amcl_odometry': 'Six seeds', 'b2_isaac_curves': 'Six seeds',
          'husky_slip_nav': 'Six seeds, driven without the wheel slip by mistake',
-         'husky_slip_nav2': 'Six seeds, the same as in the two rounds before'}
+         'husky_slip_nav2': 'Six seeds, the same as in the two rounds before',
+         'go2_amcl_nav': 'Six seeds on Gazebo, three on MuJoCo'}
 
 # The repeats of four older failing cells: folder, file pattern, kind, identity, scope, limitations, source files.
 REPEATS = (
@@ -131,6 +132,8 @@ for path in [path for folder in MISSIONS for path in sorted(glob.glob(os.path.jo
             sources += ['src/robot_lab_description/launch/gazebo.launch.py',
                         'src/robot_lab_robots/config/installed_overlays.yaml',
                         'src/robot_lab_utils/robot_lab_utils/gazebo_display.py']
+    if folder == 'go2_amcl_nav':
+        sources.append('src/robot_lab_localization/config/robots/unitree_go2/nav_obstacle.yaml')
     overlay = f'src/robot_lab_navigation/config/robots/{robot}.yaml'
     groups.append(group(
         path, 'mission_screen',

@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2027-01-01T01:56:23.174390+00:00",
+  "generated_utc": "2027-01-01T02:32:25.002203+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -5291,21 +5291,22 @@
       "task_type": "navigation_mission",
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-30",
-      "revision": "5be75895",
-      "test_result": "failed_screen",
+      "last_tested": "2027-01-01",
+      "revision": "4a2f6261",
+      "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_gazebo_nav_obstacle_seed1.json",
-        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/go2_amcl_nav/unitree_go2_gazebo_nav_obstacle_seed6.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/go2_amcl_nav/source-hashes-4a2f6261.json"
       ],
       "limitations": [
-        "One seed",
+        "Six seeds on Gazebo, three on MuJoCo; flat floor",
+        "The final heading is not scored",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from truth; heading not checked",
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
       "steering_mode": "",
-      "round_runs": 1,
-      "round_passed": 0
+      "round_runs": 6,
+      "round_passed": 3
     },
     {
       "robot_id": "unitree_go2",
@@ -5384,21 +5385,22 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-30",
-      "revision": "5be75895",
+      "last_tested": "2027-01-01",
+      "revision": "4a2f6261",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/unitree_go2_mujoco_nav_obstacle_seed1.json",
-        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-go2-r1/deployed/source-hashes-5be75895.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/go2_amcl_nav/unitree_go2_mujoco_nav_obstacle_seed3.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/go2_amcl_nav/source-hashes-4a2f6261.json"
       ],
       "limitations": [
-        "One seed",
+        "Six seeds on Gazebo, three on MuJoCo; flat floor",
+        "The final heading is not scored",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from truth; heading not checked",
+      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
       "steering_mode": "",
-      "round_runs": 1,
-      "round_passed": 1
+      "round_runs": 3,
+      "round_passed": 3
     },
     {
       "robot_id": "unitree_b2",
