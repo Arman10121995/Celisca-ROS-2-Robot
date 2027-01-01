@@ -103,3 +103,7 @@ stood 0.252–0.328 m from it:
 
 The baselines were recorded earlier, not side by side, so a gain of one mission may be scatter. The results will say
 so where it applies.
+
+## Results
+
+Pending.
