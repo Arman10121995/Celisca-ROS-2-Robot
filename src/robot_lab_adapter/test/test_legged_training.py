@@ -754,6 +754,26 @@ def test_slope_episodes_start_square_to_the_hill_and_stand():
     assert env.model.hfield_data.min() >= 0.0 and env.model.hfield_data.max() <= 1.0
 
 
+def test_feet_pressed_into_the_training_hills_are_pushed_up():
+    """MuJoCo's native routine pushes them out sideways, and the robot learns to walk in a bog."""
+    import mujoco
+    env = _env('unitree_b2', terrain='slopes', slope_deg=20.0)
+    native = int(mujoco.mjtDisableBit.mjDSBL_NATIVECCD)
+    assert env.model.opt.disableflags & native
+    assert not _env('unitree_b2').model.opt.disableflags & native
+    qpos, _ = env._split(env._reset_state(40))
+    data, sideways = mujoco.MjData(env.model), []
+    for q in qpos[np.hypot(qpos[:, 0], qpos[:, 1]) > 0.5]:
+        up = np.zeros(9)
+        mujoco.mju_quat2Mat(up, q[3:7])
+        up = up.reshape(3, 3)[:, 2]
+        data.qpos[:] = q
+        data.qpos[:3] -= 0.06 * up
+        mujoco.mj_forward(env.model, data)
+        sideways += [abs(contact.frame[:3] @ up) < 0.7 for contact in data.contact]
+    assert len(sideways) > 60 and np.mean(sideways) < 0.4
+
+
 def test_the_b2_walks_on_its_publishers_weights():
     from robot_lab_adapter.legged_training import TASKS, WALK_REWARDS
     rewards = dict(TASKS['walk'].rewards, **WALK_REWARDS['unitree_b2'])

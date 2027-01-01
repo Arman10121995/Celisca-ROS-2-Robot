@@ -533,6 +533,10 @@ class LeggedTrainingEnv:
             # at 20 degrees); these are the bridge's grasping contacts (2026-12-31).
             self.model.opt.cone = int(mujoco.mjtCone.mjCONE_ELLIPTIC)
             self.model.opt.impratio = STICKING_IMPRATIO
+        if terrain != 'flat':
+            # MuJoCo's native collision routine pushes feet sideways out of a heightfield's
+            # prisms, so they sink in and stay; the older one agrees with a plane (2027-01-01).
+            self.model.opt.disableflags |= int(mujoco.mjtDisableBit.mjDSBL_NATIVECCD)
         self.num_envs = int(num_envs)
         self.rng = np.random.default_rng(seed)
         self.heights = None

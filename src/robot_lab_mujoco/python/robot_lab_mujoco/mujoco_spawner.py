@@ -1384,6 +1384,19 @@ def _sticking_contacts(model):
     model.opt.impratio = GRASP_IMPRATIO
 
 
+def _feet_on_heightfields(model):
+    """Let feet stand on a heightfield as they do on a plane; return whether the scene has one.
+
+    MuJoCo builds a heightfield from prisms. Once a foot is pressed in deeper than
+    it is from a prism's side, the native collision routine pushes it out sideways
+    instead of up: the foot sinks in and sticks. MuJoCo's older routine does not
+    (2027-01-01, docs/status/evidence/r12-heightfield-feet-2027-01-01).
+    """
+    if model.nhfield:
+        model.opt.disableflags |= int(mujoco.mjtDisableBit.mjDSBL_NATIVECCD)
+    return bool(model.nhfield)
+
+
 def _soft_grip(model, contract, links):
     """Keep a linkage gripper's servos below their force limit while they hold.
 
@@ -2225,6 +2238,8 @@ class MuJoCoSpawner(Node):
         if self._pd_command is not None and self._pd_command.sticking_contacts:
             # A walking policy: the feet have to stand still on a slope.
             _sticking_contacts(self._model)
+            if _feet_on_heightfields(self._model):
+                self.get_logger().info('MuJoCo heightfield contacts: MPR instead of the native routine')
         implicit_wheels = parse_drive_config(self.get_parameter('drive_config').value).get(
             'mujoco_implicit_wheel_control', False)
         if not isinstance(implicit_wheels, bool):

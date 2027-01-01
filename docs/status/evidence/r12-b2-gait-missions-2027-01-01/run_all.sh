@@ -3,7 +3,7 @@
 E=docs/status/evidence/r12-b2-gait-missions-2027-01-01; cd /workspace/molar/ros_ws/bumperbot_ws
 POLICY=/workspace/molar/robot_lab_runtime/training/b2_slopes_r4/policy
 OUT=/workspace/molar/robot_lab_runtime/r12-b2-gait-missions-20270101; mkdir -p "$OUT/deployed" "$OUT/r4"
-python3 $E/judge.py docs/status/evidence/r12-b2-gait-reward-2027-01-01 > "$OUT/judge.txt" || { echo "r4 may not drive"; cat "$OUT/judge.txt"; exit 1; }
+python3 $E/judge.py docs/status/evidence/r12-heightfield-feet-2027-01-01/rejudge/b2_r4_rules > "$OUT/judge.txt" || { echo "r4 may not drive"; cat "$OUT/judge.txt"; exit 1; }
 source /opt/ros/humble/setup.bash; source scripts/ssd_env.sh >/dev/null 2>&1; source install/setup.bash; export ROS_DOMAIN_ID=117
 exec 9>/workspace/molar/robot_lab_runtime/physics-qualification.lock; flock 9
 { git rev-parse HEAD; git status --short; sha256sum "$POLICY/policy.onnx"; } > "$OUT/revision.txt"

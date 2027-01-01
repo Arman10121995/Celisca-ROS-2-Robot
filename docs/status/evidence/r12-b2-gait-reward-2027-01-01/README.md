@@ -1,6 +1,7 @@
 # B2: a reward for stepping, so that slow commands move the robot
 
-January 1, 2027. **Status: planned.** The rules below were written before the run.
+January 1, 2027. **Status: trained; all four rules hold on corrected ground, the paired
+missions are queued.** The rules below were written before the run.
 
 ## The fault
 
@@ -81,4 +82,32 @@ stay.
 
 ## Results
 
-Pending.
+The dead zone is gone: at 0.2 m/s the robot walks. On 15° hills it reaches 0.97 of
+a sideways 0.2 m/s, where the deployed policy stands still.
+
+The rules were applied twice, because the first measurement was made on faulty
+ground. MuJoCo pushed deeply pressed feet sideways out of the hills; the
+[cause and correction](../r12-heightfield-feet-2027-01-01/README.md) have their own
+report, which shows the same policy on a true inclined plane. Training was not
+affected (MuJoCo Warp has its own collision code).
+
+| Rule | Faulty hills (`r4-*.json`) | Corrected hills ([rejudge](../r12-heightfield-feet-2027-01-01/rejudge/)) |
+|---|---|---|
+| 1. Lowest median height, at least 0.85 | 0.810, fails | 0.937, holds |
+| 2. Falls of 216 at 0° / 15° / 25°, at most 0 / 2 / 2 | 0 / 17 / 23, fails | 0 / 0 / 0, holds |
+| 3. Share of 0.2 m/s, level / 15°, at least 0.5 | 0.54 / −0.18, fails | 0.54 / 0.87, holds |
+| 4. Distance from the command on level ground, r4 against deployed: 0.4 m/s, 0.8 rad/s, both | 0.28 / 0.59, 0.01 / 0.15, 0.17 / 0.17, holds | the same (level ground) |
+
+The limits were not changed. That the corrected ground is the right one rests on
+the plane, not on this result: on a plane r4 walks as it does on the corrected
+hills, and the same correction leaves the deployed policy's numbers close to the
+plane's.
+
+**r4 stamps.** In the fastest 1 % of landings a foot comes down at 4.2 m/s, the
+deployed policy's at 0.9 m/s, and its feet press 12–15 mm into the soft contacts
+instead of 3 mm ([probe](landing_speed.py), [output](landing_speed.txt)). No rule
+covers this, so it does not keep r4 from the missions. But it would be hard on a
+real robot, and the next run with these rewards needs a term for soft landings.
+
+Next: [16 mission pairs](../r12-b2-gait-missions-2027-01-01/README.md) against the
+deployed policy.

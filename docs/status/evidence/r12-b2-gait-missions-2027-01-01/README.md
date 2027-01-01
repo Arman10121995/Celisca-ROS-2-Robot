@@ -1,8 +1,11 @@
 # B2 missions: the deployed policy against r4 (January 1, 2027)
 
-**Status:** planned. Runs only if r4 meets the four rules of
+**Status:** queued behind the corrected MuJoCo hills. Runs only if r4 meets the four rules of
 [the training](../r12-b2-gait-reward-2027-01-01/README.md); `judge.py` checks
-them and `run_all.sh` stops if one fails.
+them and `run_all.sh` stops if one fails. It reads the measurements on the
+[corrected hills](../r12-heightfield-feet-2027-01-01/README.md), where all four
+hold. The first ones were made on hills that pushed feet sideways, and three
+rules failed there.
 
 ## Setup
 

@@ -2021,7 +2021,9 @@ had lost the friction their worlds declare; with it
 and navigation: [15 of 24 missions pass](docs/status/evidence/r12-pybullet-walking-2027-01-01/README.md#results) (Go2, A1 and B2 14 of 18,
 G1 1 of 6). That round ran with cut clock stamps that made the policy miss a fifth of its ticks; the
 [repeat with rounded stamps](docs/status/evidence/r12-pybullet-clock-2027-01-01/README.md) is queued. The trainer has the same contacts behind
-`--sticking-contacts` (off by default, no policy trained with it yet). At 0.4 m/s the B2 walks 0.26–0.30 m/s on
+`--sticking-contacts` (off by default). MuJoCo's hills also pushed deeply pressed feet sideways;
+[that is corrected](docs/status/evidence/r12-heightfield-feet-2027-01-01/README.md) in the trainer and, for these four robots, in the
+launch, with the 26 hill missions queued again. At 0.4 m/s the B2 walks 0.26–0.30 m/s on
 the flat and stood still down a 20° plane; at the 0.5 m/s of its missions it walks about 0.4 m/s.
 
 - **State:** partial · **Priority:** I13
@@ -2042,8 +2044,12 @@ the flat and stood still down a 20° plane; at the 0.5 m/s of its missions it wa
     ([details](docs/status/evidence/r12-slope-training-2026-12-26/README.md)).
   - Left/right symmetry (2026-12-26): `--mirror-samples` and `--mirror-loss`, for policies that turn
     well one way only. Mirrored samples teach a lopsided policy nothing (B2 r3 used 0 % of them);
-    since 2026-12-27 the trainer leaves those out. `--mirror-loss` has not been used in a training yet
+    since 2026-12-27 the trainer leaves those out. B2 r4 is the first run with `--mirror-loss`
     ([options](docs/tutorials/legged-policy-training.md#what-it-trains)).
+  - Slow commands (2027-01-01): `--gait-reward` pays for stepping, which cures the B2's standing still at slow
+    commands. Its fourth run walks at 0.2 m/s, also sideways, and never falls in 648 starts up to 25°. It meets
+    [the four rules](docs/status/evidence/r12-b2-gait-reward-2027-01-01/README.md#results) for driving missions; 16 missions against
+    the deployed policy are queued. It lands hard (up to 4 m/s), so the next run needs a reward for soft landings.
   - Quieter robots (2026-12-26): `--quiet-share`, for policies that stand still without the training
     noise. It did not cure this in the one run that used it (B2 r3).
   - [Guide](docs/tutorials/legged-policy-training.md).

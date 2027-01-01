@@ -1,5 +1,14 @@
 # Current Robot Lab status
 
+January 1 Claude: **R12/V13, MuJoCo's hills no longer push feet sideways, and the B2's new policy may drive missions.** Where a
+foot presses 2 cm or more into a MuJoCo heightfield, the engine pushed it sideways instead of up, and a robot with heavy steps got
+stuck. One engine flag cures it, in the trainer and in the launch for the A1, B2, Go2 and G1. The deployed policies step lightly and
+hardly change on a uniform slope; their 26 hill missions are queued again
+([results](evidence/r12-heightfield-feet-2027-01-01/README.md#results)). The B2's fourth hill policy was the one that got stuck. On
+corrected ground it meets the four rules fixed before its training: it walks at 0.2 m/s where the deployed policy stands still and
+does not fall in 648 starts up to 25°. Its 16 missions against the deployed policy are queued. It lands hard, which the next run has to cure
+([results](evidence/r12-b2-gait-reward-2027-01-01/README.md#results)).
+
 January 1 Claude: **V4, a mission ends when the robot stays on the ground.** Nav2 keeps driving a robot that lies on its side until the goal times out. [sim_nav_mission.py](../../scripts/sim_nav_mission.py) now ends the goal with `outcome: fell` once the body has been tipped past 60° for 45 s of simulated time and does not send the next goal. The limit leaves room for the G1's get-up, which took up to 22 s. Replaying 243 recorded missions of walking robots, it would have cut short none that passed and stopped three that had failed 27 to 54 s earlier.
 
 January 1 Claude: **R12/V4 walking policies run on PyBullet too, 15 of 24 missions pass.** Until now the launch rejected
