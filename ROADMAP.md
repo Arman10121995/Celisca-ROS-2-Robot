@@ -1523,7 +1523,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   Two of the three failures are a "collision ahead" stop just after the start
   ([round](docs/status/evidence/v13-go2-gazebo-flat-2026-12-31/README.md)). Its cause is a
   leftover setting: the robot walks an arc into a block instead of turning first. Turning first
-  works in all 74 offline drives; [the simulator round is queued](docs/status/evidence/v13-go2-turn-first-2027-01-01/README.md).
+  is now set: 11 of 14 missions pass on Gazebo, MuJoCo and Isaac, 9 before, and none is aborted. The three
+  failures, all on Gazebo, miss the second goal by 0.28 to 0.30 m; the limit is 0.25 m
+  ([round](docs/status/evidence/v13-go2-turn-first-2027-01-01/README.md#results)).
 - **January 1:** with a small sideways wheel slip (0.001) on Gazebo, Husky turns about its
   centre and passes 6 of 6 missions; without it, 0 of 12
   ([round](docs/status/evidence/v13-failing-cells-2026-12-26/README.md#husky-on-gazebo-turns-about-the-wrong-point)).

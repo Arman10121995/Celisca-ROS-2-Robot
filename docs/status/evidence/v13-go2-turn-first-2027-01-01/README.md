@@ -1,7 +1,7 @@
 # Go2 stops just after the start on the flat obstacle map
 
-**Date:** January 1, 2027. **Status:** cause found, fix checked offline only; the
-simulator round is queued.
+**Date:** January 1, 2027. **Status:** the robot now turns first. 11 of 14
+missions pass, 9 before.
 
 ## What was seen
 
@@ -59,4 +59,30 @@ Isaac drives MuJoCo's goals. Rules, fixed before the round:
 
 Generated hills and the policy `go2_himloco` use forward arcs and are not affected.
 
-Results: pending.
+## Results
+
+January 1, 2027. All 28 missions ran ([reports](reports/)). Passed missions:
+
+| Simulator | Missions | Before | After |
+|---|---|---|---|
+| Gazebo | 8 | 3 | 5 |
+| MuJoCo | 3 | 3 | 3 |
+| Isaac | 3 | 3 | 3 |
+| **Total** | **14** | **9** | **11** |
+
+By rule 2 the setting stays.
+
+- **The cause is gone.** No drive was aborted after the change; three were before. "Collision ahead" fell from
+  160 log lines to 22 over the eight Gazebo missions.
+- **Gained:** Gazebo 2, 5 and 8. **Lost:** Gazebo 4, whose second goal was missed by 0.28 m instead of 0.21 m.
+- **Still failing:** Gazebo 1, 4 and 7. All three end 0.28 to 0.30 m from the second goal; the limit is 0.25 m. By its
+  own estimate the robot is then 0.14 to 0.15 m from the goal. It stops as soon as it enters its goal tolerance, and the
+  localization error adds the rest. A robot that walks on to its closest approach, as
+  [on the hills](../r12-goal-arrival-2027-01-01/README.md), would have more room here too. That is not tried yet.
+- **The second half is valid (rule 3).** The robot turned on the spot during the whole first second in 11 of 14
+  missions. In the other three (Gazebo 3 and 6, MuJoCo 3) it walked off at once. Before, it turned on the spot for at
+  most 9 % of that second.
+
+The two halves ran at different commits. The Go2's flat missions use none of the files that changed between them,
+except the setting itself.
+

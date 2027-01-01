@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+January 1 Claude: **V13 the Go2 turns towards its route first: 11 of 14 flat missions, 9 before.** Gazebo goes from 3
+to 5 of 8; MuJoCo and Isaac stay at 3 of 3. No drive is aborted any more. The three missions that still fail on Gazebo
+end 0.28 to 0.30 m from the second goal, just over the 0.25 m limit
+([results](evidence/v13-go2-turn-first-2027-01-01/README.md#results)).
+
 January 1 Claude: **R12 dogs at hill goals: 35 of 41 missions with the new goal checker, 31 before, not adopted yet.**
 The Go2 gains three and passes all 23 on Gazebo and MuJoCo, and the A1 on Isaac goes from 0 to 2 of 3. But two drives on
 MuJoCo (A1, B2) were aborted 0.10 and 0.05 m from the goal, because the robot walked on beside an obstacle where replanning

@@ -2,8 +2,9 @@
 # Walking on its provisioned rl_sar policy with leg kinematic odometry
 # (2026-10-13, implemented and experimental; see docs/tutorials/legged-policies.md).
 # The default go2_moe_cts tracks 0.35-0.37 m/s of a 0.4 m/s command and turns on the
-# spot (2026-12-23); go2_himloco turns only while walking. RPP does not
-# rotate in place first and the goal yaw is not enforced (yaw tolerance > pi).
+# spot (2026-12-23), so RPP turns towards the route before it walks.  The goal
+# yaw is not enforced (yaw tolerance > pi).  go2_himloco turns only while
+# walking: navigation.launch.py gives it forward arcs instead.
 # Footprint: the 0.70 x 0.31 m body (head included) with the legs; a 0.38 m circle
 # put the 0.5 m spawn clearance of nav_obstacle inside the inscribed zone, so RPP
 # reported "collision ahead" from the start (MuJoCo, 2026-10-13).
@@ -38,12 +39,11 @@ controller_server:
     FollowPath:
       desired_linear_vel: 0.4
       vx_max: 0.4
-      # Rotating in place first (tried 2026-10-16, 56d3edc) failed all three
-      # Isaac seeds: held at 0.8 rad/s with no forward speed, the Go2 turned
-      # 8-28 deg in 1-2 s and then stood (20 deg in 20 s), so the progress
-      # checker and the spin recovery both timed out.  Forward arcs keep it
-      # stepping.
-      use_rotate_to_heading: false
+      # Turn first (2027-01-01).  Without it the robot left nav_obstacle's start
+      # in a 0.5 m arc towards the block beside it and stopped on "collision
+      # ahead".  The policy of 2026-10-16 could not turn on the spot on Isaac.
+      use_rotate_to_heading: true
+      rotate_to_heading_min_angle: 0.35
       rotate_to_heading_angular_vel: 0.8
       regulated_linear_scaling_min_speed: 0.25
       regulated_linear_scaling_min_radius: 0.5

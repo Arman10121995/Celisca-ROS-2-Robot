@@ -168,7 +168,13 @@ too long to turn beside walls (B2 in MuJoCo), its profile selects
   (else steps forward 0.3 m, both collision-checked), waits and replans;
   it never spins.
 
-This fixed the aborts beside the block at the nav_obstacle start. Until
+With its default policy the Go2 turns on the spot towards its route before
+it walks (since January 1, 2027). Without that it walked an arc into the block
+beside the nav_obstacle start and stopped on "collision ahead". Over the same 14
+missions, 11 pass with it and 9 without
+([round](../status/evidence/v13-go2-turn-first-2027-01-01/README.md)).
+
+Forward curves fixed the aborts beside that block for `go2_himloco`. Until
 December 3 the recovery did not back up, and a Go2 stopped facing a wall
 after a cancel could never replan; with the back-up Go2 passed 12/12 on
 Gazebo, MuJoCo and Isaac ([round](../status/evidence/v4-escape-recovery-2026-12-03/README.md)).
