@@ -22,6 +22,12 @@
 // where the controller stopped the Unitree Go2 for "collision ahead" on every
 // run (2026-12-25).  A plan that does not fit gives way to the next pose; when
 // none fits, the one with the fewest blocked points is used.
+//
+// A robot that walks on to the end of a path beside an obstacle can come too
+// near to it for the next plan.  Within ``arrived_distance`` of that end the
+// failed replan then ends the path where the robot stands, which the goal
+// checker accepts, instead of aborting the goal (A1, 0.05 m from its goal,
+// 2027-01-01).
 #include <chrono>
 #include <cmath>
 #include <memory>
@@ -65,6 +71,9 @@ public:
       node, name + ".goal_shift", rclcpp::ParameterValue(0.0));
     nav2_util::declare_parameter_if_not_declared(
       node, name + ".pose_budget", rclcpp::ParameterValue(10.0));
+    nav2_util::declare_parameter_if_not_declared(
+      node, name + ".arrived_distance", rclcpp::ParameterValue(0.0));
+    node->get_parameter(name + ".arrived_distance", arrived_);
     node->get_parameter(name + ".inner_plugin", inner);
     node->get_parameter(name + ".goal_headings", headings_);
     node->get_parameter(name + ".goal_shift", shift_);
@@ -93,16 +102,26 @@ public:
     const GoalPose wanted{goal.pose.position.x, goal.pose.position.y, tf2::getYaw(goal.pose.orientation)};
     if (goal.header.frame_id != goal_.header.frame_id || goal.pose != goal_.pose) {
       goal_ = goal;
-      known_ = false;
+      known_ = planned_ = false;
     }
     nav_msgs::msg::Path path;
+    bool failed = planned_ && !known_;
     if (known_) {
       path = plan(start, goal, used_);
       // Do not search again on every replan when no pose fitted last time.
       if (!path.poses.empty() && (!fitted_ || blocked(path) == 0)) {
         return path;
       }
+      failed = path.poses.empty();
       known_ = false;
+    }
+    const double left = std::hypot(
+      used_.x - start.pose.position.x, used_.y - start.pose.position.y);
+    if (failed && left <= arrived_) {
+      RCLCPP_INFO(logger_, "No plan for the last %.2f m: the path ends here", left);
+      path.header = goal.header;
+      path.poses = {start};
+      return path;
     }
     nav_msgs::msg::Path best;
     GoalPose best_pose = wanted;
@@ -133,7 +152,7 @@ public:
     }
     if (!best.poses.empty()) {
       used_ = best_pose;
-      known_ = true;
+      known_ = planned_ = true;
       fitted_ = fewest == 0;
       RCLCPP_INFO(
         logger_, "Goal at %.0f deg: planned to %.2f m from it at %.0f deg",
@@ -217,8 +236,10 @@ private:
   std::string error_;
   GoalPose used_{0.0, 0.0, 0.0};
   bool known_{false};
+  bool planned_{false};  // this goal had a plan, to used_
   bool fitted_{false};
   double shift_{0.0};
+  double arrived_{0.0};
   double budget_{10.0};
   int headings_{36};
 };

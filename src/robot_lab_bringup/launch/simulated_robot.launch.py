@@ -1636,7 +1636,14 @@ def _build_simulation_actions(context):
                     % (legged_policy_name, bound_model or "<unrecorded>",
                        robot_model))
             legged_policy_dir = policy_dir
-            legged_pd_config = json.dumps(mujoco_pd_config(legged_contract))
+            # Contacts that hold the feet on a slope (MuJoCo), per robot: the
+            # G1's get-up policy fails with them (robots.yaml).
+            sticking = (_launch_value(context, "mujoco_sticking_contacts").strip().lower()
+                        or str(robot_config.get("mujoco_sticking_contacts", False)).lower())
+            if sticking not in ("true", "false"):
+                raise RuntimeError("mujoco_sticking_contacts must be true or false")
+            legged_pd_config = json.dumps(dict(mujoco_pd_config(legged_contract),
+                                               sticking_contacts=sticking == "true"))
             legged_initial_positions = json.dumps({
                 name: float(value)
                 for name, value in zip(legged_contract.training_joint_names(),
@@ -2412,6 +2419,10 @@ def generate_launch_description():
             "legged_policy_pd_armature", default_value="0.01",
             description="Joint armature added for the legged policy's PD "
                         "joints that have none in the model."),
+        DeclareLaunchArgument(
+            "mujoco_sticking_contacts", default_value="",
+            description="MuJoCo: true or false, contacts that hold a legged policy's feet on a "
+                        "slope; empty uses robots.yaml mujoco_sticking_contacts (default false)."),
         DeclareLaunchArgument(
             "isaac_legged_pd_armature", default_value="",
             description="Isaac: armature for the legged policy's PD joints; "

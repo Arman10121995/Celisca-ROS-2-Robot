@@ -1,6 +1,7 @@
 # Where the dogs stop on a hill goal (January 1, 2027)
 
-**Status: cause found, fix written, its round is queued.** Nothing below changes a robot yet.
+**Status: the first version passed 35 of 41 missions instead of 31, but it cost the A1 a mission on MuJoCo through
+a fault of its own. A corrected version is queued.** No committed robot setting uses either yet.
 
 With [stiffer foot contacts on MuJoCo](../r12-mujoco-foot-creep-2026-12-31/README.md) 21 of 26 hill missions stop
 within 0.25 m of both goals. Four of the five misses are dogs at the second goal, which lies beside an obstacle. One
@@ -57,3 +58,54 @@ same build and goals: 23 on MuJoCo, 11 on Gazebo (Go2) and 7 on Isaac (A1, B2).
 3. If a robot does pass fewer on a simulator, its lost missions run three times with each setting. It keeps the old
    checker if the new one still passes fewer.
 4. Every run counts.
+
+## First round
+
+January 1, 2027, one run per goal and setting ([reports](reports/)). Passed missions:
+
+| Robot | Simulator | Missions | Before | After |
+|---|---|---|---|---|
+| Go2 | Gazebo | 11 | 9 | 11 |
+| Go2 | MuJoCo | 12 | 11 | 12 |
+| A1 | MuJoCo | 7 | 6 | **5** |
+| A1 | Isaac | 3 | 0 | 2 |
+| B2 | MuJoCo | 4 | 3 | 3 |
+| B2 | Isaac | 4 | 2 | 2 |
+| **Total** | | **41** | **31** | **35** |
+
+Seven missions were gained and three lost. In all three the second drive was aborted, which happened once before the
+change.
+
+- **A1 on MuJoCo (25° hills, seed 2) and B2 on MuJoCo (15° hills, seed 2): caused by the new checker.** Both robots
+  were 0.10 m and 0.05 m from the goal by truth, inside the tolerance, and were still walking nearer. The goal is beside an
+  obstacle. Either the once-a-second replan failed there, or the path follower saw a collision ahead. Nav2 gave up the
+  drive, and its recoveries failed in the same place. The old checker would have stopped the robot before that.
+- **B2 on Isaac (15° hills, seed 1): not caused by it.** The robot circled the goal and never came within 0.15 m of
+  the path's end, so neither checker could have stopped it.
+
+Of the three other misses, the A1 on Isaac (seed 1) is an abort with a position error of up to 0.5 m. It was aborted
+before the change too. The A1 on MuJoCo (seed 2) missed by 2 cm and the B2 on Isaac (seed 2) missed its first goal by
+0.16 m.
+
+By rule 2 this version does not stay, because the A1 passes fewer on MuJoCo. Rule 3 would repeat that one mission
+three times. The cause is known and is a fault, so it is corrected instead.
+
+## Corrected version
+
+- The checker remembers an approach that was broken off inside the tolerance. If the drive resumes to about the same
+  goal, it counts as arrived.
+- If a replan fails for a goal that already had a plan and the robot is within `GridBased.arrived_distance` (0.15 m)
+  of that plan's end, the planner returns a path that ends at the robot. The checker accepts that as arrival. Further
+  away the failure is reported as before.
+
+Neither widens the goal tolerance. Unit tests cover the checker; the planner's part has only been compiled so far.
+
+[run_fixed.sh](run_fixed.sh) builds it, applies [arrived.patch](arrived.patch) on top of the first patch and drives
+the same 41 missions. Rules 1 to 4 apply unchanged, against the "before" half above. In particular, a robot that again
+passes fewer on a simulator gets its lost missions repeated three times with each setting.
+
+The flat missions of the Go2 and the A1 do not use this checker. The Go2's is not like for like either, because the
+[turn-first setting](../v13-go2-turn-first-2027-01-01/README.md) may have changed by then. All other missions run with
+the same foot contacts as before.
+
+Results: pending.

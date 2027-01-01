@@ -1,5 +1,12 @@
 # Current Robot Lab status
 
+January 1 Claude: **R12 dogs at hill goals: 35 of 41 missions with the new goal checker, 31 before, not adopted yet.**
+The Go2 gains three and passes all 23 on Gazebo and MuJoCo, and the A1 on Isaac goes from 0 to 2 of 3. But two drives on
+MuJoCo (A1, B2) were aborted 0.10 and 0.05 m from the goal, because the robot walked on beside an obstacle where replanning
+fails. The A1 then passes 5 of 7 there instead of 6, which the rules do not allow. Such a drive now counts as arrived;
+the corrected version repeats the 41 missions ([results](evidence/r12-goal-arrival-2027-01-01/README.md#first-round)).
+The foot contacts for the A1, B2 and Go2 are installed, and the G1 still gets up 3 of 3 times.
+
 January 1 Claude: **R12 stiffer foot contacts on MuJoCo for the A1, B2 and Go2, not for the G1.** In three repeats
 with each setting the B2's flat mission came out equal. The G1 got up from its front 3 of 3 times with the old
 contacts and 0 of 3 with the new, so it keeps the old ones. With this choice 20 of 26 hill missions pass, 15

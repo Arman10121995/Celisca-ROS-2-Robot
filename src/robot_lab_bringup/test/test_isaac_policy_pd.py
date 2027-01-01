@@ -162,6 +162,17 @@ def test_isaac_contact_settings_default_to_physx_and_can_be_set():
 
 
 @pytest.mark.integration
+def test_feet_hold_on_slopes_in_mujoco_only_for_the_robots_that_gained_from_it():
+    def sticking(robot, **extra):
+        context, actions = _launch_actions(robot_model=robot, simulator='mujoco', mode='slam', **extra)
+        return json.loads(_simulator_arguments(context, actions)['joint_pd_config'])['sticking_contacts']
+    for robot in ('unitree_a1', 'unitree_b2', 'unitree_go2'):
+        assert sticking(robot) is True
+    assert sticking('unitree_g1_29dof') is False           # its get-up fails with them
+    assert sticking('unitree_go2', mujoco_sticking_contacts='false') is False
+
+
+@pytest.mark.integration
 def test_husky_wheels_slip_sideways_in_every_gazebo_mode():
     from robot_lab_utils.installed_assets import installed_profiles
     if 'asset_husky' not in installed_profiles('robots'):

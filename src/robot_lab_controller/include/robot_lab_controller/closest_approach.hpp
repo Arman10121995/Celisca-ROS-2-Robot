@@ -1,6 +1,7 @@
 #ifndef ROBOT_LAB_CONTROLLER__CLOSEST_APPROACH_HPP_
 #define ROBOT_LAB_CONTROLLER__CLOSEST_APPROACH_HPP_
 
+#include <algorithm>
 #include <cmath>
 
 namespace robot_lab_controller
@@ -10,7 +11,8 @@ namespace robot_lab_controller
 // position goal as this pass will bring it.  Reached only counts within the
 // tolerance, and then when the robot is ``close`` to the goal, is moving
 // away from it again by ``rise``, or has come no nearer for ``patience``
-// seconds.
+// seconds.  An approach broken off there, by a blocked last stretch for
+// instance, is done too: it is not walked again.
 class ClosestApproach
 {
 public:
@@ -22,8 +24,16 @@ public:
     double x, double y, double goal_x, double goal_y, double tolerance, double now)
   {
     const double distance = std::hypot(goal_x - x, goal_y - y);
-    if (now - asked_ > patience_) {
-      arriving_ = false;  // a goal given up earlier
+    if (now - asked_ > patience_ && arriving_) {
+      arriving_ = false;
+      // Given up earlier.  The same goal again, and still within the tolerance
+      // of it, needs no second approach.
+      if (std::hypot(goal_x - goal_x_, goal_y - goal_y_) <= 2.0 * tolerance &&
+        std::min(distance, std::hypot(goal_x_ - x, goal_y_ - y)) <= tolerance)
+      {
+        asked_ = now;
+        return true;
+      }
     }
     asked_ = now;
     if (arriving_) {

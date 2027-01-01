@@ -1,0 +1,22 @@
+--- a/src/robot_lab_navigation/launch/navigation.launch.py	2027-01-01 06:45:55.798224428 +0100
++++ b/src/robot_lab_navigation/launch/navigation.launch.py	2027-01-01 06:45:55.866224045 +0100
+@@ -195,6 +195,9 @@
+             # on top of the shift (A1 stopped 0.45 m off a goal, 2026-12-25).
+             "GridBased.tolerance": 0.05,
+             "GridBased.pose_budget": 12.0,
++            # Within the goal tolerance of the path's end a failed replan is
++            # an arrival, not an abort (2027-01-01).
++            "GridBased.arrived_distance": 0.15,
+             # The smoother and the Dubins shortcut to the goal (3 m by
+             # default) ignore the costs and cut corners: on the same map they
+             # took B2's room beside a slope from 0.15 m to none.
+--- a/src/robot_lab_bringup/test/test_legged_navigation_launch.py	2027-01-01 06:45:55.802224405 +0100
++++ b/src/robot_lab_bringup/test/test_legged_navigation_launch.py	2027-01-01 06:45:55.866224045 +0100
+@@ -216,6 +216,7 @@
+     assert plan['GridBased.inner_plugin'] == planner
+     # The shift and Smac's own stop short of a blocked pose add to the goal error.
+     assert plan['GridBased.goal_shift'] + plan['GridBased.tolerance'] <= 0.15 + 1e-9
++    assert plan['GridBased.arrived_distance'] <= 0.15
+     tree = os.path.join(_BRINGUP, '..', 'robot_lab_navigation', 'behavior_tree',
+                         'forward_navigation_w_replanning_and_recovery.xml')
+     text = open(navigation._tree_with_action_servers(tree, recovery_speed=0.4)).read()

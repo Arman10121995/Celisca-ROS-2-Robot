@@ -67,11 +67,28 @@ TEST(ClosestApproach, AnotherGoalStartsAnew)
   EXPECT_TRUE(approach.update(2.96, 0.0, 3.0, 0.0, 0.15, 70.1));
 }
 
-TEST(ClosestApproach, AnApproachGivenUpIsForgotten)
+TEST(ClosestApproach, AnApproachGivenUpOutsideTheToleranceIsForgotten)
 {
   ClosestApproach approach;
   EXPECT_FALSE(approach.update(-0.12, 0.0, 0.0, 0.0, 0.15, 0.0));
-  // Cancelled there; a minute later a goal 0.2 m beside the last one.
-  EXPECT_FALSE(approach.update(-0.12, 0.0, 0.0, 0.2, 0.15, 60.0));
+  // Cancelled there and moved; a minute later a goal 0.2 m beside the last one.
+  EXPECT_FALSE(approach.update(-0.30, 0.0, 0.0, 0.2, 0.15, 60.0));
+  EXPECT_FALSE(approach.arriving());
+}
+
+TEST(ClosestApproach, AnApproachBrokenOffWithinTheToleranceIsNotWalkedAgain)
+{
+  ClosestApproach approach;
+  // The controller gave up for a collision ahead; after the recovery the new
+  // path ends elsewhere near the goal (B2 beside an obstacle, 2027-01-01).
+  EXPECT_FALSE(approach.update(-0.12, 0.0, 0.0, 0.0, 0.15, 0.0));
+  EXPECT_TRUE(approach.update(-0.13, 0.0, 0.0, 0.10, 0.15, 5.0));
+}
+
+TEST(ClosestApproach, AFarGoalAfterABrokenOffApproachStartsAnew)
+{
+  ClosestApproach approach;
+  EXPECT_FALSE(approach.update(-0.12, 0.0, 0.0, 0.0, 0.15, 0.0));
+  EXPECT_FALSE(approach.update(-0.12, 0.0, 3.0, 0.0, 0.15, 5.0));
   EXPECT_FALSE(approach.arriving());
 }

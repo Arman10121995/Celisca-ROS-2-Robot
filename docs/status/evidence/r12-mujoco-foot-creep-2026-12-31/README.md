@@ -170,4 +170,5 @@ The G1 loses the one hill mission it had gained, so the total is Go2 10, A1 4,
 B2 2 and G1 4: 20 of 26.
 
 [run_per_robot.sh](run_per_robot.sh) installs the setting, runs its tests and
-repeats the G1's get-up three times. Results: pending.
+repeats the G1's get-up three times. January 1, 2027: 57 tests pass and the G1 got up
+in all three runs, after 15, 15 and 10 s ([reports](per_robot/)). The setting is installed.
