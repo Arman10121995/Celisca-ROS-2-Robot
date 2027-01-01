@@ -526,8 +526,8 @@ Known limits:
   (2026-12-25; in October it kept drifting there).
 - Only Go2's description has the ros2_control block Gazebo needs.
 - On PyBullet the policies run since 2027-01-01 at a 500 Hz physics rate, for mapping and navigation
-  (`mode:=slam` or `nav`). In the [first round](../status/evidence/r12-pybullet-walking-2027-01-01/README.md) the Go2, A1 and B2
-  pass 14 of 18 missions and the G1 1 of 6. Policies that read terrain heights stay on MuJoCo.
+  (`mode:=slam` or `nav`). In [24 missions](../status/evidence/r12-pybullet-clock-2027-01-01/README.md#results) the Go2, A1 and B2
+  pass 14 of 18 and the G1 none of 6: it creeps forward there. A round at 1000 Hz decides whether the G1 stays on PyBullet. Policies that read terrain heights stay on MuJoCo.
 - Hardware has no actuation path for these policies; the launch rejects them.
 
 Pure-logic contracts live in

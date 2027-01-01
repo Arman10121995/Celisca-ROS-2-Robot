@@ -1,0 +1,98 @@
+{
+ "robot": "unitree_b2",
+ "simulator": "pybullet",
+ "map": "nav_empty",
+ "command": [
+  "ros2",
+  "launch",
+  "robot_lab_bringup",
+  "simulated_robot.launch.py",
+  "robot_model:=unitree_b2",
+  "simulator:=pybullet",
+  "mode:=slam",
+  "map_name:=nav_empty",
+  "gui:=false",
+  "start_rviz:=false"
+ ],
+ "phases": [
+  {
+   "phase": "forward",
+   "linear": 0.6,
+   "angular": 0.0,
+   "sim_s": 8.0,
+   "along_m": 2.962,
+   "lateral_m": 0.829,
+   "travel_m": 3.076,
+   "path_m": 3.136,
+   "yaw_rad": 0.535,
+   "max_tilt_rad": 0.082,
+   "distance_ratio": 0.617
+  },
+  {
+   "phase": "stop",
+   "linear": 0.0,
+   "angular": 0.0,
+   "sim_s": 3.0,
+   "along_m": 0.019,
+   "lateral_m": -0.007,
+   "travel_m": 0.02,
+   "path_m": 0.114,
+   "yaw_rad": 0.016,
+   "max_tilt_rad": 0.029
+  },
+  {
+   "phase": "turn",
+   "linear": 0.0,
+   "angular": 0.8,
+   "sim_s": 8.0,
+   "along_m": 0.081,
+   "lateral_m": 0.031,
+   "travel_m": 0.086,
+   "path_m": 0.818,
+   "yaw_rad": 6.069,
+   "max_tilt_rad": 0.051,
+   "yaw_ratio": 0.948
+  },
+  {
+   "phase": "stop",
+   "linear": 0.0,
+   "angular": 0.0,
+   "sim_s": 3.0,
+   "along_m": -0.037,
+   "lateral_m": -0.009,
+   "travel_m": 0.038,
+   "path_m": 0.046,
+   "yaw_rad": -0.078,
+   "max_tilt_rad": 0.015
+  },
+  {
+   "phase": "arc",
+   "linear": 0.5,
+   "angular": 0.48,
+   "sim_s": 8.0,
+   "along_m": -0.789,
+   "lateral_m": 1.496,
+   "travel_m": 1.691,
+   "path_m": 3.147,
+   "yaw_rad": 3.875,
+   "max_tilt_rad": 0.078,
+   "distance_ratio": 0.787,
+   "yaw_ratio": 1.009
+  },
+  {
+   "phase": "stop",
+   "linear": 0.0,
+   "angular": 0.0,
+   "sim_s": 3.0,
+   "along_m": 0.026,
+   "lateral_m": -0.002,
+   "travel_m": 0.026,
+   "path_m": 0.058,
+   "yaw_rad": -0.026,
+   "max_tilt_rad": 0.042
+  }
+ ],
+ "forward": 0.6,
+ "turn": 0.8,
+ "passed": false
+}

@@ -1,7 +1,7 @@
 # Walking policies on PyBullet
 
-**Status:** implemented; 15 of 24 missions pass. This round ran with a clock fault and is repeated in
-[round 2](../r12-pybullet-clock-2027-01-01/README.md), whose numbers will go into the support matrix instead.
+**Status:** implemented; 15 of 24 missions pass. This round ran with a clock fault.
+[Round 2](../r12-pybullet-clock-2027-01-01/README.md#results) repeated it (14 of 24), and its numbers are the ones in the support matrix.
 
 Until now a robot with a walking policy could only be looked at on PyBullet: the launch rejected the policy there, so the
 Go2, A1, B2, G1 and Go2W had no walking, mapping or navigation on that simulator.

@@ -1,5 +1,11 @@
 # Current Robot Lab status
 
+January 1 Claude: **R12/V4, the walking policies on PyBullet measured with correct clock stamps.** 14 of 24 missions pass: Go2 5 of
+6, A1 5 of 6, B2 4 of 6, G1 none. The policy no longer misses ticks, which the first round (15 of 24) still did; the passes hardly
+changed. The Go2W passes its walking screen three times out of three. The G1 creeps forward at the 500 Hz physics rate; a queued round
+at 1000 Hz decides whether it stays on offer on PyBullet
+([results](evidence/r12-pybullet-clock-2027-01-01/README.md#results)).
+
 January 1 Claude: **R12, a training reward against stamping feet, and the A1's third hill policy gets a second chance.** The
 B2's fourth hill policy walks at every speed but stamps. The trainer's new `--soft-landing` charges for the speed a foot has just
 before it lands; the fifth B2 run with it is queued ([rules](evidence/r12-b2-soft-landing-2027-01-01/README.md)). The older policies were judged

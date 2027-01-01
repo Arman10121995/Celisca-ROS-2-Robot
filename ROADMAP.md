@@ -2018,9 +2018,9 @@ checker stops the robot 0.15 m before that end. A fourth, the A1's seed 3, was a
 Go2, A1 and B2. On Gazebo the Go2 shows no difference (9 of 9 repeats with either checker). On Isaac the hills
 had lost the friction their worlds declare; with it
 [16 of 18 missions pass instead of 12](docs/status/evidence/r12-isaac-terrain-friction-2027-01-01/README.md#results). **PyBullet** runs the walking policies too now, for mapping
-and navigation: [15 of 24 missions pass](docs/status/evidence/r12-pybullet-walking-2027-01-01/README.md#results) (Go2, A1 and B2 14 of 18,
-G1 1 of 6). That round ran with cut clock stamps that made the policy miss a fifth of its ticks; the
-[repeat with rounded stamps](docs/status/evidence/r12-pybullet-clock-2027-01-01/README.md) is queued. The trainer has the same contacts behind
+and navigation: [14 of 24 missions pass](docs/status/evidence/r12-pybullet-clock-2027-01-01/README.md#results) (Go2 5 of 6, A1 5, B2 4,
+G1 none; 15 in a first round whose cut clock stamps made the policy miss a fifth of its ticks). The G1 creeps forward at the
+500 Hz physics rate; [a round at 1000 Hz](docs/status/evidence/r12-pybullet-g1-rate-2027-01-01/README.md) decides whether it stays on offer there. The trainer has the same contacts behind
 `--sticking-contacts` (off by default). MuJoCo's hills also pushed deeply pressed feet sideways;
 [that is corrected](docs/status/evidence/r12-heightfield-feet-2027-01-01/README.md) in the trainer and, for these four robots, in the
 launch, with the 26 hill missions queued again. At 0.4 m/s the B2 walks 0.26–0.30 m/s on

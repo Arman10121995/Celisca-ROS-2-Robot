@@ -37,8 +37,8 @@ Measured later the same day with [spin_drift.py](spin_drift.py) on the recorded 
 drifts up to 0.08 m per radian turned on the spot, mostly 0.02–0.05 m, and the direction differs between maps and
 turning directions. A fixed correction of the turn command would therefore not help, and the miss stays. On PyBullet
 it drifts forward by 0.07–0.12 m per radian in both turning directions, on flat ground too. That was measured with
-the shortened clock stamps, so it has to be measured again in the
-[PyBullet repeat](../r12-pybullet-clock-2027-01-01/README.md).
+the shortened clock stamps, and the
+[repeat with correct stamps](../r12-pybullet-clock-2027-01-01/README.md#why-missions-fail) shows the same: 0.08 to 0.12 m per radian.
 
 ## Fix
 
