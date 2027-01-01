@@ -28,7 +28,7 @@ for pat in sys.argv[1:]:
         o=p[3]; y=math.atan2(2*(o.w*o.z+o.x*o.y),1-2*(o.y*o.y+o.z*o.z))
         s=((q[2].x-p[2].x)*math.cos(y)+(q[2].y-p[2].y)*math.sin(y))/dt
         sl,gr=slope(env,p[2].x,p[2].y); up=math.degrees(math.atan(gr[0]*math.cos(y)+gr[1]*math.sin(y)))
-        m=re.match(r'unitree_(\w+?)_(isaac|mujoco|gazebo)_',n); bins[(m[1],m[2],round(vx*10)/10,int(up//5)*5)].append((s,p[2].x,p[2].y,abs(wz)))
+        m=re.match(r'unitree_(\w+?)_(isaac|mujoco|gazebo|pybullet)_',n); bins[(m[1],m[2],round(vx*10)/10,int(up//5)*5)].append((s,p[2].x,p[2].y,abs(wz)))
         if up>=12: steep[('/'.join(f.split('/')[-4:-2]),n.split('.')[0] or f.split('/')[-2].split('.')[0],round(vx*10)/10,round(p[2].x*2)/2,round(p[2].y*2)/2)].append((s,up))
 for k,x in sorted(bins.items()):
     if len(x)>=5: s=[q[0] for q in x]; print('%s %s cmd %.1f slope along heading %3d..%3d n %4d true speed median %.2f p10 %.2f still %3d%%'%(*k,k[3]+5,len(x),np.median(s),np.percentile(s,10),100*np.mean(np.array(s)<0.05)))

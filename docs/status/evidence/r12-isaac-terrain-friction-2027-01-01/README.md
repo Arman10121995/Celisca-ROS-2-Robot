@@ -27,7 +27,9 @@ At 0.5 all four lose the slope the map allows. This is MuJoCo standing in for Ph
 not prove it; the round does.
 
 PyBullet has a related gap that this round does not touch: a declared friction of 1 or more leaves the terrain at Bullet's
-default 0.5 (`pybullet_spawner.py`, a guard against grounds that declare 100).
+default 0.5 (`pybullet_spawner.py`, a guard against grounds that declare 100). The walking policies, added to PyBullet
+later that day, are not affected: their plant sets friction 1 on the robot and on such terrain (`JointPDPlant.grip`), and the A1 climbs
+10-15 degrees at 0.26 m/s for a command of 0.4 m/s (`following.py` on that round's recordings). Wheeled robots on hill terrain keep 0.5.
 
 ## The change
 
