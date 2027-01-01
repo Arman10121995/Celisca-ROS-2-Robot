@@ -93,6 +93,8 @@ def main():
             return np.concatenate([net.run(None, {name: o[None]})[0] for o in obs])
         return net.run(None, {name: obs})[0]
     rows, n = [], args.robots
+    if args.deployed:                                   # with this policy's own gains, not the trainer's template
+        lt.template_directory = lambda robot: args.policy
     deployed = [LeggedPolicy(PolicyContract.load(args.policy), model_path=args.policy + '/policy.onnx')
                 for _ in range(n if args.deployed else 0)]
 

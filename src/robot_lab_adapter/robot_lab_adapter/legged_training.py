@@ -218,6 +218,9 @@ SPOT_MODE_TIME_S = 0.3         # longest swing or stance that pays while moving
 SPOT_GAIT_STD = 0.1
 SPOT_GAIT_MAX_ERROR_S = 0.2
 SPOT_BODY_SPEED = 0.5          # a faster body counts as moving without a command
+# The gait terms alone taught the B2 to stamp (2027-01-01). Walk These Ways'
+# feet_impact_vel (Improbable-AI/walk-these-ways, MIT) charges for it: the squared
+# downward speed a foot had one step before it touches the ground.
 
 STICKING_IMPRATIO = 10.0       # robot_lab_mujoco.mujoco_spawner.GRASP_IMPRATIO
 
@@ -622,6 +625,7 @@ class LeggedTrainingEnv:
         self.last_targets = np.tile(np.where(self.wheels, 0.0, c.default_dof_pos), (n, 1))
         self.episode_step = np.zeros(n, dtype=np.int64)
         self.feet_air = np.zeros((n, self.num_feet))
+        self.last_foot_velocity = np.zeros((n, self.num_feet, 3))
         self.feet_contact = np.zeros((n, self.num_feet))
         self.clock = np.zeros(n)
         self.home = np.zeros((n, 2))
@@ -835,6 +839,7 @@ class LeggedTrainingEnv:
             self.latency[index] = self.rng.integers(0, self.max_latency_substeps + 1, size=len(index))
         self.episode_step[index] = 0
         self.feet_air[index] = 0.0
+        self.last_foot_velocity[index] = 0.0
         self.feet_contact[index] = 0.0
         if self.task.gait_hz:
             self.clock[index] = self.rng.uniform(0.0, 2 * np.pi, len(index))
@@ -914,11 +919,11 @@ class LeggedTrainingEnv:
                                               persistent_pool=True)
             self.state, sensors = states[:, -1, :].copy(), sensors[:, -1, :]
         touch = sensors[:, self.sensor_touch] if self.num_feet else np.zeros((self.num_envs, 0))
-        foot_speed = (np.linalg.norm(sensors[:, self.sensor_foot_velocity], axis=2)
-                      if self.num_feet else np.zeros((self.num_envs, 0)))
+        foot_velocity = (sensors[:, self.sensor_foot_velocity] if self.num_feet
+                         else np.zeros((self.num_envs, 0, 3)))
         self.episode_step += 1
         self.clock = (self.clock + 2 * np.pi * self.task.gait_hz * self.dt) % (2 * np.pi)
-        reward, terms, fallen = self._rewards(touch, foot_speed)
+        reward, terms, fallen = self._rewards(touch, foot_velocity)
         timeout = self.episode_step >= self.max_steps
         if self.heights is not None:
             # Leaving the heightfield ends the episode as a time-out, not a fall.
@@ -942,7 +947,7 @@ class LeggedTrainingEnv:
         self._reset(np.flatnonzero(done))
         return self.observations(), reward.astype(np.float32), done, info
 
-    def _rewards(self, touch, foot_speed=None):
+    def _rewards(self, touch, foot_velocity=None):
         c, task, dt = self.contract, self.task, self.dt
         qpos, qvel = self._split(self.state)
         quat = qpos[:, 3:7]
@@ -969,8 +974,11 @@ class LeggedTrainingEnv:
                   else np.zeros(self.num_envs))
         biped_air_time = np.minimum(stance, BIPED_AIR_TIME_S) * moving
         self.feet_air[contact] = 0.0
-        slide = (np.sum(foot_speed * contact, axis=1) if foot_speed is not None and self.num_feet
-                 else np.zeros(self.num_envs))
+        slide, impact = np.zeros(self.num_envs), np.zeros(self.num_envs)
+        if foot_velocity is not None and self.num_feet:
+            slide = np.sum(np.linalg.norm(foot_velocity, axis=2) * contact, axis=1)
+            impact = np.sum(np.minimum(self.last_foot_velocity[:, :, 2], 0.0) ** 2 * contact, axis=1)
+            self.last_foot_velocity = foot_velocity
         # The gait terms also apply to a robot that is pushed or still rolling out.
         in_motion = moving | (np.linalg.norm(lin_vel[:, :2], axis=1) > SPOT_BODY_SPEED)
         gait_contact = np.zeros(self.num_envs)
@@ -993,6 +1001,7 @@ class LeggedTrainingEnv:
             feet_air_time=air_time,
             feet_air_time_biped=biped_air_time,
             feet_slide=slide,
+            feet_impact=impact,
             joint_deviation=np.sum(np.abs(dof_pos - c.default_dof_pos)[:, self.deviation_joints], axis=1),
             arm_deviation=np.sum(np.abs(dof_pos - c.default_dof_pos)[:, self.arm_joints], axis=1),
             trunk_deviation=np.sum(np.abs(dof_pos - c.default_dof_pos)[:, self.trunk_joints], axis=1),

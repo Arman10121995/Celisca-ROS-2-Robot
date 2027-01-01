@@ -117,6 +117,8 @@ def train(args):
         rewards = {name: weight for name, weight in env.task.rewards.items() if name != 'feet_air_time'}
         rewards.update({name: args.gait_reward * weight for name, weight in SPOT_GAIT_REWARDS.items()})
         env.set_rewards(rewards)
+    if args.soft_landing:
+        env.set_rewards(dict(env.task.rewards, feet_impact=-args.soft_landing))
     hidden = (512, 256, 128)
     init_std = args.init_std or (0.3 if args.init_onnx else 1.0)
     init_layers = None
@@ -151,7 +153,7 @@ def train(args):
                rewards=dict(env.task.rewards), tracking_variance=env.task.tracking_variance, single_axis=env.task.single_axis,
                slow_share=env.task.slow_share, gait_hz=env.task.gait_hz,
                mirror_samples=bool(args.mirror_samples), mirror_loss=args.mirror_loss, quiet_share=args.quiet_share,
-               gait_reward=args.gait_reward, critic_warmup=args.critic_warmup, normalize=init_layers is None,
+               gait_reward=args.gait_reward, soft_landing=args.soft_landing, critic_warmup=args.critic_warmup, normalize=init_layers is None,
                stand_height_m=env.stand_height, feet=env.num_feet, started=time.strftime('%Y-%m-%dT%H:%M:%S'),
                device=args.device, torch=str(torch.__version__), physics=args.physics, pid=os.getpid())
     start_iteration, steps_done = 0, 0
@@ -340,6 +342,9 @@ def main(argv=None):
     t.add_argument('--gait-reward', type=float, default=0.0,
                    help="scale of Isaac Lab's Spot gait rewards, in place of feet_air_time: pays a four-legged robot "
                         'for trotting at any commanded speed, against standing still under slow commands (default 0)')
+    t.add_argument('--soft-landing', type=float, default=0.0,
+                   help='penalty on the squared speed at which feet come down; use it with --gait-reward, which alone '
+                        'teaches stamping (default 0)')
     t.add_argument('--mirror-samples', action='store_true',
                    help='learn from the left/right mirror image of the samples as well; needs a policy that is '
                         'nearly symmetric already (mirror_used in progress.jsonl), else use --mirror-loss')

@@ -79,16 +79,20 @@ One engine flag, `mjDSBL_NATIVECCD`, selects the older routine. It is set
 ### Rule 1: all four robots get the correction
 
 Median share of the three commands and falls of 36, 15°, 2 ms ([B2](shape-b2_robot_lab.json), [A1](shape-a1_legged_gym.json),
-[Go2](shape-go2_himloco.json), [G1](shape-g1_robomimic_locomotion.json)):
+[Go2](shape-go2_moe_cts.json), [G1](shape-g1_robomimic_locomotion.json)):
 
 | Deployed policy | Plane | Heightfield, native | Heightfield, MPR | Sideways contacts, native / MPR |
 |---|---|---|---|---|
 | B2 | 0.57 / 0.79 / 0.84, 0 falls | 0.49 / 0.77 / 0.85, 0 | 0.57 / 0.79 / 0.81, 0 | 1–5 % / 0–1 % |
 | A1 | 0.82 / 0.64 / 0.83, 0 | 0.82 / 0.67 / 0.82, 0 | 0.82 / 0.66 / 0.83, 0 | 0–3 % / 0–1 % |
-| Go2 | 0.96 / 0.29 / 0.84, 0 | 0.96 / 0.22 / 0.84, 0 | 0.97 / 0.23 / 0.84, 0 | 0–2 % / 0 % |
+| Go2 | 0.86 / 1.01 / 0.94, 0 | 0.86 / 1.00 / 0.94, 0 | 0.87 / 1.01 / 0.95, 0 | 0 % / 0 % |
 | G1 | 0.94 / 0.94 / 0.91, 0 | 0.97 / 0.94 / 0.89, 3 | 0.96 / 0.94 / 0.91, 1 | 2–5 % / 0–1 % |
 
 The G1's remaining fall is within the rule (one more than on the plane, in one command).
+
+*Correction, same day:* the Go2 was first measured with `go2_himloco`, which the trainer copies but the launch no longer
+uses ([that run](shape-go2_himloco.json): 0.96 / 0.29 / 0.84 on the plane, 0.97 / 0.23 / 0.84 with MPR, no falls). The
+row above is the default policy, `go2_moe_cts`, with its own joint gains. The verdict is the same.
 
 ### Rule 2: missions
 
@@ -99,4 +103,14 @@ Pending.
 - **B2 r4** meets all four rules that were fixed [before its training](../r12-b2-gait-reward-2027-01-01/README.md); on
   the faulty ground it had failed three. Its [paired missions](../r12-b2-gait-missions-2027-01-01/README.md) may run.
 - **B2 r3** still ignores slow and sideways commands and falls in 3 of 24 starts at 25° with 0.8 rad/s. Not adopted.
-- The A1, Go2 and B2 r1–r2 runs are still being measured.
+- **B2 r2** ignores backward, sideways and 0.2 m/s commands, crouches (0.69–0.77 of its standing height) and falls in 1 of
+  24 starts at 25°. Not adopted.
+- **A1 r3** follows every command on 15° without a fall, backward and sideways too (0.92 to 1.33 of the commanded speed).
+  The deployed policy reaches 0.57 backward, 0.21 sideways and 0.01 and 0.31 in slow turns on the spot. r3 stands at
+  0.88–0.92 of its height and falls in 2 of 24 starts when it stands still at 25°. It lost its missions on December 31
+  (2 of 11 against 5 of 11), but before the corrections to the ground, the contacts, Isaac's friction and the goal
+  checker. It gets a new round of paired missions.
+- **A1 r2** follows the commands without a fall up to 25° but crouches at 0.65–0.70 of its height. Not adopted.
+- **Go2 r1** follows every command on 15° without a fall (0.83 to 1.20) at 0.87–0.92 of its height. The deployed
+  policy does as well in the three commands measured above and turns on the spot, so no missions are planned for r1.
+- **B2 r1** was not judged again; r2, r3 and r4 replaced it.

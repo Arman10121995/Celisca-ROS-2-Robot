@@ -1,5 +1,12 @@
 # Current Robot Lab status
 
+January 1 Claude: **R12, a training reward against stamping feet, and the A1's third hill policy gets a second chance.** The
+B2's fourth hill policy walks at every speed but stamps. The trainer's new `--soft-landing` charges for the speed a foot has just
+before it lands; the fifth B2 run with it is queued ([rules](evidence/r12-b2-soft-landing-2027-01-01/README.md)). The older policies were judged
+again on the corrected hills. The A1's third one follows every command on 15°, also backward and sideways, where the deployed policy
+does not, so it will drive paired missions again. The B2's second and third and the A1's second stay unused
+([results](evidence/r12-heightfield-feet-2027-01-01/README.md#rule-3-trained-policies-on-the-corrected-ground)).
+
 January 1 Claude: **R12/V13, MuJoCo's hills no longer push feet sideways, and the B2's new policy may drive missions.** Where a
 foot presses 2 cm or more into a MuJoCo heightfield, the engine pushed it sideways instead of up, and a robot with heavy steps got
 stuck. One engine flag cures it, in the trainer and in the launch for the A1, B2, Go2 and G1. The deployed policies step lightly and

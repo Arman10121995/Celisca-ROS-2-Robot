@@ -58,9 +58,13 @@ if __name__ == '__main__':
     parser.add_argument('out'); parser.add_argument('policies', nargs='+')
     parser.add_argument('--slopes', default='0,15,25'); parser.add_argument('--starts', type=int, default=24)
     parser.add_argument('--sticking-contacts', action='store_true', help='the contacts the launch uses since 2027-01-01')
+    parser.add_argument('--own-gains', action='store_true', help="the policy's own gains, where they are not the trainer's "
+                        '(go2_moe_cts)')
     args = parser.parse_args()
     report = []
     for directory in args.policies:
+        if args.own_gains:
+            lt.template_directory = lambda robot, directory=directory: directory
         for slope in map(float, args.slopes.split(',')):
             rows = measure(directory, slope, args.starts, sticking=args.sticking_contacts)
             report.append(dict(policy=directory, slope_deg=slope, rows=rows))

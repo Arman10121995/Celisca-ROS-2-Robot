@@ -2049,7 +2049,8 @@ the flat and stood still down a 20° plane; at the 0.5 m/s of its missions it wa
   - Slow commands (2027-01-01): `--gait-reward` pays for stepping, which cures the B2's standing still at slow
     commands. Its fourth run walks at 0.2 m/s, also sideways, and never falls in 648 starts up to 25°. It meets
     [the four rules](docs/status/evidence/r12-b2-gait-reward-2027-01-01/README.md#results) for driving missions; 16 missions against
-    the deployed policy are queued. It lands hard (up to 4 m/s), so the next run needs a reward for soft landings.
+    the deployed policy are queued. It lands hard (up to 4 m/s). `--soft-landing` charges for that;
+    [the fifth run](docs/status/evidence/r12-b2-soft-landing-2027-01-01/README.md) uses it and is queued.
   - Quieter robots (2026-12-26): `--quiet-share`, for policies that stand still without the training
     noise. It did not cure this in the one run that used it (B2 r3).
   - [Guide](docs/tutorials/legged-policy-training.md).

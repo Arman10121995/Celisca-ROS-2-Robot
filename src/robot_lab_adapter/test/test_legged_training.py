@@ -459,7 +459,7 @@ def test_humanoid_walk_biped_terms_on_the_bhl_model():
     # Foot 0 in the air, foot 1 down: single stance -> min(air 0.3 + dt, contact 0.2 + dt); both down: 0;
     # the third copy has no command.
     touch = np.array([[0., 10.], [10., 10.], [0., 10.]])
-    _, terms, _ = env._rewards(touch, np.array([[0., .5], [0., 0.], [0., 0.]]))
+    _, terms, _ = env._rewards(touch, np.array([[[0., 0., 0.], [.3, .4, 0.]], [[0.] * 3] * 2, [[0.] * 3] * 2]))
     expected = min(0.2 + env.dt, BIPED_AIR_TIME_S) * 2.0 * env.dt / 3
     assert terms['feet_air_time_biped'] == pytest.approx(expected)
     assert terms['feet_slide'] == pytest.approx(-0.1 * 0.5 * env.dt / 3)
@@ -671,7 +671,7 @@ def test_the_gait_clock_is_observed_paid_and_exported(monkeypatch):
     env.clock[:] = [0., np.pi, 0.]
     np.testing.assert_allclose(env.observations()[:, -4:], [[1, -1, 0, 0], [-1, 1, 0, 0], [-1, -1, 0, 0]], atol=1e-12)
     # Foot 0 up, foot 1 down: right for the first copy, both wrong for the second, one of two for the standing one.
-    _, terms, _ = env._rewards(np.array([[0., 10.]] * 3), np.zeros((3, 2)))
+    _, terms, _ = env._rewards(np.array([[0., 10.]] * 3), np.zeros((3, 2, 3)))
     assert terms['gait_contact'] == pytest.approx((2 + 0 + 1) * env.dt / 3)
     env.step(np.zeros((3, env.act_dim)))
     assert env.clock[0] == pytest.approx(2 * np.pi * 1.5 * env.dt)
@@ -962,6 +962,22 @@ def test_gait_rewards_pay_for_a_trot_and_not_for_standing_under_a_command():
     trot = trot_reward(air, contact, pairs, moving)
     assert trot[1] == pytest.approx(1.) and trot[0] < .05 and trot[2] < .5
     assert not trot_reward(air, contact, pairs, resting).any()
+
+
+def test_soft_landing_charges_the_speed_a_foot_had_before_it_touches_down():
+    env = _env('unitree_go2', 'walk')
+    assert 'feet_impact' not in env.task.rewards
+    env.set_rewards(dict(env.task.rewards, feet_impact=-1.))
+    falling, still = np.zeros((2, 4, 3)), np.zeros((2, 4, 3))
+    falling[0, :, 2] = [-2., -1., 3., 0.]
+    down = np.array([[10., 0., 10., 10.], [10.] * 4])
+    # In the air nothing is charged; then foot 0 lands at 2 m/s, foot 1 stays up, foot 2 was rising.
+    assert env._rewards(np.zeros((2, 4)), falling)[1]['feet_impact'] == 0
+    assert env._rewards(down, still)[1]['feet_impact'] == pytest.approx(-4. * env.dt / 2)
+    assert env._rewards(down, still)[1]['feet_impact'] == 0
+    env._rewards(np.zeros((2, 4)), falling)
+    env._reset(np.array([0]))
+    assert env._rewards(down, still)[1]['feet_impact'] == 0
 
 
 def test_gait_rewards_are_off_unless_asked_for():
