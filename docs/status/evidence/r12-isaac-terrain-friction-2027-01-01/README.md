@@ -1,5 +1,8 @@
 # Walking robots stop on Isaac's hills: the terrain had no friction of its own
 
+**Status: adopted for every robot on Isaac. 16 of 18 hill missions pass, 12 before.** The B2 lost one mission in the
+round; its three repeats all pass with the new friction.
+
 ## The fault
 
 On Isaac the A1 stands still, legs moving, on a 19-20 degree stretch of `generated_hills_legged` near (-1.45, 2.2),
@@ -47,4 +50,32 @@ each half: boxes without a material on ramps of 18-46 degrees, with and without 
 
 ## Results
 
-Pending.
+January 1, 2027, 18 missions per half, one run each:
+
+| Robot | Missions | Before | After |
+|---|---|---|---|
+| A1 | 6 | 2 | 5 |
+| G1 | 6 | 4 | 6 |
+| Go2 | 3 | 3 | 3 |
+| B2 | 3 | 3 | **2** |
+| **Total** | **18** | **12** | **16** |
+
+The ramp check is valid. On a ramp that declares friction 1 the box held up to 25° and slid from 28° before the patch;
+after it, it holds up to 35° and slides from 38°. That puts the pair's friction between 0.70 and 0.78, as expected.
+
+No mission that failed before by more than 0.3 m does so now: the A1's seed 1 went from 1.00 m to 0.13 m and the G1's
+seeds 2 and 3 from 0.99 m and 0.59 m to 0.09 m and 0.23 m. The G1's seed 2 had fallen over on the way
+to the second goal before the patch; no robot fell after it. The A1's remaining miss (seed 2, 0.312 m) is the
+[sideways miss at the goal](../r12-sidestep-2027-01-01/README.md), which friction does not change.
+
+The B2 lost seed 2: it stopped 0.27 m from the first goal, against 0.08 m before. By rule 3
+[run_repeats.sh](run_repeats.sh) drives that goal three times with each setting.
+
+### Repeats of the B2's seed 2
+
+Three runs with each setting on January 1, 2027 ([reports](reports/repeats/)): 3 of 3 pass with the declared friction,
+1 of 3 with the old one. Of its two misses one was 0.251 m and 0.253 m, just over the limit, and the other 0.31 m at the
+first goal. The new setting does not pass fewer, so by rule 3 the B2 keeps it. The loss in the round was scatter from
+run to run.
+
+**Decision:** terrain on Isaac has the friction its world declares, for every robot.

@@ -190,3 +190,29 @@ def test_bullet_source_mass_and_actual_support_survive_ray_filtering(tmp_path):
         assert forces['body']==0.
         assert plant.ray(np.array([0.,0.,1.]),2.)==pytest.approx(1.)
     finally:p.disconnect(connection)
+
+
+def _isaac_runtime():
+    import importlib.util
+    path=ROOT/'src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py'
+    spec=importlib.util.spec_from_file_location('terrain_sdk_runtime',path);runtime=importlib.util.module_from_spec(spec);spec.loader.exec_module(runtime)
+    return runtime
+
+
+def test_isaac_terrain_carries_the_declared_friction():
+    runtime=_isaac_runtime()
+    terrain = dict(type='mesh', source_geometry='heightmap')
+    assert runtime._terrain_friction(dict(terrain, mu=1.0)) == 1.0
+    assert runtime._terrain_friction(dict(terrain, mu=0.3)) == 0.3
+    assert runtime._terrain_friction(dict(terrain, mu=100.0)) == 1.0
+    assert runtime._terrain_friction(terrain) is None
+    assert runtime._terrain_friction(dict(type='mesh', mu=1.0)) is None
+
+
+def test_isaac_ground_material_covers_planes_and_terrain():
+    _is_floor_path=_isaac_runtime()._is_floor_path
+    assert _is_floor_path('/World/map/ground_plane_0')
+    assert _is_floor_path('/World/map/hills_terrain_3')
+    assert _is_floor_path('/World/defaultGroundPlane/GroundPlane/CollisionPlane')
+    assert not _is_floor_path('/World/map/my_terrain_wall_box_4')
+    assert not _is_floor_path('/World/robot/foot_terrain_1')

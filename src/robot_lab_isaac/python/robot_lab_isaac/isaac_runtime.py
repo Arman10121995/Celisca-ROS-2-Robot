@@ -1324,9 +1324,48 @@ def _ensure_lighting(stage):
     return [str(dome.GetPath()), str(sun.GetPath())]
 
 
+def _terrain_friction(shape):
+    """The friction a world declares for a heightmap terrain, else None.
+
+    Capped at 1, as on PyBullet: some grounds declare 100 for ODE, which takes
+    the smaller value of a pair.
+    """
+    if shape.get("source_geometry") != "heightmap" or shape.get("mu") is None:
+        return None
+    return min(float(shape["mu"]), 1.0)
+
+
+def _bind_terrain_friction(stage, prim, friction):
+    """Give a terrain mesh its declared friction.
+
+    Without a material PhysX takes 0.5, and the walking policies stop on
+    uphill slopes of 18-20 degrees (2027-01-01).  The combine mode stays
+    ``average``: ``max`` would outrank the ``min`` of a track's frictionless
+    belt or of a robot's source link friction.
+    """
+    from pxr import UsdPhysics, UsdShade
+
+    shade = UsdShade.Material.Define(
+        stage, "/World/PhysicsMaterials/terrain_%d" % round(friction * 1000))
+    api = UsdPhysics.MaterialAPI.Apply(shade.GetPrim())
+    api.CreateStaticFrictionAttr(friction)
+    api.CreateDynamicFrictionAttr(friction)
+    api.CreateRestitutionAttr(0.0)
+    UsdShade.MaterialBindingAPI.Apply(prim).Bind(
+        shade, UsdShade.Tokens.weakerThanDescendants, "physics")
+
+
+def _is_floor_path(path):
+    """True for the World ground plane, a world's plane shapes and its terrain."""
+    import re
+    return bool(re.match(r"/World/map/[^/]*_(plane|terrain)_\d+$", path)) \
+        or "groundplane" in path.lower()
+
+
 def _apply_ground_material(stage, material):
-    """Bind a physics material to the floor prims: the World ground plane and
-    the world's plane shapes (thin boxes named ``*_plane_*``).
+    """Bind a physics material to the floor prims: the World ground plane, the
+    world's plane shapes (thin boxes named ``*_plane_*``) and its heightmap
+    terrain (meshes named ``*_terrain_*``).
 
     Learned locomotion policies train on floors with friction 1 and no
     restitution (Isaac Lab, legged_gym).  The floor material's combine modes
@@ -1346,10 +1385,8 @@ def _apply_ground_material(stage, material):
     physx.CreateRestitutionCombineModeAttr("min")
     bound = 0
     for prim in stage.Traverse(Usd.TraverseInstanceProxies()):
-        name = prim.GetName()
-        floor = ("_plane_" in name and str(prim.GetPath()).startswith("/World/map/")) \
-            or "groundplane" in str(prim.GetPath()).lower()
-        if not floor or prim.IsInstanceProxy() or not prim.HasAPI(UsdPhysics.CollisionAPI):
+        if not _is_floor_path(str(prim.GetPath())) or prim.IsInstanceProxy() \
+                or not prim.HasAPI(UsdPhysics.CollisionAPI):
             continue
         UsdShade.MaterialBindingAPI.Apply(prim).Bind(
             shade, UsdShade.Tokens.weakerThanDescendants, "physics")
@@ -2186,7 +2223,8 @@ def _add_world_shapes(stage, shapes):
         kind = shape.get("type")
         size = [float(v) for v in (shape.get("size") or [])]
         name = re.sub(r"[^A-Za-z0-9_]", "_",
-                      "%s_%s_%d" % (shape.get("model", "map"), kind, index))
+                      "%s_%s_%d" % (shape.get("model", "map"),
+                                    "terrain" if shape.get("source_geometry") == "heightmap" else kind, index))
         path = "/World/map/%s" % name
         scale = Gf.Vec3f(1.0, 1.0, 1.0)
         if kind == "box":
@@ -2252,6 +2290,10 @@ def _add_world_shapes(stage, shapes):
         UsdPhysics.CollisionAPI.Apply(prim.GetPrim())
         if kind == "mesh":
             UsdPhysics.MeshCollisionAPI.Apply(prim.GetPrim()).CreateApproximationAttr("none")
+        friction = _terrain_friction(shape)
+        if friction is not None:
+            _bind_terrain_friction(stage, prim.GetPrim(), friction)
+            _emit({"event": "log", "msg": "Terrain %s: declared friction %g" % (path, friction)})
         counts[kind] = counts.get(kind, 0) + 1
     _emit({"event": "log",
            "msg": "World shapes created: %s" % (

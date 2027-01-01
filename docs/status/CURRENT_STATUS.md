@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+January 1 Claude: **R12/V13 hills on Isaac have their declared friction again: 16 of 18 missions pass, 12 before.** The
+terrain had been built without it, so walking robots stood still on 19–20° slopes. The A1 passes 5 of 6 instead of 2 and
+the G1 6 of 6 instead of 4. The B2 missed one goal by 0.02 m and then passed 3 of 3 repeats. What is left is one sideways miss of the A1,
+which the optional sidestep (off by default) is meant for ([results](evidence/r12-isaac-terrain-friction-2027-01-01/README.md#results)).
+
 January 1 Claude: **R12/V13 the Go2, A1 and B2 now walk on to their closest approach at a goal: 34 of 41 hill missions,
 31 before.** No drive is broken off beside the goal any more. The Go2 on Gazebo passed 8 of 11 instead of 9, but its
 three lost goals then passed 9 of 9 repeats with either checker, so there the change shows neither gain nor loss

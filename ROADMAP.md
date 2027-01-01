@@ -2015,7 +2015,9 @@ The setting is per robot (`mujoco_sticking_contacts`) and installed. Three of th
 five hill misses left are dogs that stop early: the planner ends the path up to 0.10 m from the goal and the goal
 checker stops the robot 0.15 m before that end. A fourth, the A1's seed 3, was a fall while turning across a 20° slope. A checker that lets them walk on to their closest approach
 [passes 34 of 41 missions instead of 31](docs/status/evidence/r12-goal-arrival-2027-01-01/README.md#results) and is installed for the
-Go2, A1 and B2. On Gazebo the Go2 shows no difference (9 of 9 repeats with either checker). The trainer has the same contacts behind
+Go2, A1 and B2. On Gazebo the Go2 shows no difference (9 of 9 repeats with either checker). On Isaac the hills
+had lost the friction their worlds declare; with it
+[16 of 18 missions pass instead of 12](docs/status/evidence/r12-isaac-terrain-friction-2027-01-01/README.md#results). The trainer has the same contacts behind
 `--sticking-contacts` (off by default, no policy trained with it yet). At 0.4 m/s the B2 walks 0.26–0.30 m/s on
 the flat and stood still down a 20° plane; at the 0.5 m/s of its missions it walks about 0.4 m/s.
 

@@ -177,6 +177,11 @@ B2 run the peak error grew from 0.535 m to 0.744 m.
 
 ## Limits
 
+**Note, January 1, 2027:** the uphill stalls of the A1 and the G1 came largely from the simulators. Feet crept on MuJoCo
+([contacts](../r12-mujoco-foot-creep-2026-12-31/README.md)), and the terrain on Isaac lacked its declared friction
+([friction](../r12-isaac-terrain-friction-2027-01-01/README.md)). With both repaired the A1 and the G1 each pass 3 of 3 on
+the 25° map on Isaac. The limits below are what was seen on December 25.
+
 - **A1:** its gait stalls uphill on 18–24° slopes, on MuJoCo and Isaac, even at 0.3–0.4 m/s. No planner setting fixes
   that. Use a terrain with a 15° slope limit.
 - **G1:** its gait stalls uphill on the 25° map. Use a 15° slope limit.
