@@ -1,0 +1,34 @@
+diff --git a/src/robot_lab_navigation/launch/navigation.launch.py b/src/robot_lab_navigation/launch/navigation.launch.py
+index cda8fc28..fdf549b4 100644
+--- a/src/robot_lab_navigation/launch/navigation.launch.py
++++ b/src/robot_lab_navigation/launch/navigation.launch.py
+@@ -162,6 +162,9 @@ CAR_PARAMS = {
+     },
+ }
+ 
++CLOSEST_APPROACH_PLUGIN = "robot_lab_controller::ClosestApproachGoalChecker"
++
++
+ # What a robot that turns only while moving forward (motion_model:=
+ # forward_arc) changes.  Go2 himloco does not turn on the spot in MuJoCo or
+ # Gazebo and does not walk slowly backwards; on grid plans Regulated Pure
+@@ -192,6 +195,9 @@ def forward_arc_params(turning_radius):
+             # on top of the shift (A1 stopped 0.45 m off a goal, 2026-12-25).
+             "GridBased.tolerance": 0.05,
+             "GridBased.pose_budget": 12.0,
++            # Within the goal tolerance of the path's end a failed replan is
++            # an arrival, not an abort (2027-01-01).
++            "GridBased.arrived_distance": 0.15,
+             # The smoother and the Dubins shortcut to the goal (3 m by
+             # default) ignore the costs and cut corners: on the same map they
+             # took B2's room beside a slope from 0.15 m to none.
+@@ -204,6 +210,9 @@ def forward_arc_params(turning_radius):
+             "FollowPath.lookahead_dist": lookahead,
+             "FollowPath.min_lookahead_dist": round(0.7 * lookahead, 3),
+             "FollowPath.max_lookahead_dist": round(1.6 * lookahead, 3),
++            # Walk on inside the tolerance to the path's end: stopping at its
++            # edge added 0.15 m to the planner's goal shift (2026-12-31).
++            "general_goal_checker.plugin": CLOSEST_APPROACH_PLUGIN,
+             "general_goal_checker.yaw_goal_tolerance": 6.3,
+         },
+     }

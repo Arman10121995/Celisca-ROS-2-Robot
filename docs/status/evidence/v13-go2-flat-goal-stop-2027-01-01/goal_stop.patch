@@ -1,0 +1,49 @@
+--- a/src/robot_lab_controller/src/closest_approach_goal_checker.cpp	2027-01-01 15:03:19.064134698 +0100
++++ b/src/robot_lab_controller/src/closest_approach_goal_checker.cpp	2027-01-01 15:03:19.152134103 +0100
+@@ -37,9 +37,9 @@
+         return node->get_parameter(plugin_name + "." + name).as_double();
+       };
+     tolerance_ = parameter("xy_goal_tolerance", 0.25);
+-    const double close = parameter("close_distance", 0.05);
++    close_ = std::min(parameter("close_distance", 0.05), tolerance_);
+     const double rise = parameter("moving_away", 0.01);
+-    approach_ = ClosestApproach(std::min(close, tolerance_), rise, parameter("patience", 1.0));
++    approach_ = ClosestApproach(close_, rise, parameter("patience", 1.0));
+   }
+ 
+   // The controller server calls this for every new path too, the 1 Hz replans
+@@ -68,8 +68,10 @@
+     geometry_msgs::msg::Pose & pose_tolerance, geometry_msgs::msg::Twist & vel_tolerance) override
+   {
+     const double unmeasured = std::numeric_limits<double>::lowest();
+-    pose_tolerance.position.x = tolerance_;
+-    pose_tolerance.position.y = tolerance_;
++    // Within this distance a follower turns to the goal heading instead of
++    // walking on, so it is told the distance at which the approach ends.
++    pose_tolerance.position.x = close_;
++    pose_tolerance.position.y = close_;
+     pose_tolerance.position.z = unmeasured;
+     // Any heading will do.
+     pose_tolerance.orientation.x = 0.0;
+@@ -87,6 +89,7 @@
+ 
+ private:
+   double tolerance_{0.25};
++  double close_{0.05};
+   ClosestApproach approach_;
+   rclcpp::Clock::SharedPtr clock_;
+   rclcpp::Logger logger_{rclcpp::get_logger("closest_approach_goal_checker")};
+--- a/src/robot_lab_navigation/config/robots/unitree_go2.yaml	2027-01-01 15:03:19.076134617 +0100
++++ b/src/robot_lab_navigation/config/robots/unitree_go2.yaml	2027-01-01 15:03:19.152134103 +0100
+@@ -33,7 +33,10 @@
+     general_goal_checker:
+       # 0.25 m until 2026-12-25: it stopped 0.25 m from the goal by its own
+       # estimate, so 0.05-0.1 m of estimate error on uneven ground put it past
+-      # the missions' 0.30 m (MuJoCo 0/3).
++      # the missions' 0.30 m (MuJoCo 0/3).  At 0.15 m it still stopped on entering
++      # the tolerance and missed 3 of 14 flat goals by 3-5 cm; this checker lets it
++      # walk on to its closest approach (2027-01-01).
++      plugin: "robot_lab_controller::ClosestApproachGoalChecker"
+       xy_goal_tolerance: 0.15
+       yaw_goal_tolerance: 3.2
+     FollowPath:
