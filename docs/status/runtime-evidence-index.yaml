@@ -1,6 +1,6 @@
 schema_version: 1
-date: '2026-12-31'
-scope: "EVE R3 on Isaac with 240 Hz physics"
+date: '2026-12-26'
+scope: "Exact hashed named simulation screens through January 1; unlisted cells remain untested."
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
 - robot_id: four_wheel_steer_car
@@ -28669,3 +28669,195 @@ records:
   - Arms stay folded
   - Ran on 3250a715 with eve_rate.patch before it was committed as a6c2688c; another uncommitted change (Husky wheel
     slip on Gazebo) was present
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 74aef15c
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav/gazebo_asset_husky_nav_obstacle_seed1.json
+  sha256: a392f6482ba6ea191318e15a86a7a0a25585a37e61cc6e001b14bca0c2fe1803
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav/source-hashes-74aef15c.json
+  source_hashes_sha256: 9f86e765d3877effe9c0ab60ce911345322e83a3428fcf0aee9e8fd0150a22b6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds, driven without the wheel slip by mistake; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 74aef15c
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav/gazebo_asset_husky_nav_obstacle_seed2.json
+  sha256: 10fc7ffa434b4cddc2df19c11f8f2ad63b2b5681d0fe1eea5b101c4d6f7ff9ba
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav/source-hashes-74aef15c.json
+  source_hashes_sha256: 9f86e765d3877effe9c0ab60ce911345322e83a3428fcf0aee9e8fd0150a22b6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds, driven without the wheel slip by mistake; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 74aef15c
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav/gazebo_asset_husky_nav_obstacle_seed3.json
+  sha256: 600ea387d585070a8611fb00f8e1be737e4daeb85a983ba621463faedddc3d6d
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav/source-hashes-74aef15c.json
+  source_hashes_sha256: 9f86e765d3877effe9c0ab60ce911345322e83a3428fcf0aee9e8fd0150a22b6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds, driven without the wheel slip by mistake; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 74aef15c
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav/gazebo_asset_husky_nav_obstacle_seed4.json
+  sha256: 8dbe41a1ec80d16f426bb04d6a7c1fe7022055c1ed465a87d555aef9106478e7
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav/source-hashes-74aef15c.json
+  source_hashes_sha256: 9f86e765d3877effe9c0ab60ce911345322e83a3428fcf0aee9e8fd0150a22b6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds, driven without the wheel slip by mistake; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 74aef15c
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav/gazebo_asset_husky_nav_obstacle_seed5.json
+  sha256: 82882dd495b7e4206a15925ad729fa7b5b1a83fd8eddd2894b18b9f4a76df2ef
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav/source-hashes-74aef15c.json
+  source_hashes_sha256: 9f86e765d3877effe9c0ab60ce911345322e83a3428fcf0aee9e8fd0150a22b6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds, driven without the wheel slip by mistake; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 74aef15c
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav/gazebo_asset_husky_nav_obstacle_seed6.json
+  sha256: fe3cf33afc3759de69bdd24fe80af7a537400c5742f186e362509b503a1ac30b
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav/source-hashes-74aef15c.json
+  source_hashes_sha256: 9f86e765d3877effe9c0ab60ce911345322e83a3428fcf0aee9e8fd0150a22b6
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds, driven without the wheel slip by mistake; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 755db6c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav2/gazebo_asset_husky_nav_obstacle_seed1.json
+  sha256: 0431001cc794fda97ea78e1838165b8ec3e8f0b92901eaa3accaffaa5892169b
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav2/source-hashes-755db6c4.json
+  source_hashes_sha256: 70eb3ec444e2030b0419e6a515969c0ad3b9170499d0746b74c7d5bf0ce62639
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds, the same as in the two rounds before; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 755db6c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav2/gazebo_asset_husky_nav_obstacle_seed2.json
+  sha256: 841eb5b536d9026f020d201c11018ed45a78b66be77fc9b77a0419b9669d2d04
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav2/source-hashes-755db6c4.json
+  source_hashes_sha256: 70eb3ec444e2030b0419e6a515969c0ad3b9170499d0746b74c7d5bf0ce62639
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds, the same as in the two rounds before; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 755db6c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav2/gazebo_asset_husky_nav_obstacle_seed3.json
+  sha256: 6f0c282e47e1f0b940ef7ffe277200adba50d9fbdd37ac2c02436077b4ced801
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav2/source-hashes-755db6c4.json
+  source_hashes_sha256: 70eb3ec444e2030b0419e6a515969c0ad3b9170499d0746b74c7d5bf0ce62639
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds, the same as in the two rounds before; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 755db6c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav2/gazebo_asset_husky_nav_obstacle_seed4.json
+  sha256: dbc4ebb2bbb0f0ef0915a281f7bb6f5339038dbcee0c1ba6ef943bd995baab14
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav2/source-hashes-755db6c4.json
+  source_hashes_sha256: 70eb3ec444e2030b0419e6a515969c0ad3b9170499d0746b74c7d5bf0ce62639
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds, the same as in the two rounds before; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 755db6c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav2/gazebo_asset_husky_nav_obstacle_seed5.json
+  sha256: e27fc61a775507fbe2f78ba0563ac303ba6fccdf960391da4223561c2cb62a98
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav2/source-hashes-755db6c4.json
+  source_hashes_sha256: 70eb3ec444e2030b0419e6a515969c0ad3b9170499d0746b74c7d5bf0ce62639
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds, the same as in the two rounds before; flat floor
+  - The final heading is not scored
+- robot_id: asset_husky
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-01'
+  revision: 755db6c4
+  report: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav2/gazebo_asset_husky_nav_obstacle_seed6.json
+  sha256: 2fab88b0606746e917758c6d2a1ddaaf010599465715a325429f76e22de6df93
+  source_hashes: docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav2/source-hashes-755db6c4.json
+  source_hashes_sha256: 70eb3ec444e2030b0419e6a515969c0ad3b9170499d0746b74c7d5bf0ce62639
+  report_kind: mission_screen
+  scope: Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth
+  limitations:
+  - Six seeds, the same as in the two rounds before; flat floor
+  - The final heading is not scored

@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+January 1 Claude: **V13 Husky passes 6 of 6 missions on Gazebo.** With a sideways wheel slip of 0.001 it turns about its own centre, and its goal errors are at most 0.126 m. Without the slip it failed all 12 missions. Husky now passes `nav_obstacle` on all four simulators; the support matrix has 512 of 537 cells passing ([results](evidence/v13-failing-cells-2026-12-26/README.md#husky-on-gazebo-turns-about-the-wrong-point)).
+
 January 1 Claude: **R12/V13 why three dogs still stop too far from their hill goal is known, and a fix is queued.** The
 planner may end a path 0.10 m from a goal with little room, and the goal checker stops the robot 0.15 m before that
 end, so together they use up the whole 0.25 m. The fix lets the Go2, A1 and B2 walk on inside the tolerance to their
@@ -53,7 +55,7 @@ December 31 Claude: **R5.7 the causes of the failed Panda and 2F-140 rounds are 
   passed 3/3 missions on Isaac, PyBullet and MuJoCo. The fix is confirmed.
 - [B2 on nav_obstacle](evidence/v13-failing-cells-2026-12-26/README.md): with the robot's real
   outline in the planner it passed 6/6 missions on Isaac (4/6 before). MuJoCo stays at 4/6.
-- [Support matrix](evidence/support-matrix-2026-12-26/README.md): 103 reports added, 1,675
+- [Support matrix](evidence/support-matrix-2026-12-26/README.md): 115 reports added, 1,687
   records in 537 cells. Bumperbot now passes `simple_office` on all four simulators, 13/13. TIAGo now passes `nav_obstacle` on Isaac, 3/3.
 - [EVE on Isaac](evidence/r36-eve-2026-12-26/README.md): with physics at 240 Hz it passes the
   arm screen, the drive check and 3/3 missions. It runs at about a fifth of real time there.
@@ -561,7 +563,7 @@ The Gazebo wrapper required SIGTERM.
 [Workcell results](evidence/r57-mesh-payload-2026-12-07/README.md#gazebo-fortress).
 
 December 26 release evidence. The support matrix has 537 robot, map, backend
-and task cells: 511 passed, 12 mixed, 13 failed and 1 not tested. It now
+and task cells: 512 passed, 12 mixed, 12 failed and 1 not tested. It now
 counts every run of a cell's newest round. The December 9 clean-container run at
 `41cd4d97` reproduced the golden comparison and observed Bumperbot missions
 on MuJoCo, Gazebo and Isaac. The seven measured tutorials explain each

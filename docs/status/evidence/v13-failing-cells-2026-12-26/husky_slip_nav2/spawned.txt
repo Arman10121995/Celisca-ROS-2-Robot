@@ -1,0 +1,484 @@
+<robot name="husky">
+  <material name="dark_grey">
+    <color rgba="0.2 0.2 0.2 1.0" />
+  </material>
+  <material name="medium_grey">
+    <color rgba="0.6 0.6 0.6 1.0" />
+  </material>
+  <material name="light_grey">
+    <color rgba="0.8 0.8 0.8 1.0" />
+  </material>
+  <material name="yellow">
+    <color rgba="0.8 0.8 0.0 1.0" />
+  </material>
+  <material name="black">
+    <color rgba="0.15 0.15 0.15 1.0" />
+  </material>
+  <material name="white">
+    <color rgba="1.0 1.0 1.0 1.0" />
+  </material>
+  <material name="red">
+    <color rgba="1.0 0.0 0.0 1.0" />
+  </material>
+  <link name="base_link">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="file:///workspace/molar/robot_lab_runtime/external_assets/models/asset_husky/729f8aa45ccd86fa33a05e07ef698c52c451cd9c/d3df19830e28787a7500.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0.0 0 0.061875" />
+      <geometry>
+        <box size="0.9874 0.5709 0.12375" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0.17562499999999998" />
+      <geometry>
+        <box size="0.7899200000000001 0.5709 0.10375" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value=".000001" />
+      <inertia ixx=".000000001" ixy="0" ixz="0" iyy=".000000001" iyz="0" izz=".000000001" />
+    </inertial>
+  </link>
+  <link name="base_footprint">
+    <inertial>
+      <mass value=".000001" />
+      <inertia ixx=".000000001" ixy="0" ixz="0" iyy=".000000001" iyz="0" izz=".000000001" />
+    </inertial>
+  </link>
+  <joint name="base_footprint_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 -0.13228" />
+    <parent link="base_link" />
+    <child link="base_footprint" />
+  </joint>
+  <link name="inertial_link">
+    <inertial>
+      <mass value="46.034" />
+      <origin xyz="-0.00065 -0.085 0.062" />
+      <inertia ixx="0.6022" ixy="-0.02364" ixz="-0.1197" iyy="1.7386" iyz="-0.001544" izz="2.0296" />
+    </inertial>
+  </link>
+  <joint name="inertial_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <parent link="base_link" />
+    <child link="inertial_link" />
+  </joint>
+  <link name="imu_link">
+    <inertial>
+      <mass value=".000001" />
+      <inertia ixx=".000000001" ixy="0" ixz="0" iyy=".000000001" iyz="0" izz=".000000001" />
+    </inertial>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <parent link="base_link" />
+    <child link="imu_link" />
+  </joint>
+  <link name="gps_link">
+    <inertial>
+      <mass value=".000001" />
+      <inertia ixx=".000000001" ixy="0" ixz="0" iyy=".000000001" iyz="0" izz=".000000001" />
+    </inertial>
+  </link>
+  <joint name="gps_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <parent link="base_link" />
+    <child link="gps_link" />
+  </joint>
+  <link name="front_left_wheel">
+    <inertial>
+      <mass value="2.637" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="0.02467" ixy="0" ixz="0" iyy="0.04411" iyz="0" izz="0.02467" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="file:///workspace/molar/robot_lab_runtime/external_assets/models/asset_husky/729f8aa45ccd86fa33a05e07ef698c52c451cd9c/0e38706f933ccb0a2fc1.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.570795 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder length="0.1143" radius="0.1651" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_left_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="front_left_wheel" />
+    <origin rpy="0 0 0" xyz="0.256 0.2854 0.03282" />
+    <axis rpy="0 0 0" xyz="0 1 0" />
+    <limit effort="50" velocity="10" />
+  </joint>
+  <link name="front_right_wheel">
+    <inertial>
+      <mass value="2.637" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="0.02467" ixy="0" ixz="0" iyy="0.04411" iyz="0" izz="0.02467" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="file:///workspace/molar/robot_lab_runtime/external_assets/models/asset_husky/729f8aa45ccd86fa33a05e07ef698c52c451cd9c/0e38706f933ccb0a2fc1.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.570795 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder length="0.1143" radius="0.1651" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_right_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="front_right_wheel" />
+    <origin rpy="0 0 0" xyz="0.256 -0.2854 0.03282" />
+    <axis rpy="0 0 0" xyz="0 1 0" />
+    <limit effort="50" velocity="10" />
+  </joint>
+  <link name="rear_left_wheel">
+    <inertial>
+      <mass value="2.637" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="0.02467" ixy="0" ixz="0" iyy="0.04411" iyz="0" izz="0.02467" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="file:///workspace/molar/robot_lab_runtime/external_assets/models/asset_husky/729f8aa45ccd86fa33a05e07ef698c52c451cd9c/0e38706f933ccb0a2fc1.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.570795 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder length="0.1143" radius="0.1651" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rear_left_wheel" />
+    <origin rpy="0 0 0" xyz="-0.256 0.2854 0.03282" />
+    <axis rpy="0 0 0" xyz="0 1 0" />
+    <limit effort="50" velocity="10" />
+  </joint>
+  <link name="rear_right_wheel">
+    <inertial>
+      <mass value="2.637" />
+      <origin xyz="0 0 0" />
+      <inertia ixx="0.02467" ixy="0" ixz="0" iyy="0.04411" iyz="0" izz="0.02467" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="file:///workspace/molar/robot_lab_runtime/external_assets/models/asset_husky/729f8aa45ccd86fa33a05e07ef698c52c451cd9c/0e38706f933ccb0a2fc1.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.570795 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder length="0.1143" radius="0.1651" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rear_right_wheel" />
+    <origin rpy="0 0 0" xyz="-0.256 -0.2854 0.03282" />
+    <axis rpy="0 0 0" xyz="0 1 0" />
+    <limit effort="50" velocity="10" />
+  </joint>
+  <link name="top_chassis_link">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="file:///workspace/molar/robot_lab_runtime/external_assets/models/asset_husky/729f8aa45ccd86fa33a05e07ef698c52c451cd9c/3364b518568a65497e11.stl" />
+      </geometry>
+    </visual>
+    <inertial>
+      <mass value=".000001" />
+      <inertia ixx=".000000001" ixy="0" ixz="0" iyy=".000000001" iyz="0" izz=".000000001" />
+    </inertial>
+  </link>
+  <joint name="top_chassis_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="top_chassis_link" />
+  </joint>
+  <link name="user_rail_link">
+    <visual>
+      <geometry>
+        <mesh filename="file:///workspace/molar/robot_lab_runtime/external_assets/models/asset_husky/729f8aa45ccd86fa33a05e07ef698c52c451cd9c/b19c5455e983a8b6663a.stl" />
+      </geometry>
+    </visual>
+    <inertial>
+      <mass value=".000001" />
+      <inertia ixx=".000000001" ixy="0" ixz="0" iyy=".000000001" iyz="0" izz=".000000001" />
+    </inertial>
+  </link>
+  <joint name="user_rail" type="fixed">
+    <origin rpy="0 0 0" xyz="0.272 0 0.245" />
+    <parent link="base_link" />
+    <child link="user_rail_link" />
+  </joint>
+  <link name="front_bumper_link">
+    <visual>
+      <geometry>
+        <mesh filename="file:///workspace/molar/robot_lab_runtime/external_assets/models/asset_husky/729f8aa45ccd86fa33a05e07ef698c52c451cd9c/4966ce071cb2a6904138.stl" />
+      </geometry>
+    </visual>
+    <inertial>
+      <mass value=".000001" />
+      <inertia ixx=".000000001" ixy="0" ixz="0" iyy=".000000001" iyz="0" izz=".000000001" />
+    </inertial>
+  </link>
+  <joint name="front_bumper" type="fixed">
+    <origin rpy="0 0 0" xyz="0.48 0 0.091" />
+    <parent link="base_link" />
+    <child link="front_bumper_link" />
+  </joint>
+  <link name="rear_bumper_link">
+    <visual>
+      <geometry>
+        <mesh filename="file:///workspace/molar/robot_lab_runtime/external_assets/models/asset_husky/729f8aa45ccd86fa33a05e07ef698c52c451cd9c/4966ce071cb2a6904138.stl" />
+      </geometry>
+    </visual>
+    <inertial>
+      <mass value=".000001" />
+      <inertia ixx=".000000001" ixy="0" ixz="0" iyy=".000000001" iyz="0" izz=".000000001" />
+    </inertial>
+  </link>
+  <joint name="rear_bumper" type="fixed">
+    <origin rpy="0 0 3.14159" xyz="-0.48 0 0.091" />
+    <parent link="base_link" />
+    <child link="rear_bumper_link" />
+  </joint>
+  <link name="top_plate_link">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="file:///workspace/molar/robot_lab_runtime/external_assets/models/asset_husky/729f8aa45ccd86fa33a05e07ef698c52c451cd9c/40fd41264d9e305b4c86.stl" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="file:///workspace/molar/robot_lab_runtime/external_assets/models/asset_husky/729f8aa45ccd86fa33a05e07ef698c52c451cd9c/6c7eff8fc0f9dfe96d83.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value=".000001" />
+      <inertia ixx=".000000001" ixy="0" ixz="0" iyy=".000000001" iyz="0" izz=".000000001" />
+    </inertial>
+  </link>
+  <joint name="top_plate_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="top_plate_link" />
+    <origin rpy="0 0 0" xyz="0.0812 0 0.245" />
+  </joint>
+  <joint name="top_plate_front_joint" type="fixed">
+    <parent link="top_plate_link" />
+    <child link="top_plate_front_link" />
+    <origin rpy="0 0 0" xyz="0.36367 0 0.00639" />
+  </joint>
+  <joint name="top_plate_rear_joint" type="fixed">
+    <parent link="top_plate_link" />
+    <child link="top_plate_rear_link" />
+    <origin rpy="0 0 0" xyz="-0.36633 0 0.00639" />
+  </joint>
+  <link name="top_plate_front_link">
+    <inertial>
+      <mass value=".000001" />
+      <inertia ixx=".000000001" ixy="0" ixz="0" iyy=".000000001" iyz="0" izz=".000000001" />
+    </inertial>
+  </link>
+  <link name="top_plate_rear_link">
+    <inertial>
+      <mass value=".000001" />
+      <inertia ixx=".000000001" ixy="0" ixz="0" iyy=".000000001" iyz="0" izz=".000000001" />
+    </inertial>
+  </link>
+  <gazebo reference="front_left_wheel">
+    <mu1>1.0</mu1>
+    <mu2>0.5</mu2>
+    <kp>10000000.0</kp>
+    <kd>1.0</kd>
+    <fdir1>1 0 0</fdir1>
+  <collision><surface><friction><ode><slip2>0.001</slip2></ode></friction></surface></collision></gazebo>
+  <gazebo reference="front_right_wheel">
+    <mu1>1.0</mu1>
+    <mu2>0.5</mu2>
+    <kp>10000000.0</kp>
+    <kd>1.0</kd>
+    <fdir1>1 0 0</fdir1>
+  <collision><surface><friction><ode><slip2>0.001</slip2></ode></friction></surface></collision></gazebo>
+  <gazebo reference="rear_left_wheel">
+    <mu1>1.0</mu1>
+    <mu2>0.5</mu2>
+    <kp>10000000.0</kp>
+    <kd>1.0</kd>
+    <fdir1>1 0 0</fdir1>
+  <collision><surface><friction><ode><slip2>0.001</slip2></ode></friction></surface></collision></gazebo>
+  <gazebo reference="rear_right_wheel">
+    <mu1>1.0</mu1>
+    <mu2>0.5</mu2>
+    <kp>10000000.0</kp>
+    <kd>1.0</kd>
+    <fdir1>1 0 0</fdir1>
+  <collision><surface><friction><ode><slip2>0.001</slip2></ode></friction></surface></collision></gazebo>
+  <link name="lab_laser_link">
+    <inertial>
+      <mass value=".000001" />
+      <inertia ixx=".000000001" ixy="0" ixz="0" iyy=".000000001" iyz="0" izz=".000000001" />
+    </inertial>
+  </link>
+  <joint name="lab_laser_link_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="lab_laser_link" />
+    <origin rpy="0 0 0" xyz=".30 0 .40" />
+  </joint>
+  <link name="oakd_rgb_camera_frame">
+    <inertial>
+      <mass value=".000001" />
+      <inertia ixx=".000000001" ixy="0" ixz="0" iyy=".000000001" iyz="0" izz=".000000001" />
+    </inertial>
+  </link>
+  <joint name="oakd_rgb_camera_frame_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="oakd_rgb_camera_frame" />
+    <origin rpy="0 0 0" xyz=".35 0 .45" />
+  </joint>
+  <link name="oakd_rgb_camera_optical_frame">
+    <inertial>
+      <mass value=".000001" />
+      <inertia ixx=".000000001" ixy="0" ixz="0" iyy=".000000001" iyz="0" izz=".000000001" />
+    </inertial>
+  </link>
+  <joint name="oakd_rgb_camera_optical_frame_joint" type="fixed">
+    <parent link="oakd_rgb_camera_frame" />
+    <child link="oakd_rgb_camera_optical_frame" />
+    <origin rpy="-1.57079632679 0 -1.57079632679" xyz="0 0 0" />
+  </joint>
+  <gazebo reference="lab_laser_link">
+    <sensor name="lab_lidar" type="gpu_lidar">
+      <always_on>true</always_on>
+      <update_rate>5</update_rate>
+      <topic>/scan</topic>
+      <gz_frame_id>lab_laser_link</gz_frame_id>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159265359</min_angle>
+            <max_angle>3.14159265359</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>.10</min>
+          <max>12</max>
+          <resolution>.01</resolution>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <gazebo reference="oakd_rgb_camera_frame">
+    <sensor name="rgbd_camera" type="rgbd_camera">
+      <always_on>true</always_on>
+      <update_rate>5</update_rate>
+      <gz_frame_id>oakd_rgb_camera_optical_frame</gz_frame_id>
+      <camera>
+        <horizontal_fov>1.0471975512</horizontal_fov>
+        <optical_frame_id>oakd_rgb_camera_optical_frame</optical_frame_id>
+        <image>
+          <width>320</width>
+          <height>240</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>.05</near>
+          <far>12</far>
+        </clip>
+      </camera>
+    </sensor>
+  </gazebo>
+  <gazebo reference="imu_link">
+    <sensor name="lab_imu" type="imu">
+      <always_on>true</always_on>
+      <update_rate>50</update_rate>
+      <topic>/imu</topic>
+      <gz_frame_id>imu_link</gz_frame_id>
+    </sensor>
+  </gazebo>
+  <gazebo reference="lab_laser_link_joint">
+    <preserveFixedJoint>true</preserveFixedJoint>
+  </gazebo>
+  <gazebo reference="oakd_rgb_camera_frame_joint">
+    <preserveFixedJoint>true</preserveFixedJoint>
+  </gazebo>
+  <gazebo reference="oakd_rgb_camera_optical_frame_joint">
+    <preserveFixedJoint>true</preserveFixedJoint>
+  </gazebo>
+  <gazebo reference="imu_joint">
+    <preserveFixedJoint>true</preserveFixedJoint>
+  </gazebo>
+  <ros2_control name="HuskyLabSystem" type="system">
+    <hardware>
+      <plugin>ign_ros2_control/IgnitionSystem</plugin>
+    </hardware>
+    <joint name="front_left_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-10</param>
+        <param name="max">10</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rear_left_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-10</param>
+        <param name="max">10</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="front_right_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-10</param>
+        <param name="max">10</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rear_right_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-10</param>
+        <param name="max">10</param>
+      </command_interface>
+      <state_interface name="position" />
+      <state_interface name="velocity" />
+    </joint>
+  </ros2_control>
+  <gazebo>
+    <plugin filename="ign_ros2_control-system" name="ign_ros2_control::IgnitionROS2ControlPlugin">
+      <parameters>/workspace/molar/robot_lab_runtime/external_assets/models/asset_husky/729f8aa45ccd86fa33a05e07ef698c52c451cd9c/drive-controllers.yaml</parameters>
+    </plugin>
+    <plugin filename="ignition-gazebo-imu-system" name="ignition::gazebo::systems::Imu" />
+    <plugin filename="ignition-gazebo-sensors-system" name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="ignition-gazebo-odometry-publisher-system" name="ignition::gazebo::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <odom_topic>/model/asset_husky/odometry_truth</odom_topic>
+      <tf_topic>/model/asset_husky/truth_pose</tf_topic>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <dimensions>3</dimensions>
+    </plugin>
+  </gazebo>
+</robot>
+---

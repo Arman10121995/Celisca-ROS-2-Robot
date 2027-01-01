@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-31T22:10:27.299370+00:00",
+  "generated_utc": "2027-01-01T01:56:23.174390+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -11821,24 +11821,24 @@
       "environment_id": "nav_obstacle",
       "simulator": "gazebo",
       "task_type": "navigation_mission",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-27",
-      "revision": "2eb91252",
-      "test_result": "failed_screen",
+      "last_tested": "2027-01-01",
+      "revision": "755db6c4",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/v13-failing-cells-2026-12-26/turtlebot_nav/gazebo_asset_husky_nav_obstacle_seed6.json",
-        "docs/status/evidence/v13-failing-cells-2026-12-26/turtlebot_nav/source-hashes-2eb91252.json"
+        "docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav2/gazebo_asset_husky_nav_obstacle_seed6.json",
+        "docs/status/evidence/v13-failing-cells-2026-12-26/husky_slip_nav2/source-hashes-755db6c4.json"
       ],
       "limitations": [
-        "One, three or six seeds per cell, fixed in advance; flat floor",
+        "Six seeds, the same as in the two rounds before; flat floor",
         "The final heading is not scored",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
       "steering_mode": "",
       "round_runs": 6,
-      "round_passed": 0
+      "round_passed": 6
     },
     {
       "robot_id": "asset_turtlebot3_burger",

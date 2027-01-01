@@ -1,17 +1,17 @@
 # R9.3: support matrix, December 26
 
 The [matrix](support-matrix-current.md) now covers **537 cells** (robot, map,
-simulator and task) from 1,675 evidence records. The December 8 matrix had
+simulator and task) from 1,687 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
-| Passed | 511 | Every run of the newest round passed |
+| Passed | 512 | Every run of the newest round passed |
 | Mixed | 12 | Some runs of the newest round passed |
-| Failed | 13 | No run of the newest round passed |
+| Failed | 12 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
-These counts include the repeats up to December 31. The tables below describe
+These counts include the repeats up to January 1. The tables below describe
 the first version of this matrix, with 1,376 records. Later results are in the
 [repeat of failing cells](../v13-failing-cells-2026-12-26/README.md).
 
@@ -129,7 +129,7 @@ The rows below are the December 27 state. The last column says what has changed 
 
 | Robot | Map | Simulator | Runs passed | Cause |
 |---|---|---|---|---|
-| Husky | `nav_obstacle` | Gazebo | 0/6 | Turns about a point 0.2 m behind its centre; a slip setting is measured, its straight-line check is queued |
+| Husky | `nav_obstacle` | Gazebo | 0/6 | Turns about a point 0.2 m behind its centre; 6/6 since January 1, with a small wheel slip |
 | TIAGo | `nav_obstacle` | Isaac | 0/3 | Turned much slower than commanded. 3/3 since December 27 with a path-following controller |
 | PR2 | `nav_obstacle` | Isaac | 2/3 | Nav2 aborted the last goal 0.108 m away; the casters blocked the base for seconds. 3/3 since, with corrected casters |
 | Oomwoo | `celisca_floor_1_furniture` | Gazebo | 0/3 | The robot slips into walls that only hold from one side. Later rounds: [review](../repeats-2026-12-29/README.md) |

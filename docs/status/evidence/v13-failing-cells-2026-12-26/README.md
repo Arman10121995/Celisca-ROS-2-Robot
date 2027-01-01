@@ -19,7 +19,7 @@ measured run is listed here, including the failures.
 | TurtleBot 3 and 4, `molar_hri` and `probot_l`, `nav_obstacle`, four simulators | 27/28 |
 | The same seven robots on the corrected map | 28/33 |
 | TurtleBot 3 and 4 with the wider margin, corrected map, December 27 | 25/25 |
-| Husky, `nav_obstacle`, four simulators | 5/10, then 10/12 with the skid-steer motion model, then 9/15 on the corrected map (Gazebo 0/6) |
+| Husky, `nav_obstacle`, four simulators | 5/10, then 10/12 with the skid-steer motion model, then 9/15 on the corrected map (Gazebo 0/6), then 6/6 on Gazebo with a wheel slip |
 | TIAGo, `nav_obstacle`, MuJoCo, PyBullet and Isaac | 1/9, then 3/9 with its arm tucked |
 | TIAGo, `nav_obstacle`, MuJoCo with the corrected wheel gain, December 27 | 3/3 |
 | Stretch 3 fetch in a walled room, PyBullet and Isaac | 3/3 |
@@ -591,8 +591,23 @@ leaves it while turning to the final heading and starts again.
 [husky_slip_navigation.patch](husky_slip_navigation.patch) adds the slip in
 navigation launches too, with a test of the published model.
 [run_husky_slip_nav2.sh](run_husky_slip_nav2.sh) drives the same six seeds with
-it and saves the model Gazebo receives. The rule is unchanged; the round is
-queued.
+it and saves the model Gazebo receives. The rule is unchanged.
+
+**Second mission round (January 1): 6 of 6 passed**, so the setting stays. The
+model Gazebo received has the slip on all four wheels
+([reports](husky_slip_nav2/), [model](husky_slip_nav2/spawned.txt)).
+
+| Seed | Goal A, true error (m) | Goal B, true error (m) | Sideways per radian (m) |
+|---|---|---|---|
+| 1 | 0.059 | 0.035 | 0.000 |
+| 2 | 0.098 | 0.120 | 0.000 |
+| 3 | 0.092 | 0.094 | 0.000 |
+| 4 | 0.023 | 0.114 | -0.008 |
+| 5 | 0.126 | 0.094 | 0.000 |
+| 6 | 0.086 | 0.038 | -0.011 |
+
+No goal was aborted. The six runs have 2 to 7 separate turns on the spot, where
+the round without slip had up to 16.
 
 ### The position offset stays
 

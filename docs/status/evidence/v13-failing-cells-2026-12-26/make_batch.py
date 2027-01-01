@@ -8,7 +8,10 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 REL = 'docs/status/evidence/v13-failing-cells-2026-12-26'
 DATE = '2026-12-26'
-LATER = {'map_b2_nav': '2026-12-27', 'tiago_gain_nav': '2026-12-27'}
+LATER = {'map_b2_nav': '2026-12-27', 'tiago_gain_nav': '2026-12-27', 'husky_slip_nav': '2026-12-31',
+         'husky_slip_nav2': '2027-01-01'}
+# Rounds driven with a patch applied: the commit that holds the files as they ran.
+PATCHED = {'husky_slip_nav2': '755db6c4'}
 QUEUED = ('turtlebot_nav', 'office_amcl', 'office_panels', 'vacuum_backoff', 'b2_amcl_odometry', 'b2_isaac_curves')   # dated by their last run
 CALIBRATION_FILES = [
     'scripts/r7_2_calibration_room_check.sh', 'scripts/r7_2_calibration_room_check.py',
@@ -21,9 +24,9 @@ CALIBRATION_FILES = [
 # The index settles equal dates by order: a repeat comes after the round it repeats.
 MISSIONS = ('a1_nav', 'b2_nav', 'b2_quiet_nav', 'stretch_nav', 'stretch_limits_nav', 'limits_nav', 'odometry_nav',
             'skid_tiago_nav', 'map_nav', 'map_b2_nav', 'tiago_gain_nav', 'turtlebot_nav', 'b2_amcl_odometry',
-            'b2_isaac_curves')
+            'b2_isaac_curves', 'husky_slip_nav', 'husky_slip_nav2')
 WHEELED = ('stretch_nav', 'stretch_limits_nav', 'limits_nav', 'odometry_nav', 'skid_tiago_nav', 'map_nav',
-           'tiago_gain_nav', 'turtlebot_nav')
+           'tiago_gain_nav', 'turtlebot_nav', 'husky_slip_nav', 'husky_slip_nav2')
 SEEDS = {'b2_quiet_nav': 'Six seeds', 'stretch_limits_nav': 'Six seeds',
          'stretch_nav': 'Up to four seeds; the round was stopped',
          'limits_nav': 'One seed, and two more after a failure',
@@ -31,7 +34,9 @@ SEEDS = {'b2_quiet_nav': 'Six seeds', 'stretch_limits_nav': 'Six seeds',
          'map_nav': 'One seed; the TurtleBot3 Waffle on Gazebo six',
          'map_b2_nav': 'Six seeds on MuJoCo, three on Isaac',
          'turtlebot_nav': 'One, three or six seeds per cell, fixed in advance',
-         'b2_amcl_odometry': 'Six seeds', 'b2_isaac_curves': 'Six seeds'}
+         'b2_amcl_odometry': 'Six seeds', 'b2_isaac_curves': 'Six seeds',
+         'husky_slip_nav': 'Six seeds, driven without the wheel slip by mistake',
+         'husky_slip_nav2': 'Six seeds, the same as in the two rounds before'}
 
 # The repeats of four older failing cells: folder, file pattern, kind, identity, scope, limitations, source files.
 REPEATS = (
@@ -84,6 +89,8 @@ def date(folder):
 
 
 def revision(folder):
+    if folder in PATCHED:
+        return PATCHED[folder]
     with open(os.path.join(HERE, folder, 'revision.txt')) as stream:
         return stream.read().strip()[:8]
 
@@ -120,6 +127,10 @@ for path in [path for folder in MISSIONS for path in sorted(glob.glob(os.path.jo
         sources = ['src/robot_lab_navigation/launch/navigation.launch.py']
         if simulator == 'pybullet':
             sources.append('src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py')
+        if folder in PATCHED:
+            sources += ['src/robot_lab_description/launch/gazebo.launch.py',
+                        'src/robot_lab_robots/config/installed_overlays.yaml',
+                        'src/robot_lab_utils/robot_lab_utils/gazebo_display.py']
     overlay = f'src/robot_lab_navigation/config/robots/{robot}.yaml'
     groups.append(group(
         path, 'mission_screen',
@@ -144,7 +155,7 @@ for folder in sorted(glob.glob(os.path.join(HERE, 'calibration*'))):
             CALIBRATION_FILES))
 
 with open(os.path.join(HERE, 'failing-cells-batch.yaml'), 'w') as stream:
-    yaml.safe_dump({'date': DATE, 'scope': 'Exact hashed named simulation screens through December 27; unlisted cells remain untested.',
+    yaml.safe_dump({'date': DATE, 'scope': 'Exact hashed named simulation screens through January 1; unlisted cells remain untested.',
                     'source_files': ['src/robot_lab_bringup/launch/simulated_robot.launch.py',
                                      'src/robot_lab_robots/config/robots.yaml'],
                     'groups': groups}, stream, sort_keys=False, width=1000)
