@@ -1,5 +1,7 @@
 # Current Robot Lab status
 
+January 1 Claude: **V4, a mission ends when the robot stays on the ground.** Nav2 keeps driving a robot that lies on its side until the goal times out. [sim_nav_mission.py](../../scripts/sim_nav_mission.py) now ends the goal with `outcome: fell` once the body has been tipped past 60° for 45 s of simulated time and does not send the next goal. The limit leaves room for the G1's get-up, which took up to 22 s. Replaying 243 recorded missions of walking robots, it would have cut short none that passed and stopped three that had failed 27 to 54 s earlier.
+
 January 1 Claude: **R12/V4 walking policies run on PyBullet too, 15 of 24 missions pass.** Until now the launch rejected
 them there. The Go2, A1 and B2 pass 14 of 18, the G1 1 of 6 with one fall on the hills. The round ran with a clock fault that made the policy miss
 a fifth of its ticks, so it is repeated before anything goes into the support matrix

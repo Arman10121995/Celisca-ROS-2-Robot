@@ -179,6 +179,33 @@ def choose_goals(grid, start, robot_radius, rng, body=None):
     return goal_a, goal_b, None
 
 
+# A robot tipped past 60 deg for this long is not getting up again.  The G1's
+# slowest get-up took 22 s with its retries, and its mission goes on.
+FALL_TILT_RAD = math.radians(60.0)
+FALL_SIM_S = 45.0
+
+
+def tilt_rad(orientation):
+    """Angle between the body's up axis and the world's."""
+    up = 1-2*(orientation.x**2+orientation.y**2)
+    return math.acos(max(-1.0, min(1.0, up)))
+
+
+class FallWatch:
+    """True once the body stays tipped over for FALL_SIM_S of simulated time."""
+
+    def __init__(self):
+        self.tipped_since = None
+
+    def update(self, stamp_s, orientation):
+        if tilt_rad(orientation) <= FALL_TILT_RAD:
+            self.tipped_since = None
+            return False
+        if self.tipped_since is None:
+            self.tipped_since = stamp_s
+        return stamp_s-self.tipped_since >= FALL_SIM_S
+
+
 class Mission(Check):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -186,6 +213,7 @@ class Mission(Check):
         # Scan-to-map agreement at the estimate, when the launch runs
         # localization_health:=true (V9); recorded, never used to judge.
         self.health = None
+        self.fall_watch = FallWatch()
         self.create_subscription(String, '/localization/health',
                                  lambda msg: setattr(self, 'health', json.loads(msg.data)), 10)
 
@@ -198,6 +226,11 @@ class Mission(Check):
     def truth_stamp(self):
         stamp = self.truth.header.stamp
         return stamp.sec+stamp.nanosec*1e-9
+
+    def fallen(self):
+        """Nav2 keeps driving a robot that lies on the ground until it aborts."""
+        return (self.truth is not None
+                and self.fall_watch.update(self.truth_stamp(), self.truth.pose.pose.orientation))
 
     def travelled(self):
         return self.forward_distance_m+self.reverse_distance_m
@@ -232,10 +265,15 @@ def run_goal(node, goal, yaw, timeout, base):
     if handle is None:
         return dict(outcome='rejected')
     result = handle.get_result_async()
-    node.spin_until(result.done, timeout)
+    node.spin_until(lambda: result.done() or node.fallen(), timeout)
     status = result.result().status if result.done() else None
     report = dict(outcome=STATUS.get(status, 'timeout' if status is None else str(status)),
                   wall_s=round(time.monotonic()-sent, 1))
+    if node.fallen():
+        report['fell'] = True
+        if status is None:
+            report['outcome'] = 'fell'
+            node.spin_until(handle.cancel_goal_async().done, 30.0)
     if node.health is not None:
         report['localization_health_at_result'] = node.health
     report.update(node.measured(goal, yaw, base))
@@ -305,11 +343,12 @@ def main(argv=None):
     cancel = dict(sent=handle is not None)
     if handle is not None:
         result = handle.get_result_async()
-        moved = node.spin_until(lambda: node.travelled()-before >= args.cancel_after or result.done(),
+        moved = node.spin_until(lambda: (node.travelled()-before >= args.cancel_after or result.done()
+                                         or node.fallen()),
                                 args.timeout)
         cancel['travelled_before_cancel_m'] = round(node.travelled()-before, 3)
         cancel['finished_before_cancel'] = result.done()
-        if moved and not result.done():
+        if moved and not result.done() and not node.fallen():
             future = handle.cancel_goal_async()
             node.spin_until(future.done, 30.0)
             node.spin_until(result.done, 60.0)
@@ -325,7 +364,7 @@ def main(argv=None):
                                 and cancel['stop_sim_s'] <= 3.0)
         else:
             cancel['passed'] = False
-            cancel['note'] = 'goal finished or robot did not move before the cancel point'
+            cancel['note'] = 'goal finished, robot fell or robot did not move before the cancel point'
     else:
         cancel['passed'] = False
     report['steps']['cancel_a'] = cancel
@@ -341,7 +380,9 @@ def main(argv=None):
     # 3: resume A.
     report['steps']['resume_a'] = accept(run_goal(node, goal_a, yaw_a, args.timeout, args.base), goal_a, yaw_a)
     # 4: second goal near an obstacle.
-    if goal_b is not None:
+    if report['steps']['resume_a'].get('fell'):
+        report['steps']['near_obstacle_b'] = dict(passed=False, note='not sent: the robot fell')
+    elif goal_b is not None:
         here = node.pose(args.base) or (goal_a['x'], goal_a['y'])
         yaw_b = math.atan2(goal_b['y']-here[1], goal_b['x']-here[0])
         if args.max_yaw_error_deg <= 0:
