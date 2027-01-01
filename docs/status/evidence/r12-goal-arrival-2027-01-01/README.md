@@ -33,6 +33,13 @@ The commands end the moment the robot enters the tolerance, in every mission of 
 The G1's miss (25° hills, seed 2, 0.253 m) has another cause: it turns to the goal heading on the spot and drifts
 0.1 m while it turns.
 
+Measured later the same day with [spin_drift.py](spin_drift.py) on the recorded missions: on MuJoCo and Isaac the G1
+drifts up to 0.08 m per radian turned on the spot, mostly 0.02–0.05 m, and the direction differs between maps and
+turning directions. A fixed correction of the turn command would therefore not help, and the miss stays. On PyBullet
+it drifts forward by 0.07–0.12 m per radian in both turning directions, on flat ground too. That was measured with
+the shortened clock stamps, so it has to be measured again in the
+[PyBullet repeat](../r12-pybullet-clock-2027-01-01/README.md).
+
 ## Fix
 
 A smaller tolerance alone is risky: these robots cannot turn on the spot, so one that passes a small circle has to
