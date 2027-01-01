@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2027-01-01T20:29:49.959022+00:00",
+  "generated_utc": "2027-01-01T20:35:43.728625+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -7926,23 +7926,24 @@
       "environment_id": "celisca_floor_1_furniture",
       "simulator": "gazebo",
       "task_type": "vacuum_rooms",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-27",
-      "revision": "ebfd9fc3",
-      "test_result": "failed_screen",
+      "last_tested": "2026-12-31",
+      "revision": "65470863",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/v13-failing-cells-2026-12-26/vacuum_backoff/gazebo_celisca_rooms_run3.json",
-        "docs/status/evidence/v13-failing-cells-2026-12-26/vacuum_backoff/source-hashes-ebfd9fc3.json"
+        "docs/status/evidence/support-matrix-2026-12-26/vacuum-rooms-2026-12-31/gazebo_celisca_rooms_run3.json",
+        "docs/status/evidence/support-matrix-2026-12-26/vacuum-rooms-2026-12-31/source-hashes-65470863.json"
       ],
       "limitations": [
         "Three runs",
+        "Object labels come from the simulator",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "Two rooms named by points, edges first, with unreachable paths tried again at the end",
+      "notes": "Two rooms named by points, edges first, 5 ms physics steps, three recoveries allowed per obstacle",
       "steering_mode": "",
       "round_runs": 3,
-      "round_passed": 0
+      "round_passed": 3
     },
     {
       "robot_id": "oomwoo",

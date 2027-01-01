@@ -1,6 +1,6 @@
 schema_version: 1
 date: '2027-01-01'
-scope: "Legged walking policies on PyBullet with rounded clock stamps, second round"
+scope: "Exact hashed named simulation screens through January 1; unlisted cells remain untested."
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
 - robot_id: four_wheel_steer_car
@@ -30299,3 +30299,51 @@ records:
   limitations:
   - 3 seeds with goals fixed in advance
   - one run per goal pair
+- robot_id: oomwoo
+  environment_id: celisca_floor_1_furniture
+  simulator: gazebo
+  task_type: vacuum_rooms
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: '65470863'
+  report: docs/status/evidence/support-matrix-2026-12-26/vacuum-rooms-2026-12-31/gazebo_celisca_rooms_run1.json
+  sha256: f44d17dd7d98c3a4e886bf550906609d54d8a3e05c608f9848766349368483fa
+  source_hashes: docs/status/evidence/support-matrix-2026-12-26/vacuum-rooms-2026-12-31/source-hashes-65470863.json
+  source_hashes_sha256: 3fd54a2920ddb570fe56124bb0a5922eae240b5a13b2d73b8c67087e16b0bb9c
+  report_kind: cleaning_screen
+  scope: Two rooms named by points, edges first, 5 ms physics steps, three recoveries allowed per obstacle
+  limitations:
+  - Three runs
+  - Object labels come from the simulator
+- robot_id: oomwoo
+  environment_id: celisca_floor_1_furniture
+  simulator: gazebo
+  task_type: vacuum_rooms
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: '65470863'
+  report: docs/status/evidence/support-matrix-2026-12-26/vacuum-rooms-2026-12-31/gazebo_celisca_rooms_run2.json
+  sha256: 3288271658aefe1872327f93a2f0db379b97f40c14fd720c0ca0707134c7989c
+  source_hashes: docs/status/evidence/support-matrix-2026-12-26/vacuum-rooms-2026-12-31/source-hashes-65470863.json
+  source_hashes_sha256: 3fd54a2920ddb570fe56124bb0a5922eae240b5a13b2d73b8c67087e16b0bb9c
+  report_kind: cleaning_screen
+  scope: Two rooms named by points, edges first, 5 ms physics steps, three recoveries allowed per obstacle
+  limitations:
+  - Three runs
+  - Object labels come from the simulator
+- robot_id: oomwoo
+  environment_id: celisca_floor_1_furniture
+  simulator: gazebo
+  task_type: vacuum_rooms
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: '65470863'
+  report: docs/status/evidence/support-matrix-2026-12-26/vacuum-rooms-2026-12-31/gazebo_celisca_rooms_run3.json
+  sha256: 779344ae86d6d8cb19622a711c3fcdf88d016442ef34573650d85aafb7890779
+  source_hashes: docs/status/evidence/support-matrix-2026-12-26/vacuum-rooms-2026-12-31/source-hashes-65470863.json
+  source_hashes_sha256: 3fd54a2920ddb570fe56124bb0a5922eae240b5a13b2d73b8c67087e16b0bb9c
+  report_kind: cleaning_screen
+  scope: Two rooms named by points, edges first, 5 ms physics steps, three recoveries allowed per obstacle
+  limitations:
+  - Three runs
+  - Object labels come from the simulator

@@ -1,0 +1,24 @@
+date: '2027-01-01'
+scope: Exact hashed named simulation screens through January 1; unlisted cells remain untested.
+source_files: []
+groups:
+- reports:
+  - docs/status/evidence/support-matrix-2026-12-26/vacuum-rooms-2026-12-31/gazebo_celisca_rooms_run*.json
+  date: '2026-12-31'
+  revision: '65470863'
+  hash_revision: '65470863'
+  report_kind: cleaning_screen
+  identity: {robot_id: oomwoo, environment_id: celisca_floor_1_furniture, simulator: gazebo, task_type: vacuum_rooms}
+  scope: Two rooms named by points, edges first, 5 ms physics steps, three recoveries allowed per obstacle
+  limitations:
+  - Three runs
+  - Object labels come from the simulator
+  source_files:
+  - scripts/sim_vacuum_mission.sh
+  - src/robot_lab_bringup/config/sim_maps.yaml
+  - src/robot_lab_bringup/launch/simulated_robot.launch.py
+  - src/robot_lab_robots/config/robots.yaml
+  - src/robot_lab_utils/robot_lab_utils/gazebo_physics_world.py
+  - src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/mission.py
+  - src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/planner.py
+  - src/robot_lab_vacuum_cleaning/robot_lab_vacuum_cleaning/vacuum_cleaner.py
