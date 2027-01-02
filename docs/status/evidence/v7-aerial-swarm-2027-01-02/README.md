@@ -51,4 +51,26 @@ Run with [run_all.sh](run_all.sh).
 
 ## Results
 
-Pending.
+**Neither group size is qualified.** One of three flights passed. I stopped the
+round after the third, because the cause of the failures was found and the
+remaining flights would only have shown it again.
+
+| Flight | Result | Inertial gaps over 20 ms, per minute and drone | `Accel #0 fail: TIMEOUT!`, per minute and drone |
+|---|---|---|---|
+| [3 drones, run 1](drones3_run1.json) | Failed. All nine steps done, but two drones came within 1.72 m (limit 1.8 m) | 38.6 | 1.60 |
+| [4 drones, run 1](drones4_run1.json) | Failed. The drones were never all ready for takeoff within 150 s | 111.2 | 3.98 |
+| [3 drones, run 2](drones3_run2.json) | Passed. Nearest pair 1.98 m | 31.5 | 1.59 |
+
+In run 1 a drone suddenly dropped by about 1 m: late accelerometer data had
+given PX4 a wrong vertical speed. With four drones the same late data kept PX4's checks before
+takeoff from passing. Even the passed flight came close to the limit for two
+drones and had as many timeouts as the failed one.
+
+The data came late because one PX4 plugin floods Gazebo's discovery with
+about 18,000 packets per second. The
+[repeat round](../v7-aerial-swarm-repaired-2027-01-02/README.md) explains it and
+flies with the repair.
+
+Two single-core calculations of mine ran beside the first two flights and the
+start of the third, on a host that the flights already loaded to about 70 %. They were
+paused for the rest. They may have made the first two flights worse.

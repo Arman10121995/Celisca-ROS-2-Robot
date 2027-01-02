@@ -1652,10 +1652,14 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   places and the 2 m peer guard held them for good. After a member loss with
   `replan`, the new slots lay inside the no-fly column of the lost drone.
   Slots now follow the order along Y, and the formation moves clear of the
-  column. Checked with an offline simulation in the unit tests. Six flights
-  with three and four drones are queued; they cover every group mode, the
-  loss of a member and the loss of the operator
-  ([rules](docs/status/evidence/v7-aerial-swarm-2027-01-02/README.md)).
+  column. Checked with an offline simulation in the unit tests.
+- **Flights of three and four drones, 2027-01-02:** one of three passed
+  ([results](docs/status/evidence/v7-aerial-swarm-2027-01-02/README.md#results)).
+  A video plugin of PX4 flooded Gazebo's discovery, so the drones got their
+  inertial data late. Sessions no longer load it. Six flights with the repair
+  are queued; they cover every group mode, the loss of a member and the loss
+  of the operator
+  ([rules](docs/status/evidence/v7-aerial-swarm-repaired-2027-01-02/README.md)).
 - **Remaining implementation:**
   - the −inf lidar sector in RGB-D-off sessions (keep RGB-D on). A probe with
     11 variants of one Bumperbot is queued to find the cause

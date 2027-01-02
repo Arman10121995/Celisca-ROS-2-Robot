@@ -113,6 +113,25 @@ def _copy_config(source, destination, name):
     ET.ElementTree(config).write(destination, encoding='unicode', xml_declaration=True)
 
 
+def prepare_server_config(root, destination):
+    """Write PX4's Gazebo server configuration without its camera-stream plugin.
+
+    In a world without a camera GstCameraSystem asks for the topic list on
+    every physics step (PX4 issue 29456).  Each request is broadcast and every
+    process answers with all its topics: about 18,000 discovery packets per
+    second with three drones (2027-01-02).  Sensor messages then arrive late,
+    PX4 reports "Accel #0 fail: TIMEOUT!" and the height estimate jumps.  The
+    lab reads images from Gazebo topics, never from that plugin's UDP stream.
+    """
+    config = ET.parse(Path(root)/'src/modules/simulation/gz_bridge/server.config')
+    plugins = config.getroot().find('plugins')
+    for plugin in plugins.findall('plugin'):
+        if plugin.get('name') == 'custom::GstCameraSystem':
+            plugins.remove(plugin)
+    config.write(destination, encoding='unicode')
+    return str(destination)
+
+
 def prepare_depth_model(models, upstream, width=320, height=240, rate=5.0):
     """x500_depth with one registered RGB-D sensor in place of upstream's two.
 
@@ -480,7 +499,7 @@ def main():
         PX4_GZ_PLUGINS=str(build/'src/modules/simulation/gz_plugins'),
         PX4_GZ_WORLD='robot_lab_flight', PX4_SIM_MODEL='gz_'+args.vehicle,
         PX4_SYS_AUTOSTART='4002' if camera else '4001',
-        GZ_SIM_SERVER_CONFIG_PATH=str(root/'src/modules/simulation/gz_bridge/server.config'),
+        GZ_SIM_SERVER_CONFIG_PATH=prepare_server_config(root, run/'server.config'),
         GZ_PARTITION='robot_lab_px4_'+uuid.uuid4().hex,
         PATH=str(build/'bin')+os.pathsep+os.environ['PATH'],
         PX4_GZ_MODEL_POSE=f'{args.spawn_x},{args.spawn_y},{args.spawn_z}')

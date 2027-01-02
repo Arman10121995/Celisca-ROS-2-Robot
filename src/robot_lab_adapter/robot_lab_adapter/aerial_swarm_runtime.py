@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 
 import rclpy
 from .aerial_swarm_model import identities
-from .px4_sitl_runtime import prepare_world,prepare_model,x500_urdf,HARMONIC_DISCOVERY_PORTS,stop_group
+from .px4_sitl_runtime import prepare_world,prepare_model,prepare_server_config,x500_urdf,HARMONIC_DISCOVERY_PORTS,stop_group
 
 
 def close_owned(processes):
@@ -78,7 +78,7 @@ def main():
             PX4_GZ_MODELS=str(folder/'models'),PX4_GZ_WORLDS=str(folder/'worlds'),
             PX4_GZ_PLUGINS=str(build/'src/modules/simulation/gz_plugins'),
             GZ_PARTITION='robot_lab_aerial_swarm_'+session['session_id'],
-            GZ_SIM_SERVER_CONFIG_PATH=str(root/'src/modules/simulation/gz_bridge/server.config'),
+            GZ_SIM_SERVER_CONFIG_PATH=prepare_server_config(root,folder/'server.config'),
             PATH=str(build/'bin')+os.pathsep+os.environ['PATH'])
         env['GZ_SIM_RESOURCE_PATH']=os.pathsep.join([str(folder/'models'),str(upstream/'models'),str(Path(session['source_world']).parent),
             str(Path(session['source_world']).parent.parent/'models'),env.get('GZ_SIM_RESOURCE_PATH','')])

@@ -1,5 +1,11 @@
 # Current Robot Lab status
 
+January 2 Claude: **R10.3 one of three group flights passed, and the cause of the failures is found.** Three drones flew every group mode,
+the loss of a member and the loss of the operator without a fault once. Before that, two drones came within 1.72 m, and four drones were never
+ready for takeoff. A PX4 plugin for video streams floods Gazebo's discovery with about 18,000 packets per second, so PX4 gets its
+inertial data late. Sessions now start without that plugin. Six flights with the repair are queued
+([results](evidence/v7-aerial-swarm-2027-01-02/README.md#results)). GitHub's checks of `1773e672` passed.
+
 January 2 Claude: **V5 the Iris flew 24 of 28 installed worlds on MuJoCo.** Every landing was within 7 cm of the goal and at least
 0.68 m from obstacles. Three failures have one cause: the flat gear rocked on large floor triangles, and PX4 rightly refused to take
 off. Four balls in the gear cure this offline. In `simple_box` the walls were only drawn, so the planner flew towards them; they now

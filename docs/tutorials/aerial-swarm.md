@@ -63,6 +63,13 @@ FCU velocity. The first accepted Takeoff freezes that transform; subsequent
 position comes from FCU odometry. Simulator truth is logged independently and
 is not fed back during flight. A startup prior is not aerial localization.
 
+If a drone is never ready or suddenly drops, look for `Accel #0 fail: TIMEOUT!`
+in `airN-px4.log` in the session folder. It means that PX4 gets its inertial
+data late, mostly because the computer is too busy. Close other simulators
+and large calculations first. A PX4 plugin that caused this too
+is no longer loaded since January 2, 2027
+([measurements](../status/evidence/v7-aerial-swarm-repaired-2027-01-02/README.md#fault)).
+
 ## Terminal launch and saved sessions
 
 ```bash

@@ -8,9 +8,12 @@ import os
 import select
 import subprocess
 import sys
+import tempfile
 import time
 import unittest
 import uuid
+from pathlib import Path
+import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))), "robot_lab_utils"))
@@ -92,16 +95,9 @@ class ParentDeathTests(unittest.TestCase):
         parent.kill()
         parent.wait()
         deadline = time.monotonic() + 5.0
-        while time.monotonic() < deadline and os.path.exists("/proc/%d" % child):
-            with open("/proc/%d/stat" % child) as stat:
-                if stat.read().split()[2] == "Z":
-                    break
+        while partition_reaper._alive(child) and time.monotonic() < deadline:
             time.sleep(0.1)
-        alive = os.path.exists("/proc/%d" % child)
-        if alive:
-            with open("/proc/%d/stat" % child) as stat:
-                alive = stat.read().split()[2] != "Z"
-        self.assertFalse(alive, "child outlived its parent")
+        self.assertFalse(partition_reaper._alive(child), "child outlived its parent")
 
     def test_exec_target_exits_when_the_launcher_disappears(self):
         utils = os.path.dirname(os.path.dirname(os.path.abspath(partition_reaper.__file__)))
@@ -212,6 +208,25 @@ class FlightLifetimeTests(unittest.TestCase):
         self.assertEqual({"GZ_DISCOVERY_MSG_PORT", "GZ_DISCOVERY_SRV_PORT"}, set(ports))
         self.assertTrue({"10317", "10318"}.isdisjoint(ports.values()))
         self.assertEqual(2, len(set(ports.values())))
+
+    def test_flights_start_without_the_camera_stream_plugin(self):
+        # Without a camera in the world that plugin polls the topic list every
+        # step; the answers delayed PX4's sensor messages (PX4 issue 29456).
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "src/modules/simulation/gz_bridge"
+            source.mkdir(parents=True)
+            (source / "server.config").write_text(
+                '<server_config><plugins>'
+                '<plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>'
+                '<plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">'
+                '<render_engine>ogre2</render_engine></plugin>'
+                '<plugin filename="libGstCameraSystem.so" name="custom::GstCameraSystem"/>'
+                '</plugins></server_config>')
+            written = self._runtime().prepare_server_config(folder, Path(folder) / "server.config")
+            plugins = ET.parse(written).getroot().findall("plugins/plugin")
+        self.assertEqual(["gz::sim::systems::Imu", "gz::sim::systems::Sensors"],
+                         [plugin.get("name") for plugin in plugins])
+        self.assertEqual("ogre2", plugins[1].findtext("render_engine"))
 
 
 if __name__ == "__main__":
