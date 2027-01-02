@@ -262,6 +262,7 @@ INTEGRATION_TESTS=(
   "scripts/test_sim_nav_mission_fall.py"
   "scripts/test_sim_nav_mission_heading.py"
   "scripts/test_f100_workcell_drive.py"
+  "scripts/test_world_flight_probe.py"
   "$BRG_TEST/test_mujoco_realtime_factor.py::test_tick_lasts_exactly_the_physics_it_advances"
   "$BRG_TEST/test_mujoco_realtime_factor.py::test_oversleep_is_paid_back_from_the_next_sleep"
   "$BRG_TEST/test_fleet_transport.py::test_infrastructure_merges_the_member_model_transport_goals"
