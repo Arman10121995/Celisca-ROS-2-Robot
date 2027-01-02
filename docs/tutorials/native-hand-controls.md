@@ -175,7 +175,7 @@ establish measured opposing contacts with Grasp object, wait for the source
 axis to settle, then explicitly request a 2–15 cm lift. This commands the
 original vertical position motor at its original bounded rate and keeps the
 finger preload. Other fixed-mount hands require an arm transport adapter: the URDF bench hands have one on the
-Franka FER ([below](#a-bench-hand-on-an-arm-pybullet-urdf)).
+Franka FER ([below](#a-bench-hand-on-an-arm-pybullet-and-isaac-urdf)).
 
 Completion requires measured object height, low speed, no environmental
 support, retained opposing contacts and bounded finger-relative translation

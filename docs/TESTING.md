@@ -71,6 +71,13 @@ source scripts/ssd_env.sh
 python3 scripts/check_documented_commands.py --output "$ROBOT_LAB_RUNTIME_ROOT/documented-commands.json"
 ```
 
+To check that every relative link in the Markdown files points to a file in
+git and to an existing heading (a few seconds, 2027-01-02):
+
+```bash
+python3 scripts/check_doc_links.py
+```
+
 To start each documented `ros2 launch` command, one at a time and without
 windows, and check that it comes up and stops cleanly (about an hour for all;
 `--only REGEX` selects some, `--list` prints them, 2026-12-25):

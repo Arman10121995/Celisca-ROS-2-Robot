@@ -32,6 +32,6 @@ legged-policy/training changes currently in this checkout; none were edited
 or committed by this asset task.
 
 See [receipt](photo-model-refresh-2026-11-11.json),
-[HRI review](/workspace/molar_voice/docs/PHOTO_MODEL_REVIEW_2026-11-11.md) and
-[HRI aggregate receipt](/workspace/molar_voice/docs/PHOTO_MODEL_RECEIPT_2026-11-11.json).
+HRI review (`/workspace/molar_voice/docs/PHOTO_MODEL_REVIEW_2026-11-11.md` on the lab host) and
+HRI aggregate receipt (`PHOTO_MODEL_RECEIPT_2026-11-11.json` beside it).
 Broad R11/platform qualification remains partial in the roadmap.
