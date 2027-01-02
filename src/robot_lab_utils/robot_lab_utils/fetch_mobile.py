@@ -155,7 +155,7 @@ def experimental_workflows(profile):
         return profile
     return dict(profile, experimental_modes_by_simulator=candidates,
                 supported_modes_by_simulator={sim: ['display'] for sim in profile['supported_simulators']},
-                default_algorithms=dict(global_planning='a_star_planner', local_planning='pure_pursuit'),
+                default_algorithms=dict(global_planning='state_lattice_planner', local_planning='pure_pursuit'),
                 notes='Mobile Fetch. Drive and arm controls screened separately in Display. '
                       'Experimental mapping and navigation require the arm at Home. '
                       'Stop navigation before moving the arm. No hardware qualification.')

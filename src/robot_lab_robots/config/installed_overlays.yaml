@@ -4,6 +4,36 @@
 # re-provisioning an asset does not erase them.  Only add keys; never change
 # source geometry or measured controller settings here.
 robots:
+  asset_fetch_drive:
+    experimental_backend_options:
+      mujoco:
+        additional_runtime_screens:
+          - backend: mujoco
+            mode: loc
+            maps: [nav_empty]
+            model_sha256: 7ab3518f45b36f02a463b6313ef0431e4362ad7ed6585967ca8bbfcb4494fc0b
+            reports: [docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/loc.json]
+            task: Fetch localization, drive and reset in nav_empty. Keep the arm at Home.
+          - backend: mujoco
+            mode: slam
+            maps: [nav_empty]
+            model_sha256: 7ab3518f45b36f02a463b6313ef0431e4362ad7ed6585967ca8bbfcb4494fc0b
+            reports: [docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/slam.json]
+            task: Fetch SLAM, drive and reset in nav_empty. Keep the arm at Home.
+          - backend: mujoco
+            mode: 3d_slam
+            maps: [nav_empty]
+            model_sha256: 7ab3518f45b36f02a463b6313ef0431e4362ad7ed6585967ca8bbfcb4494fc0b
+            reports: [docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/3d_slam.json]
+            task: Fetch 3D SLAM, drive and reset in nav_empty. Keep the arm at Home.
+        runtime_interruptions:
+          - backend: mujoco
+            mode: nav
+            maps: [nav_obstacle]
+            model_sha256: 7ab3518f45b36f02a463b6313ef0431e4362ad7ed6585967ca8bbfcb4494fc0b
+            report: docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/nav.json
+            reason: Fetch stopped near goal B with A*. The lattice planner is awaiting a run. Keep the arm at Home.
+
   # Open-source robot-vacuum platform (ROADMAP R14.1): the TurtleBot 4 Lite
   # is an iRobot Create 3 base (BSD description) with a 2D LiDAR.  The Create
   # 3 is a Roomba-derived educational base with no vacuum hardware: the
@@ -135,8 +165,8 @@ robots:
             mode: display
             maps: [mobile_fetch_lab_f100_can_walled]
             model_sha256: bf9ef87b82586316cb4ff59956cd87179c1f681bd352f46777468aebd2bb082d
-            report: docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-display-can15-2026-12-31.json
-            reason: F100 aligned but timed out closing on the can at 2000 Hz. Earlier lifts lost contact.
+            report: docs/status/evidence/r143-pro630-f100-2026-11-20/gazebo-display-can16-2027-01-02.json
+            reason: F100 stopped before can closure during alignment at 1000 Hz. Earlier lifts lost contact.
         supported_simulators: [mujoco, pybullet, isaac, gazebo]
         runtime_screens:
           - backend: gazebo

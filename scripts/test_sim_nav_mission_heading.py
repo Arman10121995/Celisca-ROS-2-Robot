@@ -55,3 +55,13 @@ def test_goal_b_holds_the_body():
             grid, (4., 1.), .25, np.random.default_rng(seed), (1.1, .5))
         assert problem is None and .05 < goal['body_room_m'] <= .30
         assert mission.body_room(grid, goal['x'], goal['y'], (1.1, .5)) == pytest.approx(goal['body_room_m'])
+
+
+def test_scored_body_goal_uses_the_feasible_axis_in_either_direction():
+    room, axis = mission.body_pose_room(_grid(), 1., .45, (1.1, .5))
+    assert room == pytest.approx(.10)
+    assert axis == pytest.approx(0.)
+    assert mission.body_goal_heading(axis, -1.3) == pytest.approx(0.)
+    assert abs(mission.body_goal_heading(axis, -1.9)) == pytest.approx(math.pi)
+    # Fetch approaches a vertical wall at 129 degrees.
+    assert mission.body_goal_heading(math.pi/2, math.radians(129)) == pytest.approx(math.pi/2)

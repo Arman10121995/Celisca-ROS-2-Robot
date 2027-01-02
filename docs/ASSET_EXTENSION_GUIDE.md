@@ -850,8 +850,14 @@ In Launch, select the mobile Fetch variant (`asset_fetch_drive`), a simulator
 with a local drive receipt, and a map. In Advanced, select **Enable experimental
 robot workflows**. Choose Localization, SLAM, 3D SLAM or Navigation. For a first
 trial use MuJoCo and `nav_empty`. Check the generated command for
-`allow_experimental_assets:=true`. Navigation defaults to A* and regulated
-pure pursuit. A saved occupancy grid is needed for localization and navigation.
+`allow_experimental_assets:=true`. Mobile Fetch navigation defaults to the differential state lattice
+and regulated pure pursuit. The lattice plans with the extended arm outline. A saved occupancy grid is needed for localization and navigation.
+
+The [MuJoCo results](status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/README.md)
+cover localization and both mapping modes on `nav_empty`. The first
+`nav_obstacle` navigation run with A* aborted at the second goal. In RViz,
+point the goal arrow along a nearby wall and leave space for the arm to
+swing during turns. The new planner still needs a measured run.
 
 The original Fetch stays display-only. The mobile variant requires the matching
 model hash and a local Display receipt on each simulator before these options

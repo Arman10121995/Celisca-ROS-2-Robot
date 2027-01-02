@@ -1386,5 +1386,12 @@ def test_mobile_fetch_experimental_navigation_autofill(app):
     app.update()
     command = displayed_command(app)
     for token in ('robot_model:=asset_fetch_drive', 'mode:=nav', 'allow_experimental_assets:=true',
-                  'localization:=amcl', 'local_planning:=pure_pursuit'):
+                  'localization:=amcl', 'global_planning:=state_lattice_planner',
+                  'local_planning:=pure_pursuit'):
         assert token in command
+    profile = app._robot_config()
+    for mode in ('loc', 'slam', '3d_slam'):
+        status = launcher.experimental_status(profile, 'mujoco', mode, 'nav_empty')
+        assert 'Recorded run' in status and 'Home' in status
+        assert 'Unverified' in launcher.experimental_status(profile, 'pybullet', mode, 'nav_empty')
+    assert 'Trial stopped' in launcher.experimental_status(profile, 'mujoco', 'nav', 'nav_obstacle')

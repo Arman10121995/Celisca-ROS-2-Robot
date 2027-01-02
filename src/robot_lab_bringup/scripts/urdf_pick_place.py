@@ -2032,7 +2032,13 @@ class PickPlace(Node):
             if sim < started:
                 return dict(passed=False, reason='simulation clock reset during grasp alignment')
             settling = harmonic and sim-started < 1.
-            if samples:
+            # Motion invalidates the sample window, but is still live
+            # feedback. A single moving frame must not switch a slow
+            # Harmonic run back to the four-second wall deadline.
+            live = (harmonic and actual_tcp is not None
+                    and now - min(self.link_poses_at, self.truth_at, self.base_at)
+                    <= GRASP_ALIGN_FEEDBACK_AGE_S)
+            if samples or live:
                 timeout = sim-started > GRASP_ALIGN_TIMEOUT_S or elapsed > 10 * GRASP_ALIGN_TIMEOUT_S
         oldest_age = now-min(samples[0][0]) if samples else None
         timing = {}

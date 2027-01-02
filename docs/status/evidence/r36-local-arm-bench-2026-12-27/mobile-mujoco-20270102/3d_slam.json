@@ -1,0 +1,205 @@
+{
+  "mode": "3d_slam",
+  "base_frame": "base_footprint",
+  "command_topic": "/key_vel",
+  "phases": {
+    "forward": {
+      "completed": true,
+      "sim_s": 3.0,
+      "distance_m": 0.4608,
+      "yaw_change_rad": -0.0384,
+      "tail_speed_mps": 0.1822040403457394,
+      "tail_yaw_speed_rps": 0.004683462746284672,
+      "end": {
+        "x": -0.03948982970931458,
+        "y": -0.5134165006372988,
+        "z": -6.008186774291608e-06,
+        "yaw": -0.038644550552613476
+      }
+    },
+    "reverse": {
+      "completed": true,
+      "sim_s": 3.0,
+      "distance_m": 0.4707,
+      "yaw_change_rad": 0.0209,
+      "tail_speed_mps": 0.1875740895013659,
+      "tail_yaw_speed_rps": 0.00859276916201547,
+      "end": {
+        "x": -0.42684129806105986,
+        "y": -0.5036269326084304,
+        "z": -1.2159411689310033e-05,
+        "yaw": -0.020409256631927032
+      }
+    },
+    "turn": {
+      "completed": true,
+      "sim_s": 3.0,
+      "distance_m": 0.0081,
+      "yaw_change_rad": 0.848,
+      "tail_speed_mps": 0.0022409016457021046,
+      "tail_yaw_speed_rps": 0.3528717312935543,
+      "end": {
+        "x": -0.5215410476034814,
+        "y": -0.5068648366960086,
+        "z": -1.8748830604989492e-05,
+        "yaw": 0.8278426123857455
+      }
+    },
+    "turn_reverse": {
+      "completed": true,
+      "sim_s": 3.0,
+      "distance_m": 0.0042,
+      "yaw_change_rad": -0.8704,
+      "tail_speed_mps": 0.0024123860112086988,
+      "tail_yaw_speed_rps": 0.34262145989172366,
+      "end": {
+        "x": -0.5192764052839627,
+        "y": -0.5037216690045173,
+        "z": -1.358072767464638e-05,
+        "yaw": 0.12050563810294031
+      }
+    },
+    "publisher_loss": {
+      "completed": true,
+      "sim_s": 3.0,
+      "distance_m": 0.0939,
+      "yaw_change_rad": 0.0035,
+      "tail_speed_mps": 7.748732244733742e-09,
+      "tail_yaw_speed_rps": 2.8220496911535164e-09,
+      "end": {
+        "x": -0.1510854349145092,
+        "y": -0.5184577784851944,
+        "z": -8.069712855873603e-08,
+        "yaw": -0.03983640413928699
+      }
+    },
+    "post_reset_idle": {
+      "completed": true,
+      "sim_s": 2.0,
+      "distance_m": 0.0001,
+      "yaw_change_rad": -0.0003,
+      "tail_speed_mps": 1.0958533817637254e-07,
+      "tail_yaw_speed_rps": 5.1462965900577785e-08,
+      "end": {
+        "x": -0.5000935314643808,
+        "y": -0.49998241716174596,
+        "z": -9.039186338023944e-08,
+        "yaw": -0.0002881185137376128
+      }
+    },
+    "post_reset_drive": {
+      "completed": true,
+      "sim_s": 2.0,
+      "distance_m": 0.2788,
+      "yaw_change_rad": -0.0318,
+      "tail_speed_mps": 0.18392314240785473,
+      "tail_yaw_speed_rps": 0.006513141865846041,
+      "end": {
+        "x": -0.22139322376555143,
+        "y": -0.5068087806410554,
+        "z": -1.1953730005446887e-06,
+        "yaw": -0.03206444802231584
+      }
+    }
+  },
+  "checks": {
+    "ready": true,
+    "settled": true,
+    "forward": true,
+    "reverse": true,
+    "turn": true,
+    "turn_reverse": true,
+    "publisher_loss": true,
+    "localization": true,
+    "live_3d_cloud": true,
+    "3d_geometry": true,
+    "reset_service": true,
+    "reset_spawn": true,
+    "reset_stopped": true,
+    "reset_localization": true,
+    "reset_drive_resumes": true,
+    "reset_estimator_tracks_motion": true,
+    "reset_mapping_resumes": true,
+    "monotonic_clock": true
+  },
+  "initial_map_to_world": {
+    "yaw": -6.0598871218551e-05,
+    "x": -0.5001171687433116,
+    "y": -0.49999613302669427
+  },
+  "initial_truth": {
+    "x": -0.5000935336553584,
+    "y": -0.4999824158215025,
+    "z": -7.919653799200774e-08,
+    "yaw": -0.00028810696802338036
+  },
+  "localization_error_m": 0.0007644786522658915,
+  "sensor_messages_during_drive": {
+    "/scan": 105,
+    "/oakd/rgb/image_raw": 105,
+    "/oakd/depth/image_raw": 105,
+    "/cloud_map": 15
+  },
+  "cloud_message_points": [
+    21,
+    287,
+    1782,
+    1854,
+    1858,
+    1901,
+    2166,
+    2343,
+    2551,
+    2720,
+    2845,
+    2846,
+    2846,
+    2846,
+    3268,
+    20,
+    31,
+    562
+  ],
+  "cloud_geometry": {
+    "frame": "map",
+    "sampled_points": 3268,
+    "min_xyz": [
+      -6.5399298667907715,
+      -6.529905319213867,
+      1.4405934810638428
+    ],
+    "max_xyz": [
+      -0.042230963706970215,
+      3.7024636268615723,
+      1.9925823211669922
+    ]
+  },
+  "reset_response": "Simulation reset successfully",
+  "post_reset_map_to_world": {
+    "yaw": 2.9261922955547157e-05,
+    "x": -0.00012215739399640594,
+    "y": 1.1690195304336903e-05
+  },
+  "post_reset_localization_error_m": 0.0,
+  "post_reset_drive_localization_error_m": 0.0007726864311590645,
+  "map_updates_after_reset": 3,
+  "cloud_updates_after_reset": 3,
+  "clock_backward_jumps": 0,
+  "truth_samples": 1495,
+  "sensor_counts": {
+    "/scan": 150,
+    "/oakd/rgb/image_raw": 150,
+    "/oakd/depth/image_raw": 150,
+    "/cloud_map": 18
+  },
+  "scan_geometry": {
+    "frame": "lab_lidar",
+    "samples": 640,
+    "finite": 640,
+    "min_m": 5.482541561126709,
+    "max_m": 8.825923919677734,
+    "range_min": 0.10000000149011612,
+    "range_max": 15.0
+  },
+  "passed": true
+}

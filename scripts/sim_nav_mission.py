@@ -14,8 +14,8 @@ Uses the published /map to choose, from the localized start:
    between robot radius + 0.05 and + 0.30 m), 2-8 m of path from A; it
    must succeed (a second goal in the same run).  With ``--body L W`` the
    0.05-0.30 m is measured from the robot's rectangle at its best heading:
-   a long robot's body can overlap the obstacle at a goal chosen for its
-   radius (Unitree B2 by 0.14 m, generated_hills_legged seed 2, 2026-12-25).
+   when scoring yaw, use the nearer of the two equivalent headings
+   that gave this clearance. Fixed goals keep their specified approach.
 
 Every success is measured against independent simulator truth
 (/odom/ground_truth) after one simulated second of settling.  Prints one
@@ -97,10 +97,8 @@ def along_obstacle_heading(grid, goal, approach_yaw):
     return min(options, key=turn)
 
 
-def body_room(grid, x, y, body):
-    """Free distance (m) around a (length, width) body centred at x, y, at the
-    heading with the most; zero or less where the body overlaps an occupied
-    or unknown cell at every heading."""
+def body_pose_room(grid, x, y, body):
+    """Best signed gap and the corresponding rectangular body axis in radians."""
     data, resolution, ox, oy = grid_arrays(grid)
     reach = int(math.ceil((math.hypot(*body)/2+0.5)/resolution))
     col, row = int((x-ox)/resolution), int((y-oy)/resolution)
@@ -109,16 +107,29 @@ def body_room(grid, x, y, body):
     blocked = ~inside
     blocked[inside] = data[rows[inside], cols[inside]] != 0
     if not blocked.any():
-        return math.inf
+        return math.inf, None
     dx, dy = ox+(cols[blocked]+0.5)*resolution-x, oy+(rows[blocked]+0.5)*resolution-y
-    best = -math.inf
+    best, axis = -math.inf, None
     for yaw in np.radians(np.arange(0, 180, 10)):
         along = np.abs(math.cos(yaw)*dx+math.sin(yaw)*dy)-body[0]/2
         across = np.abs(-math.sin(yaw)*dx+math.cos(yaw)*dy)-body[1]/2
         gap = np.where((along < 0) & (across < 0), np.maximum(along, across),
                        np.hypot(np.maximum(along, 0), np.maximum(across, 0)))
-        best = max(best, float(gap.min())-resolution/2)
-    return best
+        room = float(gap.min()) - resolution/2
+        if room > best:
+            best, axis = room, float(yaw)
+    return best, axis
+
+
+def body_room(grid, x, y, body):
+    """Best signed clearance over all sampled headings, in metres."""
+    return body_pose_room(grid, x, y, body)[0]
+
+
+def body_goal_heading(axis, approach):
+    """Face along the measured free axis with the smaller turn from the approach."""
+    yaw = axis if math.cos(axis - approach) >= 0 else axis + math.pi
+    return math.atan2(math.sin(yaw), math.cos(yaw))
 
 
 def choose_goals(grid, start, robot_radius, rng, body=None):
@@ -166,7 +177,7 @@ def choose_goals(grid, start, robot_radius, rng, body=None):
         reach = math.hypot(*body)/2+0.30
         bys, bxs = np.nonzero(passable & (clearance <= reach+resolution) & (from_a >= 2.0) & (from_a <= 8.0))
         for k in rng.permutation(len(bys)):
-            room = body_room(grid, ox+(bxs[k]+0.5)*resolution, oy+(bys[k]+0.5)*resolution, body)
+            room, axis = body_pose_room(grid, ox+(bxs[k]+0.5)*resolution, oy+(bys[k]+0.5)*resolution, body)
             if 0.05 < room <= 0.30:
                 break
         else:
@@ -176,6 +187,7 @@ def choose_goals(grid, start, robot_radius, rng, body=None):
                   clearance_m=float(clearance[bys[k], bxs[k]]))
     if body is not None:
         goal_b['body_room_m'] = room
+        goal_b['body_axis_rad'] = axis
     return goal_a, goal_b, None
 
 
@@ -389,6 +401,12 @@ def main(argv=None):
             # Heading not scored: arrive parallel to the obstacle edge.
             yaw_b = along_obstacle_heading(node.map, goal_b, yaw_b)
             report['goal_b']['heading'] = 'along obstacle edge'
+        elif 'body_axis_rad' in goal_b:
+            # Fetch seed 1 fit at 90 degrees but the approach bearing
+            # (129 degrees) put the extended arm through the wall.
+            yaw_b = body_goal_heading(goal_b['body_axis_rad'], yaw_b)
+            report['goal_b']['heading'] = 'best body clearance'
+        report['goal_b']['requested_yaw_rad'] = yaw_b
         report['steps']['near_obstacle_b'] = accept(
             run_goal(node, goal_b, yaw_b, args.timeout, args.base), goal_b, yaw_b)
     else:

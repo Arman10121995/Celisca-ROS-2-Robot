@@ -239,6 +239,25 @@ def test_live_alignment_checks_distinct_samples_and_refuses_remaining_offset(pic
         assert check('align_grasp', t) is None
     assert check('align_grasp', 18.4)['passed']
     node._plan_grasp_alignment.assert_called_once()
+    # Run 16 lost the sample window on a 0.010006 rad/s frame
+    # before one simulated second. Rebuild all five samples.
+    task = dict(object='payload', table='pickup', pose_source='truth')
+    node._sim_seconds = Mock(side_effect=[30., 30.6, 31., 31.1, 31.2, 31.3, 31.4])
+    assert check('down_to_grasp', 20.) is None
+    node.base_twist = (0., .010006)
+    assert check('down_to_grasp', 25.) is None
+    assert not task['grasp_alignment_samples']
+    node.base_twist = (0., 0.)
+    for t in (27., 27.1, 27.2, 27.3):
+        assert check('down_to_grasp', t) is None
+    assert check('down_to_grasp', 27.4)['passed']
+
+    task = dict(object='payload', table='pickup', pose_source='truth')
+    node._sim_seconds = Mock(return_value=32.)
+    node.base_twist = (0., .011)
+    assert check('down_to_grasp', 28.) is None
+    assert not check('down_to_grasp', 69.)['passed']
+
 
 
 def test_pick_place_uses_authored_collision_pose_from_measured_model_pose(pick_place, tmp_path):

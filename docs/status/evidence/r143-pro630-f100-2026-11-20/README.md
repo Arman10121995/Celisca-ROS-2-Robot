@@ -1705,3 +1705,28 @@ actual rate before comparing attempts. The default remains 1000 Hz.
 at timeout, beyond the 4 second window. Closure was correctly withheld.
 This leaves lift retention at 2000 Hz unmeasured. Inspect the cadence of
 paired tool and object feedback before changing the controller.
+
+### December 31 can closure at 2000 Hz
+
+[Run 15](gazebo-display-can15-2026-12-31.json) reduced the measured
+horizontal alignment error from 3.57 to 1.21 mm, within the 1.25 mm
+limit. The arm entered the close stage at 341.52 wall seconds and timed
+out at 461.70. The final controller message reported left and right loads
+of 0.144 and 0.107 N, well below the 1.65 N pre-lift requirement. No lift
+was attempted. All 103 manipulation tests had passed before this run.
+
+Run 16 returns to the 1000 Hz baseline. Once both pads touch, the command
+now advances 1–4 mrad per new, fresh contact frame according to the weaker
+pad's shortfall from the target load. The independent preload, drift,
+deflection and contact-loss checks remain active.
+
+### January 2 alignment timeout
+
+[Run 16](gazebo-display-can16-2027-01-02.json) at 1000 Hz stopped before
+closure. At the final check the base was turning at 0.010006 rad/s, just
+over the 0.01 limit. The five-sample window cleared while still in the first
+simulated second. This changed the deadline from simulated to wall time.
+The follow-up retains the simulated deadline while observations are fresh
+and the base is moving. It still clears the window, requires five stable
+pairs and stops after 40 wall seconds even if the simulator stalls.
+The 105 tests before run 16 did not measure the new grip under load.
