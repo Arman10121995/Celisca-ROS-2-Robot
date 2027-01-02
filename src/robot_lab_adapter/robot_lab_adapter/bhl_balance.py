@@ -177,6 +177,14 @@ NOMINAL_STANDING_POSE: Dict[str, float] = {
 STANCE_PD_LEGS: Tuple[float, float] = (120.0, 4.0)   # (Kp, Kd) N.m/rad
 STANCE_PD_ARMS: Tuple[float, float] = (60.0, 2.0)    # (Kp, Kd) N.m/rad
 
+#: Gains of the walking controller while it holds the robot and ramps it to
+#: the policy's pose. It closes this loop over ROS, where the measurement is
+#: a few milliseconds old: with the damping above the legs sway from about
+#: 4 ms on, and the policy then takes over a swaying robot (1 of 17 live
+#: starts fell). Evidence: r53-bhl-start-sway-2027-01-02.
+START_PD_LEGS: Tuple[float, float] = (90.0, 2.0)     # (Kp, Kd) N.m/rad
+START_PD_ARMS: Tuple[float, float] = (45.0, 1.0)     # (Kp, Kd) N.m/rad
+
 #: Ankle-roll modulation per rad of body roll (both legs, SAME sign - the
 #: BHL ankle-roll axes are parallel (+X/+X), so differential commands
 #: cancel and produce no net roll moment; see balance_targets).

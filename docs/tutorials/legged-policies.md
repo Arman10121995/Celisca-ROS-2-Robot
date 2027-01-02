@@ -406,7 +406,8 @@ Drive it from the GUI Drive panel or on `/key_vel`.
 Measured in MuJoCo (2026-12-23): it held ±0.3 rad/s turns for 60 s and three 0.25 m/s
 walks for 40 s. It fell once in 17 walk starts, curves left by about 0.05 rad/s on a straight
 walk, and barely moves backwards. Use `bhl_policy_dir:=vendor` if you need reverse.
-[Receipt](../status/evidence/r53-bhl-fork-policy-2026-12-23/README.md).
+[Receipt](../status/evidence/r53-bhl-fork-policy-2026-12-23/README.md). Since 2027-01-02 softer start
+gains should prevent that fall; [the live round is pending](../status/evidence/r53-bhl-start-sway-2027-01-02/README.md).
 
 ## MuJoCo Playground robots (MuJoCo, Display)
 

@@ -47,8 +47,9 @@ rclpy = pytest.importorskip("rclpy", reason="live-graph test needs a sourced ROS
 from rclpy.executors import SingleThreadedExecutor  # noqa: E402
 from rclpy.qos import QoSProfile, ReliabilityPolicy  # noqa: E402
 
-from robot_lab_adapter.bhl_balance import BHL_JOINT_NAMES, EFFORT_LIMIT  # noqa: E402
-from robot_lab_adapter.bhl_policy import load_policy_config  # noqa: E402
+from robot_lab_adapter.bhl_balance import (  # noqa: E402
+    BHL_JOINT_NAMES, EFFORT_LIMIT, START_PD_ARMS, START_PD_LEGS)
+from robot_lab_adapter.bhl_policy import StartupSettle, load_policy_config  # noqa: E402
 
 pytestmark = pytest.mark.integration
 
@@ -320,7 +321,7 @@ def test_settle_ramp_servo_uses_stance_gains_with_tilt_feedback(
     pose ramp: the checkpoint policy PD (kp=20/10, kd=2) gives an ankle
     restoring stiffness (~40 N.m/rad) far below the gravity topple stiffness
     (~71 N.m/rad) and has no tilt feedback at all. The ramp must instead use
-    the balance core's stance PD (120/4 legs, 60/2 arms) plus the
+    the balance core's start PD (90/2 legs, 45/1 arms) plus the
     ankle-strategy correction on the blended ramp targets, so a growing tilt
     produces growing righting effort instead of a blind joint-space pull.
     """
@@ -335,12 +336,12 @@ def test_settle_ramp_servo_uses_stance_gains_with_tilt_feedback(
     published = []
     monkeypatch.setattr(node, "_publish", published.append)
 
-    # Level body: stance PD on the ramp blend, far harder than kp=20.
+    # Level body: start PD on the ramp blend, far harder than kp=20.
     node._on_effort_timer()
     level = published[-1]
     knee = BHL_JOINT_NAMES.index("leg_left_knee_pitch_joint")
     default_knee = node._controller.config.hold_pose()["leg_left_knee_pitch_joint"]
-    raw = 120.0 * 0.5 * default_knee  # stance Kp on the halfway blend
+    raw = START_PD_LEGS[0] * 0.5 * default_knee  # start Kp on the halfway blend
     assert level[knee] == pytest.approx(
         max(-EFFORT_LIMIT, min(EFFORT_LIMIT, raw)), abs=1e-9)
     assert abs(level[knee]) > 2.0  # the checkpoint kp=20 would give 2.0 N.m
@@ -376,9 +377,28 @@ def test_settle_ramp_servo_uses_stance_gains_with_tilt_feedback(
 
 
 
+def test_start_gains_also_hold_between_the_command_and_the_ramp(effort_graph, monkeypatch):
+    """The ramp starts with the next 25 Hz decision, up to ten efforts after the command."""
+    node = effort_graph.controller
+    node._commanded = True
+    node._targets = {j: .01 for j in BHL_JOINT_NAMES}
+    node._measured_positions = {j: 0.0 for j in BHL_JOINT_NAMES}
+    node._measured_velocities = {j: .1 for j in BHL_JOINT_NAMES}
+    published = []
+    monkeypatch.setattr(node, "_publish", published.append)
+    node._settle = StartupSettle(node._targets, 2.0)
+    node._on_effort_timer()
+    knee = BHL_JOINT_NAMES.index("leg_left_knee_pitch_joint")
+    elbow = BHL_JOINT_NAMES.index("arm_left_elbow_pitch_joint")
+    for joint, (kp, kd) in ((knee, START_PD_LEGS), (elbow, START_PD_ARMS)):
+        assert published[-1][joint] == pytest.approx(kp * .01 - kd * .1)
+
+
 def test_effort_servo_uses_checkpoint_gains_and_fresh_state(effort_graph, monkeypatch):
     node = effort_graph.controller
     node._commanded = True
+    node._settle.start({j: 0.0 for j in BHL_JOINT_NAMES})
+    node._settle.finish()
     node._targets = {j: .1 for j in BHL_JOINT_NAMES}
     node._measured_positions = {j: 0.0 for j in BHL_JOINT_NAMES}
     node._measured_velocities = {j: .1 for j in BHL_JOINT_NAMES}
@@ -438,6 +458,8 @@ def test_recoil_torque_filter_wiring_is_opt_in_and_resets_on_stop():
         assert "Recoil torque EMA" in on._filter_note()
 
         on._commanded = True
+        on._settle.start({j: 0.0 for j in BHL_JOINT_NAMES})
+        on._settle.finish()
         on._targets = {j: 0.1 for j in BHL_JOINT_NAMES}
         on._measured_positions = {j: 0.0 for j in BHL_JOINT_NAMES}
         on._measured_velocities = {j: 0.0 for j in BHL_JOINT_NAMES}

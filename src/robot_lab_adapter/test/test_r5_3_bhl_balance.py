@@ -58,6 +58,7 @@ from robot_lab_adapter.bhl_balance import (  # noqa: E402
     STANCE_DURATION_SECONDS,
     STANCE_PD_ARMS,
     STANCE_PD_LEGS,
+    START_PD_LEGS,
     TILT_FALL_RAD,
     TILT_WARN_RAD,
     TOPPLE_STIFFNESS_NM_PER_RAD,
@@ -269,6 +270,10 @@ class TestAnkleStrategy:
             2 * STANCE_PD_LEGS[0] * ANKLE_BALANCE_K_PITCH
         )
         assert ankle_stiffness >= (
+            ANKLE_STIFFNESS_MARGIN * TOPPLE_STIFFNESS_NM_PER_RAD
+        )
+        # The walking controller's softer start gains keep the same margin.
+        assert 2 * START_PD_LEGS[0] * ANKLE_BALANCE_K_PITCH >= (
             ANKLE_STIFFNESS_MARGIN * TOPPLE_STIFFNESS_NM_PER_RAD
         )
         # And the roll channel must match (same K, same axes geometry).

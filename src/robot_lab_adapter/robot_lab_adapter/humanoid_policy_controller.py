@@ -46,7 +46,7 @@ biped is the startup transient that toppled the earlier probes (evidence
 ``r53-bhl-actuation-2026-09-16``). On the first ``cmd_vel`` the node ramps
 from the measured pose to the default pose over ``settle_duration_s``
 (default 2 s, bounded), then hands over to the policy. The ramp itself is
-*stabilized*: it is servoed with the stance PD gains and the ankle-strategy
+*stabilized*: it is servoed with the start PD gains and the ankle-strategy
 tilt feedback from the balance core (:func:`bhl_balance.balance_targets`
 applied to the ramp blend), because the checkpoint policy gains are
 statically unstable for a standing biped (restoring stiffness
@@ -76,6 +76,8 @@ from robot_lab_adapter.bhl_balance import (
     BHL_JOINT_NAMES,
     BALANCE_RATE_HZ,
     EFFORT_LIMIT,
+    START_PD_ARMS,
+    START_PD_LEGS,
     TILT_FALL_RAD,
     BodyState,
     balance_targets,
@@ -373,21 +375,21 @@ class HumanoidPolicyController(Node):
             self._reset_effort_filters()
             self._publish([0.0] * len(BHL_JOINT_NAMES))
             return
-        if not self._commanded or (
-                self._settle.active and not self._settle.settled):
+        if not self._commanded or not self._settle.settled:
             # Settle/hold phase: the checkpoint policy gains are statically
             # unstable for a standing biped (restoring stiffness
             # 2 * kp * ankle_k ~= 40 N.m/rad against the ~71 N.m/rad gravity
             # topple stiffness), which is what toppled the first live
             # policy-servo run during the joint-space ramp (evidence
             # ``r53-live-policy-servo-2026-09-22``). The ramp is servoed with
-            # the stance PD + ankle-strategy gains the balance core was
-            # plant-swept with instead (docs/status/evidence/
-            # r53-bhl-ankle-fix-2026-09-17): tilt feedback stabilizes the
-            # bend-down, and the harder stance gains exceed topple stiffness.
+            # the start gains and the ankle strategy of the balance core
+            # instead (docs/status/evidence/r53-bhl-ankle-fix-2026-09-17):
+            # tilt feedback stabilizes the bend-down, and the harder gains
+            # exceed topple stiffness.
             stance = balance_targets(self._targets, self._body_state())
             efforts = pd_effort_command(
-                stance, self._measured_positions, self._measured_velocities)
+                stance, self._measured_positions, self._measured_velocities,
+                START_PD_LEGS, START_PD_ARMS)
             values = [efforts[j] for j in BHL_JOINT_NAMES]
             self._publish(self._filter_efforts(values))
             return
@@ -436,5 +438,3 @@ def main(args=None) -> None:
 
 if __name__ == "__main__":
     main()
-
-

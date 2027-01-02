@@ -457,8 +457,12 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **Done 2026-12-23 (implemented, experimental):** the default is now a published
   fine-tune (`f3_v1` of promaaa/firefighter-robot, MIT) with a yaw servo and a
   forward scale. ±0.3 rad/s turns hold for 60 s and 0.25 m/s walks for 40 s (3/3).
-  Open: one fall in 17 walk starts, cause not found; reverse barely moves
+  Open: one fall in 17 walk starts; reverse barely moves
   ([receipt](docs/status/evidence/r53-bhl-fork-policy-2026-12-23/README.md)).
+- **Walk start, 2027-01-02 (implemented, experimental; live round queued):** offline, the gains that hold the robot
+  before the policy takes over make the legs sway when joint states arrive a few milliseconds late. The controller now
+  starts with softer gains: 1 fall in 50 offline starts instead of 23. Forty-six live runs decide whether they stay
+  ([cause and rules](docs/status/evidence/r53-bhl-start-sway-2027-01-02/README.md)).
 - **Earlier plan (retraining, no longer needed for the done-when):** retrain the BHL policy in the target domain.
   Add BHL to `legged_training.py` with its observation/action/PD contract,
   then train `walk` and `turn_in_place`. Not done on 2026-11-14: BHL has no

@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+January 2 Claude: **R5.3 The Berkeley Humanoid Lite starts to walk with softer holding gains; the live round is queued.** One of 17 walk starts
+fell in December without a known cause. Offline, the gains that hold the robot before the policy takes over make its legs sway when joint states
+arrive a few milliseconds late, and the policy cannot always catch that. With delays of 0 to 5 ms, 23 of 50 offline starts fell before and 1 of 50
+now. Forty live starts and six turns [decide whether the new gains stay](evidence/r53-bhl-start-sway-2027-01-02/README.md).
+
 January 2 Claude: **R5.7 The 2F-140 now carries parts upright and without sudden starts; the rounds are queued.** Two causes were found for the
 boxes and arches it puts down askew on PyBullet. On detours the planner leaned the hand by 21 to 23 degrees, and at a sudden start a box turns
 7 degrees in its narrow grip. The hand now leans at most 5 degrees and the loaded moves speed up over half a second. Sixteen cases, six of them on the
