@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+January 2 Claude: **R12/V4 The B2 keeps its walking speed; 23 of 24 missions pass with it.** With 0.6 instead of 0.5 m/s, 21 pass
+([results](evidence/r12-b2-walking-speed-2027-01-02/README.md#results)). The faster command cures the one miss, where the robot stood still on a gentle downhill
+slope. But the B2 cannot turn faster than about 0.95 rad/s, so it walks wider circles, missed two goals by 3 cm or less and fell once while
+circling a third. All 12 hill missions on MuJoCo and Isaac pass at the present speed. The next B2 training works on slow commands.
+
 January 2 Claude: **R10.3 formations of three and four drones can now form.** An offline simulation of the aerial swarm showed two faults.
 From the automatic spawn positions, three or four drones had to change places and blocked each other for good. After the loss of one drone
 (`loss_policy: replan`), the others never reached their new slots, which lay too close to the lost drone. Each drone now takes the slot that

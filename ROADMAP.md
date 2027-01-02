@@ -2042,7 +2042,9 @@ turns](docs/status/evidence/r12-g1-goal-hold-2027-01-01/README.md#results), and 
 launch: 23 of the 26 hill missions pass with it, 24 before. **January 2:** the Go2 and the A1 now walk straight, also sideways, to a goal
 they would pass on one side; [36 of 37 hill missions pass instead of 31](docs/status/evidence/r12-sidestep-2027-01-01/README.md#results).
 The missed one is an A1 route too close to a block, which the next A1 round addresses. At 0.4 m/s the B2 walks 0.26–0.30 m/s on
-the flat and stood still down a 20° plane; at the 0.5 m/s of its missions it walks about 0.4 m/s.
+the flat and stood still down a 20° plane; at the 0.5 m/s of its missions it walks about 0.4 m/s. It keeps that speed:
+[23 of 24 missions pass](docs/status/evidence/r12-b2-walking-speed-2027-01-02/README.md#results), at 0.6 m/s 21, because its tightest circle grows
+with the speed.
 
 - **State:** partial · **Priority:** I13
 - **Have:**
