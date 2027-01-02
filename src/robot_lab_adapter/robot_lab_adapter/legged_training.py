@@ -510,7 +510,7 @@ class LeggedTrainingEnv:
     def __init__(self, robot, task='walk', num_envs=256, seed=0, threads=None, episode_s=20.0,
                  model_xml=None, randomization: Optional[Randomization] = None, terrain='flat',
                  roughness=0.03, obs_noise=0.0, latency_s=0.0, height_scan=False,
-                 riser_start=RISER_START_FRACTION, slope_deg=25.0, physics='mujoco', sticking_contacts=False):
+                 riser_start=RISER_START_FRACTION, slope_deg=25.0, physics='mujoco', sticking_contacts=False, history=1):
         import mujoco
         self.mujoco = mujoco
         self.robot = robot
@@ -612,7 +612,13 @@ class LeggedTrainingEnv:
         self.height_scan = bool(height_scan)
         self.riser_start = float(riser_start)
         self.scan_points = len(height_scan_points()) if self.height_scan else 0
-        self.obs_dim = 3 + 3 + 3 + 3 * c.num_dofs + self.scan_points + (4 if self.task.gait_hz else 0)
+        self.frame_dim = 3 + 3 + 3 + 3 * c.num_dofs + self.scan_points + (4 if self.task.gait_hz else 0)
+        # The policy observes the last `history` observations, newest first, so a policy that
+        # observes one can be widened. A new episode starts with its first one repeated.
+        self.history = int(history)
+        if self.history < 1 or (self.history > 1 and self.height_scan):
+            raise ValueError('history must be at least 1, and 1 with a height scan')
+        self.obs_dim = self.frame_dim * self.history
         if self.task.gait_hz and self.num_feet != 2:
             raise ValueError('The gait clock is for robots with two feet, not %d' % self.num_feet)
         self.act_dim = c.num_dofs
@@ -625,6 +631,8 @@ class LeggedTrainingEnv:
         self.latency = np.zeros(n, dtype=np.int64)
         self.last_targets = np.tile(np.where(self.wheels, 0.0, c.default_dof_pos), (n, 1))
         self.episode_step = np.zeros(n, dtype=np.int64)
+        self.frames = np.zeros((n, self.history, self.frame_dim), dtype=np.float32)
+        self.first_frame = np.ones(n, dtype=bool)
         self.feet_air = np.zeros((n, self.num_feet))
         self.last_foot_velocity = np.zeros((n, self.num_feet, 3))
         self.feet_contact = np.zeros((n, self.num_feet))
@@ -839,6 +847,7 @@ class LeggedTrainingEnv:
         if self.max_latency_substeps:
             self.latency[index] = self.rng.integers(0, self.max_latency_substeps + 1, size=len(index))
         self.episode_step[index] = 0
+        self.first_frame[index] = True
         self.feet_air[index] = 0.0
         self.last_foot_velocity[index] = 0.0
         self.feet_contact[index] = 0.0
@@ -853,6 +862,7 @@ class LeggedTrainingEnv:
 
     # --- observation --------------------------------------------------------
     def observations(self):
+        """The policy's input. With a history, call it once per policy step."""
         c = self.contract
         qpos, qvel = self._split(self.state)
         quat = qpos[:, 3:7]
@@ -872,8 +882,19 @@ class LeggedTrainingEnv:
             terms.append(self.scan_observation(qpos))
         if self.task.gait_hz:
             terms.append(gait_phase(self.clock, self.commands))
-        obs = np.concatenate(terms, axis=1)
-        return np.clip(obs, -c.clip_obs, c.clip_obs).astype(np.float32)
+        obs = np.clip(np.concatenate(terms, axis=1), -c.clip_obs, c.clip_obs).astype(np.float32)
+        if self.history == 1:
+            return obs
+        self.frames = np.roll(self.frames, 1, axis=1)
+        self.frames[:, 0] = obs
+        self.frames[self.first_frame] = obs[self.first_frame, None]
+        self.first_frame[:] = False
+        return self.frames.reshape(self.num_envs, -1)
+
+    def true_speed(self):
+        """The base's linear velocity in its own frame (m/s), which the policy does not observe."""
+        qpos, qvel = self._split(self.state)
+        return _quat_rotate_inverse(qpos[:, 3:7], qvel[:, 0:3]).astype(np.float32)
 
     def scan_heights(self, qpos):
         """Base height above the terrain at each scan point, per environment (m)."""
@@ -1051,7 +1072,7 @@ class LeggedTrainingEnv:
         return np.clip(torque, -c.torque_limits, c.torque_limits)
 
 
-def policy_config(contract, robot_key, variant, height_scan=False, gait_hz=0.0):
+def policy_config(contract, robot_key, variant, height_scan=False, gait_hz=0.0, history=1):
     """config.yaml section (rl_sar layout) for a policy trained here."""
     c = contract
     vec = lambda values: [float(v) for v in values]  # noqa: E731
@@ -1062,8 +1083,10 @@ def policy_config(contract, robot_key, variant, height_scan=False, gait_hz=0.0):
     if gait_hz:
         observations, size = observations + ['phase'], size + 4
         extra['gait_hz'] = float(gait_hz)
+    if history > 1:
+        extra['observations_history_fill'] = 'first'
     return {robot_key + '/' + variant: dict(
-        model_name='policy.onnx', num_observations=size, observations=observations, **extra, observations_history=[],
+        model_name='policy.onnx', num_observations=size, observations=observations, **extra, observations_history=list(range(history)) if history > 1 else [],
         observations_history_priority='time', default_commands=[0.0, 0.0, 0.0],
         clip_obs=float(c.clip_obs), clip_actions_lower=vec(c.clip_actions_lower),
         clip_actions_upper=vec(c.clip_actions_upper), rl_kp=vec(c.rl_kp), rl_kd=vec(c.rl_kd),

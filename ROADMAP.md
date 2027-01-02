@@ -2090,7 +2090,8 @@ with the speed.
     [checks climbing](docs/status/evidence/r12-uphill-2027-01-02/README.md) before missions.
     [The sixth run](docs/status/evidence/r12-b2-balanced-gait-2027-01-02/README.md) has a third of the gait reward and
     climbs, but it stamps, because `--soft-landing` measured the foot speed along the shin. Not adopted. The sensor is corrected
-    and the [seventh run](docs/status/evidence/r12-b2-world-landing-2027-01-02/README.md) is queued.
+    and the [seventh run](docs/status/evidence/r12-b2-world-landing-2027-01-02/README.md) lands softly and meets all seven
+    training rules. Its 48 missions against the deployed policy are queued.
   - Quieter robots (2026-12-26): `--quiet-share`, for policies that stand still without the training
     noise. It did not cure this in the one run that used it (B2 r3).
   - [Guide](docs/tutorials/legged-policy-training.md).

@@ -27,9 +27,9 @@ from robot_lab_adapter.ppo import PPO, ActorCritic, export_onnx  # noqa: E402
 POLICY_ROOT = pkg / 'policies' / 'rl_sar'
 
 
-def _trained_model(obs_dim, act_dim, seed=0):
+def _trained_model(obs_dim, act_dim, seed=0, critic_extra=0):
     torch.manual_seed(seed)
-    model = ActorCritic(obs_dim, act_dim, hidden=(32, 16))
+    model = ActorCritic(obs_dim, act_dim, hidden=(32, 16), critic_extra=critic_extra)
     with torch.no_grad():
         model.norm.update(torch.randn(500, obs_dim) * 3.0 + 1.5)
     return model
@@ -130,12 +130,12 @@ def test_quat_rotate_inverse_matches_a_yawed_body():
     np.testing.assert_allclose(body, [np.cos(yaw), -np.sin(yaw), 0.0], atol=1e-12)
 
 
-def _export(tmp_path, robot, obs_dim, act_dim=12):
+def _export(tmp_path, robot, obs_dim, act_dim=12, critic_extra=0, **settings):
     """A checkpoint shaped like legged_train writes, exported to a policy directory."""
     from robot_lab_adapter.legged_train import export_policy
-    model = _trained_model(obs_dim, act_dim)
+    model = _trained_model(obs_dim, act_dim, critic_extra=critic_extra)
     run = dict(robot=robot, task='walk', obs_dim=obs_dim, act_dim=act_dim, hidden=[32, 16], name='unit',
-               revision='test')
+               revision='test', **settings)
     checkpoint = tmp_path / 'latest.pt'
     torch.save(dict(model=model.state_dict(), run=run, iteration=3, environment_steps=96), checkpoint)
     return model, export_policy(checkpoint, tmp_path / 'policy')
@@ -532,6 +532,108 @@ def test_a_blind_checkpoint_widens_with_zero_weights_on_the_new_inputs(tmp_path,
     assert torch.allclose(same, widened, atol=1e-6)
     with pytest.raises(RuntimeError):
         PPO(14, 3, 2, 4, hidden=(8, 8)).load(tmp_path / 'blind.pt')       # widening is explicit
+
+
+def test_a_checkpoint_widens_to_a_history_and_a_critic_that_sees_the_speed(tmp_path):
+    old = PPO(5, 2, 2, 4, hidden=(8, 8))
+    with torch.no_grad():
+        old.model.norm.update(torch.randn(50, 5) * 2 + 1)
+    old.save(tmp_path / 'old.pt')
+    new = PPO(15, 2, 2, 4, hidden=(8, 8), critic_extra=3)
+    new.load(tmp_path / 'old.pt', widen=True, history=3)
+    obs, earlier, speed = torch.randn(4, 5), torch.randn(4, 10) * 3, torch.randn(4, 3)
+    wide = torch.cat([obs, earlier], dim=1)
+    with torch.no_grad():
+        assert torch.allclose(old.model.distribution(obs).mean, new.model.distribution(wide).mean, atol=1e-6)
+        assert torch.allclose(old.model.value(obs), new.model.value(wide, speed), atol=1e-6)
+    assert torch.equal(new.model.norm.mean, old.model.norm.mean.repeat(3))
+    new.save(tmp_path / 'new.pt')
+    again = PPO(15, 2, 2, 4, hidden=(8, 8), critic_extra=3)
+    again.load(tmp_path / 'new.pt', widen=True, history=3)      # nothing to widen any more
+    for a, b in zip(new.model.state_dict().values(), again.model.state_dict().values()):
+        assert torch.equal(a, b)
+
+
+def test_the_critic_learns_from_the_speed_and_the_policy_does_not_see_it():
+    """The return depends on nothing but the extra input here."""
+    def value_loss(critic_extra):
+        torch.manual_seed(0)
+        agent = PPO(4, 2, 32, 5, hidden=(16, 16), gamma=0., entropy=0., critic_extra=critic_extra,
+                    mirror=(np.array([1, 0, 3, 2]), np.ones(4), np.array([1, 0]), np.ones(2)),
+                    mirror_samples=True, mirror_extra=(1., -1., 1.))
+        rng = np.random.default_rng(0)
+        draw = lambda width: rng.normal(size=(32, width)).astype(np.float32)  # noqa: E731
+        for _ in range(60):
+            for _ in range(5):
+                obs, speed = draw(4), draw(3)
+                agent.act(obs, speed if critic_extra else None)
+                agent.record(3 * speed[:, 0], np.zeros(32, bool), np.zeros(32, bool))
+            stats = agent.update(draw(4), draw(3) if critic_extra else None)
+        return stats['value_loss']
+    assert value_loss(3) < .2 * value_loss(0)
+    with pytest.raises(ValueError, match='extra inputs'):
+        PPO(4, 2, 2, 4, critic_extra=3, mirror_samples=True,
+            mirror=(np.arange(4), np.ones(4), np.arange(2), np.ones(2)))
+
+
+def test_a_history_starts_with_the_first_observation_and_runs_newest_first():
+    from robot_lab_adapter.legged_symmetry import mirror_map
+    env = _env('unitree_go2', 'walk', history=3)
+    size = env.frame_dim
+    first = env.reset_all()
+    assert first.shape == (2, env.obs_dim) and env.obs_dim == 3 * size
+    for k in range(1, 3):
+        np.testing.assert_array_equal(first[:, k * size:(k + 1) * size], first[:, :size])
+    second = env.step(np.full((2, env.act_dim), .3))[0]
+    np.testing.assert_array_equal(second[:, size:], first[:, :2 * size])
+    env._reset(np.array([1]))                         # robot 1 starts again, robot 0 goes on
+    third = env.observations()
+    np.testing.assert_array_equal(third[0, size:], second[0, :2 * size])
+    np.testing.assert_array_equal(third[1].reshape(3, size), np.repeat(third[1:, :size], 3, axis=0))
+    single = mirror_map(_env('unitree_go2', 'walk'))
+    index, sign, _, _ = mirror_map(env)
+    for k in range(3):
+        np.testing.assert_array_equal(index[k * size:(k + 1) * size], single[0] + k * size)
+        np.testing.assert_array_equal(sign[k * size:(k + 1) * size], single[1])
+    with pytest.raises(ValueError, match='history'):
+        _env('unitree_go2', 'walk', terrain='rough', height_scan=True, history=2)
+
+
+def test_the_true_speed_is_the_base_frames():
+    env = _env('unitree_go2', 'walk')
+    env.reset_all()
+    qpos, qvel = env._split(env.state)
+    qpos[:, 3:7] = [np.sqrt(.5), 0, 0, np.sqrt(.5)]    # a quarter turn to the left
+    qvel[:, 0:3] = [0., .5, .1]
+    np.testing.assert_allclose(env.true_speed(), [[.5, 0., .1]] * 2, atol=1e-6)
+
+
+def test_a_policy_with_a_history_runs_as_it_was_trained(tmp_path):
+    """The deployed policy sees exactly the trainer's observations, and its speed input stays behind."""
+    pytest.importorskip('onnxruntime')
+    from robot_lab_adapter.legged_policy import LeggedPolicy, LeggedState, PolicyContract
+    env = _env('asset_val_description_valkyrie_sim', 'walk', history=4)
+    model, policy_dir = _export(tmp_path, 'asset_val_description_valkyrie_sim', env.obs_dim, env.act_dim, critic_extra=3,
+                                history=4, critic_velocity=True, gait_hz=env.task.gait_hz)
+    contract = PolicyContract.load(policy_dir)
+    assert contract.source['input_width'] == env.obs_dim and contract.num_observations == env.frame_dim
+    policy = LeggedPolicy(contract, model_path=str(policy_dir / 'policy.onnx'))
+    policy.reset()
+    obs = env.reset_all()
+    env.clock[:] = 0.
+    command = (.4, .1, -.2)
+    env.commands[:] = command
+    env.first_frame[:] = True
+    obs = env.observations()
+    for _ in range(6):
+        qpos, qvel = env._split(env.state)
+        state = LeggedState(dict(zip(env.names, qpos[0, env.qpos_index])),
+                            dict(zip(env.names, qvel[0, env.qvel_index])), qpos[0, 3:7], qvel[0, 3:6])
+        policy.step(state, command)
+        with torch.no_grad():
+            expected = model.distribution(torch.as_tensor(obs)).mean[0].numpy()
+        np.testing.assert_allclose(policy.actions, np.clip(expected, contract.clip_actions_lower, contract.clip_actions_upper), atol=2e-4)
+        obs = env.step(np.repeat(policy.actions[None, :], 2, axis=0))[0]
 
 
 def test_stairs_env_observes_the_step_ahead(go2_env):

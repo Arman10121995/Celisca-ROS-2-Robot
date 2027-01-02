@@ -48,11 +48,14 @@ def mlp(sizes):
 
 
 class ActorCritic(nn.Module):
-    def __init__(self, obs_dim, act_dim, hidden=(512, 256, 128), init_std=1.0):
+    """``critic_extra``: inputs that only the critic gets, such as the robot's true speed."""
+
+    def __init__(self, obs_dim, act_dim, hidden=(512, 256, 128), init_std=1.0, critic_extra=0):
         super().__init__()
         self.norm = RunningNorm(obs_dim)
         self.actor = mlp([obs_dim, *hidden, act_dim])
-        self.critic = mlp([obs_dim, *hidden, 1])
+        self.critic = mlp([obs_dim + critic_extra, *hidden, 1])
+        self.norm_extra = RunningNorm(critic_extra) if critic_extra else None
         self.log_std = nn.Parameter(torch.full((act_dim,), float(np.log(init_std))))
 
     def distribution(self, obs, noise_scale=None):
@@ -60,14 +63,17 @@ class ActorCritic(nn.Module):
         std = self.log_std.exp().expand_as(mean)
         return torch.distributions.Normal(mean, std if noise_scale is None else std * noise_scale)
 
-    def value(self, obs):
-        return self.critic(self.norm(obs)).squeeze(-1)
+    def value(self, obs, extra=None):
+        inputs = self.norm(obs)
+        if self.norm_extra is not None:
+            inputs = torch.cat([inputs, self.norm_extra(extra)], dim=-1)
+        return self.critic(inputs).squeeze(-1)
 
     @torch.no_grad()
-    def act(self, obs, deterministic=False):
+    def act(self, obs, deterministic=False, extra=None):
         dist = self.distribution(obs)
         action = dist.mean if deterministic else dist.sample()
-        return action, dist.log_prob(action).sum(-1), self.value(obs)
+        return action, dist.log_prob(action).sum(-1), self.value(obs, extra)
 
 
 # A mirrored sample whose action the present policy takes less than e^-3 times as often as
@@ -80,7 +86,7 @@ class PPO:
                  gamma=0.99, lam=0.95, clip=0.2, epochs=5, minibatches=4, entropy=0.01,
                  value_coef=1.0, max_grad_norm=1.0, desired_kl=0.01, hidden=(512, 256, 128),
                  normalize=True, init_std=1.0, mirror=None, mirror_samples=False, mirror_loss=0.0,
-                 quiet_share=0.0, quiet_noise=0.4):
+                 quiet_share=0.0, quiet_noise=0.4, critic_extra=0, mirror_extra=None):
         self.device = torch.device(device)
         # legged_symmetry.mirror_map's four arrays: mirrored x is sign * x[..., index].
         self.mirror = None if mirror is None else [
@@ -89,6 +95,11 @@ class PPO:
         self.mirror_samples, self.mirror_loss = bool(mirror_samples), float(mirror_loss)
         if self.mirror is None and (self.mirror_samples or self.mirror_loss):
             raise ValueError('mirrored training needs the mirror map')
+        # The signs of the critic's extra inputs in the mirror.
+        self.mirror_extra = None if mirror_extra is None or not critic_extra else torch.as_tensor(
+            mirror_extra, device=self.device, dtype=torch.float32)
+        if critic_extra and self.mirror_samples and self.mirror_extra is None:
+            raise ValueError('mirrored samples need the signs of the critic\'s extra inputs')
         # A share of the robots acts with quiet_noise times the action noise, so a
         # policy that only moves while the noise shakes it earns less there.
         if not 0 <= quiet_share <= 1 or not 0 < quiet_noise <= 1:
@@ -101,7 +112,7 @@ class PPO:
         # normalize=False keeps the identity normaliser (a warm start from a
         # network that expects raw observations).
         self.normalize = normalize
-        self.model = ActorCritic(obs_dim, act_dim, hidden, init_std).to(self.device)
+        self.model = ActorCritic(obs_dim, act_dim, hidden, init_std, critic_extra).to(self.device)
         self.optimizer = torch.optim.Adam(self.model.parameters(), lr=learning_rate)
         self.lr = learning_rate
         self.gamma, self.lam, self.clip = gamma, lam, clip
@@ -110,6 +121,7 @@ class PPO:
         self.max_grad_norm, self.desired_kl = max_grad_norm, desired_kl
         shape = (steps, num_envs)
         self.obs = torch.zeros(*shape, obs_dim, device=self.device)
+        self.extra = torch.zeros(*shape, critic_extra, device=self.device)
         self.actions = torch.zeros(*shape, act_dim, device=self.device)
         self.log_probs = torch.zeros(shape, device=self.device)
         self.values = torch.zeros(shape, device=self.device)
@@ -125,15 +137,17 @@ class PPO:
     def mirror_actions(self, actions):
         return actions[..., self.mirror[2]] * self.mirror[3]
 
-    def act(self, obs):
+    def act(self, obs, extra=None):
         obs = torch.as_tensor(obs, device=self.device)
+        if extra is not None:
+            self.extra[self.step] = extra = torch.as_tensor(extra, device=self.device)
         with torch.no_grad():
             dist = self.model.distribution(obs, self.noise_scale)
             action = dist.sample()
             self.obs[self.step] = obs
             self.actions[self.step] = action
             self.log_probs[self.step] = dist.log_prob(action).sum(-1)
-            self.values[self.step] = self.model.value(obs)
+            self.values[self.step] = self.model.value(obs, extra)
             self.means[self.step] = dist.mean
             self.stds[self.step] = dist.stddev
         return action.cpu().numpy()
@@ -149,9 +163,11 @@ class PPO:
         self.dones[self.step] = done
         self.step += 1
 
-    def update(self, last_obs):
+    def update(self, last_obs, last_extra=None):
         with torch.no_grad():
-            last_value = self.model.value(torch.as_tensor(last_obs, device=self.device))
+            last_value = self.model.value(
+                torch.as_tensor(last_obs, device=self.device),
+                None if last_extra is None else torch.as_tensor(last_extra, device=self.device))
         advantages = torch.zeros_like(self.rewards)
         gae = torch.zeros_like(last_value)
         for t in reversed(range(self.step)):
@@ -161,10 +177,10 @@ class PPO:
             gae = delta + self.gamma * self.lam * not_done * gae
             advantages[t] = gae
         returns = advantages + self.values
-        flat = lambda x: x[:self.step].reshape(-1, *x.shape[2:])  # noqa: E731
+        flat = lambda x: x[:self.step].flatten(0, 1)  # noqa: E731
         obs, actions, old_log_probs = flat(self.obs), flat(self.actions), flat(self.log_probs)
         old_values, returns, advantages = flat(self.values), flat(returns), flat(advantages)
-        old_means, old_stds = flat(self.means), flat(self.stds)
+        old_means, old_stds, extra = flat(self.means), flat(self.stds), flat(self.extra)
         scales = None if self.noise_scale is None else self.noise_scale.repeat(self.step, 1)
         advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
         if self.mirror_samples:
@@ -172,15 +188,17 @@ class PPO:
             # policy: its old probability is the original's. The rollout policy's own
             # would push a lopsided policy away from actions it never takes.
             mirrored_obs, mirrored_actions = self.mirror_obs(obs), self.mirror_actions(actions)
+            mirrored_extra = extra if self.mirror_extra is None else extra * self.mirror_extra
             with torch.no_grad():
                 dist = self.model.distribution(mirrored_obs, scales)
-                mirrored_values = self.model.value(mirrored_obs)
+                mirrored_values = self.model.value(mirrored_obs, mirrored_extra)
                 # A lopsided policy never takes most mirrored actions. Those samples would
                 # only dilute the gradient of the others, so they are left out.
                 used = dist.log_prob(mirrored_actions).sum(-1) - old_log_probs > -_MIRROR_REACH
             mirror_used = float(used.float().mean())
             obs, actions = torch.cat([obs, mirrored_obs[used]]), torch.cat([actions, mirrored_actions[used]])
             old_log_probs = torch.cat([old_log_probs, old_log_probs[used]])
+            extra = torch.cat([extra, mirrored_extra[used]])
             old_values = torch.cat([old_values, mirrored_values[used]])
             old_means, old_stds = torch.cat([old_means, dist.mean[used]]), torch.cat([old_stds, dist.stddev[used]])
             returns, advantages = torch.cat([returns, returns[used]]), torch.cat([advantages, advantages[used]])
@@ -213,7 +231,7 @@ class PPO:
                 ratio = torch.exp(log_prob - old_log_probs[index])
                 surrogate = -torch.min(ratio * advantages[index],
                                        torch.clamp(ratio, 1 - self.clip, 1 + self.clip) * advantages[index]).mean()
-                value = self.model.value(obs[index])
+                value = self.model.value(obs[index], extra[index])
                 clipped = old_values[index] + (value - old_values[index]).clamp(-self.clip, self.clip)
                 value_loss = torch.max((value - returns[index]) ** 2, (clipped - returns[index]) ** 2).mean()
                 entropy = dist.entropy().sum(-1).mean()
@@ -240,6 +258,8 @@ class PPO:
         if self.normalize:
             with torch.no_grad():
                 self.model.norm.update(obs)
+                if self.model.norm_extra is not None:
+                    self.model.norm_extra.update(extra)
         self.step = 0
         stats = {k: v / max(1, updates) for k, v in stats.items()}
         if self.mirror_samples:
@@ -278,22 +298,32 @@ class PPO:
         torch.save(dict(model=self.model.state_dict(), optimizer=self.optimizer.state_dict(),
                         lr=self.lr, **extra), path)
 
-    def load(self, path, widen=False):
+    def load(self, path, widen=False, history=1):
         """Resume a checkpoint. ``widen``: a checkpoint with fewer inputs gets
         zero weights (and an identity normaliser) on the new, trailing ones,
-        so it acts as before; its optimizer state is then dropped."""
+        so it acts as before; its optimizer state is then dropped. With a
+        ``history``, the older observations get the newest one's normaliser."""
         data = torch.load(path, map_location=self.device, weights_only=False)
         state = data['model']
         width = int(self.model.norm.mean.shape[0])
         old = int(state['norm.mean'].shape[0])
-        widened = widen and old < width
+        new_extra = self.model.norm_extra is not None and 'norm_extra.mean' not in state
+        widened = widen and (old < width or new_extra)
         if widened:
             state = dict(state)
             pad = width - old
-            state['norm.mean'] = torch.cat([state['norm.mean'], state['norm.mean'].new_zeros(pad)])
-            state['norm.var'] = torch.cat([state['norm.var'], state['norm.var'].new_ones(pad)])
+            if history > 1 and old * history == width:
+                state['norm.mean'] = state['norm.mean'].repeat(history)
+                state['norm.var'] = state['norm.var'].repeat(history)
+            else:
+                state['norm.mean'] = torch.cat([state['norm.mean'], state['norm.mean'].new_zeros(pad)])
+                state['norm.var'] = torch.cat([state['norm.var'], state['norm.var'].new_ones(pad)])
+            fresh = self.model.state_dict()
+            state.update({key: value for key, value in fresh.items()
+                          if new_extra and key.startswith('norm_extra.')})
             for key in ('actor.0.weight', 'critic.0.weight'):
                 weight = state[key]
+                pad = fresh[key].shape[1] - weight.shape[1]
                 state[key] = torch.cat([weight, weight.new_zeros(weight.shape[0], pad)], dim=1)
         self.model.load_state_dict(state)
         if 'optimizer' in data and not widened:

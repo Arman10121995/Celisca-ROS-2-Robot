@@ -69,6 +69,7 @@ def mirror_map(env):
         index.append(width + np.array([1, 0, 3, 2]))     # cos, cos, sin, sin of the two feet
         signs.append(np.ones(4))
         width += 4
-    if width != env.obs_dim:
-        raise ValueError('the mirror covers %d of %d observations' % (width, env.obs_dim))
-    return np.concatenate(index), np.concatenate(signs), partner, sign
+    if width != env.frame_dim:
+        raise ValueError('the mirror covers %d of %d observations' % (width, env.frame_dim))
+    index = (np.concatenate(index) + width * np.arange(env.history)[:, None]).ravel()
+    return index, np.tile(np.concatenate(signs), env.history), partner, sign

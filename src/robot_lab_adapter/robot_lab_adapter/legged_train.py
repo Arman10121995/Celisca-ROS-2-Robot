@@ -52,7 +52,8 @@ def export_policy(checkpoint, out_dir):
     run = data['run']
     template = template_directory(run['robot'])
     contract = PolicyContract.load(template)
-    model = ActorCritic(run['obs_dim'], run['act_dim'], tuple(run['hidden']))
+    model = ActorCritic(run['obs_dim'], run['act_dim'], tuple(run['hidden']),
+                        critic_extra=3 if run.get('critic_velocity') else 0)
     model.load_state_dict(data['model'])
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -63,7 +64,7 @@ def export_policy(checkpoint, out_dir):
     (out / 'config.yaml').write_text(
         '# Trained by robot_lab_adapter.legged_train in the contract of %s.\n' % Path(template).name
         + yaml.safe_dump(policy_config(contract, robot_key, variant, height_scan=run.get('height_scan', False),
-                                       gait_hz=run.get('gait_hz', 0.0)),
+                                       gait_hz=run.get('gait_hz', 0.0), history=run.get('history', 1)),
                          sort_keys=False))
     export_onnx(model, str(out / 'policy.onnx'))
     import hashlib
@@ -106,7 +107,7 @@ def train(args):
                             terrain=args.terrain, roughness=args.roughness, obs_noise=args.obs_noise,
                             latency_s=args.latency_ms / 1000.0, height_scan=args.height_scan,
                             riser_start=args.riser_start, slope_deg=args.slope_deg, physics=args.physics,
-                            sticking_contacts=args.sticking_contacts)
+                            sticking_contacts=args.sticking_contacts, history=args.history)
     tracking = {key: value for key, value in (('tracking_variance', args.tracking_variance),
                                               ('single_axis', args.single_axis),
                                               ('slow_share', args.slow_share)) if value is not None}
@@ -136,7 +137,8 @@ def train(args):
     agent = PPO(env.obs_dim, env.act_dim, args.envs, args.steps, device=args.device,
                 learning_rate=args.learning_rate, hidden=hidden, entropy=args.entropy, desired_kl=args.desired_kl,
                 normalize=init_layers is None, init_std=init_std, mirror=mirror,
-                mirror_samples=args.mirror_samples, mirror_loss=args.mirror_loss, quiet_share=args.quiet_share)
+                mirror_samples=args.mirror_samples, mirror_loss=args.mirror_loss, quiet_share=args.quiet_share,
+                critic_extra=3 if args.critic_velocity else 0, mirror_extra=(1., -1., 1.))
     if init_layers is not None:
         permutation = None
         if args.robot == 'berkeley_humanoid_lite_sim':
@@ -153,14 +155,16 @@ def train(args):
                rewards=dict(env.task.rewards), tracking_variance=env.task.tracking_variance, single_axis=env.task.single_axis,
                slow_share=env.task.slow_share, gait_hz=env.task.gait_hz,
                mirror_samples=bool(args.mirror_samples), mirror_loss=args.mirror_loss, quiet_share=args.quiet_share,
+               history=args.history, critic_velocity=bool(args.critic_velocity),
                gait_reward=args.gait_reward, soft_landing=args.soft_landing, critic_warmup=args.critic_warmup, normalize=init_layers is None,
                stand_height_m=env.stand_height, feet=env.num_feet, started=time.strftime('%Y-%m-%dT%H:%M:%S'),
                device=args.device, torch=str(torch.__version__), physics=args.physics, pid=os.getpid())
     start_iteration, steps_done = 0, 0
     if args.resume:
-        # A blind checkpoint resumes into a height-scan policy with zero
-        # weights on the new inputs: it starts out as the blind policy.
-        data = agent.load(args.resume, widen=bool(args.height_scan))
+        # A checkpoint with fewer inputs (no height scan, no history) resumes
+        # with zero weights on the new ones: it starts out as the old policy.
+        data = agent.load(args.resume, widen=bool(args.height_scan or args.history > 1 or args.critic_velocity),
+                          history=args.history)
         start_iteration = int(data.get('iteration', 0))
         steps_done = int(data.get('environment_steps', 0))
         run['resumed_from'] = str(args.resume)
@@ -201,7 +205,7 @@ def train(args):
         tick = time.monotonic()
         sums = {}
         for _ in range(args.steps):
-            actions = agent.act(obs)
+            actions = agent.act(obs, env.true_speed() if args.critic_velocity else None)
             obs, reward, done, info = env.step(actions)
             agent.record(reward, done, info['timeout'] & ~info['fallen'])
             returns.extend(info['finished_returns'].tolist())
@@ -213,7 +217,7 @@ def train(args):
                 sums[key] = sums.get(key, 0.0) + value / args.steps
         collected = time.monotonic()
         agent.freeze_actor(iteration - start_iteration <= args.critic_warmup)
-        stats = agent.update(obs)
+        stats = agent.update(obs, env.true_speed() if args.critic_velocity else None)
         steps_done += args.envs * args.steps
         returns, lengths = returns[-200:], lengths[-200:]
         line = dict(iteration=iteration, environment_steps=steps_done,
@@ -358,6 +362,10 @@ def main(argv=None):
                    help="observe terrain heights around the base (legged_gym's height measurements)")
     t.add_argument('--riser-start', type=float, default=0.3,
                    help='share of stairs episodes that start just before a riser')
+    t.add_argument('--history', type=int, default=1,
+                   help='the policy observes this many of the last observations (default 1)')
+    t.add_argument('--critic-velocity', action='store_true',
+                   help="the critic also gets the robot's true speed, which the policy never does")
     t.add_argument('--resume', default='')
     t.add_argument('--out', required=True)
     e = sub.add_parser('export')

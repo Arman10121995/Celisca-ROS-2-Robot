@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+January 2 Claude: **R12 B2 run r7 meets all seven training rules.** With the landing penalty measured downwards, the fastest 1 % of landings
+drop from 2.9 to 1.1 m/s. The robot follows 0.2 m/s, climbs 15° and never fell in 648 starts
+([result](evidence/r12-b2-world-landing-2027-01-02/README.md#results)). It is not deployed: 48 missions against the current policy decide and are queued.
+The trainer now has `--history` and `--critic-velocity`, which Valkyrie's queued run r7 uses. GitHub's repaired daily full run passes.
+
 January 2 Claude: **R12 Valkyrie's policy can only partly know its own speed.** Read from a single observation, the speed is off by 0.20 m/s (run r5) and
 0.07 m/s (r6) when the robot is told to stand; with the last 15 observations by 0.09 and 0.04 m/s. Missing earlier observations
 therefore explain only part of the drift of 0.50 and 0.26 m/s ([measurement](evidence/r12-valkyrie-walk-2026-12-26/README.md#can-the-policy-know-its-speed)).

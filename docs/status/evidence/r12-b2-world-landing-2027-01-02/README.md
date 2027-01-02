@@ -1,6 +1,7 @@
 # B2: r6 again, with the landing penalty measured downwards (January 2, 2027)
 
-**Status: queued.** The rules below were written before the run.
+**Status: trained, all seven rules hold. The missions against the deployed policy are queued.** The rules below were written
+before the run.
 
 ## The fault
 
@@ -45,5 +46,29 @@ replaces the deployed policy only if it passes more in total and no simulator pa
 It is one run with one seed. The last checkpoint is judged. A failed rule is reported as it is, and the limits stay.
 
 ## Results
+
+### Training
+
+All seven rules hold ([judgement.txt](judgement.txt), [landing_speed.txt](landing_speed.txt)):
+
+| Rule | Limit | r7 |
+|---|---|---|
+| 1 Lowest median body height | 0.85 | 0.976 |
+| 2 Falls on level ground, 15°, 25° | 0, 2, 2 of 216 | 0, 0, 0 |
+| 3 Share of 0.2 m/s reached on level ground, 15° | 0.5 | 0.92, 0.91 |
+| 4 Distance from three commands, r7 / deployed | closer in two | 0.07 / 0.59, 0.02 / 0.15, 0.05 / 0.17 |
+| 5 Fastest 1 % of landings | 1.5 m/s | 1.12 m/s (r6: 2.87) |
+| 6 and 7 Speed on slopes | 0.5 to 1.5 times the command, no fall | see below |
+
+| Slope | Command | Up | Across | Down |
+|---|---|---|---|---|
+| 7° | 0.4 m/s | 0.29 | 0.38 | 0.46 |
+| 7° | 0.6 m/s | 0.50 | 0.62 | 0.64 |
+| 15° | 0.4 m/s | 0.26 | 0.41 | 0.49 |
+| 15° | 0.6 m/s | 0.44 | 0.65 | 0.68 |
+
+So with the corrected sensor the landing penalty works. This is still one seed, measured in the trainer's MuJoCo model only.
+
+### Missions
 
 Pending.
