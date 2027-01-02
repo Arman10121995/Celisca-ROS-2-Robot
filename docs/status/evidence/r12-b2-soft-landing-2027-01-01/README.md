@@ -24,6 +24,10 @@ rewards they earn with r4's weights ([landing_cost.py](../r12-b2-gait-reward-202
 | 0.2 m/s forward | 0.00 / 0.2 (stands still) | 1.19 / 5.0 |
 | 0.5 rad/s turn | 0.04 / 1.1 | 1.06 / 5.1 |
 
+> Correction, January 2: the "pays" figures were measured along the shin, not downwards
+> ([why](../r12-b2-balanced-gait-2027-01-02/README.md#results)). In the world frame the deployed policy pays 0.14 at 0.4 m/s and
+> r4 7.8. Setting the feet down gently is therefore worth more than the next sentence says.
+
 With weight 1 r4 can gain about one point per second by setting its feet down gently, and walking still pays far more
 than standing still.
 

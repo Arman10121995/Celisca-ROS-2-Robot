@@ -962,6 +962,21 @@ def test_soft_landing_charges_the_speed_a_foot_had_before_it_touches_down():
     assert env._rewards(down, still)[1]['feet_impact'] == 0
 
 
+def test_foot_velocity_is_measured_in_the_world_frame():
+    """Along the tilted shin, a foot that swings down to the ground hardly moves (r6 of the B2 learned that)."""
+    import mujoco
+    env = _env('unitree_go2', 'walk')
+    data = mujoco.MjData(env.model)
+    data.qpos[:] = env._split(env.state)[0][0]
+    data.qvel[:] = env.rng.normal(0., 2., env.model.nv)
+    mujoco.mj_forward(env.model, data)
+    step, now = 1e-6, data.site_xpos.copy()
+    mujoco.mj_integratePos(env.model, data.qpos, data.qvel, step)
+    mujoco.mj_kinematics(env.model, data)
+    sites = [env.model.site('training_foot_%d' % index).id for index in range(env.num_feet)]
+    assert data.sensordata[env.sensor_foot_velocity] == pytest.approx((data.site_xpos - now)[sites] / step, abs=1e-3)
+
+
 def test_gait_rewards_are_off_unless_asked_for():
     from robot_lab_adapter.legged_training import _feet
     env = _env('unitree_go2', 'walk')

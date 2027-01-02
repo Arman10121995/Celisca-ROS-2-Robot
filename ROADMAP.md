@@ -2060,7 +2060,8 @@ the flat and stood still down a 20° plane; at the 0.5 m/s of its missions it wa
     policy passed: it cannot walk uphill. Not adopted. `uphill.py` now
     [checks climbing](docs/status/evidence/r12-uphill-2027-01-02/README.md) before missions.
     [The sixth run](docs/status/evidence/r12-b2-balanced-gait-2027-01-02/README.md) has a third of the gait reward and
-    `--soft-landing`, and is queued; it replaces the fifth.
+    climbs, but it stamps, because `--soft-landing` measured the foot speed along the shin. Not adopted. The sensor is corrected
+    and the [seventh run](docs/status/evidence/r12-b2-world-landing-2027-01-02/README.md) is queued.
   - Quieter robots (2026-12-26): `--quiet-share`, for policies that stand still without the training
     noise. It did not cure this in the one run that used it (B2 r3).
   - [Guide](docs/tutorials/legged-policy-training.md).

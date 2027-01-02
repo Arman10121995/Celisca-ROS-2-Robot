@@ -1,6 +1,7 @@
 # B2 missions: the deployed policy against r6 (January 2, 2027)
 
-**Status: queued, 48 missions.** The rules below were written before the last checkpoint of r6 existed.
+**Status: not driven.** r6 fails [rule 5 of its training](../r12-b2-balanced-gait-2027-01-02/README.md#results), so the round
+may not start. The [seventh run](../r12-b2-world-landing-2027-01-02/README.md) keeps these goals and rules. The rules below were written before the last checkpoint of r6 existed.
 
 The round starts only if r6 meets all six rules of [its training](../r12-b2-balanced-gait-2027-01-02/README.md#rules).
 [judge.py](judge.py) checks them.
@@ -27,4 +28,4 @@ here use the law it chooses.
 
 ## Results
 
-Pending.
+None: r6 was not allowed to drive.

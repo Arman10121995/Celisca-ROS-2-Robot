@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+January 2 Claude: **R12 the sixth B2 hill policy climbs but stamps, and is not adopted.** It meets five of six rules: it walks up
+15° at 0.33 m/s when told 0.4 and never fell in 648 starts. Its feet land at up to 2.9 m/s, and the limit is 1.5. The cause is in the
+trainer: the landing penalty measured the foot speed along the tilted shin instead of downwards. That is corrected and tested, and the
+seventh run is queued ([results](evidence/r12-b2-balanced-gait-2027-01-02/README.md#results)).
+
 January 2 Claude: **V13 GitHub runs the physics and integration tests again, and one still fails.** Commit `dff73b5c` passed the build of 25 packages, the fast
 tests (2752), the physics tests (432) and the registry check. Of the integration tests 1120 passed and one failed
 ([run](https://github.com/Arman10121995/Celisca-ROS-2-Robot/actions/runs/53244308766)). The failing test reads the joints of the centipede wrongly;

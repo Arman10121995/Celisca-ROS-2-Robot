@@ -478,7 +478,8 @@ def add_foot_sensors(xml):
         ET.SubElement(bodies[name], 'site', name=site, type='sphere',
                       pos='%g %g %g' % tuple(centre), size='%g' % radius)
         ET.SubElement(sensor, 'touch', name=site + '_touch', site=site)
-        ET.SubElement(sensor, 'velocimeter', name=site + '_velocity', site=site)
+        # In the world frame. A velocimeter reports along the tilted shin, which hides a foot that swings down.
+        ET.SubElement(sensor, 'framelinvel', name=site + '_velocity', objtype='site', objname=site)
     return ET.tostring(root, encoding='unicode'), len(feet)
 
 
