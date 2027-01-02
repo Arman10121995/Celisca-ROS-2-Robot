@@ -528,6 +528,10 @@ def _load_indexed_mesh(source):
     spawner retried forever ("missing pip install pycollada") without ever
     opening.  Collada and STL go through this module's own readers.
     """
+    with open(source, "rb") as stream:
+        if stream.read(23) == b"version https://git-lfs":
+            raise ValueError("%s is a Git LFS pointer, not a mesh; "
+                             "run 'git lfs pull' in the checkout" % source)
     extension = os.path.splitext(source)[1].lower()
     if extension == ".dae":
         vertices, faces = _parse_collada_mesh(source)

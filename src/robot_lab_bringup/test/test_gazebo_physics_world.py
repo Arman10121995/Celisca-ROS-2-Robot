@@ -90,6 +90,14 @@ def test_fortress_staging_adds_normals_to_the_original_collision_triangles(tmp_p
     assert stage_mesh_collisions(source, tmp_path) == str(staged)
 
 
+def test_git_lfs_pointer_is_named_instead_of_read_as_a_mesh(tmp_path):
+    from robot_lab_utils.mesh_assets import _load_indexed_mesh
+    pointer = tmp_path / 'wall.stl'
+    pointer.write_text('version https://git-lfs.github.com/spec/v1\noid sha256:' + 64 * '0' + '\nsize 684\n')
+    with pytest.raises(ValueError, match='git lfs pull'):
+        _load_indexed_mesh(pointer)
+
+
 def _face_check():
     import importlib.util
 

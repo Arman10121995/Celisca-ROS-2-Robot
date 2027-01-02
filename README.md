@@ -106,6 +106,7 @@ The complete MIT **Light Robotics segmented octopod** is installed with native 2
 - **Ubuntu 22.04** with **ROS 2 Humble** (measured development host: Jetson AGX Orin)
 - Workspace built with `colcon` (or `build.bash`)
 - Large trial outputs go on the mounted SSD at `/workspace` — source `scripts/ssd_env.sh` before builds/trials
+- [Git LFS](https://git-lfs.com), with `git lfs pull` run once after cloning; the robot and room meshes are stored there
 
 ### Build & run the GUI
 

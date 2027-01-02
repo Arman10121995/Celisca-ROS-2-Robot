@@ -268,7 +268,20 @@ def _scene_actions(**selection):
         if isinstance(action, DeclareLaunchArgument):
             action.execute(context)
     context.launch_configurations.update(gui='false', start_rviz='false', **selection)
-    return context, module._build_simulation_actions(context)
+    from unittest.mock import patch
+    from robot_lab_utils import gazebo_physics_world
+    def stage(world, **options):
+        # GitHub's checkout has Git LFS pointers in place of the CELISCA meshes.
+        # test_gazebo_physics_world.py covers the staging itself.
+        try:
+            return staging(world, **options)
+        except ValueError as error:
+            if 'Git LFS pointer' not in str(error):
+                raise
+            return world
+    staging = gazebo_physics_world.stage_mesh_collisions
+    with patch.object(gazebo_physics_world, 'stage_mesh_collisions', stage):
+        return context, module._build_simulation_actions(context)
 
 
 @pytest.mark.parametrize('backend', ['gazebo', 'mujoco', 'isaac', 'pybullet'])

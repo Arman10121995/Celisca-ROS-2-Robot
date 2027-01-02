@@ -7,6 +7,7 @@ from robot_lab_msgs.action import Fibonacci
 
 
 class SimpleActionServer(Node):
+
     def __init__(self):
         super().__init__('simple_action_server')
         self.get_logger().info('Starting the Server')
