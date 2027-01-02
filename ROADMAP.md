@@ -2051,10 +2051,13 @@ the flat and stood still down a 20° plane; at the 0.5 m/s of its missions it wa
     since 2026-12-27 the trainer leaves those out. B2 r4 is the first run with `--mirror-loss`
     ([options](docs/tutorials/legged-policy-training.md#what-it-trains)).
   - Slow commands (2027-01-01): `--gait-reward` pays for stepping, which cures the B2's standing still at slow
-    commands. Its fourth run walks at 0.2 m/s, also sideways, and never falls in 648 starts up to 25°. It meets
-    [the four rules](docs/status/evidence/r12-b2-gait-reward-2027-01-01/README.md#results) for driving missions; 16 missions against
-    the deployed policy are queued. It lands hard (up to 4 m/s). `--soft-landing` charges for that;
-    [the fifth run](docs/status/evidence/r12-b2-soft-landing-2027-01-01/README.md) uses it and is queued.
+    commands. Its fourth run walks at 0.2 m/s, also sideways, and never falls in 648 starts up to 25°. It met
+    [four rules](docs/status/evidence/r12-b2-gait-reward-2027-01-01/README.md#results) and still
+    [lost its first three hill missions](docs/status/evidence/r12-b2-gait-missions-2027-01-01/README.md), which the deployed
+    policy passed: it cannot walk uphill. Not adopted. `uphill.py` now
+    [checks climbing](docs/status/evidence/r12-uphill-2027-01-02/README.md) before missions.
+    [The sixth run](docs/status/evidence/r12-b2-balanced-gait-2027-01-02/README.md) has a third of the gait reward and
+    `--soft-landing`, and is queued; it replaces the fifth.
   - Quieter robots (2026-12-26): `--quiet-share`, for policies that stand still without the training
     noise. It did not cure this in the one run that used it (B2 r3).
   - [Guide](docs/tutorials/legged-policy-training.md).

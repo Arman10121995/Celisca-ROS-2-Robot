@@ -109,5 +109,8 @@ instead of 3 mm ([probe](landing_speed.py), [output](landing_speed.txt)). No rul
 covers this, so it does not keep r4 from the missions. But it would be hard on a
 real robot, and the next run with these rewards needs a term for soft landings.
 
-Next: [16 mission pairs](../r12-b2-gait-missions-2027-01-01/README.md) against the
-deployed policy.
+**r4 does not climb.** The rules' measurement starts with random headings and
+reports their average. Started straight uphill at 0.4 m/s, r4 stands still
+([January 2](../r12-uphill-2027-01-02/README.md)). It failed the first three
+[mission pairs](../r12-b2-gait-missions-2027-01-01/README.md), which the deployed
+policy passed, and is not adopted.

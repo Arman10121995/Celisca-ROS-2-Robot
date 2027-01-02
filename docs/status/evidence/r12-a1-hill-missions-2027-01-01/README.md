@@ -1,6 +1,7 @@
 # A1 missions: the deployed policy against r3, again (January 1, 2027)
 
-**Status:** queued behind the other rounds of January 1.
+**Status:** stopped after the MuJoCo half, which decided it. The deployed policy
+stays and r3 is not adopted.
 
 ## Why again
 
@@ -35,4 +36,32 @@ simulator passes fewer. Every run counts.
 
 ## Results
 
-Pending.
+On MuJoCo the deployed policy passes 6 of 8 missions and r3 passes 4 of 8. That
+settles the rule: one simulator already passes fewer with r3, whatever Isaac
+would give. The round was therefore stopped by hand at the start of its Isaac
+half, after one mission with the deployed policy. r3 drove none there.
+
+Truth error at goal A and goal B, and the time to stop after the cancel:
+
+| MuJoCo mission | Deployed | | r3 | |
+|---|---|---|---|---|
+| Hills 1 | 0.09 m, 0.09 m, 0.80 s | pass | 0.20 m, 0.63 m, 0.60 s | fail |
+| Hills 2 | 0.13 m, 0.27 m, 0.96 s | fail | 0.13 m, 0.19 m, 0.50 s | pass |
+| Hills 3 | 0.05 m, 0.31 m, 0.42 s | fail | 0.12 m, 0.76 m, 0.66 s | fail, fell |
+| Hills 4 | 0.05 m, 0.04 m, 0.74 s | pass | 0.40 m, goal B aborted, 0.62 s | fail |
+| Hills 5 | 0.12 m, 0.07 m, 0.78 s | pass | 0.21 m, 0.05 m, 0.62 s | pass |
+| Hills 6 | 0.05 m, 0.19 m, 0.90 s | pass | 0.28 m, 0.62 m, 0.62 s | fail |
+| Obstacle 1 | 0.07 m, 0.15 m, 0.90 s | pass | 0.09 m, 0.09 m, 0.60 s | pass |
+| Obstacle 2 | 0.06 m, 0.02 m, 0.92 s | pass | 0.03 m, 0.07 m, 0.60 s | pass |
+
+- r3 tilts 37 to 39° on each hill mission that stays up and 23° on the flat
+  ones. The deployed policy tilts 15 to 19° and 7°.
+- r3 fell at the end of hill mission 3. The deployed policy never fell.
+- r3 stops faster after the cancel.
+- On hill missions 1, 3 and 6 Nav2 reported goal B as reached, and the robot
+  ended 0.62 to 0.76 m away from it. The pose estimate explains only part of
+  that: it was 0.14 to 0.32 m off, and by the estimate itself the robot also
+  ended 0.34 to 0.49 m from the goal. In mission 3 the robot fell there. What
+  moves it past the goal in the other two was not investigated.
+
+The mission reports are in `reports/`.

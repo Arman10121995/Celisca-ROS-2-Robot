@@ -112,6 +112,7 @@ round does not earn it a place.
   per radian turned on the spot, in both directions, on flat ground and on hills. The cause is the 500 Hz physics,
   which softens its joints.
 - **B2, hills seed 2:** it stood still on a 3–4° slope while navigation asked for 0.40 to 0.43 m/s. The deployed policy
-  does not step at slow commands; the [fourth hill policy](../r12-b2-gait-reward-2027-01-01/README.md) does.
+  does not step at slow commands. The [fourth hill policy](../r12-b2-gait-reward-2027-01-01/README.md) does on level
+  ground, but [not uphill](../r12-uphill-2027-01-02/README.md).
 - **B2, hills seed 3:** the path follower reported a collision ahead near goal B and navigation gave up after
   backing away.

@@ -1,0 +1,56 @@
+date: '2027-01-01'
+scope: Exact hashed named simulation screens through January 1, 2027; unlisted cells remain untested.
+source_files:
+- src/robot_lab_bringup/launch/simulated_robot.launch.py
+- src/robot_lab_robots/config/robots.yaml
+groups:
+- reports:
+  - docs/status/evidence/r12-pybullet-g1-rate-2027-01-01/1000/unitree_g1_29dof_pybullet_generated_hills_legged_seed*_run?.json
+  date: '2027-01-01'
+  revision: d8212d71
+  hash_revision: d8212d71
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_g1_29dof
+    environment_id: generated_hills_legged
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance, each run twice
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_g1_29dof.yaml
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/sensor_bridge.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/joint_pd.py
+- reports:
+  - docs/status/evidence/r12-pybullet-g1-rate-2027-01-01/1000/unitree_g1_29dof_pybullet_nav_obstacle_seed*_run?.json
+  date: '2027-01-01'
+  revision: d8212d71
+  hash_revision: d8212d71
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_g1_29dof
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance, each run twice
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_g1_29dof.yaml
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/sensor_bridge.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/joint_pd.py

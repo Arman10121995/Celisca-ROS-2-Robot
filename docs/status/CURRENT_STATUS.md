@@ -1,5 +1,14 @@
 # Current Robot Lab status
 
+January 2 Claude: **R12/V4 The trained B2 and A1 hill policies are not adopted.** The fourth B2 policy lost its first three hill
+missions, which the deployed one passed, so the round stopped ([results](evidence/r12-b2-gait-missions-2027-01-01/README.md)).
+It cannot walk uphill. The training judge averaged over all headings and hid that; a new one,
+[uphill.py](evidence/r12-uphill-2027-01-02/README.md), walks robots up, across and down. The policy could climb until about iteration 400 and then
+traded speed for its gait reward. A sixth run with a third of that reward is
+[queued](evidence/r12-b2-balanced-gait-2027-01-02/README.md) in place of the fifth. The third A1 policy passed 4 of 8 MuJoCo missions
+and the deployed one 6 ([results](evidence/r12-a1-hill-missions-2027-01-01/README.md)). The deployed B2 policy follows 0.6 m/s much better
+than its present 0.5; 48 missions comparing the two are [queued](evidence/r12-b2-walking-speed-2027-01-02/README.md).
+
 January 1 Claude: **R12/V4 the G1 walks usefully on PyBullet at 1000 Hz physics: 6 of 12 missions pass, none of 12 at 500 Hz.**
 It no longer creeps forward, does not fall and stops within 0.82 s. Five of six missions pass on flat ground and one of six on the
 hills, where it drifts off the goal while it turns to the requested heading. The G1 stays on offer on PyBullet

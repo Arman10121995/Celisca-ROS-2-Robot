@@ -1,6 +1,7 @@
 # B2: walk without stamping (January 1, 2027)
 
-**Status: queued.** The rules below were written before the run.
+**Status: cancelled before it started (January 2).** The rules below were written for the run and now apply to the
+[next one](../r12-b2-balanced-gait-2027-01-02/README.md).
 
 ## The fault
 
@@ -49,4 +50,6 @@ It is one run with one seed. A failed rule is reported as it is, and the limits 
 
 ## Results
 
-Pending.
+None. The run was to continue r4, and r4 turned out [not to walk uphill](../r12-uphill-2027-01-02/README.md): its gait
+reward had outweighed the speed it was asked for. This run would have kept that weight. The next run starts from the
+deployed policy again, with a smaller gait reward and this landing penalty.

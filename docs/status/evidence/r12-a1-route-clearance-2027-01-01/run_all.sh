@@ -7,7 +7,8 @@ exec 9>/workspace/molar/robot_lab_runtime/physics-qualification.lock; flock 9
 note() { echo "$* $(date -Is)" >> "$OUT/progress.txt"; }
 stop() { note "$1"; note STOPPED; exit 1; }
 CONFIG=src/robot_lab_navigation/config/robots/unitree_a1.yaml
-for round in r12-a1-hill-missions-20270101 r12-sidestep-20270101 r12-other-clocks-20270101; do
+# The A1 policy round was stopped early by hand; its verdict is checked below.
+for round in r12-sidestep-20270101 r12-other-clocks-20270101; do
   /usr/bin/grep -q ALLDONE /workspace/molar/robot_lab_runtime/$round/progress.txt || stop "$round IS NOT COMPLETE"
 done
 for round in r12-a1-hill-missions r12-sidestep; do

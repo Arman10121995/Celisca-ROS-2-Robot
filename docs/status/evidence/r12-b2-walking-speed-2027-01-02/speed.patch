@@ -1,0 +1,28 @@
+--- a/src/robot_lab_navigation/config/robots/unitree_b2.yaml
++++ b/src/robot_lab_navigation/config/robots/unitree_b2.yaml
+@@ -32,9 +32,11 @@
+     FollowPath:
+       # b2_robot_lab stands still at 0.3 m/s and walks 0.24 m/s at 0.4
+       # (leg odometry screen, MuJoCo 2026-10-13), so it is commanded faster
+-      # than the other dogs and never below 0.4.
+-      desired_linear_vel: 0.5
+-      vx_max: 0.5
++      # than the other dogs.  At 0.5 it still stands on a 10 degree descent
++      # on PyBullet; at 0.6 it walks 0.3 to 0.6 m/s everywhere measured
++      # (docs/status/evidence/r12-b2-walking-speed-2027-01-02).
++      desired_linear_vel: 0.6
++      vx_max: 0.6
+       use_rotate_to_heading: true
+       rotate_to_heading_angular_vel: 0.8
+       regulated_linear_scaling_min_radius: 0.5
+@@ -42,8 +44,8 @@
+       # still for 20 s at a 0.2 m/s command, 0.19 and 0.40 m short of its
+       # goals, until the progress checker aborted, and stalled for seconds
+       # at 0.35 (MuJoCo 2026-10-13, round 3).
+-      regulated_linear_scaling_min_speed: 0.4
+-      min_approach_linear_velocity: 0.4
++      regulated_linear_scaling_min_speed: 0.6
++      min_approach_linear_velocity: 0.6
+       lookahead_dist: 0.8
+       min_lookahead_dist: 0.5
+       max_lookahead_dist: 1.2
