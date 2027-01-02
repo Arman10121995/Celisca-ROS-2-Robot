@@ -22,6 +22,9 @@ runs before and may raise them from 0.5 to 0.6 m/s.
 3. Every run counts; none is repeated for its result.
 4. The round may be stopped early only when the remaining missions can no longer change the verdict.
 
+Added before the run: the [round on the PyBullet motor law](../r12-pybullet-pd-law-2027-01-02/README.md) comes first. Both settings
+here use the law it chooses.
+
 ## Results
 
 Pending.

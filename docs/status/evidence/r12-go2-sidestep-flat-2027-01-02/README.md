@@ -30,6 +30,10 @@ and stops within 1 s after the cancelled goal.
 3. All runs count, including those that fail for another reason. A run whose
    simulator did not start is repeated and named here.
 
+Added before the run: the [round on the PyBullet motor law](../r12-pybullet-pd-law-2027-01-02/README.md) comes first. If it changes the law,
+the PyBullet missions here differ from their baseline in the sidestep and in the law. The repeats of rule 3, with and
+without the sidestep, then use the same law.
+
 ## Result
 
 Pending.

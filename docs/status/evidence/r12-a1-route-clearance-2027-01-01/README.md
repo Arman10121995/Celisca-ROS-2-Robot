@@ -35,6 +35,9 @@ uses, stays as it is, so the stop is no less careful than before.
 5. The round starts only after the A1's policy and sidestep rounds are complete and their verdicts are committed, because both may change its
    settings. Both halves then use the same settings.
 
+Added before the run: the [round on the PyBullet motor law](../r12-pybullet-pd-law-2027-01-02/README.md) comes first. Both settings
+here use the law it chooses.
+
 ## Results
 
 Pending.

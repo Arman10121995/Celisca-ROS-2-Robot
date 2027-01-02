@@ -1,0 +1,50 @@
+diff --git a/src/robot_lab_pybullet/python/robot_lab_pybullet/joint_pd.py b/src/robot_lab_pybullet/python/robot_lab_pybullet/joint_pd.py
+index 6577f5d7..84eeaebd 100644
+--- a/src/robot_lab_pybullet/python/robot_lab_pybullet/joint_pd.py
++++ b/src/robot_lab_pybullet/python/robot_lab_pybullet/joint_pd.py
+@@ -4,12 +4,13 @@ The config and the messages are those of robot_lab_mujoco/joint_pd.py. Bullet's
+ own position motor is a velocity constraint without physical gains, so the law
+ the policy was trained with goes in as joint torques::
+ 
+-    tau = (kp (q* - q - dt dq) + kd (dq* - dq)) / (1 + dt (kd + dt kp) / I)
++    tau = (kp (q* - q - dt dq) + kd (dq* - dq)) / max(1, dt (kd + dt kp) / I)
+ 
+ clipped to the torque limits. I is the inertia the joint moves in the default
+-pose. This is the PD law evaluated at the end of the step, as MuJoCo's
+-implicitfast integrator does; the plain law is unstable on light legs at the
+-trained 200 Hz. Wheels track a velocity: their kp is not used.
++pose. The divisor acts only where one step of the plain law would overshoot:
++on light legs at the trained 200 Hz, and at the robots' physics rates on the
++G1's wrists and ankle rolls and the Go2W's wheels. Every other joint gets the
++trained law. Wheels track a velocity: their kp is not used.
+ 
+ The policies were trained at a friction near 1. Bullet multiplies the two
+ surfaces' values and gives both 0.5 unless declared otherwise, so grip() sets
+@@ -104,7 +105,7 @@ class JointPDPlant:
+         kp = np.where(self.position, kp, 0.)
+         q, dq = np.array([s[:2] for s in self.p.getJointStates(self.robot, self.indices)]).T
+         torque = kp*(target-q-dt*dq)+kd*(np.where(self.position, 0., target)-dq)
+-        torque = np.clip(torque/(1+dt*(kd+dt*kp)/self.inertia), -command.limits, command.limits)
++        torque = np.clip(torque/np.maximum(1., dt*(kd+dt*kp)/self.inertia), -command.limits, command.limits)
+         self.p.setJointMotorControlArray(self.robot, self.indices, self.p.TORQUE_CONTROL,
+                                          forces=torque.tolist())
+         return torque
+diff --git a/src/robot_lab_pybullet/test/test_joint_pd.py b/src/robot_lab_pybullet/test/test_joint_pd.py
+index cb64a666..b03cc8e8 100644
+--- a/src/robot_lab_pybullet/test/test_joint_pd.py
++++ b/src/robot_lab_pybullet/test/test_joint_pd.py
+@@ -65,6 +65,14 @@ def test_torques_stay_within_the_limits(robot):
+     assert abs(plant.step(0.)[0]) == 15.
+ 
+ 
++def test_a_leg_heavy_enough_for_the_step_gets_the_trained_torque(robot):
++    """Softening it let loaded legs sag: the B2 fell on hills it climbs on MuJoCo."""
++    plant = JointPDPlant(p, robot, CONFIG, DT)
++    assert DT*(.5+DT*20.)/plant.inertia[0] < 1
++    assert plant.command.receive([.3, 0.], 0.)
++    assert plant.step(0.)[0] == pytest.approx(20.*(.3-.8))
++
++
+ def test_trained_gains_stay_stable_on_a_light_leg_at_200_hz(robot):
+     p.setTimeStep(.005)
+     plant = JointPDPlant(p, robot, dict(CONFIG, kp=[100., 0.], kd=[5., .5], torque_limit=[1e4, 1e4]), .005)

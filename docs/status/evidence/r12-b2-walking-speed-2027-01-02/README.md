@@ -51,6 +51,9 @@ The risk is that it arrives faster and ends further past its goal. The round mea
 4. Every run counts; none is repeated for its result.
 5. The round may be stopped early only when the remaining missions can no longer change the verdict.
 
+Added before the run: the [round on the PyBullet motor law](../r12-pybullet-pd-law-2027-01-02/README.md) comes first. Both settings
+here use the law it chooses.
+
 ## Results
 
 Pending.
