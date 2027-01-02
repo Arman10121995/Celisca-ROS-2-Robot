@@ -43,6 +43,12 @@ missions and remaining coverage.
    generate targets. Selected-world collision corridors and physical peer
    separation guard movement. These centralized experimental behaviors do not
    implement a distributed radio or collision-avoidance guarantee.
+   A formation is a line along world Y. Each vehicle takes the slot that fits
+   its place along Y when the command is given, so vehicles do not have to
+   change places. `/aerial_swarm/state` lists the slots as `slots`.
+   With `loss_policy: replan` in the command, a group of three or four
+   continues when one member is lost. The others keep 2.5 m away from its last
+   position, and the formation moves to the nearest place that allows this.
 7. **Hold** clears movement. **Land** requests native PX4 landing. Wait for
    actual landed/disarmed state before closing. Loss of operator ownership,
    vehicle telemetry or session feedback clears GUI inputs; worker lease loss

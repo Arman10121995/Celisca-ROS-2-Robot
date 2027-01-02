@@ -79,6 +79,7 @@ def _formation_ctrl(now=None):
     ctrl = object.__new__(AerialSwarmController)
     ctrl.mode = 'formation'
     ctrl.anchor = [0.0, 0.0, 0.95]
+    ctrl.order = ['air1', 'air2']
     ctrl.targets = ['air1', 'air2']
     ctrl.spacing = 3.0
     ctrl.hb_at = now
@@ -217,6 +218,15 @@ def test_replan_policy_continues_without_a_lost_drone():
     assert 'member_lost_replanned' in names
     ctrl.members['air1']['velocity_pub'].publish.assert_called()
     ctrl.service.assert_not_called()                      # a stale member cannot be commanded to land
+    # The centred slots would put air2 1.5 m from air3's last position.
+    assert ctrl.anchor == [0., -1.5, .95] and 'formation_moved' in names
+
+
+def test_replan_holds_when_no_formation_fits_the_world():
+    ctrl = _three(time.monotonic(), 'replan')
+    ctrl.scene.segment.return_value = False
+    ctrl.tick()
+    assert ctrl.mode == 'idle' and 'No clear formation' in ctrl.reason
 
 
 def test_lost_column_blocks_a_target_near_its_last_position():

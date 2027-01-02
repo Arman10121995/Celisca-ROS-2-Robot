@@ -4,10 +4,7 @@ import time
 
 import numpy as np
 
-
-def slots(anchor, names, spacing):
-    return {name: np.asarray(anchor, dtype=float) + [0., (i-(len(names)-1)/2)*spacing, 0.]
-            for i, name in enumerate(sorted(names))}
+from .aerial_swarm_model import slot_order, slots
 
 
 def plan_route(scene, positions, origins, anchors, spacing, canceled, timeout=8.):
@@ -23,9 +20,10 @@ def plan_route(scene, positions, origins, anchors, spacing, canceled, timeout=8.
     if any(value.shape != (3,) or not np.isfinite(value).all() for value in starts.values()):
         raise ValueError('Fresh finite member positions required')
     previous, total = starts, 0.
+    order = slot_order(starts)
     deadline = time.monotonic() + timeout
     for anchor in points:
-        targets = slots(anchor, names, spacing)
+        targets = slots(anchor, order, spacing)
         for name in names:
             origin = np.asarray(origins[name], dtype=float)
             if origin.shape != (3,) or not np.isfinite(origin).all() or not origin[2]+.5 <= targets[name][2] <= origin[2]+10.:
@@ -50,7 +48,7 @@ def plan_route(scene, positions, origins, anchors, spacing, canceled, timeout=8.
         if total > 100.:
             raise ValueError('Formation route exceeds the bounded 100 m anchor travel budget')
         previous = targets
-    return dict(targets=names, anchors=points.tolist(), spacing=spacing,
+    return dict(targets=names, order=order, anchors=points.tolist(), spacing=spacing,
                 starts={name: value.tolist() for name, value in starts.items()},
                 distance_m=total, observer='FCU estimated positions; source-static corridors')
 
@@ -78,7 +76,7 @@ class FormationRoute:
         if now-self.started > 600. or now-self.leg_started > 120.:
             self.cancel('Formation route deadline exceeded; explicit Plan/Execute required')
             return
-        targets = slots(self.anchor, self.plan['targets'], self.plan['spacing'])
+        targets = slots(self.anchor, self.plan['order'], self.plan['spacing'])
         settled = all(name in positions and name in speeds and speeds[name] is not None
                       and stamps.get(name) is not None and math.isfinite(stamps[name])
                       and math.isfinite(speeds[name]) and 0. <= speeds[name] < .08

@@ -1,5 +1,11 @@
 # Current Robot Lab status
 
+January 2 Claude: **R10.3 formations of three and four drones can now form.** An offline simulation of the aerial swarm showed two faults.
+From the automatic spawn positions, three or four drones had to change places and blocked each other for good. After the loss of one drone
+(`loss_policy: replan`), the others never reached their new slots, which lay too close to the lost drone. Each drone now takes the slot that
+fits its place, and the formation moves clear of a lost drone. In the simulation every formation settles and no two drones come closer than
+2.4 m, from the spawn grid and from 120 random starts. Two-drone flights were not affected. Flights with three and four drones follow.
+
 January 2 Claude: **V13 native MuJoCo robots now touch mesh worlds.** In the native plant, robots passed through mesh walls, mesh furniture and
 raised mesh floors, because MuJoCo drops that collision without a message when the world is attached to the robot. Barkour v0 and Cassie also
 fell through the ground of such worlds. All 48 floating robots fell through a raised mesh floor before; 2 do now. Limit: feet up to

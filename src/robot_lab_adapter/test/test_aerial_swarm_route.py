@@ -21,7 +21,12 @@ def test_source_corridor_and_swept_peer_crossing_refuse_a_route():
     with pytest.raises(ValueError, match='source geometry'):
         source_plan(scene=SimpleNamespace(segment=lambda *args: False))
     with pytest.raises(ValueError, match='separation envelope'):
-        source_plan(positions=dict(air1=[0., 1.5, 2.], air2=[0., -1.5, 2.]))
+        source_plan(positions=dict(air1=[0., 0., 2.], air2=[2.2, .1, 2.]), anchors=[[0., 0., 2.]])
+
+
+def test_members_take_slots_in_their_own_order():
+    plan = source_plan(positions=dict(air1=[0., 1.5, 2.], air2=[0., -1.5, 2.]))
+    assert plan['order'] == ['air2', 'air1'] and plan['distance_m'] == pytest.approx(1.)
 
 
 @pytest.mark.parametrize('anchors', [[], [[1., 0., 20.]], [[1., 0., float('nan')]], [[1., 2.]], [[1., 0., 2.]]*17, [[40., 0., 2.]]])
@@ -36,7 +41,7 @@ def test_planning_cancellation_is_consumed_inside_source_checks():
 def test_endpoint_completion_requires_advancing_fcu_time_and_measured_speed():
     plan = source_plan()
     mission = FormationRoute(plan, 10.)
-    poses = slots(mission.anchor, plan['targets'], plan['spacing'])
+    poses = slots(mission.anchor, plan['order'], plan['spacing'])
     stamps = dict(air1=100., air2=200.)
     mission.tick(poses, dict(air1=None, air2=None), stamps, 11.)
     assert mission.phase == 'executing'
@@ -58,7 +63,7 @@ def test_stop_is_terminal_and_deadline_cancels_instead_of_assigning_success():
 def test_next_anchor_waits_for_all_member_epochs_and_resets_dwell():
     plan = source_plan(anchors=[[1., 0., 2.], [2., 0., 2.]])
     mission = FormationRoute(plan, 0.)
-    poses = slots(mission.anchor, plan['targets'], plan['spacing'])
+    poses = slots(mission.anchor, plan['order'], plan['spacing'])
     speed = dict(air1=0., air2=0.)
     mission.tick(poses, speed, dict(air1=1., air2=1.), .1)
     mission.tick(poses, speed, dict(air1=2., air2=1.), 1.1)

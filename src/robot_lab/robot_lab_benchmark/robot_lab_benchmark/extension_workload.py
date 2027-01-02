@@ -337,11 +337,10 @@ class ExtensionWorkload(Node):
                     self.loss_started=time.monotonic();self.settled.clear();self.transition('operator_loss')
                 else:self.send('formation');self.transition('formation')
         elif self.phase=='formation':
-            anchor=self.runtime.get('anchor')
-            if not anchor:return
+            slots=self.runtime.get('slots')
+            if not slots:return
             rows=[]
-            for i,name in enumerate(sorted(self.counts)):
-                target=[anchor[0],anchor[1]+(i-(len(members)-1)/2)*self.runtime['spacing'],anchor[2]]
+            for name,target in sorted(slots.items()):
                 row=self.stable_endpoint(name,target)
                 if row is not None: rows.append(row)
             if len(rows)==len(members):

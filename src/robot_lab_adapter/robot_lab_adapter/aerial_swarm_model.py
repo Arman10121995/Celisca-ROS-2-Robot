@@ -2,6 +2,11 @@
 import math
 import numpy as np
 
+# The controller holds a member whose target lies within 2.5 m (horizontally)
+# of the last pose of a lost one.
+COLUMN_EDGE_M = 2.8
+COLUMN_SLOT_M = 3.
+
 
 def identities(count):
     if type(count) is not int or not 2 <= count <= 4:
@@ -109,7 +114,54 @@ def prepare_session(session_file, map_override='', runtime_root=None, px4_root=N
     return session
 
 
-def velocities(mode, positions, spacing=3., anchor=None, maximum=.4):
+def slot_order(positions):
+    """Members in the order of the formation's slots along world Y.
+
+    Slots lie on a line along Y, so sorting by Y gives the smallest sum of
+    squared travel distances, and no two members have to change places.
+    """
+    return sorted(positions, key=lambda name: (float(positions[name][1]), name))
+
+
+def slots(anchor, order, spacing):
+    """World XYZ slot of each member; *order* runs along world Y."""
+    return {name: np.asarray(anchor, dtype=float)+[0., (i-(len(order)-1)/2)*spacing, 0.]
+            for i, name in enumerate(order)}
+
+
+def clear_anchor(anchor, order, spacing, columns, clear=lambda targets: True):
+    """Nearest anchor whose slots keep COLUMN_SLOT_M from every lost member's column.
+
+    *clear* receives the slots of a candidate and checks the selected world.
+    Returns None when no anchor within 6 m fits.
+    """
+    steps = np.arange(-12, 13)*.5
+    for dx, dy in sorted(((x, y) for x in steps for y in steps), key=lambda s: (math.hypot(*s), *s)):
+        moved = [anchor[0]+dx, anchor[1]+dy, anchor[2]]
+        targets = slots(moved, order, spacing)
+        if all(math.hypot(t[0]-c[0], t[1]-c[1]) >= COLUMN_SLOT_M-1e-6
+               for t in targets.values() for c in columns) and clear(targets):
+            return [float(v) for v in moved]
+    return None
+
+
+def around_columns(position, velocity, columns):
+    """Turn a velocity that leads into a lost member's column along its edge."""
+    v = np.asarray(velocity, dtype=float).copy()
+    for column in columns:
+        away = np.asarray(position[:2], dtype=float)-column[:2]
+        distance = float(np.linalg.norm(away))
+        if distance < 1e-6 or distance >= COLUMN_EDGE_M:
+            continue
+        away /= distance
+        if float(v[:2]@away) < 0.:
+            edge = np.array([-away[1], away[0]])
+            v[:2] = edge*math.copysign(np.linalg.norm(v[:2]), float(v[:2]@edge))
+        v[:2] += away*(COLUMN_EDGE_M-distance)*.5
+    return v
+
+
+def velocities(mode, positions, spacing=3., anchor=None, maximum=.4, order=None):
     if mode not in ('formation','rendezvous','dispersion','flocking') or not 2 <= len(positions) <= 4:
         raise ValueError('Select a supported 3D swarm kernel and 2–4 fresh members')
     if not math.isfinite(spacing) or not 2. <= spacing <= 8.:
@@ -119,10 +171,9 @@ def velocities(mode, positions, spacing=3., anchor=None, maximum=.4):
     centre=np.mean(p,axis=0);anchor=centre if anchor is None else np.asarray(anchor,dtype=float)
     if anchor.shape!=(3,) or not np.isfinite(anchor).all():raise ValueError('Finite XYZ anchor required')
     result={}
+    targets=slots(anchor,order or names,spacing)
     for index,name in enumerate(names):
-        if mode=='formation':
-            target=anchor+np.array([0.,(index-(len(names)-1)/2)*spacing,0.])
-            v=.5*(target-p[index])
+        if mode=='formation':v=.5*(targets[name]-p[index])
         elif mode=='rendezvous':v=.3*(centre-p[index])
         elif mode=='dispersion':
             # Repel from every other member and from the group centre so the

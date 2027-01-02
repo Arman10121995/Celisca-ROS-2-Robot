@@ -1,3 +1,5 @@
+import itertools
+import math
 import sys
 from pathlib import Path
 
@@ -6,7 +8,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from robot_lab_adapter.aerial_swarm_model import identities, velocities
+from robot_lab_adapter.aerial_swarm_model import (
+    around_columns, clear_anchor, identities, slot_order, slots, velocities)
 
 
 @pytest.mark.parametrize('count', [2, 3, 4])
@@ -107,3 +110,57 @@ def test_velocities_rejects_unsupported_kernel(mode):
 def test_velocities_rejects_invalid_positions(positions):
     with pytest.raises(ValueError):
         velocities('formation', positions, spacing=3.)
+
+
+def _fly(start, order, anchor, columns=(), seconds=120.):
+    """Kinematic flight with the controller's 2 m peer guard; returns slot error and closest pass."""
+    positions = {name: np.array(p, dtype=float) for name, p in start.items()}
+    closest = math.inf
+    for _ in range(int(seconds/.1)):
+        commands = velocities('formation', positions, 3., anchor, maximum=.2, order=order)
+        steps = {}
+        for name, command in commands.items():
+            world = around_columns(positions[name], command, columns)
+            target = positions[name]+np.clip(world*.5, -.25, .25)
+            clear = (all(math.dist(target, p) >= 2. for other, p in positions.items() if other != name)
+                     and all(math.hypot(*(target[:2]-np.array(c[:2]))) >= 2.5 for c in columns))
+            steps[name] = world*.1 if clear else np.zeros(3)
+        for name, step in steps.items():
+            positions[name] = positions[name]+step
+        closest = min([closest]+[math.dist(a, b) for a, b in itertools.combinations(positions.values(), 2)])
+    targets = slots(anchor, order, 3.)
+    return max(math.dist(positions[name], targets[name]) for name in targets), closest
+
+
+@pytest.mark.parametrize('count', [2, 3, 4])
+def test_formation_forms_from_the_automatic_spawn_grid(count):
+    """Slots by name made 3 and 4 drones change places, and the peer guard held them for good."""
+    start = {'air%d' % (i+1): [x*3., y*3., 1.5]
+             for i, (x, y) in enumerate([(0, 0), (-1, 0), (0, -1), (0, 1)][:count])}
+    error, closest = _fly(start, slot_order(start), np.mean(list(start.values()), axis=0))
+    assert error < .05 and closest > 2.
+
+
+@pytest.mark.parametrize('count,lost', [(n, i) for n in (3, 4) for i in range(n)])
+def test_formation_settles_beside_a_lost_member(count, lost):
+    names = ['air%d' % (i+1) for i in range(count)]
+    start = slots([0., 0., 1.5], names, 3.)
+    column = start.pop(names[lost]).tolist()
+    order = slot_order(start)
+    anchor = clear_anchor([0., 0., 1.5], order, 3., [column])
+    error, closest = _fly(start, order, anchor, [column])
+    assert error < .05 and closest > 2.
+
+
+def test_clear_anchor_keeps_a_free_formation_and_reports_a_full_world():
+    assert clear_anchor([0., 0., 2.], ['a', 'b'], 3., [[9., 0., 2.]]) == [0., 0., 2.]
+    assert clear_anchor([0., 0., 2.], ['a', 'b'], 3., [], lambda targets: False) is None
+
+
+def test_slot_order_is_the_least_total_squared_travel():
+    rng = np.random.default_rng(3)
+    for _ in range(50):
+        points = {name: rng.uniform(-5, 5, 3) for name in 'abcd'}
+        def cost(order):
+            return sum(np.sum((points[n]-t)**2) for n, t in slots([1., 2., 0.], order, 3.).items())
+        assert cost(slot_order(points)) == pytest.approx(min(map(cost, itertools.permutations('abcd'))))

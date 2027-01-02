@@ -1532,7 +1532,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **January 1:** with a small sideways wheel slip (0.001) on Gazebo, Husky turns about its
   centre and passes 6 of 6 missions; without it, 0 of 12
   ([round](docs/status/evidence/v13-failing-cells-2026-12-26/README.md#husky-on-gazebo-turns-about-the-wrong-point)).
-- **Remaining:** the 39 cells that do not pass, and the robot, map, backend and
+- **Remaining:** the 28 cells that do not pass, and the robot, map, backend and
   task combinations without a cell.
 - **Done when:** every release claim maps to artifacts; failures and limits
   are published.
@@ -1633,6 +1633,13 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   open (2.5 → 0.39 m in about 7 s); in the arena it goes to the walls.
   Flocking does not flock (alignment about chance) and is time-boxed.
   [Receipt](docs/status/evidence/r103-swarm-aggregation-2026-11-18/README.md).
+- **Fixed 2027-01-02: air formations of three and four drones.** Slots were
+  given out by name, so drones from the automatic spawn grid had to change
+  places and the 2 m peer guard held them for good. After a member loss with
+  `replan`, the new slots lay inside the no-fly column of the lost drone.
+  Slots now follow the order along Y, and the formation moves clear of the
+  column. Checked with an offline simulation in the unit tests; flights with
+  three and four drones are next.
 - **Remaining implementation:**
   - the −inf lidar sector in RGB-D-off sessions (keep RGB-D on).
 - **How to do it:** compare with ROS2swarm behaviours (see the

@@ -13,7 +13,7 @@ from std_srvs.srv import Trigger
 from geometry_msgs.msg import PoseStamped,Twist
 from nav_msgs.msg import Odometry
 from robot_lab_utils.aerial_planning import StaticScene
-from .aerial_swarm_model import velocities
+from .aerial_swarm_model import around_columns, clear_anchor, slot_order, slots, velocities
 from .aerial_swarm_route import FormationRoute, plan_route
 
 
@@ -22,7 +22,7 @@ class AerialSwarmController(Node):
         super().__init__('aerial_swarm_coordinator')
         self.session=session;self.scene=StaticScene(session['source_world'])
         self.operator='';self.hb_at=-math.inf;self.mode='idle';self.targets=[];self.command=(0.,0.,0.,0.)
-        self.command_at=-math.inf;self.anchor=None;self.spacing=3.;self.reason='Connected neutral; explicit checks and Takeoff required'
+        self.command_at=-math.inf;self.anchor=None;self.order=None;self.spacing=3.;self.reason='Connected neutral; explicit checks and Takeoff required'
         self.members={}
         self.member_lost={};self.member_lost_at={}
         # Replan policy: a lost member leaves the group; its last pose stays a no-fly column.
@@ -175,7 +175,7 @@ class AerialSwarmController(Node):
                 self.hold('Explicit formation route execution')
                 self.route_plan=plan;self.route_phase='executing'
                 self.route_mission=FormationRoute(plan,time.monotonic())
-                self.mode='route';self.targets=plan['targets'];self.spacing=plan['spacing'];self.anchor=self.route_mission.anchor
+                self.mode='route';self.targets=plan['targets'];self.spacing=plan['spacing'];self.order=plan['order'];self.anchor=self.route_mission.anchor
             elif op in ('check','takeoff','land','hold'):
                 if op=='takeoff':
                     for member in members:
@@ -204,6 +204,7 @@ class AerialSwarmController(Node):
                 self.loss_policy=policy if op!='manual' else 'stop'
                 for name in names:self.lost_columns.pop(name,None)
                 self.spacing,self.anchor=spacing,anchor
+                self.order=slot_order({m['id']:m['pose'] for m in members})
                 self.reason=op+' active; physical separation/mission qualification pending'
             else:raise ValueError('Unsupported aerial group operation')
         except (ValueError,KeyError,TypeError) as exc:
@@ -243,7 +244,10 @@ class AerialSwarmController(Node):
                 self.targets=[r['id'] for r in remaining]
                 self.reason='Continuing without '+', '.join(m['id'] for m in lost)+' (replan policy)'
                 members,lost=remaining,[]
-            if lost:
+                self.order=slot_order({m['id']:m['pose'] for m in members})
+                if self.mode=='formation':self._clear_formation(members,now)
+            if self.mode=='idle':pass
+            elif lost:
                 for m in lost:
                     if not self.member_lost.get(m['id']):
                         self.member_lost[m['id']]=True;self.member_lost_at[m['id']]=now
@@ -262,13 +266,14 @@ class AerialSwarmController(Node):
                         recovered_at=now-lost_at if (lost_at:=self.member_lost_at.get(m['id']))>-math.inf else None)
                 commands=None
                 if self.mode!='manual':
-                    try:commands=velocities('formation' if self.mode=='route' else self.mode,{m['id']:m['pose'] for m in members},self.spacing,self.anchor,maximum=.2)
+                    try:commands=velocities('formation' if self.mode=='route' else self.mode,{m['id']:m['pose'] for m in members},self.spacing,self.anchor,maximum=.2,order=self.order)
                     except ValueError as exc:self.hold(str(exc))
                 for member in members if self.mode!='idle' else []:
                     if self.mode=='manual':
                         vx,vy,vz,wz=self.command if now-self.command_at<.35 else (0.,0.,0.,0.)
                         yaw=member['yaw'];world=np.array([vx*math.cos(yaw)-vy*math.sin(yaw),vx*math.sin(yaw)+vy*math.cos(yaw),vz])
-                    else:world=np.asarray(commands[member['id']]);wz=0.
+                    else:world=around_columns(member['pose'],commands[member['id']],
+                        [c for name,c in self.lost_columns.items() if name not in self.targets]);wz=0.
                     delta=np.clip(world*.5,-.25,.25);target=np.asarray(member['pose'])+delta
                     target[2]=max(member['origin'][2]+.5,min(member['origin'][2]+10.,target[2]))
                     try:clear=self.scene.segment(member['pose'],target,.8,now+.04,lambda:False)
@@ -310,9 +315,7 @@ class AerialSwarmController(Node):
                                 member['last_altitude_trim_m_s']=trim
                         member['velocity_pub'].publish(output)
                         if self.mode=='formation' and self.anchor is not None and member['truth'] is not None and now-member['truth_at']<.6:
-                            names=sorted(self.targets)
-                            index=names.index(member['id'])
-                            target=np.asarray(self.anchor)+np.array([0.,(index-(len(names)-1)/2)*self.spacing,0.])
+                            target=slots(self.anchor,self.order,self.spacing)[member['id']]
                             actual=np.asarray(member['truth'],dtype=float)
                             formation_error=float(np.linalg.norm(actual-target))
                             altitude_error=float(abs(actual[2]-target[2]))
@@ -342,6 +345,8 @@ class AerialSwarmController(Node):
                 map=self.session['map'],backend='Gazebo Harmonic / native PX4',directory=self.session['directory'],
                 operator_id=self.operator,operator_fresh=operator_fresh,mode=self.mode,reason=self.reason,members=rows,
                 active_targets=list(self.targets),anchor=self.anchor,spacing=self.spacing,
+                slots=({name:slot.tolist() for name,slot in slots(self.anchor,self.order,self.spacing).items()}
+                    if self.mode in ('formation','route') and self.anchor is not None else {}),
                 estimator=self.session.get('estimator',{}),
                 position_reference='Known landed spawn prior until first accepted Takeoff; committed FCU odometry thereafter; simulator truth is separate',
                 scope='Experimental actual shared-world multi-FCU controls; flight/swarm/clearance/loss qualification pending',
@@ -351,6 +356,19 @@ class AerialSwarmController(Node):
                 loss_policy=self.loss_policy,lost_columns=self.lost_columns,targets=list(self.targets) if self.mode!='idle' else [],
                 route=dict(phase=getattr(self,'route_phase','idle'),plan=getattr(self,'route_plan',None),
                     mission=self.route_mission.state() if getattr(self,'route_mission',None) else None)),allow_nan=False)))
+
+    def _clear_formation(self,members,now):
+        """Move the anchor when a remaining member's slot lies in a lost member's column."""
+        def clear(targets):
+            return all(self.scene.segment(m['pose'],targets[m['id']],.8,now+.3,lambda:False) for m in members)
+        columns=[c for name,c in self.lost_columns.items() if name not in self.targets]
+        try:anchor=clear_anchor(self.anchor,self.order,self.spacing,columns,clear)
+        except TimeoutError:anchor=None
+        if anchor is None:
+            self.hold('No clear formation beside the lost member; command a new group mode')
+        elif anchor!=list(self.anchor):
+            self.event('formation_moved',anchor=anchor,previous=list(self.anchor))
+            self.anchor=anchor;self.reason+='; formation moved clear of the lost member'
 
     def _route_tick(self,now,operator_fresh):
         job=getattr(self,'route_job',None)
