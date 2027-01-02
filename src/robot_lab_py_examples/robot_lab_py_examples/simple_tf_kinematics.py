@@ -39,22 +39,20 @@ class SimpleTfKinematics(Node):
         self.static_transform_stamped_.transform.rotation.w = 1.0
 
         self.static_tf_broadcaster_.sendTransform(self.static_transform_stamped_)
-        self.get_logger().info("Publishing static transform between %s and %s" % 
-                      (
-                        self.static_transform_stamped_.header.frame_id,
-                        self.static_transform_stamped_.child_frame_id
-                      ))
+        self.get_logger().info("Publishing static transform between %s and %s" % (
+            self.static_transform_stamped_.header.frame_id,
+            self.static_transform_stamped_.child_frame_id))
 
         # Timer
         self.timer_ = self.create_timer(0.1, self.timerCallback)
-        
+
         # Service Server
-        self.get_transform_srv_ = self.create_service(GetTransform, "get_transform", self.getTransformCallback)
+        self.get_transform_srv_ = self.create_service(
+            GetTransform, "get_transform", self.getTransformCallback)
 
         # Quaternion
         self.last_orientation_ = quaternion_from_euler(0, 0, 0)
         self.orientation_increment_ = quaternion_from_euler(0, 0, 0.05)
-    
 
     def timerCallback(self):
         self.dynamic_transform_stamped_.header.stamp = self.get_clock().now().to_msg()
@@ -83,29 +81,30 @@ class SimpleTfKinematics(Node):
             self.orientation_increment_ = quaternion_inverse(self.orientation_increment_)
             self.rotations_counter_ = 0
 
-    
     def getTransformCallback(self, req, res):
-        self.get_logger().info("Requested Transform between %s and %s" % (req.frame_id, req.child_frame_id))
+        self.get_logger().info(
+            "Requested Transform between %s and %s" % (req.frame_id, req.child_frame_id))
         requested_transform = TransformStamped()
         try:
-            requested_transform = self.tf_buffer_.lookup_transform(req.frame_id, req.child_frame_id, rclpy.time.Time())
+            requested_transform = self.tf_buffer_.lookup_transform(
+                req.frame_id, req.child_frame_id, rclpy.time.Time())
         except TransformException as e:
-            self.get_logger().error("An error occurred while transforming %s and %s: %s" %
-                         (req.frame_id, req.child_frame_id, e))
+            self.get_logger().error("An error occurred while transforming %s and %s: %s" % (
+                req.frame_id, req.child_frame_id, e))
             res.success = False
             return res
-        
+
         res.transform = requested_transform
         res.success = True
         return res
-    
+
 
 def main():
     rclpy.init()
 
     simple_tf_kinematics = SimpleTfKinematics()
     rclpy.spin(simple_tf_kinematics)
-    
+
     simple_tf_kinematics.destroy_node()
     rclpy.shutdown()
 

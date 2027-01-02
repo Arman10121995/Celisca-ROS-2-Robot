@@ -13,9 +13,9 @@ class SimpleActionClient(Node):
         self.goal.order = 10
 
         self.action_client.wait_for_server()
-        self.future = self.action_client.send_goal_async(self.goal, feedback_callback=self.feedbackCallback)
+        self.future = self.action_client.send_goal_async(
+            self.goal, feedback_callback=self.feedbackCallback)
         self.future.add_done_callback(self.responseCallback)
-
 
     def responseCallback(self, future):
         goal_handle = future.result()
@@ -28,12 +28,10 @@ class SimpleActionClient(Node):
         self.future = goal_handle.get_result_async()
         self.future.add_done_callback(self.resultCallback)
 
-
     def resultCallback(self, future):
         result = future.result().result
         self.get_logger().info('Result: {0}'.format(result.sequence))
         rclpy.shutdown()
-
 
     def feedbackCallback(self, feedback_msg):
         feedback = feedback_msg.feedback

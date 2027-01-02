@@ -34,11 +34,12 @@ class SimpleLifecycleNode(Node):
 
         self.get_logger().info("Lifecycle node on_shutdown() called")
         return TransitionCallbackReturn.SUCCESS
-    
+
     def msgCallback(self, msg):
         current_state = self._state_machine.current_state
         if(current_state[1] == "active"):
             self.get_logger().info("I heard: %s" % msg.data)
+
 
 def main():
     rclpy.init()

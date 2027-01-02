@@ -3,6 +3,7 @@ from rclpy.node import Node
 from rclpy.qos import QoSProfile, QoSDurabilityPolicy, QoSReliabilityPolicy
 from std_msgs.msg import String
 
+
 class SimpleQosSubscriber(Node):
 
     def __init__(self):
@@ -42,7 +43,8 @@ class SimpleQosSubscriber(Node):
             self.get_logger().error('Selected Durability QoS: %s doesn\'t exist!' % durability)
             return
 
-        self.sub = self.create_subscription(String, 'chatter', self.msg_callback, qos_profile=self.qos_profile_sub)
+        self.sub = self.create_subscription(
+            String, 'chatter', self.msg_callback, qos_profile=self.qos_profile_sub)
 
     def msg_callback(self, msg):
         self.get_logger().info('I heard: %s' % msg.data)
@@ -54,6 +56,7 @@ def main(args=None):
     rclpy.spin(node)
     node.destroy_node()
     rclpy.shutdown()
+
 
 if __name__ == '__main__':
     main()

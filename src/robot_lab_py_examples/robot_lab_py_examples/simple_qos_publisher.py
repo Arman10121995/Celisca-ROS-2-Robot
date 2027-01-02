@@ -3,6 +3,7 @@ from rclpy.node import Node
 from std_msgs.msg import String
 from rclpy.qos import QoSProfile, QoSDurabilityPolicy, QoSReliabilityPolicy
 
+
 class SimpleQosPublisher(Node):
 
     def __init__(self):
@@ -52,12 +53,14 @@ class SimpleQosPublisher(Node):
         self.pub.publish(message)
         self.counter += 1
 
+
 def main(args=None):
     rclpy.init(args=args)
     node = SimpleQosPublisher()
     rclpy.spin(node)
     node.destroy_node()
     rclpy.shutdown()
+
 
 if __name__ == '__main__':
     main()

@@ -35,7 +35,7 @@ class SimpleActionServer(Node):
 
         result = Fibonacci.Result()
         result.sequence = feedback_msg.partial_sequence
-        return result 
+        return result
 
 
 def main(args=None):
