@@ -1638,8 +1638,10 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   places and the 2 m peer guard held them for good. After a member loss with
   `replan`, the new slots lay inside the no-fly column of the lost drone.
   Slots now follow the order along Y, and the formation moves clear of the
-  column. Checked with an offline simulation in the unit tests; flights with
-  three and four drones are next.
+  column. Checked with an offline simulation in the unit tests. Six flights
+  with three and four drones are queued; they cover every group mode, the
+  loss of a member and the loss of the operator
+  ([rules](docs/status/evidence/v7-aerial-swarm-2027-01-02/README.md)).
 - **Remaining implementation:**
   - the −inf lidar sector in RGB-D-off sessions (keep RGB-D on).
 - **How to do it:** compare with ROS2swarm behaviours (see the
@@ -1647,7 +1649,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   leases and frames. Settle on FCU time; watchdogs use wall time.
 - **Done when:** measured relative motion and member-loss outcomes for each
   behaviour on ground and air. *Ground dispersion and coverage-with-loss
-  measured; aggregation and attraction measured 2026-11-18; flocking not passed; air pending.*
+  measured; aggregation and attraction measured 2026-11-18; ground flocking stays
+  together and travels 6.2–6.4 m only with the opt-in `migrate` setting
+  ([2026-11-28](docs/status/evidence/v7-swarm-flocking-2026-11-28/README.md)); air pending.*
 
 ### R10.4 — Underwater robots and controllers
 

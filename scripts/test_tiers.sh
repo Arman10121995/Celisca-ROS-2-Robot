@@ -50,6 +50,7 @@ FAST_TESTS=(
   "$BRG_TEST/test_object_custody.py"
   "$BRG_TEST/test_mobile_task_and_takeoff.py"
   "scripts/test_asset_staging.py"
+  "scripts/test_aerial_swarm_probe.py"
   "scripts/test_support_evidence.py"
   "scripts/test_check_documented_commands.py"
   "scripts/test_check_doc_links.py"
