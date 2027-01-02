@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2027-01-02T10:48:28.984884+00:00",
+  "generated_utc": "2027-01-02T11:28:16.813897+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -5291,12 +5291,12 @@
       "task_type": "navigation_mission",
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "601ff468",
+      "last_tested": "2027-01-02",
+      "revision": "b10dab0c4f8fc9a4a854d165416df7a0889c6588",
       "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/v13-go2-flat-goal-stop-2027-01-01/reports/after/unitree_go2_gazebo_nav_obstacle_seed9.json",
-        "docs/status/evidence/v13-go2-flat-goal-stop-2027-01-01/reports/after/source-hashes-601ff468.json"
+        "docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_gazebo_nav_obstacle_seed9.json",
+        "docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588.json"
       ],
       "limitations": [
         "11 seeds with goals fixed in advance",
@@ -5314,12 +5314,12 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "601ff468",
+      "last_tested": "2027-01-02",
+      "revision": "b10dab0c4f8fc9a4a854d165416df7a0889c6588",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/v13-go2-flat-goal-stop-2027-01-01/reports/after/unitree_go2_isaac_nav_obstacle_seed3.json",
-        "docs/status/evidence/v13-go2-flat-goal-stop-2027-01-01/reports/after/source-hashes-601ff468-18241992.json"
+        "docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_isaac_nav_obstacle_seed3.json",
+        "docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588-2a472b7d.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
@@ -5385,12 +5385,12 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "601ff468",
+      "last_tested": "2027-01-02",
+      "revision": "b10dab0c4f8fc9a4a854d165416df7a0889c6588",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/v13-go2-flat-goal-stop-2027-01-01/reports/after/unitree_go2_mujoco_nav_obstacle_seed3.json",
-        "docs/status/evidence/v13-go2-flat-goal-stop-2027-01-01/reports/after/source-hashes-601ff468.json"
+        "docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_mujoco_nav_obstacle_seed3.json",
+        "docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
@@ -13125,24 +13125,23 @@
       "environment_id": "generated_hills_legged",
       "simulator": "pybullet",
       "task_type": "navigation_mission",
-      "support_level": "partially_supported",
+      "support_level": "experimental",
       "evidence_level": "runtime_evidence",
       "last_tested": "2027-01-02",
-      "revision": "f230ed7cb87b2aac0ee41baacb56c1ab889921dd",
-      "test_result": "passed_screen",
+      "revision": "b10dab0c4f8fc9a4a854d165416df7a0889c6588",
+      "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_go2_pybullet_generated_hills_legged_seed3.json",
-        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-0fdb8145.json"
+        "docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_pybullet_generated_hills_legged_seed3.json",
+        "docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588-2dd9bb83.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
-        "PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
       "round_runs": 3,
-      "round_passed": 3
+      "round_passed": 2
     },
     {
       "robot_id": "unitree_go2",
@@ -13152,15 +13151,14 @@
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
       "last_tested": "2027-01-02",
-      "revision": "f230ed7cb87b2aac0ee41baacb56c1ab889921dd",
+      "revision": "b10dab0c4f8fc9a4a854d165416df7a0889c6588",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_go2_pybullet_nav_obstacle_seed3.json",
-        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-0fdb8145.json"
+        "docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_pybullet_nav_obstacle_seed3.json",
+        "docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588-2dd9bb83.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
-        "PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",

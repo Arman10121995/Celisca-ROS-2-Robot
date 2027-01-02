@@ -1,13 +1,13 @@
 # R9.3: support matrix, December 26
 
 The [matrix](support-matrix-current.md) now covers **686 cells** (robot, map,
-simulator and task) from 2,244 evidence records. The December 8 matrix had
+simulator and task) from 2,267 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
-| Passed | 660 | Every run of the newest round passed |
-| Mixed | 5 | Some runs of the newest round passed |
+| Passed | 659 | Every run of the newest round passed |
+| Mixed | 6 | Some runs of the newest round passed |
 | Failed | 20 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
@@ -53,6 +53,10 @@ six runs on `nav_obstacle` passed.
 
 The 22 missions of the A1 with its [wider route clearance](../r12-a1-route-clearance-2027-01-01/README.md#results) followed.
 All passed, so `generated_hills` on MuJoCo rises from 2/3 to 3/3. Its other seven cells stay passed.
+
+The Go2's [23 repeats on flat ground and hills](../r12-go2-sidestep-flat-2027-01-02/README.md#results) were added after that.
+`generated_hills_legged` on PyBullet falls from 3/3 to 2/3: one run ended 0.268 m from its goal. The other four cells
+keep their result.
 
 ## Changes on January 1
 

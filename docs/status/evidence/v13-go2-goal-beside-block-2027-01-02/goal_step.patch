@@ -1,0 +1,307 @@
+diff -ruN a/src/robot_lab_controller/CMakeLists.txt b/src/robot_lab_controller/CMakeLists.txt
+--- a/src/robot_lab_controller/CMakeLists.txt	2027-01-02 11:53:16.295530322 +0100
++++ b/src/robot_lab_controller/CMakeLists.txt	2027-01-02 11:53:16.471530118 +0100
+@@ -95,6 +95,8 @@
+   target_include_directories(closest_approach_test PRIVATE include)
+   ament_add_gtest(sidestep_test test/test_sidestep.cpp)
+   target_include_directories(sidestep_test PRIVATE include)
++  ament_add_gtest(approach_heading_test test/test_approach_heading.cpp)
++  target_include_directories(approach_heading_test PRIVATE include)
+   ament_add_gtest(goal_hold_test test/test_goal_hold.cpp)
+   target_include_directories(goal_hold_test PRIVATE include)
+   # This host's user site carries an anyio pytest plugin that needs a newer
+diff -ruN a/src/robot_lab_controller/include/robot_lab_controller/approach_heading.hpp b/src/robot_lab_controller/include/robot_lab_controller/approach_heading.hpp
+--- a/src/robot_lab_controller/include/robot_lab_controller/approach_heading.hpp	1970-01-01 01:00:00.000000000 +0100
++++ b/src/robot_lab_controller/include/robot_lab_controller/approach_heading.hpp	2027-01-02 11:53:16.347530261 +0100
+@@ -0,0 +1,43 @@
++#ifndef ROBOT_LAB_CONTROLLER__APPROACH_HEADING_HPP_
++#define ROBOT_LAB_CONTROLLER__APPROACH_HEADING_HPP_
++
++#include <cmath>
++#include <functional>
++
++namespace robot_lab_controller
++{
++
++// The smallest turn (rad, left positive) after which the robot can step
++// straight to a point beside an obstacle, or NAN if there is none.
++// ``turn_free`` tells whether the robot fits where it stands after such a
++// turn and ``line_free`` whether it then fits all along the line to the
++// point.  The heading lies ``inside`` past the first one that fits, so that
++// an estimate error does not close the line again.
++inline double approachTurn(
++  const std::function<bool(double)> & turn_free, const std::function<bool(double)> & line_free,
++  double step = M_PI / 36.0, int inside = 2)
++{
++  const int half_turn = static_cast<int>(std::lround(M_PI / step));
++  double best = NAN;
++  for (const double side : {1.0, -1.0}) {
++    int fitting = 0;
++    for (int i = 0; i <= half_turn; ++i) {
++      const double turn = side * i * step;
++      if (!turn_free(turn)) {
++        break;
++      }
++      fitting = line_free(turn) ? fitting + 1 : 0;
++      if (fitting > inside) {
++        if (std::isnan(best) || std::abs(turn) < std::abs(best)) {
++          best = turn;
++        }
++        break;
++      }
++    }
++  }
++  return best;
++}
++
++}  // namespace robot_lab_controller
++
++#endif  // ROBOT_LAB_CONTROLLER__APPROACH_HEADING_HPP_
+diff -ruN a/src/robot_lab_controller/src/goal_latching_rpp.cpp b/src/robot_lab_controller/src/goal_latching_rpp.cpp
+--- a/src/robot_lab_controller/src/goal_latching_rpp.cpp	2027-01-02 11:53:16.311530303 +0100
++++ b/src/robot_lab_controller/src/goal_latching_rpp.cpp	2027-01-02 11:53:49.939486033 +0100
+@@ -30,16 +30,24 @@
+ // While such a robot turns to the goal heading it also steps back to the goal
+ // whenever its estimate leaves the real tolerance.  The checker has to look at
+ // the position again after the turn, so it needs ``stateful: false``.
++//
++// A walker that does both (``sidestep_speed`` and turning on the spot) uses
++// the sidestep only at a goal beside an obstacle.  Facing the goal, it does
++// not fit there, and the path tracker stops on "collision ahead" (Go2, 0.2 m
++// from a goal beside a block, 2027-01-02).  It then turns to the nearest
++// heading in which it fits all along the straight line and steps to the goal.
+ #include <cmath>
+ #include <memory>
+ #include <mutex>
+ #include <string>
+ 
++#include "nav2_core/exceptions.hpp"
+ #include "nav2_core/goal_checker.hpp"
+ #include "nav2_regulated_pure_pursuit_controller/regulated_pure_pursuit_controller.hpp"
+ #include "nav2_util/node_utils.hpp"
+ #include "nav2_util/robot_utils.hpp"
+ #include "pluginlib/class_list_macros.hpp"
++#include "robot_lab_controller/approach_heading.hpp"
+ #include "robot_lab_controller/goal_hold.hpp"
+ #include "robot_lab_controller/goal_latch.hpp"
+ #include "robot_lab_controller/sidestep.hpp"
+@@ -82,6 +90,7 @@
+   {
+     latch_.reset();
+     hold_.reset();
++    stepping_in_ = false;
+     Base::activate();
+   }
+ 
+@@ -89,6 +98,11 @@
+   {
+     if (!path.poses.empty()) {
+       const auto & goal = path.poses.back().pose;
++      if (std::hypot(goal.position.x - goal_x_, goal.position.y - goal_y_) > 1e-3) {
++        stepping_in_ = false;
++      }
++      goal_x_ = goal.position.x;
++      goal_y_ = goal.position.y;
+       latch_.setGoal(goal.position.x, goal.position.y, tf2::getYaw(goal.orientation));
+     }
+     Base::setPlan(path);
+@@ -99,6 +113,28 @@
+     const geometry_msgs::msg::Twist & velocity,
+     nav2_core::GoalChecker * goal_checker) override
+   {
++    geometry_msgs::msg::TwistStamped step;
++    const bool may_step_in = use_rotate_to_heading_ && sidestep_speed_ > 0.0;
++    if (may_step_in && stepping_in_ && stepIn(pose, step)) {
++      return step;
++    }
++    try {
++      return follow(pose, velocity, goal_checker);
++    } catch (const nav2_core::PlannerException &) {
++      if (!may_step_in || !stepIn(pose, step)) {
++        throw;
++      }
++      RCLCPP_INFO(logger_, "Goal beside an obstacle: turning to step to it");
++      return step;
++    }
++  }
++
++private:
++  geometry_msgs::msg::TwistStamped follow(
++    const geometry_msgs::msg::PoseStamped & pose,
++    const geometry_msgs::msg::Twist & velocity,
++    nav2_core::GoalChecker * goal_checker)
++  {
+     geometry_msgs::msg::Pose pose_tolerance;
+     geometry_msgs::msg::Twist vel_tolerance;
+     geometry_msgs::msg::TwistStamped step;
+@@ -154,7 +190,6 @@
+     return command;
+   }
+ 
+-private:
+   // The end of the path in another frame, at the newest transform.
+   bool goalIn(const std::string & frame, geometry_msgs::msg::PoseStamped & goal_here)
+   {
+@@ -165,13 +200,15 @@
+       goal, goal_here, *tf_, frame, tf2::durationToSec(transform_tolerance_));
+   }
+ 
+-  // Whether the robot fits all along the straight line to a goal in its frame.
++  // Whether the robot fits all along the straight line to a goal in its frame,
++  // after turning by ``turn``.
+   bool freeLine(
+-    const geometry_msgs::msg::PoseStamped & pose, const geometry_msgs::msg::PoseStamped & goal)
++    const geometry_msgs::msg::PoseStamped & pose, const geometry_msgs::msg::PoseStamped & goal,
++    double turn = 0.0)
+   {
+     const auto & from = pose.pose.position;
+     const auto & to = goal.pose.position;
+-    const double yaw = tf2::getYaw(pose.pose.orientation);
++    const double yaw = tf2::getYaw(pose.pose.orientation) + turn;
+     std::lock_guard<nav2_costmap_2d::Costmap2D::mutex_t> lock(*costmap_->getMutex());
+     for (const auto & p :
+       sidestepLine(from.x, from.y, to.x, to.y, costmap_->getResolution()))
+@@ -207,9 +244,61 @@
+     return true;
+   }
+ 
++  bool fits(const geometry_msgs::msg::PoseStamped & pose, double yaw)
++  {
++    std::lock_guard<nav2_costmap_2d::Costmap2D::mutex_t> lock(*costmap_->getMutex());
++    return !inCollision(pose.pose.position.x, pose.pose.position.y, yaw);
++  }
++
++  // The turn and the sidestep to a goal beside an obstacle; false when the goal
++  // is not near or cannot be reached this way.
++  bool stepIn(
++    const geometry_msgs::msg::PoseStamped & pose, geometry_msgs::msg::TwistStamped & command)
++  {
++    turning_ = turning_ && stepping_in_;
++    stepping_in_ = false;
++    geometry_msgs::msg::PoseStamped goal;
++    if (global_plan_.poses.empty() || !goalIn(pose.header.frame_id, goal) ||
++      std::hypot(
++        goal.pose.position.x - pose.pose.position.x,
++        goal.pose.position.y - pose.pose.position.y) > sidestep_distance_)
++    {
++      return false;
++    }
++    const double yaw = tf2::getYaw(pose.pose.orientation);
++    if (!turning_ && !freeLine(pose, goal)) {
++      const double turn = approachTurn(
++        [&](double angle) {return fits(pose, yaw + angle);},
++        [&](double angle) {return freeLine(pose, goal, angle);});
++      if (std::isnan(turn)) {
++        return false;
++      }
++      heading_ = yaw + turn;
++      turn_side_ = std::copysign(1.0, turn);
++      turning_ = true;
++    }
++    // The turn ends 3 degrees before the heading, or past it.
++    turning_ = turning_ &&
++      turn_side_ * std::remainder(heading_ - yaw, 2.0 * M_PI) > 0.05;
++    command = geometry_msgs::msg::TwistStamped();
++    command.header = pose.header;
++    if (turning_) {
++      if (!fits(pose, yaw + turn_side_ * 0.1)) {
++        return false;
++      }
++      command.twist.angular.z = turn_side_ * rotate_to_heading_angular_vel_;
++    } else if (!sidestep(pose, command)) {
++      return false;
++    }
++    stepping_in_ = true;
++    return true;
++  }
++
+   double sidestep_speed_{0.0}, sidestep_distance_{0.35}, hold_speed_{0.0};
+   GoalLatch latch_;
+   GoalHold hold_;
++  bool stepping_in_{false}, turning_{false};
++  double heading_{0.0}, turn_side_{1.0}, goal_x_{NAN}, goal_y_{NAN};
+ };
+ 
+ }  // namespace robot_lab_controller
+diff -ruN a/src/robot_lab_controller/test/test_approach_heading.cpp b/src/robot_lab_controller/test/test_approach_heading.cpp
+--- a/src/robot_lab_controller/test/test_approach_heading.cpp	1970-01-01 01:00:00.000000000 +0100
++++ b/src/robot_lab_controller/test/test_approach_heading.cpp	2027-01-02 11:53:34.135508168 +0100
+@@ -0,0 +1,78 @@
++#include <gtest/gtest.h>
++
++#include <algorithm>
++
++#include "robot_lab_controller/approach_heading.hpp"
++#include "robot_lab_controller/sidestep.hpp"
++
++using robot_lab_controller::approachTurn;
++using robot_lab_controller::sidestepLine;
++
++namespace
++{
++
++// Whether the Go2's footprint stays right of a wall at ``wall_x``.
++bool fits(double x, double yaw, double wall_x)
++{
++  double left = x;
++  for (const double u : {0.36, -0.33}) {
++    for (const double v : {0.18, -0.18}) {
++      left = std::min(left, x + u * std::cos(yaw) - v * std::sin(yaw));
++    }
++  }
++  return left > wall_x;
++}
++
++double turnBesideWall(double x, double y, double yaw, double goal_x, double goal_y, double wall_x)
++{
++  return approachTurn(
++    [&](double turn) {return fits(x, yaw + turn, wall_x);},
++    [&](double turn) {
++      for (const auto & p : sidestepLine(x, y, goal_x, goal_y, 0.05)) {
++        if (!fits(p.x, yaw + turn, wall_x)) {
++          return false;
++        }
++      }
++      return true;
++    });
++}
++
++}  // namespace
++
++TEST(ApproachHeading, TurnsAlongTheWallBesideTheGoal)
++{
++  // nav_obstacle, 2027-01-02: the Go2 stopped 0.2 m from a goal that is 0.3 m
++  // from a block, facing the block at -120 degrees.
++  const double yaw = -120.5 * M_PI / 180.0;
++  const double turn = turnBesideWall(-8.083, -2.987, yaw, -8.225, -3.125, -8.525);
++  ASSERT_FALSE(std::isnan(turn));
++  EXPECT_GT(turn, 0.0);
++  EXPECT_LT(turn, M_PI_4);
++  EXPECT_NEAR(std::sin(yaw + turn), -1.0, 0.05);
++}
++
++TEST(ApproachHeading, TurnsPastTheFirstHeadingThatFits)
++{
++  const double degree = M_PI / 180.0;
++  const double turn = approachTurn(
++    [](double) {return true;}, [&](double t) {return t > 29.0 * degree;});
++  EXPECT_NEAR(turn, 40.0 * degree, 1e-9);
++}
++
++TEST(ApproachHeading, DoesNotTurnThroughAnObstacle)
++{
++  // The left turn is shorter and blocked; the right one is free.
++  const double turn = approachTurn(
++    [](double t) {return t < 0.3;},
++    [](double t) {return t > 0.6 || t < -1.2;});
++  ASSERT_FALSE(std::isnan(turn));
++  EXPECT_LT(turn, -1.2);
++}
++
++TEST(ApproachHeading, GivesUpWhenNoHeadingFits)
++{
++  EXPECT_TRUE(
++    std::isnan(approachTurn([](double) {return true;}, [](double) {return false;})));
++  EXPECT_TRUE(
++    std::isnan(turnBesideWall(0.5, 0.0, M_PI, 0.1, 0.0, 0.0)));
++}

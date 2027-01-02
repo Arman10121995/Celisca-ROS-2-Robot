@@ -1,5 +1,12 @@
 # Current Robot Lab status
 
+January 2 Claude: **R12/V4 The Go2's repeats with the settings in use: 21 of 23 missions pass, as before.** 20 ran on flat
+ground on four simulators, where the sidestep turned out to be off by design, and 3 on PyBullet's 15° hills, where the robot
+used it at every goal ([results](evidence/r12-go2-sidestep-flat-2027-01-02/README.md#results)). One miss is the known goal
+0.30 m from a block on Gazebo, where the robot fits only along the block. A turn before the last step is written and will be
+measured in [its own round](evidence/v13-go2-goal-beside-block-2027-01-02/README.md). The other ended 0.268 m from a hill goal
+because of localization error. The support matrix now has 659 of 686 cells passed.
+
 January 2 Claude: **R12/V4 The A1 plans its routes with the Go2's wider clearance; all 22 missions pass.** Without it 21 of the same 22 pass
 ([results](evidence/r12-a1-route-clearance-2027-01-01/README.md#results)). Eleven ran on MuJoCo, eight on Isaac and three on PyBullet, on both hill maps and
 the obstacle course. The gain is one mission, where the robot used to stop in front of a block and give its goal up. It still passes blocks about as

@@ -34,6 +34,34 @@ Added before the run: the [round on the PyBullet motor law](../r12-pybullet-pd-l
 the PyBullet missions here differ from their baseline in the sidestep and in the law. The repeats of rule 3, with and
 without the sidestep, then use the same law.
 
-## Result
+## Results
 
-Pending.
+21 of 23 missions pass, as before, so the sidestep stays (rule 1).
+
+| Simulator | Map | Before | Now |
+| --- | --- | --- | --- |
+| Gazebo | `nav_obstacle` | 10 of 11 | 10 of 11 |
+| MuJoCo | `nav_obstacle` | 3 of 3 | 3 of 3 |
+| Isaac | `nav_obstacle` | 3 of 3 | 3 of 3 |
+| PyBullet | `nav_obstacle` | 2 of 3 | 3 of 3 |
+| PyBullet | `generated_hills_legged` | 3 of 3 | 2 of 3 |
+
+**On flat ground the sidestep never acted.** The controller uses it only for
+robots that do not turn on the spot, and the launch sets that on hill maps
+only. The bags of the 20 missions on `nav_obstacle` contain no sideways
+command. These missions are therefore plain repeats, and only the three
+PyBullet hill missions test the sidestep. In each of those the robot
+sidestepped at both goals.
+
+The two missed missions:
+
+- **Gazebo, seed 1**, as before. Goal B is 0.30 m from the long side of a
+  block. The robot arrives facing the block and stops 0.30 m before the goal
+  with "collision ahead", because its body fits there only when it stands
+  along the block. A turn before the last step is measured in
+  [the next round](../v13-go2-goal-beside-block-2027-01-02/README.md).
+- **PyBullet hills, seed 2**, 0.268 m from goal B. Nav2 saw 0.213 m and
+  accepted it; the rest is localization error. It passed with 0.178 m before.
+
+The motor law was not changed by the earlier round, so nothing else differs
+from the baseline. `missions/` has the reports.

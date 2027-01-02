@@ -1,6 +1,6 @@
 schema_version: 1
 date: '2027-01-02'
-scope: "The A1 with the wider route clearance it keeps"
+scope: "Go2 on flat ground and on the 15 degree hills with the settings in use"
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
 - robot_id: four_wheel_steer_car
@@ -38366,3 +38366,371 @@ records:
   - 3 seeds with goals fixed in advance
   - one run per goal pair
   - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_gazebo_nav_obstacle_seed1.json
+  sha256: 9ae2eb6eed49519fc3cb75f5dce1f26a81411f4df233fb29f8d1118c0fe8c87f
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588.json
+  source_hashes_sha256: 41d5d0e486002d7425e6ea4ba86e29fe3bd990c67823ad6648ed699fdfe85299
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 11 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_gazebo_nav_obstacle_seed10.json
+  sha256: 8b1652b05dbffb72b882b427b3970a3ecd64f3d4e88e1c84c798a5b4d0f00d63
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588.json
+  source_hashes_sha256: 41d5d0e486002d7425e6ea4ba86e29fe3bd990c67823ad6648ed699fdfe85299
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 11 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_gazebo_nav_obstacle_seed11.json
+  sha256: 4925271186724bfacbba9c46cf7f4b8b83c1de36bd56a57429cd303037b737f1
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588.json
+  source_hashes_sha256: 41d5d0e486002d7425e6ea4ba86e29fe3bd990c67823ad6648ed699fdfe85299
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 11 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_gazebo_nav_obstacle_seed2.json
+  sha256: a66edebac6e442b96153d50bc84a4e35d73e099cc39616691d9d58fdb0a0ab9e
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588.json
+  source_hashes_sha256: 41d5d0e486002d7425e6ea4ba86e29fe3bd990c67823ad6648ed699fdfe85299
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 11 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_gazebo_nav_obstacle_seed3.json
+  sha256: 0c12dd5e98ff4d5a6ff8231f0791984fdb3f89059419a1ca10d8a6ce6249f8c5
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588.json
+  source_hashes_sha256: 41d5d0e486002d7425e6ea4ba86e29fe3bd990c67823ad6648ed699fdfe85299
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 11 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_gazebo_nav_obstacle_seed4.json
+  sha256: 22f38989c8883fd4804ba69844c3845c7b50142f5152e51e969ca49239450c08
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588.json
+  source_hashes_sha256: 41d5d0e486002d7425e6ea4ba86e29fe3bd990c67823ad6648ed699fdfe85299
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 11 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_gazebo_nav_obstacle_seed5.json
+  sha256: 363db89dbfbcd972de337aeb0dcd9d869c2af639123589283e55da40d2c6fcd9
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588.json
+  source_hashes_sha256: 41d5d0e486002d7425e6ea4ba86e29fe3bd990c67823ad6648ed699fdfe85299
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 11 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_gazebo_nav_obstacle_seed6.json
+  sha256: 64c6d2f11034b8286dca49b912773057b4916a55b68de6e513ed6c3151507088
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588.json
+  source_hashes_sha256: 41d5d0e486002d7425e6ea4ba86e29fe3bd990c67823ad6648ed699fdfe85299
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 11 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_gazebo_nav_obstacle_seed7.json
+  sha256: d0760a060f19a670f48cc6273220af2872c393a953217185a47e2173755570f7
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588.json
+  source_hashes_sha256: 41d5d0e486002d7425e6ea4ba86e29fe3bd990c67823ad6648ed699fdfe85299
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 11 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_gazebo_nav_obstacle_seed8.json
+  sha256: 96fe6d5000b3b1637aae425cbf34261dc87940b36d68dc18dccc9bda5de90077
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588.json
+  source_hashes_sha256: 41d5d0e486002d7425e6ea4ba86e29fe3bd990c67823ad6648ed699fdfe85299
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 11 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: gazebo
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_gazebo_nav_obstacle_seed9.json
+  sha256: e0ddda4ea9982d0ce83174401c2a4f2a2ff6f8c4b891cbd1cff897a1acacd82c
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588.json
+  source_hashes_sha256: 41d5d0e486002d7425e6ea4ba86e29fe3bd990c67823ad6648ed699fdfe85299
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 11 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_isaac_nav_obstacle_seed1.json
+  sha256: 9c01ef8991388ca4d36ce10a7ef8468136dc0390ac8b03b216d7457f86fad1aa
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588-2a472b7d.json
+  source_hashes_sha256: 2a472b7dc7df10d2da17f4356eefd7f87ecb3e86fd94474b48c6e70bc9583ffe
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_isaac_nav_obstacle_seed2.json
+  sha256: 35b0b8f7f25e2a4959e20a5aad1e0ced91f47a6f1c094a36150ee1b0ac4ad8c0
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588-2a472b7d.json
+  source_hashes_sha256: 2a472b7dc7df10d2da17f4356eefd7f87ecb3e86fd94474b48c6e70bc9583ffe
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_isaac_nav_obstacle_seed3.json
+  sha256: 98086d4324633ea433779499b1694b407d8bbfc29ef8d52cd842ff3ade730b66
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588-2a472b7d.json
+  source_hashes_sha256: 2a472b7dc7df10d2da17f4356eefd7f87ecb3e86fd94474b48c6e70bc9583ffe
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_mujoco_nav_obstacle_seed1.json
+  sha256: cb2012df530ea1b5a29df66c0d78d2227f8827e6a71d3c5119506e0226ae9e67
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588.json
+  source_hashes_sha256: 41d5d0e486002d7425e6ea4ba86e29fe3bd990c67823ad6648ed699fdfe85299
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_mujoco_nav_obstacle_seed2.json
+  sha256: 2486396d8a2eee228cf12a124e05df04e7f831702fb8f8addc76872d5260d461
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588.json
+  source_hashes_sha256: 41d5d0e486002d7425e6ea4ba86e29fe3bd990c67823ad6648ed699fdfe85299
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_mujoco_nav_obstacle_seed3.json
+  sha256: 9983bd6d15c4271855f148ba7c515f8eeb8eb81559c59951f7e1155a2ad2fa5f
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588.json
+  source_hashes_sha256: 41d5d0e486002d7425e6ea4ba86e29fe3bd990c67823ad6648ed699fdfe85299
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_pybullet_generated_hills_legged_seed1.json
+  sha256: a05feb47cd88d20c30c739e369934b77f32fddaad6a776c33ac899e86cab7f5b
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588-2dd9bb83.json
+  source_hashes_sha256: 2dd9bb83cb3894c5f2ea6bd8115bea39b1b766d3714db452e4aec18e5b7f430d
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_pybullet_generated_hills_legged_seed2.json
+  sha256: 1b2f4bd7e177654ee1a102d3207c2bde40c885d067ced1cf4859a2b60abac609
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588-2dd9bb83.json
+  source_hashes_sha256: 2dd9bb83cb3894c5f2ea6bd8115bea39b1b766d3714db452e4aec18e5b7f430d
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_pybullet_generated_hills_legged_seed3.json
+  sha256: fc222f2e5d58937606ebb4478a971f1779f6390161f1afc077008a7f76125c77
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588-2dd9bb83.json
+  source_hashes_sha256: 2dd9bb83cb3894c5f2ea6bd8115bea39b1b766d3714db452e4aec18e5b7f430d
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_pybullet_nav_obstacle_seed1.json
+  sha256: f4da390785752f9b5ebf5ac66d1b7d85e86c6349d6dd3464b870cee98d581986
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588-2dd9bb83.json
+  source_hashes_sha256: 2dd9bb83cb3894c5f2ea6bd8115bea39b1b766d3714db452e4aec18e5b7f430d
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_pybullet_nav_obstacle_seed2.json
+  sha256: f0265f8741717e7f21d99a782f58cf1bcbe176f1bbf5bf8c4c08e1be943851e6
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588-2dd9bb83.json
+  source_hashes_sha256: 2dd9bb83cb3894c5f2ea6bd8115bea39b1b766d3714db452e4aec18e5b7f430d
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: b10dab0c4f8fc9a4a854d165416df7a0889c6588
+  report: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/unitree_go2_pybullet_nav_obstacle_seed3.json
+  sha256: 94a0aac739e70cd64d4c233fd0c29e4b01b4f4664f684f85e4441f47e48472b2
+  source_hashes: docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/missions/source-hashes-b10dab0c4f8fc9a4a854d165416df7a0889c6588-2dd9bb83.json
+  source_hashes_sha256: 2dd9bb83cb3894c5f2ea6bd8115bea39b1b766d3714db452e4aec18e5b7f430d
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance

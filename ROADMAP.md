@@ -1516,7 +1516,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **Have:** seven [measured comparison tutorials](docs/tutorials/README.md#measured-comparisons)
   covering simulator missions, recorded simulator streams and controlled
   offline inputs. The December 26 [support matrix](docs/status/evidence/support-matrix-2026-12-26/README.md)
-  has 2,244 evidence records and 686 cells: 660 passed, 5 mixed, 20 failed
+  has 2,267 evidence records and 686 cells: 659 passed, 6 mixed, 20 failed
   and 1 not tested. It counts every run of a cell's newest round. Since January 1 it also
   holds the repeated arm moves, mobile fetches and walking-gait terrain runs.
 - **2026-12-19 (implemented, experimental):** one experiment manifest for
@@ -1540,7 +1540,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **January 1:** with a small sideways wheel slip (0.001) on Gazebo, Husky turns about its
   centre and passes 6 of 6 missions; without it, 0 of 12
   ([round](docs/status/evidence/v13-failing-cells-2026-12-26/README.md#husky-on-gazebo-turns-about-the-wrong-point)).
-- **Remaining:** the 26 cells that do not pass, and the robot, map, backend and
+- **Remaining:** the 27 cells that do not pass, and the robot, map, backend and
   task combinations without a cell.
 - **Done when:** every release claim maps to artifacts; failures and limits
   are published.
@@ -2049,6 +2049,7 @@ turns](docs/status/evidence/r12-g1-goal-hold-2027-01-01/README.md#results), and 
 [that is corrected](docs/status/evidence/r12-heightfield-feet-2027-01-01/README.md) in the trainer and, for these four robots, in the
 launch: 23 of the 26 hill missions pass with it, 24 before. **January 2:** the Go2 and the A1 now walk straight, also sideways, to a goal
 they would pass on one side; [36 of 37 hill missions pass instead of 31](docs/status/evidence/r12-sidestep-2027-01-01/README.md#results).
+On flat ground the sidestep is off; [21 of 23 Go2 repeats pass](docs/status/evidence/r12-go2-sidestep-flat-2027-01-02/README.md#results), as before.
 The missed one was an A1 route too close to a block. With the Go2's wider route clearance
 [22 of 22 A1 missions pass, 21 without it](docs/status/evidence/r12-a1-route-clearance-2027-01-01/README.md#results). At 0.4 m/s the B2 walks 0.26–0.30 m/s on
 the flat and stood still down a 20° plane; at the 0.5 m/s of its missions it walks about 0.4 m/s. It keeps that speed:
