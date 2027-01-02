@@ -1,6 +1,6 @@
 schema_version: 1
 date: '2027-01-02'
-scope: "G1 missions with the step back to the goal"
+scope: "Baseline half (installed motor law) of the paired PyBullet motor-law round"
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
 - robot_id: four_wheel_steer_car
@@ -37154,3 +37154,411 @@ records:
     goal with scored yaw, A* and pure pursuit.
   limitations:
   - One trial with a fixed arm outline. No payload or other backend tested here.
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_a1_pybullet_generated_hills_legged_seed1.json
+  sha256: 098892477f782d31e5b5ff71f8fff5738f53690e1c6c3d945ef87ef65220fcfe
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd.json
+  source_hashes_sha256: 45194338f5b5fa39634870a2d9193caccc6cdd3333847a614d28f70b50329b0f
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_a1_pybullet_generated_hills_legged_seed2.json
+  sha256: 668f0d77cf103e0dad77e77601eb0ed13345dcd07e546a2c36da3f2aab588067
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd.json
+  source_hashes_sha256: 45194338f5b5fa39634870a2d9193caccc6cdd3333847a614d28f70b50329b0f
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_a1_pybullet_generated_hills_legged_seed3.json
+  sha256: 8b67b04753d983415bf12f2f137d551ca6173d0566a1f6e08265ce50a7112f49
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd.json
+  source_hashes_sha256: 45194338f5b5fa39634870a2d9193caccc6cdd3333847a614d28f70b50329b0f
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_a1
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_a1_pybullet_nav_obstacle_seed1.json
+  sha256: be4173d04691a1f40d18292ec865eb3ab7594ac23a73c52fdb820f7f100df7a2
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd.json
+  source_hashes_sha256: 45194338f5b5fa39634870a2d9193caccc6cdd3333847a614d28f70b50329b0f
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_a1
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_a1_pybullet_nav_obstacle_seed2.json
+  sha256: 750b211ddf26e5659c3a3d166b42626010a77bb20066afd6965e1644a0be1d98
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd.json
+  source_hashes_sha256: 45194338f5b5fa39634870a2d9193caccc6cdd3333847a614d28f70b50329b0f
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_a1
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_a1_pybullet_nav_obstacle_seed3.json
+  sha256: 10bfdc8cb04fac2623dcd59ab94efac6c0cebf7829a66b164bb671e46d1a951b
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd.json
+  source_hashes_sha256: 45194338f5b5fa39634870a2d9193caccc6cdd3333847a614d28f70b50329b0f
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_b2_pybullet_generated_hills_legged_seed1.json
+  sha256: 350d4226bad537ab6dba6303de1ab2eae6c10e96416bb74ed29bd60bbc1af6b0
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-b311f457.json
+  source_hashes_sha256: b311f45797fce16d185bc136da8456b4336febc84b338336aba694db8de35546
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_b2_pybullet_generated_hills_legged_seed2.json
+  sha256: a6f543aa871237afcb9709d46a2e2b9e610dd64a64d25b946a6fe36342a9f4ba
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-b311f457.json
+  source_hashes_sha256: b311f45797fce16d185bc136da8456b4336febc84b338336aba694db8de35546
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_b2_pybullet_generated_hills_legged_seed3.json
+  sha256: b4ccb81234f41148e9a9de1a0a54cc7ce94794d77efd8bd7488fa8a15f0121fa
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-b311f457.json
+  source_hashes_sha256: b311f45797fce16d185bc136da8456b4336febc84b338336aba694db8de35546
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_b2_pybullet_nav_obstacle_seed1.json
+  sha256: 2ccb04a5dbf2d37e0b0e4c260e4d62b4376b4ab6a2f8c3a7fdab9a82ddb4380f
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-b311f457.json
+  source_hashes_sha256: b311f45797fce16d185bc136da8456b4336febc84b338336aba694db8de35546
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_b2_pybullet_nav_obstacle_seed2.json
+  sha256: ac0a3c068609450b855c25f5654742c37d6e4dcbf8b811cf249a6a96d05c22ef
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-b311f457.json
+  source_hashes_sha256: b311f45797fce16d185bc136da8456b4336febc84b338336aba694db8de35546
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_b2_pybullet_nav_obstacle_seed3.json
+  sha256: 3ccded3fb6fa23c363b9eb5d0e328ef53e96178e10e6528b3b2e298ecef57745
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-b311f457.json
+  source_hashes_sha256: b311f45797fce16d185bc136da8456b4336febc84b338336aba694db8de35546
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_g1_29dof_pybullet_generated_hills_legged_seed1.json
+  sha256: 5d4095e72563b9fa31bfa1681292302925cb90e8e3580afe874d2e77e59cb11e
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-f6a0e58f.json
+  source_hashes_sha256: f6a0e58fd0af9b2bfd0630d442b6f05a3cc03aa6a8e29f8de2739e4f7be78c83
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_g1_29dof_pybullet_generated_hills_legged_seed2.json
+  sha256: 475f15a169183e9f9c7434ab032361532585668f3d8f075a5bad61d87d250324
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-f6a0e58f.json
+  source_hashes_sha256: f6a0e58fd0af9b2bfd0630d442b6f05a3cc03aa6a8e29f8de2739e4f7be78c83
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_g1_29dof_pybullet_generated_hills_legged_seed3.json
+  sha256: 2153ee9021b5cf4e8eb72705925b6d987ea1c9cf2b3a585acce398588a8353c2
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-f6a0e58f.json
+  source_hashes_sha256: f6a0e58fd0af9b2bfd0630d442b6f05a3cc03aa6a8e29f8de2739e4f7be78c83
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_g1_29dof
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_g1_29dof_pybullet_nav_obstacle_seed1.json
+  sha256: 2031be8d5ff4f450fa39a49fe2b12cad6c6620f4053aa1e3594b60ccb66bcfa5
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-f6a0e58f.json
+  source_hashes_sha256: f6a0e58fd0af9b2bfd0630d442b6f05a3cc03aa6a8e29f8de2739e4f7be78c83
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_g1_29dof
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_g1_29dof_pybullet_nav_obstacle_seed2.json
+  sha256: 7ebda2fe79ad83357b8e6a49a30a0ab65aa05533736f7cfe15c28e38c84eddf6
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-f6a0e58f.json
+  source_hashes_sha256: f6a0e58fd0af9b2bfd0630d442b6f05a3cc03aa6a8e29f8de2739e4f7be78c83
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_g1_29dof
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_g1_29dof_pybullet_nav_obstacle_seed3.json
+  sha256: 6404b7c8da73812cbfd6b7f6e8a494dc2b08e9daa1b33c6af0b545a4c0d7b947
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-f6a0e58f.json
+  source_hashes_sha256: f6a0e58fd0af9b2bfd0630d442b6f05a3cc03aa6a8e29f8de2739e4f7be78c83
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_go2_pybullet_generated_hills_legged_seed1.json
+  sha256: e3502e384d8ae3577f97383beefb958766fc3698cbcd9f9f51cdb99973312ab7
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-0fdb8145.json
+  source_hashes_sha256: 0fdb814519680b92611e8f42e6e45cff49507a7dbe22c0f8b87c40c656950a0f
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_go2_pybullet_generated_hills_legged_seed2.json
+  sha256: c545f8f07104c1ae39c232e2ddbdf62e011cd5823f88750618c412e8d8b77a99
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-0fdb8145.json
+  source_hashes_sha256: 0fdb814519680b92611e8f42e6e45cff49507a7dbe22c0f8b87c40c656950a0f
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_go2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_go2_pybullet_generated_hills_legged_seed3.json
+  sha256: 30b6798dbbac4f57db516756d4e6343baff64ea4da15cc7d4ccddc399004f00d
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-0fdb8145.json
+  source_hashes_sha256: 0fdb814519680b92611e8f42e6e45cff49507a7dbe22c0f8b87c40c656950a0f
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_go2_pybullet_nav_obstacle_seed1.json
+  sha256: c43e9437132092a022406fb80009a19d9a2b0e870baa403d31d130a561b3612b
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-0fdb8145.json
+  source_hashes_sha256: 0fdb814519680b92611e8f42e6e45cff49507a7dbe22c0f8b87c40c656950a0f
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_go2_pybullet_nav_obstacle_seed2.json
+  sha256: 5f52bfa95f324e5cb77998dcec3555d73245dd29e3f46f6c469304c181a17c01
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-0fdb8145.json
+  source_hashes_sha256: 0fdb814519680b92611e8f42e6e45cff49507a7dbe22c0f8b87c40c656950a0f
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_go2
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_go2_pybullet_nav_obstacle_seed3.json
+  sha256: 04ffc285f810c8f923aaa7a30469685cf7c38ceed8398646a507d329fc38a56c
+  source_hashes: docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-0fdb8145.json
+  source_hashes_sha256: 0fdb814519680b92611e8f42e6e45cff49507a7dbe22c0f8b87c40c656950a0f
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed

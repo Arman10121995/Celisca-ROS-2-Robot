@@ -1,0 +1,214 @@
+date: '2027-01-02'
+scope: Baseline half (installed motor law) of the paired PyBullet motor-law round
+source_files:
+- src/robot_lab_bringup/launch/simulated_robot.launch.py
+- src/robot_lab_robots/config/robots.yaml
+groups:
+- reports:
+  - docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_a1_pybullet_generated_hills_legged_seed*.json
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  hash_revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_a1
+    environment_id: generated_hills_legged
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_a1.yaml
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/sensor_bridge.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/joint_pd.py
+- reports:
+  - docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_a1_pybullet_nav_obstacle_seed*.json
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  hash_revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_a1
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_a1.yaml
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/sensor_bridge.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/joint_pd.py
+- reports:
+  - docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_b2_pybullet_generated_hills_legged_seed*.json
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  hash_revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_b2
+    environment_id: generated_hills_legged
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_b2.yaml
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/sensor_bridge.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/joint_pd.py
+- reports:
+  - docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_b2_pybullet_nav_obstacle_seed*.json
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  hash_revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_b2
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_b2.yaml
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/sensor_bridge.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/joint_pd.py
+- reports:
+  - docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_g1_29dof_pybullet_generated_hills_legged_seed*.json
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  hash_revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_g1_29dof
+    environment_id: generated_hills_legged
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_g1_29dof.yaml
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/sensor_bridge.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/joint_pd.py
+- reports:
+  - docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_g1_29dof_pybullet_nav_obstacle_seed*.json
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  hash_revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_g1_29dof
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_g1_29dof.yaml
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/sensor_bridge.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/joint_pd.py
+- reports:
+  - docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_go2_pybullet_generated_hills_legged_seed*.json
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  hash_revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_go2
+    environment_id: generated_hills_legged
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_go2.yaml
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/sensor_bridge.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/joint_pd.py
+- reports:
+  - docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_go2_pybullet_nav_obstacle_seed*.json
+  date: '2027-01-02'
+  revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  hash_revision: f230ed7cb87b2aac0ee41baacb56c1ab889921dd
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_go2
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_go2.yaml
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/sensor_bridge.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/joint_pd.py

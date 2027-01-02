@@ -1,13 +1,13 @@
 # R9.3: support matrix, December 26
 
 The [matrix](support-matrix-current.md) now covers **686 cells** (robot, map,
-simulator and task) from 2,174 evidence records. The December 8 matrix had
+simulator and task) from 2,198 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
-| Passed | 654 | Every run of the newest round passed |
-| Mixed | 11 | Some runs of the newest round passed |
+| Passed | 658 | Every run of the newest round passed |
+| Mixed | 7 | Some runs of the newest round passed |
 | Failed | 20 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
@@ -40,6 +40,12 @@ The first navigation mission failed in nav_obstacle.
 Later that day the 24 missions of the G1 with the [step back to its goal](../r12-g1-goal-hold-2027-01-01/README.md#results)
 were added. `generated_hills_legged` on PyBullet rises from 1/6 to 5/6 and `generated_hills` on MuJoCo from 2/3 to 3/3;
 its other four cells keep their result.
+
+24 PyBullet missions of the four walking robots followed, the half of the
+[motor-law round](../r12-pybullet-pd-law-2027-01-02/README.md#results) that ran with the installed law. Each cell has three
+new runs, and four cells change from mixed to passed: A1 and G1 on `generated_hills_legged`, Go2 and G1 on
+`nav_obstacle`. The B2 stays at 1/3 on the hills. The G1's two cells passed 5/6 each in the round before, with the same
+settings, so its true rate is probably below 100 %.
 
 ## Changes on January 1
 

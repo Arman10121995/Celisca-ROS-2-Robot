@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2027-01-02T05:14:02.186970+00:00",
+  "generated_utc": "2027-01-02T06:24:54.355764+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -12971,24 +12971,24 @@
       "environment_id": "generated_hills_legged",
       "simulator": "pybullet",
       "task_type": "navigation_mission",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "38999d5a9a10686c39eb1483f598fc34056046a9",
-      "test_result": "mixed_screen",
+      "last_tested": "2027-01-02",
+      "revision": "f230ed7cb87b2aac0ee41baacb56c1ab889921dd",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_a1_pybullet_generated_hills_legged_seed3.json",
-        "docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9.json"
+        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_a1_pybullet_generated_hills_legged_seed3.json",
+        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
-        "one run per goal pair",
+        "PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
       "round_runs": 3,
-      "round_passed": 2
+      "round_passed": 3
     },
     {
       "robot_id": "unitree_a1",
@@ -12997,16 +12997,16 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "38999d5a9a10686c39eb1483f598fc34056046a9",
+      "last_tested": "2027-01-02",
+      "revision": "f230ed7cb87b2aac0ee41baacb56c1ab889921dd",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_a1_pybullet_nav_obstacle_seed3.json",
-        "docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9.json"
+        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_a1_pybullet_nav_obstacle_seed3.json",
+        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
-        "one run per goal pair",
+        "PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
@@ -13021,16 +13021,16 @@
       "task_type": "navigation_mission",
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "38999d5a9a10686c39eb1483f598fc34056046a9",
+      "last_tested": "2027-01-02",
+      "revision": "f230ed7cb87b2aac0ee41baacb56c1ab889921dd",
       "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_b2_pybullet_generated_hills_legged_seed3.json",
-        "docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-90f7e11d.json"
+        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_b2_pybullet_generated_hills_legged_seed3.json",
+        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-b311f457.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
-        "one run per goal pair",
+        "PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
@@ -13045,16 +13045,16 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "38999d5a9a10686c39eb1483f598fc34056046a9",
+      "last_tested": "2027-01-02",
+      "revision": "f230ed7cb87b2aac0ee41baacb56c1ab889921dd",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_b2_pybullet_nav_obstacle_seed3.json",
-        "docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-90f7e11d.json"
+        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_b2_pybullet_nav_obstacle_seed3.json",
+        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-b311f457.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
-        "one run per goal pair",
+        "PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
@@ -13067,48 +13067,48 @@
       "environment_id": "generated_hills_legged",
       "simulator": "pybullet",
       "task_type": "navigation_mission",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
       "last_tested": "2027-01-02",
-      "revision": "66a52cb1",
-      "test_result": "mixed_screen",
+      "revision": "f230ed7cb87b2aac0ee41baacb56c1ab889921dd",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_pybullet_generated_hills_legged_seed3_run2.json",
-        "docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-2fb7dfdf.json"
+        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_g1_29dof_pybullet_generated_hills_legged_seed3.json",
+        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-f6a0e58f.json"
       ],
       "limitations": [
-        "6 seeds with goals fixed in advance",
-        "On PyBullet each goal pair ran twice",
+        "3 seeds with goals fixed in advance",
+        "PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
-      "round_runs": 6,
-      "round_passed": 5
+      "round_runs": 3,
+      "round_passed": 3
     },
     {
       "robot_id": "unitree_g1_29dof",
       "environment_id": "nav_obstacle",
       "simulator": "pybullet",
       "task_type": "navigation_mission",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
       "last_tested": "2027-01-02",
-      "revision": "66a52cb1",
-      "test_result": "mixed_screen",
+      "revision": "f230ed7cb87b2aac0ee41baacb56c1ab889921dd",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_pybullet_nav_obstacle_seed3_run2.json",
-        "docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-2fb7dfdf.json"
+        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_g1_29dof_pybullet_nav_obstacle_seed3.json",
+        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-f6a0e58f.json"
       ],
       "limitations": [
-        "6 seeds with goals fixed in advance",
-        "On PyBullet each goal pair ran twice",
+        "3 seeds with goals fixed in advance",
+        "PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
-      "round_runs": 6,
-      "round_passed": 5
+      "round_runs": 3,
+      "round_passed": 3
     },
     {
       "robot_id": "unitree_go2",
@@ -13117,16 +13117,16 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "38999d5a9a10686c39eb1483f598fc34056046a9",
+      "last_tested": "2027-01-02",
+      "revision": "f230ed7cb87b2aac0ee41baacb56c1ab889921dd",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_go2_pybullet_generated_hills_legged_seed3.json",
-        "docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-475ec6d9.json"
+        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_go2_pybullet_generated_hills_legged_seed3.json",
+        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-0fdb8145.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
-        "one run per goal pair",
+        "PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
@@ -13139,24 +13139,24 @@
       "environment_id": "nav_obstacle",
       "simulator": "pybullet",
       "task_type": "navigation_mission",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "38999d5a9a10686c39eb1483f598fc34056046a9",
-      "test_result": "mixed_screen",
+      "last_tested": "2027-01-02",
+      "revision": "f230ed7cb87b2aac0ee41baacb56c1ab889921dd",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_go2_pybullet_nav_obstacle_seed3.json",
-        "docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-475ec6d9.json"
+        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_go2_pybullet_nav_obstacle_seed3.json",
+        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-0fdb8145.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
-        "one run per goal pair",
+        "PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
       "round_runs": 3,
-      "round_passed": 2
+      "round_passed": 3
     },
     {
       "robot_id": "asset_yumi",
