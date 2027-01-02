@@ -1,5 +1,11 @@
 # Current Robot Lab status
 
+January 2 Claude: **R12 ANYmal: a new training is queued.** Its present policy `anymal_walk_r2` passes the Isaac drive check in
+2 of 3 runs and walks at two thirds of its standing height. New measurement: it stands still uphill and across on 15° and runs
+downhill at up to 1.6 times the command. The next run (r4) starts from scratch with the recipe that worked for the B2: gait
+reward, landing penalty, mirror loss, hills up to 25°, and the height reward at -40 instead of -10. It replaces r2 only if five
+rules hold, among them all four drive checks ([rules](evidence/r12-anymal-r4-2027-01-02/README.md)). Nothing is trained yet.
+
 January 2 Claude: **R12 B2 run r7 meets all seven training rules.** With the landing penalty measured downwards, the fastest 1 % of landings
 drop from 2.9 to 1.1 m/s. The robot follows 0.2 m/s, climbs 15° and never fell in 648 starts
 ([result](evidence/r12-b2-world-landing-2027-01-02/README.md#results)). It is not deployed: 48 missions against the current policy decide and are queued.

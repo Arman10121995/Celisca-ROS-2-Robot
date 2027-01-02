@@ -2114,7 +2114,10 @@ with the speed.
     ([receipt](docs/status/evidence/anymal-walk-2026-11-18/README.md)). r2 passes the drive check on
     Isaac in 2 of 3 runs: once it kept moving after the stop. It was trained at 53.8 kg, and the
     model now weighs 30.4 kg. A continuation at the present mass (r3) reached only 64 % of the
-    0.4 m/s command (r2 87 %), so r2 stays ([evidence](docs/status/evidence/r12-anymal-r3-2026-12-27/README.md));
+    0.4 m/s command (r2 87 %), so r2 stays ([evidence](docs/status/evidence/r12-anymal-r3-2026-12-27/README.md)).
+    r2 also crouches at two thirds of its standing height and stands still uphill on 15° (measured
+    2027-01-02). A training from scratch with the recipe of the B2's run r7 is queued, its rules are
+    fixed ([r4](docs/status/evidence/r12-anymal-r4-2027-01-02/README.md));
   - Go2 stairs: the stairs curriculum is now judged against the commanded distance (2026-11-18).
     The old fixed 3 m rule held r1 at 4.4 cm rises; r2 reached level 0.5 (10 cm) by iteration 8205,
     but does not climb in deployment (see R5.2);
@@ -2123,7 +2126,7 @@ with the speed.
     physics can run there too (`--physics warp`, MuJoCo Warp, after
     `scripts/provision_mujoco_warp.sh`). 2048 robots take 2.0–2.35 s per iteration, 512 on the CPU
     2.45 s: about four times the samples per hour. The Go2, A1 and G1 hill trainings ran there in full;
-    none was adopted. Open: robots other than the A1 and Go2 on the GPU;
+    none was adopted. The B2, ANYmal and Valkyrie have trained there as well;
   - A1 on hills: r2 turns at 0.98–1.18 of the command (the deployed policy reaches 0.02 of a
     0.5 rad/s left turn). It is 6–20 % too fast forward and 64 % sideways, without falls, in the
     trainer's measurement. In the simulators it walks at about two thirds of standing height and passed

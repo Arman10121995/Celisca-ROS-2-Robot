@@ -865,7 +865,7 @@ def test_the_b2_walks_on_its_publishers_weights():
 
 
 @pytest.mark.parametrize('robot, weight', [('unitree_b2', -40.0), ('unitree_go2', -40.0), ('unitree_a1', -40.0),
-                                           ('asset_anymal', -10.0)])
+                                           ('asset_anymal', -40.0)])
 def test_a_crouching_robot_loses_reward(robot, weight):
     env = _env(robot, 'walk')
     paid = []
