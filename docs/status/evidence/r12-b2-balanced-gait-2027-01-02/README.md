@@ -38,6 +38,8 @@ The deployed B2 policy itself fails rules 3 and 6: it stands still downhill at 0
 
 Its missions are then the 16 pairs of [r4's round](../r12-b2-gait-missions-2027-01-01/README.md), goals included. It
 replaces the deployed policy only if it passes more in total and no simulator passes fewer.
+Added January 2, before the last checkpoint existed: [the round](../r12-b2-r6-missions-2027-01-02/README.md) also drives the
+eight pairs on PyBullet, 24 in all.
 
 It is one run with one seed. A failed rule is reported as it is, and the limits stay.
 
