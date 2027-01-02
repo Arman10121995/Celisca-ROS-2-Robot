@@ -163,7 +163,7 @@ December 31 Claude: **R5.7 the causes of the failed Panda and 2F-140 rounds are 
   passed 3/3 missions on Isaac, PyBullet and MuJoCo. The fix is confirmed.
 - [B2 on nav_obstacle](evidence/v13-failing-cells-2026-12-26/README.md): with the robot's real
   outline in the planner it passed 6/6 missions on Isaac (4/6 before). MuJoCo stays at 4/6.
-- [Support matrix](evidence/support-matrix-2026-12-26/README.md): 477 reports added, 2,049
+- [Support matrix](evidence/support-matrix-2026-12-26/README.md): 552 reports added, 2,124
   records in 682 cells. Bumperbot now passes `simple_office` on all four simulators, 13/13. TIAGo now passes `nav_obstacle` on Isaac, 3/3.
 - [EVE on Isaac](evidence/r36-eve-2026-12-26/README.md): with physics at 240 Hz it passes the
   arm screen, the drive check and 3/3 missions. It runs at about a fifth of real time there.
@@ -671,7 +671,7 @@ The Gazebo wrapper required SIGTERM.
 [Workcell results](evidence/r57-mesh-payload-2026-12-07/README.md#gazebo-fortress).
 
 December 26 release evidence. The support matrix has 682 robot, map, backend
-and task cells: 643 passed, 12 mixed, 26 failed and 1 not tested. It now
+and task cells: 645 passed, 12 mixed, 24 failed and 1 not tested. It now
 counts every run of a cell's newest round. The December 9 clean-container run at
 `41cd4d97` reproduced the golden comparison and observed Bumperbot missions
 on MuJoCo, Gazebo and Isaac. The seven measured tutorials explain each

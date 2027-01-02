@@ -1,0 +1,216 @@
+date: '2027-01-02'
+scope: Hill missions of the Go2 and the A1 with the sidestep to the goal
+source_files:
+- src/robot_lab_bringup/launch/simulated_robot.launch.py
+- src/robot_lab_robots/config/robots.yaml
+groups:
+- reports:
+  - docs/status/evidence/r12-sidestep-2027-01-01/reports/unitree_a1_isaac_generated_hills_seed*.json
+  date: '2027-01-02'
+  revision: 074e463e
+  hash_revision: 074e463e
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_a1
+    environment_id: generated_hills
+    simulator: isaac
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_a1.yaml
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
+- reports:
+  - docs/status/evidence/r12-sidestep-2027-01-01/reports/unitree_a1_isaac_generated_hills_legged_seed*.json
+  date: '2027-01-02'
+  revision: 074e463e
+  hash_revision: 074e463e
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_a1
+    environment_id: generated_hills_legged
+    simulator: isaac
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_a1.yaml
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
+- reports:
+  - docs/status/evidence/r12-sidestep-2027-01-01/reports/unitree_a1_mujoco_generated_hills_seed*.json
+  date: '2027-01-02'
+  revision: 074e463e
+  hash_revision: 074e463e
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_a1
+    environment_id: generated_hills
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_a1.yaml
+- reports:
+  - docs/status/evidence/r12-sidestep-2027-01-01/reports/unitree_a1_mujoco_generated_hills_legged_seed*.json
+  date: '2027-01-02'
+  revision: 074e463e
+  hash_revision: 074e463e
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_a1
+    environment_id: generated_hills_legged
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_a1.yaml
+- reports:
+  - docs/status/evidence/r12-sidestep-2027-01-01/reports/unitree_go2_gazebo_generated_hills_seed*.json
+  date: '2027-01-02'
+  revision: 074e463e
+  hash_revision: 074e463e
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_go2
+    environment_id: generated_hills
+    simulator: gazebo
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_go2.yaml
+- reports:
+  - docs/status/evidence/r12-sidestep-2027-01-01/reports/unitree_go2_gazebo_generated_hills_legged_seed*.json
+  date: '2027-01-02'
+  revision: 074e463e
+  hash_revision: 074e463e
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_go2
+    environment_id: generated_hills_legged
+    simulator: gazebo
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 8 seeds with goals fixed in advance
+  - one run per goal pair
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_go2.yaml
+- reports:
+  - docs/status/evidence/r12-sidestep-2027-01-01/reports/unitree_go2_isaac_generated_hills_legged_seed*.json
+  date: '2027-01-02'
+  revision: 074e463e
+  hash_revision: 074e463e
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_go2
+    environment_id: generated_hills_legged
+    simulator: isaac
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_go2.yaml
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
+- reports:
+  - docs/status/evidence/r12-sidestep-2027-01-01/reports/unitree_go2_mujoco_generated_hills_seed*.json
+  date: '2027-01-02'
+  revision: 074e463e
+  hash_revision: 074e463e
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_go2
+    environment_id: generated_hills
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_go2.yaml
+- reports:
+  - docs/status/evidence/r12-sidestep-2027-01-01/reports/unitree_go2_mujoco_generated_hills_legged_seed*.json
+  date: '2027-01-02'
+  revision: 074e463e
+  hash_revision: 074e463e
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_go2
+    environment_id: generated_hills_legged
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 8 seeds with goals fixed in advance
+  - one run per goal pair
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_go2.yaml

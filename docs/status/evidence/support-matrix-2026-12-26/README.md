@@ -1,22 +1,37 @@
 # R9.3: support matrix, December 26
 
 The [matrix](support-matrix-current.md) now covers **682 cells** (robot, map,
-simulator and task) from 2,049 evidence records. The December 8 matrix had
+simulator and task) from 2,124 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
-| Passed | 643 | Every run of the newest round passed |
+| Passed | 645 | Every run of the newest round passed |
 | Mixed | 12 | Some runs of the newest round passed |
-| Failed | 26 | No run of the newest round passed |
+| Failed | 24 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
-These counts include the repeats up to January 1. The tables below describe
+These counts include the repeats up to January 2. The tables below describe
 the first version of this matrix, with 1,376 records. Later results are in the
 [repeat of failing cells](../v13-failing-cells-2026-12-26/README.md).
 
 A passed cell is a short simulator screen. It does not qualify the robot for
 that task in general. Combinations that are not listed are untested.
+
+## Changes on January 2
+
+75 reports were added: the [corrected MuJoCo hills](../r12-heightfield-feet-2027-01-01/README.md) (26), the G1 on PyBullet at
+[1000 Hz](../r12-pybullet-g1-rate-2027-01-01/README.md#results) (12) and the
+[sidestep to the goal](../r12-sidestep-2027-01-01/README.md#results) of the Go2 and the A1 (37). Six cells changed.
+
+| Robot | Map and simulator | Before | Now |
+|---|---|---|---|
+| Go2 | `generated_hills_legged`, Gazebo | 5/8 | 8/8 |
+| A1 | `generated_hills_legged`, MuJoCo | 2/3 | 3/3 |
+| A1 | `generated_hills_legged`, Isaac | 2/3 | 3/3 |
+| A1 | `generated_hills`, MuJoCo | 3/3 | 2/3 |
+| G1 | `nav_obstacle`, PyBullet | 0/3 | 5/6 |
+| G1 | `generated_hills_legged`, PyBullet | 0/3 | 1/6 |
 
 ## Changes on January 1
 

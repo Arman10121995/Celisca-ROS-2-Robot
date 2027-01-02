@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2027-01-01T21:32:21.476814+00:00",
+  "generated_utc": "2027-01-02T01:34:41.943259+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -10274,46 +10274,48 @@
       "environment_id": "generated_hills_legged",
       "simulator": "isaac",
       "task_type": "navigation_mission",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "0d495521",
-      "test_result": "mixed_screen",
+      "last_tested": "2027-01-02",
+      "revision": "074e463e",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-isaac-terrain-friction-2027-01-01/reports/after/unitree_a1_isaac_generated_hills_legged_seed3.json",
-        "docs/status/evidence/r12-isaac-terrain-friction-2027-01-01/reports/after/source-hashes-0d495521.json"
+        "docs/status/evidence/r12-sidestep-2027-01-01/reports/unitree_a1_isaac_generated_hills_legged_seed3.json",
+        "docs/status/evidence/r12-sidestep-2027-01-01/reports/source-hashes-074e463e.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
+        "one run per goal pair",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
       "round_runs": 3,
-      "round_passed": 2
+      "round_passed": 3
     },
     {
       "robot_id": "unitree_a1",
       "environment_id": "generated_hills_legged",
       "simulator": "mujoco",
       "task_type": "navigation_mission",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "0d495521",
-      "test_result": "mixed_screen",
+      "last_tested": "2027-01-02",
+      "revision": "074e463e",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-goal-arrival-2027-01-01/reports/corrected/unitree_a1_mujoco_generated_hills_legged_seed3.json",
-        "docs/status/evidence/r12-goal-arrival-2027-01-01/reports/corrected/source-hashes-0d495521.json"
+        "docs/status/evidence/r12-sidestep-2027-01-01/reports/unitree_a1_mujoco_generated_hills_legged_seed3.json",
+        "docs/status/evidence/r12-sidestep-2027-01-01/reports/source-hashes-074e463e-a2e88fab.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
+        "one run per goal pair",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
       "round_runs": 3,
-      "round_passed": 2
+      "round_passed": 3
     },
     {
       "robot_id": "unitree_a1",
@@ -10322,15 +10324,16 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "0d495521",
+      "last_tested": "2027-01-02",
+      "revision": "074e463e",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-isaac-terrain-friction-2027-01-01/reports/after/unitree_a1_isaac_generated_hills_seed3.json",
-        "docs/status/evidence/r12-isaac-terrain-friction-2027-01-01/reports/after/source-hashes-0d495521.json"
+        "docs/status/evidence/r12-sidestep-2027-01-01/reports/unitree_a1_isaac_generated_hills_seed3.json",
+        "docs/status/evidence/r12-sidestep-2027-01-01/reports/source-hashes-074e463e.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
+        "one run per goal pair",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
@@ -10343,46 +10346,48 @@
       "environment_id": "generated_hills",
       "simulator": "mujoco",
       "task_type": "navigation_mission",
-      "support_level": "partially_supported",
+      "support_level": "experimental",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "0d495521",
-      "test_result": "passed_screen",
+      "last_tested": "2027-01-02",
+      "revision": "074e463e",
+      "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-goal-arrival-2027-01-01/reports/corrected/unitree_a1_mujoco_generated_hills_seed3.json",
-        "docs/status/evidence/r12-goal-arrival-2027-01-01/reports/corrected/source-hashes-0d495521.json"
+        "docs/status/evidence/r12-sidestep-2027-01-01/reports/unitree_a1_mujoco_generated_hills_seed3.json",
+        "docs/status/evidence/r12-sidestep-2027-01-01/reports/source-hashes-074e463e-a2e88fab.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
+        "one run per goal pair",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
       "round_runs": 3,
-      "round_passed": 3
+      "round_passed": 2
     },
     {
       "robot_id": "unitree_go2",
       "environment_id": "generated_hills_legged",
       "simulator": "gazebo",
       "task_type": "navigation_mission",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "0d495521",
-      "test_result": "mixed_screen",
+      "last_tested": "2027-01-02",
+      "revision": "074e463e",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-goal-arrival-2027-01-01/reports/corrected/unitree_go2_gazebo_generated_hills_legged_seed8.json",
-        "docs/status/evidence/r12-goal-arrival-2027-01-01/reports/corrected/source-hashes-0d495521-ed7f3f5c.json"
+        "docs/status/evidence/r12-sidestep-2027-01-01/reports/unitree_go2_gazebo_generated_hills_legged_seed8.json",
+        "docs/status/evidence/r12-sidestep-2027-01-01/reports/source-hashes-074e463e-876450d0.json"
       ],
       "limitations": [
         "8 seeds with goals fixed in advance",
+        "one run per goal pair",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
       "round_runs": 8,
-      "round_passed": 5
+      "round_passed": 8
     },
     {
       "robot_id": "unitree_go2",
@@ -10391,15 +10396,16 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "0d495521",
+      "last_tested": "2027-01-02",
+      "revision": "074e463e",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-isaac-terrain-friction-2027-01-01/reports/after/unitree_go2_isaac_generated_hills_legged_seed3.json",
-        "docs/status/evidence/r12-isaac-terrain-friction-2027-01-01/reports/after/source-hashes-0d495521-ba3fd386.json"
+        "docs/status/evidence/r12-sidestep-2027-01-01/reports/unitree_go2_isaac_generated_hills_legged_seed3.json",
+        "docs/status/evidence/r12-sidestep-2027-01-01/reports/source-hashes-074e463e-a2d1defc.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
+        "one run per goal pair",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
@@ -10414,15 +10420,16 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "0d495521",
+      "last_tested": "2027-01-02",
+      "revision": "074e463e",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-goal-arrival-2027-01-01/reports/corrected/unitree_go2_mujoco_generated_hills_legged_seed8.json",
-        "docs/status/evidence/r12-goal-arrival-2027-01-01/reports/corrected/source-hashes-0d495521-ed7f3f5c.json"
+        "docs/status/evidence/r12-sidestep-2027-01-01/reports/unitree_go2_mujoco_generated_hills_legged_seed8.json",
+        "docs/status/evidence/r12-sidestep-2027-01-01/reports/source-hashes-074e463e-876450d0.json"
       ],
       "limitations": [
         "8 seeds with goals fixed in advance",
+        "one run per goal pair",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
@@ -10438,14 +10445,15 @@
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
       "last_tested": "2027-01-01",
-      "revision": "0d495521",
+      "revision": "09477b59",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-goal-arrival-2027-01-01/reports/corrected/unitree_b2_mujoco_generated_hills_legged_seed3.json",
-        "docs/status/evidence/r12-goal-arrival-2027-01-01/reports/corrected/source-hashes-0d495521-cc2e1d90.json"
+        "docs/status/evidence/r12-heightfield-feet-2027-01-01/after/unitree_b2_mujoco_generated_hills_legged_seed3.json",
+        "docs/status/evidence/r12-heightfield-feet-2027-01-01/after/source-hashes-09477b59-a0751948.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
+        "one run per goal pair",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
@@ -10460,15 +10468,16 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "0d495521",
+      "last_tested": "2027-01-02",
+      "revision": "074e463e",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-goal-arrival-2027-01-01/reports/corrected/unitree_go2_gazebo_generated_hills_seed3.json",
-        "docs/status/evidence/r12-goal-arrival-2027-01-01/reports/corrected/source-hashes-0d495521-ed7f3f5c.json"
+        "docs/status/evidence/r12-sidestep-2027-01-01/reports/unitree_go2_gazebo_generated_hills_seed3.json",
+        "docs/status/evidence/r12-sidestep-2027-01-01/reports/source-hashes-074e463e-876450d0.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
+        "one run per goal pair",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
@@ -10483,15 +10492,16 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "0d495521",
+      "last_tested": "2027-01-02",
+      "revision": "074e463e",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-goal-arrival-2027-01-01/reports/corrected/unitree_go2_mujoco_generated_hills_seed3.json",
-        "docs/status/evidence/r12-goal-arrival-2027-01-01/reports/corrected/source-hashes-0d495521-ed7f3f5c.json"
+        "docs/status/evidence/r12-sidestep-2027-01-01/reports/unitree_go2_mujoco_generated_hills_seed3.json",
+        "docs/status/evidence/r12-sidestep-2027-01-01/reports/source-hashes-074e463e-876450d0.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
+        "one run per goal pair",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
@@ -10530,15 +10540,15 @@
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
       "last_tested": "2027-01-01",
-      "revision": "0d495521",
+      "revision": "09477b59",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-mujoco-foot-creep-2026-12-31/g1_missions/unitree_g1_29dof_mujoco_generated_hills_legged_seed3.json",
-        "docs/status/evidence/r12-mujoco-foot-creep-2026-12-31/g1_missions/source-hashes-0d495521.json"
+        "docs/status/evidence/r12-heightfield-feet-2027-01-01/after/unitree_g1_29dof_mujoco_generated_hills_legged_seed3.json",
+        "docs/status/evidence/r12-heightfield-feet-2027-01-01/after/source-hashes-09477b59-27c60f26.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
-        "Run on December 31 with the later committed contact setting as a local patch",
+        "one run per goal pair",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
@@ -10577,15 +10587,15 @@
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
       "last_tested": "2027-01-01",
-      "revision": "0d495521",
+      "revision": "09477b59",
       "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-mujoco-foot-creep-2026-12-31/g1_missions/unitree_g1_29dof_mujoco_generated_hills_seed3.json",
-        "docs/status/evidence/r12-mujoco-foot-creep-2026-12-31/g1_missions/source-hashes-0d495521.json"
+        "docs/status/evidence/r12-heightfield-feet-2027-01-01/after/unitree_g1_29dof_mujoco_generated_hills_seed3.json",
+        "docs/status/evidence/r12-heightfield-feet-2027-01-01/after/source-hashes-09477b59-27c60f26.json"
       ],
       "limitations": [
         "3 seeds with goals fixed in advance",
-        "Run on December 31 with the later committed contact setting as a local patch",
+        "one run per goal pair",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
@@ -13058,21 +13068,20 @@
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
       "last_tested": "2027-01-01",
-      "revision": "38999d5a9a10686c39eb1483f598fc34056046a9",
-      "test_result": "failed_screen",
+      "revision": "d8212d71",
+      "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_g1_29dof_pybullet_generated_hills_legged_seed3.json",
-        "docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-9c22ae3a.json"
+        "docs/status/evidence/r12-pybullet-g1-rate-2027-01-01/1000/unitree_g1_29dof_pybullet_generated_hills_legged_seed3_run2.json",
+        "docs/status/evidence/r12-pybullet-g1-rate-2027-01-01/1000/source-hashes-d8212d71.json"
       ],
       "limitations": [
-        "3 seeds with goals fixed in advance",
-        "one run per goal pair",
+        "3 seeds with goals fixed in advance, each run twice",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
-      "round_runs": 3,
-      "round_passed": 0
+      "round_runs": 6,
+      "round_passed": 1
     },
     {
       "robot_id": "unitree_g1_29dof",
@@ -13082,21 +13091,20 @@
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
       "last_tested": "2027-01-01",
-      "revision": "38999d5a9a10686c39eb1483f598fc34056046a9",
-      "test_result": "failed_screen",
+      "revision": "d8212d71",
+      "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/unitree_g1_29dof_pybullet_nav_obstacle_seed3.json",
-        "docs/status/evidence/r12-pybullet-clock-2027-01-01/missions/source-hashes-38999d5a9a10686c39eb1483f598fc34056046a9-9c22ae3a.json"
+        "docs/status/evidence/r12-pybullet-g1-rate-2027-01-01/1000/unitree_g1_29dof_pybullet_nav_obstacle_seed3_run2.json",
+        "docs/status/evidence/r12-pybullet-g1-rate-2027-01-01/1000/source-hashes-d8212d71.json"
       ],
       "limitations": [
-        "3 seeds with goals fixed in advance",
-        "one run per goal pair",
+        "3 seeds with goals fixed in advance, each run twice",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
-      "round_runs": 3,
-      "round_passed": 0
+      "round_runs": 6,
+      "round_passed": 5
     },
     {
       "robot_id": "unitree_go2",
