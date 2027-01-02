@@ -747,3 +747,4 @@ choices.
 | 01-02 | R12 | Sixth B2 run from the deployed policy with gait reward 0.15, soft landings and at most 10 ms delay; it must pass `uphill.py` before missions | r4's checkpoints climb until about iteration 400, then climbing fades while the gait reward rises. The launch's measured delay is 1 to 8 ms |
 | 01-02 | R12/V4 | Do not adopt the A1's r3 and skip the rest of its Isaac half | 4 of 8 MuJoCo missions against 6 of 8 for the deployed policy, with one fall |
 | 01-02 | R12/V4 | Measure the B2 at 0.6 m/s instead of 0.5 (0.4 on slopes) in 48 paired missions | On PyBullet 0.6 is the only command up to 0.6 that gives at least half its speed on every slope tried; at 0.4 and 0.45 it stands still downhill |
+| 01-02 | R12/V4 | Adopt the sidestep for the Go2 (0.3 m/s) and the A1 (0.4 m/s), not for the B2 | 36 of 37 hill missions against 31, no simulator with fewer passes. The B2's policy stands still when told to step left |

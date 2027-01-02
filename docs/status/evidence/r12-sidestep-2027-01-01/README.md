@@ -1,7 +1,8 @@
 # A sidestep to the goal for the dogs (January 1, 2027)
 
-**Status: written and off by default; the round is not run yet.** The [probe](#can-the-dogs-sidestep) decides each
-robot's speed, and the [rules](#rules-fixed-before-the-round) below were fixed before any mission ran with it.
+**Status: adopted for the Go2 and the A1 on January 2.** With it the Go2 passes 25 of 25 hill missions (22 before) and the
+A1 11 of 12 (9 before), without a fall. The B2 and every other robot keep it off. The [rules](#rules-fixed-before-the-round)
+were fixed before any mission ran with it.
 
 ## Cause
 
@@ -106,4 +107,35 @@ so where it applies.
 
 ## Results
 
-Pending.
+37 missions on January 2, each against the recorded run with the same goals ([reports/](reports/)). With
+MuJoCo's corrected ground the recorded runs pass 31 of the 37, not 32. Passes by rule 1:
+
+| Robot | MuJoCo | Gazebo | Isaac | Total |
+|---|---|---|---|---|
+| Go2, before | 11 of 11 | 8 of 11 | 3 of 3 | 22 of 25 |
+| Go2, sidestep | 11 of 11 | 11 of 11 | 3 of 3 | **25 of 25** |
+| A1, before | 4 of 6 | – | 5 of 6 | 9 of 12 |
+| A1, sidestep | 5 of 6 | – | 6 of 6 | **11 of 12** |
+
+Rule 2 is met for both robots, so nothing was repeated. Rule 4 is met too: 36 of the 37 missions had sideways commands, and no
+robot fell.
+
+Distance from the second goal by true position, median and largest, of the missions that ended there:
+
+| Robot | Simulator | Before | Sidestep |
+|---|---|---|---|
+| Go2 | MuJoCo | 0.14, 0.21 m | 0.13, 0.24 m |
+| Go2 | Gazebo | 0.15, 0.33 m | 0.11, 0.18 m |
+| Go2 | Isaac | 0.13, 0.21 m | 0.07, 0.16 m |
+| A1 | MuJoCo | 0.09, 0.21 m | 0.17, 0.20 m |
+| A1 | Isaac | 0.13, 0.31 m | 0.11, 0.19 m |
+
+- **The misses it was written for are gone.** Three Go2 missions on Gazebo and one A1 mission on Isaac used to end 0.25–0.33 m
+  from the second goal. They now end 0.08–0.18 m from it.
+- **On MuJoCo it did not bring the robots closer.** Their misses there had another cause. The A1's two gains and its one loss
+  on MuJoCo are all goals given up after "collision ahead" stops, before a sidestep could start. They say nothing about the
+  sidestep. Without them the A1 still gains its Isaac mission.
+- **The lost mission** (25° map, seed 3) passed a block with 0.10 m between its outline and the block, and was stopped 0.41 m from the first
+  goal. [Wider route clearance](../r12-a1-route-clearance-2027-01-01/README.md) is the next round for the A1.
+
+The baselines are single runs from earlier days, so a difference of one mission can be scatter.

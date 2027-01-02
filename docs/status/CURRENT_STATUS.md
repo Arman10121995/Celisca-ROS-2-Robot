@@ -1,5 +1,11 @@
 # Current Robot Lab status
 
+January 2 Claude: **R12/V4 The Go2 and the A1 sidestep to their goals on hills.** Both used to pass some goals on one side and stop
+0.25–0.33 m away. Now they keep their heading and walk straight to the end of the path, sideways if needed, when the way is free. 36 of 37 hill
+missions pass, against 31 in the recorded runs before: Go2 25 of 25 (MuJoCo, Gazebo, Isaac), A1 11 of 12 (MuJoCo, Isaac), no fall
+([results](evidence/r12-sidestep-2027-01-01/README.md#results)). The missed one is an A1 route that passed a block too closely;
+wider route clearance is measured next. The B2's policy cannot sidestep, so it stays off there.
+
 January 2 Claude: **R12/V4 The trained B2 and A1 hill policies are not adopted.** The fourth B2 policy lost its first three hill
 missions, which the deployed one passed, so the round stopped ([results](evidence/r12-b2-gait-missions-2027-01-01/README.md)).
 It cannot walk uphill. The training judge averaged over all headings and hid that; a new one,

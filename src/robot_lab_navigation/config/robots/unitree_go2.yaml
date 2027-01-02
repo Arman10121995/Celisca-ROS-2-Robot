@@ -53,6 +53,9 @@ controller_server:
       # Learned gaits barely move below ~0.15 m/s (G1 stalled 0.5 m short of
       # a goal at the 0.1 m/s approach speed, MuJoCo 2026-10-13).
       min_approach_linear_velocity: 0.2
+      # Walk straight to the end of the path when it is near, sideways too
+      # (only on hills, where it does not turn on the spot; 2027-01-01).
+      sidestep_speed: 0.3
       lookahead_dist: 0.8
       min_lookahead_dist: 0.5
       max_lookahead_dist: 1.2

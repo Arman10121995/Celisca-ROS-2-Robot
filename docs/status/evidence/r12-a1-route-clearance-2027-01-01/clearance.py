@@ -1,4 +1,4 @@
-"""clearance.py DIR…: least distance from the centre and from the outline of the A1 to an occupied map cell on the way to goal B, by truth and by estimate."""
+"""clearance.py DIR…: least distance from the centre and from the outline of the A1 to an occupied map cell on the way to goal B (the whole run if goal A was not reached), by truth and by estimate."""
 import sys,glob,sqlite3,math,json,re,yaml,cv2,os,numpy as np
 from rclpy.serialization import deserialize_message as de
 from rosidl_runtime_py.utilities import get_message
@@ -15,7 +15,7 @@ for d in sys.argv[1:]:
     out=[]
     for topic in ('/odom/ground_truth','/terrain_localization/pose'):
       P=[de(x,T[topic][1]).pose.pose for x, in c.execute('select data from messages where topic_id=? order by timestamp',(T[topic][0],))]
-      A=j['goal_a']; k=max(i for i,p in enumerate(P) if math.hypot(p.position.x-A['x'],p.position.y-A['y'])<.3); best=(9,9,0,0)
+      A=j['goal_a']; k=max((i for i,p in enumerate(P) if math.hypot(p.position.x-A['x'],p.position.y-A['y'])<.3),default=0); best=(9,9,0,0)
       for p in P[k:]:
         x,y,q=p.position.x,p.position.y,p.orientation; w=math.atan2(2*(q.w*q.z+q.x*q.y),1-2*(q.y**2+q.z**2)); C,Z=math.cos(w),math.sin(w)
         e=min(at(F,x+C*a-Z*v,y+Z*a+C*v) for a,v in EDGE); best=min(best,(e,at(F,x,y),x,y))

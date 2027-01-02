@@ -1,6 +1,6 @@
 # More room beside obstacles for the A1's routes (January 1, 2027)
 
-**Status: prepared; 44 missions wait for the verdicts of the A1's policy and sidestep rounds.**
+**Status: prepared; 44 missions wait for a clock-stamp round that is running; the A1's policy and sidestep rounds are decided.**
 
 ## What goes wrong
 
@@ -8,6 +8,7 @@ Nav2's path follower stops when the robot's outline, moved ahead along the comma
 ("collision ahead"). After a few such stops the goal is given up. In the A1 missions recorded since December 31,
 4 of the 6 that gave a goal up had these stops, both of its misses in the [latest MuJoCo hill
 round](../r12-heightfield-feet-2027-01-01/README.md#rule-2-missions) among them.
+The one miss of the [sidestep round](../r12-sidestep-2027-01-01/README.md#results) on January 2 had them too; its outline passed a block at 0.10 m.
 
 [clearance.py](clearance.py) measures how close the outline comes to an occupied map cell on the way to goal B, by the
 simulator's true pose. In 15 hill missions (MuJoCo twice at six goal pairs, Isaac at three) it is 0.00 to 0.28 m. Six
