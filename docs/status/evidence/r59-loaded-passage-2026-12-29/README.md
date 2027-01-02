@@ -133,3 +133,31 @@ This is a successful comparison for future failures. The planner records
 `rejected_placements` after a rejected candidate and `placement_ik_seed`
 for alternate elbow solutions. Both are absent from this completed plan.
 The first candidate succeeded. The preceding collision stops remain unexplained.
+
+### January 1 evidence reconciliation
+
+All 22 attempts archived here entered the support index, including the
+PyBullet startup failure. [Source hashes](passage-sources.json) are grouped
+by the individual report and its base revision. Each archived raw report
+matched its recorded SHA-256 digest on the SSD.
+
+| Robot | Simulator | Completed across revisions | Latest round |
+|---|---|---:|---:|
+| TIAGo | MuJoCo | 2/12 | 1/1 |
+| TIAGo | PyBullet | 1/3 | 1/1 |
+| TIAGo | Isaac | 1/2 | 1/1 |
+| Stretch 3 | PyBullet | 1/3 | 1/1 |
+| Stretch 3 | Isaac | 1/2 | 1/1 |
+
+These are single successes for the newest indexed revision of each
+combination. All used simulator-assisted docking. The separate TIAGo
+laser experiment still needs its own result.
+
+### January 2 laser startup
+
+[TIAGo on MuJoCo](room-laser-tiago-mujoco.json) reached Home, then failed
+the Nav2 readiness check. The lifecycle manager stopped progressing at
+behavior server configuration. The launch log also contains Fast DDS
+shared-memory errors. Their role in the stall is unknown. There are zero
+task samples, so this run provides no docking or delivery result. The next
+trial uses Cyclone DDS. The 116 preflight tests passed.

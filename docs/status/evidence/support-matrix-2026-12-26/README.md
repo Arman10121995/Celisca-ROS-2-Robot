@@ -1,14 +1,14 @@
 # R9.3: support matrix, December 26
 
-The [matrix](support-matrix-current.md) now covers **682 cells** (robot, map,
-simulator and task) from 2,148 evidence records. The December 8 matrix had
+The [matrix](support-matrix-current.md) now covers **686 cells** (robot, map,
+simulator and task) from 2,174 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
-| Passed | 646 | Every run of the newest round passed |
+| Passed | 654 | Every run of the newest round passed |
 | Mixed | 11 | Some runs of the newest round passed |
-| Failed | 24 | No run of the newest round passed |
+| Failed | 20 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
 These counts include the repeats up to January 2. The tables below describe
@@ -19,6 +19,10 @@ A passed cell is a short simulator screen. It does not qualify the robot for
 that task in general. Combinations that are not listed are untested.
 
 ## Changes on January 2
+
+[Mobile Fetch](../r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/README.md)
+adds four MuJoCo cells. Localization, SLAM and 3D SLAM passed in nav_empty.
+The first navigation mission failed in nav_obstacle.
 
 75 reports were added: the [corrected MuJoCo hills](../r12-heightfield-feet-2027-01-01/README.md) (26), the G1 on PyBullet at
 [1000 Hz](../r12-pybullet-g1-rate-2027-01-01/README.md#results) (12) and the
@@ -38,6 +42,11 @@ were added. `generated_hills_legged` on PyBullet rises from 1/6 to 5/6 and `gene
 its other four cells keep their result.
 
 ## Changes on January 1
+
+The [22 doorway attempts](../r59-loaded-passage-2026-12-29/README.md#january-1-evidence-reconciliation)
+update five existing cells. Each newest round passed once. Only six of the
+22 attempts across revisions delivered. The previous 0/3 rows below refer
+to the December 27 baseline. No laser-assisted TIAGo results are included.
 
 55 hill missions of the four walking robots were added. They use the settings
 adopted this week: contacts that hold the feet on MuJoCo, walking on to the
@@ -187,7 +196,7 @@ give 137 cells. No simulation was run for this.
 |---|---|---|
 | `pick_place_repeat` | Ten moves of one object in a row, each within 1 cm and 5° of its plan | 58 of 60 |
 | `camera_pick_place_repeat` | Ten pairs of moves, one from the wrist camera and one from simulator truth; same limits | 31 of 32 |
-| `mobile_fetch`, also with `_rgbd` and `_nav2` | One fetch from table to table; the block rests within 3 cm | 17 of 25 |
+| `mobile_fetch`, also with `_rgbd` and `_nav2` | One fetch from table to table; the block rests within 3 cm | 22 of 25 |
 | `gait_terrain` | Forward and both turns over relief, each at least half the commanded motion | 15 of 20 |
 
 `_rgbd` means that the camera measured the block, `_nav2` that Nav2 drove the carry.
@@ -209,8 +218,7 @@ can therefore rest on a single run.
 
 Left out: trials of settings that were not kept, the hexapod on 40 mm relief (it
 must refuse, which is a safety check and not a walk), fetches from November
-in an older report format, and the rounds on the F100 and the loaded doorway, which are
-still being worked on.
+in an older report format, and the F100 rounds still in progress.
 
 ## Cells that do not pass
 

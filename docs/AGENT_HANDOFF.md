@@ -1,20 +1,23 @@
 # Agent Handoff Protocol
 
-December 31. See [current results](status/CURRENT_STATUS.md). Check
-`systemctl --user list-units 'lab-dec31*'` and the physics lock before trials.
-Under `$ROBOT_LAB_RUNTIME_ROOT`, inspect the following in order.
+January 2. Check `systemctl --user list-units 'lab-jan2*'` and the physics
+lock. Four jobs share the existing queue with walking policy trials. Inspect
+the following SSD paths under `$ROBOT_LAB_RUNTIME_ROOT` after completion.
 
-- Oomwoo charged in all three `dec30/stall-local` runs. The reports are
-  archived separately. No fourth no-motion retry was needed.
-- Check `lab-dec31-can15`, `dec30/f100e-gui-tests.log` (cleaning demo),
-  `dec30/f100e-tests.log` (manipulation) and `f100-laser-20261223/gz-can15`.
-  Once finished, run `python3 "$ROBOT_LAB_RUNTIME_ROOT/f100-laser-20261223/extract-room.py" gz-can15`.
-  Compare alignment_pair_ages_s to the 4.644 second window on run 14.
-  Check closure, lift, carry and release separately. Retain the freshness and contact guards.
-- The recorded MuJoCo TIAGo repeat passed with simulator-assisted docking.
-  Compare future stops with `dec30/costmap/collision` on the SSD.
-- Centipede passed Gazebo low and rough relief in `dec30/precision`.
-  Inspect both PyBullet support failures before changing the stance solver.
+- `dec30/laser-cyclone` retries TIAGo in mobile_fetch_lab_rooms using
+  Cyclone DDS. The first run stalled during behavior server configuration.
+  Require both laser fits, both retreats, interlocks and withdrawal.
+- `dec30/f100g-tests.log` and `f100-laser-20261223/gz-can17`. Run 16 lost
+  alignment before closure. After the report is final run
+  `python3 "$ROBOT_LAB_RUNTIME_ROOT/f100-laser-20261223/extract-room.py" gz-can17`.
+  Verify the fresh-pair window, preload, lift, placement and withdrawal.
+- `dec30/soles` tests compliant centipede feet on two PyBullet relief maps.
+  Both entry-blend trials stopped on the 80 ms guard. Read acquisition
+  and navigation from each report, independent of the wrapper exit.
+- `dec30/fetch-lattice` retests the Fetch GUI and MuJoCo navigation. Inspect
+  planner plugin, both goal headings and truth errors. Keep the failed A*
+  result and the three successful empty-room screens from `dec30/fetch-workflows`.
+- Oomwoo charged in all three headless runs. 14 cleaning-tab tests passed.
 - Go2 r1 lost 11 hill successes. Keep deployed weights and retain both sets of reports.
 - Mobile Fetch is registered on MuJoCo, PyBullet and Isaac for Display.
 

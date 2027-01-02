@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2027-01-02T03:26:18.095725+00:00",
+  "generated_utc": "2027-01-02T05:14:02.186970+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -15858,125 +15858,120 @@
       "environment_id": "mobile_fetch_lab_rooms",
       "simulator": "isaac",
       "task_type": "mobile_fetch_rgbd_nav2",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-28",
-      "revision": "commit 49f1f573, which added the reports",
-      "test_result": "failed_screen",
+      "last_tested": "2026-12-29",
+      "revision": "1a54a44c6bcb66aff8fe7360e3df8b8d082cd889",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-stretch3-isaac-3.json",
-        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-49f1f573.json"
+        "docs/status/evidence/r59-loaded-passage-2026-12-29/passage-stretch3-isaac.json",
+        "docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json"
       ],
       "limitations": [
-        "One seeded start set; simulator truth is the judge",
-        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
-        "Codex continues this doorway mission in r59-loaded-passage-2026-12-29, not indexed here",
+        "One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.",
+        "Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "One block fetched from one table to another, pose from the wrist camera, Nav2 transit",
+      "notes": "RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe and withdrawal.",
       "steering_mode": "",
-      "round_runs": 3,
-      "round_passed": 0
+      "round_runs": 1,
+      "round_passed": 1
     },
     {
       "robot_id": "asset_hello_stretch3",
       "environment_id": "mobile_fetch_lab_rooms",
       "simulator": "pybullet",
       "task_type": "mobile_fetch_rgbd_nav2",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-28",
-      "revision": "commit 49f1f573, which added the reports",
-      "test_result": "failed_screen",
+      "last_tested": "2026-12-29",
+      "revision": "1a54a44c6bcb66aff8fe7360e3df8b8d082cd889",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-stretch3-pybullet-3.json",
-        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-49f1f573.json"
+        "docs/status/evidence/r59-loaded-passage-2026-12-29/passage-stretch3-pybullet.json",
+        "docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json"
       ],
       "limitations": [
-        "One seeded start set; simulator truth is the judge",
-        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
-        "Codex continues this doorway mission in r59-loaded-passage-2026-12-29, not indexed here",
+        "One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.",
+        "Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "One block fetched from one table to another, pose from the wrist camera, Nav2 transit",
+      "notes": "RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe and withdrawal.",
       "steering_mode": "",
-      "round_runs": 3,
-      "round_passed": 0
+      "round_runs": 1,
+      "round_passed": 1
     },
     {
       "robot_id": "asset_pal_tiago",
       "environment_id": "mobile_fetch_lab_rooms",
       "simulator": "isaac",
       "task_type": "mobile_fetch_rgbd_nav2",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-28",
-      "revision": "commit 49f1f573, which added the reports",
-      "test_result": "failed_screen",
+      "last_tested": "2026-12-29",
+      "revision": "1a54a44c6bcb66aff8fe7360e3df8b8d082cd889",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-tiago-isaac-3.json",
-        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-49f1f573.json"
+        "docs/status/evidence/r59-loaded-passage-2026-12-29/passage-tiago-isaac.json",
+        "docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json"
       ],
       "limitations": [
-        "One seeded start set; simulator truth is the judge",
-        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
-        "Codex continues this doorway mission in r59-loaded-passage-2026-12-29, not indexed here",
+        "One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.",
+        "Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "One block fetched from one table to another, pose from the wrist camera, Nav2 transit",
+      "notes": "RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe and withdrawal.",
       "steering_mode": "",
-      "round_runs": 3,
-      "round_passed": 0
+      "round_runs": 1,
+      "round_passed": 1
     },
     {
       "robot_id": "asset_pal_tiago",
       "environment_id": "mobile_fetch_lab_rooms",
       "simulator": "mujoco",
       "task_type": "mobile_fetch_rgbd_nav2",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-28",
-      "revision": "commit 49f1f573, which added the reports",
-      "test_result": "failed_screen",
+      "last_tested": "2026-12-31",
+      "revision": "2997c012ba7f81b02a808fb1997e70e4bce9fd1c",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-tiago-mujoco-3.json",
-        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-49f1f573.json"
+        "docs/status/evidence/r59-loaded-passage-2026-12-29/costmap-tiago-mujoco.json",
+        "docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json"
       ],
       "limitations": [
-        "One seeded start set; simulator truth is the judge",
-        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
-        "Codex continues this doorway mission in r59-loaded-passage-2026-12-29, not indexed here",
+        "One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.",
+        "Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "One block fetched from one table to another, pose from the wrist camera, Nav2 transit",
+      "notes": "RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe and withdrawal.",
       "steering_mode": "",
-      "round_runs": 3,
-      "round_passed": 0
+      "round_runs": 1,
+      "round_passed": 1
     },
     {
       "robot_id": "asset_pal_tiago",
       "environment_id": "mobile_fetch_lab_rooms",
       "simulator": "pybullet",
       "task_type": "mobile_fetch_rgbd_nav2",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-28",
-      "revision": "commit 49f1f573, which added the reports",
-      "test_result": "failed_screen",
+      "last_tested": "2026-12-30",
+      "revision": "78d7e2fcdca163e554a2319e1aa3b16cff61d0ab",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/fetch-tiago-pybullet-3.json",
-        "docs/status/evidence/r59-rooms-rpp-2026-12-27/results/source-hashes-49f1f573.json"
+        "docs/status/evidence/r59-loaded-passage-2026-12-29/lead-tiago-pybullet.json",
+        "docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json"
       ],
       "limitations": [
-        "One seeded start set; simulator truth is the judge",
-        "The source is hashed at the commit that added the reports; working-tree changes at run time are not captured",
-        "Codex continues this doorway mission in r59-loaded-passage-2026-12-29, not indexed here",
+        "One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.",
+        "Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "One block fetched from one table to another, pose from the wrist camera, Nav2 transit",
+      "notes": "RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe and withdrawal.",
       "steering_mode": "",
-      "round_runs": 3,
-      "round_passed": 0
+      "round_runs": 1,
+      "round_passed": 1
     },
     {
       "robot_id": "hexapod_ros2",
@@ -16457,6 +16452,98 @@
       "steering_mode": "",
       "round_runs": 1,
       "round_passed": 1
+    },
+    {
+      "robot_id": "asset_fetch_drive",
+      "environment_id": "nav_empty",
+      "simulator": "mujoco",
+      "task_type": "localization",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2027-01-02",
+      "revision": "4d504b45eb6d7f285282476a09f8c596dac14433",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/loc.json",
+        "docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/sources.json"
+      ],
+      "limitations": [
+        "One trial with a fixed arm outline. No payload or other backend tested here.",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Unloaded mobile Fetch at Home. Forward, reverse, both turns, publisher loss, estimator and reset checks in loc.",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_fetch_drive",
+      "environment_id": "nav_empty",
+      "simulator": "mujoco",
+      "task_type": "slam",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2027-01-02",
+      "revision": "4d504b45eb6d7f285282476a09f8c596dac14433",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/slam.json",
+        "docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/sources.json"
+      ],
+      "limitations": [
+        "One trial with a fixed arm outline. No payload or other backend tested here.",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Unloaded mobile Fetch at Home. Forward, reverse, both turns, publisher loss, estimator and reset checks in slam.",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_fetch_drive",
+      "environment_id": "nav_empty",
+      "simulator": "mujoco",
+      "task_type": "3d_slam",
+      "support_level": "partially_supported",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2027-01-02",
+      "revision": "4d504b45eb6d7f285282476a09f8c596dac14433",
+      "test_result": "passed_screen",
+      "artifacts": [
+        "docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/3d_slam.json",
+        "docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/sources.json"
+      ],
+      "limitations": [
+        "One trial with a fixed arm outline. No payload or other backend tested here.",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Unloaded mobile Fetch at Home. Forward, reverse, both turns, publisher loss, estimator and reset checks in 3d_slam.",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 1
+    },
+    {
+      "robot_id": "asset_fetch_drive",
+      "environment_id": "nav_obstacle",
+      "simulator": "mujoco",
+      "task_type": "navigation_mission",
+      "support_level": "experimental",
+      "evidence_level": "runtime_evidence",
+      "last_tested": "2027-01-02",
+      "revision": "4d504b45eb6d7f285282476a09f8c596dac14433",
+      "test_result": "failed_screen",
+      "artifacts": [
+        "docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/nav.json",
+        "docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/sources.json"
+      ],
+      "limitations": [
+        "One trial with a fixed arm outline. No payload or other backend tested here.",
+        "Screen evidence; full ROADMAP mission acceptance remains separate"
+      ],
+      "notes": "Unloaded mobile Fetch at Home. Seed 1, cancellation, resume and near-wall goal with scored yaw, A* and pure pursuit.",
+      "steering_mode": "",
+      "round_runs": 1,
+      "round_passed": 0
     }
   ],
   "release_gates": {

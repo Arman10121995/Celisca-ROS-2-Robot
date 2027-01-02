@@ -1,5 +1,16 @@
 # Current Robot Lab status
 
+January 2. [Mobile Fetch on MuJoCo](evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/README.md)
+passed localization and both mapping screens. Navigation aborted at a
+near-wall goal whose requested heading did not fit. The [matrix](evidence/support-matrix-2026-12-26/README.md)
+now indexes 2,174 reports across 686 combinations. The latest rounds
+passed 654, mixed 11, failed 20 and left one untested.
+All five [assisted doorway combinations](evidence/r59-loaded-passage-2026-12-29/README.md#january-1-evidence-reconciliation)
+passed once on their latest revisions. Across versions only 6/22 delivered.
+The TIAGo laser experiment stalled at Nav2 startup. Gazebo F100 run 16
+lost alignment before closure. PyBullet centipede lost support twice.
+The four follow-ups are listed in the [handoff](../AGENT_HANDOFF.md).
+
 January 2 Claude: **R12 the sixth B2 hill policy climbs but stamps, and is not adopted.** It meets five of six rules: it walks up
 15° at 0.33 m/s when told 0.4 and never fell in 648 starts. Its feet land at up to 2.9 m/s, and the limit is 1.5. The cause is in the
 trainer: the landing penalty measured the foot speed along the tilted shin instead of downwards. That is corrected and tested, and the
@@ -8,7 +19,7 @@ seventh run is queued ([results](evidence/r12-b2-balanced-gait-2027-01-02/README
 January 2 Claude: **V13 GitHub runs the physics and integration tests again, and one still fails.** Commit `dff73b5c` passed the build of 25 packages, the fast
 tests (2752), the physics tests (432) and the registry check. Of the integration tests 1120 passed and one failed
 ([run](https://github.com/Arman10121995/Celisca-ROS-2-Robot/actions/runs/53244308766)). The failing test reads the joints of the centipede wrongly;
-a one-line correction by Codex is not committed yet. The earlier runs led to four repairs: the camera tests work with the older OpenCV
+the correction is in `6b762c38`. The focused gait tests passed locally. The earlier runs led to four repairs: the camera tests work with the older OpenCV
 of Ubuntu 22.04, the cache of collision parts and the runtime folder no longer need `/workspace`, and a mesh that Git LFS has not
 downloaded gives a clear message instead of using up the memory.
 
@@ -215,11 +226,11 @@ December 31 Claude: **R5.7 the causes of the failed Panda and 2F-140 rounds are 
 - [Rear-steer car in the warehouse](evidence/v13-rear-steer-warehouse-2026-12-31/README.md): no tested
   planner or controller setting passes the narrow gap from more than half of the new starts. The cell stays failed.
 - [Oomwoo](evidence/repeats-2026-12-29/README.md#december-31-vacuum-timeout)
-  moved but timed out at 0.085× real time. All three [5 ms wall pushes](evidence/repeats-2026-12-29/step5-dec31.json) passed at median 0.426×. [The first room run](evidence/repeats-2026-12-29/rooms-dec31.json) cleaned 94.0% and finished charging. Run 2 stopped at 90.2% and run 3 charged at 92.6%. With bounded recovery, [all three repeats](evidence/repeats-2026-12-29/rooms-stall-local-dec31.json) charged at 92.5–95% coverage on the same room pair. The GUI demo awaits validation.
+  moved but timed out at 0.085× real time. All three [5 ms wall pushes](evidence/repeats-2026-12-29/step5-dec31.json) passed at median 0.426×. [The first room run](evidence/repeats-2026-12-29/rooms-dec31.json) cleaned 94.0% and finished charging. Run 2 stopped at 90.2% and run 3 charged at 92.6%. With bounded recovery, [all three repeats](evidence/repeats-2026-12-29/rooms-stall-local-dec31.json) charged at 92.5–95% coverage on the same room pair. All 14 cleaning-tab tests passed, including demo setup. The measurements were headless.
 - [TIAGo](evidence/r59-loaded-passage-2026-12-29/README.md#december-31-tiago-doorway)
   delivered and withdrew on MuJoCo with the finer grid. A second crossing passed but placement planning stopped. Two subsequent attempts aborted during carry, including the room-specific AMCL trial. The [next repeat](evidence/r59-loaded-passage-2026-12-29/costmap-tiago-mujoco.json) delivered and withdrew without warnings. The first candidate succeeded without an alternate elbow seed. The GUI lists five simulator-assisted doorway deliveries across TIAGo and Stretch 3.
 - [Gazebo F100](evidence/r143-pro630-f100-2026-11-20/README.md#december-31-gazebo-carry-timing)
-  lost contact after lifting. Display now ramps loaded drive commands in simulation time. Run 11 stopped before closing. Runs 12 and 13 lost contact during lift. Bounded grip adjustment alone did not resolve it. At 2000 Hz, run 14 timed out before closure on stale alignment samples. Run 15 is queued with paired observation ages and sampling between waypoints.
+  lost contact after lifting. Display now ramps loaded drive commands in simulation time. Run 11 stopped before closing. Runs 12 and 13 lost contact during lift. Bounded grip adjustment alone did not resolve it. At 2000 Hz, run 14 timed out before closure on stale alignment samples. [Run 15](evidence/r143-pro630-f100-2026-11-20/gazebo-display-can15-2026-12-31.json) aligned and timed out during closure.
 
 ## December 30 follow-up
 

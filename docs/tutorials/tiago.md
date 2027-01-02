@@ -297,3 +297,21 @@ and route its joint candidates through this planner. Hold unrelated head/
 finger/base coordinates, preserve source bounds and scene binding, then add
 real grasp/custody and payload-footprint contracts. A collision-free joint
 route does not establish a grasp or authorize navigation with a payload.
+
+### Experimental laser docking in the two-room lab
+
+For a separate MuJoCo experiment, run the launcher from a shell with
+`ROBOT_LAB_TIAGO_TABLE_LASER=1` set for that process only. Choose
+`asset_pal_tiago`, Navigation and `mobile_fetch_lab_rooms`. Request
+`fetch_block` to `drop_table` using the head RGB-D camera and Nav2 transit.
+The flag is specific to this combination. Leave it unset for normal launches.
+
+The starting block location comes from the world file. The base follows
+map TF on approach, acquires the complete near edge of the selected table
+and steers toward it without sideways velocity. The node refits the edge
+at rest for camera projection and arm planning. It checks the laser fit
+against simulator pose and stops on stale data or excessive disagreement.
+The planned base height is zero on this flat floor. Simulator observations
+still provide interlocks, support checks and scoring. This experiment is
+not a hardware workflow. Check the pick and place edge fits, both laser
+back-offs, loaded crossing and final withdrawal in the result.

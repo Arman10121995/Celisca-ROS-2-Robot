@@ -35045,6 +35045,380 @@ records:
     heading not checked'
   limitations:
   - 3 seeds with goals fixed in advance
+- robot_id: asset_pal_tiago
+  environment_id: mobile_fetch_lab_rooms
+  simulator: mujoco
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-29'
+  revision: 310fcc02b3c08e85752e09387255daaadbdb37ea
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/rooms2-tiago-mujoco.json
+  sha256: 7a0bc1aa0afe980cb341dbf60e0dfd12a9fc2a42d5ea35b5f2e09a6896239c96
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_hello_stretch3
+  environment_id: mobile_fetch_lab_rooms
+  simulator: pybullet
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-29'
+  revision: 310fcc02b3c08e85752e09387255daaadbdb37ea
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/rooms2-stretch3-pybullet.json
+  sha256: 131c7f454dd2a3cd0aadafe6d9189d9578c3f6eb9ed7cab46a97a917611a363a
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_pal_tiago
+  environment_id: mobile_fetch_lab_rooms
+  simulator: mujoco
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-29'
+  revision: 310fcc02b3c08e85752e09387255daaadbdb37ea
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/controls-tiago-mujoco.json
+  sha256: 85aa319eedaa07d16ec3947c8c869f6fb9cb8a7a88567bdb5ba1904e072955db
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_hello_stretch3
+  environment_id: mobile_fetch_lab_rooms
+  simulator: pybullet
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-29'
+  revision: 310fcc02b3c08e85752e09387255daaadbdb37ea
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/doors-stretch3-pybullet.json
+  sha256: fea86f016f4ec9754571ea076d711f98e7771089f677d98ab6fd02da3258552b
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_pal_tiago
+  environment_id: mobile_fetch_lab_rooms
+  simulator: pybullet
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-29'
+  revision: 310fcc02b3c08e85752e09387255daaadbdb37ea
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/doors-tiago-pybullet.json
+  sha256: 3cfa6bcba28aad50c1b7af59944aaa8b83b5a045f9002a37a2ff250795e51436
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_hello_stretch3
+  environment_id: mobile_fetch_lab_rooms
+  simulator: isaac
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-29'
+  revision: 310fcc02b3c08e85752e09387255daaadbdb37ea
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/doors-stretch3-isaac.json
+  sha256: 5d3ff9c43c1ca723d1cc53f9e07df4d459d624b21bc86190e6edbec0dec53434
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_pal_tiago
+  environment_id: mobile_fetch_lab_rooms
+  simulator: isaac
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-29'
+  revision: 310fcc02b3c08e85752e09387255daaadbdb37ea
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/doors-tiago-isaac.json
+  sha256: d2aca0818ba0d5fc27cdd079de2681899d5eafa86293b6ee11a67aa431a3abf5
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_pal_tiago
+  environment_id: mobile_fetch_lab_rooms
+  simulator: mujoco
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-29'
+  revision: 1a54a44c6bcb66aff8fe7360e3df8b8d082cd889
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-tiago-mujoco.json
+  sha256: 4675370628f978765348cd18dfb11cca501d5faa5561f95dfda7169b786ba991
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_hello_stretch3
+  environment_id: mobile_fetch_lab_rooms
+  simulator: pybullet
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-29'
+  revision: 1a54a44c6bcb66aff8fe7360e3df8b8d082cd889
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-stretch3-pybullet.json
+  sha256: 61554c4c30615cdb29a8936bf5e12db8ea5e9948f978c4e4b97c0a0723374cac
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_hello_stretch3
+  environment_id: mobile_fetch_lab_rooms
+  simulator: isaac
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-29'
+  revision: 1a54a44c6bcb66aff8fe7360e3df8b8d082cd889
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-stretch3-isaac.json
+  sha256: 9d9b612509d1166f4c5e0c167a8c46d2626aade1899b0f6cfccf15b37d0d1016
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_pal_tiago
+  environment_id: mobile_fetch_lab_rooms
+  simulator: isaac
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-29'
+  revision: 1a54a44c6bcb66aff8fe7360e3df8b8d082cd889
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-tiago-isaac.json
+  sha256: 0a6dedf8a2a282bdfd901f3949deba0ac8d1bd8dd3d7b670e7ad87e9e04fb44f
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_pal_tiago
+  environment_id: mobile_fetch_lab_rooms
+  simulator: pybullet
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-29'
+  revision: 1a54a44c6bcb66aff8fe7360e3df8b8d082cd889
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-tiago-pybullet.json
+  sha256: 967fc8dd7ae05bd47c130bd61318e1a3f0abf5f6eca5a31cd46b55aa00991b1a
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_pal_tiago
+  environment_id: mobile_fetch_lab_rooms
+  simulator: mujoco
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 78d7e2fcdca163e554a2319e1aa3b16cff61d0ab
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/lead-tiago-mujoco.json
+  sha256: 9d8bff30696f72ad8d1d0c183269f13ebdf87ca4dcca143af5233168a59bdc28
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_pal_tiago
+  environment_id: mobile_fetch_lab_rooms
+  simulator: pybullet
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 78d7e2fcdca163e554a2319e1aa3b16cff61d0ab
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/lead-tiago-pybullet.json
+  sha256: cfea22b93429c4e0d2546da34f0d045009acd541345b0cdd24dd2f3af3d3a6d1
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_pal_tiago
+  environment_id: mobile_fetch_lab_rooms
+  simulator: mujoco
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 78d7e2fcdca163e554a2319e1aa3b16cff61d0ab
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/activation3-tiago-mujoco.json
+  sha256: fd639cb0091178fe26588748fe808ea2978afbc020fa12da0d551b535f3a7a4d
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_pal_tiago
+  environment_id: mobile_fetch_lab_rooms
+  simulator: mujoco
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-30'
+  revision: 5be758952062cf7bdbab890b56648303fee37d93
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/center-tiago-mujoco.json
+  sha256: a9d2ab448ea8e1bbce5bc9bbc38357276aca36c9695fe9f1f44dc9836d38ed3c
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_pal_tiago
+  environment_id: mobile_fetch_lab_rooms
+  simulator: mujoco
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 5be758952062cf7bdbab890b56648303fee37d93
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/refresh-tiago-mujoco.json
+  sha256: 4225b620077fa6550a9b79d69ea56b3d0e26b26a7b6215c763ac1911e01ecf42
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_pal_tiago
+  environment_id: mobile_fetch_lab_rooms
+  simulator: mujoco
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 006fe4a9396d4eb89987dadc83f1c4a09e06c06b
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/fine-tiago-mujoco.json
+  sha256: f1544310c8b1fedaf48773ef2a5cf3fc9b8818ba56334440f157c2c863c7fd40
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_pal_tiago
+  environment_id: mobile_fetch_lab_rooms
+  simulator: mujoco
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 006fe4a9396d4eb89987dadc83f1c4a09e06c06b
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/fine2-tiago-mujoco.json
+  sha256: 554a3065d8ba73e0c26f40d580df3e2c50c521de25382ba0a583e93f4431b1ed
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_pal_tiago
+  environment_id: mobile_fetch_lab_rooms
+  simulator: mujoco
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 76d9096dc702d0261c9257c431a5e0ddc7fe341a
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/swivel-tiago-mujoco.json
+  sha256: 03171905dd2ca7f327fc19dfeebf8c81700496bc5a24bf831e073be435b391dc
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_pal_tiago
+  environment_id: mobile_fetch_lab_rooms
+  simulator: mujoco
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 1a89ef585548ec5f38ed03553ad2465fce301ca0
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/room-amcl-tiago-mujoco.json
+  sha256: 88c8fe10061b3595d859ff82b1c5e99874be058d991c0a7c59e232353fd702be
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
+- robot_id: asset_pal_tiago
+  environment_id: mobile_fetch_lab_rooms
+  simulator: mujoco
+  task_type: mobile_fetch_rgbd_nav2
+  steering_mode: ''
+  date: '2026-12-31'
+  revision: 2997c012ba7f81b02a808fb1997e70e4bce9fd1c
+  report: docs/status/evidence/r59-loaded-passage-2026-12-29/costmap-tiago-mujoco.json
+  sha256: b6f7ead1c388a310eb36ef7ef77db54e2e11769b6c3d1c226a8d7471215798cd
+  source_hashes: docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+  report_kind: mobile_fetch_screen
+  scope: RGB-D block pickup, Nav2 transit through the partition and simulator-assisted docking, interlock probe
+    and withdrawal.
+  limitations:
+  - One starting layout. Simulator pose used for docking and scoring. Different planner versions across attempts.
+  - Source hashes from each trial in passage-sources.json. A single successful delivery does not establish repeatability.
+  source_hashes_sha256: a916d395aaecb6edd816d2a44204ef526483605f7fdc6199960881ed82e0fbd4
 - robot_id: unitree_a1
   environment_id: generated_hills
   simulator: mujoco
@@ -36716,3 +37090,67 @@ records:
   limitations:
   - 6 seeds with goals fixed in advance
   - On PyBullet each goal pair ran twice
+- robot_id: asset_fetch_drive
+  environment_id: nav_empty
+  simulator: mujoco
+  task_type: localization
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 4d504b45eb6d7f285282476a09f8c596dac14433
+  report: docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/loc.json
+  sha256: 4b9d1a2e13ab00059ffe421376b52ccd288674d1b43deb20713b403280514430
+  source_hashes: docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/sources.json
+  source_hashes_sha256: 1e2f49902d0166fee9893eefebed4ef3f38ea5637f5aa286a668d2d2dcaf817e
+  report_kind: workflow_screen
+  scope: Unloaded mobile Fetch at Home. Forward, reverse, both turns, publisher loss,
+    estimator and reset checks in loc.
+  limitations:
+  - One trial with a fixed arm outline. No payload or other backend tested here.
+- robot_id: asset_fetch_drive
+  environment_id: nav_empty
+  simulator: mujoco
+  task_type: slam
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 4d504b45eb6d7f285282476a09f8c596dac14433
+  report: docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/slam.json
+  sha256: 021434291b0f6e40692139f303cf31d5573c613555bf17c5e92458e7a038b30b
+  source_hashes: docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/sources.json
+  source_hashes_sha256: 1e2f49902d0166fee9893eefebed4ef3f38ea5637f5aa286a668d2d2dcaf817e
+  report_kind: workflow_screen
+  scope: Unloaded mobile Fetch at Home. Forward, reverse, both turns, publisher loss,
+    estimator and reset checks in slam.
+  limitations:
+  - One trial with a fixed arm outline. No payload or other backend tested here.
+- robot_id: asset_fetch_drive
+  environment_id: nav_empty
+  simulator: mujoco
+  task_type: 3d_slam
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 4d504b45eb6d7f285282476a09f8c596dac14433
+  report: docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/3d_slam.json
+  sha256: 9f2f5c1964481b8536dc46158ff1a665d3aa3fb751e6e75177fe164fa17467f1
+  source_hashes: docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/sources.json
+  source_hashes_sha256: 1e2f49902d0166fee9893eefebed4ef3f38ea5637f5aa286a668d2d2dcaf817e
+  report_kind: workflow_screen
+  scope: Unloaded mobile Fetch at Home. Forward, reverse, both turns, publisher loss,
+    estimator and reset checks in 3d_slam.
+  limitations:
+  - One trial with a fixed arm outline. No payload or other backend tested here.
+- robot_id: asset_fetch_drive
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 4d504b45eb6d7f285282476a09f8c596dac14433
+  report: docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/nav.json
+  sha256: 71e3247c5a3be0ca768584623bf59d3294b18384a634671c31d7c6ce16938cbf
+  source_hashes: docs/status/evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/sources.json
+  source_hashes_sha256: 1e2f49902d0166fee9893eefebed4ef3f38ea5637f5aa286a668d2d2dcaf817e
+  report_kind: mission_screen
+  scope: Unloaded mobile Fetch at Home. Seed 1, cancellation, resume and near-wall
+    goal with scored yaw, A* and pure pursuit.
+  limitations:
+  - One trial with a fixed arm outline. No payload or other backend tested here.

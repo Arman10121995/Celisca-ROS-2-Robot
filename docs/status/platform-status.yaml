@@ -2927,6 +2927,18 @@ tasks:
           At 65470863 Gazebo Oomwoo charged 3/3 on celisca_floor_1_furniture rooms 5 then 4.
           Coverage 95.0, 92.5 and 94.7 percent using a saved map and ideal labels. Dock errors under 5.1 cm.
           GUI demo and steady-timer Gazebo F100 observation capture added at 38d0bf84, awaiting checks.
+        overnight_20270102: >-
+          Fetch MuJoCo nav_empty passed localization and both SLAM screens. The nav_obstacle mission aborted
+          on goal B with an infeasible heading. Check differential lattice and scored body-axis heading.
+          TIAGo did not activate Nav2. F100 run 16 stopped before closure. PyBullet lost both centipede acquisitions.
+          Cyclone DDS, F100 alignment deadline and compliant soles await measurement. Matrix 2174 reports,
+          686 cells, 654 passed, 11 mixed, 20 failed and one untested. No change to release acceptance.
+        followup_20270102: 'Codex owns the Fetch navigation abort, TIAGo lifecycle retry, centipede terrain and F100 alignment follow-ups with Jan 2 evidence.'
+        doorway_review_20270101: >-
+          Indexed all 22 doorway reports with source hashes. Six completed across revisions and the five newest rounds
+          each passed once with simulator-assisted docking. Matrix 648 passed, 12 mixed, 21 failed and one untested.
+          F100 run 15 timed out during closure. The new TIAGo laser mode, centipede entry blend, can pinch feedback
+          and optional mobile Fetch modes await simulator checks. No change to release acceptance.
         followup_20270101: 'Codex owns Gazebo F100 closure, doorway docking, PyBullet centipede support, imported control gaps and evidence reconciliation.'
         afternoon_20261231: 'Codex owns Oomwoo stall-local results and F100 paired feedback cadence.'
         repeats_20261231: >-

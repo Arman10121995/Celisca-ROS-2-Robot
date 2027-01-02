@@ -663,11 +663,11 @@ Unlisted combinations are untested. No row establishes full mission support.
 | asset_pal_tiago | mobile_fetch_lab | mujoco | mobile_fetch /  | passed_screen | 1/1 |
 | asset_hello_stretch3 | mobile_fetch_lab_uneven | isaac | mobile_fetch_nav2 /  | passed_screen | 3/3 |
 | asset_hello_stretch3 | mobile_fetch_lab_uneven | pybullet | mobile_fetch_nav2 /  | passed_screen | 3/3 |
-| asset_hello_stretch3 | mobile_fetch_lab_rooms | isaac | mobile_fetch_rgbd_nav2 /  | failed_screen | 0/3 |
-| asset_hello_stretch3 | mobile_fetch_lab_rooms | pybullet | mobile_fetch_rgbd_nav2 /  | failed_screen | 0/3 |
-| asset_pal_tiago | mobile_fetch_lab_rooms | isaac | mobile_fetch_rgbd_nav2 /  | failed_screen | 0/3 |
-| asset_pal_tiago | mobile_fetch_lab_rooms | mujoco | mobile_fetch_rgbd_nav2 /  | failed_screen | 0/3 |
-| asset_pal_tiago | mobile_fetch_lab_rooms | pybullet | mobile_fetch_rgbd_nav2 /  | failed_screen | 0/3 |
+| asset_hello_stretch3 | mobile_fetch_lab_rooms | isaac | mobile_fetch_rgbd_nav2 /  | passed_screen | 1/1 |
+| asset_hello_stretch3 | mobile_fetch_lab_rooms | pybullet | mobile_fetch_rgbd_nav2 /  | passed_screen | 1/1 |
+| asset_pal_tiago | mobile_fetch_lab_rooms | isaac | mobile_fetch_rgbd_nav2 /  | passed_screen | 1/1 |
+| asset_pal_tiago | mobile_fetch_lab_rooms | mujoco | mobile_fetch_rgbd_nav2 /  | passed_screen | 1/1 |
+| asset_pal_tiago | mobile_fetch_lab_rooms | pybullet | mobile_fetch_rgbd_nav2 /  | passed_screen | 1/1 |
 | hexapod_ros2 | gait_low_relief | gazebo | gait_terrain /  | passed_screen | 1/1 |
 | lab_centipede | gait_low_relief | gazebo | gait_terrain /  | passed_screen | 1/1 |
 | lab_centipede | gait_rough_relief | gazebo | gait_terrain /  | failed_screen | 0/1 |
@@ -688,6 +688,10 @@ Unlisted combinations are untested. No row establishes full mission support.
 | lab_octopod | gait_low_relief | mujoco | gait_terrain /  | passed_screen | 1/1 |
 | lab_octopod | gait_rough_relief | mujoco | gait_terrain /  | passed_screen | 1/1 |
 | lab_octopod | gait_low_relief | pybullet | gait_terrain /  | passed_screen | 1/1 |
+| asset_fetch_drive | nav_empty | mujoco | localization /  | passed_screen | 1/1 |
+| asset_fetch_drive | nav_empty | mujoco | slam /  | passed_screen | 1/1 |
+| asset_fetch_drive | nav_empty | mujoco | 3d_slam /  | passed_screen | 1/1 |
+| asset_fetch_drive | nav_obstacle | mujoco | navigation_mission /  | failed_screen | 0/1 |
 
 Full release blockers:
 

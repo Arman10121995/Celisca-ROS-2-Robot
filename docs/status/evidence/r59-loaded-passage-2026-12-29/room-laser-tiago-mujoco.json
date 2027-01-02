@@ -1,0 +1,77 @@
+{
+  "object": "fetch_block",
+  "support": "drop_table",
+  "home_reached": true,
+  "passed": false,
+  "error": "Nav2 never became active",
+  "state": {
+    "schema": "robot_lab.pick_place_state.v1",
+    "phase": "idle",
+    "stage": null,
+    "message": "Select an object and a support, then request a pick and place.",
+    "objects": [
+      "fetch_block"
+    ],
+    "supports": [
+      "cabinet",
+      "drop_table",
+      "partition_west",
+      "pickup_table",
+      "pillar"
+    ],
+    "mobile": true,
+    "pose_sources": [
+      "truth",
+      "rgbd"
+    ],
+    "nav2_available": false,
+    "rgbd_objects": [
+      "fetch_block"
+    ],
+    "pose_source": null,
+    "workcell_rgbd": false,
+    "drive_phase": null,
+    "max_carry_drift_m": null,
+    "carry_pads": null,
+    "nav2_scan": null,
+    "table_scan": null,
+    "payload_envelope": null,
+    "encoder_motion": null,
+    "requested_xy_m": null,
+    "loaded_costmaps_ready": false,
+    "pad_motion": null,
+    "approach_tf": null,
+    "restart_required": false,
+    "ready": true,
+    "feedback_blocker": "",
+    "last_completed": null,
+    "last_result": null,
+    "truth_age_s": 0.0
+  },
+  "robot": "asset_pal_tiago",
+  "simulator": "mujoco",
+  "map": "mobile_fetch_lab_rooms",
+  "mode": "nav",
+  "base_revision": "4d504b45eb6d7f285282476a09f8c596dac14433",
+  "sources": {
+    "src/robot_lab_localization/config/robots/asset_pal_tiago/mobile_fetch_lab_rooms.yaml": "69dc0d3308ec486ee3937966c72832c3149332c56248196bf68346b51522b0da",
+    "src/robot_lab_mujoco/python/robot_lab_mujoco/arm_pick_place.py": "349492cf9714e58aa7e3737fd438bf062dbeb72d1a67da2707db2f6b977ca430",
+    "src/robot_lab_navigation/config/robots/asset_pal_tiago.yaml": "4864b8ad417c6f05728cc9e9b706db8093375f9ecd4012df488f4dcd7ed3124a",
+    "src/robot_lab_isaac/python/robot_lab_isaac/isaac_spawner.py": "753a53dbf38bea04f5513e8c67c50ad1a79ebdd5bb1847f52a6e63335d4c9ca8",
+    "src/robot_lab_gui/robot_lab_gui/urdf_arm_controls.py": "a28505a5ad533cec71c9916220ed48eb0e49d37badd0b0b2460c392a070115d4",
+    "scripts/screen_local_arm_bench.py": "1f74255decd4910fae3252cb2570b6b1fa6d372ee8f1dfdef82a00bdcf94908f",
+    "src/robot_lab_bringup/scripts/urdf_pick_place.py": "d9bb25f734adf81921bed288cf5fe91e91202ee888c2520a3db9c208aca8f374",
+    "src/robot_lab_robots/config/installed_overlays.yaml": "58b9fc302efaba7c1c86d72992e17f2ff047e0d14f3051cb04d540abee24bdc8",
+    "src/robot_lab_utils/robot_lab_utils/fetch_receipt.py": "f41864c651f9d4adf53b34738221e4e646d8bddddddb0f0d30782626aa74b0d2",
+    "src/robot_lab_utils/robot_lab_utils/local_arm_bench.py": "3d35a5f922cfea2d9ba3e4ef20680bb21bf421e5fe7600f9a83ba6dd06a77d61",
+    "src/robot_lab_utils/robot_lab_utils/urdf_articulation.py": "3d6ceaaae3bbd1b6bb3701693ef696cb6922f47470f2a504dcd5fd1618247055",
+    "scripts/screen_urdf_arm.py": "1bc1cde09c0c98be7a478d3bf763511f0e285e86bc28700ad91bcb83cab01c67",
+    "scripts/qualify_urdf_arm_gui.py": "2552a5e4855647603ca40323047e1d0b28b2aa750262518761ff6e84face4bbb",
+    "src/robot_lab_utils/robot_lab_utils/table_docking.py": "a20bebf18b7d07d09eeea9692cde08b3fff90f7bb7c07ed0dcd202f336e1f759"
+  },
+  "raw": "/workspace/molar/robot_lab_runtime/dec30/room-laser/tiago-mujoco.json",
+  "raw_sha256": "eb84ebd01efe9bad5d5d73f882176f1de6cadaa33e2bf1c2812b413bac80b05d",
+  "launch_log_sha256": "7fa1a70ceecbbf4074d397eb2458c4feb19262d1a78bcbd8583b10d5bef50ac7",
+  "trace_samples": 0,
+  "controller_warnings": []
+}
