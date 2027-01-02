@@ -1,0 +1,155 @@
+date: '2027-01-02'
+scope: The A1 with the wider route clearance it keeps
+source_files:
+- src/robot_lab_bringup/launch/simulated_robot.launch.py
+- src/robot_lab_robots/config/robots.yaml
+groups:
+- reports:
+  - docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_isaac_generated_hills_legged_seed*.json
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  hash_revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_a1
+    environment_id: generated_hills_legged
+    simulator: isaac
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_a1.yaml
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
+- reports:
+  - docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_isaac_nav_obstacle_seed*.json
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  hash_revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_a1
+    environment_id: nav_obstacle
+    simulator: isaac
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 2 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_a1.yaml
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
+- reports:
+  - docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_mujoco_generated_hills_seed*.json
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  hash_revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_a1
+    environment_id: generated_hills
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_a1.yaml
+- reports:
+  - docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_mujoco_generated_hills_legged_seed*.json
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  hash_revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_a1
+    environment_id: generated_hills_legged
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_a1.yaml
+- reports:
+  - docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_mujoco_nav_obstacle_seed*.json
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  hash_revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_a1
+    environment_id: nav_obstacle
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 2 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_a1.yaml
+- reports:
+  - docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_pybullet_generated_hills_legged_seed*.json
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  hash_revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_a1
+    environment_id: generated_hills_legged
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_a1.yaml
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/sensor_bridge.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/joint_pd.py

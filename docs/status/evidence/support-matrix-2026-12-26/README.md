@@ -1,13 +1,13 @@
 # R9.3: support matrix, December 26
 
 The [matrix](support-matrix-current.md) now covers **686 cells** (robot, map,
-simulator and task) from 2,222 evidence records. The December 8 matrix had
+simulator and task) from 2,244 evidence records. The December 8 matrix had
 386 cells from 914 records.
 
 | Result | Cells | Meaning |
 |---|---|---|
-| Passed | 659 | Every run of the newest round passed |
-| Mixed | 6 | Some runs of the newest round passed |
+| Passed | 660 | Every run of the newest round passed |
+| Mixed | 5 | Some runs of the newest round passed |
 | Failed | 20 | No run of the newest round passed |
 | Not tested | 1 | Only a bounded start-up report exists |
 
@@ -50,6 +50,9 @@ settings, so its true rate is probably below 100 %.
 24 missions of the B2 at its [kept walking speed](../r12-b2-walking-speed-2027-01-02/README.md#results) were added last, 23
 of them passed. On `generated_hills_legged` Isaac rises from 2/3 to 6/6, PyBullet from 1/3 to 5/6, and MuJoCo passes 6/6. All
 six runs on `nav_obstacle` passed.
+
+The 22 missions of the A1 with its [wider route clearance](../r12-a1-route-clearance-2027-01-01/README.md#results) followed.
+All passed, so `generated_hills` on MuJoCo rises from 2/3 to 3/3. Its other seven cells stay passed.
 
 ## Changes on January 1
 

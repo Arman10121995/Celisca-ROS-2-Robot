@@ -1516,7 +1516,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **Have:** seven [measured comparison tutorials](docs/tutorials/README.md#measured-comparisons)
   covering simulator missions, recorded simulator streams and controlled
   offline inputs. The December 26 [support matrix](docs/status/evidence/support-matrix-2026-12-26/README.md)
-  has 2,222 evidence records and 686 cells: 659 passed, 6 mixed, 20 failed
+  has 2,244 evidence records and 686 cells: 660 passed, 5 mixed, 20 failed
   and 1 not tested. It counts every run of a cell's newest round. Since January 1 it also
   holds the repeated arm moves, mobile fetches and walking-gait terrain runs.
 - **2026-12-19 (implemented, experimental):** one experiment manifest for
@@ -1540,7 +1540,7 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
 - **January 1:** with a small sideways wheel slip (0.001) on Gazebo, Husky turns about its
   centre and passes 6 of 6 missions; without it, 0 of 12
   ([round](docs/status/evidence/v13-failing-cells-2026-12-26/README.md#husky-on-gazebo-turns-about-the-wrong-point)).
-- **Remaining:** the 27 cells that do not pass, and the robot, map, backend and
+- **Remaining:** the 26 cells that do not pass, and the robot, map, backend and
   task combinations without a cell.
 - **Done when:** every release claim maps to artifacts; failures and limits
   are published.

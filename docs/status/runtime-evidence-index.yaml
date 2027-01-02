@@ -1,6 +1,6 @@
 schema_version: 1
 date: '2027-01-02'
-scope: "Kept speeds (0.5 m/s) of the paired B2 walking-speed round"
+scope: "The A1 with the wider route clearance it keeps"
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
 - robot_id: four_wheel_steer_car
@@ -37970,3 +37970,399 @@ records:
   limitations:
   - 2 seeds with goals fixed in advance
   - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_isaac_generated_hills_legged_seed1.json
+  sha256: 2e19b6ad263ffcda4ad7348c9234a83cab96317b44233593937ba2b3ce27bf42
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae.json
+  source_hashes_sha256: b3b958b9608050cc9fed9cbd9f4283ecb117002a79c8e483afb17c7f8981b68e
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_isaac_generated_hills_legged_seed2.json
+  sha256: fe5ba3c2ef7f8a4222bf36471142b344334069e1cbc3dbf784490d545f667430
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae.json
+  source_hashes_sha256: b3b958b9608050cc9fed9cbd9f4283ecb117002a79c8e483afb17c7f8981b68e
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_isaac_generated_hills_legged_seed3.json
+  sha256: b7df9222797e1c38cfe52b3a1769a2e6eeee8b50f032963e6fa1a0adce368030
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae.json
+  source_hashes_sha256: b3b958b9608050cc9fed9cbd9f4283ecb117002a79c8e483afb17c7f8981b68e
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_isaac_generated_hills_legged_seed4.json
+  sha256: 069fe57825fb663a2fd299a89639d970d5427f38b7a1d2eabba8542ad62afe8e
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae.json
+  source_hashes_sha256: b3b958b9608050cc9fed9cbd9f4283ecb117002a79c8e483afb17c7f8981b68e
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_isaac_generated_hills_legged_seed5.json
+  sha256: a61988bc4be7c249e50009201ab70355fac548598355a0769a50de7a9e69a7e4
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae.json
+  source_hashes_sha256: b3b958b9608050cc9fed9cbd9f4283ecb117002a79c8e483afb17c7f8981b68e
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_isaac_generated_hills_legged_seed6.json
+  sha256: 92d2a59a1ab7919efda079e570bceff60f6a5974741fdc30e3f285b456aa8ea6
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae.json
+  source_hashes_sha256: b3b958b9608050cc9fed9cbd9f4283ecb117002a79c8e483afb17c7f8981b68e
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_isaac_nav_obstacle_seed1.json
+  sha256: 5f74bcf07c6c9bdb1b5bcf10b9cf7743dc1251bee76f2002cc05adfa2b022659
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae.json
+  source_hashes_sha256: b3b958b9608050cc9fed9cbd9f4283ecb117002a79c8e483afb17c7f8981b68e
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 2 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_isaac_nav_obstacle_seed2.json
+  sha256: f7db557cb01afa137371be4b8d51241f46cc36cc100f41ba9f4f33ba8ad5fcd3
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae.json
+  source_hashes_sha256: b3b958b9608050cc9fed9cbd9f4283ecb117002a79c8e483afb17c7f8981b68e
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 2 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_mujoco_generated_hills_seed1.json
+  sha256: 612c304929de00293ae843257313161e2e64d9bda834abc4a5a4575ebed612b3
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae-c12eaeaf.json
+  source_hashes_sha256: c12eaeaf8301bd3b844b060500dcd9bfd361dc78e54de9501048ef5310664777
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_mujoco_generated_hills_seed2.json
+  sha256: 8c77b79bb8207df7431ab6dc27635a61bd8690706c2aa8f051e38c73cf372401
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae-c12eaeaf.json
+  source_hashes_sha256: c12eaeaf8301bd3b844b060500dcd9bfd361dc78e54de9501048ef5310664777
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_mujoco_generated_hills_seed3.json
+  sha256: 6a006ca0d55e7c80cef6761c07c479fddb1ffa06468223070463b28229dff8e7
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae-c12eaeaf.json
+  source_hashes_sha256: c12eaeaf8301bd3b844b060500dcd9bfd361dc78e54de9501048ef5310664777
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_mujoco_generated_hills_legged_seed1.json
+  sha256: 07da83343fb6c544807a6433f8d5c3cac7c4abaf768a5b21effa014de268f599
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae-c12eaeaf.json
+  source_hashes_sha256: c12eaeaf8301bd3b844b060500dcd9bfd361dc78e54de9501048ef5310664777
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_mujoco_generated_hills_legged_seed2.json
+  sha256: 324b9dedca7d8ef81e8af41dfef2a7904715f9734c8b2d16b1b539c4f6cc7f6c
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae-c12eaeaf.json
+  source_hashes_sha256: c12eaeaf8301bd3b844b060500dcd9bfd361dc78e54de9501048ef5310664777
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_mujoco_generated_hills_legged_seed3.json
+  sha256: 8c3b93957bd973d0d8b492a5672e94ec3ea268f8b118e7699a163bbd811dfd73
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae-c12eaeaf.json
+  source_hashes_sha256: c12eaeaf8301bd3b844b060500dcd9bfd361dc78e54de9501048ef5310664777
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_mujoco_generated_hills_legged_seed4.json
+  sha256: f5fc5df6f3be2e52f2cdabea6c29d480a2500084fcfd3ba6415d03893ff53952
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae-c12eaeaf.json
+  source_hashes_sha256: c12eaeaf8301bd3b844b060500dcd9bfd361dc78e54de9501048ef5310664777
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_mujoco_generated_hills_legged_seed5.json
+  sha256: b0991b4f3a14d206b129b23a0707e089e58f44683a758a7b85e2888602a1c677
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae-c12eaeaf.json
+  source_hashes_sha256: c12eaeaf8301bd3b844b060500dcd9bfd361dc78e54de9501048ef5310664777
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_mujoco_generated_hills_legged_seed6.json
+  sha256: 93ffef92f5a62710d23c568b10f643e54ec6e81bd73e422e28829ef92388be11
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae-c12eaeaf.json
+  source_hashes_sha256: c12eaeaf8301bd3b844b060500dcd9bfd361dc78e54de9501048ef5310664777
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_mujoco_nav_obstacle_seed1.json
+  sha256: 57e888edc4754b54f3357804860174156406acdb5b2665f32a26cb3d3484391c
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae-c12eaeaf.json
+  source_hashes_sha256: c12eaeaf8301bd3b844b060500dcd9bfd361dc78e54de9501048ef5310664777
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 2 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_mujoco_nav_obstacle_seed2.json
+  sha256: e95e092f274c5799229ab199aa65a0973d4a319244687eba00db26dd8e7c9388
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae-c12eaeaf.json
+  source_hashes_sha256: c12eaeaf8301bd3b844b060500dcd9bfd361dc78e54de9501048ef5310664777
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 2 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_pybullet_generated_hills_legged_seed1.json
+  sha256: 745562c78bf360c73574049ab2175b40da72954e0faec6cd815b31889a2786d6
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae-9ad8780d.json
+  source_hashes_sha256: 9ad8780d3f4b8e5ecae767e733f49559a8a2548e71c63b31b4d086ae0a17f299
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_pybullet_generated_hills_legged_seed2.json
+  sha256: 7cf1b793a50f7d3bb25472d89ac08587b32c8361a14cca7267a2f7918ad23db7
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae-9ad8780d.json
+  source_hashes_sha256: 9ad8780d3f4b8e5ecae767e733f49559a8a2548e71c63b31b4d086ae0a17f299
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
+- robot_id: unitree_a1
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: abc1e00fc683fa07d6af8dcf06d16eb4c78588ae
+  report: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/unitree_a1_pybullet_generated_hills_legged_seed3.json
+  sha256: 7246560e137e958edaf4a3ec982bc897a45f53204eaea63b4d5d91e8def075ca
+  source_hashes: docs/status/evidence/r12-a1-route-clearance-2027-01-01/missions/after/source-hashes-abc1e00fc683fa07d6af8dcf06d16eb4c78588ae-9ad8780d.json
+  source_hashes_sha256: 9ad8780d3f4b8e5ecae767e733f49559a8a2548e71c63b31b4d086ae0a17f299
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - one run per goal pair
+  - the other half of the round had the earlier clearance, which was not kept, and is not indexed
