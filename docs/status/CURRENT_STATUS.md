@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+January 2 Claude: **R5.7 The 2F-140 now carries parts upright and without sudden starts; the rounds are queued.** Two causes were found for the
+boxes and arches it puts down askew on PyBullet. On detours the planner leaned the hand by 21 to 23 degrees, and at a sudden start a box turns
+7 degrees in its narrow grip. The hand now leans at most 5 degrees and the loaded moves speed up over half a second. Sixteen cases, six of them on the
+other simulators, [decide whether this stays](evidence/r57-gentle-carry-2027-01-02/README.md).
+
 January 2 Claude: **R12/V4 The B2 keeps its walking speed; 23 of 24 missions pass with it.** With 0.6 instead of 0.5 m/s, 21 pass
 ([results](evidence/r12-b2-walking-speed-2027-01-02/README.md#results)). The faster command cures the one miss, where the robot stood still on a gentle downhill
 slope. But the B2 cannot turn faster than about 0.95 rad/s, so it walks wider circles, missed two goals by 3 cm or less and fell once while

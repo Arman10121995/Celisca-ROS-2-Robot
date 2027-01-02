@@ -1740,6 +1740,12 @@ class PickPlace(Node):
             raise ValueError('Lift rate must be positive and within the arm rate limit')
         return cap
 
+    def _stage_ramp(self, stage):
+        """Gentle starts and stops (``carry_ramp_s``) while the hand holds the object."""
+        if stage in ('lift', 'over_support', 'lower') and self.config.get('carry_ramp_s'):
+            return dict(ramp=self.spec.carry_ramp_s)
+        return {}
+
     def _plan_arm(self, task, phase, *, reapproach=False):
         """Plan an arm phase from the measured arm, base and object."""
         from robot_lab_mujoco.arm_pick_place import (
@@ -1849,7 +1855,7 @@ class PickPlace(Node):
         stages = []
         for stage in planned['stages']:
             targets = synchronised(stage['waypoints'], previous, self._stage_rate(task, stage['stage']),
-                                   PERIOD, self.rate_caps)
+                                   PERIOD, self.rate_caps, **self._stage_ramp(stage['stage']))
             previous = dict(stage['waypoints'][-1])
             stages.append(dict(name=stage['stage'], targets=targets,
                                fingers={n: v for n, v in stage['fingers'].items() if n in self.finger_masters},
@@ -2153,7 +2159,8 @@ class PickPlace(Node):
         lift, closed = plan_pick_lift(scene, goal, obj, target, rotation, task['plan']['grasp_width_m'], task['lift'])
         continuation = []
         for stage, waypoints, fingers in (('align_grasp', align, opened), ('close', [goal], closed), ('lift', lift, closed)):
-            targets = synchronised(waypoints, current, self._stage_rate(task, stage), PERIOD, self.rate_caps)
+            targets = synchronised(waypoints, current, self._stage_rate(task, stage), PERIOD, self.rate_caps,
+                                   **self._stage_ramp(stage))
             continuation.append(dict(name=stage, targets=targets,
                                      fingers={n: fingers[n] for n in self.finger_masters}, finger_goal=fingers))
             current = waypoints[-1]

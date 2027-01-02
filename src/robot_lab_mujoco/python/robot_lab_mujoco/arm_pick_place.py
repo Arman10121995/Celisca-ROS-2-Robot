@@ -13,7 +13,8 @@ over the support -> down to the place height -> open -> retreat up.
 
 - Vertical moves are Cartesian straight lines: IK every ``CART_STEP_M`` along
   the line, each solve seeded from the previous one.
-- The transfer is a joint-space segment.
+- The transfer is a joint-space segment. A profile can bound the hand's tilt
+  on it (``carry_max_tilt_deg``) and ramp its speed (``carry_ramp_s``).
 - Every sampled configuration is collision-checked, with the object attached
   to the tool after the grasp.
 - Finger/object contacts are allowed while grasping or holding, and
@@ -45,6 +46,13 @@ OBJECT_CLEARANCE_M = 0.015
 CAP_FRACTION = 0.9           # of a joint's contract rate cap, when below the pacing rate
 SEARCH_SECONDS = 15.0       # RRT-Connect budget when direct and via routes collide
 GRASP_RAISE_STEP_M = 0.006
+
+
+def _bounded(config, key, upper):
+    value = config.get(key, 0.)
+    if type(value) not in (int, float) or not 0. <= value <= upper:
+        raise ValueError('%s must be within 0-%g' % (key, upper))
+    return float(value)
 
 
 def _couplings(config, arm_joints, finger_joints):
@@ -114,6 +122,14 @@ class ArmSpec:
     # while its wrist pitches down, and a 1.7 mm plan swept its fingers
     # through the pickup table (2026-12-19).
     route_clearance_m: float = 0.
+    # Seconds in which a move with the object held reaches and leaves its full
+    # speed; 0 starts and stops in one step. A hand that holds a part along a
+    # line lets it turn at a sudden start (2F-140 on PyBullet, 2027-01-02).
+    carry_ramp_s: float = 0.
+    # How far the hand may lean from straight down while it carries the object
+    # over the support; 0 leaves it free. Joint-space detours leaned it 23
+    # degrees, and the part hung askew afterwards (same hand and date).
+    carry_max_tilt_deg: float = 0.
     # (gap m, reach m) samples of fingers on a linkage, narrowest gap first:
     # how far beyond tcp_offset the pads stand at that gap. The Robotiq
     # 2F-85's pads advance 14 mm along the tool while they close.
@@ -135,6 +151,8 @@ class ArmSpec:
                    exclude_contacts=tuple(tuple(map(str, pair)) for pair in config.get('exclude_contacts', ())),
                    exclude_base_contacts=tuple(map(str, config.get('exclude_base_contacts', ()))),
                    route_clearance_m=_route_clearance(config.get('route_clearance_m', 0.)),
+                   carry_ramp_s=_bounded(config, 'carry_ramp_s', 1.),
+                   carry_max_tilt_deg=_bounded(config, 'carry_max_tilt_deg', 45.),
                    pad_reach=_pad_reach(config.get('pad_reach', ())))
 
     def reach_at(self, width):
@@ -721,14 +739,53 @@ class ArmScene:
                 raise PlanningError('%s; search: %s' % (direct, exc)) from None
             return [dict(zip(names, map(float, point))) for point in found['path'][1:]]
 
-    def joint_segment(self, start: Dict[str, float], end: Dict[str, float], fingers, **allow):
-        """Collision-checked linear joint interpolation; returns [end]."""
+    def upright_route(self, start, end_position, end_rotation, fingers, heights=(0., .05, .10, .20), **allow):
+        """Raise the tool, move it over ``end_position`` and lower it, without leaning it.
+
+        Turns the tool about the vertical on the way, by the shorter side
+        first. Raises PlanningError when no height works."""
+        self.set_joints(dict(start, **fingers))
+        begin, begin_rotation = self.tcp()
+        begin, begin_rotation = np.array(begin), np.array(begin_rotation)
+        turn = Rotation.from_matrix(np.asarray(end_rotation) @ begin_rotation.T).as_rotvec()[2]
+        error = None
+        for height in heights:
+            top = max(begin[2], end_position[2]) + height
+            for angle in (turn, turn - math.copysign(2 * math.pi, turn)):
+                try:
+                    path = self.straight_line(start, [begin[0], begin[1], top], begin_rotation, fingers, **allow)
+                    path += self._turning_line(path[-1], [end_position[0], end_position[1], top], end_rotation, angle,
+                                               fingers, **allow)
+                    return path + self.straight_line(path[-1], end_position, end_rotation, fingers, **allow)
+                except PlanningError as exc:
+                    error = error or exc
+        raise PlanningError('no upright route: %s' % error)
+
+    def _turning_line(self, start, end_position, end_rotation, angle, fingers, **allow):
+        """Like ``straight_line``, while the tool turns by ``angle`` about the vertical."""
+        self.set_joints(dict(start, **fingers))
+        begin = np.array(self.tcp()[0])
+        steps = max(1, int(math.ceil(max(np.linalg.norm(end_position - begin) / CART_STEP_M, abs(angle) / .05))))
+        q, path = dict(start), []
+        for k in range(1, steps + 1):
+            rotation = Rotation.from_rotvec([0., 0., angle * (k / steps - 1.)]).as_matrix() @ end_rotation
+            path += self.straight_line(q, begin + (end_position - begin) * k / steps, rotation, fingers, **allow)
+            q = path[-1]
+        return path
+
+    def joint_segment(self, start: Dict[str, float], end: Dict[str, float], fingers, max_tilt_deg=0., **allow):
+        """Collision-checked linear joint interpolation; returns [end].
+
+        ``max_tilt_deg`` also refuses a segment that leans the tool further
+        than this from straight down."""
         a = np.array([start[n] for n in self.spec.arm_joints])
         b = np.array([end[n] for n in self.spec.arm_joints])
         steps = max(1, int(math.ceil(np.abs(b - a).max() / JOINT_STEP_RAD)))
         for k in range(1, steps + 1):
             q = dict(zip(self.spec.arm_joints, a + (b - a) * k / steps))
             self.set_joints(dict(q, **fingers))
+            if max_tilt_deg and -self.tcp()[1][2, 2] < math.cos(math.radians(max_tilt_deg)):
+                raise PlanningError('the hand leans more than %g degrees on a joint move' % max_tilt_deg)
             hits = self.collisions(**allow)
             if hits:
                 raise PlanningError('collision on a joint move: %s' % hits[:3])
@@ -940,9 +997,8 @@ def plan_place(scene: ArmScene, current: Dict[str, float], obj: Box, support: Bo
         raise PlanningError('no IK above the support')
     high = _high_vias(scene, above_place, rotation, over, holding_f)
     vias = [{n: s[n] for n in spec.arm_joints} for s in seeds[1:]]
-    stages = [dict(stage='over_support', waypoints=scene.joint_route(current, over, vias, holding_f, high=high,
-                                                                      allow_fingers=True),
-                   fingers=closed)]
+    carry, over = _carry_route(scene, current, over, above_place, rotation, vias, high, holding_f)
+    stages = [dict(stage='over_support', waypoints=carry, fingers=closed)]
     lower = scene.straight_line(over, place_point, rotation, holding_f, allow_fingers=True,
                                 allow_supports=(support.name,))
     stages.append(dict(stage='lower', waypoints=lower, fingers=closed))
@@ -955,6 +1011,29 @@ def plan_place(scene: ArmScene, current: Dict[str, float], obj: Box, support: Bo
         above = _high_vias(scene, place_point + [0, 0, approach], rotation, retreat[-1], open_f)
         stages.append(dict(stage='return_home', waypoints=scene.joint_route(retreat[-1], home, above, open_f), fingers=open_f))
     return dict(stages=stages, place_centre=place_centre.tolist(), place_orientation=orientation.tolist())
+
+
+def _carry_route(scene, current, over, above_place, rotation, vias, high, fingers):
+    """Route of the held object to above its support, and the arm pose at its end.
+
+    With ``carry_max_tilt_deg``: the first joint route that keeps the hand
+    upright, else straight lines. Only if the arm can do neither may it lean."""
+    limit = scene.spec.carry_max_tilt_deg
+    if limit:
+        for via in high:
+            try:
+                carry = scene.joint_segment(current, via, fingers, max_tilt_deg=limit, allow_fingers=True)
+                return carry + scene.joint_segment(via, over, fingers, max_tilt_deg=limit, allow_fingers=True), over
+            except PlanningError:
+                continue
+        for attempt in (lambda: scene.joint_segment(current, over, fingers, max_tilt_deg=limit, allow_fingers=True),
+                        lambda: scene.upright_route(current, above_place, rotation, fingers, allow_fingers=True)):
+            try:
+                carry = attempt()
+                return carry, carry[-1]
+            except PlanningError:
+                continue
+    return scene.joint_route(current, over, vias, fingers, high=high, allow_fingers=True), over
 
 
 def _high_vias(scene, point, rotation, seed, fingers, heights=(0.10, 0.15, 0.30)):
@@ -1079,14 +1158,19 @@ def segment_clearance(boxes: Sequence[Box], start, end, step: float = 0.02):
 
 
 def synchronised(waypoints: List[Dict[str, float]], start: Dict[str, float], rate: float, period: float,
-                 caps: Optional[Dict[str, float]] = None):
+                 caps: Optional[Dict[str, float]] = None, ramp: float = 0.):
     """Densify a waypoint list so no joint moves faster than rate (rad/s) between period-spaced targets.
 
     ``caps`` (the contract's per-joint rate limits) slows a joint whose cap is
     below ``rate`` to 90 % of that cap: the Stretch 3 lift (0.1 m/s) otherwise
-    fell 0.3 m behind its plan and swept the fingers into a table (2026-12-19)."""
+    fell 0.3 m behind its plan and swept the fingers into a table (2026-12-19).
+
+    With ``ramp`` the speed rises and falls over that many seconds, at both
+    ends and where the path turns a corner."""
     out, previous = [], dict(start)
     caps = caps or {}
+    if ramp:
+        return _ramped(waypoints, previous, rate, period, caps, ramp)
     for target in waypoints:
         delta = max(abs(target[n] - previous[n]) / min(rate, CAP_FRACTION * caps.get(n, math.inf)) for n in target)
         steps = max(1, int(math.ceil(delta / period)))
@@ -1094,3 +1178,41 @@ def synchronised(waypoints: List[Dict[str, float]], start: Dict[str, float], rat
             out.append({n: previous[n] + (target[n] - previous[n]) * k / steps for n in target})
         previous = dict(target)
     return out
+
+
+def _ramped(waypoints, start, rate, period, caps, ramp):
+    """``synchronised`` with a trapezoidal speed over each run of waypoints without a corner."""
+    names = list(waypoints[0])
+    limits = np.array([min(rate, CAP_FRACTION * caps.get(n, math.inf)) for n in names])
+    previous, runs = np.array([start[n] for n in names]), []
+    for target in waypoints:
+        point = np.array([target[n] for n in names])
+        step = (point - previous) / limits
+        seconds = float(np.abs(step).max())
+        if seconds < 1e-9:
+            continue
+        heading = step / np.linalg.norm(step)
+        if not runs or heading @ runs[-1]['heading'] < .9:
+            runs.append(dict(times=[0.], points=[previous]))
+        runs[-1]['heading'] = heading
+        runs[-1]['times'].append(runs[-1]['times'][-1] + seconds)
+        runs[-1]['points'].append(point)
+        previous = point
+    out = []
+    for run in runs:
+        full = run['times'][-1]                  # seconds at full speed
+        rise = min(ramp, math.sqrt(full * ramp))
+        total = full * ramp / rise + rise
+        steps = max(1, int(math.ceil(total / period)))
+        for k in range(1, steps + 1):
+            t = total * k / steps
+            left = total - t
+            if t < rise:
+                done = t * t / (2 * ramp)
+            elif left < rise:
+                done = full - left * left / (2 * ramp)
+            else:
+                done = (t - rise / 2) * rise / ramp
+            point = [float(np.interp(done, run['times'], column)) for column in zip(*run['points'])]
+            out.append(dict(zip(names, point)))
+    return out or [dict(waypoints[-1])]

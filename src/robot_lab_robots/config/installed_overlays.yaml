@@ -1582,6 +1582,10 @@ robots:
       # Gap (m) and how far the pads have advanced past tcp_offset (m).
       pad_reach: [[0.0, 0.0237], [0.01979, 0.0231], [0.03955, 0.0216], [0.05890, 0.0191], [0.07766, 0.0157],
                   [0.09564, 0.0113], [0.11265, 0.0060], [0.12853, 0.0]]
+      # The pads hold a wide part along one edge, so it turns when the hand leans
+      # or starts abruptly: PyBullet put down boxes and arches askew (2027-01-02).
+      carry_ramp_s: 0.5
+      carry_max_tilt_deg: 5.0
       compound_payloads:
         pickup_stepped: pinch_post
         pickup_stepped_mesh: pinch_post

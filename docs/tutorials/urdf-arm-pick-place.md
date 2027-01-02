@@ -333,6 +333,19 @@ That is not enough for the 2F-140: with a part in the hand its pads still lean
 outward by up to 4 degrees. More solver iterations (`pybullet_solver_iterations`)
 halve the lean but placed fewer boxes and arches, so the arm does not use them.
 
+**Wide parts that turn in the hand.** Pads that hold a part along one edge let it
+turn when the hand leans or starts abruptly. Two `pick_place` settings make the
+loaded moves gentler, in every simulator:
+
+- `carry_max_tilt_deg`: how far the hand may lean from straight down on the way
+  over the support. Joint moves that lean further are replaced by straight ones,
+  which can take up to three times as long.
+- `carry_ramp_s`: seconds in which lifting, carrying and lowering reach and leave
+  full speed.
+
+The 2F-140 uses 5 degrees and 0.5 s. Whether that cures its PyBullet rounds is
+[still being measured](../status/evidence/r57-gentle-carry-2027-01-02/README.md).
+
 **Gazebo.** URDF arms without `<ros2_control>` get one JointPositionController
 per joint (the display hold, on `/model/<robot>/joint/<joint>/cmd_pos`).
 That controller ignores its gain here and jumps to every new reference in one

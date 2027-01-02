@@ -1703,6 +1703,15 @@ def test_harmonic_can_lift_cap_applies_only_to_selected_payload(pick_place):
             node._stage_rate(task, 'lift')
 
 
+def test_only_a_declared_gentle_carry_ramps_and_only_with_the_object(pick_place):
+    node = object.__new__(pick_place.PickPlace)
+    node.spec = SimpleNamespace(carry_ramp_s=.5)
+    for config, loaded in (({}, {}), (dict(carry_ramp_s=.5), dict(ramp=.5))):
+        node.config = config
+        assert [node._stage_ramp(stage) for stage in ('lift', 'over_support', 'lower')] == [loaded] * 3
+        assert [node._stage_ramp(stage) for stage in ('close', 'release', 'return_home')] == [{}] * 3
+
+
 def test_loaded_recovery_only_waits_and_replans():
     import xml.etree.ElementTree as ET
     tree = ET.parse(Path(__file__).resolve().parents[2] /

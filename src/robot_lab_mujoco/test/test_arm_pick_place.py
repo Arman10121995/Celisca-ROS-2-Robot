@@ -1,5 +1,6 @@
 """Top-down pick-and-place planning on the installed URDF Panda (R5.7, arm_pick_place.py)."""
 import math
+from dataclasses import replace
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -153,6 +154,28 @@ def test_return_home_goes_around_the_placed_object(panda):
     for waypoint in back['waypoints']:
         scene.joint_segment(at, waypoint, back['fingers'])
         at = waypoint
+
+
+def test_a_tilt_limit_keeps_the_carried_object_level(panda):
+    _, spec, obstacles, obj, profile = scene_for(panda)
+    home = {n: profile['articulation']['home'][n] for n in spec.arm_joints}
+    beside = Box('beside', [-.45, .2, .02], [1., 0., 0., 0.], (.2, .2, .04))    # half a turn of the arm away
+    lean, placed = {}, {}
+    for limit in (0., 5.):
+        scene = ArmScene(panda[1], replace(spec, carry_max_tilt_deg=limit), obstacles + [beside], obj)
+        plan = plan_pick_place(scene, home, obj, beside, seeds=[home])
+        stages = {stage['stage']: stage['waypoints'] for stage in plan['stages']}
+        scene.detach()
+        route, heights = stages['lift'][-1:] + stages['over_support'], []
+        for a, b in zip(route, route[1:]):
+            for share in np.linspace(0., 1., 9):
+                scene.set_joints({name: a[name] + (b[name] - a[name]) * share for name in a})
+                heights.append(-scene.tcp()[1][2, 2])
+        lean[limit] = math.degrees(math.acos(min(1., min(heights))))
+        scene.set_joints(stages['lower'][-1])
+        placed[limit] = scene.tcp()[0].copy()
+    assert lean[0.] > 20. and lean[5.] < 5.1
+    np.testing.assert_allclose(placed[5.], placed[0.], atol=.004)
 
 
 def test_pick_lift_exempts_only_the_payloads_starting_support(panda, monkeypatch):
@@ -468,6 +491,17 @@ def test_route_clearance_is_bounded_and_opt_in():
         ArmSpec.from_config(dict(base, route_clearance_m=.2))
 
 
+def test_a_gentle_carry_is_bounded_and_opt_in():
+    base = dict(arm_joints=['arm'], finger_joints=[], tool_body='tool')
+    spec = ArmSpec.from_config(base)
+    assert spec.carry_ramp_s == spec.carry_max_tilt_deg == 0.
+    spec = ArmSpec.from_config(dict(base, carry_ramp_s=.5, carry_max_tilt_deg=5))
+    assert (spec.carry_ramp_s, spec.carry_max_tilt_deg) == (.5, 5.)
+    for wrong in (dict(carry_ramp_s=2.), dict(carry_ramp_s=-.1), dict(carry_max_tilt_deg=90.), dict(carry_max_tilt_deg='5')):
+        with pytest.raises(ValueError, match=next(iter(wrong))):
+            ArmSpec.from_config(dict(base, **wrong))
+
+
 def test_synchronised_slows_only_joints_capped_below_the_rate():
     start = {'lift': 0.0, 'arm': 0.0}
     plain = synchronised([{'lift': 0.3, 'arm': 0.3}], start, rate=0.3, period=0.1)
@@ -476,6 +510,25 @@ def test_synchronised_slows_only_joints_capped_below_the_rate():
     capped = synchronised([{'lift': 0.3, 'arm': 0.3}], start, rate=0.3, period=0.1, caps={'lift': 0.1, 'arm': 0.35})
     assert len(capped) == 34
     assert synchronised([{'lift': 0.3, 'arm': 0.3}], start, rate=0.3, period=0.1, caps={'arm': 0.35}) == plain
+
+
+@pytest.mark.parametrize('distance', [.05, 1.])
+def test_a_ramped_move_starts_and_stops_gently_and_keeps_its_path(distance):
+    start, period = {'a': 0., 'b': 0.}, .1
+    corner = [{'a': distance * k / 10, 'b': 0.} for k in range(1, 11)] + [{'a': distance, 'b': .6}]
+    out = synchronised(corner, start, rate=.3, period=period, ramp=.5)
+    path = [start] + out
+    speed = np.array([[(b[n] - a[n]) / period for n in 'ab'] for a, b in zip(path, path[1:])])
+    assert np.abs(speed).max() <= .3 + 1e-9
+    assert np.abs(np.diff(speed, axis=0, prepend=0., append=0.)).max() <= .3 * period / .5 + 1e-9
+    assert all(p['b'] == 0. or p['a'] == pytest.approx(distance) for p in out)   # the corner is not cut
+    assert out[-1] == pytest.approx(corner[-1])
+    # Only the two ramps are slower than the unramped move.
+    assert len(out) <= len(synchronised(corner, start, rate=.3, period=period)) + 12
+
+
+def test_a_ramped_move_without_distance_holds_its_target():
+    assert synchronised([{'a': .2}], {'a': .2}, rate=.3, period=.1, ramp=.5) == [{'a': .2}]
 
 
 def test_cylinder_prefers_measured_wrist_branch_but_still_checks_the_alternative(monkeypatch):
