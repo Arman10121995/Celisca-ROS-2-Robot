@@ -13,7 +13,7 @@ were used before:
 | Missions | Goals from | Result without the sidestep |
 | --- | --- | --- |
 | `nav_obstacle`: 11 Gazebo, 3 MuJoCo, 3 Isaac | [goal stop round](../v13-go2-flat-goal-stop-2027-01-01/README.md), "after" | 16 of 17 (Gazebo 10 of 11) |
-| PyBullet: 3 `nav_obstacle`, 3 `generated_hills_legged` | [clock round](../r12-pybullet-clock-2027-01-01/README.md) | 6 of 6 |
+| PyBullet: 3 `nav_obstacle`, 3 `generated_hills_legged` | [clock round](../r12-pybullet-clock-2027-01-01/README.md) | 5 of 6 (`nav_obstacle` seed 2 ended 0.254 m from goal B) |
 
 `run_all.sh` runs each mission once with the committed settings.
 
@@ -22,8 +22,8 @@ and stops within 1 s after the cancelled goal.
 
 ## Rules, fixed before the run
 
-1. The sidestep stays as it is if the round passes at least 22 of 23 and no
-   simulator passes fewer missions than before.
+1. The sidestep stays as it is if the round passes at least as many missions as
+   before (21 of 23) and no simulator passes fewer than before.
 2. Otherwise every mission that passed before and failed now is run three more
    times with the sidestep and three times without it. If it passes less often
    with the sidestep, the sidestep is limited to the hill maps.
