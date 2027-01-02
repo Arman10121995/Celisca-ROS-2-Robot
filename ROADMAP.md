@@ -714,7 +714,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     box and arch together 10 of 20 instead of 15, so it was not kept
     ([results](docs/status/evidence/r57-pybullet-torsion-2026-12-31/README.md)). Since 2027-01-02 this arm keeps its hand within
     5° of upright while it carries and starts and stops its loaded moves over half a second (implemented, experimental, 16 cases queued;
-    [causes and rules](docs/status/evidence/r57-gentle-carry-2027-01-02/README.md)). Box-shaped finger pads for the YuMi on Isaac: 3 of 4 repeat
+    [causes and rules](docs/status/evidence/r57-gentle-carry-2027-01-02/README.md)). Twelve more rounds are queued for the
+    tasks one hand had not done: the UMI and the 2F-140 with the camera over both tables, the Panda with the arch part
+    ([rules](docs/status/evidence/r57-remaining-arm-cells-2027-01-02/README.md)). Box-shaped finger pads for the YuMi on Isaac: 3 of 4 repeat
     tasks passed (off-centre part and arch 8/10 to 10/10, cube 10/10, camera 19/20 as before)
     ([results](docs/status/evidence/r57-yumi-isaac-2026-12-31/README.md));
   - 2026-12-31: the overhead camera misjudges the turn of the 4 cm cube, by up to 4° on MuJoCo and 13° on Isaac.
