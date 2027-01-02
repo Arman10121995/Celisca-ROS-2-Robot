@@ -137,3 +137,43 @@ Keep r4 unpublished. There were no falls in the [nine commands](evaluate-r4.json
 but seven missed the tracking tolerances. The robot backed up at 0.397 m/s on Stop
 and reached just 0.342 m/s when asked for 0.6. The lowest median [height](body-height-r4.json)
 was 99.6% of standing height. Balance alone cannot qualify this policy.
+
+## r4's stored checkpoints
+
+The last checkpoint of a run is not always its best. Sixteen stored ones went through the same nine
+commands ([reports](r4-checkpoints), [`compare_checkpoints.py`](compare_checkpoints.py)). None passes:
+
+| Iteration | Commands missed | Falls | Sum of all errors |
+| ---: | ---: | ---: | ---: |
+| 900 | 7 of 9 | 1 | 8.56 |
+| 1050 | 7 | 0 | 2.90 |
+| 1200 | 7 | 0 | 3.30 |
+| 1350 | 6 | 0 | 3.12 |
+| 1500 | 9 | 1 | 5.28 |
+| 1650 | 9 | 0 | 6.84 |
+| 1800 | 8 | 1 | 3.90 |
+| 1950 | 8 | 0 | 3.00 |
+| 2100 | 6 | 0 | 2.69 |
+| 2250 | 6 | 0 | 2.41 |
+| **2400** | **6** | **0** | **2.08** |
+| 2550 | 7 | 0 | 4.13 |
+| 2700 | 8 | 0 | 3.83 |
+| 2850 | 6 | 0 | 3.07 |
+| 2950 | 6 | 0 | 2.69 |
+| 3000 | 7 | 0 | 2.86 |
+
+Iteration 2400 stands still on command and walks forward without turning, but it hardly steps sideways
+and turns at 0.28 rad/s instead of 0.5. Later checkpoints drift again, by up to 0.44 m/s when told to stand.
+With a tolerance of 0.5, a robot drifting at 0.4 m/s still earns 73 % of the forward-speed reward.
+
+## Fourth attempt (r5, then r6): closer to the commands
+
+[`run_training_r5.sh`](run_training_r5.sh) continues from iteration 2400 of r4 in two stages of 1500
+iterations. Compared with r4:
+
+- **Narrower tolerance of the tracking rewards**, 0.25 in r5 and 0.1 in r6. At 0.1 the same drift of 0.4 m/s earns 20 %.
+- **Less action noise.** The entropy weight is 0.001 instead of 0.003, and a quarter of the robots act with
+  0.4 times the noise, because the finished policy walks without any.
+
+The mirrored samples and the mirror loss stay. The final policy of r6 is judged by the limits set for r4
+above, unchanged. If it misses them, no Valkyrie policy is added.

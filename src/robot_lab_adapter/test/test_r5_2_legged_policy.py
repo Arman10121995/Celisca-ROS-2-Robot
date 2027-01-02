@@ -556,6 +556,7 @@ def test_g1_get_up_waits_for_a_still_robot_and_hands_back_near_the_default_pose(
     assert is_ready(SimpleNamespace(contract=_load('go2_get_up')), (0., 9., 0.), {})
 
 
+@pytest.mark.integration
 def test_mujoco_applies_the_gains_that_come_with_the_targets():
     mujoco = pytest.importorskip('mujoco')
     from robot_lab_adapter.legged_policy import LeggedPolicy

@@ -1,0 +1,136 @@
+{
+ "policy": "/workspace/molar/.tmp/claude-1000/-workspace-molar-ros-ws-bumperbot-ws/7b33972f-1908-4335-b9c0-2b5aaf81d855/scratchpad/valk/p01800",
+ "robot": "asset_val_description_valkyrie_sim",
+ "task": "walk",
+ "phases": [
+  {
+   "command": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "measured": [
+    0.111,
+    -0.165,
+    0.091
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    0.3,
+    0.0,
+    0.0
+   ],
+   "measured": [
+    0.365,
+    -0.037,
+    -0.025
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    0.6,
+    0.0,
+    0.0
+   ],
+   "measured": [
+    0.369,
+    0.136,
+    0.079
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    -0.3,
+    0.0,
+    0.0
+   ],
+   "measured": [
+    -0.01,
+    -0.01,
+    -0.035
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "measured": [
+    0.001,
+    0.006,
+    0.005
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    0.0,
+    -0.2,
+    0.0
+   ],
+   "measured": [
+    0.164,
+    -0.054,
+    0.045
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "measured": [
+    -0.301,
+    -0.322,
+    0.111
+   ],
+   "seconds": 4.48,
+   "fallen": true
+  },
+  {
+   "command": [
+    0.0,
+    0.0,
+    -0.5
+   ],
+   "measured": [
+    0.09,
+    0.292,
+    -0.317
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    0.4,
+    0.0,
+    0.3
+   ],
+   "measured": [
+    0.194,
+    -0.091,
+    0.103
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  }
+ ],
+ "terrain": "flat",
+ "simulator": "mujoco (training environment)",
+ "deployment_code": "legged_policy.LeggedPolicy"
+}

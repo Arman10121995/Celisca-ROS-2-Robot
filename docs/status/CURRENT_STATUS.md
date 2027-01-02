@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+January 2 Claude: **V13 GitHub CI had been failing since December 28; the first cause is corrected.** Its fast tests run without ROS, and
+twelve newer ones needed it, so the physics and integration tests after them never ran there. Those twelve now run in the integration
+step. The thirteenth failure was a real gap: the Fetch and Ginger variants had no family in the robot filter; they do now. Eleven script
+test files that no step ran are added. Whether the later steps pass is known once CI has run them.
+
 January 2 Claude: **R12/V4 The Go2 and the A1 sidestep to their goals on hills.** Both used to pass some goals on one side and stop
 0.25–0.33 m away. Now they keep their heading and walk straight to the end of the path, sideways if needed, when the way is free. 36 of 37 hill
 missions pass, against 31 in the recorded runs before: Go2 25 of 25 (MuJoCo, Gazebo, Isaac), A1 11 of 12 (MuJoCo, Isaac), no fall

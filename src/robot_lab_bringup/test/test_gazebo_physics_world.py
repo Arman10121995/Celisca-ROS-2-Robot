@@ -100,6 +100,7 @@ def _face_check():
     return module
 
 
+@pytest.mark.integration
 def test_two_sided_staging_turns_a_wall_face_to_every_free_cell(tmp_path):
     faces = _face_check()
     name = 'celisca_floor_1_furniture'
@@ -237,6 +238,7 @@ def test_wall_bases_require_paired_upright_floor_facets():
     assert not list(_wall_bases(vertices, faces))
 
 
+@pytest.mark.integration
 def test_vacuum_wall_bases_cover_the_furnished_room_without_editing_the_original(tmp_path):
     name = 'celisca_floor_1_furniture'
     source = _face_check().MAPS / name / 'worlds' / f'{name}.world'
