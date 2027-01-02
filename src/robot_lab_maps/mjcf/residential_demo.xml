@@ -4,9 +4,9 @@
   <option gravity="0 0 -9.81" />
   <compiler angle="radian" />
   <asset>
-    <mesh name="aws_CoffeeTable_01_collision" file="/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab_models/models/aws_robomaker_residential_CoffeeTable_01/meshes/aws_CoffeeTable_01_collision.DAE" scale="1 1 1" />
-    <mesh name="aws_Sofa_01_collision" file="/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab_models/models/aws_robomaker_residential_Sofa_01/meshes/aws_Sofa_01_collision.DAE" scale="1 1 1" />
-    <mesh name="aws_TV_01_collision" file="/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab_models/models/aws_robomaker_residential_TV_01/meshes/aws_TV_01_collision.DAE" scale="1 1 1" />
+    <mesh name="aws_CoffeeTable_01_collision" file="package://robot_lab_models/models/aws_robomaker_residential_CoffeeTable_01/meshes/aws_CoffeeTable_01_collision.DAE" scale="1 1 1" />
+    <mesh name="aws_Sofa_01_collision" file="package://robot_lab_models/models/aws_robomaker_residential_Sofa_01/meshes/aws_Sofa_01_collision.DAE" scale="1 1 1" />
+    <mesh name="aws_TV_01_collision" file="package://robot_lab_models/models/aws_robomaker_residential_TV_01/meshes/aws_TV_01_collision.DAE" scale="1 1 1" />
   </asset>
   <worldbody>
     <geom pos="0 0 0" quat="1 0 0 0" rgba="0.55 0.57 0.6 1" type="plane" size="50 50 0.1" />
@@ -17,4 +17,3 @@
     <light diffuse="0.3 0.3 0.3" pos="0 -6 6" dir="0 1 -1" />
   </worldbody>
 </mujoco>
-

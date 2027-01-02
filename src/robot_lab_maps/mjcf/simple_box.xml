@@ -4,11 +4,11 @@
   <option gravity="0 0 -9.81" />
   <compiler angle="radian" />
   <asset>
-    <mesh name="aws_AirconditionerA_01_collision" file="/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab_models/models/aws_robomaker_residential_AirconditionerA_01/meshes/aws_AirconditionerA_01_collision.DAE" scale="1 1 1" />
-    <mesh name="aws_CoffeeTable_01_collision" file="/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab_models/models/aws_robomaker_residential_CoffeeTable_01/meshes/aws_CoffeeTable_01_collision.DAE" scale="1 1 1" />
-    <mesh name="aws_Sofa_01_collision" file="/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab_models/models/aws_robomaker_residential_Sofa_01/meshes/aws_Sofa_01_collision.DAE" scale="1 1 1" />
-    <mesh name="aws_Vase_01_collision" file="/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab_models/models/aws_robomaker_residential_Vase_01/meshes/aws_Vase_01_collision.DAE" scale="1 1 1" />
-    <mesh name="simple_box" file="/workspace/molar/ros_ws/bumperbot_ws/src/robot_lab_maps/maps/simple_box/meshes/simple_box.stl" scale="1 1 1" />
+    <mesh name="aws_AirconditionerA_01_collision" file="package://robot_lab_models/models/aws_robomaker_residential_AirconditionerA_01/meshes/aws_AirconditionerA_01_collision.DAE" scale="1 1 1" />
+    <mesh name="aws_CoffeeTable_01_collision" file="package://robot_lab_models/models/aws_robomaker_residential_CoffeeTable_01/meshes/aws_CoffeeTable_01_collision.DAE" scale="1 1 1" />
+    <mesh name="aws_Sofa_01_collision" file="package://robot_lab_models/models/aws_robomaker_residential_Sofa_01/meshes/aws_Sofa_01_collision.DAE" scale="1 1 1" />
+    <mesh name="aws_Vase_01_collision" file="package://robot_lab_models/models/aws_robomaker_residential_Vase_01/meshes/aws_Vase_01_collision.DAE" scale="1 1 1" />
+    <mesh name="simple_box" file="../maps/simple_box/meshes/simple_box.stl" scale="1 1 1" />
   </asset>
   <worldbody>
     <geom type="plane" size="100 100 0.1" contype="0" conaffinity="0" rgba="0.35 0.37 0.4 1" />
@@ -23,4 +23,3 @@
     <light diffuse="0.3 0.3 0.3" pos="0 -6 6" dir="0 1 -1" />
   </worldbody>
 </mujoco>
-

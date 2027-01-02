@@ -20,12 +20,13 @@ import numpy as np
 from ament_index_python.packages import get_package_share_directory
 
 from mujoco_world_step_benchmark import spawn_of
-from robot_lab_mujoco.mujoco_spawner import _stage_world_meshes
+from robot_lab_mujoco.mujoco_spawner import MuJoCoSpawner, _stage_world_meshes
 from robot_lab_mujoco.world_collision import StaticFlexCulling, configure_world_midphase
 
 
 def model_for(map_name):
-    text = _stage_world_meshes(Path(get_package_share_directory('robot_lab_maps'), 'mjcf', map_name + '.xml').read_text())
+    path = Path(get_package_share_directory('robot_lab_maps'), 'mjcf', map_name + '.xml')
+    text = _stage_world_meshes(MuJoCoSpawner._absolutize_asset_paths(path.read_text(), str(path.parent)))
     root = ET.fromstring(text)
     size = root.find('size') if root.find('size') is not None else ET.SubElement(root, 'size')
     size.set('memory', '512M')       # without the midphase a wall contact tests every element of its flex

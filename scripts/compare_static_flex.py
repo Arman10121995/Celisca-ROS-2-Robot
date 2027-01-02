@@ -17,14 +17,12 @@ from robot_lab_mujoco.world_collision import (
 
 
 def world(path):
-    root = ET.parse(path).getroot()
-    for mesh in root.findall('asset/mesh'):
-        mesh.set('file', str((path.parent / mesh.get('file')).resolve()))
+    from robot_lab_mujoco.mujoco_spawner import MuJoCoSpawner, _stage_world_meshes
+    root = ET.fromstring(MuJoCoSpawner._absolutize_asset_paths(path.read_text(), str(path.resolve().parent)))
     # Imported Gazebo worlds can contain Collada. Stage them just as the
     # bridge does, before deriving flex triangles or compiling the model.
     if any(Path(mesh.get('file')).suffix.lower() not in {'.obj', '.stl', '.msh'}
            for mesh in root.findall('asset/mesh')):
-        from robot_lab_mujoco.mujoco_spawner import _stage_world_meshes
         root = ET.fromstring(_stage_world_meshes(ET.tostring(root, encoding='unicode')))
     else:
         for mesh in root.findall('asset/mesh'):

@@ -99,6 +99,27 @@ def _resolve_uri(uri, base_dir):
             or _resolve_in_install_layout(uri, base_dir))
 
 
+def _mesh_reference(path, reference_dir):
+    """Mesh path as written into an MJCF stored in *reference_dir*.
+
+    Relative inside this package, ``package://`` for a mesh of another
+    workspace package, so a checked-in world loads on every host.
+    """
+    relative = os.path.relpath(path, _SRC_ROOT)
+    if not reference_dir or relative.startswith(os.pardir):
+        return path
+    if relative.split(os.sep)[0] == os.path.basename(_PACKAGE_ROOT):
+        return os.path.relpath(path, reference_dir)
+    return "package://" + relative.replace(os.sep, "/")
+
+
+def asset_path(file, directory):
+    """Real path of an asset named by an MJCF stored in *directory*."""
+    if file.startswith("package://"):
+        return _resolve_uri(file, directory)
+    return os.path.normpath(os.path.join(directory, file))
+
+
 def _mesh_name(meshes, path, scale):
     """Unique MJCF asset name for one (mesh file, scale) pair."""
     key = (path, scale)
@@ -198,8 +219,8 @@ def convert_world(world_path, name=None, asset_dir=None, *, asset_reference_dir=
     """Return (mjcf_text, skipped_notes) for one SDF ``.world`` file.
 
     *asset_dir* is where derived heightfield PNGs are written and defaults
-    to the source SDF directory. *asset_reference_dir* makes PNG references
-    relative to the final MJCF so a packaged world can be relocated.
+    to the source SDF directory. *asset_reference_dir* (the folder of the
+    final MJCF) keeps this checkout's location out of the asset references.
     """
     name = name or os.path.splitext(os.path.basename(world_path))[0]
     if asset_dir is None:
@@ -248,7 +269,7 @@ def convert_world(world_path, name=None, asset_dir=None, *, asset_reference_dir=
             ET.SubElement(asset, "material", {"name": material, "texture": material})
         for mesh_name, path, scale in sorted(meshes.values()):
             ET.SubElement(asset, "mesh",
-                          {"name": mesh_name, "file": path, "scale": scale})
+                          {"name": mesh_name, "file": _mesh_reference(path, asset_reference_dir), "scale": scale})
         for shape in shapes:
             if shape["type"] != "heightmap":
                 continue
@@ -359,7 +380,7 @@ def world_signature(text, directory):
         for asset in root.findall("asset/" + tag):
             file = asset.get("file")
             if file:
-                with open(os.path.join(directory, file), "rb") as stream:
+                with open(asset_path(file, directory), "rb") as stream:
                     asset.set("file", hashlib.sha256(stream.read()).hexdigest())
     return ET.tostring(root)
 

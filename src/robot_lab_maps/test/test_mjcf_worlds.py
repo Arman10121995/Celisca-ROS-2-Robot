@@ -207,9 +207,16 @@ class MjcfWorldTests(unittest.TestCase):
             for kind in ("mesh", "texture", "hfield"):
                 for asset in root.iter(kind):
                     path = asset.get("file")
-                    if path and not os.path.isfile(os.path.join(_MJCF_DIR, path)):
+                    if path and not os.path.isfile(gen_mjcf_worlds.asset_path(path, _MJCF_DIR)):
                         missing.append("%s: %s" % (name, path))
         self.assertEqual([], missing)
+
+    def test_assets_do_not_name_this_host(self):
+        """An absolute path loads on the host that generated the world and nowhere else."""
+        absolute = [(name, asset.get("file")) for name in self.worlds
+                    for asset in ET.parse(os.path.join(_MJCF_DIR, name + ".xml")).getroot().iter()
+                    if os.path.isabs(asset.get("file", ""))]
+        self.assertEqual([], absolute, "regenerate with gen_mjcf_worlds.py")
 
     def test_obstacle_geometry_is_carried_over_from_the_source_world(self):
         """A box arena must not silently convert to a bare ground plane."""

@@ -538,7 +538,8 @@ def upgrade_collision_normals(repo):
         if world_path.read_text() not in (previous_world, current_world):
             raise ValueError(f'Detailed world differs; preserve edits: {world_path}')
         mjcf_path = repo / 'src/robot_lab_maps/mjcf' / f'{map_id}.xml'
-        previous_mjcf, notes = gen_mjcf_worlds.convert_world(str(world_path), map_id)
+        previous_mjcf, notes = gen_mjcf_worlds.convert_world(
+            str(world_path), map_id, asset_reference_dir=str(mjcf_path.parent))
         if notes or mjcf_path.read_text() != previous_mjcf:
             raise ValueError(f'Detailed MJCF differs; preserve edits: {mjcf_path}')
         readme_path = target / 'README.md'
@@ -560,7 +561,8 @@ def upgrade_collision_normals(repo):
         checked_write(target / NATIVE_COLLISION, content)
         world_path = target / 'worlds' / f'{map_id}.world'
         checked_upgrade(world_path, previous_world, current_world)
-        current_mjcf, notes = gen_mjcf_worlds.convert_world(str(world_path), map_id)
+        current_mjcf, notes = gen_mjcf_worlds.convert_world(
+            str(world_path), map_id, asset_reference_dir=str(mjcf_path.parent))
         if notes:
             raise ValueError(notes)
         checked_upgrade(mjcf_path, previous_mjcf, current_mjcf)
@@ -735,7 +737,9 @@ all source hashes, coordinate policy, limitations and derivative checks.
     sys.path.insert(0, str(repo / 'src/robot_lab_maps/tools'))
     import gen_mjcf_worlds
     for map_id in records:
-        text, notes = gen_mjcf_worlds.convert_world(str(repo / f'src/robot_lab_maps/maps/{map_id}/worlds/{map_id}.world'), map_id)
+        text, notes = gen_mjcf_worlds.convert_world(
+            str(repo / f'src/robot_lab_maps/maps/{map_id}/worlds/{map_id}.world'), map_id,
+            asset_reference_dir=str(repo / 'src/robot_lab_maps/mjcf'))
         if notes: raise ValueError(notes)
         checked_write(repo / f'src/robot_lab_maps/mjcf/{map_id}.xml', text)
     if not args.skip_register: append_configs(repo, records)

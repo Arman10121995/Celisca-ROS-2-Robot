@@ -21,6 +21,7 @@ FRD. Ground truth is published as ``/px4/odometry_truth``.
 import argparse
 import math
 import time
+from pathlib import Path
 import xml.etree.ElementTree as ET
 
 import numpy as np
@@ -51,10 +52,31 @@ def vehicle_body(spawn):
                 'contype="0" conaffinity="0" mass="0"/>' % (i, rx, -ry) for i, (rx, ry, _) in enumerate(ROTORS_FRD)))
 
 
+def convex_boxes(root, body):
+    """Turn the body's boxes into convex meshes of the same size.
+
+    A mesh floor or wall is a thin flex in MuJoCo, and a box falls through it
+    unless their edges meet; a convex mesh does not (2027-01-02).
+    """
+    asset = root.find('asset')
+    for geom in body.iter('geom'):
+        if geom.get('type') != 'box':
+            continue
+        x, y, z = (float(v) for v in geom.attrib.pop('size').split())
+        ET.SubElement(asset, 'mesh', name=geom.get('name'), vertex=' '.join(
+            '%g %g %g' % (i * x, j * y, k * z) for i in (-1, 1) for j in (-1, 1) for k in (-1, 1)))
+        geom.set('type', 'mesh')
+        geom.set('mesh', geom.get('name'))
+
+
 def build_model(world_mjcf, spawn):
     import mujoco
     if world_mjcf:
-        root = ET.parse(world_mjcf).getroot()
+        # The same mesh paths, formats and collision as the lab's MuJoCo bridge.
+        from robot_lab_mujoco.mujoco_spawner import MuJoCoSpawner, _stage_world_meshes
+        world = Path(world_mjcf).resolve()
+        root = ET.fromstring(_stage_world_meshes(
+            MuJoCoSpawner._absolutize_asset_paths(world.read_text(), str(world.parent))))
     else:
         root = ET.fromstring('<mujoco><worldbody><geom type="plane" size="50 50 0.1"/></worldbody></mujoco>')
     option = root.find('option')
@@ -62,7 +84,10 @@ def build_model(world_mjcf, spawn):
         option = ET.SubElement(root, 'option')
     option.set('timestep', str(DT))
     option.set('gravity', '0 0 -9.81')
-    root.find('worldbody').append(ET.fromstring(vehicle_body(spawn)))
+    vehicle = ET.fromstring(vehicle_body(spawn))
+    if root.find('deformable/flex') is not None:
+        convex_boxes(root, vehicle)
+    root.find('worldbody').insert(0, vehicle)          # first: qpos[:7] is the vehicle, also beside loose objects
     model = mujoco.MjModel.from_xml_string(ET.tostring(root, encoding='unicode'))
     return model, mujoco.MjData(model)
 
@@ -101,6 +126,11 @@ class Plant:
         self.rng = np.random.RandomState(seed)
         self.last_velocity = np.zeros(3)
         mujoco.mj_forward(self.model, self.data)
+        self.culling = None
+        if self.model.nflex:
+            from robot_lab_mujoco.world_collision import StaticFlexCulling, configure_world_midphase
+            configure_world_midphase(self.model)
+            self.culling = StaticFlexCulling(self.model, self.data)
 
     # state helpers (world ENU, body FLU)
     def pose(self):
@@ -137,6 +167,8 @@ class Plant:
 
     def step(self):
         self.apply_rotors()
+        if self.culling is not None:
+            self.culling.update(self.model, self.data)
         self.mujoco.mj_step(self.model, self.data)
         self.time_us += int(DT * 1e6)
 

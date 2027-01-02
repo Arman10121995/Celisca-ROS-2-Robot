@@ -8,9 +8,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 
 # Files that no tier can run yet, each with the reason.
-PENDING = {
-    'src/robot_lab_maps/test/test_mjcf_worlds.py': 'the worlds still name this host until they are regenerated',
-}
+PENDING = {}
 
 
 def _tiers():

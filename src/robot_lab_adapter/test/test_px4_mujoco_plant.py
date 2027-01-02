@@ -71,3 +71,23 @@ def test_resting_sensors_report_gravity_and_home():
     gps = plant.gps()
     assert gps['lat'] == pytest.approx(px.HOME['lat'] * 1e7, abs=20)
     assert sensors['pressure'] == pytest.approx(px.pressure_hpa(px.HOME['alt']), abs=.3)
+
+
+def test_world_meshes_load_relative_to_the_world_file_and_block_the_vehicle(tmp_path):
+    """Checked-in worlds name their meshes relative to themselves."""
+    pytest.importorskip('rclpy')
+    (tmp_path / 'assets').mkdir()
+    corners = [(x, y, z) for x in (-2, 2) for y in (-2, 2) for z in (0, 1)]
+    faces = [(1, 2, 4), (1, 4, 3), (5, 7, 8), (5, 8, 6), (1, 5, 6), (1, 6, 2),
+             (3, 4, 8), (3, 8, 7), (1, 3, 7), (1, 7, 5), (2, 6, 8), (2, 8, 4)]
+    (tmp_path / 'assets/block.obj').write_text(
+        ''.join('v %g %g %g\n' % c for c in corners) + ''.join('f %d %d %d\n' % f for f in faces))
+    world = tmp_path / 'world.xml'
+    world.write_text('<mujoco><asset><mesh name="block" file="assets/block.obj"/></asset><worldbody>'
+                     '<geom type="plane" size="5 5 0.1"/><geom type="mesh" mesh="block"/>'
+                     '<body name="loose" pos="4 4 1"><freejoint/><geom size="0.1"/></body></worldbody></mujoco>')
+    plant = px.Plant(str(world), (0., 0., 1.5))
+    for _ in range(int(2. / px.DT)):
+        plant.step()
+    position, _ = plant.pose()                                                # the vehicle, not the loose ball
+    assert np.allclose(position, (0., 0., 1. + px.REST_HEIGHT_M), atol=.02)      # on the block, not in it

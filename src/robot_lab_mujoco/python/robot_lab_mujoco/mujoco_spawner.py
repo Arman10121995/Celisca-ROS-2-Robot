@@ -2663,9 +2663,11 @@ class MuJoCoSpawner(Node):
         MuJoCo resolves relative asset paths against the process working
         directory when loading from a string (``MjModel.from_xml_string``),
         not against the XML file's own directory.  World MJCFs in the maps
-        package reference meshes relative to their own location, so they
-        must be made absolute before parsing.
+        package reference meshes relative to their own location, and those
+        of another package as ``package://``, so they must be made absolute
+        before parsing.
         """
+        from ament_index_python.packages import get_package_share_directory
         try:
             root = ET.fromstring(xml_text)
         except ET.ParseError:
@@ -2678,10 +2680,14 @@ class MuJoCoSpawner(Node):
             tag = elem.tag.split("}")[-1]
             if tag in asset_tags:
                 f = elem.get("file")
-                if not f or f.startswith("package://") or os.path.isabs(f):
+                if not f or os.path.isabs(f):
                     continue
+                folder = base_dir
+                if f.startswith("package://"):
+                    package, _, f = f[len("package://"):].partition("/")
+                    folder = get_package_share_directory(package)
                 elem.set(
-                    "file", os.path.normpath(os.path.join(base_dir, f))
+                    "file", os.path.normpath(os.path.join(folder, f))
                 )
                 changed = True
             elif tag == "include":

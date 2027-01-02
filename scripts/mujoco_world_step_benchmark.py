@@ -19,7 +19,7 @@ import mujoco
 import yaml
 from ament_index_python.packages import get_package_share_directory
 
-from robot_lab_mujoco.mujoco_spawner import _stage_world_meshes
+from robot_lab_mujoco.mujoco_spawner import MuJoCoSpawner, _stage_world_meshes
 from robot_lab_mujoco.world_collision import configure_world_midphase
 
 
@@ -34,7 +34,7 @@ def spawn_of(map_name):
 def measure(map_name, steps, midphase='auto'):
     path = Path(get_package_share_directory('robot_lab_maps'), 'mjcf', map_name+'.xml')
     started = time.perf_counter()
-    text = _stage_world_meshes(path.read_text())
+    text = _stage_world_meshes(MuJoCoSpawner._absolutize_asset_paths(path.read_text(), str(path.parent)))
     staged_s = time.perf_counter()-started
     root = ET.fromstring(text)
     x, y = spawn_of(map_name)

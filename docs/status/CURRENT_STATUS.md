@@ -1,5 +1,14 @@
 # Current Robot Lab status
 
+January 2 Claude: **V13 the MuJoCo worlds load on any computer.** Seventeen checked-in MuJoCo worlds named their meshes by the path on
+this computer. They now use paths relative to the world or `package://`, and compile to the same models as before. The test that checks this
+was the last one outside the CI tiers; it runs in the physics tier now.
+
+January 2 Claude: **R5.11 the PX4 Iris on MuJoCo now loads every installed world.** It used to read world files without resolving their
+asset paths, so 18 of the 26 worlds with meshes or height maps did not load, and the CELISCA rooms were solid blocks. It now loads them as the
+lab's MuJoCo simulator does. Box shapes fall through MuJoCo's thin mesh floors, so the vehicle uses convex meshes of the same size there. A drop
+in all worlds ends at rest on the ground, at 1.7 times real time or faster. Flights with PX4 in the newly loading worlds are still to do.
+
 January 2 Claude: **R12 PyBullet keeps its motor law for walking robots.** That law gives standing legs less torque than their policies were
 trained with. A corrected law was closer to MuJoCo offline, but passed 20 of 24 missions against 22, and the G1 lost two. The rules fixed
 before the round therefore keep the old one. No robot fell ([results](evidence/r12-pybullet-pd-law-2027-01-02/README.md#results)).

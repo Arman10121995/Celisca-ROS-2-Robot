@@ -401,6 +401,7 @@ PHYSICS_TESTS=(
   "$MAP_TEST/test_r6_2_sensor_disturbance.py"
   "$MAP_TEST/test_r6_3_terrain_aerial.py"
   "$MAP_TEST/test_r6_4_diverse_maps.py"
+  "$MAP_TEST/test_mjcf_worlds.py"
   "$ADP_TEST/test_px4_mujoco_plant.py"
   "$ADP_TEST/test_legged_warp.py"
   "$BRG_TEST/test_allegro_hand.py"
