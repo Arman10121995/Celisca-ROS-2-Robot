@@ -40,7 +40,6 @@ from robot_lab_utils.skid_steer import steer_force_limit
 from robot_lab_utils.process_lifetime import exit_with_parent
 from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
-from builtin_interfaces.msg import Time
 from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus, KeyValue
 from geometry_msgs.msg import Point, Quaternion, TransformStamped, Twist, Vector3
 from nav_msgs.msg import Odometry
@@ -56,7 +55,7 @@ _DRIVE_RATE = 50.0
 
 from robot_lab_utils import camera_model
 from robot_lab_utils.camera_msgs import camera_info_msg, image_msg
-from robot_lab_utils.ros_frames import publish_fallback_scan_frame
+from robot_lab_utils.ros_frames import publish_fallback_scan_frame, sim_stamp
 from robot_lab_utils.sim_frames import (
     PoseTwist, body_odometry, mounted_sensor_offsets, relative_frame, urdf_link_frames)
 
@@ -911,7 +910,7 @@ class IsaacSpawner(Node):
     def _publish_amphibious(self, msg):
         """Gazebo's /marine/odometry (map -> base_link, body-frame twist), /marine/imu and /amphibious/plant."""
         t = float(msg['t'])
-        stamp = Time(sec=int(t), nanosec=int((t - int(t)) * 1e9))
+        stamp = sim_stamp(t)
         x, y, z, w = (float(v) for v in msg['quaternion_xyzw'])
         q = Quaternion(x=x, y=y, z=z, w=w)
         linear, angular = msg['body_linear'], msg['body_angular']
@@ -957,7 +956,7 @@ class IsaacSpawner(Node):
             measured_yaw_rate=None if measured is None else round(measured, 4)))))
         x, y, yaw = self._tracks.pose
         m = Odometry()
-        m.header.stamp = Time(sec=int(sim_time), nanosec=int((sim_time - int(sim_time)) * 1e9))
+        m.header.stamp = sim_stamp(sim_time)
         m.header.frame_id = "odom"
         m.child_frame_id = self._base_frame
         m.pose.pose.position.x, m.pose.pose.position.y = x, y
@@ -1779,7 +1778,7 @@ class IsaacSpawner(Node):
                                        "runtime: %s" % exc)
             return
         t, rgb, depth = frame
-        stamp = Time(sec=int(t), nanosec=int((t - int(t)) * 1e9))
+        stamp = sim_stamp(t)
         optical = (camera_model.WORKCELL_RGBD_FRAME if 'workcell_pose' in camera
                    else self.get_parameter("wrist_camera_optical_frame").value if wrist
                    else self.get_parameter("camera_optical_frame").value)
@@ -1797,7 +1796,7 @@ class IsaacSpawner(Node):
             return
         t = float(event.get("t", 0.0))
         msg = LaserScan()
-        msg.header.stamp = Time(sec=int(t), nanosec=int((t - int(t)) * 1e9))
+        msg.header.stamp = sim_stamp(t)
         msg.header.frame_id = self.get_parameter("laser_link_name").value
         msg.angle_increment = 2.0 * math.pi / len(ranges)
         msg.angle_min = -math.pi
@@ -1867,7 +1866,7 @@ class IsaacSpawner(Node):
         if state is None:
             return
         t = float(state.get("t", 0.0))
-        stamp = Time(sec=int(t), nanosec=int((t - int(t)) * 1e9))
+        stamp = sim_stamp(t)
         jpos = state.get("jpos", [])
         jvel = state.get("jvel", [])
 

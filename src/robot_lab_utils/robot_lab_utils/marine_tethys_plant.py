@@ -456,6 +456,7 @@ def main(args=None):
     from geometry_msgs.msg import Vector3
     from nav_msgs.msg import Odometry
     from rosgraph_msgs.msg import Clock
+    from robot_lab_utils.ros_frames import sim_stamp
     from sensor_msgs.msg import JointState
     from std_msgs.msg import Float64, String
     from robot_lab_utils.process_lifetime import exit_with_parent
@@ -495,8 +496,7 @@ def main(args=None):
             if now - stamps['thrust'] > .5:
                 plant.thrust = 0.                       # a stale thrust command is zero
             sim = plant.step(period)
-            stamp = Clock()
-            stamp.clock.sec, stamp.clock.nanosec = int(sim), int((sim % 1) * 1e9)
+            stamp = Clock(clock=sim_stamp(sim))
             clock.publish(stamp)
             if sim - last_odom >= .02:
                 last_odom = sim

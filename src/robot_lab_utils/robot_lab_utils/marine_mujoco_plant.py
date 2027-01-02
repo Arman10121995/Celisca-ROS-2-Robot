@@ -198,6 +198,7 @@ def run_plant(plant, node_name, args=None):
     from geometry_msgs.msg import Vector3
     from nav_msgs.msg import Odometry
     from rosgraph_msgs.msg import Clock
+    from robot_lab_utils.ros_frames import sim_stamp
     from std_msgs.msg import Float64, String
     node = Node(node_name)
     stamps = [-math.inf] * len(plant.forces)
@@ -226,8 +227,7 @@ def run_plant(plant, node_name, args=None):
                 if now - at > .5:
                     plant.forces[index] = 0.            # stale thruster commands are zero
             sim = plant.step(period)
-            message = Clock()
-            message.clock.sec, message.clock.nanosec = int(sim), int((sim % 1) * 1e9)
+            message = Clock(clock=sim_stamp(sim))
             clock.publish(message)
             if sim - last_odom >= .02:
                 last_odom = sim

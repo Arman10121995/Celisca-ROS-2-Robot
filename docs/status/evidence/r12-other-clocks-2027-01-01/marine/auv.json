@@ -1,0 +1,135 @@
+{
+  "backend": "mujoco",
+  "phases": {
+    "neutral": {
+      "duration_s": 5.0200000000000005,
+      "start": [
+        -4.0,
+        -3.0,
+        -1.5
+      ],
+      "end": [
+        -4.0,
+        -3.0,
+        -1.5
+      ],
+      "displacement_m": 0.0,
+      "depth_change_m": 0.0,
+      "max_depth_dev_m": 0.0,
+      "max_xy_drift_m": 0.0,
+      "yaw_change_rad": -1.021405182655144e-12,
+      "speed_m_s": 0.0,
+      "enabled_end": true,
+      "reason_end": "AUV armed neutral; depth/heading guidance requires forward flow",
+      "mean_surge_m_s": 0.0,
+      "guidance_fraction": 0.0,
+      "depth_start": 1.5,
+      "depth_end": 1.5
+    },
+    "cruise": {
+      "duration_s": 9.91,
+      "start": [
+        -4.0,
+        -3.0,
+        -1.5
+      ],
+      "end": [
+        -1.8934439074182488,
+        -1.8454829762220684,
+        -1.5032464558453413
+      ],
+      "displacement_m": 2.4021840332052724,
+      "depth_change_m": -0.003246455845341334,
+      "max_depth_dev_m": 0.003343112484949451,
+      "max_xy_drift_m": 2.4021840332052724,
+      "yaw_change_rad": -0.0029190071875304646,
+      "speed_m_s": 0.24240000335068337,
+      "enabled_end": true,
+      "reason_end": "AUV armed neutral; depth/heading guidance requires forward flow",
+      "mean_surge_m_s": 0.23999226574757582,
+      "guidance_fraction": 0.8465909090909091,
+      "depth_start": 1.5,
+      "depth_end": 1.5032534295304572
+    },
+    "turn": {
+      "duration_s": 24.940000000000005,
+      "start": [
+        -1.8777096485734328,
+        -1.8368645435336686,
+        -1.5032355718274546
+      ],
+      "end": [
+        3.01238101404829,
+        3.392024411722314,
+        -1.196330918054079
+      ],
+      "displacement_m": 7.159208503393246,
+      "depth_change_m": 0.3069046537733755,
+      "max_depth_dev_m": 0.3069046537733755,
+      "max_xy_drift_m": 7.159208503393246,
+      "yaw_change_rad": 0.8649664741772805,
+      "speed_m_s": 0.2870572776019745,
+      "enabled_end": true,
+      "reason_end": "AUV armed neutral; depth/heading guidance requires forward flow",
+      "mean_surge_m_s": 0.2975041858415314,
+      "guidance_fraction": 1.0,
+      "depth_start": 1.5032355718274546,
+      "depth_end": 1.1972228147385795
+    },
+    "climb": {
+      "duration_s": 9.96,
+      "start": [
+        3.016185897510619,
+        3.409410061206405,
+        -1.1936481395078407
+      ],
+      "end": [
+        2.8657386520375763,
+        6.32229474017736,
+        -0.6037270541390001
+      ],
+      "displacement_m": 2.9167673075948564,
+      "depth_change_m": 0.5899210853688406,
+      "max_depth_dev_m": 0.5899210853688406,
+      "max_xy_drift_m": 2.9167673075948564,
+      "yaw_change_rad": 0.5332241061435972,
+      "speed_m_s": 0.2928481232524956,
+      "enabled_end": true,
+      "reason_end": "AUV armed neutral; depth/heading guidance requires forward flow",
+      "mean_surge_m_s": 0.2964643973703007,
+      "guidance_fraction": 1.0,
+      "depth_start": 1.1972228147385795,
+      "depth_end": 0.6066617258770439
+    },
+    "loss": {
+      "duration_s": 5.939999999999998,
+      "start": [
+        2.8599776174937523,
+        6.339112999390673,
+        -0.5993166396533548
+      ],
+      "end": [
+        1.935104901594001,
+        7.087823761856494,
+        -0.5696316728845707
+      ],
+      "displacement_m": 1.1899400600231644,
+      "depth_change_m": 0.02968496676878407,
+      "max_depth_dev_m": 0.06104253737560961,
+      "max_xy_drift_m": 1.1899400600231644,
+      "yaw_change_rad": 0.3145903914955136,
+      "speed_m_s": 0.20032660943150923,
+      "enabled_end": false,
+      "reason_end": "AUV feedback/operator loss; propulsion zero, fins neutral",
+      "mean_surge_m_s": 0.19137591293592995,
+      "guidance_fraction": 0.05555555555555555,
+      "depth_start": 0.6066617258770439,
+      "depth_end": 0.5691560449058245
+    }
+  },
+  "samples": 1003,
+  "loss": {
+    "disarmed": true,
+    "reason": "AUV feedback/operator loss; propulsion zero, fins neutral"
+  }
+}

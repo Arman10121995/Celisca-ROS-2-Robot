@@ -28,6 +28,7 @@ from tf2_ros import TransformBroadcaster
 from robot_lab_utils.native_hand_object import object_geometry
 from robot_lab_utils.native_mjcf_assets import body_frame
 from robot_lab_utils.process_lifetime import exit_with_parent
+from robot_lab_utils.ros_frames import sim_stamp
 
 
 # Lab support stage under the native-hand grasp object (see the fixture below).
@@ -435,9 +436,7 @@ class NativeAssetDisplay(Node):
                 spatial_velocity=self.data.cvel[body].tolist()))))
         if not np.all(np.isfinite(self.data.qpos)):
             raise RuntimeError('Native model produced non-finite state')
-        clock = ClockMsg()
-        clock.clock.sec = int(self.data.time)
-        clock.clock.nanosec = int((self.data.time - int(self.data.time)) * 1e9)
+        clock = ClockMsg(clock=sim_stamp(self.data.time))
         self.clock_pub.publish(clock)
         if self.sensors:
             self.sensors.publish(clock.clock)

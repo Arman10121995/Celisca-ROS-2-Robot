@@ -1,5 +1,9 @@
 # Current Robot Lab status
 
+January 2 Claude: **R12 MuJoCo and Isaac now publish exact clock stamps**, as PyBullet does since January 1. They had cut the last
+nanosecond off about a third of them. Fifteen tasks were run once each with the change, from navigation on four robots to arm, shore
+and underwater work, and all passed ([results](evidence/r12-other-clocks-2027-01-01/README.md)).
+
 January 2 Claude: **V13 GitHub CI had been failing since December 28; the first cause is corrected.** Its fast tests run without ROS, and
 twelve newer ones needed it, so the physics and integration tests after them never ran there. Those twelve now run in the integration
 step. The thirteenth failure was a real gap: the Fetch and Ginger variants had no family in the robot filter; they do now. Eleven script

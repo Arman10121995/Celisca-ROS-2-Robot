@@ -1,0 +1,157 @@
+{
+  "backend": "mujoco",
+  "phases": {
+    "hold": {
+      "duration_s": 11.96,
+      "start": [
+        0.0005399837774943741,
+        0.0,
+        -1.0005943800947417
+      ],
+      "end": [
+        -0.001713606823685604,
+        0.000403907025140705,
+        -0.998703042036965
+      ],
+      "displacement_m": 0.002289500269203904,
+      "depth_change_m": 0.001891338057776637,
+      "max_depth_dev_m": 0.006569034524935402,
+      "max_xy_drift_m": 0.00851323117250513,
+      "yaw_change_rad": 0.0031259781325737573,
+      "speed_m_s": 0.0001914297883949752,
+      "enabled_end": true,
+      "reason_end": "Depth/heading hold armed; planar commands neutral"
+    },
+    "surge": {
+      "duration_s": 9.980000000000002,
+      "start": [
+        -0.0015651969696385492,
+        0.002029690553021665,
+        -0.9989359368414501
+      ],
+      "end": [
+        1.0390293247617644,
+        -0.004498081561046964,
+        -0.9973935846149719
+      ],
+      "displacement_m": 1.0406149962720028,
+      "depth_change_m": 0.0015423522264782497,
+      "max_depth_dev_m": 0.0016188123240328256,
+      "max_xy_drift_m": 1.0406149962720028,
+      "yaw_change_rad": 0.0008838536924690933,
+      "speed_m_s": 0.10427003970661348,
+      "enabled_end": true,
+      "reason_end": "Depth/heading hold armed; planar commands neutral"
+    },
+    "settle": {
+      "duration_s": 5.940000000000001,
+      "start": [
+        1.0425599862626922,
+        -0.003317733432285098,
+        -0.9975273873756354
+      ],
+      "end": [
+        1.162000019909988,
+        -0.011892064801153393,
+        -0.9987959990296017
+      ],
+      "displacement_m": 0.11974740413090515,
+      "depth_change_m": -0.0012686116539663006,
+      "max_depth_dev_m": 0.0020188304437002147,
+      "max_xy_drift_m": 0.12149950684127352,
+      "yaw_change_rad": -0.007758709868161684,
+      "speed_m_s": 0.020159495644933523,
+      "enabled_end": true,
+      "reason_end": "Depth/heading hold armed; planar commands neutral"
+    },
+    "yaw": {
+      "duration_s": 5.949999999999999,
+      "start": [
+        1.1622348382072787,
+        -0.014395523436881908,
+        -0.9990664660037467
+      ],
+      "end": [
+        1.163427133086777,
+        -0.016951803294229226,
+        -0.9984762061856153
+      ],
+      "displacement_m": 0.0028206619415940886,
+      "depth_change_m": 0.0005902598181314334,
+      "max_depth_dev_m": 0.0009180420080446838,
+      "max_xy_drift_m": 0.010351966303776406,
+      "yaw_change_rad": 1.440168502818602,
+      "speed_m_s": 0.00047406083052001495,
+      "enabled_end": true,
+      "reason_end": "Depth/heading hold armed; planar commands neutral"
+    },
+    "hold2": {
+      "duration_s": 9.920000000000002,
+      "start": [
+        1.1619101579846656,
+        -0.01685900355395939,
+        -0.9987599813736302
+      ],
+      "end": [
+        1.171773713877976,
+        -0.016864793026762165,
+        -0.9990918302176858
+      ],
+      "displacement_m": 0.009863557592393053,
+      "depth_change_m": -0.00033184884405557113,
+      "max_depth_dev_m": 0.0010584350905558093,
+      "max_xy_drift_m": 0.018773330529882705,
+      "yaw_change_rad": 0.34848825714913834,
+      "speed_m_s": 0.0009943102411686545,
+      "enabled_end": true,
+      "reason_end": "Depth/heading hold armed; planar commands neutral"
+    },
+    "current": {
+      "duration_s": 15.0,
+      "start": [
+        1.1708617359391096,
+        -0.017064547313381674,
+        -0.9992654757137717
+      ],
+      "end": [
+        1.201614108633916,
+        -0.012532687306222472,
+        -1.0000508367304146
+      ],
+      "displacement_m": 0.031084500663268937,
+      "depth_change_m": -0.0007853610166429492,
+      "max_depth_dev_m": 0.0012371690296389959,
+      "max_xy_drift_m": 0.031084500663268937,
+      "yaw_change_rad": -0.00334811299968929,
+      "speed_m_s": 0.0020723000442179292,
+      "enabled_end": true,
+      "reason_end": "Depth/heading hold armed; planar commands neutral"
+    },
+    "loss": {
+      "duration_s": 5.919999999999995,
+      "start": [
+        1.201693765619832,
+        -0.01242663886346729,
+        -0.9999165594899058
+      ],
+      "end": [
+        1.2010866784947414,
+        -0.019441860316815267,
+        -1.2129452024473368
+      ],
+      "displacement_m": 0.007041440677657139,
+      "depth_change_m": -0.21302864295743107,
+      "max_depth_dev_m": 0.21302864295743107,
+      "max_xy_drift_m": 0.010082795948458364,
+      "yaw_change_rad": 0.013843267416123517,
+      "speed_m_s": 0.001189432546901545,
+      "enabled_end": false,
+      "reason_end": "Observer/clock/operator loss; thruster forces zero"
+    }
+  },
+  "samples": 1162,
+  "loss": {
+    "disarmed": true,
+    "reason": "Observer/clock/operator loss; thruster forces zero"
+  }
+}

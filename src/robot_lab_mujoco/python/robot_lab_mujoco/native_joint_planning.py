@@ -16,6 +16,7 @@ from trajectory_msgs.msg import JointTrajectoryPoint
 
 from robot_lab_utils.native_arm_trajectory import checked_arm_path
 from robot_lab_utils.native_planning_description import arm_contract, compiled_arm_sha256
+from robot_lab_utils.ros_frames import sim_stamp
 
 
 def seconds(duration):
@@ -212,6 +213,5 @@ class NativeJointPlanning:
                 desired=JointTrajectoryPoint(positions=desired.tolist(), velocities=velocity.tolist()),
                 actual=JointTrajectoryPoint(positions=actual.tolist(), velocities=self.data.qvel[self.dofs].tolist()),
                 error=JointTrajectoryPoint(positions=(desired-actual).tolist()))
-            feedback.header.stamp.sec = int(self.data.time)
-            feedback.header.stamp.nanosec = int((self.data.time-int(self.data.time))*1e9)
+            feedback.header.stamp = sim_stamp(self.data.time)
             self.goal.publish_feedback(feedback)

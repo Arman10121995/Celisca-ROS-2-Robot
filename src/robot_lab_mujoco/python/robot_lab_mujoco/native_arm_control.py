@@ -15,6 +15,7 @@ from std_srvs.srv import Trigger
 from trajectory_msgs.msg import JointTrajectoryPoint
 
 from robot_lab_utils.arm_trajectory import position_trajectory
+from robot_lab_utils.ros_frames import sim_stamp
 
 
 def seconds(duration):
@@ -240,6 +241,5 @@ class NativePandaControl:
             feedback.desired = JointTrajectoryPoint(positions=desired.tolist(), velocities=desired_velocity.tolist())
             feedback.error = JointTrajectoryPoint(positions=(desired-actual).tolist(),
                                                   velocities=(desired_velocity-velocity).tolist())
-            feedback.header.stamp.sec = int(self.data.time)
-            feedback.header.stamp.nanosec = int((self.data.time-int(self.data.time))*1e9)
+            feedback.header.stamp = sim_stamp(self.data.time)
             self.goal.publish_feedback(feedback)
