@@ -46,4 +46,43 @@ Every failure is traced. A repeat does not replace the first result.
 
 ## Results
 
-Pending.
+24 of the 28 flights passed ([reports](flights/)). Over these flights:
+
+| Measure | Worst value | Limit |
+|---|---:|---:|
+| Distance of the landing from the goal | 0.066 m | 0.5 m |
+| Height error after landing | under 0.001 m | 0.05 m |
+| Tilt after landing | 0.01° | 5° |
+| Smallest distance to an obstacle | 0.68 m (`terrain_stairs_low`) | 0.41 m |
+
+The four failures have two causes.
+
+**The drone rocked on the floor: `small_warehouse`, `small_house` and
+`celisca_floor_1_detailed`.** PX4 refused to take off, which is right: its
+heading estimate turned by 0.8 to 1.5° per second at rest; 0.25° is allowed. The flat underside of
+the drone's gear touched these large floor triangles at only a few points, so it
+rocked a little and turned. The runtime then restarted PX4's estimator, but the
+stop command hung for 10 s, and the start command was never sent.
+
+- The gear now contains four balls of 5 cm radius that reach exactly as low as
+  its underside. They are only added in mesh worlds. Balls of 1 cm were tried
+  first and sank through the floor.
+- A hanging stop command no longer prevents the start command.
+
+| World, 40 s at rest, offline | Rotation rate before | After |
+|---|---:|---:|
+| `small_house` | 0.101 rad/s | 0.002 rad/s |
+| `small_warehouse` | 0.069 rad/s | 0.003 rad/s |
+| `celisca_floor_1_detailed` | 0.053 rad/s | 0.003 rad/s |
+
+**The walls were only drawn: `simple_box`.** The world file had no collision
+shape for its walls. Gazebo and the route planner therefore treated them as air,
+while MuJoCo, PyBullet and Isaac made them solid. The goal lay outside the room. The
+planned route brushed the end of an inner wall, where the drone slid past, and
+then led through the outer wall, where it stopped. The walls now have a
+collision shape. It was the only one of 84 world files with a mesh that was only
+drawn, and a test now checks this for every installed world.
+
+The repairs are in the source but have not flown yet.
+[The next round](../v5-iris-mujoco-repeats-2027-01-02/README.md) flies these four
+worlds again.

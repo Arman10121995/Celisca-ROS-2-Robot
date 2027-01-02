@@ -51,6 +51,15 @@
     <model name="simple_box_map">
       <static>true</static>
       <link name="link">
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>package://robot_lab_maps/maps/simple_box/meshes/simple_box.stl</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </collision>
+
         <visual name="visual">
           <geometry>
             <mesh>

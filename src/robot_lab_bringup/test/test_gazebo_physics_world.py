@@ -145,6 +145,14 @@ def test_every_mesh_world_with_walls_is_staged_two_sided():
         assert not static or gazebo.get('two_sided_collisions') is True, name
 
 
+def test_every_mesh_model_of_a_world_is_solid():
+    """A mesh that is only drawn is a wall in MuJoCo, PyBullet and Isaac, and air in Gazebo and for the planner."""
+    for world in sorted((Path(__file__).resolve().parents[2] / 'robot_lab_maps/maps').glob('*/worlds/*.world')):
+        drawn_only = [m.get('name') for m in ET.parse(world).getroot().iter('model')
+                      if m.find('.//visual/geometry/mesh') is not None and m.find('.//collision') is None]
+        assert not drawn_only, f'{world.name}: {drawn_only}'
+
+
 @pytest.mark.parametrize('step', [.001, .002, None])
 def test_smaller_or_default_world_step_is_not_increased(tmp_path, step):
     physics = '' if step is None else f'<physics><max_step_size>{step}</max_step_size></physics>'

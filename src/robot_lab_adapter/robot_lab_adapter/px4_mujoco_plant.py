@@ -69,6 +69,18 @@ def convex_boxes(root, body):
         geom.set('mesh', geom.get('name'))
 
 
+def add_feet(body):
+    """Put four balls into the gear that reach as low as its flat underside.
+
+    On a floor mesh with large triangles the flat underside touches at only one
+    or two points: the vehicle rocks and turns by 0.5 deg/s, and PX4 refuses to
+    take off (2027-01-02). Balls of 1 cm sank through the floor at a landing.
+    """
+    for i, (x, y) in enumerate(((1, 1), (1, -1), (-1, 1), (-1, -1))):
+        ET.SubElement(body, 'geom', name=f'px4_foot_{i}', type='sphere', size='.05', mass='0',
+                      pos=f'{.07 * x:g} {.07 * y:g} {.05 - REST_HEIGHT_M:g}')
+
+
 def build_model(world_mjcf, spawn, takeoff_pad=None):
     import mujoco
     if world_mjcf:
@@ -92,6 +104,7 @@ def build_model(world_mjcf, spawn, takeoff_pad=None):
     vehicle = ET.fromstring(vehicle_body(spawn))
     if root.find('deformable/flex') is not None:
         convex_boxes(root, vehicle)
+        add_feet(vehicle)
     root.find('worldbody').insert(0, vehicle)          # first: qpos[:7] is the vehicle, also beside loose objects
     model = mujoco.MjModel.from_xml_string(ET.tostring(root, encoding='unicode'))
     return model, mujoco.MjData(model)

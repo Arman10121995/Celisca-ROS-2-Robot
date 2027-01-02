@@ -1166,6 +1166,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     with a 2.916 m climb, all direction and altitude controls, command-loss
     hold and supported landing.
     [Flight receipt](docs/status/evidence/v5-px4-worlds-2026-11-21/terrain-heightfield-gui-2026-11-27.json).
+  - The Iris on MuJoCo, 2027-01-02: 24 of 28 worlds passed; the causes of the four failures are repaired, and the new
+    flights are queued ([results](docs/status/evidence/v5-iris-mujoco-worlds-2027-01-02/README.md#results)).
 - **Remaining implementation:** world-specific fixes found during validation.
 - **Done when:** each world: display, takeoff, hold, manual XYZ, land/disarm and
   reset artifacts; actor/plugin failures reported.

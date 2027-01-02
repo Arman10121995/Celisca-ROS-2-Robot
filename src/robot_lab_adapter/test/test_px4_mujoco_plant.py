@@ -4,7 +4,7 @@ import math
 import numpy as np
 import pytest
 
-pytest.importorskip('mujoco')
+mujoco = pytest.importorskip('mujoco')
 from robot_lab_adapter import px4_mujoco_plant as px
 
 
@@ -91,6 +91,28 @@ def test_world_meshes_load_relative_to_the_world_file_and_block_the_vehicle(tmp_
         plant.step()
     position, _ = plant.pose()                                                # the vehicle, not the loose ball
     assert np.allclose(position, (0., 0., 1. + px.REST_HEIGHT_M), atol=.02)      # on the block, not in it
+
+
+@pytest.mark.parametrize('tilt', [0., .2, -.35])
+def test_vehicle_rests_still_on_a_mesh_floor(tmp_path, tilt):
+    """PX4 takes off only while its heading holds still; 0.5 deg/s was too much."""
+    (tmp_path / 'floor.obj').write_text(
+        'v -7 -5 0\nv 9 -5 0\nv 9 6 0\nv -7 6 0\nv -7 -5 -1\nv 9 -5 -1\nv 9 6 -1\nv -7 6 -1\n'
+        'f 1 2 3\nf 1 3 4\nf 5 7 6\nf 5 8 7\nf 1 5 6\nf 1 6 2\nf 2 6 7\nf 2 7 3\nf 3 7 8\nf 3 8 4\nf 4 8 5\nf 4 5 1\n')
+    world = tmp_path / 'world.xml'
+    world.write_text('<mujoco><asset><mesh name="floor" file="floor.obj"/></asset>'
+                     '<worldbody><geom type="mesh" mesh="floor"/></worldbody></mujoco>')
+    model, data = px.build_model(str(world), (0., 0., 0.))
+    if tilt:
+        data.qpos[2] += .3
+        data.qpos[3:7] = math.cos(tilt / 2), math.sin(tilt / 2), 0., 0.
+    gyro = []
+    for step in range(int(6. / px.DT)):
+        mujoco.mj_step(model, data)
+        if step * px.DT > 4.:
+            gyro.append(np.linalg.norm(data.qvel[3:6]))
+    assert data.qpos[2] == pytest.approx(px.REST_HEIGHT_M, abs=.005)
+    assert np.mean(gyro) < math.radians(.2)
 
 
 def test_vehicle_stands_on_the_takeoff_pad():

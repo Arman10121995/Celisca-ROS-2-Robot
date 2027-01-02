@@ -602,9 +602,12 @@ def main():
         controller = PX4Controller()
         def restart_estimator():                   # PX4's own client for the running SITL instance 0
             def work():
-                for verb in ('stop', 'start'):
-                    subprocess.run([str(build/'bin/px4-ekf2'), verb], env=environment, stdout=log,
-                                   stderr=subprocess.STDOUT, timeout=10, check=False)
+                for verb in ('stop', 'start'):     # a stop that hangs must not leave PX4 without an estimator
+                    try:
+                        subprocess.run([str(build/'bin/px4-ekf2'), verb], env=environment, stdout=log,
+                                       stderr=subprocess.STDOUT, timeout=30, check=False)
+                    except subprocess.TimeoutExpired:
+                        print(f'PX4 estimator {verb} did not answer within 30 s', flush=True)
             threading.Thread(target=work, daemon=True).start()
         controller.estimator_restart = restart_estimator
         relay =None if mujoco_plant else NativeStateRelay(environment)   # the MuJoCo plant publishes truth itself

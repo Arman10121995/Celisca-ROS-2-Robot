@@ -1,5 +1,11 @@
 # Current Robot Lab status
 
+January 2 Claude: **V5 the Iris flew 24 of 28 installed worlds on MuJoCo.** Every landing was within 7 cm of the goal and at least
+0.68 m from obstacles. Three failures have one cause: the flat gear rocked on large floor triangles, and PX4 rightly refused to take
+off. Four balls in the gear cure this offline. In `simple_box` the walls were only drawn, so the planner flew towards them; they now
+have a collision shape. Eight flights with the repairs are queued
+([results](evidence/v5-iris-mujoco-worlds-2027-01-02/README.md#results)). GitHub's checks of `caca878e` and `baa6995d` passed.
+
 January 2 Claude: **R12 ANYmal: a new training is queued.** Its present policy `anymal_walk_r2` passes the Isaac drive check in
 2 of 3 runs and walks at two thirds of its standing height. New measurement: it stands still uphill and across on 15° and runs
 downhill at up to 1.6 times the command. The next run (r4) starts from scratch with the recipe that worked for the B2: gait
