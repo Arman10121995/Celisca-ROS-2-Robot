@@ -87,8 +87,12 @@ def stop_launch(launch, log_path):
     return leftovers
 
 
-def fly(args, heading, height, log_path):
-    """One launch: takeoff check, takeoff, route to the goal, land; always stops the launch."""
+def fly(args, heading, height, log_path, truth=None):
+    """One launch: takeoff check, takeoff, route to the goal, land; always stops the launch.
+
+    ``args.launch_arguments`` (optional) is appended to the launch command; a
+    list passed as ``truth`` receives every truth sample.
+    """
     import rclpy
     from geometry_msgs.msg import PoseStamped
     from nav_msgs.msg import Odometry
@@ -109,12 +113,12 @@ def fly(args, heading, height, log_path):
             - (targets[0][2] + f * (goal[2] - targets[0][2])) for f in np.linspace(0., 1., 400)), 3)
     command = ['ros2', 'launch', 'robot_lab_bringup', 'simulated_robot.launch.py', 'robot_model:=' + args.robot,
                'simulator:=' + args.simulator, 'mode:=flight', 'map_name:=' + args.terrain, 'gui:=false',
-               'start_rviz:=false']
+               'start_rviz:=false', *getattr(args, 'launch_arguments', ())]
     result['command'] = command
     with open(log_path, 'w') as log:
         launch = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
     node = rclpy.create_node('terrain_flight_probe')
-    status, planning, truth = {}, {}, []
+    status, planning, truth = {}, {}, [] if truth is None else truth
     started = time.monotonic()
     node.create_subscription(String, '/px4/status', lambda m: status.update(json.loads(m.data)), 10)
     node.create_subscription(String, '/px4/planning/status',
@@ -256,6 +260,7 @@ def summarize(result, marks, truth, goal, height):
         result['landing_grade_deg'] = round(site, 2)
         result['landed_roll_pitch_deg'] = [round(math.degrees(roll), 2), round(math.degrees(pitch), 2)]
         result['landed_tilt_vs_grade_deg'] = [round(math.degrees(r), 2), round(math.degrees(p), 2)]
+    result['marks_s'] = {k: marks[k] for k in ('airborne', 'reached', 'land', 'landed') if k in marks}
     result['trace'] = [[round(float(v), 3) for v in row[:4]] for row in rows[::10]]
     result['upright'] = bool(result.get('landed_tilt_vs_grade_deg')
                              and max(abs(v) for v in result['landed_tilt_vs_grade_deg']) < UPRIGHT_DEG)
