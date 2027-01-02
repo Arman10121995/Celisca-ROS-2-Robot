@@ -436,7 +436,11 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   - Done 2026-12-24: after 5 s on the ground the controller retries. The Go2 got up in 18 of 18 falls
     on MuJoCo, Isaac and Gazebo ([receipt](docs/status/evidence/go2-get-up-backends-2026-12-24/README.md)).
     The G1 got up in 22 of 22 on MuJoCo and Isaac with the open-source g1-getup-rl policy (MIT)
-    ([receipt](docs/status/evidence/g1-get-up-2026-12-24/README.md)). Open: falls against obstacles and on stairs.
+    ([receipt](docs/status/evidence/g1-get-up-2026-12-24/README.md)).
+  - Measured offline 2027-01-02, 40 falls each on open floor, beside a wall, in a corner, beside a block, on
+    stairs and on a slope: the Go2 got up from all 240, the G1 from 40, 37, 30, 32, 25 and 7
+    ([results](docs/status/evidence/r52-get-up-obstacles-2027-01-02/README.md)). Queued: 66 falls on the running
+    lab, and a small change to the G1's retry pose. Open: the G1 on slopes, which needs a policy trained there.
 - **How to do it:**
   1. Train `push_recovery` and a get-up task with `legged-train`
      (`robot_lab_adapter/legged_training.py`, `ppo.py`) in MuJoCo, starting

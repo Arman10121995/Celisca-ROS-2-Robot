@@ -1,5 +1,12 @@
 # Current Robot Lab status
 
+January 2 Claude: **R5.2 getting up beside obstacles, on stairs and on slopes is measured offline.** In 40 falls per place in a
+hand-stepped MuJoCo scene the Go2 stood up every time in all six places. The G1 stood up from 40 falls on the open floor, 37 beside a wall,
+30 in a corner, 32 beside a block, 25 on stairs and 7 on slopes of 10 degrees or more. A slightly different pose before every attempt brought
+178 instead of 174 of 240 unseen falls, which can be chance, but more first attempts succeed on flat ground. 48 live falls of the G1 with and
+without the change and 18 of the Go2 are queued; slopes stay a limit of the G1's get-up policy
+([results and rules](evidence/r52-get-up-obstacles-2027-01-02/README.md)).
+
 January 2 Claude: **R10.3 one of three group flights passed, and the cause of the failures is found.** Three drones flew every group mode,
 the loss of a member and the loss of the operator without a fault once. Before that, two drones came within 1.72 m, and four drones were never
 ready for takeoff. A PX4 plugin for video streams floods Gazebo's discovery with about 18,000 packets per second, so PX4 gets its

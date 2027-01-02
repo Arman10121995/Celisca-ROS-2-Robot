@@ -8,6 +8,10 @@ Judged from simulator truth (``/odom/ground_truth``, sim-time stamps):
 - **fallen** means tilt past 60° (``up_z`` < 0.5) or the base below
   ``0.6 x --stand-height``.
 
+Heights are above the world's zero, which is the floor of the flat maps. On
+stairs or hills pass the map's MJCF with ``--world``: the height then counts
+from the lowest ground within ``--ground-radius`` of the base.
+
 The screen records ``up_z`` and height at 10 Hz of sim time for
 ``--seconds``. It reports whether the robot fell, whether it then got up and
 stayed upright for ``--hold`` s, and how long that took. Use it with a
@@ -39,6 +43,26 @@ from nav_msgs.msg import Odometry
 from std_msgs.msg import String
 
 
+class Ground:
+    """Height of a map's floor, from rays down through its MJCF."""
+
+    def __init__(self, path, radius):
+        import mujoco
+        import numpy as np
+        self.model = mujoco.MjModel.from_xml_path(path)
+        self.data = mujoco.MjData(self.model)
+        mujoco.mj_forward(self.model, self.data)
+        self.offsets = [(0., 0.)] + [(radius * math.cos(a), radius * math.sin(a))
+                                     for a in np.arange(0., 2. * math.pi, math.pi / 4.)]
+        self.ray = lambda x, y, top: mujoco.mj_ray(
+            self.model, self.data, np.array([x, y, top]), np.array([0., 0., -1.]), None, 1, -1, np.zeros(1, np.int32))
+
+    def __call__(self, x, y, top):
+        """Lowest floor around (x, y) seen from height ``top``; 0 where a ray meets nothing."""
+        distances = [self.ray(x + dx, y + dy, top) for dx, dy in self.offsets]
+        return min([top - d for d in distances if d >= 0.] or [0.])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--stand-height', type=float, required=True, help='standing base height, m')
@@ -49,7 +73,10 @@ def main():
     ap.add_argument('--out', default='', help='write the full report with its trace here')
     ap.add_argument('--drive', type=float, default=0.0, help='forward command after getting up, m/s')
     ap.add_argument('--drive-s', type=float, default=5.0, help='sim seconds of --drive')
+    ap.add_argument('--world', default='', help="the map's MJCF; heights then count from its floor")
+    ap.add_argument('--ground-radius', type=float, default=.3, help='look for the floor this far around the base, m')
     args = ap.parse_args()
+    ground = Ground(args.world, args.ground_radius) if args.world else None
     rclpy.init()
     node = rclpy.create_node('get_up_screen')
     samples = []
@@ -61,7 +88,8 @@ def main():
         q = message.pose.pose.orientation
         up_z = 1.0 - 2.0 * (q.x * q.x + q.y * q.y)     # world z of the body z axis
         p = message.pose.pose.position
-        samples.append(dict(t=round(stamp, 3), up_z=round(up_z, 4), height=round(p.z, 4),
+        floor = ground(p.x, p.y, p.z) if ground else 0.
+        samples.append(dict(t=round(stamp, 3), up_z=round(up_z, 4), height=round(p.z - floor, 4),
                             xy=[round(p.x, 3), round(p.y, 3)]))
 
     status = {}

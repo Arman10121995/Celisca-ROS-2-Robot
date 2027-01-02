@@ -1,0 +1,127 @@
+
+--- a/src/robot_lab_adapter/policies/rl_sar/g1_get_up/source.json	2027-01-02 17:48:25.860539998 +0100
++++ b/src/robot_lab_adapter/policies/rl_sar/g1_get_up/source.json	2027-01-02 17:49:20.302810247 +0100
+@@ -24,6 +24,8 @@
+    "ankle"
+   ]
+  },
++ "pose_first": true,
++ "retry_pose_noise_rad": 0.4,
+  "retry_pose": {
+   "left_hip_pitch_joint": -1.46,
+   "left_hip_roll_joint": 1.99,
+
+--- a/src/robot_lab_adapter/robot_lab_adapter/legged_policy_controller.py	2027-01-02 17:48:25.844540505 +0100
++++ b/src/robot_lab_adapter/robot_lab_adapter/legged_policy_controller.py	2027-01-02 17:49:20.302810247 +0100
+@@ -32,7 +32,8 @@
+ (``retry_pose_targets``). ``/legged_policy/status`` reports the active policy and switches.
+ The get-up policy's ``source.json`` can ask for more: ``settle`` (limp legs until the
+ robot lies still, for a policy trained from robots at rest) and ``ready`` (hand back only
+-once the body is slow and its joints are near the default pose). A joint that it does not
++once the body is slow and its joints are near the default pose), ``pose_first`` (the retry pose
++also before the first attempt) and ``retry_pose_noise_rad``. A joint that it does not
+ drive holds the main policy's default pose (``with_held_joints``).
+ The simulator keeps the main policy's PD gains and torque limits throughout.
+ If the get-up policy was trained with other gains, its targets are shifted
+@@ -146,14 +147,18 @@
+                         np.asarray(targets.torque_limit, float)[index])
+ 
+ 
+-def retry_pose_targets(policy):
++def retry_pose_targets(policy, seed=0):
+     """Targets of the pose taken between two get-up attempts, with the get-up policy's gains.
+ 
+     ``retry_pose`` in the policy's source.json, by joint; the default pose for any other joint.
+     A policy can settle in a motionless pose on its side, and only another pose gets it out.
++    With ``retry_pose_noise_rad`` every pose is a little different: beside a wall or a block the
++    same movement ends in the same place again (2027-01-02). ``seed`` names the pose.
+     """
+     targets, pose = policy.targets(), policy.contract.source.get('retry_pose') or {}
+     targets.position = np.array([pose.get(name, value) for name, value in zip(targets.names, targets.position)], float)
++    noise = float(policy.contract.source.get('retry_pose_noise_rad', 0.))
++    targets.position = targets.position + np.random.default_rng(seed).normal(0., noise, len(targets.position))
+     return targets
+ 
+ 
+@@ -340,6 +345,8 @@
+         self.still_since = (now if self.still_since is None else self.still_since) if still else None
+         if (still and now - self.still_since >= settle['still_s']) or now - self.settle_since >= settle['max_s']:
+             self.settle_since, self.attempt_since = None, now
++            if self.recovery.contract.source.get('pose_first'):
++                self.pose_until = now + float(self.get_parameter('get_up_retry_pose_s').value)
+             self.switches.append(dict(t=round(now, 3), to='attempt'))
+ 
+     def _modes(self):
+@@ -415,7 +422,8 @@
+             if self.recovering and self.settle_since is not None:
+                 targets = limp_targets(self.recovery)
+             elif self.recovering and self.pose_until is not None:
+-                targets = retry_pose_targets(self.recovery)
++                # The end of the pose names it: constant during the pose, and a log gives it back.
++                targets = retry_pose_targets(self.recovery, round(self.pose_until * 1000))
+             else:
+                 targets = (self.recovery if self.recovering else self.policy).step(state, command)
+         except (ValueError, RuntimeError) as exc:
+
+--- a/src/robot_lab_adapter/test/test_r5_2_legged_policy.py	2027-01-02 17:48:25.852540252 +0100
++++ b/src/robot_lab_adapter/test/test_r5_2_legged_policy.py	2027-01-02 17:49:20.302810247 +0100
+@@ -481,6 +481,44 @@
+         rclpy.shutdown()
+ 
+ 
++def test_g1_takes_a_slightly_different_pose_before_every_attempt(monkeypatch):
++    """Beside a wall the same movement ends in the same place again (2027-01-02); on the Go2 nothing changes."""
++    rclpy = pytest.importorskip('rclpy')
++    from robot_lab_adapter.legged_policy import LeggedPolicy
++    from robot_lab_adapter.legged_policy_controller import LeggedPolicyController, retry_pose_targets
++    go2 = LeggedPolicy(_load('go2_get_up'), model_path=str(POLICY_ROOT / 'go2_get_up' / 'policy.onnx'))
++    np.testing.assert_array_equal(retry_pose_targets(go2, 1).position, retry_pose_targets(go2, 2).position)
++
++    clock, sent = [0.], []
++    monkeypatch.setattr(LeggedPolicyController, 'now', lambda self: clock[0])
++    rclpy.init(args=['--ros-args', '-p', 'recovery_policy:=%s' % (POLICY_ROOT / 'g1_get_up'),
++                     '-p', 'policy:=g1_robomimic_locomotion'])
++    node = LeggedPolicyController()
++    try:
++        monkeypatch.setattr(node, 'publish', lambda targets: None)
++        monkeypatch.setattr(node, 'publish_recovery', lambda: sent.append(
++            (clock[0], node.pose_until, np.array(node.recovery_targets.position))))
++        names = node.policy.names
++        for step in range(500):                # still on its side: settled after 0.5 s, stuck after 5 s more
++            clock[0] = step*.02
++            node.on_joints(SimpleNamespace(
++                name=names, position=list(node.contract.default_dof_pos), velocity=[0.]*len(names)))
++            node.on_imu(SimpleNamespace(
++                orientation=SimpleNamespace(w=math.cos(.75), x=math.sin(.75), y=0., z=0.),
++                angular_velocity=SimpleNamespace(x=0., y=0., z=0.)))
++            node.tick()
++        ends = sorted({end for _, end, _ in sent if end is not None})
++        attempt = next(s['t'] for s in node.switches if s['to'] == 'attempt')
++        retry = next(s['t'] for s in node.switches if s['to'] == 'retry')
++        assert ends == pytest.approx([attempt+.8, retry+.8]) and retry-attempt == pytest.approx(5.8, abs=.05)
++        first, second = ([p for _, end, p in sent if end == e] for e in ends)
++        assert np.ptp(first, axis=0).max() == np.ptp(second, axis=0).max() == 0.
++        assert .1 < np.abs(first[0]-second[0]).max() < 2.5
++    finally:
++        node.destroy_node()
++        rclpy.shutdown()
++
++
+ def test_g1_retry_pose_names_only_the_policys_joints_and_swings_the_legs_forward():
+     """The pose rolls the robot from its face onto its back, from where the policy gets up (2026-12-24)."""
+     contract = _load('g1_get_up')
+@@ -538,11 +576,13 @@
+     recovery = SimpleNamespace(contract=contract, names=names)
+ 
+     def attempt_after(moving_s):
+-        node = SimpleNamespace(recovery=recovery, settle_since=0., still_since=None, attempt_since=0., switches=[])
++        node = SimpleNamespace(recovery=recovery, settle_since=0., still_since=None, attempt_since=0., switches=[],
++                               get_parameter=lambda _name: SimpleNamespace(value=.8))
+         for step in range(400):
+             node.joints = ({}, dict.fromkeys(names, 2. if step*.02 < moving_s else 0.))
+             LeggedPolicyController.settle(node, step*.02, (0., 0., 0.))
+             if node.settle_since is None:
++                assert node.pose_until == pytest.approx(node.attempt_since+.8)
+                 return node.attempt_since
+     assert attempt_after(0.) == pytest.approx(.5, abs=.03)
+     assert attempt_after(1.) == pytest.approx(1.5, abs=.03)
