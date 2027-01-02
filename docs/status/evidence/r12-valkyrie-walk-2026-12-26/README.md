@@ -177,3 +177,33 @@ iterations. Compared with r4:
 
 The mirrored samples and the mirror loss stay. The final policy of r6 is judged by the limits set for r4
 above, unchanged. If it misses them, no Valkyrie policy is added.
+
+### Results (January 2)
+
+Mean velocity over 9 s, forward / sideways (m/s) / turning (rad/s). Bold cells miss a limit. Neither policy fell
+([r5](evaluate-r5.json), [r6](evaluate-r6.json)).
+
+| Command | r5 | r6 |
+| ---: | ---: | ---: |
+| 0.00 / 0.00 / 0.00 | 0.13 / -0.05 / 0.03 | **-0.27 / -0.01 / 0.02** |
+| 0.30 / 0.00 / 0.00 | 0.38 / 0.03 / 0.00 | 0.40 / 0.07 / 0.01 |
+| 0.60 / 0.00 / 0.00 | **0.45 / 0.01 / 0.00** | 0.46 / 0.01 / 0.00 |
+| -0.30 / 0.00 / 0.00 | -0.31 / 0.02 / -0.01 | **0.03 / 0.09 / -0.01** |
+| 0.00 / 0.20 / 0.00 | 0.11 / 0.07 / -0.01 | 0.02 / 0.09 / -0.02 |
+| 0.00 / -0.20 / 0.00 | 0.05 / -0.06 / 0.01 | -0.04 / -0.07 / 0.01 |
+| 0.00 / 0.00 / 0.50 | **0.15 / 0.02 / 0.28** | **0.00 / 0.03 / 0.29** |
+| 0.00 / 0.00 / -0.50 | **0.11 / -0.02 / -0.28** | **-0.05 / -0.04 / -0.28** |
+| 0.40 / 0.00 / 0.30 | 0.39 / -0.01 / 0.12 | 0.38 / -0.01 / 0.11 |
+| **Commands missed** | **3 of 9** | **4 of 9** |
+| **Sum of all errors** | **1.91** | **2.15** |
+
+In the [body-height check](body-height-r6.json) r6 did not fall in 48 starts, and its median height stayed between
+0.99 and 1.02 of standing height.
+
+**Decision: no Valkyrie policy is added.** r6 misses the limits for speed. It backs up at 0.27 m/s when told
+to stand, does not walk backward, and turns at 0.28 rad/s instead of 0.5. The narrower tolerance of r6 did not help:
+r5 follows the commands better than r6 and than every checkpoint of r4, and it misses the limits too.
+
+One possible reason is still to be measured. The drift when standing is forward in r5 and backward in r6, and the policy
+observes no speed: one observation holds the body's turning rate and tilt, the joints and the last action,
+and no earlier observations. It may be unable to tell that it drifts.

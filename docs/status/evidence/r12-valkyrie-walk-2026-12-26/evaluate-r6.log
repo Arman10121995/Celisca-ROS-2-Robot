@@ -1,0 +1,137 @@
+[0;93m2027-01-02 14:36:21.115405097 [W:onnxruntime:Default, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card1/device/vendor"[m
+{
+ "policy": "/workspace/molar/robot_lab_runtime/training/valkyrie_walk_r6/policy",
+ "robot": "asset_val_description_valkyrie_sim",
+ "task": "walk",
+ "phases": [
+  {
+   "command": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "measured": [
+    -0.267,
+    -0.012,
+    0.02
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    0.3,
+    0.0,
+    0.0
+   ],
+   "measured": [
+    0.403,
+    0.071,
+    0.006
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    0.6,
+    0.0,
+    0.0
+   ],
+   "measured": [
+    0.463,
+    0.006,
+    -0.002
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    -0.3,
+    0.0,
+    0.0
+   ],
+   "measured": [
+    0.032,
+    0.087,
+    -0.006
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "measured": [
+    0.018,
+    0.091,
+    -0.017
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    0.0,
+    -0.2,
+    0.0
+   ],
+   "measured": [
+    -0.045,
+    -0.075,
+    0.015
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    0.0,
+    0.0,
+    0.5
+   ],
+   "measured": [
+    -0.004,
+    0.03,
+    0.288
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    0.0,
+    0.0,
+    -0.5
+   ],
+   "measured": [
+    -0.05,
+    -0.037,
+    -0.28
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  },
+  {
+   "command": [
+    0.4,
+    0.0,
+    0.3
+   ],
+   "measured": [
+    0.375,
+    -0.005,
+    0.108
+   ],
+   "seconds": 9.0,
+   "fallen": false
+  }
+ ],
+ "terrain": "flat",
+ "simulator": "mujoco (training environment)",
+ "deployment_code": "legged_policy.LeggedPolicy"
+}

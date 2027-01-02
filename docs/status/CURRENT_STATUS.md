@@ -1,5 +1,11 @@
 # Current Robot Lab status
 
+January 2 Claude: **R12 Valkyrie's two further trainings still miss the speed limits; no walking policy is added.** Neither policy fell in the
+nine 10 s commands. The first (r5) misses three of them and the last (r6) four: it backs up at 0.27 m/s when told to stand and turns at 0.28 rad/s
+instead of 0.5 ([results](evidence/r12-valkyrie-walk-2026-12-26/README.md#results-january-2)). Next it is checked whether the policy can know its own
+speed from what it observes. **V13 GitHub's daily full test run is repaired.** It failed on each of the last six days at least. All 18 failures
+of January 2 come from a missing writable runtime folder, which the run on each push sets; the next daily run will show whether anything else is left.
+
 January 2 Claude: **R12/V4 The Go2's repeats with the settings in use: 21 of 23 missions pass, as before.** 20 ran on flat
 ground on four simulators, where the sidestep turned out to be off by design, and 3 on PyBullet's 15° hills, where the robot
 used it at every goal ([results](evidence/r12-go2-sidestep-flat-2027-01-02/README.md#results)). One miss is the known goal

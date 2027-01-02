@@ -55,10 +55,18 @@ jobs:
           rosdep install --from-paths src --ignore-src -r -y
 
       - name: Build workspace
+        id: build
         shell: bash
         run: |
           source /opt/ros/humble/setup.bash
           colcon build --symlink-install --packages-skip orbslam3
+
+      - name: Choose a writable runtime folder
+        # The default, /workspace/molar/robot_lab_runtime, is the lab host's.
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/robot_lab_runtime"
+          echo "ROBOT_LAB_RUNTIME_ROOT=$RUNNER_TEMP/robot_lab_runtime" >> "$GITHUB_ENV"
 
       - name: Run the three test tiers (fast + physics + integration)
         shell: bash
@@ -68,6 +76,7 @@ jobs:
           bash scripts/test_tiers.sh all
 
       - name: Registry cross-reference validation
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         shell: bash
         run: |
           PYTHONPATH=src/robot_lab/robot_lab_registry:src/robot_lab_utils python3 -c "
@@ -81,6 +90,7 @@ jobs:
           "
 
       - name: Entry-point / portable-path audit (R1.1)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         shell: bash
         run: |
           python3 scripts/audit_entry_points.py
