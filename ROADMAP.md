@@ -2024,7 +2024,8 @@ had lost the friction their worlds declare; with it
 and navigation: [14 of 24 missions pass](docs/status/evidence/r12-pybullet-clock-2027-01-01/README.md#results) (Go2 5 of 6, A1 5, B2 4,
 G1 none; 15 in a first round whose cut clock stamps made the policy miss a fifth of its ticks). The G1 crept forward at the
 500 Hz physics rate; [at 1000 Hz it passes 6 of 12](docs/status/evidence/r12-pybullet-g1-rate-2027-01-01/README.md#results) instead of none and
-stays on offer. On the hills it still drifts while it turns at the goal. The trainer has the same contacts behind
+stays on offer. On the hills it drifted while it turned at the goal; it now [steps back while it
+turns](docs/status/evidence/r12-g1-goal-hold-2027-01-01/README.md#results), and 22 of 24 missions on three simulators pass instead of 17. The trainer has the same contacts behind
 `--sticking-contacts` (off by default). MuJoCo's hills also pushed deeply pressed feet sideways;
 [that is corrected](docs/status/evidence/r12-heightfield-feet-2027-01-01/README.md) in the trainer and, for these four robots, in the
 launch: 23 of the 26 hill missions pass with it, 24 before. **January 2:** the Go2 and the A1 now walk straight, also sideways, to a goal

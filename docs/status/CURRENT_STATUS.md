@@ -1,5 +1,9 @@
 # Current Robot Lab status
 
+January 2 Claude: **R12 the G1 now stays at its goal while it turns to the goal heading.** On hills it used to drift 0.14–0.31 m
+during that turn and miss. It now steps back while turning, and 22 of 24 missions pass on PyBullet, MuJoCo and Isaac instead of 17,
+without a fall ([results](evidence/r12-g1-goal-hold-2027-01-01/README.md#results)).
+
 January 2 Claude: **V13 every test file but one is now in a tier that GitHub runs.** 196 files had been in none. A test fails if a new
 file is left out. The one still out needs the MuJoCo worlds regenerated, which is queued. A failing step no longer stops the later ones. The fast tests pass on GitHub again. One
 physics test failed there and is corrected; the results of these files on GitHub are pending ([rules](../TESTING.md#tiers)).

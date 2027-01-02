@@ -1,0 +1,56 @@
+4d504b45eb6d7f285282476a09f8c596dac14433
+ M .gitattributes
+ M .github/workflows/ci.yml
+ M ROADMAP.md
+D  analyze_installed.py
+D  analyze_trace.py
+D  check_catalog.py
+D  check_integration.py
+D  check_registry.py
+ M docs/AGENT_HANDOFF.md
+ M docs/status/CURRENT_STATUS.md
+ M docs/status/R7_EXECUTION_SUMMARY.md
+ M docs/status/evidence/r143-pro630-f100-2026-11-20/README.md
+ M docs/status/evidence/r59-loaded-passage-2026-12-29/README.md
+ M docs/status/evidence/support-matrix-2026-12-26/README.md
+ M docs/status/evidence/support-matrix-2026-12-26/support-matrix-current.json
+ M docs/status/evidence/support-matrix-2026-12-26/support-matrix-current.md
+ M docs/status/platform-status.yaml
+ M docs/status/runtime-evidence-index.yaml
+ M docs/tutorials/tiago.md
+D  find_r36.py
+D  find_r36_full.py
+D  list_phases.py
+ M scripts/compare_static_flex.py
+ D scripts/final_r7_verification.py
+ M scripts/mujoco_flex_culling_check.py
+ M scripts/mujoco_world_step_benchmark.py
+ M scripts/provision_celisca_detailed.py
+ D scripts/test_algorithm_dispatch_simple.py
+ D scripts/test_r7_algorithms_instantiation.py
+ D scripts/test_r7_perception.py
+ M scripts/test_tiers.sh
+ D scripts/verify_r7_algorithms.py
+ D scripts/verify_r7_algorithms_simple.py
+ D scripts/verify_r7_complete.py
+ M src/robot_lab/robot_lab_benchmark/test/test_extension_result.py
+ M src/robot_lab_adapter/test/test_legged_training.py
+ M src/robot_lab_algorithms/robot_lab_algorithms/perception.py
+ M src/robot_lab_bringup/test/test_algorithm_dispatch.py
+ M src/robot_lab_controller/CMakeLists.txt
+ M src/robot_lab_controller/src/goal_latching_rpp.cpp
+ M src/robot_lab_maps/test/test_mjcf_worlds.py
+ M src/robot_lab_maps/tools/gen_mjcf_worlds.py
+ M src/robot_lab_mujoco/python/robot_lab_mujoco/mujoco_spawner.py
+ M src/robot_lab_navigation/config/robots/unitree_g1_29dof.yaml
+ M src/robot_lab_pybullet/test/test_grip_contacts.py
+R  src/robot_lab_pybullet/test/test_spawn_clearance.py -> src/robot_lab_pybullet/test/test_pybullet_spawn_clearance.py
+ M src/robot_lab_utils/test/test_gait_terrain_reach.py
+R  src/robot_lab_utils/test/test_sdf_world.py -> src/robot_lab_utils/test/test_sdf_world_link_poses.py
+?? docs/status/evidence/r59-loaded-passage-2026-12-29/passage-sources.json
+?? scripts/test_test_tiers.py
+?? src/robot_lab_controller/include/robot_lab_controller/goal_hold.hpp
+?? src/robot_lab_controller/test/test_goal_hold.cpp
+c64c9395baee62b8495d9ec94e3edf798d7d449b44565a0cad3409d7a6d7bbaa  src/robot_lab_navigation/launch/navigation.launch.py
+a39c2d02626d3f080546bb776dbb352c27c51a6efebefd81245da7483d948811  src/robot_lab_navigation/config/robots/unitree_g1_29dof.yaml
+375eaf4ee17a9cd4f9f3287fd8add667952c850160ebe3041cb8bd9e548ac436  src/robot_lab_controller/src/goal_latching_rpp.cpp

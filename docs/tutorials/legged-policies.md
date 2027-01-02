@@ -533,7 +533,8 @@ Known limits:
 - On PyBullet the policies run since 2027-01-01 at a 500 Hz physics rate (the G1 at 1000 Hz), for mapping and navigation
   (`mode:=slam` or `nav`). In [24 missions](../status/evidence/r12-pybullet-clock-2027-01-01/README.md#results) the Go2, A1 and B2
   pass 14 of 18. The G1 crept forward at 500 Hz and passed none of 12; at 1000 Hz it
-  [passes 6 of 12](../status/evidence/r12-pybullet-g1-rate-2027-01-01/README.md#results), 5 of 6 on flat ground and 1 of 6 on hills. Policies that read terrain heights stay on MuJoCo.
+  [passes 6 of 12](../status/evidence/r12-pybullet-g1-rate-2027-01-01/README.md#results), and 10 of 12 since it
+  [steps back to its goal while it turns there](../status/evidence/r12-g1-goal-hold-2027-01-01/README.md#results) (`hold_speed`, 2027-01-02). Policies that read terrain heights stay on MuJoCo.
 - Hardware has no actuation path for these policies; the launch rejects them.
 
 Pure-logic contracts live in

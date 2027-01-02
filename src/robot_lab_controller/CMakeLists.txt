@@ -95,6 +95,8 @@ if(BUILD_TESTING)
   target_include_directories(closest_approach_test PRIVATE include)
   ament_add_gtest(sidestep_test test/test_sidestep.cpp)
   target_include_directories(sidestep_test PRIVATE include)
+  ament_add_gtest(goal_hold_test test/test_goal_hold.cpp)
+  target_include_directories(goal_hold_test PRIVATE include)
   # This host's user site carries an anyio pytest plugin that needs a newer
   # pytest than Humble's, so `python3 -m pytest --version` failed and ament
   # silently registered none of these tests.  None of them uses an

@@ -23,6 +23,13 @@
 // missions, 2027-01-01).  Within ``sidestep_distance`` of the end such a robot
 // keeps its heading and walks straight to it, as long as its footprint is
 // free along that line; otherwise it follows the path as usual.
+//
+// ``hold_speed`` (m/s, 0 = off) is for walkers that do turn on the spot and
+// drift while doing so: the G1 entered the tolerance on hills, moved 0.14-
+// 0.31 m during the turn and was told it had arrived (PyBullet, 2027-01-01).
+// While such a robot turns to the goal heading it also steps back to the goal
+// whenever its estimate leaves the real tolerance.  The checker has to look at
+// the position again after the turn, so it needs ``stateful: false``.
 #include <cmath>
 #include <memory>
 #include <mutex>
@@ -33,6 +40,7 @@
 #include "nav2_util/node_utils.hpp"
 #include "nav2_util/robot_utils.hpp"
 #include "pluginlib/class_list_macros.hpp"
+#include "robot_lab_controller/goal_hold.hpp"
 #include "robot_lab_controller/goal_latch.hpp"
 #include "robot_lab_controller/sidestep.hpp"
 #include "robot_lab_controller/widened_tolerance.hpp"
@@ -65,11 +73,15 @@ public:
       node, name + ".sidestep_distance", rclcpp::ParameterValue(0.35));
     node->get_parameter(name + ".sidestep_speed", sidestep_speed_);
     node->get_parameter(name + ".sidestep_distance", sidestep_distance_);
+    nav2_util::declare_parameter_if_not_declared(
+      node, name + ".hold_speed", rclcpp::ParameterValue(0.0));
+    node->get_parameter(name + ".hold_speed", hold_speed_);
   }
 
   void activate() override
   {
     latch_.reset();
+    hold_.reset();
     Base::activate();
   }
 
@@ -104,12 +116,16 @@ public:
       return Base::computeVelocityCommands(pose, velocity, goal_checker);
     }
     const bool was_latched = latch_.latched();
-    const double xy = latch_.update(
-      std::hypot(
-        goal_here.pose.position.x - pose.pose.position.x,
-        goal_here.pose.position.y - pose.pose.position.y),
-      pose_tolerance.position.x);
-    if (latch_.latched()) {
+    const double distance = std::hypot(
+      goal_here.pose.position.x - pose.pose.position.x,
+      goal_here.pose.position.y - pose.pose.position.y);
+    const double xy = latch_.update(distance, pose_tolerance.position.x);
+    if (!latch_.latched()) {
+      hold_.reset();
+    }
+    const bool stepping = hold_speed_ > 0.0 && latch_.latched() &&
+      hold_.update(distance, pose_tolerance.position.x);
+    if (latch_.latched() && !stepping) {
       geometry_msgs::msg::Pose at_goal = goal_here.pose;
       at_goal.orientation = pose.pose.orientation;
       goal_checker->isGoalReached(at_goal, goal_here.pose, velocity);
@@ -119,8 +135,23 @@ public:
         logger_, "Goal position %s: turning to the goal heading within %.2f m",
         latch_.latched() ? "reached" : "left", xy);
     }
+    if (stepping && !freeLine(pose, goal_here)) {
+      return Base::computeVelocityCommands(pose, velocity, goal_checker);
+    }
     WidenedTolerance widened(goal_checker, xy);
-    return Base::computeVelocityCommands(pose, velocity, &widened);
+    auto command = Base::computeVelocityCommands(pose, velocity, &widened);
+    if (stepping) {
+      const double yaw = tf2::getYaw(pose.pose.orientation);
+      const auto v = sidestepVelocity(
+        pose.pose.position.x, pose.pose.position.y, yaw,
+        goal_here.pose.position.x, goal_here.pose.position.y, hold_speed_);
+      command.twist.linear.x = v.x;
+      command.twist.linear.y = v.y;
+      command.twist.angular.z = holdTurn(
+        command.twist.angular.z, tf2::getYaw(goal_here.pose.orientation) - yaw,
+        tf2::getYaw(pose_tolerance.orientation));
+    }
+    return command;
   }
 
 private:
@@ -132,6 +163,24 @@ private:
     goal.header.stamp = rclcpp::Time(0);
     return nav2_util::transformPoseInTargetFrame(
       goal, goal_here, *tf_, frame, tf2::durationToSec(transform_tolerance_));
+  }
+
+  // Whether the robot fits all along the straight line to a goal in its frame.
+  bool freeLine(
+    const geometry_msgs::msg::PoseStamped & pose, const geometry_msgs::msg::PoseStamped & goal)
+  {
+    const auto & from = pose.pose.position;
+    const auto & to = goal.pose.position;
+    const double yaw = tf2::getYaw(pose.pose.orientation);
+    std::lock_guard<nav2_costmap_2d::Costmap2D::mutex_t> lock(*costmap_->getMutex());
+    for (const auto & p :
+      sidestepLine(from.x, from.y, to.x, to.y, costmap_->getResolution()))
+    {
+      if (inCollision(p.x, p.y, yaw)) {
+        return false;
+      }
+    }
+    return true;
   }
 
   // The velocity straight to the end of the path, when that is near and free.
@@ -147,17 +196,10 @@ private:
     if (std::hypot(to.x - from.x, to.y - from.y) > sidestep_distance_) {
       return false;
     }
-    const double yaw = tf2::getYaw(pose.pose.orientation);
-    {
-      std::lock_guard<nav2_costmap_2d::Costmap2D::mutex_t> lock(*costmap_->getMutex());
-      for (const auto & p :
-        sidestepLine(from.x, from.y, to.x, to.y, costmap_->getResolution()))
-      {
-        if (inCollision(p.x, p.y, yaw)) {
-          return false;
-        }
-      }
+    if (!freeLine(pose, goal)) {
+      return false;
     }
+    const double yaw = tf2::getYaw(pose.pose.orientation);
     const auto v = sidestepVelocity(from.x, from.y, yaw, to.x, to.y, sidestep_speed_);
     command.header = pose.header;
     command.twist.linear.x = v.x;
@@ -165,8 +207,9 @@ private:
     return true;
   }
 
-  double sidestep_speed_{0.0}, sidestep_distance_{0.35};
+  double sidestep_speed_{0.0}, sidestep_distance_{0.35}, hold_speed_{0.0};
   GoalLatch latch_;
+  GoalHold hold_;
 };
 
 }  // namespace robot_lab_controller
