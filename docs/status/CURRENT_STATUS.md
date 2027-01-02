@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+January 2 Claude: **V13 GitHub's whole run passes.** Commit `15482b9d` passed the build of 25 packages, the fast (2752), physics (432) and
+integration tests (1121) and the registry check
+([run](https://github.com/Arman10121995/Celisca-ROS-2-Robot/actions/runs/53252614350)). Another 382 tests were skipped there, because GitHub has
+no meshes, no `/workspace` and not every engine.
+
 January 2. [Mobile Fetch on MuJoCo](evidence/r36-local-arm-bench-2026-12-27/mobile-mujoco-20270102/README.md)
 passed localization and both mapping screens. Navigation aborted at a
 near-wall goal whose requested heading did not fit. The [matrix](evidence/support-matrix-2026-12-26/README.md)
