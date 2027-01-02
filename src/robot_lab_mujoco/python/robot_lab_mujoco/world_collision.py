@@ -10,6 +10,8 @@ mesh it reaches and one large world mesh cost ~0.18 ms per ray.
 import xml.etree.ElementTree as ET
 import numpy as np
 
+from robot_lab_utils.native_control_kinematics import WORLD_MESH_BIT
+
 
 # Triangles per flex.  MuJoCo's flex compile time grows much faster than
 # linearly with its size: one 92k-triangle Celisca floor took 134 s to
@@ -166,7 +168,36 @@ def add_ray_proxies(root, size=_RAY_PROXY_FACES):
 
 
 # Contact bit of the world flexes once the boxes have their twins.
-WORLD_FLEX_BIT = 1 << 20
+WORLD_FLEX_BIT = WORLD_MESH_BIT
+
+
+def attach_world(spec, world, prefix=''):
+    """Attach a staged *world* at the origin of *spec*, mesh contact included.
+
+    MuJoCo's attach drops the flexes of the attached model without a warning
+    (3.17.0), and with them every contact with the world's mesh floors and
+    walls, so they are copied here. add_static_mesh_collisions clears the
+    conaffinity of the static shapes; it is restored for native models whose
+    feet collide through contype alone (Barkour, Cassie). Call add_box_twins
+    before compiling: it keeps the flexes and the static shapes apart.
+    Returns the number of flexes.
+    """
+    if world.flexes:
+        for static in [*world.worldbody.geoms, *world.flexes]:
+            static.conaffinity = int(static.contype)
+    spec.attach(world, frame=spec.worldbody.add_frame(), prefix=prefix)
+    if world.flexes and spec.flexes:
+        raise ValueError('The scene already has flexes; they would be doubled')
+    for source in world.flexes:
+        flex = spec.add_flex()
+        for name in dir(source):
+            if name.startswith('_') or name in ('compiler', 'id', 'info', 'name', 'signature'):
+                continue
+            value = getattr(source, name)
+            if not callable(value):
+                setattr(flex, name, value)
+        flex.name = prefix + source.name
+    return len(world.flexes)
 
 
 def add_box_twins(spec):
@@ -191,7 +222,7 @@ def add_box_twins(spec):
     touching = [geom for body in spec.bodies if body.name != 'world' for geom in body.geoms
                 if int(geom.contype) & affinity or contype & int(geom.conaffinity)]
     boxes = [geom for geom in touching if geom.type == mujoco.mjtGeom.mjGEOM_BOX]
-    if not boxes:
+    if not boxes and not affinity:
         return 0
     for flex in flexes:
         if flex.contype or flex.conaffinity:
@@ -202,7 +233,8 @@ def add_box_twins(spec):
     corners = np.array([[x, y, z] for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)], dtype=float)
     for index, geom in enumerate(boxes):
         name = 'box_twin_%d' % index
-        spec.add_mesh(name=name, uservert=(corners * np.asarray(geom.size)).ravel())
+        # A model's default mesh class may set a scale.
+        spec.add_mesh(name=name, scale=[1., 1., 1.], uservert=(corners * np.asarray(geom.size)).ravel())
         twin = geom.parent.add_geom(
             name=name, type=mujoco.mjtGeom.mjGEOM_MESH, meshname=name, mass=0., density=0.,
             group=WORLD_HIDDEN_GROUP, contype=WORLD_FLEX_BIT, conaffinity=0)

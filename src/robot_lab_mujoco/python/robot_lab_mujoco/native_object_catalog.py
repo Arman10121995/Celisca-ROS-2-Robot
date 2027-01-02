@@ -12,6 +12,8 @@ import uuid
 import numpy as np
 from std_msgs.msg import String
 
+from robot_lab_utils.native_control_kinematics import is_physical
+
 
 class NativeObjectCatalog:
     def __init__(self,node):
@@ -22,7 +24,7 @@ class NativeObjectCatalog:
         by_body={}
         counts=np.zeros(self.model.nbody,dtype=int)
         for geom in range(self.model.ngeom):
-            if self.model.geom_contype[geom] or self.model.geom_conaffinity[geom]:
+            if is_physical(self.model,geom):
                 body=int(self.model.geom_bodyid[geom]);by_body.setdefault(body,[]).append(geom);counts[body]+=1
         for body in range(self.model.nbody-1,0,-1):counts[int(self.model.body_parentid[body])]+=counts[body]
         for body in range(node.robot_bodies,self.model.nbody):
@@ -51,7 +53,7 @@ class NativeObjectCatalog:
             corners=np.array([[x,y,z] for x in (-1.,1.) for y in (-1.,1.) for z in (-1.,1.)])
             extents=[]
             for g in range(self.model.ngeom):
-                if int(self.model.geom_bodyid[g]) not in node.gripper.finger_bodies or not(self.model.geom_contype[g] or self.model.geom_conaffinity[g]):continue
+                if int(self.model.geom_bodyid[g]) not in node.gripper.finger_bodies or not is_physical(self.model,g):continue
                 points=(self.model.geom_aabb[g,:3]+corners*self.model.geom_aabb[g,3:])@self.data.geom_xmat[g].reshape(3,3).T+self.data.geom_xpos[g]
                 extents.append(float(np.max((points-tcp)@axis)))
             self.gripper_geometry=dict(finger_forward_extent_m=max(extents),pad_half_depth_m=.0085,
@@ -65,7 +67,7 @@ class NativeObjectCatalog:
             body=int(self.model.geom_bodyid[geom])
             if (0<body<node.robot_bodies or not fixed[body] or len(self.supports)>=256
                     or int(self.model.geom_type[geom])!=int(self.mj.mjtGeom.mjGEOM_BOX)
-                    or not (self.model.geom_contype[geom] or self.model.geom_conaffinity[geom])):continue
+                    or not is_physical(self.model,geom)):continue
             matrix=self.data.geom_xmat[geom].reshape(3,3)
             size=2*self.model.geom_size[geom]
             top=float(self.data.geom_xpos[geom,2]+size[2]/2)

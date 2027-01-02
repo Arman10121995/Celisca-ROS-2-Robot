@@ -1,5 +1,11 @@
 # Current Robot Lab status
 
+January 2 Claude: **V13 native MuJoCo robots now touch mesh worlds.** In the native plant, robots passed through mesh walls, mesh furniture and
+raised mesh floors, because MuJoCo drops that collision without a message when the world is attached to the robot. Barkour v0 and Cassie also
+fell through the ground of such worlds. All 48 floating robots fell through a raised mesh floor before; 2 do now. Limit: feet up to
+about 3 cm thick can still sink into a raised mesh floor. This replaces the native-plant limit in the entry below. No recorded run used the
+native plant in a mesh world ([evidence](evidence/mujoco-box-contact-2027-01-02/README.md)).
+
 January 2 Claude: **V13 boxes no longer pass through MuJoCo mesh worlds.** Robots and objects with box shapes fell through mesh floors (54 of
 54 drops) and drove through mesh walls (60 of 70). MuJoCo notices a box only within 1 mm of a mesh surface. Each box now has a hidden convex
 copy for these contacts, and all of the same tests pass. Two limits stay: a 2 cm thin plate still falls through a mesh floor, and the native

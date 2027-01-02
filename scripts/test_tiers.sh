@@ -432,6 +432,7 @@ PHYSICS_TESTS=(
   "$MJC_TEST/test_umi_gripper_plan.py"
   "$MJC_TEST/test_wide_linkage_gripper_plan.py"
   "$MJC_TEST/test_world_box_twins.py"
+  "$MJC_TEST/test_native_mesh_world.py"
   "$MJC_TEST/test_world_mesh_hulls.py"
   "$PYB_TEST/test_base_odometry.py"
   "$PYB_TEST/test_mesh_payload_parts.py"

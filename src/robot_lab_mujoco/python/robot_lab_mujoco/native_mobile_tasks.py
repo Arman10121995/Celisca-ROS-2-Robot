@@ -25,7 +25,7 @@ from std_msgs.msg import String
 from std_srvs.srv import Trigger
 
 from robot_lab_utils.mobile_task import validate_task
-from robot_lab_utils.native_control_kinematics import pad_midpoint
+from robot_lab_utils.native_control_kinematics import is_physical, pad_midpoint
 from robot_lab_utils.native_footprint import geometry_corners
 from robot_lab_utils.object_custody import ObjectCustody
 from robot_lab_utils.object_estimates import CAMERA_POSE_SOURCES, ObjectEstimates
@@ -45,7 +45,7 @@ class NativeMobileTasks:
             body = int(model.geom_bodyid[geom])
             if ((0 < body < node.robot_bodies) or model.body_weldid[body] != 0
                     or model.geom_type[geom] != mj.mjtGeom.mjGEOM_BOX
-                    or not (model.geom_contype[geom] or model.geom_conaffinity[geom])):
+                    or not is_physical(model, geom)):
                 continue
             rotation = data.geom_xmat[geom].reshape(3, 3)
             top = data.geom_xpos[geom, 2] + rotation[2, 2]*model.geom_size[geom, 2]
@@ -56,7 +56,7 @@ class NativeMobileTasks:
         for body in range(2, node.model.nbody):
             name = node.mujoco.mj_id2name(node.model, node.mujoco.mjtObj.mjOBJ_BODY, body)
             geoms = np.flatnonzero(node.model.geom_bodyid == body)
-            physical = any(node.model.geom_contype[g] or node.model.geom_conaffinity[g] for g in geoms)
+            physical = any(is_physical(node.model, g) for g in geoms)
             if not name or not physical:
                 continue
             if body < node.robot_bodies:
@@ -178,7 +178,7 @@ class NativeMobileTasks:
     def _payload_corners(self, obj):
         model, data = self.node.model, self.node.data
         geoms = [geom for geom in range(model.ngeom)
-                 if model.geom_bodyid[geom] == obj and (model.geom_contype[geom] or model.geom_conaffinity[geom])]
+                 if model.geom_bodyid[geom] == obj and is_physical(model, geom)]
         if not geoms:
             raise ValueError('Selected payload has no collision geometry')
         return np.concatenate([geometry_corners(model, data, geom) for geom in geoms])
@@ -424,7 +424,7 @@ class NativeMobileTasks:
                 raise ValueError('Camera object-relative targets require an unheld object; use an explicit carry/lift target')
             observed, reuse_age = self.camera_target(step, obj)
             geoms=[g for g in range(model.ngeom) if model.geom_bodyid[g]==obj
-                   and (model.geom_contype[g] or model.geom_conaffinity[g])]
+                   and is_physical(model, g)]
             if len(geoms) != 1:
                 raise ValueError('Camera binding requires one physical collision geometry')
             geom, = geoms
@@ -503,7 +503,7 @@ class NativeMobileTasks:
         model = self.node.model
         friction = min((float(model.geom_friction[geom, 0]) for geom in range(model.ngeom)
                         if model.geom_bodyid[geom] in left | right
-                        and (model.geom_contype[geom] or model.geom_conaffinity[geom])), default=0.)
+                        and is_physical(model, geom)), default=0.)
         if friction <= 0.:
             return None
         weight = float(model.body_subtreemass[obj] * np.linalg.norm(model.opt.gravity))

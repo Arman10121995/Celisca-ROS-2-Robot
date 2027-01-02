@@ -304,7 +304,10 @@ twin (`world_collision.compile_world`); without it boxes pass through mesh
 floors and walls. A part about 2 cm thin still falls through a mesh floor, so
 lay it on a table or a plane. Use `compile_world` instead of
 `MjModel.from_xml_string` in new MuJoCo code that puts boxes in such a world.
-The native plant does not do this yet
+The native plant builds its scene with `attach_world` and `add_box_twins`;
+never attach a mesh world with `MjSpec.attach` alone, which drops its mesh
+collision without a message. Feet up to about 3 cm thick can sink into a
+raised mesh floor
 ([measurement](status/evidence/mujoco-box-contact-2027-01-02/README.md)).
 
 1. Pin the source and record original/model-specific licenses. Download the

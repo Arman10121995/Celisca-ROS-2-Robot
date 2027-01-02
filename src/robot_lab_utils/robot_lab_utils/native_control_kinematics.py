@@ -9,12 +9,23 @@ import time
 import numpy as np
 
 
+# Extra contact bit of scenes with a mesh world (robot_lab_mujoco
+# world_collision.add_box_twins). A geom with only this bit is the twin of a
+# box: it touches nothing but the world meshes and is no shape of its own.
+WORLD_MESH_BIT = 1 << 20
+
+
+def is_physical(model, geom):
+    """Whether a geom is a collision shape of the robot, object or world."""
+    return bool((int(model.geom_contype[geom]) | int(model.geom_conaffinity[geom])) & ~WORLD_MESH_BIT)
+
+
 def pad_midpoint(model, data, bodies):
     """World midpoint of the selected physical pad geometry centres."""
     centers = []
     for body in bodies:
         geoms = [g for g in range(model.ngeom) if model.geom_bodyid[g] == body
-                 and (model.geom_contype[g] or model.geom_conaffinity[g])]
+                 and is_physical(model, g)]
         if not geoms:
             raise ValueError('TCP requires physical collision pads on both selected bodies')
         centers.append(np.mean(data.geom_xpos[geoms], axis=0))
@@ -119,7 +130,7 @@ class ControlKinematics:
         jacobians = []
         for body in bodies:
             geoms = [g for g in range(self.model.ngeom) if self.model.geom_bodyid[g]==body
-                     and (self.model.geom_contype[g] or self.model.geom_conaffinity[g])]
+                     and is_physical(self.model, g)]
             if not geoms:
                 raise ValueError('TCP requires physical collision pads')
             center = np.mean(self.probe.geom_xpos[geoms],axis=0)

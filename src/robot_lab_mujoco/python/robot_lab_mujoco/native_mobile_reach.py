@@ -5,7 +5,7 @@ waypoints; the task executor owns application, stop, heartbeat and live checks.
 """
 import time
 import numpy as np
-from robot_lab_utils.native_control_kinematics import ControlKinematics
+from robot_lab_utils.native_control_kinematics import ControlKinematics, is_physical
 from robot_lab_utils.bounded_control_planner import connect_controls, PlanningBudgetExceeded
 
 
@@ -27,7 +27,7 @@ def plan_reach(node, snapshot, channels, initial, step, robot_bodies, robot_join
     if not movable:
         raise ValueError('No reviewed source Stretch reach channels')
     object_geoms = [g for g in range(model.ngeom) if model.geom_bodyid[g]==obj
-                    and (model.geom_contype[g] or model.geom_conaffinity[g])]
+                    and is_physical(model, g)]
     if not object_geoms:
         raise ValueError('Object has no physical collision geometry')
     target = np.asarray(step.get('target_xyz',np.mean(snapshot.geom_xpos[object_geoms],axis=0)

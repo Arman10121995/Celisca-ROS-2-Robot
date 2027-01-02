@@ -179,7 +179,8 @@ class NativeAssetDisplay(Node):
                 Path(world_path).read_text(), str(Path(world_path).parent))
             world_text = _stage_world_meshes(world_text, logger=self.get_logger())
             world = mujoco.MjSpec.from_string(world_text)
-            spec.attach(world, frame=spec.worldbody.add_frame(), prefix='environment_')
+            from robot_lab_mujoco.world_collision import attach_world
+            attach_world(spec, world, prefix='environment_')
             if any(int(joint.type)==int(mujoco.mjtJoint.mjJNT_FREE) for joint in world.joints):
                 from robot_lab_utils.native_mjcf_assets import seed_appended_world_keys
                 seed_appended_world_keys(spec,self.robot_bodies)
@@ -252,8 +253,11 @@ class NativeAssetDisplay(Node):
                 # joint. Author its initial pose so home/reset retain the support.
                 for key in spec.keys:
                     key.qpos = np.concatenate((key.qpos, center, [1., 0., 0., 0.]))
+        from robot_lab_mujoco.world_collision import add_box_twins, configure_world_midphase
+        twins = add_box_twins(spec)
+        if twins:
+            self.get_logger().info('%d boxes touch the world meshes through a convex twin' % twins)
         self.model = spec.compile()
-        from robot_lab_mujoco.world_collision import configure_world_midphase
         if configure_world_midphase(self.model):
             self.get_logger().info('MuJoCo midphase disabled for %d static world flex elements'
                                    % self.model.nflexelem)

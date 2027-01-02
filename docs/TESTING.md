@@ -122,6 +122,7 @@ the change; retain failures and declared skips.
 
 | Stage | Result | Evidence |
 |---|---|---|
+| January 2, 2027 GitHub CI, `ba8005b1` | Everything passed. Build: 25 packages; fast: 2753 passed, 80 skipped; physics: 451 passed, 84 skipped; integration: 1122 passed, 219 skipped; registry validation passed | [Run 53264129351](https://github.com/Arman10121995/Celisca-ROS-2-Robot/actions/runs/53264129351) |
 | January 2, 2027 GitHub CI, `15482b9d` | Everything passed. Build: 25 packages; fast: 2752 passed, 80 skipped; physics: 432 passed, 83 skipped; integration: 1121 passed, 219 skipped; registry validation passed | [Run 53252614350](https://github.com/Arman10121995/Celisca-ROS-2-Robot/actions/runs/53252614350) |
 | January 2, 2027 GitHub CI, `dff73b5c` | Build: 25 packages; fast: 2752 passed, 80 skipped; physics: 432 passed, 83 skipped; integration: 1120 passed, 219 skipped, **one failed**; registry validation passed | [Run 53244308766](https://github.com/Arman10121995/Celisca-ROS-2-Robot/actions/runs/53244308766); the failure is `test_centipede_blends_seated_feet_and_spine_only_at_entry` |
 | October 8 current fast | 1005 passed, one skip/four integration deselections | October 8 checkpoint publication receipt; software only |

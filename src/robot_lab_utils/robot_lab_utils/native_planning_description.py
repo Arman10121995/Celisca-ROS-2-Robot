@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 
 from .native_actuation import position_channels
+from .native_control_kinematics import WORLD_MESH_BIT
 from .native_mjcf_assets import body_frame, numbers
 
 
@@ -94,6 +95,8 @@ def compiled_arm_sha256(model, robot_bodies, robot_joints, robot_actuators):
 
     Selecting native body geoms rather than a global geom prefix allows the
     real plant to add its independent world/floor geometry. Spawn is included.
+    In a mesh world the plant also marks the geoms with WORLD_MESH_BIT and
+    adds box twins; neither is part of the source robot.
     """
     import mujoco as mj
     def values(array):
@@ -107,10 +110,12 @@ def compiled_arm_sha256(model, robot_bodies, robot_joints, robot_actuators):
         'actuator_trntype', 'actuator_trnid', 'actuator_gear', 'actuator_dyntype',
         'actuator_gaintype', 'actuator_biastype', 'actuator_gainprm', 'actuator_biasprm',
         'actuator_ctrlrange', 'actuator_ctrllimited', 'actuator_forcerange', 'actuator_forcelimited')})
-    geoms = np.flatnonzero((model.geom_bodyid > 0) & (model.geom_bodyid < robot_bodies))
+    twins = (model.geom_contype == WORLD_MESH_BIT) & (model.geom_conaffinity == 0)
+    geoms = np.flatnonzero((model.geom_bodyid > 0) & (model.geom_bodyid < robot_bodies) & ~twins)
     payload['geoms'] = {name: values(getattr(model, name)[geoms]) for name in (
-        'geom_bodyid', 'geom_type', 'geom_size', 'geom_pos', 'geom_quat', 'geom_contype',
+        'geom_bodyid', 'geom_type', 'geom_size', 'geom_pos', 'geom_quat',
         'geom_conaffinity', 'geom_friction', 'geom_margin', 'geom_gap')}
+    payload['geoms']['geom_contype'] = values(model.geom_contype[geoms] & ~WORLD_MESH_BIT)
     payload['meshes'] = []
     for geom in geoms:
         if int(model.geom_type[geom]) != int(mj.mjtGeom.mjGEOM_MESH):

@@ -6,6 +6,8 @@ through current geometry/base poses; no object or robot state is changed.
 import numpy as np
 from shapely.geometry import MultiPoint, Polygon
 
+from .native_control_kinematics import is_physical
+
 
 CORNERS = np.array([[x, y, z] for x in (-1., 1.) for y in (-1., 1.) for z in (-1., 1.)])
 
@@ -52,7 +54,7 @@ def collision_footprint(model, data, base, robot_bodies, payload=None, padding=.
     rotation = data.xmat[base].reshape(3, 3)
     for geom in range(model.ngeom):
         body = int(model.geom_bodyid[geom])
-        if body not in bodies or not (model.geom_contype[geom] or model.geom_conaffinity[geom]):
+        if body not in bodies or not is_physical(model, geom):
             continue
         if body >= robot_bodies:
             payload_geoms += 1

@@ -32,9 +32,46 @@ models without boxes compile exactly as before.
 
 - A 2 cm thin plate still falls through a mesh floor. Lay thin parts on a
   table or on a world with a plane floor.
-- The native MuJoCo plant (`native_asset_display.py`) does not use the twins.
-  Its task code counts the collision shapes of a part, so it needs a change of
-  its own first.
+- Feet up to about 3 cm thick can sink into a raised mesh floor under the
+  robot's weight (next section).
+
+## Native MuJoCo plant
+
+The native plant (`native_asset_display.py`) had more faults than the bridge:
+
+- MuJoCo 3.17.0 drops flexes without a message when one model is attached to
+  another. So no robot of any shape touched a mesh wall, a piece of mesh
+  furniture or a raised mesh floor.
+- Preparing a mesh world turns off one side of the contact settings of its
+  plain shapes. Barkour v0 (its feet) and Cassie in their original models
+  then did not touch the ground plane either.
+
+`world_collision.attach_world` now copies the flexes and restores those
+settings, and boxes get their twins. The task code ignores the twins when it
+counts collision shapes, plans or computes footprints.
+
+[native_robots.py](native_robots.py) holds each floating robot in its home
+pose with stiff joints, sets it down and reads its lowest point after 1 s
+([output](native_robots.txt)):
+
+| 48 native robots | Before | Now |
+|---|---|---|
+| Raised mesh floor: not held | 48 | 2 |
+| Ground plane of a mesh world: not held | 2 | 0 |
+
+The two that still go through are `policy_playground_g1` and
+`policy_playground_berkeley_humanoid`. Six more stay up but sink 4 to 11 cm
+deeper than on the plane: `policy_unitree_h1`, `policy_unitree_h1_2`,
+`menagerie_berkeley_humanoid`, both Adam Lite models and `menagerie_flybody`.
+The rest sink at most 1.2 cm deeper. All 282 robot boxes match their twins to
+1e-8 m.
+
+In the "before" column of the output two robots are not near -3 m: they fell
+to the ground plane within 0.8 s and had bounced up again after 1 s.
+
+Every installed mesh world has a ground plane, so robots stood on that
+before. What they missed were walls, furniture and raised floors. No recorded
+run used the native plant in a mesh world.
 
 ## Earlier results
 
@@ -46,5 +83,8 @@ HRI, which has a box base but does not drive in them.
 ## Repeat
 
 `box_floor.py`, `box_wall.py` and `box_memory.py` take map names; the output
-is in [results.txt](results.txt). The unit test is
-[test_world_box_twins.py](../../../../src/robot_lab_mujoco/test/test_world_box_twins.py).
+is in [results.txt](results.txt). `native_robots.py` takes robot names. The
+unit tests are
+[test_world_box_twins.py](../../../../src/robot_lab_mujoco/test/test_world_box_twins.py)
+and
+[test_native_mesh_world.py](../../../../src/robot_lab_mujoco/test/test_native_mesh_world.py).
