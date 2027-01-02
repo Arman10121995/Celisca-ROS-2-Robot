@@ -1,0 +1,152 @@
+date: '2027-01-02'
+scope: G1 missions with the step back to the goal
+source_files:
+- src/robot_lab_bringup/launch/simulated_robot.launch.py
+- src/robot_lab_robots/config/robots.yaml
+groups:
+- reports:
+  - docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_isaac_generated_hills_seed*.json
+  date: '2027-01-02'
+  revision: 66a52cb1
+  hash_revision: 66a52cb1
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_g1_29dof
+    environment_id: generated_hills
+    simulator: isaac
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_g1_29dof.yaml
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
+- reports:
+  - docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_isaac_generated_hills_legged_seed*.json
+  date: '2027-01-02'
+  revision: 66a52cb1
+  hash_revision: 66a52cb1
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_g1_29dof
+    environment_id: generated_hills_legged
+    simulator: isaac
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_g1_29dof.yaml
+  - src/robot_lab_isaac/python/robot_lab_isaac/isaac_runtime.py
+- reports:
+  - docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_mujoco_generated_hills_seed*.json
+  date: '2027-01-02'
+  revision: 66a52cb1
+  hash_revision: 66a52cb1
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_g1_29dof
+    environment_id: generated_hills
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_g1_29dof.yaml
+- reports:
+  - docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_mujoco_generated_hills_legged_seed*.json
+  date: '2027-01-02'
+  revision: 66a52cb1
+  hash_revision: 66a52cb1
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_g1_29dof
+    environment_id: generated_hills_legged
+    simulator: mujoco
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_g1_29dof.yaml
+- reports:
+  - docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_pybullet_generated_hills_legged_seed*.json
+  date: '2027-01-02'
+  revision: 66a52cb1
+  hash_revision: 66a52cb1
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_g1_29dof
+    environment_id: generated_hills_legged
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_g1_29dof.yaml
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/sensor_bridge.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/joint_pd.py
+- reports:
+  - docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_pybullet_nav_obstacle_seed*.json
+  date: '2027-01-02'
+  revision: 66a52cb1
+  hash_revision: 66a52cb1
+  report_kind: mission_screen
+  identity:
+    robot_id: unitree_g1_29dof
+    environment_id: nav_obstacle
+    simulator: pybullet
+    task_type: navigation_mission
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not
+    checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+  source_files:
+  - scripts/sim_nav_mission.py
+  - scripts/sim_nav_mission.sh
+  - src/robot_lab_navigation/launch/navigation.launch.py
+  - src/robot_lab_navigation/config/controller_server.yaml
+  - src/robot_lab_navigation/config/planner_server.yaml
+  - src/robot_lab_navigation/config/robots/unitree_g1_29dof.yaml
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/pybullet_spawner.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/sensor_bridge.py
+  - src/robot_lab_pybullet/python/robot_lab_pybullet/joint_pd.py

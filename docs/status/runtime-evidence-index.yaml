@@ -1,6 +1,6 @@
 schema_version: 1
 date: '2027-01-02'
-scope: "Hill missions of the Go2 and the A1 with the sidestep to the goal"
+scope: "G1 missions with the step back to the goal"
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
 - robot_id: four_wheel_steer_car
@@ -36308,3 +36308,411 @@ records:
   limitations:
   - 8 seeds with goals fixed in advance
   - one run per goal pair
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_isaac_generated_hills_seed1.json
+  sha256: 60a137f9d35bdd88b884fc840a6c681f439d8ba958757df5c15a0a8f1f33068b
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1.json
+  source_hashes_sha256: 5e6d13b4e71f3df2e7823d0fdd87d987e159b7865cb20bc3181b9bc531f5931b
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_isaac_generated_hills_seed2.json
+  sha256: 892709bd1150f1cf96503b967ce8723c31f6822eb795e64a1705225c793df1a3
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1.json
+  source_hashes_sha256: 5e6d13b4e71f3df2e7823d0fdd87d987e159b7865cb20bc3181b9bc531f5931b
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_isaac_generated_hills_seed3.json
+  sha256: e9fb6a63a498228ad8756d194c8822092820159639c381d96090a7568e00c24a
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1.json
+  source_hashes_sha256: 5e6d13b4e71f3df2e7823d0fdd87d987e159b7865cb20bc3181b9bc531f5931b
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_isaac_generated_hills_legged_seed1.json
+  sha256: 953dcdb1f28967faea21dd5fb2359e21035b0f00e2c1227c5916b6c1fdc7706d
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1.json
+  source_hashes_sha256: 5e6d13b4e71f3df2e7823d0fdd87d987e159b7865cb20bc3181b9bc531f5931b
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_isaac_generated_hills_legged_seed2.json
+  sha256: e3ca52f0ced39667b43227739f23b1e09ea0dc27405c5446153acce111b2eef7
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1.json
+  source_hashes_sha256: 5e6d13b4e71f3df2e7823d0fdd87d987e159b7865cb20bc3181b9bc531f5931b
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_isaac_generated_hills_legged_seed3.json
+  sha256: f2ac7aa8982184fd6a3c45e868dd84dd6a322a576e92cc8ceb863e86e9a8c449
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1.json
+  source_hashes_sha256: 5e6d13b4e71f3df2e7823d0fdd87d987e159b7865cb20bc3181b9bc531f5931b
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_mujoco_generated_hills_seed1.json
+  sha256: d1414cfe887ab0cbca29b27e1a7d460e9b213e71cada88a1ba08093d30a9c37c
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-1f6084ff.json
+  source_hashes_sha256: 1f6084ff33b535bccd3bc33b27116b803417bcf0db164220a692a69c07350c96
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_mujoco_generated_hills_seed2.json
+  sha256: e67a3a4471db2f6dc8cb062f0e8cb1492f17eec2148c9eeed020327dd08d80f4
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-1f6084ff.json
+  source_hashes_sha256: 1f6084ff33b535bccd3bc33b27116b803417bcf0db164220a692a69c07350c96
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_mujoco_generated_hills_seed3.json
+  sha256: a4e15db89fa3e48ed126ef87f752658e8041f4d8939d3f8b4fa9171cd9472bd9
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-1f6084ff.json
+  source_hashes_sha256: 1f6084ff33b535bccd3bc33b27116b803417bcf0db164220a692a69c07350c96
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_mujoco_generated_hills_legged_seed1.json
+  sha256: d9ca7cdef2a330adce59132539ef6bc8668d357110dfe2a3c70a93253f5c2755
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-1f6084ff.json
+  source_hashes_sha256: 1f6084ff33b535bccd3bc33b27116b803417bcf0db164220a692a69c07350c96
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_mujoco_generated_hills_legged_seed2.json
+  sha256: 1b17dcdbe95fdfb9c57cc37c58dbea663d99b520110af6cecdce695804f6422b
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-1f6084ff.json
+  source_hashes_sha256: 1f6084ff33b535bccd3bc33b27116b803417bcf0db164220a692a69c07350c96
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_mujoco_generated_hills_legged_seed3.json
+  sha256: 72c4616bbdafcb9a43b7d3f6408422e4648a27a929955b521a8b91d79a270fae
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-1f6084ff.json
+  source_hashes_sha256: 1f6084ff33b535bccd3bc33b27116b803417bcf0db164220a692a69c07350c96
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 3 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_pybullet_generated_hills_legged_seed1_run1.json
+  sha256: c70e7964ba8dd8d0055d17538be234274d199522e432eea04176b4186ad9b1ca
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-2fb7dfdf.json
+  source_hashes_sha256: 2fb7dfdf7b6f1ceb67d035885d934101f7b283ce749b8cf502bfdb15c22da669
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_pybullet_generated_hills_legged_seed1_run2.json
+  sha256: 5d6830982aaa6bb9182bcfc36907142c3c4dc8264c51768f78a8b58c96c9a85c
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-2fb7dfdf.json
+  source_hashes_sha256: 2fb7dfdf7b6f1ceb67d035885d934101f7b283ce749b8cf502bfdb15c22da669
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_pybullet_generated_hills_legged_seed2_run1.json
+  sha256: 18f66d415de739efbacfe8dfbafd00c8c27a33a2dacf1cfedfc6ee6d5806c5ca
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-2fb7dfdf.json
+  source_hashes_sha256: 2fb7dfdf7b6f1ceb67d035885d934101f7b283ce749b8cf502bfdb15c22da669
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_pybullet_generated_hills_legged_seed2_run2.json
+  sha256: ac365eefd0ef28453ba02d0171a9607db27413102c59977b5b674521f5795532
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-2fb7dfdf.json
+  source_hashes_sha256: 2fb7dfdf7b6f1ceb67d035885d934101f7b283ce749b8cf502bfdb15c22da669
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_pybullet_generated_hills_legged_seed3_run1.json
+  sha256: ee6283cf29c6e9e27c872e0a540cf1563b17f1831c2046931cdb8d0ab3f40135
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-2fb7dfdf.json
+  source_hashes_sha256: 2fb7dfdf7b6f1ceb67d035885d934101f7b283ce749b8cf502bfdb15c22da669
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_pybullet_generated_hills_legged_seed3_run2.json
+  sha256: 7f947130c258fb14f356f97d54b87bb2ef020cbdb455f3accc4b75e154b90d42
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-2fb7dfdf.json
+  source_hashes_sha256: 2fb7dfdf7b6f1ceb67d035885d934101f7b283ce749b8cf502bfdb15c22da669
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_pybullet_nav_obstacle_seed1_run1.json
+  sha256: 87c3e3f5413698d0b2e5731b1b9ac99f5bfff63192e9ba13d9852ac04eb07e6b
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-2fb7dfdf.json
+  source_hashes_sha256: 2fb7dfdf7b6f1ceb67d035885d934101f7b283ce749b8cf502bfdb15c22da669
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_pybullet_nav_obstacle_seed1_run2.json
+  sha256: b57c53ec79890bc68c6ec5b40e758668ba4611744ab39c4bdf7588380472e470
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-2fb7dfdf.json
+  source_hashes_sha256: 2fb7dfdf7b6f1ceb67d035885d934101f7b283ce749b8cf502bfdb15c22da669
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_pybullet_nav_obstacle_seed2_run1.json
+  sha256: 21c0af84fdee10d76b9f0dae4410ba0113b8380b5481accbab40157aca7b8217
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-2fb7dfdf.json
+  source_hashes_sha256: 2fb7dfdf7b6f1ceb67d035885d934101f7b283ce749b8cf502bfdb15c22da669
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_pybullet_nav_obstacle_seed2_run2.json
+  sha256: 4ae8c9f3c83d519f2d598e3b13448db8961ce6e02955c7ce9b759c5c56c3bbf9
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-2fb7dfdf.json
+  source_hashes_sha256: 2fb7dfdf7b6f1ceb67d035885d934101f7b283ce749b8cf502bfdb15c22da669
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_pybullet_nav_obstacle_seed3_run1.json
+  sha256: 1d361bd13639495e7d0f20c3ad7751b0dd13ccf9186da43a54db88085737069b
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-2fb7dfdf.json
+  source_hashes_sha256: 2fb7dfdf7b6f1ceb67d035885d934101f7b283ce749b8cf502bfdb15c22da669
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
+- robot_id: unitree_g1_29dof
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: 66a52cb1
+  report: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/unitree_g1_29dof_pybullet_nav_obstacle_seed3_run2.json
+  sha256: 002a934f867c192b8ad3f5ce8036a626514abdb65879e62c9569996a7743a09f
+  source_hashes: docs/status/evidence/r12-g1-goal-hold-2027-01-01/after/source-hashes-66a52cb1-2fb7dfdf.json
+  source_hashes_sha256: 2fb7dfdf7b6f1ceb67d035885d934101f7b283ce749b8cf502bfdb15c22da669
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - On PyBullet each goal pair ran twice
