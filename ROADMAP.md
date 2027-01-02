@@ -337,7 +337,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
     slowly, turns unevenly and fell once when walking backward. GPU retraining failed tracking on seven of nine commands.
     Two further runs on January 2 never fell, but still miss three and four of the nine: the last one
     backs up at 0.27 m/s when told to stand and turns too slowly, so no policy was added
-    ([result](docs/status/evidence/r12-valkyrie-walk-2026-12-26/README.md#results-january-2)). The full NASA R2 stays
+    ([result](docs/status/evidence/r12-valkyrie-walk-2026-12-26/README.md#results-january-2)). The next run, r7, gives both
+    networks the last 15 observations and the critic the true speed
+    ([rules](docs/status/evidence/r12-valkyrie-walk-2026-12-26/README.md#fifth-attempt-r7-earlier-observations-and-a-critic-that-sees-the-speed)). The full NASA R2 stays
     without one: its legs are climbing arms for weightlessness. It can stand
     in a static check, but one leg then needs 79 % of its torque
     ([check](docs/status/evidence/r36-r2-legs-2026-12-26/README.md)). Cassie and

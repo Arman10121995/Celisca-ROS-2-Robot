@@ -204,6 +204,46 @@ In the [body-height check](body-height-r6.json) r6 did not fall in 48 starts, an
 to stand, does not walk backward, and turns at 0.28 rad/s instead of 0.5. The narrower tolerance of r6 did not help:
 r5 follows the commands better than r6 and than every checkpoint of r4, and it misses the limits too.
 
-One possible reason is still to be measured. The drift when standing is forward in r5 and backward in r6, and the policy
-observes no speed: one observation holds the body's turning rate and tilt, the joints and the last action,
-and no earlier observations. It may be unable to tell that it drifts.
+### Can the policy know its speed?
+
+The policy observes no speed. One observation holds the body's turning rate and tilt, the joints and the last
+action, and no earlier observations. [`speed_from_observations.py`](speed_from_observations.py) measured
+how well a small network can read the trunk's speed from them. 64 robots walked for 30 s each in the training
+environment; 48 of them trained the network and the other 16 gave the error ([r5](speed-from-observations-r5.json),
+[r6](speed-from-observations-r6.json)).
+
+Error of the speed averaged over 1 s, forward / sideways (m/s). "The command alone" assumes the robot does exactly what it
+was told, so its error is the robot's own drift:
+
+| Estimated from | r5, told to stand | r5, all commands | r6, told to stand | r6, all commands |
+| --- | ---: | ---: | ---: | ---: |
+| The command alone | 0.50 / 0.11 | 0.34 / 0.12 | 0.26 / 0.15 | 0.17 / 0.09 |
+| The last observation | 0.20 / 0.08 | 0.17 / 0.07 | 0.07 / 0.07 | 0.04 / 0.04 |
+| The last 5 observations | 0.11 / 0.07 | 0.11 / 0.06 | 0.04 / 0.06 | 0.03 / 0.03 |
+| The last 15 observations | 0.09 / 0.06 | 0.09 / 0.06 | 0.04 / 0.04 | 0.02 / 0.02 |
+
+- **Part of the reason.** Fifteen observations halve the error that a single one leaves, in both runs.
+- **Not the whole reason.** A single observation already tells r6 its speed to 0.07 m/s, and it still drifts at
+  0.26 m/s. It was also still improving when it stopped: the error of its speed fell from 0.24 to 0.19 m/s in the
+  second half.
+
+## Fifth attempt (r7): earlier observations, and a critic that sees the speed
+
+[`run_training_r7.sh`](run_training_r7.sh) repeats r6 with the same start, settings and seed. Only what the
+networks see changes:
+
+- **Both networks get the last 15 observations** (0.3 s) instead of one (`--history 15`).
+- **The critic also gets the true speed** (`--critic-velocity`). It is needed only in training, so the policy
+  still runs without it.
+
+The new inputs start with zero weights, so the run begins as r5's policy. The optimizer starts afresh, which r6's did not.
+
+Rules, fixed before the run:
+
+1. **The policy is added** if it meets all five limits set for r4 above.
+2. **The new inputs help** if r7 misses fewer than r6's 4 commands and its sum of all errors is at most 1.72, a fifth
+   below r6's 2.15.
+3. If they help but rule 1 fails, the same training continues once for another 1500 iterations (r8), which is judged by rule 1.
+4. If they do not help, Valkyrie's training stops here, and the robot stays without a walking policy.
+
+**Results:** Pending.
