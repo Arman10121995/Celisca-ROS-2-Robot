@@ -1,6 +1,6 @@
 schema_version: 1
 date: '2027-01-02'
-scope: "Baseline half (installed motor law) of the paired PyBullet motor-law round"
+scope: "Kept speeds (0.5 m/s) of the paired B2 walking-speed round"
 raw_artifact_root: /workspace/molar/robot_lab_runtime/r56-qualification-2026-10-05
 records:
 - robot_id: four_wheel_steer_car
@@ -37562,3 +37562,411 @@ records:
   limitations:
   - 3 seeds with goals fixed in advance
   - PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_isaac_generated_hills_legged_seed1.json
+  sha256: b2084a91c0523e27131288e8d5721aff7ac20a1137ed5edff0e879c194474932
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe.json
+  source_hashes_sha256: 95333d954594577e1f244cbc6ac6a8be320b0f1a85342f158059006397bf2101
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_isaac_generated_hills_legged_seed2.json
+  sha256: 015d995296d47c082d6884482b2e6d503bbe2d52a90b95ecf3ed4410284d449d
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe.json
+  source_hashes_sha256: 95333d954594577e1f244cbc6ac6a8be320b0f1a85342f158059006397bf2101
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_isaac_generated_hills_legged_seed3.json
+  sha256: 4db2c6bb087f102a287692813349efcb74c7b96eb123d0933805a84582595598
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe.json
+  source_hashes_sha256: 95333d954594577e1f244cbc6ac6a8be320b0f1a85342f158059006397bf2101
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_isaac_generated_hills_legged_seed4.json
+  sha256: 105254d01ff85560b7831d945e10bd277c6ef8baacab583744d72f5a2b45ca88
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe.json
+  source_hashes_sha256: 95333d954594577e1f244cbc6ac6a8be320b0f1a85342f158059006397bf2101
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_isaac_generated_hills_legged_seed5.json
+  sha256: 107bd2ed2c887d90ed8c042cdd87ce661d70cde608227c527c1e1379ec4b26ea
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe.json
+  source_hashes_sha256: 95333d954594577e1f244cbc6ac6a8be320b0f1a85342f158059006397bf2101
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_isaac_generated_hills_legged_seed6.json
+  sha256: 43415f75779eebe4ee53fe60f9ae754f9b28fd0b5dc7432bb638fda6204e76bb
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe.json
+  source_hashes_sha256: 95333d954594577e1f244cbc6ac6a8be320b0f1a85342f158059006397bf2101
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_isaac_nav_obstacle_seed1.json
+  sha256: 2320065d0c1f787874898ee28677498e65b26bb3c22ca17405415e73db0f581e
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe.json
+  source_hashes_sha256: 95333d954594577e1f244cbc6ac6a8be320b0f1a85342f158059006397bf2101
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 2 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: isaac
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_isaac_nav_obstacle_seed2.json
+  sha256: 312d595e61e6764aaf90666309833b73e40c55f52607b7d0e6b2a404a88661f8
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe.json
+  source_hashes_sha256: 95333d954594577e1f244cbc6ac6a8be320b0f1a85342f158059006397bf2101
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 2 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_mujoco_generated_hills_legged_seed1.json
+  sha256: 7e682d94c6cfc3951ff0bcba0177d2222823dee1ff02300708604ee6efbb062f
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-5325005c.json
+  source_hashes_sha256: 5325005cc22f292a9a79875cc04f9998f736540d17ee4747f06f7d9829f6d0ba
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_mujoco_generated_hills_legged_seed2.json
+  sha256: 15b29ccabb928dcf4fe86a736dcb60f06a29db24e0220d43c30e6ad5d1fa4f41
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-5325005c.json
+  source_hashes_sha256: 5325005cc22f292a9a79875cc04f9998f736540d17ee4747f06f7d9829f6d0ba
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_mujoco_generated_hills_legged_seed3.json
+  sha256: f5c4b05d53d1b2a83cbd74c661b19e50e93abddd3f977e191a1de63047b7bf60
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-5325005c.json
+  source_hashes_sha256: 5325005cc22f292a9a79875cc04f9998f736540d17ee4747f06f7d9829f6d0ba
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_mujoco_generated_hills_legged_seed4.json
+  sha256: c6303868a33a159a17d8daf412403ddc707d16702c4104e221a523706c44a4f5
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-5325005c.json
+  source_hashes_sha256: 5325005cc22f292a9a79875cc04f9998f736540d17ee4747f06f7d9829f6d0ba
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_mujoco_generated_hills_legged_seed5.json
+  sha256: b85af56ba51b2caf13404ba8ef25f6d2b6fd6337aea7f8ca2cad3c5f22e95803
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-5325005c.json
+  source_hashes_sha256: 5325005cc22f292a9a79875cc04f9998f736540d17ee4747f06f7d9829f6d0ba
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_mujoco_generated_hills_legged_seed6.json
+  sha256: 7dc2855d29a4d5dd12bfd41303a6620d8cc43443c8a45f1f9696dd91e1fd6675
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-5325005c.json
+  source_hashes_sha256: 5325005cc22f292a9a79875cc04f9998f736540d17ee4747f06f7d9829f6d0ba
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_mujoco_nav_obstacle_seed1.json
+  sha256: a3c577e3c3516defb3702dd1c94a3bf4f10b702656b69fc1bf99186cc9a1599d
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-5325005c.json
+  source_hashes_sha256: 5325005cc22f292a9a79875cc04f9998f736540d17ee4747f06f7d9829f6d0ba
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 2 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: mujoco
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_mujoco_nav_obstacle_seed2.json
+  sha256: cfd32aaffddccd9d1f8504f5a87c0f555abb69b37ff6ffeffbd90e2574827c4d
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-5325005c.json
+  source_hashes_sha256: 5325005cc22f292a9a79875cc04f9998f736540d17ee4747f06f7d9829f6d0ba
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 2 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_pybullet_generated_hills_legged_seed1.json
+  sha256: a716992a192c345c922154326da768d830481cfc43f6b8ce5af49d7241201ae9
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-9549f124.json
+  source_hashes_sha256: 9549f124c574690fedc31bd607e5c9aa26c7915cd3c9f372a5fb77ae5d7ef74e
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_pybullet_generated_hills_legged_seed2.json
+  sha256: 19e38a77649c8d09c81be8a2367e07090d967c34f2feba91ee4433c3294f2fe7
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-9549f124.json
+  source_hashes_sha256: 9549f124c574690fedc31bd607e5c9aa26c7915cd3c9f372a5fb77ae5d7ef74e
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_pybullet_generated_hills_legged_seed3.json
+  sha256: 91a119e0ddc03615317eb2969455b18073beac7248d42937195e0015e17bf473
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-9549f124.json
+  source_hashes_sha256: 9549f124c574690fedc31bd607e5c9aa26c7915cd3c9f372a5fb77ae5d7ef74e
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_pybullet_generated_hills_legged_seed4.json
+  sha256: a887e30880fcf603183125f96c20e9fa94a80f3da2771b9aac5ebbc542a41b36
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-9549f124.json
+  source_hashes_sha256: 9549f124c574690fedc31bd607e5c9aa26c7915cd3c9f372a5fb77ae5d7ef74e
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_pybullet_generated_hills_legged_seed5.json
+  sha256: bf8590643647e90f8c298ec428a5b02f4e043976779424a51505e2f8408acc5a
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-9549f124.json
+  source_hashes_sha256: 9549f124c574690fedc31bd607e5c9aa26c7915cd3c9f372a5fb77ae5d7ef74e
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: generated_hills_legged
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_pybullet_generated_hills_legged_seed6.json
+  sha256: abe9f0c4d65fec9068bfa3c8f9d48eab57eda5e1d6f4726739b5ffba686b0196
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-9549f124.json
+  source_hashes_sha256: 9549f124c574690fedc31bd607e5c9aa26c7915cd3c9f372a5fb77ae5d7ef74e
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 6 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_pybullet_nav_obstacle_seed1.json
+  sha256: 966909d8fe36d79818bf85a7a2ff817047fc74e3c6b32787dcbcd7f50b4609b7
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-9549f124.json
+  source_hashes_sha256: 9549f124c574690fedc31bd607e5c9aa26c7915cd3c9f372a5fb77ae5d7ef74e
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 2 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed
+- robot_id: unitree_b2
+  environment_id: nav_obstacle
+  simulator: pybullet
+  task_type: navigation_mission
+  steering_mode: ''
+  date: '2027-01-02'
+  revision: bebf73255f76f220cbfebde53476e7b6c46d52fe
+  report: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_pybullet_nav_obstacle_seed2.json
+  sha256: 443e2b7b2a2a79a6d98b8d971038e482c155f9650370e81f3dce9b102a4ae0e7
+  source_hashes: docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-9549f124.json
+  source_hashes_sha256: 9549f124c574690fedc31bd607e5c9aa26c7915cd3c9f372a5fb77ae5d7ef74e
+  report_kind: mission_screen
+  scope: 'sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix,
+    heading not checked'
+  limitations:
+  - 2 seeds with goals fixed in advance
+  - the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed

@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2027-01-02T06:24:54.355764+00:00",
+  "generated_utc": "2027-01-02T08:56:51.652387+00:00",
   "task": "R9.3",
   "status": "partial",
   "qualification": "Exact hashed screens only; artifact validation does not rerun a mission",
@@ -5406,21 +5406,22 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-28",
-      "revision": "310fcc02",
+      "last_tested": "2027-01-02",
+      "revision": "bebf73255f76f220cbfebde53476e7b6c46d52fe",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/unitree_b2_mujoco_nav_obstacle_seed1.json",
-        "docs/status/evidence/r12-slope-training-2026-12-26/hill-missions-b2-r3/deployed/source-hashes-310fcc02.json"
+        "docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_mujoco_nav_obstacle_seed2.json",
+        "docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-5325005c.json"
       ],
       "limitations": [
-        "One seed",
+        "2 seeds with goals fixed in advance",
+        "the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal with the deployed policy, 0.30 m from truth; heading not checked",
+      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
-      "round_runs": 1,
-      "round_passed": 1
+      "round_runs": 2,
+      "round_passed": 2
     },
     {
       "robot_id": "unitree_a1",
@@ -6211,22 +6212,22 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2026-12-31",
-      "revision": "1c11a2fc",
+      "last_tested": "2027-01-02",
+      "revision": "bebf73255f76f220cbfebde53476e7b6c46d52fe",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/unitree_b2_isaac_nav_obstacle_seed6.json",
-        "docs/status/evidence/v13-failing-cells-2026-12-26/b2_isaac_curves/source-hashes-1c11a2fc.json"
+        "docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_isaac_nav_obstacle_seed2.json",
+        "docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe.json"
       ],
       "limitations": [
-        "Six seeds; flat floor",
-        "The final heading is not scored",
+        "2 seeds with goals fixed in advance",
+        "the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
-      "notes": "Nav2 cancel, resume and a goal near an obstacle on nav_obstacle, scored against simulator truth",
+      "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
-      "round_runs": 6,
-      "round_passed": 6
+      "round_runs": 2,
+      "round_passed": 2
     },
     {
       "robot_id": "bumperbot",
@@ -10444,22 +10445,22 @@
       "task_type": "navigation_mission",
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "09477b59",
+      "last_tested": "2027-01-02",
+      "revision": "bebf73255f76f220cbfebde53476e7b6c46d52fe",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-heightfield-feet-2027-01-01/after/unitree_b2_mujoco_generated_hills_legged_seed3.json",
-        "docs/status/evidence/r12-heightfield-feet-2027-01-01/after/source-hashes-09477b59-a0751948.json"
+        "docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_mujoco_generated_hills_legged_seed6.json",
+        "docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-5325005c.json"
       ],
       "limitations": [
-        "3 seeds with goals fixed in advance",
-        "one run per goal pair",
+        "6 seeds with goals fixed in advance",
+        "the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
-      "round_runs": 3,
-      "round_passed": 3
+      "round_runs": 6,
+      "round_passed": 6
     },
     {
       "robot_id": "unitree_go2",
@@ -10610,23 +10611,24 @@
       "environment_id": "generated_hills_legged",
       "simulator": "isaac",
       "task_type": "navigation_mission",
-      "support_level": "experimental",
+      "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
-      "last_tested": "2027-01-01",
-      "revision": "0d495521",
-      "test_result": "mixed_screen",
+      "last_tested": "2027-01-02",
+      "revision": "bebf73255f76f220cbfebde53476e7b6c46d52fe",
+      "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-isaac-terrain-friction-2027-01-01/reports/after/unitree_b2_isaac_generated_hills_legged_seed3.json",
-        "docs/status/evidence/r12-isaac-terrain-friction-2027-01-01/reports/after/source-hashes-0d495521-c7b50cf1.json"
+        "docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_isaac_generated_hills_legged_seed6.json",
+        "docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe.json"
       ],
       "limitations": [
-        "3 seeds with goals fixed in advance",
+        "6 seeds with goals fixed in advance",
+        "the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
-      "round_runs": 3,
-      "round_passed": 2
+      "round_runs": 6,
+      "round_passed": 6
     },
     {
       "robot_id": "asset_elephant_myagv_pro_rollers",
@@ -13022,21 +13024,21 @@
       "support_level": "experimental",
       "evidence_level": "runtime_evidence",
       "last_tested": "2027-01-02",
-      "revision": "f230ed7cb87b2aac0ee41baacb56c1ab889921dd",
+      "revision": "bebf73255f76f220cbfebde53476e7b6c46d52fe",
       "test_result": "mixed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_b2_pybullet_generated_hills_legged_seed3.json",
-        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-b311f457.json"
+        "docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_pybullet_generated_hills_legged_seed6.json",
+        "docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-9549f124.json"
       ],
       "limitations": [
-        "3 seeds with goals fixed in advance",
-        "PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed",
+        "6 seeds with goals fixed in advance",
+        "the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
-      "round_runs": 3,
-      "round_passed": 1
+      "round_runs": 6,
+      "round_passed": 5
     },
     {
       "robot_id": "unitree_b2",
@@ -13046,21 +13048,21 @@
       "support_level": "partially_supported",
       "evidence_level": "runtime_evidence",
       "last_tested": "2027-01-02",
-      "revision": "f230ed7cb87b2aac0ee41baacb56c1ab889921dd",
+      "revision": "bebf73255f76f220cbfebde53476e7b6c46d52fe",
       "test_result": "passed_screen",
       "artifacts": [
-        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/unitree_b2_pybullet_nav_obstacle_seed3.json",
-        "docs/status/evidence/r12-pybullet-pd-law-2027-01-02/missions/softened/source-hashes-f230ed7cb87b2aac0ee41baacb56c1ab889921dd-b311f457.json"
+        "docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/unitree_b2_pybullet_nav_obstacle_seed2.json",
+        "docs/status/evidence/r12-b2-walking-speed-2027-01-02/missions/before/source-hashes-bebf73255f76f220cbfebde53476e7b6c46d52fe-9549f124.json"
       ],
       "limitations": [
-        "3 seeds with goals fixed in advance",
-        "PyBullet only, 3 seeds; the other half of the round tried a motor law that was not adopted and is not indexed",
+        "2 seeds with goals fixed in advance",
+        "the other half of the round drove 0.6 m/s, which was not adopted, and is not indexed",
         "Screen evidence; full ROADMAP mission acceptance remains separate"
       ],
       "notes": "sim_nav_mission: detour goal, cancel, resume and near-obstacle goal; 0.25 m from truth in the matrix, heading not checked",
       "steering_mode": "",
-      "round_runs": 3,
-      "round_passed": 3
+      "round_runs": 2,
+      "round_passed": 2
     },
     {
       "robot_id": "unitree_g1_29dof",
