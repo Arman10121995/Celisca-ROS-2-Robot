@@ -161,3 +161,32 @@ behavior server configuration. The launch log also contains Fast DDS
 shared-memory errors. Their role in the stall is unknown. There are zero
 task samples, so this run provides no docking or delivery result. The next
 trial uses Cyclone DDS. The 116 preflight tests passed.
+
+### TIAGo edge fits from recorded scans
+
+[Offline measurements](tiago-edges.json) use the saved [December 31
+MuJoCo bag](costmap-bag.txt) from the [assisted delivery](costmap-tiago-mujoco.json)
+at `2997c012`. All 924 scans have an exact ground-truth timestamp match.
+The estimator uses the laser, its static mount, the authored table and the
+approach pose. Ground truth selects the observation windows and scores
+the fits.
+
+| Table | Stopped fits | Worst xy error | Moving fits | Worst xy error |
+|---|---:|---:|---:|---:|
+| Pickup | 109/109 | 0.771 mm | 14/14 | 4.533 mm |
+| Drop | 51/51 | 0.093 mm | 19/19 | 1.631 mm |
+
+Stopped samples are within 4 cm and 0.05 rad of the dock with translation
+and rotation below 0.01 m/s and 0.01 rad/s. They require a frontal fit.
+Moving samples are within 12 cm of the dock with either rate at or above
+that limit. The calculation uses ideal simulator scans from one trajectory.
+It does not establish a successful live laser-controlled delivery.
+
+From the workspace root with ROS and the SSD environment sourced, reproduce
+the calculation on the finalized bag with
+
+```bash
+PYTHONPATH="$PWD/src/robot_lab_utils:$PYTHONPATH" python3 \
+  docs/status/evidence/r59-loaded-passage-2026-12-29/replay_tiago_edges.py \
+  "$ROBOT_LAB_RUNTIME_ROOT/dec30/costmap/collision/collision_0.db3"
+```

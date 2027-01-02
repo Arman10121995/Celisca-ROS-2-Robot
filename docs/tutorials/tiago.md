@@ -315,3 +315,8 @@ The planned base height is zero on this flat floor. Simulator observations
 still provide interlocks, support checks and scoring. This experiment is
 not a hardware workflow. Check the pick and place edge fits, both laser
 back-offs, loaded crossing and final withdrawal in the result.
+
+For a worked example, see the [recorded scan analysis](../status/evidence/r59-loaded-passage-2026-12-29/README.md#tiago-edge-fits-from-recorded-scans).
+It shows how to compare the estimated base pose with a synchronized
+ground-truth sample after the run. The first live laser attempt stalled
+at Nav2 startup before it reached either table.
