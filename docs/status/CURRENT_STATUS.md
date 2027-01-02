@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+January 2 Claude: **R12/V4 The A1 plans its routes with the Go2's wider clearance; all 22 missions pass.** Without it 21 of the same 22 pass
+([results](evidence/r12-a1-route-clearance-2027-01-01/README.md#results)). Eleven ran on MuJoCo, eight on Isaac and three on PyBullet, on both hill maps and
+the obstacle course. The gain is one mission, where the robot used to stop in front of a block and give its goal up. It still passes blocks about as
+closely as before.
+
 January 2 Claude: **R5.3 The Berkeley Humanoid Lite starts to walk with softer holding gains; the live round is queued.** One of 17 walk starts
 fell in December without a known cause. Offline, the gains that hold the robot before the policy takes over make its legs sway when joint states
 arrive a few milliseconds late, and the policy cannot always catch that. With delays of 0 to 5 ms, 23 of 50 offline starts fell before and 1 of 50

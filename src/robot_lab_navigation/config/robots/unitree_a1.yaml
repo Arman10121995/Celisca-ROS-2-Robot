@@ -7,8 +7,11 @@ global_costmap:
   global_costmap:
     ros__parameters:
       footprint: "[[0.30, 0.16], [0.30, -0.16], [-0.30, -0.16], [-0.30, 0.16]]"
+      # The Go2's values (2027-01-02).  At 0.45 m and the default scaling 3.0 the
+      # routes passed blocks at 0.1 m and RPP gave goals up on "collision ahead".
       inflation_layer:
-        inflation_radius: 0.45
+        inflation_radius: 0.7
+        cost_scaling_factor: 2.0
 local_costmap:
   local_costmap:
     ros__parameters:

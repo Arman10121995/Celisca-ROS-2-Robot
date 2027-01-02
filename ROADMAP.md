@@ -2049,7 +2049,8 @@ turns](docs/status/evidence/r12-g1-goal-hold-2027-01-01/README.md#results), and 
 [that is corrected](docs/status/evidence/r12-heightfield-feet-2027-01-01/README.md) in the trainer and, for these four robots, in the
 launch: 23 of the 26 hill missions pass with it, 24 before. **January 2:** the Go2 and the A1 now walk straight, also sideways, to a goal
 they would pass on one side; [36 of 37 hill missions pass instead of 31](docs/status/evidence/r12-sidestep-2027-01-01/README.md#results).
-The missed one is an A1 route too close to a block, which the next A1 round addresses. At 0.4 m/s the B2 walks 0.26–0.30 m/s on
+The missed one was an A1 route too close to a block. With the Go2's wider route clearance
+[22 of 22 A1 missions pass, 21 without it](docs/status/evidence/r12-a1-route-clearance-2027-01-01/README.md#results). At 0.4 m/s the B2 walks 0.26–0.30 m/s on
 the flat and stood still down a 20° plane; at the 0.5 m/s of its missions it walks about 0.4 m/s. It keeps that speed:
 [23 of 24 missions pass](docs/status/evidence/r12-b2-walking-speed-2027-01-02/README.md#results), at 0.6 m/s 21, because its tightest circle grows
 with the speed.

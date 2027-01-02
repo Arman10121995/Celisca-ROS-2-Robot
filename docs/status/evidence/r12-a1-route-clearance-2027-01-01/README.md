@@ -1,6 +1,6 @@
 # More room beside obstacles for the A1's routes (January 1, 2027)
 
-**Status: prepared; 44 missions wait for a clock-stamp round that is running; the A1's policy and sidestep rounds are decided.**
+**Status: done January 2, 2027. The A1 keeps the wider clearance: 22 of 22 missions pass, 21 without it.**
 
 ## What goes wrong
 
@@ -40,4 +40,23 @@ here use the law it chooses.
 
 ## Results
 
-Pending.
+All 44 missions ran once. The reports are in [missions](missions).
+
+| Simulator | 0.45 m, scaling 3.0 | 0.7 m, scaling 2.0 |
+|---|---|---|
+| MuJoCo | 10 of 11 | 11 of 11 |
+| Isaac | 8 of 8 | 8 of 8 |
+| PyBullet | 3 of 3 | 3 of 3 |
+| **All** | **21 of 22** | **22 of 22** |
+
+Rule 3 gives the A1 the wider clearance: more missions pass and no simulator passes fewer. The mission it gained is pair 3 of the
+15° map on MuJoCo. There the earlier setting gave goal B up after 29 "collision ahead" messages, with the outline at a block.
+
+The gain rests on one mission, and it does not show that the routes now stay further away:
+
+- The outline comes within 0.10 m of an obstacle in 11 of 18 hill missions, against 10 before.
+- The stops did not disappear. At pair 3 the wider setting had 9 such messages on MuJoCo and 4 on PyBullet, where the earlier one
+  had none, and the robot went on each time.
+
+Goal B of pair 3 lies 0.30 m from a block, nearer than the A1's corners reach (0.34 m). No route clearance can avoid the
+block there; the robot has to arrive at a suitable angle.
