@@ -1,5 +1,9 @@
 # Current Robot Lab status
 
+January 2 Claude: **R12 PyBullet keeps its motor law for walking robots.** That law gives standing legs less torque than their policies were
+trained with. A corrected law was closer to MuJoCo offline, but passed 20 of 24 missions against 22, and the G1 lost two. The rules fixed
+before the round therefore keep the old one. No robot fell ([results](evidence/r12-pybullet-pd-law-2027-01-02/README.md#results)).
+
 January 2 Claude: **V13 GitHub's whole run passes.** Commit `15482b9d` passed the build of 25 packages, the fast (2752), physics (432) and
 integration tests (1121) and the registry check
 ([run](https://github.com/Arman10121995/Celisca-ROS-2-Robot/actions/runs/53252614350)). Another 382 tests were skipped there, because GitHub has

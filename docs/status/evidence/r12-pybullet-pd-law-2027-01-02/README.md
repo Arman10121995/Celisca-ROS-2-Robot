@@ -1,6 +1,7 @@
 # The motor law of walking robots on PyBullet (January 2, 2027)
 
-**Status: queued, 48 missions.** The rules below were written before the round.
+**Status: not adopted. 20 of 24 missions pass with the new law, 22 with the old one, and the G1 passes two fewer**
+([results](#results)). The rules below were written before the round.
 
 ## What goes wrong
 
@@ -52,4 +53,30 @@ behind it contain PyBullet missions too and then run with that law.
 
 ## Results
 
-Pending.
+All 48 missions ran ([reports](missions), [verdict](missions/verdict.txt), [order and times](missions/progress.txt)). Nobody
+fell.
+
+| Robot | Old law | New law |
+|---|---|---|
+| Go2 | 6 of 6 | 6 of 6 |
+| A1 | 6 of 6 | 5 of 6 |
+| B2 | 4 of 6 | 5 of 6 |
+| G1 | 6 of 6 | 4 of 6 |
+| **Total** | **22 of 24** | **20 of 24** |
+
+**Verdict.** Fewer missions pass in total and the G1 loses two, so rule 3 fails twice. The old law stays, and
+[law.patch](law.patch) is kept here.
+
+The failures:
+
+- **New law, A1, flat, seed 1:** both goals are met, but it took 1.0 s to stand after Stop. The limit is less than 1.0 s.
+- **New law, G1, flat, seed 3:** it stopped short on the way to goal A. Nav2's recovery spin then put its position
+  estimate about a metre off, and it gave up both goals.
+- **New law, G1, hills, seed 2:** it stopped 0.44 m from goal A while its estimate said 0.17 m.
+- **B2, hills:** the old law fails seeds 2 and 3, the new law seed 3. In all three the robot stops making progress uphill
+  or reports a collision ahead.
+
+**What it means.** A difference of two in 24 single runs can be chance, and the two lost G1 goals come from its position
+estimate. So the round does not show that the new law is worse, only that it is not better in missions, although it follows
+commands closer to MuJoCo. The fault it was written for remains: a policy that needs its full motor torque to climb can sag
+on PyBullet and nowhere else. If a new policy falls uphill only there, check this first.

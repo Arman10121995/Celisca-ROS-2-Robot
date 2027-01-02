@@ -753,3 +753,4 @@ choices.
 | 01-02 | R12 | Keep rounded clock stamps on MuJoCo and Isaac | All fifteen tasks passed once each and the stamps are exact; the missions stay out of the matrix, where one run would replace three |
 | 01-02 | R12 | The G1 steps back to its goal at 0.3 m/s while it turns there | 22 of 24 missions pass instead of 17 and no simulator passes fewer, as the rules asked; other robots keep it off until measured |
 | 01-02 | R12 | The sixth B2 policy is not adopted, and the seventh run changes only the landing sensor | It fails the landing rule (2.9 m/s, limit 1.5) because the penalty measured along the shin; r6 also runs away downhill, so a seventh rule limits the speed to 1.5 times the command |
+| 01-02 | R12 | PyBullet keeps the softened motor law of the walking robots | The exact law passes 20 of 24 missions against 22 and the G1 two fewer; the rules asked for at least as many and at most one fewer per robot |
