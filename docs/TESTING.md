@@ -122,6 +122,7 @@ the change; retain failures and declared skips.
 
 | Stage | Result | Evidence |
 |---|---|---|
+| January 2, 2027 GitHub CI, `dff73b5c` | Build: 25 packages; fast: 2752 passed, 80 skipped; physics: 432 passed, 83 skipped; integration: 1120 passed, 219 skipped, **one failed**; registry validation passed | [Run 53244308766](https://github.com/Arman10121995/Celisca-ROS-2-Robot/actions/runs/53244308766); the failure is `test_centipede_blends_seated_feet_and_spine_only_at_entry` |
 | October 8 current fast | 1005 passed, one skip/four integration deselections | October 8 checkpoint publication receipt; software only |
 | October 8 current GUI | 104 passed, two PyOpenGL deprecation warnings | Drone mirrored controls, target editing and complete existing GUI suite |
 | October 8 core build / physics / integration | 25 packages; 27 physics passed; 147 integration passed under dedicated Xvfb | Desktop integration initially failed compact layout; isolated and full Xvfb repeats pass, original failure retained |

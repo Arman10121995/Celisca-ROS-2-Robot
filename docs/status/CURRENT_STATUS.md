@@ -1,5 +1,12 @@
 # Current Robot Lab status
 
+January 2 Claude: **V13 GitHub runs the physics and integration tests again, and one still fails.** Commit `dff73b5c` passed the build of 25 packages, the fast
+tests (2752), the physics tests (432) and the registry check. Of the integration tests 1120 passed and one failed
+([run](https://github.com/Arman10121995/Celisca-ROS-2-Robot/actions/runs/53244308766)). The failing test reads the joints of the centipede wrongly;
+a one-line correction by Codex is not committed yet. The earlier runs led to four repairs: the camera tests work with the older OpenCV
+of Ubuntu 22.04, the cache of collision parts and the runtime folder no longer need `/workspace`, and a mesh that Git LFS has not
+downloaded gives a clear message instead of using up the memory.
+
 January 2 Claude: **R12 the G1 now stays at its goal while it turns to the goal heading.** On hills it used to drift 0.14–0.31 m
 during that turn and miss. It now steps back while turning, and 22 of 24 missions pass on PyBullet, MuJoCo and Isaac instead of 17,
 without a fall ([results](evidence/r12-g1-goal-hold-2027-01-01/README.md#results)).
