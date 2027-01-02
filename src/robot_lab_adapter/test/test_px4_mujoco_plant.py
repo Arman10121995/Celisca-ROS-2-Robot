@@ -91,3 +91,12 @@ def test_world_meshes_load_relative_to_the_world_file_and_block_the_vehicle(tmp_
         plant.step()
     position, _ = plant.pose()                                                # the vehicle, not the loose ball
     assert np.allclose(position, (0., 0., 1. + px.REST_HEIGHT_M), atol=.02)      # on the block, not in it
+
+
+def test_vehicle_stands_on_the_takeoff_pad():
+    """A world's pad is added to the scene, as it is to Gazebo's world."""
+    plant = px.Plant('', (-6., -6., 1.72), takeoff_pad=(-6., -6., 1.72, 1.2, -.5))
+    for _ in range(int(1. / px.DT)):
+        plant.step()
+    position, _ = plant.pose()
+    assert np.allclose(position, (-6., -6., 1.72 + px.REST_HEIGHT_M), atol=.01)

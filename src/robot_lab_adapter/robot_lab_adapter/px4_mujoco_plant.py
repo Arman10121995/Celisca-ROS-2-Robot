@@ -69,7 +69,7 @@ def convex_boxes(root, body):
         geom.set('mesh', geom.get('name'))
 
 
-def build_model(world_mjcf, spawn):
+def build_model(world_mjcf, spawn, takeoff_pad=None):
     import mujoco
     if world_mjcf:
         # The same mesh paths, formats and collision as the lab's MuJoCo bridge.
@@ -84,6 +84,11 @@ def build_model(world_mjcf, spawn):
         option = ET.SubElement(root, 'option')
     option.set('timestep', str(DT))
     option.set('gravity', '0 0 -9.81')
+    if takeoff_pad is not None:                        # as prepare_world adds it to the SDF
+        x, y, top, width, base = takeoff_pad
+        ET.SubElement(root.find('worldbody'), 'geom', name='robot_lab_takeoff_pad', type='box',
+                      pos=f'{x} {y} {(base + top) / 2.}', size=f'{width / 2.} {width / 2.} {(top - base) / 2.}',
+                      rgba='.25 .55 .59 1')
     vehicle = ET.fromstring(vehicle_body(spawn))
     if root.find('deformable/flex') is not None:
         convex_boxes(root, vehicle)
@@ -114,10 +119,10 @@ def pressure_hpa(altitude):
 
 
 class Plant:
-    def __init__(self, world_mjcf, spawn, seed=0):
+    def __init__(self, world_mjcf, spawn, seed=0, takeoff_pad=None):
         import mujoco
         self.mujoco = mujoco
-        self.model, self.data = build_model(world_mjcf, spawn)
+        self.model, self.data = build_model(world_mjcf, spawn, takeoff_pad)
         self.body = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_BODY, 'px4_vehicle')
         self.omega = np.zeros(4)
         self.command = np.zeros(4)
@@ -203,7 +208,8 @@ class Plant:
 def run(args, plant=None, name='MuJoCo'):
     """Serve PX4's simulator interface on TCP 4560 with ``plant`` (this module's MuJoCo Plant by default)."""
     from pymavlink import mavutil
-    plant = plant or Plant(args.world_mjcf, (args.spawn_x, args.spawn_y, args.spawn_z))
+    plant = plant or Plant(args.world_mjcf, (args.spawn_x, args.spawn_y, args.spawn_z),
+                           takeoff_pad=args.takeoff_pad)
     publisher = None
     if args.ros:
         import rclpy
@@ -276,6 +282,7 @@ def main(argv=None):
     parser.add_argument('--spawn-x', type=float, default=0.)
     parser.add_argument('--spawn-y', type=float, default=0.)
     parser.add_argument('--spawn-z', type=float, default=0.)
+    parser.add_argument('--takeoff-pad', type=float, nargs=5, metavar=('X', 'Y', 'TOP_Z', 'WIDTH', 'BASE_Z'))
     parser.add_argument('--ros', action='store_true', help='publish /px4/odometry_truth')
     parser.add_argument('--real-time', action='store_true', help='pace physics to wall time')
     run(parser.parse_args(argv))

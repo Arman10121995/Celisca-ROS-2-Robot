@@ -27,7 +27,7 @@ Not flown:
 |---|---|
 | `celisca_floor_1_furniture` | Less than 0.7 m of free space 1.5 m above the spawn |
 | `celisca_floor_2_detailed` | No goal meets the conditions |
-| `terrain_heightfield` | Its takeoff pad exists only in Gazebo |
+| `terrain_heightfield` | The drone starts on a pad there, which the launch file does not yet pass on for the Iris; it follows after this round |
 | `aerial_moving*` | No MuJoCo scene |
 | The other five `mobile_fetch_lab_*` worlds | Same rooms as the two that are flown, with other objects |
 

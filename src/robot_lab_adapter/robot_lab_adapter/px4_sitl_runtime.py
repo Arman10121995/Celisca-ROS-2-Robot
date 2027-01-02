@@ -521,11 +521,12 @@ def main():
         # PX4 (and the Gazebo server it starts) inherit the lease, so a PX4
         # that outlives this runtime still blocks a second instance on the
         # same MAVLink port instead of silently sharing it.
+        plant_world = str(prepared_world) if args.takeoff_pad else args.world or ''
         if args.plant == 'isaac':
             (run/'plant.json').write_text(json.dumps(dict(plant='isaac', airframe='10016_none_iris',
-                                                          world_sdf=args.world or '')))
+                                                          world_sdf=plant_world)))
             processes.append(subprocess.Popen(
-                [sys.executable, '-m', 'robot_lab_adapter.px4_isaac_plant', '--world-sdf', args.world or '',
+                [sys.executable, '-m', 'robot_lab_adapter.px4_isaac_plant', '--world-sdf', plant_world,
                  '--spawn-x', str(args.spawn_x), '--spawn-y', str(args.spawn_y), '--spawn-z', str(args.spawn_z),
                  '--server-log', str(run/'isaac_server.log'), '--ros', '--real-time'],
                 stdout=(run/'plant.log').open('w'), stderr=subprocess.STDOUT, start_new_session=True))
@@ -537,9 +538,9 @@ def main():
                 time.sleep(1.)
         elif args.plant == 'pybullet':
             (run/'plant.json').write_text(json.dumps(dict(plant='pybullet', airframe='10016_none_iris',
-                                                          world_sdf=args.world or '')))
+                                                          world_sdf=plant_world)))
             processes.append(subprocess.Popen(
-                [sys.executable, '-m', 'robot_lab_adapter.px4_pybullet_plant', '--world-sdf', args.world or '',
+                [sys.executable, '-m', 'robot_lab_adapter.px4_pybullet_plant', '--world-sdf', plant_world,
                  '--spawn-x', str(args.spawn_x), '--spawn-y', str(args.spawn_y), '--spawn-z', str(args.spawn_z),
                  '--ros', '--real-time'], stdout=(run/'plant.log').open('w'), stderr=subprocess.STDOUT,
                 start_new_session=True))
@@ -555,6 +556,7 @@ def main():
             processes.append(subprocess.Popen(
                 [sys.executable, '-m', 'robot_lab_adapter.px4_mujoco_plant', '--world-mjcf', world_mjcf,
                  '--spawn-x', str(args.spawn_x), '--spawn-y', str(args.spawn_y), '--spawn-z', str(args.spawn_z),
+                 *(['--takeoff-pad', *map(str, args.takeoff_pad)] if args.takeoff_pad else []),
                  '--ros', '--real-time'], stdout=(run/'plant.log').open('w'), stderr=subprocess.STDOUT,
                 start_new_session=True))
             time.sleep(1.)                          # the plant listens before PX4 connects
