@@ -1,5 +1,10 @@
 # Current Robot Lab status
 
+January 2 Claude: **V13 boxes no longer pass through MuJoCo mesh worlds.** Robots and objects with box shapes fell through mesh floors (54 of
+54 drops) and drove through mesh walls (60 of 70). MuJoCo notices a box only within 1 mm of a mesh surface. Each box now has a hidden convex
+copy for these contacts, and all of the same tests pass. Two limits stay: a 2 cm thin plate still falls through a mesh floor, and the native
+MuJoCo plant does not have the fix. No recorded result depended on this ([evidence](evidence/mujoco-box-contact-2027-01-02/README.md)).
+
 January 2 Claude: **V13 the MuJoCo worlds load on any computer.** Seventeen checked-in MuJoCo worlds named their meshes by the path on
 this computer. They now use paths relative to the world or `package://`, and compile to the same models as before. The test that checks this
 was the last one outside the CI tiers; it runs in the physics tier now.

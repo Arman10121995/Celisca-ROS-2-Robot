@@ -165,6 +165,66 @@ def add_ray_proxies(root, size=_RAY_PROXY_FACES):
     return count
 
 
+# Contact bit of the world flexes once the boxes have their twins.
+WORLD_FLEX_BIT = 1 << 20
+
+
+def add_box_twins(spec):
+    """Let boxes touch the static world meshes through a convex twin.
+
+    MuJoCo collides a box with a flex triangle only at the box's corners and
+    edges, and only within the 1 mm thickness of the surface. Boxes of every
+    size fell through mesh floors and drove through mesh walls (2027-01-02);
+    convex meshes of the same size did not. Each box of a robot or object
+    therefore gets a massless mesh of its shape that touches nothing but the
+    world flexes. The box keeps every other contact, and stays a box for the
+    code that looks for one. Returns the number of twins.
+    """
+    import mujoco
+    flexes = list(spec.flexes)
+    contype = affinity = 0
+    for flex in flexes:
+        contype |= int(flex.contype)
+        affinity |= int(flex.conaffinity)
+    if not contype | affinity:
+        return 0
+    touching = [geom for body in spec.bodies if body.name != 'world' for geom in body.geoms
+                if int(geom.contype) & affinity or contype & int(geom.conaffinity)]
+    boxes = [geom for geom in touching if geom.type == mujoco.mjtGeom.mjGEOM_BOX]
+    if not boxes:
+        return 0
+    for flex in flexes:
+        if flex.contype or flex.conaffinity:
+            flex.contype, flex.conaffinity = 0, WORLD_FLEX_BIT
+    for geom in touching:
+        if geom.type != mujoco.mjtGeom.mjGEOM_BOX:
+            geom.contype = int(geom.contype) | WORLD_FLEX_BIT
+    corners = np.array([[x, y, z] for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)], dtype=float)
+    for index, geom in enumerate(boxes):
+        name = 'box_twin_%d' % index
+        spec.add_mesh(name=name, uservert=(corners * np.asarray(geom.size)).ravel())
+        twin = geom.parent.add_geom(
+            name=name, type=mujoco.mjtGeom.mjGEOM_MESH, meshname=name, mass=0., density=0.,
+            group=WORLD_HIDDEN_GROUP, contype=WORLD_FLEX_BIT, conaffinity=0)
+        twin.pos, twin.quat = geom.pos, geom.quat
+        twin.alt.type, twin.alt.axisangle, twin.alt.xyaxes = geom.alt.type, geom.alt.axisangle, geom.alt.xyaxes
+        twin.alt.zaxis, twin.alt.euler = geom.alt.zaxis, geom.alt.euler
+        twin.friction, twin.condim, twin.priority = geom.friction, geom.condim, geom.priority
+        twin.solref, twin.solimp, twin.solmix = geom.solref, geom.solimp, geom.solmix
+        twin.margin, twin.gap = geom.margin, geom.gap
+    return len(boxes)
+
+
+def compile_world(mjcf_text):
+    """(model, box twins) of a merged scene; see add_box_twins."""
+    import mujoco
+    if '<flex' not in mjcf_text:
+        return mujoco.MjModel.from_xml_string(mjcf_text), 0
+    spec = mujoco.MjSpec.from_string(mjcf_text)
+    twins = add_box_twins(spec)
+    return spec.compile(), twins
+
+
 # Above this many world flex elements the collision midphase costs more
 # than it saves: its per-step BVH refit of static triangles dominated the
 # step (hospital 194k elements: 10.6 ms -> 4.7 ms per step without it,

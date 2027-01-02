@@ -2227,7 +2227,10 @@ class MuJoCoSpawner(Node):
             with open(dump, "w") as handle:
                 handle.write(world_mjcf)
             self.get_logger().info("MuJoCo scene written to " + dump)
-        self._model = mujoco.MjModel.from_xml_string(world_mjcf)
+        from robot_lab_mujoco.world_collision import compile_world
+        self._model, twins = compile_world(world_mjcf)
+        if twins:
+            self.get_logger().info("MuJoCo world mesh contact: %d box(es) use a convex twin" % twins)
         noslip_iterations = self.get_parameter('noslip_iterations').value
         if not -1 <= noslip_iterations <= 100:
             raise ValueError('noslip_iterations must be -1 (scene default) or between 0 and 100')

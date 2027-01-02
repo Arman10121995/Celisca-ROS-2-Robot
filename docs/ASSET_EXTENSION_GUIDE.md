@@ -299,6 +299,14 @@ keeps the authored slip friction and priority. Fleet Ward's MuJoCo export
 shows the SDF door at its initial pose. Live doors and lifts use their
 backend-specific infrastructure workflow.
 
+The MuJoCo bridge lets box shapes touch mesh worlds through a hidden convex
+twin (`world_collision.compile_world`); without it boxes pass through mesh
+floors and walls. A part about 2 cm thin still falls through a mesh floor, so
+lay it on a table or a plane. Use `compile_world` instead of
+`MjModel.from_xml_string` in new MuJoCo code that puts boxes in such a world.
+The native plant does not do this yet
+([measurement](status/evidence/mujoco-box-contact-2027-01-02/README.md)).
+
 1. Pin the source and record original/model-specific licenses. Download the
    complete include/mesh/texture closure on SSD. Detect unresolved resources,
    frame-relative poses, actors and unsupported plugins before conversion.
