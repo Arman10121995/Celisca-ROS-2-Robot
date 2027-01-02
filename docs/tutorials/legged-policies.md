@@ -529,6 +529,7 @@ Known limits:
 - Getting up can take several attempts, up to 22 s for the G1. In an offline
   simulation the Go2 also got up beside a wall, in a corner, beside a block, on stairs and on a slope,
   40 of 40 falls each. The G1 managed 37, 30, 32, 25 and 7 of 40, so do not count on it on a slope
+  of more than about 7 degrees
   ([results](../status/evidence/r52-get-up-obstacles-2027-01-02/README.md)). Live falls there are
   still to come.
 - B2 can slide back after it stops on a slope, mostly in Isaac. On flat ground it stands

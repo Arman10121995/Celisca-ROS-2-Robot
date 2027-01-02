@@ -440,7 +440,8 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   - Measured offline 2027-01-02, 40 falls each on open floor, beside a wall, in a corner, beside a block, on
     stairs and on a slope: the Go2 got up from all 240, the G1 from 40, 37, 30, 32, 25 and 7
     ([results](docs/status/evidence/r52-get-up-obstacles-2027-01-02/README.md)). Queued: 66 falls on the running
-    lab, and a small change to the G1's retry pose. Open: the G1 on slopes, which needs a policy trained there.
+    lab, and a small change to the G1's retry pose. Open: the G1 on slopes, which
+    needs a policy trained there; it stood up where it ended on up to 7 degrees (30 of 49) and hardly beyond (4 of 71).
 - **How to do it:**
   1. Train `push_recovery` and a get-up task with `legged-train`
      (`robot_lab_adapter/legged_training.py`, `ppo.py`) in MuJoCo, starting

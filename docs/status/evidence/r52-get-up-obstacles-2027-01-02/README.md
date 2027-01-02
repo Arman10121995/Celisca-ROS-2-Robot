@@ -64,6 +64,21 @@ On slopes the change does not help. The get-up policy was trained on a flat
 floor and leaves the trunk 0.1 to 0.2 m above the ground after every attempt.
 That needs training on slopes, not another hand-over.
 
+The robot slides or rolls while it tries, so it does not end where it fell. What
+decides is the grade where it ends (`grade.py`, all three rows of G1 slope falls
+together):
+
+| Grade at the end | G1 up |
+|---|---|
+| 0 to 4 degrees | 14 of 19 |
+| 4 to 7 | 16 of 30 |
+| 7 to 9 | 3 of 20 |
+| 9 to 11 | 1 of 17 |
+| 11 and more | 0 of 34 |
+
+So the G1 can be expected to get up on about 4 degrees, sometimes up to 7, and
+not beyond.
+
 `offline/` holds the line of every fall.
 
 ## On the running lab
