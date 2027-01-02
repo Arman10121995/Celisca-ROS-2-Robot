@@ -1,0 +1,53 @@
+{
+  "revision": "dbbbd5c17432d33efea4b329bf256fbac3c00492",
+  "trials": [
+    {
+      "robot": "lab_centipede",
+      "map": "gait_low_relief_room",
+      "spawn": null,
+      "simulator": "pybullet",
+      "terrain": true,
+      "acquisition": {
+        "run": "/workspace/molar/robot_lab_runtime/dec30/entry/pybullet_gait_low_relief_room/runs/9fe37dd090814542a678d841b75e80ff",
+        "success": false,
+        "reason": "Native terrain gait stopped: Insufficient actual terrain foot support for 80 ms; recovery budget exhausted",
+        "result": {
+          "path": "/workspace/molar/robot_lab_runtime/dec30/entry/pybullet_gait_low_relief_room/runs/9fe37dd090814542a678d841b75e80ff/extension-mission-result.json",
+          "sha256": "f17962925ba2b8cdc2087014fab017ed3da85d28b28d94c7e23149d74173ef9f"
+        },
+        "trace": {
+          "path": "/workspace/molar/robot_lab_runtime/dec30/entry/pybullet_gait_low_relief_room/runs/9fe37dd090814542a678d841b75e80ff/extension-trace.jsonl",
+          "sha256": "433c8da73b08345934665cc54f1d93c5d44a5139fae788e6e61d7ee7943b6cfd"
+        }
+      },
+      "report": {
+        "path": "/workspace/molar/robot_lab_runtime/dec30/entry/pybullet_gait_low_relief_room/report.json",
+        "sha256": "0481c1941036a90e7bdd22a444a298df1290cfc220f1b71f0e18cb21e8b8fb93"
+      }
+    },
+    {
+      "robot": "lab_centipede",
+      "map": "gait_rough_relief_room",
+      "spawn": null,
+      "simulator": "pybullet",
+      "terrain": true,
+      "acquisition": {
+        "run": "/workspace/molar/robot_lab_runtime/dec30/entry/pybullet_gait_rough_relief_room/runs/e9b24266e2ac48b39d33a9f86a775c71",
+        "success": false,
+        "reason": "Native terrain gait stopped: Insufficient actual terrain foot support for 80 ms; recovery budget exhausted",
+        "result": {
+          "path": "/workspace/molar/robot_lab_runtime/dec30/entry/pybullet_gait_rough_relief_room/runs/e9b24266e2ac48b39d33a9f86a775c71/extension-mission-result.json",
+          "sha256": "a125e8a03dd7df460b3c85b297f5b4c5745612d926e01e688d42faa594ee6fd5"
+        },
+        "trace": {
+          "path": "/workspace/molar/robot_lab_runtime/dec30/entry/pybullet_gait_rough_relief_room/runs/e9b24266e2ac48b39d33a9f86a775c71/extension-trace.jsonl",
+          "sha256": "4ea8e816b73b519b9de9e864472d2a68dcd1d453713a646a395286b3b0df15f4"
+        }
+      },
+      "report": {
+        "path": "/workspace/molar/robot_lab_runtime/dec30/entry/pybullet_gait_rough_relief_room/report.json",
+        "sha256": "12a1b0e7cb1095eee79464fda51bcd57218c8faccf8527eca70e8bd71ba33d38"
+      }
+    }
+  ]
+}

@@ -43,3 +43,27 @@ def test_static_bodies_do_not_touch_each_other(tmp_path):
         assert [hit[0] for hit in hits] == [wall, loose, robot]
     finally:
         p.disconnect(client)
+
+
+def test_compliant_foot_leaves_body_rigid_and_forces_instantaneous(tmp_path):
+    p = pytest.importorskip('pybullet')
+    path = tmp_path / 'r.urdf'
+    path.write_text(URDF)
+    client = p.connect(p.DIRECT)
+    try:
+        robot = p.loadURDF(str(path), [0, 0, .15])
+        config = dict(joints=['hip'], default=[0.], torque_limit=[5.],
+                      sole_contact=dict(stiffness_n_m=8000., damping_ns_m=90.))
+        body_material = p.getDynamicsInfo(robot, -1)[8:10]
+        plant = GaitPlant(p, robot, URDF, config, {'left': {'foot': 'leg'}})
+        assert p.getDynamicsInfo(robot, 0)[8:10] == pytest.approx((90., 8000.))
+        assert p.getDynamicsInfo(robot, -1)[8:10] == body_material
+        assert not plant.averaged
+        for probes in ({}, {'base': {'foot': 'trunk'}}):
+            with pytest.raises(ValueError, match='distinct foot probes'):
+                GaitPlant(p, robot, URDF, config, probes)
+        config['sole_contact']['damping_ns_m'] = float('nan')
+        with pytest.raises(ValueError, match='positive material'):
+            GaitPlant(p, robot, URDF, config, {'left': {'foot': 'leg'}})
+    finally:
+        p.disconnect(client)

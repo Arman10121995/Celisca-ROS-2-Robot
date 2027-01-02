@@ -40,6 +40,18 @@ class GaitPlant:
         if len(self.limits)!=count:raise ValueError('Complete source effort vector required')
         self.targets=self.defaults.copy();self.at=None;self.timeout=float(self.config.get('timeout_s',.5))
         self.foot_groups={self.links[probe['foot']]:name for name,probe in self.probes.items()}
+        # Apply the sole material to probed feet only. Keep the body
+        # rigid and measure the actual contact forces at every publication.
+        if 'sole_contact' in self.config:
+            sole = self.config['sole_contact']
+            stiffness, damping = sole['stiffness_n_m'], sole['damping_ns_m']
+            if (not self.foot_groups or len(self.foot_groups) != len(self.probes)
+                    or -1 in self.foot_groups or contacts
+                    or not all(type(v) in (float, int) and math.isfinite(v) and v > 0
+                               for v in (stiffness, damping))):
+                raise ValueError('Compliant soles require distinct foot probes and positive material values')
+            for index in self.foot_groups:
+                sdk.changeDynamics(robot, index, contactStiffness=stiffness, contactDamping=damping)
         # Named contact groups by URDF collision name, as the MuJoCo plant
         # takes them (gait_contact_config). The passive-wheel snake has no
         # foot probes; its odometry needs each wheel's rolling contact.

@@ -186,3 +186,16 @@ and within 10 cm and 10 degrees of the dock. Final truth was at most
 Counts use the launch log's “trying to free itself” messages. None needed
 a fourth recovery. This measures mission repeatability without establishing
 whether the previous run 2 would have recovered under the new budget.
+
+### January 2 centipede entry
+
+[Both PyBullet acquisitions](entry-jan02.json) exhausted recovery and
+stopped on the 80 ms support guard after the half-cycle entry change.
+Neither reached navigation. In low relief the recorded state went from
+six supporting feet at 3.554 simulated seconds to four at 4.019 and one
+during recovery at 4.331. The 25 preflight tests passed.
+
+The next trial models compliant contact at the twelve foot spheres only
+on those two PyBullet maps. The assumed stiffness is 8,000 N/m and the
+damping is 90 N·s/m. The flat fixture, joint limits, tilt and body checks,
+instantaneous force readings and recovery budget are unchanged.

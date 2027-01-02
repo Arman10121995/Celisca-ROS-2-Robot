@@ -78,15 +78,21 @@ def setup(context):
     # Optional bounded world-frame force pulse on the base (MuJoCo spawner;
     # R10.6 push recovery, 2026-11-20). 0 N disables it.
     args.update({'perturbation_'+key:value('perturbation_'+key) for key in ('force_n','start_s','duration_s','axis')})
+    pd = model.pd_config()
+    if (backend == 'pybullet' and name == 'lab_centipede'
+            and selected in ('gait_low_relief_room', 'gait_rough_relief_room')):
+        # Experimental compliant soles for the two relief fixtures. At
+        # six supporting feet the 8.16 kg model compresses each by 1.67 mm.
+        pd['sole_contact'] = dict(stiffness_n_m=8000., damping_ns_m=90.)
     if backend in ('pybullet','isaac'):
         args=dict(model=str(description),robot_name=name,gui=value('gui'),world_name=gz['world_name'],world_path=source_world,
-            hold_position='false',joint_pd_config=json.dumps(model.pd_config()),gait_probe_config=json.dumps(probes),
+            hold_position='false',joint_pd_config=json.dumps(pd),gait_probe_config=json.dumps(probes),
             gait_floor_reference=floor_reference,physics_rate=value('physics_rate').strip() or ('250.' if backend=='isaac' else '1000.'),**{'spawn_'+key:str(item) for key,item in pose.items()},
             **({'gait_contact_config':json.dumps(contacts)} if backend=='pybullet' and not probes else {}),
             **({'sensor_config':args['sensor_config']} if 'sensor_config' in args else {}))
     manifest=dict(robot=name,map=selected,backend=backend,world_xml=explicit_mjcf,spawn=pose,
                   task=task,sensor_kit=task!='gait',
-                  description=str(description),config=str(config),pd=model.pd_config(),contacts=contacts,
+                  description=str(description),config=str(config),pd=pd,contacts=contacts,
                   scope='Experimental exact-geometry gait with actual contact/tilt guards; independent estimation/SLAM/navigation pending')
     (folder/'session.json').write_text(json.dumps(manifest,indent=2)+'\n');print('[robot_lab gait] '+str(folder/'session.json'))
     # Reviewed installed occupancy maps use selected-world coordinates.
