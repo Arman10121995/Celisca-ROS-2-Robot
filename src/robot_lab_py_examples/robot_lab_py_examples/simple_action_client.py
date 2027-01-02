@@ -1,14 +1,14 @@
 import rclpy
-from rclpy.node import Node
 from rclpy.action import ActionClient
+from rclpy.node import Node
 from robot_lab_msgs.action import Fibonacci
 
 
 class SimpleActionClient(Node):
 
     def __init__(self):
-        super().__init__("simple_action_client")
-        self.action_client = ActionClient(self, Fibonacci, "fibonacci")
+        super().__init__('simple_action_client')
+        self.action_client = ActionClient(self, Fibonacci, 'fibonacci')
         self.goal = Fibonacci.Goal()
         self.goal.order = 10
 

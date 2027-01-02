@@ -47,7 +47,7 @@ class IsaacRuntimeShutdownTests(unittest.TestCase):
         from robot_lab_isaac.isaac_spawner import IsaacSpawner
 
         node = Mock(_fifo_path='runtime.fifo', _proc=None, _lock=threading.RLock(),
-                    _stopping=False)
+                    _stopping=False, _source_names={})
         node.context.ok.return_value = True
         node._unlink_fifo.side_effect = lambda: IsaacSpawner._unlink_fifo(node)
         first = '{"event":"rgbd","id":1}\n'

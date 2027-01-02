@@ -7,12 +7,12 @@ class LidarSubscriber(Node):
     """Log the first received laser scan and then exit."""
 
     def __init__(self):
-        super().__init__("lidar_subscriber")
+        super().__init__('lidar_subscriber')
         self.sub_ = self.create_subscription(LaserScan, '/scan', self.scan_callback, 10)
 
     def scan_callback(self, msg):
-        self.get_logger().info("I heard: %s" % msg.ranges)
-        self.get_logger().info(f"First value: {msg.ranges[0]}")
+        self.get_logger().info('I heard: %s' % msg.ranges)
+        self.get_logger().info(f'First value: {msg.ranges[0]}')
         raise SystemExit
 
 
@@ -23,7 +23,7 @@ def main():
     try:
         rclpy.spin(node)
     except (SystemExit, KeyboardInterrupt):
-        node.get_logger().info("Shutting down after receiving first scan.")
+        node.get_logger().info('Shutting down after receiving first scan.')
 
     # Clean up (crucial for finishing the process)
     node.destroy_node()

@@ -59,8 +59,9 @@ def _swing_after_pinch(settings):
 
     The third value describes the grip at the end, for the message of a failed test.
     """
-    bullet = pytest.importorskip('pybullet')
-    client = bullet.connect(bullet.DIRECT)
+    direct = pytest.importorskip('pybullet').DIRECT
+    # Every call goes to this world, also when another test left a client open.
+    bullet = pytest.importorskip('pybullet_utils.bullet_client').BulletClient(direct)
     try:
         bullet.setTimeStep(1. / 240.)
         # Round pads: tilted or curved fingertips touch at one point, where only torsional friction resists turning.
@@ -90,7 +91,7 @@ def _swing_after_pinch(settings):
                 'contacts_point_m_force_n': [(c[3], c[5], c[9]) for c in bullet.getContactPoints(gripper, bar)]}
         return position[2] - 1., abs(bullet.getEulerFromQuaternion(orientation)[1]), grip
     finally:
-        bullet.disconnect(client)
+        bullet.disconnect()
 
 
 def test_grip_torsion_stops_a_part_swinging_about_the_closing_axis():

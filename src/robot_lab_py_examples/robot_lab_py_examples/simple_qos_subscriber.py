@@ -1,6 +1,6 @@
 import rclpy
 from rclpy.node import Node
-from rclpy.qos import QoSProfile, QoSDurabilityPolicy, QoSReliabilityPolicy
+from rclpy.qos import QoSDurabilityPolicy, QoSProfile, QoSReliabilityPolicy
 from std_msgs.msg import String
 
 
@@ -27,7 +27,7 @@ class SimpleQosSubscriber(Node):
             self.qos_profile_sub.reliability = QoSReliabilityPolicy.SYSTEM_DEFAULT
             self.get_logger().info('[Reliability] : System Default')
         else:
-            self.get_logger().error('Selected Reliability QoS: %s doesn\'t exist!' % reliability)
+            self.get_logger().error("Selected Reliability QoS: %s doesn't exist!" % reliability)
             return
 
         if durability == 'volatile':
@@ -40,7 +40,7 @@ class SimpleQosSubscriber(Node):
             self.qos_profile_sub.durability = QoSDurabilityPolicy.SYSTEM_DEFAULT
             self.get_logger().info('[Durability] : System Default')
         else:
-            self.get_logger().error('Selected Durability QoS: %s doesn\'t exist!' % durability)
+            self.get_logger().error("Selected Durability QoS: %s doesn't exist!" % durability)
             return
 
         self.sub = self.create_subscription(

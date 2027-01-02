@@ -7,10 +7,10 @@ class SimpleSubscriber(Node):
     """Log messages published on the tutorial ``chatter`` topic."""
 
     def __init__(self):
-        super().__init__("simple_subscriber")
+        super().__init__('simple_subscriber')
         self.subscription = self.create_subscription(
             String,
-            "chatter",
+            'chatter',
             self.listener_callback,
             10,
         )

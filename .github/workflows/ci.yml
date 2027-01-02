@@ -71,6 +71,13 @@ jobs:
           colcon build --symlink-install --packages-skip orbslam3 \
             --event-handlers console_direct+
 
+      - name: Choose a writable runtime folder
+        # The default, /workspace/molar/robot_lab_runtime, is the lab host's.
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/robot_lab_runtime"
+          echo "ROBOT_LAB_RUNTIME_ROOT=$RUNNER_TEMP/robot_lab_runtime" >> "$GITHUB_ENV"
+
       - name: Fast tier (unit/numerical/config; no ROS graph needed)
         shell: bash
         run: |

@@ -1,21 +1,22 @@
-import rclpy
-from rclpy.node import Node
-from rclpy.action import ActionServer
-from robot_lab_msgs.action import Fibonacci
 import time
+
+import rclpy
+from rclpy.action import ActionServer
+from rclpy.node import Node
+from robot_lab_msgs.action import Fibonacci
 
 
 class SimpleActionServer(Node):
     def __init__(self):
-        super().__init__("simple_action_server")
-        self.get_logger().info("Starting the Server")
+        super().__init__('simple_action_server')
+        self.get_logger().info('Starting the Server')
         self.action_server = ActionServer(
-            self, Fibonacci, "fibonacci", self.goalCallback
+            self, Fibonacci, 'fibonacci', self.goalCallback
         )
 
     def goalCallback(self, goal_handle):
         self.get_logger().info(
-            "Received goal request with order %d" % goal_handle.request.order
+            'Received goal request with order %d' % goal_handle.request.order
         )
 
         feedback_msg = Fibonacci.Feedback()
@@ -26,7 +27,7 @@ class SimpleActionServer(Node):
                 feedback_msg.partial_sequence[i] + feedback_msg.partial_sequence[i - 1]
             )
             self.get_logger().info(
-                "Feedback: {0}".format(feedback_msg.partial_sequence)
+                'Feedback: {0}'.format(feedback_msg.partial_sequence)
             )
             goal_handle.publish_feedback(feedback_msg)
             time.sleep(1)
@@ -44,5 +45,5 @@ def main(args=None):
     rclpy.spin(simple_action_server)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

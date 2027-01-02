@@ -1,4 +1,5 @@
 import sys
+
 import rclpy
 from rclpy.node import Node
 from robot_lab_msgs.srv import AddTwoInts
@@ -7,11 +8,11 @@ from robot_lab_msgs.srv import AddTwoInts
 class SimpleServiceClient(Node):
 
     def __init__(self, a, b):
-        super().__init__("simple_service_client")
-        self.client_ = self.create_client(AddTwoInts, "add_two_ints")
+        super().__init__('simple_service_client')
+        self.client_ = self.create_client(AddTwoInts, 'add_two_ints')
 
         while not self.client_.wait_for_service(timeout_sec=1.0):
-            self.get_logger().info("service not available, waiting again...")
+            self.get_logger().info('service not available, waiting again...')
 
         self.req_ = AddTwoInts.Request()
         self.req_.a = a
@@ -27,7 +28,7 @@ def main():
     rclpy.init()
 
     if len(sys.argv) != 3:
-        print("Wrong number of arguments! Usage: simple_service_client A B")
+        print('Wrong number of arguments! Usage: simple_service_client A B')
         return -1
 
     simple_service_client = SimpleServiceClient(int(sys.argv[1]), int(sys.argv[2]))

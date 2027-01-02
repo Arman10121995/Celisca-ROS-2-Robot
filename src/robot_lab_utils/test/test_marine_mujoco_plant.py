@@ -68,7 +68,7 @@ def test_thrust_commands_are_clipped_to_source_bounds(urdf):
 def test_spawn_yaw_is_in_radians_and_pybullet_integrates_the_same_wrench(urdf):
     import math
     from robot_lab_utils.marine_pybullet_plant import MarinePyBulletPlant
-    pytest.importorskip('pybullet')
+    pybullet = pytest.importorskip('pybullet')
     def yaw(q):
         x, y, z, w = q
         return math.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z))
@@ -84,5 +84,6 @@ def test_spawn_yaw_is_in_radians_and_pybullet_integrates_the_same_wrench(urdf):
             plant.step(1.)
         position, quaternion = plant.pose()
         results.append((position, yaw(quaternion)))
+    pybullet.disconnect(plant.client)
     (mj_position, mj_yaw), (pb_position, pb_yaw) = results
     assert np.linalg.norm(mj_position - pb_position) < .15 and abs(mj_yaw - pb_yaw) < .05

@@ -53,6 +53,9 @@ Every `test_*.py` file belongs in a tier (2027-01-02):
   `file::test`.
 - Tests that need a display, the meshes or files under `/workspace` must skip
   when these are missing. GitHub's checkout has none of them.
+- Code under test writes to `$ROBOT_LAB_RUNTIME_ROOT`. Its default is the lab
+  host's `/workspace/molar/robot_lab_runtime`; on another host, set it to a
+  writable folder first, as the workflow does.
 - Two files in one tier must not have the same name; pytest cannot load both.
 
 `scripts/test_test_tiers.py` checks that every file is listed and that the

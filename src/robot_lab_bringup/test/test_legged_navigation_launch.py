@@ -202,6 +202,9 @@ def test_robots_that_cannot_turn_on_the_spot_plan_forward_arcs(robot, simulator,
     ('unitree_go2', 'generated_hills_legged', 'auto', 'forward_arc'), ('unitree_a1', 'generated_hills_legged', 'auto', 'forward_arc'),
     ('unitree_go2', 'generated_hills_legged', 'true', 'diff'), ('unitree_a1', 'nav_obstacle', 'auto', 'diff')])
 def test_legged_robots_plan_with_their_body_on_generated_terrain(robot, map_name, override, model):
+    runtime = os.environ.get('ROBOT_LAB_RUNTIME_ROOT', '/workspace/molar/robot_lab_runtime')
+    if map_name.startswith('generated_') and not os.path.isdir(os.path.join(runtime, 'terrain', map_name)):
+        pytest.skip(f'{map_name} is not generated on this host')
     from launch.actions import IncludeLaunchDescription
     context, actions = _build(robot_model=robot, simulator='mujoco', mode='nav', map_name=map_name, spin_in_place=override)
     navigation = [a for a in _walk(actions) if isinstance(a, IncludeLaunchDescription) and _text(
