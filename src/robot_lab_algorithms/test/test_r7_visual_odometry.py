@@ -86,7 +86,7 @@ class VisualOdometryTests(unittest.TestCase):
                     pose, stats = odometry.step(gray, depth)
                 error = np.linalg.inv(truth[-1]) @ pose
                 errors[detector] = np.linalg.norm(error[:3, 3])
-                self.assertEqual(odometry.lost, 0)
+                self.assertEqual(odometry.lost, 0, 'OpenCV ' + cv2.__version__)
                 # Over 0.30 m and 15 deg.  FAST corners on this blurred-noise
                 # texture localize worst: ORB ends 1-7 cm off on such paths,
                 # the others within 1.5 cm (2026-10-15).

@@ -256,7 +256,7 @@ INTEGRATION_TESTS=(
   "$BRG_TEST/test_gazebo_physics_world.py::test_two_sided_staging_turns_a_wall_face_to_every_free_cell"
   "$BRG_TEST/test_gazebo_physics_world.py::test_vacuum_wall_bases_cover_the_furnished_room_without_editing_the_original"
   "$ADP_TEST/test_r5_2_legged_policy.py::test_mujoco_applies_the_gains_that_come_with_the_targets"
-  "$ADP_TEST/test_legged_training.py::test_the_training_floor_collides_when_the_native_default_does_not"
+  "$ADP_TEST/test_legged_training_floor.py"
   "scripts/test_arm_pick_place_check.py"
   "scripts/test_screen_urdf_arm.py"
   "scripts/test_sim_nav_mission_fall.py"

@@ -36,7 +36,8 @@ def _drop(shapes):
         p.disconnect(client)
 
 
-def test_concave_mesh_body_straddles_a_post_with_its_parts(tmp_path):
+def test_concave_mesh_body_straddles_a_post_with_its_parts(tmp_path, monkeypatch):
+    monkeypatch.setenv('ROBOT_LAB_RUNTIME_ROOT', str(tmp_path / 'unused'))
     shutil.copy(os.path.join(_ARCH, 'arch_foot.obj'), tmp_path)
     for part in os.listdir(_ARCH):
         if part.startswith('arch_foot-') and part.endswith('.obj'):
@@ -47,6 +48,7 @@ def test_concave_mesh_body_straddles_a_post_with_its_parts(tmp_path):
                  orientation=[1., 0., 0., 0.], size=[0., 0., 0.])
     parts = _mesh_parts([shape], str(world))
     assert len(parts) >= 3 and all(part['mesh'] != shape['mesh'] for part in parts)
+    assert not (tmp_path / 'unused').exists()                     # stored parts need no cache folder
     assert _drop(parts) == pytest.approx(.010, abs=.003)          # on the floor, the post inside the notch
     assert _drop([shape]) > .015                                  # one hull rests on the post
 

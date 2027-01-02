@@ -88,6 +88,11 @@ def test_compiled_plant_preserves_source_link_masses(source):
     import mujoco
     from robot_lab_mujoco.mujoco_spawner import _build_mjcf_from_urdf,_FALLBACK_MJCF
     name,description,model=source
+    for mesh in ET.fromstring(description).iter('mesh'):
+        path=ROOT/'src'/mesh.get('filename').replace('package://','')
+        with path.open('rb') as stream:
+            if stream.read(7)==b'version':
+                pytest.skip(f'{path.name} is a Git LFS pointer in this checkout')
     xml=_build_mjcf_from_urdf(description,{'robot_lab_robots':str(ROOT/'src/robot_lab_robots')},robot_name=name)
     assert xml!=_FALLBACK_MJCF
     plant=mujoco.MjModel.from_xml_string(xml)

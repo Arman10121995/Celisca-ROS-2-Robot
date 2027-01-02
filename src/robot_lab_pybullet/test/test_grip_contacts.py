@@ -55,7 +55,10 @@ def test_force_reader_distinguishes_pad_points_from_the_same_links_hull(tmp_path
 
 
 def _swing_after_pinch(settings):
-    """Pinch a bar 3 cm beside its centre of mass and return how far it turns about the closing axis."""
+    """Pinch a bar 3 cm beside its centre of mass and return how far it drops and turns about the closing axis.
+
+    The third value describes the grip at the end, for the message of a failed test.
+    """
     bullet = pytest.importorskip('pybullet')
     client = bullet.connect(bullet.DIRECT)
     try:
@@ -83,16 +86,18 @@ def _swing_after_pinch(settings):
             for _ in range(240):
                 bullet.stepSimulation()
         position, orientation = bullet.getBasePositionAndOrientation(bar)
-        return position[2] - 1., abs(bullet.getEulerFromQuaternion(orientation)[1])
+        grip = {'bar_m': position, 'pad_travel_m': [bullet.getJointState(gripper, link)[0] for link in (0, 1)],
+                'contacts_point_m_force_n': [(c[3], c[5], c[9]) for c in bullet.getContactPoints(gripper, bar)]}
+        return position[2] - 1., abs(bullet.getEulerFromQuaternion(orientation)[1]), grip
     finally:
         bullet.disconnect(client)
 
 
 def test_grip_torsion_stops_a_part_swinging_about_the_closing_axis():
-    _, free = _swing_after_pinch(None)
-    drop, held = _swing_after_pinch({'links': ['left', 'right'], 'torsion': .005})
-    assert free > .3
-    assert held < .05 and abs(drop) < .003
+    _, free, free_grip = _swing_after_pinch(None)
+    drop, held, held_grip = _swing_after_pinch({'links': ['left', 'right'], 'torsion': .005})
+    assert free > .3, free_grip
+    assert held < .05 and abs(drop) < .003, held_grip
 
 
 @pytest.mark.parametrize('settings', [

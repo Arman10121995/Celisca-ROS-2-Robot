@@ -20,6 +20,7 @@ def convex_parts(shape, asset_dir, source_dir=None):
     """Paths of convex part OBJs (scaled, mesh frame) for a non-convex mesh shape, or None if convex.
 
     Parts already beside the source world (checked in) are reused, so ``--check`` needs no CoACD.
+    *asset_dir* is created when new parts are written to it.
     """
     path = shape["mesh"]
     if os.path.splitext(path)[1].lower() not in (".obj", ".stl"):
@@ -31,7 +32,7 @@ def convex_parts(shape, asset_dir, source_dir=None):
     stem = os.path.splitext(os.path.basename(path))[0]
     stem = "".join(c if c.isalnum() or c in "_-" else "_" for c in stem) or "mesh"
     prefix = "%s-%s-hull" % (stem, hashlib.sha1(key.encode("utf-8")).hexdigest()[:8])
-    for directory in dict.fromkeys(d for d in (source_dir, asset_dir) if d):
+    for directory in dict.fromkeys(d for d in (source_dir, asset_dir) if d and os.path.isdir(d)):
         existing = [f for f in os.listdir(directory) if f.startswith(prefix) and f.endswith(".obj")]
         if existing:
             existing.sort(key=lambda f: int(f[len(prefix):-4]))
@@ -48,6 +49,7 @@ def convex_parts(shape, asset_dir, source_dir=None):
     coacd.set_log_level("error")
     parts = coacd.run_coacd(coacd.Mesh(np.asarray(mesh.vertices, dtype=float), np.asarray(mesh.faces)),
                             threshold=CONVEX_THRESHOLD, seed=CONVEX_SEED, max_convex_hull=-1)
+    os.makedirs(asset_dir, exist_ok=True)
     paths = []
     for index, (vertices, faces) in enumerate(parts):
         target = os.path.join(asset_dir, "%s%d.obj" % (prefix, index))

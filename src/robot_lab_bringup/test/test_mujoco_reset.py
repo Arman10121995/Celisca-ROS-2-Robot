@@ -26,6 +26,9 @@ pytestmark = pytest.mark.integration
 
 @pytest.fixture
 def node():
+    with open(share("robot_lab_robots") + "/description_common/meshes/oakd_pro.stl", "rb") as mesh:
+        if mesh.read(7) == b"version":
+            pytest.skip("the robot's meshes are Git LFS pointers in this checkout")
     rclpy.init(args=[
         "--ros-args", "-p", "gui:=false", "-p", "camera_rate:=0.0",
         "-p", "spawn_x:=1.0", "-p", "spawn_y:=-0.5",

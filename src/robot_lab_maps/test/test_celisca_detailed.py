@@ -2,6 +2,7 @@
 import importlib.util
 import hashlib
 import json
+import re
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -15,6 +16,17 @@ MAPS = ROOT / 'src/robot_lab_maps/maps'
 spec = importlib.util.spec_from_file_location('provision_celisca_detailed', ROOT / 'scripts/provision_celisca_detailed.py')
 provision = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(provision)
+
+
+def lfs_pointer(path):
+    """SHA-256 in a Git LFS pointer, which GitHub's checkout has in place of a mesh, or None."""
+    with open(path, 'rb') as stream:
+        pointer = re.match(rb'version https://git-lfs\S+\noid sha256:(\w+)', stream.read(200))
+    return pointer and pointer[1].decode()
+
+
+def content_digest(path):
+    return lfs_pointer(path) or provision.digest(path)
 
 
 def test_explicit_nested_gltf_frames_and_reflection_winding():
@@ -60,7 +72,7 @@ def test_detailed_worlds_keep_unit_source_collision_and_no_added_slab(floor):
     assert root.find('.//collision/geometry/mesh/uri').text.endswith('/' + provision.NATIVE_COLLISION)
     assert root.find('.//visual/geometry/mesh/uri').text.endswith('/z_up_visual_v1/visual_full.dae')
     for relative, digest in record['copied_adapter_sha256'].items():
-        assert provision.digest(target / relative) == digest
+        assert content_digest(target / relative) == digest
     # November 11 source pins include the photo-refined charger assemblies:
     # two stations on F1, one on F2. The older 96-part model is historical.
     assert record['source_manifest']['detailParts'] == {1: 148, 2: 122}[floor]
@@ -74,6 +86,8 @@ def test_native_collision_normals_preserve_every_source_triangle_and_winding(flo
     source = target / 'adapters/meshes/collision.obj'
     record = json.loads((target / 'PROVENANCE.json').read_text())['native_collision']
     native = target / record['path']
+    if lfs_pointer(native):
+        pytest.skip(f'{native.name} is a Git LFS pointer in this checkout')
     # Read the STL independently: no mesh loader may weld, sort or repair faces.
     rows = [line.split() for line in native.read_text().splitlines()]
     triangles = np.array([[float(value) for value in row[1:]]

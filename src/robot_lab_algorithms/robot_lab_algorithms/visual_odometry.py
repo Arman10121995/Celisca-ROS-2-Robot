@@ -153,12 +153,17 @@ class RgbdOdometry:
         stats['matches'] = len(pairs)
         motion = None
         if len(pairs) >= self.min_inliers:
+            space, image = key_xyz[pairs[:, 0]], points[pairs[:, 1]]
+            # EPnP plus a refinement on the inliers: the default solver refines from its own first
+            # guess, which Ubuntu's OpenCV 4.5.4 often puts metres away or behind the camera.
             found, rvec, tvec, inliers = cv2.solvePnPRansac(
-                key_xyz[pairs[:, 0]], points[pairs[:, 1]], self.camera_matrix, None,
-                iterationsCount=200, reprojectionError=self.reprojection_px, confidence=0.999)
+                space, image, self.camera_matrix, None, iterationsCount=200,
+                reprojectionError=self.reprojection_px, confidence=0.999, flags=cv2.SOLVEPNP_EPNP)
             count = 0 if inliers is None else len(inliers)
             stats['inliers'] = count
             if found and count >= self.min_inliers:
+                kept = inliers.ravel()
+                rvec, tvec = cv2.solvePnPRefineLM(space[kept], image[kept], self.camera_matrix, None, rvec, tvec)
                 rotation, _ = cv2.Rodrigues(rvec)
                 current_from_key = np.eye(4)
                 current_from_key[:3, :3], current_from_key[:3, 3] = rotation, tvec.ravel()

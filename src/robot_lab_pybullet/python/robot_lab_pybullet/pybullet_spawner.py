@@ -333,7 +333,6 @@ def _mesh_parts(shapes, world_path):
         if shape["type"] != "mesh":
             result.append(shape)
             continue
-        os.makedirs(cache, exist_ok=True)
         parts = convex_parts(shape, cache, os.path.dirname(os.path.abspath(world_path)))
         result.extend([dict(shape, mesh=part, scale=[1., 1., 1.]) for part in parts] if parts else [shape])
     return result

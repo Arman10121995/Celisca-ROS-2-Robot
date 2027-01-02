@@ -1434,7 +1434,6 @@ class IsaacSpawner(Node):
                     shapes.append(shape)
                     continue
                 import trimesh
-                os.makedirs(cache, exist_ok=True)
                 parts = convex_parts(shape, cache, os.path.dirname(os.path.abspath(world_path)))
                 for part, scale in ([(p, [1., 1., 1.]) for p in parts] if parts else [(shape['mesh'], shape['scale'])]):
                     mesh = trimesh.load(part, force='mesh', process=False)

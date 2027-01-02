@@ -15,6 +15,8 @@ from robot_lab_utils import camera_model  # noqa: E402
 
 _WORLD = os.path.join(os.path.dirname(__file__), '..', '..', 'robot_lab_maps', 'maps', 'calibration_room', 'worlds',
                       'calibration_room.world')
+_BOARD = os.path.join(os.path.dirname(__file__), '..', '..', 'robot_lab_models', 'models',
+                      'robot_lab_calibration_board', 'meshes', 'board.dae')
 
 
 class _Log:
@@ -37,6 +39,9 @@ def _speckle(client):
 
 def test_boards_are_drawn_once_in_the_mirror_world():
     pytest.importorskip('ament_index_python')
+    with open(_BOARD, 'rb') as mesh:
+        if mesh.read(7) == b'version':
+            pytest.skip('the board mesh is a Git LFS pointer in this checkout')
     physics, mirror = p.connect(p.DIRECT), p.connect(p.DIRECT)
     if physics != 0:
         pytest.skip('the physics client is not client 0 in this process')
