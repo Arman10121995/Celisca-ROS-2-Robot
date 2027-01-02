@@ -1651,7 +1651,9 @@ accounts for terrain fixtures without saved 2D maps. Details and evidence are in
   loss of a member and the loss of the operator
   ([rules](docs/status/evidence/v7-aerial-swarm-2027-01-02/README.md)).
 - **Remaining implementation:**
-  - the −inf lidar sector in RGB-D-off sessions (keep RGB-D on).
+  - the −inf lidar sector in RGB-D-off sessions (keep RGB-D on). A probe with
+    11 variants of one Bumperbot is queued to find the cause
+    ([rules](docs/status/evidence/r103-lidar-sector-2027-01-02/README.md)).
 - **How to do it:** compare with ROS2swarm behaviours (see the
   [extension guide](docs/NEXT_EXTENSION_GUIDE.md)). Keep per-FCU IDs, ports,
   leases and frames. Settle on FCU time; watchdogs use wall time.
