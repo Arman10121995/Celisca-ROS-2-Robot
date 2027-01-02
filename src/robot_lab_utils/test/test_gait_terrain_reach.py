@@ -121,7 +121,7 @@ def test_centipede_blends_seated_feet_and_spine_only_at_entry():
     folder = ROBOTS / 'lab_centipede'
     model = GaitModel(load_description(folder/'urdf/lab_centipede.urdf'), folder/'config/gait.yaml')
     seated = model.initial.copy()
-    seated[model.indices['leg_l1'][1]] += .01
+    seated[model.indices['leg_l1'].start + 1] += .01
     terrain = {n: dict(offset=-.001, swing_extra=.002) for n in model.home}
     args = (.11, [.02, 0., .02], seated, 'wave')
     normal, _, stance = model.targets(*args, terrain=terrain)
