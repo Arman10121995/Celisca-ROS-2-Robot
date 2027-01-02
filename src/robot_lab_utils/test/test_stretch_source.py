@@ -53,8 +53,9 @@ def test_contract_couples_telescope_and_fingers(tmp_path):
         joint_arm_l2='joint_arm_l3', joint_arm_l1='joint_arm_l3', joint_arm_l0='joint_arm_l3',
         joint_gripper_finger_left='joint_gripper_finger_right')
     assert contract.joints['joint_arm_l0']['upper'] == .13
-    # The zero pose points the gripper out beside the base; the plants spawn the stow posture.
-    assert contract.spawn_positions == stretch_source.HOME
+    # The zero pose points the gripper out beside the base; the plants spawn the stow posture,
+    # with the telescope's followers where its master puts them.
+    assert contract.spawn_positions == dict(stretch_source.HOME, joint_arm_l2=0., joint_arm_l1=0., joint_arm_l0=0.)
     assert articulation['base_motion_limits'] == [.025, .1]
     assert contract.grip_squeeze == .012
     assert drive['wheel_separation'] == .3153 and math.isclose(drive['pybullet_expected_mass_kg'], 24.7894446, abs_tol=1e-6)

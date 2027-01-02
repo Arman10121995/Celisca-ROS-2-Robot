@@ -58,6 +58,9 @@ All algorithm categories now have comprehensive tutorial documentation with:
 ### ✅ Verification Infrastructure - **COMPLETED**
 
 #### Verification Scripts Created
+_January 2, 2027: these scripts were removed. They had not run since they moved into `scripts/`. The same checks run
+in the test tiers: `test_algorithm_dispatch.py`, `test_r7_perception_algorithms.py` and `test_p5_algorithm_breadth.py`._
+
 1. **`verify_r7_algorithms_simple.py`** - Verifies dispatch configuration compliance
 2. **`test_algorithm_dispatch_simple.py`** - Unit tests for algorithm dispatch validation
 3. **`test_r7_algorithms_instantiation.py`** - Tests algorithm class instantiation

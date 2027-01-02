@@ -39,7 +39,24 @@ Three unchanged ROS-import contracts moved from fast into the sourced
 integration manifest after the recorded `dc39922` CI failure. The numerical
 assertions and required CI failure conditions remain. The current workflow
 builds the core workspace, excluding optional `orbslam3`, then runs all three
-required tiers and registry validation.
+required tiers and registry validation. Each of these steps runs even if an
+earlier one failed, so one run shows every failure.
+
+Every `test_*.py` file belongs in a tier (2027-01-02):
+
+- It goes into `fast` if all its tests run and pass on plain Python, without
+  ROS or a built workspace.
+- Otherwise it goes into `physics` if it steps MuJoCo or PyBullet, and into
+  `integration` if it does not.
+- A few tests of a fast file may need ROS. Mark those with
+  `@pytest.mark.integration` and list each one in `INTEGRATION_TESTS` as
+  `file::test`.
+- Tests that need a display, the meshes or files under `/workspace` must skip
+  when these are missing. GitHub's checkout has none of them.
+- Two files in one tier must not have the same name; pytest cannot load both.
+
+`scripts/test_test_tiers.py` checks that every file is listed and that the
+names differ.
 
 ## Run
 

@@ -1,5 +1,9 @@
 # Current Robot Lab status
 
+January 2 Claude: **V13 every test file but one is now in a tier that GitHub runs.** 196 files had been in none. A test fails if a new
+file is left out. The one still out needs the MuJoCo worlds regenerated, which is queued. A failing step no longer stops the later ones. The fast tests pass on GitHub again. One
+physics test failed there and is corrected; the results of these files on GitHub are pending ([rules](../TESTING.md#tiers)).
+
 January 2 Claude: **R12 MuJoCo and Isaac now publish exact clock stamps**, as PyBullet does since January 1. They had cut the last
 nanosecond off about a third of them. Fifteen tasks were run once each with the change, from navigation on four robots to arm, shore
 and underwater work, and all passed ([results](evidence/r12-other-clocks-2027-01-01/README.md)).

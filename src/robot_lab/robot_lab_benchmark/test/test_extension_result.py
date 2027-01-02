@@ -12,6 +12,12 @@ from robot_lab_benchmark.extension_contract import RESULT_SCHEMA, CONTRACTS
 from robot_lab_benchmark.workload_contract import validate_workload, read_result
 
 
+def _require_ssd(path):
+    """inspect_map accepts only files of the lab's SSD; elsewhere there is nothing to test."""
+    if not str(path).startswith('/workspace/'):
+        pytest.skip('needs a temporary folder below /workspace/')
+
+
 def _make_spec(workflow='gait', task='navigation', **extra):
     doc = dict(schema='robot_lab.extension_workload.v1',
         workflow=workflow, task=task, truth_coordinates='selected_world')
@@ -157,6 +163,7 @@ def test_endpoint_outside_tolerance_rejected(tmp_path):
 
 
 def test_inspect_map_database_requires_nodes(tmp_path):
+    _require_ssd(tmp_path)
     from robot_lab_benchmark.extension_result import inspect_map
     db = tmp_path / 'empty.db'
     with sqlite3.connect(db) as conn:
@@ -166,6 +173,7 @@ def test_inspect_map_database_requires_nodes(tmp_path):
 
 
 def test_inspect_map_occupancy_requires_known_cells(tmp_path):
+    _require_ssd(tmp_path)
     from robot_lab_benchmark.extension_result import inspect_map
     import numpy as np
     from PIL import Image

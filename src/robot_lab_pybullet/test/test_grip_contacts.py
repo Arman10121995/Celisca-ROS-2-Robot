@@ -59,7 +59,6 @@ def _swing_after_pinch(settings):
     bullet = pytest.importorskip('pybullet')
     client = bullet.connect(bullet.DIRECT)
     try:
-        bullet.setGravity(0., 0., -9.81)
         bullet.setTimeStep(1. / 240.)
         # Round pads: tilted or curved fingertips touch at one point, where only torsional friction resists turning.
         pad = bullet.createCollisionShape(bullet.GEOM_SPHERE, radius=.01)
@@ -78,8 +77,11 @@ def _swing_after_pinch(settings):
         bar = bullet.createMultiBody(
             .1, bullet.createCollisionShape(bullet.GEOM_BOX, halfExtents=(.06, .02, .01)), basePosition=(.03, 0., 1.))
         bullet.changeDynamics(bar, -1, lateralFriction=1., frictionAnchor=True)
-        for _ in range(240):
-            bullet.stepSimulation()
+        # Close before gravity acts, so that only the held part is judged and not how the pads arrive.
+        for gravity in (0., -9.81):
+            bullet.setGravity(0., 0., gravity)
+            for _ in range(240):
+                bullet.stepSimulation()
         position, orientation = bullet.getBasePositionAndOrientation(bar)
         return position[2] - 1., abs(bullet.getEulerFromQuaternion(orientation)[1])
     finally:

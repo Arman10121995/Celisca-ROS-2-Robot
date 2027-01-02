@@ -608,6 +608,7 @@ def test_a_native_plant_keeps_the_robot_and_replaces_its_actuators(tmp_path):
         native_plant(path, contract, '^sole$')
 
 
+@pytest.mark.integration  # build_model_xml reads the installed packages
 def test_the_training_floor_collides_when_the_native_default_does_not(monkeypatch, tmp_path):
     import types
     import xml.etree.ElementTree as ET

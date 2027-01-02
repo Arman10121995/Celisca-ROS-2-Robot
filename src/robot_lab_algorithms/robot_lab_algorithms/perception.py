@@ -429,6 +429,7 @@ def upright_points(points, rotation, translation, max_points=0):
 def finite_points(points, max_points=0):
     """The finite points as tuples in their own frame, thinned to at most
     ``max_points`` (0: all)."""
+    import numpy as np
     return [tuple(p) for p in upright_points(points, np.eye(3), np.zeros(3), max_points)]
 
 

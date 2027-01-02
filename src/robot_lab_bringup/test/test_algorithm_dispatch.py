@@ -286,7 +286,9 @@ def test_selected_celisca_world_and_localization_share_spawn(backend, robot, are
     includes = [dict(a.launch_arguments) for a in actions + nested if isinstance(a, IncludeLaunchDescription)]
     world = next(a for a in includes if 'world_path' in a)
     localization = next(a for a in includes if 'initial_pose_x' in a)
-    assert world['world_path'].endswith('/maps/' + arena + '/worlds/' + arena + '.world')
+    # Gazebo may load a staged copy of the world whose walls collide from both sides.
+    end = '/' + arena + '.world' if backend == 'gazebo' else '/maps/' + arena + '/worlds/' + arena + '.world'
+    assert world['world_path'].endswith(end)
     assert localization['map_yaml'].endswith('/maps/' + arena + '/maps/map.yaml')
     for axis, expected in [('x', '5.0'), ('y', '2.0'), ('yaw', '0.7')]:
         assert world['spawn_' + axis] == localization['initial_pose_' + axis] == expected

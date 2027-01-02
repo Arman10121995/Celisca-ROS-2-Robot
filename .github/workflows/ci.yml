@@ -62,6 +62,7 @@ jobs:
           rosdep install --from-paths src --ignore-src -r -y
 
       - name: Build core workspace
+        id: build
         shell: bash
         run: |
           source /opt/ros/humble/setup.bash
@@ -76,6 +77,8 @@ jobs:
           bash scripts/test_tiers.sh fast
 
       - name: Physics tier (optional engines; explicit per-engine skips)
+        # A failing tier must not hide what the later ones find.
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         shell: bash
         run: |
           source /opt/ros/humble/setup.bash
@@ -83,6 +86,7 @@ jobs:
           bash scripts/test_tiers.sh physics
 
       - name: Integration tier (launch-contract, xacro, qualification)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         shell: bash
         run: |
           source /opt/ros/humble/setup.bash
@@ -90,6 +94,7 @@ jobs:
           bash scripts/test_tiers.sh integration
 
       - name: Registry cross-reference validation
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         shell: bash
         run: |
           PYTHONPATH=src/robot_lab/robot_lab_registry:src/robot_lab_utils python3 -c "
